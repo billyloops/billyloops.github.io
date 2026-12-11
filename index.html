@@ -1,1839 +1,974 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Billy Loops (@billyloopsdev) — Learning &amp; Building AI Loops in Public</title>
-  <meta name="description" content="Billy Loops (@billyloopsdev) — AI enthusiast learning, tinkering, and building workflows, agent loops, and small web tools in public." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0E11'/%3E%3Cpath d='M21 24c-5 0-9 3.6-9 8s4 8 9 8c4.4 0 7.6-2.9 11-8 3.4-5.1 6.6-8 11-8 5 0 9 3.6 9 8s-4 8-9 8c-4.4 0-7.6-2.9-11-8' fill='none' stroke='%23F59E0B' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M21 24c-5 0-9 3.6-9 8s4 8 9 8c3.6 0 6.4-2.1 9.4-6.2' fill='none' stroke='%239CA3AF' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E" />
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <title>Billy Loops — AI &amp; Robotics</title>
+  <meta name="description" content="Obsessed with the leap in AI and robotics—testing what's possible today, building along the way, and trading notes with the industry." />
+  <link rel="canonical" href="https://billyloops.com/" />
+
+  <!-- Open Graph / X Card -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://billyloops.com/" />
+  <meta property="og:title" content="Billy Loops — Where intelligence meets the physical." />
+  <meta property="og:description" content="Obsessed with the leap in AI and robotics—testing what's possible today, building along the way, and trading notes with the industry." />
+  <meta property="og:image" content="https://billyloops.com/assets/hero-poster.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@billyloopsdev" />
+  <meta name="twitter:title" content="Billy Loops — AI &amp; Robotics" />
+  <meta name="twitter:description" content="Obsessed with the leap in AI and robotics—testing what's possible today, building along the way, and trading notes with the industry." />
+  <meta name="twitter:image" content="https://billyloops.com/assets/hero-poster.jpg" />
+
+  <!-- Inline SVG Favicon (Amber Möbius Totem) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23090A0D'/%3E%3Cpath d='M9.5 22.5C6.19 22.5 3.5 19.81 3.5 16.5C3.5 13.19 6.19 10.5 9.5 10.5C13.5 10.5 18.5 22.5 22.5 22.5C25.81 22.5 28.5 19.81 28.5 16.5C28.5 13.19 25.81 10.5 22.5 10.5C18.5 10.5 13.5 22.5 9.5 22.5Z' fill='none' stroke='%23F59E0B' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
   <style>
     :root {
-      --bg-obsidian: #090a0d;
-      --card-obsidian: #111318;
-      --amber-glow: #f59e0b;
-      --amber-deep: #d97706;
+      --bg-obsidian: #090A0D;
+      --text-primary: #FFFFFF;
+      --text-secondary: rgba(212, 212, 216, 0.9);
+      --text-muted: #A1A1AA;
+      --amber: #F59E0B;
+      --amber-light: #FBBF24;
+      --amber-pale: #FDE68A;
+      --glass-bg: rgba(15, 17, 23, 0.68);
+      --glass-border: rgba(255, 255, 255, 0.09);
     }
-    body {
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
       background-color: var(--bg-obsidian);
-      color: #f3f4f6;
+      color: #F4F4F5;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      overflow-x: hidden;
-    }
-    .dot-grid-bg {
-      background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
-      background-size: 24px 24px;
-    }
-    .amber-ambient {
-      background:
-        radial-gradient(circle at 76% 18%, rgba(245, 158, 11, 0.16), transparent 46%),
-        radial-gradient(circle at 18% 52%, rgba(217, 119, 6, 0.08), transparent 44%),
-        radial-gradient(circle at 60% 88%, rgba(245, 158, 11, 0.07), transparent 40%);
-    }
-    .glass-card {
-      background: rgba(17, 19, 24, 0.84);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .spotlight-card {
-      position: relative;
-      background: rgba(17, 19, 24, 0.86);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
       overflow: hidden;
-      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s ease, box-shadow 0.22s ease;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      user-select: none;
     }
-    .spotlight-card::before {
-      content: "";
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    /* Background Media Stage */
+    .stage {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      background-color: var(--bg-obsidian);
+    }
+
+    .hero-parallax {
+      position: absolute;
+      inset: -16px;
+      will-change: transform;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hero-media {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 72% center;
+      opacity: 0.96;
+      display: block;
+    }
+
+    @media (min-width: 640px) {
+      .hero-media { object-position: 68% center; }
+    }
+    @media (min-width: 1024px) {
+      .hero-media { object-position: right center; }
+    }
+
+    @keyframes corePulse {
+      0%, 100% { opacity: 0.4; transform: scale(1); }
+      50% { opacity: 0.7; transform: scale(1.08); }
+    }
+
+    .amber-core-glow {
+      position: absolute;
+      right: 26%;
+      top: 36%;
+      width: 240px;
+      height: 240px;
+      border-radius: 9999px;
+      filter: blur(42px);
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.26) 0%, rgba(245, 158, 11, 0.08) 38%, rgba(9, 10, 13, 0) 72%);
+      animation: corePulse 5.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @media (min-width: 640px) {
+      .amber-core-glow { right: 29%; width: 320px; height: 320px; }
+    }
+
+    .motion-paused .amber-core-glow {
+      animation-play-state: paused;
+    }
+
+    .vignette-x {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, #090A0D 0%, rgba(9, 10, 13, 0.78) 34%, rgba(9, 10, 13, 0.35) 56%, rgba(9, 10, 13, 0) 80%);
+      pointer-events: none;
+    }
+
+    .vignette-y {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, #090A0D 0%, rgba(9, 10, 13, 0) 35%, rgba(9, 10, 13, 0) 75%, rgba(9, 10, 13, 0.5) 100%);
+      pointer-events: none;
+    }
+
+    .dot-grid {
       position: absolute;
       inset: 0;
       pointer-events: none;
-      background: radial-gradient(
-        420px circle at var(--mouse-x, -500px) var(--mouse-y, -500px),
-        rgba(245, 158, 11, 0.13),
-        transparent 45%
-      );
+      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.35) 45%, rgba(0, 0, 0, 0) 75%);
+      -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.35) 45%, rgba(0, 0, 0, 0) 75%);
+    }
+
+    .cursor-glow {
+      position: fixed;
+      width: 420px;
+      height: 420px;
+      border-radius: 9999px;
+      pointer-events: none;
       opacity: 0;
-      transition: opacity 0.25s ease;
-      z-index: 0;
+      transition: opacity 0.5s ease;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.085) 0%, rgba(245, 158, 11, 0.02) 40%, transparent 70%);
     }
-    .spotlight-card:hover::before {
-      opacity: 1;
+
+    #particleCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
     }
-    .spotlight-card > * {
+
+    /* Foreground Layout */
+    .shell {
       position: relative;
-      z-index: 1;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 24px;
     }
-    .glass-card-hover:hover {
-      transform: translateY(-2px);
-      border-color: rgba(245, 158, 11, 0.38);
-      box-shadow: 0 16px 38px -14px rgba(245, 158, 11, 0.18);
+
+    @media (min-width: 640px) {
+      .shell { padding: 32px 40px; }
     }
-    .mono {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+    @media (min-width: 1024px) {
+      .shell { padding: 34px 56px; }
     }
-    .node-active {
-      border-color: rgba(245, 158, 11, 0.9) !important;
-      background: linear-gradient(180deg, rgba(245, 158, 11, 0.16), rgba(245, 158, 11, 0.05)) !important;
-      box-shadow: 0 0 28px -4px rgba(245, 158, 11, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+
+    /* Glass Surfaces */
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
     }
-    @keyframes pulseSoft {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.5; transform: scale(0.9); }
+
+    /* Header */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
     }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: rgba(24, 24, 27, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      transition: border-color 0.2s ease;
+      color: var(--amber-light);
+    }
+
+    .brand:hover .brand-icon {
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+
+    .brand-name {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #F4F4F5;
+    }
+
+    .brand-name span {
+      color: rgba(251, 191, 36, 0.92);
+    }
+
+    /* Status Pill & Popover */
+    .status-wrap {
+      position: relative;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: #E4E4E7;
+      transition: border-color 0.2s ease;
+    }
+
+    .status-pill:hover {
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+
     .pulse-dot {
-      animation: pulseSoft 2.2s infinite ease-in-out;
+      position: relative;
+      display: inline-flex;
+      width: 8px;
+      height: 8px;
     }
-    @keyframes dashFlow {
-      to { stroke-dashoffset: -48; }
+
+    @keyframes ping {
+      75%, 100% { transform: scale(2.1); opacity: 0; }
     }
-    .wire-flow {
-      stroke-dasharray: 6 6;
-      animation: dashFlow 1.4s linear infinite;
+
+    .pulse-dot::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: var(--amber-light);
+      opacity: 0.75;
+      animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
     }
-    .terminal-scroll::-webkit-scrollbar {
+
+    .pulse-dot::after {
+      content: '';
+      position: relative;
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background: var(--amber);
+    }
+
+    /* Hero Content */
+    .hero-copy {
+      margin: auto 0;
+      max-width: 540px;
+      padding: 16px 0 56px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(251, 191, 36, 0.9);
+    }
+
+    .eyebrow::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 1px;
+      background: rgba(245, 158, 11, 0.7);
+    }
+
+    .headline {
+      margin: 0 0 20px;
+      font-size: clamp(36px, 5vw, 58px);
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      line-height: 1.06;
+      color: var(--text-primary);
+    }
+
+    .headline .line {
+      display: block;
+    }
+
+    .headline .line + .line {
+      margin-top: 4px;
+    }
+
+    .amber-gradient {
+      background: linear-gradient(110deg, #FDE68A 0%, #F59E0B 48%, #D97706 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .subheadline {
+      margin: 0 0 28px;
+      max-width: 448px;
+      font-size: clamp(15px, 1.8vw, 18px);
+      font-weight: 300;
+      line-height: 1.62;
+      color: var(--text-secondary);
+    }
+
+    .pillars {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 20px;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .pillar {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pillar::before {
+      content: '';
       width: 6px;
       height: 6px;
+      border-radius: 9999px;
+      background: rgba(245, 158, 11, 0.8);
     }
-    .terminal-scroll::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.14);
+
+    /* Floating Networking Dock */
+    .dock-footer {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dock {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px;
       border-radius: 9999px;
     }
-    .cursor-blink {
-      display: inline-block;
-      width: 7px;
-      height: 13px;
-      background: #f59e0b;
-      vertical-align: middle;
-      animation: pulseSoft 1s infinite;
+
+    .dock-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 9999px;
+      border: 1px solid transparent;
+      font-size: 13px;
+      font-weight: 500;
+      color: #E4E4E7;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
     }
+
+    .dock-item:hover {
+      background: rgba(245, 158, 11, 0.12);
+      border-color: rgba(245, 158, 11, 0.4);
+      color: var(--amber-pale);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.15);
+    }
+
+    .dock-icon-btn {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      justify-content: center;
+      color: var(--text-muted);
+    }
+
+    .dock-sep {
+      width: 1px;
+      height: 16px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    @media (max-width: 639px) {
+      .hide-mobile { display: none !important; }
+      .dock-item { padding: 9px 13px; font-size: 12px; }
+    }
+
+    /* Popovers */
+    .popover {
+      position: absolute;
+      width: 288px;
+      border-radius: 16px;
+      padding: 16px;
+      z-index: 30;
+      opacity: 0;
+      transform: translateY(8px) scale(0.98);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .popover.open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .status-popover {
+      right: 0;
+      top: calc(100% + 12px);
+    }
+
+    .email-popover {
+      bottom: 76px;
+      width: 300px;
+    }
+
+    .popover-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(251, 191, 36, 0.9);
+    }
+
+    .popover-body {
+      margin: 0 0 12px;
+      font-size: 12px;
+      line-height: 1.6;
+      color: #D4D4D8;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 11px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #D4D4D8;
+    }
+
+    .tag-amber {
+      background: rgba(245, 158, 11, 0.12);
+      border-color: rgba(245, 158, 11, 0.35);
+      color: #FCD34D;
+    }
+
+    .email-address {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: #F4F4F5;
+      user-select: all;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-amber, .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 500;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-amber {
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #FCD34D;
+    }
+
+    .btn-amber:hover { background: rgba(245, 158, 11, 0.25); }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #E4E4E7;
+    }
+
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.12); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 92px;
+      left: 50%;
+      z-index: 40;
+      padding: 8px 16px;
+      border-radius: 9999px;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--amber-pale);
+      font-size: 12px;
+      font-weight: 500;
+      opacity: 0;
+      transform: translate(-50%, 10px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .toast.visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* Entrance Animations */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .in-1 { animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both; }
+    .in-2 { animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both; }
+    .in-3 { animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.26s both; }
+    .in-4 { animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both; }
+
+    .hidden { display: none !important; }
   </style>
 </head>
-<body class="min-h-screen dot-grid-bg selection:bg-amber-500/30 selection:text-amber-200">
-  <div class="fixed inset-0 pointer-events-none amber-ambient"></div>
-
-  <!-- Toast Notification -->
-  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-200">
-    <div class="glass-card px-4 py-2.5 rounded-xl border border-amber-500/40 shadow-2xl flex items-center gap-2.5 text-sm text-amber-100">
-      <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-      <span id="toast-text">Copied to clipboard</span>
+<body>
+  <!-- Background Stage: Veo Video Loop + Static Poster Fallback -->
+  <div class="stage">
+    <div id="heroParallax" class="hero-parallax">
+      <video
+        id="heroVideo"
+        class="hero-media"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+        poster="assets/hero-poster.jpg"
+        aria-hidden="true"
+      >
+        <source src="assets/hero-loop.mp4" type="video/mp4" />
+        <img src="assets/hero-poster.jpg" alt="Obsidian robotic hand poised around a luminous warm amber Möbius loop" class="hero-media" />
+      </video>
+      <div class="amber-core-glow"></div>
     </div>
+
+    <div class="vignette-x"></div>
+    <div class="vignette-y"></div>
+    <div class="dot-grid"></div>
+    <div id="cursorGlow" class="cursor-glow"></div>
+    <canvas id="particleCanvas"></canvas>
   </div>
 
-  <!-- Command Palette (Cmd+K) -->
-  <div id="cmd-palette" class="fixed inset-0 z-50 hidden items-start justify-center pt-20 sm:pt-28 p-4 bg-black/75 backdrop-blur-sm">
-    <div class="glass-card max-w-lg w-full rounded-2xl border border-white/15 shadow-2xl overflow-hidden">
-      <div class="flex items-center gap-3 px-4 py-3.5 border-b border-white/10 bg-black/40">
-        <i data-lucide="terminal" class="w-4 h-4 text-amber-400 shrink-0"></i>
-        <input id="cmd-input" type="text" placeholder="Type a command or jump anywhere..." aria-label="Command palette search" class="w-full bg-transparent text-sm text-white placeholder-zinc-500 focus:outline-none" />
-        <button id="cmd-close-btn" type="button" class="mono text-[11px] px-2 py-0.5 rounded bg-white/10 text-zinc-300 hover:text-white">ESC</button>
-      </div>
-      <div id="cmd-list" class="max-h-72 overflow-y-auto p-2 space-y-1 terminal-scroll"></div>
-      <div class="px-4 py-2 border-t border-white/5 bg-black/40 flex items-center justify-between text-[11px] mono text-zinc-500">
-        <span>↑↓ navigate • ↵ run</span>
-        <span>billyloops hardware console</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Detail Modal -->
-  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-    <div class="glass-card max-w-xl w-full rounded-2xl p-6 sm:p-7 border border-white/15 shadow-2xl relative">
-      <div class="flex items-start justify-between gap-4 mb-4">
-        <div>
-          <span id="modal-tag" class="mono text-xs uppercase tracking-wider px-2.5 py-1 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/25">Note</span>
-          <h3 id="modal-title" class="text-xl font-semibold text-white mt-3">Title</h3>
-          <p id="modal-meta" class="mono text-xs text-zinc-400 mt-1"></p>
-        </div>
-        <button id="modal-close-btn" type="button" aria-label="Close modal" class="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/5 transition">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-      <div id="modal-body" class="text-sm text-zinc-300 leading-relaxed space-y-3"></div>
-      <div class="mt-6 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
-        <a href="https://x.com/billyloopsdev" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs mono text-amber-300 hover:text-amber-200 transition">
-          <span>Reply or share thoughts on X (@billyloopsdev)</span>
-          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-        </a>
-        <button id="modal-done-btn" type="button" class="px-4 py-2 rounded-lg text-xs font-medium bg-white/10 hover:bg-white/15 text-white transition">
-          Close
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Header Navigation -->
-  <header class="sticky top-0 z-40 border-b border-white/5 bg-[#090a0d]/80 backdrop-blur-md">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <a href="#top" class="flex items-center gap-3 group shrink-0">
-        <div class="w-9 h-9 rounded-xl overflow-hidden border border-amber-500/25 bg-black flex items-center justify-center shadow-inner">
-          <img src="data:image/webp;base64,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" alt="billyloops obsidian and amber loop emblem" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
-        </div>
-        <div class="flex flex-col">
-          <span class="font-semibold tracking-tight text-white text-base leading-none">billyloops</span>
-          <span class="mono text-[11px] text-zinc-400 mt-0.5">@billyloopsdev</span>
-        </div>
+  <!-- Foreground UI -->
+  <div class="shell">
+    <header class="top-bar in-1">
+      <a href="#top" id="brandHome" class="brand">
+        <span class="brand-icon">
+          <svg width="20" height="12" viewBox="0 0 32 18" fill="none" aria-hidden="true">
+            <path d="M9.5 14.5C6.18629 14.5 3.5 11.8137 3.5 8.5C3.5 5.18629 6.18629 2.5 9.5 2.5C13.5 2.5 18.5 14.5 22.5 14.5C25.8137 14.5 28.5 11.8137 28.5 8.5C28.5 5.18629 25.8137 2.5 22.5 2.5C18.5 2.5 13.5 14.5 9.5 14.5Z" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">Billy <span>Loops</span></span>
       </a>
 
-      <!-- Desktop Nav -->
-      <nav class="hidden lg:flex items-center gap-6 text-sm text-zinc-300">
-        <a href="#workbench" class="hover:text-amber-300 transition">Live Circuit</a>
-        <a href="#decomposer" class="hover:text-amber-300 transition">Prompt → Loop</a>
-        <a href="#exploring" class="hover:text-amber-300 transition">Tinker Bench</a>
-        <a href="#notes" class="hover:text-amber-300 transition">Field Notes</a>
-        <a href="#connect" class="hover:text-amber-300 transition">Connect</a>
-      </nav>
-
-      <div class="hidden sm:flex items-center gap-2">
-        <button id="sound-toggle-btn" type="button" aria-label="Toggle tactile synth clicks" title="Toggle tactile hardware clicks" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs mono glass-card text-zinc-300 hover:border-amber-500/40 hover:text-white transition">
-          <i id="sound-icon" data-lucide="volume-2" class="w-3.5 h-3.5 text-amber-400"></i>
-          <span id="sound-label" class="hidden md:inline">SFX ON</span>
+      <div class="status-wrap">
+        <button id="statusToggle" type="button" class="glass status-pill" aria-expanded="false" aria-controls="statusPopover">
+          <span class="pulse-dot"></span>
+          <span>Exploring AI &amp; Robotics</span>
         </button>
 
-        <button id="cmd-open-btn" type="button" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs mono glass-card text-zinc-300 hover:border-amber-500/40 hover:text-white transition">
-          <i data-lucide="search" class="w-3.5 h-3.5 text-zinc-400"></i>
-          <span>Quick Jump</span>
-          <span class="px-1.5 py-0.5 rounded bg-white/10 text-[10px] text-zinc-300">⌘K</span>
-        </button>
-
-        <a href="https://x.com/billyloopsdev" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-500 text-zinc-950 hover:bg-amber-400 transition shadow-lg shadow-amber-500/20">
-          <span>@billyloopsdev</span>
-          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-        </a>
-      </div>
-
-      <!-- Mobile Menu Toggle -->
-      <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" class="lg:hidden p-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/5 transition">
-        <i data-lucide="menu" class="w-5 h-5"></i>
-      </button>
-    </div>
-
-    <!-- Mobile Nav Drawer -->
-    <div id="mobile-menu" class="hidden lg:hidden border-t border-white/10 bg-[#101217] px-4 py-4 space-y-3">
-      <a href="#workbench" class="mobile-nav-link block text-sm text-zinc-300 hover:text-amber-300 py-1">Live Loop Circuit</a>
-      <a href="#decomposer" class="mobile-nav-link block text-sm text-zinc-300 hover:text-amber-300 py-1">Prompt → Loop Decomposer</a>
-      <a href="#exploring" class="mobile-nav-link block text-sm text-zinc-300 hover:text-amber-300 py-1">Tinker Bench</a>
-      <a href="#notes" class="mobile-nav-link block text-sm text-zinc-300 hover:text-amber-300 py-1">Field Notes</a>
-      <a href="#connect" class="mobile-nav-link block text-sm text-zinc-300 hover:text-amber-300 py-1">Connect</a>
-      <div class="pt-2 flex flex-wrap items-center gap-2">
-        <button id="mobile-cmd-btn" type="button" class="px-3 py-2 rounded-lg text-xs mono bg-white/10 text-zinc-200">Open Command Menu</button>
-        <a href="https://x.com/billyloopsdev" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-amber-500 text-zinc-950">
-          <span>Follow @billyloopsdev</span>
-          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-        </a>
-      </div>
-    </div>
-  </header>
-
-  <main id="top" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-10 sm:pt-16 pb-24 space-y-24">
-    <!-- HERO: Split Copy + Interactive 3D Obsidian & Amber Möbius Sculpture -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-      <div class="lg:col-span-6 space-y-6">
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glass-card border border-amber-500/25 text-xs mono text-zinc-200">
-          <span class="w-2 h-2 rounded-full bg-amber-400 pulse-dot"></span>
-          <span>OPEN WORKBENCH • LEARNING AI IN PUBLIC</span>
-        </div>
-
-        <h1 class="text-4xl sm:text-5xl lg:text-[3.35rem] font-bold tracking-tight text-white leading-[1.08]">
-          Tinkering with AI tools, agent loops &amp; small builds—<span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-orange-500">sharing what clicks.</span>
-        </h1>
-
-        <p class="text-base sm:text-lg text-zinc-300 leading-relaxed">
-          Hey, I'm <strong class="text-white font-semibold">Billy</strong>. Not an AI guru—just a curious enthusiast testing workflows, wiring together self-checking loops, building single-purpose tools, and connecting with people figuring this out in real time.
-        </p>
-
-        <div class="flex flex-wrap items-center gap-3 pt-1">
-          <a href="https://x.com/billyloopsdev" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-amber-500 text-zinc-950 hover:bg-amber-400 transition shadow-xl shadow-amber-500/20">
-            <span>Connect on X (@billyloopsdev)</span>
-            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-          </a>
-
-          <a href="#decomposer" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-medium spotlight-card text-zinc-100 hover:border-amber-500/40 transition">
-            <i data-lucide="cpu" class="w-4 h-4 text-amber-400"></i>
-            <span>Try Loop Decomposer</span>
-          </a>
-
-          <button id="hero-copy-email" type="button" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-medium spotlight-card text-zinc-300 hover:border-amber-500/40 hover:text-white transition">
-            <i data-lucide="mail" class="w-4 h-4 text-amber-400"></i>
-            <span class="mono text-xs">billy@billyloops.com</span>
-            <i data-lucide="copy" class="w-3.5 h-3.5 text-zinc-500"></i>
-          </button>
-        </div>
-
-        <!-- Compact Identity Pill Card -->
-        <div class="spotlight-card rounded-2xl p-4 flex items-center gap-4 max-w-xl">
-          <img src="data:image/webp;base64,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" alt="Billy Loops illustrated portrait" class="w-14 h-14 sm:w-16 sm:h-16 rounded-xl object-cover border border-amber-500/35 shrink-0 shadow-md" />
-          <div class="min-w-0 flex-1">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="font-semibold text-white text-sm whitespace-nowrap">Billy Loops</span>
-              <span class="mono text-[11px] px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/25 whitespace-nowrap">Enthusiast • Builder</span>
-              <span class="mono text-[11px] text-zinc-500">@billyloopsdev • In the loop</span>
-            </div>
-            <p class="text-xs text-zinc-400 mt-1 leading-relaxed">
-              "Start small, close the verification loop, and keep honest notes on what broke."
-            </p>
+        <div id="statusPopover" role="dialog" aria-label="Current focus" class="glass popover status-popover">
+          <div class="popover-header font-mono-tech">
+            <span>Current Signal</span>
+            <span style="color:#71717A;font-size:10px;">LIVE</span>
           </div>
-        </div>
-      </div>
-
-      <!-- Interactive 3D Obsidian & Amber Möbius Stage -->
-      <div class="lg:col-span-6">
-        <div class="spotlight-card rounded-3xl border border-white/10 shadow-2xl overflow-hidden">
-          <!-- Hardware Top Bezel -->
-          <div class="px-4 py-3 border-b border-white/10 bg-black/50 flex items-center justify-between text-[11px] mono text-zinc-400">
-            <div class="flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-              <span class="text-zinc-200">TOTEM-01 // OBSIDIAN &amp; AMBER LOOP</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <span id="totem-rpm-readout" class="text-amber-300">1.0x FLOW</span>
-              <button id="pulse-totem-btn" type="button" class="px-2.5 py-1 rounded-md bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 transition">
-                Pulse Loop
-              </button>
-            </div>
-          </div>
-
-          <!-- 3D WebGL Viewport -->
-          <div id="mobius-stage" class="relative h-80 sm:h-96 w-full cursor-grab active:cursor-grabbing select-none bg-gradient-to-b from-[#0b0d12] to-[#08090c]">
-            <!-- Fallback / Underlay Ambient Glow -->
-            <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
-              <div class="w-56 h-56 rounded-full bg-amber-500/10 blur-3xl"></div>
-            </div>
-            <canvas id="mobius-canvas" class="w-full h-full block relative z-10"></canvas>
-
-            <!-- Corner Telemetry Overlay -->
-            <div class="absolute bottom-3 left-4 right-4 z-20 flex items-center justify-between pointer-events-none text-[11px] mono text-zinc-500">
-              <span>DRAG TO ORBIT 3D SCULPTURE</span>
-              <span id="totem-particle-count" class="text-amber-400/80">24 PHOTON PACKETS ACTIVE</span>
-            </div>
-          </div>
-
-          <!-- Bottom Telemetry Strip -->
-          <div class="grid grid-cols-3 divide-x divide-white/10 border-t border-white/10 bg-black/40 text-center py-2.5">
-            <div>
-              <div class="mono text-[10px] text-zinc-500 uppercase">Left Lobe</div>
-              <div class="mono text-xs text-zinc-200 mt-0.5">Anodized Obsidian</div>
-            </div>
-            <div>
-              <div class="mono text-[10px] text-zinc-500 uppercase">Right Lobe</div>
-              <div class="mono text-xs text-amber-300 mt-0.5">Refractive Amber</div>
-            </div>
-            <div>
-              <div class="mono text-[10px] text-zinc-500 uppercase">Philosophy</div>
-              <div class="mono text-xs text-emerald-400 mt-0.5">Closed Feedback</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 2: LIVE ANIMATED WIRE GRAPH + STREAMING AGENT CONSOLE -->
-    <section id="workbench" class="space-y-6">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div>
-          <span class="mono text-xs uppercase tracking-widest text-amber-400">01 // Live Circuit Simulator</span>
-          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Why Loops Beat One-Shot Prompts</h2>
-          <p class="text-sm text-zinc-400 mt-1 max-w-2xl">
-            Watch how an agent loop catches errors before shipping. Run a live trace to see packets move across the circuit and inspect the streaming console log.
+          <p class="popover-body">
+            Hands-on with frontier AI workflows, embodied robotics, and autonomous systems. Always down to trade notes with builders, researchers, and tinkerers.
           </p>
+          <div class="tag-row">
+            <span class="tag">Agentic AI</span>
+            <span class="tag">Robotics</span>
+            <span class="tag tag-amber">Open to Connect</span>
+          </div>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button id="run-loop-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-amber-500 text-zinc-950 hover:bg-amber-400 transition shadow-lg shadow-amber-500/20">
-            <i data-lucide="play" class="w-3.5 h-3.5"></i>
-            <span id="run-loop-label">Trace Loop</span>
+      </div>
+    </header>
+
+    <main id="top" class="hero-copy">
+      <div class="eyebrow font-mono-tech in-1">In the Loop // Future Systems</div>
+
+      <h1 class="headline in-2">
+        <span class="line">Where intelligence</span>
+        <span class="line"><span class="amber-gradient">meets the physical.</span></span>
+      </h1>
+
+      <p class="subheadline in-3">
+        Obsessed with the leap in AI and robotics—testing what's possible today, building along the way, and trading notes with the industry.
+      </p>
+
+      <div class="pillars font-mono-tech in-4">
+        <span class="pillar">Using</span>
+        <span class="pillar">Building</span>
+        <span class="pillar">Learning</span>
+        <span class="pillar">Connecting</span>
+      </div>
+    </main>
+
+    <footer class="dock-footer in-4">
+      <div id="emailPopover" role="dialog" aria-label="Email Billy Loops" class="glass popover email-popover">
+        <div class="popover-header font-mono-tech">
+          <span>Direct Line</span>
+          <button id="closeEmailPopover" type="button" aria-label="Close email menu" style="color:#71717A;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
           </button>
-          <button id="copy-loop-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-medium spotlight-card text-zinc-200 hover:border-amber-500/40 transition">
-            <i data-lucide="copy" class="w-3.5 h-3.5 text-amber-400"></i>
-            <span>Copy Pattern</span>
+        </div>
+        <p class="email-address font-mono-tech">billy@billyloops.com</p>
+        <div class="btn-row">
+          <button id="copyEmailBtn" type="button" class="btn-amber">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>Copy Address</span>
           </button>
+          <a href="mailto:billy@billyloops.com?subject=Hello%20from%20billyloops.com" class="btn-ghost">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            <span>Open Mail</span>
+          </a>
         </div>
       </div>
 
-      <!-- Preset Selector Tabs -->
-      <div id="loop-preset-tabs" class="flex flex-wrap gap-2">
-        <button type="button" data-preset="research" class="loop-tab px-3.5 py-2 rounded-xl text-xs font-medium mono border transition bg-amber-500/15 text-amber-300 border-amber-500/40">
-          01 / Research &amp; Verify
-        </button>
-        <button type="button" data-preset="triage" class="loop-tab px-3.5 py-2 rounded-xl text-xs font-medium mono border transition bg-white/5 text-zinc-400 border-white/10 hover:text-zinc-200">
-          02 / Idea-to-Micro-Tool
-        </button>
-        <button type="button" data-preset="digest" class="loop-tab px-3.5 py-2 rounded-xl text-xs font-medium mono border transition bg-white/5 text-zinc-400 border-white/10 hover:text-zinc-200">
-          03 / Build-in-Public Note
-        </button>
-      </div>
-
-      <!-- Circuit Canvas + Nodes + Streaming Console -->
-      <div class="spotlight-card rounded-3xl p-5 sm:p-7 space-y-6">
-        <!-- Animated SVG Feedback Circuit Wire Header (Desktop & Tablet) -->
-        <div class="hidden sm:block relative h-16 w-full select-none">
-          <svg viewBox="0 0 1000 80" class="w-full h-full overflow-visible" preserveAspectRatio="none">
-            <defs>
-              <linearGradient id="wireGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#52525b" />
-                <stop offset="50%" stop-color="#f59e0b" />
-                <stop offset="100%" stop-color="#fbbf24" />
-              </linearGradient>
-            </defs>
-            <!-- Forward spine -->
-            <path d="M 125 56 L 875 56" stroke="rgba(255,255,255,0.1)" stroke-width="2" fill="none" />
-            <path id="active-forward-wire" d="M 125 56 L 875 56" stroke="url(#wireGrad)" stroke-width="2.5" fill="none" class="wire-flow" />
-            <!-- Feedback return arc from Step 4 back to Step 2 -->
-            <path d="M 875 50 C 875 4, 375 4, 375 50" stroke="rgba(245, 158, 11, 0.28)" stroke-width="1.75" stroke-dasharray="4 4" fill="none" />
-            <!-- Node anchor pins -->
-            <circle cx="125" cy="56" r="5" fill="#f59e0b" />
-            <circle cx="375" cy="56" r="5" fill="#f59e0b" />
-            <circle cx="625" cy="56" r="5" fill="#f59e0b" />
-            <circle cx="875" cy="56" r="5" fill="#f59e0b" />
-            <!-- Moving packet dot -->
-            <circle id="circuit-packet" cx="125" cy="56" r="6" fill="#fde68a">
-              <animate attributeName="opacity" values="1;0.6;1" dur="1.2s" repeatCount="indefinite" />
-            </circle>
+      <nav aria-label="Connect with Billy Loops" class="glass dock">
+        <a href="https://x.com/billyloopsdev" target="_blank" rel="noopener noreferrer" class="dock-item">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
           </svg>
-          <div class="absolute top-0 left-1/2 -translate-x-1/2 mono text-[10px] px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-300">
-            ↺ SELF-CHECK FEEDBACK ARC (CATCHES HALLUCINATIONS &amp; BUGS)
-          </div>
-        </div>
+          <span>@billyloopsdev</span>
+        </a>
 
-        <!-- 4 Interactive Nodes -->
-        <div id="loop-nodes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+        <span class="dock-sep" aria-hidden="true"></span>
 
-        <!-- Split Inspector + Live Streaming Terminal -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <!-- Left: Step Inspector -->
-          <div class="lg:col-span-6 rounded-2xl bg-black/55 border border-white/10 p-5 flex flex-col justify-between gap-5">
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <span id="inspector-step-badge" class="mono text-[11px] px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">STEP 1</span>
-                <span id="inspector-metric" class="mono text-[11px] text-emerald-400">SIGNAL: HIGH</span>
-              </div>
-              <h3 id="inspector-title" class="text-lg font-semibold text-white">Step Title</h3>
-              <p id="inspector-desc" class="text-sm text-zinc-300 leading-relaxed"></p>
-            </div>
+        <a href="https://github.com/billyloops" target="_blank" rel="noopener noreferrer" class="dock-item">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
 
-            <div class="p-3.5 rounded-xl bg-[#111319] border border-amber-500/20 flex items-start gap-3">
-              <i data-lucide="zap" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
-              <div>
-                <div class="mono text-[10px] uppercase tracking-wider text-zinc-400">Builder Rule of Thumb</div>
-                <p id="inspector-rule" class="mono text-xs text-amber-200 mt-0.5 leading-relaxed"></p>
-              </div>
-            </div>
-          </div>
+        <span class="dock-sep" aria-hidden="true"></span>
 
-          <!-- Right: Live Streaming Agent Trace Console -->
-          <div class="lg:col-span-6 rounded-2xl bg-[#07080b] border border-white/10 overflow-hidden flex flex-col">
-            <div class="px-4 py-2.5 border-b border-white/10 bg-white/[0.03] flex items-center justify-between">
-              <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-amber-500/70"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/70"></span>
-                <span class="mono text-[11px] text-zinc-400 ml-1">loop-trace.log</span>
-              </div>
-              <button id="replay-log-btn" type="button" class="mono text-[11px] text-amber-300 hover:text-amber-200 transition">
-                Replay Trace ↻
-              </button>
-            </div>
-            <div id="loop-terminal" class="p-4 mono text-xs space-y-2 h-48 overflow-y-auto terminal-scroll text-zinc-300"></div>
-          </div>
-        </div>
-      </div>
-    </section>
+        <button id="emailDockBtn" type="button" class="dock-item" aria-expanded="false" aria-controls="emailPopover">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="22,6 12,13 2,6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Email</span>
+        </button>
 
-    <!-- SECTION 3: WORKING DAY-1 MICRO-TOOL ("PROMPT -> LOOP DECOMPOSER") -->
-    <section id="decomposer" class="space-y-6">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div>
-          <span class="mono text-xs uppercase tracking-widest text-amber-400">02 // Interactive Micro-Tool</span>
-          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Prompt → 4-Step Loop Decomposer</h2>
-          <p class="text-sm text-zinc-400 mt-1 max-w-2xl">
-            Drop in any messy one-shot task you're working on. This turns it into a copy-pasteable 4-stage verification loop you can run in Gemini, Grok, Claude, or Cursor.
-          </p>
-        </div>
-        <div class="inline-flex items-center gap-2 mono text-xs text-zinc-400">
-          <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10">v0.1 browser utility • zero backend</span>
-        </div>
-      </div>
+        <span class="dock-sep hide-mobile" aria-hidden="true"></span>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <!-- Input Controls -->
-        <div class="lg:col-span-5 spotlight-card rounded-3xl p-5 sm:p-6 space-y-5">
-          <div>
-            <label for="decomposer-input" class="block mono text-xs uppercase tracking-wider text-zinc-300 mb-2">
-              1. Your Raw One-Shot Task
-            </label>
-            <textarea id="decomposer-input" rows="3" class="w-full rounded-xl bg-black/60 border border-white/10 p-3.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-amber-500/60 leading-relaxed" placeholder="e.g. Build a Python script that summarizes my markdown notes and flags broken links..."></textarea>
-          </div>
+        <button id="motionToggle" type="button" title="Pause or resume motion" aria-label="Pause motion" aria-pressed="false" class="dock-item dock-icon-btn hide-mobile">
+          <svg id="motionIconPause" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+            <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+          </svg>
+          <svg id="motionIconPlay" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="hidden">
+            <polygon points="6 4 20 12 6 20 6 4"></polygon>
+          </svg>
+        </button>
+      </nav>
+    </footer>
+  </div>
 
-          <!-- Sample Quick-Picks -->
-          <div class="space-y-2">
-            <div class="mono text-[11px] text-zinc-400">Or load a sample builder task:</div>
-            <div class="flex flex-wrap gap-1.5">
-              <button type="button" data-sample="Build a clean single-file HTML tool that compares JSON API payloads and highlights schema diffs" class="sample-chip px-2.5 py-1 rounded-lg text-[11px] mono bg-white/5 hover:bg-amber-500/15 text-zinc-300 hover:text-amber-200 border border-white/10 transition">
-                JSON Diff Tool
-              </button>
-              <button type="button" data-sample="Debug a flaky async webhook handler that occasionally drops retries under rate limits" class="sample-chip px-2.5 py-1 rounded-lg text-[11px] mono bg-white/5 hover:bg-amber-500/15 text-zinc-300 hover:text-amber-200 border border-white/10 transition">
-                Flaky Webhook Fix
-              </button>
-              <button type="button" data-sample="Compare 3 vector search approaches for a small side project without unnecessary infrastructure" class="sample-chip px-2.5 py-1 rounded-lg text-[11px] mono bg-white/5 hover:bg-amber-500/15 text-zinc-300 hover:text-amber-200 border border-white/10 transition">
-                Stack Trade-Off Check
-              </button>
-            </div>
-          </div>
-
-          <!-- Target Runtime & Strict Gate Toggle -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-            <div>
-              <label for="decomposer-runtime" class="block mono text-[11px] text-zinc-400 mb-1.5">2. Target Workspace</label>
-              <select id="decomposer-runtime" class="w-full rounded-xl bg-black/60 border border-white/10 px-3 py-2 text-xs mono text-zinc-200 focus:outline-none focus:border-amber-500/60">
-                <option value="Gemini / AI Studio">Gemini / AI Studio</option>
-                <option value="Grok / X">Grok / X</option>
-                <option value="Cursor / Coding Agent">Cursor / Coding Agent</option>
-                <option value="Claude / Chat">Claude / Chat</option>
-              </select>
-            </div>
-
-            <div>
-              <span class="block mono text-[11px] text-zinc-400 mb-1.5">3. Self-Critique Gate</span>
-              <button id="strict-gate-toggle" type="button" class="w-full rounded-xl bg-amber-500/15 border border-amber-500/40 px-3 py-2 text-xs mono text-amber-200 flex items-center justify-between transition">
-                <span id="strict-gate-label">Strict Check: ON</span>
-                <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Stability Meter -->
-          <div class="p-3.5 rounded-2xl bg-black/50 border border-white/5 space-y-2">
-            <div class="flex items-center justify-between text-[11px] mono">
-              <span class="text-zinc-400">Hallucination / Drift Protection</span>
-              <span id="stability-score" class="text-emerald-400 font-semibold">92% GUARDED</span>
-            </div>
-            <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
-              <div id="stability-bar" class="h-full bg-gradient-to-r from-amber-500 to-emerald-400 transition-all duration-300" style="width: 92%"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Generated 4-Step Loop Output -->
-        <div class="lg:col-span-7 spotlight-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10">
-            <div class="flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-              <span id="decomposer-output-title" class="mono text-xs text-zinc-200">GENERATED 4-STEP LOOP SPEC</span>
-            </div>
-            <button id="copy-decomposed-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-500 text-zinc-950 hover:bg-amber-400 transition">
-              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-              <span>Copy Loop Prompt</span>
-            </button>
-          </div>
-
-          <pre id="decomposer-output" class="mono text-xs text-zinc-200 bg-[#07080b] border border-white/10 rounded-2xl p-4 overflow-x-auto whitespace-pre-wrap leading-relaxed h-72 overflow-y-auto terminal-scroll"></pre>
-
-          <div class="flex items-center justify-between text-[11px] mono text-zinc-500">
-            <span>Tip: Paste straight into your chat or agent rules</span>
-            <span id="decomposer-char-count">0 chars</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 4: TINKER BENCH -->
-    <section id="exploring" class="space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <span class="mono text-xs uppercase tracking-widest text-amber-400">03 // Tinker Bench</span>
-          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">What I'm Exploring Right Now</h2>
-          <p class="text-sm text-zinc-400 mt-1">
-            Honest status tags—stuff I'm actively testing, breaking, and taking notes on.
-          </p>
-        </div>
-
-        <div id="bench-filters" class="flex flex-wrap gap-1.5">
-          <button type="button" data-filter="all" class="bench-filter px-3 py-1.5 rounded-lg text-xs mono bg-amber-500 text-zinc-950 font-semibold transition">All</button>
-          <button type="button" data-filter="workflows" class="bench-filter px-3 py-1.5 rounded-lg text-xs mono bg-white/5 text-zinc-300 hover:bg-white/10 transition">Workflows</button>
-          <button type="button" data-filter="agents" class="bench-filter px-3 py-1.5 rounded-lg text-xs mono bg-white/5 text-zinc-300 hover:bg-white/10 transition">Agents</button>
-          <button type="button" data-filter="tools" class="bench-filter px-3 py-1.5 rounded-lg text-xs mono bg-white/5 text-zinc-300 hover:bg-white/10 transition">Small Tools</button>
-        </div>
-      </div>
-
-      <div id="bench-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-    </section>
-
-    <!-- SECTION 5: FIELD NOTES -->
-    <section id="notes" class="space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <span class="mono text-xs uppercase tracking-widest text-amber-400">04 // Build Log</span>
-          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Field Notes</h2>
-          <p class="text-sm text-zinc-400 mt-1">
-            Short takeaways as I test new models, coding workflows, and loop setups.
-          </p>
-        </div>
-        <div class="relative w-full sm:w-64">
-          <i data-lucide="search" class="w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-          <input id="notes-search" type="text" placeholder="Filter notes..." aria-label="Filter field notes" class="w-full pl-9 pr-3 py-2 rounded-xl text-xs bg-[#111318] border border-white/10 text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-amber-500/50" />
-        </div>
-      </div>
-
-      <div id="notes-list" class="space-y-3"></div>
-    </section>
-
-    <!-- SECTION 6: CONNECT -->
-    <section id="connect" class="spotlight-card rounded-3xl p-7 sm:p-10 border border-white/10 relative overflow-hidden">
-      <div class="absolute -bottom-24 -right-24 w-72 h-72 rounded-full bg-amber-500/10 blur-3xl pointer-events-none"></div>
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
-        <div class="lg:col-span-8 space-y-3">
-          <span class="mono text-xs uppercase tracking-widest text-amber-400">05 // Say Hello</span>
-          <h2 class="text-2xl sm:text-3xl font-bold text-white">Figuring out AI workflows too? Let's connect.</h2>
-          <p class="text-sm sm:text-base text-zinc-300 leading-relaxed max-w-xl">
-            I'm mostly hanging out on X sharing experiments, comparing models, and learning from people building cool things. Drop a reply or DM anytime—or grab my email below.
-          </p>
-        </div>
-        <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3">
-          <a href="https://x.com/billyloopsdev" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-amber-500 text-zinc-950 hover:bg-amber-400 transition shadow-lg shadow-amber-500/20">
-            <span>Connect on X (@billyloopsdev)</span>
-            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-          </a>
-          <button id="footer-copy-email" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-medium bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-200 transition">
-            <i data-lucide="copy" class="w-4 h-4 text-amber-400"></i>
-            <span class="mono text-xs">Copy billy@billyloops.com</span>
-          </button>
-          <a href="https://github.com/billyloops" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs mono text-zinc-400 hover:text-white transition">
-            <i data-lucide="code-2" class="w-4 h-4"></i>
-            <span>github.com/billyloops</span>
-          </a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="border-t border-white/5 py-8 text-center text-xs text-zinc-500 mono relative z-10">
-    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-      <span>billyloops.com — Billy Loops (@billyloopsdev)</span>
-      <span>Press ⌘K anywhere • Built small, learning in public • 2026</span>
-    </div>
-  </footer>
+  <div id="toast" role="status" aria-live="polite" class="toast">
+    Copied billy@billyloops.com to clipboard
+  </div>
 
   <script>
-    /* =========================================================================
-       1. TACTILE HARDWARE WEB AUDIO SYNTHESIZER (Zero External Sound Files)
-       ========================================================================= */
-    let soundEnabled = true;
-    let audioCtx = null;
+    (function () {
+      const heroVideo = document.getElementById('heroVideo');
+      const heroParallax = document.getElementById('heroParallax');
+      const cursorGlow = document.getElementById('cursorGlow');
+      const canvas = document.getElementById('particleCanvas');
+      const ctx = canvas.getContext('2d');
 
-    function getAudioCtx() {
-      if (!soundEnabled) return null;
-      if (!audioCtx) {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (Ctx) {
-          try { audioCtx = new Ctx(); } catch (e) { audioCtx = null; }
+      const statusToggle = document.getElementById('statusToggle');
+      const statusPopover = document.getElementById('statusPopover');
+      const emailDockBtn = document.getElementById('emailDockBtn');
+      const emailPopover = document.getElementById('emailPopover');
+      const closeEmailPopover = document.getElementById('closeEmailPopover');
+      const copyEmailBtn = document.getElementById('copyEmailBtn');
+      const motionToggle = document.getElementById('motionToggle');
+      const motionIconPause = document.getElementById('motionIconPause');
+      const motionIconPlay = document.getElementById('motionIconPlay');
+      const brandHome = document.getElementById('brandHome');
+      const toast = document.getElementById('toast');
+
+      let motionEnabled = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let animFrameId = null;
+      let toastTimer = null;
+      let particles = [];
+
+      function setPopoverState(panel, trigger, isOpen) {
+        panel.classList.toggle('open', isOpen);
+        trigger.setAttribute('aria-expanded', String(isOpen));
+      }
+
+      statusToggle.addEventListener('click', function (e) {
+        e.stopPropagation();
+        const willOpen = !statusPopover.classList.contains('open');
+        setPopoverState(emailPopover, emailDockBtn, false);
+        setPopoverState(statusPopover, statusToggle, willOpen);
+      });
+
+      emailDockBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        const willOpen = !emailPopover.classList.contains('open');
+        setPopoverState(statusPopover, statusToggle, false);
+        setPopoverState(emailPopover, emailDockBtn, willOpen);
+      });
+
+      closeEmailPopover.addEventListener('click', function (e) {
+        e.stopPropagation();
+        setPopoverState(emailPopover, emailDockBtn, false);
+      });
+
+      brandHome.addEventListener('click', function (e) {
+        e.preventDefault();
+        setPopoverState(statusPopover, statusToggle, false);
+        setPopoverState(emailPopover, emailDockBtn, false);
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!statusPopover.contains(e.target) && !statusToggle.contains(e.target)) {
+          setPopoverState(statusPopover, statusToggle, false);
         }
-      }
-      if (audioCtx && audioCtx.state === "suspended") {
-        audioCtx.resume().catch(() => {});
-      }
-      return audioCtx;
-    }
-
-    function playClick(freq = 720, duration = 0.028) {
-      const ctx = getAudioCtx();
-      if (!ctx) return;
-      try {
-        const now = ctx.currentTime;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(freq, now);
-        osc.frequency.exponentialRampToValueAtTime(freq * 0.45, now + duration);
-        gain.gain.setValueAtTime(0.045, now);
-        gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + duration);
-      } catch (e) {}
-    }
-
-    function playChime() {
-      const ctx = getAudioCtx();
-      if (!ctx) return;
-      try {
-        const notes = [523.25, 659.25, 783.99];
-        notes.forEach((f, idx) => {
-          const now = ctx.currentTime + idx * 0.055;
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(f, now);
-          gain.gain.setValueAtTime(0.035, now);
-          gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.22);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now);
-          osc.stop(now + 0.22);
-        });
-      } catch (e) {}
-    }
-
-    /* =========================================================================
-       2. THREE.JS 3D OBSIDIAN & AMBER MÖBIUS INFINITY SCULPTURE
-       ========================================================================= */
-    let mobiusBoost = 0;
-
-    function pulseMobiusSculpture() {
-      mobiusBoost = 1.0;
-      const readout = document.getElementById("totem-rpm-readout");
-      if (readout) {
-        readout.textContent = "3.4x SURGE";
-        setTimeout(() => {
-          if (mobiusBoost < 0.2) readout.textContent = "1.0x FLOW";
-        }, 1800);
-      }
-    }
-
-    function initMobius3D() {
-      const stage = document.getElementById("mobius-stage");
-      const canvas = document.getElementById("mobius-canvas");
-      if (!stage || !canvas || !window.THREE) return;
-
-      let renderer;
-      try {
-        renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-      } catch (err) {
-        return;
-      }
-
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(36, stage.clientWidth / stage.clientHeight, 0.1, 100);
-      camera.position.set(0, 0.15, 6.4);
-
-      // Studio lighting matching the obsidian + warm amber glass banner
-      const ambient = new THREE.AmbientLight(0xffffff, 0.55);
-      scene.add(ambient);
-
-      const keyLight = new THREE.DirectionalLight(0xfffbeb, 1.35);
-      keyLight.position.set(-4, 5, 6);
-      scene.add(keyLight);
-
-      const amberPoint = new THREE.PointLight(0xf59e0b, 2.8, 14);
-      amberPoint.position.set(2.4, 0.4, 2.6);
-      scene.add(amberPoint);
-
-      const rimLight = new THREE.DirectionalLight(0x93c5fd, 0.65);
-      rimLight.position.set(-5, -3, -4);
-      scene.add(rimLight);
-
-      const rootGroup = new THREE.Group();
-      scene.add(rootGroup);
-
-      // Parametric 3D Lemniscate curve (clean crossing depth)
-      function loopPoint(t, out) {
-        const s = Math.sin(t);
-        const c = Math.cos(t);
-        const denom = 1 + s * s;
-        const x = (2.35 * c) / denom;
-        const y = (2.05 * s * c) / denom;
-        const z = 0.52 * s;
-        out.set(x, y, z);
-        return out;
-      }
-
-      // Build precision chamfered rectangular twisted ribbon geometry
-      const segU = 220;
-      const profile = [];
-      const w = 0.27;
-      const h = 0.11;
-      const chamfer = 0.032;
-      const rawPts = [
-        [w - chamfer, h], [w, h - chamfer],
-        [w, -h + chamfer], [w - chamfer, -h],
-        [-w + chamfer, -h], [-w, -h + chamfer],
-        [-w, h - chamfer], [-w + chamfer, h]
-      ];
-      rawPts.forEach((p) => profile.push(new THREE.Vector2(p[0], p[1])));
-      const segV = profile.length;
-
-      const positions = [];
-      const colors = [];
-      const indices = [];
-
-      const pCurr = new THREE.Vector3();
-      const pNext = new THREE.Vector3();
-      const tangent = new THREE.Vector3();
-      const upRef = new THREE.Vector3(0, 0, 1);
-      const normal = new THREE.Vector3();
-      const binormal = new THREE.Vector3();
-      const cObsidian = new THREE.Color(0x1b1e26);
-      const cAmber = new THREE.Color(0xf59e0b);
-      const cHotAmber = new THREE.Color(0xfbbf24);
-      const tmpColor = new THREE.Color();
-
-      for (let i = 0; i <= segU; i++) {
-        const u = (i / segU) * Math.PI * 2;
-        loopPoint(u, pCurr);
-        loopPoint(u + 0.01, pNext);
-        tangent.subVectors(pNext, pCurr).normalize();
-
-        normal.crossVectors(tangent, upRef).normalize();
-        binormal.crossVectors(normal, tangent).normalize();
-
-        // Full smooth architectural twist around the loop
-        const twist = u;
-        const cosT = Math.cos(twist);
-        const sinT = Math.sin(twist);
-
-        // Smooth obsidian (left) -> refractive glowing amber (right) transition
-        const blend = THREE.MathUtils.smoothstep(pCurr.x, -0.45, 0.55);
-
-        for (let j = 0; j <= segV; j++) {
-          const pt = profile[j % segV];
-          const rx = pt.x * cosT - pt.y * sinT;
-          const ry = pt.x * sinT + pt.y * cosT;
-
-          const vx = pCurr.x + normal.x * rx + binormal.x * ry;
-          const vy = pCurr.y + normal.y * rx + binormal.y * ry;
-          const vz = pCurr.z + normal.z * rx + binormal.z * ry;
-          positions.push(vx, vy, vz);
-
-          tmpColor.copy(cObsidian).lerp(cAmber, blend);
-          if (blend > 0.6 && j % 2 === 0) {
-            tmpColor.lerp(cHotAmber, (blend - 0.6) * 0.65);
-          }
-          colors.push(tmpColor.r, tmpColor.g, tmpColor.b);
-        }
-      }
-
-      const stride = segV + 1;
-      for (let i = 0; i < segU; i++) {
-        for (let j = 0; j < segV; j++) {
-          const a = i * stride + j;
-          const b = (i + 1) * stride + j;
-          const c = (i + 1) * stride + (j + 1);
-          const d = i * stride + (j + 1);
-          indices.push(a, b, d);
-          indices.push(b, c, d);
-        }
-      }
-
-      const geo = new THREE.BufferGeometry();
-      geo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
-      geo.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
-      geo.setIndex(indices);
-      geo.computeVertexNormals();
-
-      const mat = new THREE.MeshStandardMaterial({
-        vertexColors: true,
-        metalness: 0.62,
-        roughness: 0.22,
-      });
-
-      const ribbonMesh = new THREE.Mesh(geo, mat);
-      rootGroup.add(ribbonMesh);
-
-      // Subtle wireframe technical overlay on the amber half
-      const wireMat = new THREE.MeshBasicMaterial({
-        color: 0xf59e0b,
-        wireframe: true,
-        transparent: true,
-        opacity: 0.055
-      });
-      const wireMesh = new THREE.Mesh(geo, wireMat);
-      wireMesh.scale.setScalar(1.003);
-      rootGroup.add(wireMesh);
-
-      // Orbiting glowing photon packets traveling around the loop track
-      const packetCount = 24;
-      const packetGeo = new THREE.SphereGeometry(0.036, 10, 10);
-      const packets = [];
-      for (let k = 0; k < packetCount; k++) {
-        const pMat = new THREE.MeshBasicMaterial({
-          color: k % 3 === 0 ? 0xfef3c7 : 0xf59e0b,
-          transparent: true,
-          opacity: 0.85
-        });
-        const m = new THREE.Mesh(packetGeo, pMat);
-        rootGroup.add(m);
-        packets.push({
-          mesh: m,
-          phase: (k / packetCount) * Math.PI * 2,
-          offset: (k % 2 === 0 ? 1 : -1) * 0.23
-        });
-      }
-
-      rootGroup.rotation.x = 0.22;
-      rootGroup.rotation.y = -0.18;
-
-      // Pointer & drag interaction
-      let isDragging = false;
-      let prevX = 0;
-      let prevY = 0;
-      let targetRotX = 0.22;
-      let targetRotY = -0.18;
-
-      stage.addEventListener("pointerdown", (e) => {
-        isDragging = true;
-        prevX = e.clientX;
-        prevY = e.clientY;
-      });
-
-      window.addEventListener("pointerup", () => {
-        isDragging = false;
-      });
-
-      window.addEventListener("pointermove", (e) => {
-        if (isDragging) {
-          const dx = e.clientX - prevX;
-          const dy = e.clientY - prevY;
-          prevX = e.clientX;
-          prevY = e.clientY;
-          targetRotY += dx * 0.009;
-          targetRotX = THREE.MathUtils.clamp(targetRotX + dy * 0.007, -1.1, 1.1);
-        } else {
-          const rect = stage.getBoundingClientRect();
-          if (rect.width > 0 && rect.height > 0) {
-            const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-            const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-            if (Math.abs(nx) <= 1.2 && Math.abs(ny) <= 1.2) {
-              targetRotY = -0.18 + nx * 0.28;
-              targetRotX = 0.22 + ny * 0.18;
-            }
-          }
+        if (!emailPopover.contains(e.target) && !emailDockBtn.contains(e.target)) {
+          setPopoverState(emailPopover, emailDockBtn, false);
         }
       });
 
-      function onResize() {
-        if (!stage) return;
-        const w = stage.clientWidth || 480;
-        const h = stage.clientHeight || 360;
-        camera.aspect = w / h;
-        camera.updateProjectionMatrix();
-        renderer.setSize(w, h, false);
-      }
-      onResize();
-      window.addEventListener("resize", onResize);
-
-      let clockTime = 0;
-      const tmpPos = new THREE.Vector3();
-
-      function animate() {
-        requestAnimationFrame(animate);
-        const speedMult = 1 + mobiusBoost * 2.8;
-        clockTime += 0.012 * speedMult;
-        mobiusBoost *= 0.965;
-
-        if (!isDragging) {
-          rootGroup.rotation.y += (targetRotY + Math.sin(clockTime * 0.45) * 0.12 - rootGroup.rotation.y) * 0.06;
-          rootGroup.rotation.x += (targetRotX + Math.cos(clockTime * 0.35) * 0.06 - rootGroup.rotation.x) * 0.06;
-        } else {
-          rootGroup.rotation.y += (targetRotY - rootGroup.rotation.y) * 0.18;
-          rootGroup.rotation.x += (targetRotX - rootGroup.rotation.x) * 0.18;
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          setPopoverState(statusPopover, statusToggle, false);
+          setPopoverState(emailPopover, emailDockBtn, false);
         }
-
-        packets.forEach((pk) => {
-          const t = (pk.phase + clockTime * 0.85) % (Math.PI * 2);
-          loopPoint(t, tmpPos);
-          pk.mesh.position.set(
-            tmpPos.x,
-            tmpPos.y + Math.sin(t * 2) * pk.offset * 0.45,
-            tmpPos.z + Math.cos(t) * pk.offset
-          );
-          const scale = 0.75 + 0.55 * THREE.MathUtils.smoothstep(tmpPos.x, -1.2, 1.8) + mobiusBoost * 0.4;
-          pk.mesh.scale.setScalar(scale);
-        });
-
-        amberPoint.intensity = 2.6 + Math.sin(clockTime * 2.2) * 0.35 + mobiusBoost * 1.8;
-        renderer.render(scene, camera);
-      }
-      animate();
-    }
-
-    /* =========================================================================
-       3. LOOP CIRCUIT SIMULATOR + LIVE STREAMING CONSOLE
-       ========================================================================= */
-    const LOOP_PRESETS = {
-      research: {
-        name: "Research & Verify Loop",
-        summary: "Turn a messy question into source-checked notes before trusting any AI answer.",
-        steps: [
-          {
-            badge: "STEP 1",
-            label: "01. Frame Question",
-            short: "Scope exact decision",
-            metric: "SCOPE: LOCKED",
-            desc: "Instead of asking a broad 'tell me about X', write down the concrete decision or output you're actually trying to reach in one crisp sentence.",
-            rule: "1 question = 1 real decision or output.",
-            logs: [
-              "[00.08s] ▶ init_loop('research_and_verify')",
-              "[00.21s] ✓ scoped target question -> concrete decision threshold set"
-            ]
-          },
-          {
-            badge: "STEP 2",
-            label: "02. Pull Primary Docs",
-            short: "Ground in real docs",
-            metric: "CONTEXT: VERIFIED",
-            desc: "Grab live documentation, pricing pages, or code snippets first so the model reasons over real text instead of stale parametric memory.",
-            rule: "Primary context in > model guesswork.",
-            logs: [
-              "[00.44s] ▶ fetch_context(['official_docs', 'live_pricing'])",
-              "[00.79s] ✓ loaded 3 primary snippets (0 unverified summaries)"
-            ]
-          },
-          {
-            badge: "STEP 3",
-            label: "03. Adversarial Check",
-            short: "Challenge assumptions",
-            metric: "CRITIQUE: CAUGHT 1 DRIFT",
-            desc: "Have the model draft an answer and immediately attack its own draft—flagging unverified claims, edge cases, or outdated flags.",
-            rule: "Always prompt for failure modes before trusting output.",
-            logs: [
-              "[01.05s] ⚠ self_check_gate: flagged 1 unverified flag in draft",
-              "[01.32s] ↺ feedback_arc -> re-checked against primary doc snippet #2"
-            ]
-          },
-          {
-            badge: "STEP 4",
-            label: "04. Verify & Log",
-            short: "Run live & save note",
-            metric: "OUTPUT: 100% VERIFIED",
-            desc: "Run a quick live test to prove it works, then save the verified snippet to your own field notes.",
-            rule: "Untested output doesn't count as learned.",
-            logs: [
-              "[01.64s] ▶ run_smoke_test() -> exit code 0",
-              "[01.88s] ★ loop closed cleanly — takeaway saved to Field Notes"
-            ]
-          }
-        ]
-      },
-      triage: {
-        name: "Idea-to-Micro-Tool Loop",
-        summary: "Ship a tiny single-file utility in an evening instead of over-engineering a huge app.",
-        steps: [
-          {
-            badge: "STEP 1",
-            label: "01. Spot Friction",
-            short: "Catch repeated annoyance",
-            metric: "FRICTION: IDENTIFIED",
-            desc: "Notice a 5-minute task you keep doing by hand—diffing JSON, cleaning prompts, or formatting outputs.",
-            rule: "Build for an annoyance you actually hit today.",
-            logs: [
-              "[00.10s] ▶ trigger_detected('repeated_manual_task')",
-              "[00.28s] ✓ target scoped: zero-backend single-screen browser utility"
-            ]
-          },
-          {
-            badge: "STEP 2",
-            label: "02. One-File Spec",
-            short: "Constrain to 1 screen",
-            metric: "SPEC: 5 ATOMIC RULES",
-            desc: "Write 5 bullet points covering inputs, state, and edge cases—keeping v1 strictly inside a single HTML or script file.",
-            rule: "No auth or database on v1.",
-            logs: [
-              "[00.52s] ▶ compile_spec({ auth: false, db: false, bundle: 'single_html' })",
-              "[00.76s] ✓ state model & UI controls mapped cleanly"
-            ]
-          },
-          {
-            badge: "STEP 3",
-            label: "03. Agent Draft + Audit",
-            short: "Inspect every handler",
-            metric: "AUDIT: CAUGHT DEAD BTN",
-            desc: "Let a coding agent generate the first pass, then audit every event listener and empty state so you actually understand the code.",
-            rule: "Never ship code you haven't read through.",
-            logs: [
-              "[01.14s] ⚠ static_check: caught unwired reset button & mobile overflow",
-              "[01.45s] ↺ patched DOM listener + responsive flex wrap"
-            ]
-          },
-          {
-            badge: "STEP 4",
-            label: "04. Break & Ship",
-            short: "Stress-test weird inputs",
-            metric: "BUILD: SHIPPED ✓",
-            desc: "Throw empty inputs, narrow mobile widths, and weird characters at it until nothing breaks, then publish and share.",
-            rule: "Polish the 20% visitors actually touch.",
-            logs: [
-              "[01.72s] ▶ fuzz_inputs(['empty', 'mobile_375px', 'long_payload']) -> PASS",
-              "[01.95s] ★ micro-tool ready to deploy & share on @billyloopsdev"
-            ]
-          }
-        ]
-      },
-      digest: {
-        name: "Build-in-Public Note Loop",
-        summary: "Share honest progress with other learners without sounding like an AI hype thread.",
-        steps: [
-          {
-            badge: "STEP 1",
-            label: "01. Raw Scratchpad",
-            short: "Log real surprises",
-            metric: "NOTE: RAW CAPTURE",
-            desc: "While tinkering, jot down one thing that unexpectedly clicked—or one mistake that cost you an hour.",
-            rule: "Specific bugs beat generic advice every time.",
-            logs: [
-              "[00.09s] ▶ capture_observation('real_workbench_surprise')",
-              "[00.29s] ✓ logged concrete before/after behavior"
-            ]
-          },
-          {
-            badge: "STEP 2",
-            label: "02. Strip the Fluff",
-            short: "Cut buzzwords & hype",
-            metric: "TONE: ZERO HYPE",
-            desc: "Rewrite the takeaway in plain peer-to-peer language—zero 'game-changer' hooks, just what you tried and what happened.",
-            rule: "Talk like a curious peer at the next desk.",
-            logs: [
-              "[00.55s] ▶ tone_filter(['no_guru_claims', 'concrete_numbers'])",
-              "[00.81s] ✓ stripped 3 buzzwords -> crisp 240-char note"
-            ]
-          },
-          {
-            badge: "STEP 3",
-            label: "03. OpSec Scrub",
-            short: "Check paths & keys",
-            metric: "OPSEC: CLEAN",
-            desc: "Inspect screenshots and snippets so API prefixes, local folder paths, and private tabs never slip into a public post.",
-            rule: "Check every screenshot border twice.",
-            logs: [
-              "[01.08s] ⚠ opsec_scan: redacted local path & token prefix in screenshot",
-              "[01.34s] ✓ clean isolated snippet verified"
-            ]
-          },
-          {
-            badge: "STEP 4",
-            label: "04. Ask the Room",
-            short: "Compare notes on X",
-            metric: "PUBLISHED: @billyloopsdev",
-            desc: "Post the experiment and ask how others are approaching the same problem—the replies are half the learning.",
-            rule: "Share to connect and learn, not to lecture.",
-            logs: [
-              "[01.60s] ▶ publish_note('@billyloopsdev')",
-              "[01.84s] ★ loop complete — learning from builder replies"
-            ]
-          }
-        ]
-      }
-    };
-
-    const BENCH_ITEMS = [
-      {
-        id: "loop-checks",
-        category: "agents",
-        status: "Exploring",
-        title: "Self-Checking Agent Loops",
-        summary: "Testing simple two-step patterns where a second pass verifies links, JSON structure, or edge cases before returning an answer.",
-        details: [
-          "Most of my early AI mistakes came from trusting a confident first pass. Right now I'm testing lightweight verification loops—having a script or second prompt check outputs against concrete rules before moving on.",
-          "Goal: find the sweet spot where a check step catches real mistakes without making everyday tasks slow or bloated."
-        ]
-      },
-      {
-        id: "micro-tools",
-        category: "tools",
-        status: "Prototyping",
-        title: "Single-File Browser Utilities",
-        summary: "Building tiny zero-backend HTML/JS tools (like the Loop Decomposer above) for prompt diffing and workflow checklists.",
-        details: [
-          "There's something refreshing about a utility that opens instantaneously in a browser tab with zero sign-up and zero server maintenance.",
-          "I'm using small single-file builds as reps to sharpen my front-end + AI coding workflow and share usable tools along the way."
-        ]
-      },
-      {
-        id: "model-bakeoffs",
-        category: "workflows",
-        status: "Testing",
-        title: "Real-Task Model Comparisons",
-        summary: "Running the exact same messy everyday task across Gemini, Grok, Claude, and GPT to see where each one actually shines.",
-        details: [
-          "Leaderboards only tell half the story. I like comparing how different models handle the exact same practical job—debugging a script, grounding in docs, or iterating on UI craft.",
-          "Whenever a clear difference jumps out, I log it here and on @billyloopsdev."
-        ]
-      },
-      {
-        id: "context-hygiene",
-        category: "workflows",
-        status: "Documenting",
-        title: "Context & Memory Hygiene",
-        summary: "Figuring out how to keep project specs lean and modular so coding agents don't drift over longer sessions.",
-        details: [
-          "Stuffing everything into one giant prompt usually backfires. I'm experimenting with compact markdown specs, explicit state inventories, and clean handoff summaries.",
-          "If you've found a great pattern for keeping coding agents locked in, let's compare notes on X."
-        ]
-      }
-    ];
-
-    const FIELD_NOTES = [
-      {
-        id: "note-001",
-        date: "Dec 10, 2026",
-        tag: "Log #001",
-        title: "Why I started billyloops.com (and why I'm not pretending to be an AI expert)",
-        preview: "Setting up a dedicated corner of the internet to tinker with AI workflows, document what breaks, and meet other curious builders.",
-        body: [
-          "There's no shortage of accounts online pretending they've mastered every new model ten minutes after launch. That's not me.",
-          "I started billyloops.com and @billyloopsdev as a live public workbench. I'm an AI enthusiast who genuinely enjoys testing tools, wiring together small agent loops, and seeing what holds up when you build something real.",
-          "Expect honest notes, small interactive tools, occasional dead ends, and plenty of questions. If you're learning and building too, come say hi on X."
-        ]
-      },
-      {
-        id: "note-002",
-        date: "Dec 10, 2026",
-        tag: "Workflows",
-        title: "Small verification loops beat 1,000-word mega-prompts almost every time",
-        preview: "Splitting a job into Context -> Draft -> Adversarial Check -> Verify catches subtle bugs that one-shot prompts miss.",
-        body: [
-          "Whenever I cram research, drafting, formatting, and QA into a single mega-prompt, something subtle slips through.",
-          "Breaking the exact same task into four tight stages—especially adding an explicit critique gate before accepting the output—takes 20 extra seconds and saves 20 minutes of cleanup.",
-          "I built the Prompt -> Loop Decomposer right into this page so I (and anyone visiting) can turn messy tasks into structured loops in one click."
-        ]
-      }
-    ];
-
-    let currentPreset = "research";
-    let currentStepIndex = 0;
-    let loopTimer = null;
-    let logTypeTimer = null;
-    let currentFilter = "all";
-    let strictGateOn = true;
-    let toastTimer = null;
-
-    function showToast(message) {
-      const toast = document.getElementById("toast");
-      const text = document.getElementById("toast-text");
-      if (!toast || !text) return;
-      text.textContent = message;
-      toast.classList.remove("opacity-0", "translate-y-3");
-      toast.classList.add("opacity-100", "translate-y-0");
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.remove("opacity-100", "translate-y-0");
-        toast.classList.add("opacity-0", "translate-y-3");
-      }, 2400);
-    }
-
-    function copyText(value, label) {
-      playClick(880, 0.03);
-      const done = () => showToast(label || "Copied to clipboard");
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(value).then(done).catch(() => fallbackCopy(value, done));
-      } else {
-        fallbackCopy(value, done);
-      }
-    }
-
-    function fallbackCopy(value, callback) {
-      const ta = document.createElement("textarea");
-      ta.value = value;
-      ta.setAttribute("readonly", "");
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand("copy");
-        callback();
-      } catch (err) {
-        showToast("Copy manually: billy@billyloops.com");
-      }
-      document.body.removeChild(ta);
-    }
-
-    function moveCircuitPacket(stepIdx) {
-      const pkt = document.getElementById("circuit-packet");
-      if (!pkt) return;
-      const centers = [125, 375, 625, 875];
-      pkt.setAttribute("cx", String(centers[stepIdx] || 125));
-    }
-
-    function streamTerminalLogs(upToStepIdx) {
-      const term = document.getElementById("loop-terminal");
-      if (!term) return;
-      if (logTypeTimer) clearTimeout(logTypeTimer);
-
-      const preset = LOOP_PRESETS[currentPreset];
-      const lines = [];
-      for (let i = 0; i <= upToStepIdx; i++) {
-        const st = preset.steps[i];
-        if (st && st.logs) {
-          st.logs.forEach((line) => lines.push({ text: line, step: i }));
-        }
-      }
-
-      term.innerHTML = lines.map((item, idx) => {
-        const isWarn = item.text.includes("⚠") || item.text.includes("↺");
-        const isDone = item.text.includes("★");
-        const colorClass = isDone
-          ? "text-emerald-300"
-          : isWarn
-          ? "text-amber-300"
-          : idx === lines.length - 1
-          ? "text-white"
-          : "text-zinc-400";
-        return `<div class="${colorClass} leading-relaxed">${item.text}</div>`;
-      }).join("") + `<div><span class="text-zinc-600">$</span> <span class="cursor-blink"></span></div>`;
-
-      term.scrollTop = term.scrollHeight;
-    }
-
-    function stopLoopTrace() {
-      if (loopTimer) {
-        clearInterval(loopTimer);
-        loopTimer = null;
-      }
-      const label = document.getElementById("run-loop-label");
-      if (label) label.textContent = "Trace Loop";
-    }
-
-    function renderLoopSandbox() {
-      const preset = LOOP_PRESETS[currentPreset];
-      if (!preset) return;
-
-      document.querySelectorAll(".loop-tab").forEach((btn) => {
-        const active = btn.dataset.preset === currentPreset;
-        btn.className = active
-          ? "loop-tab px-3.5 py-2 rounded-xl text-xs font-medium mono border transition bg-amber-500/15 text-amber-300 border-amber-500/40"
-          : "loop-tab px-3.5 py-2 rounded-xl text-xs font-medium mono border transition bg-white/5 text-zinc-400 border-white/10 hover:text-zinc-200";
       });
 
-      const grid = document.getElementById("loop-nodes-grid");
-      if (grid) {
-        grid.innerHTML = preset.steps.map((step, idx) => {
-          const isActive = idx === currentStepIndex;
-          const isPast = idx < currentStepIndex;
-          return `
-            <button type="button" data-step="${idx}" class="loop-node-btn text-left p-4 rounded-2xl border transition bg-black/45 border-white/10 hover:border-amber-500/40 ${isActive ? "node-active" : ""}">
-              <div class="flex items-center justify-between">
-                <span class="mono text-[11px] ${isActive ? "text-amber-300" : isPast ? "text-emerald-400" : "text-zinc-500"}">${step.badge}</span>
-                <span class="w-2 h-2 rounded-full ${isActive ? "bg-amber-400" : isPast ? "bg-emerald-400/70" : "bg-zinc-700"}"></span>
-              </div>
-              <div class="font-semibold text-sm text-white mt-2">${step.label}</div>
-              <div class="text-xs text-zinc-400 mt-1">${step.short}</div>
-            </button>
-          `;
-        }).join("");
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('visible');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove('visible');
+        }, 2400);
+      }
 
-        grid.querySelectorAll(".loop-node-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            playClick(680, 0.025);
-            stopLoopTrace();
-            currentStepIndex = Number(btn.dataset.step) || 0;
-            renderLoopSandbox();
+      copyEmailBtn.addEventListener('click', function () {
+        const email = 'billy@billyloops.com';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).then(function () {
+            showToast('Copied billy@billyloops.com to clipboard');
+          }).catch(function () {
+            fallbackCopy(email);
           });
-        });
-      }
-
-      const activeStep = preset.steps[currentStepIndex] || preset.steps[0];
-      document.getElementById("inspector-step-badge").textContent = activeStep.badge;
-      document.getElementById("inspector-metric").textContent = activeStep.metric;
-      document.getElementById("inspector-title").textContent = activeStep.label;
-      document.getElementById("inspector-desc").textContent = activeStep.desc;
-      document.getElementById("inspector-rule").textContent = activeStep.rule;
-
-      moveCircuitPacket(currentStepIndex);
-      streamTerminalLogs(currentStepIndex);
-    }
-
-    /* =========================================================================
-       4. PROMPT -> 4-STEP LOOP DECOMPOSER MICRO-TOOL
-       ========================================================================= */
-    function renderDecomposer() {
-      const inputEl = document.getElementById("decomposer-input");
-      const runtimeEl = document.getElementById("decomposer-runtime");
-      const outEl = document.getElementById("decomposer-output");
-      const charEl = document.getElementById("decomposer-char-count");
-      const scoreEl = document.getElementById("stability-score");
-      const barEl = document.getElementById("stability-bar");
-      const gateLabel = document.getElementById("strict-gate-label");
-      const gateBtn = document.getElementById("strict-gate-toggle");
-
-      if (!inputEl || !runtimeEl || !outEl) return;
-
-      const rawTask = inputEl.value.trim() || "Build a clean single-file HTML tool that compares JSON API payloads and highlights schema diffs";
-      const runtime = runtimeEl.value;
-
-      if (gateLabel && gateBtn) {
-        gateLabel.textContent = strictGateOn ? "Strict Check: ON" : "Strict Check: LIGHT";
-        gateBtn.className = strictGateOn
-          ? "w-full rounded-xl bg-amber-500/15 border border-amber-500/40 px-3 py-2 text-xs mono text-amber-200 flex items-center justify-between transition"
-          : "w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs mono text-zinc-400 flex items-center justify-between transition";
-      }
-
-      const pct = strictGateOn ? 94 : 68;
-      if (scoreEl) {
-        scoreEl.textContent = strictGateOn ? `${pct}% GUARDED` : `${pct}% MODERATE`;
-        scoreEl.className = strictGateOn ? "text-emerald-400 font-semibold" : "text-amber-300 font-semibold";
-      }
-      if (barEl) {
-        barEl.style.width = `${pct}%`;
-      }
-
-      const critiqueBlock = strictGateOn
-        ? `STAGE 3 — ADVERSARIAL SELF-CHECK (DO NOT SKIP)
-- Before finalizing, list the top 3 ways Stage 2 could fail, hallucinate, or break on edge cases.
-- Verify every API method, URL, or state transition against Stage 1 constraints.
-- Patch any gap you find right away instead of leaving TODO placeholders.`
-        : `STAGE 3 — QUICK SANITY CHECK
-- Review Stage 2 for obvious syntax bugs or missing edge cases and fix inline.`;
-
-      const spec = `# 4-STEP VERIFICATION LOOP (${runtime})
-# Generated via billyloops.com (@billyloopsdev)
-
-GOAL:
-${rawTask}
-
-STAGE 1 — SCOPE & GROUNDING
-- Restate the exact inputs, outputs, and constraints in <= 5 atomic bullets.
-- Flag any missing assumption upfront before writing solution code or prose.
-
-STAGE 2 — FIRST-PASS BUILD
-- Produce a clean, complete first implementation focused on simplicity and zero unnecessary dependencies.
-
-${critiqueBlock}
-
-STAGE 4 — VERIFIED FINAL OUTPUT
-- Deliver the patched, ready-to-run result plus 2 concrete test cases I can run immediately to verify it works.`;
-
-      outEl.textContent = spec;
-      if (charEl) charEl.textContent = `${spec.length} chars`;
-    }
-
-    /* =========================================================================
-       5. TINKER BENCH, FIELD NOTES & MODALS
-       ========================================================================= */
-    function renderBench() {
-      document.querySelectorAll(".bench-filter").forEach((btn) => {
-        const active = btn.dataset.filter === currentFilter;
-        btn.className = active
-          ? "bench-filter px-3 py-1.5 rounded-lg text-xs mono bg-amber-500 text-zinc-950 font-semibold transition"
-          : "bench-filter px-3 py-1.5 rounded-lg text-xs mono bg-white/5 text-zinc-300 hover:bg-white/10 transition";
-      });
-
-      const items = currentFilter === "all"
-        ? BENCH_ITEMS
-        : BENCH_ITEMS.filter((item) => item.category === currentFilter);
-
-      const grid = document.getElementById("bench-grid");
-      if (!grid) return;
-
-      grid.innerHTML = items.map((item) => `
-        <div class="spotlight-card glass-card-hover rounded-2xl p-5 flex flex-col justify-between gap-4">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="mono text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-white/5 text-zinc-300 border border-white/10">${item.category}</span>
-              <span class="mono text-[11px] text-amber-300">${item.status}</span>
-            </div>
-            <h3 class="text-base font-semibold text-white">${item.title}</h3>
-            <p class="text-sm text-zinc-400 leading-relaxed">${item.summary}</p>
-          </div>
-          <div>
-            <button type="button" data-bench-id="${item.id}" class="bench-open-btn inline-flex items-center gap-1.5 text-xs mono text-amber-300 hover:text-amber-200 transition">
-              <span>Read notes</span>
-              <span>→</span>
-            </button>
-          </div>
-        </div>
-      `).join("");
-
-      bindSpotlightCards();
-
-      grid.querySelectorAll(".bench-open-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          playClick(740, 0.025);
-          const item = BENCH_ITEMS.find((x) => x.id === btn.dataset.benchId);
-          if (item) {
-            openModal(item.status + " • " + item.category, item.title, "Tinker Bench Note", item.details);
-          }
-        });
-      });
-    }
-
-    function renderNotes() {
-      const query = (document.getElementById("notes-search")?.value || "").trim().toLowerCase();
-      const filtered = FIELD_NOTES.filter((n) => {
-        if (!query) return true;
-        return (
-          n.title.toLowerCase().includes(query) ||
-          n.preview.toLowerCase().includes(query) ||
-          n.tag.toLowerCase().includes(query)
-        );
-      });
-
-      const list = document.getElementById("notes-list");
-      if (!list) return;
-
-      if (filtered.length === 0) {
-        list.innerHTML = `
-          <div class="spotlight-card rounded-2xl p-6 text-center text-sm text-zinc-400">
-            No field notes match "<span class="text-zinc-200">${query.replace(/[<>&"]/g, "")}</span>" yet.
-          </div>
-        `;
-        return;
-      }
-
-      list.innerHTML = filtered.map((note) => `
-        <button type="button" data-note-id="${note.id}" class="note-open-btn w-full text-left spotlight-card glass-card-hover rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div class="space-y-1.5">
-            <div class="flex items-center gap-2.5">
-              <span class="mono text-[11px] px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/25">${note.tag}</span>
-              <span class="mono text-xs text-zinc-500">${note.date}</span>
-            </div>
-            <h3 class="text-base font-semibold text-white">${note.title}</h3>
-            <p class="text-sm text-zinc-400">${note.preview}</p>
-          </div>
-          <span class="mono text-xs text-amber-300 shrink-0">Read →</span>
-        </button>
-      `).join("");
-
-      bindSpotlightCards();
-
-      list.querySelectorAll(".note-open-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          playClick(740, 0.025);
-          const note = FIELD_NOTES.find((n) => n.id === btn.dataset.noteId);
-          if (note) {
-            openModal(note.tag, note.title, note.date, note.body);
-          }
-        });
-      });
-    }
-
-    function openModal(tag, title, meta, paragraphs) {
-      const modal = document.getElementById("detail-modal");
-      document.getElementById("modal-tag").textContent = tag;
-      document.getElementById("modal-title").textContent = title;
-      document.getElementById("modal-meta").textContent = meta;
-      document.getElementById("modal-body").innerHTML = paragraphs
-        .map((p) => `<p>${p}</p>`)
-        .join("");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-    }
-
-    function closeModal() {
-      const modal = document.getElementById("detail-modal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-    }
-
-    /* =========================================================================
-       6. COMMAND PALETTE (⌘K) & SPOTLIGHT TRACKING
-       ========================================================================= */
-    const COMMANDS = [
-      {
-        label: "Run Live Agent Loop Trace",
-        hint: "Circuit",
-        action: () => {
-          document.getElementById("workbench")?.scrollIntoView({ behavior: "smooth" });
-          setTimeout(() => document.getElementById("run-loop-btn")?.click(), 300);
-        }
-      },
-      {
-        label: "Open Prompt → Loop Decomposer",
-        hint: "Micro-Tool",
-        action: () => {
-          document.getElementById("decomposer")?.scrollIntoView({ behavior: "smooth" });
-          setTimeout(() => document.getElementById("decomposer-input")?.focus(), 350);
-        }
-      },
-      {
-        label: "Pulse 3D Obsidian & Amber Totem",
-        hint: "3D WebGL",
-        action: () => {
-          document.getElementById("top")?.scrollIntoView({ behavior: "smooth" });
-          pulseMobiusSculpture();
-          playChime();
-        }
-      },
-      {
-        label: "Browse Tinker Bench Experiments",
-        hint: "Section",
-        action: () => document.getElementById("exploring")?.scrollIntoView({ behavior: "smooth" })
-      },
-      {
-        label: "Read Field Notes & Build Log",
-        hint: "Section",
-        action: () => document.getElementById("notes")?.scrollIntoView({ behavior: "smooth" })
-      },
-      {
-        label: "Copy Email (billy@billyloops.com)",
-        hint: "Clipboard",
-        action: () => copyText("billy@billyloops.com", "Copied billy@billyloops.com")
-      },
-      {
-        label: "Toggle Tactile Hardware Synth Clicks",
-        hint: "Audio",
-        action: () => document.getElementById("sound-toggle-btn")?.click()
-      },
-      {
-        label: "Open @billyloopsdev on X",
-        hint: "External",
-        action: () => window.open("https://x.com/billyloopsdev", "_blank", "noopener,noreferrer")
-      }
-    ];
-
-    let cmdActiveIdx = 0;
-
-    function openCmdPalette() {
-      playClick(820, 0.025);
-      const pal = document.getElementById("cmd-palette");
-      const inp = document.getElementById("cmd-input");
-      if (!pal || !inp) return;
-      pal.classList.remove("hidden");
-      pal.classList.add("flex");
-      inp.value = "";
-      cmdActiveIdx = 0;
-      renderCmdList();
-      setTimeout(() => inp.focus(), 30);
-    }
-
-    function closeCmdPalette() {
-      const pal = document.getElementById("cmd-palette");
-      if (!pal) return;
-      pal.classList.add("hidden");
-      pal.classList.remove("flex");
-    }
-
-    function getFilteredCommands() {
-      const q = (document.getElementById("cmd-input")?.value || "").trim().toLowerCase();
-      if (!q) return COMMANDS;
-      return COMMANDS.filter((c) => c.label.toLowerCase().includes(q) || c.hint.toLowerCase().includes(q));
-    }
-
-    function renderCmdList() {
-      const listEl = document.getElementById("cmd-list");
-      if (!listEl) return;
-      const items = getFilteredCommands();
-      if (cmdActiveIdx >= items.length) cmdActiveIdx = 0;
-
-      if (items.length === 0) {
-        listEl.innerHTML = `<div class="px-3 py-4 text-center text-xs mono text-zinc-500">No matching commands</div>`;
-        return;
-      }
-
-      listEl.innerHTML = items.map((cmd, idx) => {
-        const active = idx === cmdActiveIdx;
-        return `
-          <button type="button" data-cmd-idx="${idx}" class="cmd-item-btn w-full text-left px-3.5 py-2.5 rounded-xl flex items-center justify-between text-xs transition ${active ? "bg-amber-500/20 text-amber-200 border border-amber-500/30" : "text-zinc-300 hover:bg-white/5 border border-transparent"}">
-            <span class="font-medium">${cmd.label}</span>
-            <span class="mono text-[10px] px-2 py-0.5 rounded bg-white/5 text-zinc-400">${cmd.hint}</span>
-          </button>
-        `;
-      }).join("");
-
-      listEl.querySelectorAll(".cmd-item-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const item = items[Number(btn.dataset.cmdIdx) || 0];
-          closeCmdPalette();
-          if (item) item.action();
-        });
-      });
-    }
-
-    function bindSpotlightCards() {
-      document.querySelectorAll(".spotlight-card").forEach((card) => {
-        if (card.dataset.spotlightBound === "1") return;
-        card.dataset.spotlightBound = "1";
-        card.addEventListener("pointermove", (e) => {
-          const r = card.getBoundingClientRect();
-          card.style.setProperty("--mouse-x", `${e.clientX - r.left}px`);
-          card.style.setProperty("--mouse-y", `${e.clientY - r.top}px`);
-        });
-      });
-    }
-
-    /* =========================================================================
-       7. INITIALIZE EVERYTHING ON LOAD
-       ========================================================================= */
-    window.addEventListener("DOMContentLoaded", () => {
-      if (window.lucide) {
-        window.lucide.createIcons();
-      }
-
-      initMobius3D();
-      renderLoopSandbox();
-      renderDecomposer();
-      renderBench();
-      renderNotes();
-      bindSpotlightCards();
-
-      // Pulse 3D Totem button
-      document.getElementById("pulse-totem-btn").addEventListener("click", () => {
-        playChime();
-        pulseMobiusSculpture();
-      });
-
-      // Sound toggle
-      document.getElementById("sound-toggle-btn").addEventListener("click", () => {
-        soundEnabled = !soundEnabled;
-        const lbl = document.getElementById("sound-label");
-        if (lbl) lbl.textContent = soundEnabled ? "SFX ON" : "SFX OFF";
-        if (soundEnabled) playClick(860, 0.03);
-        showToast(soundEnabled ? "Tactile synth clicks enabled" : "Audio muted");
-      });
-
-      // Loop tabs
-      document.querySelectorAll(".loop-tab").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          playClick(640, 0.025);
-          stopLoopTrace();
-          currentPreset = btn.dataset.preset || "research";
-          currentStepIndex = 0;
-          renderLoopSandbox();
-        });
-      });
-
-      // Run Loop Trace
-      document.getElementById("run-loop-btn").addEventListener("click", () => {
-        if (loopTimer) {
-          playClick(480, 0.025);
-          stopLoopTrace();
-          return;
-        }
-        playClick(820, 0.03);
-        pulseMobiusSculpture();
-        const label = document.getElementById("run-loop-label");
-        if (label) label.textContent = "Stop Trace";
-        currentStepIndex = 0;
-        renderLoopSandbox();
-
-        loopTimer = setInterval(() => {
-          const steps = LOOP_PRESETS[currentPreset].steps;
-          currentStepIndex = (currentStepIndex + 1) % steps.length;
-          if (currentStepIndex === steps.length - 1) {
-            playChime();
-            pulseMobiusSculpture();
-          } else {
-            playClick(620 + currentStepIndex * 90, 0.025);
-          }
-          renderLoopSandbox();
-        }, 1500);
-      });
-
-      document.getElementById("replay-log-btn").addEventListener("click", () => {
-        playClick(760, 0.025);
-        streamTerminalLogs(currentStepIndex);
-        showToast("Replayed step trace");
-      });
-
-      document.getElementById("copy-loop-btn").addEventListener("click", () => {
-        const preset = LOOP_PRESETS[currentPreset];
-        const formatted = `${preset.name} — billyloops.com\n` +
-          preset.steps.map((s) => `${s.label}: ${s.desc} (${s.rule})`).join("\n");
-        copyText(formatted, `Copied "${preset.name}" pattern`);
-      });
-
-      // Decomposer bindings
-      document.getElementById("decomposer-input").addEventListener("input", renderDecomposer);
-      document.getElementById("decomposer-runtime").addEventListener("change", () => {
-        playClick(700, 0.025);
-        renderDecomposer();
-      });
-      document.getElementById("strict-gate-toggle").addEventListener("click", () => {
-        strictGateOn = !strictGateOn;
-        playClick(strictGateOn ? 840 : 520, 0.028);
-        renderDecomposer();
-      });
-      document.querySelectorAll(".sample-chip").forEach((chip) => {
-        chip.addEventListener("click", () => {
-          playClick(740, 0.025);
-          const inp = document.getElementById("decomposer-input");
-          if (inp) {
-            inp.value = chip.dataset.sample || "";
-            renderDecomposer();
-          }
-        });
-      });
-      document.getElementById("copy-decomposed-btn").addEventListener("click", () => {
-        const text = document.getElementById("decomposer-output")?.textContent || "";
-        copyText(text, "Copied 4-Step Loop Prompt");
-      });
-
-      // Bench filters & Notes search
-      document.querySelectorAll(".bench-filter").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          playClick(660, 0.025);
-          currentFilter = btn.dataset.filter || "all";
-          renderBench();
-        });
-      });
-      document.getElementById("notes-search").addEventListener("input", renderNotes);
-
-      // Email copy buttons
-      document.getElementById("hero-copy-email").addEventListener("click", () => {
-        copyText("billy@billyloops.com", "Copied billy@billyloops.com");
-      });
-      document.getElementById("footer-copy-email").addEventListener("click", () => {
-        copyText("billy@billyloops.com", "Copied billy@billyloops.com");
-      });
-
-      // Detail Modal
-      document.getElementById("modal-close-btn").addEventListener("click", closeModal);
-      document.getElementById("modal-done-btn").addEventListener("click", closeModal);
-      document.getElementById("detail-modal").addEventListener("click", (e) => {
-        if (e.target.id === "detail-modal") closeModal();
-      });
-
-      // Command Palette
-      document.getElementById("cmd-open-btn").addEventListener("click", openCmdPalette);
-      document.getElementById("mobile-cmd-btn").addEventListener("click", () => {
-        document.getElementById("mobile-menu")?.classList.add("hidden");
-        openCmdPalette();
-      });
-      document.getElementById("cmd-close-btn").addEventListener("click", closeCmdPalette);
-      document.getElementById("cmd-palette").addEventListener("click", (e) => {
-        if (e.target.id === "cmd-palette") closeCmdPalette();
-      });
-      document.getElementById("cmd-input").addEventListener("input", () => {
-        cmdActiveIdx = 0;
-        renderCmdList();
-      });
-
-      window.addEventListener("keydown", (e) => {
-        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-          e.preventDefault();
-          const pal = document.getElementById("cmd-palette");
-          if (pal && !pal.classList.contains("hidden")) {
-            closeCmdPalette();
-          } else {
-            openCmdPalette();
-          }
-          return;
-        }
-        const pal = document.getElementById("cmd-palette");
-        if (pal && !pal.classList.contains("hidden")) {
-          const items = getFilteredCommands();
-          if (e.key === "Escape") {
-            closeCmdPalette();
-          } else if (e.key === "ArrowDown" && items.length > 0) {
-            e.preventDefault();
-            cmdActiveIdx = (cmdActiveIdx + 1) % items.length;
-            renderCmdList();
-          } else if (e.key === "ArrowUp" && items.length > 0) {
-            e.preventDefault();
-            cmdActiveIdx = (cmdActiveIdx - 1 + items.length) % items.length;
-            renderCmdList();
-          } else if (e.key === "Enter" && items.length > 0) {
-            e.preventDefault();
-            const chosen = items[cmdActiveIdx];
-            closeCmdPalette();
-            if (chosen) chosen.action();
-          }
-        } else if (e.key === "Escape") {
-          closeModal();
+        } else {
+          fallbackCopy(email);
         }
       });
 
-      // Mobile menu
-      const mobileBtn = document.getElementById("mobile-menu-btn");
-      const mobileMenu = document.getElementById("mobile-menu");
-      mobileBtn.addEventListener("click", () => {
-        mobileMenu.classList.toggle("hidden");
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Copied billy@billyloops.com to clipboard');
+        } catch (err) {
+          showToast('Email: billy@billyloops.com');
+        }
+        document.body.removeChild(ta);
+      }
+
+      window.addEventListener('mousemove', function (e) {
+        if (!motionEnabled) return;
+        const nx = (e.clientX / window.innerWidth) - 0.5;
+        const ny = (e.clientY / window.innerHeight) - 0.5;
+        heroParallax.style.transform = 'translate3d(' + (-nx * 14).toFixed(2) + 'px, ' + (-ny * 10).toFixed(2) + 'px, 0) scale(1.02)';
+        cursorGlow.style.opacity = '1';
+        cursorGlow.style.left = e.clientX + 'px';
+        cursorGlow.style.top = e.clientY + 'px';
       });
-      document.querySelectorAll(".mobile-nav-link").forEach((link) => {
-        link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+
+      document.addEventListener('mouseleave', function () {
+        cursorGlow.style.opacity = '0';
+        heroParallax.style.transform = 'translate3d(0px, 0px, 0) scale(1)';
       });
-    });
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = window.innerWidth * dpr;
+        canvas.height = window.innerHeight * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        initParticles();
+      }
+
+      function initParticles() {
+        const count = Math.min(32, Math.max(14, Math.floor(window.innerWidth / 44)));
+        particles = [];
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            x: Math.random() * window.innerWidth,
+            y: Math.random() * window.innerHeight,
+            r: Math.random() * 1.4 + 0.45,
+            vx: (Math.random() - 0.5) * 0.16,
+            vy: -Math.random() * 0.22 - 0.06,
+            alpha: Math.random() * 0.42 + 0.12,
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+      }
+
+      function drawParticles(time) {
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          if (motionEnabled) {
+            p.x += p.vx + Math.sin(time * 0.0005 + p.phase) * 0.08;
+            p.y += p.vy;
+            if (p.y < -10) {
+              p.y = window.innerHeight + 10;
+              p.x = Math.random() * window.innerWidth;
+            }
+            if (p.x < -10) p.x = window.innerWidth + 10;
+            if (p.x > window.innerWidth + 10) p.x = -10;
+          }
+          const twinkle = 0.65 + 0.35 * Math.sin(time * 0.0014 + p.phase);
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(251, 191, 36, ' + (p.alpha * twinkle).toFixed(3) + ')';
+          ctx.fill();
+        }
+        if (motionEnabled) {
+          animFrameId = requestAnimationFrame(drawParticles);
+        }
+      }
+
+      function syncVideoPlayback() {
+        if (!heroVideo) return;
+        if (motionEnabled) {
+          const playPromise = heroVideo.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(function () {});
+          }
+        } else {
+          heroVideo.pause();
+        }
+      }
+
+      function updateMotionUI() {
+        document.body.classList.toggle('motion-paused', !motionEnabled);
+        motionToggle.setAttribute('aria-pressed', String(!motionEnabled));
+        motionToggle.setAttribute('aria-label', motionEnabled ? 'Pause motion' : 'Resume motion');
+        motionIconPause.classList.toggle('hidden', !motionEnabled);
+        motionIconPlay.classList.toggle('hidden', motionEnabled);
+        syncVideoPlayback();
+        if (animFrameId) {
+          cancelAnimationFrame(animFrameId);
+          animFrameId = null;
+        }
+        if (motionEnabled) {
+          animFrameId = requestAnimationFrame(drawParticles);
+        } else {
+          cursorGlow.style.opacity = '0';
+          heroParallax.style.transform = 'translate3d(0px, 0px, 0) scale(1)';
+          drawParticles(0);
+        }
+      }
+
+      motionToggle.addEventListener('click', function () {
+        motionEnabled = !motionEnabled;
+        updateMotionUI();
+      });
+
+      window.addEventListener('resize', resizeCanvas);
+      window.addEventListener('load', function () {
+        resizeCanvas();
+        updateMotionUI();
+      });
+    })();
   </script>
 </body>
 </html>
