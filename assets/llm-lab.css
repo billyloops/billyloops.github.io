@@ -305,3 +305,19 @@
 }
 .motion-paused #llmTokens .llm-sampled { animation: none; }
 .motion-paused .llm-track i { transition: none; }
+
+#llmExperiment:not([hidden]) {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  gap: 10px; padding: 0 0 12px; margin-bottom: 5px; border-bottom: 1px solid var(--llm-line);
+}
+.llm-task { flex: 1 1 230px; min-width: 0; font: 500 14px/1.4 Inter, sans-serif; }
+.llm-task span { color: var(--tone-signal); font: 500 10px/1.4 var(--llm-mono); text-transform: uppercase; letter-spacing: .05em; }
+.llm-task strong { display: block; margin-top: 4px; color: #f2f6fc; font-weight: 550; }
+#llmResult { margin: 6px 0 0; color: #bcd1ea; font-size: 13px; overflow-wrap: anywhere; }
+#llmResult:empty { margin: 0; }
+.llm-task-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+#llmPanel #llmRun {
+  color: #e1f1ff; background: color-mix(in oklab, var(--llm-blue) 16%, var(--carbon-3));
+  border-color: color-mix(in oklab, var(--llm-blue) 50%, var(--carbon-3));
+}
+#llmPanel #llmRun:hover { border-color: var(--tone-signal); }

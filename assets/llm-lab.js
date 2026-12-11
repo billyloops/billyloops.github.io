@@ -1,5 +1,6 @@
 import { PRESETS, tokenize, candidates } from './llm-data.js';
 import { attention, distribution, sample } from './llm-math.js';
+import { experiments, experimentOptions, describeRun } from './pulse-experiments.js';
 import { LlmView, HEAD_NAMES } from './llm-view.js';
 
 const maxSteps = 24;
@@ -90,6 +91,30 @@ export function initLlmLab({motionAllowed, playSound, onStateChange}) {
   let defaultFocus = -1, customFocus = false;
   let active = false, moving = false, touring = false, generating = false, clipTour = false;
   let frame = 0, tourAt = 0, generateAt = 0, fpsSince = 0, frameCount = 0;
+
+  const guide = el('Experiment'), run = el('Run'), result = el('Result');
+  let exercise = null, ran = false;
+
+  function showExercise(name) {
+    exercise = Object.hasOwn(experiments, name) ? name : null;
+    ran = false;
+    guide.hidden = !exercise;
+    result.textContent = '';
+    if (!exercise) return;
+    el('Question').textContent = experiments[exercise].question;
+    run.textContent = experiments[exercise].action;
+  }
+
+  run.addEventListener('click', () => {
+    if (!exercise) return;
+    applyOptions({prompt: base, exercise, ran: !ran});
+    playSound('focus');
+  });
+  el('Done').addEventListener('click', () => {
+    showExercise(null);
+    prompt.focus({preventScroll: true});
+    onStateChange?.();
+  });
 
   function syncHudSampler() {
     if (state.forkOpen) {
@@ -360,6 +385,7 @@ export function initLlmLab({motionAllowed, playSound, onStateChange}) {
   }
 
   function rebuild(text, appended = null, preferredFocus = null) {
+    if (exercise && text !== base) showExercise(null);
     state.prompt = text;
     state.selection = appended;
     state.tokens = text.trim() ? tokenize(text) : [];
@@ -377,6 +403,7 @@ export function initLlmLab({motionAllowed, playSound, onStateChange}) {
   }
 
   function loadPrompt(text, preset, notify = false) {
+    showExercise(null);
     base = text;
     presetIndex = preset;
     steps = 0;
@@ -391,6 +418,12 @@ export function initLlmLab({motionAllowed, playSound, onStateChange}) {
 
   function applyOptions(opts = {}) {
     if (!opts || typeof opts !== 'object') return;
+    showExercise(typeof opts.prompt === 'string' && opts.prompt.trim() ? opts.exercise : null);
+    if (exercise) {
+      // Rebuild the same comparison when a visitor opens a shared result.
+      ran = Boolean(opts.ran);
+      opts = {...opts, ...experimentOptions(exercise, ran), tok: null};
+    }
     let promptChanged = false;
     if (typeof opts.prompt === 'string' && opts.prompt.trim()) {
       const clean = opts.prompt.replace(/\s+/g, ' ').trim().slice(0, 180);
@@ -425,7 +458,14 @@ export function initLlmLab({motionAllowed, playSound, onStateChange}) {
     } else if (state.forkOpen) {
       updateFork();
     }
-    if (promptChanged) {
+    if (exercise) {
+      if (ran) {
+        const before = exercise === 'temperature' ? distribution(logits, experiments.temperature.start.t, 1).rows : null;
+        result.textContent = describeRun(exercise, state, before);
+        run.textContent = 'Start over';
+      }
+      hint.textContent = '';
+    } else if (promptChanged) {
       hint.textContent = 'Loaded shared experiment — tap tokens on the strip or canvas to trace attention.';
     }
     onStateChange?.();
@@ -438,8 +478,12 @@ export function initLlmLab({motionAllowed, playSound, onStateChange}) {
   function hashSuffix() {
     const parts = [];
     const clean = state.prompt.trim();
-    if (clean && clean !== PRESETS[0].text) {
+    if (clean && (exercise || clean !== PRESETS[0].text)) {
       parts.push('prompt=' + encodeURIComponent(clean.slice(0, 140)));
+    }
+    if (exercise) {
+      parts.push('try=' + exercise);
+      if (ran) parts.push('ran=1');
     }
     if (state.head !== 0) parts.push('head=' + state.head);
     if (customFocus && state.focus >= 0) parts.push('tok=' + state.focus);
@@ -507,6 +551,20 @@ export function initLlmLab({motionAllowed, playSound, onStateChange}) {
     onStateChange?.();
   }
 
+  // A manual change takes the visitor back to the normal, shareable Lab.
+  // Let the canvas resolve the clicked coordinates before the layout changes.
+  function exploreFreely() {
+    if (!exercise) return;
+    showExercise(null);
+    onStateChange?.();
+  }
+  el('Panel').addEventListener('click', event => {
+    if (exercise && [headButtons, forkToggle, generate, step, strip, canvas, tour].some(c => c.contains(event.target))) {
+      exploreFreely();
+    }
+  });
+  for (const slider of [temp, cutoff]) slider.addEventListener('change', exploreFreely);
+
   PRESETS.forEach((item, i) => {
     const button = make('button', '', item.label);
     button.type = 'button';
@@ -548,6 +606,7 @@ export function initLlmLab({motionAllowed, playSound, onStateChange}) {
   function tokenKeys(e) {
     if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key) || !state.tokens.length) return;
     e.preventDefault();
+    exploreFreely();
     const last = state.tokens.length - 1;
     const next = e.key === 'Home' ? 0 : e.key === 'End' ? last
       : Math.max(0, Math.min(last, state.focus + (e.key === 'ArrowLeft' ? -1 : 1)));

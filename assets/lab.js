@@ -13,6 +13,10 @@ export function initLab({motionAllowed, onVisibilityChange, onViewChange, playSo
     const parts = [];
     if (typeof opts.prompt === 'string' && opts.prompt.trim()) {
       parts.push('prompt=' + encodeURIComponent(opts.prompt.trim().slice(0, 140)));
+      if (opts.exercise) {
+        parts.push('try=' + encodeURIComponent(opts.exercise));
+        if (opts.ran) parts.push('ran=1');
+      }
     }
     if (Number.isInteger(opts.head) && opts.head > 0) parts.push('head=' + opts.head);
     if (Number.isInteger(opts.tok) && opts.tok >= 0) parts.push('tok=' + opts.tok);
@@ -187,6 +191,14 @@ export function initLab({motionAllowed, onVisibilityChange, onViewChange, playSo
       flushOptions();
     }
     modes[name].canvas.focus({preventScroll: true});
+    if (name === 'llm' && options?.exercise) {
+      modes.llm.panel.scrollTop = 0;
+      modes.llm.sim.ready().then(ready => {
+        if (ready && dialog.open && selected === 'llm' && document.activeElement === modes.llm.canvas) {
+          id('llmRun').focus({preventScroll: true});
+        }
+      });
+    }
     return true;
   }
 

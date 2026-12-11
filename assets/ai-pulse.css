@@ -365,3 +365,18 @@
     body:not(.motion-paused) #pulse .pulse-stage { animation-range: 24svh 82svh; }
   }
 }
+
+#pulseTry {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-top: clamp(14px, 1.7vw, 24px); min-height: 44px; padding: 12px 15px;
+  border: 1px solid var(--carbon-border, rgba(255,255,255,.10)); border-radius: 12px;
+  background: var(--carbon-3); color: #dce4f0; font: 500 14px/1.45 Inter, sans-serif;
+}
+#pulseTry strong {
+  display: block; margin-bottom: 3px; color: var(--pulse-accent);
+  font: 500 11px/1.4 var(--pulse-mono); text-transform: uppercase; letter-spacing: .05em;
+}
+#pulseTry > [aria-hidden] { color: var(--pulse-accent); font-size: 20px; }
+#pulseTry:is(:hover,:focus-visible) {
+  border-color: color-mix(in oklab, var(--pulse-accent) 45%, var(--carbon-3));
+}

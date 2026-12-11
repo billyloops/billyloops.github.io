@@ -1,4 +1,5 @@
 import { publicSource } from './signal-archive.js';
+import { experiments, storyExperiment } from './pulse-experiments.js';
 import { initRadar } from './ai-radar.js';
 import { buildPulseXIntent, downloadPulseCard } from './pulse-export.js';
 
@@ -34,11 +35,11 @@ function storyMomentum(story, now) {
 
 function storyPrompt(story) {
   if (typeof story.lab_prompt === 'string' && story.lab_prompt.trim()) {
-    return story.lab_prompt.trim().slice(0, 140);
+    return story.lab_prompt.trim().slice(0, 140).replace(/[\uD800-\uDBFF]$/, '');
   }
   const clean = String(story.headline || '').replace(/[.?!…]+$/u, '').trim();
   if (!clean) return '';
-  return ('When ' + clean.charAt(0).toLowerCase() + clean.slice(1) + ', builders watch').slice(0, 140);
+  return ('When ' + clean.charAt(0).toLowerCase() + clean.slice(1) + ', builders watch').slice(0, 140).replace(/[\uD800-\uDBFF]$/, '');
 }
 
 function attachFadeFallback(scroller) {
@@ -127,6 +128,10 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
             <div><h4>What happened</h4><p id="pulseWhat"></p></div>
             <div><h4>Why it matters</h4><p id="pulseWhy"></p></div>
           </div>
+          <a id="pulseTry" aria-haspopup="dialog">
+            <span><strong>Try this in the Lab</strong><span id="pulseQuestion"></span></span>
+            <span aria-hidden="true">→</span>
+          </a>
           <div class="pulse-story-foot">
             <div class="pulse-actions">
               <a id="pulseSource" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">↗</span></a>
@@ -150,6 +155,8 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
   const briefingBtn = byId('pulseBriefing'), briefingLabel = byId('pulseBriefingLabel');
   const cardBtn = byId('pulseCardBtn'), shareXLink = byId('pulseShareX');
   const syncFilterFades = attachFadeFallback(filters);
+  const tryLink = byId('pulseTry');
+  let exerciseOptions;
   let all = [], live = [], visible = [], editionTheme = '';
   let filter = 'All', selected, fingerprint, nextScan, loadFailed = false;
   let scannedAt = 0, nextAttempt = 0, loading = false;
@@ -263,6 +270,11 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
     const explore = byId('pulseExplore');
     explore.dataset.prompt = prompt;
     explore.href = '#lab=llm' + (prompt ? '&prompt=' + encodeURIComponent(prompt) : '');
+    const duplicate = all.some(other => other.rank < story.rank && storyPrompt(other) === prompt);
+    exerciseOptions = storyExperiment(story, prompt, duplicate);
+    byId('pulseQuestion').textContent = experiments[exerciseOptions.exercise].question;
+    tryLink.href = '#lab=llm&prompt=' + encodeURIComponent(exerciseOptions.prompt) +
+      '&try=' + exerciseOptions.exercise;
     if (shareXLink) shareXLink.href = buildPulseXIntent(story);
   }
 
@@ -423,14 +435,16 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
     playSound?.('focus');
     openArchive();
   });
-  byId('pulseExplore').addEventListener('click', event => {
+  function launchLab(event) {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     stopBriefing();
-    const prompt = event.currentTarget.dataset.prompt || '';
+    const link = event.currentTarget;
     playSound?.('tick');
-    openLab('llm', event.currentTarget, prompt ? {prompt} : undefined);
-  });
+    openLab('llm', link, link === tryLink ? exerciseOptions : {prompt: link.dataset.prompt});
+  }
+  tryLink.addEventListener('click', launchLab);
+  byId('pulseExplore').addEventListener('click', launchLab);
 
   function updateAges(now) {
     for (const [i, story] of visible.entries()) {

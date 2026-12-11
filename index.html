@@ -1038,6 +1038,17 @@
       <section id="llmPanel" class="lab-mode-panel" role="tabpanel" aria-labelledby="llmTab">
         <div class="llm-board">
           <section class="llm-card llm-input-card" aria-labelledby="llmInputTitle">
+            <div id="llmExperiment" hidden role="group" aria-labelledby="llmQuestion">
+              <div class="llm-task">
+                <span>Try this · Local simulation</span>
+                <strong id="llmQuestion"></strong>
+                <p id="llmResult" role="status"></p>
+              </div>
+              <div class="llm-task-actions">
+                <button id="llmRun" type="button" aria-describedby="llmQuestion"></button>
+                <button id="llmDone" type="button">Done</button>
+              </div>
+            </div>
             <div class="llm-card-head">
               <h3 id="llmInputTitle">Prompt &amp; tokens</h3>
               <label class="llm-label" for="llmPrompt">Custom prompt</label>
@@ -1373,6 +1384,8 @@
           mode,
           options: hasOpts ? {
             prompt: prompt ? prompt.slice(0, 180) : null,
+            exercise: prompt ? params.get('try') : null,
+            ran: params.get('ran') === '1',
             tok: Number.isInteger(tok) && tok >= 0 ? tok : null,
             head: Number.isInteger(head) && head >= 0 && head <= 3 ? head : null,
             t: Number.isFinite(t) ? t : null,
