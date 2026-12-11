@@ -223,10 +223,12 @@ def run_agentic_selection(candidates: list[dict], api_key: str) -> dict:
     compact_list = json.dumps(indexed, ensure_ascii=False, indent=2)
 
     # Pass 1: Curator shortlists top 2 candidates
-    pass1_prompt = f"""You are Pass 1 (Curator) of the Billy Loops AI & Robotics Signal Loop for billyloops.com.
-Billy Loops is a hands-on builder obsessed with where intelligence meets the physical world: embodied robotics, visuomotor/VLA models, dexterous hardware, world models, and practical agent loops.
+    pass1_prompt = f"""You pick stories for the Current Signal card on billyloops.com.
+Billy Loops is a curious, hands-on builder who shares what he's learning about AI, robotics, and new tech in public.
 
-Review these candidate research items and shortlist the 2 strongest items with genuine technical substance (prioritize embodied AI, robotics control/hardware, physical world models, or novel agent loops; skip Incremental/fluff papers).
+Shortlist the 2 most interesting items with something concrete to show.
+Look for a robot doing a new task, an AI agent or tool someone can use, or a breakthrough with a clear real-world impact.
+Skip math-only papers and papers whose only result is a small bump in a benchmark score.
 
 Candidates:
 {compact_list}
@@ -246,14 +248,16 @@ Return strict JSON with this schema:
             shortlist_candidates = [c for c in indexed if c["id"] in picked_ids]
 
     # Pass 2: Critic verifies winner by ID and writes crisp, zero-hype builder take
-    pass2_prompt = f"""You are Pass 2 (Critic & Synthesizer) of the Billy Loops AI & Robotics Signal Loop for billyloops.com.
-Pick the single most compelling item from this shortlist and write a crisp signal card for fellow AI & robotics builders visiting billyloops.com.
+    pass2_prompt = f"""You edit the Current Signal card for billyloops.com.
+Pick one item from the shortlist and write in Billy's voice, like a curious builder sharing what he's learning with a friend.
+Use everyday language and stick to what the source shows. Don't claim expertise or imply Billy tried it himself.
 
 Rules:
 - Choose `winner_id` strictly from the provided shortlist IDs.
-- `category`: 2-3 words max (e.g., "Embodied Robotics", "Physical AI", "Visuomotor Policy", "Agentic Loop", "World Models").
-- `headline`: Clear, concrete title in <= 74 characters (no clickbait, no trailing period).
-- `builder_note`: 1-2 sharp sentences in <= 175 characters explaining what makes the mechanism or approach worth watching. Warm, grounded peer-builder tone—zero buzzwords ("revolutionary", "game-changer", "synergy").
+- `category`: Use 1-3 plain words, such as "Robotics", "AI Agents", "AI Tools", "Physical AI", or "Hardware & AI".
+- `headline`: Say what it actually does in plain English in <= 74 characters. No jargon, clickbait, or trailing period.
+- `builder_note`: In 1-2 plain-English sentences (<= 175 characters total), say what it does and why it's worth watching or learning from.
+  Skip buzzwords like "revolutionary", "game-changer", and "synergy".
 
 Shortlist:
 {json.dumps(shortlist_candidates, ensure_ascii=False, indent=2)}
@@ -294,8 +298,8 @@ def write_llms_txt(signal: dict) -> None:
 ## Identity & Focus
 - **Name:** Billy Loops
 - **Website:** https://billyloops.com
-- **Focus Areas:** Embodied AI, robotics hardware & visuomotor policies, autonomous agentic loops, and hands-on frontier tooling.
-- **Status:** Actively exploring, building, learning in public, and open to connecting with builders, researchers, and engineers across AI and robotics.
+- **Focus Areas:** AI, robotics, practical automation, and hands-on tech experiments.
+- **Status:** Learning and building in public—staying current on AI and robotics news, trying new tools, and connecting with others along the way.
 
 ## Live Autonomous Signal (Loop #{signal['loop_number']})
 - **Updated (UTC):** {signal['updated_at']}
@@ -319,18 +323,17 @@ def write_agent_card(signal: dict) -> None:
         "name": "Billy Loops",
         "tagline": "Where intelligence meets the physical.",
         "description": (
-            "AI and robotics enthusiast, hands-on builder, and continuous learner "
-            "exploring embodied intelligence, autonomous agent loops, and frontier tools "
-            "while networking with builders and researchers."
+            "Learning and building in public across AI, robotics, and technology—"
+            "staying current on what's new, experimenting with tools, and sharing honest notes along the way."
         ),
         "url": "https://billyloops.com/",
         "llms_txt": "https://billyloops.com/llms.txt",
         "signal_feed": "https://billyloops.com/assets/signal.json",
         "interests": [
-            "Embodied AI & Robotics",
-            "Visuomotor & World Models",
-            "Autonomous Agentic Loops",
-            "Frontier Developer Tooling",
+            "AI & Robotics",
+            "Practical AI Agents & Tools",
+            "Hands-On Tech Experiments",
+            "Learning & Building in Public",
         ],
         "contact": {
             "x": "https://x.com/billyloopsdev",
