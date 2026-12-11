@@ -775,6 +775,7 @@
   <link rel="stylesheet" href="assets/lab-finish.css" />
   <link rel="stylesheet" href="assets/panel-finish.css" />
   <link rel="stylesheet" href="assets/llm-lab.css" />
+  <link rel="stylesheet" href="assets/lab-notebook.css" />
   <link rel="stylesheet" href="assets/ai-pulse.css" />
   <link rel="stylesheet" href="assets/pulse-archive.css" />
 </head>
@@ -1023,6 +1024,11 @@
           <button id="slamTab" type="button" role="tab" aria-selected="false" aria-controls="slamPanel" tabindex="-1"><i class="tab-slam" aria-hidden="true"></i>SLAM</button>
           <button id="armTab" type="button" role="tab" aria-selected="false" aria-controls="armPanel" tabindex="-1"><i class="tab-arm" aria-hidden="true"></i>Arm IK</button>
         </div>
+        <button type="button" id="notebookToggle" aria-label="My Lab Notebook" title="My Lab Notebook" aria-controls="labNotebook">
+          <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 3h13a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5zM3 7h4M3 12h4M3 17h4M11 8h5M11 12h3"/>
+          </svg><span>Notebook</span>
+        </button>
         <div class="lab-tools" role="group" aria-label="Lab actions">
           <button id="labNotesToggle" type="button" aria-label="Notes" title="Notes" aria-expanded="false" aria-controls="labNotes"><span class="lab-question" aria-hidden="true">?</span></button>
           <button id="labShare" type="button" aria-label="Share" title="Share a link to this lab">
@@ -1292,6 +1298,7 @@
         </div>
       </footer>
     </div>
+    <section id="labNotebook" aria-labelledby="bookTitle" hidden></section>
   </dialog>
 
   <dialog id="cmdPalette" class="cmd-palette" aria-labelledby="cmdTitle">
@@ -2106,7 +2113,7 @@
         const editing = e.target instanceof Element && (e.target.closest('input,textarea,select,[contenteditable=true]') || e.target.isContentEditable);
         if (editing) return;
         if (labDialog.open) {
-          if (e.key === '?') { e.preventDefault(); document.getElementById('labNotesToggle')?.click(); }
+          if (e.key === '?' && document.getElementById('labNotebook').hidden) { e.preventDefault(); document.getElementById('labNotesToggle')?.click(); }
           return;
         }
         if (e.key === 'p' || e.key === 'P') { e.preventDefault(); jumpToPulse(); }

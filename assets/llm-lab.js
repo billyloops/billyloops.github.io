@@ -1,7 +1,7 @@
 import { PRESETS, tokenize, candidates } from './llm-data.js';
 import { attention, distribution, sample } from './llm-math.js';
 import { experiments, experimentOptions, describeRun } from './pulse-experiments.js';
-import { LlmView, HEAD_NAMES } from './llm-view.js';
+import { LlmView, HEAD_NAMES, drawAttention } from './llm-view.js';
 
 const maxSteps = 24;
 const maxForkSteps = 8;
@@ -439,8 +439,70 @@ export function initLlmLab({motionAllowed, playSound, onStateChange}) {
     if (notify) onStateChange?.();
   }
 
+  function captureRun() {
+    if (!state.tokens.length) return null;
+    const {prompt, head, focus, temperature, topP, selection, forkOpen, fork} = state;
+    const run = {base, steps, prompt, head, focus, temperature, topP, selection,
+      forkOpen, forkSteps: fork.steps, forkRun: fork.run, exercise, ran};
+    const best = state.rows[0];
+    const details = [], bars = [];
+    if (ran) {
+      const before = exercise === 'temperature' ? distribution(logits, experiments.temperature.start.t, 1).rows : null;
+      const result = describeRun(exercise, state, before);
+      details.push(result.message, ...result.items.map(item => item.label + ' · ' + item.value));
+      if (result.items.every(item => Number.isFinite(item.fraction))) {
+        bars.push(...result.items.map(item => item.fraction));
+      }
+    }
+    if (forkOpen) {
+      details.push('0.20  …' + fork.lowTokens.join(''), '1.40  …' + fork.highTokens.join(''));
+    } else if (best && !ran) {
+      if (base !== prompt) details.push('Started with “' + base + '”');
+      details.push('“' + best.text.trim() + '” leads at ' + percent(best.probability) + '.');
+      details.push(state.summary);
+    }
+    const label = exercise ? 'Try this' : forkOpen ? 'Compare endings' : HEAD_NAMES[head];
+    const settings = forkOpen ? '0.20 vs 1.40 · ' + fork.steps + ' steps' :
+      'Temp ' + temperature.toFixed(2) + ' · Top-P ' + topP.toFixed(2);
+    // Render a settled chart even if the visitor saves mid-transition.
+    const chart = document.createElement('canvas');
+    chart.width = 840;
+    chart.height = 352;
+    const ctx = chart.getContext('2d');
+    ctx.scale(2, 2);
+    drawAttention(ctx, 420, 176, state);
+    return {run, label, settings, details, bars, title: prompt, image: chart.toDataURL('image/webp', .94)};
+  }
+
+  function restoreRun(saved) {
+    // Keep generated text, reset point and fork seed. A public link can be shorter.
+    touring = generating = false;
+    if (saved.exercise) {
+      applyOptions({prompt: saved.base, exercise: saved.exercise, ran: saved.ran});
+      selectToken(saved.focus, true, false, true);
+    } else {
+      showExercise(null);
+      base = saved.base;
+      steps = saved.steps;
+      presetIndex = PRESETS.findIndex(item => item.text === base);
+      prompt.value = saved.prompt;
+      state.head = saved.head;
+      state.temperature = saved.temperature;
+      state.topP = saved.topP;
+      temp.value = String(state.temperature);
+      cutoff.value = String(state.topP);
+      state.fork.steps = saved.forkSteps;
+      state.fork.run = saved.forkRun;
+      rebuild(saved.prompt, saved.selection, saved.focus);
+      setForkOpen(saved.forkOpen);
+    }
+    hint.textContent = 'Reopened from My Lab Notebook.';
+    onStateChange?.();
+  }
+
   function applyOptions(opts = {}) {
     if (!opts || typeof opts !== 'object') return;
+    if (opts.savedRun) return restoreRun(opts.savedRun);
     showExercise(typeof opts.prompt === 'string' && opts.prompt.trim() ? opts.exercise : null);
     if (exercise) {
       // Rebuild the same comparison when a visitor opens a shared result.
@@ -502,7 +564,7 @@ export function initLlmLab({motionAllowed, playSound, onStateChange}) {
     const parts = [];
     const clean = state.prompt.trim();
     if (clean && (exercise || clean !== PRESETS[0].text)) {
-      parts.push('prompt=' + encodeURIComponent(clean.slice(0, 140)));
+      parts.push('prompt=' + encodeURIComponent(clean.slice(0, 140).replace(/[\uD800-\uDBFF]$/, '')));
     }
     if (exercise) {
       parts.push('try=' + exercise);
@@ -761,6 +823,7 @@ export function initLlmLab({motionAllowed, playSound, onStateChange}) {
       cancelAnimationFrame(frame);
       frame = 0;
     },
+    captureRun,
     setPrompt: setExternalPrompt,
     applyOptions,
     getState: () => state,

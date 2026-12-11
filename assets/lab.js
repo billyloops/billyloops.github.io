@@ -1,5 +1,6 @@
 import { initArmLab } from './ik-lab.js';
 import { initSwarmLab } from './swarm-lab.js';
+import { initNotebook } from './lab-notebook.js';
 import { initLabNotes } from './lab-notes.js';
 
 export function initLab({motionAllowed, onVisibilityChange, onViewChange, playSound}) {
@@ -80,6 +81,7 @@ export function initLab({motionAllowed, onVisibilityChange, onViewChange, playSo
       },
       async ready() { await loading; return Boolean(sim); },
       getState() { return sim?.getState?.(); },
+      captureRun() { return sim?.captureRun?.(); },
       setClipActive(on) { sim?.setClipActive?.(on); },
       snapshot() { return sim?.snapshot?.(); },
       deactivate() { sim?.deactivate(); },
@@ -123,6 +125,24 @@ export function initLab({motionAllowed, onVisibilityChange, onViewChange, playSo
   const defaultMode = 'llm';
   let selected = defaultMode, running = null, covered = false, opener = launcher;
   let activation = 0;
+  const notebook = initNotebook(dialog, {
+    sync,
+    restore(run) {
+      open('llm', undefined, {savedRun: run});
+      modes.llm.panel.scrollTop = 0;
+    }
+  });
+  id('notebookToggle').addEventListener('click', async () => {
+    if (id('labClipBtn').dataset.recording) {
+      id('labToolStatus').textContent = 'Finish recording before opening your notebook.';
+      return;
+    }
+    const mode = modes[selected], session = activation;
+    if (mode.sim.ready) await mode.sim.ready();
+    if (!dialog.open || running !== selected || activation !== session) return;
+    notes.close();
+    notebook.show(selected, mode.canvas, mode.sim.captureRun?.());
+  });
 
   function flushOptions() {
     if (queuedOptions && selected === 'llm') {
@@ -133,7 +153,7 @@ export function initLab({motionAllowed, onVisibilityChange, onViewChange, playSo
   }
 
   function sync() {
-    const next = dialog.open && !covered && !document.hidden ? selected : null;
+    const next = dialog.open && !notebook.isOpen && !covered && !document.hidden ? selected : null;
     if (next === running) {
       flushOptions();
       return;
@@ -177,6 +197,7 @@ export function initLab({motionAllowed, onVisibilityChange, onViewChange, playSo
 
   function open(name = defaultMode, trigger = launcher, options = undefined) {
     if (!Object.hasOwn(modes, name)) return false;
+    notebook.hide(false);
     if (options && name === 'llm') queuedOptions = options;
     if (!dialog.open) {
       opener = trigger || launcher;
@@ -204,6 +225,7 @@ export function initLab({motionAllowed, onVisibilityChange, onViewChange, playSo
 
   function close(restore = true) {
     if (!dialog.open) return;
+    notebook.hide(false);
     notes.close();
     dialog.close();
     sync();
@@ -219,7 +241,7 @@ export function initLab({motionAllowed, onVisibilityChange, onViewChange, playSo
 
   launcher.addEventListener('click', () => open());
   id('labClose').addEventListener('click', () => close());
-  dialog.addEventListener('cancel', e => { e.preventDefault(); if (!notes.dismiss()) close(); });
+  dialog.addEventListener('cancel', e => { e.preventDefault(); if (!notebook.dismiss() && !notes.dismiss()) close(); });
   for (const [name, m] of Object.entries(modes)) {
     m.tab.addEventListener('click', () => select(name));
     m.tab.addEventListener('keydown', e => {
@@ -235,7 +257,12 @@ export function initLab({motionAllowed, onVisibilityChange, onViewChange, playSo
 
   // Numeric shortcuts 1-5 switch Lab modes when not editing an input
   dialog.addEventListener('keydown', e => {
-    if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
+    // Dismiss the inner view before the browser tries to close the dialog.
+    if (e.key === 'Escape' && !e.defaultPrevented && !e.isComposing && (notebook.dismiss() || notes.dismiss())) {
+      e.preventDefault();
+      return;
+    }
+    if (notebook.isOpen || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
     const editing = e.target instanceof Element && (e.target.closest('input,textarea,select') || e.target.isContentEditable);
     if (editing) return;
     const idx = Number(e.key) - 1;

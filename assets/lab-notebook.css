@@ -1,0 +1,152 @@
+/* A notebook is a separate view in the existing Lab dialog. */
+#ikLab .lab-shell[hidden], #labNotebook[hidden], #labNotebook [hidden] { display: none; }
+#notebookToggle {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 44px; min-width: 44px; padding: 0 12px; cursor: pointer;
+  border: 1px solid rgba(255,255,255,.12); border-radius: 11px;
+  background: var(--carbon-3); color: #e5ecf5; font: 550 12px Inter, sans-serif;
+}
+#notebookToggle svg { color: var(--tone-signal); }
+@media (min-width: 921px) {
+  .ik-lab .lab-head { grid-template-columns: minmax(0,1fr) auto auto auto; column-gap: 12px; }
+}
+@media (min-width: 921px) and (max-width: 1150px) {
+  #notebookToggle span { display: none; }
+}
+@media (max-width: 920px) {
+  .ik-lab .lab-head {
+    grid-template-columns: minmax(0,1fr) auto auto;
+    grid-template-areas: "title tools tools" "help help notebook" "tabs tabs tabs";
+  }
+  #notebookToggle { grid-area: notebook; padding-inline: 9px; }
+}
+@media (max-width: 650px) and (max-height: 620px) {
+  .ik-lab .lab-head { grid-template-areas: "title tools tools" "notebook notebook notebook" "tabs tabs tabs"; }
+  #notebookToggle { width: 100%; }
+}
+#labNotebook {
+  --rule: 1px solid rgba(255,255,255,.10);
+  width: min(100%, 1180px); margin: auto;
+  padding: clamp(20px, 5vh, 56px) clamp(20px, 4vw, 48px) max(28px, env(safe-area-inset-bottom));
+  font: 14px/1.5 Inter, sans-serif; color: #eef3fa; user-select: text; -webkit-user-select: text;
+}
+#labNotebook :is(h2,h3,h4,p) { margin: 0; }
+#labNotebook :is(input, textarea, button) {
+  min-height: 44px; min-width: 44px; padding: 0 15px; border-radius: 10px;
+  border: var(--rule); font: 550 13px/1.4 Inter, sans-serif;
+  background: var(--carbon-3); color: #e5edf8;
+}
+#labNotebook button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; }
+#labNotebook button:disabled { cursor: default; opacity: .6; }
+#labNotebook button:not(:disabled):hover { border-color: var(--tone-signal); color: white; }
+#labNotebook :is(input,textarea) {
+  display: block; width: 100%; font-size: 14px; font-weight: 410; background: #090c12;
+}
+#labNotebook :is(input,textarea)::placeholder { color: #96a5b9; }
+#labNotebook textarea { resize: vertical; padding: 12px; line-height: 1.55; }
+#labNotebook svg {
+  width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-linecap: round;
+  stroke-linejoin: round; stroke-width: 1.65; flex: none;
+}
+.book-head, .book-shelf-head, .book-meta, .book-actions, #bookCapture label {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.book-head { padding-bottom: 24px; margin-bottom: 24px; border-bottom: var(--rule); }
+#bookTitle { font-size: clamp(32px,4vw,48px); line-height: 1.1; letter-spacing: -.056em; font-weight: 580; outline: none; }
+#labNotebook .book-head p { display: flex; align-items: center; gap: 6px; color: #a6b6ca; font-size: 13px; margin-top: 10px; }
+#labNotebook .book-head svg { color: var(--tone-slam); width: 15px; height: 15px; }
+#bookBack { flex: none; }
+#bookBack span { color: var(--tone-signal); font-size: 18px; }
+.book-switch { display: none; }
+#labNotebook #bookStatus:not(:empty) { margin: 0 0 14px; color: var(--tone-signal); }
+.book-layout { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(20px,3.5vw,52px); align-items: start; }
+#labNotebook h3 { font-size: 22px; font-weight: 570; letter-spacing: -.038em; }
+#bookCapture {
+  min-width: 0; border: var(--rule); border-radius: 19px; padding: 22px;
+  background: linear-gradient(150deg,#141b26,#0e1219 62%);
+}
+#bookPreview { margin-block: 16px; }
+.book-summary { min-width: 0; overflow-wrap: anywhere; }
+.book-summary img { width: 100%; display: block; object-fit: contain; background: #090d13; border-radius: 10px; }
+#bookPreview img { height: clamp(128px, 19vh, 186px); margin-bottom: 18px; border: var(--rule); }
+.book-info { min-width: 0; }
+.book-meta { justify-content: start; flex-wrap: wrap; gap: 4px 9px; color: #a8b8cd; font: 11px/1.4 'JetBrains Mono', monospace; }
+.book-meta b {
+  color: var(--mark, var(--tone-llm)); text-transform: uppercase; font-weight: 600;
+  display: inline-flex; align-items: center; gap: 7px; letter-spacing: .04em;
+}
+.book-meta b::before { content: ''; width: 6px; height: 6px; background: currentColor; border-radius: 50%; }
+.book-summary[data-mode=swarm] { --mark: var(--tone-swarm); }
+.book-summary[data-mode=slam] { --mark: var(--tone-slam); }
+.book-summary[data-mode=evolve] { --mark: var(--tone-evolve); }
+.book-summary[data-mode=arm] { --mark: var(--tone-arm); }
+.book-meta time { margin-left: auto; color: #a5b2c4; font: 12px Inter, sans-serif; }
+#labNotebook h4 { font-size: 17px; font-weight: 560; line-height: 1.38; letter-spacing: -.021em; margin-block: 8px; }
+.book-settings { font: 11.5px/1.5 'JetBrains Mono', monospace; color: #a2b2c8; }
+.book-result {
+  margin: 15px 0; color: #c6d5e6; font-size: 13px; line-height: 1.5; overflow-wrap: anywhere;
+  padding-left: 12px; border-left: 2px solid color-mix(in oklab, var(--tone-llm) 70%, transparent);
+}
+#labNotebook .book-result p + p { margin-top: 4px; }
+#bookCapture label { font-size: 13px; font-weight: 550; margin-bottom: 7px; }
+#bookCapture label span { font-size: 12px; font-weight: 420; color: #a1aec1; }
+#labNotebook #bookSave { margin-top: 12px; width: 100%; background: #e4f5fc; color: #091320; font-weight: 650; }
+#labNotebook #bookSave:hover:not(:disabled) { background: var(--tone-signal); color: #07080b; }
+#bookCount { margin-left: 4px; font: 14px 'JetBrains Mono', monospace; color: var(--tone-signal); }
+.book-shelf-head { margin-bottom: 15px; }
+.book-search { position: relative; width: min(65%,270px); }
+.book-search svg { position: absolute; top: 13px; left: 13px; color: #98a9c0; }
+#labNotebook #bookSearch { padding-left: 39px; }
+#bookList { display: grid; gap: 12px; }
+.book-entry, .book-empty { padding: 18px; border-radius: 16px; background: #10141c; border: var(--rule); min-width: 0; }
+.book-entry .book-summary:has(img) { display: grid; grid-template-columns: minmax(0, 1fr) 112px; gap: 16px; }
+.book-entry img { grid-column: 2; grid-row: 1; height: 80px; align-self: center; }
+.book-entry .book-info { grid-column: 1; grid-row: 1; }
+#labNotebook .book-entry h4 { font-size: 16px; }
+.book-entry .book-summary:not(.expanded) h4 {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.book-entry .book-summary.expanded:has(img) { display: flex; flex-direction: column-reverse; }
+.book-entry .expanded img { height: 200px; }
+#labNotebook .book-observation { white-space: pre-wrap; margin-top: 13px; color: #c0cfe0; overflow-wrap: anywhere; font-size: 13px; }
+.book-actions { justify-content: end; margin-top: 12px; gap: 8px; flex-wrap: wrap; }
+.book-actions span { margin-right: auto; }
+#labNotebook .book-actions button { min-height: 44px; font-size: 12px; }
+#labNotebook .book-reopen, #labNotebook .book-switch [aria-pressed=true] { color: var(--tone-signal); border-color: #3ee6ff4f; background: #10232d; }
+#labNotebook .book-delete { color: #ffc68b; border-color: #ffb34760; }
+.book-detail { border-top: var(--rule); margin-top: 12px; }
+.book-empty { text-align: center; padding: 44px 16px; border-style: dashed; background: transparent; }
+.book-empty p { color: #afbccf; }
+@media (max-width: 800px) {
+  #labNotebook { max-width: 570px; padding: max(18px, env(safe-area-inset-top)) 16px 24px; }
+  #bookTitle { font-size: clamp(22px, 6.7vw, 32px); }
+  #labNotebook .book-head p { font-size: 11px; margin-top: 6px; }
+  #labNotebook #bookBack { font-size: 12px; padding-inline: 9px; gap: 4px; }
+  .book-head { gap: 6px; margin-bottom: 15px; padding-bottom: 16px; }
+  .book-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 14px; }
+  .book-layout { display: block; }
+  #labNotebook[data-page=current] #bookShelf, #labNotebook[data-page=saved] #bookCapture,
+  #bookCapture h3, #bookShelf h3 { display: none; }
+  #bookCapture, .book-entry { padding: 15px; }
+  #bookPreview { margin-top: 0; }
+  .book-search { width: 100%; }
+  #labNotebook :is(input, textarea) { font-size: 16px; }
+  .book-entry .book-summary:has(img) { grid-template-columns: minmax(0,1fr) 78px; gap: 10px; }
+  .book-meta { font-size: 10px; }
+  .book-meta time { margin-left: 0; font-size: 11px; }
+  .book-entry img { height: 66px; }
+}
+@media (max-width: 365px) {
+  #labNotebook { padding-inline: 12px; }
+  #bookBack span { display: none; }
+  #labNotebook .book-entry h4 { font-size: 15px; }
+  #bookPreview img { height: 106px; }
+}
+.book-result p:has(.book-track) {
+  display: grid; grid-template-columns: 128px minmax(0, 1fr); align-items: center; gap: 8px;
+  font: 11px/1.6 'JetBrains Mono', monospace; color: #dae6f7;
+}
+.book-result p + p:has(.book-track) { padding-top: 3px; }
+.book-track, .book-track i { display: block; border-radius: 8px; height: 5px; background: #283242; }
+.book-track i { background: var(--tone-llm); }
+.book-result p:nth-child(3) i { background: var(--tone-signal); }
