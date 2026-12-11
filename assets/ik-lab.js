@@ -1,9 +1,10 @@
 import { ArmWorld, CUBE, GRIP_OFFSET, clamp, distance } from './ik-arm.js';
 import { ArmView } from './ik-view.js';
 
-export function initArmLab({ motionAllowed, onVisibilityChange, playSound }) {
+export function initArmLab({ motionAllowed, playSound }) {
   const byId = id => document.getElementById(id);
-  const dialog = byId('ikLab'), launcher = byId('labToggle'), canvas = byId('armCanvas');
+  const canvas = byId('armCanvas');
+  let active = false;
   const obstacles = byId('labObstacles'), demo = byId('labDemo'), hint = byId('labHint');
   const joints = [1,2,3,4].map(i => byId('labJ' + i));
   const tip = byId('labTip'), claw = byId('labClaw'), reach = byId('labReach');
@@ -62,21 +63,21 @@ export function initArmLab({ motionAllowed, onVisibilityChange, playSound }) {
 
   function animate(time) {
     frame = 0;
-    if (!dialog.open || document.hidden || !motionAllowed()) return;
+    if (!active || document.hidden || !motionAllowed()) return;
     carryTime += previous ? Math.min((time - previous) / 1000, .05) : timestep;
     previous = time;
     while (carryTime >= timestep) { advance(timestep, false); carryTime -= timestep; }
     events(time);
     view.draw(world, placing);
     if (time - lastHUD >= 75) { telemetry(); lastHUD = time; }
-    const active = world.demo || world.speed > .008 ||
+    const moving = world.demo || world.speed > .008 ||
       world.cubes.some(c => c !== world.held && (Math.abs(c.vy) > .1 || Math.abs(c.vx) > .1));
-    if (active) frame = requestAnimationFrame(animate);
+    if (moving) frame = requestAnimationFrame(animate);
     else { previous = carryTime = 0; telemetry(); }
   }
 
   function refresh() {
-    if (!dialog.open || document.hidden || !view) return;
+    if (!active || document.hidden || !view) return;
     if (motionAllowed()) {
       if (!frame) frame = requestAnimationFrame(animate);
     } else {
@@ -90,7 +91,7 @@ export function initArmLab({ motionAllowed, onVisibilityChange, playSound }) {
   }
 
   function size() {
-    if (!dialog.open || !view) return;
+    if (!active || !view) return;
     view.resize();
     view.draw(world, placing);
     refresh();
@@ -109,30 +110,26 @@ export function initArmLab({ motionAllowed, onVisibilityChange, playSound }) {
     stop(); controls(); refresh();
   }
 
-  launcher.addEventListener('click', () => {
-    dialog.showModal();
-    launcher.setAttribute('aria-expanded', 'true');
+  function activate() {
+    active = true;
     view ??= new ArmView(canvas);
-    onVisibilityChange();
     observer.observe(canvas);
     watchResolution();
-    controls(); telemetry();
-    canvas.focus({ preventScroll: true });
-  });
-  byId('labClose').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('close', () => {
+    updateMotion(); telemetry();
+  }
+  function deactivate() {
+    active = false;
     stop();
     observer.disconnect();
     resolution?.removeEventListener('change', watchResolution);
+    if (pointer && canvas.hasPointerCapture(pointer.id)) canvas.releasePointerCapture(pointer.id);
     pointer = dropAt = null;
+  }
+  function endSession() {
     world.demo = null;
     world.message = '';
     placing = false;
-    launcher.setAttribute('aria-expanded', 'false');
-    onVisibilityChange();
-    launcher.focus({ preventScroll: true });
-  });
-  document.addEventListener('visibilitychange', () => { stop(); refresh(); });
+  }
 
   function manual() {
     world.demo = null;
@@ -232,5 +229,5 @@ export function initArmLab({ motionAllowed, onVisibilityChange, playSound }) {
     controls(); telemetry(); refresh();
     canvas.focus({ preventScroll: true });
   });
-  return { updateMotion };
+  return { activate, deactivate, endSession, updateMotion };
 }

@@ -112,14 +112,16 @@ export function initSignalArchive() {
     finally { loading = false; if (!panel.hidden) render(); }
   }
 
-  toggle.addEventListener('click', () => {
-    panel.hidden = !panel.hidden;
-    toggle.setAttribute('aria-expanded', String(!panel.hidden));
-    if (!panel.hidden) loadHistory();
-  });
+  function setOpen(open) {
+    panel.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    if (open) loadHistory();
+  }
+  toggle.addEventListener('click', () => setOpen(panel.hidden));
 
   document.addEventListener('visibilitychange', tick);
   return {
+    open: () => setOpen(true),
     setCurrent(value) {
       if (current === value) { tick(); return; }
       if (current && current.loop_number !== value.loop_number) loaded = false;

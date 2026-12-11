@@ -1,0 +1,165 @@
+const files = [
+  ['signal.json','/assets/signal.json'], ['signal_history.json','/assets/signal_history.json'],
+  ['llms.txt','/llms.txt'], ['agent.json','/.well-known/agent.json']
+];
+
+export function paletteShortcut(e) {
+  if (e.isComposing || e.altKey) return false;
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase()==='k') return true;
+  const editing=e.target instanceof Element && (e.target.closest('input,textarea,select,[role=textbox]') || e.target.isContentEditable);
+  return e.key==='/' && !e.metaKey && !e.ctrlKey && !editing;
+}
+
+export async function copyText(text,container=document.body) {
+  try { await navigator.clipboard.writeText(text); return true; } catch { /* Older or restricted contexts. */ }
+  const field=document.createElement('textarea'), previous=document.activeElement;
+  field.value=text; field.readOnly=true; field.className='copy-buffer';
+  container.append(field); field.focus({preventScroll:true}); field.select();
+  try { return document.execCommand('copy'); } catch { return false; }
+  finally { field.remove(); previous?.focus({preventScroll:true}); }
+}
+
+// Mark the original text in one pass. File content is never parsed as HTML.
+function highlight(text, json) {
+  const fragment=document.createDocumentFragment();
+  const pattern=json ? /(?<key>"(?:\\.|[^"\\])*")(?=\s*:)|"(?:\\.|[^"\\])*"|\b(?:true|false|null)\b|-?\b\d+(?:\.\d+)?(?:[eE][+-]?\d+)?\b/g :
+    /^#{1,6}[^\n]*|\*\*[^*\n]+\*\*|https?:\/\/[^\s)]+|\x60[^\x60\n]+\x60/gm;
+  let end=0;
+  for (const m of text.matchAll(pattern)) {
+    fragment.append(text.slice(end,m.index));
+    const span=document.createElement('span'), token=m[0];
+    if (json) {
+      span.className = m.groups.key !== undefined ? 'syntax-key' : token[0] === '"' ? 'syntax-string' : 'syntax-value';
+    } else span.className=token[0]==='#' ? 'syntax-key' : token[0]==='*' ? 'syntax-value' : 'syntax-string';
+    span.textContent=token; fragment.append(span); end=m.index+token.length;
+  }
+  fragment.append(text.slice(end));
+  return fragment;
+}
+
+export function initPalette({visibility,openLab,openArchive,toggleSound,toggleMotion,soundOn,motionOn,openX,email}) {
+  const id=name=>document.getElementById(name);
+  const dialog=id('cmdPalette'), pill=id('cmdPill'), input=id('cmdSearch'), list=id('cmdList');
+  const browse=id('cmdBrowse'), inspector=id('cmdInspector'), code=id('cmdCode'), copy=id('cmdCopy');
+  const status=id('cmdStatus'), help=id('cmdHelp'), back=id('cmdBack');
+  let visible=[], selected=0, opener=null, request=null, raw=null;
+  const commands=[
+    {group:'Explore',label:'Open Robotic Arm Lab',mark:'↗',run:()=>explore(()=>openLab('arm',opener))},
+    {group:'Explore',label:'Open Swarm Playground',mark:'↗',run:()=>explore(()=>openLab('swarm',opener))},
+    {group:'Explore',label:'Open Signal Archive',mark:'↗',run:()=>explore(openArchive)},
+    ...files.map(([name,path])=>({group:'Inspect Live Agent Files',label:'Inspect '+name,mark:'{}',run:()=>inspect(name,path)})),
+    {group:'Controls & Connect',label:'Toggle Ambient Sound',mark:'♪',state:soundOn,run:async()=>{
+      await toggleSound(); if (dialog.open) {render();message(soundOn()?'Ambient sound on.':'Ambient sound off.');}
+    }},
+    {group:'Controls & Connect',label:'Toggle Hero Motion',mark:'◌',state:motionOn,run:()=>{
+      toggleMotion();render();message(motionOn()?'Hero motion on.':'Hero motion paused.');
+    }},
+    {group:'Controls & Connect',label:'Open @billyloopsdev on X',mark:'↗',run:()=>{openX();close();}},
+    {group:'Controls & Connect',label:'Copy billy@billyloops.com',mark:'@',run:async()=>{
+      const ok=await copyText(email,dialog); if (dialog.open) message(ok?'Copied '+email+'.':'Copy unavailable. '+email);
+    }}
+  ];
+
+  function message(text) {
+    status.textContent=text;
+    help.hidden=!!text || !inspector.hidden;
+  }
+  function choose(index,scroll=false) {
+    if (!visible.length) {input.removeAttribute('aria-activedescendant');return;}
+    selected=(index+visible.length)%visible.length;
+    for (const el of list.querySelectorAll('[role=option]')) el.setAttribute('aria-selected',String(+el.dataset.index===selected));
+    const active=id('cmdOption'+selected);
+    input.setAttribute('aria-activedescendant',active.id);
+    if (scroll) active.scrollIntoView({block:'nearest'});
+  }
+  function render() {
+    const words=input.value.trim().toLowerCase().split(/\s+/);
+    visible=commands.filter(c=>words.every(w=>(c.label+' '+c.group).toLowerCase().includes(w)));
+    const fragment=document.createDocumentFragment();
+    let group,previous;
+    visible.forEach((c,i)=>{
+      if (previous!==c.group) {
+        group=document.createElement('div');group.setAttribute('role','group');group.setAttribute('aria-label',c.group);
+        const title=document.createElement('div');title.className='cmd-group-label';title.textContent=c.group;
+        group.append(title);fragment.append(group);previous=c.group;
+      }
+      const row=document.createElement('div');row.id='cmdOption'+i;row.dataset.index=i;
+      row.className='cmd-option';row.setAttribute('role','option');row.setAttribute('aria-label',c.label);
+      const mark=document.createElement('span');mark.className='cmd-glyph';mark.textContent=c.mark;mark.setAttribute('aria-hidden','true');
+      const label=document.createElement('span');label.textContent=c.label;row.append(mark,label);
+      if (c.state) {
+        const value=document.createElement('small');value.textContent=c.state()?'On':'Off';row.append(value);
+      }
+      group.append(row);
+    });
+    list.replaceChildren(fragment);id('cmdEmpty').hidden=visible.length>0;
+    choose(Math.min(selected,visible.length-1));
+  }
+  function abort() { request?.abort();request=null;raw=null; }
+  function showList() {
+    abort();inspector.hidden=true;browse.hidden=false;copy.textContent='Copy';
+    code.replaceChildren();message('');render();input.focus({preventScroll:true});
+  }
+  function open() {
+    if (dialog.open) return;
+    opener=document.activeElement instanceof HTMLElement && document.activeElement!==document.body ? document.activeElement : pill;
+    input.value='';selected=0;
+    dialog.showModal();pill.setAttribute('aria-expanded','true');visibility(true);showList();list.scrollTop=0;
+  }
+  function close(restore=true) {
+    if (!dialog.open) return;
+    abort();dialog.close();pill.setAttribute('aria-expanded','false');visibility(false);
+    if (restore && opener?.isConnected) opener.focus({preventScroll:true});
+  }
+  function explore(action) {close(false);action();}
+  async function inspect(name,path) {
+    abort();
+    const current=new AbortController();request=current;
+    browse.hidden=true;inspector.hidden=false;id('cmdPath').textContent=path;
+    code.textContent='Loading…';copy.disabled=true;copy.textContent='Copy';message('');back.focus();
+    try {
+      const response=await fetch(path,{mode:'same-origin',redirect:'error',cache:'no-cache',signal:current.signal});
+      if (!response.ok) throw Error('File unavailable');
+      const text=await response.text();
+      if (request!==current) return;
+      raw=text;code.replaceChildren(highlight(text,name.endsWith('.json')));
+      id('cmdPreview').scrollTop=0;copy.disabled=false;
+    } catch {
+      if (request===current) {code.textContent='This file could not be loaded. Go back and try again.';message('File unavailable.');}
+    }
+  }
+  copy.addEventListener('click',async()=>{
+    if (raw===null) return;
+    const current=request, ok=await copyText(raw,dialog);
+    if (request!==current) return;
+    copy.textContent=ok?'Copied':'Copy';message(ok?'Copied to clipboard.':'Select the preview text to copy it.');
+  });
+  back.addEventListener('click',showList);
+  pill.addEventListener('click',open);
+  id('cmdClose').addEventListener('click',()=>close());
+  dialog.addEventListener('cancel',e=>{e.preventDefault();close();});
+  const outside=e=>{const r=dialog.getBoundingClientRect();return e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom;};
+  let backdrop=false;
+  dialog.addEventListener('pointerdown',e=>{backdrop=e.target===dialog&&outside(e);});
+  dialog.addEventListener('click',e=>{
+    e.stopPropagation();
+    if (backdrop && e.target===dialog && outside(e)) close();
+    backdrop=false;
+  });
+  input.addEventListener('input',()=>{selected=0;message('');render();list.scrollTop=0;});
+  input.addEventListener('keydown',e=>{
+    if (e.isComposing) return;
+    if (e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();choose(selected+(e.key==='ArrowDown'?1:-1),true);}
+    if(e.key==='Enter'&&visible.length){e.preventDefault();visible[selected].run();}
+  });
+  list.addEventListener('pointermove',e=>{
+    const row=e.target.closest('[role=option]');
+    if(e.pointerType==='mouse'&&row&&+row.dataset.index!==selected)choose(+row.dataset.index);
+  });
+  list.addEventListener('click',e=>{const row=e.target.closest('[role=option]');if(row)visible[+row.dataset.index].run();});
+  document.addEventListener('keydown',e=>{
+    if (!paletteShortcut(e)) return;
+    e.preventDefault();e.stopPropagation();
+    if (!e.repeat) { if (dialog.open) close(); else open(); }
+  },true);
+}
