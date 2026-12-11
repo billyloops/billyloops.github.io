@@ -30,8 +30,7 @@ AGENT_JSON_PATH = ROOT / ".well-known" / "agent.json"
 
 USER_AGENT = "BillyLoopsSignalAgent/1.0 (+https://billyloops.com)"
 GEMINI_MODELS = [
-    os.environ.get("GEMINI_MODEL", "").strip() or "gemini-2.5-flash",
-    "gemini-2.0-flash",
+    os.environ.get("GEMINI_MODEL", "").strip() or "gemini-3.5-flash-lite",
 ]
 
 ARXIV_URL = (
