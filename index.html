@@ -6,6 +6,8 @@
   <title>Billy Loops — AI &amp; Robotics</title>
   <meta name="description" content="Obsessed with the leap in AI and robotics—testing what's possible today, building along the way, and trading notes with the industry." />
   <link rel="canonical" href="https://billyloops.com/" />
+  <link rel="describedby" href="/llms.txt" type="text/plain" title="LLM Context" />
+  <link rel="alternate" href="/.well-known/agent.json" type="application/json" title="Agent Discovery Card" />
 
   <!-- Open Graph / X Card -->
   <meta property="og:type" content="website" />
@@ -467,6 +469,94 @@
     .status-popover {
       right: 0;
       top: calc(100% + 12px);
+      width: 332px;
+      max-width: calc(100vw - 32px);
+    }
+
+    .signal-box {
+      margin: 0 0 12px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: rgba(245, 158, 11, 0.06);
+      border: 1px solid rgba(245, 158, 11, 0.22);
+    }
+
+    .signal-box-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 7px;
+    }
+
+    .signal-cat {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      background: rgba(245, 158, 11, 0.16);
+      color: #FCD34D;
+    }
+
+    .signal-src {
+      font-size: 10px;
+      color: #A1A1AA;
+    }
+
+    .signal-title-link {
+      display: block;
+      margin: 0 0 6px;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.38;
+      color: #FAFAFA;
+      transition: color 0.18s ease;
+    }
+
+    .signal-title-link:hover {
+      color: #FCD34D;
+    }
+
+    .signal-arrow {
+      display: inline-block;
+      margin-left: 3px;
+      color: var(--amber-light);
+      font-size: 11px;
+    }
+
+    .signal-note {
+      margin: 0;
+      font-size: 11.5px;
+      line-height: 1.52;
+      color: #D4D4D8;
+    }
+
+    .beacon-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 11px;
+      padding-top: 9px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 10px;
+      color: #71717A;
+    }
+
+    .beacon-links {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .beacon-links a {
+      color: #A1A1AA;
+      transition: color 0.18s ease;
+    }
+
+    .beacon-links a:hover {
+      color: #FCD34D;
     }
 
     .email-popover {
@@ -669,15 +759,45 @@
         <div id="statusPopover" role="dialog" aria-label="Current focus" class="glass popover status-popover">
           <div class="popover-header font-mono-tech">
             <span>Current Signal</span>
-            <span style="color:#71717A;font-size:10px;">LIVE</span>
+            <span id="signalMeta" style="color:#A1A1AA;font-size:10px;">LOOP #001 · LIVE</span>
           </div>
-          <p class="popover-body">
-            Hands-on with frontier AI workflows, embodied robotics, and autonomous systems. Always down to trade notes with builders, researchers, and tinkerers.
+
+          <div class="signal-box">
+            <div class="signal-box-top">
+              <span id="signalCategory" class="signal-cat">Embodied Robotics</span>
+              <span id="signalSource" class="signal-src font-mono-tech">arXiv · cs.RO</span>
+            </div>
+            <a
+              id="signalLink"
+              href="https://arxiv.org/list/cs.RO/recent"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="signal-title-link"
+            >
+              <span id="signalHeadline">Tracking visuomotor policies, dexterous hardware, and agentic control</span><span class="signal-arrow" aria-hidden="true">↗</span>
+            </a>
+            <p id="signalNote" class="signal-note">
+              Autonomous Gemini loop scanning fresh cs.RO &amp; cs.AI research every 6 hours to surface one high-substance signal worth building on.
+            </p>
+          </div>
+
+          <p class="popover-body" style="margin-bottom:10px;">
+            Always down to trade notes with builders, researchers, and tinkerers pushing intelligent machines forward.
           </p>
+
           <div class="tag-row">
             <span class="tag">Agentic AI</span>
             <span class="tag">Robotics</span>
             <span class="tag tag-amber">Open to Connect</span>
+          </div>
+
+          <div class="beacon-row font-mono-tech">
+            <span>Autonomous Loop</span>
+            <span class="beacon-links">
+              <a href="/llms.txt" target="_blank" rel="noopener noreferrer">/llms.txt</a>
+              <span>·</span>
+              <a href="/.well-known/agent.json" target="_blank" rel="noopener noreferrer">agent.json</a>
+            </span>
           </div>
         </div>
       </div>
@@ -1071,10 +1191,68 @@
 
       startSound(true);
 
+      // Live Autonomous Signal Loader (assets/signal.json)
+      const signalMeta = document.getElementById('signalMeta');
+      const signalCategory = document.getElementById('signalCategory');
+      const signalSource = document.getElementById('signalSource');
+      const signalLink = document.getElementById('signalLink');
+      const signalHeadline = document.getElementById('signalHeadline');
+      const signalNote = document.getElementById('signalNote');
+      let latestSignalData = null;
+
+      function formatRelativeTime(isoString) {
+        if (!isoString) return 'LIVE';
+        const ts = Date.parse(isoString);
+        if (isNaN(ts)) return 'LIVE';
+        const diffSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+        if (diffSec < 120) return 'JUST NOW';
+        const mins = Math.floor(diffSec / 60);
+        if (mins < 60) return mins + 'M AGO';
+        const hrs = Math.floor(mins / 60);
+        if (hrs < 24) return hrs + 'H AGO';
+        const days = Math.floor(hrs / 24);
+        return days + 'D AGO';
+      }
+
+      function renderSignal(data) {
+        if (!data || typeof data !== 'object') return;
+        latestSignalData = data;
+        const num = Number(data.loop_number) || 1;
+        const padded = String(num).padStart(3, '0');
+        const rel = formatRelativeTime(data.updated_at);
+        if (signalMeta) signalMeta.textContent = 'LOOP #' + padded + ' · ' + rel;
+        if (data.category && signalCategory) signalCategory.textContent = String(data.category);
+        if (data.source_label && signalSource) signalSource.textContent = String(data.source_label);
+        if (data.headline && signalHeadline) signalHeadline.textContent = String(data.headline);
+        if (data.builder_note && signalNote) signalNote.textContent = String(data.builder_note);
+        if (typeof data.source_url === 'string' && data.source_url.indexOf('https://') === 0 && signalLink) {
+          signalLink.setAttribute('href', data.source_url);
+        }
+      }
+
+      function loadLiveSignal() {
+        try {
+          fetch('assets/signal.json', { cache: 'no-cache' })
+            .then(function (res) {
+              if (!res.ok) return null;
+              return res.json();
+            })
+            .then(function (data) {
+              if (data) renderSignal(data);
+            })
+            .catch(function () {});
+        } catch (err) {}
+      }
+
+      statusToggle.addEventListener('click', function () {
+        if (latestSignalData) renderSignal(latestSignalData);
+      });
+
       window.addEventListener('resize', resizeCanvas);
       window.addEventListener('load', function () {
         resizeCanvas();
         updateMotionUI();
+        loadLiveSignal();
       });
     })();
   </script>
