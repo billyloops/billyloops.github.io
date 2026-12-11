@@ -592,6 +592,32 @@
     .in-4 { animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both; }
 
     .hidden { display: none !important; }
+
+    /* Ambient Audio Equalizer */
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+    .eq-bar {
+      width: 2px;
+      border-radius: 2px;
+      background: var(--amber-light);
+      animation: eqBounce 1.1s ease-in-out infinite;
+    }
+    .eq-bar:nth-child(1) { height: 5px; animation-delay: 0s; }
+    .eq-bar:nth-child(2) { height: 11px; animation-delay: 0.22s; }
+    .eq-bar:nth-child(3) { height: 7px; animation-delay: 0.44s; }
+    @keyframes eqBounce {
+      0%, 100% { transform: scaleY(0.45); opacity: 0.7; }
+      50% { transform: scaleY(1); opacity: 1; }
+    }
+    .sound-active {
+      background: rgba(245, 158, 11, 0.12) !important;
+      border-color: rgba(245, 158, 11, 0.38) !important;
+      color: var(--amber-pale) !important;
+    }
   </style>
 </head>
 <body>
@@ -733,6 +759,21 @@
           <span>Email</span>
         </button>
 
+        <span class="dock-sep" aria-hidden="true"></span>
+
+        <button id="soundToggle" type="button" title="Toggle ambient soundtrack" aria-label="Enable ambient sound" aria-pressed="false" class="dock-item dock-icon-btn">
+          <svg id="soundIconMuted" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" stroke-linecap="round" stroke-linejoin="round"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15" stroke-linecap="round"></line>
+            <line x1="17" y1="9" x2="23" y2="15" stroke-linecap="round"></line>
+          </svg>
+          <span id="soundIconActive" class="eq-bars hidden" aria-hidden="true">
+            <span class="eq-bar"></span>
+            <span class="eq-bar"></span>
+            <span class="eq-bar"></span>
+          </span>
+        </button>
+
         <span class="dock-sep hide-mobile" aria-hidden="true"></span>
 
         <button id="motionToggle" type="button" title="Pause or resume motion" aria-label="Pause motion" aria-pressed="false" class="dock-item dock-icon-btn hide-mobile">
@@ -747,6 +788,10 @@
       </nav>
     </footer>
   </div>
+
+  <audio id="ambientAudio" loop preload="none">
+    <source src="assets/ambient-loop.mp3" type="audio/mpeg" />
+  </audio>
 
   <div id="toast" role="status" aria-live="polite" class="toast">
     Copied billy@billyloops.com to clipboard
@@ -961,6 +1006,67 @@
       motionToggle.addEventListener('click', function () {
         motionEnabled = !motionEnabled;
         updateMotionUI();
+      });
+
+      // Ambient Soundtrack Toggle with smooth fade-in / fade-out
+      const ambientAudio = document.getElementById('ambientAudio');
+      const soundToggle = document.getElementById('soundToggle');
+      const soundIconMuted = document.getElementById('soundIconMuted');
+      const soundIconActive = document.getElementById('soundIconActive');
+      let soundPlaying = false;
+      let fadeInterval = null;
+      const TARGET_VOLUME = 0.38;
+
+      function clearFade() {
+        if (fadeInterval) {
+          clearInterval(fadeInterval);
+          fadeInterval = null;
+        }
+      }
+
+      function setSoundUI(active) {
+        soundToggle.classList.toggle('sound-active', active);
+        soundToggle.setAttribute('aria-pressed', String(active));
+        soundToggle.setAttribute('aria-label', active ? 'Mute ambient sound' : 'Enable ambient sound');
+        soundIconMuted.classList.toggle('hidden', active);
+        soundIconActive.classList.toggle('hidden', !active);
+      }
+
+      soundToggle.addEventListener('click', function () {
+        if (!ambientAudio) return;
+        clearFade();
+        if (!soundPlaying) {
+          ambientAudio.volume = 0;
+          const p = ambientAudio.play();
+          if (p && typeof p.then === 'function') {
+            p.then(function () {
+              soundPlaying = true;
+              setSoundUI(true);
+              fadeInterval = setInterval(function () {
+                if (ambientAudio.volume < TARGET_VOLUME - 0.02) {
+                  ambientAudio.volume = Math.min(TARGET_VOLUME, ambientAudio.volume + 0.025);
+                } else {
+                  ambientAudio.volume = TARGET_VOLUME;
+                  clearFade();
+                }
+              }, 45);
+            }).catch(function () {
+              showToast('Unable to play audio in this browser');
+            });
+          }
+        } else {
+          soundPlaying = false;
+          setSoundUI(false);
+          fadeInterval = setInterval(function () {
+            if (ambientAudio.volume > 0.03) {
+              ambientAudio.volume = Math.max(0, ambientAudio.volume - 0.035);
+            } else {
+              ambientAudio.volume = 0;
+              ambientAudio.pause();
+              clearFade();
+            }
+          }, 35);
+        }
       });
 
       window.addEventListener('resize', resizeCanvas);
