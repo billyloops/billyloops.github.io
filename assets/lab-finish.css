@@ -1,81 +1,101 @@
-/* Each tab carries its instrument color, including when another mode is running. */
+/* ~85% Matte Carbon lab chassis; ~15% OKLab Neon strictly for the active instrument signal. */
 .ik-lab, #armTab { --instrument: var(--tone-arm); }
+.ik-lab[data-mode="llm"], #llmTab { --instrument: var(--tone-llm); }
+.tab-llm {
+  display: inline-block; width: 14px; height: 14px;
+  background: currentColor;
+  clip-path: polygon(50% 0,100% 50%,50% 100%,0 50%,50% 0,50% 19%,19% 50%,50% 81%,81% 50%,50% 19%);
+}
 .ik-lab[data-mode="swarm"], #swarmTab { --instrument: var(--tone-swarm); }
 .ik-lab[data-mode="evolve"], #evolveTab { --instrument: var(--tone-evolve); }
 .ik-lab[data-mode="slam"], #slamTab { --instrument: var(--tone-slam); }
 
 .ik-lab {
-  --rim: color-mix(in srgb, var(--instrument) 23%, #343a46);
-  --lit: color-mix(in srgb, var(--instrument) 66%, white);
-  background: radial-gradient(ellipse at 80% -35%,color-mix(in srgb, var(--instrument) 15%, #171922),transparent 64%),
-    linear-gradient(145deg,#191c24,#0c0e14 64%,#11151c);
+  --rim: color-mix(in oklab, var(--instrument) 22%, #262c38);
+  --lit: color-mix(in oklab, var(--instrument) 74%, white);
+  background:
+    radial-gradient(ellipse at 78% -38%, color-mix(in oklab, var(--instrument) 11%, #11151d), transparent 58%),
+    linear-gradient(155deg, #11141c, #080a0e 66%, #0b0e14);
 }
-.ik-lab::backdrop { background: #0c0e14; }
-.ik-lab .lab-head h2 { color: #f4f5fa; }
-.ik-lab .lab-head #labHelp, .ik-lab .lab-caption { color: #acb4c2; }
+.ik-lab::backdrop { background: #07090d; }
+.ik-lab .lab-head h2 { color: #f5f7fb; }
+.ik-lab .lab-head #labHelp, .ik-lab .lab-caption { color: #9ea8b8; }
 .ik-lab .lab-tabs, .ik-lab .lab-tools {
-  border-color: #414653;
-  background: linear-gradient(165deg,#242830,#11141c);
-  box-shadow: inset 0 1px #ffffff0d, 0 4px 12px #05071230;
+  border-color: rgba(255, 255, 255, 0.11);
+  background: linear-gradient(165deg, #171b24, #0d1016);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.06), 0 6px 16px rgba(0, 0, 0, 0.35);
 }
-.ik-lab .lab-tabs button { color: #c2c7d1; }
+.ik-lab .lab-tabs button { position: relative; color: #b8c0ce; transition: color .16s ease, background-color .16s ease, border-color .16s ease; }
 .ik-lab .lab-tabs button i { color: var(--instrument); }
 .ik-lab .lab-tabs button[aria-selected="true"] {
-  color: var(--lit);
-  border-color: color-mix(in srgb, var(--instrument) 58%, #333843);
-  background: linear-gradient(155deg,color-mix(in srgb, var(--instrument) 21%, #151922),#171b23);
-  box-shadow: inset 0 -2px color-mix(in srgb, var(--instrument) 67%, transparent);
+  color: #f6faff;
+  border-color: color-mix(in oklab, var(--instrument) 52%, #29303d);
+  background: linear-gradient(155deg var(--in-oklab), color-mix(in oklab, var(--instrument) 16%, #141923), #12161e);
+  box-shadow: inset 0 -2px var(--instrument);
 }
-.ik-lab button:not(:disabled):hover { color: var(--lit); border-color: var(--instrument); }
+.ik-lab button:not(:disabled):hover {
+  color: var(--lit);
+  border-color: color-mix(in oklab, var(--instrument) 68%, #2e3645);
+}
 .ik-lab :focus-visible { outline-color: var(--instrument); }
 .ik-lab .lab-stage {
-  border-color: var(--rim);
-  box-shadow: 0 0 0 1px #04070c, 0 16px 34px #0004;
+  border-color: rgba(255, 255, 255, 0.11);
+  box-shadow: 0 0 0 1px #04060a, 0 18px 40px rgba(0, 0, 0, 0.48);
 }
 .ik-lab .lab-hud, .evolve-hud, .evolve-brain, .slam-hud, .slam-key {
-  border-color: var(--rim);
-  background: linear-gradient(135deg,color-mix(in srgb, var(--instrument) 7%, #151921),#101319 82%);
+  border-color: rgba(255, 255, 255, 0.1);
+  background: linear-gradient(145deg, #131720f2, #0c0f15f5 84%);
 }
 .ik-lab :is(.lab-hud-title,.evolve-hud h3,.evolve-brain figcaption,.lab-notes h4,#slamMapped) { color: var(--instrument); }
 .ik-lab :is(.lab-hud dd,.evolve-hud dd,.slam-hud dd,.evolve-outputs output,.swarm-sliders output) { color: var(--lit); }
-.ik-lab :is(.lab-hud dt,.evolve-hud dt,.slam-hud dt,.slam-coverage span,#slamCells,#evolveBaseline) { color: #acb6c3; }
-.ik-lab .lab-notes, .ik-lab .lab-tool-status {
-  border-color: var(--rim);
-  background: linear-gradient(145deg,color-mix(in srgb, var(--instrument) 8%, #181b24),#11151bf7 75%);
+.ik-lab :is(.lab-hud dt,.evolve-hud dt,.slam-hud dt,.slam-coverage span,#slamCells,#evolveBaseline) { color: #9da8b8; }
+
+/* High-opacity Carbon backing for Notes drawer so bright white telemetry never bleeds through */
+.ik-lab .lab-notes {
+  border-color: color-mix(in oklab, var(--instrument) 36%, #28303e);
+  background: linear-gradient(155deg, #141923fc, #0b0e14fe 78%);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.09), 0 24px 64px rgba(0, 0, 0, 0.85);
 }
-.ik-lab .lab-notes section { border-color: #343a47; }
-.ik-lab .lab-tool-status { color: var(--lit); }
+.ik-lab .lab-tool-status {
+  border-color: color-mix(in oklab, var(--instrument) 45%, #28303e);
+  background: #12161ff8;
+  color: var(--lit);
+}
+.ik-lab .lab-notes section { border-color: rgba(255, 255, 255, 0.09); }
 .ik-lab .lab-tools button[aria-expanded="true"],
 .ik-lab :is(.lab-buttons,.swarm-controls,.evolve-controls,.slam-controls) button[aria-pressed="true"],
 #evolveSpeeds button[aria-pressed="true"], #slamSpeeds button[aria-pressed="true"],
 #evolveObstacles[aria-pressed="true"] {
   color: var(--lit);
-  border-color: color-mix(in srgb, var(--instrument) 48%, #2e3340);
-  background: color-mix(in srgb, var(--instrument) 14%, #151921);
+  border-color: color-mix(in oklab, var(--instrument) 54%, #2a313f);
+  background: color-mix(in oklab, var(--instrument) 15%, #141821);
 }
-.ik-lab :is(.lab-caption,.lab-hud .lab-readings,#evolveBaseline) { border-color: #343944; }
+.ik-lab :is(.lab-caption,.lab-hud .lab-readings,#evolveBaseline) { border-color: rgba(255, 255, 255, 0.09); }
 .swarm-sliders input { accent-color: var(--tone-swarm); }
 .evolve-outputs > div::after { background: var(--tone-evolve); }
-.evolve-brain figcaption span { color: #ced0df; }
-.lab-surface { --field-glow: #2a241c; }
-.swarm-field { --field-glow: #19282d; --field-dot: #6ed9f538; }
-.evolve-stage { --field-glow: #282233; --field-dot: #c7a4ff38; }
-.slam-stage { --field-glow: #172929; }
+.evolve-brain figcaption span { color: #c8cfdd; }
+.lab-surface { --field-glow: #1d1913; }
+.swarm-field { --field-glow: #111e24; --field-dot: #2ee4f72e; }
+.evolve-stage { --field-glow: #1b1726; --field-dot: #c08cff2e; }
+.slam-stage { --field-glow: #10201d; }
 .ik-lab .swarm-field, .ik-lab .evolve-stage {
-  background-color: #0f1219;
-  background-image: radial-gradient(circle,var(--field-dot) .75px,transparent 1px),
-    linear-gradient(#9daec309 1px,transparent 1px),linear-gradient(90deg,#9daec309 1px,transparent 1px),
-    radial-gradient(ellipse at 49% 55%,var(--field-glow),transparent 76%);
-  background-size: 18px 18px,90px 90px,90px 90px,100% 100%;
+  background-color: #0b0e13;
+  background-image: radial-gradient(circle, var(--field-dot) .75px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    radial-gradient(ellipse at 49% 55%, var(--field-glow), transparent 74%);
+  background-size: 18px 18px, 90px 90px, 90px 90px, 100% 100%;
 }
-.ik-lab .slam-stage { background: radial-gradient(ellipse at 45% 55%,var(--field-glow),#11171b 70%); }
-#slamProgress { background: #303f43; }
-#slamProgress::-webkit-progress-bar { background: #303f43; }
+.ik-lab .slam-stage { background: radial-gradient(ellipse at 45% 55%, var(--field-glow), #0b0f13 70%); }
+#slamProgress { background: #232d32; }
+#slamProgress::-webkit-progress-bar { background: #232d32; }
 #slamProgress::-webkit-progress-value { background: var(--tone-slam); }
 #slamProgress::-moz-progress-bar { background: var(--tone-slam); }
-.slam-key .key-floor { background-color: #203131; border-color: #56726d; }
-.slam-key .key-wall { background-color: #526d69; border-color: #a4cfc1; }
-.slam-key .key-frontier { background: #71dec4; }
+.slam-key .key-floor { background-color: #192626; border-color: #46615d; }
+.slam-key .key-wall { background-color: #455e5a; border-color: #95cbbe; }
+.slam-key .key-frontier { background: var(--tone-slam); }
 @media (max-width: 360px) {
   .lab-buttons button { padding-inline: 8px; }
 }

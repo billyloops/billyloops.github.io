@@ -1,4 +1,10 @@
 const fieldNotes = {
+  llm: {
+    title: 'LLM notes',
+    running: 'This small demo splits text into pieces. Three hand-built attention heads weigh earlier pieces in different ways. The next-token scores come from local examples. The sampler turns those scores into real probabilities.',
+    surprise: 'Turning up Temperature gives the less likely words more of a chance. Lower Top-P far enough and only one choice survives, even when the chart shows several.',
+    tryIt: 'Choose the terminal prompt and tap “it”. Compare Context with Grammar. Then raise Temperature, set Top-P to 1, and step a few times to see where the sentence goes.'
+  },
   arm: {
     title: 'Arm IK notes',
     running: 'The arm starts at the point you want the claw to reach and works backward, finding an angle for each of its four joints as you move.',
@@ -56,5 +62,14 @@ export function initLabNotes(dialog) {
     title.focus({preventScroll: true});
   });
   find('labNotesClose').addEventListener('click', dismiss);
+
+  // Light-dismiss when clicking anywhere outside the Notes drawer inside the Lab modal
+  dialog.addEventListener('pointerdown', e => {
+    if (drawer.hidden) return;
+    if (e.target instanceof Node && !drawer.contains(e.target) && !toggle.contains(e.target)) {
+      close();
+    }
+  });
+
   return {select, close, dismiss};
 }

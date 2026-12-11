@@ -5,6 +5,7 @@ export { copyText };
 
 const files = [
   ['signal.json','/assets/signal.json'], ['signal_history.json','/assets/signal_history.json'],
+  ['pulse_24h.json','/assets/pulse_24h.json'], ['feed.json','/feed.json'],
   ['llms.txt','/llms.txt'], ['agent.json','/.well-known/agent.json']
 ];
 
@@ -33,7 +34,7 @@ function highlight(text, json) {
   return fragment;
 }
 
-export function initPalette({visibility,openLab,openArchive,toggleSound,toggleMotion,soundOn,motionOn,openX,email}) {
+export function initPalette({visibility,openLab,openArchive,jumpToPulse,toggleSound,toggleSfx,toggleMotion,soundOn,sfxOn,motionOn,openX,email}) {
   const id=name=>document.getElementById(name);
   const dialog=id('cmdPalette'), pill=id('cmdPill'), input=id('cmdSearch'), list=id('cmdList');
   const browse=id('cmdBrowse'), inspector=id('cmdInspector'), code=id('cmdCode'), copy=id('cmdCopy');
@@ -43,10 +44,12 @@ export function initPalette({visibility,openLab,openArchive,toggleSound,toggleMo
     return {group:'Explore',label,mode,run:()=>explore(()=>openLab(mode,opener))};
   }
   const commands=[
-    labCommand('arm','Open Robotic Arm Lab'),
-    labCommand('swarm','Open Swarm Playground'),
+    labCommand('llm','Open How LLMs Think Lab'),
     labCommand('evolve','Open LiDAR Evolution Lab'),
+    labCommand('swarm','Open Swarm Playground'),
     labCommand('slam','Open LiDAR SLAM Lab'),
+    labCommand('arm','Open Robotic Arm Lab'),
+    {group:'Explore',label:'Jump to 24h AI Pulse',tone:'signal',mark:'◉',run:()=>explore(jumpToPulse)},
     {group:'Explore',label:'Open Signal Archive',tone:'signal',mark:'↗',run:()=>explore(openArchive)},
     {group:'Share',label:'Copy Direct Link to Current View',mark:'↗',run:async()=>{
       const copied=await copyViewLink();
@@ -60,6 +63,9 @@ export function initPalette({visibility,openLab,openArchive,toggleSound,toggleMo
     {group:'Controls & Connect',label:'Toggle Ambient Sound',mark:'♪',state:soundOn,run:async()=>{
       await toggleSound(); if (dialog.open) {render();message(soundOn()?'Ambient sound on.':'Ambient sound off.');}
     }},
+    ...(toggleSfx && sfxOn ? [{group:'Controls & Connect',label:'Toggle UI Sound Effects',mark:'◈',state:sfxOn,run:()=>{
+      toggleSfx(); if (dialog.open) {render();message(sfxOn()?'UI sound effects on.':'UI sound effects off.');}
+    }}] : []),
     {group:'Controls & Connect',label:'Toggle Hero Motion',mark:'◌',state:motionOn,run:()=>{
       toggleMotion();render();message(motionOn()?'Hero motion on.':'Hero motion paused.');
     }},

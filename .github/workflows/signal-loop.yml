@@ -26,7 +26,7 @@ concurrency:
 jobs:
   run-signal-loop:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -38,7 +38,10 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Execute 2-pass Gemini AI & Robotics Signal Loop
+      - name: Check Pulse & Agent Beacon curation
+        run: python3 -m unittest discover -s tests -p 'test_*.py'
+
+      - name: Curate Current Signal and the 24h AI Pulse
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           SCOUT_JSON: ${{ github.event.inputs.scout_json || '' }}
@@ -52,12 +55,12 @@ jobs:
         run: |
           git config user.name "Billy Loops"
           git config user.email "github@billyloops.com"
-          git add assets/signal.json assets/signal_history.json llms.txt .well-known/agent.json
+          git add assets/signal.json assets/signal_history.json assets/pulse_24h.json llms.txt .well-known/agent.json feed.json
           if git diff --cached --quiet; then
             echo "No changes to commit."
             exit 0
           fi
-          git commit -m "chore(loop): update live AI & robotics signal"
+          git commit -m "chore(loop): refresh AI signal and 24h pulse"
           git pull --rebase origin main
           git push origin main
           gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent

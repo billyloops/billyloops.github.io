@@ -4,20 +4,47 @@ import { initLabNotes } from './lab-notes.js';
 
 export function initLab({motionAllowed, onVisibilityChange, onViewChange, playSound}) {
   const id = name => document.getElementById(name);
-  const dialog=id('ikLab'), launcher=id('labToggle');
+  const dialog = id('ikLab'), launcher = id('labToggle');
   const notes = initLabNotes(dialog);
+  let queuedOptions = null;
+
   function lazySimulation(name, load, readyText) {
-    let sim, loading;
+    let sim, loading, pendingPrompt = null;
     return {
+      setPrompt(text) {
+        if (sim?.setPrompt) sim.setPrompt(text);
+        else pendingPrompt = text;
+      },
+      hashSuffix() {
+        if (sim?.hashSuffix) return sim.hashSuffix();
+        return pendingPrompt ? '&prompt=' + encodeURIComponent(pendingPrompt.trim().slice(0, 140)) : '';
+      },
       activate() {
-        if (sim) return sim.activate();
+        if (sim) {
+          if (pendingPrompt !== null && sim.setPrompt) {
+            const p = pendingPrompt;
+            pendingPrompt = null;
+            sim.setPrompt(p);
+          }
+          return sim.activate();
+        }
         if (loading) return;
         const panel = id(name + 'Panel'), hint = id(name + 'Hint');
         panel.setAttribute('aria-busy', 'true');
         hint.textContent = 'Loading the lab…';
         loading = load().then(create => {
-          sim = create({motionAllowed, playSound});
-          hint.textContent = readyText;
+          sim = create({
+            motionAllowed,
+            playSound,
+            onStateChange: () => { if (dialog.open && running === name) onViewChange(name); }
+          });
+          if (pendingPrompt !== null && sim.setPrompt) {
+            const p = pendingPrompt;
+            pendingPrompt = null;
+            sim.setPrompt(p);
+          } else {
+            hint.textContent = readyText;
+          }
           // The visitor may have switched tabs or opened the palette during the import.
           if (running === name) sim.activate();
         }).catch(() => {
@@ -26,87 +53,140 @@ export function initLab({motionAllowed, onVisibilityChange, onViewChange, playSo
         }).finally(() => panel.removeAttribute('aria-busy'));
       },
       async ready() { await loading; return Boolean(sim); },
+      snapshot() { return sim?.snapshot?.(); },
       deactivate() { sim?.deactivate(); },
       updateMotion() { sim?.updateMotion(); }
     };
   }
-  const modes={
-    arm:{ tab:id('armTab'), panel:id('armPanel'), canvas:id('armCanvas'), title:'Robotic arm lab',
-      help:'Move to aim. Click or tap to grab and drop.', sim:initArmLab({motionAllowed,playSound}) },
-    swarm:{ tab:id('swarmTab'), panel:id('swarmPanel'), canvas:id('swarmCanvas'), title:'Swarm playground',
-      help:'Watch each bot follow its neighbors and find a way around walls.', sim:initSwarmLab({motionAllowed,playSound}) },
+
+  const modes = {
+    llm: {
+      tab: id('llmTab'), panel: id('llmPanel'), canvas: id('llmCanvas'), title: 'How LLMs Think',
+      help: 'Pick a token to trace its connections. Then sample what comes next.',
+      sim: lazySimulation('llm', () => import('./llm-lab.js').then(m => m.initLlmLab), '')
+    },
     evolve: {
       tab: id('evolveTab'), panel: id('evolvePanel'), canvas: id('evolveCanvas'), title: 'LiDAR rover lab',
       help: 'Each rover gets five distance readings. The best drivers pass on their settings.',
       sim: lazySimulation('evolve', () => import('./evolve-lab.js').then(m => m.initEvolveLab), 'The amber rover leads this run.')
     },
+    swarm: {
+      tab: id('swarmTab'), panel: id('swarmPanel'), canvas: id('swarmCanvas'), title: 'Swarm playground',
+      help: 'Watch each bot follow its neighbors and find a way around walls.',
+      sim: initSwarmLab({motionAllowed, playSound})
+    },
     slam: {
       tab: id('slamTab'), panel: id('slamPanel'), canvas: id('slamCanvas'), title: 'LiDAR room map',
       help: 'Each scan reveals more floor. The rover heads for the edge of its map.',
       sim: lazySimulation('slam', () => import('./slam-lab.js').then(m => m.initSlamLab), 'Tap mapped floor to set a waypoint.')
+    },
+    arm: {
+      tab: id('armTab'), panel: id('armPanel'), canvas: id('armCanvas'), title: 'Robotic arm lab',
+      help: 'Move to aim. Click or tap to grab and drop.',
+      sim: initArmLab({motionAllowed, playSound})
     }
   };
   const order = Object.keys(modes);
-  const defaultMode = 'evolve';
-  let selected=defaultMode, running=null, covered=false, opener=launcher;
+  const defaultMode = 'llm';
+  let selected = defaultMode, running = null, covered = false, opener = launcher;
   let activation = 0;
 
   function sync() {
-    const next=dialog.open && !covered && !document.hidden ? selected : null;
-    if (next===running) return;
+    const next = dialog.open && !covered && !document.hidden ? selected : null;
+    if (next === running) {
+      if (queuedOptions?.prompt && running === 'llm') {
+        const p = queuedOptions.prompt;
+        queuedOptions = null;
+        modes.llm.sim.setPrompt?.(p);
+      }
+      return;
+    }
     activation++;
     if (running) modes[running].sim.deactivate();
-    running=next;
-    if (running) modes[running].sim.activate();
-  }
-  function select(name, audible=true) {
-    const changed=selected!==name;
-    selected=name;
-    dialog.dataset.mode=name;
-    for (const [key,m] of Object.entries(modes)) {
-      m.panel.hidden=key!==name;
-      m.tab.tabIndex=key===name ? 0 : -1;
-      m.tab.setAttribute('aria-selected', String(key===name));
+    running = next;
+    if (running) {
+      if (queuedOptions?.prompt && running === 'llm') {
+        const p = queuedOptions.prompt;
+        queuedOptions = null;
+        modes.llm.sim.setPrompt?.(p);
+      }
+      modes[running].sim.activate();
     }
-    id('labTitle').textContent=modes[name].title;
-    id('labHelp').textContent=modes[name].help;
+  }
+
+  function applySelect(name) {
+    dialog.dataset.mode = name;
+    for (const [key, m] of Object.entries(modes)) {
+      m.panel.hidden = key !== name;
+      m.tab.tabIndex = key === name ? 0 : -1;
+      m.tab.setAttribute('aria-selected', String(key === name));
+    }
+    id('labTitle').textContent = modes[name].title;
+    id('labHelp').textContent = modes[name].help;
     notes.select(name);
+  }
+
+  function select(name, audible = true) {
+    const changed = selected !== name;
+    selected = name;
+    if (changed && dialog.open && motionAllowed() && 'startViewTransition' in Element.prototype) {
+      const shell = dialog.querySelector('.lab-shell');
+      const vt = shell.startViewTransition(() => applySelect(name));
+      vt.ready.catch(() => {});
+    } else {
+      applySelect(name);
+    }
     sync();
     if (dialog.open) onViewChange(name);
     if (changed && audible) playSound('tick');
   }
 
-  function open(name=defaultMode, trigger=launcher) {
+  function open(name = defaultMode, trigger = launcher, options = undefined) {
     if (!Object.hasOwn(modes, name)) return false;
+    if (options?.prompt && name === 'llm') queuedOptions = options;
     if (!dialog.open) {
-      opener=trigger; select(name,false); dialog.showModal();
-      launcher.setAttribute('aria-expanded','true');
+      opener = trigger || launcher;
+      select(name, false);
+      dialog.showModal();
+      launcher.setAttribute('aria-expanded', 'true');
       onViewChange(name);
-      onVisibilityChange(); sync();
-    } else select(name);
-    modes[name].canvas.focus({preventScroll:true});
+      onVisibilityChange();
+      sync();
+    } else {
+      select(name);
+      if (queuedOptions?.prompt && name === 'llm') {
+        const p = queuedOptions.prompt;
+        queuedOptions = null;
+        modes.llm.sim.setPrompt?.(p);
+        onViewChange(name);
+      }
+    }
+    modes[name].canvas.focus({preventScroll: true});
     return true;
   }
-  function close(restore=true) {
+
+  function close(restore = true) {
     if (!dialog.open) return;
     notes.close();
-    dialog.close(); sync(); modes.arm.sim.endSession();
-    launcher.setAttribute('aria-expanded','false');
+    dialog.close();
+    sync();
+    modes.arm.sim.endSession();
+    launcher.setAttribute('aria-expanded', 'false');
     onViewChange(null);
     onVisibilityChange();
     if (restore) {
       const target = opener?.isConnected && !opener.closest('[hidden],[inert]') ? opener : launcher;
-      target.focus({preventScroll:true});
+      target.focus({preventScroll: true});
     }
   }
 
-  launcher.addEventListener('click',()=>open());
-  id('labClose').addEventListener('click',()=>close());
-  dialog.addEventListener('cancel',e=>{e.preventDefault();if (!notes.dismiss()) close();});
-  for (const [name,m] of Object.entries(modes)) {
-    m.tab.addEventListener('click',()=>select(name));
-    m.tab.addEventListener('keydown',e=>{
-      if (!['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) return;
+  launcher.addEventListener('click', () => open());
+  id('labClose').addEventListener('click', () => close());
+  dialog.addEventListener('cancel', e => { e.preventDefault(); if (!notes.dismiss()) close(); });
+  for (const [name, m] of Object.entries(modes)) {
+    m.tab.addEventListener('click', () => select(name));
+    m.tab.addEventListener('keydown', e => {
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
       e.preventDefault();
       const offset = e.key === 'ArrowLeft' ? -1 : 1;
       const adjacent = order[(order.indexOf(name) + offset + order.length) % order.length];
@@ -115,12 +195,31 @@ export function initLab({motionAllowed, onVisibilityChange, onViewChange, playSo
       modes[next].tab.focus();
     });
   }
-  document.addEventListener('visibilitychange',sync);
+
+  // Numeric shortcuts 1-5 switch Lab modes when not editing an input
+  dialog.addEventListener('keydown', e => {
+    if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
+    const editing = e.target instanceof Element && (e.target.closest('input,textarea,select') || e.target.isContentEditable);
+    if (editing) return;
+    const idx = Number(e.key) - 1;
+    if (idx >= 0 && idx < order.length) {
+      e.preventDefault();
+      select(order[idx]);
+      modes[order[idx]].canvas.focus({preventScroll: true});
+    }
+  });
+
+  document.addEventListener('visibilitychange', sync);
   return {
     open,
     close,
     get mode() { return selected; },
+    get hash() {
+      const suffix = selected === 'llm' ? (modes.llm.sim.hashSuffix?.() || '') : '';
+      return '#lab=' + selected + suffix;
+    },
     get isOpen() { return dialog.open; },
+    snapshot() { return modes[running]?.sim.snapshot?.(); },
     async ready() {
       if (!running) return false;
       const session = activation, sim = modes[running].sim;

@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """
-Billy Loops — AI Development Signal Loop
+Billy Loops — AI Development Signal Loop & Agent Beacon Publisher
 Runs via GitHub Actions every 6 hours (zero external pip dependencies).
 
 Loop Stages:
-  1. SENSE:   Pulls fresh papers from arXiv (cs.AI, cs.CL, cs.LG) and Hugging Face Daily Papers.
-  2. CURATE:  Gemini Pass 1 shortlists two concrete advances in models, agents, or AI tools.
-  3. VERIFY:  Gemini Pass 2 critiques the shortlist, locks the verified feed URL by ID, and writes a crisp builder note.
-  4. ACT:     Updates assets/signal.json, /llms.txt, and /.well-known/agent.json.
+  1. SENSE:   Pulls fresh papers & releases from arXiv, Hugging Face, and first-party AI feeds.
+  2. CURATE:  Gemini Pass 1 shortlists concrete advances in models, agents, or AI tools.
+  3. VERIFY:  Gemini Pass 2 critiques the shortlist with structured JSON schema and writes a crisp builder note.
+  4. PULSE:   Refreshes the 5-story 24h AI Pulse radar digest (assets/pulse_24h.json).
+  5. BEACON:  Atomically syncs /llms.txt, /.well-known/agent.json, and /feed.json (Strict OpSec).
 """
 
 from __future__ import annotations
@@ -27,17 +28,73 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SIGNAL_PATH = ROOT / "assets" / "signal.json"
 HISTORY_PATH = ROOT / "assets" / "signal_history.json"
+PULSE_PATH = ROOT / "assets" / "pulse_24h.json"
 HISTORY_FIELDS = (
     "loop_number", "updated_at", "category", "headline",
     "builder_note", "source_label", "source_url", "engine",
 )
 LLMS_TXT_PATH = ROOT / "llms.txt"
 AGENT_JSON_PATH = ROOT / ".well-known" / "agent.json"
+FEED_JSON_PATH = ROOT / "feed.json"
 
-USER_AGENT = "BillyLoopsSignalAgent/1.0 (+https://billyloops.com)"
+USER_AGENT = "BillyLoopsSignalAgent/1.1 (+https://billyloops.com)"
 GEMINI_MODELS = [
     os.environ.get("GEMINI_MODEL", "").strip() or "gemini-3.5-flash-lite",
+    "gemini-2.5-flash",
 ]
+
+INTERACTIVE_LABS = [
+    {
+        "id": "llm",
+        "name": "How LLMs Think",
+        "url": "https://billyloops.com/#lab=llm",
+        "focus": "Tokenization, 3-head causal self-attention arcs, Temperature, Top-P, and Shannon entropy sampling.",
+    },
+    {
+        "id": "evolve",
+        "name": "LiDAR Neuroevolution Lab",
+        "url": "https://billyloops.com/#lab=evolve",
+        "focus": "28 rovers evolving a 5->6->2 neural network from scratch using five LiDAR distance rays.",
+    },
+    {
+        "id": "swarm",
+        "name": "Decentralized Swarm Playground",
+        "url": "https://billyloops.com/#lab=swarm",
+        "focus": "52 autonomous agents navigating user-drawn walls via local separation, alignment, and goal pull.",
+    },
+    {
+        "id": "slam",
+        "name": "LiDAR Room Mapping & A* Lab",
+        "url": "https://billyloops.com/#lab=slam",
+        "focus": "56-ray occupancy grid mapping, frontier detection, and real-time A* path planning.",
+    },
+    {
+        "id": "arm",
+        "name": "Inverse Kinematics Arm Lab",
+        "url": "https://billyloops.com/#lab=arm",
+        "focus": "4-joint real-time inverse kinematics solver with obstacle avoidance and cube stacking.",
+    },
+]
+
+PASS1_SCHEMA = {
+    "type": "OBJECT",
+    "properties": {
+        "shortlist_ids": {"type": "ARRAY", "items": {"type": "INTEGER"}},
+        "rationale": {"type": "STRING"},
+    },
+    "required": ["shortlist_ids", "rationale"],
+}
+
+PASS2_SCHEMA = {
+    "type": "OBJECT",
+    "properties": {
+        "winner_id": {"type": "INTEGER"},
+        "category": {"type": "STRING"},
+        "headline": {"type": "STRING"},
+        "builder_note": {"type": "STRING"},
+    },
+    "required": ["winner_id", "category", "headline", "builder_note"],
+}
 
 ARXIV_URL = (
     "https://export.arxiv.org/api/query?"
@@ -57,6 +114,21 @@ ROBOTICS_AI_KEYWORDS = {
 
 def clean_ws(text: str) -> str:
     return re.sub(r"\s+", " ", (text or "")).strip()
+
+
+def normalize_category(cat: str) -> str:
+    cleaned = clean_ws(cat)
+    if not cleaned or cleaned.lower() == "robotics":
+        return "AI Research"
+    return cleaned[:32]
+
+
+def atomic_write_text(target: Path, content: str) -> None:
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=target.parent) as folder:
+        draft = Path(folder) / target.name
+        draft.write_text(content, encoding="utf-8", newline="\n")
+        draft.replace(target)
 
 
 def http_get(url: str, timeout: int = 20) -> bytes:
@@ -117,13 +189,18 @@ def fetch_hf_candidates() -> list[dict]:
     return items
 
 
-def load_previous_state() -> dict:
-    if SIGNAL_PATH.exists():
+def load_json_file(path: Path) -> dict | None:
+    if path.exists():
         try:
-            return json.loads(SIGNAL_PATH.read_text(encoding="utf-8"))
+            data = json.loads(path.read_text(encoding="utf-8"))
+            return data if isinstance(data, dict) else None
         except Exception:
-            pass
-    return {"loop_number": 0, "recent_urls": []}
+            return None
+    return None
+
+
+def load_previous_state() -> dict:
+    return load_json_file(SIGNAL_PATH) or {"loop_number": 0, "recent_urls": []}
 
 
 def write_signal_history(previous: dict, current: dict) -> None:
@@ -143,22 +220,23 @@ def write_signal_history(previous: dict, current: dict) -> None:
             continue
         number = entry["loop_number"]
         if type(number) is int and number > 0 and number not in by_loop:
-            by_loop[number] = {key: entry[key] for key in HISTORY_FIELDS}
+            item = {key: entry[key] for key in HISTORY_FIELDS}
+            item["category"] = normalize_category(str(item["category"]))
+            by_loop[number] = item
     newest = [by_loop[number] for number in sorted(by_loop, reverse=True)[:30]]
-    content = json.dumps(newest, indent=2, ensure_ascii=False) + "\n"
-    with tempfile.TemporaryDirectory(dir=HISTORY_PATH.parent) as folder:
-        draft = Path(folder) / HISTORY_PATH.name
-        draft.write_text(content, encoding="utf-8", newline="\n")
-        draft.replace(HISTORY_PATH)
+    atomic_write_text(HISTORY_PATH, json.dumps(newest, indent=2, ensure_ascii=False) + "\n")
 
 
-def call_gemini_json(api_key: str, prompt: str) -> dict | None:
+def call_gemini_json(api_key: str, prompt: str, schema: dict | None = None) -> dict | None:
+    gen_config: dict = {
+        "temperature": 0.35,
+        "responseMimeType": "application/json",
+    }
+    if schema:
+        gen_config["responseSchema"] = schema
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {
-            "temperature": 0.35,
-            "responseMimeType": "application/json",
-        },
+        "generationConfig": gen_config,
     }
     body = json.dumps(payload).encode("utf-8")
 
@@ -205,7 +283,6 @@ def heuristic_pick(candidates: list[dict]) -> dict | None:
     category = "AI Research"
     for item in candidates:
         title, summary = item["title"].lower(), item["summary"].lower()
-        # A topic in the title counts more than an incidental mention in the abstract.
         scores = {
             topic: 3 * bool(re.search(pattern, title)) + bool(re.search(pattern, summary))
             for topic, pattern in ROBOTICS_AI_KEYWORDS.items()
@@ -252,7 +329,6 @@ def run_agentic_selection(candidates: list[dict], api_key: str) -> dict | None:
     indexed = [{"id": idx, **item} for idx, item in enumerate(candidates)]
     compact_list = json.dumps(indexed, ensure_ascii=False, indent=2)
 
-    # Pass 1: Curator shortlists top 2 candidates
     pass1_prompt = f"""You pick stories for the Current Signal card on billyloops.com.
 Billy Loops follows AI development and shares what he's learning as he builds with models, agents, and practical AI tools.
 
@@ -272,21 +348,20 @@ Return strict JSON with this schema:
 }}"""
 
     shortlist_candidates = indexed
-    p1 = call_gemini_json(api_key, pass1_prompt) if api_key else None
+    p1 = call_gemini_json(api_key, pass1_prompt, PASS1_SCHEMA) if api_key else None
     if isinstance(p1, dict) and isinstance(p1.get("shortlist_ids"), list):
         valid_ids = {c["id"] for c in indexed}
         picked_ids = [i for i in p1["shortlist_ids"] if isinstance(i, int) and i in valid_ids]
         if picked_ids:
             shortlist_candidates = [c for c in indexed if c["id"] in picked_ids]
 
-    # Pass 2: Critic verifies winner by ID and writes crisp, zero-hype builder take
     pass2_prompt = f"""You edit the Current Signal card for billyloops.com.
 Pick one concrete advance in AI development from the shortlist. Write like Billy, a curious builder explaining to a friend what a model, agent, or tool can do.
 Use everyday language and stick to what the source shows. Don't claim expertise or imply Billy tried it himself.
 
 Rules:
 - Choose `winner_id` strictly from the provided shortlist IDs.
-- `category`: Use 1-3 plain words, such as "AI Models", "AI Agents", "AI Tools", "Reasoning", or "Open Models".
+- `category`: Use 1-3 plain words, such as "AI Models", "AI Agents", "AI Tools", "Reasoning", or "Open Models". Never use "Robotics" alone.
 - `headline`: Say what it actually does in plain English in <= 74 characters. No jargon, clickbait, or trailing period.
 - `builder_note`: In 1-2 plain-English sentences (<= 175 characters total), say what it does and why it's worth watching or learning from.
   Skip buzzwords like "revolutionary", "game-changer", and "synergy".
@@ -302,16 +377,16 @@ Return strict JSON:
   "builder_note": "<string>"
 }}"""
 
-    p2 = call_gemini_json(api_key, pass2_prompt) if api_key else None
+    p2 = call_gemini_json(api_key, pass2_prompt, PASS2_SCHEMA) if api_key else None
     if isinstance(p2, dict) and isinstance(p2.get("winner_id"), int):
         by_id = {c["id"]: c for c in shortlist_candidates}
         winner = by_id.get(p2["winner_id"])
         headline = clean_ws(str(p2.get("headline", "")))[:78]
         note = clean_ws(str(p2.get("builder_note", "")))[:190]
-        category = clean_ws(str(p2.get("category", "AI Research")))[:32]
+        category = normalize_category(str(p2.get("category", "AI Research")))
         if winner and headline and note:
             return {
-                "category": category or "AI Research",
+                "category": category,
                 "headline": headline,
                 "builder_note": note,
                 "source_label": winner["source_label"],
@@ -322,63 +397,183 @@ Return strict JSON:
     return heuristic_pick(candidates)
 
 
-def write_llms_txt(signal: dict) -> None:
-    content = f"""# Billy Loops
+def build_llms_txt(signal: dict, pulse: dict | None = None) -> str:
+    pulse_lines = ""
+    if isinstance(pulse, dict) and isinstance(pulse.get("stories"), list) and pulse["stories"]:
+        theme = clean_ws(str(pulse.get("edition_theme", "")))
+        header_meta = f"- **Scan Updated (UTC):** {pulse.get('updated_at', 'LIVE')}"
+        if theme:
+            header_meta += f"\n- **Edition Pattern:** {theme}"
+        rows = []
+        for s in pulse["stories"][:5]:
+            rows.append(
+                f"{s['rank']}. **[{s['headline']}]({s['source_url']})** "
+                f"(*{s['category']}* · {s['source_name']} · Impact {s['impact_score']}) — {s['why_it_matters']}"
+            )
+        pulse_lines = "\n## 24h AI Pulse (Top 5 Rolling Digest)\n" + header_meta + "\n" + "\n".join(rows) + "\n"
 
-> Learning and building with AI in public. I follow what's new in models and agents and share what I learn along the way.
+    labs_lines = "\n".join(
+        f"- **[{lab['name']}]({lab['url']}):** {lab['focus']}" for lab in INTERACTIVE_LABS
+    )
+
+    return f"""# Billy Loops
+
+> Building with AI. Learning in public. I follow new models, experiment with agents, and put practical AI tools to work on everyday tasks.
 
 ## Identity & Focus
 - **Name:** Billy Loops
 - **Website:** https://billyloops.com
-- **Focus Areas:** AI development, models, practical AI agents and tools, and small experiments I can share.
-- **Status:** I'm trying new tools and taking notes on what works, what surprised me, and what I want to build next.
+- **Focus Areas:** AI development, language and multimodal models, practical AI agents and tools, and interactive browser experiments.
+- **Status:** Trying new models and tools in public—sharing plain-English notes on what works, what surprised me, and what I want to build next.
 
 ## Live Autonomous Signal (Loop #{signal['loop_number']})
 - **Updated (UTC):** {signal['updated_at']}
-- **Category:** {signal['category']}
+- **Category:** {normalize_category(str(signal['category']))}
 - **Watching:** [{signal['headline']}]({signal['source_url']}) ({signal['source_label']})
 - **Builder Note:** {signal['builder_note']}
+{pulse_lines}
+## Interactive AI Labs (Zero-Dependency Browser Experiments)
+{labs_lines}
 
-## Connect
+## Machine Feeds & Connect
 - **X (Twitter):** https://x.com/billyloopsdev (@billyloopsdev)
 - **Email:** mailto:billy@billyloops.com
 - **Machine Agent Card:** https://billyloops.com/.well-known/agent.json
-- **Live Signal JSON:** https://billyloops.com/assets/signal.json
+- **24h AI Pulse JSON:** https://billyloops.com/assets/pulse_24h.json
+- **Current Signal JSON:** https://billyloops.com/assets/signal.json
+- **Signal History JSON:** https://billyloops.com/assets/signal_history.json
+- **JSON Feed 1.1:** https://billyloops.com/feed.json
 """
-    LLMS_TXT_PATH.write_text(content, encoding="utf-8")
 
 
-def write_agent_card(signal: dict) -> None:
-    AGENT_JSON_PATH.parent.mkdir(parents=True, exist_ok=True)
-    card = {
+def build_agent_card(signal: dict, pulse: dict | None = None) -> dict:
+    card: dict = {
         "schema": "https://billyloops.com/.well-known/agent.json",
+        "version": "1.1",
         "name": "Billy Loops",
-        "tagline": "Learning and building with AI in public.",
-        "description": "I follow new AI models, try practical agents and tools, and share what I learn as I build.",
+        "tagline": "Building with AI. Learning in public.",
+        "description": "I follow new AI models, build with agents, try practical AI tools on everyday tasks, and publish interactive browser labs.",
         "url": "https://billyloops.com/",
+        "endpoints": {
+            "llms_txt": "https://billyloops.com/llms.txt",
+            "pulse_24h": "https://billyloops.com/assets/pulse_24h.json",
+            "current_signal": "https://billyloops.com/assets/signal.json",
+            "signal_history": "https://billyloops.com/assets/signal_history.json",
+            "json_feed": "https://billyloops.com/feed.json",
+        },
         "llms_txt": "https://billyloops.com/llms.txt",
         "signal_feed": "https://billyloops.com/assets/signal.json",
+        "pulse_feed": "https://billyloops.com/assets/pulse_24h.json",
+        "json_feed": "https://billyloops.com/feed.json",
         "interests": [
-            "AI Development & Models",
-            "Practical AI Agents & Tools",
-            "Open Models & AI Evals",
-            "Learning & Building in Public",
+            "AI Development & Frontier Models",
+            "Practical AI Agents & Tool Use",
+            "Open-Weight Models & AI Evals",
+            "Interactive AI Visual Explanations",
         ],
         "contact": {
             "x": "https://x.com/billyloopsdev",
+            "handle": "@billyloopsdev",
             "email": "billy@billyloops.com",
         },
+        "interactive_labs": INTERACTIVE_LABS,
         "current_signal": {
             "loop_number": signal["loop_number"],
             "updated_at": signal["updated_at"],
-            "category": signal["category"],
+            "category": normalize_category(str(signal["category"])),
             "headline": signal["headline"],
             "builder_note": signal["builder_note"],
             "source_label": signal["source_label"],
             "source_url": signal["source_url"],
         },
     }
-    AGENT_JSON_PATH.write_text(json.dumps(card, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    if isinstance(pulse, dict) and isinstance(pulse.get("stories"), list) and pulse["stories"]:
+        card["pulse_24h"] = {
+            "updated_at": pulse.get("updated_at"),
+            "next_scan_at": pulse.get("next_scan_at"),
+            "edition_theme": pulse.get("edition_theme", ""),
+            "stories": [
+                {
+                    "rank": s["rank"],
+                    "category": s["category"],
+                    "headline": s["headline"],
+                    "why_it_matters": s["why_it_matters"],
+                    "impact_score": s["impact_score"],
+                    "source_name": s["source_name"],
+                    "source_url": s["source_url"],
+                    "published_at": s["published_at"],
+                }
+                for s in pulse["stories"][:5]
+            ],
+        }
+    return card
+
+
+def build_json_feed(signal: dict, pulse: dict | None = None) -> dict:
+    items: list[dict] = []
+    if signal.get("headline") and signal.get("source_url"):
+        items.append(
+            {
+                "id": f"https://billyloops.com/#signal-loop-{signal.get('loop_number', 1)}",
+                "url": "https://billyloops.com/#signal",
+                "external_url": signal["source_url"],
+                "title": f"[Signal #{signal.get('loop_number', 1)}] {signal['headline']}",
+                "content_text": f"{signal.get('builder_note', '')} ({signal.get('source_label', '')})",
+                "date_published": signal.get("updated_at"),
+                "tags": [normalize_category(str(signal.get("category", "AI Research")))],
+            }
+        )
+    if isinstance(pulse, dict) and isinstance(pulse.get("stories"), list):
+        scan_stamp = pulse.get("updated_at", "")
+        for s in pulse["stories"][:5]:
+            items.append(
+                {
+                    "id": f"https://billyloops.com/#pulse-{scan_stamp}-rank-{s['rank']}",
+                    "url": "https://billyloops.com/#pulse",
+                    "external_url": s["source_url"],
+                    "title": f"[24h Pulse #{s['rank']}] {s['headline']}",
+                    "content_text": f"{s['what_happened']} Why it matters: {s['why_it_matters']} (Source: {s['source_name']})",
+                    "date_published": s["published_at"],
+                    "tags": [s["category"]],
+                }
+            )
+    return {
+        "version": "https://jsonfeed.org/version/1.1",
+        "title": "Billy Loops — Live AI Signal & 24h Pulse",
+        "home_page_url": "https://billyloops.com/",
+        "feed_url": "https://billyloops.com/feed.json",
+        "description": "Autonomous 6-hour AI development signal and 24-hour news scan with plain-English builder notes.",
+        "authors": [{"name": "Billy Loops", "url": "https://x.com/billyloopsdev"}],
+        "language": "en-US",
+        "items": items,
+    }
+
+
+def sync_agent_beacons(
+    signal: dict | None = None,
+    pulse: dict | None = None,
+    llms_path: Path = LLMS_TXT_PATH,
+    agent_path: Path = AGENT_JSON_PATH,
+    feed_path: Path = FEED_JSON_PATH,
+) -> None:
+    sig = signal or load_json_file(SIGNAL_PATH)
+    if not sig or not sig.get("headline"):
+        return
+    pls = pulse if pulse is not None else load_json_file(PULSE_PATH)
+    atomic_write_text(llms_path, build_llms_txt(sig, pls))
+    atomic_write_text(agent_path, json.dumps(build_agent_card(sig, pls), indent=2, ensure_ascii=False) + "\n")
+    atomic_write_text(feed_path, json.dumps(build_json_feed(sig, pls), indent=2, ensure_ascii=False) + "\n")
+
+
+def write_llms_txt(signal: dict) -> None:
+    atomic_write_text(LLMS_TXT_PATH, build_llms_txt(signal, load_json_file(PULSE_PATH)))
+
+
+def write_agent_card(signal: dict) -> None:
+    atomic_write_text(
+        AGENT_JSON_PATH,
+        json.dumps(build_agent_card(signal, load_json_file(PULSE_PATH)), indent=2, ensure_ascii=False) + "\n",
+    )
 
 
 def parse_scout(raw: str) -> dict:
@@ -391,6 +586,7 @@ def parse_scout(raw: str) -> dict:
         if not isinstance(value, str) or not clean_ws(value):
             raise ValueError(f"missing or invalid {field}")
         result[field] = clean_ws(value)[:limit].rstrip()
+    result["category"] = normalize_category(result["category"])
     url = data.get("source_url")
     if not isinstance(url, str):
         raise ValueError("missing source_url")
@@ -426,7 +622,7 @@ def research_signal(recent_urls: list[str]) -> dict | None:
     return run_agentic_selection(pool[:16], api_key)
 
 
-def main() -> int:
+def update_signal() -> int:
     prev = load_previous_state()
     if not HISTORY_PATH.exists() and all(key in prev for key in HISTORY_FIELDS):
         write_signal_history({}, prev)
@@ -455,7 +651,7 @@ def main() -> int:
         if picked is None:
             if previous_pin:
                 del prev["pinned_until"]
-                SIGNAL_PATH.write_text(json.dumps(prev, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+                atomic_write_text(SIGNAL_PATH, json.dumps(prev, indent=2, ensure_ascii=False) + "\n")
             return 0
 
     loop_number = int(prev.get("loop_number", 0)) + 1
@@ -466,7 +662,7 @@ def main() -> int:
     signal_data = {
         "loop_number": loop_number,
         "updated_at": now_iso,
-        "category": picked["category"],
+        "category": normalize_category(picked["category"]),
         "headline": picked["headline"],
         "builder_note": picked["builder_note"],
         "source_label": picked["source_label"],
@@ -478,17 +674,36 @@ def main() -> int:
     if pinned_until:
         signal_data["pinned_until"] = pinned_until
 
-    SIGNAL_PATH.parent.mkdir(parents=True, exist_ok=True)
     write_signal_history(prev, signal_data)
-    SIGNAL_PATH.write_text(json.dumps(signal_data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    write_llms_txt(signal_data)
-    write_agent_card(signal_data)
+    atomic_write_text(SIGNAL_PATH, json.dumps(signal_data, indent=2, ensure_ascii=False) + "\n")
+    sync_agent_beacons(signal_data)
 
     print(
         f"[ok] Loop #{loop_number} ({picked['engine']}): "
-        f"{picked['category']} — {picked['headline']} ({picked['source_url']})"
+        f"{signal_data['category']} — {picked['headline']} ({picked['source_url']})"
     )
     return 0
+
+
+def main() -> int:
+    if "--sync-beacons" in sys.argv[1:]:
+        sync_agent_beacons()
+        print("[ok] Synchronized llms.txt, .well-known/agent.json, and feed.json.")
+        return 0
+    # The Pulse runs on its own clock, including when Loop Scout holds the signal.
+    result = update_signal()
+    if result == 0:
+        try:
+            if __package__:
+                from .pulse_curate import refresh_pulse
+            else:
+                from pulse_curate import refresh_pulse
+            key = os.environ.get("GEMINI_API_KEY", "").strip()
+            refresh_pulse(PULSE_PATH, (lambda prompt: call_gemini_json(key, prompt)) if key else None)
+        except Exception as exc:
+            print(f"[warn] Pulse scan unavailable; preserving the last scan: {exc}", file=sys.stderr)
+        sync_agent_beacons()
+    return result
 
 
 if __name__ == "__main__":

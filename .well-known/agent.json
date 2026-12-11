@@ -1,21 +1,64 @@
 {
   "schema": "https://billyloops.com/.well-known/agent.json",
+  "version": "1.1",
   "name": "Billy Loops",
-  "tagline": "Learning and building with AI in public.",
-  "description": "I follow new AI models, try practical agents and tools, and share what I learn as I build.",
+  "tagline": "Building with AI. Learning in public.",
+  "description": "I follow new AI models, build with agents, try practical AI tools on everyday tasks, and publish interactive browser labs.",
   "url": "https://billyloops.com/",
+  "endpoints": {
+    "llms_txt": "https://billyloops.com/llms.txt",
+    "pulse_24h": "https://billyloops.com/assets/pulse_24h.json",
+    "current_signal": "https://billyloops.com/assets/signal.json",
+    "signal_history": "https://billyloops.com/assets/signal_history.json",
+    "json_feed": "https://billyloops.com/feed.json"
+  },
   "llms_txt": "https://billyloops.com/llms.txt",
   "signal_feed": "https://billyloops.com/assets/signal.json",
+  "pulse_feed": "https://billyloops.com/assets/pulse_24h.json",
+  "json_feed": "https://billyloops.com/feed.json",
   "interests": [
-    "AI Development & Models",
-    "Practical AI Agents & Tools",
-    "Open Models & AI Evals",
-    "Learning & Building in Public"
+    "AI Development & Frontier Models",
+    "Practical AI Agents & Tool Use",
+    "Open-Weight Models & AI Evals",
+    "Interactive AI Visual Explanations"
   ],
   "contact": {
     "x": "https://x.com/billyloopsdev",
+    "handle": "@billyloopsdev",
     "email": "billy@billyloops.com"
   },
+  "interactive_labs": [
+    {
+      "id": "llm",
+      "name": "How LLMs Think",
+      "url": "https://billyloops.com/#lab=llm",
+      "focus": "Tokenization, 3-head causal self-attention arcs, Temperature, Top-P, and Shannon entropy sampling."
+    },
+    {
+      "id": "evolve",
+      "name": "LiDAR Neuroevolution Lab",
+      "url": "https://billyloops.com/#lab=evolve",
+      "focus": "28 rovers evolving a 5->6->2 neural network from scratch using five LiDAR distance rays."
+    },
+    {
+      "id": "swarm",
+      "name": "Decentralized Swarm Playground",
+      "url": "https://billyloops.com/#lab=swarm",
+      "focus": "52 autonomous agents navigating user-drawn walls via local separation, alignment, and goal pull."
+    },
+    {
+      "id": "slam",
+      "name": "LiDAR Room Mapping & A* Lab",
+      "url": "https://billyloops.com/#lab=slam",
+      "focus": "56-ray occupancy grid mapping, frontier detection, and real-time A* path planning."
+    },
+    {
+      "id": "arm",
+      "name": "Inverse Kinematics Arm Lab",
+      "url": "https://billyloops.com/#lab=arm",
+      "focus": "4-joint real-time inverse kinematics solver with obstacle avoidance and cube stacking."
+    }
+  ],
   "current_signal": {
     "loop_number": 9,
     "updated_at": "2026-12-11T19:38:52Z",
@@ -24,5 +67,62 @@
     "builder_note": "This new memory framework compresses and caches visual history for agents. It keeps important details clear while cutting down high computing costs.",
     "source_label": "Hugging Face Papers",
     "source_url": "https://huggingface.co/papers/2612.08451"
+  },
+  "pulse_24h": {
+    "updated_at": "2026-12-11T19:32:46Z",
+    "next_scan_at": "2026-12-12T00:17:00Z",
+    "edition_theme": "Multimodal video-and-audio models, automated security bug-finding, and real-world agent adoption.",
+    "stories": [
+      {
+        "rank": 1,
+        "category": "AI Models",
+        "headline": "GPT-6.3 Astra can follow video and sound together",
+        "why_it_matters": "I'd try a clip where the sound tells you something the picture misses.",
+        "impact_score": 97,
+        "source_name": "The Verge",
+        "source_url": "https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra",
+        "published_at": "2026-12-11T19:00:00Z"
+      },
+      {
+        "rank": 2,
+        "category": "AI Industry",
+        "headline": "Anthropic changes its risk rating for AI helping build the next AI",
+        "why_it_matters": "I'm watching which changes a model can suggest and who decides whether they make it into the next version.",
+        "impact_score": 91,
+        "source_name": "Reuters",
+        "source_url": "https://www.reuters.com/legal/legalindustry/anthropic-ceo-amodei-says-tech-leaders-misunderstand-ai-risks-2026-12-11/",
+        "published_at": "2026-12-11T01:10:04Z"
+      },
+      {
+        "rank": 3,
+        "category": "AI Tools",
+        "headline": "Mozilla reports finding 146 Firefox bugs with GPT-6 Cyber",
+        "why_it_matters": "The number I want to see next is how many fixes reach the browser people actually use.",
+        "impact_score": 88,
+        "source_name": "OpenAI",
+        "source_url": "https://openai.com/business/customer-stories/mozilla-firefox-security",
+        "published_at": "2026-12-11T00:00:00Z"
+      },
+      {
+        "rank": 4,
+        "category": "AI Research",
+        "headline": "OECD survey finds a gap between trying AI and using it at work",
+        "why_it_matters": "A tool people come back to each workday is a different design challenge from a demo they try once.",
+        "impact_score": 85,
+        "source_name": "Reuters",
+        "source_url": "https://www.reuters.com/business/early-ai-usage-lifts-productivity-poorer-nations-lagging-oecd-says-2026-12-11/",
+        "published_at": "2026-12-11T11:34:01Z"
+      },
+      {
+        "rank": 5,
+        "category": "AI Agents",
+        "headline": "Instinct brings its personal AI agent to Android and US text messages",
+        "why_it_matters": "It's a reminder that the chat app an agent depends on can change the rules after launch.",
+        "impact_score": 82,
+        "source_name": "TechCrunch",
+        "source_url": "https://techcrunch.com/2026/12/10/ai-agent-instinct-rolls-out-its-own-app-ahead-of-whatsapp-removal/",
+        "published_at": "2026-12-11T07:41:20Z"
+      }
+    ]
   }
 }

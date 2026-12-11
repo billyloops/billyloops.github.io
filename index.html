@@ -8,6 +8,7 @@
   <link rel="canonical" href="https://billyloops.com/" />
   <link rel="describedby" href="/llms.txt" type="text/plain" title="LLM Context" />
   <link rel="alternate" href="/.well-known/agent.json" type="application/json" title="Agent Discovery Card" />
+  <link rel="alternate" href="/feed.json" type="application/feed+json" title="Billy Loops Live AI Feed" />
 
   <!-- Open Graph / X Card -->
   <meta property="og:type" content="website" />
@@ -47,22 +48,46 @@
       font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400 500; font-display: swap;
       src: url('assets/fonts/jetbrainsmono-latin.woff2') format('woff2');
     }
+    @property --fade-start {
+      syntax: "<length>";
+      inherits: false;
+      initial-value: 0px;
+    }
+    @property --fade-end {
+      syntax: "<length>";
+      inherits: false;
+      initial-value: 0px;
+    }
     :root {
       color-scheme: dark;
-      --tone-arm: #ffbf69;
-      --tone-swarm: #6ed9f5;
-      --tone-evolve: #c7a4ff;
-      --tone-slam: #71dec4;
-      --tone-signal: #82cfff;
-      --bg-obsidian: #090A0D;
-      --text-primary: #FFFFFF;
-      --text-secondary: rgba(212, 212, 216, 0.9);
-      --text-muted: #A1A1AA;
+      --in-oklab: ;
+      /* ~85% Matte Carbon Structure */
+      --carbon-0: #07080B;
+      --carbon-1: #0B0E13;
+      --carbon-2: #10141B;
+      --carbon-3: #161B24;
+      --carbon-border: rgba(255, 255, 255, 0.085);
+      --carbon-border-strong: rgba(255, 255, 255, 0.15);
+      /* ~15% Neon Live Signals */
+      --tone-llm: #58A6FF;
+      --prism-llm: #7E8EFF;
+      --tone-arm: #FFB347;
+      --tone-swarm: #2EE4F7;
+      --tone-evolve: #C08CFF;
+      --tone-slam: #30E8B4;
+      --tone-signal: #3EE6FF;
+      --bg-obsidian: var(--carbon-0);
+      --text-primary: #F4F6FA;
+      --text-secondary: rgba(206, 214, 226, 0.92);
+      --text-muted: #94A0B0;
       --amber: #F59E0B;
-      --amber-light: #FBBF24;
-      --amber-pale: #FDE68A;
-      --glass-bg: rgba(15, 17, 23, 0.68);
-      --glass-border: rgba(255, 255, 255, 0.09);
+      --amber-light: #FFB84D;
+      --amber-pale: #FFE2A8;
+      --glass-bg: rgba(11, 14, 19, 0.84);
+      --glass-border: var(--carbon-border);
+    }
+    @supports (background: linear-gradient(in oklab, white, black)) {
+      :root { --in-oklab: in oklab; }
     }
 
     *, *::before, *::after {
@@ -73,11 +98,9 @@
       margin: 0;
       padding: 0;
       width: 100%;
-      height: 100%;
       background-color: var(--bg-obsidian);
       color: #F4F4F5;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      overflow: hidden;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       user-select: none;
@@ -111,8 +134,13 @@
     }
 
     /* Background Media Stage */
+    html { overflow-x: clip; scroll-behavior: smooth; }
+    html:has(dialog[open]) { overflow-y: hidden; }
+    html:has(.motion-paused) { scroll-behavior: auto; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    #hero { position: relative; isolation: isolate; height: 100vh; height: 100svh; overflow: clip; }
     .stage {
-      position: fixed;
+      position: absolute;
       inset: 0;
       z-index: 0;
       overflow: hidden;
@@ -600,11 +628,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 12px;
       margin-bottom: 10px;
       font-size: 11px;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: rgba(251, 191, 36, 0.9);
+      color: var(--tone-signal);
+      font-variant-numeric: tabular-nums;
     }
 
     .popover-body {
@@ -744,8 +775,11 @@
   <link rel="stylesheet" href="assets/site-hero.css" />
   <link rel="stylesheet" href="assets/lab-finish.css" />
   <link rel="stylesheet" href="assets/panel-finish.css" />
+  <link rel="stylesheet" href="assets/llm-lab.css" />
+  <link rel="stylesheet" href="assets/ai-pulse.css" />
 </head>
 <body>
+  <div id="hero">
   <!-- Background Stage: Veo Video Loop + Static Poster Fallback -->
   <div class="stage">
     <div id="heroParallax" class="hero-parallax">
@@ -920,8 +954,9 @@
         <span class="dock-sep" aria-hidden="true"></span>
 
         <button id="labToggle" type="button" class="dock-item lab-dock" aria-haspopup="dialog" aria-controls="ikLab" aria-expanded="false">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M3 21h11M7 18l3-8m3-1 4 4m3-1 2 1-1 3m-4-1-2 2"/><circle cx="8" cy="18" r="2.4"/><circle cx="11" cy="7" r="2.6"/><circle cx="18.5" cy="13.5" r="2"/>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="12 3 21 12 12 21 3 12 12 3"></polygon>
+            <circle cx="12" cy="12" r="2.6"></circle>
           </svg>
           <span>Lab</span>
         </button>
@@ -952,19 +987,32 @@
           </svg>
         </button>
       </nav>
+      <div class="hero-subdock">
+        <a id="pulseBridge" href="#pulse">
+          <span class="pulse-beacon" aria-hidden="true"></span>
+          <span class="pulse-bridge-title">24h AI Pulse</span>
+          <span id="pulseCount">Latest scan</span>
+          <span id="pulseTicker" aria-hidden="true"></span>
+          <span class="pulse-bridge-arrow" aria-hidden="true">↓</span>
+        </a>
+        <button id="cmdPill" type="button" aria-label="Open command palette" aria-keyshortcuts="Meta+K Control+K /" aria-haspopup="dialog" aria-controls="cmdPalette" aria-expanded="false" title="Open command palette"><kbd aria-hidden="true">⌘K</kbd></button>
+      </div>
     </footer>
-    <button id="cmdPill" type="button" aria-label="Open command palette" aria-keyshortcuts="Meta+K Control+K /" aria-haspopup="dialog" aria-controls="cmdPalette" aria-expanded="false" title="Open command palette"><kbd aria-hidden="true">⌘K</kbd></button>
   </div>
 
-  <dialog id="ikLab" class="ik-lab" aria-labelledby="labTitle" data-mode="evolve">
+  </div>
+  <section id="pulse" tabindex="-1" aria-labelledby="pulse-title"></section>
+
+  <dialog id="ikLab" class="ik-lab" aria-labelledby="labTitle" data-mode="llm">
     <div class="lab-shell">
       <header class="lab-head">
-        <div class="lab-heading"><h2 id="labTitle">LiDAR rover lab</h2><p id="labHelp">Each rover gets five distance readings. The best drivers pass on their settings.</p></div>
+        <div class="lab-heading"><h2 id="labTitle">How LLMs Think</h2><p id="labHelp">Pick a token to trace its connections. Then sample what comes next.</p></div>
         <div class="lab-tabs" role="tablist" aria-label="Lab mode">
-          <button id="armTab" type="button" role="tab" aria-selected="false" aria-controls="armPanel" tabindex="-1"><i class="tab-arm" aria-hidden="true"></i>Arm IK</button>
+          <button id="llmTab" type="button" role="tab" aria-selected="true" aria-controls="llmPanel"><i class="tab-llm" aria-hidden="true"></i>LLM</button>
+          <button id="evolveTab" type="button" role="tab" aria-selected="false" aria-controls="evolvePanel" tabindex="-1"><i class="tab-evolve" aria-hidden="true"></i>Evolve</button>
           <button id="swarmTab" type="button" role="tab" aria-selected="false" aria-controls="swarmPanel" tabindex="-1"><i class="tab-swarm" aria-hidden="true"></i>Swarm</button>
-          <button id="evolveTab" type="button" role="tab" aria-selected="true" aria-controls="evolvePanel"><i class="tab-evolve" aria-hidden="true"></i>Evolve</button>
           <button id="slamTab" type="button" role="tab" aria-selected="false" aria-controls="slamPanel" tabindex="-1"><i class="tab-slam" aria-hidden="true"></i>SLAM</button>
+          <button id="armTab" type="button" role="tab" aria-selected="false" aria-controls="armPanel" tabindex="-1"><i class="tab-arm" aria-hidden="true"></i>Arm IK</button>
         </div>
         <div class="lab-tools" role="group" aria-label="Lab actions">
           <button id="labNotesToggle" type="button" aria-label="Notes" title="Notes" aria-expanded="false" aria-controls="labNotes"><span class="lab-question" aria-hidden="true">?</span></button>
@@ -987,6 +1035,63 @@
           <section><h4>Try this</h4><p id="labTryNote"></p></section>
         </aside>
       </header>
+      <section id="llmPanel" class="lab-mode-panel" role="tabpanel" aria-labelledby="llmTab">
+        <div class="llm-board">
+          <section class="llm-card llm-input-card" aria-labelledby="llmInputTitle">
+            <div class="llm-card-head">
+              <h3 id="llmInputTitle">Prompt &amp; tokens</h3>
+              <label class="llm-label" for="llmPrompt">Custom prompt</label>
+            </div>
+            <div id="llmPresets" class="llm-pills" role="group" aria-label="Example prompts"></div>
+            <textarea id="llmPrompt" rows="2" maxlength="180" spellcheck="false" placeholder="Type a short sentence"></textarea>
+            <div id="llmTokens" role="group" aria-label="Prompt tokens. Choose a token to inspect its attention."></div>
+          </section>
+          <section class="llm-card llm-attention-card" aria-labelledby="llmAttentionTitle">
+            <div class="llm-card-head">
+              <h3 id="llmAttentionTitle">Self-attention</h3>
+              <button id="llmTour" type="button" aria-pressed="false">Auto-Tour</button>
+            </div>
+            <div id="llmHeads" class="llm-heads" role="group" aria-label="Attention head">
+              <button type="button" data-head="0" aria-label="Head 1: Context" aria-pressed="true"><small>Head 1</small>Context</button>
+              <button type="button" data-head="1" aria-label="Head 2: Grammar" aria-pressed="false"><small>Head 2</small>Grammar</button>
+              <button type="button" data-head="2" aria-label="Head 3: Meaning" aria-pressed="false"><small>Head 3</small>Meaning</button>
+            </div>
+            <div class="llm-plot">
+              <canvas id="llmCanvas" tabindex="0" aria-label="Live self-attention map" aria-describedby="llmAttentionSummary">Select a token above to inspect its strongest connections.</canvas>
+            </div>
+            <p id="llmAttentionSummary" class="llm-explainer"></p>
+          </section>
+          <section class="llm-card llm-prediction-card" aria-labelledby="llmNextTitle">
+            <h3 id="llmNextTitle">Next token</h3>
+            <div class="llm-sliders">
+              <label for="llmTemp">Temperature <output id="llmTempValue" for="llmTemp">0.85</output>
+                <input id="llmTemp" type="range" min="0.1" max="1.8" step="0.05" value="0.85">
+              </label>
+              <label for="llmTopP">Top-P <output id="llmTopPValue" for="llmTopP">1.00</output>
+                <input id="llmTopP" type="range" min="0.20" max="1.00" step="0.01" value="1.00">
+              </label>
+            </div>
+            <ol id="llmCandidates" aria-label="Next-token probabilities before Top-P filtering"></ol>
+            <p class="llm-explainer">Bars show the odds before Top-P. Step samples from the lit tokens. Entropy measures uncertainty after the cutoff.</p>
+            <p class="llm-explainer">This tiny model gets its word choices from local examples. Its three attention heads use hand-set rules.</p>
+            <div class="llm-actions">
+              <button type="button" id="llmStep">Step Next Token</button>
+              <button type="button" id="llmGenerate" aria-pressed="false">Auto-Generate</button>
+              <button type="button" id="llmReset">Reset</button>
+            </div>
+            <p id="llmHint" role="status"></p>
+          </section>
+          <dl class="llm-telemetry" aria-label="Live language model telemetry">
+            <div><dt>Tokens</dt><dd id="llmTokenCount">–</dd></div>
+            <div><dt>Active head</dt><dd id="llmHeadValue">1 · Context</dd></div>
+            <div><dt>Temp</dt><dd id="llmHudTemp">0.85</dd></div>
+            <div><dt>Top-P</dt><dd id="llmHudTopP">1.00</dd></div>
+            <div title="Shannon entropy of the sampling distribution after Top-P"><dt>Entropy</dt><dd id="llmEntropy">–</dd></div>
+            <div><dt>FPS</dt><dd id="llmFps">–</dd></div>
+          </dl>
+        </div>
+        <footer class="lab-caption">Built to learn how tokens, self-attention, and Temperature shape every word an AI predicts.</footer>
+      </section>
       <section id="armPanel" class="lab-mode-panel" role="tabpanel" aria-labelledby="armTab" hidden>
       <div class="lab-stage">
         <div class="lab-surface"><canvas id="armCanvas" tabindex="0" role="application" aria-label="Robotic arm playground" aria-describedby="labHelp labKeys labHint">Use the arrow keys to aim and Space to operate the claw.</canvas></div>
@@ -1049,10 +1154,10 @@
         </div>
         <footer class="lab-caption">Built to learn how simple local rules create swarm behavior without a central controller.</footer>
       </section>
-      <section id="evolvePanel" class="lab-mode-panel" role="tabpanel" aria-labelledby="evolveTab">
+      <section id="evolvePanel" class="lab-mode-panel" role="tabpanel" aria-labelledby="evolveTab" hidden>
         <div class="lab-stage evolve-stage">
           <div class="evolve-field">
-            <canvas id="evolveCanvas" tabindex="0" autofocus role="application" aria-label="LiDAR rover circuit" aria-describedby="evolveHint evolveKeys">Rovers learn to drive a closed circuit using five rays.</canvas>
+            <canvas id="evolveCanvas" tabindex="0" role="application" aria-label="LiDAR rover circuit" aria-describedby="evolveHint evolveKeys">Rovers learn to drive a closed circuit using five rays.</canvas>
           </div>
           <aside class="evolve-rail" aria-label="Rover instruments">
             <div class="evolve-hud">
@@ -1174,6 +1279,7 @@
     import { initLabShare } from "./assets/lab-share.js";
     import { copyText, initPalette, paletteShortcut } from "./assets/cmd-palette.js";
     import { initSignalArchive, publicSource } from "./assets/signal-archive.js";
+    import { initPulse } from "./assets/ai-pulse.js";
     (function () {
       const heroVideo = document.getElementById('heroVideo');
       const heroParallax = document.getElementById('heroParallax');
@@ -1198,7 +1304,9 @@
       const paletteDialog = document.getElementById('cmdPalette');
       let motionEnabled = true;
       const motionAllowed = () => motionEnabled && !motionPreference.matches;
-      const heroMotionActive = () => motionAllowed() && !labDialog.open && !paletteDialog.open;
+      let heroVisible = true, pulse;
+      const isCovered = () => labDialog.open || paletteDialog.open;
+      const heroMotionActive = () => heroVisible && !document.hidden && motionAllowed() && !isCovered();
       let animFrameId = null;
       let toastTimer = null;
       let particles = [];
@@ -1212,7 +1320,18 @@
       let applyingLocation = false;
       let urlQueued = false;
       let returningHome = false;
+      let pulsePage = location.hash === '#pulse' || Boolean(history.state?.billyFromPulse);
       const pagePath = () => location.pathname + location.search;
+
+      function parseLabHash(hash) {
+        if (!hash.startsWith('#lab=')) return null;
+        const raw = hash.slice(5);
+        const amp = raw.indexOf('&');
+        const mode = amp === -1 ? raw : raw.slice(0, amp);
+        const params = amp === -1 ? new URLSearchParams('') : new URLSearchParams(raw.slice(amp + 1));
+        const prompt = params.get('prompt');
+        return { mode, prompt: prompt ? prompt.slice(0, 180) : null };
+      }
 
       function syncViewUrl() {
         if (applyingLocation || urlQueued) return;
@@ -1221,11 +1340,12 @@
         queueMicrotask(() => {
           urlQueued = false;
           if (returningHome) return;
-          const hash = lab.isOpen ? '#lab=' + lab.mode : statusPopover.inert ? '' : '#signal';
+          const overlay = lab.isOpen ? lab.hash : statusPopover.inert ? '' : '#signal';
+          const hash = overlay || (pulsePage ? '#pulse' : '');
           if (location.hash === hash) return;
-          if (hash && !location.hash) {
-            history.pushState({ ...history.state, billyViewEntry: true }, '', pagePath() + hash);
-          } else if (!hash && history.state?.billyViewEntry) {
+          if (overlay && (!location.hash || location.hash === '#pulse')) {
+            history.pushState({ ...history.state, billyViewEntry: true, billyFromPulse: pulsePage }, '', pagePath() + hash);
+          } else if (!overlay && history.state?.billyViewEntry) {
             returningHome = true;
             history.back();
           } else {
@@ -1241,12 +1361,12 @@
         syncViewUrl();
       }
 
-      // Bespoke Web Audio API Robotics-Lab UI Sound Engine (zero external audio files needed)
+      // Bespoke Web Audio API Precision Instrument UI Sound Engine (decoupled from ambient loop)
       let audioCtx = null;
       let sfxEnabled = true;
 
       function getAudioCtx() {
-        if (!sfxEnabled || userMuted || !soundPlaying || ambientAudio.paused) return null;
+        if (!sfxEnabled) return null;
         if (!audioCtx) {
           const Ctx = window.AudioContext || window.webkitAudioContext;
           if (!Ctx) return null;
@@ -1425,8 +1545,11 @@
       brandHome.addEventListener('click', function (e) {
         e.preventDefault();
         UIAudio.brand();
+        pulsePage = false;
         setSignalOpen(false);
         setPopoverState(emailPopover, emailDockBtn, false);
+        syncViewUrl();
+        window.scrollTo({top: 0, behavior: motionAllowed() ? 'smooth' : 'instant'});
       });
 
       const xDockLink = document.getElementById('xDockLink');
@@ -1440,15 +1563,16 @@
       if (openMailLink) openMailLink.addEventListener('click', function () { UIAudio.mailLaunch(); });
       if (llmsBeaconLink) llmsBeaconLink.addEventListener('click', function () { UIAudio.uplink(); });
       if (agentBeaconLink) agentBeaconLink.addEventListener('click', function () { UIAudio.uplink(); });
+      function setSfxState(next) {
+        sfxEnabled = Boolean(next);
+        if (sfxToggleBtn) sfxToggleBtn.setAttribute('aria-pressed', String(sfxEnabled));
+        if (sfxStateLabel) sfxStateLabel.textContent = sfxEnabled ? 'ON' : 'OFF';
+        if (sfxEnabled) UIAudio.uplink();
+      }
       if (sfxToggleBtn) {
         sfxToggleBtn.addEventListener('click', function (e) {
           e.stopPropagation();
-          sfxEnabled = !sfxEnabled;
-          sfxToggleBtn.setAttribute('aria-pressed', String(sfxEnabled));
-          if (sfxStateLabel) {
-            sfxStateLabel.textContent = sfxEnabled ? 'ON' : 'OFF';
-          }
-          if (sfxEnabled) UIAudio.uplink();
+          setSfxState(!sfxEnabled);
         });
       }
 
@@ -1510,17 +1634,19 @@
       }
 
       function initParticles() {
-        const count = Math.min(32, Math.max(14, Math.floor(window.innerWidth / 44)));
+        const count = Math.min(30, Math.max(14, Math.floor(window.innerWidth / 46)));
         particles = [];
         for (let i = 0; i < count; i++) {
+          const kind = i % 6 === 0 ? 'cyan' : i % 5 === 0 ? 'amber' : 'carbon';
           particles.push({
             x: Math.random() * window.innerWidth,
             y: Math.random() * window.innerHeight,
-            r: Math.random() * 1.4 + 0.45,
-            vx: (Math.random() - 0.5) * 0.16,
-            vy: -Math.random() * 0.22 - 0.06,
-            alpha: Math.random() * 0.42 + 0.12,
-            phase: Math.random() * Math.PI * 2
+            r: Math.random() * 1.3 + 0.45,
+            vx: (Math.random() - 0.5) * 0.15,
+            vy: -Math.random() * 0.2 - 0.05,
+            alpha: kind === 'carbon' ? Math.random() * 0.22 + 0.08 : Math.random() * 0.36 + 0.14,
+            phase: Math.random() * Math.PI * 2,
+            rgb: kind === 'cyan' ? '62, 230, 255' : kind === 'amber' ? '255, 180, 76' : '210, 220, 235'
           });
         }
       }
@@ -1542,7 +1668,7 @@
           const twinkle = 0.65 + 0.35 * Math.sin(time * 0.0014 + p.phase);
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(251, 191, 36, ' + (p.alpha * twinkle).toFixed(3) + ')';
+          ctx.fillStyle = 'rgba(' + p.rgb + ', ' + (p.alpha * twinkle).toFixed(3) + ')';
           ctx.fill();
         }
         if (heroMotionActive()) {
@@ -1570,6 +1696,7 @@
         motionIconPause.classList.toggle('hidden', !moving);
         motionIconPlay.classList.toggle('hidden', moving);
         syncVideoPlayback();
+        pulse?.updateMotion();
         if (animFrameId) {
           cancelAnimationFrame(animFrameId);
           animFrameId = null;
@@ -1687,21 +1814,23 @@
       soundToggle.addEventListener('click', toggleAmbientSound);
 
       function playLabSound(effect, speed) {
-        if (!sfxEnabled || userMuted || !soundPlaying || ambientAudio.paused ||
-            soundToggle.getAttribute('aria-pressed') !== 'true') return;
         const ac = getAudioCtx();
         if (!ac) return;
         if (effect === 'record' || effect === 'chime') {
-          playTone(ac, { freq: 587, endFreq: 660, duration: 0.18, type: 'sine', gain: 0.030 });
-          playTone(ac, { freq: 880, duration: 0.21, type: 'sine', gain: 0.018, delay: 0.075 });
+          playTone(ac, { freq: 587, endFreq: 660, duration: 0.18, type: 'sine', gain: 0.028 });
+          playTone(ac, { freq: 880, duration: 0.21, type: 'sine', gain: 0.016, delay: 0.075 });
+        } else if (effect === 'focus') {
+          playTone(ac, { freq: 1046.5, endFreq: 740, duration: 0.015, type: 'sine', gain: 0.014 });
+        } else if (effect === 'radar') {
+          playTone(ac, { freq: 932.33, endFreq: 1244.5, duration: 0.032, type: 'sine', gain: 0.018 });
         } else if (effect === 'tick') {
           playTone(ac, { freq: 880, endFreq: 470, duration: 0.018, type: 'triangle', gain: 0.018 });
         } else if (effect === 'servo') {
           playTone(ac, { freq: 240 + Math.min(speed, 6) * 45, endFreq: 130, duration: 0.018,
             type: 'triangle', gain: 0.016, cutoff: 1400 });
         } else {
-          playTone(ac, { freq: 1350, endFreq: 290, duration: 0.035, type: 'triangle', gain: 0.055 });
-          playAirSeal(ac, 0.022, 2100, 0.024);
+          playTone(ac, { freq: 1350, endFreq: 290, duration: 0.035, type: 'triangle', gain: 0.048 });
+          playAirSeal(ac, 0.022, 2100, 0.022);
         }
       }
 
@@ -1724,24 +1853,91 @@
         lab.updateMotion();
       });
       const archive = initSignalArchive();
+      function rememberPulse() {
+        if (location.hash || document.getElementById('pulse').getBoundingClientRect().top > innerHeight / 2) return;
+        pulsePage = true;
+        history.pushState({ ...history.state, billyViewEntry: false, billyFromPulse: false }, '', pagePath() + '#pulse');
+      }
       function openArchive() {
+        rememberPulse();
         lab.close(false);
         setPopoverState(emailPopover, emailDockBtn, false);
         setSignalOpen(true);
         loadLiveSignal();
         archive.open();
+        window.scrollTo({top: 0, behavior: 'instant'});
         document.getElementById('archiveToggle').focus({ preventScroll: true });
       }
+      function openLab(mode, trigger, options) {
+        rememberPulse();
+        return lab.open(mode, trigger, options);
+      }
+      function jumpToPulse() {
+        pulsePage = true;
+        lab.close(false);
+        setSignalOpen(false);
+        setPopoverState(emailPopover, emailDockBtn, false);
+        if (location.hash !== '#pulse' && !(history.state?.billyViewEntry && history.state.billyFromPulse)) {
+          const method = location.hash ? 'replaceState' : 'pushState';
+          history[method]({ ...history.state, billyViewEntry: false, billyFromPulse: false }, '', pagePath() + '#pulse');
+        }
+        pulse.jump();
+      }
+      pulse = initPulse({openArchive, openLab, motionAllowed, isCovered, playSound: playLabSound});
+      document.getElementById('pulseBridge').addEventListener('click', e => {
+        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        jumpToPulse();
+      });
+      new IntersectionObserver(([entry]) => {
+        heroVisible = entry.isIntersecting;
+        updateMotionUI();
+      }).observe(document.getElementById('hero'));
+      document.addEventListener('visibilitychange', updateMotionUI);
       const palette = initPalette({
         visibility(open) { lab.setCovered(open); updateMotionUI(); },
-        openLab: lab.open,
+        openLab,
         openArchive,
+        jumpToPulse,
         toggleSound: toggleAmbientSound,
+        toggleSfx: () => setSfxState(!sfxEnabled),
         toggleMotion: () => motionToggle.click(),
         soundOn: () => soundToggle.getAttribute('aria-pressed') === 'true',
+        sfxOn: () => sfxEnabled,
         motionOn: motionAllowed,
         openX: () => xDockLink.click(),
         email: 'billy@billyloops.com'
+      });
+
+      // Pointer-tracked specular rim highlight on Carbon instrument surfaces (desktop hover only)
+      if (window.matchMedia('(hover: hover)').matches) {
+        let rimFrame = 0, rimEvent = null;
+        document.addEventListener('pointermove', e => {
+          if (e.pointerType !== 'mouse' || !motionAllowed()) return;
+          rimEvent = e;
+          if (rimFrame) return;
+          rimFrame = requestAnimationFrame(() => {
+            rimFrame = 0;
+            const target = rimEvent?.target instanceof Element ? rimEvent.target.closest('.pulse-stage, .pulse-rail-card, .glass.dock') : null;
+            if (!target) return;
+            const rect = target.getBoundingClientRect();
+            target.style.setProperty('--mx', (rimEvent.clientX - rect.left).toFixed(1) + 'px');
+            target.style.setProperty('--my', (rimEvent.clientY - rect.top).toFixed(1) + 'px');
+          });
+        }, { passive: true });
+      }
+
+      // Global single-key power shortcuts when not typing in an input or modal
+      document.addEventListener('keydown', e => {
+        if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || paletteDialog.open) return;
+        const editing = e.target instanceof Element && (e.target.closest('input,textarea,select,[contenteditable=true]') || e.target.isContentEditable);
+        if (editing) return;
+        if (labDialog.open) {
+          if (e.key === '?') { e.preventDefault(); document.getElementById('labNotesToggle')?.click(); }
+          return;
+        }
+        if (e.key === 'p' || e.key === 'P') { e.preventDefault(); jumpToPulse(); }
+        else if (e.key === 'l' || e.key === 'L') { e.preventDefault(); openLab('llm', document.getElementById('labToggle')); }
       });
       startSound(true);
 
@@ -1815,18 +2011,36 @@
         if (returningHome) {
           returningHome = false;
           // The UI already handled Close. Preserve focus and any subsequent interaction.
-          if (!hash) { syncViewUrl(); return; }
+          if (!hash || hash === '#pulse') {
+            pulsePage = hash === '#pulse';
+            if (pulsePage && !isCovered() && statusPopover.inert) {
+              if (document.activeElement === statusToggle || statusPopover.contains(document.activeElement)) {
+                pulse.jump({focus: false, behavior: 'instant'});
+                document.getElementById('pulseArchive').focus({preventScroll: true});
+              } else if (document.getElementById('pulse').getBoundingClientRect().top > innerHeight / 2) {
+                pulse.jump({focus: false, behavior: 'instant'});
+              }
+            }
+            syncViewUrl();
+            return;
+          }
         }
         applyingLocation = true;
         try {
           if (paletteDialog.open) palette.close(false);
+          const parsedLab = parseLabHash(hash);
+          pulsePage = hash === '#pulse' || Boolean(history.state?.billyFromPulse && (parsedLab || hash === '#signal'));
           if (hash === '#signal') {
             openArchive();
-          } else if (!hash.startsWith('#lab=') || !lab.open(hash.slice(5))) {
+          } else if (!parsedLab || !lab.open(parsedLab.mode, undefined, parsedLab.prompt ? { prompt: parsedLab.prompt } : undefined)) {
             lab.close(false);
             setSignalOpen(false);
             setPopoverState(emailPopover, emailDockBtn, false);
-            if (hash) history.replaceState(history.state, '', pagePath());
+            if (hash === '#pulse') pulse.jump();
+            else {
+              if (hash) history.replaceState(history.state, '', pagePath());
+              window.scrollTo({top: 0, behavior: 'instant'});
+            }
           }
         } finally {
           applyingLocation = false;

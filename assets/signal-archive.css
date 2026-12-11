@@ -1,26 +1,26 @@
 /* Let the expanded popover sit above the hero's entrance-animation layers. */
-.shell > .top-bar { position: relative; z-index: 5; }
-#statusPopover { max-height: calc(100vh - 102px); max-height: calc(100dvh - 102px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.shell > .top-bar { position: relative; z-index: 25; }
+#statusPopover { max-height: calc(100vh - 96px); max-height: calc(100dvh - 96px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 #signalLink:not([href]) .signal-arrow { display: none; }
 .archive-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 13px; }
-#signalCountdown { color: #c6bca6; font-size: 10px; }
-#archiveToggle, #archiveFilters button { color: #e1ded7; border: 1px solid #424047; border-radius: 999px; font-size: 11px; }
-#archiveToggle { display: inline-flex; align-items: center; gap: 7px; min-height: 30px; padding: 3px 11px; }
-#archiveToggle span { color: var(--amber-light); }
+#signalCountdown { color: #9aa7b8; font-size: 10px; font-variant-numeric: tabular-nums; }
+#archiveToggle, #archiveFilters button { color: #d8e0ec; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 999px; font-size: 11px; }
+#archiveToggle { display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 3px 12px; }
+#archiveToggle span { color: var(--tone-signal); transition: transform .18s ease; }
 #archiveToggle[aria-expanded=true] span { transform: rotate(180deg); }
-#signalArchive { margin: -3px 0 14px; border-top: 1px solid #ffffff17; padding-top: 10px; }
+#signalArchive { margin: -3px 0 14px; border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 10px; }
 #archiveFilters { display: flex; flex-wrap: wrap; gap: 5px; }
-#archiveFilters button { min-height: 28px; padding: 2px 9px; }
-#archiveFilters [aria-pressed=true] { background: #f59e0b1c; border-color: #9b6c28; color: #ffe0a3; }
-#archiveMessage { color: #b6b4bb; font-size: 11px; }
+#archiveFilters button { min-height: 30px; padding: 2px 10px; }
+#archiveFilters [aria-pressed=true] { background: rgba(62, 230, 255, 0.14); border-color: rgba(62, 230, 255, 0.45); color: #e8fbff; }
+#archiveMessage { color: #9ea8b8; font-size: 11px; }
 #archiveMessage:empty { display: none; }
 #archiveTimeline { margin: 10px 0 0; padding: 0 8px 0 12px; max-height: min(26vh, 205px); overflow-y: auto; overscroll-behavior: contain; list-style: none; scrollbar-width: thin; }
-#archiveTimeline li { position: relative; padding: 0 0 14px 12px; border-left: 1px solid #655333; }
+#archiveTimeline li { position: relative; padding: 0 0 14px 12px; border-left: 1px solid rgba(255, 255, 255, 0.14); }
 #archiveTimeline li:last-child { padding-bottom: 2px; }
-#archiveTimeline li::before { content: ''; position: absolute; top: 4px; left: -3px; width: 5px; height: 5px; border-radius: 50%; background: #fbbf24; }
-#archiveTimeline small, #archiveTimeline li > span { display: block; color: #c5ad7e; font: 10px/1.5 'JetBrains Mono', monospace; }
-#archiveTimeline li > span { color: #a7a8b1; }
+#archiveTimeline li::before { content: ''; position: absolute; top: 4px; left: -3px; width: 5px; height: 5px; border-radius: 50%; background: var(--tone-signal); }
+#archiveTimeline small, #archiveTimeline li > span { display: block; color: var(--tone-signal); font: 10px/1.5 'JetBrains Mono', monospace; }
+#archiveTimeline li > span { color: #94a0b2; }
 #archiveTimeline a, #archiveTimeline strong { display: block; margin-top: 3px; font-size: 13px; font-weight: 600; line-height: 1.45; overflow-wrap: anywhere; }
-#archiveTimeline a:hover { color: var(--amber-light); }
-#archiveTimeline p { margin: 4px 0; font-size: 12px; line-height: 1.5; color: #d4d4d8; overflow-wrap: anywhere; }
-#statusPopover :focus-visible { outline: 2px solid var(--amber-light); outline-offset: 2px; }
+#archiveTimeline a:hover { color: var(--tone-signal); }
+#archiveTimeline p { margin: 4px 0; font-size: 12px; line-height: 1.5; color: #c7d0dc; overflow-wrap: anywhere; }
+#statusPopover :focus-visible { outline: 2px solid var(--tone-signal); outline-offset: 2px; }

@@ -1,134 +1,180 @@
-/* Signal and the command palette use the same graphite surface as the Lab instruments. */
+/* Unified Matte Carbon chassis (~85%) with crisp Neon live signal accents (~15%) across all overlays. */
 #statusPopover, #emailPopover, .cmd-palette {
-  --panel-ink: #f0f2fa;
-  --panel-copy: #c5cdd9;
-  --panel-muted: #a2afc3;
-  --panel-line: #8a9cb53d;
+  --panel-ink: #f3f6fa;
+  --panel-copy: #c7d0dc;
+  --panel-muted: #94a0b2;
+  --panel-line: rgba(255, 255, 255, 0.09);
   --panel-accent: var(--tone-signal);
   color: var(--panel-ink);
-  border: 1px solid color-mix(in srgb, var(--panel-accent) 27%, #262c36);
+  border: 1px solid rgba(255, 255, 255, 0.13);
   border-radius: 18px;
-  background: radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--panel-accent) 11%, transparent), transparent 55%),
-              linear-gradient(156deg, #1c212bf9, #10141cfb 62%, #11151cfc);
-  box-shadow: inset 0 1px 0 #ebf3ff15, 0 16px 48px #0009;
+  background:
+    radial-gradient(ellipse at 100% 0%, color-mix(in oklab, var(--panel-accent) 9%, transparent), transparent 48%),
+    linear-gradient(160deg, #131720fa, #0c0f15fc 65%, #0a0d12fd);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 22px 56px rgba(0, 0, 0, 0.72);
 }
 #statusPopover, .cmd-palette, #archiveTimeline, #cmdList, #cmdPreview {
-  scrollbar-color: #56657a transparent;
+  scrollbar-color: #3d4656 transparent;
 }
 #statusPopover {
-  width: 368px;
-  padding: clamp(13px, 2vw, 19px);
+  width: min(368px, calc(100vw - 48px));
+  padding: clamp(14px, 2vw, 19px);
 }
 #statusPopover .popover-header, #emailPopover .popover-header {
   margin-bottom: 12px;
   color: var(--panel-accent);
-  font-weight: 550;
-  letter-spacing: .12em;
+  font-weight: 560;
+  letter-spacing: .11em;
 }
 #statusPopover .signal-box {
   padding: 12px 14px 14px;
-  border-color: #80b9dc49;
+  border-color: rgba(255, 255, 255, 0.09);
   border-inline-start: 2px solid var(--tone-signal);
-  background: linear-gradient(112deg, #29445a66, #151d281f);
+  background: linear-gradient(125deg, color-mix(in oklab, var(--tone-signal) 8%, #141922), #0f131a);
 }
 #statusPopover .signal-box-top { flex-wrap: wrap; row-gap: 4px; margin-bottom: 9px; }
 #statusPopover .signal-cat {
-  color: #c7eaff; background: #34546b69; border: 1px solid #8bb8d83f;
+  color: color-mix(in oklab, var(--tone-signal) 78%, white);
+  background: color-mix(in oklab, var(--tone-signal) 13%, #141922);
+  border: 1px solid color-mix(in oklab, var(--tone-signal) 34%, transparent);
   padding: 2px 8px; letter-spacing: .025em; font-size: 11px;
 }
 #statusPopover .signal-src { color: var(--panel-muted); overflow-wrap: anywhere; }
-#signalMeta, #statusPopover #sfxToggleBtn { font-size: 10px; color: #b7c4d6; }
+#signalMeta, #statusPopover #sfxToggleBtn {
+  font-size: 10px;
+  color: #a9b5c6;
+  font-variant-numeric: tabular-nums;
+}
+#statusPopover #sfxToggleBtn {
+  min-height: 32px;
+  padding: 2px 6px;
+  margin-inline-start: -6px;
+  border-radius: 6px;
+}
+#statusPopover #sfxToggleBtn:hover { background: rgba(255, 255, 255, 0.05); color: var(--panel-ink); }
 #sfxToggleBtn[aria-pressed=true] #sfxStateLabel { color: var(--tone-slam); }
 #statusPopover .signal-title-link {
-  font-size: clamp(15px, 2.8vw, 18px);
-  line-height: 1.32; letter-spacing: -.025em; color: var(--panel-ink);
+  font-size: clamp(15px, 2.8vw, 17.5px);
+  line-height: 1.32; letter-spacing: -.022em; color: var(--panel-ink);
 }
 #statusPopover .signal-arrow, #archiveToggle span,
 #statusPopover .signal-title-link:hover, #archiveTimeline a:hover { color: var(--tone-signal); }
 #statusPopover .signal-note { color: var(--panel-copy); font-size: 12px; line-height: 1.55; }
 #signalCountdown, #archiveTimeline li > span, #archiveMessage,
-#statusPopover .beacon-links a { color: var(--panel-muted); }
+#statusPopover .beacon-links a { color: var(--panel-muted); font-variant-numeric: tabular-nums; }
 #archiveToggle, #archiveFilters button {
-  border-color: var(--panel-line); background: #171d26; color: var(--panel-copy);
+  border-color: var(--panel-line); background: #141821; color: var(--panel-copy);
 }
 #archiveToggle:hover, #archiveToggle[aria-expanded=true], #archiveFilters [aria-pressed=true] {
-  background: #21394c; border-color: #6ba2c4; color: #d6eeff;
+  background: color-mix(in oklab, var(--tone-signal) 14%, #151b24);
+  border-color: color-mix(in oklab, var(--tone-signal) 50%, #2c3544);
+  color: #e8f8ff;
 }
 #archiveTimeline { padding-inline-start: 5px; }
-#archiveTimeline li { border-color: #649ecf63; padding-inline-start: 14px; }
-#archiveTimeline li::before { background: var(--tone-signal); box-shadow: 0 0 0 2px #192534; }
-#archiveTimeline small { color: #afd9f4; }
-#archiveTimeline a { color: #e6f0fa; text-decoration: underline; text-decoration-color: #647f95; text-underline-offset: .19em; }
+#archiveTimeline li { border-color: rgba(255, 255, 255, 0.14); padding-inline-start: 14px; }
+#archiveTimeline li::before { background: var(--tone-signal); box-shadow: 0 0 0 2px #11161f; }
+#archiveTimeline small { color: color-mix(in oklab, var(--tone-signal) 70%, white); }
+#archiveTimeline a { color: #edf3fa; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.24); text-underline-offset: .19em; }
 #archiveTimeline p, #statusPopover .popover-body { color: var(--panel-copy); }
-#statusPopover .tag { border-color: #697a922e; background: #19212b; color: var(--panel-copy); }
-#statusPopover .tag-amber { color: #a8eadb; background: #18342f; border-color: #497e706b; }
+#statusPopover .tag { border-color: rgba(255, 255, 255, 0.08); background: #151922; color: var(--panel-copy); }
+#statusPopover .tag-amber {
+  color: color-mix(in oklab, var(--tone-slam) 80%, white);
+  background: color-mix(in oklab, var(--tone-slam) 13%, #121820);
+  border-color: color-mix(in oklab, var(--tone-slam) 36%, transparent);
+}
 #statusPopover .beacon-links a:hover { color: var(--tone-signal); }
 #statusPopover :focus-visible, #emailPopover :focus-visible, .cmd-palette :focus-visible {
   outline: 2px solid var(--panel-accent); outline-offset: 2px;
 }
+
+/* Email Popover — Same Carbon Chassis, Warm Signal CTA */
 #emailPopover {
-  --panel-accent: var(--tone-slam);
+  --panel-accent: var(--tone-signal);
   max-width: calc(100vw - 24px);
 }
-#emailPopover .email-address { color: #e0f3ed; font-size: 16px; letter-spacing: -.04em; }
-#emailPopover .btn-amber { color: #d1fff2; background: #1c403a; border-color: #4b8e7e; }
-#emailPopover .btn-amber:hover { background: #28554b; }
-#closeEmailPopover { min-width: 28px; min-height: 28px; display: grid; place-items: center; }
+#emailPopover .email-address { color: #f3f7fc; font-size: 15.5px; letter-spacing: -.03em; }
+#emailPopover .btn-amber {
+  color: #091018;
+  background: linear-gradient(135deg var(--in-oklab), #66dcff, #3ee6ff);
+  border-color: color-mix(in oklab, var(--tone-signal) 65%, white);
+  font-weight: 600;
+}
+#emailPopover .btn-amber:hover {
+  background: linear-gradient(135deg var(--in-oklab), #8ce7ff, #5cebff);
+}
+#closeEmailPopover { min-width: 36px; min-height: 36px; display: grid; place-items: center; border-radius: 8px; }
+#closeEmailPopover:hover { background: rgba(255, 255, 255, 0.06); }
 #closeEmailPopover svg { stroke: var(--panel-muted); }
-#emailPopover .btn-row > * { min-height: 38px; }
-.cmd-palette { --panel-accent: var(--tone-evolve); }
-.cmd-palette::backdrop { background: #080b1280; backdrop-filter: blur(6px); }
-.cmd-head { padding: 16px 18px 10px; }
-.cmd-head h2 { font-size: 17px; letter-spacing: -.035em; font-weight: 600; }
+#emailPopover .btn-row > * { min-height: 40px; }
+
+/* Command Palette — Same Carbon Chassis + Instrument Neon Glyphs */
+.cmd-palette { --panel-accent: var(--tone-llm); }
+.cmd-palette::backdrop { background: rgba(5, 7, 11, 0.62); backdrop-filter: blur(8px); }
+.cmd-head { padding: 15px 18px 10px; }
+.cmd-head h2 { font-size: 16px; letter-spacing: -.03em; font-weight: 600; color: var(--panel-ink); }
 .cmd-head button, .cmd-inspector-bar button {
-  color: #d9d8e7; background: #1e2230; border-color: var(--panel-line);
+  color: #dce3ef; background: #161b24; border-color: var(--panel-line);
 }
-.cmd-head button:hover, .cmd-inspector-bar button:hover { border-color: #9789aa; }
+.cmd-head button:hover, .cmd-inspector-bar button:hover {
+  border-color: color-mix(in oklab, var(--panel-accent) 55%, #2f3847);
+  color: #fff;
+}
 .cmd-search-wrap {
-  margin: 0 14px 4px; padding: 3px 12px; border: 1px solid var(--panel-line); border-radius: 10px;
-  background: #0c1018bf;
+  margin: 0 14px 4px; padding: 4px 12px; border: 1px solid var(--panel-line); border-radius: 10px;
+  background: #090c11;
 }
-.cmd-search-wrap:focus-within { border-color: #a895c3; box-shadow: 0 0 0 2px #b8a2df14; }
+.cmd-search-wrap:focus-within {
+  border-color: color-mix(in oklab, var(--panel-accent) 62%, #2d3646);
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--panel-accent) 16%, transparent);
+}
 .cmd-search-icon { border-color: var(--panel-accent); }
 .cmd-search-icon::after { background: var(--panel-accent); }
 #cmdSearch { color: var(--panel-ink); caret-color: var(--panel-accent); }
-#cmdSearch::placeholder { color: #abb2c1; }
+#cmdSearch::placeholder { color: #8c97a8; }
 .cmd-group-label {
   display: flex; align-items: center; gap: 10px; color: var(--panel-muted);
   text-transform: uppercase; letter-spacing: .09em; font-weight: 500;
 }
 .cmd-group-label::after { content: ''; flex: 1; height: 1px; background: var(--panel-line); }
 .cmd-option {
-  --glyph-ink: #aaafc6;
-  min-height: 39px; padding: 4px 9px;
-  color: #e4e8f1;
+  --glyph-ink: #9aa6b8;
+  min-height: 40px; padding: 5px 10px;
+  color: #e4eaf3;
 }
 .cmd-option[data-tone=arm] { --glyph-ink: var(--tone-arm); }
+.cmd-option[data-tone=llm] { --glyph-ink: var(--tone-llm); }
 .cmd-option[data-tone=swarm] { --glyph-ink: var(--tone-swarm); }
 .cmd-option[data-tone=evolve] { --glyph-ink: var(--tone-evolve); }
 .cmd-option[data-tone=slam] { --glyph-ink: var(--tone-slam); }
 .cmd-option[data-tone=signal] { --glyph-ink: var(--tone-signal); }
 .cmd-glyph { display: grid; place-items: center; width: 24px; height: 24px; color: var(--glyph-ink); }
 .cmd-option[data-tone] .cmd-glyph {
-  border: 1px solid color-mix(in srgb, var(--glyph-ink) 26%, transparent);
-  border-radius: 7px; background: color-mix(in srgb, var(--glyph-ink) 9%, transparent);
+  border: 1px solid color-mix(in oklab, var(--glyph-ink) 28%, transparent);
+  border-radius: 7px; background: color-mix(in oklab, var(--glyph-ink) 10%, transparent);
 }
 .cmd-option[aria-selected=true] {
-  color: #f8f3ff; background: linear-gradient(95deg,#393347, #25232f);
-  border-color: #80728e; box-shadow: inset 2px 0 var(--panel-accent);
+  --active-ink: var(--glyph-ink, var(--panel-accent));
+  color: #f6faff;
+  background: linear-gradient(95deg var(--in-oklab), color-mix(in oklab, var(--active-ink) 15%, #181d27), #131720);
+  border-color: color-mix(in oklab, var(--active-ink) 44%, #2a3240);
+  box-shadow: inset 2px 0 var(--active-ink);
 }
 .cmd-option small, .cmd-foot { color: var(--panel-muted); }
-.cmd-foot { background: #10131b99; }
-#cmdHelp kbd { color: #dad6e7; }
-#cmdPath, #cmdStatus { color: #dac5f4; }
-#cmdPreview { background: #0c1018; }
+.cmd-foot { background: #0c0f15cc; }
+#cmdHelp kbd { color: #d6deea; }
+#cmdPath, #cmdStatus { color: color-mix(in oklab, var(--panel-accent) 76%, white); }
+#cmdPreview { background: #080a0f; }
 #cmdCode { color: #dce4ef; }
-#cmdCode .syntax-key { color: #a5dafa; }
-#cmdCode .syntax-string { color: #a8dbc7; }
-#cmdCode .syntax-value { color: #d7bbfc; }
+#cmdCode .syntax-key { color: var(--tone-llm); }
+#cmdCode .syntax-string { color: var(--tone-slam); }
+#cmdCode .syntax-value { color: var(--tone-evolve); }
+
 @media (max-width: 650px) {
-  .cmd-option, #emailPopover .btn-row > * { min-height: 44px; }
-  .cmd-head { padding: 12px 14px 9px; }
-  #archiveFilters button, #archiveToggle { min-height: 32px; }
-  #statusPopover .signal-box { padding-inline: 11px; }
+  .cmd-option, #emailPopover .btn-row > *, #closeEmailPopover,
+  .cmd-head button, .cmd-inspector-bar button { min-height: 44px; }
+  #closeEmailPopover { min-width: 44px; }
+  .cmd-head { padding: 10px 12px 8px; }
+  #archiveToggle { min-height: 38px; padding-inline: 13px; }
+  #archiveFilters button { min-height: 36px; padding-inline: 11px; }
+  #statusPopover .signal-box { padding-inline: 12px; }
 }

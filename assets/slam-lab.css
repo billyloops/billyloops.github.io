@@ -5,7 +5,7 @@
 }
 .slam-stage {
   display: grid; grid-template-columns: minmax(0,1fr) clamp(164px,17vw,211px);
-  background: radial-gradient(ellipse at 44% 49%,#232124 0%,#16161a 52%,#101115 89%);
+  background: radial-gradient(ellipse at 44% 49%, #131c1b 0%, #0d1216 52%, #0a0d11 89%);
 }
 .slam-field { position: relative; min-width: 0; min-height: 0; }
 .slam-chart, #slamCanvas { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -17,55 +17,59 @@
   font: 11px/1.4 'JetBrains Mono',monospace; font-variant-numeric: tabular-nums;
 }
 .slam-hud, .slam-key {
-  margin: 0; padding: 13px; border: 1px solid #443e36; border-radius: 11px;
-  background: linear-gradient(150deg,#201f22ee,#111216ee); box-shadow: inset 0 1px #fbe1b30d;
+  margin: 0; padding: 13px; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 11px;
+  background: linear-gradient(150deg, #131720ee, #0c0f15f2); box-shadow: inset 0 1px rgba(255, 255, 255, 0.05);
 }
 .slam-coverage { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 3px; }
-.slam-coverage span, .slam-hud dt { color: #bbb5ab; font-size: 9px; letter-spacing: .055em; text-transform: uppercase; }
-#slamMapped { color: #ffdb96; font: 500 24px/1.1 'JetBrains Mono',monospace; }
-#slamCells { grid-column: 1/-1; color: #b5a48b; font: 10px/1.4 'JetBrains Mono',monospace; }
+.slam-coverage span, .slam-hud dt { color: #9ca7b8; font-size: 9px; letter-spacing: .055em; text-transform: uppercase; }
+#slamMapped { color: var(--tone-slam); font: 500 24px/1.1 'JetBrains Mono',monospace; }
+#slamCells { grid-column: 1/-1; color: #94a1b2; font: 10px/1.4 'JetBrains Mono',monospace; }
 #slamProgress {
   grid-column: 1/-1; appearance: none; -webkit-appearance: none;
-  width: 100%; height: 3px; margin: 3px 0 0; border: 0; border-radius: 2px; background: #39352e;
+  width: 100%; height: 3px; margin: 3px 0 0; border: 0; border-radius: 2px; background: #222d31;
 }
-#slamProgress::-webkit-progress-bar { background: #39352e; border-radius: 2px; }
-#slamProgress::-webkit-progress-value { background: #efaf43; border-radius: 2px; }
-#slamProgress::-moz-progress-bar { background: #efaf43; border-radius: 2px; }
+#slamProgress::-webkit-progress-bar { background: #222d31; border-radius: 2px; }
+#slamProgress::-webkit-progress-value { background: var(--tone-slam); border-radius: 2px; }
+#slamProgress::-moz-progress-bar { background: var(--tone-slam); border-radius: 2px; }
 .slam-hud dl { display: grid; gap: 6px; margin: 11px 0 0; }
 .slam-hud dl div { display: flex; align-items: baseline; justify-content: space-between; gap: 4px; }
-.slam-hud dd { margin: 0; color: #eee2cc; }
+.slam-hud dd { margin: 0; color: #daf9ef; }
 .slam-key { display: grid; gap: 6px; }
-.slam-key span { display: inline-flex; align-items: center; gap: 7px; color: #c6bfb4; font-size: 10px; }
+.slam-key span { display: inline-flex; align-items: center; gap: 7px; color: #b7c2d0; font-size: 10px; }
 .slam-key i { display: inline-block; width: 10px; height: 10px; flex: none; }
-.slam-key .key-floor { background: radial-gradient(#9d9a92 0.7px,transparent 1px) #292b2d; background-size: 4px 4px; border: 1px solid #767673; }
-.slam-key .key-wall { background: #686259; border: 1px solid #bfa47a; }
-.slam-key .key-frontier { background: #c4a475; width: 6px; height: 6px; margin-inline: 2px; transform: rotate(45deg); }
+.slam-key .key-floor { background: radial-gradient(#8ca39d 0.7px, transparent 1px) #192424; background-size: 4px 4px; border: 1px solid #48635e; }
+.slam-key .key-wall { background: #48615d; border: 1px solid #96ccbf; }
+.slam-key .key-frontier { background: var(--tone-slam); width: 6px; height: 6px; margin-inline: 2px; transform: rotate(45deg); }
 .slam-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 9px; padding: 11px 0; }
-.slam-controls label { display: inline-flex; align-items: center; gap: 7px; color: #c4bfb6; font-size: 12px; }
+.slam-controls label { display: inline-flex; align-items: center; gap: 7px; color: #bac3d1; font-size: 12px; }
 .slam-controls select, .slam-actions button {
-  height: 37px; padding: 0 10px; border: 1px solid #48423b; border-radius: 9px;
-  color: #eee6d8; background: linear-gradient(150deg,#29282b,#19191d); font: 500 12px 'Inter',sans-serif;
+  min-height: 38px; padding: 0 11px; border: 1px solid rgba(255, 255, 255, 0.11); border-radius: 9px;
+  color: #e6ecf5; background: linear-gradient(150deg, #181c25, #10141c); font: 500 12px 'Inter',sans-serif;
 }
 .slam-controls select { color-scheme: dark; cursor: pointer; }
-.slam-controls select option { background: #19191d; color: #eee6d8; }
-.slam-actions, #slamSpeeds { display: inline-flex; align-items: center; gap: 4px; }
-#slamSpeeds { gap: 0; padding: 2px; border: 1px solid #494139; border-radius: 9px; background: #101115; }
-#slamSpeeds button { height: 31px; padding: 0 8px; border: 1px solid transparent; border-radius: 6px; color: #c7c2bb; font: 12px 'JetBrains Mono',monospace; }
-#slamSpeeds button[aria-pressed=true], .slam-actions button[aria-pressed=true] { border-color: #896836; color: #ffe1a3; background: #372a1d; }
+.slam-controls select option { background: #10141c; color: #e6ecf5; }
+.slam-actions, #slamSpeeds { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+#slamSpeeds { gap: 0; padding: 2px; border: 1px solid rgba(255, 255, 255, 0.11); border-radius: 9px; background: #0c0f15; }
+#slamSpeeds button { min-height: 34px; min-width: 36px; padding: 0 8px; border: 1px solid transparent; border-radius: 6px; color: #c0c8d6; font: 12px 'JetBrains Mono',monospace; }
+#slamSpeeds button[aria-pressed=true], .slam-actions button[aria-pressed=true] {
+  border-color: color-mix(in oklab, var(--tone-slam) 54%, #29323e);
+  color: #e6fff6;
+  background: color-mix(in oklab, var(--tone-slam) 15%, #141922);
+}
 #slamSpeeds button:disabled { opacity: .52; cursor: default; }
-#slamHint { margin: 0 0 0 auto; color: #bab5ac; font-size: 12px; line-height: 1.4; }
+#slamHint { margin: 0 0 0 auto; color: #9faab9; font-size: 12px; line-height: 1.4; }
 @media (max-width: 1020px) { #slamHint { width: 100%; margin: 0; } }
 @media (max-width: 650px) {
-  .ik-lab .lab-tabs { display: grid; grid-column: 1/-1; grid-template-columns: repeat(4,minmax(0,1fr)); width: min(100%,365px); }
-  .ik-lab .lab-tabs button { padding-inline: 4px; gap: 4px; white-space: nowrap; }
-  .slam-stage { grid-template-columns: minmax(0,1fr); grid-template-rows: auto minmax(105px,1fr) auto; }
+  .ik-lab .lab-tabs { display: grid; grid-column: 1/-1; grid-template-columns: repeat(5, minmax(44px, 1fr)); width: 100%; }
+  .ik-lab .lab-tabs button { padding-inline: 4px; gap: 4px; white-space: nowrap; min-height: 44px; }
+  .slam-stage { min-height: 264px; grid-template-columns: minmax(0,1fr); grid-template-rows: auto minmax(160px,1fr) auto; }
   .slam-rail { display: contents; }
   .slam-hud { grid-row: 1; display: grid; grid-template-columns: minmax(93px,1.2fr) minmax(0,3fr); align-items: center; gap: 10px; }
   .slam-field { grid-row: 2; }
   .slam-key { grid-row: 3; display: flex; flex-wrap: wrap; gap: 6px 12px; }
-  .slam-hud, .slam-key { padding: 6px 9px; border: 0; border-radius: 0; box-shadow: none; background: #17171a; }
-  .slam-hud { border-bottom: 1px solid #38352e; }
-  .slam-key { border-top: 1px solid #38352e; }
+  .slam-hud, .slam-key { padding: 6px 9px; border: 0; border-radius: 0; box-shadow: none; background: #10141c; }
+  .slam-hud { border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+  .slam-key { border-top: 1px solid rgba(255, 255, 255, 0.08); }
   .slam-key span { font-size: 9px; gap: 4px; }
   .slam-coverage { gap: 0 3px; }
   #slamMapped { font-size: 16px; }
@@ -74,9 +78,13 @@
   .slam-hud dl div { display: grid; align-content: start; justify-content: start; }
   .slam-hud dt, .slam-coverage span { font-size: 8px; letter-spacing: 0; white-space: nowrap; }
   .slam-hud dd { font-size: 11px; }
-  .slam-controls { gap: 5px 7px; padding: 7px 0; }
-  .slam-controls select, .slam-actions button { height: 33px; padding: 0 7px; font-size: 11px; }
-  #slamSpeeds button { height: 27px; }
+  .slam-controls { gap: 6px 8px; padding: 8px 0; }
+  .slam-controls select, .slam-actions button { min-height: 44px; padding: 0 10px; font-size: 11.5px; }
+  #slamSpeeds { padding: 0; border: 0; background: transparent; gap: 4px; }
+  #slamSpeeds button {
+    min-width: 44px; min-height: 44px;
+    border: 1px solid rgba(255, 255, 255, 0.11); border-radius: 9px; background: #141821;
+  }
   #slamHint { min-height: 16px; font-size: 11px; }
 }
 @media (max-width: 360px) { .slam-hud { gap: 6px; } .slam-hud dt { font-size: 7.5px; } }

@@ -18,7 +18,8 @@ function announce(text) {
 
 export async function copyViewLink() {
   const signalOpen = id('statusToggle').getAttribute('aria-expanded') === 'true';
-  const hash = lab.isOpen ? '#lab=' + lab.mode : signalOpen ? '#signal' : '';
+  const pulseVisible = document.getElementById('pulse').getBoundingClientRect().top <= innerHeight / 2;
+  const hash = lab.isOpen ? (lab.hash || '#lab=' + lab.mode) : signalOpen ? '#signal' : pulseVisible || location.hash === '#pulse' ? '#pulse' : '';
   const container = id('cmdPalette').open ? id('cmdPalette') : lab.isOpen ? id('ikLab') : document.body;
   const ok = await copyText('https://billyloops.com/' + hash, container);
   if (lab.isOpen && !id('cmdPalette').open) announce(ok ? 'Link copied' : 'Copy unavailable. Use the address bar.');
@@ -98,7 +99,7 @@ export async function downloadLabSnapshot() {
     const ready = await lab.ready();
     if (!lab.isOpen || lab.mode !== mode) return false;
     if (!ready) throw Error('Lab is not ready');
-    const picture = capture(mode);
+    const picture = mode === 'llm' ? lab.snapshot() : capture(mode);
     const png = await new Promise(resolve => picture.toBlob(resolve, 'image/png'));
     if (!png?.size) throw Error('Empty PNG');
     const url = URL.createObjectURL(png);
