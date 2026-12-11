@@ -77,13 +77,82 @@ export function initNotebook(dialog, {sync, restore}) {
             <input type="search" id="bookSearch" aria-label="Search saved experiments" placeholder="Search your notebook" autocomplete="off" maxlength="160">
           </label>
         </div>
+        <div id="pairPicker" hidden>
+          <span role="status"></span>
+          <button type="button">Cancel</button>
+        </div>
         <div id="bookList"></div>
       </section>
-    </div>`;
+    </div>
+    <section id="bookCompare" aria-labelledby="pairTitle" hidden></section>`;
   const list = id('bookList'), search = id('bookSearch'), note = id('bookNote');
   const save = id('bookSave'), preview = id('bookPreview'), status = id('bookStatus');
   const date = new Intl.DateTimeFormat('en-US', {month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'});
   let current, entries = [], savedId, scrollTop;
+
+  const picker = id('pairPicker'), compare = id('bookCompare');
+  let anchor, returnFocus, returnScroll, comparisonRequest = 0;
+
+  function selectFirst(entry) {
+    comparisonRequest++;
+    anchor = entry;
+    picker.hidden = !entry;
+    picker.firstElementChild.textContent = entry ? 'Run A selected. Pick another LLM run for B.' : '';
+    for (const button of list.querySelectorAll('[data-compare]')) {
+      const selected = button.dataset.compare === entry?.id;
+      button.setAttribute('aria-pressed', String(selected));
+      button.textContent = selected ? 'Run A ✓' : entry ? 'Use as B' : 'Compare';
+    }
+  }
+
+  function leaveComparison(focus = true) {
+    book.classList.remove('comparing');
+    compare.hidden = true;
+    compare.replaceChildren();
+    dialog.setAttribute('aria-labelledby', 'bookTitle');
+    selectFirst(null);
+    if (focus) {
+      dialog.scrollTop = returnScroll;
+      returnFocus?.focus({preventScroll: true});
+    }
+    returnFocus = null;
+  }
+
+  async function choose(entry, button) {
+    if (entry === anchor) return selectFirst(null);
+    if (!anchor) {
+      if (entries.filter(item => item.run).length < 2) {
+        status.textContent = 'Save another LLM run to compare it with this one.';
+        dialog.scrollTop = 0;
+        return;
+      }
+      status.textContent = '';
+      selectFirst(entry);
+      return;
+    }
+    const request = ++comparisonRequest;
+    try {
+      const {showComparison} = await import('./notebook-compare.js');
+      if (request !== comparisonRequest || book.hidden) return;
+      returnFocus = button;
+      returnScroll = dialog.scrollTop;
+      book.classList.add('comparing');
+      compare.hidden = false;
+      dialog.setAttribute('aria-labelledby', 'pairTitle');
+      showComparison(compare, anchor, entry, {back: () => leaveComparison(), restore, date});
+      dialog.scrollTop = 0;
+    } catch {
+      if (request !== comparisonRequest) return;
+      leaveComparison();
+      status.textContent = 'Couldn’t load the comparison. Your saved runs are still here.';
+      dialog.scrollTop = 0;
+    }
+  }
+
+  picker.querySelector('button').addEventListener('click', () => {
+    selectFirst(null);
+    search.focus({preventScroll: true});
+  });
 
   function page(saved) {
     book.dataset.page = saved ? 'saved' : 'current';
@@ -162,7 +231,11 @@ export function initNotebook(dialog, {sync, restore}) {
     });
     more.setAttribute('aria-expanded', 'false');
     actions.append(more);
-    if (entry.run) actions.append(action('Reopen →', () => restore(entry.run), 'book-reopen'));
+    if (entry.run) {
+      const pick = action('Compare', () => choose(entry, pick));
+      pick.dataset.compare = entry.id;
+      actions.append(pick, action('Reopen →', () => restore(entry.run), 'book-reopen'));
+    }
     const edit = element('textarea');
     edit.value = entry.note;
     edit.rows = 2;
@@ -214,6 +287,7 @@ export function initNotebook(dialog, {sync, restore}) {
     const matches = entries.filter(e =>
       [labs[e.mode], e.label, e.title, e.settings, e.note, ...e.details].join(' ').toLowerCase().includes(query));
     list.replaceChildren(...matches.map(renderEntry));
+    selectFirst(anchor);
     if (!matches.length) {
       const empty = element('div', 'book-empty');
       empty.append(element('h4', '', entries.length ? 'No matches' : 'Your first experiment goes here.'),
@@ -224,6 +298,7 @@ export function initNotebook(dialog, {sync, restore}) {
   }
 
   function refresh() {
+    selectFirst(null);
     try {
       const data = readEntries(localStorage);
       entries = data.entries;
@@ -268,6 +343,7 @@ export function initNotebook(dialog, {sync, restore}) {
 
   function hide(resume) {
     if (book.hidden) return;
+    leaveComparison(false);
     book.hidden = true;
     shell.hidden = false;
     dialog.setAttribute('aria-labelledby', 'labTitle');
@@ -307,7 +383,9 @@ export function initNotebook(dialog, {sync, restore}) {
     hide,
     dismiss() {
       if (book.hidden) return false;
-      hide(true);
+      if (!compare.hidden) leaveComparison();
+      else if (anchor) selectFirst(null);
+      else hide(true);
       return true;
     }
   };

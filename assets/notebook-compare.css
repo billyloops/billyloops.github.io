@@ -1,0 +1,97 @@
+/* Use color only for the two runs, with letters and values as independent cues. */
+#labNotebook.comparing > :not(#bookCompare) { display: none; }
+#pairPicker, .pair-row, .pair-meta, .pair-head, .pair-head > div, .pair-key {
+  display: flex; align-items: center; gap: 9px;
+}
+#pairPicker, .pair-row, .pair-head { justify-content: space-between; }
+#pairPicker {
+  padding: 6px 10px 6px 14px; background: #10202a; border: var(--rule);
+  border-radius: 12px; color: #dbf5fc; font-size: 13px; margin-bottom: 12px;
+}
+#labNotebook [data-compare][aria-pressed=true] { color: var(--tone-signal); background: #0d2932; border-color: #3ee6ff66; }
+#labNotebook .book-entry:has([data-compare][aria-pressed=true]) { border-color: #3ee6ff66; }
+#labNotebook:has(#pairPicker:not([hidden])) [data-compare][aria-pressed=false] { color: var(--tone-evolve); }
+#bookCompare {
+  --a: var(--tone-signal);
+  --b: var(--tone-evolve);
+  --mono: 'JetBrains Mono', monospace;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.pair-a { --pair: var(--a); }
+.pair-b { --pair: var(--b); }
+.pair-head { padding-bottom: 20px; border-bottom: var(--rule); }
+#pairTitle { font: 580 clamp(30px, 3.5vw, 46px)/1.12 Inter, sans-serif; letter-spacing: -.055em; outline: none; }
+.pair-head > div, #labNotebook .pair-row button { flex: none; }
+.pair-prompts { padding-block: 22px; display: grid; grid-auto-columns: minmax(0,1fr); grid-auto-flow: column; gap: 16px; }
+.pair-prompts p { color: #e6ecf5; font-size: 17px; font-weight: 500; letter-spacing: -.015em; white-space: pre-wrap; }
+.pair-label { display: block; color: #a9b9cc; font: 500 11px/1.5 var(--mono); letter-spacing: .075em; text-transform: uppercase; margin-bottom: 6px; }
+.pair-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
+.pair-main { margin-bottom: 16px; }
+.pair-panel { border: var(--rule); background: #10141d; border-radius: 18px; min-width: 0; padding: 21px 23px; }
+.pair-overview { background: linear-gradient(145deg,#141c27,#0e1219 70%); }
+.pair-overview:only-child { grid-column: 1/-1; }
+.pair-summary .pair-label { color: var(--a); }
+.pair-summary p { font-size: clamp(20px,2vw,27px); line-height: 1.24; font-weight: 550; letter-spacing: -.036em; }
+.pair-summary small { display: block; margin-top: 6px; color: #bbc8d9; font-size: 13px; }
+.pair-table { width: 100%; margin-top: 16px; font-size: 14px; text-align: left; table-layout: fixed; border-collapse: collapse; }
+.pair-table th { color: #b9c7da; font-weight: 500; }
+.pair-table :is(td, th) { padding-block: 11px; }
+.pair-table tr + tr, .pair-table tbody { border-top: var(--rule); }
+.pair-table td { font: 12px/1.4 var(--mono); color: #d1ddec; }
+.pair-table .pair-changed th { color: white; }
+.pair-table .pair-changed td:nth-child(2) { color: var(--a); }
+.pair-table .pair-changed td:last-child { color: var(--b); }
+.pair-badge {
+  display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 7px;
+  color: var(--pair); background: color-mix(in oklab, var(--pair) 11%, #10141d);
+  border: 1px solid color-mix(in oklab, var(--pair) 28%, transparent);
+  font: 600 13px/1 var(--mono);
+}
+#bookCompare h3 { font-size: 20px; }
+.pair-odds { display: flex; flex-direction: column; }
+.pair-bars { margin-block: 15px; display: grid; gap: 12px; flex: 1; }
+.pair-token { display: grid; grid-template-columns: minmax(60px,20%) minmax(0,1fr) 60px; align-items: center; gap: 2px 10px; }
+.pair-token strong { grid-row: 1 / 3; font: 500 13px/1.3 var(--mono); }
+.pair-track, .pair-track > div { height: 7px; background: #252d3a; border-radius: 5px; }
+.pair-track > div { background: var(--pair); }
+.pair-token > span { text-align: right; color: var(--pair); font: 12px/1.3 var(--mono); }
+.pair-foot { color: #9faec2; font-size: 12px; }
+#labNotebook .pair-foot button { font-size: 12px; padding-inline: 10px; }
+.pair-saved { padding-top: 14px; }
+.pair-meta { flex-wrap: wrap; gap: 5px 10px; }
+.pair-meta strong { font-size: 15px; font-weight: 550; }
+.pair-meta time { color: #9fafc3; font-size: 12px; }
+#bookCompare .pair-saved p { margin-top: 7px; color: #b8c8dd; font-size: 13px; white-space: pre-wrap; }
+#bookCompare p.pair-note { color: #f1f6fc; font-size: 15px; }
+.pair-saved img { display: block; margin-top: 16px; width: 100%; border-radius: 10px; object-fit: contain; }
+@media (max-width: 800px) {
+  .pair-head { align-items: start; flex-direction: column-reverse; gap: 18px; padding-bottom: 14px; }
+  .pair-head > div { width: 100%; justify-content: space-between; }
+  .pair-prompts { padding-block: 14px; grid-auto-flow: row; gap: 9px; }
+  .pair-label { font-size: 10px; margin-bottom: 3px; }
+  .pair-prompts p { font-size: 15px; line-height: 1.4; }
+  .pair-grid { grid-template-columns: minmax(0,1fr); gap: 12px; }
+  .pair-main { margin-bottom: 12px; }
+  .pair-panel { padding: 15px; border-radius: 14px; }
+  .pair-table { font-size: 13px; margin-top: 8px; }
+  .pair-table td { font-size: 11px; }
+  .pair-table :is(td,th) { padding-block: 7px; }
+  .pair-badge { width: 23px; height: 23px; font-size: 12px; }
+  #bookCompare h3 { font-size: 17px; }
+  #labNotebook .pair-row button { padding-inline: 10px; }
+  .pair-bars { gap: 9px; margin-block: 12px; }
+  .pair-token { grid-template-columns: 58px minmax(0,1fr) 49px; gap: 1px 8px; }
+  .pair-token > span, .pair-token strong { font-size: 11px; }
+  .pair-track, .pair-track > div { height: 6px; }
+  .pair-meta time { width: 100%; }
+  #labNotebook .book-entry > .book-actions button { padding-inline: 10px; }
+}
+@media (max-width: 365px) {
+  #labNotebook .book-entry > .book-actions { gap: 5px; justify-content: space-between; }
+  #labNotebook .book-entry > .book-actions button { padding-inline: 7px; }
+  #pairTitle { font-size: 26px; }
+  .pair-panel { padding: 12px; }
+  .pair-table th:first-child { width: 37%; }
+  .pair-table td { font-size: 10.5px; }
+}
