@@ -12,7 +12,7 @@ function node(name, text, className) {
   return el;
 }
 
-function sourceKey(value) {
+export function sourceKey(value) {
   const url = new URL(value);
   url.hash = '';
   for (const key of [...url.searchParams.keys()]) {
