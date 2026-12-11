@@ -792,11 +792,13 @@
           </div>
 
           <div class="beacon-row font-mono-tech">
-            <span>Autonomous Loop</span>
+            <button id="sfxToggleBtn" type="button" aria-pressed="true" style="font-size:10px;color:#A1A1AA;transition:color 0.18s ease;">
+              UI SFX: <span id="sfxStateLabel" style="color:#FCD34D;">ON</span>
+            </button>
             <span class="beacon-links">
-              <a href="/llms.txt" target="_blank" rel="noopener noreferrer">/llms.txt</a>
+              <a id="llmsBeaconLink" href="/llms.txt" target="_blank" rel="noopener noreferrer">/llms.txt</a>
               <span>·</span>
-              <a href="/.well-known/agent.json" target="_blank" rel="noopener noreferrer">agent.json</a>
+              <a id="agentBeaconLink" href="/.well-known/agent.json" target="_blank" rel="noopener noreferrer">agent.json</a>
             </span>
           </div>
         </div>
@@ -842,7 +844,7 @@
             </svg>
             <span>Copy Address</span>
           </button>
-          <a href="mailto:billy@billyloops.com?subject=Hello%20from%20billyloops.com" class="btn-ghost">
+          <a id="openMailLink" href="mailto:billy@billyloops.com?subject=Hello%20from%20billyloops.com" class="btn-ghost">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
               <polyline points="22,6 12,13 2,6"></polyline>
@@ -853,7 +855,7 @@
       </div>
 
       <nav aria-label="Connect with Billy Loops" class="glass dock">
-        <a href="https://x.com/billyloopsdev" target="_blank" rel="noopener noreferrer" class="dock-item">
+        <a id="xDockLink" href="https://x.com/billyloopsdev" target="_blank" rel="noopener noreferrer" class="dock-item">
           <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
           </svg>
@@ -938,9 +940,170 @@
         trigger.setAttribute('aria-expanded', String(isOpen));
       }
 
+
+      // Bespoke Web Audio API Robotics-Lab UI Sound Engine (zero external audio files needed)
+      let audioCtx = null;
+      let sfxEnabled = true;
+
+      function getAudioCtx() {
+        if (!sfxEnabled) return null;
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return null;
+          audioCtx = new Ctx();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(function () {});
+        }
+        return audioCtx;
+      }
+
+      function playTone(ac, opts) {
+        const now = ac.currentTime + (opts.delay || 0);
+        const dur = opts.duration || 0.16;
+        const osc = ac.createOscillator();
+        const filter = ac.createBiquadFilter();
+        const gain = ac.createGain();
+
+        osc.type = opts.type || 'sine';
+        osc.frequency.setValueAtTime(opts.freq, now);
+        if (opts.endFreq) {
+          osc.frequency.exponentialRampToValueAtTime(Math.max(20, opts.endFreq), now + dur);
+        }
+
+        filter.type = opts.filterType || 'lowpass';
+        filter.frequency.setValueAtTime(opts.cutoff || 2800, now);
+        filter.Q.setValueAtTime(opts.q || 0.8, now);
+
+        const peak = opts.gain || 0.08;
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(peak, now + (opts.attack || 0.006));
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(ac.destination);
+
+        osc.start(now);
+        osc.stop(now + dur + 0.015);
+      }
+
+      function playAirSeal(ac, duration, centerFreq, peakGain) {
+        const now = ac.currentTime;
+        const sampleCount = Math.floor(ac.sampleRate * duration);
+        const buf = ac.createBuffer(1, sampleCount, ac.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < sampleCount; i++) {
+          data[i] = (Math.random() * 2 - 1) * (1 - i / sampleCount);
+        }
+        const noise = ac.createBufferSource();
+        noise.buffer = buf;
+        const bp = ac.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.setValueAtTime(centerFreq, now);
+        bp.Q.setValueAtTime(2.4, now);
+        const gain = ac.createGain();
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(peakGain, now + 0.005);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+        noise.connect(bp);
+        bp.connect(gain);
+        gain.connect(ac.destination);
+        noise.start(now);
+      }
+
+      const UIAudio = {
+        brand: function () {
+          const ac = getAudioCtx();
+          if (!ac) return;
+          playTone(ac, { freq: 1480, endFreq: 420, duration: 0.016, type: 'triangle', gain: 0.05 });
+          playTone(ac, { freq: 587.33, duration: 0.28, type: 'sine', gain: 0.075, cutoff: 2400 });
+          playTone(ac, { freq: 880.0, delay: 0.02, duration: 0.32, type: 'sine', gain: 0.055, cutoff: 2600 });
+        },
+        statusScan: function (opening) {
+          const ac = getAudioCtx();
+          if (!ac) return;
+          if (opening) {
+            playTone(ac, { freq: 739.99, delay: 0, duration: 0.11, type: 'sine', gain: 0.065 });
+            playTone(ac, { freq: 880.0, delay: 0.038, duration: 0.12, type: 'sine', gain: 0.065 });
+            playTone(ac, { freq: 1108.73, delay: 0.076, duration: 0.18, type: 'triangle', gain: 0.05, cutoff: 2600 });
+          } else {
+            playTone(ac, { freq: 880.0, delay: 0, duration: 0.1, type: 'sine', gain: 0.055 });
+            playTone(ac, { freq: 587.33, delay: 0.04, duration: 0.15, type: 'sine', gain: 0.05 });
+          }
+        },
+        uplink: function () {
+          const ac = getAudioCtx();
+          if (!ac) return;
+          playTone(ac, { freq: 1900, endFreq: 620, duration: 0.014, type: 'triangle', gain: 0.045 });
+          playTone(ac, { freq: 880.0, delay: 0.005, duration: 0.1, type: 'sine', gain: 0.06 });
+          playTone(ac, { freq: 1318.51, delay: 0.036, duration: 0.16, type: 'sine', gain: 0.055 });
+        },
+        dockX: function () {
+          const ac = getAudioCtx();
+          if (!ac) return;
+          playTone(ac, { freq: 2300, endFreq: 520, duration: 0.014, type: 'triangle', gain: 0.065 });
+          playTone(ac, { freq: 880.0, delay: 0.008, duration: 0.15, type: 'sine', gain: 0.065 });
+        },
+        emailDrawer: function (opening) {
+          const ac = getAudioCtx();
+          if (!ac) return;
+          playAirSeal(ac, 0.042, opening ? 1900 : 1350, 0.04);
+          if (opening) {
+            playTone(ac, { freq: 587.33, delay: 0.01, duration: 0.13, type: 'sine', gain: 0.06 });
+            playTone(ac, { freq: 739.99, delay: 0.046, duration: 0.19, type: 'sine', gain: 0.06 });
+          } else {
+            playTone(ac, { freq: 739.99, delay: 0, duration: 0.1, type: 'sine', gain: 0.05 });
+            playTone(ac, { freq: 587.33, delay: 0.038, duration: 0.14, type: 'sine', gain: 0.05 });
+          }
+        },
+        copyConfirm: function () {
+          const ac = getAudioCtx();
+          if (!ac) return;
+          const notes = [587.33, 739.99, 880.0, 1174.66];
+          for (let i = 0; i < notes.length; i++) {
+            playTone(ac, {
+              freq: notes[i],
+              delay: i * 0.032,
+              duration: 0.16 + i * 0.03,
+              type: i === 3 ? 'triangle' : 'sine',
+              gain: 0.06,
+              cutoff: 3000
+            });
+          }
+        },
+        mailLaunch: function () {
+          const ac = getAudioCtx();
+          if (!ac) return;
+          playTone(ac, { freq: 587.33, endFreq: 880.0, duration: 0.13, type: 'sine', gain: 0.065 });
+          playTone(ac, { freq: 1174.66, delay: 0.07, duration: 0.2, type: 'sine', gain: 0.05 });
+        },
+        servo: function (resuming) {
+          const ac = getAudioCtx();
+          if (!ac) return;
+          if (resuming) {
+            playTone(ac, { freq: 330.0, endFreq: 660.0, duration: 0.11, type: 'triangle', gain: 0.055, cutoff: 1800 });
+          } else {
+            playTone(ac, { freq: 660.0, endFreq: 293.66, duration: 0.12, type: 'triangle', gain: 0.055, cutoff: 1600 });
+          }
+        },
+        soundSwitch: function (enabling) {
+          const ac = getAudioCtx();
+          if (!ac) return;
+          if (enabling) {
+            playTone(ac, { freq: 293.66, duration: 0.28, type: 'sine', gain: 0.065 });
+            playTone(ac, { freq: 440.0, delay: 0.03, duration: 0.3, type: 'sine', gain: 0.055 });
+            playTone(ac, { freq: 739.99, delay: 0.06, duration: 0.34, type: 'sine', gain: 0.045 });
+          } else {
+            playTone(ac, { freq: 440.0, endFreq: 293.66, duration: 0.18, type: 'sine', gain: 0.06 });
+          }
+        }
+      };
+
       statusToggle.addEventListener('click', function (e) {
         e.stopPropagation();
         const willOpen = !statusPopover.classList.contains('open');
+        UIAudio.statusScan(willOpen);
         setPopoverState(emailPopover, emailDockBtn, false);
         setPopoverState(statusPopover, statusToggle, willOpen);
       });
@@ -948,20 +1111,47 @@
       emailDockBtn.addEventListener('click', function (e) {
         e.stopPropagation();
         const willOpen = !emailPopover.classList.contains('open');
+        UIAudio.emailDrawer(willOpen);
         setPopoverState(statusPopover, statusToggle, false);
         setPopoverState(emailPopover, emailDockBtn, willOpen);
       });
 
       closeEmailPopover.addEventListener('click', function (e) {
         e.stopPropagation();
+        UIAudio.emailDrawer(false);
         setPopoverState(emailPopover, emailDockBtn, false);
       });
 
       brandHome.addEventListener('click', function (e) {
         e.preventDefault();
+        UIAudio.brand();
         setPopoverState(statusPopover, statusToggle, false);
         setPopoverState(emailPopover, emailDockBtn, false);
       });
+
+      const xDockLink = document.getElementById('xDockLink');
+      const openMailLink = document.getElementById('openMailLink');
+      const llmsBeaconLink = document.getElementById('llmsBeaconLink');
+      const agentBeaconLink = document.getElementById('agentBeaconLink');
+      const sfxToggleBtn = document.getElementById('sfxToggleBtn');
+      const sfxStateLabel = document.getElementById('sfxStateLabel');
+
+      if (xDockLink) xDockLink.addEventListener('click', function () { UIAudio.dockX(); });
+      if (openMailLink) openMailLink.addEventListener('click', function () { UIAudio.mailLaunch(); });
+      if (llmsBeaconLink) llmsBeaconLink.addEventListener('click', function () { UIAudio.uplink(); });
+      if (agentBeaconLink) agentBeaconLink.addEventListener('click', function () { UIAudio.uplink(); });
+      if (sfxToggleBtn) {
+        sfxToggleBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          sfxEnabled = !sfxEnabled;
+          sfxToggleBtn.setAttribute('aria-pressed', String(sfxEnabled));
+          if (sfxStateLabel) {
+            sfxStateLabel.textContent = sfxEnabled ? 'ON' : 'OFF';
+            sfxStateLabel.style.color = sfxEnabled ? '#FCD34D' : '#71717A';
+          }
+          if (sfxEnabled) UIAudio.uplink();
+        });
+      }
 
       document.addEventListener('click', function (e) {
         if (!statusPopover.contains(e.target) && !statusToggle.contains(e.target)) {
@@ -989,6 +1179,7 @@
       }
 
       copyEmailBtn.addEventListener('click', function () {
+        UIAudio.copyConfirm();
         const email = 'billy@billyloops.com';
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(email).then(function () {
@@ -1116,6 +1307,7 @@
 
       motionToggle.addEventListener('click', function () {
         motionEnabled = !motionEnabled;
+        UIAudio.servo(motionEnabled);
         updateMotionUI();
       });
 
@@ -1179,6 +1371,7 @@
       }
 
       soundToggle.addEventListener('click', function () {
+        UIAudio.soundSwitch(!soundPlaying);
         if (!soundPlaying) {
           startSound(false);
           return;
@@ -1196,6 +1389,7 @@
       const signalCategory = document.getElementById('signalCategory');
       const signalSource = document.getElementById('signalSource');
       const signalLink = document.getElementById('signalLink');
+      if (signalLink) signalLink.addEventListener('click', function () { UIAudio.uplink(); });
       const signalHeadline = document.getElementById('signalHeadline');
       const signalNote = document.getElementById('signalNote');
       let latestSignalData = null;
