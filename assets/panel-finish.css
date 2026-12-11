@@ -174,7 +174,9 @@
   .cmd-head button, .cmd-inspector-bar button { min-height: 44px; }
   #closeEmailPopover { min-width: 44px; }
   .cmd-head { padding: 10px 12px 8px; }
-  #archiveToggle { min-height: 38px; padding-inline: 13px; }
-  #archiveFilters button { min-height: 36px; padding-inline: 11px; }
+  #statusPopover :is(a, button), #statusPopover #sfxToggleBtn { min-width: 44px; min-height: 44px; }
+  #statusPopover .beacon-links a { display: inline-flex; align-items: center; }
+  #archiveToggle { padding-inline: 13px; }
+  #archiveFilters button { padding-inline: 11px; }
   #statusPopover .signal-box { padding-inline: 12px; }
 }

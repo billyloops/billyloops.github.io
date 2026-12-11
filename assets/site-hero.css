@@ -161,11 +161,14 @@
 .pulse-bridge-arrow { color: var(--tone-signal); font: 14px/1 'JetBrains Mono',monospace; }
 #pulseTicker { display: none; }
 @media (min-width: 850px) {
-  #pulseTicker:not(:empty) {
+  /* Reserve the live count and headline before the local scan loads. */
+  #pulseCount { min-width: 9em; }
+  #pulseTicker {
     display: inline-block; width: min(23vw, 310px); overflow: hidden; text-overflow: ellipsis;
     white-space: nowrap; text-align: left; padding-left: 10px; border-left: 1px solid var(--carbon-border-strong);
     font: 10px/1.5 'JetBrains Mono',monospace; color: #a8b4c5;
   }
+  #pulseTicker:empty { visibility: hidden; }
 }
 @keyframes pulse-beacon {
   0%,100% { box-shadow: 0 0 0 2px color-mix(in oklab, var(--tone-slam) 22%, transparent); }
@@ -263,4 +266,19 @@
 @media (forced-colors: active) {
   .amber-gradient { color: CanvasText; background: none; }
   .pulse-dot::after { background: Highlight; }
+}
+
+/* Keep the navigation and dock outside the scroll animation. */
+@keyframes hero-exit {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: .25; transform: translateY(-12px) scale(.985); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) and (animation-range: 0px 100svh) {
+    body:not(.motion-paused) #hero :is(.stage, .hero-copy) {
+      animation: hero-exit linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 92svh;
+    }
+  }
 }

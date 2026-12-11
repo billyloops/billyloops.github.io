@@ -349,3 +349,19 @@
 @media (prefers-reduced-motion: reduce) {
   .pulse-meter i, .pulse-rail-card { transition: none; }
 }
+
+/* The preceding hero is exactly 100svh, independent of the feed length. */
+@keyframes pulse-arrive {
+  from { opacity: .25; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) and (animation-range: 0px 100svh) {
+    body:not(.motion-paused) #pulse :is(.pulse-mast, .pulse-stage) {
+      animation: pulse-arrive ease-out both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 44svh;
+    }
+    body:not(.motion-paused) #pulse .pulse-stage { animation-range: 24svh 82svh; }
+  }
+}
