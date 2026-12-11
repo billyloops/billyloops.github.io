@@ -110,14 +110,14 @@ export class EvolveView {
     const ribbon = closedPath(track.outer);
     ribbon.addPath(closedPath(track.inner));
     const asphalt = ctx.createLinearGradient(160, 40, 395, 328);
-    asphalt.addColorStop(0, '#2c2c2e');
-    asphalt.addColorStop(0.6, '#242429');
-    asphalt.addColorStop(1, '#292724');
+    asphalt.addColorStop(0, '#35303e');
+    asphalt.addColorStop(0.6, '#252632');
+    asphalt.addColorStop(1, '#2d2737');
     ctx.fillStyle = asphalt;
     ctx.fill(ribbon, 'evenodd');
     ctx.lineJoin = 'round';
     ctx.strokeStyle = '#07080b'; ctx.lineWidth = 5; ctx.stroke(ribbon);
-    ctx.strokeStyle = '#756957'; ctx.lineWidth = 1.25; ctx.stroke(ribbon);
+    ctx.strokeStyle = '#87769b'; ctx.lineWidth = 1.25; ctx.stroke(ribbon);
     for (let i = 0; i < track.gates.length; i++) {
       const gate = track.gates[i], width = track.halfWidth - 2;
       ctx.save();
@@ -127,18 +127,18 @@ export class EvolveView {
         const size = width / 6;
         for (let row = 0; row < 12; row++) {
           for (let col = 0; col < 2; col++) {
-            ctx.fillStyle = (row + col) % 2 ? '#c0a77a' : '#303035';
+            ctx.fillStyle = (row + col) % 2 ? '#bdb2cd' : '#30303a';
             ctx.fillRect(col * size - size, -width + row * size, size, size);
           }
         }
       } else {
-        ctx.fillStyle = '#a98a53';
+        ctx.fillStyle = '#b29ac8';
         ctx.fillRect(-0.85, -width, 1.7, 4);
         ctx.fillRect(-0.85, width - 4, 1.7, 4);
-        ctx.strokeStyle = '#bda47828'; ctx.lineWidth = 0.7;
+        ctx.strokeStyle = '#c8b4e436'; ctx.lineWidth = 0.7;
         ctx.beginPath(); ctx.moveTo(0, -width + 6); ctx.lineTo(0, width - 6); ctx.stroke();
         if (i % 6 === 0) {
-          ctx.strokeStyle = '#b7aa9157'; ctx.lineWidth = 1.4;
+          ctx.strokeStyle = '#c0aed368'; ctx.lineWidth = 1.4;
           ctx.beginPath(); ctx.moveTo(-4, -4); ctx.lineTo(2, 0); ctx.lineTo(-4, 4); ctx.stroke();
         }
       }
@@ -196,10 +196,10 @@ export class EvolveView {
     ctx.save();
     ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
     ctx.textAlign = 'center';
-    ctx.fillStyle = '#b1a692';
+    ctx.fillStyle = '#afa8bf';
     ctx.font = Math.max(7, Math.min(10, size * 0.53)) + 'px "JetBrains Mono", monospace';
     ctx.fillText('CHECKPOINT', x, y - size * 0.42);
-    ctx.fillStyle = '#d9c9a9';
+    ctx.fillStyle = '#e0d1f2';
     ctx.font = '500 ' + size + 'px "JetBrains Mono", monospace';
     const count = track.gates.length;
     ctx.fillText(String(rover.checkpoints % count).padStart(2, '0') + ' / ' + count, x, y + size * 0.76);
@@ -239,15 +239,15 @@ export class EvolveView {
       ctx.moveTo(leader.sensorX, leader.sensorY);
       ctx.lineTo(leader.hitX[i], leader.hitY[i]);
     }
-    ctx.strokeStyle = '#f59e0b18';
+    ctx.strokeStyle = '#ba86ff28';
     ctx.lineWidth = Math.max(3.6, 2.4 / this.scale);
     ctx.stroke();
-    ctx.strokeStyle = '#fbbf24a3';
+    ctx.strokeStyle = '#c7a4ffcf';
     ctx.lineWidth = Math.max(0.95, 0.8 / this.scale);
     ctx.stroke();
     for (let i = 0; i < INPUTS; i++) {
       const radius = Math.max(1.65, 1.15 / this.scale);
-      ctx.fillStyle = leader.inputs[i] < 0.9999 ? '#ffe19d' : '#9b855d';
+      ctx.fillStyle = leader.inputs[i] < 0.9999 ? '#efddff' : '#9a83ae';
       dot(ctx, leader.hitX[i], leader.hitY[i], radius);
     }
     this.body(ctx, leader, this.gold);

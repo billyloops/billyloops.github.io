@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Billy Loops — AI &amp; Robotics</title>
-  <meta name="description" content="Obsessed with the leap in AI and robotics—testing what's possible today, building along the way, and trading notes with the industry." />
+  <title>Billy Loops — Learning &amp; Building with AI</title>
+  <meta name="description" content="Learning and building with AI in public. I follow new models, experiment with agents, and try practical AI tools on everyday tasks." />
   <link rel="canonical" href="https://billyloops.com/" />
   <link rel="describedby" href="/llms.txt" type="text/plain" title="LLM Context" />
   <link rel="alternate" href="/.well-known/agent.json" type="application/json" title="Agent Discovery Card" />
@@ -12,14 +12,18 @@
   <!-- Open Graph / X Card -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://billyloops.com/" />
-  <meta property="og:title" content="Billy Loops — Where intelligence meets the physical." />
-  <meta property="og:description" content="Obsessed with the leap in AI and robotics—testing what's possible today, building along the way, and trading notes with the industry." />
-  <meta property="og:image" content="https://billyloops.com/assets/hero-poster.jpg" />
+  <meta property="og:title" content="Billy Loops — Learning &amp; Building with AI" />
+  <meta property="og:description" content="Learning and building with AI in public. I follow new models, experiment with agents, and try practical AI tools on everyday tasks." />
+  <meta property="og:image" content="https://billyloops.com/assets/billy-loops-card.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Billy Loops. Building with AI. Learning in public. A blue-lit robotic hand holds a glowing amber loop." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@billyloopsdev" />
-  <meta name="twitter:title" content="Billy Loops — AI &amp; Robotics" />
-  <meta name="twitter:description" content="Obsessed with the leap in AI and robotics—testing what's possible today, building along the way, and trading notes with the industry." />
-  <meta name="twitter:image" content="https://billyloops.com/assets/hero-poster.jpg" />
+  <meta name="twitter:title" content="Billy Loops — Learning &amp; Building with AI" />
+  <meta name="twitter:description" content="Learning and building with AI in public. I follow new models, experiment with agents, and try practical AI tools on everyday tasks." />
+  <meta name="twitter:image" content="https://billyloops.com/assets/billy-loops-card.jpg" />
+  <meta name="twitter:image:alt" content="Billy Loops. Building with AI. Learning in public. A blue-lit robotic hand holds a glowing amber loop." />
 
   <!-- Inline SVG Favicon (Amber Möbius Totem) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23090A0D'/%3E%3Cpath d='M9.5 22.5C6.19 22.5 3.5 19.81 3.5 16.5C3.5 13.19 6.19 10.5 9.5 10.5C13.5 10.5 18.5 22.5 22.5 22.5C25.81 22.5 28.5 19.81 28.5 16.5C28.5 13.19 25.81 10.5 22.5 10.5C18.5 10.5 13.5 22.5 9.5 22.5Z' fill='none' stroke='%23F59E0B' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
@@ -31,6 +35,7 @@
   <link rel="stylesheet" href="assets/swarm-lab.css" />
   <link rel="stylesheet" href="assets/evolve-lab.css" />
   <link rel="stylesheet" href="assets/slam-lab.css" />
+  <link rel="stylesheet" href="assets/lab-tools.css" />
   <link rel="stylesheet" href="assets/cmd-palette.css" />
 
   <style>
@@ -43,6 +48,12 @@
       src: url('assets/fonts/jetbrainsmono-latin.woff2') format('woff2');
     }
     :root {
+      color-scheme: dark;
+      --tone-arm: #ffbf69;
+      --tone-swarm: #6ed9f5;
+      --tone-evolve: #c7a4ff;
+      --tone-slam: #71dec4;
+      --tone-signal: #82cfff;
       --bg-obsidian: #090A0D;
       --text-primary: #FFFFFF;
       --text-secondary: rgba(212, 212, 216, 0.9);
@@ -75,6 +86,15 @@
     a {
       color: inherit;
       text-decoration: none;
+    }
+
+    ::selection { background: #3e375d; color: #fff; }
+    :where(button, a, input, select, [tabindex]):focus-visible {
+      outline: 2px solid var(--tone-signal);
+      outline-offset: 3px;
+    }
+    @media (forced-colors: active) {
+      :where(button, a, input, select, [tabindex]):focus-visible { outline-color: Highlight; }
     }
 
     button {
@@ -721,6 +741,9 @@
       color: var(--amber-pale) !important;
     }
   </style>
+  <link rel="stylesheet" href="assets/site-hero.css" />
+  <link rel="stylesheet" href="assets/lab-finish.css" />
+  <link rel="stylesheet" href="assets/panel-finish.css" />
 </head>
 <body>
   <!-- Background Stage: Veo Video Loop + Static Poster Fallback -->
@@ -765,28 +788,28 @@
       <div class="status-wrap">
         <button id="statusToggle" type="button" class="glass status-pill" aria-expanded="false" aria-controls="statusPopover">
           <span class="pulse-dot"></span>
-          <span>Exploring AI &amp; Robotics</span>
+          <span>Current Signal</span>
         </button>
 
         <div id="statusPopover" role="dialog" aria-label="Current focus" class="glass popover status-popover" inert>
           <div class="popover-header font-mono-tech">
             <span>Current Signal</span>
-            <span id="signalMeta" style="color:#A1A1AA;font-size:10px;">FROM THE FEED</span>
+            <span id="signalMeta">FROM THE FEED</span>
           </div>
 
           <div class="signal-box">
             <div class="signal-box-top">
-              <span id="signalCategory" class="signal-cat">Robotics</span>
-              <span id="signalSource" class="signal-src font-mono-tech">arXiv · cs.RO</span>
+              <span id="signalCategory" class="signal-cat">AI Research</span>
+              <span id="signalSource" class="signal-src font-mono-tech">arXiv · cs.AI</span>
             </div>
             <a
               id="signalLink"
-              href="https://arxiv.org/list/cs.RO/recent"
+              href="https://arxiv.org/list/cs.AI/recent"
               target="_blank"
               rel="noopener noreferrer"
               class="signal-title-link"
             >
-              <span id="signalHeadline">Browse recent robotics papers</span><span class="signal-arrow" aria-hidden="true">↗</span>
+              <span id="signalHeadline">Browse recent AI papers</span><span class="signal-arrow" aria-hidden="true">↗</span>
             </a>
             <p id="signalNote" class="signal-note">
               I keep an eye out for things people are building and tools I can try.
@@ -804,18 +827,18 @@
           </section>
 
           <p class="popover-body" style="margin-bottom:10px;">
-            I’m always glad to trade notes on a robot or tool worth trying.
+            I’m always glad to trade notes on a model or tool worth trying.
           </p>
 
           <div class="tag-row">
             <span class="tag">AI tools</span>
-            <span class="tag">Robotics</span>
+            <span class="tag">AI agents</span>
             <span class="tag tag-amber">Open to Connect</span>
           </div>
 
           <div class="beacon-row font-mono-tech">
-            <button id="sfxToggleBtn" type="button" aria-pressed="true" style="font-size:10px;color:#A1A1AA;transition:color 0.18s ease;">
-              UI SFX: <span id="sfxStateLabel" style="color:#FCD34D;">ON</span>
+            <button id="sfxToggleBtn" type="button" aria-pressed="true">
+              UI SFX: <span id="sfxStateLabel">ON</span>
             </button>
             <span class="beacon-links">
               <a id="llmsBeaconLink" href="/llms.txt" target="_blank" rel="noopener noreferrer">/llms.txt</a>
@@ -828,15 +851,15 @@
     </header>
 
     <main id="top" class="hero-copy">
-      <div class="eyebrow font-mono-tech in-1">In the Loop // Future Systems</div>
+      <div class="eyebrow font-mono-tech in-1">AI development / Field notes</div>
 
       <h1 class="headline in-2">
-        <span class="line">Where intelligence</span>
-        <span class="line"><span class="amber-gradient">meets the physical.</span></span>
+        <span class="line">Building with AI.</span>
+        <span class="line"><span class="amber-gradient">Learning in public.</span></span>
       </h1>
 
       <p class="subheadline in-3">
-        Obsessed with the leap in AI and robotics—testing what's possible today, building along the way, and trading notes with the industry.
+        I'm Billy. I try new models, build with agents, and put AI tools to work on everyday tasks. Here's what I'm learning.
       </p>
 
       <div class="pillars font-mono-tech in-4">
@@ -851,7 +874,7 @@
       <div id="emailPopover" role="dialog" aria-label="Email Billy Loops" class="glass popover email-popover">
         <div class="popover-header font-mono-tech">
           <span>Direct Line</span>
-          <button id="closeEmailPopover" type="button" aria-label="Close email menu" style="color:#71717A;">
+          <button id="closeEmailPopover" type="button" aria-label="Close email menu">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
@@ -933,21 +956,40 @@
     <button id="cmdPill" type="button" aria-label="Open command palette" aria-keyshortcuts="Meta+K Control+K /" aria-haspopup="dialog" aria-controls="cmdPalette" aria-expanded="false" title="Open command palette"><kbd aria-hidden="true">⌘K</kbd></button>
   </div>
 
-  <dialog id="ikLab" class="ik-lab" aria-labelledby="labTitle">
+  <dialog id="ikLab" class="ik-lab" aria-labelledby="labTitle" data-mode="evolve">
     <div class="lab-shell">
       <header class="lab-head">
-        <div><h2 id="labTitle">Robotic arm lab</h2><p id="labHelp">Move to aim. Click or tap to grab and drop.</p></div>
+        <div class="lab-heading"><h2 id="labTitle">LiDAR rover lab</h2><p id="labHelp">Each rover gets five distance readings. The best drivers pass on their settings.</p></div>
         <div class="lab-tabs" role="tablist" aria-label="Lab mode">
-          <button id="armTab" type="button" role="tab" aria-selected="true" aria-controls="armPanel"><i class="tab-arm" aria-hidden="true"></i>Arm IK</button>
+          <button id="armTab" type="button" role="tab" aria-selected="false" aria-controls="armPanel" tabindex="-1"><i class="tab-arm" aria-hidden="true"></i>Arm IK</button>
           <button id="swarmTab" type="button" role="tab" aria-selected="false" aria-controls="swarmPanel" tabindex="-1"><i class="tab-swarm" aria-hidden="true"></i>Swarm</button>
-          <button id="evolveTab" type="button" role="tab" aria-selected="false" aria-controls="evolvePanel" tabindex="-1"><i class="tab-evolve" aria-hidden="true"></i>Evolve</button>
+          <button id="evolveTab" type="button" role="tab" aria-selected="true" aria-controls="evolvePanel"><i class="tab-evolve" aria-hidden="true"></i>Evolve</button>
           <button id="slamTab" type="button" role="tab" aria-selected="false" aria-controls="slamPanel" tabindex="-1"><i class="tab-slam" aria-hidden="true"></i>SLAM</button>
         </div>
-        <button id="labClose" class="lab-close" type="button"><span aria-hidden="true">×</span> Close</button>
+        <div class="lab-tools" role="group" aria-label="Lab actions">
+          <button id="labNotesToggle" type="button" aria-label="Notes" title="Notes" aria-expanded="false" aria-controls="labNotes"><span class="lab-question" aria-hidden="true">?</span></button>
+          <button id="labShare" type="button" aria-label="Share" title="Share a link to this lab">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a4 4 0 0 0 6 .5l3-3a4 4 0 0 0-5.7-5.6l-1.6 1.6M14 11a4 4 0 0 0-6-.5l-3 3a4 4 0 0 0 5.7 5.6l1.6-1.6"/></svg>
+          </button>
+          <button id="labSnapshot" type="button" aria-label="Snapshot" title="Download a snapshot">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h4l1.6-2.5h4.8L16 7h4a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg>
+          </button>
+          <button id="labClose" class="lab-close" type="button" aria-label="Close Lab" title="Close Lab"><span aria-hidden="true">×</span><span class="lab-close-label">Close</span></button>
+        </div>
+        <p id="labToolStatus" class="lab-tool-status" role="status" aria-atomic="true"></p>
+        <aside id="labNotes" class="lab-notes" aria-labelledby="labNotesTitle" hidden>
+          <div class="lab-notes-head">
+            <h3 id="labNotesTitle" tabindex="-1"></h3>
+            <button id="labNotesClose" type="button" aria-label="Close notes" title="Close notes"><span aria-hidden="true">×</span></button>
+          </div>
+          <section><h4>What's running</h4><p id="labRunningNote"></p></section>
+          <section><h4>What surprised me</h4><p id="labSurpriseNote"></p></section>
+          <section><h4>Try this</h4><p id="labTryNote"></p></section>
+        </aside>
       </header>
-      <section id="armPanel" class="lab-mode-panel" role="tabpanel" aria-labelledby="armTab">
+      <section id="armPanel" class="lab-mode-panel" role="tabpanel" aria-labelledby="armTab" hidden>
       <div class="lab-stage">
-        <div class="lab-surface"><canvas id="armCanvas" tabindex="0" autofocus role="application" aria-label="Robotic arm playground" aria-describedby="labHelp labKeys labHint">Use the arrow keys to aim and Space to operate the claw.</canvas></div>
+        <div class="lab-surface"><canvas id="armCanvas" tabindex="0" role="application" aria-label="Robotic arm playground" aria-describedby="labHelp labKeys labHint">Use the arrow keys to aim and Space to operate the claw.</canvas></div>
         <div class="lab-hud" role="group" aria-label="Live arm telemetry">
           <div class="lab-hud-title">Telemetry</div>
           <dl class="lab-joints">
@@ -1007,10 +1049,10 @@
         </div>
         <footer class="lab-caption">Built to learn how simple local rules create swarm behavior without a central controller.</footer>
       </section>
-      <section id="evolvePanel" class="lab-mode-panel" role="tabpanel" aria-labelledby="evolveTab" hidden>
+      <section id="evolvePanel" class="lab-mode-panel" role="tabpanel" aria-labelledby="evolveTab">
         <div class="lab-stage evolve-stage">
           <div class="evolve-field">
-            <canvas id="evolveCanvas" tabindex="0" role="application" aria-label="LiDAR rover circuit" aria-describedby="evolveHint evolveKeys">Rovers learn to drive a closed circuit using five rays.</canvas>
+            <canvas id="evolveCanvas" tabindex="0" autofocus role="application" aria-label="LiDAR rover circuit" aria-describedby="evolveHint evolveKeys">Rovers learn to drive a closed circuit using five rays.</canvas>
           </div>
           <aside class="evolve-rail" aria-label="Rover instruments">
             <div class="evolve-hud">
@@ -1129,6 +1171,7 @@
 
   <script type="module">
     import { initLab } from "./assets/lab.js";
+    import { initLabShare } from "./assets/lab-share.js";
     import { copyText, initPalette, paletteShortcut } from "./assets/cmd-palette.js";
     import { initSignalArchive, publicSource } from "./assets/signal-archive.js";
     (function () {
@@ -1166,6 +1209,37 @@
         trigger.setAttribute('aria-expanded', String(isOpen));
       }
 
+      let applyingLocation = false;
+      let urlQueued = false;
+      let returningHome = false;
+      const pagePath = () => location.pathname + location.search;
+
+      function syncViewUrl() {
+        if (applyingLocation || urlQueued) return;
+        urlQueued = true;
+        // A palette command can close one view and open another in the same turn.
+        queueMicrotask(() => {
+          urlQueued = false;
+          if (returningHome) return;
+          const hash = lab.isOpen ? '#lab=' + lab.mode : statusPopover.inert ? '' : '#signal';
+          if (location.hash === hash) return;
+          if (hash && !location.hash) {
+            history.pushState({ ...history.state, billyViewEntry: true }, '', pagePath() + hash);
+          } else if (!hash && history.state?.billyViewEntry) {
+            returningHome = true;
+            history.back();
+          } else {
+            history.replaceState(history.state, '', pagePath() + hash);
+          }
+        });
+      }
+
+      function setSignalOpen(open) {
+        if (open === !statusPopover.inert) return;
+        setPopoverState(statusPopover, statusToggle, open);
+        if (!open) archive.close();
+        syncViewUrl();
+      }
 
       // Bespoke Web Audio API Robotics-Lab UI Sound Engine (zero external audio files needed)
       let audioCtx = null;
@@ -1331,14 +1405,14 @@
         const willOpen = !statusPopover.classList.contains('open');
         UIAudio.statusScan(willOpen);
         setPopoverState(emailPopover, emailDockBtn, false);
-        setPopoverState(statusPopover, statusToggle, willOpen);
+        setSignalOpen(willOpen);
       });
 
       emailDockBtn.addEventListener('click', function (e) {
         e.stopPropagation();
         const willOpen = !emailPopover.classList.contains('open');
         UIAudio.emailDrawer(willOpen);
-        setPopoverState(statusPopover, statusToggle, false);
+        setSignalOpen(false);
         setPopoverState(emailPopover, emailDockBtn, willOpen);
       });
 
@@ -1351,7 +1425,7 @@
       brandHome.addEventListener('click', function (e) {
         e.preventDefault();
         UIAudio.brand();
-        setPopoverState(statusPopover, statusToggle, false);
+        setSignalOpen(false);
         setPopoverState(emailPopover, emailDockBtn, false);
       });
 
@@ -1373,15 +1447,15 @@
           sfxToggleBtn.setAttribute('aria-pressed', String(sfxEnabled));
           if (sfxStateLabel) {
             sfxStateLabel.textContent = sfxEnabled ? 'ON' : 'OFF';
-            sfxStateLabel.style.color = sfxEnabled ? '#FCD34D' : '#71717A';
           }
           if (sfxEnabled) UIAudio.uplink();
         });
       }
 
       document.addEventListener('click', function (e) {
+        if (paletteDialog.contains(e.target) || document.getElementById('cmdPill').contains(e.target)) return;
         if (!statusPopover.contains(e.target) && !statusToggle.contains(e.target)) {
-          setPopoverState(statusPopover, statusToggle, false);
+          setSignalOpen(false);
         }
         if (!emailPopover.contains(e.target) && !emailDockBtn.contains(e.target)) {
           setPopoverState(emailPopover, emailDockBtn, false);
@@ -1391,7 +1465,7 @@
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape' && !labDialog.open && !paletteDialog.open) {
           if (statusPopover.contains(document.activeElement)) statusToggle.focus({ preventScroll: true });
-          setPopoverState(statusPopover, statusToggle, false);
+          setSignalOpen(false);
           setPopoverState(emailPopover, emailDockBtn, false);
         }
       });
@@ -1634,25 +1708,34 @@
       const lab = initLab({
         motionAllowed,
         onVisibilityChange: updateMotionUI,
+        onViewChange(mode) {
+          if (mode) {
+            setSignalOpen(false);
+            setPopoverState(emailPopover, emailDockBtn, false);
+          }
+          syncViewUrl();
+        },
         playSound: playLabSound
       });
+      initLabShare(lab);
       motionToggle.addEventListener('click', lab.updateMotion);
       motionPreference.addEventListener('change', function () {
         updateMotionUI();
         lab.updateMotion();
       });
       const archive = initSignalArchive();
-      initPalette({
+      function openArchive() {
+        lab.close(false);
+        setPopoverState(emailPopover, emailDockBtn, false);
+        setSignalOpen(true);
+        loadLiveSignal();
+        archive.open();
+        document.getElementById('archiveToggle').focus({ preventScroll: true });
+      }
+      const palette = initPalette({
         visibility(open) { lab.setCovered(open); updateMotionUI(); },
         openLab: lab.open,
-        openArchive() {
-          lab.close(false);
-          setPopoverState(emailPopover, emailDockBtn, false);
-          setPopoverState(statusPopover, statusToggle, true);
-          loadLiveSignal();
-          archive.open();
-          document.getElementById('archiveToggle').focus({ preventScroll: true });
-        },
+        openArchive,
         toggleSound: toggleAmbientSound,
         toggleMotion: () => motionToggle.click(),
         soundOn: () => soundToggle.getAttribute('aria-pressed') === 'true',
@@ -1727,6 +1810,30 @@
         if (statusToggle.getAttribute('aria-expanded') === 'true') loadLiveSignal();
       });
 
+      function openLinkedView() {
+        const hash = location.hash;
+        if (returningHome) {
+          returningHome = false;
+          // The UI already handled Close. Preserve focus and any subsequent interaction.
+          if (!hash) { syncViewUrl(); return; }
+        }
+        applyingLocation = true;
+        try {
+          if (paletteDialog.open) palette.close(false);
+          if (hash === '#signal') {
+            openArchive();
+          } else if (!hash.startsWith('#lab=') || !lab.open(hash.slice(5))) {
+            lab.close(false);
+            setSignalOpen(false);
+            setPopoverState(emailPopover, emailDockBtn, false);
+            if (hash) history.replaceState(history.state, '', pagePath());
+          }
+        } finally {
+          applyingLocation = false;
+        }
+      }
+      window.addEventListener('hashchange', openLinkedView);
+      if (location.hash) openLinkedView();
       loadLiveSignal();
       window.addEventListener('resize', resizeCanvas);
       window.addEventListener('load', function () {

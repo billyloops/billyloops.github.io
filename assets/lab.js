@@ -1,9 +1,11 @@
 import { initArmLab } from './ik-lab.js';
 import { initSwarmLab } from './swarm-lab.js';
+import { initLabNotes } from './lab-notes.js';
 
-export function initLab({motionAllowed, onVisibilityChange, playSound}) {
+export function initLab({motionAllowed, onVisibilityChange, onViewChange, playSound}) {
   const id = name => document.getElementById(name);
   const dialog=id('ikLab'), launcher=id('labToggle');
+  const notes = initLabNotes(dialog);
   function lazySimulation(name, load, readyText) {
     let sim, loading;
     return {
@@ -23,6 +25,7 @@ export function initLab({motionAllowed, onVisibilityChange, playSound}) {
           hint.textContent = 'The lab could not load. Refresh the page to try again.';
         }).finally(() => panel.removeAttribute('aria-busy'));
       },
+      async ready() { await loading; return Boolean(sim); },
       deactivate() { sim?.deactivate(); },
       updateMotion() { sim?.updateMotion(); }
     };
@@ -44,11 +47,14 @@ export function initLab({motionAllowed, onVisibilityChange, playSound}) {
     }
   };
   const order = Object.keys(modes);
-  let selected='arm', running=null, covered=false, opener=launcher;
+  const defaultMode = 'evolve';
+  let selected=defaultMode, running=null, covered=false, opener=launcher;
+  let activation = 0;
 
   function sync() {
     const next=dialog.open && !covered && !document.hidden ? selected : null;
     if (next===running) return;
+    activation++;
     if (running) modes[running].sim.deactivate();
     running=next;
     if (running) modes[running].sim.activate();
@@ -56,6 +62,7 @@ export function initLab({motionAllowed, onVisibilityChange, playSound}) {
   function select(name, audible=true) {
     const changed=selected!==name;
     selected=name;
+    dialog.dataset.mode=name;
     for (const [key,m] of Object.entries(modes)) {
       m.panel.hidden=key!==name;
       m.tab.tabIndex=key===name ? 0 : -1;
@@ -63,29 +70,39 @@ export function initLab({motionAllowed, onVisibilityChange, playSound}) {
     }
     id('labTitle').textContent=modes[name].title;
     id('labHelp').textContent=modes[name].help;
+    notes.select(name);
     sync();
+    if (dialog.open) onViewChange(name);
     if (changed && audible) playSound('tick');
   }
 
-  function open(name=selected, trigger=launcher) {
+  function open(name=defaultMode, trigger=launcher) {
+    if (!Object.hasOwn(modes, name)) return false;
     if (!dialog.open) {
       opener=trigger; select(name,false); dialog.showModal();
       launcher.setAttribute('aria-expanded','true');
+      onViewChange(name);
       onVisibilityChange(); sync();
     } else select(name);
     modes[name].canvas.focus({preventScroll:true});
+    return true;
   }
   function close(restore=true) {
     if (!dialog.open) return;
+    notes.close();
     dialog.close(); sync(); modes.arm.sim.endSession();
     launcher.setAttribute('aria-expanded','false');
+    onViewChange(null);
     onVisibilityChange();
-    if (restore && opener?.isConnected) opener.focus({preventScroll:true});
+    if (restore) {
+      const target = opener?.isConnected && !opener.closest('[hidden],[inert]') ? opener : launcher;
+      target.focus({preventScroll:true});
+    }
   }
 
   launcher.addEventListener('click',()=>open());
   id('labClose').addEventListener('click',()=>close());
-  dialog.addEventListener('cancel',e=>{e.preventDefault();close();});
+  dialog.addEventListener('cancel',e=>{e.preventDefault();if (!notes.dismiss()) close();});
   for (const [name,m] of Object.entries(modes)) {
     m.tab.addEventListener('click',()=>select(name));
     m.tab.addEventListener('keydown',e=>{
@@ -102,6 +119,14 @@ export function initLab({motionAllowed, onVisibilityChange, playSound}) {
   return {
     open,
     close,
+    get mode() { return selected; },
+    get isOpen() { return dialog.open; },
+    async ready() {
+      if (!running) return false;
+      const session = activation, sim = modes[running].sim;
+      const loaded = !sim.ready || await sim.ready();
+      return loaded && activation === session;
+    },
     setCovered(value) {
       covered = value;
       sync();

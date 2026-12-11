@@ -11,12 +11,12 @@ function makeBot(scale) {
   const c=tile.getContext('2d');
   c.scale(tile.width/32,tile.height/32); c.translate(16,16);
   const halo=c.createRadialGradient(0,0,0,0,0,14);
-  halo.addColorStop(0,'#f59e0b44'); halo.addColorStop(1,'#f59e0b00');
+  halo.addColorStop(0,'#43cdff62'); halo.addColorStop(1,'#37abed00');
   c.fillStyle=halo; c.fillRect(-15,-15,30,30);
   c.beginPath(); c.moveTo(7.6,0); c.lineTo(-5.5,-3.9); c.lineTo(-3,0); c.lineTo(-5.5,3.9);
-  c.closePath(); c.fillStyle='#edaa36'; c.fill(); c.strokeStyle='#ffe0a0'; c.lineWidth=.55; c.stroke();
+  c.closePath(); c.fillStyle='#59c9ec'; c.fill(); c.strokeStyle='#d6f8ff'; c.lineWidth=.65; c.stroke();
   c.beginPath(); c.moveTo(-4.1,2.7); c.lineTo(-1.8,.2); c.lineTo(5.2,0); c.closePath();
-  c.fillStyle='#9a651d'; c.fill();
+  c.fillStyle='#316589'; c.fill();
   return tile;
 }
 
@@ -55,12 +55,12 @@ export class SwarmView {
     const c=this.terrain.getContext('2d'), k=this.density;
     c.setTransform(k,0,0,k,0,0); c.clearRect(0,0,world.width,world.height);
     c.lineCap='round';
-    for (const [width,color] of [[9,'#090a0d'],[6.5,'#68635b'],[4.5,'#2c2d30']]) {
+    for (const [width,color] of [[9,'#090a0d'],[6.5,'#667887'],[4.5,'#2a3642']]) {
       c.beginPath();
       for (const s of world.walls) { c.moveTo(s.ax,s.ay); c.lineTo(s.bx,s.by); }
       c.lineWidth=width; c.strokeStyle=color; c.stroke();
     }
-    c.fillStyle='#ae956b';
+    c.fillStyle='#94abba';
     for (const s of world.walls) {
       for (const [x,y] of [[s.ax,s.ay],[s.bx,s.by]]) {
         c.beginPath(); c.arc(x,y,1.5,0,Math.PI*2); c.fill();
@@ -76,7 +76,7 @@ export class SwarmView {
     c.setTransform(k,0,0,k,0,0); c.clearRect(0,0,world.width,world.height);
     c.lineWidth=1.25; c.lineCap='round';
     for (let i=5;i>=0;i--) {
-      c.strokeStyle=['#fbbf2478','#fbbf245c','#f6af383f','#f6af382c','#f6af381f','#f6af3811'][i];
+      c.strokeStyle=['#86e5ff90','#6ed9f56c','#5ac8ee4c','#53b5e136','#669de124','#6c8cdd16'][i];
       c.beginPath();
       for (const b of world.bots) {
         const a=b.trail[i], end=i ? b.trail[i-1] : b;

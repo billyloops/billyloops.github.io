@@ -67,15 +67,15 @@ export class SlamView {
       }
       if (peek && map.cells[id] !== WALL && world.room.solid(id)) truth.rect(x+0.12,y+0.12,0.76,0.76);
     }
-    ctx.fillStyle = '#282a2d'; ctx.fill(floor);
-    ctx.fillStyle = '#626367'; ctx.fill(dots);
-    ctx.fillStyle = '#69635a'; ctx.fill(walls);
-    ctx.strokeStyle = '#cfaf7b'; ctx.lineWidth = 0.085; ctx.stroke(rims);
-    ctx.fillStyle = '#c4a475'; ctx.fill(edges);
+    ctx.fillStyle = '#203131'; ctx.fill(floor);
+    ctx.fillStyle = '#5c7774'; ctx.fill(dots);
+    ctx.fillStyle = '#526d69'; ctx.fill(walls);
+    ctx.strokeStyle = '#a4cfc1'; ctx.lineWidth = 0.085; ctx.stroke(rims);
+    ctx.fillStyle = '#71dec4'; ctx.fill(edges);
     if (peek) { ctx.strokeStyle = '#56606c'; ctx.lineWidth = 0.075; ctx.stroke(truth); }
-    ctx.strokeStyle = '#524b3f'; ctx.lineWidth = 0.07; ctx.strokeRect(0,0,COLS,ROWS);
+    ctx.strokeStyle = '#415d5b'; ctx.lineWidth = 0.07; ctx.strokeRect(0,0,COLS,ROWS);
     // Survey ticks give the map a readable scale without marking unseen rooms.
-    ctx.strokeStyle = '#82725b'; ctx.lineWidth = 0.07; ctx.beginPath();
+    ctx.strokeStyle = '#718984'; ctx.lineWidth = 0.07; ctx.beginPath();
     for (let x = 0; x <= COLS; x += 4) {
       ctx.moveTo(x,-0.08); ctx.lineTo(x,x%8 ? -0.25 : -0.47);
     }
@@ -99,11 +99,11 @@ export class SlamView {
         returns.moveTo(x+r,y); returns.arc(x,y,r,0,TAU);
       }
     }
-    ctx.strokeStyle = '#f5b54a33'; ctx.lineWidth = Math.max(0.036,0.48/this.scale); ctx.stroke(faint);
-    ctx.strokeStyle = '#f7b84e85'; ctx.lineWidth = Math.max(0.043,0.68/this.scale); ctx.stroke(sweep);
-    ctx.fillStyle = '#f5c575c4'; ctx.fill(returns);
+    ctx.strokeStyle = '#83e5d344'; ctx.lineWidth = Math.max(0.036,0.48/this.scale); ctx.stroke(faint);
+    ctx.strokeStyle = '#83efd1a6'; ctx.lineWidth = Math.max(0.043,0.68/this.scale); ctx.stroke(sweep);
+    ctx.fillStyle = '#c3ffebd9'; ctx.fill(returns);
     const tip = beams[0];
-    ctx.strokeStyle = '#fbbf24da'; ctx.beginPath(); ctx.moveTo(p.x,p.y);
+    ctx.strokeStyle = '#9dffe3f0'; ctx.beginPath(); ctx.moveTo(p.x,p.y);
     ctx.lineTo(p.x+tip.ux*tip.range,p.y+tip.uy*tip.range); ctx.stroke();
   }
 
@@ -141,14 +141,14 @@ export class SlamView {
     const k = Math.max(0.83,7.2/this.scale);
     ctx.scale(k,k);
     const halo = ctx.createRadialGradient(0,0,0.1,0,0,1.24);
-    halo.addColorStop(0,'#f59e0b80'); halo.addColorStop(1,'#f59e0b00');
+    halo.addColorStop(0,'#55e5bd85'); halo.addColorStop(1,'#55e5bd00');
     ctx.fillStyle = halo; ctx.fillRect(-1.25,-1.25,2.5,2.5);
     ctx.fillStyle = '#0c0e12'; ctx.fillRect(-0.58,-0.51,1.05,1.02);
-    ctx.fillStyle = '#aa9a80'; ctx.fillRect(-0.49,-0.49,0.9,0.15); ctx.fillRect(-0.49,0.34,0.9,0.15);
-    ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.moveTo(-0.53,-0.31); ctx.lineTo(0.35,-0.31);
+    ctx.fillStyle = '#8fb4aa'; ctx.fillRect(-0.49,-0.49,0.9,0.15); ctx.fillRect(-0.49,0.34,0.9,0.15);
+    ctx.fillStyle = '#71dec4'; ctx.beginPath(); ctx.moveTo(-0.53,-0.31); ctx.lineTo(0.35,-0.31);
     ctx.lineTo(0.61,-0.14); ctx.lineTo(0.61,0.14); ctx.lineTo(0.35,0.31); ctx.lineTo(-0.53,0.31); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = '#493722'; circle(ctx,-0.08,0,0.22); ctx.fill();
-    ctx.fillStyle = '#ffe4a3'; circle(ctx,-0.08,0,0.095); ctx.fill();
+    ctx.fillStyle = '#203e37'; circle(ctx,-0.08,0,0.22); ctx.fill();
+    ctx.fillStyle = '#e5fff5'; circle(ctx,-0.08,0,0.095); ctx.fill();
     ctx.restore();
   }
 }

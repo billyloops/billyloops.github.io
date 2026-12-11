@@ -113,6 +113,7 @@ export function initSignalArchive() {
   }
 
   function setOpen(open) {
+    if (open === !panel.hidden) return;
     panel.hidden = !open;
     toggle.setAttribute('aria-expanded', String(open));
     if (open) loadHistory();
@@ -122,6 +123,7 @@ export function initSignalArchive() {
   document.addEventListener('visibilitychange', tick);
   return {
     open: () => setOpen(true),
+    close: () => setOpen(false),
     setCurrent(value) {
       if (current === value) { tick(); return; }
       if (current && current.loop_number !== value.loop_number) loaded = false;

@@ -1,3 +1,8 @@
+import { copyText } from './clipboard.js';
+import { copyViewLink, downloadLabSnapshot } from './lab-share.js';
+
+export { copyText };
+
 const files = [
   ['signal.json','/assets/signal.json'], ['signal_history.json','/assets/signal_history.json'],
   ['llms.txt','/llms.txt'], ['agent.json','/.well-known/agent.json']
@@ -8,15 +13,6 @@ export function paletteShortcut(e) {
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase()==='k') return true;
   const editing=e.target instanceof Element && (e.target.closest('input,textarea,select,[role=textbox]') || e.target.isContentEditable);
   return e.key==='/' && !e.metaKey && !e.ctrlKey && !editing;
-}
-
-export async function copyText(text,container=document.body) {
-  try { await navigator.clipboard.writeText(text); return true; } catch { /* Older or restricted contexts. */ }
-  const field=document.createElement('textarea'), previous=document.activeElement;
-  field.value=text; field.readOnly=true; field.className='copy-buffer';
-  container.append(field); field.focus({preventScroll:true}); field.select();
-  try { return document.execCommand('copy'); } catch { return false; }
-  finally { field.remove(); previous?.focus({preventScroll:true}); }
 }
 
 // Mark the original text in one pass. File content is never parsed as HTML.
@@ -43,12 +39,23 @@ export function initPalette({visibility,openLab,openArchive,toggleSound,toggleMo
   const browse=id('cmdBrowse'), inspector=id('cmdInspector'), code=id('cmdCode'), copy=id('cmdCopy');
   const status=id('cmdStatus'), help=id('cmdHelp'), back=id('cmdBack');
   let visible=[], selected=0, opener=null, request=null, raw=null;
+  function labCommand(mode,label) {
+    return {group:'Explore',label,mode,run:()=>explore(()=>openLab(mode,opener))};
+  }
   const commands=[
-    {group:'Explore',label:'Open Robotic Arm Lab',mark:'↗',run:()=>explore(()=>openLab('arm',opener))},
-    {group:'Explore',label:'Open Swarm Playground',mark:'↗',run:()=>explore(()=>openLab('swarm',opener))},
-    {group:'Explore',label:'Open LiDAR Evolution Lab',mark:'↗',run:()=>explore(()=>openLab('evolve',opener))},
-    {group:'Explore',label:'Open LiDAR SLAM Lab',mark:'↗',run:()=>explore(()=>openLab('slam',opener))},
-    {group:'Explore',label:'Open Signal Archive',mark:'↗',run:()=>explore(openArchive)},
+    labCommand('arm','Open Robotic Arm Lab'),
+    labCommand('swarm','Open Swarm Playground'),
+    labCommand('evolve','Open LiDAR Evolution Lab'),
+    labCommand('slam','Open LiDAR SLAM Lab'),
+    {group:'Explore',label:'Open Signal Archive',tone:'signal',mark:'↗',run:()=>explore(openArchive)},
+    {group:'Share',label:'Copy Direct Link to Current View',mark:'↗',run:async()=>{
+      const copied=await copyViewLink();
+      if (dialog.open) message(copied?'Link copied':'Could not copy the link.');
+    }},
+    {group:'Share',label:'Download Lab Snapshot',mark:'↓',run:()=>{
+      close();
+      void downloadLabSnapshot();
+    }},
     ...files.map(([name,path])=>({group:'Inspect Live Agent Files',label:'Inspect '+name,mark:'{}',run:()=>inspect(name,path)})),
     {group:'Controls & Connect',label:'Toggle Ambient Sound',mark:'♪',state:soundOn,run:async()=>{
       await toggleSound(); if (dialog.open) {render();message(soundOn()?'Ambient sound on.':'Ambient sound off.');}
@@ -87,7 +94,11 @@ export function initPalette({visibility,openLab,openArchive,toggleSound,toggleMo
       }
       const row=document.createElement('div');row.id='cmdOption'+i;row.dataset.index=i;
       row.className='cmd-option';row.setAttribute('role','option');row.setAttribute('aria-label',c.label);
-      const mark=document.createElement('span');mark.className='cmd-glyph';mark.textContent=c.mark;mark.setAttribute('aria-hidden','true');
+      const mark=document.createElement('span');mark.className='cmd-glyph';mark.setAttribute('aria-hidden','true');
+      if (c.mode) {
+        const icon=document.createElement('i');icon.className='tab-'+c.mode;mark.append(icon);
+      } else mark.textContent=c.mark;
+      if (c.mode || c.tone) row.dataset.tone=c.mode || c.tone;
       const label=document.createElement('span');label.textContent=c.label;row.append(mark,label);
       if (c.state) {
         const value=document.createElement('small');value.textContent=c.state()?'On':'Off';row.append(value);
@@ -164,4 +175,5 @@ export function initPalette({visibility,openLab,openArchive,toggleSound,toggleMo
     e.preventDefault();e.stopPropagation();
     if (!e.repeat) { if (dialog.open) close(); else open(); }
   },true);
+  return {close};
 }

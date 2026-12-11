@@ -1,0 +1,167 @@
+/* Two light sources on one object: blue on the titanium, amber inside the loop. */
+.hero-parallax::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 42% 40% at 82% 15%, #76c6ff 0%, transparent 85%),
+    radial-gradient(ellipse 32% 47% at 99% 75%, #a58af0 0%, transparent 88%);
+  mix-blend-mode: color;
+  opacity: .76;
+}
+.vignette-x {
+  background:
+    radial-gradient(ellipse 55% 68% at 0% 46%, #12304680 0%, transparent 86%),
+    linear-gradient(90deg, #090e18 0%, #0a101bdb 26%, #0c111e70 47%, transparent 69%);
+}
+.vignette-y {
+  background:
+    radial-gradient(ellipse 64% 36% at 66% 100%, #3e34652b, transparent 88%),
+    linear-gradient(0deg, #090b12 0%, #090b1277 13%, transparent 39%, transparent 81%, #090f1996 100%);
+}
+.dot-grid {
+  background-image: radial-gradient(#97c4d72b .75px, transparent 1px);
+  background-size: 30px 30px;
+}
+.cursor-glow { background: radial-gradient(circle, #83cddc12, transparent 69%); }
+
+.brand-icon {
+  color: #ffd397;
+  background: linear-gradient(140deg, #243945db, #171d2bd9 52%, #30283bd4);
+  border-color: #99c9d64f;
+  box-shadow: inset 0 1px #e5faff32, 0 4px 15px #03101861;
+}
+.brand-icon svg { width: 23px; height: 14px; }
+.brand:hover .brand-icon { border-color: #acdbe1; }
+.brand-name { color: #f2f5fa; font-weight: 650; letter-spacing: .16em; }
+.brand-name span { color: #ffd79e; }
+.status-pill {
+  background: linear-gradient(125deg, #203137d4, #121820d6);
+  border-color: #a1d8d13e;
+  color: #e2eee9;
+  box-shadow: inset 0 1px #d8f9ff13, 0 6px 20px #0004;
+}
+.status-pill:is(:hover,[aria-expanded=true]) { border-color: #91d8c6a8; }
+.status-pill::after {
+  content: ""; width: 6px; height: 6px; margin: -3px 1px 0 0;
+  border: solid #b7ccc8; border-width: 0 1px 1px 0; transform: rotate(45deg);
+}
+.status-pill[aria-expanded=true]::after { transform: translateY(3px) rotate(225deg); }
+.pulse-dot::before { background: #7ae0c4; }
+.pulse-dot::after { background: #a3f1d6; box-shadow: 0 0 9px #6cdbbc80; }
+
+.eyebrow { color: #a6d7dc; font-size: 10px; letter-spacing: .185em; }
+.eyebrow::before {
+  width: 32px;
+  background: linear-gradient(90deg, #70d5cc 0%, #c3e5ed 58%, #ecbf89);
+}
+.headline {
+  color: #f5f6fc;
+  font-size: clamp(35px, 4.8vw, 62px);
+  font-weight: 570;
+  letter-spacing: -.05em;
+}
+.amber-gradient {
+  background-image: linear-gradient(104deg, #a0efe1 1%, #b5d9f6 35%, #d3c7f8 63%, #ffd19d 99%);
+}
+.subheadline { font-weight: 400; color: #c6d0dc; line-height: 1.59; }
+.pillars { color: #b6c5d3; font-size: 10px; letter-spacing: .13em; }
+.pillar { --marker: #8de3d3; }
+.pillar:nth-child(2) { --marker: #f4bf7c; }
+.pillar:nth-child(3) { --marker: #bcadf3; }
+.pillar:nth-child(4) { --marker: #9fc5f1; }
+.pillar::before { width: 5px; height: 5px; background: var(--marker); }
+
+.glass.dock {
+  border-color: transparent;
+  background:
+    linear-gradient(130deg,#15212be8,#151b27f0 48%,#1e1c28f0) padding-box,
+    linear-gradient(138deg,#60818a,#344451 32%,#5d536c 72%,#866e54) border-box;
+  box-shadow: inset 0 1px #eefbff12, 0 12px 38px #0008;
+}
+.dock .dock-item { color: #d9e2ed; }
+.dock .dock-item:hover {
+  color: #dcf7ff; border-color: #738eab7a; background: #85bfda14;
+  box-shadow: 0 4px 14px #05101955;
+}
+.dock #labToggle {
+  color: #e6dcff;
+  border-color: #ab99dc66;
+  background: linear-gradient(115deg,#8174b22f,#6e64a01b);
+}
+.dock #labToggle:hover { background: #8073b742; border-color: #cbb6ff9c; }
+.dock .dock-sep { background: #a3b7ca35; }
+.shell :is(.dock-item,.brand,.status-pill):focus-visible {
+  outline: 2px solid #a8ebed; outline-offset: 3px;
+}
+.motion-paused .pulse-dot::before { animation-play-state: paused; }
+
+@media (min-width: 1024px) {
+  .hero-media { object-position: 54% center; }
+}
+@media (max-width: 639px) {
+  .top-bar { gap: 8px; }
+  .brand { gap: 8px; }
+  .brand-name { font-size: 12px; letter-spacing: .13em; white-space: nowrap; }
+  .status-pill { font-size: 11px; padding-inline: 10px; gap: 7px; white-space: nowrap; }
+  .vignette-x {
+    background:
+      linear-gradient(90deg, #09131fdb, #0c14228c 47%, #11131e36 83%),
+      linear-gradient(0deg, transparent 34%, #090d163d 56%, transparent 78%);
+  }
+  .pillars { column-gap: 14px; }
+}
+@media (max-width: 360px) {
+  .brand-icon { width: 30px; height: 30px; border-radius: 10px; }
+  .brand-name { font-size: 11px; }
+  .status-pill { padding-inline: 8px; font-size: 10px; }
+  .pillars { column-gap: 10px; font-size: 9px; letter-spacing: .055em; }
+  .pillar { gap: 5px; }
+  .headline { font-size: clamp(28px,9.4vw,33px); }
+}
+/* Portrait gives the hand its own light, then lets the text sit on quiet ground. */
+@media (max-width: 900px) and (orientation: portrait) {
+  .stage {
+    background: radial-gradient(ellipse at 78% 34%,#1b2030,#0d1522 45%,#090b12 82%);
+  }
+  .hero-parallax {
+    inset: clamp(28px,5dvh,50px) -16px auto -16%;
+    height: clamp(200px,42dvh,430px);
+    mask-image: linear-gradient(0deg,transparent,#000 25%,#000 86%,transparent);
+  }
+  .hero-media { object-position: 86% center; }
+  .vignette-x {
+    background: linear-gradient(90deg,#09131f78,transparent 57%);
+  }
+  .shell .hero-copy {
+    margin: auto 0 clamp(18px,calc(40dvh - 180px),134px);
+    padding: 0;
+  }
+  .subheadline { color: #d4dde8; }
+}
+@media (min-width: 640px) and (max-width: 900px) and (orientation: portrait) {
+  .hero-parallax { height: min(50dvh,600px); }
+  .shell .hero-copy { margin-bottom: clamp(50px,15dvh,180px); }
+  .headline { font-size: clamp(44px,6.4vw,56px); }
+}
+@media (max-width: 360px) and (max-height: 650px) and (orientation: portrait) {
+  .hero-parallax { top: 23px; height: 35dvh; }
+  .shell .hero-copy { margin-bottom: 32px; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .shell { padding: 10px clamp(16px,3vw,36px); }
+  .shell .hero-copy { max-width: min(440px,60%); padding: 6px 0 10px; }
+  .eyebrow { margin-bottom: 8px; }
+  .headline { font-size: clamp(26px,4.1vw,36px); margin-bottom: 10px; }
+  .headline .line + .line { margin-top: 0; }
+  .subheadline { max-width: min(44vw,420px); font-size: 13px; line-height: 1.45; margin-bottom: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shell :is(.in-1,.in-2,.in-3,.in-4), .pulse-dot::before, .amber-core-glow { animation: none; }
+  .dock .dock-item:hover { transform: none; }
+}
+@media (forced-colors: active) {
+  .amber-gradient { color: CanvasText; background: none; }
+  .pulse-dot::after { background: Highlight; }
+}

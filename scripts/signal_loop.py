@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-Billy Loops — Autonomous AI & Robotics Signal Loop (#1 + #3)
+Billy Loops — AI Development Signal Loop
 Runs via GitHub Actions every 6 hours (zero external pip dependencies).
 
 Loop Stages:
-  1. SENSE:   Pulls fresh papers from arXiv (cs.RO + cs.AI) and Hugging Face Daily Papers.
-  2. CURATE:  Gemini Pass 1 shortlists the top 2 high-substance embodied AI / robotics / agent breakthroughs.
+  1. SENSE:   Pulls fresh papers from arXiv (cs.AI, cs.CL, cs.LG) and Hugging Face Daily Papers.
+  2. CURATE:  Gemini Pass 1 shortlists two concrete advances in models, agents, or AI tools.
   3. VERIFY:  Gemini Pass 2 critiques the shortlist, locks the verified feed URL by ID, and writes a crisp builder note.
   4. ACT:     Updates assets/signal.json, /llms.txt, and /.well-known/agent.json.
 """
@@ -41,29 +41,17 @@ GEMINI_MODELS = [
 
 ARXIV_URL = (
     "https://export.arxiv.org/api/query?"
-    "search_query=cat:cs.RO+OR+cat:cs.AI&sortBy=submittedDate&sortOrder=descending&max_results=14"
+    "search_query=cat:cs.AI+OR+cat:cs.CL+OR+cat:cs.LG&sortBy=submittedDate&sortOrder=descending&max_results=14"
 )
 HF_PAPERS_URL = "https://huggingface.co/api/daily_papers?limit=10"
 
 ROBOTICS_AI_KEYWORDS = {
-    "robot": 4,
-    "robotics": 4,
-    "humanoid": 5,
-    "embodied": 5,
-    "dexterous": 5,
-    "manipulation": 4,
-    "actuator": 4,
-    "visuomotor": 5,
-    "locomotion": 4,
-    "teleoperation": 4,
-    "sim-to-real": 5,
-    "world model": 4,
-    "autonomous": 3,
-    "agent": 3,
-    "agentic": 4,
-    "control": 2,
-    "policy": 3,
-    "vla": 5,
+    "Open Models": r"\b(?:open[- ]weights?|open[- ]source (?:language )?models?|public model weights)\b",
+    "AI Tools": r"\b(?:coding assistants?|code assistants?|code generation|ai tools?|inference engines?|model serving)\b",
+    "AI Agents": r"\b(?:agents?|agentic|tool[- ](?:use|using|calling)|function calling|computer use)\b",
+    "Reasoning": r"\b(?:reasoning|test[- ]time compute|chain[- ]of[- ]thought)\b",
+    "AI Evals": r"\b(?:evals?|evaluation suites?|evaluating (?:agents|models|llms)|(?:model|agent|llm) evaluations?)\b",
+    "AI Models": r"\b(?:(?:ai|language|foundation|diffusion|vision[- ]language|world) models?|model releases?|model weights|multimodal|llms?|vlms?)\b",
 }
 
 
@@ -89,7 +77,7 @@ def fetch_arxiv_candidates() -> list[dict]:
             raw_id = clean_ws(entry.findtext("a:id", default="", namespaces=ns))
             url = raw_id.replace("http://", "https://")
             cats = [c.attrib.get("term", "") for c in entry.findall("a:category", ns)]
-            primary = "cs.RO" if "cs.RO" in cats else (cats[0] if cats else "cs.AI")
+            primary = cats[0] if cats else "cs.AI"
             if title and url:
                 items.append(
                     {
@@ -211,24 +199,34 @@ def call_gemini_json(api_key: str, prompt: str) -> dict | None:
     return None
 
 
-def heuristic_pick(candidates: list[dict]) -> dict:
-    def score(item: dict) -> int:
-        blob = f"{item['title']} {item['summary']}".lower()
-        pts = 6 if "cs.RO" in item["source_label"] else 0
-        for kw, weight in ROBOTICS_AI_KEYWORDS.items():
-            if kw in blob:
-                pts += weight
-        return pts
-
-    ranked = sorted(candidates, key=score, reverse=True)
-    best = ranked[0]
-    blob = f"{best['title']} {best['summary']}".lower()
-    if any(k in blob for k in ("robot", "humanoid", "dexterous", "manipulation", "actuator", "locomotion")):
-        category = "Embodied Robotics"
-    elif any(k in blob for k in ("world model", "visuomotor", "vla", "sim-to-real")):
-        category = "Physical AI"
-    else:
-        category = "Agentic Systems"
+def heuristic_pick(candidates: list[dict]) -> dict | None:
+    best = None
+    best_rank = -1
+    category = "AI Research"
+    for item in candidates:
+        title, summary = item["title"].lower(), item["summary"].lower()
+        # A topic in the title counts more than an incidental mention in the abstract.
+        scores = {
+            topic: 3 * bool(re.search(pattern, title)) + bool(re.search(pattern, summary))
+            for topic, pattern in ROBOTICS_AI_KEYWORDS.items()
+        }
+        subject = max(scores, key=scores.get)
+        text = title + " " + summary
+        demonstrated = bool(re.search(r"\b(?:open[- ]weights?|releas(?:es?|ed|ing)|deploy(?:ed|ment)?|field trials?|unseen tasks?)\b", text))
+        robot_terms = r"\b(?:robots?|robotics?|humanoids?)\b"
+        hardware_title = re.search(r"\b(?:actuators?|grippers?|locomotion|manipulation)\b", title)
+        robotics = ("cs.RO" in item["source_label"] or re.search(robot_terms, title)
+                    or (hardware_title and re.search(robot_terms, summary)))
+        topic_score = sum(scores.values())
+        if robotics and not (topic_score >= 2 and demonstrated):
+            continue
+        rank = topic_score + demonstrated
+        if rank > best_rank:
+            best, best_rank = item, rank
+            category = subject if scores[subject] else "AI Research"
+    if best is None:
+        print("[info] No suitable AI story in the fallback pool; keeping the current signal.")
+        return None
 
     headline = best["title"]
     if len(headline) > 76:
@@ -243,23 +241,25 @@ def heuristic_pick(candidates: list[dict]) -> dict:
     return {
         "category": category,
         "headline": headline,
-        "builder_note": first_sentence or "Fresh research signal at the intersection of intelligent models and physical systems.",
+        "builder_note": first_sentence or "I'm curious what this could make easier to build. The source has the details.",
         "source_label": best["source_label"],
         "source_url": best["url"],
         "engine": "heuristic-fallback",
     }
 
 
-def run_agentic_selection(candidates: list[dict], api_key: str) -> dict:
+def run_agentic_selection(candidates: list[dict], api_key: str) -> dict | None:
     indexed = [{"id": idx, **item} for idx, item in enumerate(candidates)]
     compact_list = json.dumps(indexed, ensure_ascii=False, indent=2)
 
     # Pass 1: Curator shortlists top 2 candidates
     pass1_prompt = f"""You pick stories for the Current Signal card on billyloops.com.
-Billy Loops is a curious, hands-on builder who shares what he's learning about AI, robotics, and new tech in public.
+Billy Loops follows AI development and shares what he's learning as he builds with models, agents, and practical AI tools.
 
 Shortlist the 2 most interesting items with something concrete to show.
-Look for a robot doing a new task, an AI agent or tool someone can use, or a breakthrough with a clear real-world impact.
+Look for a new model people can try, an agent using tools to finish a real task, or a coding assistant that makes a tricky job easier.
+Open weights, multimodal models, better reasoning, and evaluations that reveal where AI actually fails are all worth a look.
+Include a robotics story only if the main news is a major advance in what AI can do.
 Skip math-only papers and papers whose only result is a small bump in a benchmark score.
 
 Candidates:
@@ -281,12 +281,12 @@ Return strict JSON with this schema:
 
     # Pass 2: Critic verifies winner by ID and writes crisp, zero-hype builder take
     pass2_prompt = f"""You edit the Current Signal card for billyloops.com.
-Pick one item from the shortlist and write in Billy's voice, like a curious builder sharing what he's learning with a friend.
+Pick one concrete advance in AI development from the shortlist. Write like Billy, a curious builder explaining to a friend what a model, agent, or tool can do.
 Use everyday language and stick to what the source shows. Don't claim expertise or imply Billy tried it himself.
 
 Rules:
 - Choose `winner_id` strictly from the provided shortlist IDs.
-- `category`: Use 1-3 plain words, such as "Robotics", "AI Agents", "AI Tools", "Physical AI", or "Hardware & AI".
+- `category`: Use 1-3 plain words, such as "AI Models", "AI Agents", "AI Tools", "Reasoning", or "Open Models".
 - `headline`: Say what it actually does in plain English in <= 74 characters. No jargon, clickbait, or trailing period.
 - `builder_note`: In 1-2 plain-English sentences (<= 175 characters total), say what it does and why it's worth watching or learning from.
   Skip buzzwords like "revolutionary", "game-changer", and "synergy".
@@ -304,14 +304,14 @@ Return strict JSON:
 
     p2 = call_gemini_json(api_key, pass2_prompt) if api_key else None
     if isinstance(p2, dict) and isinstance(p2.get("winner_id"), int):
-        by_id = {c["id"]: c for c in indexed}
+        by_id = {c["id"]: c for c in shortlist_candidates}
         winner = by_id.get(p2["winner_id"])
         headline = clean_ws(str(p2.get("headline", "")))[:78]
         note = clean_ws(str(p2.get("builder_note", "")))[:190]
-        category = clean_ws(str(p2.get("category", "AI & Robotics")))[:32]
+        category = clean_ws(str(p2.get("category", "AI Research")))[:32]
         if winner and headline and note:
             return {
-                "category": category or "AI & Robotics",
+                "category": category or "AI Research",
                 "headline": headline,
                 "builder_note": note,
                 "source_label": winner["source_label"],
@@ -325,13 +325,13 @@ Return strict JSON:
 def write_llms_txt(signal: dict) -> None:
     content = f"""# Billy Loops
 
-> Where intelligence meets the physical. Obsessed with the leap in AI and robotics—testing what's possible today, building along the way, and trading notes with the industry.
+> Learning and building with AI in public. I follow what's new in models and agents and share what I learn along the way.
 
 ## Identity & Focus
 - **Name:** Billy Loops
 - **Website:** https://billyloops.com
-- **Focus Areas:** AI, robotics, practical automation, and hands-on tech experiments.
-- **Status:** Learning and building in public—staying current on AI and robotics news, trying new tools, and connecting with others along the way.
+- **Focus Areas:** AI development, models, practical AI agents and tools, and small experiments I can share.
+- **Status:** I'm trying new tools and taking notes on what works, what surprised me, and what I want to build next.
 
 ## Live Autonomous Signal (Loop #{signal['loop_number']})
 - **Updated (UTC):** {signal['updated_at']}
@@ -353,18 +353,15 @@ def write_agent_card(signal: dict) -> None:
     card = {
         "schema": "https://billyloops.com/.well-known/agent.json",
         "name": "Billy Loops",
-        "tagline": "Where intelligence meets the physical.",
-        "description": (
-            "Learning and building in public across AI, robotics, and technology—"
-            "staying current on what's new, experimenting with tools, and sharing honest notes along the way."
-        ),
+        "tagline": "Learning and building with AI in public.",
+        "description": "I follow new AI models, try practical agents and tools, and share what I learn as I build.",
         "url": "https://billyloops.com/",
         "llms_txt": "https://billyloops.com/llms.txt",
         "signal_feed": "https://billyloops.com/assets/signal.json",
         "interests": [
-            "AI & Robotics",
+            "AI Development & Models",
             "Practical AI Agents & Tools",
-            "Hands-On Tech Experiments",
+            "Open Models & AI Evals",
             "Learning & Building in Public",
         ],
         "contact": {

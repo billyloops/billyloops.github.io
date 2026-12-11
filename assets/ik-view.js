@@ -25,12 +25,12 @@ function drawLink(ctx, a, b, index) {
   ctx.rotate(Math.atan2(b.y - a.y, b.x - a.x));
   // An exposed piston runs alongside the tapered carbon shell.
   line(ctx, 4, -r - 1, length - 5, -r + 2, '#25282c', 3.5);
-  line(ctx, length * .42, -r - .4, length - 7, -r + 1.5, '#a2a29d', 1.6);
+  line(ctx, length * .42, -r - .4, length - 7, -r + 1.5, '#ce9c72', 1.6);
   const metal = ctx.createLinearGradient(0, -r, 0, r);
-  metal.addColorStop(0, '#202328'); metal.addColorStop(.38, '#393d40');
-  metal.addColorStop(.72, '#606465'); metal.addColorStop(1, '#9ba09c');
+  metal.addColorStop(0, '#19202a'); metal.addColorStop(.38, '#384450');
+  metal.addColorStop(.72, '#63727c'); metal.addColorStop(1, '#afbec4');
   plate(ctx, [[0,-r*.72],[10,-r],[length-7,-r*.58],[length,0],
-    [length-5,r*.63],[12,r],[0,r*.65]], metal, '#93948d');
+    [length-5,r*.63],[12,r],[0,r*.65]], metal, '#a3aeb0');
   ctx.save();
   const inset = [[10,-r*.49],[length-9,-r*.36],[length-13,r*.32],[13,r*.6]];
   plate(ctx, inset, '#1d2023');
@@ -47,8 +47,8 @@ function drawLink(ctx, a, b, index) {
 function joint(ctx, p, r, angle) {
   ctx.save(); ctx.translate(p.x,p.y);
   const steel = ctx.createLinearGradient(-r, r, r, -r);
-  steel.addColorStop(0, '#c9c5b7'); steel.addColorStop(.34, '#777b77');
-  steel.addColorStop(.60, '#393c40'); steel.addColorStop(1, '#171a1e');
+  steel.addColorStop(0, '#e5c2a1'); steel.addColorStop(.34, '#a08572');
+  steel.addColorStop(.60, '#51555b'); steel.addColorStop(1, '#1c232b');
   disc(ctx, 0, 0, r + 1.5, '#0a0c10');
   disc(ctx, 0, 0, r, steel);
   disc(ctx, 0, 0, r * .76, '#202226');
