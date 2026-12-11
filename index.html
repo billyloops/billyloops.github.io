@@ -778,6 +778,14 @@
   <link rel="stylesheet" href="assets/ai-pulse.css" />
 </head>
 <body>
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute">
+    <symbol id="experimentIcon" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 3h6m-5 0v6l-6 9a2 2 0 0 0 1.7 3h12.6a2 2 0 0 0 1.7-3l-6-9V3"/>
+        <path d="M7 14c3-2 7 2 10 0m-6 3h.1m3 1h.1"/>
+      </g>
+    </symbol>
+  </svg>
   <div id="hero">
   <!-- Background Stage: Veo Video Loop + Static Poster Fallback -->
   <div class="stage">
@@ -1040,13 +1048,13 @@
           <section class="llm-card llm-input-card" aria-labelledby="llmInputTitle">
             <div id="llmExperiment" hidden role="group" aria-labelledby="llmQuestion">
               <div class="llm-task">
-                <span>Try this · Local simulation</span>
+                <span class="llm-task-label"><svg aria-hidden="true" width="17" height="17"><use href="#experimentIcon"/></svg>Try this · Local simulation</span>
                 <strong id="llmQuestion"></strong>
-                <p id="llmResult" role="status"></p>
+                <div id="llmResult" role="status" aria-atomic="true"></div>
               </div>
               <div class="llm-task-actions">
                 <button id="llmRun" type="button" aria-describedby="llmQuestion"></button>
-                <button id="llmDone" type="button">Done</button>
+                <button id="llmDone" type="button">Explore freely</button>
               </div>
             </div>
             <div class="llm-card-head">
@@ -1076,7 +1084,7 @@
           <section class="llm-card llm-prediction-card" aria-labelledby="llmNextTitle">
             <div class="llm-card-head">
               <h3 id="llmNextTitle">Next token</h3>
-              <button type="button" id="llmForkToggle" aria-pressed="false" title="Compare low-temperature greedy decoding against high-temperature creative sampling">Compare 0.2 vs 1.4</button>
+              <button type="button" id="llmForkToggle" aria-pressed="false" title="Compare low-temperature greedy decoding against high-temperature creative sampling">Compare endings</button>
             </div>
             <div id="llmSingleView" class="llm-single-view">
               <div class="llm-sliders">

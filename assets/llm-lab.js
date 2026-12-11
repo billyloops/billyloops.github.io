@@ -95,6 +95,29 @@ export function initLlmLab({motionAllowed, playSound, onStateChange}) {
   const guide = el('Experiment'), run = el('Run'), result = el('Result');
   let exercise = null, ran = false;
 
+  function renderResult({message, items}) {
+    const chart = make('dl', 'llm-comparison');
+    for (const {label, value, fraction, position} of items) {
+      const row = make('div');
+      const detail = make('dd');
+      if (fraction !== undefined) {
+        const track = make('span', 'llm-comparison-track');
+        track.setAttribute('aria-hidden', 'true');
+        const bar = make('i');
+        bar.style.width = (fraction * 100) + '%';
+        track.append(bar);
+        detail.append(track);
+      }
+      detail.append(make('b', '', String(value)));
+      if (position) detail.append(make('small', '', 'Token ' + position));
+      row.append(make('dt', '', label), detail);
+      chart.append(row);
+    }
+    if (items.length && items[0].fraction === undefined) chart.classList.add('llm-picks');
+    result.replaceChildren(make('p', '', message));
+    if (items.length) result.append(chart);
+  }
+
   function showExercise(name) {
     exercise = Object.hasOwn(experiments, name) ? name : null;
     ran = false;
@@ -461,7 +484,7 @@ export function initLlmLab({motionAllowed, playSound, onStateChange}) {
     if (exercise) {
       if (ran) {
         const before = exercise === 'temperature' ? distribution(logits, experiments.temperature.start.t, 1).rows : null;
-        result.textContent = describeRun(exercise, state, before);
+        renderResult(describeRun(exercise, state, before));
         run.textContent = 'Start over';
       }
       hint.textContent = '';

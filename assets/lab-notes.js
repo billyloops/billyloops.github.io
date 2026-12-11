@@ -2,8 +2,8 @@ const fieldNotes = {
   llm: {
     title: 'LLM notes',
     running: 'This small demo splits text into pieces. Three hand-built attention heads weigh earlier pieces in different ways, and RGB Prism overlays all three simultaneously. The next-token scores come from local examples.',
-    surprise: 'Turning up Temperature gives less likely words a real chance. Compare 0.2 vs 1.4 runs the exact same prompt through a greedy sampler and a creative sampler side by side.',
-    tryIt: 'Choose the terminal prompt, tap “it” on the canvas, and turn on RGB Prism to see Context, Grammar, and Meaning pull in three directions at once. Then click Compare 0.2 vs 1.4.'
+    surprise: 'Turning up Temperature gives less likely words a real chance. Compare endings uses the same prompt twice. One path takes the top pick at 0.2 and the other samples at 1.4.',
+    tryIt: 'Choose the terminal prompt, tap “it” on the canvas, and turn on RGB Prism to see Context, Grammar, and Meaning pull in three directions at once. Then choose Compare endings.'
   },
   arm: {
     title: 'Arm IK notes',

@@ -308,16 +308,43 @@
 
 #llmExperiment:not([hidden]) {
   display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
-  gap: 10px; padding: 0 0 12px; margin-bottom: 5px; border-bottom: 1px solid var(--llm-line);
+  gap: 10px 16px; padding: 0 0 12px; margin-bottom: 5px; border-bottom: 1px solid var(--llm-line);
 }
-.llm-task { flex: 1 1 230px; min-width: 0; font: 500 14px/1.4 Inter, sans-serif; }
-.llm-task span { color: var(--tone-signal); font: 500 10px/1.4 var(--llm-mono); text-transform: uppercase; letter-spacing: .05em; }
-.llm-task strong { display: block; margin-top: 4px; color: #f2f6fc; font-weight: 550; }
-#llmResult { margin: 6px 0 0; color: #bcd1ea; font-size: 13px; overflow-wrap: anywhere; }
-#llmResult:empty { margin: 0; }
+.llm-task { flex: 1 1 260px; min-width: 0; font: 500 14px/1.4 Inter, sans-serif; }
+.llm-task-label {
+  display: flex; gap: 6px; align-items: center;
+  color: var(--tone-signal); font: 550 10px/1.4 var(--llm-mono);
+  text-transform: uppercase; letter-spacing: .06em;
+}
+.llm-task strong { display: block; margin-top: 5px; color: #f2f6fc; font-weight: 600; }
 .llm-task-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 #llmPanel #llmRun {
-  color: #e1f1ff; background: color-mix(in oklab, var(--llm-blue) 16%, var(--carbon-3));
-  border-color: color-mix(in oklab, var(--llm-blue) 50%, var(--carbon-3));
+  color: #c9faff; background: color-mix(in oklab, var(--tone-signal) 14%, var(--carbon-3));
+  border-color: color-mix(in oklab, var(--tone-signal) 50%, var(--carbon-3));
 }
 #llmPanel #llmRun:hover { border-color: var(--tone-signal); }
+#llmResult p { margin: 5px 0 0; color: #bdcde0; font-size: 13px; overflow-wrap: anywhere; }
+.llm-comparison {
+  display: grid; gap: 6px; margin: 10px 0 0;
+  font: 500 11px/1.35 var(--llm-mono); color: #bdcde0;
+}
+.llm-comparison > div {
+  --ink: var(--llm-blue);
+  display: grid; grid-template-columns: 11ch minmax(0, 1fr); align-items: center;
+}
+.llm-comparison > div:nth-child(2) { --ink: var(--tone-signal); }
+.llm-comparison > div:nth-child(3) { --ink: var(--llm-violet); }
+.llm-comparison dd { display: flex; margin: 0; align-items: center; gap: 8px; }
+.llm-comparison-track { flex: 1; background: #29313f; height: 6px; border-radius: 6px; }
+.llm-comparison-track i { display: block; height: 100%; border-radius: inherit; background: var(--ink); }
+.llm-comparison b { color: var(--ink); min-width: 6ch; text-align: right; font-size: 12px; }
+.llm-picks { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+.llm-picks > div { display: block; background: var(--carbon-3); border-radius: 8px; padding: 7px; }
+.llm-picks dd { display: block; overflow-wrap: anywhere; }
+.llm-picks b { display: block; text-align: left; margin-top: 3px; }
+.llm-picks small { font-size: 10px; }
+@media (max-width: 800px) {
+  #llmExperiment .llm-task { flex-basis: 100%; }
+  .llm-task-actions { width: 100%; }
+  #llmPanel .llm-task-actions button { flex: 1; padding-inline: 5px; }
+}

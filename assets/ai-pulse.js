@@ -129,13 +129,15 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
             <div><h4>Why it matters</h4><p id="pulseWhy"></p></div>
           </div>
           <a id="pulseTry" aria-haspopup="dialog">
+            <svg class="pulse-flask" aria-hidden="true" width="24" height="24"><use href="#experimentIcon"/></svg>
             <span><strong>Try this in the Lab</strong><span id="pulseQuestion"></span></span>
-            <span aria-hidden="true">→</span>
+            <svg class="pulse-go" aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M3 10h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
           </a>
           <div class="pulse-story-foot">
             <div class="pulse-actions">
               <a id="pulseSource" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">↗</span></a>
-              <a id="pulseExplore">Explore in Lab <span aria-hidden="true">→</span></a>
               <button type="button" id="pulseCardBtn" class="pulse-ghost-btn" title="Download 1200×675 X briefing card PNG">Save X Card</button>
               <a id="pulseShareX" class="pulse-ghost-btn" href="https://x.com/intent/tweet" target="_blank" rel="noopener noreferrer" title="Share this story on X">Post on X <span aria-hidden="true">↗</span></a>
             </div>
@@ -267,9 +269,6 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
     byId('pulseScore').setAttribute('aria-label', 'Editorial impact score ' + story.impact_score + ', on a scale from 60 to 99');
     spot.style.setProperty('--impact', story.impact_score + '%');
     const prompt = storyPrompt(story);
-    const explore = byId('pulseExplore');
-    explore.dataset.prompt = prompt;
-    explore.href = '#lab=llm' + (prompt ? '&prompt=' + encodeURIComponent(prompt) : '');
     const duplicate = all.some(other => other.rank < story.rank && storyPrompt(other) === prompt);
     exerciseOptions = storyExperiment(story, prompt, duplicate);
     byId('pulseQuestion').textContent = experiments[exerciseOptions.exercise].question;
@@ -435,16 +434,13 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
     playSound?.('focus');
     openArchive();
   });
-  function launchLab(event) {
+  tryLink.addEventListener('click', event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     stopBriefing();
-    const link = event.currentTarget;
     playSound?.('tick');
-    openLab('llm', link, link === tryLink ? exerciseOptions : {prompt: link.dataset.prompt});
-  }
-  tryLink.addEventListener('click', launchLab);
-  byId('pulseExplore').addEventListener('click', launchLab);
+    openLab('llm', tryLink, exerciseOptions);
+  });
 
   function updateAges(now) {
     for (const [i, story] of visible.entries()) {
