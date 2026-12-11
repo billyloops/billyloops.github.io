@@ -305,7 +305,6 @@ def write_llms_txt(signal: dict) -> None:
 
 ## Connect
 - **X (Twitter):** https://x.com/billyloopsdev (@billyloopsdev)
-- **GitHub:** https://github.com/billyloops
 - **Email:** mailto:billy@billyloops.com
 - **Machine Agent Card:** https://billyloops.com/.well-known/agent.json
 - **Live Signal JSON:** https://billyloops.com/assets/signal.json
@@ -335,7 +334,6 @@ def write_agent_card(signal: dict) -> None:
         ],
         "contact": {
             "x": "https://x.com/billyloopsdev",
-            "github": "https://github.com/billyloops",
             "email": "billy@billyloops.com",
         },
         "current_signal": {
