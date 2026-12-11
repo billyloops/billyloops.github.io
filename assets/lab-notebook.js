@@ -54,6 +54,10 @@ export function initNotebook(dialog, {sync, restore}) {
         <h2 id="bookTitle" tabindex="-1">My Lab Notebook</h2>
         <p><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Saved in this browser only</p>
       </div>
+      <button type="button" id="bookTransfer" aria-controls="bookBackup">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v12H4zM3 4h18v4H3zM10 12h4"/></svg>
+        Backup &amp; restore
+      </button>
       <button type="button" id="bookBack"><span aria-hidden="true">←</span> Back to Lab</button>
     </header>
     <div class="book-switch" role="group" aria-label="Notebook view">
@@ -84,17 +88,20 @@ export function initNotebook(dialog, {sync, restore}) {
         <div id="bookList"></div>
       </section>
     </div>
+    <section id="bookBackup" aria-labelledby="backupTitle" hidden></section>
     <section id="bookCompare" aria-labelledby="pairTitle" hidden></section>`;
   const list = id('bookList'), search = id('bookSearch'), note = id('bookNote');
   const save = id('bookSave'), preview = id('bookPreview'), status = id('bookStatus');
   const date = new Intl.DateTimeFormat('en-US', {month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'});
   let current, entries = [], savedId, scrollTop;
+  // Keep unfinished edits while restore or search rebuilds the shelf.
+  const drafts = new Map();
 
   const picker = id('pairPicker'), compare = id('bookCompare');
-  let anchor, returnFocus, returnScroll, comparisonRequest = 0;
+  let anchor, returnFocus, returnScroll, viewRequest = 0;
 
   function selectFirst(entry) {
-    comparisonRequest++;
+    viewRequest++;
     anchor = entry;
     picker.hidden = !entry;
     picker.firstElementChild.textContent = entry ? 'Run A selected. Pick another LLM run for B.' : '';
@@ -130,10 +137,10 @@ export function initNotebook(dialog, {sync, restore}) {
       selectFirst(entry);
       return;
     }
-    const request = ++comparisonRequest;
+    const request = ++viewRequest;
     try {
       const {showComparison} = await import('./notebook-compare.js');
-      if (request !== comparisonRequest || book.hidden) return;
+      if (request !== viewRequest || book.hidden) return;
       returnFocus = button;
       returnScroll = dialog.scrollTop;
       book.classList.add('comparing');
@@ -142,7 +149,7 @@ export function initNotebook(dialog, {sync, restore}) {
       showComparison(compare, anchor, entry, {back: () => leaveComparison(), restore, date});
       dialog.scrollTop = 0;
     } catch {
-      if (request !== comparisonRequest) return;
+      if (request !== viewRequest) return;
       leaveComparison();
       status.textContent = 'Couldn’t load the comparison. Your saved runs are still here.';
       dialog.scrollTop = 0;
@@ -152,6 +159,41 @@ export function initNotebook(dialog, {sync, restore}) {
   picker.querySelector('button').addEventListener('click', () => {
     selectFirst(null);
     search.focus({preventScroll: true});
+  });
+
+  const transfer = id('bookTransfer'), backup = id('bookBackup');
+  let closeBackup;
+  transfer.addEventListener('click', async () => {
+    const request = ++viewRequest;
+    try {
+      const {openBackup} = await import('./notebook-backup-view.js');
+      if (request !== viewRequest || book.hidden) return;
+      const top = dialog.scrollTop;
+      book.classList.add('backing-up');
+      backup.hidden = false;
+      dialog.setAttribute('aria-labelledby', 'backupTitle');
+      dialog.scrollTop = 0;
+      closeBackup = openBackup(backup, (added, closing) => {
+        closeBackup = null;
+        backup.hidden = true;
+        backup.replaceChildren();
+        book.classList.remove('backing-up');
+        dialog.setAttribute('aria-labelledby', 'bookTitle');
+        if (closing) return;
+        if (added) {
+          search.value = '';
+          status.textContent = 'Added ' + added + (added === 1 ? ' entry.' : ' entries.');
+          refresh();
+          page(true);
+        } else dialog.scrollTop = top;
+        transfer.focus({preventScroll: true});
+      });
+    } catch {
+      book.classList.remove('backing-up');
+      backup.hidden = true;
+      dialog.setAttribute('aria-labelledby', 'bookTitle');
+      status.textContent = 'Couldn’t open backups. Try again.';
+    }
   });
 
   function page(saved) {
@@ -237,7 +279,7 @@ export function initNotebook(dialog, {sync, restore}) {
       actions.append(pick, action('Reopen →', () => restore(entry.run), 'book-reopen'));
     }
     const edit = element('textarea');
-    edit.value = entry.note;
+    edit.value = drafts.get(entry.id) ?? entry.note;
     edit.rows = 2;
     edit.maxLength = 500;
     edit.spellcheck = false;
@@ -252,6 +294,7 @@ export function initNotebook(dialog, {sync, restore}) {
     const update = action('Save note', () => {
       const updated = {...entry, note: edit.value.trim()};
       if (!persist(updated)) return;
+      drafts.delete(entry.id);
       entry.note = updated.note;
       observation.textContent = entry.note;
       observation.hidden = !entry.note;
@@ -260,8 +303,12 @@ export function initNotebook(dialog, {sync, restore}) {
       updateSave();
       more.focus({preventScroll: true});
     });
-    update.disabled = true;
-    edit.addEventListener('input', () => { update.disabled = edit.value.trim() === entry.note; });
+    update.disabled = edit.value.trim() === entry.note;
+    edit.addEventListener('input', () => {
+      update.disabled = edit.value.trim() === entry.note;
+      if (update.disabled) drafts.delete(entry.id);
+      else drafts.set(entry.id, edit.value);
+    });
     manage.append(remove, update);
     const confirm = element('div', 'book-actions');
     confirm.hidden = true;
@@ -273,6 +320,7 @@ export function initNotebook(dialog, {sync, restore}) {
     confirm.append(element('span', '', 'Delete this entry?'), cancel, action('Delete', () => {
       try { removeEntry(localStorage, entry); }
       catch { status.textContent = 'Couldn’t delete the entry. Check browser storage.'; return; }
+      drafts.delete(entry.id);
       status.textContent = 'Entry deleted.';
       refresh();
       search.focus({preventScroll: true});
@@ -343,6 +391,7 @@ export function initNotebook(dialog, {sync, restore}) {
 
   function hide(resume) {
     if (book.hidden) return;
+    closeBackup?.(true);
     leaveComparison(false);
     book.hidden = true;
     shell.hidden = false;
@@ -353,6 +402,7 @@ export function initNotebook(dialog, {sync, restore}) {
       toggle.focus({preventScroll: true});
     }
     entries = [];
+    drafts.clear();
     list.replaceChildren();
     preview.replaceChildren();
     note.value = search.value = '';
@@ -383,7 +433,8 @@ export function initNotebook(dialog, {sync, restore}) {
     hide,
     dismiss() {
       if (book.hidden) return false;
-      if (!compare.hidden) leaveComparison();
+      if (closeBackup) closeBackup();
+      else if (!compare.hidden) leaveComparison();
       else if (anchor) selectFirst(null);
       else hide(true);
       return true;

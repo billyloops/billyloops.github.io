@@ -1,0 +1,69 @@
+#labNotebook.backing-up > :not(#bookBackup) { display: none; }
+#bookTransfer { margin-left: auto; }
+#bookBackup { max-width: 990px; margin: 0 auto; }
+.backup-head, #bookBackup h3, .backup-private, .backup-buttons, .backup-bar, #bookBackup li {
+  display: flex; gap: 10px; align-items: center;
+}
+.backup-head { justify-content: space-between; padding-bottom: 20px; border-bottom: var(--rule); }
+#backupTitle { font: 580 clamp(30px,3.5vw,46px)/1.1 Inter,sans-serif; letter-spacing: -.055em; outline: none; }
+#labNotebook .backup-intro { margin: 24px 0; color: #ccd6e3; font-size: 17px; letter-spacing: -.015em; }
+.backup-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px; }
+.backup-card {
+  display: flex; flex-direction: column; gap: 16px; min-width: 0; padding: 28px; border: var(--rule);
+  border-radius: 19px; background: linear-gradient(145deg,#151b25,#0f131b 70%);
+}
+#bookBackup h3 { font-size: 21px; letter-spacing: -.035em; }
+#bookBackup h3 svg { width: 21px; height: 21px; color: #b7c6d9; }
+.backup-card strong { display: block; font-size: 38px; line-height: 1.18; font-weight: 560; letter-spacing: -.048em; }
+.backup-card p, #labNotebook .backup-private { color: #adbdd1; font-size: 13px; }
+#labNotebook .backup-private { margin-top: 22px; justify-content: center; }
+.backup-private svg { color: var(--tone-slam); }
+.backup-bar { height: 7px; gap: 4px; }
+.backup-bar span { height: 100%; border-radius: 4px; background: var(--mark); }
+#bookBackup [data-lab=llm] { --mark: var(--tone-llm); }
+#bookBackup [data-lab=swarm] { --mark: var(--tone-swarm); }
+#bookBackup [data-lab=slam] { --mark: var(--tone-slam); }
+#bookBackup [data-lab=arm] { --mark: var(--tone-arm); }
+#bookBackup [data-lab=evolve] { --mark: var(--tone-evolve); }
+#bookBackup ul { padding: 0; margin: 14px 0 0; }
+#bookBackup li { min-height: 29px; color: #c8d2e1; }
+#bookBackup li::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--mark); }
+#bookBackup li b { margin-left: auto; font: 500 14px 'JetBrains Mono',monospace; color: #f1f4fa; }
+.backup-action { margin-top: auto; padding-top: 8px; }
+#labNotebook .backup-primary { background: #e4f5fc; color: #091320; width: 100%; font-weight: 650; min-height: 48px; }
+#labNotebook .backup-primary:hover:not(:disabled) { background: var(--tone-signal); color: #07080b; }
+#labNotebook #backupInfo { margin-top: 12px; }
+#labNotebook #backupChoose {
+  flex: 1; flex-direction: column; gap: 7px; background: #0b1017; font-size: 16px; min-height: 185px;
+  border: 1px dashed #506278; border-radius: 14px; color: #eff7ff;
+}
+#labNotebook #backupChoose:is(:hover,.dragging):not(:disabled) { border-color: var(--tone-signal); }
+#labNotebook #backupChoose span { font-weight: 420; color: #aab9cd; font-size: 13px; }
+#labNotebook #backupChoose svg { width: 34px; height: 34px; color: var(--tone-signal); margin-bottom: 6px; stroke-width: 1.35; }
+#bookBackup.reviewing #backupRestore { border-color: #3ee6ff52; }
+#backupReview { display: flex; flex-direction: column; gap: 14px; flex: 1; }
+#backupReview strong { color: var(--tone-signal); }
+.backup-buttons { margin-top: auto; }
+.backup-buttons button { flex: 1 0 auto; }
+#labNotebook #backupAdd { width: auto; flex: 2; }
+#bookBackup :is(.backup-bar, ul, p):empty, #bookBackup :is(#backupIncoming,#backupLabs):has(.backup-bar:empty) { display: none; }
+@media (hover: none) { #backupChoose .backup-drop { display: none; } }
+@media (max-width: 800px) {
+  .book-head { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 12px 5px; }
+  #bookBack { grid-column: 2; grid-row: 1; }
+  #bookTransfer { grid-column: 1/-1; margin-left: 0; }
+  .backup-head { flex-direction: column-reverse; align-items: start; gap: 16px; padding-bottom: 14px; }
+  .backup-grid { grid-template-columns: minmax(0,1fr); gap: 12px; }
+  #bookBackup:is(.reviewing,.empty-book) #backupRestore { grid-row: 1; }
+  #labNotebook .backup-intro { font-size: 14px; margin: 14px 0; }
+  .backup-card { padding: 17px; gap: 12px; border-radius: 15px; }
+  #bookBackup h3 { font-size: 18px; }
+  .backup-card strong { font-size: 28px; }
+  #bookBackup ul { margin-top: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 1px 22px; }
+  #bookBackup li { gap: 7px; font-size: 13px; min-height: 23px; }
+  #bookBackup li b { font-size: 12px; }
+  .backup-action { padding-top: 2px; }
+  #labNotebook #backupChoose { min-height: 117px; gap: 4px; font-size: 15px; }
+  #labNotebook #backupChoose svg { width: 26px; height: 26px; margin-bottom: 2px; }
+  #labNotebook .backup-private { margin-top: 15px; align-items: start; }
+}

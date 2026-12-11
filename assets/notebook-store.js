@@ -1,6 +1,7 @@
 import { experiments } from './pulse-experiments.js';
 
 const prefix = 'billyloops.notebook.v1.';
+export const entryKey = entry => prefix + entry.id;
 export const labs = {llm: 'LLM', evolve: 'Evolve', swarm: 'Swarm', slam: 'SLAM', arm: 'Arm IK'};
 
 const text = (value, max) => typeof value === 'string' && value.length <= max;
@@ -17,7 +18,7 @@ function validRun(r) {
 }
 
 export function validEntry(e) {
-  return Boolean(e && Object.hasOwn(labs, e.mode) && typeof e.mode === 'string' &&
+  return Boolean(e && typeof e.mode === 'string' && Object.hasOwn(labs, e.mode) &&
     text(e.id, 64) && /^[a-z0-9-]+$/.test(e.id) && integer(e.time, 1, 8640000000000000) &&
     text(e.title, 4096) && text(e.note, 500) && text(e.settings, 200) && text(e.label, 80) &&
     (e.bars === undefined || (Array.isArray(e.bars) && e.bars.length <= 10 && e.bars.every(n => within(n, 0, 1)))) &&
@@ -35,7 +36,7 @@ export function readEntries(storage) {
     if (!key?.startsWith(prefix)) continue;
     try {
       const entry = JSON.parse(storage.getItem(key));
-      if (validEntry(entry) && key === prefix + entry.id) entries.push(entry);
+      if (validEntry(entry) && key === entryKey(entry)) entries.push(entry);
       else unreadable = true;
     } catch { unreadable = true; }
   }
@@ -44,9 +45,9 @@ export function readEntries(storage) {
 
 export function writeEntry(storage, entry) {
   if (!validEntry(entry)) throw new Error('Invalid entry');
-  storage.setItem(prefix + entry.id, JSON.stringify(entry));
+  storage.setItem(entryKey(entry), JSON.stringify(entry));
 }
 
 export function removeEntry(storage, entry) {
-  storage.removeItem(prefix + entry.id);
+  storage.removeItem(entryKey(entry));
 }
