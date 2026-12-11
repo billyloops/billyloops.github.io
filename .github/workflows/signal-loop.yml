@@ -1,0 +1,51 @@
+name: Billy Loops Signal Agent
+
+on:
+  schedule:
+    # Runs autonomously every 6 hours
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: billyloops-signal-loop
+  cancel-in-progress: true
+
+jobs:
+  run-signal-loop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Execute 2-pass Gemini AI & Robotics Signal Loop
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 scripts/signal_loop.py
+
+      - name: Commit updated signal & A2A beacon files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "billyloops"
+          git config user.email "billy@billyloops.com"
+          git add assets/signal.json llms.txt .well-known/agent.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(loop): update live AI & robotics signal"
+          git pull --rebase origin main
+          git push origin main
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
