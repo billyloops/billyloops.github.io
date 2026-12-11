@@ -34,7 +34,7 @@ function highlight(text, json) {
   return fragment;
 }
 
-export function initPalette({visibility,openLab,openArchive,jumpToPulse,toggleBriefing,downloadPulseCard,toggleSound,toggleSfx,toggleMotion,soundOn,sfxOn,motionOn,openX,email}) {
+export function initPalette({visibility,openLab,openArchive,jumpToPulse,jumpArchive,toggleBriefing,downloadPulseCard,toggleSound,toggleSfx,toggleMotion,soundOn,sfxOn,motionOn,openX,email}) {
   const id=name=>document.getElementById(name);
   const dialog=id('cmdPalette'), pill=id('cmdPill'), input=id('cmdSearch'), list=id('cmdList');
   const browse=id('cmdBrowse'), inspector=id('cmdInspector'), code=id('cmdCode'), copy=id('cmdCopy');
@@ -53,6 +53,7 @@ export function initPalette({visibility,openLab,openArchive,jumpToPulse,toggleBr
     labCommand('arm','Open Robotic Arm Lab'),
     {group:'Explore',label:'Jump to 24h AI Pulse',tone:'signal',mark:'◉',run:()=>explore(jumpToPulse)},
     ...(toggleBriefing ? [{group:'Explore',label:'Start 30s AI Pulse Briefing',tone:'signal',mark:'▶',run:()=>explore(()=>{jumpToPulse();toggleBriefing();})}] : []),
+    {group:'Explore',label:'Search Pulse Archive',tone:'signal',mark:'⌕',run:()=>explore(jumpArchive)},
     {group:'Explore',label:'Open Signal Archive',tone:'signal',mark:'↗',run:()=>explore(openArchive)},
     {group:'Share',label:'Copy Direct Link to Current View',mark:'↗',run:async()=>{
       const copied=await copyViewLink();

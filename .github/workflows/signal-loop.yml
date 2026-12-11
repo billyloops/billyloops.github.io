@@ -39,7 +39,7 @@ jobs:
           python-version: '3.12'
 
       - name: Check Pulse & Agent Beacon curation
-        run: python3 -m unittest discover -s tests -p 'test_*.py'
+        run: python -B -m unittest discover -s tests -p 'test_*.py'
 
       - name: Curate Current Signal and the 24h AI Pulse
         env:
@@ -47,7 +47,7 @@ jobs:
           SCOUT_JSON: ${{ github.event.inputs.scout_json || '' }}
           PIN_HOURS: ${{ github.event.inputs.pin_hours || '12' }}
           GITHUB_EVENT_NAME: ${{ github.event_name }}
-        run: python3 scripts/signal_loop.py
+        run: python -B scripts/signal_loop.py
 
       - name: Commit updated signal & A2A beacon files
         env:
@@ -55,7 +55,7 @@ jobs:
         run: |
           git config user.name "Billy Loops"
           git config user.email "github@billyloops.com"
-          git add assets/signal.json assets/signal_history.json assets/pulse_24h.json llms.txt .well-known/agent.json feed.json
+          git add assets/signal.json assets/signal_history.json assets/pulse_24h.json assets/pulse_archive.json llms.txt .well-known/agent.json feed.json
           if git diff --cached --quiet; then
             echo "No changes to commit."
             exit 0

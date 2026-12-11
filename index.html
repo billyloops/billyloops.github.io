@@ -776,6 +776,7 @@
   <link rel="stylesheet" href="assets/panel-finish.css" />
   <link rel="stylesheet" href="assets/llm-lab.css" />
   <link rel="stylesheet" href="assets/ai-pulse.css" />
+  <link rel="stylesheet" href="assets/pulse-archive.css" />
 </head>
 <body>
   <svg aria-hidden="true" width="0" height="0" style="position:absolute">
@@ -1372,7 +1373,9 @@
       let applyingLocation = false;
       let urlQueued = false;
       let returningHome = false;
-      let pulsePage = location.hash === '#pulse' || Boolean(history.state?.billyFromPulse);
+      const isPulseHash = hash => hash === '#pulse' || hash === '#pulse-archive';
+      const pulseOrigin = () => history.state?.billyFromPulse === '#pulse-archive' ? '#pulse-archive' : '#pulse';
+      let pulsePage = isPulseHash(location.hash) ? location.hash : history.state?.billyFromPulse ? pulseOrigin() : '';
       const pagePath = () => location.pathname + location.search;
 
       function parseLabHash(hash) {
@@ -1411,9 +1414,9 @@
           urlQueued = false;
           if (returningHome) return;
           const overlay = lab.isOpen ? lab.hash : statusPopover.inert ? '' : '#signal';
-          const hash = overlay || (pulsePage ? '#pulse' : '');
+          const hash = overlay || pulsePage;
           if (location.hash === hash) return;
-          if (overlay && (!location.hash || location.hash === '#pulse')) {
+          if (overlay && (!location.hash || isPulseHash(location.hash))) {
             history.pushState({ ...history.state, billyViewEntry: true, billyFromPulse: pulsePage }, '', pagePath() + hash);
           } else if (!overlay && history.state?.billyViewEntry) {
             returningHome = true;
@@ -1619,7 +1622,7 @@
       brandHome.addEventListener('click', function (e) {
         e.preventDefault();
         UIAudio.brand();
-        pulsePage = false;
+        pulsePage = '';
         setSignalOpen(false);
         setPopoverState(emailPopover, emailDockBtn, false);
         syncViewUrl();
@@ -2012,9 +2015,13 @@
       });
       const archive = initSignalArchive();
       function rememberPulse() {
-        if (location.hash || document.getElementById('pulse').getBoundingClientRect().top > innerHeight / 2) return;
-        pulsePage = true;
-        history.pushState({ ...history.state, billyViewEntry: false, billyFromPulse: false }, '', pagePath() + '#pulse');
+        if ((location.hash && !isPulseHash(location.hash)) ||
+            document.getElementById('pulse').getBoundingClientRect().top > innerHeight / 2) return;
+        const origin = document.getElementById('pulse-archive').getBoundingClientRect().top <= innerHeight / 2
+          ? '#pulse-archive' : '#pulse';
+        if (location.hash === origin) return;
+        pulsePage = origin;
+        history.pushState({ ...history.state, billyViewEntry: false, billyFromPulse: false }, '', pagePath() + pulsePage);
       }
       function openArchive() {
         rememberPulse();
@@ -2031,11 +2038,11 @@
         return lab.open(mode, trigger, options);
       }
       function jumpToPulse() {
-        pulsePage = true;
+        pulsePage = '#pulse';
         lab.close(false);
         setSignalOpen(false);
         setPopoverState(emailPopover, emailDockBtn, false);
-        if (location.hash !== '#pulse' && !(history.state?.billyViewEntry && history.state.billyFromPulse)) {
+        if (location.hash !== '#pulse' && !(history.state?.billyViewEntry && history.state.billyFromPulse && pulseOrigin() === '#pulse')) {
           const method = location.hash ? 'replaceState' : 'pushState';
           history[method]({ ...history.state, billyViewEntry: false, billyFromPulse: false }, '', pagePath() + '#pulse');
         }
@@ -2059,6 +2066,10 @@
         openLab,
         openArchive,
         jumpToPulse,
+        jumpArchive() {
+          if (location.hash === '#pulse-archive') pulse.jumpArchive();
+          else location.hash = 'pulse-archive';
+        },
         toggleBriefing: () => pulse?.toggleBriefing(),
         downloadPulseCard: () => pulse?.downloadCard(),
         toggleSound: toggleAmbientSound,
@@ -2173,10 +2184,12 @@
         if (returningHome) {
           returningHome = false;
           // The UI already handled Close. Preserve focus and any subsequent interaction.
-          if (!hash || hash === '#pulse') {
-            pulsePage = hash === '#pulse';
+          if (!hash || isPulseHash(hash)) {
+            pulsePage = hash;
             if (pulsePage && !isCovered() && statusPopover.inert) {
-              if (document.activeElement === statusToggle || statusPopover.contains(document.activeElement)) {
+              if (pulsePage === '#pulse-archive') {
+                if (document.getElementById('pulse-archive').getBoundingClientRect().top > innerHeight / 2) pulse.jumpArchive();
+              } else if (document.activeElement === statusToggle || statusPopover.contains(document.activeElement)) {
                 pulse.jump({focus: false, behavior: 'instant'});
                 document.getElementById('pulseArchive').focus({preventScroll: true});
               } else if (document.getElementById('pulse').getBoundingClientRect().top > innerHeight / 2) {
@@ -2191,7 +2204,8 @@
         try {
           if (paletteDialog.open) palette.close(false);
           const parsedLab = parseLabHash(hash);
-          pulsePage = hash === '#pulse' || Boolean(history.state?.billyFromPulse && (parsedLab || hash === '#signal'));
+          pulsePage = isPulseHash(hash) ? hash :
+            history.state?.billyFromPulse && (parsedLab || hash === '#signal') ? pulseOrigin() : '';
           if (hash === '#signal') {
             openArchive();
           } else if (!parsedLab || !lab.open(parsedLab.mode, undefined, parsedLab.options)) {
@@ -2199,6 +2213,7 @@
             setSignalOpen(false);
             setPopoverState(emailPopover, emailDockBtn, false);
             if (hash === '#pulse') pulse.jump();
+            else if (hash === '#pulse-archive') pulse.jumpArchive();
             else {
               if (hash) history.replaceState(history.state, '', pagePath());
               window.scrollTo({top: 0, behavior: 'instant'});

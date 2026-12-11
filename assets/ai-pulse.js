@@ -1,5 +1,6 @@
 import { publicSource } from './signal-archive.js';
 import { experiments, storyExperiment } from './pulse-experiments.js';
+import { initPulseArchive } from './pulse-archive.js';
 import { initRadar } from './ai-radar.js';
 import { buildPulseXIntent, downloadPulseCard } from './pulse-export.js';
 
@@ -42,6 +43,12 @@ function storyPrompt(story) {
   return ('When ' + clean.charAt(0).toLowerCase() + clean.slice(1) + ', builders watch').slice(0, 140).replace(/[\uD800-\uDBFF]$/, '');
 }
 
+function experimentFor(story, edition) {
+  const prompt = storyPrompt(story);
+  const duplicate = edition.some(other => other.rank < story.rank && storyPrompt(other) === prompt);
+  return storyExperiment(story, prompt, duplicate);
+}
+
 function attachFadeFallback(scroller) {
   if (!scroller || CSS.supports('((animation-timeline: scroll()) and (animation-range: 0% 100%))')) return () => {};
   let observer;
@@ -73,7 +80,7 @@ function readStories(items, scanned) {
     if (![row.headline, row.what_happened, row.why_it_matters, row.source_name].every(value => typeof value === 'string' && value.trim())) continue;
     const source = publicSource(row.source_url);
     const published = Date.parse(row.published_at);
-    if (!source || !Number.isFinite(published) || published > scanned || scanned - published > DAY ||
+    if (!source || !Number.isFinite(published) || published > scanned || scanned - published >= DAY ||
         !Number.isInteger(row.impact_score) || row.impact_score < 60 || row.impact_score > 99) continue;
     ranks.add(row.rank);
     const lab_prompt = typeof row.lab_prompt === 'string' ? row.lab_prompt.trim().slice(0, 140) : '';
@@ -106,6 +113,7 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
             <span class="pulse-briefing-glyph" aria-hidden="true"></span>
             <span id="pulseBriefingLabel">30s Briefing</span>
           </button>
+          <a id="editionLink" href="#pulse-archive">Pulse archive <span aria-hidden="true">↓</span></a>
           <button type="button" id="pulseArchive">Signal Archive <span aria-hidden="true">↗</span></button>
         </div>
       </div>
@@ -149,6 +157,7 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
         </article>
       </div>
       <div id="pulseRail" role="group" aria-label="Ranked stories. Use the left and right arrow keys to switch."></div>
+      <section id="pulse-archive" aria-labelledby="editionsTitle"></section>
     </div>`;
   const byId = id => document.getElementById(id);
   const filters = byId('pulseFilters'), rail = byId('pulseRail'), spot = byId('pulseSpotlight'), stage = byId('pulseStage');
@@ -158,6 +167,16 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
   const cardBtn = byId('pulseCardBtn'), shareXLink = byId('pulseShareX');
   const syncFilterFades = attachFadeFallback(filters);
   const tryLink = byId('pulseTry');
+  const archive = initPulseArchive(byId('pulse-archive'), {
+    categories, readStories, experimentFor, openLab, playSound, stopBriefing
+  });
+  byId('editionLink').addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    if (location.hash === '#pulse-archive') {
+      event.preventDefault();
+      archive.jump();
+    }
+  });
   let exerciseOptions;
   let all = [], live = [], visible = [], editionTheme = '';
   let filter = 'All', selected, fingerprint, nextScan, loadFailed = false;
@@ -268,9 +287,7 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
     byId('pulseImpact').textContent = story.impact_score;
     byId('pulseScore').setAttribute('aria-label', 'Editorial impact score ' + story.impact_score + ', on a scale from 60 to 99');
     spot.style.setProperty('--impact', story.impact_score + '%');
-    const prompt = storyPrompt(story);
-    const duplicate = all.some(other => other.rank < story.rank && storyPrompt(other) === prompt);
-    exerciseOptions = storyExperiment(story, prompt, duplicate);
+    exerciseOptions = experimentFor(story, all);
     byId('pulseQuestion').textContent = experiments[exerciseOptions.exercise].question;
     tryLink.href = '#lab=llm&prompt=' + encodeURIComponent(exerciseOptions.prompt) +
       '&try=' + exerciseOptions.exercise;
@@ -362,8 +379,8 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
     if (!visible.length) {
       stopBriefing();
       selected = undefined;
-      message.textContent = loadFailed ? 'The latest scan couldn’t load. Try refreshing, or open the Signal Archive.' :
-        'No verified stories from the last 24 hours in this scan. Check back after the next scan or browse the Signal Archive.';
+      message.textContent = loadFailed ? 'The latest scan couldn’t load. Try refreshing or browse the Pulse archive.' :
+        'No verified stories from the last 24 hours in this scan. Check back after the next scan or browse the Pulse archive.';
       radar.update([], null);
     } else {
       byId('pulseNodeCount').textContent = visible.length + (visible.length === 1 ? ' story' : ' stories');
@@ -518,6 +535,7 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
       if (data.stories.length && !edition.length) throw Error('Invalid stories');
       if (scanned >= scannedAt) {
         all = edition;
+        archive.add(scanned, edition);
         editionTheme = typeof data.edition_theme === 'string' ? data.edition_theme.trim().slice(0, 140) : '';
         scannedAt = scanned;
         scan.dateTime = data.updated_at;
@@ -533,13 +551,25 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
       tick();
     }
   }
-  load();
+  const initialScan = load();
   function jump({focus = true, behavior} = {}) {
     if (focus) section.focus({preventScroll: true});
     section.scrollIntoView({block: 'start', behavior: behavior || (motionAllowed() ? 'smooth' : 'instant')});
   }
   return {
     jump,
+    async jumpArchive() {
+      // The live deck above the archive grows after its scan arrives. On reload,
+      // let Chromium finish restoring scroll position before anchoring the search.
+      await initialScan;
+      if (document.readyState !== 'complete') {
+        await new Promise(resolve => window.addEventListener('load', resolve, {once: true}));
+      }
+      await document.fonts.ready;
+      requestAnimationFrame(() => {
+        if (location.hash === '#pulse-archive' && !isCovered()) archive.jump();
+      });
+    },
     updateMotion,
     toggleBriefing,
     isBriefing: () => briefingPlaying,

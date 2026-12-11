@@ -1,0 +1,212 @@
+const timestamp = new Intl.DateTimeFormat('en-US', {
+  month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit',
+  hourCycle: 'h23', timeZone: 'UTC'
+});
+const dateLabel = time => timestamp.format(time) + ' UTC';
+const batchSize = 10;
+
+function node(name, text, className) {
+  const el = document.createElement(name);
+  if (text !== undefined) el.textContent = text;
+  if (className) el.className = className;
+  return el;
+}
+
+function sourceKey(value) {
+  const url = new URL(value);
+  url.hash = '';
+  for (const key of [...url.searchParams.keys()]) {
+    if (/^(utm_.*|fbclid|gclid)$/i.test(key)) url.searchParams.delete(key);
+  }
+  url.searchParams.sort();
+  return url.hostname.replace(/^www\./, '') + url.pathname.replace(/\/$/, '') + url.search;
+}
+
+const normalize = value => value.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase();
+
+export function indexEditions(editions, experimentFor) {
+  const rows = [];
+  for (const [time, stories] of [...editions].sort(([a], [b]) => b - a)) {
+    for (const story of stories) {
+      const options = experimentFor(story, stories);
+      const text = normalize([story.headline, story.what_happened, story.why_it_matters,
+        options.prompt, story.category, story.source_name, new URL(story.source_url).hostname].join(' '));
+      rows.push({time, story, options, key: sourceKey(story.source_url), text});
+    }
+  }
+  return rows;
+}
+
+export function findStories(rows, query, category, edition) {
+  const terms = normalize(query).trim().split(/\s+/);
+  const seen = new Set();
+  // Filter before deduplicating so older copy and ranks remain searchable.
+  return rows.filter(({time, story, text, key}) => {
+    if (edition && time !== Number(edition)) return false;
+    if (category && story.category !== category) return false;
+    if (seen.has(key) || !terms.every(term => text.includes(term))) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+export function initPulseArchive(section, {categories, readStories, experimentFor, openLab, playSound, stopBriefing}) {
+  section.innerHTML = `
+    <header class="editions-head">
+      <div>
+        <h2 id="editionsTitle">Pulse archive</h2>
+        <p>Find a story from an earlier scan or pick up a Lab experiment.</p>
+      </div>
+      <a href="#pulse">Back to 24h AI Pulse <span aria-hidden="true">↑</span></a>
+    </header>
+    <div class="editions-tools" role="search" aria-label="Pulse archive">
+      <label class="editions-search">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" stroke="currentColor" stroke-width="2" fill="none">
+          <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+        </svg>
+        <input type="search" id="editionSearch" aria-label="Search by keyword or source" placeholder="Search by keyword or source" autocomplete="off" maxlength="160">
+      </label>
+      <select id="editionTopic" aria-label="Topic"><option value="">All topics</option></select>
+      <select id="editionTime" aria-label="Edition in UTC"><option value="">All editions</option></select>
+      <button type="button" id="editionReset">Reset</button>
+    </div>
+    <div class="editions-info">
+      <span role="status" id="editionCount">Loading editions…</span>
+      <span id="editionOrder">Newest first</span>
+    </div>
+    <div id="editionNotice" hidden><span></span><button type="button">Retry</button></div>
+    <div id="editionResults"></div>
+    <button id="editionMore" type="button" hidden>Show more stories</button>`;
+  const get = id => section.querySelector('#' + id);
+  const search = get('editionSearch'), topic = get('editionTopic'), edition = get('editionTime');
+  const results = get('editionResults'), count = get('editionCount'), more = get('editionMore');
+  const notice = get('editionNotice'), reset = get('editionReset');
+  const editions = new Map();
+  let rows = [], matches = [], shown = 0, loading = false, started = false, loaded = false;
+  for (const category of categories) topic.add(new Option(category, category));
+
+  function storyRow({time, story, options}) {
+    const entry = node('details');
+    entry.dataset.accent = story.accent;
+    const title = node('summary');
+    const category = node('span', story.category, 'edition-category');
+    const heading = node('strong', story.headline);
+    const stamp = node('time', dateLabel(time));
+    stamp.dateTime = new Date(time).toISOString();
+    title.append(category, heading, node('span', story.source_name, 'edition-source'), stamp);
+    entry.append(title);
+    const body = node('div', undefined, 'edition-detail');
+    const date = node('p', 'Published ' + dateLabel(story.published) + ' · Rank #' + story.rank, 'edition-published');
+    const why = node('p');
+    why.append(node('strong', 'Why it matters '), story.why_it_matters);
+    const links = node('div', undefined, 'edition-links');
+    const source = node('a', 'Read source ↗');
+    source.href = story.source_url;
+    source.target = '_blank';
+    source.rel = 'noopener noreferrer';
+    const lab = node('a', 'Try this in the Lab →');
+    lab.href = '#lab=llm&prompt=' + encodeURIComponent(options.prompt) + '&try=' + options.exercise;
+    lab.setAttribute('aria-haspopup', 'dialog');
+    lab.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      event.preventDefault();
+      stopBriefing();
+      playSound?.('tick');
+      openLab('llm', lab, options);
+    });
+    links.append(source, lab);
+    body.append(date, node('p', story.what_happened), why, links);
+    entry.append(body);
+    return entry;
+  }
+
+  function appendBatch(focus = false) {
+    const batch = matches.slice(shown, shown + batchSize).map(storyRow);
+    results.append(...batch);
+    shown += batch.length;
+    more.hidden = shown >= matches.length;
+    if (focus) batch[0]?.querySelector('summary').focus();
+  }
+
+  function render() {
+    matches = findStories(rows, search.value, topic.value, edition.value);
+    shown = 0;
+    results.replaceChildren();
+    appendBatch();
+    const n = matches.length, size = new Set(matches.map(row => row.time)).size;
+    count.textContent = n ? n + (n === 1 ? ' story' : ' stories') + ' · ' + size +
+      (size === 1 ? ' edition' : ' editions') : !started || loading ? 'Loading editions…' :
+      rows.length ? 'No matches. Try another word or reset the filters.' : 'No editions available.';
+    get('editionOrder').hidden = !n;
+    get('editionOrder').textContent = edition.value ? 'Rank order' : 'Newest first';
+  }
+
+  function rebuild() {
+    const selected = edition.value;
+    edition.replaceChildren(new Option('All editions', ''));
+    for (const time of [...editions.keys()].sort((a, b) => b - a)) {
+      edition.add(new Option(dateLabel(time), time));
+    }
+    if (editions.has(Number(selected))) edition.value = selected;
+    rows = indexEditions(editions, experimentFor);
+    render();
+  }
+
+  async function load() {
+    if (loaded || loading) return;
+    started = loading = true;
+    notice.hidden = true;
+    if (!rows.length) render();
+    try {
+      const response = await fetch('assets/pulse_archive.json', {
+        mode: 'same-origin', redirect: 'error', cache: 'no-cache'
+      });
+      if (!response.ok) throw Error();
+      const data = await response.json();
+      if (!Array.isArray(data?.editions)) throw Error();
+      for (const raw of data.editions.slice(0, 120)) {
+        const time = Date.parse(raw?.updated_at);
+        if (!Number.isFinite(time) || time > Date.now() || editions.has(time)) continue;
+        const stories = readStories(raw.stories, time);
+        if (stories.length) editions.set(time, stories);
+      }
+      loaded = true;
+    } catch {
+      notice.firstElementChild.textContent = 'Saved editions couldn’t load.';
+      notice.hidden = false;
+    } finally {
+      loading = false;
+      rebuild();
+    }
+  }
+
+  search.addEventListener('input', render);
+  for (const control of [topic, edition]) control.addEventListener('change', render);
+  reset.addEventListener('click', () => {
+    search.value = topic.value = edition.value = '';
+    render();
+    search.focus({preventScroll: true});
+  });
+  more.addEventListener('click', () => appendBatch(true));
+  notice.querySelector('button').addEventListener('click', load);
+  const observer = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    observer.disconnect();
+    if (!started) load();
+  }, {rootMargin: '300px'});
+  observer.observe(section);
+
+  return {
+    add(time, stories) {
+      if (!stories.length || editions.has(time)) return;
+      editions.set(time, stories);
+      if (started) rebuild();
+    },
+    jump() {
+      stopBriefing();
+      if (!started) load();
+      search.focus({preventScroll: true});
+      section.scrollIntoView({block: 'start', behavior: 'instant'});
+    }
+  };
+}

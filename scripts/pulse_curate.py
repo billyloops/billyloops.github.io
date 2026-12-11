@@ -352,22 +352,93 @@ def curate_pulse(candidates, now, ask=None, previous_urls=None):
     }
 
 
-def write_pulse(path, payload):
-    if not payload["stories"]:
-        print("[info] No dated news in this window; keeping the previous Pulse scan.")
+ARCHIVE_LIMIT = 120  # About 30 days at four scans a day.
+
+
+def archive_edition(scan):
+    """Keep the public fields as they were at scan time, never a stale age or status."""
+    if not isinstance(scan, dict) or not isinstance(scan.get("stories"), list):
+        return None
+    try:
+        stamp = dt.datetime.fromisoformat(scan["updated_at"].replace("Z", "+00:00"))
+        if stamp.tzinfo is None:
+            return None
+    except (KeyError, AttributeError, TypeError, ValueError):
+        return None
+    stories = []
+    seen = set()
+    for item in scan["stories"]:
+        if not isinstance(item, dict):
+            continue
+        url, rank, category, impact = (item.get(k) for k in ("source_url", "rank", "category", "impact_score"))
+        if (not public_url(url) or type(rank) is not int or not 1 <= rank <= 5 or
+                type(impact) is not int or not 60 <= impact <= 99 or
+                not isinstance(category, str) or category not in ACCENTS or rank in seen):
+            continue
+        try:
+            published = dt.datetime.fromisoformat(item["published_at"].replace("Z", "+00:00"))
+            if not dt.timedelta() <= stamp - published < dt.timedelta(days=1):
+                continue
+        except (KeyError, AttributeError, TypeError, ValueError):
+            continue
+        copy = {key: words(item.get(key)) for key in (*LIMITS, "source_name")}
+        if any(not v or EXTERNAL_TEXT.search(v) for v in copy.values()):
+            continue
+        prompt = words(item.get("lab_prompt"))
+        if prompt and not EXTERNAL_TEXT.search(prompt):
+            copy["lab_prompt"] = prompt[:LAB_PROMPT_LIMIT]
+        seen.add(rank)
+        stories.append({"rank": rank, **copy, "category": category, "accent": ACCENTS[category],
+                        "impact_score": impact, "source_url": url, "published_at": iso(published)})
+    if not stories:
+        return None
+    return {"updated_at": iso(stamp), "stories": sorted(stories, key=lambda row: row["rank"])}
+
+
+def write_archive(path, *scans):
+    """Merge by UTC edition time. Never silently replace a damaged history file."""
+    path = Path(path)
+    additions = [edition for scan in scans if (edition := archive_edition(scan))]
+    if not additions:
         return False
+    entries = {}
+    if path.exists():
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(data, dict) or not isinstance(data.get("editions"), list):
+            raise ValueError("Unrecognized Pulse archive")
+        for raw in data["editions"]:
+            edition = archive_edition(raw)
+            if not edition or len(edition["stories"]) != len(raw["stories"]):
+                raise ValueError("Invalid Pulse archive edition")
+            entries[edition["updated_at"]] = edition
+    for edition in additions:
+        entries[edition["updated_at"]] = edition
+    newest = sorted(entries, reverse=True)[:ARCHIVE_LIMIT]
+    write_json(path, {"editions": [entries[key] for key in newest]})
+    return True
+
+
+def write_json(path, payload):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=path.parent) as folder:
         draft = Path(folder) / path.name
         draft.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
         draft.replace(path)
+
+
+def write_pulse(path, payload):
+    if not payload["stories"]:
+        print("[info] No dated news in this window; keeping the previous Pulse scan.")
+        return False
+    write_json(path, payload)
     return True
 
 
 def refresh_pulse(path, ask=None):
     path = Path(path)
     previous_urls = []
+    existing = None
     if path.exists():
         try:
             existing = json.loads(path.read_text(encoding="utf-8"))
@@ -378,4 +449,8 @@ def refresh_pulse(path, ask=None):
     candidates = fetch_candidates(dt.datetime.now(UTC))
     payload = curate_pulse(candidates, dt.datetime.now(UTC), ask, previous_urls=previous_urls)
     if write_pulse(path, payload):
+        try:
+            write_archive(path.with_name("pulse_archive.json"), existing, payload)
+        except (OSError, ValueError) as exc:
+            print(f"[warn] Could not update Pulse archive: {exc}", file=sys.stderr)
         print(f"[ok] 24h Pulse: {len(payload['stories'])} distinct stories.")

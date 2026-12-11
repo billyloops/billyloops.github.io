@@ -68,13 +68,13 @@ export function currentShareUrl() {
   const signalOpen = id('statusToggle')?.getAttribute('aria-expanded') === 'true';
   const pulseEl = id('pulse');
   const pulseVisible = pulseEl && pulseEl.getBoundingClientRect().top <= innerHeight / 2;
+  const archiveVisible = id('pulse-archive')?.getBoundingClientRect().top <= innerHeight / 2;
   const hash = lab?.isOpen
     ? (lab.hash || '#lab=' + lab.mode)
     : signalOpen
       ? '#signal'
-      : (pulseVisible || location.hash === '#pulse')
-        ? '#pulse'
-        : '';
+        : archiveVisible ? '#pulse-archive'
+        : (pulseVisible || location.hash === '#pulse') ? '#pulse' : '';
   return 'https://billyloops.com/' + hash;
 }
 
