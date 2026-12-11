@@ -29,6 +29,7 @@
   <link rel="stylesheet" href="assets/ik-lab.css" />
   <link rel="stylesheet" href="assets/signal-archive.css" />
   <link rel="stylesheet" href="assets/swarm-lab.css" />
+  <link rel="stylesheet" href="assets/evolve-lab.css" />
   <link rel="stylesheet" href="assets/cmd-palette.css" />
 
   <style>
@@ -938,6 +939,7 @@
         <div class="lab-tabs" role="tablist" aria-label="Lab mode">
           <button id="armTab" type="button" role="tab" aria-selected="true" aria-controls="armPanel"><i class="tab-arm" aria-hidden="true"></i>Arm IK</button>
           <button id="swarmTab" type="button" role="tab" aria-selected="false" aria-controls="swarmPanel" tabindex="-1"><i class="tab-swarm" aria-hidden="true"></i>Swarm</button>
+          <button id="evolveTab" type="button" role="tab" aria-selected="false" aria-controls="evolvePanel" tabindex="-1"><i class="tab-evolve" aria-hidden="true"></i>Evolve</button>
         </div>
         <button id="labClose" class="lab-close" type="button"><span aria-hidden="true">×</span> Close</button>
       </header>
@@ -1002,6 +1004,53 @@
           <span id="swarmKeys" class="lab-sr-only">Arrow keys move the beacon or wall cursor. Shift takes larger steps. In Draw Walls, press Enter at each end.</span>
         </div>
         <footer class="lab-caption">Built to learn how simple local rules create swarm behavior without a central controller.</footer>
+      </section>
+      <section id="evolvePanel" class="lab-mode-panel" role="tabpanel" aria-labelledby="evolveTab" hidden>
+        <div class="lab-stage evolve-stage">
+          <div class="evolve-field">
+            <canvas id="evolveCanvas" tabindex="0" role="application" aria-label="LiDAR rover circuit" aria-describedby="evolveHint evolveKeys">Rovers learn to drive a closed circuit using five rays.</canvas>
+          </div>
+          <aside class="evolve-rail" aria-label="Rover instruments">
+            <div class="evolve-hud">
+              <h3>Run telemetry</h3>
+              <dl>
+                <div><dt>Gen #</dt><dd id="evolveGen">1</dd></div>
+                <div><dt>Alive</dt><dd id="evolveAlive">28 / 28</dd></div>
+                <div title="Full laps and extra checkpoints in the best run"><dt>Best laps / checkpoints</dt><dd id="evolveBest">0 / 00</dd></div>
+                <div><dt>Mutation</dt><dd id="evolveMutation">18%</dd></div>
+                <div><dt>FPS</dt><dd id="evolveFps">—</dd></div>
+              </dl>
+              <p id="evolveBaseline">24 checkpoints per lap</p>
+            </div>
+            <figure class="evolve-brain">
+              <figcaption>Lead network <span>5 → 6 → 2</span></figcaption>
+              <canvas id="evolveNetwork" role="img" aria-label="Leading rover's neural network. Five distance readings feed six hidden neurons and two outputs. Amber connections have positive weights and slate connections have negative weights."></canvas>
+              <div class="evolve-outputs">
+                <div class="evolve-turn"><span>Steer</span><output id="evolveSteer" aria-label="Steering" aria-live="off">0%</output></div>
+                <div><span>Throttle</span><output id="evolveThrottle" aria-label="Throttle" aria-live="off">0%</output></div>
+              </div>
+            </figure>
+          </aside>
+        </div>
+        <div class="evolve-controls">
+          <label class="evolve-track-label">Track
+            <select id="evolveTrack"><option>Loop</option><option>Chicane</option><option>S-Curves</option></select>
+          </label>
+          <div id="evolveSpeeds" role="group" aria-label="Simulation speed">
+            <button type="button" data-speed="1" aria-pressed="true">1×</button>
+            <button type="button" data-speed="3" aria-pressed="false">3×</button>
+            <button type="button" data-speed="8" aria-pressed="false">8×</button>
+          </div>
+          <div class="evolve-buttons">
+            <button id="evolveObstacles" type="button" aria-pressed="false"><i aria-hidden="true"></i>Obstacles</button>
+            <button id="evolveNext" type="button">Next Gen</button>
+            <button id="evolveReset" type="button">Reset</button>
+            <button id="evolveStep" type="button" hidden>Step</button>
+          </div>
+          <p id="evolveHint" role="status">The amber rover leads this run.</p>
+          <span id="evolveKeys" class="lab-sr-only">With Obstacles on, arrow keys move the marker. Shift takes bigger steps. Enter places or removes a pylon.</span>
+        </div>
+        <footer class="lab-caption">Built to learn how a tiny neural network learns to steer using only LiDAR distance rays—no pre-programmed turns.</footer>
       </section>
     </div>
   </dialog>
@@ -1524,7 +1573,10 @@
             soundToggle.getAttribute('aria-pressed') !== 'true') return;
         const ac = getAudioCtx();
         if (!ac) return;
-        if (effect === 'tick') {
+        if (effect === 'record') {
+          playTone(ac, { freq: 587, endFreq: 660, duration: 0.18, type: 'sine', gain: 0.030 });
+          playTone(ac, { freq: 880, duration: 0.21, type: 'sine', gain: 0.018, delay: 0.075 });
+        } else if (effect === 'tick') {
           playTone(ac, { freq: 880, endFreq: 470, duration: 0.018, type: 'triangle', gain: 0.018 });
         } else if (effect === 'servo') {
           playTone(ac, { freq: 240 + Math.min(speed, 6) * 45, endFreq: 130, duration: 0.018,
