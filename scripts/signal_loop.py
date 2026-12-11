@@ -17,6 +17,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -25,6 +26,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SIGNAL_PATH = ROOT / "assets" / "signal.json"
+HISTORY_PATH = ROOT / "assets" / "signal_history.json"
+HISTORY_FIELDS = (
+    "loop_number", "updated_at", "category", "headline",
+    "builder_note", "source_label", "source_url", "engine",
+)
 LLMS_TXT_PATH = ROOT / "llms.txt"
 AGENT_JSON_PATH = ROOT / ".well-known" / "agent.json"
 
@@ -130,6 +136,32 @@ def load_previous_state() -> dict:
         except Exception:
             pass
     return {"loop_number": 0, "recent_urls": []}
+
+
+def write_signal_history(previous: dict, current: dict) -> None:
+    try:
+        history = json.loads(HISTORY_PATH.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        history = []
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        history = None
+    if not isinstance(history, list):
+        print("[warn] Rebuilding unreadable signal history from the available signals.", file=sys.stderr)
+        history = []
+
+    by_loop = {}
+    for entry in (current, previous, *history):
+        if not isinstance(entry, dict) or not all(key in entry for key in HISTORY_FIELDS):
+            continue
+        number = entry["loop_number"]
+        if type(number) is int and number > 0 and number not in by_loop:
+            by_loop[number] = {key: entry[key] for key in HISTORY_FIELDS}
+    newest = [by_loop[number] for number in sorted(by_loop, reverse=True)[:30]]
+    content = json.dumps(newest, indent=2, ensure_ascii=False) + "\n"
+    with tempfile.TemporaryDirectory(dir=HISTORY_PATH.parent) as folder:
+        draft = Path(folder) / HISTORY_PATH.name
+        draft.write_text(content, encoding="utf-8", newline="\n")
+        draft.replace(HISTORY_PATH)
 
 
 def call_gemini_json(api_key: str, prompt: str) -> dict | None:
@@ -399,6 +431,8 @@ def research_signal(recent_urls: list[str]) -> dict | None:
 
 def main() -> int:
     prev = load_previous_state()
+    if not HISTORY_PATH.exists() and all(key in prev for key in HISTORY_FIELDS):
+        write_signal_history({}, prev)
     recent_urls: list[str] = [str(u) for u in prev.get("recent_urls", []) if u]
 
     scout_raw = os.environ.get("SCOUT_JSON", "").strip()
@@ -448,6 +482,7 @@ def main() -> int:
         signal_data["pinned_until"] = pinned_until
 
     SIGNAL_PATH.parent.mkdir(parents=True, exist_ok=True)
+    write_signal_history(prev, signal_data)
     SIGNAL_PATH.write_text(json.dumps(signal_data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     write_llms_txt(signal_data)
     write_agent_card(signal_data)

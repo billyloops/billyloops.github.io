@@ -50,9 +50,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git config user.name "billyloops"
-          git config user.email "billy@billyloops.com"
-          git add assets/signal.json llms.txt .well-known/agent.json
+          git config user.name "Billy Loops"
+          git config user.email "github@billyloops.com"
+          git add assets/signal.json assets/signal_history.json llms.txt .well-known/agent.json
           if git diff --cached --quiet; then
             echo "No changes to commit."
             exit 0
