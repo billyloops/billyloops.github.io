@@ -5,6 +5,15 @@ on:
     # Runs autonomously every 6 hours
     - cron: '17 */6 * * *'
   workflow_dispatch:
+    inputs:
+      scout_json:
+        description: 'Optional 1-line JSON from Loop Scout (leave blank for normal Gemini research run)'
+        required: false
+        default: ''
+      pin_hours:
+        description: 'Hours to pin Loop Scout signal before 6h cron resumes'
+        required: false
+        default: '12'
 
 permissions:
   contents: write
@@ -12,7 +21,7 @@ permissions:
 
 concurrency:
   group: billyloops-signal-loop
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   run-signal-loop:
@@ -32,6 +41,9 @@ jobs:
       - name: Execute 2-pass Gemini AI & Robotics Signal Loop
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SCOUT_JSON: ${{ github.event.inputs.scout_json || '' }}
+          PIN_HOURS: ${{ github.event.inputs.pin_hours || '12' }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
         run: python3 scripts/signal_loop.py
 
       - name: Commit updated signal & A2A beacon files

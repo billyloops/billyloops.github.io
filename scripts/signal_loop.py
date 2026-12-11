@@ -349,10 +349,28 @@ def write_agent_card(signal: dict) -> None:
     AGENT_JSON_PATH.write_text(json.dumps(card, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
-def main() -> int:
-    prev = load_previous_state()
-    recent_urls: list[str] = [str(u) for u in prev.get("recent_urls", []) if u]
+def parse_scout(raw: str) -> dict:
+    data = json.loads(raw)
+    if not isinstance(data, dict):
+        raise ValueError("expected a JSON object")
+    result = {}
+    for field, limit in (("category", 32), ("headline", 78), ("builder_note", 190), ("source_label", 80)):
+        value = data.get(field)
+        if not isinstance(value, str) or not clean_ws(value):
+            raise ValueError(f"missing or invalid {field}")
+        result[field] = clean_ws(value)[:limit].rstrip()
+    url = data.get("source_url")
+    if not isinstance(url, str):
+        raise ValueError("missing source_url")
+    url = url.strip()
+    parsed = urllib.parse.urlsplit(url)
+    if (not url.startswith("https://") or not parsed.hostname or parsed.username is not None
+            or len(url) > 2048 or any(c.isspace() or ord(c) < 32 or c in '<>\\\\' for c in url)):
+        raise ValueError("source_url must be a valid HTTPS URL")
+    return {**result, "source_url": url, "engine": "loop-scout-pin"}
 
+
+def research_signal(recent_urls: list[str]) -> dict | None:
     raw_candidates = fetch_arxiv_candidates() + fetch_hf_candidates()
     seen_urls: set[str] = set()
     fresh_candidates: list[dict] = []
@@ -370,13 +388,44 @@ def main() -> int:
     pool = fresh_candidates or all_unique
     if not pool:
         print("[info] External feeds unreachable; keeping existing signal untouched.")
-        return 0
+        return None
 
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    picked = run_agentic_selection(pool[:16], api_key)
+    return run_agentic_selection(pool[:16], api_key)
+
+
+def main() -> int:
+    prev = load_previous_state()
+    recent_urls: list[str] = [str(u) for u in prev.get("recent_urls", []) if u]
+
+    scout_raw = os.environ.get("SCOUT_JSON", "").strip()
+    event_name = os.environ.get("GITHUB_EVENT_NAME", "").strip()
+    now_utc = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
+    pinned_until = None
+    if scout_raw:
+        try:
+            picked = parse_scout(scout_raw)
+            hours = max(1, min(72, int(os.environ.get("PIN_HOURS", "").strip() or "12")))
+        except (ValueError, TypeError) as error:
+            print(f"[error] Invalid Loop Scout input: {error}", file=sys.stderr)
+            return 1
+        pinned_until = (now_utc + dt.timedelta(hours=hours)).isoformat().replace("+00:00", "Z")
+    else:
+        previous_pin = prev.get("pinned_until")
+        if previous_pin and event_name == "schedule":
+            expiry = dt.datetime.fromisoformat(previous_pin)
+            if now_utc < expiry:
+                print(f"[info] Loop Scout pin is active until {previous_pin}.")
+                return 0
+        picked = research_signal(recent_urls)
+        if picked is None:
+            if previous_pin:
+                del prev["pinned_until"]
+                SIGNAL_PATH.write_text(json.dumps(prev, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            return 0
 
     loop_number = int(prev.get("loop_number", 0)) + 1
-    now_iso = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+    now_iso = now_utc.isoformat().replace("+00:00", "Z")
 
     updated_recent = ([picked["source_url"]] + [u for u in recent_urls if u != picked["source_url"]])[:18]
 
@@ -391,6 +440,9 @@ def main() -> int:
         "engine": picked["engine"],
         "recent_urls": updated_recent,
     }
+
+    if pinned_until:
+        signal_data["pinned_until"] = pinned_until
 
     SIGNAL_PATH.parent.mkdir(parents=True, exist_ok=True)
     SIGNAL_PATH.write_text(json.dumps(signal_data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

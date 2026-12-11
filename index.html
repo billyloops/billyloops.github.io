@@ -902,7 +902,7 @@
     </footer>
   </div>
 
-  <audio id="ambientAudio" loop preload="metadata">
+  <audio id="ambientAudio" loop autoplay preload="auto">
     <source src="assets/ambient-loop.mp3" type="audio/mpeg" />
   </audio>
 
@@ -1336,6 +1336,24 @@
       }
 
       let playRequest = 0;
+      let userMuted = false;
+      const unlockEvents = ['pointerdown', 'touchstart', 'keydown', 'click'];
+
+      function removeUnlock() {
+        unlockEvents.forEach(type => document.removeEventListener(type, unlockSound, true));
+      }
+
+      function unlockSound(event) {
+        if (!event.isTrusted || userMuted || soundToggle.contains(event.target)) return;
+        removeUnlock();
+        startSound(true);
+      }
+
+      function armUnlock() {
+        for (const type of unlockEvents) {
+          document.addEventListener(type, unlockSound, { once: true, passive: true, capture: true });
+        }
+      }
 
       function fadeVolume(target, duration, done) {
         clearFade();
@@ -1362,15 +1380,19 @@
           if (request !== playRequest) return;
           soundPlaying = false;
           setSoundUI(false);
+          if (automatic && error.name === 'NotAllowedError' && !userMuted) armUnlock();
           if (!automatic) showToast('Unable to play audio in this browser');
           return;
         }
         if (request !== playRequest) return;
+        removeUnlock();
         setSoundUI(true);
         fadeVolume(TARGET_VOLUME, 650);
       }
 
       soundToggle.addEventListener('click', function () {
+        removeUnlock();
+        userMuted = soundPlaying;
         UIAudio.soundSwitch(!soundPlaying);
         if (!soundPlaying) {
           startSound(false);
