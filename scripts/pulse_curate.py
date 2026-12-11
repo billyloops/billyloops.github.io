@@ -310,8 +310,9 @@ Include each supplied ID once.\n""" + json.dumps([evidence(i) for i in ranked], 
     return ranked, edits, skip, theme
 
 
-def curate_pulse(candidates, now, ask=None):
+def curate_pulse(candidates, now, ask=None, previous_urls=None):
     now = now.astimezone(UTC).replace(microsecond=0)
+    prior_keys = {link_key(u) for u in (previous_urls or ()) if isinstance(u, str) and u.strip()}
     pool = eligible(candidates, now)
     ranked, edits, skip, theme = [], {}, set(), ""
     if pool and ask:
@@ -334,7 +335,9 @@ def curate_pulse(candidates, now, ask=None):
     for idx in ranked[:5]:
         item = pool[idx]
         copy = edits.get(idx) or fallback(item)
+        status = "holding" if prior_keys and item["_link"] in prior_keys else "new"
         stories.append({"rank": len(stories) + 1, **copy, "accent": ACCENTS[copy["category"]],
+                        "status": status,
                         "source_name": item["source_name"], "source_url": item["url"],
                         "published_at": item["published_at"], "age_hours": math.floor(item["age_hours"] * 10000) / 10000})
     # Match the workflow's actual 00:17, 06:17, 12:17 and 18:17 UTC slots, including manual scans.
@@ -363,7 +366,16 @@ def write_pulse(path, payload):
 
 
 def refresh_pulse(path, ask=None):
+    path = Path(path)
+    previous_urls = []
+    if path.exists():
+        try:
+            existing = json.loads(path.read_text(encoding="utf-8"))
+            if isinstance(existing, dict) and isinstance(existing.get("stories"), list):
+                previous_urls = [s.get("source_url", "") for s in existing["stories"] if isinstance(s, dict)]
+        except (OSError, ValueError):
+            previous_urls = []
     candidates = fetch_candidates(dt.datetime.now(UTC))
-    payload = curate_pulse(candidates, dt.datetime.now(UTC), ask)
+    payload = curate_pulse(candidates, dt.datetime.now(UTC), ask, previous_urls=previous_urls)
     if write_pulse(path, payload):
         print(f"[ok] 24h Pulse: {len(payload['stories'])} distinct stories.")

@@ -125,7 +125,7 @@ function drawSweep(ctx, scope, angle) {
   const line = ctx.createLinearGradient(0, 0, outer, 0);
   line.addColorStop(0, '#a0eff311');
   line.addColorStop(.7, '#79e0ea73');
-  line.addColorStop(1, '#ffcc82e6');
+  line.addColorStop(1, '#3ee6ffe6');
   ctx.strokeStyle = line;
   ctx.lineWidth = 1.3;
   ctx.beginPath();
@@ -135,14 +135,14 @@ function drawSweep(ctx, scope, angle) {
   ctx.restore();
 }
 
-function drawNode(ctx, node, active, sweep, moving) {
+function drawNode(ctx, node, active, sweep, moving, briefingProgress) {
   const {x, y, radius: r, color} = node;
   const behind = (sweep - node.angle + TAU * 2) % TAU;
   const echo = moving ? Math.max(0, 1 - behind / .55) : 0;
-  const haloRadius = r * (active ? 3.4 : 2.7) + echo * 4;
+  const haloRadius = r * (active ? 3.5 : 2.7) + echo * 4;
   const halo = ctx.createRadialGradient(x, y, r * .3, x, y, haloRadius);
   halo.addColorStop(0, color + 'b3');
-  halo.addColorStop(.52, color + (active ? '43' : '24'));
+  halo.addColorStop(.52, color + (active ? '46' : '24'));
   halo.addColorStop(1, color + '00');
   ctx.fillStyle = halo;
   ctx.fillRect(x - haloRadius, y - haloRadius, haloRadius * 2, haloRadius * 2);
@@ -157,6 +157,13 @@ function drawNode(ctx, node, active, sweep, moving) {
       const a = n * TAU / 4;
       ctx.beginPath();
       ctx.arc(x, y, r + 7, a - .31, a + .31);
+      ctx.stroke();
+    }
+    if (briefingProgress > 0) {
+      ctx.beginPath();
+      ctx.arc(x, y, r + 10.5, -Math.PI / 2, -Math.PI / 2 + TAU * clamp(briefingProgress, 0, 1));
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2.2;
       ctx.stroke();
     }
   }
@@ -179,14 +186,17 @@ export function initRadar(canvas, {onSelect, motionAllowed, isCovered}) {
   let stories = [], activeRank, nodes = [], scope, width = 0, height = 0, scale = 0;
   let frame = 0, seen = false, sweep = -1.8, bearing = 0, lastFrame = 0;
   let active = false, destroyed = false, needsMeasure = true;
+  let briefingPlaying = false, briefingProgress = 0;
 
-  function measure() {
+  function measure(fallbackSize = 0) {
     const bounds = canvas.getBoundingClientRect();
+    const w = bounds.width || fallbackSize;
+    const h = bounds.height || fallbackSize;
     const ratio = window.devicePixelRatio || 1;
-    if (!bounds.width || !bounds.height) return;
+    if (!w || !h) return;
     needsMeasure = false;
-    if (width === bounds.width && height === bounds.height && scale === ratio) return;
-    width = bounds.width; height = bounds.height; scale = ratio;
+    if (width === w && height === h && scale === ratio) return;
+    width = w; height = h; scale = ratio;
     field.width = canvas.width = Math.round(width * scale);
     field.height = canvas.height = Math.round(height * scale);
     scope = geometry(width, height);
@@ -196,15 +206,14 @@ export function initRadar(canvas, {onSelect, motionAllowed, isCovered}) {
     nodes = radarNodes(stories, width, height);
   }
 
-  function paint(now) {
-    frame = 0;
-    if (!ctx || !active || destroyed) return;
-    if (needsMeasure || !scope || scale !== window.devicePixelRatio) measure();
+  function renderFrame(now, allowSchedule = true) {
+    if (!ctx || destroyed) return;
+    if (needsMeasure || !scope || scale !== window.devicePixelRatio) measure(allowSchedule ? 0 : 280);
     if (!scope) return;
-    const moving = motionAllowed() && nodes.length > 0;
+    const moving = allowSchedule && motionAllowed() && nodes.length > 0;
     const dt = moving && lastFrame ? clamp((now - lastFrame) / 1000, 0, .10) : 0;
     lastFrame = moving ? now : 0;
-    sweep = (sweep + dt * .54) % TAU;
+    sweep = (sweep + dt * (briefingPlaying ? .95 : .54)) % TAU;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.drawImage(field, 0, 0);
@@ -217,13 +226,28 @@ export function initRadar(canvas, {onSelect, motionAllowed, isCovered}) {
       ctx.beginPath();
       segment(ctx, scope.cx, scope.cy, bearing, 8, Math.max(8, selected.distance - selected.radius - 8));
       ctx.setLineDash([2, 4]);
-      ctx.strokeStyle = selected.color + '93';
+      ctx.strokeStyle = selected.color + '99';
       ctx.lineWidth = 1;
       ctx.stroke();
       ctx.setLineDash([]);
+      if (briefingPlaying && briefingProgress > 0) {
+        ctx.beginPath();
+        ctx.arc(scope.cx, scope.cy, scope.outer + 6, -Math.PI / 2, -Math.PI / 2 + TAU * clamp(briefingProgress, 0, 1));
+        ctx.strokeStyle = selected.color;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
     }
-    for (const node of nodes) drawNode(ctx, node, node === selected, sweep, moving);
-    if (moving) frame = requestAnimationFrame(paint);
+    for (const node of nodes) {
+      drawNode(ctx, node, node === selected, sweep, moving, briefingPlaying ? briefingProgress : 0);
+    }
+    if (moving && active) frame = requestAnimationFrame(paint);
+  }
+
+  function paint(now) {
+    frame = 0;
+    if (!active || destroyed) return;
+    renderFrame(now, true);
   }
 
   function updateMotion() {
@@ -269,8 +293,20 @@ export function initRadar(canvas, {onSelect, motionAllowed, isCovered}) {
     update(nextStories, selectedRank) {
       stories = nextStories;
       activeRank = selectedRank;
-      nodes = radarNodes(stories, width, height);
+      if (width && height) nodes = radarNodes(stories, width, height);
       if (active && !frame) paint(performance.now());
+    },
+    setBriefing(progress, playing) {
+      briefingProgress = clamp(Number(progress) || 0, 0, 1);
+      briefingPlaying = Boolean(playing);
+      if (active && !frame) paint(performance.now());
+    },
+    ensurePainted() {
+      if (!canvas.width || !nodes.length) {
+        measure(280);
+        renderFrame(performance.now(), false);
+      }
+      return canvas;
     },
     updateMotion,
     destroy() {

@@ -188,7 +188,8 @@ function add(counts, next, mass) {
 function learn(prefix, continuation, mass) {
   const history = lexemes(prefix).map(w => w.toLowerCase());
   for (const word of lexemes(continuation)) {
-    const next = lexical(word) ? ' ' + word : word;
+    const afterHyphen = history.at(-1) === '-';
+    const next = lexical(word) && !afterHyphen ? ' ' + word : word;
     for (let n = 1; n <= Math.min(3, history.length); n++) {
       const key = history.slice(-n).join('|');
       if (!contexts.has(key)) contexts.set(key, new Map());

@@ -1,5 +1,5 @@
 import { copyText } from './clipboard.js';
-import { copyViewLink, downloadLabSnapshot } from './lab-share.js';
+import { copyViewLink, downloadLabSnapshot, recordLabClip } from './lab-share.js';
 
 export { copyText };
 
@@ -34,31 +34,42 @@ function highlight(text, json) {
   return fragment;
 }
 
-export function initPalette({visibility,openLab,openArchive,jumpToPulse,toggleSound,toggleSfx,toggleMotion,soundOn,sfxOn,motionOn,openX,email}) {
+export function initPalette({visibility,openLab,openArchive,jumpToPulse,toggleBriefing,downloadPulseCard,toggleSound,toggleSfx,toggleMotion,soundOn,sfxOn,motionOn,openX,email}) {
   const id=name=>document.getElementById(name);
   const dialog=id('cmdPalette'), pill=id('cmdPill'), input=id('cmdSearch'), list=id('cmdList');
   const browse=id('cmdBrowse'), inspector=id('cmdInspector'), code=id('cmdCode'), copy=id('cmdCopy');
   const status=id('cmdStatus'), help=id('cmdHelp'), back=id('cmdBack');
   let visible=[], selected=0, opener=null, request=null, raw=null;
-  function labCommand(mode,label) {
-    return {group:'Explore',label,mode,run:()=>explore(()=>openLab(mode,opener))};
+  function labCommand(mode,label,options) {
+    return {group:'Explore',label,mode,run:()=>explore(()=>openLab(mode,opener,options))};
   }
   const commands=[
     labCommand('llm','Open How LLMs Think Lab'),
+    labCommand('llm','Open LLM Lab · RGB Attention Prism',{head:3}),
+    labCommand('llm','Open LLM Lab · Temp 0.2 vs 1.4 Fork',{fork:true}),
     labCommand('evolve','Open LiDAR Evolution Lab'),
     labCommand('swarm','Open Swarm Playground'),
     labCommand('slam','Open LiDAR SLAM Lab'),
     labCommand('arm','Open Robotic Arm Lab'),
     {group:'Explore',label:'Jump to 24h AI Pulse',tone:'signal',mark:'◉',run:()=>explore(jumpToPulse)},
+    ...(toggleBriefing ? [{group:'Explore',label:'Start 30s AI Pulse Briefing',tone:'signal',mark:'▶',run:()=>explore(()=>{jumpToPulse();toggleBriefing();})}] : []),
     {group:'Explore',label:'Open Signal Archive',tone:'signal',mark:'↗',run:()=>explore(openArchive)},
     {group:'Share',label:'Copy Direct Link to Current View',mark:'↗',run:async()=>{
       const copied=await copyViewLink();
       if (dialog.open) message(copied?'Link copied':'Could not copy the link.');
     }},
-    {group:'Share',label:'Download Lab Snapshot',mark:'↓',run:()=>{
+    {group:'Share',label:'Download Lab 1200×675 X Card',mark:'↓',run:()=>{
       close();
       void downloadLabSnapshot();
     }},
+    {group:'Share',label:'Record 5s Lab Video Clip (WebM)',mark:'●',run:()=>{
+      close();
+      void recordLabClip(5000);
+    }},
+    ...(downloadPulseCard ? [{group:'Share',label:'Download 24h Pulse X Card',tone:'signal',mark:'↓',run:()=>{
+      close();
+      void downloadPulseCard();
+    }}] : []),
     ...files.map(([name,path])=>({group:'Inspect Live Agent Files',label:'Inspect '+name,mark:'{}',run:()=>inspect(name,path)})),
     {group:'Controls & Connect',label:'Toggle Ambient Sound',mark:'♪',state:soundOn,run:async()=>{
       await toggleSound(); if (dialog.open) {render();message(soundOn()?'Ambient sound on.':'Ambient sound off.');}

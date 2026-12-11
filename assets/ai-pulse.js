@@ -1,8 +1,10 @@
 import { publicSource } from './signal-archive.js';
 import { initRadar } from './ai-radar.js';
+import { buildPulseXIntent, downloadPulseCard } from './pulse-export.js';
 
 const HOUR = 3_600_000;
 const DAY = 24 * HOUR;
+const BRIEFING_STEP_MS = 6000;
 const categories = ['AI Models', 'AI Agents', 'AI Tools', 'AI Research', 'AI Industry'];
 const accents = new Set(['cobalt', 'cyan', 'emerald', 'violet', 'amber']);
 const scanFormat = new Intl.DateTimeFormat('en-US', {
@@ -20,6 +22,14 @@ function formatAge(ms) {
   const minutes = Math.max(0, Math.floor(ms / 60_000));
   if (minutes < 1) return 'Just published';
   return minutes < 60 ? minutes + 'm ago' : Math.floor(minutes / 60) + 'h ago';
+}
+
+function storyMomentum(story, now) {
+  const ageHours = Math.max(0, (now - story.published) / HOUR);
+  if (ageHours < 2.5) return {label: 'Fresh · <3h', kind: 'fresh'};
+  if (story.status === 'new' || ageHours < 6.2) return {label: 'New in scan', kind: 'new'};
+  if (story.impact_score >= 88) return {label: 'High signal', kind: 'high'};
+  return {label: 'Active 24h', kind: 'steady'};
 }
 
 function storyPrompt(story) {
@@ -66,12 +76,13 @@ function readStories(items, scanned) {
         !Number.isInteger(row.impact_score) || row.impact_score < 60 || row.impact_score > 99) continue;
     ranks.add(row.rank);
     const lab_prompt = typeof row.lab_prompt === 'string' ? row.lab_prompt.trim().slice(0, 140) : '';
-    stories.push({...row, lab_prompt, source_url: source, published});
+    const status = row.status === 'new' || row.status === 'holding' ? row.status : '';
+    stories.push({...row, lab_prompt, status, source_url: source, published});
   }
   return stories.sort((a, b) => a.rank - b.rank);
 }
 
-export function initPulse({openArchive, openLab, motionAllowed, isCovered, playSound}) {
+export function initPulse({openArchive, openLab, motionAllowed, isCovered, playSound, showToast}) {
   const section = document.getElementById('pulse');
   // Only this fixed template is HTML. Feed text is always written as text.
   section.innerHTML = `
@@ -89,7 +100,13 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
       </header>
       <div class="pulse-toolbar">
         <div id="pulseFilters" role="group" aria-label="Filter stories by category"></div>
-        <button type="button" id="pulseArchive">Signal Archive <span aria-hidden="true">↗</span></button>
+        <div class="pulse-toolbar-tools">
+          <button type="button" id="pulseBriefing" class="pulse-briefing-btn" data-playing="false" title="Auto-tour today’s ranked AI stories in 30 seconds">
+            <span class="pulse-briefing-glyph" aria-hidden="true"></span>
+            <span id="pulseBriefingLabel">30s Briefing</span>
+          </button>
+          <button type="button" id="pulseArchive">Signal Archive <span aria-hidden="true">↗</span></button>
+        </div>
       </div>
       <p id="pulseMessage" role="status">Loading the latest scan…</p>
       <div class="pulse-stage" id="pulseStage" hidden>
@@ -102,6 +119,7 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
           <div class="pulse-meta">
             <span id="pulseRank"></span>
             <span id="pulseCategory"></span>
+            <span id="pulseMomentum" class="pulse-momentum"></span>
             <span class="pulse-credit"><span id="pulseOutlet"></span><time id="pulseAge"></time></span>
           </div>
           <h3 id="pulseHeadline"></h3>
@@ -112,7 +130,9 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
           <div class="pulse-story-foot">
             <div class="pulse-actions">
               <a id="pulseSource" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">↗</span></a>
-              <a id="pulseExplore">Explore story in Lab <span aria-hidden="true">→</span></a>
+              <a id="pulseExplore">Explore in Lab <span aria-hidden="true">→</span></a>
+              <button type="button" id="pulseCardBtn" class="pulse-ghost-btn" title="Download 1200×675 X briefing card PNG">Save X Card</button>
+              <a id="pulseShareX" class="pulse-ghost-btn" href="https://x.com/intent/tweet" target="_blank" rel="noopener noreferrer" title="Share this story on X">Post on X <span aria-hidden="true">↗</span></a>
             </div>
             <div class="pulse-impact" id="pulseScore" role="group" title="Relative editorial impact, scored from 60 to 99">
               <div><span>Impact</span><strong id="pulseImpact"></strong></div>
@@ -127,27 +147,110 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
   const filters = byId('pulseFilters'), rail = byId('pulseRail'), spot = byId('pulseSpotlight'), stage = byId('pulseStage');
   const bridgeCount = byId('pulseCount'), ticker = byId('pulseTicker'), themeEl = byId('pulseTheme');
   const scan = byId('pulseLast'), due = byId('pulseNext'), message = byId('pulseMessage');
+  const briefingBtn = byId('pulseBriefing'), briefingLabel = byId('pulseBriefingLabel');
+  const cardBtn = byId('pulseCardBtn'), shareXLink = byId('pulseShareX');
   const syncFilterFades = attachFadeFallback(filters);
   let all = [], live = [], visible = [], editionTheme = '';
   let filter = 'All', selected, fingerprint, nextScan, loadFailed = false;
   let scannedAt = 0, nextAttempt = 0, loading = false;
   let tickerIndex = 0, tickerTimer, bridgeVisible = false, clockTimer;
+  let briefingPlaying = false, briefingFrame = 0, briefingStepStart = 0, briefingDone = 0;
   const wide = matchMedia('(min-width: 900px)');
   const radar = initRadar(byId('pulseRadar'), {
-    onSelect: (rank, interactive) => select(rank, interactive),
+    onSelect: (rank, interactive) => {
+      if (briefingPlaying) stopBriefing();
+      select(rank, interactive);
+    },
     motionAllowed,
     isCovered
   });
 
+  function updateBriefingUI(stepNum = 1) {
+    briefingBtn.dataset.playing = String(briefingPlaying);
+    briefingBtn.disabled = !visible.length;
+    if (briefingPlaying) {
+      briefingLabel.textContent = 'Pause · ' + stepNum + '/' + visible.length;
+    } else {
+      briefingLabel.textContent = '30s Briefing';
+      briefingBtn.style.setProperty('--briefing-progress', '0%');
+    }
+  }
+
+  function stopBriefing() {
+    if (!briefingPlaying && !briefingFrame) return;
+    briefingPlaying = false;
+    cancelAnimationFrame(briefingFrame);
+    briefingFrame = 0;
+    radar.setBriefing(0, false);
+    updateBriefingUI();
+  }
+
+  function briefingLoop(now) {
+    briefingFrame = 0;
+    if (!briefingPlaying || !visible.length || !motionAllowed() || isCovered() || document.hidden) {
+      stopBriefing();
+      return;
+    }
+    const elapsed = now - briefingStepStart;
+    const progress = Math.min(1, elapsed / BRIEFING_STEP_MS);
+    briefingBtn.style.setProperty('--briefing-progress', (progress * 100).toFixed(1) + '%');
+    radar.setBriefing(progress, true);
+    if (elapsed >= BRIEFING_STEP_MS) {
+      briefingDone++;
+      if (briefingDone >= visible.length) {
+        stopBriefing();
+        showToast?.('30s AI Pulse briefing complete');
+        return;
+      }
+      const currentIdx = visible.findIndex(s => s.rank === selected);
+      const nextStory = visible[(currentIdx + 1) % visible.length];
+      select(nextStory.rank, true, true);
+      briefingStepStart = now;
+      updateBriefingUI(briefingDone + 1);
+      radar.setBriefing(0, true);
+    }
+    briefingFrame = requestAnimationFrame(briefingLoop);
+  }
+
+  function toggleBriefing() {
+    if (briefingPlaying) {
+      stopBriefing();
+      playSound?.('focus');
+      return false;
+    }
+    if (!visible.length) return false;
+    if (!motionAllowed()) {
+      showToast?.('Resume motion first to play the 30s briefing.');
+      return false;
+    }
+    briefingPlaying = true;
+    briefingDone = 0;
+    briefingStepStart = performance.now();
+    const curIdx = visible.findIndex(s => s.rank === selected);
+    if (curIdx === visible.length - 1 && visible.length > 1) {
+      select(visible[0].rank, false, true);
+    }
+    updateBriefingUI(1);
+    radar.setBriefing(0.01, true);
+    playSound?.('radar');
+    briefingFrame = requestAnimationFrame(briefingLoop);
+    return true;
+  }
+
   function applySpotlight(story) {
+    const now = Date.now();
+    const mom = storyMomentum(story, now);
     spot.dataset.rank = String(selected);
     spot.dataset.accent = story.accent;
     stage.dataset.accent = story.accent;
     byId('pulseRank').textContent = 'Rank #' + selected;
     byId('pulseCategory').textContent = story.category;
+    const momEl = byId('pulseMomentum');
+    momEl.textContent = mom.label;
+    momEl.dataset.kind = mom.kind;
     byId('pulseOutlet').textContent = story.source_name;
     byId('pulseAge').dateTime = story.published_at;
-    byId('pulseAge').textContent = formatAge(Date.now() - story.published);
+    byId('pulseAge').textContent = formatAge(now - story.published);
     byId('pulseHeadline').textContent = story.headline;
     byId('pulseWhat').textContent = story.what_happened;
     byId('pulseWhy').textContent = story.why_it_matters;
@@ -160,9 +263,11 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
     const explore = byId('pulseExplore');
     explore.dataset.prompt = prompt;
     explore.href = '#lab=llm' + (prompt ? '&prompt=' + encodeURIComponent(prompt) : '');
+    if (shareXLink) shareXLink.href = buildPulseXIntent(story);
   }
 
-  function select(rank, audible = false) {
+  function select(rank, audible = false, fromBriefing = false) {
+    if (!fromBriefing && briefingPlaying) stopBriefing();
     const story = visible.find(item => item.rank === rank);
     if (!story) return;
     const changed = selected !== story.rank;
@@ -176,6 +281,35 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
     for (const card of rail.children) card.setAttribute('aria-pressed', String(Number(card.dataset.rank) === selected));
     radar.update(visible, selected);
     if (changed && audible) playSound?.('radar');
+  }
+
+  async function savePulseCard() {
+    const activeStory = visible.find(s => s.rank === selected) || visible[0] || live[0];
+    if (!activeStory) {
+      showToast?.('Pulse scan is still loading.');
+      return false;
+    }
+    const prevLabel = cardBtn.textContent;
+    try {
+      const radarCanvas = radar.ensurePainted();
+      const mom = storyMomentum(activeStory, Date.now()).label;
+      await downloadPulseCard({
+        story: activeStory,
+        stories: visible.length ? visible : live,
+        scanLabel: scan.textContent !== '—' ? scan.textContent : '',
+        theme: editionTheme,
+        momentum: mom,
+        radarCanvas
+      });
+      playSound?.('chime');
+      cardBtn.textContent = 'Saved ✓';
+      setTimeout(() => { cardBtn.textContent = prevLabel; }, 1800);
+      showToast?.('Downloaded 1200×675 Pulse X card');
+      return true;
+    } catch {
+      showToast?.('Pulse card unavailable right now.');
+      return false;
+    }
   }
 
   function buildDeck() {
@@ -215,14 +349,16 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
     rail.hidden = !visible.length;
     message.hidden = !!visible.length;
     if (!visible.length) {
+      stopBriefing();
       selected = undefined;
       message.textContent = loadFailed ? 'The latest scan couldn’t load. Try refreshing, or open the Signal Archive.' :
         'No verified stories from the last 24 hours in this scan. Check back after the next scan or browse the Signal Archive.';
       radar.update([], null);
     } else {
       byId('pulseNodeCount').textContent = visible.length + (visible.length === 1 ? ' story' : ' stories');
-      select(visible.some(s => s.rank === selected) ? selected : visible[0].rank, false);
+      select(visible.some(s => s.rank === selected) ? selected : visible[0].rank, false, true);
     }
+    updateBriefingUI();
     if (focusedFilter || focusedRank) {
       const target = focusedFilter ? filters.querySelector('[aria-pressed=true]') :
         rail.querySelector('[data-rank="' + focusedRank + '"]') || rail.querySelector('[aria-pressed=true]');
@@ -233,6 +369,7 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
   filters.addEventListener('click', event => {
     const button = event.target.closest('button[data-category]');
     if (!button || filter === button.dataset.category) return;
+    stopBriefing();
     filter = button.dataset.category;
     playSound?.('focus');
     button.scrollIntoView({block: 'nearest', inline: 'nearest'});
@@ -255,8 +392,6 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
     }
     touchPick = false;
   });
-  // Keyboard focus can scroll a different card underneath a stationary mouse.
-  // Only actual pointer movement should override the keyboard selection.
   rail.addEventListener('pointermove', event => {
     if (event.pointerType !== 'mouse' || (lastPointerX === event.screenX && lastPointerY === event.screenY)) return;
     lastPointerX = event.screenX;
@@ -273,14 +408,25 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
     select(visible[next].rank, true);
     rail.children[next].focus();
   });
+
+  briefingBtn.addEventListener('click', () => { toggleBriefing(); });
+  cardBtn.addEventListener('click', () => { void savePulseCard(); });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && briefingPlaying && !isCovered()) {
+      stopBriefing();
+    }
+  });
+
   byId('pulseArchive').addEventListener('click', event => {
     event.stopPropagation();
+    stopBriefing();
     playSound?.('focus');
     openArchive();
   });
   byId('pulseExplore').addEventListener('click', event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
+    stopBriefing();
     const prompt = event.currentTarget.dataset.prompt || '';
     playSound?.('tick');
     openLab('llm', event.currentTarget, prompt ? {prompt} : undefined);
@@ -290,7 +436,13 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
     for (const [i, story] of visible.entries()) {
       const age = formatAge(now - story.published);
       rail.children[i].querySelector('time').textContent = age;
-      if (story.rank === selected) byId('pulseAge').textContent = age;
+      if (story.rank === selected) {
+        byId('pulseAge').textContent = age;
+        const mom = storyMomentum(story, now);
+        const momEl = byId('pulseMomentum');
+        momEl.textContent = mom.label;
+        momEl.dataset.kind = mom.kind;
+      }
     }
   }
   function updateTicker() {
@@ -299,6 +451,9 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
   }
   function updateMotion() {
     section.dataset.motion = motionAllowed() ? 'on' : 'off';
+    if ((!motionAllowed() || isCovered() || document.hidden) && briefingPlaying) {
+      stopBriefing();
+    }
     radar.updateMotion();
     clearInterval(tickerTimer);
     if (live.length > 1 && ticker && wide.matches && bridgeVisible && motionAllowed() && !isCovered() && !document.hidden) {
@@ -373,5 +528,11 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
     if (focus) section.focus({preventScroll: true});
     section.scrollIntoView({block: 'start', behavior: behavior || (motionAllowed() ? 'smooth' : 'instant')});
   }
-  return {jump, updateMotion};
+  return {
+    jump,
+    updateMotion,
+    toggleBriefing,
+    isBriefing: () => briefingPlaying,
+    downloadCard: savePulseCard
+  };
 }

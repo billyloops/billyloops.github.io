@@ -4,27 +4,49 @@ import { initLabNotes } from './lab-notes.js';
 
 export function initLab({motionAllowed, onVisibilityChange, onViewChange, playSound}) {
   const id = name => document.getElementById(name);
-  const dialog = id('ikLab'), launcher = id('labToggle');
+  const dialog = id('ikLab'), launcher = id('labToggle'), captionEl = id('labCaptionText');
   const notes = initLabNotes(dialog);
   let queuedOptions = null;
 
+  function serializePending(opts) {
+    if (!opts) return '';
+    const parts = [];
+    if (typeof opts.prompt === 'string' && opts.prompt.trim()) {
+      parts.push('prompt=' + encodeURIComponent(opts.prompt.trim().slice(0, 140)));
+    }
+    if (Number.isInteger(opts.head) && opts.head > 0) parts.push('head=' + opts.head);
+    if (Number.isInteger(opts.tok) && opts.tok >= 0) parts.push('tok=' + opts.tok);
+    if (opts.fork) parts.push('fork=1');
+    else {
+      if (Number.isFinite(opts.t) && Math.abs(opts.t - 0.85) > 0.005) parts.push('t=' + Number(opts.t).toFixed(2));
+      if (Number.isFinite(opts.p) && Math.abs(opts.p - 1.00) > 0.005) parts.push('p=' + Number(opts.p).toFixed(2));
+    }
+    return parts.length ? '&' + parts.join('&') : '';
+  }
+
   function lazySimulation(name, load, readyText) {
-    let sim, loading, pendingPrompt = null;
+    let sim, loading, pendingOptions = null;
     return {
+      applyOptions(opts) {
+        if (!opts) return;
+        if (sim?.applyOptions) sim.applyOptions(opts);
+        else if (sim?.setPrompt && opts.prompt) sim.setPrompt(opts.prompt);
+        else pendingOptions = {...(pendingOptions || {}), ...opts};
+      },
       setPrompt(text) {
-        if (sim?.setPrompt) sim.setPrompt(text);
-        else pendingPrompt = text;
+        this.applyOptions({prompt: text});
       },
       hashSuffix() {
         if (sim?.hashSuffix) return sim.hashSuffix();
-        return pendingPrompt ? '&prompt=' + encodeURIComponent(pendingPrompt.trim().slice(0, 140)) : '';
+        return serializePending(pendingOptions);
       },
       activate() {
         if (sim) {
-          if (pendingPrompt !== null && sim.setPrompt) {
-            const p = pendingPrompt;
-            pendingPrompt = null;
-            sim.setPrompt(p);
+          if (pendingOptions) {
+            const opts = pendingOptions;
+            pendingOptions = null;
+            if (sim.applyOptions) sim.applyOptions(opts);
+            else if (opts.prompt && sim.setPrompt) sim.setPrompt(opts.prompt);
           }
           return sim.activate();
         }
@@ -38,14 +60,14 @@ export function initLab({motionAllowed, onVisibilityChange, onViewChange, playSo
             playSound,
             onStateChange: () => { if (dialog.open && running === name) onViewChange(name); }
           });
-          if (pendingPrompt !== null && sim.setPrompt) {
-            const p = pendingPrompt;
-            pendingPrompt = null;
-            sim.setPrompt(p);
+          if (pendingOptions) {
+            const opts = pendingOptions;
+            pendingOptions = null;
+            if (sim.applyOptions) sim.applyOptions(opts);
+            else if (opts.prompt && sim.setPrompt) sim.setPrompt(opts.prompt);
           } else {
             hint.textContent = readyText;
           }
-          // The visitor may have switched tabs or opened the palette during the import.
           if (running === name) sim.activate();
         }).catch(() => {
           loading = null;
@@ -53,6 +75,8 @@ export function initLab({motionAllowed, onVisibilityChange, onViewChange, playSo
         }).finally(() => panel.removeAttribute('aria-busy'));
       },
       async ready() { await loading; return Boolean(sim); },
+      getState() { return sim?.getState?.(); },
+      setClipActive(on) { sim?.setClipActive?.(on); },
       snapshot() { return sim?.snapshot?.(); },
       deactivate() { sim?.deactivate(); },
       updateMotion() { sim?.updateMotion(); }
@@ -62,27 +86,32 @@ export function initLab({motionAllowed, onVisibilityChange, onViewChange, playSo
   const modes = {
     llm: {
       tab: id('llmTab'), panel: id('llmPanel'), canvas: id('llmCanvas'), title: 'How LLMs Think',
-      help: 'Pick a token to trace its connections. Then sample what comes next.',
+      help: 'Pick a token on the strip or canvas to trace attention, or compare 0.2 vs 1.4 decoding.',
+      caption: 'Built to learn how tokens, multi-head attention, and Temperature shape every word an AI predicts.',
       sim: lazySimulation('llm', () => import('./llm-lab.js').then(m => m.initLlmLab), '')
     },
     evolve: {
       tab: id('evolveTab'), panel: id('evolvePanel'), canvas: id('evolveCanvas'), title: 'LiDAR rover lab',
       help: 'Each rover gets five distance readings. The best drivers pass on their settings.',
+      caption: 'Built to learn how a tiny neural network learns to steer using only LiDAR distance rays—no pre-programmed turns.',
       sim: lazySimulation('evolve', () => import('./evolve-lab.js').then(m => m.initEvolveLab), 'The amber rover leads this run.')
     },
     swarm: {
       tab: id('swarmTab'), panel: id('swarmPanel'), canvas: id('swarmCanvas'), title: 'Swarm playground',
       help: 'Watch each bot follow its neighbors and find a way around walls.',
+      caption: 'Built to learn how simple local rules create swarm behavior without a central controller.',
       sim: initSwarmLab({motionAllowed, playSound})
     },
     slam: {
       tab: id('slamTab'), panel: id('slamPanel'), canvas: id('slamCanvas'), title: 'LiDAR room map',
       help: 'Each scan reveals more floor. The rover heads for the edge of its map.',
+      caption: 'Built to learn how robots map an unknown room with LiDAR and plan paths around obstacles using A*.',
       sim: lazySimulation('slam', () => import('./slam-lab.js').then(m => m.initSlamLab), 'Tap mapped floor to set a waypoint.')
     },
     arm: {
       tab: id('armTab'), panel: id('armPanel'), canvas: id('armCanvas'), title: 'Robotic arm lab',
       help: 'Move to aim. Click or tap to grab and drop.',
+      caption: 'Built to learn how robot arms solve joint angles in real time using inverse kinematics.',
       sim: initArmLab({motionAllowed, playSound})
     }
   };
@@ -91,25 +120,25 @@ export function initLab({motionAllowed, onVisibilityChange, onViewChange, playSo
   let selected = defaultMode, running = null, covered = false, opener = launcher;
   let activation = 0;
 
+  function flushOptions() {
+    if (queuedOptions && selected === 'llm') {
+      const opts = queuedOptions;
+      queuedOptions = null;
+      modes.llm.sim.applyOptions?.(opts);
+    }
+  }
+
   function sync() {
     const next = dialog.open && !covered && !document.hidden ? selected : null;
     if (next === running) {
-      if (queuedOptions?.prompt && running === 'llm') {
-        const p = queuedOptions.prompt;
-        queuedOptions = null;
-        modes.llm.sim.setPrompt?.(p);
-      }
+      flushOptions();
       return;
     }
     activation++;
     if (running) modes[running].sim.deactivate();
     running = next;
     if (running) {
-      if (queuedOptions?.prompt && running === 'llm') {
-        const p = queuedOptions.prompt;
-        queuedOptions = null;
-        modes.llm.sim.setPrompt?.(p);
-      }
+      flushOptions();
       modes[running].sim.activate();
     }
   }
@@ -123,6 +152,7 @@ export function initLab({motionAllowed, onVisibilityChange, onViewChange, playSo
     }
     id('labTitle').textContent = modes[name].title;
     id('labHelp').textContent = modes[name].help;
+    if (captionEl) captionEl.textContent = modes[name].caption;
     notes.select(name);
   }
 
@@ -143,7 +173,7 @@ export function initLab({motionAllowed, onVisibilityChange, onViewChange, playSo
 
   function open(name = defaultMode, trigger = launcher, options = undefined) {
     if (!Object.hasOwn(modes, name)) return false;
-    if (options?.prompt && name === 'llm') queuedOptions = options;
+    if (options && name === 'llm') queuedOptions = options;
     if (!dialog.open) {
       opener = trigger || launcher;
       select(name, false);
@@ -154,12 +184,7 @@ export function initLab({motionAllowed, onVisibilityChange, onViewChange, playSo
       sync();
     } else {
       select(name);
-      if (queuedOptions?.prompt && name === 'llm') {
-        const p = queuedOptions.prompt;
-        queuedOptions = null;
-        modes.llm.sim.setPrompt?.(p);
-        onViewChange(name);
-      }
+      flushOptions();
     }
     modes[name].canvas.focus({preventScroll: true});
     return true;
@@ -219,6 +244,8 @@ export function initLab({motionAllowed, onVisibilityChange, onViewChange, playSo
       return '#lab=' + selected + suffix;
     },
     get isOpen() { return dialog.open; },
+    getState() { return modes[running]?.sim.getState?.(); },
+    setClipActive(on) { modes[running]?.sim.setClipActive?.(on); },
     snapshot() { return modes[running]?.sim.snapshot?.(); },
     async ready() {
       if (!running) return false;

@@ -3,6 +3,7 @@ import { attention, distribution, sample } from './llm-math.js';
 import { LlmView, HEAD_NAMES } from './llm-view.js';
 
 const maxSteps = 24;
+const maxForkSteps = 8;
 
 function make(tag, className, text) {
   const element = document.createElement(tag);
@@ -13,6 +14,31 @@ function make(tag, className, text) {
 
 function percent(value) {
   return value > 0 && value < .001 ? '<0.1%' : (value * 100).toFixed(1) + '%';
+}
+
+function hashSeed(str) {
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return function nextRandom() {
+    a = (a + 0x6D2B79F5) >>> 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function compactStem(text) {
+  const words = text.trim().split(/\s+/).filter(Boolean);
+  if (words.length <= 8) return text.trim();
+  return '…' + words.slice(-7).join(' ');
 }
 
 function attachFadeFallback(scroller) {
@@ -42,25 +68,55 @@ export function initLlmLab({motionAllowed, playSound, onStateChange}) {
   const presets = el('Presets'), headButtons = el('Heads'), list = el('Candidates');
   const tour = el('Tour'), generate = el('Generate'), step = el('Step'), hint = el('Hint');
   const temp = el('Temp'), cutoff = el('TopP'), fps = el('Fps');
+  const forkToggle = el('ForkToggle'), singleView = el('SingleView'), forkView = el('ForkView');
+  const forkLowOut = el('ForkLowOut'), forkHighOut = el('ForkHighOut');
+  const forkLowEntropy = el('ForkLowEntropy'), forkHighEntropy = el('ForkHighEntropy');
+  const forkSummary = el('ForkSummary');
   const view = new LlmView(canvas);
   const syncTokenFades = attachFadeFallback(strip);
   const syncPresetFades = attachFadeFallback(presets);
   const state = {
-    prompt: '', tokens: [], focus: -1, head: 0, weights: [], rows: [],
-    temperature: Number(temp.value), topP: Number(cutoff.value), entropy: 0, selection: null
+    prompt: '', tokens: [], focus: -1, head: 0, weights: [], multiWeights: [[], [], []], rows: [],
+    temperature: Number(temp.value), topP: Number(cutoff.value), entropy: 0, selection: null,
+    summary: '',
+    forkOpen: false,
+    fork: {
+      origin: '', steps: 6, run: 1, lowTokens: [], highTokens: [],
+      lowFull: '', highFull: '', divergeAt: -1, lowEntropy: 0, highEntropy: 0
+    }
   };
   view.setSnapshotState(() => state);
   let base = PRESETS[0].text, presetIndex = 0, steps = 0, logits = [];
-  let active = false, moving = false, touring = false, generating = false;
+  let defaultFocus = -1, customFocus = false;
+  let active = false, moving = false, touring = false, generating = false, clipTour = false;
   let frame = 0, tourAt = 0, generateAt = 0, fpsSince = 0, frameCount = 0;
 
+  function syncHudSampler() {
+    if (state.forkOpen) {
+      el('HudTemp').textContent = '0.2 / 1.4';
+      el('HudTopP').textContent = '0.85 / 1.0';
+      el('Entropy').textContent = state.tokens.length
+        ? state.fork.lowEntropy.toFixed(1) + ' vs ' + state.fork.highEntropy.toFixed(1) + 'b'
+        : '–';
+    } else {
+      el('TempValue').textContent = el('HudTemp').textContent = state.temperature.toFixed(2);
+      el('TopPValue').textContent = el('HudTopP').textContent = state.topP.toFixed(2);
+      el('Entropy').textContent = state.rows.length ? state.entropy.toFixed(2) + ' bits' : '–';
+    }
+  }
+
   function controls() {
-    const canSample = state.rows.length > 0 && steps < maxSteps;
+    const canSample = state.forkOpen
+      ? state.tokens.length > 0
+      : (state.rows.length > 0 && steps < maxSteps);
     tour.disabled = !moving || state.tokens.length < 2;
     generate.disabled = !moving || !canSample;
     step.disabled = !canSample;
     tour.setAttribute('aria-pressed', String(touring));
     generate.setAttribute('aria-pressed', String(generating));
+    forkToggle.setAttribute('aria-pressed', String(state.forkOpen));
+    step.textContent = state.forkOpen ? 'Step Fork' : 'Step Next Token';
+    generate.textContent = state.forkOpen ? 'Race 8 Tokens' : 'Auto-Generate';
     for (const [i, button] of Array.from(presets.children).entries()) {
       button.setAttribute('aria-pressed', String(i === presetIndex));
     }
@@ -70,26 +126,54 @@ export function initLlmLab({motionAllowed, playSound, onStateChange}) {
     if (active) view.draw(state, now / 1000, moving);
   }
 
+  function topForWeights(weights) {
+    let bestIdx = -1, bestWeight = 0;
+    for (let i = 0; i < weights.length; i++) {
+      if (weights[i] > bestWeight) {
+        bestWeight = weights[i];
+        bestIdx = i;
+      }
+    }
+    return bestIdx >= 0 && state.tokens[bestIdx]
+      ? {piece: state.tokens[bestIdx].piece, weight: bestWeight}
+      : null;
+  }
+
   function updateAttention() {
-    state.weights = attention(state.tokens, state.focus, state.head);
-    el('HeadValue').textContent = (state.head + 1) + ' · ' + HEAD_NAMES[state.head];
+    state.multiWeights = [0, 1, 2].map(h => attention(state.tokens, state.focus, h));
+    const prism = state.head === 3;
+    state.weights = prism ? state.multiWeights[0] : state.multiWeights[state.head];
+    el('HeadValue').textContent = prism ? 'RGB · All 3' : (state.head + 1) + ' · ' + HEAD_NAMES[state.head];
     for (const button of headButtons.children) {
       button.setAttribute('aria-pressed', String(+button.dataset.head === state.head));
     }
     const focused = state.tokens[state.focus];
-    const strongest = state.weights.map((weight, i) => ({weight, piece: state.tokens[i].piece}))
-      .filter(token => token.weight > 0).sort((a, b) => b.weight - a.weight).slice(0, 2);
     let summary = 'Type a few words to see which earlier tokens connect.';
     if (focused) {
-      summary = strongest.length
-        ? focused.piece + ' looks back most at ' + strongest.map(t => t.piece + ' (' + percent(t.weight) + ')').join(' and ') + '.'
-        : focused.piece + ' is first. There are no earlier tokens to look back at.';
+      if (state.focus === 0) {
+        summary = focused.piece + ' is first. Tap a later token to trace backward attention.';
+      } else if (prism) {
+        const picks = [0, 1, 2].map(h => {
+          const top = topForWeights(state.multiWeights[h]);
+          return top ? HEAD_NAMES[h] + ' → ' + top.piece + ' (' + percent(top.weight) + ')' : null;
+        }).filter(Boolean);
+        summary = picks.length
+          ? focused.piece + ' prism: ' + picks.join(' · ') + '.'
+          : focused.piece + ' has no earlier tokens to attend to.';
+      } else {
+        const strongest = state.weights.map((weight, i) => ({weight, piece: state.tokens[i].piece}))
+          .filter(token => token.weight > 0).sort((a, b) => b.weight - a.weight).slice(0, 2);
+        summary = strongest.length
+          ? focused.piece + ' looks back most at ' + strongest.map(t => t.piece + ' (' + percent(t.weight) + ')').join(' and ') + '.'
+          : focused.piece + ' is first. There are no earlier tokens to look back at.';
+      }
     }
+    state.summary = summary;
     el('AttentionSummary').textContent = summary;
     if (!moving) draw();
   }
 
-  function selectToken(index, reveal = false, audible = false) {
+  function selectToken(index, reveal = false, audible = false, userPicked = false) {
     if (!state.tokens[index]) return;
     const changed = state.focus !== index;
     const previous = strip.children[state.focus];
@@ -98,6 +182,7 @@ export function initLlmLab({motionAllowed, playSound, onStateChange}) {
       previous.tabIndex = -1;
     }
     state.focus = index;
+    if (userPicked) customFocus = index !== defaultFocus;
     const chip = strip.children[index];
     chip.setAttribute('aria-pressed', 'true');
     chip.tabIndex = 0;
@@ -125,21 +210,131 @@ export function initLlmLab({motionAllowed, playSound, onStateChange}) {
     strip.replaceChildren(...chips);
     syncTokenFades();
     el('TokenCount').textContent = String(chips.length);
-    if (chips.length) selectToken(focus, true);
+    if (chips.length) selectToken(Math.max(0, Math.min(chips.length - 1, focus)), true);
     else {
       state.focus = -1;
       updateAttention();
     }
   }
 
+  function renderForkBranch(container, stem, tokens, divergeAt, isCreative) {
+    container.replaceChildren();
+    if (!stem) {
+      container.textContent = 'Type a prompt on the left to compare decoding branches.';
+      return;
+    }
+    container.append(make('span', 'llm-fork-stem', compactStem(stem)));
+    tokens.forEach((tok, idx) => {
+      if (tok.startsWith(' ')) container.append(' ');
+      const piece = tok.trimStart();
+      if (!piece) return;
+      let cls = 'llm-fork-tok';
+      if (isCreative && divergeAt >= 0 && idx >= divergeAt) {
+        cls += idx === divergeAt ? ' is-diverged is-first-diverge' : ' is-diverged';
+      }
+      container.append(make('span', cls, piece));
+    });
+  }
+
+  function updateFork() {
+    const origin = state.prompt.trim();
+    state.fork.origin = origin;
+    if (!origin) {
+      state.fork.lowTokens = [];
+      state.fork.highTokens = [];
+      state.fork.lowFull = '';
+      state.fork.highFull = '';
+      state.fork.divergeAt = -1;
+      state.fork.lowEntropy = 0;
+      state.fork.highEntropy = 0;
+      forkLowEntropy.textContent = forkHighEntropy.textContent = '–';
+      renderForkBranch(forkLowOut, '', [], -1, false);
+      renderForkBranch(forkHighOut, '', [], -1, true);
+      forkSummary.textContent = 'Type a prompt to compare Greedy (0.20) vs Creative (1.40) decoding.';
+      syncHudSampler();
+      return;
+    }
+    const targetSteps = Math.max(1, Math.min(maxForkSteps, state.fork.steps));
+    const rng = mulberry32(hashSeed(origin + '#' + state.fork.run));
+    let lowText = origin, highText = origin;
+    const lowTokens = [], highTokens = [];
+    let lowEntropy0 = 0, highEntropy0 = 0;
+
+    for (let s = 0; s < targetSteps; s++) {
+      const lowToks = tokenize(lowText);
+      const lowCands = lowToks.length ? candidates(lowToks) : [];
+      if (!lowCands.length) break;
+      const lowDist = distribution(lowCands, 0.20, 0.85);
+      if (s === 0) lowEntropy0 = lowDist.entropy;
+      const lowPick = lowDist.rows[0];
+      lowTokens.push(lowPick.text);
+      lowText += lowPick.text;
+
+      const highToks = tokenize(highText);
+      const highCands = highToks.length ? candidates(highToks) : [];
+      if (!highCands.length) break;
+      const highDist = distribution(highCands, 1.40, 1.00);
+      if (s === 0) highEntropy0 = highDist.entropy;
+      let highPick = sample(highDist.rows, rng);
+      if (s === 1 && highTokens[0] === lowTokens[0] && highPick?.text === lowPick.text && highDist.rows.length > 1) {
+        const altMass = highDist.rows.slice(1).reduce((sum, r) => sum + r.samplingProbability, 0);
+        if (altMass > 0) {
+          const alts = highDist.rows.slice(1).map(r => ({...r, samplingProbability: r.samplingProbability / altMass}));
+          highPick = sample(alts, rng) || highDist.rows[1];
+        }
+      }
+      highTokens.push(highPick.text);
+      highText += highPick.text;
+    }
+
+    let divergeAt = -1;
+    for (let i = 0; i < Math.min(lowTokens.length, highTokens.length); i++) {
+      if (lowTokens[i] !== highTokens[i]) {
+        divergeAt = i;
+        break;
+      }
+    }
+    state.fork.lowTokens = lowTokens;
+    state.fork.highTokens = highTokens;
+    state.fork.lowFull = lowText;
+    state.fork.highFull = highText;
+    state.fork.divergeAt = divergeAt;
+    state.fork.lowEntropy = lowEntropy0;
+    state.fork.highEntropy = highEntropy0;
+
+    forkLowEntropy.textContent = lowEntropy0.toFixed(2) + ' bits';
+    forkHighEntropy.textContent = highEntropy0.toFixed(2) + ' bits';
+    renderForkBranch(forkLowOut, origin, lowTokens, divergeAt, false);
+    renderForkBranch(forkHighOut, origin, highTokens, divergeAt, true);
+    forkSummary.textContent = divergeAt >= 0
+      ? 'Diverged on token +' + (divergeAt + 1) + ' (“' + lowTokens[divergeAt].trim() + '” vs “' + highTokens[divergeAt].trim() + '”). Click Inspect to trace its attention.'
+      : 'Both branches agreed across ' + lowTokens.length + (lowTokens.length === 1 ? ' token.' : ' tokens. Step Fork to test further.');
+    syncHudSampler();
+  }
+
+  function setForkOpen(open, notify = false) {
+    const next = Boolean(open);
+    if (state.forkOpen === next && singleView.hidden === next) return;
+    state.forkOpen = next;
+    generating = false;
+    singleView.hidden = next;
+    forkView.hidden = !next;
+    el('NextTitle').textContent = next ? 'Dual-decode fork' : 'Next token';
+    if (next) {
+      if (state.fork.steps < 1) state.fork.steps = 6;
+      updateFork();
+    } else {
+      syncHudSampler();
+    }
+    controls();
+    if (notify) onStateChange?.();
+  }
+
   function updateDistribution() {
     const result = distribution(logits, state.temperature, state.topP);
     state.rows = result.rows;
     state.entropy = result.entropy;
-    el('TempValue').textContent = el('HudTemp').textContent = state.temperature.toFixed(2);
-    el('TopPValue').textContent = el('HudTopP').textContent = state.topP.toFixed(2);
-    el('Entropy').textContent = state.rows.length ? state.entropy.toFixed(2) + ' bits' : '–';
-    // Keep the bars in place so adjusting a slider interpolates their lengths.
+    syncHudSampler();
     if (list.children.length !== state.rows.length) {
       list.replaceChildren(...state.rows.map(() => {
         const row = make('li'), track = make('span', 'llm-track');
@@ -164,14 +359,20 @@ export function initLlmLab({motionAllowed, playSound, onStateChange}) {
     });
   }
 
-  function rebuild(text, appended = null) {
+  function rebuild(text, appended = null, preferredFocus = null) {
     state.prompt = text;
     state.selection = appended;
     state.tokens = text.trim() ? tokenize(text) : [];
     logits = state.tokens.length ? candidates(state.tokens) : [];
     const pronoun = appended === null && presetIndex === 0 ? state.tokens.findIndex(t => t.word === 'it') : -1;
+    defaultFocus = pronoun >= 0 ? pronoun : state.tokens.length - 1;
+    const targetFocus = Number.isInteger(preferredFocus) && preferredFocus >= 0 && preferredFocus < state.tokens.length
+      ? preferredFocus
+      : defaultFocus;
+    customFocus = targetFocus !== defaultFocus && state.tokens.length > 0;
     updateDistribution();
-    renderTokens(pronoun >= 0 ? pronoun : state.tokens.length - 1);
+    renderTokens(targetFocus);
+    if (state.forkOpen) updateFork();
     controls();
   }
 
@@ -180,28 +381,102 @@ export function initLlmLab({motionAllowed, playSound, onStateChange}) {
     presetIndex = preset;
     steps = 0;
     touring = generating = false;
+    state.fork.steps = 6;
+    state.fork.run = 1;
     if (prompt.value !== text) prompt.value = text;
     rebuild(text);
     hint.textContent = '';
     if (notify) onStateChange?.();
   }
 
+  function applyOptions(opts = {}) {
+    if (!opts || typeof opts !== 'object') return;
+    let promptChanged = false;
+    if (typeof opts.prompt === 'string' && opts.prompt.trim()) {
+      const clean = opts.prompt.replace(/\s+/g, ' ').trim().slice(0, 180);
+      if (clean) {
+        const match = PRESETS.findIndex(item => item.text === clean);
+        base = clean;
+        presetIndex = match;
+        steps = 0;
+        touring = generating = false;
+        state.fork.steps = 6;
+        state.fork.run = 1;
+        if (prompt.value !== clean) prompt.value = clean;
+        promptChanged = true;
+      }
+    }
+    if (Number.isInteger(opts.head) && opts.head >= 0 && opts.head <= 3) {
+      state.head = opts.head;
+    }
+    if (Number.isFinite(opts.t)) {
+      state.temperature = Math.max(0.1, Math.min(1.8, Math.round(opts.t * 20) / 20));
+      temp.value = String(state.temperature);
+    }
+    if (Number.isFinite(opts.p)) {
+      state.topP = Math.max(0.2, Math.min(1.0, Math.round(opts.p * 100) / 100));
+      cutoff.value = String(state.topP);
+    }
+    const targetPrompt = promptChanged ? base : state.prompt;
+    const tokOpt = Number.isInteger(opts.tok) && opts.tok >= 0 ? opts.tok : null;
+    rebuild(targetPrompt, null, tokOpt);
+    if (typeof opts.fork === 'boolean') {
+      setForkOpen(opts.fork, false);
+    } else if (state.forkOpen) {
+      updateFork();
+    }
+    if (promptChanged) {
+      hint.textContent = 'Loaded shared experiment — tap tokens on the strip or canvas to trace attention.';
+    }
+    onStateChange?.();
+  }
+
   function setExternalPrompt(raw) {
-    const clean = String(raw || '').replace(/\s+/g, ' ').trim().slice(0, 180);
-    if (!clean) return;
-    const match = PRESETS.findIndex(item => item.text === clean);
-    loadPrompt(clean, match, true);
-    hint.textContent = 'Loaded story prompt — tap tokens to inspect attention or step what comes next.';
+    applyOptions({prompt: String(raw || '')});
   }
 
   function hashSuffix() {
+    const parts = [];
     const clean = state.prompt.trim();
-    if (!clean || clean === PRESETS[0].text) return '';
-    return '&prompt=' + encodeURIComponent(clean.slice(0, 140));
+    if (clean && clean !== PRESETS[0].text) {
+      parts.push('prompt=' + encodeURIComponent(clean.slice(0, 140)));
+    }
+    if (state.head !== 0) parts.push('head=' + state.head);
+    if (customFocus && state.focus >= 0) parts.push('tok=' + state.focus);
+    if (state.forkOpen) {
+      parts.push('fork=1');
+    } else {
+      if (Math.abs(state.temperature - 0.85) > 0.005) parts.push('t=' + state.temperature.toFixed(2));
+      if (Math.abs(state.topP - 1.00) > 0.005) parts.push('p=' + state.topP.toFixed(2));
+    }
+    return parts.length ? '&' + parts.join('&') : '';
+  }
+
+  function stepForkOnce() {
+    if (!state.tokens.length) return;
+    if (state.fork.steps >= maxForkSteps) {
+      state.fork.run++;
+      state.fork.steps = 1;
+    } else {
+      state.fork.steps++;
+    }
+    updateFork();
+    playSound('tick');
+    if (generating && state.fork.steps >= maxForkSteps) {
+      generating = false;
+      controls();
+      hint.textContent = '8-token race complete. Step Fork again to roll a fresh creative draw.';
+    } else if (!generating) {
+      hint.textContent = 'Fork step ' + state.fork.steps + ' / ' + maxForkSteps + '.';
+    }
   }
 
   function sampleToken() {
     if (!active || step.disabled) return;
+    if (state.forkOpen) {
+      stepForkOnce();
+      return;
+    }
     const chosen = sample(state.rows);
     if (!chosen) return;
     steps++;
@@ -214,6 +489,21 @@ export function initLlmLab({motionAllowed, playSound, onStateChange}) {
       hint.textContent = steps === maxSteps ? 'End of this run. Reset to try another draw.'
         : 'Sampled “' + chosen.text.trim() + '”.';
     }
+    onStateChange?.();
+  }
+
+  function inspectBranch(which) {
+    const full = which === 'low' ? state.fork.lowFull : state.fork.highFull;
+    if (!full) return;
+    const baseTokCount = state.tokens.length;
+    const focusIdx = state.fork.divergeAt >= 0 ? baseTokCount + state.fork.divergeAt : null;
+    playSound('focus');
+    prompt.value = full;
+    setForkOpen(false, false);
+    rebuild(full, null, focusIdx);
+    hint.textContent = which === 'low'
+      ? 'Loaded Greedy (Temp 0.20) branch into the attention map.'
+      : 'Loaded Creative (Temp 1.40) branch — focused on the diverged token.';
     onStateChange?.();
   }
 
@@ -234,18 +524,36 @@ export function initLlmLab({motionAllowed, playSound, onStateChange}) {
       const chip = e.target.closest('button[data-token]');
       if (!chip || (event === 'pointerover' && e.pointerType === 'touch')) return;
       const index = Number(chip.dataset.token);
-      if (index !== state.focus) selectToken(index, event !== 'pointerover', event === 'click');
+      if (index !== state.focus || event === 'click') {
+        selectToken(index, event !== 'pointerover', event === 'click', event === 'click');
+        if (event === 'click') onStateChange?.();
+      }
       if (touring) tourAt = performance.now() + 1150;
     });
   }
+
+  canvas.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    canvas.style.cursor = view.nodeAt(e.clientX, e.clientY) >= 0 ? 'pointer' : '';
+  });
+  canvas.addEventListener('mouseleave', () => { canvas.style.cursor = ''; });
+  canvas.addEventListener('click', e => {
+    const idx = view.nodeAt(e.clientX, e.clientY);
+    if (idx < 0) return;
+    selectToken(idx, true, true, true);
+    if (touring) tourAt = performance.now() + 1150;
+    onStateChange?.();
+  });
+
   function tokenKeys(e) {
     if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key) || !state.tokens.length) return;
     e.preventDefault();
     const last = state.tokens.length - 1;
     const next = e.key === 'Home' ? 0 : e.key === 'End' ? last
       : Math.max(0, Math.min(last, state.focus + (e.key === 'ArrowLeft' ? -1 : 1)));
-    selectToken(next, true, true);
+    selectToken(next, true, true, true);
     if (strip.contains(e.target)) strip.children[next].focus({preventScroll: true});
+    onStateChange?.();
   }
   strip.addEventListener('keydown', tokenKeys);
   canvas.addEventListener('keydown', tokenKeys);
@@ -256,15 +564,29 @@ export function initLlmLab({motionAllowed, playSound, onStateChange}) {
     if (state.head !== nextHead) playSound('focus');
     state.head = nextHead;
     updateAttention();
+    onStateChange?.();
   });
   temp.addEventListener('input', () => {
     state.temperature = Number(temp.value);
     updateDistribution();
   });
+  temp.addEventListener('change', () => onStateChange?.());
   cutoff.addEventListener('input', () => {
     state.topP = Number(cutoff.value);
     updateDistribution();
   });
+  cutoff.addEventListener('change', () => onStateChange?.());
+
+  forkToggle.addEventListener('click', () => {
+    playSound('focus');
+    setForkOpen(!state.forkOpen, true);
+    hint.textContent = state.forkOpen
+      ? 'Comparing Temp 0.20 (greedy) vs Temp 1.40 (creative) from the same prompt.'
+      : '';
+  });
+  el('ForkUseLow').addEventListener('click', () => inspectBranch('low'));
+  el('ForkUseHigh').addEventListener('click', () => inspectBranch('high'));
+
   tour.addEventListener('click', () => {
     touring = !touring;
     tourAt = performance.now() + 1150;
@@ -273,10 +595,17 @@ export function initLlmLab({motionAllowed, playSound, onStateChange}) {
   });
   generate.addEventListener('click', () => {
     generating = !generating;
-    generateAt = performance.now() + 850;
+    if (generating && state.forkOpen) {
+      state.fork.run++;
+      state.fork.steps = 1;
+      updateFork();
+    }
+    generateAt = performance.now() + (state.forkOpen ? 520 : 850);
     playSound('focus');
     controls();
-    hint.textContent = generating ? 'Sampling one token at a time.' : 'Sampling paused.';
+    hint.textContent = generating
+      ? (state.forkOpen ? 'Racing Greedy vs Creative token by token…' : 'Sampling one token at a time.')
+      : 'Sampling paused.';
   });
   step.addEventListener('click', sampleToken);
   el('Reset').addEventListener('click', () => {
@@ -289,11 +618,11 @@ export function initLlmLab({motionAllowed, playSound, onStateChange}) {
     frame = 0;
     if (!active || !moving) return;
     if (generating && now >= generateAt) {
-      generateAt = now + 850;
+      generateAt = now + (state.forkOpen ? 520 : 850);
       sampleToken();
     }
-    if (touring && now >= tourAt && state.tokens.length > 1) {
-      tourAt = now + 1150;
+    if ((touring || (clipTour && !generating)) && now >= tourAt && state.tokens.length > 1) {
+      tourAt = now + (clipTour && !touring ? 920 : 1150);
       selectToken((state.focus + 1) % state.tokens.length, true);
     }
     draw(now);
@@ -318,7 +647,7 @@ export function initLlmLab({motionAllowed, playSound, onStateChange}) {
     } else if (!frame) {
       fpsSince = performance.now();
       frameCount = 0;
-      generateAt = fpsSince + 850;
+      generateAt = fpsSince + (state.forkOpen ? 520 : 850);
       tourAt = fpsSince + 1150;
       frame = requestAnimationFrame(tick);
     }
@@ -345,11 +674,18 @@ export function initLlmLab({motionAllowed, playSound, onStateChange}) {
     },
     deactivate() {
       active = false;
+      clipTour = false;
       resize.disconnect();
       cancelAnimationFrame(frame);
       frame = 0;
     },
     setPrompt: setExternalPrompt,
+    applyOptions,
+    getState: () => state,
+    setClipActive(on) {
+      clipTour = Boolean(on);
+      if (clipTour) tourAt = performance.now() + 700;
+    },
     hashSuffix,
     updateMotion,
     snapshot: () => view.snapshot()

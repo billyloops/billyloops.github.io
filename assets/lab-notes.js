@@ -1,9 +1,9 @@
 const fieldNotes = {
   llm: {
     title: 'LLM notes',
-    running: 'This small demo splits text into pieces. Three hand-built attention heads weigh earlier pieces in different ways. The next-token scores come from local examples. The sampler turns those scores into real probabilities.',
-    surprise: 'Turning up Temperature gives the less likely words more of a chance. Lower Top-P far enough and only one choice survives, even when the chart shows several.',
-    tryIt: 'Choose the terminal prompt and tap “it”. Compare Context with Grammar. Then raise Temperature, set Top-P to 1, and step a few times to see where the sentence goes.'
+    running: 'This small demo splits text into pieces. Three hand-built attention heads weigh earlier pieces in different ways, and RGB Prism overlays all three simultaneously. The next-token scores come from local examples.',
+    surprise: 'Turning up Temperature gives less likely words a real chance. Compare 0.2 vs 1.4 runs the exact same prompt through a greedy sampler and a creative sampler side by side.',
+    tryIt: 'Choose the terminal prompt, tap “it” on the canvas, and turn on RGB Prism to see Context, Grammar, and Meaning pull in three directions at once. Then click Compare 0.2 vs 1.4.'
   },
   arm: {
     title: 'Arm IK notes',

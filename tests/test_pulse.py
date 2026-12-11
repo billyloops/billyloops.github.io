@@ -38,9 +38,12 @@ class PulseTests(unittest.TestCase):
             article("The previous day's event", "expired", minutes=1440),
             article("Tomorrow's event", "future", minutes=-1),
         ]
-        scan = pulse_curate.curate_pulse(items, NOW)
+        scan = pulse_curate.curate_pulse(items, NOW, previous_urls=["https://example.com/other"])
         self.assertEqual([s["rank"] for s in scan["stories"]], [1])
         self.assertEqual(scan["stories"][0]["source_url"], items[0]["url"])
+        self.assertEqual(scan["stories"][0]["status"], "new")
+        carry = pulse_curate.curate_pulse(items, NOW, previous_urls=[items[0]["url"]])
+        self.assertEqual(carry["stories"][0]["status"], "holding")
         self.assertEqual(scan["next_scan_at"], "2026-12-12T00:17:00Z")
         self.assertTrue(scan["stories"][0]["lab_prompt"])
         self.assertTrue(scan["edition_theme"])

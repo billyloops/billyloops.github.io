@@ -48,7 +48,7 @@ INTERACTIVE_LABS = [
         "id": "llm",
         "name": "How LLMs Think",
         "url": "https://billyloops.com/#lab=llm",
-        "focus": "Tokenization, 3-head causal self-attention arcs, Temperature, Top-P, and Shannon entropy sampling.",
+        "focus": "Tokenization, 3-head + RGB Prism self-attention, Temp 0.20 vs 1.40 dual-decode fork, Top-P/entropy sampling, and 1200x675 X card / 5s WebM clip exports.",
     },
     {
         "id": "evolve",

@@ -1052,9 +1052,10 @@
               <button id="llmTour" type="button" aria-pressed="false">Auto-Tour</button>
             </div>
             <div id="llmHeads" class="llm-heads" role="group" aria-label="Attention head">
-              <button type="button" data-head="0" aria-label="Head 1: Context" aria-pressed="true"><small>Head 1</small>Context</button>
-              <button type="button" data-head="1" aria-label="Head 2: Grammar" aria-pressed="false"><small>Head 2</small>Grammar</button>
-              <button type="button" data-head="2" aria-label="Head 3: Meaning" aria-pressed="false"><small>Head 3</small>Meaning</button>
+              <button type="button" data-head="0" aria-label="Head 1: Context" aria-pressed="true"><small>H1</small>Context</button>
+              <button type="button" data-head="1" aria-label="Head 2: Grammar" aria-pressed="false"><small>H2</small>Grammar</button>
+              <button type="button" data-head="2" aria-label="Head 3: Meaning" aria-pressed="false"><small>H3</small>Meaning</button>
+              <button type="button" data-head="3" class="llm-prism-btn" aria-label="All 3 Heads: RGB Prism" aria-pressed="false"><small>RGB</small>Prism</button>
             </div>
             <div class="llm-plot">
               <canvas id="llmCanvas" tabindex="0" aria-label="Live self-attention map" aria-describedby="llmAttentionSummary">Select a token above to inspect its strongest connections.</canvas>
@@ -1062,18 +1063,42 @@
             <p id="llmAttentionSummary" class="llm-explainer"></p>
           </section>
           <section class="llm-card llm-prediction-card" aria-labelledby="llmNextTitle">
-            <h3 id="llmNextTitle">Next token</h3>
-            <div class="llm-sliders">
-              <label for="llmTemp">Temperature <output id="llmTempValue" for="llmTemp">0.85</output>
-                <input id="llmTemp" type="range" min="0.1" max="1.8" step="0.05" value="0.85">
-              </label>
-              <label for="llmTopP">Top-P <output id="llmTopPValue" for="llmTopP">1.00</output>
-                <input id="llmTopP" type="range" min="0.20" max="1.00" step="0.01" value="1.00">
-              </label>
+            <div class="llm-card-head">
+              <h3 id="llmNextTitle">Next token</h3>
+              <button type="button" id="llmForkToggle" aria-pressed="false" title="Compare low-temperature greedy decoding against high-temperature creative sampling">Compare 0.2 vs 1.4</button>
             </div>
-            <ol id="llmCandidates" aria-label="Next-token probabilities before Top-P filtering"></ol>
-            <p class="llm-explainer">Bars show the odds before Top-P. Step samples from the lit tokens. Entropy measures uncertainty after the cutoff.</p>
-            <p class="llm-explainer">This tiny model gets its word choices from local examples. Its three attention heads use hand-set rules.</p>
+            <div id="llmSingleView" class="llm-single-view">
+              <div class="llm-sliders">
+                <label for="llmTemp">Temperature <output id="llmTempValue" for="llmTemp">0.85</output>
+                  <input id="llmTemp" type="range" min="0.1" max="1.8" step="0.05" value="0.85">
+                </label>
+                <label for="llmTopP">Top-P <output id="llmTopPValue" for="llmTopP">1.00</output>
+                  <input id="llmTopP" type="range" min="0.20" max="1.00" step="0.01" value="1.00">
+                </label>
+              </div>
+              <ol id="llmCandidates" aria-label="Next-token probabilities before Top-P filtering"></ol>
+              <p class="llm-explainer">Bars show the odds before Top-P. Step samples from the lit tokens. Entropy measures uncertainty after the cutoff.</p>
+              <p class="llm-explainer">This tiny model gets its word choices from local examples. Its three attention heads use hand-set rules.</p>
+            </div>
+            <div id="llmForkView" class="llm-fork-view" hidden>
+              <div class="llm-fork-track llm-fork-low" aria-label="Low temperature greedy branch">
+                <div class="llm-fork-head">
+                  <span class="llm-fork-tag">Greedy · Temp 0.20</span>
+                  <span id="llmForkLowEntropy" class="llm-fork-meta">–</span>
+                  <button type="button" id="llmForkUseLow" class="llm-fork-use">Inspect</button>
+                </div>
+                <p id="llmForkLowOut" class="llm-fork-out"></p>
+              </div>
+              <div class="llm-fork-track llm-fork-high" aria-label="High temperature creative branch">
+                <div class="llm-fork-head">
+                  <span class="llm-fork-tag">Creative · Temp 1.40</span>
+                  <span id="llmForkHighEntropy" class="llm-fork-meta">–</span>
+                  <button type="button" id="llmForkUseHigh" class="llm-fork-use">Inspect</button>
+                </div>
+                <p id="llmForkHighOut" class="llm-fork-out"></p>
+              </div>
+              <p id="llmForkSummary" class="llm-explainer">Same prompt, two samplers. Highlighted words mark where Creative diverges from Greedy.</p>
+            </div>
             <div class="llm-actions">
               <button type="button" id="llmStep">Step Next Token</button>
               <button type="button" id="llmGenerate" aria-pressed="false">Auto-Generate</button>
@@ -1090,7 +1115,6 @@
             <div><dt>FPS</dt><dd id="llmFps">–</dd></div>
           </dl>
         </div>
-        <footer class="lab-caption">Built to learn how tokens, self-attention, and Temperature shape every word an AI predicts.</footer>
       </section>
       <section id="armPanel" class="lab-mode-panel" role="tabpanel" aria-labelledby="armTab" hidden>
       <div class="lab-stage">
@@ -1117,7 +1141,6 @@
         <p id="labHint" role="status"></p>
         <p id="labKeys"><kbd>↑↓←→</kbd> aim <span>·</span> <kbd>C</kbd> next cube <span>·</span> <kbd>Space</kbd> grip</p>
       </div>
-      <footer class="lab-caption">Built to learn how robot arms solve joint angles in real time using inverse kinematics.</footer>
       </section>
       <section id="swarmPanel" class="lab-mode-panel" role="tabpanel" aria-labelledby="swarmTab" hidden>
         <div class="lab-stage swarm-stage">
@@ -1152,7 +1175,6 @@
           <p id="swarmHint" role="status">Tap or drag to move the beacon.</p>
           <span id="swarmKeys" class="lab-sr-only">Arrow keys move the beacon or wall cursor. Shift takes larger steps. In Draw Walls, press Enter at each end.</span>
         </div>
-        <footer class="lab-caption">Built to learn how simple local rules create swarm behavior without a central controller.</footer>
       </section>
       <section id="evolvePanel" class="lab-mode-panel" role="tabpanel" aria-labelledby="evolveTab" hidden>
         <div class="lab-stage evolve-stage">
@@ -1199,7 +1221,6 @@
           <p id="evolveHint" role="status">The amber rover leads this run.</p>
           <span id="evolveKeys" class="lab-sr-only">With Obstacles on, arrow keys move the marker. Shift takes bigger steps. Enter places or removes a pylon.</span>
         </div>
-        <footer class="lab-caption">Built to learn how a tiny neural network learns to steer using only LiDAR distance rays—no pre-programmed turns.</footer>
       </section>
       <section id="slamPanel" class="lab-mode-panel" role="tabpanel" aria-labelledby="slamTab" hidden>
         <div class="lab-stage slam-stage">
@@ -1241,8 +1262,15 @@
           <p id="slamHint" role="status">Tap mapped floor to set a waypoint.</p>
           <span id="slamKeys" class="lab-sr-only">Arrow keys move the cursor. Shift moves four cells. Enter sets a waypoint, or adds or erases a wall when Draw Walls is on.</span>
         </div>
-        <footer class="lab-caption">Built to learn how robots map an unknown room with LiDAR and plan paths around obstacles using A*.</footer>
       </section>
+      <footer class="lab-caption lab-foot">
+        <span id="labCaptionText" class="lab-caption-text">Built to learn how tokens, self-attention, and Temperature shape every word an AI predicts.</span>
+        <div class="lab-export-bar" role="group" aria-label="Export and share lab">
+          <button id="labCardBtn" type="button" title="Download 1200×675 X card PNG">Save X Card</button>
+          <button id="labClipBtn" type="button" title="Record a 5-second WebM video clip">5s Clip</button>
+          <a id="labPostX" href="https://x.com/intent/tweet" target="_blank" rel="noopener noreferrer" title="Share this interactive lab on X">Post on X <span aria-hidden="true">↗</span></a>
+        </div>
+      </footer>
     </div>
   </dialog>
 
@@ -1276,7 +1304,7 @@
 
   <script type="module">
     import { initLab } from "./assets/lab.js";
-    import { initLabShare } from "./assets/lab-share.js";
+    import { initLabShare, syncLabShareLinks } from "./assets/lab-share.js";
     import { copyText, initPalette, paletteShortcut } from "./assets/cmd-palette.js";
     import { initSignalArchive, publicSource } from "./assets/signal-archive.js";
     import { initPulse } from "./assets/ai-pulse.js";
@@ -1330,7 +1358,23 @@
         const mode = amp === -1 ? raw : raw.slice(0, amp);
         const params = amp === -1 ? new URLSearchParams('') : new URLSearchParams(raw.slice(amp + 1));
         const prompt = params.get('prompt');
-        return { mode, prompt: prompt ? prompt.slice(0, 180) : null };
+        const tok = params.has('tok') ? Number(params.get('tok')) : null;
+        const head = params.has('head') ? Number(params.get('head')) : null;
+        const t = params.has('t') ? Number(params.get('t')) : null;
+        const p = params.has('p') ? Number(params.get('p')) : null;
+        const fork = params.get('fork') === '1' ? true : params.get('fork') === '0' ? false : null;
+        const hasOpts = Boolean(prompt) || tok !== null || head !== null || t !== null || p !== null || fork !== null;
+        return {
+          mode,
+          options: hasOpts ? {
+            prompt: prompt ? prompt.slice(0, 180) : null,
+            tok: Number.isInteger(tok) && tok >= 0 ? tok : null,
+            head: Number.isInteger(head) && head >= 0 && head <= 3 ? head : null,
+            t: Number.isFinite(t) ? t : null,
+            p: Number.isFinite(p) ? p : null,
+            fork
+          } : undefined
+        };
       }
 
       function syncViewUrl() {
@@ -1842,6 +1886,7 @@
             setSignalOpen(false);
             setPopoverState(emailPopover, emailDockBtn, false);
           }
+          syncLabShareLinks();
           syncViewUrl();
         },
         playSound: playLabSound
@@ -1883,7 +1928,7 @@
         }
         pulse.jump();
       }
-      pulse = initPulse({openArchive, openLab, motionAllowed, isCovered, playSound: playLabSound});
+      pulse = initPulse({openArchive, openLab, motionAllowed, isCovered, playSound: playLabSound, showToast});
       document.getElementById('pulseBridge').addEventListener('click', e => {
         if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
@@ -1899,6 +1944,8 @@
         openLab,
         openArchive,
         jumpToPulse,
+        toggleBriefing: () => pulse?.toggleBriefing(),
+        downloadPulseCard: () => pulse?.downloadCard(),
         toggleSound: toggleAmbientSound,
         toggleSfx: () => setSfxState(!sfxEnabled),
         toggleMotion: () => motionToggle.click(),
@@ -2032,7 +2079,7 @@
           pulsePage = hash === '#pulse' || Boolean(history.state?.billyFromPulse && (parsedLab || hash === '#signal'));
           if (hash === '#signal') {
             openArchive();
-          } else if (!parsedLab || !lab.open(parsedLab.mode, undefined, parsedLab.prompt ? { prompt: parsedLab.prompt } : undefined)) {
+          } else if (!parsedLab || !lab.open(parsedLab.mode, undefined, parsedLab.options)) {
             lab.close(false);
             setSignalOpen(false);
             setPopoverState(emailPopover, emailDockBtn, false);
