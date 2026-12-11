@@ -30,6 +30,7 @@
   <link rel="stylesheet" href="assets/signal-archive.css" />
   <link rel="stylesheet" href="assets/swarm-lab.css" />
   <link rel="stylesheet" href="assets/evolve-lab.css" />
+  <link rel="stylesheet" href="assets/slam-lab.css" />
   <link rel="stylesheet" href="assets/cmd-palette.css" />
 
   <style>
@@ -940,6 +941,7 @@
           <button id="armTab" type="button" role="tab" aria-selected="true" aria-controls="armPanel"><i class="tab-arm" aria-hidden="true"></i>Arm IK</button>
           <button id="swarmTab" type="button" role="tab" aria-selected="false" aria-controls="swarmPanel" tabindex="-1"><i class="tab-swarm" aria-hidden="true"></i>Swarm</button>
           <button id="evolveTab" type="button" role="tab" aria-selected="false" aria-controls="evolvePanel" tabindex="-1"><i class="tab-evolve" aria-hidden="true"></i>Evolve</button>
+          <button id="slamTab" type="button" role="tab" aria-selected="false" aria-controls="slamPanel" tabindex="-1"><i class="tab-slam" aria-hidden="true"></i>SLAM</button>
         </div>
         <button id="labClose" class="lab-close" type="button"><span aria-hidden="true">×</span> Close</button>
       </header>
@@ -1051,6 +1053,48 @@
           <span id="evolveKeys" class="lab-sr-only">With Obstacles on, arrow keys move the marker. Shift takes bigger steps. Enter places or removes a pylon.</span>
         </div>
         <footer class="lab-caption">Built to learn how a tiny neural network learns to steer using only LiDAR distance rays—no pre-programmed turns.</footer>
+      </section>
+      <section id="slamPanel" class="lab-mode-panel" role="tabpanel" aria-labelledby="slamTab" hidden>
+        <div class="lab-stage slam-stage">
+          <div class="slam-field">
+            <canvas id="slamCanvas" tabindex="0" role="application" aria-label="LiDAR room map" aria-describedby="slamHint slamKeys">Choose a mapped cell to send the rover there.</canvas>
+          </div>
+          <aside class="slam-rail" aria-label="Mapping telemetry and map key">
+            <div class="slam-hud">
+              <div class="slam-coverage"><span>Mapped</span><strong id="slamMapped">0%</strong>
+                <small id="slamCells">0 / 1,440 cells</small>
+                <progress id="slamProgress" max="1440" value="0" aria-label="Mapped cells"></progress>
+              </div>
+              <dl>
+                <div><dt>Frontiers</dt><dd id="slamFrontiers">0</dd></div>
+                <div><dt>Path steps</dt><dd id="slamPathSteps">0</dd></div>
+                <div><dt>LiDAR rays</dt><dd id="slamRays">56</dd></div>
+                <div><dt>FPS</dt><dd id="slamFps">—</dd></div>
+              </dl>
+            </div>
+            <div class="slam-key" aria-label="Map key">
+              <span><i class="key-floor" aria-hidden="true"></i>Mapped floor</span>
+              <span><i class="key-wall" aria-hidden="true"></i>Wall</span>
+              <span title="Known floor next to unseen space"><i class="key-frontier" aria-hidden="true"></i>Frontier</span>
+            </div>
+          </aside>
+        </div>
+        <div class="slam-controls">
+          <label>Room <select id="slamPreset"><option>Studio</option><option>Warehouse</option><option>Labyrinth</option></select></label>
+          <div id="slamSpeeds" role="group" aria-label="Mapping speed">
+            <button type="button" data-speed="1" aria-pressed="true">1×</button>
+            <button type="button" data-speed="2" aria-pressed="false">2×</button>
+          </div>
+          <div class="slam-actions">
+            <button id="slamAuto" type="button" aria-pressed="true">Auto Explore</button>
+            <button id="slamDraw" type="button" aria-pressed="false">Draw Walls</button>
+            <button id="slamPeek" type="button" aria-pressed="false">Peek Truth</button>
+          </div>
+          <div class="slam-actions"><button id="slamReset" type="button">Reset</button><button id="slamStep" type="button" hidden>Step</button></div>
+          <p id="slamHint" role="status">Tap mapped floor to set a waypoint.</p>
+          <span id="slamKeys" class="lab-sr-only">Arrow keys move the cursor. Shift moves four cells. Enter sets a waypoint, or adds or erases a wall when Draw Walls is on.</span>
+        </div>
+        <footer class="lab-caption">Built to learn how robots map an unknown room with LiDAR and plan paths around obstacles using A*.</footer>
       </section>
     </div>
   </dialog>
@@ -1573,7 +1617,7 @@
             soundToggle.getAttribute('aria-pressed') !== 'true') return;
         const ac = getAudioCtx();
         if (!ac) return;
-        if (effect === 'record') {
+        if (effect === 'record' || effect === 'chime') {
           playTone(ac, { freq: 587, endFreq: 660, duration: 0.18, type: 'sine', gain: 0.030 });
           playTone(ac, { freq: 880, duration: 0.21, type: 'sine', gain: 0.018, delay: 0.075 });
         } else if (effect === 'tick') {

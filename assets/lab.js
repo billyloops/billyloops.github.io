@@ -4,23 +4,28 @@ import { initSwarmLab } from './swarm-lab.js';
 export function initLab({motionAllowed, onVisibilityChange, playSound}) {
   const id = name => document.getElementById(name);
   const dialog=id('ikLab'), launcher=id('labToggle');
-  let evolve, loadingEvolve;
-
-  function activateEvolve() {
-    if (evolve) return evolve.activate();
-    if (loadingEvolve) return;
-    const panel = id('evolvePanel'), hint = id('evolveHint');
-    panel.setAttribute('aria-busy', 'true');
-    hint.textContent = 'Loading the rover lab…';
-    // A quick tab change while the module loads must not start a hidden simulation.
-    loadingEvolve = import('./evolve-lab.js').then(({initEvolveLab}) => {
-      evolve = initEvolveLab({motionAllowed, playSound});
-      hint.textContent = 'The amber rover leads this run.';
-      if (running === 'evolve') evolve.activate();
-    }).catch(() => {
-      loadingEvolve = null;
-      hint.textContent = 'The rover lab could not load. Refresh the page to try again.';
-    }).finally(() => panel.removeAttribute('aria-busy'));
+  function lazySimulation(name, load, readyText) {
+    let sim, loading;
+    return {
+      activate() {
+        if (sim) return sim.activate();
+        if (loading) return;
+        const panel = id(name + 'Panel'), hint = id(name + 'Hint');
+        panel.setAttribute('aria-busy', 'true');
+        hint.textContent = 'Loading the lab…';
+        loading = load().then(create => {
+          sim = create({motionAllowed, playSound});
+          hint.textContent = readyText;
+          // The visitor may have switched tabs or opened the palette during the import.
+          if (running === name) sim.activate();
+        }).catch(() => {
+          loading = null;
+          hint.textContent = 'The lab could not load. Refresh the page to try again.';
+        }).finally(() => panel.removeAttribute('aria-busy'));
+      },
+      deactivate() { sim?.deactivate(); },
+      updateMotion() { sim?.updateMotion(); }
+    };
   }
   const modes={
     arm:{ tab:id('armTab'), panel:id('armPanel'), canvas:id('armCanvas'), title:'Robotic arm lab',
@@ -30,7 +35,12 @@ export function initLab({motionAllowed, onVisibilityChange, playSound}) {
     evolve: {
       tab: id('evolveTab'), panel: id('evolvePanel'), canvas: id('evolveCanvas'), title: 'LiDAR rover lab',
       help: 'Each rover gets five distance readings. The best drivers pass on their settings.',
-      sim: {activate: activateEvolve, deactivate: () => evolve?.deactivate(), updateMotion: () => evolve?.updateMotion()}
+      sim: lazySimulation('evolve', () => import('./evolve-lab.js').then(m => m.initEvolveLab), 'The amber rover leads this run.')
+    },
+    slam: {
+      tab: id('slamTab'), panel: id('slamPanel'), canvas: id('slamCanvas'), title: 'LiDAR room map',
+      help: 'Each scan reveals more floor. The rover heads for the edge of its map.',
+      sim: lazySimulation('slam', () => import('./slam-lab.js').then(m => m.initSlamLab), 'Tap mapped floor to set a waypoint.')
     }
   };
   const order = Object.keys(modes);

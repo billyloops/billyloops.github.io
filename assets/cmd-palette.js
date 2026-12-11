@@ -47,6 +47,7 @@ export function initPalette({visibility,openLab,openArchive,toggleSound,toggleMo
     {group:'Explore',label:'Open Robotic Arm Lab',mark:'↗',run:()=>explore(()=>openLab('arm',opener))},
     {group:'Explore',label:'Open Swarm Playground',mark:'↗',run:()=>explore(()=>openLab('swarm',opener))},
     {group:'Explore',label:'Open LiDAR Evolution Lab',mark:'↗',run:()=>explore(()=>openLab('evolve',opener))},
+    {group:'Explore',label:'Open LiDAR SLAM Lab',mark:'↗',run:()=>explore(()=>openLab('slam',opener))},
     {group:'Explore',label:'Open Signal Archive',mark:'↗',run:()=>explore(openArchive)},
     ...files.map(([name,path])=>({group:'Inspect Live Agent Files',label:'Inspect '+name,mark:'{}',run:()=>inspect(name,path)})),
     {group:'Controls & Connect',label:'Toggle Ambient Sound',mark:'♪',state:soundOn,run:async()=>{
