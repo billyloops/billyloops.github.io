@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-12T22:54:35Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Show HN: Zerogravity: An inference stack your agents can program live in Rust",
+          "what_happened": "Hi everyone.",
+          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+          "source_name": "Show HN",
+          "lab_prompt": "When an AI agent works on an inference stack your agents can program live in Rust, it still needs",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 67,
+          "source_url": "https://news.ycombinator.com/item?id=50867179",
+          "published_at": "2026-12-12T17:01:02Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Scale evolution strategies for llm fine tuning",
+          "what_happened": "A discussion on Lobsters highlighted evolution strategies at scale for fine-tuning large language models beyond standard reinforcement learning approaches.",
+          "why_it_matters": "Watch for adoption of alternative optimization methods outside traditional reinforcement learning loops.",
+          "source_name": "Lobsters AI",
+          "lab_prompt": "compare evolution strategies with traditional reinforcement learning for fine-tuning language models by",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 70,
+          "source_url": "https://arxiv.org/abs/2509.24372",
+          "published_at": "2026-12-12T00:40:38Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Enhance hacker news browsing with ai tools",
+          "what_happened": "A developer built hacker news power tools, a userscript providing dark themes, ai summaries using built-in browser ai, chatpanel thread insights, and keyboard navigation.",
+          "why_it_matters": "It demonstrates how lightweight browser-based AI features can augment existing web platforms without backend changes.",
+          "source_name": "Show HN",
+          "lab_prompt": "summarize the key discussion points and top shared links from this hacker news thread by",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=50867755",
+          "published_at": "2026-12-12T17:58:30Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Show HN: Private email drafting aid that runs a language model in your browser",
+          "what_happened": "This demo lets you jot a terse, messenger-style text and get an email draft along with a few writing tips.",
+          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
+          "source_name": "Show HN",
+          "lab_prompt": "When a language model handles private email drafting aid that runs a language model in your browser, the next token depends on",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 67,
+          "source_url": "https://news.ycombinator.com/item?id=50866433",
+          "published_at": "2026-12-12T15:38:51Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Research fast csv parsers using ai models",
+          "what_happened": "A developer utilized recent AI models to auto-research and build supacsv, aimed at creating a fast CSV parser and encoder for TypeScript and Python.",
+          "why_it_matters": "It shows how developers leverage AI agents to accelerate performance-critical data parsing research.",
+          "source_name": "Show HN",
+          "lab_prompt": "optimize this javascript csv parsing loop for maximum throughput by",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=50868292",
+          "published_at": "2026-12-12T18:51:31Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-12T20:13:01Z",
       "stories": [
         {
@@ -10,6 +80,17 @@
           "why_it_matters": "Watch whether agent-driven stack optimization reduces runtime overhead in production.",
           "source_name": "Show HN",
           "lab_prompt": "write a rust configuration that lets an autonomous agent modify inference layers during",
+          "media": {
+            "page": "https://github.com/abird-ai/zerogravity",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/abird-ai/zerogravity/HEAD/docs/screenshots/cli.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/abird-ai/zerogravity/HEAD/docs/screenshots/web.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 75,
@@ -23,6 +104,17 @@
           "why_it_matters": "Alternative fine-tuning methods could bypass traditional reinforcement learning bottlenecks.",
           "source_name": "Lobsters AI",
           "lab_prompt": "compare the training efficiency of evolution strategies versus standard reinforcement learning when",
+          "media": {
+            "page": "https://arxiv.org/abs/2509.24372",
+            "slides": [
+              {
+                "url": "https://arxiv.org/html/2509.24372v3/llama_countdown_hist.png"
+              },
+              {
+                "url": "https://arxiv.org/html/2509.24372v3/qwen_countdown_hist.png"
+              }
+            ]
+          },
           "category": "AI Research",
           "accent": "violet",
           "impact_score": 68,
