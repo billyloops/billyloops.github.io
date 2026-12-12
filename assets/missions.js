@@ -4,7 +4,7 @@ import { previewCards } from './mission-art.js?v=2';
 const catalog = {
   hand: { title: 'Fool the Hand', tone: 1, next: 'racing', load: () => import('./sorter.js?v=1') },
   racing: { title: 'Neural Racing', tone: 2, next: 'sketch', load: () => import('./racing.js?v=2') },
-  sketch: { title: 'Sketch Sense', tone: 3, next: 'hand', load: () => import('./sketch.js?v=1') },
+  sketch: { title: 'Sketch Sense', tone: 3, next: 'hand', load: () => import('./sketch.js?v=2') },
 };
 const storageKey = 'billyloops.missions.v1';
 export const readMission = hash => /^#mission=(hand|racing|sketch)$/.exec(hash)?.[1] || null;

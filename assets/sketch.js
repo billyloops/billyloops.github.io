@@ -374,7 +374,7 @@ export function mount(root, api) {
   button('cut').onclick=()=>{mute(removed+1);api.sound();};
   button('restore').onclick=()=>mute(0);
   button('more').onclick=()=>mode==='engineer'?api.next():api.go(mode==='play'?'discover':'engineer');
-  button('save').onclick=()=>{
+  function saveResult(){
     if(!trace || playing || active!==null)return;
     const what=sample==='Spark'?'Six-point star':sample?sample+' sample':'My drawing';
     const pct=fraction<1?' at '+Math.round(fraction*100)+'% of the stroke path':'';
@@ -382,6 +382,27 @@ export function mount(root, api) {
       ' With '+removed+' of '+rank.length+' supporting neurons off, it guessed '+output(trace)+'.':
       mode==='discover'?' Neuron '+(focus+1)+' contributed '+fixed(inspectUnit(base,focus).contribution)+' to its raw score.':'';
     api.save(what+pct+' · Model guess '+output(base)+'.'+detail);
+  }
+  // A touch immediately after drawing can end without a compatibility click.
+  // Accept a short tap inside the button, never a scroll or cancelled gesture.
+  const saveButton=button('save');
+  let tap=null, lastTap=-Infinity;
+  saveButton.onpointerdown=e=>{
+    tap=e.pointerType==='touch' && e.isPrimary && !saveButton.disabled ? e : null;
+  };
+  saveButton.onpointercancel=()=>{tap=null;};
+  saveButton.onpointerup=e=>{
+    const start=tap;
+    tap=null;
+    if(!start || start.pointerId!==e.pointerId || saveButton.disabled ||
+      Math.hypot(e.clientX-start.clientX,e.clientY-start.clientY)>10 ||
+      !saveButton.contains(document.elementFromPoint(e.clientX,e.clientY)))return;
+    lastTap=e.timeStamp;
+    saveResult();
+  };
+  saveButton.onclick=e=>{
+    if(e.detail && e.timeStamp-lastTap<650)return;
+    saveResult();
   };
   function view(name){
     release(); stop();
