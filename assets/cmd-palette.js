@@ -78,8 +78,8 @@ export function initPalette({visibility,openLab,openArchive,jumpToPulse,jumpArch
     {group:'Controls & Connect',label:'Toggle Ambient Sound',mark:'♪',state:soundOn,run:async()=>{
       await toggleSound(); if (dialog.open) {render();message(soundOn()?'Ambient sound on.':'Ambient sound off.');}
     }},
-    ...(toggleSfx && sfxOn ? [{group:'Controls & Connect',label:'Toggle UI Sound Effects',mark:'◈',state:sfxOn,run:()=>{
-      toggleSfx(); if (dialog.open) {render();message(sfxOn()?'UI sound effects on.':'UI sound effects off.');}
+    ...(toggleSfx && sfxOn ? [{group:'Controls & Connect',label:'Toggle UI Sound Effects',mark:'◈',state:sfxOn,run:async()=>{
+      await toggleSfx(); if (dialog.open) {render();message(sfxOn()?'UI sound effects on.':'UI sound effects off.');}
     }}] : []),
     {group:'Controls & Connect',label:'Toggle Ambient Motion',mark:'◌',state:motionOn,run:()=>{
       toggleMotion();render();message(motionOn()?'Ambient motion on.':'Ambient motion paused.');

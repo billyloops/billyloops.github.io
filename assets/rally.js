@@ -1,3 +1,4 @@
+import { requestPlayback, releasePlayback, resumePlayback } from './playback.js';
 /* A local perception experiment. No model, media upload or microphone. */
 let dialog;
 
@@ -189,6 +190,7 @@ function makeDialog() {
     n.start(t);
   }
   function stop() {
+    releasePlayback(dialog);
     generation++;
     playing = false;
     cancelAnimationFrame(anim);
@@ -224,8 +226,9 @@ function makeDialog() {
     if (audible) {
       try {
         const AC = window.AudioContext || window.webkitAudioContext;
+        requestPlayback(dialog);
         audio = new AC();
-        await audio.resume();
+        if (!(await resumePlayback(audio))) throw Error('Audio did not start');
         if (generation !== id || !dialog.open) return;
         if (audio.state !== 'running') throw Error();
         start = audio.currentTime + 0.06;

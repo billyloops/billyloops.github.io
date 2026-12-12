@@ -1,3 +1,4 @@
+import { requestPlayback, releasePlayback, resumePlayback } from './playback.js';
 /* Billy Loops — "Afterimage". Original eight-bar score, generated only on opt-in. */
 export const loopAudio = (() => {
   'use strict';
@@ -65,6 +66,7 @@ export const loopAudio = (() => {
     lastWin = -1,
     epoch = 0;
   const voices = new Set();
+  let interrupted = () => {};
 
   function gain(value, destination) {
     const node = ctx.createGain();
@@ -104,6 +106,10 @@ export const loopAudio = (() => {
     const Context = window.AudioContext || window.webkitAudioContext;
     if (!Context) return false;
     ctx = new Context();
+    const current = ctx;
+    ctx.onstatechange = () => {
+      if (current === ctx && (music || effects) && !document.hidden && ctx.state !== 'running') interrupted();
+    };
     meter = ctx.createAnalyser();
     meter.fftSize = 1024;
     samples = new Uint8Array(meter.fftSize);
@@ -208,9 +214,9 @@ export const loopAudio = (() => {
       return true;
     }
     try {
-      await ctx.resume();
+      const started = await resumePlayback(ctx);
       if (id !== epoch) return true;
-      if (ctx.state !== 'running') return false;
+      if (!started) return false;
       if (running && tickId == null) {
         next = ctx.currentTime + 0.025;
         schedule();
@@ -222,16 +228,33 @@ export const loopAudio = (() => {
     }
   }
   const loopAudio = {
+    onInterrupted(handler) {
+      interrupted = handler;
+    },
     async set(enableMusic, enableEffects, amount = volume) {
       music = !!enableMusic;
       effects = !!enableEffects;
       if (Number.isFinite(amount)) volume = Math.max(0, Math.min(1, amount));
       try {
-        if (!ctx && (music || effects) && !init()) return false;
-        return await sync();
-      } catch {
-        return false;
-      }
+        if (music || effects) requestPlayback(loopAudio);
+        else releasePlayback(loopAudio);
+        if (music || effects) {
+          if ((!ctx || ctx.state === 'closed') && !init()) throw Error('Web Audio unavailable');
+        }
+        if (await sync()) return true;
+      } catch { /* A retry must start with a fresh context. */ }
+      releasePlayback(loopAudio);
+      clearInterval(tickId);
+      clearTimeout(sleepId);
+      tickId = null;
+      step = 0;
+      lastPing = lastWin = -1;
+      voices.clear();
+      music = effects = false;
+      const failed = ctx;
+      ctx = null;
+      if (failed && failed.state !== 'closed') failed.close().catch(() => {});
+      return false;
     },
     ping(index = 0, success = false) {
       if (!effects || !ctx || ctx.state !== 'running' || document.hidden) return;
@@ -255,6 +278,5 @@ export const loopAudio = (() => {
       return Math.min(1, Math.sqrt(power / samples.length) / 9);
     },
   };
-  document.addEventListener('visibilitychange', sync);
   return loopAudio;
 })();
