@@ -1,7 +1,7 @@
 const fieldNotes = {
   llm: {
     title: 'LLM notes',
-    running: 'This small demo splits text into pieces. Three hand-built attention heads weigh earlier pieces in different ways, and RGB Prism overlays all three simultaneously. The next-token scores come from local examples.',
+    running: 'The demo splits text into tokens. Each attention head highlights different connections between them. The colored lines follow hand-built rules. The word predictions come from a small collection of local examples.',
     surprise: 'Turning up Temperature gives less likely words a real chance. Compare endings uses the same prompt twice. One path takes the top pick at 0.2 and the other samples at 1.4.',
     tryIt: 'Choose the terminal prompt, tap “it” on the canvas, and turn on RGB Prism to see Context, Grammar, and Meaning pull in three directions at once. Then choose Compare endings.'
   },
@@ -20,12 +20,12 @@ const fieldNotes = {
   evolve: {
     title: 'Evolve notes',
     running: 'Each of the 28 rovers reads five distances with LiDAR. Its tiny 5 → 6 → 2 network weighs those readings in six hidden neurons to set steering and throttle.',
-    surprise: 'Gen 1 starts with random settings and often hits the first turn. The best two keep their settings. Mix and tweak them for the others, and a rover can finish a lap by Gen 10.',
+    surprise: 'The first rovers often crash at the first turn. The best two keep their settings. Their descendants try variations, and sometimes a tiny change gets them around the bend.',
     tryIt: 'Set the speed to 8× and drop a pylon on the racing line. Watch the five rays on the leading rover as it comes around.'
   },
   slam: {
     title: 'SLAM notes',
-    running: 'The room starts dark. Each sweep of 56 LiDAR rays marks open floor and walls on a grid. A* finds a path to the nearest reachable edge of the unknown.',
+    running: 'The room starts dark. Each sweep of 56 LiDAR rays marks open floor and walls on a grid. A pathfinding algorithm called A* guides the rover to the next unexplored edge.',
     surprise: 'Planning as if each wall were a little thicker gives the wheels room. Watch how the rover clears the inside edge of a tight corner.',
     tryIt: 'Tap mapped floor to send the rover there. Draw a wall across the dotted path and watch the route change when a ray finds it.'
   }

@@ -1,0 +1,613 @@
+/* Full labs share the home page's warm paper and charcoal. Each instrument
+   keeps its own color so switching labs is visible on the controls and art. */
+#ikLab {
+  --paper: #f6f4ef;
+  --carbon-3: #1c1c20;
+  --line: #ffffff21;
+  --tone-signal: #ff976c;
+  --lit: color-mix(in oklab, var(--instrument) 68%, white);
+  --rim: color-mix(in oklab, var(--instrument) 32%, #303036);
+  color: var(--paper);
+  background:
+    radial-gradient(
+      ellipse 85% 70% at 15% -18%,
+      color-mix(in srgb, var(--instrument) 10%, transparent),
+      transparent
+    ),
+    #09090a;
+  scrollbar-color: #525256 transparent;
+}
+#ikLab::backdrop {
+  background: #080809;
+}
+#ikLab .lab-shell {
+  width: min(100%, 1460px);
+  padding-inline: max(clamp(16px, 3.5vw, 52px), env(safe-area-inset-left), env(safe-area-inset-right));
+}
+#ikLab .lab-head {
+  align-items: center;
+  column-gap: 10px;
+  padding-bottom: 16px;
+}
+#ikLab #labTitle {
+  color: var(--paper);
+  font-weight: 630;
+  letter-spacing: -0.046em;
+  font-size: clamp(23px, 2.1vw, 34px);
+  text-wrap: balance;
+}
+#ikLab #labHelp,
+#ikLab #labCaptionText {
+  color: #b9b9c1;
+}
+#ikLab .lab-head :is(.lab-tabs, .lab-tools),
+#ikLab #notebookToggle {
+  border: 1px solid var(--line);
+  background: #141416;
+  box-shadow: none;
+  border-radius: 15px;
+}
+#ikLab .lab-tabs button {
+  color: #cbcad0;
+  border-radius: 11px;
+  font-weight: 550;
+  padding-inline: 11px;
+}
+#ikLab .lab-tabs button[aria-selected='false']:hover {
+  color: var(--paper);
+  background: #222227;
+  border-color: var(--line);
+}
+#ikLab .lab-tabs button[aria-selected='true'] {
+  color: #09090a;
+  border-color: transparent;
+  background: var(--instrument);
+  box-shadow: none;
+}
+#ikLab .lab-tabs [aria-selected='true'] i {
+  color: inherit;
+}
+#ikLab .lab-tools {
+  padding: 2px;
+}
+#ikLab .lab-tools button {
+  color: #efedea;
+  border-radius: 11px;
+}
+#ikLab #labShare {
+  width: auto;
+  min-width: 44px;
+  display: inline-flex;
+  gap: 7px;
+  padding: 0 11px;
+  font-size: 13px;
+  justify-content: center;
+}
+#ikLab #labClose {
+  border-left: 1px solid var(--line);
+  border-radius: 0 10px 10px 0;
+}
+#ikLab #labClose span {
+  color: #e5e3e0;
+}
+#ikLab #notebookToggle {
+  min-height: 50px;
+  color: #e8e7e5;
+}
+#ikLab #notebookToggle svg {
+  color: var(--accent);
+}
+#ikLab .lab-head :is(#notebookToggle, .lab-tools button):is(:hover, [aria-expanded='true']) {
+  border-color: var(--rim);
+  color: var(--lit);
+  background: color-mix(in srgb, var(--instrument) 9%, #171719);
+}
+#ikLab .lab-notes,
+#ikLab #labToolStatus {
+  color: var(--paper);
+  background: #18181b;
+  border-color: var(--rim);
+  box-shadow: 0 12px 64px #0009;
+}
+#ikLab #labToolStatus {
+  max-width: 100%;
+}
+#ikLab .lab-notes h4 {
+  color: var(--lit);
+  font-size: 12px;
+}
+#ikLab .lab-notes section p {
+  color: #d6d5db;
+  font-size: 14px;
+}
+#ikLab .lab-foot {
+  flex-direction: row;
+  justify-content: center;
+  margin-top: 9px;
+  text-align: center;
+}
+#ikLab .lab-export-bar {
+  display: none;
+}
+#ikLab .lab-stage {
+  border-color: var(--rim);
+  box-shadow: 0 9px 28px #0004;
+}
+#ikLab :is(.lab-hud, .evolve-hud, .evolve-brain, .slam-hud, .slam-key, .llm-telemetry) {
+  border-color: var(--line);
+  background: #121215f5;
+}
+#ikLab :is(.lab-buttons, .evolve-controls, .swarm-controls, .slam-controls) :is(button, select) {
+  background: #19191d;
+  color: #edece9;
+  border-color: var(--line);
+}
+#ikLab :is(.lab-buttons, .evolve-controls, .swarm-controls, .slam-controls) button[aria-pressed='true'] {
+  color: var(--lit);
+  border-color: var(--rim);
+  background: color-mix(in srgb, var(--instrument) 14%, #17171a);
+}
+#ikLab :is(.lab-buttons, .evolve-controls, .swarm-controls, .slam-controls) button:hover {
+  border-color: var(--instrument);
+}
+#ikLab :is(.lab-buttons, .evolve-controls, .swarm-controls, .slam-controls) button:disabled {
+  color: #a7a7b1;
+}
+#ikLab :focus-visible {
+  outline: 2px solid var(--lit);
+  outline-offset: 2px;
+}
+#ikLab canvas:focus-visible {
+  outline-offset: -3px;
+}
+
+/* The next-word result stays beside the prompt on desktop and immediately
+   follows it on a phone. Top-P still shows all the candidates it cut. */
+#ikLab #llmPanel {
+  --llm-muted: #b3b2bd;
+  scrollbar-color: #505056 transparent;
+}
+#ikLab .llm-card {
+  background: #131316;
+  border-color: var(--line);
+  box-shadow: none;
+  border-radius: 17px;
+  gap: 9px;
+}
+#ikLab .llm-jump {
+  display: none;
+}
+#ikLab .llm-card h3 {
+  color: var(--paper);
+  letter-spacing: -0.03em;
+}
+#ikLab .llm-prediction-card {
+  background: linear-gradient(150deg, #17202d, #131316 42%);
+  border-color: var(--rim);
+}
+#ikLab #llmPrompt {
+  background: #0b0b0e;
+  color: var(--paper);
+  border-radius: 10px;
+  padding: 9px 12px;
+}
+#ikLab
+  #llmPanel
+  :where(.llm-card-head, .llm-actions, .llm-pills, .llm-heads)
+  button:where(:not([aria-pressed='true'], #llmStep, #llmRun, .llm-jump)) {
+  background: #1e1e23;
+  color: #dedde3;
+}
+#ikLab #llmStep {
+  background: var(--lit);
+  color: #081018;
+  border: 1px solid transparent;
+}
+#ikLab #llmStep:hover {
+  background: #cfe4ff;
+}
+#ikLab #llmRun {
+  color: #ffd3c1;
+}
+#ikLab .llm-actions {
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr auto;
+}
+#ikLab .llm-actions button {
+  min-width: 0;
+  padding-inline: 6px;
+}
+#ikLab .llm-single-view {
+  gap: 11px;
+}
+#ikLab .llm-explainer,
+#ikLab #llmHint {
+  color: #bebec9;
+  font-size: 12.5px;
+  line-height: 1.46;
+}
+#ikLab #llmCandidates {
+  gap: clamp(5px, 0.9vh, 10px);
+}
+#ikLab #llmCandidates li {
+  font-size: 13px;
+  gap: 3px 8px;
+}
+#ikLab #llmCandidates li:first-child {
+  padding: 10px 12px;
+  border: 1px solid var(--rim);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--instrument) 9%, #0d1016);
+  color: var(--lit);
+}
+#ikLab #llmCandidates li:first-child :is(.llm-candidate-token, .llm-percentage) {
+  font-size: 17px;
+  font-weight: 600;
+}
+#ikLab #llmCandidates [data-retained='false'],
+#ikLab .llm-cut {
+  color: #a9a8b1;
+}
+#ikLab .llm-track {
+  height: 5px;
+  background: #2b2c32;
+}
+#ikLab .llm-percentage,
+#ikLab .llm-sliders output {
+  font-size: 12px;
+}
+#ikLab .llm-fork-track {
+  background: #0e0e11;
+}
+#ikLab .llm-fork-out {
+  font-size: 14px;
+}
+#ikLab .llm-prediction-card #llmHint {
+  margin-top: auto;
+}
+
+/* One export menu works with keyboard, touch and the native dialog stack. */
+#labExport {
+  width: min(calc(100% - 28px), 418px);
+  max-height: calc(100dvh - 32px);
+  padding: 16px 22px 22px;
+  border: 1px solid #ffffff2d;
+  border-radius: 23px;
+  background: #161619;
+  color: var(--paper);
+  box-shadow: 0 24px 100px #0009;
+  overscroll-behavior: contain;
+}
+#labExport::backdrop {
+  background: #050507ba;
+  backdrop-filter: blur(6px);
+}
+#labExport header,
+#labExport .lab-export-options :is(a, button) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#labExportTitle {
+  margin: 0;
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+}
+#labExportClose {
+  min-width: 44px;
+  min-height: 44px;
+  margin-right: -9px;
+  font-size: 25px;
+}
+#labExport p {
+  color: #bcbcc5;
+  margin: 6px 0 16px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+#labExport .lab-export-options {
+  display: grid;
+  gap: 7px;
+}
+#labExport .lab-export-options :is(a, button) {
+  min-height: 50px;
+  border-radius: 12px;
+  padding: 8px 15px;
+  border: 1px solid var(--line);
+  background: #202025;
+  color: var(--paper);
+  font-size: 15px;
+  font-weight: 540;
+}
+#labExport .lab-export-options :is(button:enabled, a):hover {
+  border-color: var(--instrument);
+}
+#labExport .lab-export-options button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+#labExport .lab-export-options span {
+  color: var(--lit);
+  font:
+    500 12px 'JetBrains Mono',
+    monospace;
+}
+#labExport .lab-export-options #labCopy {
+  background: var(--lit);
+  color: #0b0b0e;
+  border-color: transparent;
+}
+#labExport .lab-export-options #labCopy span {
+  color: inherit;
+  font-size: 18px;
+}
+#labExport #labExportFormat {
+  margin: 14px 0 0;
+  font-size: 13px;
+}
+
+/* Notebook and private saved-run views. */
+#labNotebook #bookTitle {
+  color: var(--paper);
+  font-weight: 640;
+}
+#labNotebook :is(.book-head p, .book-settings, .book-meta, .book-observation) {
+  color: #bab9c1;
+}
+#labNotebook :is(#bookCapture, .book-entry, .backup-card) {
+  background: #141417;
+}
+#labNotebook :is(input, textarea) {
+  background: #0d0d0f;
+}
+#labNotebook #bookSaveHelp {
+  margin: 0 0 18px;
+  color: #bdbbc4;
+  font-size: 13px;
+  line-height: 1.5;
+}
+#labNotebook #bookSaveHelp:empty {
+  margin: 0;
+}
+#labNotebook :is(#bookSave, .backup-primary) {
+  background: var(--accent);
+  color: #100b09;
+  border-color: transparent;
+}
+#labNotebook :is(.book-reopen, .book-switch [aria-pressed='true']) {
+  color: #ffac89;
+  border-color: #ff784864;
+  background: #2d1d18;
+}
+#labNotebook #bookQuick {
+  color: #ffac89;
+}
+#labNotebook .book-actions button {
+  padding-inline: 10px;
+}
+#labNotebook .book-head button {
+  flex-shrink: 0;
+}
+@media (max-width: 1160px) {
+  #ikLab .lab-tools .lab-close-label,
+  #ikLab #labShare span,
+  #ikLab #notebookToggle span {
+    display: none;
+  }
+  #ikLab :is(#labShare, #labClose, #notebookToggle) {
+    width: 44px;
+    padding: 0;
+  }
+  #ikLab #labClose {
+    margin: 0;
+  }
+  #ikLab #notebookToggle {
+    min-height: 44px;
+  }
+  #ikLab .lab-tabs button {
+    font-size: 12px;
+    padding-inline: 8px;
+    gap: 5px;
+  }
+}
+@media (max-width: 920px) {
+  #ikLab .lab-head {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas: 'title notebook tools' 'help help help' 'tabs tabs tabs';
+    column-gap: 4px;
+    row-gap: 5px;
+    padding: 0 0 10px;
+  }
+  #ikLab .lab-tabs {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    width: 100%;
+    padding: 2px;
+  }
+  #ikLab .lab-tabs button {
+    padding-inline: 2px;
+    white-space: nowrap;
+  }
+  #ikLab #labHelp {
+    margin: 0 0 4px;
+    font-size: 12.5px;
+  }
+  #ikLab .lab-foot {
+    display: none;
+  }
+  #ikLab .lab-mode-panel:not(#llmPanel) {
+    flex: 1 0 auto;
+  }
+  #ikLab #labTitle {
+    font-size: clamp(17px, 5vw, 26px);
+  }
+  #ikLab .llm-actions button {
+    font-size: 12px;
+  }
+}
+@media (max-width: 800px) {
+  #ikLab .lab-shell {
+    padding: max(8px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right))
+      max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+  }
+  #ikLab .lab-tools {
+    border: none;
+    background: none;
+    padding: 0;
+  }
+  #ikLab #labClose {
+    border: 1px solid var(--line);
+    background: #1a1a1c;
+    border-radius: 50%;
+  }
+  #ikLab #notebookToggle {
+    background: none;
+    border: none;
+  }
+  #ikLab .lab-tabs {
+    border-radius: 14px;
+  }
+  #ikLab .lab-head {
+    column-gap: 0;
+  }
+  #ikLab .llm-board {
+    gap: 10px;
+  }
+  #ikLab .llm-input-card .llm-label {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  #ikLab #llmPanel button.llm-jump {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+    color: var(--lit);
+    background: transparent;
+    border: none;
+  }
+  #ikLab .llm-input-card .llm-card-head {
+    margin-block: -6px;
+  }
+  #ikLab .llm-card {
+    gap: 7px;
+    padding: 12px;
+  }
+  #ikLab #llmPanel .llm-actions button {
+    padding-inline: 5px;
+  }
+  #ikLab .llm-sliders {
+    gap: 5px 12px;
+  }
+  #ikLab .llm-sliders input {
+    min-height: 42px;
+  }
+  #ikLab .llm-plot {
+    min-height: 235px;
+  }
+  #ikLab .llm-heads button small {
+    font-size: 11px;
+  }
+  #ikLab .llm-explainer,
+  #ikLab #llmHint {
+    font-size: 13px;
+  }
+  #ikLab .llm-fork-head {
+    flex-wrap: wrap;
+  }
+  #ikLab .llm-fork-head .llm-fork-tag {
+    letter-spacing: 0.015em;
+  }
+  #labNotebook .book-head {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 8px;
+  }
+  #labNotebook .book-head #bookBack {
+    justify-self: end;
+  }
+  #labNotebook .book-head :is(#bookQuick, #bookTransfer) {
+    padding: 5px 6px;
+    gap: 5px;
+    font-size: 12px;
+  }
+  #labNotebook .book-head:has(#bookQuick:not([hidden])) #bookTransfer {
+    grid-column: 1;
+  }
+  #labNotebook .book-actions {
+    justify-content: start;
+    gap: 6px;
+  }
+  #labNotebook .book-actions button {
+    padding-inline: 9px;
+  }
+}
+@media (max-width: 443px) {
+  #ikLab .lab-tabs button i {
+    display: none;
+  }
+  #ikLab .lab-tabs button {
+    font-size: clamp(11px, 3.1vw, 13px);
+  }
+  #ikLab .llm-actions {
+    gap: 5px;
+  }
+  #ikLab #llmPanel .llm-actions button {
+    font-size: clamp(11px, 3.1vw, 12.5px);
+  }
+}
+@media (max-width: 355px) {
+  #ikLab #labTitle {
+    font-size: 16px;
+  }
+  #ikLab .llm-sliders label {
+    font-size: 11px;
+  }
+  #ikLab .llm-sliders output {
+    font-size: 11px;
+  }
+  #ikLab #llmPanel #llmHeads button {
+    font-size: 10.5px;
+  }
+  #labNotebook #bookTransfer svg {
+    display: none;
+  }
+}
+@media (max-height: 630px) {
+  #ikLab .lab-foot,
+  #ikLab #labHelp {
+    display: none;
+  }
+  #ikLab .lab-head {
+    padding-bottom: 6px;
+    row-gap: 2px;
+  }
+  #ikLab .lab-mode-panel:not(#llmPanel) {
+    flex: 1 0 auto;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.motion-paused, .still) #ikLab .lab-mode-panel:not([hidden]),
+  html:not(.motion-paused, .still) #labExport[open] {
+    animation: bl-panel-in 0.18s ease-out;
+  }
+}
+@keyframes bl-panel-in {
+  from {
+    opacity: 0.65;
+    transform: translateY(3px);
+  }
+}
+@media (forced-colors: active) {
+  #ikLab :focus-visible {
+    outline-color: Highlight;
+  }
+  #ikLab .lab-tabs button[aria-selected='true'] {
+    border-color: Highlight;
+  }
+}

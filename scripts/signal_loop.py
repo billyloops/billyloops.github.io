@@ -48,7 +48,7 @@ INTERACTIVE_LABS = [
         "id": "llm",
         "name": "How LLMs Think",
         "url": "https://billyloops.com/#lab=llm",
-        "focus": "Tokenization, 3-head + RGB Prism self-attention, Temp 0.20 vs 1.40 dual-decode fork, Top-P/entropy sampling, and 1200x675 X card / 5s WebM clip exports.",
+        "focus": "Tokenization, 3-head + RGB Prism self-attention, Temp 0.20 vs 1.40 dual-decode fork, Top-P/entropy sampling, and PNG cards and 5-second landscape or portrait clips in supported browsers.",
     },
     {
         "id": "evolve",
@@ -60,7 +60,7 @@ INTERACTIVE_LABS = [
         "id": "swarm",
         "name": "Decentralized Swarm Playground",
         "url": "https://billyloops.com/#lab=swarm",
-        "focus": "52 autonomous agents navigating user-drawn walls via local separation, alignment, and goal pull.",
+        "focus": "52 autonomous bots navigate user-drawn walls using local separation, alignment and goal pull. Try the weekly spacing challenge on the homepage.",
     },
     {
         "id": "slam",
@@ -418,7 +418,7 @@ def build_llms_txt(signal: dict, pulse: dict | None = None) -> str:
 
     return f"""# Billy Loops
 
-> Building with AI. Learning in public. I follow new models, experiment with agents, and put practical AI tools to work on everyday tasks.
+> AI you can play with. I’m Billy. I turn AI and robotics into experiments you can run in your browser.
 
 ## Identity & Focus
 - **Name:** Billy Loops
@@ -432,6 +432,10 @@ def build_llms_txt(signal: dict, pulse: dict | None = None) -> str:
 - **Watching:** [{signal['headline']}]({signal['source_url']}) ({signal['source_label']})
 - **Builder Note:** {signal['builder_note']}
 {pulse_lines}
+## Quick experiments
+- [Pick an experiment](https://billyloops.com/#labs) or read [Billy’s field notes](https://billyloops.com/#notes).
+- [Try the swarm challenge](https://billyloops.com/#challenge=swarm-v1.0.46). Change spacing and see how many bots cross the gap in four seconds. Saved results stay in this browser.
+
 ## Interactive AI Labs (Zero-Dependency Browser Experiments)
 {labs_lines}
 
@@ -451,8 +455,8 @@ def build_agent_card(signal: dict, pulse: dict | None = None) -> dict:
         "schema": "https://billyloops.com/.well-known/agent.json",
         "version": "1.1",
         "name": "Billy Loops",
-        "tagline": "Building with AI. Learning in public.",
-        "description": "I follow new AI models, build with agents, try practical AI tools on everyday tasks, and publish interactive browser labs.",
+        "tagline": "AI you can play with.",
+        "description": "Five quick experiments, full AI and robotics labs, weekly swarm challenges, field notes and the 24h AI Pulse.",
         "url": "https://billyloops.com/",
         "endpoints": {
             "llms_txt": "https://billyloops.com/llms.txt",

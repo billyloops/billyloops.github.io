@@ -1,0 +1,288 @@
+:is(#blQuick, #blQuickCard) {
+  --quick-tone: #78e4ff;
+  --quick-border: #ffffff25;
+  color-scheme: dark;
+  color: #f6f4ef;
+  background: #111114;
+  font-family: Inter, system-ui, sans-serif;
+  width: min(702px, calc(100% - 24px));
+  max-width: none;
+  max-height: 94vh;
+  max-height: 94dvh;
+  padding: clamp(16px, 3vw, 26px);
+  margin: auto;
+  border-radius: 23px;
+  border: 1px solid var(--quick-border);
+  box-shadow: 0 24px 110px #0009;
+  overflow: auto;
+  overscroll-behavior: contain;
+  text-align: left;
+  user-select: text;
+}
+:is(#blQuick, #blQuickCard)::backdrop {
+  background: #020204ca;
+  backdrop-filter: blur(12px);
+}
+:is(#blQuick, #blQuickCard) [hidden] {
+  display: none !important;
+}
+:is(#blQuick, #blQuickCard) :is(.q-top, .q-actions, .q-course, label) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+}
+:is(#blQuick, #blQuickCard) :is(button, a, select) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  min-height: 44px;
+  text-align: center;
+  background: #ffffff06;
+  color: inherit;
+  border: 1px solid #ffffff35;
+  border-radius: 24px;
+  font:
+    550 0.91rem/1.2 Inter,
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.015em;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+:is(#blQuick, #blQuickCard) :is(button, a, input, select):focus-visible {
+  outline: 2px solid var(--quick-tone);
+  outline-offset: 2px;
+}
+:is(#blQuick, #blQuickCard) :is(button, a, select):hover {
+  border-color: var(--quick-tone);
+}
+:is(#blQuick, #blQuickCard) button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+:is(#blQuick, #blQuickCard) .q-primary {
+  background: var(--quick-tone);
+  color: #08090e;
+  border-color: transparent;
+  font-weight: 680;
+}
+:is(#blQuick, #blQuickCard) .q-primary:hover {
+  filter: brightness(1.14);
+}
+:is(#blQuick, #blQuickCard) .q-close {
+  flex: none;
+  height: 44px;
+  width: 44px;
+  padding: 0;
+  font-size: 1.65rem;
+  font-weight: 300;
+}
+:is(#blQuick, #blQuickCard) h2 {
+  font-size: clamp(1.6rem, 3.2vw, 2.3rem);
+  margin: 6px 0 11px;
+  line-height: 1.08;
+  font-weight: 570;
+  text-wrap: balance;
+  letter-spacing: -0.05em;
+}
+#blQTag {
+  color: var(--quick-tone);
+  font:
+    500 0.78rem/1.45 'JetBrains Mono',
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+#blQHelp {
+  font-size: 1rem;
+  line-height: 1.44;
+  text-wrap: pretty;
+  color: #c6c6ca;
+  margin: 0;
+}
+#blQuick .q-course {
+  margin-top: 15px;
+}
+#blQuick select {
+  appearance: none;
+  display: block;
+  min-width: 0;
+  padding-inline: 13px 34px;
+  border-radius: 12px;
+  background: #191b20
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='9' viewBox='0 0 12 9' fill='none' stroke='%23efefee' stroke-width='1.6'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E")
+    right 13px center no-repeat;
+}
+#blQBest {
+  color: #bebfca;
+  font-size: 0.875rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+#blQuick canvas {
+  display: block;
+  position: static;
+  margin: 15px auto;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  border: 1px solid #ffffff12;
+}
+#blQuick label {
+  font-size: 0.965rem;
+  font-weight: 560;
+}
+#blQValue {
+  font-variant-numeric: tabular-nums;
+  color: var(--quick-tone);
+}
+#blQRange {
+  margin: 0;
+  display: block;
+  width: 100%;
+  height: 42px;
+  cursor: pointer;
+  accent-color: var(--quick-tone);
+}
+#blQResult {
+  color: var(--quick-tone);
+  margin: 2px 0 15px;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  font-weight: 530;
+}
+:is(#blQuick, #blQuickCard) .q-actions {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+#blQuick #blQFull {
+  margin-left: auto;
+  border-color: transparent;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-color: #77777e;
+  background: none;
+}
+#blQuickCard {
+  width: min(452px, calc(100% - 24px));
+}
+#blQuickCard h2 {
+  font-size: 1.65rem;
+  margin: 0;
+}
+#blQuickCard img {
+  display: block;
+  margin: 12px auto 16px;
+  width: min(100%, 35vh);
+  width: min(100%, 35dvh);
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--quick-border);
+  -webkit-touch-callout: default;
+}
+#blQuickCard .q-actions > * {
+  flex: auto;
+}
+#blQuickCard p {
+  font-size: 0.875rem;
+  color: #bcbcbe;
+  line-height: 1.45;
+  text-align: center;
+  margin: 14px 0 0;
+}
+#blQuickCard input {
+  display: block;
+  margin-top: 14px;
+  color: inherit;
+  background: #080809;
+  border: 1px solid var(--quick-border);
+  width: 100%;
+  font: inherit;
+  padding: 10px;
+}
+@media (max-width: 590px) {
+  :is(#blQuick, #blQuickCard) {
+    border-radius: 18px;
+  }
+  #blQuick canvas {
+    margin-block: 12px;
+  }
+  #blQuick select {
+    font-size: 0.875rem;
+  }
+  #blQuick .q-course {
+    flex-wrap: wrap;
+    margin-top: 12px;
+    gap: 7px;
+  }
+  #blQuick .q-actions {
+    gap: 8px;
+  }
+  #blQuick .q-actions button {
+    flex: 1 1 42%;
+    padding-inline: 10px;
+  }
+  #blQuick #blQFull {
+    margin-inline: auto;
+  }
+  #blQuick #blQCard[hidden] + #blQFull {
+    flex-basis: 100%;
+  }
+}
+@media (max-height: 790px) {
+  #blQuick {
+    padding-block: 14px;
+  }
+  #blQuick h2 {
+    font-size: clamp(1.55rem, 3vw, 1.9rem);
+    margin-top: 3px;
+  }
+  #blQuick canvas {
+    width: min(100%, 65vh);
+    margin-block: 10px;
+  }
+}
+@media (max-width: 355px) {
+  #blQuick .q-actions button {
+    padding-inline: 5px;
+    font-size: 0.845rem;
+  }
+  #blQTag {
+    font-size: 0.72rem;
+  }
+  #blQuick select {
+    width: 100%;
+  }
+}
+@media (forced-colors: active) {
+  #blQuick select {
+    appearance: auto;
+  }
+  :is(#blQuick, #blQuickCard) :is(button, a, input, select):focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+#blQuick .quick-note {
+  margin: 16px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--quick-border);
+  font-size: 14px;
+  color: #cccad0;
+  line-height: 1.4;
+}
+#blQuick .quick-note strong {
+  color: var(--quick-tone);
+  font-weight: 550;
+  margin-right: 5px;
+}
+@media (max-height: 760px) {
+  #blQuick .quick-note {
+    margin-top: 6px;
+    padding-top: 8px;
+  }
+}

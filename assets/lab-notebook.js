@@ -16,7 +16,10 @@ function thumbnail(canvas) {
   const ctx = preview.getContext('2d');
   ctx.fillStyle = '#090d13';
   ctx.fillRect(0, 0, preview.width, preview.height);
-  ctx.drawImage(canvas, 0, 0, preview.width, preview.height);
+  // The field background (walls, track, map or grid) is a separate canvas.
+  for (const layer of canvas.parentElement.querySelectorAll(':scope > canvas')) {
+    if (layer.width && layer.height) ctx.drawImage(layer, 0, 0, preview.width, preview.height);
+  }
   return preview.toDataURL('image/webp', 0.87);
 }
 
@@ -44,7 +47,7 @@ function snapshot(mode) {
   }
 }
 
-export function initNotebook(dialog, {sync, restore}) {
+export function initNotebook(dialog, {sync, restore, openQuick}) {
   const id = key => document.getElementById(key);
   const book = id('labNotebook'), shell = dialog.querySelector('.lab-shell');
   const toggle = id('notebookToggle');
@@ -58,6 +61,7 @@ export function initNotebook(dialog, {sync, restore}) {
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v12H4zM3 4h18v4H3zM10 12h4"/></svg>
         Backup &amp; restore
       </button>
+      <button type="button" id="bookQuick" hidden>Quick results ↗</button>
       <button type="button" id="bookBack"><span aria-hidden="true">←</span> Back to Lab</button>
     </header>
     <div class="book-switch" role="group" aria-label="Notebook view">
@@ -69,9 +73,10 @@ export function initNotebook(dialog, {sync, restore}) {
       <form id="bookCapture">
         <h3>Current run</h3>
         <div id="bookPreview"></div>
+        <p id="bookSaveHelp"></p>
         <label for="bookNote">What did you notice? <span>Optional</span></label>
         <textarea id="bookNote" rows="3" maxlength="500" placeholder="One thing I’d try next…" spellcheck="false"></textarea>
-        <button id="bookSave" type="submit" class="book-primary">Save experiment</button>
+        <button id="bookSave" type="submit" class="book-primary" aria-describedby="bookSaveHelp">Save experiment</button>
       </form>
       <section id="bookShelf" aria-labelledby="bookShelfTitle">
         <div class="book-shelf-head">
@@ -253,7 +258,7 @@ export function initNotebook(dialog, {sync, restore}) {
     }
     const info = element('div', 'book-info');
     const meta = element('div', 'book-meta');
-    meta.append(element('b', '', labs[entry.mode]), element('span', '', entry.label));
+    meta.append(element('b', '', labs[entry.mode]), element('span', '', entry.run ? entry.label : 'Snapshot'));
     if (compact) {
       const time = element('time', '', date.format(entry.time));
       time.dateTime = new Date(entry.time).toISOString();
@@ -420,6 +425,7 @@ export function initNotebook(dialog, {sync, restore}) {
   note.addEventListener('input', updateSave);
   id('bookCurrent').addEventListener('click', () => page(false));
   id('bookSaved').addEventListener('click', () => page(true));
+  id('bookQuick').addEventListener('click', () => openQuick?.());
   id('bookBack').addEventListener('click', () => hide(true));
 
   function hide(resume) {
@@ -444,8 +450,12 @@ export function initNotebook(dialog, {sync, restore}) {
   }
   return {
     get isOpen() { return !book.hidden; },
-    show(mode, canvas, capture) {
-      current = mode === 'llm' ? capture : snapshot(mode);
+    show(mode, canvas, capture, saved = false, ready = true) {
+      id('bookQuick').hidden = !openQuick || typeof window.BL?.openBook !== 'function';
+      current = !ready ? null : mode === 'llm' ? capture : snapshot(mode);
+      id('bookSaveHelp').textContent = !current ? '' : current.run
+        ? 'You can reopen this prompt with its settings or compare it with another run.'
+        : 'A snapshot keeps the readings and any notes. The simulation cannot resume from it.';
       savedId = null;
       status.textContent = '';
       if (current) {
@@ -453,7 +463,7 @@ export function initNotebook(dialog, {sync, restore}) {
         if (!current.image) current.image = thumbnail(canvas);
         preview.replaceChildren(renderSummary(current, false), result(current));
       } else {
-        preview.textContent = 'Enter a prompt in the Lab to save a run.';
+        preview.textContent = ready ? 'Enter a prompt in the Lab to save a run.' : 'This lab could not load. Your saved runs are still available.';
       }
       scrollTop = dialog.scrollTop;
       shell.hidden = true;
@@ -461,7 +471,7 @@ export function initNotebook(dialog, {sync, restore}) {
       dialog.setAttribute('aria-labelledby', 'bookTitle');
       sync();
       refresh();
-      page(false);
+      page(saved);
       id('bookTitle').focus({preventScroll: true});
     },
     hide,
