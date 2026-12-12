@@ -2,8 +2,8 @@ name: Billy Loops Signal Agent
 
 on:
   schedule:
-    # Runs autonomously every 6 hours
-    - cron: '17 */6 * * *'
+    # Runs autonomously every hour (Fast Lane hourly; Slow Lane every 6 UTC hours)
+    - cron: '0 * * * *'
   workflow_dispatch:
     inputs:
       scout_json:
@@ -11,9 +11,19 @@ on:
         required: false
         default: ''
       pin_hours:
-        description: 'Hours to pin Loop Scout signal before 6h cron resumes'
+        description: 'Hours to pin Loop Scout signal before cron resumes'
         required: false
         default: '12'
+      force_slow:
+        description: 'Force Slow Lane sources to run on this dispatch'
+        required: false
+        type: boolean
+        default: false
+      force_refresh:
+        description: 'Bypass pre-Gemini source_hash gate and force refresh'
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -46,13 +56,27 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           SCOUT_JSON: ${{ github.event.inputs.scout_json || '' }}
           PIN_HOURS: ${{ github.event.inputs.pin_hours || '12' }}
+          FORCE_SLOW: ${{ github.event.inputs.force_slow || 'false' }}
+          FORCE_REFRESH: ${{ github.event.inputs.force_refresh || 'false' }}
           GITHUB_EVENT_NAME: ${{ github.event_name }}
-        run: python -B scripts/signal_loop.py
+        run: |
+          args=()
+          if [ "$FORCE_SLOW" = "true" ]; then
+            args+=("--force-slow")
+          fi
+          if [ "$FORCE_REFRESH" = "true" ]; then
+            args+=("--force")
+          fi
+          python -B scripts/signal_loop.py "${args[@]}"
 
       - name: Commit updated signal & A2A beacon files
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          if git diff --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
           git config user.name "Billy Loops"
           git config user.email "github@billyloops.com"
           git add assets/signal.json assets/signal_history.json assets/pulse_24h.json assets/pulse_archive.json llms.txt .well-known/agent.json feed.json

@@ -111,3 +111,178 @@ class PulseTests(unittest.TestCase):
         for blob in (llms_text, json.dumps(agent_data), json.dumps(feed_data)):
             self.assertNotIn("github.com", blob.lower())
             self.assertNotIn("github.io", blob.lower())
+
+    def test_fast_vs_slow_lane_utc_hour_gating(self):
+        slow_time = dt.datetime(2026, 12, 12, 6, 0, tzinfo=dt.timezone.utc)
+        fast_time = dt.datetime(2026, 12, 12, 7, 0, tzinfo=dt.timezone.utc)
+        self.assertTrue(pulse_sources.should_run_slow_lane(slow_time))
+        self.assertFalse(pulse_sources.should_run_slow_lane(fast_time))
+        self.assertTrue(pulse_sources.should_run_slow_lane(fast_time, force_slow=True))
+
+        def record_calls(now, force_slow=False):
+            seen_urls = []
+
+            def fake_get(url):
+                seen_urls.append(url)
+                if "huggingface.co/api/models" in url or "huggingface.co/api/spaces" in url or "daily_papers" in url:
+                    return b"[]"
+                if "hn.algolia.com" in url:
+                    return b'{"hits": []}'
+                return b'<rss><channel></channel></rss>'
+
+            with patch.object(pulse_sources, "_get", side_effect=fake_get):
+                pulse_sources.fetch_candidates(now, force_slow=force_slow)
+            return set(seen_urls)
+
+        fast_only = record_calls(fast_time, force_slow=False)
+        self.assertIn(pulse_sources.FAST_HF_MODELS, fast_only)
+        self.assertIn(pulse_sources.FAST_HF_SPACES, fast_only)
+        self.assertIn(pulse_sources.FAST_HN_SHOW_AI, fast_only)
+        self.assertIn(pulse_sources.FAST_RSS_FEEDS["Lobsters AI"], fast_only)
+        self.assertIn(pulse_sources.FAST_RSS_FEEDS["r/LocalLLaMA"], fast_only)
+        for gh_url in pulse_sources.FAST_GITHUB_ATOM_FEEDS.values():
+            self.assertIn(gh_url, fast_only)
+        self.assertNotIn(pulse_sources.NEWS_FEEDS["OpenAI"], fast_only)
+        self.assertNotIn(pulse_sources.ARXIV_FEED, fast_only)
+
+        both_scheduled = record_calls(slow_time, force_slow=False)
+        self.assertIn(pulse_sources.NEWS_FEEDS["OpenAI"], both_scheduled)
+        self.assertIn(pulse_sources.ARXIV_FEED, both_scheduled)
+
+        both_forced = record_calls(fast_time, force_slow=True)
+        self.assertIn(pulse_sources.NEWS_FEEDS["OpenAI"], both_forced)
+        self.assertIn(pulse_sources.HF_FEED, both_forced)
+
+    def test_github_prerelease_filtering(self):
+        xml = b'''<feed xmlns="http://www.w3.org/2005/Atom">
+          <entry>
+            <id>tag:github.com,2008:Repository/1/v0.6.0-rc1</id>
+            <title>v0.6.0-rc1</title>
+            <updated>2026-12-11T19:00:00Z</updated>
+            <link rel="alternate" type="text/html" href="https://github.com/ollama/ollama/releases/tag/v0.6.0-rc1"/>
+          </entry>
+          <entry>
+            <id>tag:github.com,2008:Repository/1/v0.6.0-alpha.2</id>
+            <title>Preview Release</title>
+            <updated>2026-12-11T19:00:00Z</updated>
+            <link rel="alternate" type="text/html" href="https://github.com/ollama/ollama/releases/tag/v0.6.0-alpha.2"/>
+          </entry>
+          <entry>
+            <id>tag:github.com,2008:Repository/1/v0.6.0</id>
+            <title>v0.6.0 Beta preview</title>
+            <updated>2026-12-11T19:00:00Z</updated>
+            <link rel="alternate" type="text/html" href="https://github.com/ollama/ollama/releases/tag/v0.6.0"/>
+          </entry>
+          <entry>
+            <id>tag:github.com,2008:Repository/1/v0.5.14</id>
+            <title>v0.5.14: Search and architecture improvements</title>
+            <updated>2026-12-11T19:00:00Z</updated>
+            <link rel="alternate" type="text/html" href="https://github.com/ollama/ollama/releases/tag/v0.5.14"/>
+          </entry>
+        </feed>'''
+        with patch.object(pulse_sources, "_get", return_value=xml):
+            items = pulse_sources._feed(
+                "Ollama Releases",
+                "https://github.com/ollama/ollama/releases.atom",
+                NOW,
+                allow_github_release=True,
+                filter_prereleases=True,
+            )
+        self.assertEqual([i["title"] for i in items], ["v0.5.14: Search and architecture improvements"])
+
+    def test_unchanged_source_hash_skips_gemini_and_writes(self):
+        candidates = [article("Delta ships a new editor", "editor")]
+        expected_hash = pulse_curate.compute_source_hash(candidates)
+        called = []
+
+        def fake_ask(_prompt):
+            called.append(True)
+            return None
+
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder) / "pulse_24h.json"
+            self.assertTrue(
+                pulse_curate.refresh_pulse(
+                    target,
+                    ask=fake_ask,
+                    candidates=candidates,
+                    source_hash=expected_hash,
+                    now=NOW,
+                )
+            )
+            saved = json.loads(target.read_text(encoding="utf-8"))
+            self.assertEqual(saved["meta"]["source_hash"], expected_hash)
+            before_bytes = target.read_bytes()
+            called.clear()
+
+            # Second run with identical source_hash skips Gemini and leaves file untouched.
+            self.assertFalse(
+                pulse_curate.refresh_pulse(
+                    target,
+                    ask=fake_ask,
+                    candidates=candidates,
+                    source_hash=expected_hash,
+                    now=NOW + dt.timedelta(hours=1),
+                )
+            )
+            self.assertEqual(called, [])
+            self.assertEqual(target.read_bytes(), before_bytes)
+
+            # Forced run bypasses the hash gate.
+            self.assertTrue(
+                pulse_curate.refresh_pulse(
+                    target,
+                    ask=fake_ask,
+                    candidates=candidates,
+                    source_hash=expected_hash,
+                    force=True,
+                    now=NOW + dt.timedelta(hours=1),
+                )
+            )
+            self.assertTrue(called)
+
+            # signal_loop.main also short-circuits before update_signal / Gemini when unchanged.
+            with patch.object(signal_loop, "PULSE_PATH", target), \
+                 patch.object(pulse_sources, "fetch_candidates", return_value=candidates), \
+                 patch.object(signal_loop, "update_signal") as mock_update, \
+                 patch.object(signal_loop, "sync_agent_beacons") as mock_sync:
+                rc = signal_loop.main([])
+            self.assertEqual(rc, 0)
+            mock_update.assert_not_called()
+            mock_sync.assert_not_called()
+
+    def test_beacons_strip_github_urls_and_pulse_user_agent(self):
+        self.assertEqual(pulse_sources.USER_AGENT, "BillyLoopsPulse/1.0 (+https://billyloops.com)")
+        signal = {
+            "loop_number": 9,
+            "updated_at": "2026-12-12T12:00:00Z",
+            "category": "AI Tools",
+            "headline": "Local runner update",
+            "builder_note": "Adds faster quantization support.",
+            "source_label": "Example",
+            "source_url": "https://github.com/ollama/ollama/releases/tag/v0.5.14",
+        }
+        pulse = {
+            "updated_at": "2026-12-12T12:00:00Z",
+            "next_scan_at": "2026-12-12T18:17:00Z",
+            "edition_theme": "Tooling updates.",
+            "stories": [
+                {
+                    "rank": 1,
+                    "category": "AI Tools",
+                    "headline": "Leak test",
+                    "what_happened": "Release posted.",
+                    "why_it_matters": "Should not expose GitHub link.",
+                    "impact_score": 80,
+                    "source_name": "Ollama",
+                    "source_url": "https://github.com/ollama/ollama/releases/tag/v0.5.14",
+                    "published_at": "2026-12-12T11:00:00Z",
+                }
+            ],
+        }
+        llms = signal_loop.build_llms_txt(signal, pulse)
+        agent = json.dumps(signal_loop.build_agent_card(signal, pulse))
+        feed = json.dumps(signal_loop.build_json_feed(signal, pulse))
+        for blob in (llms, agent, feed):
+            self.assertNotIn("github.com", blob.lower())
+            self.assertNotIn("github.io", blob.lower())

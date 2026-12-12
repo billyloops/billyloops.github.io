@@ -16,6 +16,27 @@ from email.utils import parsedate_to_datetime
 from html import unescape
 from html.parser import HTMLParser
 
+USER_AGENT = "BillyLoopsPulse/1.0 (+https://billyloops.com)"
+
+FAST_HF_MODELS = "https://huggingface.co/api/models?sort=trendingScore&direction=-1&limit=10"
+FAST_HF_SPACES = "https://huggingface.co/api/spaces?sort=trendingScore&direction=-1&limit=10"
+FAST_HN_SHOW_AI = "https://hn.algolia.com/api/v1/search_by_date?tags=show_hn&query=AI&hitsPerPage=15"
+FAST_RSS_FEEDS = {
+    "Lobsters AI": "https://lobste.rs/t/ai.rss",
+    "r/LocalLLaMA": "https://www.reddit.com/r/LocalLLaMA/hot.rss",
+}
+FAST_GITHUB_ATOM_FEEDS = {
+    "Ollama Releases": "https://github.com/ollama/ollama/releases.atom",
+    "llama.cpp Releases": "https://github.com/ggml-org/llama.cpp/releases.atom",
+    "vLLM Releases": "https://github.com/vllm-project/vllm/releases.atom",
+    "Transformers Releases": "https://github.com/huggingface/transformers/releases.atom",
+    "Claude Code Releases": "https://github.com/anthropics/claude-code/releases.atom",
+}
+PRERELEASE_RE = re.compile(
+    r"(?:^|[-._/\s(\[])(?:rc\d*|alpha\d*|beta\d*)(?:$|[-._/\s)\]])|\d+rc\d*\b",
+    re.IGNORECASE,
+)
+
 NEWS_FEEDS = {
     "OpenAI": "https://openai.com/news/rss.xml",
     "Google AI": "https://blog.google/technology/ai/rss/",
@@ -43,7 +64,7 @@ UTC = dt.timezone.utc
 
 
 def _get(url: str) -> bytes:
-    request = urllib.request.Request(url, headers={"User-Agent": "BillyLoopsSignalAgent/1.0 (+https://billyloops.com)"})
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     deadline = time.monotonic() + 12
     data = bytearray()
     with urllib.request.urlopen(request, timeout=10) as response:
@@ -132,8 +153,40 @@ def public_url(value) -> bool:
                                  r"(?:[a-z]{2,63}|xn--[a-z0-9-]{2,59})", host))
 
 
-def _candidate(name, title, summary, url, stamp, now):
-    if stamp is None or not public_url(url):
+def _is_github_release_url(value) -> bool:
+    if not isinstance(value, str) or re.search(r"[\s\\\x00-\x1f\x7f]", value):
+        return False
+    try:
+        parts = urllib.parse.urlsplit(value)
+        host = (parts.hostname or "").rstrip(".").lower()
+        port = parts.port
+    except ValueError:
+        return False
+    return (
+        parts.scheme == "https"
+        and parts.username is None
+        and parts.password is None
+        and port in (None, 443)
+        and host == "github.com"
+        and bool(re.match(r"^/[^/]+/[^/]+/releases(?:/|$)", parts.path))
+    )
+
+
+def is_prerelease(title: str = "", tag: str = "") -> bool:
+    """Return True if a release title or tag indicates an rc, alpha, or beta prerelease."""
+    return bool(PRERELEASE_RE.search(title or "") or PRERELEASE_RE.search(tag or ""))
+
+
+def should_run_slow_lane(now: dt.datetime, force_slow: bool = False) -> bool:
+    """Slow Lane runs every 6 UTC hours or when explicitly forced."""
+    if now.utcoffset() is None:
+        raise ValueError("Pulse scan time must include a timezone")
+    return bool(force_slow) or now.astimezone(UTC).hour % 6 == 0
+
+
+def _candidate(name, title, summary, url, stamp, now, allow_github_release: bool = False):
+    allowed = public_url(url) or (allow_github_release and _is_github_release_url(url))
+    if stamp is None or not allowed:
         return None
     age = now - stamp
     if not dt.timedelta() <= age < dt.timedelta(hours=24):
@@ -150,7 +203,7 @@ def _field(element, path):
     return "".join(child.itertext()).strip() if child is not None else ""
 
 
-def _feed(name, url, now):
+def _feed(name, url, now, allow_github_release: bool = False, filter_prereleases: bool = False):
     root = ET.fromstring(_get(url))
     items = []
     if root.tag == ATOM + "feed":
@@ -159,14 +212,69 @@ def _feed(name, url, now):
                          if e.get("rel", "alternate") == "alternate" and e.get("type") in (None, "text/html")), "")
             if name == "arXiv" and link.startswith("http://arxiv.org/"):
                 link = "https://" + link[len("http://"):]
-            items.append(_candidate(name, _field(entry, ATOM + "title"),
+            title = _field(entry, ATOM + "title")
+            entry_id = _field(entry, ATOM + "id")
+            tag = entry_id.rsplit("/", 1)[-1] if "/" in entry_id else entry_id
+            if not tag and "/releases/tag/" in link:
+                tag = link.rsplit("/releases/tag/", 1)[-1]
+            if filter_prereleases and is_prerelease(title, tag):
+                continue
+            published_raw = _field(entry, ATOM + "published")
+            if not published_raw and allow_github_release:
+                published_raw = _field(entry, ATOM + "updated")
+            items.append(_candidate(name, title,
                                     _field(entry, ATOM + "summary") or _field(entry, ATOM + "content"),
-                                    link, _published(_field(entry, ATOM + "published")), now))
+                                    link, _published(published_raw), now,
+                                    allow_github_release=allow_github_release))
     else:
         for entry in root.findall("./channel/item"):
             items.append(_candidate(name, _field(entry, "title"), _field(entry, "description"),
-                                    _field(entry, "link"), _published(_field(entry, "pubDate")), now))
+                                    _field(entry, "link"), _published(_field(entry, "pubDate")), now,
+                                    allow_github_release=allow_github_release))
     return [item for item in items if item]
+
+
+def _hf_trending(kind: str, url: str, now: dt.datetime) -> list[dict]:
+    label = "Hugging Face Trending Models" if kind == "models" else "Hugging Face Trending Spaces"
+    prefix = "https://huggingface.co/" if kind == "models" else "https://huggingface.co/spaces/"
+    items = []
+    for row in json.loads(_get(url)):
+        if not isinstance(row, dict):
+            continue
+        item_id = (row.get("id") or "").strip()
+        if not item_id or "/" not in item_id:
+            continue
+        stamp = _published(row.get("lastModified") or row.get("createdAt"))
+        tags = row.get("pipeline_tag") or ""
+        score = row.get("trendingScore")
+        summary_parts = [f"Trending {kind[:-1]} on Hugging Face"]
+        if isinstance(tags, str) and tags:
+            summary_parts.append(f"({tags})")
+        if isinstance(score, (int, float)):
+            summary_parts.append(f"score {score}")
+        item = _candidate(label, item_id, " ".join(summary_parts) + ".", prefix + item_id, stamp, now)
+        if item:
+            items.append(item)
+    return items
+
+
+def _hn_show_ai(now: dt.datetime) -> list[dict]:
+    items = []
+    for hit in json.loads(_get(FAST_HN_SHOW_AI)).get("hits", []):
+        if not isinstance(hit, dict):
+            continue
+        thread_id = hit.get("objectID")
+        title = _clean(hit.get("title"))
+        summary = _clean(hit.get("story_text"))
+        if not str(thread_id or "").isdigit() or not title:
+            continue
+        stamp = _published(hit.get("created_at"))
+        target_url = "https://news.ycombinator.com/item?id=" + str(thread_id)
+        item = _candidate("Show HN", title, summary, target_url, stamp, now)
+        if item:
+            points = hit.get("points")
+            items.append({**item, "points": points if type(points) is int else 0})
+    return items
 
 
 def _papers(now):
@@ -232,17 +340,36 @@ def _hacker_news(now):
     return items
 
 
-def fetch_candidates(now: dt.datetime) -> list[dict]:
-    """Read independent feeds in parallel using a common, timezone-aware scan time."""
+def fetch_candidates(now: dt.datetime, force_slow: bool = False) -> list[dict]:
+    """Read Fast Lane hourly and Slow Lane every 6 UTC hours (or when force_slow=True)."""
     if now.utcoffset() is None:
         raise ValueError("Pulse scan time must include a timezone")
     now = now.astimezone(UTC)
+    run_slow = should_run_slow_lane(now, force_slow=force_slow)
+    max_workers = (
+        len(FAST_RSS_FEEDS) + len(FAST_GITHUB_ATOM_FEEDS) + 3
+        + (len(NEWS_FEEDS) + 3 if run_slow else 0)
+    )
     items = []
-    with ThreadPoolExecutor(max_workers=len(NEWS_FEEDS) + 3) as pool:
-        jobs = {name: pool.submit(_feed, name, url, now) for name, url in NEWS_FEEDS.items()}
-        jobs["arXiv"] = pool.submit(_feed, "arXiv", ARXIV_FEED, now)
-        jobs["Hugging Face Papers"] = pool.submit(_papers, now)
-        jobs["Hacker News"] = pool.submit(_hacker_news, now)
+    with ThreadPoolExecutor(max_workers=max_workers) as pool:
+        jobs = {}
+        # Fast Lane (runs every hour)
+        jobs["HF Trending Models"] = pool.submit(_hf_trending, "models", FAST_HF_MODELS, now)
+        jobs["HF Trending Spaces"] = pool.submit(_hf_trending, "spaces", FAST_HF_SPACES, now)
+        jobs["Show HN AI"] = pool.submit(_hn_show_ai, now)
+        for name, url in FAST_RSS_FEEDS.items():
+            jobs[name] = pool.submit(_feed, name, url, now)
+        for name, url in FAST_GITHUB_ATOM_FEEDS.items():
+            jobs[name] = pool.submit(_feed, name, url, now, True, True)
+
+        # Slow Lane (runs every 6 UTC hours or when --force-slow is set)
+        if run_slow:
+            for name, url in NEWS_FEEDS.items():
+                jobs[name] = pool.submit(_feed, name, url, now)
+            jobs["arXiv"] = pool.submit(_feed, "arXiv", ARXIV_FEED, now)
+            jobs["Hugging Face Papers"] = pool.submit(_papers, now)
+            jobs["Hacker News"] = pool.submit(_hacker_news, now)
+
         for name, job in jobs.items():
             try:
                 fresh = job.result()

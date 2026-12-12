@@ -13,6 +13,7 @@ Loop Stages:
 
 from __future__ import annotations
 
+import argparse
 import datetime as dt
 import json
 import os
@@ -397,6 +398,13 @@ Return strict JSON:
     return heuristic_pick(candidates)
 
 
+GITHUB_HOST_RE = re.compile(r"\b(?:[a-z0-9-]+\.)*github(?:usercontent|assets)?\.(?:com|io)\b", re.IGNORECASE)
+
+
+def _is_public_non_github_url(url: str) -> bool:
+    return isinstance(url, str) and url.startswith("https://") and not GITHUB_HOST_RE.search(url)
+
+
 def build_llms_txt(signal: dict, pulse: dict | None = None) -> str:
     pulse_lines = ""
     if isinstance(pulse, dict) and isinstance(pulse.get("stories"), list) and pulse["stories"]:
@@ -406,15 +414,19 @@ def build_llms_txt(signal: dict, pulse: dict | None = None) -> str:
             header_meta += f"\n- **Edition Pattern:** {theme}"
         rows = []
         for s in pulse["stories"][:5]:
+            if not _is_public_non_github_url(s.get("source_url", "")):
+                continue
             rows.append(
                 f"{s['rank']}. **[{s['headline']}]({s['source_url']})** "
                 f"(*{s['category']}* · {s['source_name']} · Impact {s['impact_score']}) — {s['why_it_matters']}"
             )
-        pulse_lines = "\n## 24h AI Pulse (Top 5 Rolling Digest)\n" + header_meta + "\n" + "\n".join(rows) + "\n"
+        if rows:
+            pulse_lines = "\n## 24h AI Pulse (Top 5 Rolling Digest)\n" + header_meta + "\n" + "\n".join(rows) + "\n"
 
     labs_lines = "\n".join(
         f"- **[{lab['name']}]({lab['url']}):** {lab['focus']}" for lab in INTERACTIVE_LABS
     )
+    signal_url = signal["source_url"] if _is_public_non_github_url(signal.get("source_url", "")) else "https://billyloops.com/#signal"
 
     return f"""# Billy Loops
 
@@ -429,7 +441,7 @@ def build_llms_txt(signal: dict, pulse: dict | None = None) -> str:
 ## Live Autonomous Signal (Loop #{signal['loop_number']})
 - **Updated (UTC):** {signal['updated_at']}
 - **Category:** {normalize_category(str(signal['category']))}
-- **Watching:** [{signal['headline']}]({signal['source_url']}) ({signal['source_label']})
+- **Watching:** [{signal['headline']}]({signal_url}) ({signal['source_label']})
 - **Builder Note:** {signal['builder_note']}
 {pulse_lines}
 ## Quick experiments
@@ -488,7 +500,7 @@ def build_agent_card(signal: dict, pulse: dict | None = None) -> dict:
             "headline": signal["headline"],
             "builder_note": signal["builder_note"],
             "source_label": signal["source_label"],
-            "source_url": signal["source_url"],
+            "source_url": signal["source_url"] if _is_public_non_github_url(signal.get("source_url", "")) else "https://billyloops.com/#signal",
         },
     }
     if isinstance(pulse, dict) and isinstance(pulse.get("stories"), list) and pulse["stories"]:
@@ -508,6 +520,7 @@ def build_agent_card(signal: dict, pulse: dict | None = None) -> dict:
                     "published_at": s["published_at"],
                 }
                 for s in pulse["stories"][:5]
+                if _is_public_non_github_url(s.get("source_url", ""))
             ],
         }
     return card
@@ -515,7 +528,7 @@ def build_agent_card(signal: dict, pulse: dict | None = None) -> dict:
 
 def build_json_feed(signal: dict, pulse: dict | None = None) -> dict:
     items: list[dict] = []
-    if signal.get("headline") and signal.get("source_url"):
+    if signal.get("headline") and _is_public_non_github_url(signal.get("source_url", "")):
         items.append(
             {
                 "id": f"https://billyloops.com/#signal-loop-{signal.get('loop_number', 1)}",
@@ -530,6 +543,8 @@ def build_json_feed(signal: dict, pulse: dict | None = None) -> dict:
     if isinstance(pulse, dict) and isinstance(pulse.get("stories"), list):
         scan_stamp = pulse.get("updated_at", "")
         for s in pulse["stories"][:5]:
+            if not _is_public_non_github_url(s.get("source_url", "")):
+                continue
             items.append(
                 {
                     "id": f"https://billyloops.com/#pulse-{scan_stamp}-rank-{s['rank']}",
@@ -689,21 +704,57 @@ def update_signal() -> int:
     return 0
 
 
-def main() -> int:
-    if "--sync-beacons" in sys.argv[1:]:
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Billy Loops Autonomous Signal & 24h Pulse Loop")
+    parser.add_argument("--sync-beacons", action="store_true", help="Only resync llms.txt, agent.json, and feed.json")
+    parser.add_argument("--force-slow", action="store_true", help="Force Slow Lane sources to run regardless of UTC hour")
+    parser.add_argument("--force", action="store_true", help="Bypass pre-Gemini source_hash gate and force refresh")
+    return parser.parse_args(argv)
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = parse_args(argv)
+    if args.sync_beacons:
         sync_agent_beacons()
         print("[ok] Synchronized llms.txt, .well-known/agent.json, and feed.json.")
         return 0
+
+    if __package__:
+        from .pulse_curate import compute_source_hash, previous_source_hash, refresh_pulse
+        from .pulse_sources import fetch_candidates
+    else:
+        from pulse_curate import compute_source_hash, previous_source_hash, refresh_pulse
+        from pulse_sources import fetch_candidates
+
+    now_utc = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
+    scout_raw = os.environ.get("SCOUT_JSON", "").strip()
+    candidates = None
+    source_hash = None
+    try:
+        candidates = fetch_candidates(now_utc, force_slow=args.force_slow)
+        source_hash = compute_source_hash(candidates)
+        prev_pulse = load_json_file(PULSE_PATH)
+        prev_hash = previous_source_hash(prev_pulse)
+        if not scout_raw and not args.force and prev_hash and source_hash == prev_hash:
+            print("No new signals -- skipping Gemini & commit")
+            return 0
+    except Exception as exc:
+        print(f"[warn] Pre-Gemini Pulse fetch failed; continuing with fallback: {exc}", file=sys.stderr)
+
     # The Pulse runs on its own clock, including when Loop Scout holds the signal.
     result = update_signal()
     if result == 0:
         try:
-            if __package__:
-                from .pulse_curate import refresh_pulse
-            else:
-                from pulse_curate import refresh_pulse
             key = os.environ.get("GEMINI_API_KEY", "").strip()
-            refresh_pulse(PULSE_PATH, (lambda prompt: call_gemini_json(key, prompt)) if key else None)
+            refresh_pulse(
+                PULSE_PATH,
+                (lambda prompt: call_gemini_json(key, prompt)) if key else None,
+                candidates=candidates,
+                source_hash=source_hash,
+                force=args.force,
+                force_slow=args.force_slow,
+                now=now_utc,
+            )
         except Exception as exc:
             print(f"[warn] Pulse scan unavailable; preserving the last scan: {exc}", file=sys.stderr)
         sync_agent_beacons()

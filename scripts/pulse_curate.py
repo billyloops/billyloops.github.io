@@ -1,6 +1,7 @@
 """Pick, edit and publish the rolling AI news scan using only the standard library."""
 
 import datetime as dt
+import hashlib
 import json
 import math
 import re
@@ -427,6 +428,29 @@ def write_json(path, payload):
         draft.replace(path)
 
 
+def compute_source_hash(candidates) -> str:
+    """Compute a deterministic SHA-256 digest over sorted, normalized candidate URLs/IDs."""
+    normalized = set()
+    for item in candidates or ():
+        if not isinstance(item, dict):
+            continue
+        raw = item.get("url") or item.get("id") or ""
+        if not isinstance(raw, str) or not raw.strip():
+            continue
+        normalized.add(raw.strip().lower().rstrip("/"))
+    digest_input = "\n".join(sorted(normalized)).encode("utf-8")
+    return hashlib.sha256(digest_input).hexdigest()
+
+
+def previous_source_hash(existing) -> str:
+    if not isinstance(existing, dict):
+        return ""
+    meta = existing.get("meta")
+    if isinstance(meta, dict) and isinstance(meta.get("source_hash"), str):
+        return meta["source_hash"].strip()
+    return ""
+
+
 def write_pulse(path, payload):
     if not payload["stories"]:
         print("[info] No dated news in this window; keeping the previous Pulse scan.")
@@ -435,7 +459,16 @@ def write_pulse(path, payload):
     return True
 
 
-def refresh_pulse(path, ask=None):
+def refresh_pulse(
+    path,
+    ask=None,
+    *,
+    candidates=None,
+    source_hash: str | None = None,
+    force: bool = False,
+    force_slow: bool = False,
+    now: dt.datetime | None = None,
+) -> bool:
     path = Path(path)
     previous_urls = []
     existing = None
@@ -446,11 +479,22 @@ def refresh_pulse(path, ask=None):
                 previous_urls = [s.get("source_url", "") for s in existing["stories"] if isinstance(s, dict)]
         except (OSError, ValueError):
             previous_urls = []
-    candidates = fetch_candidates(dt.datetime.now(UTC))
-    payload = curate_pulse(candidates, dt.datetime.now(UTC), ask, previous_urls=previous_urls)
+    scan_time = (now or dt.datetime.now(UTC)).astimezone(UTC)
+    if candidates is None:
+        candidates = fetch_candidates(scan_time, force_slow=force_slow)
+    current_hash = source_hash if source_hash is not None else compute_source_hash(candidates)
+    prev_hash = previous_source_hash(existing)
+    if not force and prev_hash and current_hash == prev_hash:
+        print("No new signals -- skipping Gemini & commit")
+        return False
+    payload = curate_pulse(candidates, scan_time, ask, previous_urls=previous_urls)
+    if candidates:
+        payload["meta"] = {**(payload.get("meta") or {}), "source_hash": current_hash}
     if write_pulse(path, payload):
         try:
             write_archive(path.with_name("pulse_archive.json"), existing, payload)
         except (OSError, ValueError) as exc:
             print(f"[warn] Could not update Pulse archive: {exc}", file=sys.stderr)
         print(f"[ok] 24h Pulse: {len(payload['stories'])} distinct stories.")
+        return True
+    return False
