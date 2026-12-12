@@ -1,0 +1,45 @@
+#labNotebook.sharing > :not(#bookDiscovery) { display: none; }
+.discovery-head, #bookDiscovery figcaption, .discovery-private {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.discovery-head { border-bottom: var(--rule); padding-bottom: 20px; margin-bottom: 28px; }
+#discoveryTitle { font: 580 clamp(30px,3.5vw,46px)/1.12 Inter,sans-serif; letter-spacing: -.055em; outline: none; }
+.discovery-layout { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(285px, 1fr); gap: 26px; align-items: start; }
+#bookDiscovery figure { min-width: 0; margin: 0; }
+#discoveryArt { display: block; width: 100%; height: auto; aspect-ratio: 16/9; border: var(--rule); border-radius: 17px; }
+#bookDiscovery figcaption {
+  padding: 14px 2px; color: #adbbce; font: 12px/1.5 'JetBrains Mono',monospace;
+}
+#bookDiscovery details { border-top: var(--rule); }
+#bookDiscovery summary { cursor: pointer; color: #c5d3e6; line-height: 44px; font-weight: 510; font-size: 13px; }
+#bookDiscovery details p { white-space: pre-wrap; overflow-wrap: anywhere; color: #d4deea; padding-bottom: 14px; }
+.discovery-tools {
+  background: linear-gradient(145deg,#161b24,#0f131b); padding: 24px; border-radius: 17px; border: var(--rule);
+  display: grid; gap: 12px;
+}
+#labNotebook .discovery-tools p { color: #b5c3d6; line-height: 1.55; margin-bottom: 6px; }
+#labNotebook .discovery-tools button { width: 100%; min-height: 48px; }
+#labNotebook #discoveryCopy { color: #081219; background: #e4f5fc; font-weight: 650; }
+#labNotebook #discoveryCopy:hover { background: var(--tone-signal); }
+#labNotebook #discoveryStatus { margin: 0; color: var(--tone-signal); font-size: 13px; }
+#discoveryStatus:empty { display: none; }
+.discovery-private { margin-top: 5px; padding-top: 17px; border-top: var(--rule); color: #b5c3d6; font-size: 13px; justify-content: start; }
+.discovery-private svg { color: var(--tone-slam); }
+#labNotebook .book-entry .discovery-open { margin-right: auto; }
+@media (max-width: 1000px) {
+  #labNotebook .book-entry > .book-actions button { padding-inline: 10px; }
+}
+@media (max-width: 800px) {
+  .discovery-head { flex-direction: column-reverse; align-items: start; gap: 16px; padding-bottom: 14px; margin-bottom: 16px; }
+  .discovery-layout { grid-template-columns: minmax(0,1fr); gap: 10px; }
+  #discoveryArt { border-radius: 11px; }
+  #bookDiscovery figcaption { font-size: 11px; padding: 9px 1px; }
+  .discovery-tools { padding: 17px; gap: 10px; }
+  #labNotebook .discovery-tools h3 { font-size: 20px; }
+  #labNotebook .discovery-tools p { margin: 0; }
+  .discovery-private { padding-top: 13px; }
+}
+@media (max-width: 400px) {
+  #labNotebook .book-entry > .book-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  #labNotebook .book-entry .discovery-open { margin-right: 0; }
+}

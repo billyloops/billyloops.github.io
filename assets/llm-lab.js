@@ -3,6 +3,8 @@ import { attention, distribution, sample } from './llm-math.js';
 import { experiments, experimentOptions, describeRun } from './pulse-experiments.js';
 import { LlmView, HEAD_NAMES, drawAttention } from './llm-view.js';
 
+import { replaySuffix } from './discovery-link.js';
+
 const maxSteps = 24;
 const maxForkSteps = 8;
 
@@ -88,7 +90,7 @@ export function initLlmLab({motionAllowed, playSound, onStateChange}) {
   };
   view.setSnapshotState(() => state);
   let base = PRESETS[0].text, presetIndex = 0, steps = 0, logits = [];
-  let defaultFocus = -1, customFocus = false;
+  let defaultFocus = -1, customFocus = false, replaying = false;
   let active = false, moving = false, touring = false, generating = false, clipTour = false;
   let frame = 0, tourAt = 0, generateAt = 0, fpsSince = 0, frameCount = 0;
 
@@ -439,11 +441,16 @@ export function initLlmLab({motionAllowed, playSound, onStateChange}) {
     if (notify) onStateChange?.();
   }
 
+  function runState() {
+    const {prompt, head, focus, temperature, topP, selection, forkOpen, fork} = state;
+    return {base, steps, prompt, head, focus, temperature, topP, selection,
+      forkOpen, forkSteps: fork.steps, forkRun: fork.run, exercise, ran};
+  }
+
   function captureRun() {
     if (!state.tokens.length) return null;
-    const {prompt, head, focus, temperature, topP, selection, forkOpen, fork} = state;
-    const run = {base, steps, prompt, head, focus, temperature, topP, selection,
-      forkOpen, forkSteps: fork.steps, forkRun: fork.run, exercise, ran};
+    const {prompt, head, temperature, topP, forkOpen, fork} = state;
+    const run = runState();
     const best = state.rows[0];
     const details = [], bars = [];
     if (ran) {
@@ -502,6 +509,13 @@ export function initLlmLab({motionAllowed, playSound, onStateChange}) {
 
   function applyOptions(opts = {}) {
     if (!opts || typeof opts !== 'object') return;
+    replaying = false;
+    if (opts.replay) {
+      restoreRun(opts.replay);
+      replaying = true;
+      hint.textContent = 'Shared experiment. Change a setting to try your own version.';
+      return;
+    }
     if (opts.savedRun) return restoreRun(opts.savedRun);
     showExercise(typeof opts.prompt === 'string' && opts.prompt.trim() ? opts.exercise : null);
     if (exercise) {
@@ -561,6 +575,7 @@ export function initLlmLab({motionAllowed, playSound, onStateChange}) {
   }
 
   function hashSuffix() {
+    if (replaying && state.tokens.length) return replaySuffix(runState());
     const parts = [];
     const clean = state.prompt.trim();
     if (clean && (exercise || clean !== PRESETS[0].text)) {
@@ -590,6 +605,7 @@ export function initLlmLab({motionAllowed, playSound, onStateChange}) {
       state.fork.steps++;
     }
     updateFork();
+    if (replaying) onStateChange?.();
     playSound('tick');
     if (generating && state.fork.steps >= maxForkSteps) {
       generating = false;

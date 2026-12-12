@@ -778,6 +778,7 @@
   <link rel="stylesheet" href="assets/lab-notebook.css" />
   <link rel="stylesheet" href="assets/notebook-compare.css" />
   <link rel="stylesheet" href="assets/notebook-backup.css" />
+  <link rel="stylesheet" href="assets/discovery.css" />
   <link rel="stylesheet" href="assets/ai-pulse.css" />
   <link rel="stylesheet" href="assets/pulse-archive.css" />
 </head>
@@ -1334,6 +1335,7 @@
   <script type="module">
     import { initHeroShader } from "./assets/hero-shader.js";
     import { initLab } from "./assets/lab.js";
+    import { readReplay } from "./assets/discovery-link.js";
     import { initLabShare, syncLabShareLinks } from "./assets/lab-share.js";
     import { copyText, initPalette, paletteShortcut } from "./assets/cmd-palette.js";
     import { initSignalArchive, publicSource } from "./assets/signal-archive.js";
@@ -1393,6 +1395,10 @@
         const amp = raw.indexOf('&');
         const mode = amp === -1 ? raw : raw.slice(0, amp);
         const params = amp === -1 ? new URLSearchParams('') : new URLSearchParams(raw.slice(amp + 1));
+        if (mode === 'llm' && params.has('replay')) {
+          const replay = readReplay(params);
+          if (replay) return {mode, options: {replay}};
+        }
         const prompt = params.get('prompt');
         const tok = params.has('tok') ? Number(params.get('tok')) : null;
         const head = params.has('head') ? Number(params.get('head')) : null;

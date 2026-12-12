@@ -7,7 +7,7 @@ export const labs = {llm: 'LLM', evolve: 'Evolve', swarm: 'Swarm', slam: 'SLAM',
 const text = (value, max) => typeof value === 'string' && value.length <= max;
 const within = (n, min, max) => Number.isFinite(n) && n >= min && n <= max;
 const integer = (n, min, max) => Number.isInteger(n) && within(n, min, max);
-function validRun(r) {
+export function validRun(r) {
   return r && text(r.base, 180) && text(r.prompt, 4096) && r.prompt.trim() &&
     integer(r.head, 0, 3) && integer(r.focus, 0, 4096) &&
     integer(r.steps, 0, 24) && within(r.temperature, 0.1, 1.8) && within(r.topP, 0.2, 1) &&

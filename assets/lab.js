@@ -1,6 +1,7 @@
 import { initArmLab } from './ik-lab.js';
 import { initSwarmLab } from './swarm-lab.js';
 import { initNotebook } from './lab-notebook.js';
+import { replaySuffix } from './discovery-link.js';
 import { initLabNotes } from './lab-notes.js';
 
 export function initLab({motionAllowed, onVisibilityChange, onViewChange, playSound}) {
@@ -11,6 +12,7 @@ export function initLab({motionAllowed, onVisibilityChange, onViewChange, playSo
 
   function serializePending(opts) {
     if (!opts) return '';
+    if (opts.replay) return replaySuffix(opts.replay);
     const parts = [];
     if (typeof opts.prompt === 'string' && opts.prompt.trim()) {
       parts.push('prompt=' + encodeURIComponent(opts.prompt.trim().slice(0, 140)));
@@ -36,7 +38,7 @@ export function initLab({motionAllowed, onVisibilityChange, onViewChange, playSo
         if (!opts) return;
         if (sim?.applyOptions) sim.applyOptions(opts);
         else if (sim?.setPrompt && opts.prompt) sim.setPrompt(opts.prompt);
-        else pendingOptions = {...(pendingOptions || {}), ...opts};
+        else pendingOptions = opts.replay || pendingOptions?.replay ? opts : {...(pendingOptions || {}), ...opts};
       },
       setPrompt(text) {
         this.applyOptions({prompt: text});

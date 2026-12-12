@@ -88,6 +88,7 @@ export function initNotebook(dialog, {sync, restore}) {
         <div id="bookList"></div>
       </section>
     </div>
+    <section id="bookDiscovery" aria-labelledby="discoveryTitle" hidden></section>
     <section id="bookBackup" aria-labelledby="backupTitle" hidden></section>
     <section id="bookCompare" aria-labelledby="pairTitle" hidden></section>`;
   const list = id('bookList'), search = id('bookSearch'), note = id('bookNote');
@@ -196,6 +197,37 @@ export function initNotebook(dialog, {sync, restore}) {
     }
   });
 
+  const discovery = id('bookDiscovery');
+  let closeDiscovery;
+  async function shareEntry(entry, trigger) {
+    const request = ++viewRequest;
+    try {
+      const {showDiscovery} = await import('./notebook-discovery.js');
+      if (request !== viewRequest || book.hidden) return;
+      const top = dialog.scrollTop;
+      closeDiscovery = (closing = false) => {
+        closeDiscovery = null;
+        discovery.hidden = true;
+        discovery.replaceChildren();
+        book.classList.remove('sharing');
+        dialog.setAttribute('aria-labelledby', 'bookTitle');
+        if (closing) return;
+        dialog.scrollTop = top;
+        trigger.focus({preventScroll: true});
+      };
+      book.classList.add('sharing');
+      discovery.hidden = false;
+      dialog.setAttribute('aria-labelledby', 'discoveryTitle');
+      dialog.scrollTop = 0;
+      await showDiscovery(discovery, entry, () => closeDiscovery());
+    } catch {
+      if (request !== viewRequest || book.hidden) return;
+      closeDiscovery?.();
+      status.textContent = 'Couldn’t open the share preview. Your entry is still saved.';
+      dialog.scrollTop = 0;
+    }
+  }
+
   function page(saved) {
     book.dataset.page = saved ? 'saved' : 'current';
     id('bookCurrent').setAttribute('aria-pressed', String(!saved));
@@ -272,7 +304,8 @@ export function initNotebook(dialog, {sync, restore}) {
       more.setAttribute('aria-expanded', String(!panel.hidden));
     });
     more.setAttribute('aria-expanded', 'false');
-    actions.append(more);
+    const share = action('Share', () => shareEntry(entry, share), 'discovery-open');
+    actions.append(more, share);
     if (entry.run) {
       const pick = action('Compare', () => choose(entry, pick));
       pick.dataset.compare = entry.id;
@@ -391,6 +424,7 @@ export function initNotebook(dialog, {sync, restore}) {
 
   function hide(resume) {
     if (book.hidden) return;
+    closeDiscovery?.(true);
     closeBackup?.(true);
     leaveComparison(false);
     book.hidden = true;
@@ -433,7 +467,8 @@ export function initNotebook(dialog, {sync, restore}) {
     hide,
     dismiss() {
       if (book.hidden) return false;
-      if (closeBackup) closeBackup();
+      if (closeDiscovery) closeDiscovery();
+      else if (closeBackup) closeBackup();
       else if (!compare.hidden) leaveComparison();
       else if (anchor) selectFirst(null);
       else hide(true);
