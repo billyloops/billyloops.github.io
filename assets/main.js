@@ -1,11 +1,11 @@
 import { initLab } from './lab.js';
 import { readReplay } from './discovery-link.js';
 import { initLabShare, syncLabShareLinks } from './lab-share.js';
-import { initPalette } from './cmd-palette.js';
+import { initPalette } from './cmd-palette.js?v=audio2';
 import { initSignalArchive, publicSource } from './signal-archive.js';
-import { initPulse } from './ai-pulse.js';
+import { initPulse } from './ai-pulse.js?v=audio2';
 
-import { initStudio } from './studio.js';
+import { initStudio } from './studio.js?v=audio2';
 const by = (name) => document.getElementById(name);
 const signal = by('statusPopover'),
   statusToggle = by('statusToggle');
@@ -90,11 +90,11 @@ const palette = initPalette({
   },
   toggleBriefing: () => pulse.toggleBriefing(),
   downloadPulseCard: () => pulse.downloadCard(),
-  toggleSound: studio.toggleSound,
+  toggleSound: studio.toggleMusic,
   toggleSfx: studio.toggleSfx,
   toggleMotion: () => by('motionToggle').click(),
-  soundOn: () => by('soundToggle').getAttribute('aria-pressed') === 'true',
-  sfxOn: () => by('effects').checked,
+  soundOn: () => by('music').checked && Number(by('volume').value) > 0,
+  sfxOn: () => by('effects').checked && Number(by('volume').value) > 0,
   motionOn: motionAllowed,
   openX: () => by('xDockLink').click(),
   email: 'billy@billyloops.com',

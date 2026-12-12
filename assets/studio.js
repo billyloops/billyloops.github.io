@@ -1,6 +1,7 @@
+import { initMixer } from './mixer.js';
 import { initQuickLabs } from './quick-labs.js';
 import { seedArt, colors, thumb } from './loop-art.js';
-import { loopAudio as audio } from './score.js';
+import { loopAudio as audio } from './score.js?v=audio2';
 import { copyText } from './clipboard.js';
 
 const $ = (s) => document.querySelector(s),
@@ -61,55 +62,7 @@ export function initStudio({ openFull, openFullBook, openSignal, notify, onMotio
     system = matchMedia('(prefers-reduced-motion: reduce)');
   const enabled = () => !system.matches && read('studio.motion', true) !== false;
   let motion = enabled();
-  const music = by('music'),
-    fx = by('effects'),
-    vol = by('volume'),
-    sound = by('soundToggle');
-  let mix = read('studio.mix', {}),
-    ducked = false,
-    revision = 0;
-  if (typeof mix.music !== 'boolean' || typeof mix.effects !== 'boolean' || !(mix.music || mix.effects))
-    mix = { music: true, effects: true };
-  vol.value = read('studio.volume', 55);
-  music.checked = fx.checked = false;
-  function display() {
-    const on = music.checked || fx.checked;
-    sound.setAttribute('aria-pressed', String(on));
-    sound.lastElementChild.textContent = on ? 'Sound on' : 'Sound off';
-  }
-  async function apply(sample = false) {
-    const version = ++revision;
-    display();
-    const ok = await audio.set(music.checked, fx.checked, ducked ? 0 : Number(vol.value) / 100);
-    if (version !== revision) return;
-    if (!ok) {
-      music.checked = fx.checked = false;
-      display();
-      await audio.set(false, false);
-      by('audioInfo').textContent = 'Audio is unavailable in this browser.';
-      notify('Audio is unavailable in this browser.');
-      return;
-    }
-    if (music.checked || fx.checked) {
-      mix = { music: music.checked, effects: fx.checked };
-      write('studio.mix', mix);
-      if (sample) audio.ping(1);
-    }
-  }
-  function toggleSound() {
-    const off = !music.checked && !fx.checked;
-    music.checked = off && mix.music;
-    fx.checked = off && mix.effects;
-    return apply(off);
-  }
-  sound.onclick = toggleSound;
-  fx.onchange = () => apply(true);
-  music.onchange = () => apply();
-  vol.oninput = () => {
-    write('studio.volume', Number(vol.value));
-    apply();
-  };
-  display();
+  const mixer = initMixer({ by, read, write, audio, notify });
   const quickKey = 'quick.runs.v1';
   const stored = read(quickKey, []);
   const saved = Array.isArray(stored)
@@ -346,14 +299,6 @@ export function initStudio({ openFull, openFullBook, openSignal, notify, onMotio
     openBook: showBook,
     motion: () => motion,
     ping: audio.ping,
-    toggleSound,
-    duck(value) {
-      ducked = value;
-      apply();
-    },
-    toggleSfx() {
-      fx.checked = !fx.checked;
-      return apply(true);
-    },
+    ...mixer,
   };
 }
