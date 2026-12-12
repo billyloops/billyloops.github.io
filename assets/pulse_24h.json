@@ -1,85 +1,120 @@
 {
-  "updated_at": "2026-12-12T17:54:13Z",
-  "next_scan_at": "2026-12-12T18:17:00Z",
-  "edition_theme": "Exploring new agent hardware tools, live inference stacks, and browser-based models built by developers.",
+  "updated_at": "2026-12-12T18:53:07Z",
+  "next_scan_at": "2026-12-13T00:17:00Z",
+  "edition_theme": "Today's scan covers native multimodal models, browser-based inference, and emerging hardware safety pushes.",
   "stories": [
     {
       "rank": 1,
-      "headline": "Zerogravity: A Rust Inference Stack Programmable by Agents",
-      "what_happened": "A developer shared Zerogravity, a Rust-built inference stack designed so agents can live-program and optimize layers during operation.",
-      "why_it_matters": "Watch for how agents dynamically manage runtime metrics and swap configurations in production.",
-      "category": "AI Tools",
-      "impact_score": 75,
-      "lab_prompt": "Write a Rust function that lets an autonomous agent modify inference stack layers during",
-      "accent": "emerald",
+      "headline": "OpenAI releases flagship model with native audio and video",
+      "what_happened": "OpenAI announced GPT-6.3 Astra, its new efficient model that processes video and audio directly without converting them to transcripts first.",
+      "why_it_matters": "Watch for improved speed and context retention in applications requiring real-time audio and visual stream processing.",
+      "category": "AI Models",
+      "impact_score": 92,
+      "lab_prompt": "To test native multimodal perception, prompt the model to describe specific visual details occurring within an incoming audio stream or",
+      "accent": "cobalt",
       "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50867179",
-      "published_at": "2026-12-12T17:01:02Z",
-      "age_hours": 0.8863
+      "source_name": "The Verge",
+      "source_url": "https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra",
+      "published_at": "2026-12-11T19:00:00Z",
+      "age_hours": 23.8852,
+      "media": {
+        "page": "https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra",
+        "slides": [
+          {
+            "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Screenshot-2026-12-11-at-1.36.25-PM.png?quality=90&strip=all&crop=0%2C3.9869775787268%2C100%2C92.026044842546&w=1200"
+          }
+        ]
+      }
     },
     {
       "rank": 2,
-      "headline": "Discussion on Evolution Strategies at Scale for LLM Fine-Tuning",
-      "what_happened": "A discussion on Lobsters highlighted a paper covering evolution strategies at scale for fine-tuning LLMs beyond reinforcement learning.",
-      "why_it_matters": "Evolution strategies offer an alternative fine-tuning paradigm worth tracking for model alignment.",
-      "category": "AI Research",
-      "impact_score": 65,
-      "lab_prompt": "Compared to traditional reinforcement learning, evolution strategies scale large language model fine-tuning by",
-      "accent": "violet",
-      "status": "holding",
-      "source_name": "Lobsters AI",
-      "source_url": "https://arxiv.org/abs/2509.24372",
-      "published_at": "2026-12-12T00:40:38Z",
-      "age_hours": 17.2263
+      "headline": "Google detector adds support for C2PA metadata checks",
+      "what_happened": "Google updated its SynthID Detector to spot C2PA content credentials, flagging AI-generated media and showing background details.",
+      "why_it_matters": "Developers should watch how content provenance standards integrate with existing watermarking tools for asset tracking.",
+      "category": "AI Tools",
+      "impact_score": 75,
+      "lab_prompt": "Analyze media metadata by writing a script that extracts C2PA credentials and checks them against verification APIs to",
+      "accent": "emerald",
+      "status": "new",
+      "source_name": "The Verge",
+      "source_url": "https://www.theverge.com/ai-artificial-intelligence/1055315/google-synthid-c2pa-ai-images-video",
+      "published_at": "2026-12-11T23:13:05Z",
+      "age_hours": 19.6672,
+      "media": {
+        "page": "https://www.theverge.com/ai-artificial-intelligence/1055315/google-synthid-c2pa-ai-images-video",
+        "slides": [
+          {
+            "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/google-c2pa-in-synthid-detector.jpg?quality=90&strip=all&crop=6.4924942016602%2C15.469156959248%2C86.228123474121%2C73.518077575083&w=1200"
+          }
+        ]
+      }
     },
     {
       "rank": 3,
-      "headline": "Browser-Based Private Email Drafting Aid Powered by Local Model",
-      "what_happened": "A developer shared a browser-based demo using a local 350M parameter model to convert terse notes into email drafts.",
-      "why_it_matters": "Running fine-tuned models directly in the browser improves privacy and removes server-side dependency.",
-      "category": "AI Models",
-      "impact_score": 70,
-      "lab_prompt": "Given a short messenger-style input note, generate a formal email draft that includes",
-      "accent": "cobalt",
-      "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50866433",
-      "published_at": "2026-12-12T15:38:51Z",
-      "age_hours": 2.2561
-    },
-    {
-      "rank": 4,
-      "headline": "Agent-hardware: Virtual Peripherals for Testing AI Agents",
-      "what_happened": "A developer released agent-hardware, providing virtual peripherals like displays and keyboards to help agents test hardware edge cases.",
-      "why_it_matters": "Virtualizing peripherals helps uncover hidden software bugs that standard mocked code misses.",
+      "headline": "Developer shares live programmable rust inference stack",
+      "what_happened": "A developer published Zerogravity, a Rust-built inference stack designed so running agents can optimize its layers live.",
+      "why_it_matters": "This allows agents to dynamically adjust prefix caches and model configurations based on runtime usage metrics.",
       "category": "AI Tools",
-      "impact_score": 72,
-      "lab_prompt": "To test edge cases without physical hardware peripherals, the virtual display environment emulates",
+      "impact_score": 81,
+      "lab_prompt": "Configure an agent to rewrite its own inference pipeline parameters in real time by adjusting cache sizes and",
       "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50865902",
-      "published_at": "2026-12-12T14:35:21Z",
-      "age_hours": 3.3144
+      "source_url": "https://news.ycombinator.com/item?id=50867179",
+      "published_at": "2026-12-12T17:01:02Z",
+      "age_hours": 1.868,
+      "media": {
+        "page": "https://github.com/abird-ai/zerogravity",
+        "slides": [
+          {
+            "url": "https://raw.githubusercontent.com/abird-ai/zerogravity/HEAD/docs/screenshots/cli.png"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/abird-ai/zerogravity/HEAD/docs/screenshots/web.png"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 4,
+      "headline": "Browser demo runs fine-tuned email drafting aid locally",
+      "what_happened": "A new browser demo runs a 350M parameter model locally to turn short messenger texts into complete email drafts.",
+      "why_it_matters": "Watch for local browser models enabling private client-side drafting without sending user data to external servers.",
+      "category": "AI Tools",
+      "impact_score": 68,
+      "lab_prompt": "To test local text expansion, write a brief prompt template that converts rough bullet points into a formal",
+      "accent": "emerald",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50866433",
+      "published_at": "2026-12-12T15:38:51Z",
+      "age_hours": 3.2377
     },
     {
       "rank": 5,
-      "headline": "Running AI Agents for Fifteen Days to Build a Video Codec",
-      "what_happened": "A creator published a project detailing the results of leaving autonomous AI agents running for fifteen days to build a video codec.",
-      "why_it_matters": "Long-running autonomous execution changes how developers approach complex multi-day engineering tasks.",
-      "category": "AI Agents",
-      "impact_score": 80,
-      "lab_prompt": "An autonomous agent spent fifteen consecutive days writing and debugging code to implement",
-      "accent": "cyan",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50866957",
-      "published_at": "2026-12-12T16:36:49Z",
-      "age_hours": 1.29
+      "headline": "Ex-safety staff lobby lawmakers to regulate frontier labs",
+      "what_happened": "Former safety employees from OpenAI and Anthropic are urging lawmakers to pass legislation slowing down frontier AI development.",
+      "why_it_matters": "External regulatory pressures could shift compliance requirements for teams building and deploying large-scale foundation models.",
+      "category": "AI Industry",
+      "impact_score": 84,
+      "lab_prompt": "Draft an AI governance policy framework that addresses internal lab safety pressures by outlining mandatory compliance steps for",
+      "accent": "amber",
+      "status": "new",
+      "source_name": "TechCrunch",
+      "source_url": "https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/",
+      "published_at": "2026-12-12T18:00:00Z",
+      "age_hours": 0.8852,
+      "media": {
+        "page": "https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/",
+        "slides": [
+          {
+            "url": "https://techcrunch.com/wp-content/uploads/2024/08/GettyImages-950173010.jpg?resize=1200,861"
+          }
+        ]
+      }
     }
   ],
   "meta": {
-    "source_hash": "c78332c4f0f36991c11d32b72c4bc525624ee29e632f11a805a47ea5a7bc50d1"
+    "source_hash": "64ab8b7afbadab04e7b28ce3132c25a59e91d81148ed2255a6d7214ccad17e65"
   }
 }

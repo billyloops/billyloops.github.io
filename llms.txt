@@ -8,20 +8,20 @@
 - **Focus Areas:** AI development, language and multimodal models, practical AI agents and tools, and interactive browser experiments.
 - **Status:** Trying new models and tools in public—sharing plain-English notes on what works, what surprised me, and what I want to build next.
 
-## Live Autonomous Signal (Loop #16)
-- **Updated (UTC):** 2026-12-12T17:54:14Z
+## Live Autonomous Signal (Loop #17)
+- **Updated (UTC):** 2026-12-12T18:53:08Z
 - **Category:** AI Models
-- **Watching:** [Video models often cheat at telling if time moves forward](https://huggingface.co/papers/2612.17284) (Hugging Face Papers)
-- **Builder Note:** A new check shows video models rely on hidden file compression clues rather than real physics to figure out if a video plays backward.
+- **Watching:** [Making AI video generators follow basic physics](https://arxiv.org/abs/2612.17344v1) (arXiv · cs.CV)
+- **Builder Note:** It helps video models generate more realistic motion by focusing on keyframes. It is a neat way to make AI physics more believable.
 
 ## 24h AI Pulse (Top 5 Rolling Digest)
-- **Scan Updated (UTC):** 2026-12-12T17:54:13Z
-- **Edition Pattern:** Exploring new agent hardware tools, live inference stacks, and browser-based models built by developers.
-1. **[Zerogravity: A Rust Inference Stack Programmable by Agents](https://news.ycombinator.com/item?id=50867179)** (*AI Tools* · Show HN · Impact 75) — Watch for how agents dynamically manage runtime metrics and swap configurations in production.
-2. **[Discussion on Evolution Strategies at Scale for LLM Fine-Tuning](https://arxiv.org/abs/2509.24372)** (*AI Research* · Lobsters AI · Impact 65) — Evolution strategies offer an alternative fine-tuning paradigm worth tracking for model alignment.
-3. **[Browser-Based Private Email Drafting Aid Powered by Local Model](https://news.ycombinator.com/item?id=50866433)** (*AI Models* · Show HN · Impact 70) — Running fine-tuned models directly in the browser improves privacy and removes server-side dependency.
-4. **[Agent-hardware: Virtual Peripherals for Testing AI Agents](https://news.ycombinator.com/item?id=50865902)** (*AI Tools* · Show HN · Impact 72) — Virtualizing peripherals helps uncover hidden software bugs that standard mocked code misses.
-5. **[Running AI Agents for Fifteen Days to Build a Video Codec](https://news.ycombinator.com/item?id=50866957)** (*AI Agents* · Show HN · Impact 80) — Long-running autonomous execution changes how developers approach complex multi-day engineering tasks.
+- **Scan Updated (UTC):** 2026-12-12T18:53:07Z
+- **Edition Pattern:** Today's scan covers native multimodal models, browser-based inference, and emerging hardware safety pushes.
+1. **[OpenAI releases flagship model with native audio and video](https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra)** (*AI Models* · The Verge · Impact 92) — Watch for improved speed and context retention in applications requiring real-time audio and visual stream processing.
+2. **[Google detector adds support for C2PA metadata checks](https://www.theverge.com/ai-artificial-intelligence/1055315/google-synthid-c2pa-ai-images-video)** (*AI Tools* · The Verge · Impact 75) — Developers should watch how content provenance standards integrate with existing watermarking tools for asset tracking.
+3. **[Developer shares live programmable rust inference stack](https://news.ycombinator.com/item?id=50867179)** (*AI Tools* · Show HN · Impact 81) — This allows agents to dynamically adjust prefix caches and model configurations based on runtime usage metrics.
+4. **[Browser demo runs fine-tuned email drafting aid locally](https://news.ycombinator.com/item?id=50866433)** (*AI Tools* · Show HN · Impact 68) — Watch for local browser models enabling private client-side drafting without sending user data to external servers.
+5. **[Ex-safety staff lobby lawmakers to regulate frontier labs](https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/)** (*AI Industry* · TechCrunch · Impact 84) — External regulatory pressures could shift compliance requirements for teams building and deploying large-scale foundation models.
 
 ## Guided missions
 - [Fool the Hand](https://billyloops.com/#mission=hand) teaches shortcut learning with a one-question classifier.

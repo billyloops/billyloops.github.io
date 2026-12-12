@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-12T18:53:07Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "OpenAI releases flagship model with native audio and video",
+          "what_happened": "OpenAI announced GPT-6.3 Astra, its new efficient model that processes video and audio directly without converting them to transcripts first.",
+          "why_it_matters": "Watch for improved speed and context retention in applications requiring real-time audio and visual stream processing.",
+          "source_name": "The Verge",
+          "lab_prompt": "To test native multimodal perception, prompt the model to describe specific visual details occurring within an incoming audio stream or",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 92,
+          "source_url": "https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra",
+          "published_at": "2026-12-11T19:00:00Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Google detector adds support for C2PA metadata checks",
+          "what_happened": "Google updated its SynthID Detector to spot C2PA content credentials, flagging AI-generated media and showing background details.",
+          "why_it_matters": "Developers should watch how content provenance standards integrate with existing watermarking tools for asset tracking.",
+          "source_name": "The Verge",
+          "lab_prompt": "Analyze media metadata by writing a script that extracts C2PA credentials and checks them against verification APIs to",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 75,
+          "source_url": "https://www.theverge.com/ai-artificial-intelligence/1055315/google-synthid-c2pa-ai-images-video",
+          "published_at": "2026-12-11T23:13:05Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Developer shares live programmable rust inference stack",
+          "what_happened": "A developer published Zerogravity, a Rust-built inference stack designed so running agents can optimize its layers live.",
+          "why_it_matters": "This allows agents to dynamically adjust prefix caches and model configurations based on runtime usage metrics.",
+          "source_name": "Show HN",
+          "lab_prompt": "Configure an agent to rewrite its own inference pipeline parameters in real time by adjusting cache sizes and",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 81,
+          "source_url": "https://news.ycombinator.com/item?id=50867179",
+          "published_at": "2026-12-12T17:01:02Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Browser demo runs fine-tuned email drafting aid locally",
+          "what_happened": "A new browser demo runs a 350M parameter model locally to turn short messenger texts into complete email drafts.",
+          "why_it_matters": "Watch for local browser models enabling private client-side drafting without sending user data to external servers.",
+          "source_name": "Show HN",
+          "lab_prompt": "To test local text expansion, write a brief prompt template that converts rough bullet points into a formal",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=50866433",
+          "published_at": "2026-12-12T15:38:51Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Ex-safety staff lobby lawmakers to regulate frontier labs",
+          "what_happened": "Former safety employees from OpenAI and Anthropic are urging lawmakers to pass legislation slowing down frontier AI development.",
+          "why_it_matters": "External regulatory pressures could shift compliance requirements for teams building and deploying large-scale foundation models.",
+          "source_name": "TechCrunch",
+          "lab_prompt": "Draft an AI governance policy framework that addresses internal lab safety pressures by outlining mandatory compliance steps for",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 84,
+          "source_url": "https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/",
+          "published_at": "2026-12-12T18:00:00Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-12T17:54:13Z",
       "stories": [
         {

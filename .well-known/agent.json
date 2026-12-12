@@ -60,68 +60,68 @@
     }
   ],
   "current_signal": {
-    "loop_number": 16,
-    "updated_at": "2026-12-12T17:54:14Z",
+    "loop_number": 17,
+    "updated_at": "2026-12-12T18:53:08Z",
     "category": "AI Models",
-    "headline": "Video models often cheat at telling if time moves forward",
-    "builder_note": "A new check shows video models rely on hidden file compression clues rather than real physics to figure out if a video plays backward.",
-    "source_label": "Hugging Face Papers",
-    "source_url": "https://huggingface.co/papers/2612.17284"
+    "headline": "Making AI video generators follow basic physics",
+    "builder_note": "It helps video models generate more realistic motion by focusing on keyframes. It is a neat way to make AI physics more believable.",
+    "source_label": "arXiv · cs.CV",
+    "source_url": "https://arxiv.org/abs/2612.17344v1"
   },
   "pulse_24h": {
-    "updated_at": "2026-12-12T17:54:13Z",
-    "next_scan_at": "2026-12-12T18:17:00Z",
-    "edition_theme": "Exploring new agent hardware tools, live inference stacks, and browser-based models built by developers.",
+    "updated_at": "2026-12-12T18:53:07Z",
+    "next_scan_at": "2026-12-13T00:17:00Z",
+    "edition_theme": "Today's scan covers native multimodal models, browser-based inference, and emerging hardware safety pushes.",
     "stories": [
       {
         "rank": 1,
+        "category": "AI Models",
+        "headline": "OpenAI releases flagship model with native audio and video",
+        "why_it_matters": "Watch for improved speed and context retention in applications requiring real-time audio and visual stream processing.",
+        "impact_score": 92,
+        "source_name": "The Verge",
+        "source_url": "https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra",
+        "published_at": "2026-12-11T19:00:00Z"
+      },
+      {
+        "rank": 2,
         "category": "AI Tools",
-        "headline": "Zerogravity: A Rust Inference Stack Programmable by Agents",
-        "why_it_matters": "Watch for how agents dynamically manage runtime metrics and swap configurations in production.",
+        "headline": "Google detector adds support for C2PA metadata checks",
+        "why_it_matters": "Developers should watch how content provenance standards integrate with existing watermarking tools for asset tracking.",
         "impact_score": 75,
+        "source_name": "The Verge",
+        "source_url": "https://www.theverge.com/ai-artificial-intelligence/1055315/google-synthid-c2pa-ai-images-video",
+        "published_at": "2026-12-11T23:13:05Z"
+      },
+      {
+        "rank": 3,
+        "category": "AI Tools",
+        "headline": "Developer shares live programmable rust inference stack",
+        "why_it_matters": "This allows agents to dynamically adjust prefix caches and model configurations based on runtime usage metrics.",
+        "impact_score": 81,
         "source_name": "Show HN",
         "source_url": "https://news.ycombinator.com/item?id=50867179",
         "published_at": "2026-12-12T17:01:02Z"
       },
       {
-        "rank": 2,
-        "category": "AI Research",
-        "headline": "Discussion on Evolution Strategies at Scale for LLM Fine-Tuning",
-        "why_it_matters": "Evolution strategies offer an alternative fine-tuning paradigm worth tracking for model alignment.",
-        "impact_score": 65,
-        "source_name": "Lobsters AI",
-        "source_url": "https://arxiv.org/abs/2509.24372",
-        "published_at": "2026-12-12T00:40:38Z"
-      },
-      {
-        "rank": 3,
-        "category": "AI Models",
-        "headline": "Browser-Based Private Email Drafting Aid Powered by Local Model",
-        "why_it_matters": "Running fine-tuned models directly in the browser improves privacy and removes server-side dependency.",
-        "impact_score": 70,
+        "rank": 4,
+        "category": "AI Tools",
+        "headline": "Browser demo runs fine-tuned email drafting aid locally",
+        "why_it_matters": "Watch for local browser models enabling private client-side drafting without sending user data to external servers.",
+        "impact_score": 68,
         "source_name": "Show HN",
         "source_url": "https://news.ycombinator.com/item?id=50866433",
         "published_at": "2026-12-12T15:38:51Z"
       },
       {
-        "rank": 4,
-        "category": "AI Tools",
-        "headline": "Agent-hardware: Virtual Peripherals for Testing AI Agents",
-        "why_it_matters": "Virtualizing peripherals helps uncover hidden software bugs that standard mocked code misses.",
-        "impact_score": 72,
-        "source_name": "Show HN",
-        "source_url": "https://news.ycombinator.com/item?id=50865902",
-        "published_at": "2026-12-12T14:35:21Z"
-      },
-      {
         "rank": 5,
-        "category": "AI Agents",
-        "headline": "Running AI Agents for Fifteen Days to Build a Video Codec",
-        "why_it_matters": "Long-running autonomous execution changes how developers approach complex multi-day engineering tasks.",
-        "impact_score": 80,
-        "source_name": "Show HN",
-        "source_url": "https://news.ycombinator.com/item?id=50866957",
-        "published_at": "2026-12-12T16:36:49Z"
+        "category": "AI Industry",
+        "headline": "Ex-safety staff lobby lawmakers to regulate frontier labs",
+        "why_it_matters": "External regulatory pressures could shift compliance requirements for teams building and deploying large-scale foundation models.",
+        "impact_score": 84,
+        "source_name": "TechCrunch",
+        "source_url": "https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/",
+        "published_at": "2026-12-12T18:00:00Z"
       }
     ]
   }
