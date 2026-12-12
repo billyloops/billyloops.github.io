@@ -1,466 +1,225 @@
 #pulse {
-  --paper: #f4f7ff;
-  --subtle: #aebbd1;
-  --line: #ffffff21;
-  --carbon-1: #0c1120;
-  --carbon-2: #10182b;
-  --carbon-3: #162039;
-  --pulse-accent: var(--tone-signal);
-  --pulse-mono: 'JetBrains Mono', ui-monospace, monospace;
-  position: relative;
-  isolation: isolate;
-  width: 100%;
-  color: var(--paper);
-  background:
-    radial-gradient(ellipse 50% 490px at 10% 420px, #153eab21, transparent),
-    radial-gradient(ellipse 40% 440px at 98% 560px, #7644ea14, transparent),
-    var(--bg, #070910);
+  --paper:#f8f8fc; --subtle:#a5adbf; --line:#ffffff1c; --pulse-mono:'JetBrains Mono',monospace;
+  --pulse-accent:#5cead6; --carbon-3:#131825;
+  color:var(--paper); isolation:isolate; position:relative; width:100%;
+  background:radial-gradient(ellipse 52% 560px at 69% 15%,#331e5f27,transparent),#070910;
+  user-select:text; -webkit-user-select:text;
 }
-#pulse :where(*, *::before, *::after) { box-sizing: border-box; }
-#pulse [hidden] { display: none !important; }
-#pulse[data-motion=off] *, #pulse[data-motion=off] *::after { transition: none !important; }
-#pulse[data-motion=off] #pulseTest:hover canvas { transform: none; }
-#pulse:focus { outline: none; }
-#pulse .pulse-feed-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--tone-signal); }
-#pulse :is(a, button):focus-visible { outline: 2px solid var(--tone-signal); outline-offset: 3px; }
-#pulse [data-accent=cobalt] { --pulse-accent: var(--tone-llm); }
-#pulse [data-accent=cyan] { --pulse-accent: var(--tone-signal); }
-#pulse [data-accent=emerald] { --pulse-accent: var(--tone-slam); }
-#pulse [data-accent=violet] { --pulse-accent: var(--tone-evolve); }
-#pulse [data-accent=amber] { --pulse-accent: #ff8bac; }
+#pulse :where(*,*::after,*::before),#pulseViewer * {box-sizing:border-box}
+#pulse [hidden],#pulseViewer [hidden]{display:none!important}
+#pulse[data-motion=off] *,#pulse[data-motion=off] *::after {animation:none!important;transition:none!important}
+#pulse:focus{outline:none}
+#pulse :is(button,a),#pulseViewer :is(button,a){cursor:pointer;touch-action:manipulation}
+#pulse :is(button,a):focus-visible,#pulseViewer :is(button,a):focus-visible {outline:2px solid #ffe3ab;outline-offset:3px}
+#pulse :is(button,a) svg{display:block;flex:none;width:18px;height:18px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#pulse [data-accent=cobalt]{--pulse-accent:#91baff}
+#pulse [data-accent=cyan]{--pulse-accent:#66dfff}
+#pulse [data-accent=emerald]{--pulse-accent:#63f1cc}
+#pulse [data-accent=violet]{--pulse-accent:#dfa1ff}
+#pulse [data-accent=amber]{--pulse-accent:#ffb379}
+.pulse-inner {width:min(89%,1490px);margin:auto;padding:clamp(34px,4.5vw,70px) 0 44px}
+.pulse-mast,.pulse-toolbar,.pulse-toolbar-tools,.pulse-index-head,.pulse-actions,.pulse-transport,.pulse-cover-heading,.pulse-meta,.pulse-clock,.pulse-card-meta,.pulse-dateline{display:flex;align-items:center;gap:12px}
+.pulse-mast,.pulse-toolbar,.pulse-index-head,.pulse-cover-heading,.pulse-clock {justify-content:space-between}
+.pulse-mast{gap:clamp(20px,4vw,72px);scroll-margin-top:12px}
+#pulse-title{font:650 clamp(64px,6.6vw,106px)/1 Inter,sans-serif;letter-spacing:-.082em;margin:4px 0 0 -4px;white-space:nowrap}
+#pulse-title em,#editionsTitle em{font:italic 400 1.04em/1 Fraunces,Georgia,serif;letter-spacing:-.06em;padding-right:.07em;background:linear-gradient(105deg,#7ae8ff 5%,#c0a4ff 35%,#ff92c0 62%,#ffc17e);color:transparent;background-clip:text;-webkit-background-clip:text}
+.pulse-dateline,.pulse-index-head span,.pulse-clock,.pulse-meta,.pulse-position,.pulse-card-meta,.pulse-key,.pulse-notes h4,#pulseChanges{font:500 11px/1.45 var(--pulse-mono);letter-spacing:.075em;text-transform:uppercase}
+.pulse-dateline{gap:9px;color:#a6f8de}
+#pulseDate{color:var(--subtle);border-left:1px solid #ffffff3a;padding-left:11px}
+.pulse-beat{border-radius:50%;width:7px;height:7px;background:#65ffd1;box-shadow:0 0 11px #62ffbf99}
+#pulseWave{flex:1;min-width:0;width:0;max-width:570px;align-self:center;opacity:1;filter:drop-shadow(0 0 8px #9867ff70);position:static;height:auto}
+.pulse-toolbar-tools{gap:9px}
+#pulse :is(.pulse-toolbar-tools,.pulse-actions,.pulse-transport) :is(button,a),#pulseMapToggle,#pulseMedia,#pulseViewer button,#pulseArchive {
+  background:#ffffff06;border:1px solid #ffffff28;display:inline-flex;align-items:center;justify-content:center;
+  border-radius:100px;color:var(--paper);min-height:44px;padding:0 18px;gap:9px;line-height:1.22;
+  text-decoration:none;font:550 14px Inter,sans-serif;letter-spacing:-.025em;transition:background .2s,color .2s,border-color .2s;
+}
+#pulse #pulseBriefing{background:#f6f7ff;color:#060915;border:1px solid #fff;padding-inline:20px}
+#pulse #pulseBriefing:hover{background:#b7efff}
+.pulse-briefing-glyph{width:0;height:0;border-left:10px solid;border-block:6px solid transparent}
+#pulseBriefing[data-playing=true] .pulse-briefing-glyph{width:10px;height:12px;border:0;border-inline:3px solid}
+#pulse :is(.pulse-toolbar-tools a,.pulse-actions a,.pulse-actions button,#pulseMapToggle,#pulseMedia,.pulse-transport button,#pulseArchive):hover,#pulseViewer button:hover{background:#ffffff20;border-color:#ffffff54}
+.pulse-toolbar{border-bottom:1px solid var(--line);margin:22px 0 24px;gap:16px}
+#pulseFilters{display:flex;gap:clamp(16px,2vw,38px);overflow:auto;min-width:0;scrollbar-width:none}
+#pulseFilters button,#pulseMapToggle{position:relative;flex:none;min-height:50px;padding:0 1px;color:var(--subtle);font:530 15px Inter,sans-serif;letter-spacing:-.02em;white-space:nowrap;background:none;border:0;border-radius:0}
+#pulseFilters button:focus-visible{outline-offset:-2px}
+#pulseFilters button:is([aria-pressed=true],:hover),#pulseMapToggle:is(:hover,[aria-expanded=true]){color:white}
+#pulseFilters button[aria-pressed=true]::after{content:'';position:absolute;inset:auto 0 0;background:linear-gradient(90deg,#64dcff,#bb95ff,#ff9c83);height:3px;border-radius:4px}
+#pulseFilters button[data-accent][aria-pressed=true]::after{background:var(--pulse-accent)}
+#pulseMapToggle{min-height:38px;border-radius:12px;padding:0 8px;font-size:14px}
+#pulseMapToggle[aria-expanded=true]{background:#ffffff18}
+#pulseReturn{margin-left:auto}
+#pulseChanges{font-size:10px;letter-spacing:.02em;text-transform:none;color:var(--subtle)}
+#pulseMessage,.pulse-feed-link,.pulse-intro{padding:20px 0;line-height:1.55;font-size:17px;color:#d6deef}
+.pulse-stage{display:grid;grid-template-columns:minmax(0,1.87fr) minmax(310px,1fr);gap:clamp(24px,3.3vw,56px);align-items:start}
+#pulseSpotlight,.pulse-index{min-width:0;scroll-margin-top:20px}
+#pulseCover{
+  isolation:isolate;position:relative;display:flex;flex-direction:column;justify-content:space-between;
+  border-radius:24px;overflow:hidden;aspect-ratio:1.47;background:#081523;
+  width:100%;min-height:clamp(480px,39vw,600px);touch-action:pan-y pinch-zoom;
+  box-shadow:0 20px 46px #0003;
+}
+#pulseCover::after{content:'';position:absolute;inset:0;border:1px solid #ffffff26;border-radius:inherit;pointer-events:none}
+#pulseArtwork,.pulse-vignette{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;z-index:-2}
+#pulse[data-motion=on] #pulseArtwork{animation:float-cover 17s ease-in-out infinite alternate;transform-origin:57% 32%}
+#pulse[data-in-view=false] #pulseArtwork{animation-play-state:paused}
+@keyframes float-cover{to{transform:scale(1.068) translate(-1%,.5%)}}
+.pulse-vignette{z-index:-1;background:linear-gradient(180deg,#03071250,transparent 21%,#02041410 34%,#050816b8 60%,#060a16fa 94%),linear-gradient(45deg,#03061188,transparent 65%)}
+.pulse-cover-heading{padding:22px 26px;gap:10px}
+.pulse-position,#pulseMedia{background:#060a15a8;backdrop-filter:blur(16px);border:1px solid #ffffff38;border-radius:40px;min-height:38px;display:flex;align-items:center;justify-content:center;padding:0 15px;color:#fff}
+#pulseMedia{font-size:13px;min-height:42px;gap:9px}
+#pulseMedia:has(img){padding-left:6px}
+#pulseMedia img{border-radius:18px;width:43px;height:29px;object-fit:cover}
+.pulse-lead{padding:18px clamp(24px,2.6vw,48px) 24px}
+.pulse-meta{gap:10px;flex-wrap:wrap;line-height:1.4;color:#e4eaf8;letter-spacing:.04em;text-shadow:0 1px 7px #060715}
+#pulseCategory{color:var(--pulse-accent);font-weight:600}
+#pulseOutlet::before,#pulseAge::before,#pulseChange::before{content:'/';margin-right:10px;color:#ffffff75}
+#pulseHeadline{font:620 clamp(34px,3.25vw,57px)/1.045 Inter,sans-serif;letter-spacing:-.055em;margin:14px 0 18px;color:white;text-wrap:balance;overflow-wrap:anywhere;text-shadow:0 3px 16px #06081255}
+#pulseHeadline[data-long=true]{font-size:clamp(29px,2.7vw,46px)}
+.pulse-transport{gap:8px}
+#pulse .pulse-transport button,#pulseViewer button{width:44px;height:44px;padding:0;background:#050b1673;flex:none}
+#pulseTracks{display:flex;gap:6px;margin-right:auto;width:42%;max-width:260px}
+#pulseTracks i{height:3px;background:#ffffff45;flex:1;border-radius:10px}
+#pulseTracks .current{background:var(--pulse-accent);box-shadow:0 0 12px color-mix(in srgb,var(--pulse-accent) 37%,transparent)}
+#pulse[data-playing=true] #pulseTracks .current{background:linear-gradient(90deg,var(--pulse-accent) var(--played),#ffffff40 var(--played))}
+#pulse[data-playing=true] #pulseTracks .past{background:#fff}
+.pulse-index-head h3{font:580 clamp(22px,1.9vw,32px)/1.15 Inter,sans-serif;letter-spacing:-.05em;margin:0}
+.pulse-index-head span{color:var(--subtle);letter-spacing:.04em}
+.pulse-index-head{margin-bottom:14px}
+.pulse-rail-card{
+  display:grid;width:100%;align-items:center;grid-template-columns:clamp(88px,7.7vw,116px) minmax(0,1fr);gap:clamp(12px,1.2vw,21px);
+  border:0;border-top:1px solid var(--line);color:#f3f5fb;text-align:left;
+  background:none;padding:16px 11px;position:relative;border-radius:0
+}
+.pulse-rail-card::before{content:'';position:absolute;inset:2px 0;border:1px solid transparent;border-radius:15px;z-index:-1;transition:background .25s}
+.pulse-rail-card:hover::before{background:#ffffff09}
+.pulse-rail-card[aria-pressed=true]::before{background:color-mix(in srgb,var(--pulse-accent) 8%,#090d16);border-color:color-mix(in srgb,var(--pulse-accent) 28%,transparent)}
+.pulse-rail-card[aria-pressed=true],.pulse-rail-card[aria-pressed=true]+button{border-color:transparent}
+.pulse-thumb{width:100%;aspect-ratio:1.4;object-fit:cover;height:auto;border-radius:10px;position:static;background:#0f2035}
+.pulse-row-text{min-width:0;display:block}
+.pulse-rail-card strong{font:570 clamp(15px,1.18vw,20px)/1.23 Inter,sans-serif;letter-spacing:-.028em;display:block;overflow-wrap:anywhere;text-wrap:pretty}
+.pulse-card-meta{letter-spacing:.04em;gap:10px;font-size:10.5px;color:var(--pulse-accent);margin-bottom:6px}
+.pulse-card-meta time{color:var(--subtle);text-transform:none;letter-spacing:0}
+.pulse-clock{border-top:1px solid var(--line);gap:6px 12px;flex-wrap:wrap;padding:17px 0;color:var(--subtle);font-size:10px;text-transform:none;letter-spacing:0}
+.pulse-clock time,#pulseNext{color:#e4eafa}
+#pulseArchive{font-size:13px;min-height:42px}
+#pulseMap{margin:8px auto;width:min(100%,380px);text-align:center}
+#pulseRadar{display:block;width:100%;aspect-ratio:1;position:static}
+#pulseMap figcaption{color:#bbcade;font-size:14px;line-height:1.5;margin-bottom:18px}
+.pulse-story-notes{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,2.7vw,44px);margin:28px 0 20px}
+.pulse-notes h4,.pulse-key{color:var(--pulse-accent);letter-spacing:.11em;margin:0 0 7px}
+.pulse-notes p{margin:0;font:420 clamp(15px,1.19vw,18px)/1.55 Inter,sans-serif;letter-spacing:-.013em;color:#d5daea;overflow-wrap:anywhere}
+#pulseTry,#pulseReading{border-block:1px solid var(--line);padding:17px 0;text-decoration:none}
+#pulseTry{display:flex;align-items:center;color:var(--pulse-accent);gap:14px}
+#pulseTry svg{width:24px;height:24px}
+#pulseTry svg:last-child{margin-left:auto}
+#pulseTry:hover{background:#ffffff06}
+#pulseTry strong{font-size:16px;letter-spacing:-.025em}
+#pulseQuestion{display:block;margin-top:4px;font-size:14px;line-height:1.45;color:#c3ccdc}
+#pulseReading{display:flex;gap:12px;align-items:baseline}
+#pulseReading h4{flex:none;color:var(--subtle);margin:0}
+#pulseReading p{font-size:15px}
+.pulse-actions{gap:8px;margin-top:20px;flex-wrap:wrap}
+#pulse #pulseSource{background:var(--pulse-accent);color:#07101a;border-color:transparent}
+#pulse #pulseSource:hover{filter:brightness(1.12)}
+#pulseTest{background:#0e1422;border:1px solid var(--line);border-radius:16px;display:grid;grid-template-columns:32% 1fr;width:100%;overflow:hidden;text-align:left;padding:0;color:var(--paper)}
+#pulseTest:hover{border-color:var(--tone-signal)}
+#pulseTest canvas{width:100%;height:100%;object-fit:cover;position:static}
+.test-copy{display:flex;flex-direction:column;align-items:start;justify-content:center;padding:18px;gap:7px}
+.test-copy strong{font-size:clamp(18px,1.8vw,27px);letter-spacing:-.035em;line-height:1.15}
+.test-description{font-size:15px;line-height:1.5;color:var(--subtle)}
+#pulseTestSlot .test-description{display:none}
+.test-play{color:var(--tone-signal);font-size:14px}
+#pulseViewer{background:#0b0e18;color:#f6f9ff;border:1px solid #ffffff25;border-radius:20px;width:min(1080px,94vw);max-height:94dvh;overflow:auto;margin:auto;padding:0}
+#pulseViewer::backdrop{background:#03040be6;backdrop-filter:blur(16px)}
+#pulseViewer :is(header,footer){position:static;display:flex;align-items:center;gap:10px;padding:14px 20px;min-height:0;width:100%;font-size:15px;line-height:1.4;text-align:left;flex-wrap:nowrap}
+#pulseViewer header{justify-content:space-between}
+#pulseViewer footer div{margin-right:auto}
+#pulseViewer p{margin:0 0 5px}
+#pulseViewer a{color:#79e9fc;font-size:14px}
+.pulse-screen{background:#030409;display:grid;place-items:center;color:var(--subtle,#c1c9df);min-height:160px;text-align:center}
+.pulse-screen img[src*="arxiv.org"]{background:white}
+.pulse-screen :is(img,video){display:block;width:100%;height:auto;max-height:66dvh;object-fit:contain}
 
-.pulse-inner {
-  margin: 0 var(--pad, 5.7vw);
-  padding: clamp(42px, 5vw, 80px) 0 0;
-}
-.pulse-mast { display: flex; gap: 24px; align-items: end; justify-content: space-between; }
-#pulse-title { display: flex; align-items: center; gap: .24em; margin: 0; font-size: clamp(38px, 4.5vw, 78px); line-height: 1.08; font-weight: 540; letter-spacing: -.065em; color: var(--paper); }
-#pulse-title svg { width: .93em; height: .91em; color: var(--tone-signal); filter: drop-shadow(0 0 9px #2453ed80); flex-shrink: 0; }
-.pulse-intro { margin: 14px 0 0; color: #c3cee4; font-size: clamp(15px, 1.35vw, 19px); letter-spacing: -.02em; line-height: 1.48; }
-#pulseTheme { margin: 7px 0 0; color: var(--subtle); font-size: 14px; line-height: 1.52; }
-#pulseTheme:empty { display: none; }
-.pulse-clock {
-  flex: 0 0 auto; display: grid; grid-template-columns: auto auto; gap: 7px 14px;
-  align-items: baseline; margin-block-end: 3px; padding-inline-start: 16px; border-inline-start: 1px solid rgba(255, 255, 255, 0.12);
-  font: 12px/1.45 var(--pulse-mono); font-variant-numeric: tabular-nums;
-}
-.pulse-key, .pulse-clock .pulse-key { color: var(--subtle); font: 500 11px/1.45 var(--pulse-mono); letter-spacing: .075em; text-transform: uppercase; }
-#pulseNext { color: var(--tone-slam); }
-#pulseNext[data-late=true] { color: #ffbd76; }
-
-.pulse-toolbar {
-  display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
-  margin-block: clamp(22px, 3vw, 36px) 16px; padding-block: 10px;
-  border-block: 1px solid var(--line);
-}
-.pulse-toolbar-tools {
-  display: inline-flex;
-  align-items: center;
-  flex-shrink: 0;
-  gap: 8px;
-}
-#pulseFilters, .pulse-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-#pulse button, #pulse .pulse-actions a { cursor: pointer; touch-action: manipulation; }
-#pulseFilters button, #pulseBriefing, #pulseArchive, .pulse-actions a, .pulse-actions button {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  min-height: 44px; border-radius: 28px; font: 550 14px/1.25 Inter, sans-serif;
-  color: #c9d2e4; text-decoration: none; white-space: nowrap;
-}
-#pulseFilters button {
-  padding: 4px 15px; border: 1px solid transparent; border-radius: 22px; background: transparent;
-  transition: background-color .16s ease, border-color .16s ease, color .16s ease;
-}
-#pulseFilters button[data-accent]::before {
-  content: ''; flex: none; width: 6px; height: 6px; border-radius: 50%;
-  background: var(--pulse-accent);
-}
-#pulseFilters button:hover { background: var(--carbon-3); color: #fff; }
-#pulseFilters button[aria-pressed=true] {
-  background: color-mix(in oklab, var(--pulse-accent) 14%, #101935);
-  border-color: color-mix(in oklab, var(--pulse-accent) 60%, #19213b);
-  color: #f1f6ff;
-}
-#pulseFilters [data-category=All][aria-pressed=true] {
-  background: var(--cobalt); color: white; border-color: #759cff;
-}
-
-/* Progress tracks only the stories in the current view. */
-#pulseBriefing {
-  --briefing-progress: 0%;
-  position: relative;
-  overflow: hidden;
-  padding: 4px 15px;
-  border: 1px solid rgba(255, 255, 255, 0.13);
-  border-radius: 22px;
-  background: #131c31;
-  color: #f4f7ff;
-  font-variant-numeric: tabular-nums;
-  transition: border-color .16s ease, color .16s ease, background-color .16s ease;
-}
-#pulseBriefing:hover:not(:disabled) {
-  border-color: color-mix(in oklab, var(--tone-signal) 56%, #2b3960);
-  color: #fff;
-}
-#pulseBriefing:disabled { opacity: .5; cursor: default; }
-#pulseBriefing[data-playing="true"] {
-  border-color: color-mix(in oklab, var(--tone-signal) 64%, #2b3960);
-  color: #f4f8ff;
-  background:
-    linear-gradient(90deg, color-mix(in oklab, var(--tone-signal) 22%, #1b1a1e) var(--briefing-progress), #131c31 var(--briefing-progress));
-}
-.pulse-briefing-glyph {
-  flex: none;
-  width: 0;
-  height: 0;
-  border: 4.5px solid transparent;
-  border-right: 0;
-  border-left: 7.5px solid var(--tone-signal);
-}
-#pulseBriefing[data-playing="true"] .pulse-briefing-glyph {
-  width: 8px; height: 8px; background: var(--tone-signal); border: 0; border-radius: 1px;
-}
-
-.pulse-links { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; margin-top: 12px; }
-#pulseArchive, #editionLink { display: inline-flex; align-items: center; min-height: 44px; padding: 0; background: transparent; border: none; color: var(--paper); font-size: 14px; font-weight: 500; text-decoration: underline; text-decoration-color: #78787d; text-underline-offset: 6px; }
-#pulseArchive:hover, #editionLink:hover { text-decoration-color: var(--tone-signal); color: var(--tone-signal); }
-#pulseMessage { margin: 32px 0; padding: 20px; border: 1px solid var(--line); border-radius: 12px; color: #cbd7e9; font-size: 15px; line-height: 1.6; background: #0c1120; }
-
-/* Each story shares its color with its point on the instrument. */
-.pulse-stage {
-  --mx: 50%;
-  --my: 0px;
-  display: grid; grid-template-columns: minmax(0, .83fr) minmax(0, 1.45fr);
-  overflow: hidden; border: 1px solid transparent; border-radius: 18px;
-  background:
-    linear-gradient(#0c1120, #0c1120) padding-box,
-    radial-gradient(280px circle at var(--mx) var(--my), color-mix(in oklab, var(--pulse-accent) 46%, rgba(255,255,255,0.2)), rgba(255, 255, 255, 0.1) 74%) border-box;
-  box-shadow: inset 0 1px rgba(255, 255, 255, 0.04);
-}
-.pulse-instrument {
-  min-width: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; align-items: center;
-  margin: 0; padding: clamp(14px, 1.8vw, 27px); border-inline-end: 1px solid var(--line);
-  background:
-    radial-gradient(circle at 50% 48%, #2453ed36, transparent 64%),
-    linear-gradient(152deg, #101b36, #090f20 57%, #150f29);
-}
-.pulse-instrument figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
-.pulse-instrument figcaption .pulse-key { color: var(--tone-signal); }
-#pulseNodeCount { color: var(--subtle); font: 11px/1.4 var(--pulse-mono); font-variant-numeric: tabular-nums; }
-.pulse-map { width: 100%; max-width: 490px; margin: 6px auto; aspect-ratio: 1; min-width: 0; }
-#pulseRadar { display: block; width: 100%; height: 100%; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
-.pulse-map-key { color: var(--subtle); font-size: 14px; line-height: 1.52; margin: 0; max-width: 44ch; }
-
-#pulseSpotlight {
-  position: relative; isolation: isolate; min-width: 0; display: flex; flex-direction: column;
-  padding: clamp(22px, 3.3vw, 52px);
-  background:
-    radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--pulse-accent) 17%, transparent), transparent 62%),
-    linear-gradient(140deg, #121a2d, #0c1120 76%);
-}
-#pulseSpotlight::before {
-  content: ''; position: absolute; inset: 0 auto auto 0; width: 40%; height: 2px;
-  background: linear-gradient(90deg, var(--pulse-accent), transparent);
-}
-.pulse-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 9px; font: 11px/1.4 var(--pulse-mono); font-variant-numeric: tabular-nums; }
-#pulseRank { color: var(--pulse-accent); font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
-#pulseCategory {
-  color: color-mix(in oklab, var(--pulse-accent) 82%, white);
-  border: 1px solid color-mix(in oklab, var(--pulse-accent) 38%, transparent);
-  background: color-mix(in oklab, var(--pulse-accent) 10%, #162039);
-  border-radius: 20px; padding: 3px 9px;
-}
-.pulse-momentum {
-  color: #cfccd1;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: #172039;
-  border-radius: 20px;
-  padding: 3px 8px;
-  text-transform: uppercase;
-  letter-spacing: .04em;
-  font-size: 10.5px;
-}
-.pulse-momentum[data-kind="fresh"] {
-  color: color-mix(in oklab, var(--tone-slam) 82%, white);
-  border-color: color-mix(in oklab, var(--tone-slam) 40%, transparent);
-  background: color-mix(in oklab, var(--tone-slam) 11%, #162039);
-}
-.pulse-momentum[data-kind="new"] {
-  color: color-mix(in oklab, var(--tone-signal) 82%, white);
-  border-color: color-mix(in oklab, var(--tone-signal) 38%, transparent);
-  background: color-mix(in oklab, var(--tone-signal) 10%, #162039);
-}
-.pulse-momentum[data-kind="high"] {
-  color: color-mix(in oklab, var(--tone-arm) 84%, white);
-  border-color: color-mix(in oklab, var(--tone-arm) 38%, transparent);
-  background: color-mix(in oklab, var(--tone-arm) 10%, #191614);
-}
-.pulse-credit { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 8px; margin-inline-start: auto; color: var(--subtle); }
-#pulseOutlet { color: #e0e8fb; }
-#pulseHeadline {
-  margin: clamp(14px, 1.7vw, 24px) 0 clamp(18px, 2vw, 28px);
-  font-size: clamp(29px, 3.1vw, 54px); line-height: 1.075; font-weight: 550; letter-spacing: -.052em;
-  color: #f4f7ff; text-wrap: balance; overflow-wrap: anywhere;
-}
-.pulse-story-notes { display: grid; gap: clamp(13px, 1.45vw, 22px); }
-.pulse-story-notes h4 { margin: 0 0 4px; color: var(--pulse-accent); font: 500 11px/1.4 var(--pulse-mono); text-transform: uppercase; letter-spacing: .04em; }
-.pulse-story-notes p { margin: 0; max-width: 60ch; color: #c9d2e4; font-size: clamp(16px, 1.28vw, 19px); line-height: 1.55; letter-spacing: -.02em; overflow-wrap: anywhere; }
-.pulse-story-foot { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-top: auto; padding-top: clamp(19px, 2vw, 32px); }
-.pulse-actions { gap: 8px; }
-.pulse-actions a, .pulse-actions button { min-height: 44px; padding: 0 14px; }
-#pulseSource {
-  color: #080d14;
-  background: color-mix(in oklab, var(--pulse-accent) 84%, white);
-  padding-inline: 16px;
-  border: 1px solid color-mix(in oklab, var(--pulse-accent) 55%, white);
-  box-shadow: inset 0 1px rgba(255, 255, 255, 0.35);
-  font-weight: 600;
-}
-#pulseSource:hover { background: color-mix(in oklab, var(--pulse-accent) 66%, white); }
-.pulse-ghost-btn {
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: #151e33;
-  color: #e2eaff;
-  transition: border-color .16s ease, background-color .16s ease, color .16s ease;
-}
-.pulse-ghost-btn:hover {
-  text-decoration: none;
-  color: #fff;
-  border-color: color-mix(in oklab, var(--pulse-accent) 55%, #3a3638);
-  background: color-mix(in oklab, var(--pulse-accent) 12%, #131c31);
-}
-.pulse-impact { width: 86px; margin-block-end: 5px; font-variant-numeric: tabular-nums; }
-.pulse-impact > div { display: flex; justify-content: space-between; align-items: center; font: 11px/1.5 var(--pulse-mono); color: var(--subtle); }
-.pulse-impact strong { font-size: 13px; color: var(--pulse-accent); }
-.pulse-meter { display: block; overflow: hidden; height: 4px; margin-block-start: 5px; background: #293350; border-radius: 4px; }
-.pulse-meter i { display: block; width: var(--impact); height: 100%; border-radius: inherit; background: linear-gradient(90deg, #4d78ff, var(--pulse-accent)); transition: width .32s cubic-bezier(0.22, 1, 0.36, 1), background-color .22s ease; }
-
-/* Rail buttons also provide keyboard access to each story on the radar. */
-#pulseRail { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 9px; margin-block-start: 13px; }
-.pulse-rail-card {
-  --mx: 50%;
-  --my: 0px;
-  min-width: 0; display: flex; flex-direction: column; align-items: stretch; gap: 12px; min-height: 137px;
-  padding: 15px; text-align: left; border: 1px solid transparent; border-radius: 12px;
-  color: var(--paper);
-  background:
-    linear-gradient(145deg, color-mix(in srgb, var(--pulse-accent) 10%, #101629), #0c1120 74%) padding-box,
-    radial-gradient(160px circle at var(--mx) var(--my), color-mix(in oklab, var(--pulse-accent) 45%, rgba(255,255,255,0.16)), rgba(255, 255, 255, 0.085) 75%) border-box;
-  transition: background-color .18s, border-color .18s, box-shadow .18s;
-}
-.pulse-rail-card:hover {
-  border-color: color-mix(in oklab, var(--pulse-accent) 48%, #39383e);
-}
-.pulse-rail-card[aria-pressed=true] {
-  border-color: color-mix(in oklab, var(--pulse-accent) 55%, #39383e);
-  background: linear-gradient(145deg, color-mix(in srgb, var(--pulse-accent) 20%, #10162b), #10162b 85%);
-  box-shadow: inset 0 2px var(--pulse-accent);
-}
-.pulse-card-meta { display: flex; align-items: center; gap: 6px; font: 11px/1.35 var(--pulse-mono); color: var(--subtle); font-variant-numeric: tabular-nums; }
-.pulse-index { margin-right: 3px; color: var(--pulse-accent); font-size: 12px; font-weight: 600; }
-.pulse-card-meta .pulse-lamp + span { color: color-mix(in oklab, var(--pulse-accent) 73%, white); }
-.pulse-lamp { flex: none; width: 5px; height: 5px; border-radius: 50%; background: var(--pulse-accent); box-shadow: 0 0 6px color-mix(in oklab, var(--pulse-accent) 65%, transparent); }
-.pulse-rail-card strong { color: #eff5ff; font-size: clamp(15px, 1.25vw, 18px); letter-spacing: -.025em; line-height: 1.36; font-weight: 540; overflow-wrap: anywhere; }
-.pulse-byline { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 8px; flex-wrap: wrap; margin-top: auto; color: var(--subtle); font: 11px/1.4 var(--pulse-mono); font-variant-numeric: tabular-nums; }
-.pulse-byline time { white-space: nowrap; }
-
-@keyframes reveal-fade-start { to { --fade-start: var(--fade-size); } }
-@keyframes hide-fade-end { from { --fade-end: var(--fade-size); } }
-
-@media (max-width: 880px) {
-  .pulse-inner { margin-inline: 4vw; }
-  .pulse-stage { grid-template-columns: minmax(0, .72fr) minmax(0, 1fr); }
-  .pulse-instrument { align-content: center; }
-  #pulseRail { grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); }
-  .pulse-rail-card { min-height: 116px; }
-  #pulseSpotlight { padding: 22px; }
-}
-@media (max-width: 760px) {
-  .pulse-inner { margin-inline: clamp(12px, 4vw, 24px); padding-block: 34px 0; }
-  .pulse-mast { display: block; }
-  .pulse-intro { margin-block-start: 10px; }
-  .pulse-clock {
-    display: grid; grid-template-columns: auto 1fr; gap: 3px 10px;
-    border: 0; margin-top: 12px; padding: 0; font-size: 11px;
-  }
-  .pulse-clock .pulse-key { font-size: 10px; }
-  .pulse-toolbar {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 8px;
-    margin: 16px 0 12px;
-    padding-block: 8px;
-  }
-  .pulse-toolbar-tools {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    gap: 8px;
-    padding-top: 4px;
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
-  }
-  #pulseFilters {
-    --fade-size: 2.4rem;
-    gap: 4px; min-width: 0; flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain;
-    padding-block: 2px; scroll-padding-inline: var(--fade-size);
-    scrollbar-width: none;
-    transition: --fade-start .2s, --fade-end .2s;
-    mask:
-      linear-gradient(black, black) no-clip subtract,
-      linear-gradient(to right, black, transparent) 0 0 / var(--fade-start) 100% no-repeat no-clip,
-      linear-gradient(to right, transparent, black) 100% 0 / var(--fade-end) 100% no-repeat no-clip;
-    -webkit-mask:
-      linear-gradient(black, black) no-clip subtract,
-      linear-gradient(to right, black, transparent) 0 0 / var(--fade-start) 100% no-repeat no-clip,
-      linear-gradient(to right, transparent, black) 100% 0 / var(--fade-end) 100% no-repeat no-clip;
-  }
-  #pulseFilters::-webkit-scrollbar { display: none; }
-  #pulseFilters.more-start { --fade-start: var(--fade-size); }
-  #pulseFilters.more-end { --fade-end: var(--fade-size); }
-  @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
-    #pulseFilters {
-      animation: reveal-fade-start linear both, hide-fade-end linear both;
-      animation-timeline: scroll(self inline);
-      animation-range: 0 var(--fade-size), calc(100% - var(--fade-size)) 100%;
-    }
-  }
-  #pulseFilters button { flex-shrink: 0; min-width: 44px; }
-  #pulseFilters button, #pulseBriefing, #pulseArchive, .pulse-actions a, .pulse-actions button { min-height: 44px; }
-  #pulseFilters button { padding-inline: 12px; font-size: 13px; }
-  #pulseBriefing { justify-content: center; width: 100%; font-size: 14px; }
-  .pulse-links { gap: 18px; }
-  .pulse-stage { grid-template-columns: minmax(0, 1fr); border-radius: 14px; }
-  .pulse-instrument { order: 2; grid-template: auto auto / minmax(120px, 43%) minmax(0, 1fr); gap: 6px 13px; padding: 14px 16px 14px 8px; align-items: end; border-inline-end: 0; border-block-start: 1px solid var(--line); }
-  .pulse-instrument figcaption { grid-area: 1 / 2; display: block; }
-  #pulseNodeCount { display: block; margin-top: 3px; }
-  .pulse-map { grid-area: 1 / 1 / 3 / 2; margin: 0 auto; align-self: center; max-width: 200px; }
-  .pulse-map-key { grid-area: 2 / 2; align-self: start; font-size: 12px; }
-  #pulseSpotlight { padding: clamp(16px, 5vw, 28px); }
-  .pulse-credit { flex-basis: 100%; }
-  .pulse-story-foot { align-items: stretch; flex-direction: column; gap: 12px; }
-  .pulse-actions {
-    display: grid;
-    grid-template-columns: 1.1fr 1fr 1fr;
-    width: 100%;
-    gap: 7px;
-  }
-  .pulse-actions a, .pulse-actions button, .pulse-actions #pulseSource {
-    padding-inline: 3px; gap: 3px; font-size: clamp(11.5px, 3.3vw, 14px);
-  }
-  .pulse-impact { width: 100%; margin-block-end: 0; }
-  #pulseRail { grid-template-columns: 1fr; gap: 6px; }
-  .pulse-rail-card { min-height: 44px; padding: 12px 14px; gap: 6px; }
-  .pulse-rail-card strong { font-size: 16px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .pulse-meter i, .pulse-rail-card { transition: none; }
-}
-
-@media (max-width: 365px) {
-  .pulse-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pulse-actions #pulseSource { grid-column: 1/-1; }
-  .pulse-actions a, .pulse-actions button, .pulse-actions #pulseSource { font-size: 13px; }
-  #pulse-title { font-size: 35px; }
-}
-
-/* A relevant lab, the perception test or a question to carry into the source. */
-#pulseReading { border-top: 1px solid var(--line); padding-top: 16px; margin-top: 20px; }
-#pulseReading h4 {
-  margin: 0 0 5px; color: var(--tone-signal); font: 500 11px/1.4 var(--pulse-mono);
-  letter-spacing: .06em; text-transform: uppercase;
-}
-#pulseReading p {
-  margin: 0; max-width: 60ch; color: var(--paper); line-height: 1.5;
-  font-size: clamp(16px, 1.25vw, 19px); letter-spacing: -.02em;
-}
-#pulseAdvance { color:var(--paper); }
-@media(max-width:660px) {
-  #pulseSpotlight .pulse-actions { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  #pulseSpotlight .pulse-actions #pulseSource { grid-column:auto; }
-  #pulseSpotlight .pulse-actions:has(#pulseAdvance[hidden]) #pulseSource { grid-column:1 / -1; }
-}
-
-#pulseTry {
-  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px;
-  margin-top: clamp(16px, 1.7vw, 24px); min-height: 44px; padding-block: 12px;
-  border-block: 1px solid var(--line); color: var(--paper); font: 500 15px/1.42 Inter, sans-serif;
-  overflow-wrap: anywhere;
-}
-#pulseTry strong {
-  display: block; margin-bottom: 4px; color: var(--tone-signal);
-  font: 500 11px/1.3 var(--pulse-mono); text-transform: uppercase; letter-spacing: .06em;
-}
-#pulseTry .pulse-flask { width: 26px; height: 26px; color: var(--tone-signal); }
-#pulseTry:is(:hover,:focus-visible) { color: var(--tone-signal); }
-@media (max-width: 520px) {
-  #pulseTry { gap: 10px; font-size: 14px; }
-  #pulseTry .pulse-flask { width: 22px; height: 22px; }
-}
-
-/* The same interactive artwork can appear on the relevant story or between scans. */
-#pulseTest {
-  display: grid; align-items: stretch; text-align: left; overflow: hidden;
-  width: 100%; margin-top: 24px; grid-template-columns: 36% 1fr;
-  border-radius: 18px; border: 1px solid #7798ff59; color: var(--paper);
-  background: linear-gradient(110deg, #243375, #151f42 58%, #111a2e);
-  transition: border-color .25s;
-}
-#pulseTest:is(:hover, :focus-visible) { border-color: var(--tone-signal); }
-#pulseTest canvas { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
-#pulseTest:hover canvas { transform: scale(1.035); }
-#pulseTest .test-copy { display: flex; align-items: start; flex-direction: column; justify-content: center; gap: 10px; padding: clamp(18px, 2.7vw, 42px); }
-#testKicker { color: var(--tone-signal); letter-spacing: .11em; }
-#pulseTest strong { font-size: clamp(23px, 2.6vw, 42px); font-weight: 540; line-height: 1.08; letter-spacing: -.046em; text-wrap: balance; }
-#pulseTest .test-description { max-width: 48ch; font-size: clamp(15px, 1.28vw, 19px); line-height: 1.48; letter-spacing: -.02em; color: #c0cde1; }
-.test-play { display: inline-flex; align-items: center; gap: 9px; margin-top: 5px; border-radius: 30px; padding: 12px 19px; color: #fff; background: var(--cobalt); font-weight: 600; font-size: 15px; }
-.test-play::before { content: ''; display: inline-block; border-left: 8px solid currentColor; border-block: 5px solid transparent; }
-#pulseTestSlot #pulseTest { grid-template-columns: 30% 1fr; border-radius: 12px; }
-#pulseTestSlot .test-copy { padding: 15px 18px; gap: 7px; }
-#pulseTestSlot strong { font-size: clamp(18px, 1.55vw, 24px); letter-spacing: -.03em; }
-#pulseTestSlot .test-description { display: none; }
-#pulseTestSlot .test-play { background: none; color: var(--tone-signal); padding: 0; margin: 0; font-size: 14px; }
-@media (max-width: 620px) {
-  #pulseTest { grid-template-columns: 1fr; }
-  #pulseTestShelf canvas { height: auto; aspect-ratio: 2.3; }
-  #pulseTestSlot .test-copy { padding: 13px; }
-  #pulseTestSlot #testKicker { display: none; }
-  #pulseTestSlot .test-play { font-size: 13px; gap: 6px; }
-}
-/* The catch-up uses the existing briefing control and radar. */
-#pulseReturn {
-  display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  margin-top: 22px; padding: 12px 16px; scroll-margin-top: 12px;
-  border: 1px solid var(--line); border-radius: 14px;
-  background: linear-gradient(105deg, color-mix(in oklab, var(--tone-signal) 6%, var(--carbon-2)), var(--carbon-1) 58%);
-}
-#pulseReturn:not([hidden]) + .pulse-toolbar { margin-top: 12px; border-top: 0; }
-.pulse-return-copy { display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px 12px; }
-.pulse-return-copy strong { font-size: 17px; letter-spacing: -.035em; font-weight: 600; }
-#pulseChanges { color: #c6d0e3; font-size: 14px; line-height: 1.45; }
-#pulseReturn #pulseBriefing {
-  flex: none; min-height: 44px; min-width: 168px; padding-inline: 16px;
-  font-size: 13px; border-color: color-mix(in oklab, var(--tone-signal) 38%, transparent);
-}
-#pulse[data-motion=off] .pulse-briefing-glyph { display: none; }
-.pulse-change { color: #cbc9cf; white-space: nowrap; font: 500 11px/1.5 var(--pulse-mono); }
-.pulse-change[data-new=true] { color: var(--tone-signal); }
-.pulse-card-meta { flex-wrap: wrap; }
-.pulse-card-meta .pulse-change { margin-left: auto; }
-@media (max-width: 660px) {
-  #pulseReturn { flex-direction: column; align-items: stretch; padding: 13px; margin-top: 16px; gap: 10px; }
-  .pulse-return-copy { display: grid; gap: 3px; }
-  #pulseChanges { font-size: 12px; }
-  #pulseReturn:not([hidden]) + .pulse-toolbar { margin-top: 4px; gap: 2px; }
+@media(max-width:1150px){
+ .pulse-inner{width:92%}
+ .pulse-stage{gap:26px;grid-template-columns:minmax(0,1.65fr) minmax(300px,1fr)}
+ .pulse-rail-card{padding:13px 9px}
 
 }
-@media (max-width: 660px) and (max-height: 740px) {
-  #pulseReturn:is([data-reading], :has(#pulseBriefing[data-playing=true])) {
-    position: sticky; top: var(--control-top, 0); z-index: 2; background: var(--carbon-2);
-  }
-  #pulseReturn:not([hidden]) ~ #pulseStage #pulseSpotlight { scroll-margin-top: 66px; }
+@media(max-width:959px){
+ .pulse-stage{grid-template-columns:1fr;gap:38px}
+ .pulse-inner{max-width:760px}
+ #pulseCover{min-height:450px}
+ .pulse-index-head{margin-bottom:10px}
+ .pulse-rail-card{grid-template-columns:94px 1fr}
+ .pulse-rail-card strong{font-size:17px}
+ #pulseHeadline{font-size:clamp(32px,5vw,42px)}
+ .pulse-mast{gap:14px}
+ #pulseReturn{display:none}
+}
+@media(max-width:690px){
+ .pulse-inner{padding-top:30px;width:91%}
+ .pulse-mast{display:grid;grid-template-columns:auto 1fr;gap:14px 6px}
+ #pulse-title{font-size:clamp(46px,13vw,66px);margin-left:-2px}
+ .pulse-dateline{font-size:9px;gap:6px;letter-spacing:.06em}
+ #pulseWave{width:100%;height:52px;align-self:end;margin-bottom:4px}
+ .pulse-toolbar-tools{grid-column:1/-1;justify-content:space-between}
+ #pulse :is(.pulse-toolbar-tools,.pulse-actions) :is(button,a),#pulse #pulseBriefing{font-size:13px;padding:0 14px;gap:7px}
+ .pulse-toolbar{margin:8px 0 15px;gap:7px}
+ #pulseFilters{gap:clamp(10px,3.8vw,19px);flex-wrap:wrap;row-gap:0}
+ #pulseFilters button{font-size:clamp(12px,3.42vw,14px);min-height:44px}
+ #pulseMapToggle{font-size:0;gap:0;padding:0;width:40px;min-height:40px;background:#ffffff09;border-radius:50%}
+ #pulseMapToggle svg{width:21px;height:21px}
+ #pulseCover{aspect-ratio:auto;min-height:clamp(392px,106vw,505px);border-radius:18px}
+ #pulseArtwork{object-position:59% 0%;height:80%}
+ .pulse-vignette{background:linear-gradient(180deg,#03071238,transparent 23%,#06091733 36%,#060a16da 60%,#060a16 80%)}
+ .pulse-cover-heading{padding:13px}
+ #pulseMedia,.pulse-position{font-size:12px;min-height:38px;padding-inline:11px}
+ .pulse-position{font-size:10px}
+ #pulseMedia img{width:38px;height:26px}
+ .pulse-lead{padding:clamp(106px,28vw,166px) 18px 14px}
+ #pulseHeadline{font-size:clamp(26px,6.9vw,38px);line-height:1.08;letter-spacing:-.045em;margin:9px 0 14px;text-wrap:pretty}
+ #pulseHeadline[data-long=true]{font-size:clamp(24px,6vw,32px)}
+ .pulse-meta{gap:7px;font-size:10px;letter-spacing:.025em}
+ #pulseOutlet::before,#pulseAge::before{margin-right:7px}
+ #pulseChange{display:none}
+ .pulse-story-notes{grid-template-columns:1fr;margin:20px 0;gap:16px}
+ .pulse-notes h4{margin:0 0 4px}
+ .pulse-notes p{font-size:15.5px}
+ #pulseReading{display:block}
+ #pulseReading h4{margin-bottom:5px}
+ .pulse-actions{gap:6px;margin-top:16px}
+ #pulse .pulse-actions :is(button,a){padding-inline:11px;font-size:12px}
+ .pulse-rail-card{grid-template-columns:84px 1fr;gap:14px}
+ .pulse-rail-card strong{font-size:15.5px}
+
+ .pulse-clock{font-size:10px}
+ #pulseViewer :is(header,footer){padding:11px;font-size:13px}
+ #pulseTest{grid-template-columns:1fr}
+ #pulseTest canvas{aspect-ratio:2.6;height:auto}
+ #pulseTestSlot .test-copy{padding:14px}
+}
+@media(max-width:380px){
+ #pulse #pulseBriefing,#pulse .pulse-toolbar-tools a{font-size:12px;padding:0 11px}
+ #pulse #pulseSource{padding-inline:10px;gap:4px}
+ #pulse .pulse-actions :is(button,a){font-size:12px;padding-inline:8px}
+ #pulseSource svg{display:none!important}
+ .pulse-lead{padding-inline:14px}
+}
+@media (max-height:500px) and (orientation:landscape){
+ #pulseCover{min-height:325px;aspect-ratio:auto}
+ #pulseArtwork{object-position:60% 22%}
+ #pulseHeadline,#pulseHeadline[data-long=true]{font-size:clamp(23px,3.4vw,32px);margin:6px 0 8px}
+ .pulse-lead{padding:55px 22px 12px}
+ .pulse-cover-heading{padding:12px 20px}
+}
+@media(forced-colors:active){
+ #pulse-title em,#editionsTitle em{color:CanvasText}
+ #pulse button[aria-pressed=true]{outline:2px solid Highlight}
 }
 
-/* Hidden bounce. Native modal, scaled to phones and landscape screens. */
+
 
 .bl-rally{font:inherit;color:#f7f9ff;background:#0c1120;border:1px solid #ffffff25;border-radius:22px;padding:clamp(16px,3vw,30px);margin:auto;width:min(620px,calc(100% - 22px));box-sizing:border-box;max-height:92dvh;overflow:auto;text-align:left;box-shadow:0 32px 110px #000b;color-scheme:dark}
 .bl-rally::backdrop{background:#030307da;backdrop-filter:blur(9px)}

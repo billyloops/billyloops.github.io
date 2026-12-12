@@ -1,3 +1,5 @@
+import {drawCover,coverKind} from './pulse-art.js?v=1';
+
 const timestamp = new Intl.DateTimeFormat('en-US', {
   month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit',
   hourCycle: 'h23', timeZone: 'UTC'
@@ -51,14 +53,14 @@ export function findStories(rows, query, category, edition) {
   });
 }
 
-export function initPulseArchive(section, {categories, readStories, experimentFor, openLab, playSound, stopBriefing, launchTest}) {
+export function initPulseArchive(section, {categories, readStories, experimentFor, openLab, playSound, stopBriefing, launchTest, viewer}) {
   section.innerHTML = `
     <header class="editions-head">
       <div>
-        <h2 id="editionsTitle">Past briefings</h2>
-        <p>Find a source, revisit a story or pick up an experiment.</p>
+        <h2 id="editionsTitle">Pulse <em>archive</em></h2>
+        <p>Search past editions by topic, headline or source.</p>
       </div>
-      <a href="#pulse">Back to 24h AI Pulse</a>
+      <a href="#pulse">Latest ↑</a>
     </header>
     <div class="editions-tools" role="search" aria-label="Pulse archive">
       <label class="editions-search">
@@ -86,11 +88,22 @@ export function initPulseArchive(section, {categories, readStories, experimentFo
   let rows = [], matches = [], shown = 0, loading = false, started = false, loaded = false;
   for (const category of categories) topic.add(new Option(category, category));
 
+  const previews=new Map();
   function storyRow({time, story, options}) {
     const entry = node('details');
     entry.dataset.accent = story.accent;
     const title = node('summary');
     const category = node('span', story.category, 'edition-category');
+    const kind=coverKind(story);
+    if(!previews.has(kind)){
+      const art=document.createElement('canvas');
+      drawCover(art,story,true);
+      previews.set(kind,art.toDataURL('image/jpeg',.85));
+    }
+    const thumb=node('img');
+    thumb.alt='';
+    thumb.src=previews.get(kind);
+    category.prepend(thumb);
     const heading = node('strong', story.headline);
     const stamp = node('time', dateLabel(time));
     stamp.dateTime = new Date(time).toISOString();
@@ -130,6 +143,8 @@ export function initPulseArchive(section, {categories, readStories, experimentFo
       play.addEventListener('click', launchTest);
       links.append(play);
     }
+    const media=viewer?.archiveButton(story);
+    if(media)links.append(media);
     links.append(source);
     body.append(links);
     entry.append(body);

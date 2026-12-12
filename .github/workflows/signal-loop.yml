@@ -69,6 +69,14 @@ jobs:
           fi
           python -B scripts/signal_loop.py "${args[@]}"
 
+      - name: Discover optional article images and videos for new editions
+        continue-on-error: true
+        timeout-minutes: 1
+        run: |
+          if ! git diff --quiet -- assets/pulse_24h.json; then
+            python -B scripts/pulse_media.py
+          fi
+
       - name: Commit updated signal & A2A beacon files
         env:
           GH_TOKEN: ${{ github.token }}

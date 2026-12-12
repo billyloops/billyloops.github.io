@@ -1,10 +1,12 @@
+import { drawCover, oscilloscope } from './pulse-art.js?v=1';
+import { mediaViewer } from './pulse-media.js?v=1';
 import { openRally, paintRallyCover } from './rally.js?v=cobalt1';
 import { publicSource } from './signal-archive.js';
 import { experiments, storyExperiment } from './pulse-experiments.js?v=paired1';
 import { createVisit } from './pulse-visit.js';
-import { initPulseArchive } from './pulse-archive.js';
+import { initPulseArchive } from './pulse-archive.js?v=edition1';
 import { initRadar } from './ai-radar.js?v=cobalt1';
-import { buildPulseXIntent, downloadPulseCard } from './pulse-export.js?v=cobalt1';
+import { buildPulseXIntent, downloadPulseCard } from './pulse-export.js?v=edition1';
 
 const HOUR = 3_600_000;
 const DAY = 24 * HOUR;
@@ -26,14 +28,6 @@ function formatAge(ms) {
   const minutes = Math.max(0, Math.floor(ms / 60_000));
   if (minutes < 1) return 'Just published';
   return minutes < 60 ? minutes + 'm ago' : Math.floor(minutes / 60) + 'h ago';
-}
-
-function storyMomentum(story, now) {
-  const ageHours = Math.max(0, (now - story.published) / HOUR);
-  if (ageHours < 2.5) return {label: 'Fresh · <3h', kind: 'fresh'};
-  if (story.status === 'new' || ageHours < 6.2) return {label: 'New in scan', kind: 'new'};
-  if (story.impact_score >= 88) return {label: 'High signal', kind: 'high'};
-  return {label: 'Active 24h', kind: 'steady'};
 }
 
 function storyPrompt(story) {
@@ -114,27 +108,6 @@ export function experimentFor(story, edition = [story]) {
   return {question: topic?.[1] ?? readingQuestions[story.category] ?? 'Which claim has an independent result behind it?'};
 }
 
-function attachFadeFallback(scroller) {
-  if (!scroller || CSS.supports('((animation-timeline: scroll()) and (animation-range: 0% 100%))')) return () => {};
-  let observer;
-  return function observeEdges() {
-    observer?.disconnect();
-    const first = scroller.firstElementChild, last = scroller.lastElementChild;
-    if (!first || !last) {
-      scroller.classList.remove('more-start', 'more-end');
-      return;
-    }
-    observer = new IntersectionObserver(entries => {
-      for (const {target, intersectionRatio} of entries) {
-        if (target === first) scroller.classList.toggle('more-start', intersectionRatio < 1);
-        if (target === last) scroller.classList.toggle('more-end', intersectionRatio < 1);
-      }
-    }, {root: scroller, threshold: 1, rootMargin: '1px'});
-    observer.observe(first);
-    observer.observe(last);
-  };
-}
-
 function readStories(items, scanned) {
   if (!Array.isArray(items) || !Number.isFinite(scanned)) return [];
   const ranks = new Set();
@@ -162,79 +135,76 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
     <div class="pulse-inner">
       <header class="pulse-mast">
         <div>
-          <h2 id="pulse-title"><svg aria-hidden="true" viewBox="0 0 48 48" width="48" height="48" fill="none">
-            <defs><linearGradient id="pulseWave">
-              <stop stop-color="var(--tone-signal)"/><stop offset=".48" stop-color="#517aff"/><stop offset="1" stop-color="var(--tone-evolve)"/>
-            </linearGradient></defs>
-            <path d="M2 25h10l6-17 10 32 7-20 4 5h7" stroke="url(#pulseWave) currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>24h AI Pulse</h2>
-          <p class="pulse-intro">AI news from the last 24 hours. Scans run every six hours.</p>
-          <p id="pulseTheme"></p>
+          <div class="pulse-dateline"><span class="pulse-beat"></span> Last 24 hours <span id="pulseDate"></span></div>
+          <h2 id="pulse-title" aria-label="24h AI Pulse">AI <em>Pulse</em></h2>
         </div>
-        <div class="pulse-clock">
-          <span class="pulse-key">Last scan</span><time id="pulseLast">—</time>
-          <span id="pulseDueKey" class="pulse-key">Next scan</span><span id="pulseNext">—</span>
+        <canvas width="960" height="160" id="pulseWave" aria-hidden="true"></canvas>
+        <div class="pulse-toolbar-tools">
+          <button type="button" id="pulseBriefing" data-playing="false" disabled>
+            <span class="pulse-briefing-glyph" aria-hidden="true"></span><span id="pulseBriefingLabel">Play briefing</span>
+          </button>
+          <a id="editionLink" href="#pulse-archive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v5H3zM5 9v11h14V9m-9 4h4"/></svg>Archive</a>
         </div>
       </header>
-      <div id="pulseReturn" hidden>
-        <div class="pulse-return-copy">
-          <strong>Welcome back.</strong>
-          <span id="pulseChanges" role="status"></span>
-        </div>
-      </div>
       <div class="pulse-toolbar">
         <div id="pulseFilters" role="group" aria-label="Filter stories by category"></div>
-        <div class="pulse-toolbar-tools">
-          <button type="button" id="pulseBriefing" class="pulse-briefing-btn" data-playing="false" title="Play the stories in this view" disabled>
-            <span class="pulse-briefing-glyph" aria-hidden="true"></span>
-            <span id="pulseBriefingLabel">Briefing</span>
-          </button>
-        </div>
+        <div id="pulseReturn" hidden><span id="pulseChanges" role="status"></span></div>
+        <button id="pulseMapToggle" type="button" aria-label="Story radar" aria-controls="pulseMap" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M17 12a5 5 0 1 1-5-5m0 5 8-8"/><circle cx="12" cy="12" r="1"/></svg>Radar
+        </button>
       </div>
-      <p id="pulseMessage" role="status">Loading the latest scan…</p>
+      <p id="pulseMessage" role="status">Loading the latest stories…</p>
       <div class="pulse-stage" id="pulseStage" hidden>
-        <figure class="pulse-instrument">
-          <figcaption><span class="pulse-key">Signal radar</span><span id="pulseNodeCount"></span></figcaption>
-          <div class="pulse-map"><canvas id="pulseRadar" aria-hidden="true"></canvas></div>
-          <p class="pulse-map-key">Tap a point to read a story. Newer stories sit near the center. Numbers keep their original rank.</p>
-        </figure>
         <article id="pulseSpotlight" aria-labelledby="pulseHeadline">
-          <div class="pulse-meta">
-            <span id="pulseRank"></span>
-            <span id="pulseChange" class="pulse-change" hidden></span>
-            <span id="pulseCategory"></span>
-            <span id="pulseMomentum" class="pulse-momentum"></span>
-            <span class="pulse-credit"><span id="pulseOutlet"></span><time id="pulseAge"></time></span>
-          </div>
-          <h3 id="pulseHeadline" aria-live="polite" aria-atomic="true"></h3>
-          <div class="pulse-story-notes">
-            <div><h4>What happened</h4><p id="pulseWhat"></p></div>
-            <div><h4>Why it matters</h4><p id="pulseWhy"></p></div>
-          </div>
-          <div id="pulseTestSlot"></div>
-          <a id="pulseTry" aria-haspopup="dialog" hidden>
-            <svg class="pulse-flask" aria-hidden="true" width="24" height="24"><use href="#experimentIcon"/></svg>
-            <span><strong id="pulseActionLabel"></strong><span id="pulseQuestion"></span></span>
-          </a>
-          <div id="pulseReading" hidden><h4>As you read</h4><p id="pulseReadingQuestion"></p></div>
-          <div class="pulse-story-foot">
-            <div class="pulse-actions">
-              <a id="pulseSource" target="_blank" rel="noopener noreferrer">Read source</a>
-              <button type="button" class="pulse-ghost-btn" id="pulseAdvance">Next story</button>
-              <button type="button" id="pulseCardBtn" class="pulse-ghost-btn" title="Download 1200×675 X briefing card PNG">Save X Card</button>
-              <a id="pulseShareX" class="pulse-ghost-btn" href="https://x.com/intent/tweet" target="_blank" rel="noopener noreferrer" title="Share this story on X">Post on X</a>
+          <div id="pulseCover">
+            <canvas id="pulseArtwork" aria-hidden="true"></canvas>
+            <div class="pulse-vignette"></div>
+            <div class="pulse-cover-heading">
+              <span class="pulse-position" id="pulseRank"></span>
+              <button id="pulseMedia" type="button" aria-haspopup="dialog" hidden></button>
             </div>
-            <div class="pulse-impact" id="pulseScore" role="group" title="Relative editorial impact, scored from 60 to 99">
-              <div><span>Impact</span><strong id="pulseImpact"></strong></div>
-              <span class="pulse-meter" aria-hidden="true"><i></i></span>
+            <div class="pulse-lead">
+              <div class="pulse-meta"><span id="pulseCategory"></span><span id="pulseOutlet"></span><time id="pulseAge"></time><span id="pulseChange" hidden></span></div>
+              <h3 id="pulseHeadline" aria-live="polite" aria-atomic="true"></h3>
+              <div class="pulse-transport">
+                <div id="pulseTracks" aria-hidden="true"></div>
+                <button id="pulsePrev" type="button" aria-label="Previous story"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+                <button id="pulseAdvance" type="button" aria-label="Next story"><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+              </div>
+            </div>
+          </div>
+          <div class="pulse-notes">
+            <div class="pulse-story-notes">
+              <div><h4>The story</h4><p id="pulseWhat"></p></div>
+              <div><h4>Why it matters</h4><p id="pulseWhy"></p></div>
+            </div>
+            <div id="pulseTestSlot"></div>
+            <a id="pulseTry" aria-haspopup="dialog" hidden>
+              <svg aria-hidden="true"><use href="#experimentIcon"/></svg>
+              <span><strong id="pulseActionLabel"></strong><span id="pulseQuestion"></span></span>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </a>
+            <div id="pulseReading" hidden><h4>Ask yourself</h4><p id="pulseReadingQuestion"></p></div>
+            <div class="pulse-actions">
+              <a id="pulseSource" target="_blank" rel="noopener noreferrer">Read source<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+              <button type="button" id="pulseCardBtn" title="Download a 1200 × 675 PNG">Save card</button>
+              <a id="pulseShareX" target="_blank" rel="noopener noreferrer">Share on X</a>
             </div>
           </div>
         </article>
-      </div>
-      <div id="pulseRail" role="group" aria-label="Ranked stories. Use the left and right arrow keys to switch."></div>
-      <div class="pulse-links">
-        <a id="editionLink" href="#pulse-archive">Past briefings</a>
-        <button type="button" id="pulseArchive" aria-haspopup="dialog">Research picks</button>
+        <aside class="pulse-index">
+          <div class="pulse-index-head"><h3>In this edition</h3><span id="pulseNodeCount"></span></div>
+          <figure id="pulseMap" hidden>
+            <canvas id="pulseRadar" aria-hidden="true"></canvas>
+            <figcaption>Newer stories sit closer to the center. Select a point to read.</figcaption>
+          </figure>
+          <div id="pulseRail" role="group" aria-label="Ranked stories. Use arrow keys to switch."></div>
+          <div class="pulse-clock">
+            <div>Updated <time id="pulseLast">—</time></div>
+            <div><span id="pulseDueKey">Next scan</span> <span id="pulseNext">—</span></div>
+          </div>
+          <button type="button" id="pulseArchive" aria-haspopup="dialog">Research picks ↗</button>
+        </aside>
       </div>
       <div id="pulseTestShelf" hidden>
         <button id="pulseTest" type="button" aria-haspopup="dialog">
@@ -251,11 +221,21 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
     </div>`;
   const byId = id => document.getElementById(id);
   const filters = byId('pulseFilters'), rail = byId('pulseRail'), spot = byId('pulseSpotlight'), stage = byId('pulseStage');
-  const bridgeCount = byId('pulseCount'), ticker = byId('pulseTicker'), themeEl = byId('pulseTheme');
+  const bridgeCount = byId('pulseCount'), ticker = byId('pulseTicker');
   const scan = byId('pulseLast'), due = byId('pulseNext'), message = byId('pulseMessage');
   const briefingBtn = byId('pulseBriefing'), briefingLabel = byId('pulseBriefingLabel');
   const cardBtn = byId('pulseCardBtn'), shareXLink = byId('pulseShareX');
-  const syncFilterFades = attachFadeFallback(filters);
+  const refreshWave = oscilloscope(byId('pulseWave'), () => motionAllowed() && !isCovered() && !document.hidden);
+  const viewer = mediaViewer(byId('pulseMedia'), stopBriefing);
+  const art = byId('pulseArtwork'), tracks = byId('pulseTracks'), map = byId('pulseMap');
+  const mapToggle = byId('pulseMapToggle');
+  mapToggle.onclick = () => {
+    stopBriefing();
+    map.hidden = !map.hidden;
+    mapToggle.setAttribute('aria-expanded', String(!map.hidden));
+    if (!map.hidden && innerWidth < 960) map.scrollIntoView({block:'nearest',behavior: motionAllowed() ? 'smooth' : 'instant'});
+  };
+
   const tryLink = byId('pulseTry');
   // The story action doubles as an evergreen experiment between editions.
   const test = byId('pulseTest'), testSlot = byId('pulseTestSlot'), testShelf = byId('pulseTestShelf');
@@ -277,7 +257,7 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
   }, true);
   test.addEventListener('click', launchTest);
   const archive = initPulseArchive(byId('pulse-archive'), {
-    categories, readStories, experimentFor, openLab, playSound, stopBriefing, launchTest
+    categories, readStories, experimentFor, openLab, playSound, stopBriefing, launchTest, viewer
   });
   byId('editionLink').addEventListener('click', event => {
     if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
@@ -287,7 +267,7 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
     }
   });
   let recommendation;
-  let all = [], live = [], visible = [], editionTheme = '';
+  let all = [], live = [], visible = [];
   let filter = 'All', selected, fingerprint, nextScan, loadFailed = false;
   let scannedAt = 0, nextAttempt = 0, loading = false;
   let tickerIndex = 0, tickerTimer, bridgeVisible = false, clockTimer;
@@ -328,25 +308,21 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
       }
       stopBriefing();
     }
+    section.dataset.inView=String(!!seen.size);
     scheduleVisit();
   }, {threshold: 0.25});
   pulseObserver.observe(stage);
   pulseObserver.observe(tools.parentElement);
+  pulseObserver.observe(spot);
+  pulseObserver.observe(byId("pulseCover"));
 
   function updateReturn() {
     returnBar.removeAttribute('data-reading');
     comparison = visit.compare(scannedAt, live);
     returnBar.hidden = !comparison;
-    if (!comparison) {
-      if (briefingBtn.parentElement !== tools) tools.prepend(briefingBtn);
-      tools.hidden = false;
-      return;
-    }
-    const {added, returning} = comparison;
-    const summary = added ? added + ' new ' + (added === 1 ? 'story' : 'stories') : 'No new stories';
-    changes.textContent = summary + ' since your last visit' + (returning ? ' · ' + returning + ' returning' : '');
-    if (briefingBtn.parentElement !== returnBar) returnBar.append(briefingBtn);
-    tools.hidden = true;
+    if (!comparison) return;
+    const {added} = comparison;
+    changes.textContent = added ? added + ' new since your last visit' : 'You’re up to date';
   }
 
   function markChange(label, rank) {
@@ -366,6 +342,7 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
       'Play the ranked stories in this view';
     if (!manual) returnBar.removeAttribute('data-reading');
     briefingBtn.dataset.playing = String(briefingPlaying);
+    section.dataset.playing = String(briefingPlaying);
     briefingBtn.disabled = !visible.length;
     briefingBtn.hidden = !visible.length;
     if (briefingPlaying) {
@@ -373,9 +350,9 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
     } else {
       const startReading = visible.length === 1 ? 'Read story' : 'Read at my pace';
       briefingLabel.textContent = manual ? (returnBar.dataset.reading && visible.length > 1 ? 'Continue reading' : startReading) :
-        !comparison ? seconds + 's briefing' :
+        !comparison ? 'Play ' + seconds + 's briefing' :
         (filter === 'All' ? 'Catch me up' : filter) + ' · ' + seconds + 's';
-      briefingBtn.style.setProperty('--briefing-progress', '0%');
+      tracks.style.setProperty('--played','0%');
     }
   }
 
@@ -396,7 +373,7 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
     }
     const elapsed = now - briefingStepStart;
     const progress = Math.min(1, elapsed / BRIEFING_STEP_MS);
-    briefingBtn.style.setProperty('--briefing-progress', (progress * 100).toFixed(1) + '%');
+    tracks.style.setProperty('--played', (progress * 100).toFixed(1) + '%');
     radar.setBriefing(progress, true);
     if (elapsed >= BRIEFING_STEP_MS) {
       briefingDone++;
@@ -414,15 +391,7 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
   }
 
   function showCatchUp(behavior) {
-    if (!comparison) {
-      tools.parentElement.scrollIntoView({block: 'start', behavior});
-    } else if (matchMedia('(max-width: 660px) and (max-height: 740px)').matches) {
-      // Keep the controls reachable while giving the headline the rest of a short screen.
-      returnBar.style.setProperty('--control-top', (62 - returnBar.offsetHeight) + 'px');
-      spot.scrollIntoView({block: 'start', behavior});
-    } else {
-      returnBar.scrollIntoView({block: 'start', behavior});
-    }
+    tools.parentElement.scrollIntoView({block:'start',behavior});
   }
 
   function toggleBriefing() {
@@ -463,31 +432,55 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
     return true;
   }
 
+  // Keep the hero and missions cheap when the news is several screens away.
+  let nearby=false;
+  function paintEdition(){
+    nearby=true;
+    const story=visible.find(s=>s.rank===selected);
+    if(story)paintFeature(story);
+    for(const [i,s] of visible.entries()){
+      const canvas=rail.children[i]?.querySelector('canvas');
+      if(canvas&&!canvas.dataset.painted){
+        drawCover(canvas,s,true);
+        canvas.dataset.painted='true';
+      }
+    }
+  }
+  const proximity=new IntersectionObserver(entries=>{
+    if(!entries.some(entry=>entry.isIntersecting))return;
+    proximity.disconnect();
+    paintEdition();
+  },{rootMargin:'580px'});
+  proximity.observe(section);
+  function paintFeature(story){
+    const key=story.source_url+' '+story.headline;
+    if (art.dataset.key===key)return;
+    drawCover(art,story);
+    art.dataset.key=key;
+    if(motionAllowed())art.animate?.([{opacity:.55,scale:'1.05'},{opacity:1,scale:'1'}],{duration:460,easing:'ease-out'});
+  }
   function applySpotlight(story) {
     const now = Date.now();
-    const mom = storyMomentum(story, now);
     spot.dataset.rank = String(selected);
-    spot.dataset.accent = story.accent;
-    stage.dataset.accent = story.accent;
-    byId('pulseRank').textContent = 'Scan #' + selected;
-    byId('pulseRank').title = 'Original rank before filtering and expiry';
-    markChange(change, selected);
+    spot.dataset.accent = stage.dataset.accent = story.accent;
+    const index = visible.indexOf(story);
+    byId('pulseRank').textContent = String(index+1).padStart(2,'0')+' / '+String(visible.length).padStart(2,'0');
     byId('pulseCategory').textContent = story.category;
-    const momEl = byId('pulseMomentum');
-    momEl.hidden = !!comparison && mom.kind === 'new';
-    momEl.textContent = mom.label;
-    momEl.dataset.kind = mom.kind;
+    markChange(change,selected);
+    tracks.replaceChildren(...visible.map((s,i)=>el('i',i===index?'current':i<index?'past':'')));
+    tracks.style.setProperty('--played','0%');
+    byId('pulsePrev').hidden = visible.length < 2;
+    if(nearby)paintFeature(story);
+    viewer.show(story);
     byId('pulseOutlet').textContent = story.source_name;
     byId('pulseAge').dateTime = story.published_at;
     byId('pulseAge').textContent = formatAge(now - story.published);
     byId('pulseHeadline').textContent = story.headline;
+    byId('pulseHeadline').dataset.long=String(story.headline.length>69);
     byId('pulseWhat').textContent = story.what_happened;
     byId('pulseWhy').textContent = story.why_it_matters;
     byId('pulseSource').href = story.source_url;
     byId('pulseSource').setAttribute('aria-label', 'Read source at ' + story.source_name + ' (opens in a new tab)');
-    byId('pulseImpact').textContent = story.impact_score;
-    byId('pulseScore').setAttribute('aria-label', 'Editorial impact score ' + story.impact_score + ', on a scale from 60 to 99');
-    spot.style.setProperty('--impact', story.impact_score + '%');
     recommendation = experimentFor(story, all);
     const {rally = false, mode, title, href, question} = recommendation;
     const target = rally ? testSlot : testShelf;
@@ -532,27 +525,23 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
       showToast?.(loading ? 'Pulse scan is still loading.' : 'No current story to save.');
       return false;
     }
-    const prevLabel = cardBtn.textContent;
+    if (cardBtn.disabled) return false;
+    cardBtn.disabled=true;
     try {
-      const radarCanvas = radar.ensurePainted();
-      const mom = storyMomentum(activeStory, Date.now()).label;
+      paintFeature(activeStory);
       await downloadPulseCard({
         story: activeStory,
-        stories: visible.length ? visible : live,
         scanLabel: scan.textContent !== '—' ? scan.textContent : '',
-        theme: editionTheme,
-        momentum: mom,
-        radarCanvas
+        artwork: art
       });
       playSound?.('chime');
-      cardBtn.textContent = 'Saved ✓';
-      setTimeout(() => { cardBtn.textContent = prevLabel; }, 1800);
+
       showToast?.('Downloaded 1200×675 Pulse X card');
       return true;
     } catch {
       showToast?.('Pulse card unavailable right now.');
       return false;
-    }
+    } finally { cardBtn.disabled=false; }
   }
 
   function buildDeck() {
@@ -564,16 +553,16 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
     filters.replaceChildren();
     if (live.length) {
       for (const label of ['All', ...categories.filter(c => live.some(s => s.category === c))]) {
-        const button = el('button', '', label);
+        const button = el('button', '', label === 'All' ? 'All' : label.replace(/^AI /,''));
         button.type = 'button';
         button.dataset.category = label;
+        button.setAttribute('aria-label',label);
         if (label !== 'All') button.dataset.accent = live.find(s => s.category === label).accent;
         button.setAttribute('aria-pressed', String(label === filter));
         filters.append(button);
       }
     }
-    syncFilterFades();
-    if (themeEl) themeEl.textContent = live.length && editionTheme && live.length === all.length ? editionTheme : '';
+
     filters.closest('.pulse-toolbar').hidden = !live.length;
     const cards = visible.map(story => {
       const card = el('button', 'pulse-rail-card');
@@ -581,17 +570,14 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
       card.dataset.rank = String(story.rank);
       card.dataset.accent = story.accent;
       card.setAttribute('aria-controls', 'pulseSpotlight');
-      const label = el('span', 'pulse-card-meta');
-      label.append(el('span', 'pulse-index', String(story.rank).padStart(2, '0')), el('span', 'pulse-lamp'), el('span', '', story.category));
-      if (comparison) {
-        const badge = el('span', 'pulse-change');
-        markChange(badge, story.rank);
-        label.append(badge);
-      }
-      const meta = el('span', 'pulse-byline');
-      meta.append(el('span', '', story.source_name), el('time'));
-      meta.lastChild.dateTime = story.published_at;
-      card.append(label, el('strong', '', story.headline), meta);
+      const thumb = el('canvas', 'pulse-thumb');
+      thumb.setAttribute('aria-hidden','true');
+      if (nearby) {drawCover(thumb,story,true);thumb.dataset.painted="true";}
+      const body = el('span','pulse-row-text'), label = el('span','pulse-card-meta');
+      label.append(el('span','',story.category.replace(/^AI /,'')),el('time'));
+      label.lastChild.dateTime = story.published_at;
+      body.append(label,el('strong','',story.headline));
+      card.append(thumb,body);
       return card;
     });
     rail.replaceChildren(...cards);
@@ -634,18 +620,42 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
   });
   function revealHeadline() {
     const heading = byId('pulseHeadline').getBoundingClientRect();
-    if (heading.top < 0 || heading.bottom > innerHeight) {
+    if (heading.top < 0 || heading.bottom > innerHeight || (innerWidth<960 && byId('pulseCover').getBoundingClientRect().top < -90)) {
       spot.scrollIntoView({block: 'start', behavior: motionAllowed() ? 'smooth' : 'instant'});
     }
   }
-  // Article heights vary. Commit the selection on click so the rail stays put
-  // when moving the pointer across the stories on the way to the archive.
-  byId('pulseAdvance').addEventListener('click', () => {
-    if (visible.length < 2) return;
-    const index = visible.findIndex(item => item.rank === selected);
-    select(visible[(index + 1) % visible.length].rank, true);
+  function advance(delta) {
+    if (visible.length<2) return;
+    const i = visible.findIndex(s => s.rank===selected);
+    select(visible[(i+delta+visible.length)%visible.length].rank,true);
     revealHeadline();
-  });
+  }
+  byId('pulseAdvance').onclick = () => advance(1);
+  byId('pulsePrev').onclick = () => advance(-1);
+  const coverEl=byId('pulseCover');
+  let origin=null;
+  coverEl.addEventListener('touchstart',e=>{
+    origin=e.touches.length===1 ? e.touches[0] : null;
+  },{passive:true});
+  coverEl.addEventListener('touchcancel',()=>{origin=null});
+  coverEl.addEventListener('touchend',e=>{
+    if(!origin)return;
+    const dx=e.changedTouches[0].clientX-origin.clientX,dy=e.changedTouches[0].clientY-origin.clientY;
+    origin=null;
+    const button=e.target.closest('button');
+    if(button){
+      // A fast horizontal flick can suppress the browser's next synthetic
+      // click. Handle a deliberate tap once and leave vertical scroll alone.
+      const {clientX,clientY}=e.changedTouches[0];
+      if(e.cancelable && Math.hypot(dx,dy)<10 && button.contains(document.elementFromPoint(clientX,clientY))){
+        e.preventDefault();
+        button.click();
+      }
+    }else if(Math.abs(dx)>50 && Math.abs(dx)>2*Math.abs(dy)){
+      if(e.cancelable)e.preventDefault();
+      advance(dx<0?1:-1);
+    }
+  },{passive:false});
   rail.addEventListener('click', event => {
     const card = event.target.closest('button[data-rank]');
     if (!card) return;
@@ -654,12 +664,13 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
   });
   rail.addEventListener('keydown', event => {
     const card = event.target.closest('button[data-rank]');
-    if (!card || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+    if (!card || !['ArrowLeft', 'ArrowRight','ArrowUp','ArrowDown', 'Home', 'End'].includes(event.key)) return;
     event.preventDefault();
     const i = visible.findIndex(s => s.rank === Number(card.dataset.rank)), n = visible.length;
-    const next = ({Home: 0, End: n - 1, ArrowLeft: (i + n - 1) % n, ArrowRight: (i + 1) % n})[event.key];
+    const next = ({Home: 0, End: n - 1, ArrowUp:(i+n-1)%n, ArrowDown:(i+1)%n, ArrowLeft: (i + n - 1) % n, ArrowRight: (i + 1) % n})[event.key];
     select(visible[next].rank, true);
     rail.children[next].focus();
+    if(innerWidth>=960) revealHeadline();
   });
 
   briefingBtn.addEventListener('click', () => { toggleBriefing(); });
@@ -690,11 +701,6 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
       rail.children[i].querySelector('time').textContent = age;
       if (story.rank === selected) {
         byId('pulseAge').textContent = age;
-        const mom = storyMomentum(story, now);
-        const momEl = byId('pulseMomentum');
-        momEl.hidden = !!comparison && mom.kind === 'new';
-        momEl.textContent = mom.label;
-        momEl.dataset.kind = mom.kind;
       }
     }
   }
@@ -703,12 +709,13 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
     ticker.textContent = live[tickerIndex % Math.max(1, live.length)]?.headline || '';
   }
   function updateMotion() {
-    section.dataset.motion = motionAllowed() ? 'on' : 'off';
+    section.dataset.motion = motionAllowed() && !isCovered() && !document.hidden ? 'on' : 'off';
     if ((!motionAllowed() || isCovered() || document.hidden) && briefingPlaying) {
       stopBriefing();
     }
     scheduleVisit();
     if (!briefingPlaying) updateBriefingUI();
+    refreshWave();
     radar.updateMotion();
     clearInterval(tickerTimer);
     if (live.length > 1 && ticker && wide.matches && bridgeVisible && motionAllowed() && !isCovered() && !document.hidden) {
@@ -720,7 +727,8 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
     const now = Date.now();
     live = all.filter(story => story.published <= now && now - story.published < DAY);
     for (const story of live) story.age_hours = (now - story.published) / HOUR;
-    const signature = JSON.stringify([scannedAt, loadFailed, live.map(story => [story.rank, story.source_url, story.headline])]);
+    // Age changes every minute. Do not rebuild the reader or stop playback for a clock tick.
+    const signature = JSON.stringify([scannedAt, loadFailed, live.map(s=>[s.rank,s.source_url,s.headline,s.media])]);
     if (signature !== fingerprint) {
       stopBriefing();
       fingerprint = signature;
@@ -753,7 +761,6 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
     updateMotion();
   }).observe(ticker);
   wide.addEventListener('change', updateMotion);
-  window.addEventListener('resize', syncFilterFades);
   document.addEventListener('visibilitychange', () => { if (fingerprint !== undefined) tick(); updateMotion(); });
 
   async function load() {
@@ -775,10 +782,10 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
       if (scanned >= scannedAt) {
         all = edition;
         archive.add(scanned, edition);
-        editionTheme = typeof data.edition_theme === 'string' ? data.edition_theme.trim().slice(0, 140) : '';
         scannedAt = scanned;
         scan.dateTime = data.updated_at;
         scan.textContent = scanFormat.format(scanned) + ' UTC';
+        byId('pulseDate').textContent = new Intl.DateTimeFormat('en-US',{weekday:'short',month:'short',day:'numeric'}).format(scanned);
         nextScan = Date.parse(data.next_scan_at);
         if (!Number.isFinite(nextScan) || nextScan <= scanned) nextScan = scanned + 6 * HOUR;
       }
@@ -793,6 +800,7 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
   }
   const initialScan = load();
   function jump({focus = true, behavior} = {}) {
+    if (!nearby) paintEdition();
     if (focus) section.focus({preventScroll: true});
     section.scrollIntoView({block: 'start', behavior: behavior || (motionAllowed() ? 'smooth' : 'instant')});
   }
