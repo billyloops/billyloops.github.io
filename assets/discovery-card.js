@@ -157,14 +157,12 @@ export async function drawDiscovery(canvas, entry) {
   for (let x = 599; x < 1200; x += 24) {
     for (let y = 120; y < 565; y += 24) dot(ctx, x, y, 1.15, '#b8dfff25');
   }
-  ctx.save();
-  ctx.translate(50, 38);
-  ctx.scale(1.8, 1.8);
-  ctx.strokeStyle = cyan;
-  ctx.lineWidth = 2.3;
-  ctx.stroke(new Path2D(document.querySelector('#brandHome path').getAttribute('d')));
-  ctx.restore();
-  label(ctx, 'Billy Loops', 120, 67, 34);
+  const wordmark = document.querySelector('#brandHome img');
+  if (wordmark?.complete && wordmark.naturalWidth) {
+    ctx.drawImage(wordmark, 56, 28, 255, 44);
+  } else {
+    label(ctx, 'Billy Loops', 60, 67, 34);
+  }
   const {run} = entry;
   const guide = run?.ran && guides[run.exercise];
   const type = !run ? labs[entry.mode].toUpperCase() + '  /  SNAPSHOT' :

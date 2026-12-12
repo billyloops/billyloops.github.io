@@ -1,4 +1,4 @@
-import { initNotebook } from './lab-notebook.js?v=cobalt1';
+import { initNotebook } from './lab-notebook.js?v=prism1';
 import { replaySuffix } from './discovery-link.js';
 import { initLabNotes } from './lab-notes.js';
 

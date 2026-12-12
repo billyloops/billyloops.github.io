@@ -1,4 +1,4 @@
-import { initLab } from './lab.js?v=cobalt1';
+import { initLab } from './lab.js?v=prism1';
 import { readReplay } from './discovery-link.js';
 import { initLabShare, syncLabShareLinks } from './lab-share.js';
 import { initPalette } from './cmd-palette.js?v=audio2';
