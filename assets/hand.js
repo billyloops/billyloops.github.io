@@ -1,4 +1,4 @@
-import { pose, jointCount, lighting } from './hand-rig.js';
+import { pose, jointCount, lighting, palmFrame } from './hand-rig.js';
 import { geometry } from './hand-mesh.js';
 import { vertex, fragment } from './hand-light.js';
 
@@ -93,6 +93,9 @@ export async function createHand(art, loop, wake) {
   });
   return {
     hide,
+    frame(t, drift, power, reach) {
+      return draw ? palmFrame(t, drift, power, reach) : undefined;
+    },
     paint(t, drift, power, reach) {
       if (!draw) return;
       try {
@@ -141,6 +144,11 @@ function createFilm(art, loop) {
   return {
     pause,
     hide,
+    // The silent render has no pointer input. Follow its own clock even
+    // when the music changes its speed or playback has been paused.
+    frame() {
+      return !failed && video.readyState >= 2 ? palmFrame(video.currentTime) : undefined;
+    },
     paint(t, drift, energy, reach) {
       if (failed) return;
       if (!requested) {

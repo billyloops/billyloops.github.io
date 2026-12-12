@@ -1,5 +1,5 @@
 const TAU = Math.PI * 2,
-  { sin, cos, abs, min, max, sqrt, pow, PI, atan2, hypot } = Math;
+  { sin, cos, abs, atan2 } = Math;
 const colors = ['#78e4ff', '#c6a0ff', '#ff9b59', '#73f5c2', '#ff7651'];
 function rng(seed) {
   return () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
@@ -45,102 +45,6 @@ function beam(c, x, y, u, v, col, w = 1) {
     col,
     w
   );
-}
-function seedArt(c, t = 0, point = [0, 0], power = 0) {
-  // 900 x 600. A twisted ribbon in space. Back strand first, then the front.
-  let rand = rng(18);
-  c.save();
-  c.globalCompositeOperation = 'lighter';
-  c.translate(365 + point[0] * 9, 184 + point[1] * 8 + 4 * sin(t * 0.7));
-  c.rotate(-0.185 + point[0] * 0.048 + 0.027 * sin(t * 0.32));
-  c.scale(1 + power * 0.032, 1 + power * 0.08);
-  for (let i = 0; i < 230; i++) {
-    let x = (rand() - 0.5) * 760,
-      y = (rand() - 0.44) * 480,
-      lit = rand(),
-      size = rand() ** 3 * 1.6 + 0.26;
-    c.globalAlpha = (0.45 + 0.35 * sin(t * (0.15 + lit) + i)) * max(0, 1 - ((x * x) / 150000 + (y * y) / 93000));
-    x += 6 * cos(t * lit + i);
-    y += 10 * sin(t * lit + i);
-    dot(c, x, y, size, lit > 0.2 ? '#ff8f55' : '#ffd8aa');
-    if (size > 1.16) halo(c, x, y, 6, '#ff571140');
-  }
-  c.globalAlpha = 1;
-  halo(c, -96, 0, 194, '#ff3e0625');
-  halo(c, 100, 9, 170, '#ff480622');
-  const width = 196,
-    hh = 80 + sin(0.61 * t) * 4 + point[1] * 8;
-  // Generate the spine and a moving normal only once per frame.
-  function path(lo, hi, N) {
-    let arr = [];
-    for (let i = 0; i <= N; i++) {
-      const a = lo + (i / N) * (hi - lo),
-        co = cos(a),
-        si = sin(a),
-        dy = 2 * hh * cos(2 * a),
-        dx = -width * si,
-        iv = 1 / hypot(dx, dy),
-        r = 30 + 6.3 * sin(3 * a - t * 0.8) + 3 * cos(a + t * 0.6);
-      arr.push({
-        a,
-        x: width * co,
-        y: hh * sin(2 * a) + 12 * si + 12 * cos(a * 2 + t * 0.38) * si,
-        ox: -dy * iv * r,
-        oy: dx * iv * r,
-        z: si,
-      });
-    }
-    return arr;
-  }
-  function pt(p, v) {
-    let q = v * 2.45 + p.a * 2 - t * 0.38,
-      rr = 0.84 * sin(q) + 0.17 * cos(q * 2 + 0.5 * t);
-    return [p.x + p.ox * rr + 5 * cos(q), p.y + p.oy * rr + 5 * sin(q)];
-  }
-  for (let f = 0; f < 2; f++) {
-    let spine = path((f - 1) * PI, f * PI, 190);
-    let mid = spine.map((p) => [p.x, p.y]);
-    if (f) {
-      c.globalCompositeOperation = 'source-over';
-      stroke(c, mid.slice(29, -29), '#340e0599', 34);
-      c.globalCompositeOperation = 'lighter';
-    }
-    for (let j = 0; j < 9; j++) stroke(c, mid, '#ff400606', 24 + j * 6);
-    for (let j = 0; j <= 46; j++) {
-      const v = j / 46 - 0.5,
-        pts = spine.map((p) => pt(p, v)),
-        k = abs(v) * 2;
-      let shine = j % 9 === 0 || j === 46,
-        col = shine ? '#ffb570b5' : j % 3 === 0 ? '#ff691b8f' : j % 2 ? '#ff441652' : '#fe6b2e60';
-      c.globalAlpha = (f ? 1 : 0.82) * (0.8 + 0.2 * cos(j * 0.7 + t * 1.3));
-      if (shine) stroke(c, pts, '#ff380c35', 4.4);
-      stroke(c, pts, col, shine ? 1.42 : 0.58 + 0.38 * k);
-      let start = (j * 33 + Math.floor(t * 27)) % 192;
-      if (start < 190) stroke(c, pts.slice(start, start + 4 + (j % 19)), '#ffb36bc2', 0.9);
-    }
-    c.globalAlpha = 1;
-    for (let i = 0; i < 680; i++) {
-      let p = spine[Math.floor(rand() * 190 + t * 14) % 190],
-        v = (rand() - 0.5) * 1.04;
-      let [x, y] = pt(p, v),
-        k = rand(),
-        j = rand() ** 5;
-      x += j * 48 * (rand() - 0.5);
-      y += j * 44 * (rand() - 0.5);
-      c.globalAlpha = 0.3 + 0.6 * rand();
-      if (i % 17 === 0) halo(c, x, y, 5, '#ff521abb');
-      dot(c, x, y, 0.27 + k * k * 1.1, i % 4 ? '#ff732a' : '#ffc99d');
-    }
-    c.globalAlpha = 1;
-    let idx = Math.floor(((t * 0.18 + 0.91 + f * 0.5) % 1) * 380);
-    if (idx < 190) {
-      let [x, y] = pt(spine[idx], 0.37);
-      halo(c, x, y, 48, '#ff52106b');
-      halo(c, x, y, 12, '#ffb580c2');
-      dot(c, x, y, 2.7, '#fff8ed');
-    }
-  }
-  c.restore();
 }
 function ship(c, x, y, th, s, col) {
   c.save();
@@ -341,4 +245,4 @@ function thumb(c, mode, t = 0) {
   }
   c.restore();
 }
-export { TAU, colors, rng, stroke, dot, halo, beam, seedArt, ship, thumb };
+export { TAU, colors, rng, stroke, dot, halo, beam, ship, thumb };

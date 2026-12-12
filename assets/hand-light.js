@@ -73,7 +73,7 @@ void main(){
   if(kind>4.5){
     float cable = .5+.5*cos(tex.z*124.+tex.w*15.)*cos(tex.z*32.-tex.w*28.);
     vec3 wire = vec3(.076,.032,.017)+vec3(.58,.225,.09)*pow(cable,4.);
-    vec3 band = vec3(.08,.07,.068)+platinum*.105*pow(N.z,6.);
+    vec3 band = vec3(.08,.07,.068)+platinum*.105*pow(abs(N.z),6.);
     band *= .74+.26*cos(tex.z*115.);
     vec3 drive = mix(band,wire,smoothstep(.34,.42,tex.z)*(1.-smoothstep(.66,.75,tex.z)));
     color=vec4(drive*(.56+.4*N.z)+copper*.43*pow(edge,5.),1.);return;
@@ -93,7 +93,20 @@ void main(){
     reflection += copper*(.14+.24*light.w)*gold*heat;
     reflection += vec3(1.,.61,.26)*spec*heat*.19;
   }
-  float close = falloff((position.y-435.)/98.) * falloff((position.x-404.)/200.);
-  reflection += vec3(1.,.41,.11)*close*(.20+light.w*.25)*(.55+edge);
-  color = vec4(base + reflection*(.28+.72*polished),1.);
+  float close = falloff((toLight.y+134.)/126.) * falloff((toLight.x-229.*sin(light.z))/245.);
+  reflection += vec3(1.,.47,.15)*close*(.31+light.w*.28)*(.55+edge);
+  float socket = falloff((position.x-light.x)/92.) * falloff((position.y-light.y-338.)/32.);
+  reflection += vec3(1.,.44,.085)*socket*(.58+.34*cos(light.z)+.47*light.w);
+  vec3 finish = base + reflection*(.28+.72*polished);
+  // Recessed indicator lights on the knurled inner cuff. Surface UVs turn
+  // with the casing while the brighter reflection travels around the ring.
+  if(tex.x>1220. && tex.x<1380.){
+    float v = clamp((tex.y-820.)/137.,-1.,1.);
+    float u = tex.x-(1253.-10.*v+69.*sqrt(1.-v*v));
+    float a = asin(v);
+    float lit = (.32+.68*falloff(2.7*(a-.86*sin(light.z-.7))))*(1.-smoothstep(.8,.97,abs(v)));
+    float slot = smoothstep(-.54,-.15,cos(42.*a)) * (1.-smoothstep(2.,3.6,abs(u)));
+    finish += (vec3(1.,.49,.145)*slot + copper*.53*falloff(u/9.))*lit*(1.+.5*light.w);
+  }
+  color = vec4(finish,1.);
 }`;

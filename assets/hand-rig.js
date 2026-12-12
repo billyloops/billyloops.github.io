@@ -78,20 +78,34 @@ const beat = (2 * PI) / period;
 function curlAt(t) {
   return 0.67 * sin(t) + 0.265 * sin(2 * t - 0.55) - 0.145 * cos(3 * t + 0.12);
 }
-export function pose(out, seconds, point = [0, 0], energy = 0, reach = 0) {
-  const t = seconds * beat,
-    [x, y] = point;
+// The forearm leads. The wrist bends later and partially counter-rotates
+// on the return so the open palm stays facing the viewer.
+function armPose(out, t, [x, y], reach) {
   out.set(identity);
-  hinge(out, 1, 0, [1630, 820, 0], 0.84 * sin(t - 0.2), 0.5 * sin(t), 0.8 * cos(t));
+  hinge(
+    out,
+    1,
+    0,
+    [1630, 820, 0],
+    1.75 * sin(t + 0.54) + 0.64 * sin(2 * t),
+    3.4 * sin(t - 0.53) + 1.7 * x,
+    14 * sin(t + 0.62) + 4 * sin(2 * t - 0.4) + 3 * x
+  );
   hinge(
     out,
     2,
     1,
     wrist,
-    1.45 * sin(t - 0.48) - 0.7 * y + 0.7 * reach,
-    1.65 * sin(t + 0.2) - x,
-    2.4 * sin(t - 0.25) + 1.1 * x
+    3.2 * sin(t - 1.2) - 1.35 * y + 0.9 * reach,
+    5.4 * sin(t + 0.28) - 3 * x,
+    -8.8 * cos(t - 0.34) + 3.5 * sin(2 * t - 1) + 2 * x + reach
   );
+}
+
+export function pose(out, seconds, point = [0, 0], energy = 0, reach = 0) {
+  const t = seconds * beat,
+    [x, y] = point;
+  armPose(out, t, point, reach);
   for (let i = 0; i < 4; i++) {
     const [root, pip, dip] = fingers[i],
       id = 3 + i * 3;
@@ -130,13 +144,40 @@ export function pose(out, seconds, point = [0, 0], energy = 0, reach = 0) {
       2 * sin(a - 0.6)
     );
   }
-  hinge(out, 15, 2, thumb[0], -7 * sin(t - 0.84) - 3 * reach + 1.5 * x, 4 * cos(t), -4 * sin(t));
+  const open = 0.5 + 0.5 * cos(t + 0.7);
+  hinge(
+    out,
+    15,
+    2,
+    thumb[0],
+    -7 * sin(t - 0.84) - 3 * reach + 1.5 * x - 4 - 12 * open * open,
+    4 * cos(t),
+    -4 * sin(t)
+  );
   hinge(out, 16, 15, thumb[1], -10 * curlAt(t - 0.46) - 3.5 + 2.2 * y - 4 * reach, 4 * sin(t), 2 * cos(t));
   return out;
 }
 
-// The two moving reflections traverse the casing at different speeds.
-export function lighting(seconds, [x, y], energy, reach) {
+// Project the socket in the palm to the ribbon's 900 × 600 coordinate space.
+// Hover vertically over this point, even when the wrist tips or the pointer moves.
+const toCanvas = 900 / 1536;
+const base = new Float32Array(3 * 16);
+export function palmFrame(seconds, point = [0, 0], energy = 0, reach = 0) {
   const t = seconds * beat;
-  return [620 + 215 * sin(2 * t) + 100 * x, 324 + 38 * sin(t) + 90 * y, 2 * t, energy + reach * 0.55];
+  armPose(base, t, point, reach);
+  const project = (k) => (782 * base[k] + 674 * base[k + 4] + 30 * base[k + 8] + base[k + 12]) * toCanvas;
+  const palmY = project(33);
+  return {
+    x: project(32),
+    palmY,
+    y: palmY - 193 - 3 * sin(2 * t - 0.42) - 2 * energy - 3 * reach,
+    roll: Math.atan2(base[33], base[32]),
+    pitch: Math.atan2(base[38], base[42]),
+  };
+}
+
+export function lighting(seconds, point, energy, reach) {
+  const t = seconds * beat;
+  const { x, y } = palmFrame(seconds, point, energy, reach);
+  return [x / toCanvas, y / toCanvas, 2 * t, energy + reach * 0.55];
 }

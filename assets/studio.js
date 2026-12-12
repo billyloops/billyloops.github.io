@@ -1,6 +1,7 @@
 import { initMixer } from './mixer.js';
 import { initQuickLabs } from './quick-labs.js';
-import { seedArt, colors, thumb } from './loop-art.js';
+import { seedArt } from './palm-loop.js';
+import { colors, thumb } from './loop-art.js';
 import { loopAudio as audio } from './score.js?v=audio2';
 import { copyText } from './clipboard.js';
 
@@ -167,7 +168,8 @@ export function initStudio({ openFull, openFullBook, openSignal, notify, onMotio
     let c = loopCtx;
     c.setTransform(loop.width / 900, 0, 0, loop.height / 600, 0, 0);
     c.clearRect(0, 0, 900, 600);
-    seedArt(c, t, drift, pulse);
+    const palm = motion ? hand?.frame(t, drift, pulse, reach) : undefined;
+    seedArt(c, t, drift, pulse, reach, palm);
     if (motion && inHero && !document.hidden && !$('dialog[open]')) hand?.paint(t, drift, pulse, reach);
   }
   function paintTile(i, v) {

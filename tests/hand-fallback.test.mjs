@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHand } from '../assets/hand.js';
+import { palmFrame } from '../assets/hand-rig.js';
 
 async function fallback(t, { saveData = false, play = async () => {} } = {}) {
   const calls = [],
@@ -119,4 +120,18 @@ test('a decoder error after successful playback restores the original still', as
   paint();
   assert.equal(classes.size, 0);
   assert.equal(calls.at(-1), 'pause');
+});
+
+test('the ribbon tracks decoded video time regardless of live input and playback rate', async (t) => {
+  const { hand, video } = await fallback(t);
+  assert.equal(hand.frame(), undefined);
+  video.readyState = 2;
+  video.currentTime = 6.3;
+  hand.paint(1, [0.5, -0.4], 0.67, 1.3);
+  assert.ok(video.playbackRate > 1);
+  assert.deepEqual(hand.frame(1, [0.5, -0.4], 0.67, 1.3), palmFrame(6.3));
+  video.currentTime = 0.1;
+  assert.deepEqual(hand.frame(), palmFrame(0.1));
+  video.dispatchEvent(new Event('error'));
+  assert.equal(hand.frame(), undefined);
 });
