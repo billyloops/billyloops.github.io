@@ -1,7 +1,7 @@
 import { initMixer } from './mixer.js';
 import { initQuickLabs } from './quick-labs.js';
 import { seedArt, colors, thumb } from './loop-art.js';
-import { loopAudio as audio } from './score.js';
+import { loopAudio as audio } from './score.js?v=audio2';
 import { copyText } from './clipboard.js';
 
 const $ = (s) => document.querySelector(s),

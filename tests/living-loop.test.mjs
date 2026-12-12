@@ -108,7 +108,7 @@ test('native controls expose their purpose and motion has a reduced mode', () =>
   if (ids.has('emailPopover')) assert.match(element('emailPopover'), /\sinert\b/);
 });
 
-test('media stays silent until requested, even after unrelated input', async t => {
+test('only the mixer can start the score, never unrelated inputs or media tags', async t => {
   for (const tag of [...tags(html, 'video'), ...tags(html, 'audio')])
     assert.doesNotMatch(tag, /\sautoplay\b/i);
   assert.doesNotMatch(html + js, /\b(?:unlockSound|armUnlock)\b|\bstartSound\(\s*true\s*\)/);
@@ -174,7 +174,7 @@ test('browser modules link with all named exports and no third-party dependencie
     function load(specifier, parent = {identifier:'index.html'}) {
       if (!/^\\.{0,2}\\//.test(specifier) || specifier.startsWith('//'))
         throw Error('External module ' + specifier);
-      const id = posix.join(posix.dirname(parent.identifier), specifier);
+      const id = posix.join(posix.dirname(parent.identifier), specifier.split('?')[0]);
       if (!id.startsWith('assets/')) throw Error('Unexpected module path ' + id);
       if (graph.has(id)) return graph.get(id);
       const source = readFileSync(id, 'utf8');
@@ -188,7 +188,7 @@ test('browser modules link with all named exports and no third-party dependencie
     console.log(JSON.stringify([...graph.keys()]));
   `, ...entries], {cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe']});
   const paths = new Set(JSON.parse(linked));
-  for (const name of ['studio','score','quick-labs','lab','cmd-palette','lab-notebook','ai-pulse',
+  for (const name of ['studio','score','mixer','playback','quick-labs','lab','cmd-palette','lab-notebook','ai-pulse',
     'pulse-archive','notebook-compare','notebook-backup','notebook-discovery',
     'llm-lab','evolve-lab','swarm-lab','slam-lab','ik-lab']) {
     assert.ok(paths.has('assets/' + name + '.js'), 'Unreachable module ' + name);

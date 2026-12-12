@@ -1,4 +1,4 @@
-import { openRally, paintRallyCover } from './rally.js';
+import { openRally, paintRallyCover } from './rally.js?v=audio2';
 import { publicSource } from './signal-archive.js';
 import { experiments, storyExperiment } from './pulse-experiments.js';
 import { createVisit } from './pulse-visit.js';

@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import { initMixer } from '../assets/mixer.js';
 import { requestPlayback, releasePlayback, resumePlayback } from '../assets/playback.js';
 
-function fixture(t, saved = {}, start = async () => true) {
-  const doc = Object.assign(new EventTarget(), { hidden: false });
+function fixture(t, saved = {}, start = async () => true, hidden = false) {
+  const doc = Object.assign(new EventTarget(), { hidden });
   globalThis.document = doc;
   t.after(() => { delete globalThis.document; });
-  const calls = [], notices = [];
+  const calls = [], notices = [], pings = [];
   const sound = { lastElementChild: {}, setAttribute(key, value) { this[key] = value; } };
   const ui = { soundToggle: sound, audioInfo: {}, volume: {}, effects: {}, music: {}, alternateTrack: {} };
   let interrupt;
@@ -23,10 +23,10 @@ function fixture(t, saved = {}, start = async () => true) {
         return true;
       },
       onInterrupted: fn => { interrupt = fn; },
-      ping() {},
+      ping(note) { pings.push(note); },
     },
   });
-  return { ...ui, mixer, calls, notices, interrupt, tap: sound.onclick,
+  return { ...ui, mixer, calls, notices, pings, interrupt, tap: sound.onclick,
     label: () => sound.lastElementChild.textContent,
     visibility: async hidden => {
       doc.hidden = hidden;
@@ -35,7 +35,7 @@ function fixture(t, saved = {}, start = async () => true) {
     } };
 }
 
-test('fresh visits are quiet and Play music recovers stale zero or effects-only settings', async t => {
+test('Play music recovers saved zero and effects-only settings', async t => {
   const f = fixture(t, { 'studio.volume': 0, 'studio.mix': { music: false, effects: true } });
   assert.deepEqual(f.calls, []);
   assert.equal(f.label(), 'Play music');
@@ -50,7 +50,7 @@ test('fresh visits are quiet and Play music recovers stale zero or effects-only 
 });
 
 test('zero volume pauses playback and Unmute restores the last audible level', async t => {
-  const f = fixture(t, { 'studio.mix': { music: true, effects: false } });
+  const f = fixture(t, { 'studio.musicEnabled': false, 'studio.mix': { music: true, effects: false } });
   await f.tap();
   f.volume.value = '67';
   await f.volume.oninput();
@@ -77,7 +77,7 @@ test('zero volume pauses playback and Unmute restores the last audible level', a
 
 test('the status waits for startup, offers a retry and recovers after an interruption', async t => {
   let started = false;
-  const f = fixture(t, {}, () => started);
+  const f = fixture(t, { 'studio.musicEnabled': false }, () => started);
   const pending = f.tap();
   assert.equal(f.label(), 'Starting…');
   assert.equal(f.soundToggle['aria-pressed'], 'false');
@@ -95,7 +95,7 @@ test('the status waits for startup, offers a retry and recovers after an interru
 
 test('a late startup result cannot undo a second tap to mute', async t => {
   let finish;
-  const f = fixture(t, {}, () => new Promise(resolve => { finish = resolve; }));
+  const f = fixture(t, { 'studio.musicEnabled': false }, () => new Promise(resolve => { finish = resolve; }));
   const first = f.tap();
   await f.tap();
   finish(false);
@@ -105,7 +105,7 @@ test('a late startup result cannot undo a second tap to mute', async t => {
 });
 
 test('returning to the page or leaving Hidden Bounce only resumes enabled sound', async t => {
-  const f = fixture(t);
+  const f = fixture(t, { 'studio.musicEnabled': false });
   await f.tap();
   await f.visibility(true);
   assert.equal(f.label(), 'Paused');
@@ -145,4 +145,82 @@ test('session mode is restored only after the final playback user stops', t => {
   assert.equal(audioSession.type, 'playback');
   releasePlayback(game);
   assert.equal(audioSession.type, 'ambient');
+});
+
+const settled = () => new Promise(resolve => setImmediate(resolve));
+
+test('a visible load attempts music once and reflects successful playback without an initial ping', async t => {
+  const f = fixture(t, { 'studio.volume': 42, 'studio.mix': { music: true, effects: false } });
+  assert.deepEqual(f.calls, [[true, false, 0.42, { automatic: true }]]);
+  assert.equal(f.label(), 'Play music');
+  assert.equal(f.music.checked, false);
+  await settled();
+  assert.equal(f.label(), 'Mute');
+  assert.equal(f.music.checked, true);
+  assert.equal(f.effects.checked, false);
+  assert.match(f.audioInfo.textContent, /Afterimage is playing · 42%/);
+  assert.deepEqual(f.pings, []);
+});
+
+test('blocked autoplay leaves a quiet one-tap fallback and never retries on unrelated input', async t => {
+  let allow = false;
+  const saved = {};
+  const f = fixture(t, saved, () => allow);
+  await settled();
+  assert.equal(f.label(), 'Play music');
+  assert.deepEqual(f.notices, []);
+  assert.deepEqual(saved, {});
+  for (const type of ['click', 'pointerdown', 'keydown', 'touchstart']) document.dispatchEvent(new Event(type));
+  await f.visibility(true);
+  await f.visibility(false);
+  assert.equal(f.calls.length, 1);
+  allow = true;
+  await f.tap();
+  assert.deepEqual(f.calls.at(-1), [true, true, 0.55]);
+  assert.equal(f.label(), 'Mute');
+});
+
+test('a manual tap during a pending automatic attempt wins over its late failure', async t => {
+  let finish;
+  const f = fixture(t, {}, () => finish ? true : new Promise(resolve => { finish = resolve; }));
+  const tap = f.tap();
+  assert.deepEqual(f.calls.at(-1), [true, true, 0.55]);
+  await tap;
+  finish(false);
+  await settled();
+  assert.equal(f.label(), 'Mute');
+  assert.deepEqual(f.notices, []);
+});
+
+test('a hidden load waits until the page is visible and Hidden Bounce has closed', async t => {
+  const f = fixture(t, {}, async () => true, true);
+  await f.mixer.duck(true);
+  await f.visibility(false);
+  assert.deepEqual(f.calls, []);
+  await f.mixer.duck(false);
+  assert.equal(f.label(), 'Mute');
+  assert.equal(f.calls.length, 1);
+});
+
+test('saved mute, zero volume and effects-only are respected across visits', async t => {
+  for (const prefs of [{ 'studio.musicEnabled': false }, { 'studio.volume': 0 },
+    { 'studio.mix': { music: false, effects: true } }]) {
+    const quiet = fixture(t, prefs);
+    assert.deepEqual(quiet.calls, []);
+    await quiet.tap();
+    assert.equal(quiet.label(), 'Mute');
+    assert.equal(prefs['studio.musicEnabled'], true);
+    await quiet.tap();
+    assert.equal(prefs['studio.musicEnabled'], false);
+    assert.deepEqual(fixture(t, prefs).calls, []);
+  }
+  const saved = {};
+  const f = fixture(t, saved);
+  await settled();
+  await f.visibility(true);
+  assert.equal(saved['studio.musicEnabled'], undefined);
+  await f.visibility(false);
+  f.volume.value = '0';
+  await f.volume.oninput();
+  assert.deepEqual(fixture(t, saved).calls, []);
 });
