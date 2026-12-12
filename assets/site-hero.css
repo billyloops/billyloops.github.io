@@ -205,6 +205,21 @@
   }
   .pillars { column-gap: 14px; }
 }
+@media (pointer: coarse) {
+  .shell :is(.dock-item, .status-pill, .brand, #cmdPill, #pulseBridge) {
+    min-width: 44px; min-height: 44px;
+  }
+}
+/* Keep motion and audio directly accessible on narrow screens. */
+@media (max-width: 440px) {
+  .dock-footer .dock { padding: 3px; gap: 2px; }
+  .dock .dock-sep { display: none; }
+  .dock .dock-item:not(.dock-icon-btn) { padding-inline: 7px; gap: 5px; }
+}
+@media (max-width: 379px) {
+  #xDockLink { min-width: 44px; justify-content: center; }
+  #xDockLink span { display: none; }
+}
 @media (max-width: 360px) {
   .shell { padding-inline: 8px; }
   .brand-icon { width: 32px; height: 32px; border-radius: 10px; }

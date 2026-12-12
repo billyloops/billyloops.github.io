@@ -3,31 +3,45 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Billy Loops — Learning &amp; Building with AI</title>
-  <meta name="description" content="Learning and building with AI in public. I follow new models, experiment with agents, and try practical AI tools on everyday tasks." />
+  <title>Billy Loops — 24h AI Pulse &amp; Interactive AI Lab</title>
+  <meta name="description" content="I’m Billy. Follow the 24h AI Pulse, try an AI experiment in your browser, and see how a language model picks the next token. No account needed." />
   <link rel="canonical" href="https://billyloops.com/" />
   <link rel="describedby" href="/llms.txt" type="text/plain" title="LLM Context" />
   <link rel="alternate" href="/.well-known/agent.json" type="application/json" title="Agent Discovery Card" />
   <link rel="alternate" href="/feed.json" type="application/feed+json" title="Billy Loops Live AI Feed" />
 
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Billy Loops",
+      "url": "https://billyloops.com/",
+      "description": "I’m Billy. Follow the 24h AI Pulse, try an AI experiment in your browser, and see how a language model picks the next token. No account needed.",
+      "inLanguage": "en",
+      "author": {"@type": "Person", "name": "Billy Loops", "url": "https://billyloops.com/"}
+    }
+  </script>
+
   <!-- Open Graph / X Card -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://billyloops.com/" />
-  <meta property="og:title" content="Billy Loops — Learning &amp; Building with AI" />
-  <meta property="og:description" content="Learning and building with AI in public. I follow new models, experiment with agents, and try practical AI tools on everyday tasks." />
+  <meta property="og:title" content="Billy Loops — 24h AI Pulse &amp; Interactive AI Lab" />
+  <meta property="og:description" content="I’m Billy. Follow the 24h AI Pulse, try an AI experiment in your browser, and see how a language model picks the next token. No account needed." />
   <meta property="og:image" content="https://billyloops.com/assets/billy-loops-card.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Billy Loops. Building with AI. Learning in public. A blue-lit robotic hand holds a glowing amber loop." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@billyloopsdev" />
-  <meta name="twitter:title" content="Billy Loops — Learning &amp; Building with AI" />
-  <meta name="twitter:description" content="Learning and building with AI in public. I follow new models, experiment with agents, and try practical AI tools on everyday tasks." />
+  <meta name="twitter:title" content="Billy Loops — 24h AI Pulse &amp; Interactive AI Lab" />
+  <meta name="twitter:description" content="I’m Billy. Follow the 24h AI Pulse, try an AI experiment in your browser, and see how a language model picks the next token. No account needed." />
   <meta name="twitter:image" content="https://billyloops.com/assets/billy-loops-card.jpg" />
   <meta name="twitter:image:alt" content="Billy Loops. Building with AI. Learning in public. A blue-lit robotic hand holds a glowing amber loop." />
 
   <!-- Inline SVG Favicon (Amber Möbius Totem) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23090A0D'/%3E%3Cpath d='M9.5 22.5C6.19 22.5 3.5 19.81 3.5 16.5C3.5 13.19 6.19 10.5 9.5 10.5C13.5 10.5 18.5 22.5 22.5 22.5C25.81 22.5 28.5 19.81 28.5 16.5C28.5 13.19 25.81 10.5 22.5 10.5C18.5 10.5 13.5 22.5 9.5 22.5Z' fill='none' stroke='%23F59E0B' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+  <link rel="preload" href="assets/hero-poster.jpg" as="image" fetchpriority="high" />
 
   <!-- Typography -->
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
@@ -947,7 +961,7 @@
       </div>
 
       <nav aria-label="Connect with Billy Loops" class="glass dock">
-        <a id="xDockLink" href="https://x.com/billyloopsdev" target="_blank" rel="noopener noreferrer" class="dock-item">
+        <a id="xDockLink" aria-label="@billyloopsdev on X" href="https://x.com/billyloopsdev" target="_blank" rel="noopener noreferrer" class="dock-item">
           <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
           </svg>
@@ -990,7 +1004,7 @@
 
         <span class="dock-sep hide-mobile" aria-hidden="true"></span>
 
-        <button id="motionToggle" type="button" title="Pause or resume motion" aria-label="Pause motion" aria-pressed="false" class="dock-item dock-icon-btn hide-mobile">
+        <button id="motionToggle" type="button" title="Pause or resume motion" aria-label="Pause motion" aria-pressed="false" class="dock-item dock-icon-btn">
           <svg id="motionIconPause" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <rect x="6" y="4" width="4" height="16" rx="1"></rect>
             <rect x="14" y="4" width="4" height="16" rx="1"></rect>
@@ -1008,13 +1022,19 @@
           <span id="pulseTicker" aria-hidden="true"></span>
           <span class="pulse-bridge-arrow" aria-hidden="true">↓</span>
         </a>
-        <button id="cmdPill" type="button" aria-label="Open command palette" aria-keyshortcuts="Meta+K Control+K /" aria-haspopup="dialog" aria-controls="cmdPalette" aria-expanded="false" title="Open command palette"><kbd aria-hidden="true">⌘K</kbd></button>
+        <button id="cmdPill" type="button" aria-keyshortcuts="Meta+K Control+K /" aria-haspopup="dialog" aria-controls="cmdPalette" aria-expanded="false" title="Open command palette"><kbd>⌘K</kbd><span class="lab-sr-only"> Open command palette</span></button>
       </div>
     </footer>
   </div>
 
   </div>
-  <section id="pulse" tabindex="-1" aria-labelledby="pulse-title"></section>
+  <section id="pulse" tabindex="-1" aria-labelledby="pulse-title">
+    <div class="pulse-inner">
+      <h2 id="pulse-title">24h AI Pulse</h2>
+      <p class="pulse-intro">I scan AI news every six hours and pick stories you can explore in the Lab.</p>
+      <a class="pulse-feed-link" href="/feed.json">Read the latest scan as JSON</a>
+    </div>
+  </section>
 
   <dialog id="ikLab" class="ik-lab" aria-labelledby="labTitle" data-mode="llm">
     <div class="lab-shell">
@@ -1081,10 +1101,10 @@
               <button id="llmTour" type="button" aria-pressed="false">Auto-Tour</button>
             </div>
             <div id="llmHeads" class="llm-heads" role="group" aria-label="Attention head">
-              <button type="button" data-head="0" aria-label="Head 1: Context" aria-pressed="true"><small>H1</small>Context</button>
-              <button type="button" data-head="1" aria-label="Head 2: Grammar" aria-pressed="false"><small>H2</small>Grammar</button>
-              <button type="button" data-head="2" aria-label="Head 3: Meaning" aria-pressed="false"><small>H3</small>Meaning</button>
-              <button type="button" data-head="3" class="llm-prism-btn" aria-label="All 3 Heads: RGB Prism" aria-pressed="false"><small>RGB</small>Prism</button>
+              <button type="button" data-head="0" aria-pressed="true"><small>H1</small>Context</button>
+              <button type="button" data-head="1" aria-pressed="false"><small>H2</small>Grammar</button>
+              <button type="button" data-head="2" aria-pressed="false"><small>H3</small>Meaning</button>
+              <button type="button" data-head="3" class="llm-prism-btn" aria-description="All three attention heads" aria-pressed="false"><small>RGB</small>Prism</button>
             </div>
             <div class="llm-plot">
               <canvas id="llmCanvas" tabindex="0" aria-label="Live self-attention map" aria-describedby="llmAttentionSummary">Select a token above to inspect its strongest connections.</canvas>

@@ -24,6 +24,7 @@
 #pulse [hidden] { display: none !important; }
 #pulse[data-motion=off] *, #pulse[data-motion=off] *::after { transition: none !important; }
 #pulse:focus { outline: none; }
+#pulse .pulse-feed-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--tone-signal); }
 #pulse :is(a, button):focus-visible { outline: 2px solid var(--tone-signal); outline-offset: 3px; }
 #pulse [data-accent=cobalt] { --pulse-accent: #58a6ff; }
 #pulse [data-accent=cyan] { --pulse-accent: #2ee4f7; }
@@ -354,7 +355,7 @@
 
 /* The preceding hero is exactly 100svh, independent of the feed length. */
 @keyframes pulse-arrive {
-  from { opacity: .25; transform: translateY(16px); }
+  from { opacity: .92; transform: translateY(16px); }
   to { opacity: 1; transform: translateY(0); }
 }
 @media (prefers-reduced-motion: no-preference) {

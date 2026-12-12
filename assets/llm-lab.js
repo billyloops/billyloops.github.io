@@ -252,7 +252,7 @@ export function initLlmLab({motionAllowed, playSound, onStateChange}) {
       chip.dataset.token = index;
       chip.tabIndex = -1;
       chip.setAttribute('aria-pressed', 'false');
-      chip.setAttribute('aria-label', token.piece + ', token ID ' + token.id);
+      chip.setAttribute('aria-description', 'Token ID ' + token.id);
       chip.append(make('span', 'llm-piece', token.piece), make('span', 'llm-id', '#' + token.id));
       if (state.selection !== null && index === state.tokens.length - 1) chip.classList.add('llm-sampled');
       return chip;
