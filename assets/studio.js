@@ -1,7 +1,7 @@
 import {advanceCatch, cancelCatch, startCatch} from './hand-gesture.js?v=palm1';
 import { createPocketBilly } from './pocket-billy.js';
 import { initMixer } from './mixer.js?v=pocketmix1';
-import { initQuickLabs } from './quick-labs.js?v=missions1';
+import { initQuickLabs } from './quick-labs.js?v=missions4';
 import { seedArt } from './palm-loop.js?v=palm1';
 import { colors, thumb } from './loop-art.js?v=cobalt1';
 import { loopAudio as audio } from './score.js?v=pocketmix1';
@@ -59,7 +59,7 @@ function write(key, value) {
     return false;
   }
 }
-export function initStudio({ openFull, openFullBook, openSignal, notify, onMotion }) {
+export function initStudio({ onQuick, openFull, openFullBook, openSignal, notify, onMotion }) {
   const menu = by('prefs'),
     journal = by('journal'),
     system = matchMedia('(prefers-reduced-motion: reduce)');
@@ -88,6 +88,7 @@ export function initStudio({ openFull, openFullBook, openSignal, notify, onMotio
     storage = false;
   }
   const quick = initQuickLabs({
+    onQuick,
     openFull,
     notify,
     observations: labs.map((l) => l[2]),

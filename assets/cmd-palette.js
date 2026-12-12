@@ -34,7 +34,7 @@ function highlight(text, json) {
   return fragment;
 }
 
-export function initPalette({visibility,openLab,openArchive,jumpToPulse,jumpArchive,toggleBriefing,downloadPulseCard,toggleSound,toggleSfx,toggleMotion,soundOn,sfxOn,motionOn,openX,email,launchMission,launchQuick,launchBounce,launchBook}) {
+export function initPalette({openStats,visibility,openLab,openArchive,jumpToPulse,jumpArchive,toggleBriefing,downloadPulseCard,toggleSound,toggleSfx,toggleMotion,soundOn,sfxOn,motionOn,openX,email,launchMission,launchQuick,launchBounce,launchBook}) {
   const id=name=>document.getElementById(name);
   const dialog=id('cmdPalette'), pill=id('cmdPill'), input=id('cmdSearch'), list=id('cmdList');
   const browse=id('cmdBrowse'), inspector=id('cmdInspector'), code=id('cmdCode'), copy=id('cmdCopy');
@@ -47,6 +47,10 @@ export function initPalette({visibility,openLab,openArchive,jumpToPulse,jumpArch
     {group:'Missions',label:'Play Fool the Hand · machine learning',tone:'swarm',mark:'▶',run:()=>explore(()=>launchMission('hand'))},
     {group:'Missions',label:'Play Neural Racing · neural networks',tone:'evolve',mark:'▶',run:()=>explore(()=>launchMission('racing'))},
     {group:'Missions',label:'Play Sketch Sense · drawing and computer vision',tone:'slam',mark:'▶',run:()=>explore(()=>launchMission('sketch'))},
+    {group:'Missions',label:'Play Teach Billy to Walk · Evolution',tone:'evolve',mark:'↗',run:()=>explore(()=>launchMission('walk'))},
+    {group:'Missions',label:'Play AI Playground · Classification',tone:'slam',mark:'↗',run:()=>explore(()=>launchMission('playground'))},
+    {group:'Missions',label:'Play Human vs. AI · Prediction',tone:'arm',mark:'↗',run:()=>explore(()=>launchMission('duel'))},
+    {group:'Explore',label:'My play stats & privacy',mark:'↗',run:()=>explore(openStats)},
     labCommand('llm','Open How LLMs Think Lab'),
     labCommand('llm','Open LLM Lab · RGB Attention Prism',{head:3}),
     labCommand('llm','Open LLM Lab · Temp 0.2 vs 1.4 Fork',{fork:true}),

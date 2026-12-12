@@ -1,6 +1,8 @@
 // Small canvas illustrations. Physics and model weights only load when a mission opens.
 import {rng, dot, stroke, halo} from './loop-art.js?v=cobalt1';
 import {SIZE, toPixels} from './sketch-pixels.js';
+import {paint as walk} from './walk-art.js';
+import {arena} from './duel-art.js';
 const {sin,cos,PI}=Math;
 const tau=2*PI;
 const line=(n,f)=>Array.from({length:n+1},(_,i)=>f(i/n));
@@ -169,12 +171,60 @@ function racingScene(c,t){
     c.fillStyle='#f8faff';c.fillRect(-16,16,32,5);c.restore();
   }
 }
+function mapScene(c,t) {
+  const warm='#ffaf59', cold='#58eaff';
+  halo(c,236,217,390,'#fa744949');halo(c,756,171,420,'#076be56b');
+  stars(c,'#a7dbff',t);
+  const frontier=y=>470+84*sin(y/83+t*.48);
+  for(let j=0;j<18;j++){
+    const y=20+22*j;
+    for(let i=0;i<43;i++){
+      const x=16+22*i;
+      if(Math.abs(x-frontier(y))>14)dot(c,x,y,2,x<frontier(y)?warm+'60':cold+'60');
+    }
+  }
+  glow(c,line(48,u=>[frontier(u*420),u*420]),'#9b8bff',3);
+  for(const [x,y,r,moon] of [[225,195,62,0],[397,118,28,0],[320,292,24,0],[566,285,31,1],[709,180,75,1],[835,266,20,1]]){
+    const color=moon?cold:warm;
+    halo(c,x,y,r*2.6,color+'92');
+    if(moon){
+      c.beginPath();c.arc(x,y,r,-.24,1.46*PI);
+      c.arc(x+.52*r,y-.52*r,.72*r,Math.PI*1.13,.39,true);
+      c.fillStyle=color;c.fill();
+    } else {
+      dot(c,x,y,r*.76,'#ffe094');
+      for(let k=0;k<12;k++){
+        const a=k*PI/6+t*.16;
+        const p=m=>[x+m*r*cos(a),y+m*r*sin(a)];
+        glow(c,[p(.96),p(1.24)],warm,4);
+      }
+    }
+  }
+  for(const [x,y] of [[110,250],[298,96],[441,221],[583,135],[737,320],[870,120]]) {
+    const a=17+3*cos(t*2+x);
+    halo(c,x,y,41,'#d9bcff99');
+    stroke(c,line(8,u=>[x+a*(u*8%2?.32:1)*cos(u*tau),y+a*(u*8%2?.32:1)*sin(u*tau)]),null,0,true,'#fff');
+  }
+}
 export function drawMission(c,id,t) {
   c.setTransform(c.canvas.width/960,0,0,c.canvas.height/420,0,0);
   c.lineCap=c.lineJoin='round';
   c.clearRect(0,0,960,420);
+  c.globalCompositeOperation='source-over';
   if(id==='hand')handScene(c,t);
   else if(id==='sketch')sketchScene(c,t);
+  else if(id==='playground')mapScene(c,t);
+  else if(id==='walk') {
+    const a=t*4.3;
+    c.save();c.translate(0,-20);
+    walk(c,{x:2.1+t*.15%1.65,phase:t%1,feet:[-1,1].map(d=>[d*.26*cos(a),Math.max(0,d*.14*sin(a))])});
+    halo(c,480,376,86,'#ffbb6245');
+    c.restore();
+  } else if(id==='duel') {
+    c.save();c.scale(.96,1);
+    arena(c,{guess:'R',pick:'L',escaped:true},.62+.29*sin(t*1.6));
+    c.restore();
+  }
   else racingScene(c,t);
 }
 export function previewCards(cards,motion){

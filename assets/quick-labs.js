@@ -312,7 +312,7 @@ function compare(a, b) {
   return a.score - b.score || a.spacing - b.spacing;
 }
 
-export function initQuickLabs({ openFull, save, motion, ping, notify, observations = [] }) {
+export function initQuickLabs({ onQuick, openFull, save, motion, ping, notify, observations = [] }) {
   const quick = document.createElement('dialog');
   quick.id = 'blQuick';
   quick.setAttribute('aria-labelledby', 'blQTitle');
@@ -552,6 +552,7 @@ export function initQuickLabs({ openFull, save, motion, ping, notify, observatio
     if (card.open) card.close();
     const [name, mode, initial, title, help, control] = labs[index];
     id = index;
+    onQuick?.(mode);
     const weekly = weeklyCourse();
     layout = Number.isInteger(course) && courses[course] ? course : weekly;
     challenge = match;

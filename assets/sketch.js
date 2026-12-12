@@ -321,7 +321,7 @@ export function mount(root, api) {
     release();
     clock=timeline(paths);
     update();
-    if(base)api.sound();
+    if(base){api.complete();api.sound();}
   }
   pad.onpointerup=pad.onpointercancel=pad.onlostpointercapture=finish;
   for (const node of shapes) node.onclick=()=>choose(node.dataset.shape);
@@ -412,7 +412,7 @@ export function mount(root, api) {
     $('.sk-head h3').innerHTML=names[mode];
     $('.sk-head p').textContent=tips[mode];
     for (const node of panels)node.hidden=node.dataset.panel!==mode;
-    button('more').textContent={play:'Look inside →',discover:'Test neurons →',engineer:'Fool the Hand →'}[mode];
+    button('more').textContent={play:'Look inside →',discover:'Test neurons →',engineer:'Teach Billy to Walk →'}[mode];
     update();
   }
   function pause(){

@@ -280,6 +280,7 @@ export function mount(root, api) {
     } else {
       run.guess = action === 'yes';
       run.phase = 3;
+      api.complete?.();
     }
     play();
     title.focus();

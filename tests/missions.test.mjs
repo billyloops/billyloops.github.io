@@ -4,10 +4,10 @@ import {readFileSync} from 'node:fs';
 import {recentMissions, readMission} from '../assets/missions.js';
 import {drawMission} from '../assets/mission-art.js';
 
-test('mission links accept just the three public lesson IDs', () => {
+test('mission links accept just the six public lesson IDs', () => {
   assert.equal(readMission('#mission=hand'), 'hand');
   assert.equal(readMission('#mission=racing'), 'racing');
-  assert.equal(readMission('#mission=sketch'), 'sketch');
+  for(const id of ['sketch','walk','playground','duel']) assert.equal(readMission('#mission='+id), id);
   for (const bad of ['#mission=sketch&drawing=binary','#mission=hand&data=wrong','#mission=__proto__','#mission=constructor',
      '#mission=', '#lab=evolve', '#challenge=swarm-v1.0.46', '#mission=Racing']) {
     assert.equal(readMission(bad), null);
@@ -28,7 +28,7 @@ test('start action, all cards and keyboard views have in-page destinations',()=>
   const html = readFileSync(new URL('../index.html', import.meta.url),'utf8');
   const palette = readFileSync(new URL('../assets/cmd-palette.js',import.meta.url),'utf8');
   assert.match(html, /class="pill primary" data-mission="hand"/);
-  for (const id of ['hand','racing','sketch']) {
+  for (const id of ['hand','racing','sketch','walk','playground','duel']) {
     assert.ok(palette.includes("launchMission('" + id + "')"));
     assert.ok(html.includes('href="#mission='+id+'" data-mission="'+id+'"'));
   }
@@ -48,7 +48,7 @@ test('mission illustrations keep finite coordinates during an idle frame and aft
       };
     }
   });
-  for (const id of ['hand','racing','sketch']) for(const t of [0,.3,7,456.33]) {
+  for (const id of ['hand','racing','sketch','walk','playground','duel']) for(const t of [0,.3,7,456.33]) {
     calls.length=0;
     drawMission(c,id,t);
     assert.ok(calls.includes('stroke') && calls.includes('createRadialGradient'));

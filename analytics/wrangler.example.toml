@@ -1,0 +1,14 @@
+name = "billyloops-counts"
+main = "worker.mjs"
+compatibility_date = "2026-02-01"
+
+[observability]
+enabled = false
+
+[triggers]
+crons = ["12 0 * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "billyloops-counts"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"

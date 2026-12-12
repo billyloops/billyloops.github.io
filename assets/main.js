@@ -1,12 +1,13 @@
-import { initMissions, readMission } from './missions.js?v=3';
+import { initEngagement } from './engagement.js?v=1';
+import { initMissions, readMission } from './missions.js?v=missions4';
 import { initLab } from './lab.js?v=paired1';
 import { readReplay } from './discovery-link.js?v=paired1';
 import { initLabShare, syncLabShareLinks } from './lab-share.js?v=paired1';
-import { initPalette } from './cmd-palette.js?v=missions2';
+import { initPalette } from './cmd-palette.js?v=missions4';
 import { initSignalArchive, publicSource } from './signal-archive.js';
 import { initPulse } from './ai-pulse.js?v=paired1';
 
-import { initStudio } from './studio.js?v=missions1';
+import { initStudio } from './studio.js?v=missions4';
 const by = (name) => document.getElementById(name);
 const signal = by('statusPopover'),
   statusToggle = by('statusToggle');
@@ -25,7 +26,16 @@ function updateMotionUI() {
   lab?.updateMotion();
   pulse?.updateMotion();
 }
+const stats = initEngagement();
+function openStats() {
+  by('prefs').close();
+  lab.close(false);
+  stats.open();
+}
+by('prefStats').onclick = openStats;
+let lastLab;
 const studio = initStudio({
+  onQuick: mode => stats.track('quick',mode),
   openFull: openLab,
   openFullBook: (trigger) => lab.openNotebook(trigger),
   openSignal,
@@ -33,6 +43,7 @@ const studio = initStudio({
   onMotion: updateMotionUI,
 });
 const missions = initMissions({
+  track: stats.track,
   motion: motionAllowed,
   sound: studio.ping,
   toggleSound: studio.toggleSound,
@@ -75,6 +86,8 @@ lab = initLab({
   motionAllowed,
   onVisibilityChange: updateMotionUI,
   onViewChange(mode) {
+    if (mode && mode !== lastLab) stats.track('lab',mode);
+    lastLab = mode;
     if (mode && signal.open) signal.close();
     syncLabShareLinks();
     syncViewUrl();
@@ -84,6 +97,7 @@ lab = initLab({
 initLabShare(lab);
 pulse = initPulse({ openArchive, openLab, motionAllowed, isCovered, playSound, showToast });
 const palette = initPalette({
+  openStats,
   visibility(open) {
     lab.setCovered(open);
     pulse.updateMotion();

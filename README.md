@@ -17,6 +17,19 @@ node --test tests/*.test.mjs
 python -B -m unittest discover -s tests -p 'test_*.py'
 ```
 
+## Missions, result cards and play stats
+
+Start at `#labs`. Each of the six missions has a direct link and three views. The Engineer view can hand off to the next mission. Save a result to make a 1200 × 1200 PNG, copy a challenge or use the device share sheet when supported. My notebook can reopen a result card later. Challenge text and images include the displayed result. The link opens a fresh mission without any drawing, training data or saved score.
+
+Open **Menu & settings → Play stats & privacy** to view or export this browser's counts. A finish is counted once per mission opening. In Fool the Hand it means making the final prediction. In Neural Racing it means reaching a race result. Sketch Sense counts the first drawing stroke that produces a prediction. Teach Billy to Walk counts a successful run, AI Playground a perfect map, and Human vs. AI a completed match regardless of winner. Saving and sharing are separate actions. See [play stats](analytics/README.md) for retention, privacy controls and optional hosted reporting.
+
+### Checks for the second set of missions
+
+- Open `#mission=walk`, train five generations, then compare the calm run with a gust on step seven. Change the pace in Engineer and save a result.
+- Open `#mission=playground`, place a moon in the map, inspect a prediction and switch to three neighbors. Verify that undo and clearing work.
+- Open `#mission=duel`, play nine moves and save. Replay a prediction, change the memory depth, and start a new match.
+- Reload and reopen a saved card from My notebook. Check that the PNG contains the right result, the copied link contains only the mission ID, and clearing play stats leaves the notebook intact.
+
 ## Project map
 
 | Area | Entry points | Behavior |
@@ -24,7 +37,7 @@ python -B -m unittest discover -s tests -p 'test_*.py'
 | Homepage | `index.html`, `assets/main.js`, `assets/studio.js` | Navigation, settings, field notes and local quick results. The animated loop is drawn by `assets/palm-loop.js` and the studies by `assets/loop-art.js`. |
 | Mechanical hand | `assets/hand.js`, `hand-rig.js`, `hand-mesh.js`, `hand-light.js` | A WebGL 2 rig uses the existing hand image for the metal finish. The fingers follow the wrist, pointer, touch and music. In WebGL 2, a tap on the hand starts the 3.68-second catch in `hand-gesture.js`. The floating loop opens Swarm. Ambient motion turns the hand and ribbon on or off together. |
 | Music | `assets/score.js` | “Midnight Drive (Pocket Mix)” fades in when the browser allows autoplay. Otherwise choose **Play music**. Mute and zero volume keep the next visit quiet. Settings offer independent music and effects, a volume slider and an alternate MP3. If the browser cannot start or interrupts playback, choose **Retry sound**. |
-| Guided missions | `assets/missions.js`, `assets/sorter.js`, `assets/racing.js`, `assets/sketch.js` | Start Playing launches Fool the Hand. The gallery and command palette also launch Neural Racing and Sketch Sense. Each mission has Play, Discover and Engineer views. The last 30 saved summaries stay in this browser, outside full-lab backups. |
+| Guided missions | `assets/missions.js`, `assets/sorter.js`, `assets/racing.js`, `assets/sketch.js` | Start Playing launches Fool the Hand. The gallery and command palette also launch Neural Racing, Sketch Sense, Teach Billy to Walk, AI Playground and Human vs. AI. Each mission has Play, Discover and Engineer views. The last 30 saved summaries stay in this browser, outside full-lab backups. |
 | Quick experiments | `assets/quick-labs.js`, `assets/quick-sim.js` | Four swarm courses rotate on Mondays at midnight UTC. Version 1 links encode only a course number and spacing. Keep the v1 seed, rules and layouts stable. |
 | Full labs | `assets/lab.js`, `assets/lab-notebook.js`, `assets/lab-share.js` | Loads simulations on demand. The full notebook supports backup and restore. Quick results use separate browser storage and stay outside those backups. |
 | News | `assets/ai-pulse.js`, `assets/pulse-archive.js`, `assets/rally.js` | Current and archived stories use the same action selector. When a lab doesn't fit, a question helps visitors assess the source. |
@@ -57,7 +70,7 @@ The stored network identified 1,779 of 1,800 new drawings from the same generato
 
 ## Browser checks before release
 
-- Open `#mission=sketch` and try six points, then five points. The guesses should be Sun, then Star. In Discover scrub the drawing, tap a neuron and use the slider. In Engineer switch off two supporters of the full five-point star. Check for Sun, then restore all for Star. Draw directly, add rays to the circle, undo and clear. Check touch, pen, reduced motion, notebook summary and the handoff to Fool the Hand.
+- Open `#mission=sketch` and try six points, then five points. The guesses should be Sun, then Star. In Discover scrub the drawing, tap a neuron and use the slider. In Engineer switch off two supporters of the full five-point star. Check for Sun, then restore all for Star. Draw directly, add rays to the circle, undo and clear. Check touch, pen, reduced motion, notebook summary and the handoff to Teach Billy to Walk.
 
 - Open `#mission=hand`, select Broken, test the robot, add a broken blue example and predict Keep. Save, try Discover and Engineer, then return to Play and confirm the result is intact.
 - Open `#mission=racing`, predict an outcome, then try Discover and Before impact. With generation 3, the oval driver passes 34 gates, S-curves 12, and a front sensor stuck at zero cuts S-curves to 1. Check the notebook, audio, Back, Escape and direct links.

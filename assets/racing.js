@@ -225,6 +225,7 @@ export function mount(root, api) {
   function observe() {
     pause();
     observed.add(key());
+    api.complete();
     feedback();
     draw(true);
   }

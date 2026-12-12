@@ -1,13 +1,19 @@
 import { copyText } from './clipboard.js';
-import { previewCards } from './mission-art.js?v=2';
+import { previewCards } from './mission-art.js?v=3';
 
 const catalog = {
-  hand: { title: 'Fool the Hand', tone: 1, next: 'racing', load: () => import('./sorter.js?v=1') },
-  racing: { title: 'Neural Racing', tone: 2, next: 'sketch', load: () => import('./racing.js?v=2') },
-  sketch: { title: 'Sketch Sense', tone: 3, next: 'hand', load: () => import('./sketch.js?v=2') },
+  hand: { title: 'Fool the Hand', tone: 1, next: 'racing', load: () => import('./sorter.js?v=2') },
+  racing: { title: 'Neural Racing', tone: 2, next: 'sketch', load: () => import('./racing.js?v=3') },
+  sketch: { title: 'Sketch Sense', tone: 3, next: 'walk', load: () => import('./sketch.js?v=3') },
+  walk: { title: 'Teach Billy to Walk', tone: 4, next: 'playground', load: () => import('./walk.js?v=1') },
+  playground: { title: 'AI Playground', tone: 1, next: 'duel', load: () => import('./playground.js?v=1') },
+  duel: { title: 'Human vs. AI', tone: 2, next: 'hand', load: () => import('./duel.js?v=1') },
 };
 const storageKey = 'billyloops.missions.v1';
-export const readMission = hash => /^#mission=(hand|racing|sketch)$/.exec(hash)?.[1] || null;
+export function readMission(hash) {
+  const id = /^#mission=([a-z]+)$/.exec(hash)?.[1];
+  return Object.hasOwn(catalog,id) ? id : null;
+}
 
 // Only the mission id goes into the link. Results and choices stay on the device.
 export function recentMissions(rows) {
@@ -16,7 +22,7 @@ export function recentMissions(rows) {
     typeof row.summary === 'string' && row.summary.trim() && row.summary.length <= 500).slice(0, 30);
 }
 
-export function initMissions({motion, sound, toggleSound, onChange, openFull}) {
+export function initMissions({motion, sound, toggleSound, onChange, openFull, track = () => {}}) {
   const by = id => document.getElementById(id);
   const dialog = by('mission'), root = by('missionBody'), journal = by('journal');
   const tabs = [...dialog.querySelectorAll('[data-view]')];
@@ -25,6 +31,33 @@ export function initMissions({motion, sound, toggleSound, onChange, openFull}) {
   let id, source, mission, timer, generation = 0, view = 'play', saved = [], sessionOnly = false;
   try { saved = recentMissions(JSON.parse(localStorage.getItem(storageKey))); }
   catch { sessionOnly = true; }
+  let completed = false;
+  function complete() {
+    if (id && !completed) track('complete',id);
+    completed = true;
+  }
+  function leave() {
+    if (id && !completed) track('exit',id,view);
+  }
+  window.addEventListener('pagehide', e => { if (!e.persisted) leave(); });
+  const shelf = by('resultShelf');
+  by('dismissResult').onclick = () => {
+    shelf.hidden = true;
+    by('view-'+view).focus({preventScroll:true});
+  };
+  async function share(entry,trigger) {
+    trigger.setAttribute('aria-busy','true');
+    try {
+      const {openResultCard} = await import('./mission-cards.js?v=1');
+      if (!trigger.closest('dialog[open]') || trigger.closest('[hidden]')) return;
+      openResultCard({...entry,title:catalog[entry.id].title,
+        onShare: action => track('share',entry.id,action)});
+    } catch {
+      trigger.textContent = 'Retry share';
+    } finally {
+      trigger.removeAttribute('aria-busy');
+    }
+  }
 
   function message(text) {
     clearTimeout(timer);
@@ -40,13 +73,14 @@ export function initMissions({motion, sound, toggleSound, onChange, openFull}) {
     for (const entry of saved) {
       const row = document.createElement('div');
       row.className = 'saveRow';
-      row.innerHTML = '<h3></h3><p></p><button type="button">Play again</button>';
+      row.innerHTML = '<h3></h3><p></p><button type="button">Play again</button><button type="button">Share result</button>';
       row.children[0].textContent = catalog[entry.id].title;
       row.children[1].textContent = entry.summary;
       row.children[2].onclick = () => {
         journal.close();
         start(entry.id, by('openBook'));
       };
+      row.children[3].onclick = e => share(entry,e.currentTarget);
       list.append(row);
     }
   }
@@ -57,7 +91,11 @@ export function initMissions({motion, sound, toggleSound, onChange, openFull}) {
     try { localStorage.setItem(storageKey, JSON.stringify(saved)); sessionOnly = false; }
     catch { sessionOnly = true; }
     paintBook();
-    message(sessionOnly ? 'Saved in My notebook for this session.' : 'Saved to My notebook');
+    by('missionMessage').textContent = '';
+    by('resultSaved').textContent = sessionOnly ? 'Saved for this session' : 'Saved to My notebook';
+    by('showResult').textContent = 'Share result';
+    by('showResult').onclick = e => share(entry,e.currentTarget);
+    shelf.hidden = false;
     sound(3, true);
   }
 
@@ -71,6 +109,7 @@ export function initMissions({motion, sound, toggleSound, onChange, openFull}) {
     root.setAttribute('aria-labelledby', active.id);
     if (mode !== view) {
       view = mode;
+      if (mission) track('step',id,mode);
       mission?.view(mode);
       sound(tabs.indexOf(active));
     }
@@ -88,6 +127,9 @@ export function initMissions({motion, sound, toggleSound, onChange, openFull}) {
   });
 
   function dispose() {
+    leave();
+    shelf.hidden = true;
+    by('resultCard')?.close();
     generation++;
     mission?.destroy();
     mission = null;
@@ -111,6 +153,8 @@ export function initMissions({motion, sound, toggleSound, onChange, openFull}) {
     const ticket = generation;
     const details = catalog[name];
     id = name;
+    completed = false;
+    track('start',id);
     source = trigger;
     dialog.dataset.mission = name;
     by('missionTitle').textContent = details.title;
@@ -124,7 +168,7 @@ export function initMissions({motion, sound, toggleSound, onChange, openFull}) {
       if (ticket !== generation || !dialog.open) return;
       root.replaceChildren();
       mission = module.mount(root, {
-        motion, save, sound: () => sound(details.tone),
+        motion, save, complete, sound: () => sound(details.tone),
         go: mode => select(mode, true),
         next: () => start(details.next, source),
         full() {
@@ -154,8 +198,9 @@ export function initMissions({motion, sound, toggleSound, onChange, openFull}) {
   by('missionReset').onclick = () => start(id,source);
   by('missionLink').onclick = async () => {
     const ticket = generation;
-    const url = new URL('#mission=' + id, location.href).href;
+    const url = 'https://billyloops.com/#mission=' + id;
     const copied = await copyText(url,dialog);
+    if (copied && ticket === generation) track('share',id,'link');
     if (dialog.open && ticket === generation) message(copied ? 'Mission link copied' : 'Copy the address in your browser to share.');
   };
   dialog.addEventListener('close', () => { if (!dialog.open) release(); });

@@ -1,0 +1,54 @@
+// Browser and collector accept exactly the same finite vocabulary.
+export const missions = {
+  hand: 'Fool the Hand', racing: 'Neural Racing', sketch: 'Sketch Sense',
+  walk: 'Teach Billy to Walk', playground: 'AI Playground', duel: 'Human vs. AI',
+};
+export const labs = {
+  llm: 'Next word', swarm: 'Swarm', evolve: 'Evolution', slam: 'Mapping', arm: 'Robot arm',
+};
+export const stages = ['play', 'discover', 'engineer'];
+export const channels = ['link', 'copy', 'download', 'share'];
+export const layouts = ['compact', 'wide'];
+const allowed = new Set();
+for (const layout of layouts) {
+  for (const kind of ['first', 'return']) allowed.add([layout, 'visit', kind].join('/'));
+  for (const id of Object.keys(labs)) {
+    for (const kind of ['lab', 'quick']) allowed.add([layout, kind, id].join('/'));
+  }
+  for (const id of Object.keys(missions)) {
+    for (const kind of ['start', 'complete']) allowed.add([layout, kind, id].join('/'));
+    for (const kind of ['step', 'exit']) {
+      for (const stage of stages) allowed.add([layout, kind, id, stage].join('/'));
+    }
+    for (const channel of channels) allowed.add([layout, 'share', id, channel].join('/'));
+  }
+}
+export const validCode = code => allowed.has(code);
+export function encode(layout, event, id, detail) {
+  const parts = [layout, event, id];
+  if (detail !== undefined) parts.push(detail);
+  if (!parts.every(p => typeof p === 'string' && /^[a-z]+$/.test(p))) return null;
+  const code = parts.join('/');
+  return validCode(code) ? code : null;
+}
+
+export function summarize(days, filter = 'all') {
+  const counts = {};
+  for (const values of Object.values(days)) {
+    for (const [code, n] of Object.entries(values)) {
+      if (!validCode(code) || !Number.isSafeInteger(n) || n <= 0) continue;
+      const [layout, ...parts] = code.split('/');
+      if (filter !== 'all' && layout !== filter) continue;
+      // Opening a mission always shows Play. Later tab changes have their own events.
+      if (parts[0] === 'start') {
+        const key = 'step/'+parts[1]+'/play';
+        counts[key] = (counts[key] || 0) + n;
+      }
+      for (let len = 1; len <= parts.length; len++) {
+        const k = parts.slice(0, len).join('/');
+        counts[k] = (counts[k] || 0) + n;
+      }
+    }
+  }
+  return k => counts[k] || 0;
+}

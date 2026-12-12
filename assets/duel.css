@@ -1,0 +1,75 @@
+#mission[data-mission=duel]{--mission:#ff92ae}
+.duel {
+  --duel-you:#76fbe2;
+  --duel-ai:#ff92ae;
+  --duel-line:#2d405d;
+  --duel-mono:'JetBrains Mono',monospace;
+  container-type:inline-size;
+  color:#f2f7ff;
+  line-height:1.44;
+}
+.duel [hidden]{display:none!important}
+.duel h3,.duel h4,.duel p,.duel ol{margin:0}
+.duel h3,.duel h4{font-weight:630;letter-spacing:-.045em;line-height:1.14}
+.duel h3{font-size:clamp(27px,4cqw,42px);margin-bottom:7px}
+.duel h3 em{font-family:Georgia,serif;color:var(--duel-ai);font-weight:400}
+.duel h4{font-size:clamp(21px,2.4cqw,28px)}
+.duel p{font-size:clamp(14px,1.5cqw,16px);color:#c8d5ec;text-wrap:pretty}
+.duel button{
+  background:#13203b;
+  border:1px solid #3b537b;
+  color:#eff6ff;
+  font:600 15px Inter,system-ui,sans-serif;
+  letter-spacing:-.02em;
+  min-height:46px;
+  border-radius:13px;
+  padding:9px;
+  touch-action:manipulation;
+}
+.duel :is(input,button):focus-visible{outline:2px solid #fff;outline-offset:3px}
+.duel button:hover{border-color:#89bafe;filter:brightness(1.2)}
+.duel button:active{filter:brightness(.85)}
+.duel-grid{display:grid;gap:clamp(12px,2.8cqw,36px);grid-template-columns:minmax(0,1.72fr) minmax(0,1fr);margin-top:clamp(13px,2.3cqw,24px)}
+.duel-field{align-self:start;background:#060b1a;border:1px solid var(--duel-line);border-radius:20px;overflow:hidden}
+.duel-score,.duel-votes{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.duel-score{padding:11px 5%;color:var(--duel-you);font-size:clamp(14px,1.7cqw,18px);font-weight:600;border-bottom:1px solid #16213a}
+.duel-score span{display:flex;gap:8px;align-items:center}
+.duel-score span:last-child{color:var(--duel-ai)}
+.duel-score b{font-size:clamp(22px,3.2cqw,32px);line-height:1.1}
+.duel-score strong,.duel-kicker{color:#b8ccf4;font:500 clamp(11px,1.3cqw,13px) var(--duel-mono);letter-spacing:.045em;text-transform:uppercase}
+.duel canvas{display:block;width:100%;height:auto}
+.duel .duel-trail{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:clamp(4px,.8cqw,10px);list-style:none;padding:12px 4%}
+.duel-trail li{display:grid;place-items:center;height:clamp(26px,3.4cqw,36px);font:500 clamp(13px,1.6cqw,16px) var(--duel-mono);border-radius:7px;background:#14213a;color:#99bafa}
+.duel-trail li.escape{background:#0d3c3d;color:var(--duel-you)}
+.duel-trail li.caught{background:#43192b;color:var(--duel-ai)}
+.duel-trail li[aria-current]{box-shadow:inset 0 0 0 1.5px currentColor}
+.duel-controls,.duel-depth{display:grid;gap:9px;grid-template-columns:repeat(2,minmax(0,1fr));padding:2px 4% 4%}
+.duel-controls button{font-size:clamp(15px,2cqw,19px);min-height:50px;background:linear-gradient(155deg,#263e75,#152546);border-color:#5375ae}
+.duel-controls kbd{margin-inline:5%;border:1px solid #6e8abb;border-radius:6px;padding:2px 6px;color:#c7d9ff;font:13px var(--duel-mono)}
+.duel button[data-duel=save],.duel button[data-duel=apply]{background:var(--duel-you);color:#061d29;border-color:transparent}
+.duel-side,.duel-side>[data-d]{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:15px}
+.duel-side{align-self:center}
+.duel-side h4+p{margin-top:7px}
+.duel-kicker{color:var(--duel-ai)}
+.duel .duel-tip{padding-left:13px;border-left:2px solid #6394d9;color:#a7bce6;font-size:14px}
+.duel-foot{display:flex;gap:8px;flex-wrap:wrap}
+.duel-foot:has(>[hidden]+[hidden]){display:none}
+.duel-foot button{flex:1 1 auto}
+.duel [data-duel=next]{color:var(--duel-you)}
+.duel label{font-weight:590}
+.duel output{float:right;color:var(--duel-you);font:14px var(--duel-mono)}
+.duel input{accent-color:var(--duel-you);width:100%;min-height:34px;margin:0;cursor:pointer}
+.duel-votes{font:14px var(--duel-mono)}
+.duel-meter{height:8px;border-radius:6px;background:#c9a5ff;overflow:hidden;margin-top:-7px}
+.duel-meter i{display:block;height:100%;background:#74d9ff}
+.duel-depth{grid-template-columns:repeat(4,minmax(0,1fr));padding:0}
+.duel-depth [aria-pressed=true]{border-color:var(--duel-ai);color:#ffd5e3;background:#412039}
+@container(max-width:720px){
+  .duel-grid{grid-template-columns:minmax(0,1fr)}
+  .duel-side,.duel-side>[data-d]{gap:10px}
+  .duel-field{border-radius:16px}
+  .duel-score{padding-block:8px}
+  .duel-side h4+p{margin-top:4px}
+  .duel .duel-trail{padding-block:9px}
+}
+@media(pointer:coarse),(max-width:500px){.duel-controls kbd{display:none}}

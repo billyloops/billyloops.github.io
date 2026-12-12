@@ -54,6 +54,37 @@
 }
 #mission[data-mission=racing] {--mission:#c9abff}
 #mission[data-mission=sketch] {--mission:#85ffce}
+.studio .mission-card[data-mission="walk"] {
+  --accent:#ffc68b; --edge:#f47241; border-color:#6e4150;
+  background:linear-gradient(155deg,#311d3b,#1e1222 80%);
+}
+.studio .mission-card[data-mission="playground"] {
+  --accent:#75e9ff; --edge:#43bcf8; border-color:#275775;
+  background:linear-gradient(155deg,#18223f,#101a29 80%);
+}
+.studio .mission-card[data-mission="duel"] {
+  --accent:#ff98b3; --edge:#ff4378; border-color:#693452;
+  background:linear-gradient(155deg,#2e183b,#150f25 80%);
+}
+#mission[data-mission=walk] {--mission:#ffc68b}
+#mission[data-mission=playground] {--mission:#75e9ff}
+#mission[data-mission=duel] {--mission:#ff98b3}
+#missionRuns .saveRow button + button {margin-left:20px}
+#missionRuns .saveRow p {overflow-wrap:anywhere}
+#mission:has(#resultShelf:not([hidden])) {scroll-padding-bottom:78px}
+#resultShelf:not([hidden]) {
+  position:sticky;z-index:4;bottom:0;display:flex;align-items:center;justify-content:center;
+  gap:12px;background:#0c1225fa;border-top:1px solid #334568;color:#d6e7fa;
+  padding:9px 12px calc(9px + env(safe-area-inset-bottom,0px));font-size:14px;
+}
+#resultShelf button {flex:none;min-height:44px;font-weight:600;border-radius:14px}
+#showResult {background:var(--mission);color:#071125;padding:0 18px}
+#dismissResult {width:42px;font-size:22px}
+#resultShelf button:hover {box-shadow:inset 0 0 0 2px white}
+@media(max-width:420px){
+  #resultShelf:not([hidden]) {font-size:13px;gap:6px}
+  #showResult {padding:0 11px}
+}
 #mission::backdrop {background:#01030ad4;backdrop-filter:blur(10px)}
 .mission-bar {
   display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;
