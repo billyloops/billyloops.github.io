@@ -88,9 +88,9 @@ export function buildLabXIntent() {
 
 export async function copyViewLink() {
   const url = currentShareUrl();
-  const container = id('cmdPalette').open ? id('cmdPalette') : lab.isOpen ? id('ikLab') : document.body;
+  const container = id('cmdPalette')?.open ? id('cmdPalette') : lab.isOpen ? id('ikLab') : document.body;
   const ok = await copyText(url, container);
-  if (lab.isOpen && !id('cmdPalette').open) announce(ok ? 'Link copied' : 'Copy unavailable. Use the address bar.');
+  if (lab.isOpen && !id('cmdPalette')?.open) announce(ok ? 'Link copied' : 'Copy unavailable. Use the address bar.');
   return ok;
 }
 
@@ -347,7 +347,7 @@ export async function downloadLabSnapshot() {
     const png = await new Promise(resolve => picture.toBlob(resolve, 'image/png'));
     if (!png?.size) throw Error('Empty PNG');
     triggerDownload(png, 'billyloops-' + mode + '-card.png');
-    if (lab.isOpen && lab.mode === mode) announce('1200×675 X card downloaded');
+    if (lab.isOpen && lab.mode === mode) announce(picture.width + '×' + picture.height + ' PNG downloaded');
     return true;
   } catch {
     if (lab.isOpen && lab.mode === mode) announce('Snapshot unavailable. Try again.');
@@ -355,98 +355,199 @@ export async function downloadLabSnapshot() {
   }
 }
 
-function supportedWebmType() {
-  if (typeof MediaRecorder === 'undefined') return null;
-  for (const type of ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm']) {
-    if (!MediaRecorder.isTypeSupported || MediaRecorder.isTypeSupported(type)) return type;
+const PORTRAIT_W = 720;
+const PORTRAIT_H = 1280;
+
+function paintPortrait(ctx, mode, fraction) {
+  const spec = modes[mode];
+  const main = id(mode + 'Canvas');
+  const style = getComputedStyle(main);
+  const accent = style.getPropertyValue(spec.accentVar).trim() || spec.fallbackAccent;
+  const state = mode === 'llm' && lab.getState();
+  const line = (text, x, y, size, color, maxWidth = 632, mono = false) => {
+    ctx.font = '600 ' + size + 'px ' + (mono ? MONO : 'Inter, sans-serif');
+    ctx.fillStyle = color;
+    ctx.fillText(String(text), x, y, maxWidth);
+  };
+  ctx.save();
+  ctx.fillStyle = '#09090b';
+  ctx.fillRect(0, 0, PORTRAIT_W, PORTRAIT_H);
+  const light = ctx.createRadialGradient(620, 100, 0, 620, 100, 880);
+  light.addColorStop(0, accent);
+  light.addColorStop(1, 'transparent');
+  ctx.globalAlpha = .18;
+  ctx.fillStyle = light;
+  ctx.fillRect(0, 0, PORTRAIT_W, PORTRAIT_H);
+  ctx.globalAlpha = 1;
+  ctx.textAlign = 'left';
+  line('BillyLoops', 44, 110, 35, '#faf9f4');
+  ctx.textAlign = 'right';
+  line('INTERACTIVE LAB', 676, 107, 19, accent, 420, true);
+  ctx.textAlign = 'left';
+  line(id('labTitle').textContent, 43, 193, 62, '#faf9f4');
+  const detail = mode === 'llm' ? state.prompt : id('labHelp').textContent;
+  line(detail.length > 58 ? '…' + detail.slice(-55) : detail, 44, 242, 24, '#c9c9cd');
+
+  // Fit the full field, including any stacked canvas layers. Phone and desktop
+  // simulations have very different aspect ratios.
+  const x = 24, y = 288, w = 672, h = 492;
+  drawStageBackground(ctx, x, y, w, h, mode, style);
+  ctx.save();
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, 14);
+  ctx.clip();
+  const scale = Math.min(w / main.width, h / main.height);
+  const dw = main.width * scale, dh = main.height * scale;
+  for (const layer of main.parentElement.querySelectorAll(':scope > canvas')) {
+    if (layer.width && layer.height) ctx.drawImage(layer, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
   }
-  return '';
+  ctx.restore();
+  ctx.strokeStyle = '#ffffff24';
+  ctx.stroke();
+  ctx.fillStyle = accent;
+  ctx.fillRect(x + 12, y + h + 8, (w - 24) * fraction, 4);
+
+  if (state?.forkOpen) {
+    const endings = [state.fork.lowTokens, state.fork.highTokens];
+    endings.forEach((tokens, i) => {
+      line(i ? 'CREATIVE  /  1.40' : 'GREEDY  /  0.20', 44, 854 + i * 123, 21, i ? '#cb9ffe' : accent, 632, true);
+      line(tokens.join('').trim() || 'Sampling…', 44, 908 + i * 123, 35, '#f7f6f3');
+    });
+  } else if (state) {
+    line('NEXT TOKEN  /  BEFORE TOP-P', 44, 854, 22, accent, 632, true);
+    state.rows.slice(0, 3).forEach((row, i) => {
+      const top = 912 + i * 62;
+      line(row.text.trim() || row.text, 44, top, 29, '#f7f6f3', 205);
+      ctx.fillStyle = '#25262c';
+      ctx.fillRect(264, top - 16, 248, 10);
+      ctx.fillStyle = row.retained ? accent : '#84828b';
+      ctx.fillRect(264, top - 16, 248 * row.probability, 10);
+      ctx.textAlign = 'right';
+      line((row.probability * 100).toFixed(1) + '%', 676, top, 27, '#f7f6f3', 136, true);
+      ctx.textAlign = 'left';
+    });
+  } else {
+    spec.stats().forEach(([label, field], i) => {
+      const top = 875 + i * 79;
+      line(label || 'REACH', 44, top, 24, accent, 248, true);
+      ctx.textAlign = 'right';
+      line(id(field)?.textContent || '–', 676, top, 34, '#f7f6f3', 354, true);
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#ffffff20';
+      ctx.fillRect(44, top + 22, 632, 1);
+    });
+  }
+  line('billyloops.com/#lab=' + mode, 44, 1142, 26, '#e1dfda', 632, true);
+  ctx.restore();
 }
 
-export async function recordLabClip(durationMs = 5000) {
+function createRecorder(stream) {
+  const options = {videoBitsPerSecond: 4_500_000};
+  for (const mimeType of ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm', 'video/mp4']) {
+    if (!MediaRecorder.isTypeSupported?.(mimeType)) continue;
+    try {
+      return new MediaRecorder(stream, {...options, mimeType});
+    } catch {
+      // Some encoders report support but reject canvas video streams.
+    }
+  }
+  return new MediaRecorder(stream);
+}
+
+export async function recordLabClip(durationMs = 5000, portrait = false) {
   if (recording) return false;
   if (!lab.isOpen) lab.open();
-  const mode = lab.mode;
-  const clipBtn = id('labClipBtn');
-  const mime = supportedWebmType();
-  if (mime === null || typeof HTMLCanvasElement.prototype.captureStream !== 'function') {
-    announce('Video clip recording is not supported in this browser.');
+  if (typeof MediaRecorder === 'undefined' || !HTMLCanvasElement.prototype.captureStream) {
+    announce('This browser cannot record clips. You can still save an image.');
     return false;
   }
+  const {mode, session} = lab;
+  const isCurrent = () => lab.isOpen && lab.mode === mode && lab.session === session && !document.hidden;
+  const clipBtn = id('labClipBtn');
   recording = true;
-  const setBtnState = (label, active) => {
-    if (!clipBtn) return;
-    clipBtn.textContent = label;
-    if (active) clipBtn.dataset.recording = 'true';
-    else delete clipBtn.dataset.recording;
-  };
+  clipBtn.dataset.recording = 'true';
+  id('labShare').disabled = true;
+  let recorder, stream, frame, watchdog, cancel;
   try {
-    const ready = await lab.ready();
-    if (!ready || !lab.isOpen) throw Error('Lab closed');
+    if (!await lab.ready() || !isCurrent()) throw Error('Lab not ready');
     const stage = document.createElement('canvas');
-    stage.width = CARD_W;
-    stage.height = CARD_H;
+    stage.width = portrait ? PORTRAIT_W : CARD_W;
+    stage.height = portrait ? PORTRAIT_H : CARD_H;
     const ctx = stage.getContext('2d', {alpha: false});
-    paintCardFrame(ctx, lab.mode, 1);
-
-    const stream = stage.captureStream(30);
-    const recorder = mime ? new MediaRecorder(stream, {mimeType: mime, videoBitsPerSecond: 4_500_000}) : new MediaRecorder(stream);
+    const paint = elapsed => portrait
+      ? paintPortrait(ctx, mode, Math.max(0, Math.min(1, elapsed / durationMs)))
+      : paintCardFrame(ctx, mode);
+    paint(0);
+    stream = stage.captureStream(30);
+    recorder = createRecorder(stream);
     const chunks = [];
     recorder.addEventListener('dataavailable', e => {
-      if (e.data && e.data.size > 0) chunks.push(e.data);
+      if (e.data?.size) chunks.push(e.data);
     });
-
-    const stopped = new Promise((resolve, reject) => {
-      recorder.addEventListener('stop', resolve, {once: true});
-      recorder.addEventListener('error', () => reject(Error('Recorder error')), {once: true});
-    });
-
-    lab.setClipActive?.(true);
-    recorder.start(250);
-    const start = performance.now();
-    let rafId = 0, lastSec = -1;
-
-    await new Promise(resolve => {
-      function stepFrame(now) {
-        if (!lab.isOpen) {
-          resolve();
-          return;
-        }
-        const elapsed = now - start;
+    lab.setClipActive?.(true, mode);
+    await new Promise((resolve, reject) => {
+      let complete = false, lastSec = -1, lastPaint = -Infinity;
+      cancel = () => reject(Error('Interrupted'));
+      document.addEventListener('visibilitychange', cancel);
+      window.addEventListener('pagehide', cancel);
+      recorder.addEventListener('error', cancel, {once: true});
+      recorder.addEventListener('stop', () => complete ? resolve() : cancel(), {once: true});
+      watchdog = setTimeout(cancel, durationMs + 4000);
+      recorder.start(250);
+      const start = performance.now();
+      function step(now) {
+        if (!isCurrent()) return cancel();
+        const elapsed = Math.max(0, now - start);
         const remain = Math.max(1, Math.ceil((durationMs - elapsed) / 1000));
         if (remain !== lastSec) {
           lastSec = remain;
-          setBtnState('Rec ' + remain + 's…', true);
-          announce('Recording 5s WebM clip… ' + remain + 's', 0);
+          announce('Recording ' + (portrait ? 'portrait' : 'landscape') + ' · ' + remain + 's', 0);
         }
-        paintCardFrame(ctx, lab.mode, 1);
-        if (elapsed >= durationMs) {
-          resolve();
-          return;
+        try {
+          if (elapsed - lastPaint >= 32 || elapsed >= durationMs) {
+            paint(elapsed);
+            lastPaint = elapsed;
+          }
+          if (elapsed >= durationMs) {
+            complete = true;
+            recorder.stop();
+          } else frame = requestAnimationFrame(step);
+        } catch (error) {
+          reject(error);
         }
-        rafId = requestAnimationFrame(stepFrame);
       }
-      rafId = requestAnimationFrame(stepFrame);
+      frame = requestAnimationFrame(step);
     });
-    cancelAnimationFrame(rafId);
-    lab.setClipActive?.(false);
-    if (recorder.state !== 'inactive') recorder.stop();
-    await stopped;
-    for (const track of stream.getTracks()) track.stop();
-
-    if (!lab.isOpen) return false;
-    const blob = new Blob(chunks, {type: mime || 'video/webm'});
-    if (!blob.size) throw Error('Empty WebM');
-    triggerDownload(blob, 'billyloops-' + lab.mode + '-5s.webm');
-    announce('5s WebM clip downloaded');
+    if (!isCurrent() || !chunks.length) throw Error('No clip');
+    const extensions = {'video/mp4': 'mp4', 'video/webm': 'webm', 'video/ogg': 'ogv', 'video/quicktime': 'mov'};
+    const mime = [chunks.find(chunk => chunk.type)?.type, recorder.mimeType]
+      .map(type => (type || '').toLowerCase().split(';')[0].trim())
+      .find(type => Object.hasOwn(extensions, type));
+    const ext = extensions[mime];
+    if (!ext) throw Error('Unknown video type');
+    const seconds = Math.round(durationMs / 1000);
+    const filename = 'billyloops-' + mode + (portrait ? '-portrait' : '') + '-' + seconds + 's.' + ext;
+    triggerDownload(new Blob(chunks, {type: mime}), filename);
+    announce(seconds + 's ' + ext.toUpperCase() + ' clip downloaded');
     return true;
   } catch {
-    lab.setClipActive?.(false);
-    if (lab.isOpen && lab.mode === mode) announce('Clip unavailable. Try Save X Card instead.');
+    announce(isCurrent() ? 'Clip unavailable. Try saving an image instead.' : 'Recording cancelled.');
     return false;
   } finally {
+    clearTimeout(watchdog);
+    cancelAnimationFrame(frame);
+    if (cancel) {
+      document.removeEventListener('visibilitychange', cancel);
+      window.removeEventListener('pagehide', cancel);
+    }
+    if (recorder?.state === 'recording') {
+      try { recorder.stop(); } catch {}
+    }
+    for (const track of stream?.getTracks() || []) track.stop();
+    delete clipBtn.dataset.recording;
+    id('labShare').disabled = false;
     recording = false;
-    setBtnState('5s Clip', false);
+    lab.setClipActive?.(false, mode);
   }
 }
 
@@ -457,15 +558,69 @@ export function syncLabShareLinks() {
 
 export function initLabShare(controller) {
   lab = controller;
-  id('labShare').addEventListener('click', copyViewLink);
-  id('labSnapshot').addEventListener('click', downloadLabSnapshot);
-  id('labCardBtn')?.addEventListener('click', downloadLabSnapshot);
-  id('labClipBtn')?.addEventListener('click', () => { void recordLabClip(5000); });
-  const postX = id('labPostX');
-  if (postX) {
-    postX.addEventListener('pointerenter', syncLabShareLinks);
-    postX.addEventListener('focus', syncLabShareLinks);
-    postX.addEventListener('click', syncLabShareLinks);
+  const trigger = id('labShare');
+  const menu = document.createElement('dialog');
+  menu.id = 'labExport';
+  menu.setAttribute('aria-labelledby', 'labExportTitle');
+  menu.setAttribute('aria-describedby', 'labExportHint');
+  menu.innerHTML = `
+    <header>
+      <h3 id="labExportTitle">Share this lab</h3>
+      <button type="button" id="labExportClose" aria-label="Close sharing options">×</button>
+    </header>
+    <p id="labExportHint"></p>
+    <div class="lab-export-options">
+      <button type="button" id="labCopy">Copy link <span>↗</span></button>
+      <button type="button" id="labPortrait">Portrait clip <span>5s · 9:16</span></button>
+    </div>
+    <p id="labExportFormat"></p>`;
+  id('ikLab').append(menu);
+  const clip = id('labClipBtn'), image = id('labSnapshot'), post = id('labPostX');
+  id('labCopy').after(image, clip);
+  id('labPortrait').after(post);
+  id('labCardBtn').hidden = true;
+  id('labCardBtn').addEventListener('click', downloadLabSnapshot);
+  image.removeAttribute('aria-label');
+  image.innerHTML = 'Save image <span>PNG</span>';
+  clip.innerHTML = 'Landscape clip <span>5s · 16:9</span>';
+  clip.title = 'Record a five-second landscape clip';
+  trigger.title = 'Share or export this lab';
+  trigger.setAttribute('aria-label', trigger.title);
+  trigger.setAttribute('aria-haspopup', 'dialog');
+  trigger.setAttribute('aria-controls', menu.id);
+  trigger.querySelector('path').setAttribute('d', 'M12 15V3m-5 5 5-5 5 5M4 13v7h16v-7');
+  trigger.insertAdjacentHTML('beforeend', '<span>Share</span>');
+  const supported = typeof MediaRecorder !== 'undefined' && !!HTMLCanvasElement.prototype.captureStream;
+  clip.disabled = id('labPortrait').disabled = !supported;
+  id('labExportFormat').textContent = supported
+    ? 'Clips capture the next five seconds without sound. Keep this tab open.'
+    : 'This browser supports image downloads only.';
+  trigger.addEventListener('click', () => {
+    if (recording) return;
+    id('labExportHint').textContent = lab.mode === 'llm'
+      ? 'Your prompt can appear in links and exports. Notebook notes stay private.'
+      : 'Links open this lab. Save an image or clip to keep the current scene.';
     syncLabShareLinks();
-  }
+    menu.showModal();
+    id('labCopy').focus();
+  });
+  menu.addEventListener('keydown', e => e.stopPropagation());
+  menu.addEventListener('cancel', e => e.stopPropagation());
+  menu.addEventListener('click', e => {
+    const rect = menu.getBoundingClientRect();
+    if (e.target === menu && (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom)) menu.close();
+  });
+  const choose = (button, action) => button.addEventListener('click', () => {
+    menu.close();
+    action();
+  });
+  id('labExportClose').addEventListener('click', () => menu.close());
+  choose(id('labCopy'), copyViewLink);
+  choose(image, downloadLabSnapshot);
+  choose(clip, () => recordLabClip());
+  choose(id('labPortrait'), () => recordLabClip(5000, true));
+  choose(post, syncLabShareLinks);
+  post.addEventListener('pointerenter', syncLabShareLinks);
+  post.addEventListener('focus', syncLabShareLinks);
+  syncLabShareLinks();
 }

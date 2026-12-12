@@ -34,7 +34,7 @@ function highlight(text, json) {
   return fragment;
 }
 
-export function initPalette({visibility,openLab,openArchive,jumpToPulse,jumpArchive,toggleBriefing,downloadPulseCard,toggleSound,toggleSfx,toggleMotion,soundOn,sfxOn,motionOn,openX,email}) {
+export function initPalette({visibility,openLab,openArchive,jumpToPulse,jumpArchive,toggleBriefing,downloadPulseCard,toggleSound,toggleSfx,toggleMotion,soundOn,sfxOn,motionOn,openX,email,launchQuick,launchBounce,launchBook}) {
   const id=name=>document.getElementById(name);
   const dialog=id('cmdPalette'), pill=id('cmdPill'), input=id('cmdSearch'), list=id('cmdList');
   const browse=id('cmdBrowse'), inspector=id('cmdInspector'), code=id('cmdCode'), copy=id('cmdCopy');
@@ -47,23 +47,26 @@ export function initPalette({visibility,openLab,openArchive,jumpToPulse,jumpArch
     labCommand('llm','Open How LLMs Think Lab'),
     labCommand('llm','Open LLM Lab · RGB Attention Prism',{head:3}),
     labCommand('llm','Open LLM Lab · Temp 0.2 vs 1.4 Fork',{fork:true}),
+    {group:'Explore',label:'Play this week’s quick swarm challenge',tone:'swarm',mark:'✧',run:()=>explore(launchQuick)},
+    {group:'Explore',label:'Try the hidden bounce test',tone:'signal',mark:'◉',run:()=>explore(launchBounce)},
+    {group:'Explore',label:'Open my notebook',mark:'▤',run:()=>explore(launchBook)},
     labCommand('evolve','Open LiDAR Evolution Lab'),
     labCommand('swarm','Open Swarm Playground'),
     labCommand('slam','Open LiDAR SLAM Lab'),
     labCommand('arm','Open Robotic Arm Lab'),
     {group:'Explore',label:'Jump to 24h AI Pulse',tone:'signal',mark:'◉',run:()=>explore(jumpToPulse)},
-    ...(toggleBriefing ? [{group:'Explore',label:'Start 30s AI Pulse Briefing',tone:'signal',mark:'▶',run:()=>explore(()=>{jumpToPulse();toggleBriefing();})}] : []),
+    ...(toggleBriefing ? [{group:'Explore',label:'Play the current AI Pulse briefing',tone:'signal',mark:'▶',run:()=>explore(()=>{jumpToPulse();toggleBriefing();})}] : []),
     {group:'Explore',label:'Search Pulse Archive',tone:'signal',mark:'⌕',run:()=>explore(jumpArchive)},
-    {group:'Explore',label:'Open Signal Archive',tone:'signal',mark:'↗',run:()=>explore(openArchive)},
+    {group:'Explore',label:'Research picks · Signal archive',tone:'signal',mark:'↗',run:()=>explore(openArchive)},
     {group:'Share',label:'Copy Direct Link to Current View',mark:'↗',run:async()=>{
       const copied=await copyViewLink();
       if (dialog.open) message(copied?'Link copied':'Could not copy the link.');
     }},
-    {group:'Share',label:'Download Lab 1200×675 X Card',mark:'↓',run:()=>{
+    {group:'Share',label:'Download Lab image (PNG)',mark:'↓',run:()=>{
       close();
       void downloadLabSnapshot();
     }},
-    {group:'Share',label:'Record 5s Lab Video Clip (WebM)',mark:'●',run:()=>{
+    {group:'Share',label:'Record 5s Lab clip',mark:'●',run:()=>{
       close();
       void recordLabClip(5000);
     }},
@@ -78,8 +81,8 @@ export function initPalette({visibility,openLab,openArchive,jumpToPulse,jumpArch
     ...(toggleSfx && sfxOn ? [{group:'Controls & Connect',label:'Toggle UI Sound Effects',mark:'◈',state:sfxOn,run:()=>{
       toggleSfx(); if (dialog.open) {render();message(sfxOn()?'UI sound effects on.':'UI sound effects off.');}
     }}] : []),
-    {group:'Controls & Connect',label:'Toggle Hero Motion',mark:'◌',state:motionOn,run:()=>{
-      toggleMotion();render();message(motionOn()?'Hero motion on.':'Hero motion paused.');
+    {group:'Controls & Connect',label:'Toggle Ambient Motion',mark:'◌',state:motionOn,run:()=>{
+      toggleMotion();render();message(motionOn()?'Ambient motion on.':'Ambient motion paused.');
     }},
     {group:'Controls & Connect',label:'Open @billyloopsdev on X',mark:'↗',run:()=>{openX();close();}},
     {group:'Controls & Connect',label:'Copy billy@billyloops.com',mark:'@',run:async()=>{
@@ -189,7 +192,7 @@ export function initPalette({visibility,openLab,openArchive,jumpToPulse,jumpArch
   });
   list.addEventListener('click',e=>{const row=e.target.closest('[role=option]');if(row)visible[+row.dataset.index].run();});
   document.addEventListener('keydown',e=>{
-    if (!paletteShortcut(e)) return;
+    if (!paletteShortcut(e) || document.querySelector('dialog[open]:not(#cmdPalette):not(#ikLab)')) return;
     e.preventDefault();e.stopPropagation();
     if (!e.repeat) { if (dialog.open) close(); else open(); }
   },true);

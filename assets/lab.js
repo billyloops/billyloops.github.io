@@ -1,5 +1,3 @@
-import { initArmLab } from './ik-lab.js';
-import { initSwarmLab } from './swarm-lab.js';
 import { initNotebook } from './lab-notebook.js';
 import { replaySuffix } from './discovery-link.js';
 import { initLabNotes } from './lab-notes.js';
@@ -10,12 +8,37 @@ export function initLab({motionAllowed, onVisibilityChange, onViewChange, playSo
   const notes = initLabNotes(dialog);
   let queuedOptions = null;
 
+  // Keep tab order and reading order aligned with the single-column mobile view.
+  const prediction = dialog.querySelector('.llm-prediction-card');
+  dialog.querySelector('.llm-input-card').after(prediction);
+  prediction.querySelector('.llm-card-head').after(prediction.querySelector('.llm-actions'));
+  id('llmNextTitle').textContent = 'Next word';
+  id('llmNextTitle').title = 'The model predicts a token, which can also be part of a word or punctuation.';
+  id('llmSingleView').querySelector('.llm-explainer').textContent =
+    'Bars show the odds before Top-P. Step picks from the lit tokens. A token can be a word, part of a word or punctuation.';
+
+  function addJump(container, label, targetId) {
+    const button = document.createElement('button');
+    const target = id(targetId);
+    target.tabIndex = -1;
+    button.type = 'button';
+    button.className = 'llm-jump';
+    button.textContent = label;
+    button.addEventListener('click', () => {
+      target.focus({preventScroll: true});
+      target.closest('.llm-card').scrollIntoView({block: 'start', behavior: motionAllowed() ? 'smooth' : 'instant'});
+    });
+    container.append(button);
+  }
+  addJump(dialog.querySelector('.llm-input-card .llm-card-head'), 'See attention ↓', 'llmAttentionTitle');
+  addJump(dialog.querySelector('.llm-attention-card'), 'Back to prompt ↑', 'llmInputTitle');
+
   function serializePending(opts) {
     if (!opts) return '';
     if (opts.replay) return replaySuffix(opts.replay);
     const parts = [];
     if (typeof opts.prompt === 'string' && opts.prompt.trim()) {
-      parts.push('prompt=' + encodeURIComponent(opts.prompt.trim().slice(0, 140)));
+      parts.push('prompt=' + encodeURIComponent(opts.prompt.trim().slice(0, 140).replace(/[\uD800-\uDBFF]$/, '')));
       if (opts.exercise) {
         parts.push('try=' + encodeURIComponent(opts.exercise));
         if (opts.ran) parts.push('ran=1');
@@ -58,7 +81,7 @@ export function initLab({motionAllowed, onVisibilityChange, onViewChange, playSo
           return sim.activate();
         }
         if (loading) return;
-        const panel = id(name + 'Panel'), hint = id(name + 'Hint');
+        const panel = id(name + 'Panel'), hint = id(name === 'arm' ? 'labHint' : name + 'Hint');
         panel.setAttribute('aria-busy', 'true');
         hint.textContent = 'Loading the lab…';
         loading = load().then(create => {
@@ -87,6 +110,7 @@ export function initLab({motionAllowed, onVisibilityChange, onViewChange, playSo
       setClipActive(on) { sim?.setClipActive?.(on); },
       snapshot() { return sim?.snapshot?.(); },
       deactivate() { sim?.deactivate(); },
+      endSession() { sim?.endSession?.(); },
       updateMotion() { sim?.updateMotion(); }
     };
   }
@@ -94,33 +118,33 @@ export function initLab({motionAllowed, onVisibilityChange, onViewChange, playSo
   const modes = {
     llm: {
       tab: id('llmTab'), panel: id('llmPanel'), canvas: id('llmCanvas'), title: 'How LLMs Think',
-      help: 'Pick a token on the strip or canvas to trace attention, or compare 0.2 vs 1.4 decoding.',
-      caption: 'Built to learn how tokens, multi-head attention, and Temperature shape every word an AI predicts.',
+      help: 'Change the prompt to see which word could come next.',
+      caption: 'Choose a token to trace its connections, or compare two endings from the same starting words.',
       sim: lazySimulation('llm', () => import('./llm-lab.js').then(m => m.initLlmLab), '')
     },
     evolve: {
       tab: id('evolveTab'), panel: id('evolvePanel'), canvas: id('evolveCanvas'), title: 'LiDAR rover lab',
       help: 'Each rover gets five distance readings. The best drivers pass on their settings.',
-      caption: 'Built to learn how a tiny neural network learns to steer using only LiDAR distance rays—no pre-programmed turns.',
+      caption: 'Try adding a pylon on a bend. How many generations does it take to find another route?',
       sim: lazySimulation('evolve', () => import('./evolve-lab.js').then(m => m.initEvolveLab), 'The amber rover leads this run.')
     },
     swarm: {
       tab: id('swarmTab'), panel: id('swarmPanel'), canvas: id('swarmCanvas'), title: 'Swarm playground',
       help: 'Watch each bot follow its neighbors and find a way around walls.',
-      caption: 'Built to learn how simple local rules create swarm behavior without a central controller.',
-      sim: initSwarmLab({motionAllowed, playSound})
+      caption: 'Draw two walls to make a funnel, then change separation as the swarm passes through.',
+      sim: lazySimulation('swarm', () => import('./swarm-lab.js').then(m => m.initSwarmLab), 'Tap or drag to move the beacon.')
     },
     slam: {
       tab: id('slamTab'), panel: id('slamPanel'), canvas: id('slamCanvas'), title: 'LiDAR room map',
       help: 'Each scan reveals more floor. The rover heads for the edge of its map.',
-      caption: 'Built to learn how robots map an unknown room with LiDAR and plan paths around obstacles using A*.',
+      caption: 'Block the rover’s route with a wall and watch it find a new path.',
       sim: lazySimulation('slam', () => import('./slam-lab.js').then(m => m.initSlamLab), 'Tap mapped floor to set a waypoint.')
     },
     arm: {
       tab: id('armTab'), panel: id('armPanel'), canvas: id('armCanvas'), title: 'Robotic arm lab',
       help: 'Move to aim. Click or tap to grab and drop.',
-      caption: 'Built to learn how robot arms solve joint angles in real time using inverse kinematics.',
-      sim: initArmLab({motionAllowed, playSound})
+      caption: 'Try reaching the same cube from opposite sides of an obstacle.',
+      sim: lazySimulation('arm', () => import('./ik-lab.js').then(m => m.initArmLab), '')
     }
   };
   const order = Object.keys(modes);
@@ -129,22 +153,30 @@ export function initLab({motionAllowed, onVisibilityChange, onViewChange, playSo
   let activation = 0;
   const notebook = initNotebook(dialog, {
     sync,
+    openQuick() {
+      if (typeof window.BL?.openBook !== 'function') return;
+      close(false);
+      window.BL.openBook();
+    },
     restore(run) {
       open('llm', undefined, {savedRun: run});
       modes.llm.panel.scrollTop = 0;
     }
   });
-  id('notebookToggle').addEventListener('click', async () => {
+  id('notebookToggle').addEventListener('click', () => showNotebook());
+  async function showNotebook(saved = false) {
+    if (notebook.isOpen) return true;
     if (id('labClipBtn').dataset.recording) {
       id('labToolStatus').textContent = 'Finish recording before opening your notebook.';
       return;
     }
     const mode = modes[selected], session = activation;
-    if (mode.sim.ready) await mode.sim.ready();
-    if (!dialog.open || running !== selected || activation !== session) return;
+    const ready = await mode.sim.ready();
+    if (!dialog.open || running !== selected || activation !== session) return false;
     notes.close();
-    notebook.show(selected, mode.canvas, mode.sim.captureRun?.());
-  });
+    notebook.show(selected, mode.canvas, mode.sim.captureRun?.(), saved, ready);
+    return true;
+  }
 
   function flushOptions() {
     if (queuedOptions && selected === 'llm') {
@@ -185,13 +217,8 @@ export function initLab({motionAllowed, onVisibilityChange, onViewChange, playSo
   function select(name, audible = true) {
     const changed = selected !== name;
     selected = name;
-    if (changed && dialog.open && motionAllowed() && 'startViewTransition' in Element.prototype) {
-      const shell = dialog.querySelector('.lab-shell');
-      const vt = shell.startViewTransition(() => applySelect(name));
-      vt.ready.catch(() => {});
-    } else {
-      applySelect(name);
-    }
+    // Show the right panel before the simulation reads its canvas dimensions.
+    applySelect(name);
     sync();
     if (dialog.open) onViewChange(name);
     if (changed && audible) playSound('tick');
@@ -213,11 +240,13 @@ export function initLab({motionAllowed, onVisibilityChange, onViewChange, playSo
       select(name);
       flushOptions();
     }
-    modes[name].canvas.focus({preventScroll: true});
+    const focusTarget = name === 'llm' && window.matchMedia('(max-width: 800px)').matches
+      ? modes.llm.tab : modes[name].canvas;
+    focusTarget.focus({preventScroll: true});
+    if (name === 'llm' && options) modes.llm.panel.scrollTop = 0;
     if (name === 'llm' && options?.exercise) {
-      modes.llm.panel.scrollTop = 0;
       modes.llm.sim.ready().then(ready => {
-        if (ready && dialog.open && selected === 'llm' && document.activeElement === modes.llm.canvas) {
+        if (ready && dialog.open && selected === 'llm' && document.activeElement === focusTarget) {
           id('llmRun').focus({preventScroll: true});
         }
       });
@@ -227,6 +256,7 @@ export function initLab({motionAllowed, onVisibilityChange, onViewChange, playSo
 
   function close(restore = true) {
     if (!dialog.open) return;
+    id('labExport')?.close();
     notebook.hide(false);
     notes.close();
     dialog.close();
@@ -280,13 +310,18 @@ export function initLab({motionAllowed, onVisibilityChange, onViewChange, playSo
     open,
     close,
     get mode() { return selected; },
+    get session() { return activation; },
+    async openNotebook(trigger) {
+      if (!dialog.open) open(selected, trigger);
+      return showNotebook(true);
+    },
     get hash() {
       const suffix = selected === 'llm' ? (modes.llm.sim.hashSuffix?.() || '') : '';
       return '#lab=' + selected + suffix;
     },
     get isOpen() { return dialog.open; },
     getState() { return modes[running]?.sim.getState?.(); },
-    setClipActive(on) { modes[running]?.sim.setClipActive?.(on); },
+    setClipActive(on, mode = running) { modes[mode]?.sim.setClipActive?.(on); },
     snapshot() { return modes[running]?.sim.snapshot?.(); },
     async ready() {
       if (!running) return false;

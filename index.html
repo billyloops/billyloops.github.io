@@ -1,2269 +1,960 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Billy Loops — 24h AI Pulse &amp; Interactive AI Lab</title>
-  <meta name="description" content="I’m Billy. Follow the 24h AI Pulse, try an AI experiment in your browser, and see how a language model picks the next token. No account needed." />
-  <link rel="canonical" href="https://billyloops.com/" />
-  <link rel="describedby" href="/llms.txt" type="text/plain" title="LLM Context" />
-  <link rel="alternate" href="/.well-known/agent.json" type="application/json" title="Agent Discovery Card" />
-  <link rel="alternate" href="/feed.json" type="application/feed+json" title="Billy Loops Live AI Feed" />
-
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "Billy Loops",
-      "url": "https://billyloops.com/",
-      "description": "I’m Billy. Follow the 24h AI Pulse, try an AI experiment in your browser, and see how a language model picks the next token. No account needed.",
-      "inLanguage": "en",
-      "author": {"@type": "Person", "name": "Billy Loops", "url": "https://billyloops.com/"}
-    }
-  </script>
-
-  <!-- Open Graph / X Card -->
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://billyloops.com/" />
-  <meta property="og:title" content="Billy Loops — 24h AI Pulse &amp; Interactive AI Lab" />
-  <meta property="og:description" content="I’m Billy. Follow the 24h AI Pulse, try an AI experiment in your browser, and see how a language model picks the next token. No account needed." />
-  <meta property="og:image" content="https://billyloops.com/assets/billy-loops-card.jpg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Billy Loops. Building with AI. Learning in public. A blue-lit robotic hand holds a glowing amber loop." />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:site" content="@billyloopsdev" />
-  <meta name="twitter:title" content="Billy Loops — 24h AI Pulse &amp; Interactive AI Lab" />
-  <meta name="twitter:description" content="I’m Billy. Follow the 24h AI Pulse, try an AI experiment in your browser, and see how a language model picks the next token. No account needed." />
-  <meta name="twitter:image" content="https://billyloops.com/assets/billy-loops-card.jpg" />
-  <meta name="twitter:image:alt" content="Billy Loops. Building with AI. Learning in public. A blue-lit robotic hand holds a glowing amber loop." />
-
-  <!-- Inline SVG Favicon (Amber Möbius Totem) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23090A0D'/%3E%3Cpath d='M9.5 22.5C6.19 22.5 3.5 19.81 3.5 16.5C3.5 13.19 6.19 10.5 9.5 10.5C13.5 10.5 18.5 22.5 22.5 22.5C25.81 22.5 28.5 19.81 28.5 16.5C28.5 13.19 25.81 10.5 22.5 10.5C18.5 10.5 13.5 22.5 9.5 22.5Z' fill='none' stroke='%23F59E0B' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
-
-  <link rel="preload" href="assets/hero-poster.jpg" as="image" fetchpriority="high" />
-
-  <!-- Typography -->
-  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="assets/ik-lab.css" />
-  <link rel="stylesheet" href="assets/signal-archive.css" />
-  <link rel="stylesheet" href="assets/swarm-lab.css" />
-  <link rel="stylesheet" href="assets/evolve-lab.css" />
-  <link rel="stylesheet" href="assets/slam-lab.css" />
-  <link rel="stylesheet" href="assets/lab-tools.css" />
-  <link rel="stylesheet" href="assets/cmd-palette.css" />
-
-  <style>
-    @font-face {
-      font-family: 'Inter'; font-style: normal; font-weight: 300 700; font-display: swap;
-      src: url('assets/fonts/inter-latin.woff2') format('woff2');
-    }
-    @font-face {
-      font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400 500; font-display: swap;
-      src: url('assets/fonts/jetbrainsmono-latin.woff2') format('woff2');
-    }
-    @property --fade-start {
-      syntax: "<length>";
-      inherits: false;
-      initial-value: 0px;
-    }
-    @property --fade-end {
-      syntax: "<length>";
-      inherits: false;
-      initial-value: 0px;
-    }
-    :root {
-      color-scheme: dark;
-      --in-oklab: ;
-      /* ~85% Matte Carbon Structure */
-      --carbon-0: #07080B;
-      --carbon-1: #0B0E13;
-      --carbon-2: #10141B;
-      --carbon-3: #161B24;
-      --carbon-border: rgba(255, 255, 255, 0.085);
-      --carbon-border-strong: rgba(255, 255, 255, 0.15);
-      /* ~15% Neon Live Signals */
-      --tone-llm: #58A6FF;
-      --prism-llm: #7E8EFF;
-      --tone-arm: #FFB347;
-      --tone-swarm: #2EE4F7;
-      --tone-evolve: #C08CFF;
-      --tone-slam: #30E8B4;
-      --tone-signal: #3EE6FF;
-      --bg-obsidian: var(--carbon-0);
-      --text-primary: #F4F6FA;
-      --text-secondary: rgba(206, 214, 226, 0.92);
-      --text-muted: #94A0B0;
-      --amber: #F59E0B;
-      --amber-light: #FFB84D;
-      --amber-pale: #FFE2A8;
-      --glass-bg: rgba(11, 14, 19, 0.84);
-      --glass-border: var(--carbon-border);
-    }
-    @supports (background: linear-gradient(in oklab, white, black)) {
-      :root { --in-oklab: in oklab; }
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      background-color: var(--bg-obsidian);
-      color: #F4F4F5;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      user-select: none;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    ::selection { background: #3e375d; color: #fff; }
-    :where(button, a, input, select, [tabindex]):focus-visible {
-      outline: 2px solid var(--tone-signal);
-      outline-offset: 3px;
-    }
-    @media (forced-colors: active) {
-      :where(button, a, input, select, [tabindex]):focus-visible { outline-color: Highlight; }
-    }
-
-    button {
-      font-family: inherit;
-      color: inherit;
-      background: none;
-      border: none;
-      padding: 0;
-      cursor: pointer;
-    }
-
-    .font-mono-tech {
-      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
-
-    /* Background Media Stage */
-    html { overflow-x: clip; scroll-behavior: smooth; }
-    html:has(dialog[open]) { overflow-y: hidden; }
-    html:has(.motion-paused) { scroll-behavior: auto; }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-    #hero { position: relative; isolation: isolate; height: 100vh; height: 100svh; overflow: clip; }
-    .stage {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      overflow: hidden;
-      background-color: var(--bg-obsidian);
-    }
-
-    .hero-parallax {
-      position: absolute;
-      inset: -16px;
-      will-change: transform;
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .hero-media {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: 72% center;
-      opacity: 0.96;
-      display: block;
-    }
-
-    @media (min-width: 640px) {
-      .hero-media { object-position: 68% center; }
-    }
-    @media (min-width: 1024px) {
-      .hero-media { object-position: right center; }
-    }
-
-    @keyframes corePulse {
-      0%, 100% { opacity: 0.4; transform: scale(1); }
-      50% { opacity: 0.7; transform: scale(1.08); }
-    }
-
-    .amber-core-glow {
-      position: absolute;
-      right: 26%;
-      top: 36%;
-      width: 240px;
-      height: 240px;
-      border-radius: 9999px;
-      filter: blur(42px);
-      background: radial-gradient(circle, rgba(245, 158, 11, 0.26) 0%, rgba(245, 158, 11, 0.08) 38%, rgba(9, 10, 13, 0) 72%);
-      animation: corePulse 5.5s ease-in-out infinite;
-      pointer-events: none;
-    }
-
-    @media (min-width: 640px) {
-      .amber-core-glow { right: 29%; width: 320px; height: 320px; }
-    }
-
-    .motion-paused .amber-core-glow {
-      animation-play-state: paused;
-    }
-
-    .vignette-x {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, #090A0D 0%, rgba(9, 10, 13, 0.78) 34%, rgba(9, 10, 13, 0.35) 56%, rgba(9, 10, 13, 0) 80%);
-      pointer-events: none;
-    }
-
-    .vignette-y {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(0deg, #090A0D 0%, rgba(9, 10, 13, 0) 35%, rgba(9, 10, 13, 0) 75%, rgba(9, 10, 13, 0.5) 100%);
-      pointer-events: none;
-    }
-
-    .dot-grid {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-      background-size: 28px 28px;
-      mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.35) 45%, rgba(0, 0, 0, 0) 75%);
-      -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.35) 45%, rgba(0, 0, 0, 0) 75%);
-    }
-
-    .cursor-glow {
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 420px;
-      height: 420px;
-      border-radius: 9999px;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.5s ease;
-      transform: translate(-50%, -50%);
-      background: radial-gradient(circle, rgba(245, 158, 11, 0.085) 0%, rgba(245, 158, 11, 0.02) 40%, transparent 70%);
-    }
-
-    #signalField, #particleCanvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-    }
-
-    /* Foreground Layout */
-    .shell {
-      position: relative;
-      z-index: 10;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      height: 100%;
-      width: 100%;
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 24px 24px;
-    }
-
-    @media (min-width: 640px) {
-      .shell { padding: 32px 40px; }
-    }
-    @media (min-width: 1024px) {
-      .shell { padding: 34px 56px; }
-    }
-
-    /* Glass Surfaces */
-    .glass {
-      background: var(--glass-bg);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--glass-border);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-    }
-
-    /* Header */
-    .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand-icon {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 36px;
-      height: 36px;
-      border-radius: 12px;
-      background: rgba(24, 24, 27, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
-      transition: border-color 0.2s ease;
-      color: var(--amber-light);
-    }
-
-    .brand:hover .brand-icon {
-      border-color: rgba(245, 158, 11, 0.45);
-    }
-
-    .brand-name {
-      font-size: 14px;
-      font-weight: 600;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: #F4F4F5;
-    }
-
-    .brand-name span {
-      color: rgba(251, 191, 36, 0.92);
-    }
-
-    /* Status Pill & Popover */
-    .status-wrap {
-      position: relative;
-    }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 14px;
-      border-radius: 9999px;
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 0.02em;
-      color: #E4E4E7;
-      transition: border-color 0.2s ease;
-    }
-
-    .status-pill:hover {
-      border-color: rgba(245, 158, 11, 0.4);
-    }
-
-    .pulse-dot {
-      position: relative;
-      display: inline-flex;
-      width: 8px;
-      height: 8px;
-    }
-
-    @keyframes ping {
-      75%, 100% { transform: scale(2.1); opacity: 0; }
-    }
-
-    .pulse-dot::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: 9999px;
-      background: var(--amber-light);
-      opacity: 0.75;
-      animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
-    }
-
-    .pulse-dot::after {
-      content: '';
-      position: relative;
-      width: 8px;
-      height: 8px;
-      border-radius: 9999px;
-      background: var(--amber);
-    }
-
-    /* Hero Content */
-    .hero-copy {
-      margin: auto 0;
-      max-width: 540px;
-      padding: 16px 0 56px;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 20px;
-      font-size: 11px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: rgba(251, 191, 36, 0.9);
-    }
-
-    .eyebrow::before {
-      content: '';
-      display: block;
-      width: 24px;
-      height: 1px;
-      background: rgba(245, 158, 11, 0.7);
-    }
-
-    .headline {
-      margin: 0 0 20px;
-      font-size: clamp(36px, 5vw, 58px);
-      font-weight: 600;
-      letter-spacing: -0.035em;
-      line-height: 1.06;
-      color: var(--text-primary);
-    }
-
-    .headline .line {
-      display: block;
-    }
-
-    .headline .line + .line {
-      margin-top: 4px;
-    }
-
-    .amber-gradient {
-      background: linear-gradient(110deg, #FDE68A 0%, #F59E0B 48%, #D97706 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .subheadline {
-      margin: 0 0 28px;
-      max-width: 448px;
-      font-size: clamp(15px, 1.8vw, 18px);
-      font-weight: 300;
-      line-height: 1.62;
-      color: var(--text-secondary);
-    }
-
-    .pillars {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px 20px;
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
-
-    .pillar {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .pillar::before {
-      content: '';
-      width: 6px;
-      height: 6px;
-      border-radius: 9999px;
-      background: rgba(245, 158, 11, 0.8);
-    }
-
-    /* Floating Networking Dock */
-    .dock-footer {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .dock {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px;
-      border-radius: 9999px;
-    }
-
-    .dock-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 16px;
-      border-radius: 9999px;
-      border: 1px solid transparent;
-      font-size: 13px;
-      font-weight: 500;
-      color: #E4E4E7;
-      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .dock-item:hover {
-      background: rgba(245, 158, 11, 0.12);
-      border-color: rgba(245, 158, 11, 0.4);
-      color: var(--amber-pale);
-      transform: translateY(-1px);
-      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.15);
-    }
-
-    .dock-icon-btn {
-      width: 38px;
-      height: 38px;
-      padding: 0;
-      justify-content: center;
-      color: var(--text-muted);
-    }
-
-    .dock-sep {
-      width: 1px;
-      height: 16px;
-      background: rgba(255, 255, 255, 0.1);
-    }
-
-    @media (max-width: 639px) {
-      .hide-mobile { display: none !important; }
-      .dock-item { padding: 9px 13px; font-size: 12px; }
-    }
-
-    /* Popovers */
-    .popover {
-      position: absolute;
-      width: 288px;
-      border-radius: 16px;
-      padding: 16px;
-      z-index: 30;
-      opacity: 0;
-      transform: translateY(8px) scale(0.98);
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .popover.open {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-      pointer-events: auto;
-    }
-
-    .status-popover {
-      right: 0;
-      top: calc(100% + 12px);
-      width: 332px;
-      max-width: calc(100vw - 32px);
-    }
-
-    .signal-box {
-      margin: 0 0 12px;
-      padding: 11px 12px;
-      border-radius: 12px;
-      background: rgba(245, 158, 11, 0.06);
-      border: 1px solid rgba(245, 158, 11, 0.22);
-    }
-
-    .signal-box-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 7px;
-    }
-
-    .signal-cat {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 9999px;
-      font-size: 10px;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      background: rgba(245, 158, 11, 0.16);
-      color: #FCD34D;
-    }
-
-    .signal-src {
-      font-size: 10px;
-      color: #A1A1AA;
-    }
-
-    .signal-title-link {
-      display: block;
-      margin: 0 0 6px;
-      font-size: 13px;
-      font-weight: 600;
-      line-height: 1.38;
-      color: #FAFAFA;
-      transition: color 0.18s ease;
-    }
-
-    .signal-title-link:hover {
-      color: #FCD34D;
-    }
-
-    .signal-arrow {
-      display: inline-block;
-      margin-left: 3px;
-      color: var(--amber-light);
-      font-size: 11px;
-    }
-
-    .signal-note {
-      margin: 0;
-      font-size: 11.5px;
-      line-height: 1.52;
-      color: #D4D4D8;
-    }
-
-    .beacon-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 11px;
-      padding-top: 9px;
-      border-top: 1px solid rgba(255, 255, 255, 0.07);
-      font-size: 10px;
-      color: #71717A;
-    }
-
-    .beacon-links {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .beacon-links a {
-      color: #A1A1AA;
-      transition: color 0.18s ease;
-    }
-
-    .beacon-links a:hover {
-      color: #FCD34D;
-    }
-
-    .email-popover {
-      bottom: 76px;
-      width: 300px;
-    }
-
-    .popover-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 6px 12px;
-      margin-bottom: 10px;
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--tone-signal);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .popover-body {
-      margin: 0 0 12px;
-      font-size: 12px;
-      line-height: 1.6;
-      color: #D4D4D8;
-    }
-
-    .tag-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .tag {
-      padding: 4px 10px;
-      border-radius: 9999px;
-      font-size: 11px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: #D4D4D8;
-    }
-
-    .tag-amber {
-      background: rgba(245, 158, 11, 0.12);
-      border-color: rgba(245, 158, 11, 0.35);
-      color: #FCD34D;
-    }
-
-    .email-address {
-      margin: 0 0 14px;
-      font-size: 14px;
-      color: #F4F4F5;
-      user-select: all;
-    }
-
-    .btn-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .btn-amber, .btn-ghost {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 8px 12px;
-      border-radius: 12px;
-      font-size: 12px;
-      font-weight: 500;
-      transition: background-color 0.2s ease;
-    }
-
-    .btn-amber {
-      background: rgba(245, 158, 11, 0.15);
-      border: 1px solid rgba(245, 158, 11, 0.4);
-      color: #FCD34D;
-    }
-
-    .btn-amber:hover { background: rgba(245, 158, 11, 0.25); }
-
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: #E4E4E7;
-    }
-
-    .btn-ghost:hover { background: rgba(255, 255, 255, 0.12); }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      bottom: 92px;
-      left: 50%;
-      z-index: 40;
-      padding: 8px 16px;
-      border-radius: 9999px;
-      background: rgba(245, 158, 11, 0.16);
-      border: 1px solid rgba(245, 158, 11, 0.4);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      color: var(--amber-pale);
-      font-size: 12px;
-      font-weight: 500;
-      opacity: 0;
-      transform: translate(-50%, 10px);
-      pointer-events: none;
-      transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .toast.visible {
-      opacity: 1;
-      transform: translate(-50%, 0);
-    }
-
-    /* Entrance Animations */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .in-1 { animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both; }
-    .in-2 { animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both; }
-    .in-3 { animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.26s both; }
-    .in-4 { animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both; }
-
-    .hidden { display: none !important; }
-
-    /* Ambient Audio Equalizer */
-    .eq-bars {
-      display: inline-flex;
-      align-items: flex-end;
-      gap: 2px;
-      height: 12px;
-    }
-    .eq-bar {
-      width: 2px;
-      border-radius: 2px;
-      background: var(--amber-light);
-      transform-origin: center bottom;
-    }
-    .eq-bar:nth-child(1) { height: 5px; }
-    .eq-bar:nth-child(2) { height: 11px; }
-    .eq-bar:nth-child(3) { height: 7px; }
-    #soundIconActive.reactive .eq-bar { height: 12px; }
-    .sound-active {
-      background: rgba(245, 158, 11, 0.12) !important;
-      border-color: rgba(245, 158, 11, 0.38) !important;
-      color: var(--amber-pale) !important;
-    }
-  </style>
-  <link rel="stylesheet" href="assets/site-hero.css" />
-  <link rel="stylesheet" href="assets/lab-finish.css" />
-  <link rel="stylesheet" href="assets/panel-finish.css" />
-  <link rel="stylesheet" href="assets/llm-lab.css" />
-  <link rel="stylesheet" href="assets/lab-notebook.css" />
-  <link rel="stylesheet" href="assets/notebook-compare.css" />
-  <link rel="stylesheet" href="assets/notebook-backup.css" />
-  <link rel="stylesheet" href="assets/discovery.css" />
-  <link rel="stylesheet" href="assets/ai-pulse.css" />
-  <link rel="stylesheet" href="assets/pulse-archive.css" />
-</head>
-<body>
-  <svg aria-hidden="true" width="0" height="0" style="position:absolute">
-    <symbol id="experimentIcon" viewBox="0 0 24 24">
-      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M9 3h6m-5 0v6l-6 9a2 2 0 0 0 1.7 3h12.6a2 2 0 0 0 1.7-3l-6-9V3"/>
-        <path d="M7 14c3-2 7 2 10 0m-6 3h.1m3 1h.1"/>
-      </g>
-    </symbol>
-  </svg>
-  <div id="hero">
-  <!-- Background Stage: Veo Video Loop + Static Poster Fallback -->
-  <div class="stage">
-    <div id="heroParallax" class="hero-parallax">
-      <video
-        id="heroVideo"
-        class="hero-media"
-        autoplay
-        muted
-        loop
-        playsinline
-        preload="auto"
-        poster="assets/hero-poster.jpg"
-        aria-hidden="true"
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Billy Loops — AI you can play with | Robotics Lab &amp; AI Pulse</title>
+    <meta
+      name="description"
+      content="Guide 52 bots, predict a word, train a rover or control a robot arm. Try five hands-on experiments, read Billy’s field notes and explore the latest 24h AI Pulse."
+    />
+    <link rel="canonical" href="https://billyloops.com/" />
+    <link rel="describedby" href="/llms.txt" type="text/plain" title="LLM Context" />
+    <link rel="alternate" href="/.well-known/agent.json" type="application/json" title="Agent Discovery Card" />
+    <link rel="alternate" href="/feed.json" type="application/feed+json" title="Billy Loops Live AI Feed" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Billy Loops",
+        "url": "https://billyloops.com/",
+        "description": "Guide 52 bots, predict a word, train a rover or control a robot arm. Try five hands-on experiments, read Billy’s field notes and explore the latest 24h AI Pulse.",
+        "inLanguage": "en",
+        "author": { "@type": "Person", "name": "Billy Loops", "url": "https://billyloops.com/" }
+      }
+    </script>
+
+    <!-- Open Graph / X Card -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://billyloops.com/" />
+    <meta property="og:title" content="Billy Loops — AI you can play with | Robotics Lab &amp; AI Pulse" />
+    <meta
+      property="og:description"
+      content="Guide 52 bots, predict a word, train a rover or control a robot arm. Try five hands-on experiments, read Billy’s field notes and explore the latest 24h AI Pulse."
+    />
+    <meta property="og:image" content="https://billyloops.com/assets/living-loop-card.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Billy Loops. AI you can play with. An orange infinity loop glows above a robotic hand."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@billyloopsdev" />
+    <meta name="twitter:title" content="Billy Loops — AI you can play with | Robotics Lab &amp; AI Pulse" />
+    <meta
+      name="twitter:description"
+      content="Guide 52 bots, predict a word, train a rover or control a robot arm. Try five hands-on experiments, read Billy’s field notes and explore the latest 24h AI Pulse."
+    />
+    <meta name="twitter:image" content="https://billyloops.com/assets/living-loop-card.jpg" />
+    <meta
+      name="twitter:image:alt"
+      content="Billy Loops. AI you can play with. An orange infinity loop glows above a robotic hand."
+    />
+
+    <!-- Inline SVG Favicon (Amber Möbius Totem) -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23090A0D'/%3E%3Cpath d='M9.5 22.5C6.19 22.5 3.5 19.81 3.5 16.5C3.5 13.19 6.19 10.5 9.5 10.5C13.5 10.5 18.5 22.5 22.5 22.5C25.81 22.5 28.5 19.81 28.5 16.5C28.5 13.19 25.81 10.5 22.5 10.5C18.5 10.5 13.5 22.5 9.5 22.5Z' fill='none' stroke='%23FF7848' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+
+    <meta name="theme-color" content="#080809" />
+    <link rel="preload" href="assets/loop-hand.webp" as="image" fetchpriority="high" />
+    <link rel="preload" href="assets/loop-first.webp" as="image" />
+    <link rel="preload" href="assets/fonts/fraunces-italic-subset.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="modulepreload" href="assets/main.js" />
+    <link rel="modulepreload" href="assets/studio.js" />
+    <link rel="modulepreload" href="assets/loop-art.js" />
+    <link rel="modulepreload" href="assets/quick-labs.js" />
+    <link rel="modulepreload" href="assets/score.js" />
+    <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/base.css" />
+    <link rel="stylesheet" href="assets/studio.css" />
+    <link rel="stylesheet" href="assets/signal-archive.css" />
+    <link rel="stylesheet" href="assets/cmd-palette.css" />
+    <link rel="stylesheet" href="assets/ai-pulse.css" />
+    <link rel="stylesheet" href="assets/pulse-archive.css" />
+    <link rel="stylesheet" href="assets/quick-labs.css" />
+    <link rel="stylesheet" href="assets/ik-lab.css" />
+    <link rel="stylesheet" href="assets/swarm-lab.css" />
+    <link rel="stylesheet" href="assets/evolve-lab.css" />
+    <link rel="stylesheet" href="assets/slam-lab.css" />
+    <link rel="stylesheet" href="assets/lab-tools.css" />
+    <link rel="stylesheet" href="assets/lab-finish.css" />
+    <link rel="stylesheet" href="assets/panel-finish.css" />
+    <link rel="stylesheet" href="assets/llm-lab.css" />
+    <link rel="stylesheet" href="assets/lab-notebook.css" />
+    <link rel="stylesheet" href="assets/notebook-compare.css" />
+    <link rel="stylesheet" href="assets/notebook-backup.css" />
+    <link rel="stylesheet" href="assets/discovery.css" />
+    <link rel="stylesheet" href="assets/workbench.css" />
+  </head>
+  <body>
+    <svg aria-hidden="true" width="0" height="0" style="position: absolute">
+      <symbol id="experimentIcon" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 3h6m-5 0v6l-6 9a2 2 0 0 0 1.7 3h12.6a2 2 0 0 0 1.7-3l-6-9V3" />
+          <path d="M7 14c3-2 7 2 10 0m-6 3h.1m3 1h.1" />
+        </g>
+      </symbol>
+    </svg>
+    <svg aria-hidden="true" style="position: absolute; width: 0; height: 0">
+      <defs>
+        <symbol id="mark" viewBox="0 0 50 32">
+          <path
+            d="M25 16C19 7 16 4 11.7 5 1 6 1 26 12 27 22 28 27 3 38 5 49 7 49 25 38 27 33 27 30 23 25 16Z"
+            stroke-width="4.8"
+          />
+          <path d="M7 20Q11 9 16 15L20 20M29 12Q37 20 43 12" stroke-width="1.3" />
+        </symbol>
+        <symbol id="play" viewBox="0 0 24 24">
+          <path d="M5 3.8q0-2 2-1l14.2 8.3q1.6.9 0 1.9L7 21.2q-2 1-2-1Z" fill="currentColor" stroke="none" />
+        </symbol>
+        <symbol id="pulseIcon" viewBox="0 0 24 24"><path d="M1 12h5l3-8 5.2 16 3.2-10 2.2 2H23" /></symbol>
+        <symbol id="grid" viewBox="0 0 24 24">
+          <rect x="3" y="3" width="7" height="7" rx="1.5" />
+          <rect x="14" y="3" width="7" height="7" rx="1.5" />
+          <rect x="3" y="14" width="7" height="7" rx="1.5" />
+          <rect x="14" y="14" width="7" height="7" rx="1.5" />
+        </symbol>
+        <symbol id="notebook" viewBox="0 0 24 24">
+          <rect x="4" y="3" width="16" height="18" rx="2" />
+          <path d="M8 3v18M2 7h4m-4 5h4m-4 5h4M12 8h5" />
+        </symbol>
+      </defs>
+    </svg>
+    <a href="#labs" class="skip">Skip to experiments</a>
+    <header id="top" class="studio wrap">
+      <a href="#top" class="mark" id="brandHome"
+        ><svg aria-hidden="true"><use href="#mark" /></svg>Billy Loops</a
       >
-        <source src="assets/hero-loop.mp4" type="video/mp4" />
-        <img src="assets/hero-poster.jpg" alt="Obsidian robotic hand poised around a luminous warm amber Möbius loop" class="hero-media" />
-      </video>
-      <div class="amber-core-glow"></div>
-    </div>
-
-    <div class="vignette-x"></div>
-    <div class="vignette-y"></div>
-    <div class="dot-grid"></div>
-    <div id="cursorGlow" class="cursor-glow"></div>
-    <canvas id="signalField" aria-hidden="true" hidden></canvas>
-    <canvas id="particleCanvas" aria-hidden="true"></canvas>
-  </div>
-
-  <!-- Foreground UI -->
-  <div class="shell">
-    <header class="top-bar in-1">
-      <a href="#top" id="brandHome" class="brand">
-        <span class="brand-icon">
-          <svg width="20" height="12" viewBox="0 0 32 18" fill="none" aria-hidden="true">
-            <path d="M9.5 14.5C6.18629 14.5 3.5 11.8137 3.5 8.5C3.5 5.18629 6.18629 2.5 9.5 2.5C13.5 2.5 18.5 14.5 22.5 14.5C25.8137 14.5 28.5 11.8137 28.5 8.5C28.5 5.18629 25.8137 2.5 22.5 2.5C18.5 2.5 13.5 14.5 9.5 14.5Z" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </span>
-        <span class="brand-name">Billy <span>Loops</span></span>
-      </a>
-
-      <div class="status-wrap">
-        <button id="statusToggle" type="button" class="glass status-pill" aria-expanded="false" aria-controls="statusPopover">
-          <span class="pulse-dot"></span>
-          <span>Current Signal</span>
+      <nav>
+        <a href="#labs">Experiments</a
+        ><a href="#pulse"
+          ><svg aria-hidden="true"><use href="#pulseIcon" /></svg>AI Pulse</a
+        ><a href="#notes">Field notes</a>
+      </nav>
+      <div class="tools flex">
+        <button id="soundToggle" title="Music and lab sounds" class="tool tone" aria-pressed="false">
+          <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Sound off</span>
         </button>
-
-        <div id="statusPopover" role="dialog" aria-label="Current focus" class="glass popover status-popover" inert>
-          <div class="popover-header font-mono-tech">
-            <span>Current Signal</span>
-            <span id="signalMeta">FROM THE FEED</span>
-          </div>
-
-          <div class="signal-box">
-            <div class="signal-box-top">
-              <span id="signalCategory" class="signal-cat">AI Research</span>
-              <span id="signalSource" class="signal-src font-mono-tech">arXiv · cs.AI</span>
-            </div>
-            <a
-              id="signalLink"
-              href="https://arxiv.org/list/cs.AI/recent"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="signal-title-link"
-            >
-              <span id="signalHeadline">Browse recent AI papers</span><span class="signal-arrow" aria-hidden="true">↗</span>
-            </a>
-            <p id="signalNote" class="signal-note">
-              I keep an eye out for things people are building and tools I can try.
-            </p>
-          </div>
-
-          <div class="archive-bar">
-            <span id="signalCountdown" class="font-mono-tech"></span>
-            <button id="archiveToggle" type="button" aria-expanded="false" aria-controls="signalArchive">Archive <span aria-hidden="true">⌄</span></button>
-          </div>
-          <section id="signalArchive" aria-label="Signal archive" hidden>
-            <div id="archiveFilters" role="group" aria-label="Filter by category"></div>
-            <p id="archiveMessage" role="status"></p>
-            <ol id="archiveTimeline" tabindex="0" aria-label="Signal timeline"></ol>
-          </section>
-
-          <p class="popover-body" style="margin-bottom:10px;">
-            I’m always glad to trade notes on a model or tool worth trying.
-          </p>
-
-          <div class="tag-row">
-            <span class="tag">AI tools</span>
-            <span class="tag">AI agents</span>
-            <span class="tag tag-amber">Open to Connect</span>
-          </div>
-
-          <div class="beacon-row font-mono-tech">
-            <button id="sfxToggleBtn" type="button" aria-pressed="true">
-              UI SFX: <span id="sfxStateLabel">ON</span>
-            </button>
-            <span class="beacon-links">
-              <a id="llmsBeaconLink" href="/llms.txt" target="_blank" rel="noopener noreferrer">/llms.txt</a>
-              <span>·</span>
-              <a id="agentBeaconLink" href="/.well-known/agent.json" target="_blank" rel="noopener noreferrer">agent.json</a>
-            </span>
-          </div>
-        </div>
+        <button
+          class="tool shortcut"
+          id="cmdPill"
+          aria-label="Open command palette"
+          title="Search commands (Ctrl or ⌘ K)"
+          aria-keyshortcuts="Meta+K Control+K /"
+          aria-haspopup="dialog"
+          aria-controls="cmdPalette"
+          aria-expanded="false"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.4" cy="10.4" r="6.8" />
+            <path d="m16 16 5 5" />
+          </svg></button
+        ><button aria-label="Menu and settings" id="settings" class="tool options" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" class="wide">
+            <path d="M3 7H9M13 7H21M3 17H15M19 17H21" />
+            <circle cx="11" cy="7" r="2.3" />
+            <circle cx="17" cy="17" r="2.3" /></svg
+          ><svg viewBox="0 0 24 24" class="mobile"><path d="M2 8H22M2 16H22" /></svg>
+        </button>
       </div>
     </header>
-
-    <main id="top" class="hero-copy">
-      <div class="eyebrow font-mono-tech in-1">AI development / Field notes</div>
-
-      <h1 class="headline in-2">
-        <span class="line">Building with AI.</span>
-        <span class="line"><span class="amber-gradient">Learning in public.</span></span>
-      </h1>
-
-      <p class="subheadline in-3">
-        I'm Billy. I try new models, build with agents, and put AI tools to work on everyday tasks. Here's what I'm learning.
-      </p>
-
-      <div class="pillars font-mono-tech in-4">
-        <span class="pillar">Using</span>
-        <span class="pillar">Building</span>
-        <span class="pillar">Learning</span>
-        <span class="pillar">Connecting</span>
+    <main id="main">
+      <div class="studio">
+        <noscript
+          ><p class="wrap">
+            Turn on JavaScript to run these experiments. You can still <a href="/feed.json">read the news feed</a>.
+          </p></noscript
+        >
+        <section id="hero" class="hero wrap" aria-labelledby="title">
+          <div class="intro">
+            <div class="tag"><i class="sig" aria-hidden="true"></i>Interactive AI &amp; robotics lab</div>
+            <h1 id="title">AI you can <em>play with.</em></h1>
+            <p class="deck">
+              I’m Billy. I build AI and robotics experiments. Can you get 52 bots through one gap in four seconds?
+            </p>
+            <div class="actions">
+              <button class="pill primary" data-lab="0">
+                <svg aria-hidden="true"><use href="#play" /></svg>Try the swarm</button
+              ><a class="pill bare" href="#labs"
+                ><svg aria-hidden="true"><use href="#grid" /></svg>All 5 labs</a
+              >
+            </div>
+          </div>
+          <div class="art">
+            <img
+              alt=""
+              src="assets/loop-hand.webp"
+              fetchpriority="high"
+              decoding="async"
+              width="1536"
+              height="1024"
+            /><canvas id="loop" width="1350" height="900" aria-hidden="true"></canvas
+            ><button id="activate" data-lab="0" aria-label="Open the swarm experiment">
+              <span
+                ><svg aria-hidden="true"><use href="#play" /></svg>Release the swarm</span
+              >
+            </button>
+          </div>
+        </section>
+        <section id="labs" tabindex="-1" class="shelf wrap">
+          <div class="sectionTop">
+            <h2>Experiments</h2>
+            <button class="tool book" id="openBook">
+              <svg aria-hidden="true"><use href="#notebook" /></svg><span>My notebook</span>
+            </button>
+          </div>
+          <div class="gallery" id="gallery">
+            <a href="#lab=swarm" data-lab="0" class="tile" style="--tint: #78e4ff"
+              ><canvas width="540" height="300" aria-hidden="true"></canvas><strong>Swarm</strong
+              ><small>Guide 52 bots</small></a
+            ><a href="#lab=llm" data-lab="1" class="tile" style="--tint: #c6a0ff"
+              ><canvas width="540" height="300" aria-hidden="true"></canvas><strong>Next word</strong
+              ><small>Change the odds</small></a
+            ><a href="#lab=evolve" data-lab="2" class="tile" style="--tint: #ff9b59"
+              ><canvas width="540" height="300" aria-hidden="true"></canvas><strong>Evolution</strong
+              ><small>Train a rover</small></a
+            ><a href="#lab=slam" data-lab="3" class="tile" style="--tint: #73f5c2"
+              ><canvas width="540" height="300" aria-hidden="true"></canvas><strong>Mapping</strong
+              ><small>See through LiDAR</small></a
+            ><a href="#lab=arm" data-lab="4" class="tile" style="--tint: #ff7651"
+              ><canvas width="540" height="300" aria-hidden="true"></canvas><strong>Robot arm</strong
+              ><small>Reach for a cube</small></a
+            >
+          </div>
+          <div class="afterShelf">
+            <button id="labToggle" aria-haspopup="dialog" aria-controls="ikLab" aria-expanded="false">
+              Open the full lab</button
+            ><button id="bounce" aria-haspopup="dialog">Play the hidden bounce test</button>
+          </div>
+        </section>
+        <div class="signalStrip">
+          <a href="#pulse" id="pulseBridge" aria-label="Go to 24h AI Pulse"
+            ><svg aria-hidden="true"><use href="#pulseIcon" /></svg><span id="pulseCount">24h AI Pulse</span
+            ><span id="pulseTicker" aria-hidden="true"></span
+          ></a>
+          <button id="statusToggle" aria-haspopup="dialog" aria-expanded="false" aria-controls="statusPopover">
+            Current Signal
+          </button>
+        </div>
       </div>
+      <section id="pulse" tabindex="-1" aria-labelledby="pulse-title">
+        <div class="pulse-inner">
+          <h2 id="pulse-title">24h AI Pulse</h2>
+          <p class="pulse-intro">I scan AI news every six hours and pick stories you can explore in the Lab.</p>
+          <a class="pulse-feed-link" href="/feed.json">Read the latest scan as JSON</a>
+        </div>
+      </section>
+
+      <section class="studio notes" id="notes" tabindex="-1">
+        <h2>Billy’s field notes</h2>
+        <div class="noteGrid">
+          <div class="noteTabs" id="noteTabs" role="group" aria-label="Choose field note"></div>
+          <article id="note" class="noteCopy" aria-live="polite"></article>
+        </div>
+      </section>
     </main>
-
-    <footer class="dock-footer in-4">
-      <div id="emailPopover" role="dialog" aria-label="Email Billy Loops" class="glass popover email-popover">
-        <div class="popover-header font-mono-tech">
-          <span>Direct Line</span>
-          <button id="closeEmailPopover" type="button" aria-label="Close email menu">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>
-        </div>
-        <p class="email-address font-mono-tech">billy@billyloops.com</p>
-        <div class="btn-row">
-          <button id="copyEmailBtn" type="button" class="btn-amber">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-            </svg>
-            <span>Copy Address</span>
-          </button>
-          <a id="openMailLink" href="mailto:billy@billyloops.com?subject=Hello%20from%20billyloops.com" class="btn-ghost">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-              <polyline points="22,6 12,13 2,6"></polyline>
-            </svg>
-            <span>Open Mail</span>
-          </a>
-        </div>
-      </div>
-
-      <nav aria-label="Connect with Billy Loops" class="glass dock">
-        <a id="xDockLink" aria-label="@billyloopsdev on X" href="https://x.com/billyloopsdev" target="_blank" rel="noopener noreferrer" class="dock-item">
-          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-          </svg>
-          <span>@billyloopsdev</span>
-        </a>
-
-        <span class="dock-sep" aria-hidden="true"></span>
-
-        <button id="emailDockBtn" type="button" class="dock-item" aria-expanded="false" aria-controls="emailPopover">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
-            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke-linecap="round" stroke-linejoin="round"/>
-            <polyline points="22,6 12,13 2,6" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <span>Email</span>
-        </button>
-
-        <span class="dock-sep" aria-hidden="true"></span>
-
-        <button id="labToggle" type="button" class="dock-item lab-dock" aria-haspopup="dialog" aria-controls="ikLab" aria-expanded="false">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polygon points="12 3 21 12 12 21 3 12 12 3"></polygon>
-            <circle cx="12" cy="12" r="2.6"></circle>
-          </svg>
-          <span>Lab</span>
-        </button>
-        <span class="dock-sep" aria-hidden="true"></span>
-
-        <button id="soundToggle" type="button" title="Toggle ambient soundtrack" aria-label="Enable ambient sound" aria-pressed="false" class="dock-item dock-icon-btn">
-          <svg id="soundIconMuted" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" stroke-linecap="round" stroke-linejoin="round"></polygon>
-            <line x1="23" y1="9" x2="17" y2="15" stroke-linecap="round"></line>
-            <line x1="17" y1="9" x2="23" y2="15" stroke-linecap="round"></line>
-          </svg>
-          <span id="soundIconActive" class="eq-bars hidden" aria-hidden="true">
-            <span class="eq-bar"></span>
-            <span class="eq-bar"></span>
-            <span class="eq-bar"></span>
-          </span>
-        </button>
-
-        <span class="dock-sep hide-mobile" aria-hidden="true"></span>
-
-        <button id="motionToggle" type="button" title="Pause or resume motion" aria-label="Pause motion" aria-pressed="false" class="dock-item dock-icon-btn">
-          <svg id="motionIconPause" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="6" y="4" width="4" height="16" rx="1"></rect>
-            <rect x="14" y="4" width="4" height="16" rx="1"></rect>
-          </svg>
-          <svg id="motionIconPlay" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="hidden">
-            <polygon points="6 4 20 12 6 20 6 4"></polygon>
-          </svg>
-        </button>
-      </nav>
-      <div class="hero-subdock">
-        <a id="pulseBridge" href="#pulse">
-          <span class="pulse-beacon" aria-hidden="true"></span>
-          <span class="pulse-bridge-title">24h AI Pulse</span>
-          <span id="pulseCount">Latest scan</span>
-          <span id="pulseTicker" aria-hidden="true"></span>
-          <span class="pulse-bridge-arrow" aria-hidden="true">↓</span>
-        </a>
-        <button id="cmdPill" type="button" aria-keyshortcuts="Meta+K Control+K /" aria-haspopup="dialog" aria-controls="cmdPalette" aria-expanded="false" title="Open command palette"><kbd>⌘K</kbd><span class="lab-sr-only"> Open command palette</span></button>
+    <footer class="studio foot flex spread">
+      <a class="mark" href="#top"
+        ><svg aria-hidden="true"><use href="#mark" /></svg>Billy Loops</a
+      >
+      <div class="flex">
+        <a id="xDockLink" href="https://x.com/billyloopsdev" target="_blank" rel="noopener">@billyloopsdev</a
+        ><a id="openMailLink" href="mailto:billy@billyloops.com">billy@billyloops.com</a
+        ><button id="copyEmailBtn">Copy email</button><button id="command">Search commands</button>
       </div>
     </footer>
-  </div>
-
-  </div>
-  <section id="pulse" tabindex="-1" aria-labelledby="pulse-title">
-    <div class="pulse-inner">
-      <h2 id="pulse-title">24h AI Pulse</h2>
-      <p class="pulse-intro">I scan AI news every six hours and pick stories you can explore in the Lab.</p>
-      <a class="pulse-feed-link" href="/feed.json">Read the latest scan as JSON</a>
-    </div>
-  </section>
-
-  <dialog id="ikLab" class="ik-lab" aria-labelledby="labTitle" data-mode="llm">
-    <div class="lab-shell">
-      <header class="lab-head">
-        <div class="lab-heading"><h2 id="labTitle">How LLMs Think</h2><p id="labHelp">Pick a token to trace its connections. Then sample what comes next.</p></div>
-        <div class="lab-tabs" role="tablist" aria-label="Lab mode">
-          <button id="llmTab" type="button" role="tab" aria-selected="true" aria-controls="llmPanel"><i class="tab-llm" aria-hidden="true"></i>LLM</button>
-          <button id="evolveTab" type="button" role="tab" aria-selected="false" aria-controls="evolvePanel" tabindex="-1"><i class="tab-evolve" aria-hidden="true"></i>Evolve</button>
-          <button id="swarmTab" type="button" role="tab" aria-selected="false" aria-controls="swarmPanel" tabindex="-1"><i class="tab-swarm" aria-hidden="true"></i>Swarm</button>
-          <button id="slamTab" type="button" role="tab" aria-selected="false" aria-controls="slamPanel" tabindex="-1"><i class="tab-slam" aria-hidden="true"></i>SLAM</button>
-          <button id="armTab" type="button" role="tab" aria-selected="false" aria-controls="armPanel" tabindex="-1"><i class="tab-arm" aria-hidden="true"></i>Arm IK</button>
+    <dialog class="studio panel" id="prefs" aria-labelledby="prefTitle">
+      <div class="flex spread">
+        <h2 id="prefTitle">Menu &amp; settings</h2>
+        <button class="x" aria-label="Close settings" data-dismiss>×</button>
+      </div>
+      <div class="navbox">
+        <a href="#labs">Experiments</a><a href="#pulse">AI Pulse</a><a href="#notes">Field notes</a
+        ><button id="prefSignal">Current Signal</button><button id="prefBounce">Hidden bounce</button
+        ><button id="prefBook">My notebook</button><button id="prefSearch">Search commands</button>
+      </div>
+      <label class="menuLine">Music <small>Afterimage · 74 BPM</small><input type="checkbox" id="music" /></label>
+      <label class="menuLine">Lab sounds<input type="checkbox" id="effects" /></label>
+      <label class="menuLine">Volume<input type="range" id="volume" value="55" min="0" max="100" /></label>
+      <label class="menuLine">Ambient motion<input type="checkbox" id="motionToggle" checked /></label>
+      <p class="setting" id="audioInfo" role="status">Sound starts only when you ask. Your mix stays in this browser.</p>
+    </dialog>
+    <dialog class="studio panel" id="journal" aria-labelledby="journalTitle">
+      <div class="flex spread">
+        <h2 id="journalTitle">My notebook</h2>
+        <button class="x" data-dismiss aria-label="Close notebook">×</button>
+      </div>
+      <p id="local"></p>
+      <button id="fullBook" class="pill ghost small">Full lab notebook</button>
+      <h3 class="quickHistory">Quick experiments</h3>
+      <div id="runs"></div>
+    </dialog>
+    <dialog class="studio panel" id="statusPopover" aria-label="Current Signal">
+      <div class="flex spread">
+        <h2>Current Signal</h2>
+        <button class="x" data-dismiss aria-label="Close signal">×</button>
+      </div>
+      <p id="signalMeta" class="micro"></p>
+      <div class="signal-box">
+        <div class="signal-box-top">
+          <span id="signalCategory" class="signal-cat">AI Research</span>
+          <span id="signalSource" class="signal-src font-mono-tech">arXiv · cs.AI</span>
         </div>
-        <button type="button" id="notebookToggle" aria-label="My Lab Notebook" title="My Lab Notebook" aria-controls="labNotebook">
-          <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 3h13a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5zM3 7h4M3 12h4M3 17h4M11 8h5M11 12h3"/>
-          </svg><span>Notebook</span>
+        <a
+          id="signalLink"
+          href="https://arxiv.org/list/cs.AI/recent"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="signal-title-link"
+        >
+          <span id="signalHeadline">Browse recent AI papers</span><span class="signal-arrow rise" aria-hidden="true"></span>
+        </a>
+        <p id="signalNote" class="signal-note">I keep an eye out for things people are building and tools I can try.</p>
+      </div>
+
+      <div class="archive-bar">
+        <span id="signalCountdown" class="font-mono-tech"></span>
+        <button id="archiveToggle" type="button" aria-expanded="false" aria-controls="signalArchive">
+          Research picks <span aria-hidden="true">↓</span>
         </button>
-        <div class="lab-tools" role="group" aria-label="Lab actions">
-          <button id="labNotesToggle" type="button" aria-label="Notes" title="Notes" aria-expanded="false" aria-controls="labNotes"><span class="lab-question" aria-hidden="true">?</span></button>
-          <button id="labShare" type="button" aria-label="Share" title="Share a link to this lab">
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a4 4 0 0 0 6 .5l3-3a4 4 0 0 0-5.7-5.6l-1.6 1.6M14 11a4 4 0 0 0-6-.5l-3 3a4 4 0 0 0 5.7 5.6l1.6-1.6"/></svg>
-          </button>
-          <button id="labSnapshot" type="button" aria-label="Snapshot" title="Download a snapshot">
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h4l1.6-2.5h4.8L16 7h4a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg>
-          </button>
-          <button id="labClose" class="lab-close" type="button" aria-label="Close Lab" title="Close Lab"><span aria-hidden="true">×</span><span class="lab-close-label">Close</span></button>
-        </div>
-        <p id="labToolStatus" class="lab-tool-status" role="status" aria-atomic="true"></p>
-        <aside id="labNotes" class="lab-notes" aria-labelledby="labNotesTitle" hidden>
-          <div class="lab-notes-head">
-            <h3 id="labNotesTitle" tabindex="-1"></h3>
-            <button id="labNotesClose" type="button" aria-label="Close notes" title="Close notes"><span aria-hidden="true">×</span></button>
+      </div>
+      <section id="signalArchive" aria-label="Signal archive" hidden>
+        <div id="archiveFilters" role="group" aria-label="Filter by category"></div>
+        <p id="archiveMessage" role="status"></p>
+        <ol id="archiveTimeline" tabindex="0" aria-label="Signal timeline"></ol>
+      </section>
+
+      <div class="feedFiles">
+        <a id="llmsBeaconLink" href="/llms.txt" target="_blank" rel="noopener">/llms.txt</a
+        ><a id="agentBeaconLink" href="/.well-known/agent.json" target="_blank" rel="noopener">agent.json</a
+        ><a href="/feed.json" target="_blank" rel="noopener">feed.json</a>
+      </div>
+    </dialog>
+    <dialog id="ikLab" class="ik-lab" aria-labelledby="labTitle" data-mode="llm">
+      <div class="lab-shell">
+        <header class="lab-head">
+          <div class="lab-heading">
+            <h2 id="labTitle">How LLMs Think</h2>
+            <p id="labHelp">Pick a token to trace its connections. Then sample what comes next.</p>
           </div>
-          <section><h4>What's running</h4><p id="labRunningNote"></p></section>
-          <section><h4>What surprised me</h4><p id="labSurpriseNote"></p></section>
-          <section><h4>Try this</h4><p id="labTryNote"></p></section>
-        </aside>
-      </header>
-      <section id="llmPanel" class="lab-mode-panel" role="tabpanel" aria-labelledby="llmTab">
-        <div class="llm-board">
-          <section class="llm-card llm-input-card" aria-labelledby="llmInputTitle">
-            <div id="llmExperiment" hidden role="group" aria-labelledby="llmQuestion">
-              <div class="llm-task">
-                <span class="llm-task-label"><svg aria-hidden="true" width="17" height="17"><use href="#experimentIcon"/></svg>Try this · Local simulation</span>
-                <strong id="llmQuestion"></strong>
-                <div id="llmResult" role="status" aria-atomic="true"></div>
-              </div>
-              <div class="llm-task-actions">
-                <button id="llmRun" type="button" aria-describedby="llmQuestion"></button>
-                <button id="llmDone" type="button">Explore freely</button>
-              </div>
+          <div class="lab-tabs" role="tablist" aria-label="Lab mode">
+            <button id="llmTab" type="button" role="tab" aria-selected="true" aria-controls="llmPanel">
+              <i class="tab-llm" aria-hidden="true"></i>LLM
+            </button>
+            <button id="evolveTab" type="button" role="tab" aria-selected="false" aria-controls="evolvePanel" tabindex="-1">
+              <i class="tab-evolve" aria-hidden="true"></i>Evolve
+            </button>
+            <button id="swarmTab" type="button" role="tab" aria-selected="false" aria-controls="swarmPanel" tabindex="-1">
+              <i class="tab-swarm" aria-hidden="true"></i>Swarm
+            </button>
+            <button id="slamTab" type="button" role="tab" aria-selected="false" aria-controls="slamPanel" tabindex="-1">
+              <i class="tab-slam" aria-hidden="true"></i>SLAM
+            </button>
+            <button id="armTab" type="button" role="tab" aria-selected="false" aria-controls="armPanel" tabindex="-1">
+              <i class="tab-arm" aria-hidden="true"></i>Arm IK
+            </button>
+          </div>
+          <button
+            type="button"
+            id="notebookToggle"
+            aria-label="My Lab Notebook"
+            title="My Lab Notebook"
+            aria-controls="labNotebook"
+          >
+            <svg
+              width="18"
+              height="18"
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.65"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 3h13a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5zM3 7h4M3 12h4M3 17h4M11 8h5M11 12h3" /></svg
+            ><span>Notebook</span>
+          </button>
+          <div class="lab-tools" role="group" aria-label="Lab actions">
+            <button
+              id="labNotesToggle"
+              type="button"
+              aria-label="Notes"
+              title="Notes"
+              aria-expanded="false"
+              aria-controls="labNotes"
+            >
+              <span class="lab-question" aria-hidden="true">?</span>
+            </button>
+            <button id="labShare" type="button" aria-label="Share" title="Share a link to this lab">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path
+                  d="M10 13a4 4 0 0 0 6 .5l3-3a4 4 0 0 0-5.7-5.6l-1.6 1.6M14 11a4 4 0 0 0-6-.5l-3 3a4 4 0 0 0 5.7 5.6l1.6-1.6"
+                />
+              </svg>
+            </button>
+            <button id="labSnapshot" type="button" aria-label="Snapshot" title="Download a snapshot">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M4 7h4l1.6-2.5h4.8L16 7h4a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z" />
+                <circle cx="12" cy="13" r="3.5" />
+              </svg>
+            </button>
+            <button id="labClose" class="lab-close" type="button" aria-label="Close Lab" title="Close Lab">
+              <span aria-hidden="true">×</span><span class="lab-close-label">Close</span>
+            </button>
+          </div>
+          <p id="labToolStatus" class="lab-tool-status" role="status" aria-atomic="true"></p>
+          <aside id="labNotes" class="lab-notes" aria-labelledby="labNotesTitle" hidden>
+            <div class="lab-notes-head">
+              <h3 id="labNotesTitle" tabindex="-1"></h3>
+              <button id="labNotesClose" type="button" aria-label="Close notes" title="Close notes">
+                <span aria-hidden="true">×</span>
+              </button>
             </div>
-            <div class="llm-card-head">
-              <h3 id="llmInputTitle">Prompt &amp; tokens</h3>
-              <label class="llm-label" for="llmPrompt">Custom prompt</label>
-            </div>
-            <div id="llmPresets" class="llm-pills" role="group" aria-label="Example prompts"></div>
-            <textarea id="llmPrompt" rows="2" maxlength="180" spellcheck="false" placeholder="Type a short sentence"></textarea>
-            <div id="llmTokens" role="group" aria-label="Prompt tokens. Choose a token to inspect its attention."></div>
-          </section>
-          <section class="llm-card llm-attention-card" aria-labelledby="llmAttentionTitle">
-            <div class="llm-card-head">
-              <h3 id="llmAttentionTitle">Self-attention</h3>
-              <button id="llmTour" type="button" aria-pressed="false">Auto-Tour</button>
-            </div>
-            <div id="llmHeads" class="llm-heads" role="group" aria-label="Attention head">
-              <button type="button" data-head="0" aria-pressed="true"><small>H1</small>Context</button>
-              <button type="button" data-head="1" aria-pressed="false"><small>H2</small>Grammar</button>
-              <button type="button" data-head="2" aria-pressed="false"><small>H3</small>Meaning</button>
-              <button type="button" data-head="3" class="llm-prism-btn" aria-description="All three attention heads" aria-pressed="false"><small>RGB</small>Prism</button>
-            </div>
-            <div class="llm-plot">
-              <canvas id="llmCanvas" tabindex="0" aria-label="Live self-attention map" aria-describedby="llmAttentionSummary">Select a token above to inspect its strongest connections.</canvas>
-            </div>
-            <p id="llmAttentionSummary" class="llm-explainer"></p>
-          </section>
-          <section class="llm-card llm-prediction-card" aria-labelledby="llmNextTitle">
-            <div class="llm-card-head">
-              <h3 id="llmNextTitle">Next token</h3>
-              <button type="button" id="llmForkToggle" aria-pressed="false" title="Compare low-temperature greedy decoding against high-temperature creative sampling">Compare endings</button>
-            </div>
-            <div id="llmSingleView" class="llm-single-view">
-              <div class="llm-sliders">
-                <label for="llmTemp">Temperature <output id="llmTempValue" for="llmTemp">0.85</output>
-                  <input id="llmTemp" type="range" min="0.1" max="1.8" step="0.05" value="0.85">
-                </label>
-                <label for="llmTopP">Top-P <output id="llmTopPValue" for="llmTopP">1.00</output>
-                  <input id="llmTopP" type="range" min="0.20" max="1.00" step="0.01" value="1.00">
-                </label>
-              </div>
-              <ol id="llmCandidates" aria-label="Next-token probabilities before Top-P filtering"></ol>
-              <p class="llm-explainer">Bars show the odds before Top-P. Step samples from the lit tokens. Entropy measures uncertainty after the cutoff.</p>
-              <p class="llm-explainer">This tiny model gets its word choices from local examples. Its three attention heads use hand-set rules.</p>
-            </div>
-            <div id="llmForkView" class="llm-fork-view" hidden>
-              <div class="llm-fork-track llm-fork-low" aria-label="Low temperature greedy branch">
-                <div class="llm-fork-head">
-                  <span class="llm-fork-tag">Greedy · Temp 0.20</span>
-                  <span id="llmForkLowEntropy" class="llm-fork-meta">–</span>
-                  <button type="button" id="llmForkUseLow" class="llm-fork-use">Inspect</button>
+            <section>
+              <h4>What's running</h4>
+              <p id="labRunningNote"></p>
+            </section>
+            <section>
+              <h4>What surprised me</h4>
+              <p id="labSurpriseNote"></p>
+            </section>
+            <section>
+              <h4>Try this</h4>
+              <p id="labTryNote"></p>
+            </section>
+          </aside>
+        </header>
+        <section id="llmPanel" class="lab-mode-panel" role="tabpanel" aria-labelledby="llmTab">
+          <div class="llm-board">
+            <section class="llm-card llm-input-card" aria-labelledby="llmInputTitle">
+              <div id="llmExperiment" hidden role="group" aria-labelledby="llmQuestion">
+                <div class="llm-task">
+                  <span class="llm-task-label"
+                    ><svg aria-hidden="true" width="17" height="17"><use href="#experimentIcon" /></svg>Try this · Local
+                    simulation</span
+                  >
+                  <strong id="llmQuestion"></strong>
+                  <div id="llmResult" role="status" aria-atomic="true"></div>
                 </div>
-                <p id="llmForkLowOut" class="llm-fork-out"></p>
-              </div>
-              <div class="llm-fork-track llm-fork-high" aria-label="High temperature creative branch">
-                <div class="llm-fork-head">
-                  <span class="llm-fork-tag">Creative · Temp 1.40</span>
-                  <span id="llmForkHighEntropy" class="llm-fork-meta">–</span>
-                  <button type="button" id="llmForkUseHigh" class="llm-fork-use">Inspect</button>
+                <div class="llm-task-actions">
+                  <button id="llmRun" type="button" aria-describedby="llmQuestion"></button>
+                  <button id="llmDone" type="button">Explore freely</button>
                 </div>
-                <p id="llmForkHighOut" class="llm-fork-out"></p>
               </div>
-              <p id="llmForkSummary" class="llm-explainer">Same prompt, two samplers. Highlighted words mark where Creative diverges from Greedy.</p>
-            </div>
-            <div class="llm-actions">
-              <button type="button" id="llmStep">Step Next Token</button>
-              <button type="button" id="llmGenerate" aria-pressed="false">Auto-Generate</button>
-              <button type="button" id="llmReset">Reset</button>
-            </div>
-            <p id="llmHint" role="status"></p>
-          </section>
-          <dl class="llm-telemetry" aria-label="Live language model telemetry">
-            <div><dt>Tokens</dt><dd id="llmTokenCount">–</dd></div>
-            <div><dt>Active head</dt><dd id="llmHeadValue">1 · Context</dd></div>
-            <div><dt>Temp</dt><dd id="llmHudTemp">0.85</dd></div>
-            <div><dt>Top-P</dt><dd id="llmHudTopP">1.00</dd></div>
-            <div title="Shannon entropy of the sampling distribution after Top-P"><dt>Entropy</dt><dd id="llmEntropy">–</dd></div>
-            <div><dt>FPS</dt><dd id="llmFps">–</dd></div>
-          </dl>
-        </div>
-      </section>
-      <section id="armPanel" class="lab-mode-panel" role="tabpanel" aria-labelledby="armTab" hidden>
-      <div class="lab-stage">
-        <div class="lab-surface"><canvas id="armCanvas" tabindex="0" role="application" aria-label="Robotic arm playground" aria-describedby="labHelp labKeys labHint">Use the arrow keys to aim and Space to operate the claw.</canvas></div>
-        <div class="lab-hud" role="group" aria-label="Live arm telemetry">
-          <div class="lab-hud-title">Telemetry</div>
-          <dl class="lab-joints">
-            <div><dt>J1</dt><dd id="labJ1">—</dd></div><div><dt>J2</dt><dd id="labJ2">—</dd></div>
-            <div><dt>J3</dt><dd id="labJ3">—</dd></div><div><dt>J4</dt><dd id="labJ4">—</dd></div>
-          </dl>
-          <dl class="lab-readings">
-            <div><dt>Tip (x, y)</dt><dd id="labTip">—</dd></div>
-            <div><dt>Claw</dt><dd id="labClaw">OPEN</dd></div>
-            <div><dt>Reach</dt><dd id="labReach">IN RANGE</dd></div>
-          </dl>
-        </div>
-      </div>
-      <div class="lab-controls">
-        <div class="lab-buttons">
-          <button id="labObstacles" type="button" aria-pressed="false"><i class="obstacle-icon" aria-hidden="true"></i>Obstacles</button>
-          <button id="labDemo" type="button" aria-pressed="false"><i class="demo-icon" aria-hidden="true"></i>Auto Demo</button>
-          <button id="labReset" type="button"><span aria-hidden="true">↺</span>Reset</button>
-        </div>
-        <p id="labHint" role="status"></p>
-        <p id="labKeys"><kbd>↑↓←→</kbd> aim <span>·</span> <kbd>C</kbd> next cube <span>·</span> <kbd>Space</kbd> grip</p>
-      </div>
-      </section>
-      <section id="swarmPanel" class="lab-mode-panel" role="tabpanel" aria-labelledby="swarmTab" hidden>
-        <div class="lab-stage swarm-stage">
-          <div class="swarm-field"><canvas id="swarmCanvas" tabindex="0" role="application" aria-label="Swarm field" aria-describedby="swarmHint swarmKeys">Use the arrow keys to move the beacon or mark wall ends.</canvas></div>
-          <div class="lab-hud swarm-hud" role="group" aria-label="Live swarm telemetry">
-            <div class="lab-hud-title">Telemetry</div>
-            <dl>
-              <div><dt>AGENTS</dt><dd id="swarmAgents">52</dd></div>
-              <div><dt>WALL SEGMENTS</dt><dd id="swarmWallCount">2</dd></div>
-              <div><dt>AVG SPEED</dt><dd id="swarmSpeed">—</dd></div>
-              <div><dt>NEAR GOAL</dt><dd id="swarmNear">—</dd></div>
-              <div><dt>FPS</dt><dd id="swarmFps">—</dd></div>
+              <div class="llm-card-head">
+                <h3 id="llmInputTitle">Prompt &amp; tokens</h3>
+                <label class="llm-label" for="llmPrompt">Custom prompt</label>
+              </div>
+              <div id="llmPresets" class="llm-pills" role="group" aria-label="Example prompts"></div>
+              <textarea
+                id="llmPrompt"
+                rows="2"
+                maxlength="180"
+                spellcheck="false"
+                placeholder="Type a short sentence"
+              ></textarea>
+              <div id="llmTokens" role="group" aria-label="Prompt tokens. Choose a token to inspect its attention."></div>
+            </section>
+            <section class="llm-card llm-attention-card" aria-labelledby="llmAttentionTitle">
+              <div class="llm-card-head">
+                <h3 id="llmAttentionTitle">Self-attention</h3>
+                <button id="llmTour" type="button" aria-pressed="false">Auto-Tour</button>
+              </div>
+              <div id="llmHeads" class="llm-heads" role="group" aria-label="Attention head">
+                <button type="button" data-head="0" aria-pressed="true"><small>H1</small>Context</button>
+                <button type="button" data-head="1" aria-pressed="false"><small>H2</small>Grammar</button>
+                <button type="button" data-head="2" aria-pressed="false"><small>H3</small>Meaning</button>
+                <button
+                  type="button"
+                  data-head="3"
+                  class="llm-prism-btn"
+                  aria-description="All three attention heads"
+                  aria-pressed="false"
+                >
+                  <small>RGB</small>Prism
+                </button>
+              </div>
+              <div class="llm-plot">
+                <canvas
+                  id="llmCanvas"
+                  tabindex="0"
+                  aria-label="Live self-attention map"
+                  aria-describedby="llmAttentionSummary"
+                  >Select a token above to inspect its strongest connections.</canvas
+                >
+              </div>
+              <p id="llmAttentionSummary" class="llm-explainer"></p>
+            </section>
+            <section class="llm-card llm-prediction-card" aria-labelledby="llmNextTitle">
+              <div class="llm-card-head">
+                <h3 id="llmNextTitle">Next token</h3>
+                <button
+                  type="button"
+                  id="llmForkToggle"
+                  aria-pressed="false"
+                  title="Compare low-temperature greedy decoding against high-temperature creative sampling"
+                >
+                  Compare endings
+                </button>
+              </div>
+              <div id="llmSingleView" class="llm-single-view">
+                <div class="llm-sliders">
+                  <label for="llmTemp"
+                    >Temperature <output id="llmTempValue" for="llmTemp">0.85</output>
+                    <input id="llmTemp" type="range" min="0.1" max="1.8" step="0.05" value="0.85" />
+                  </label>
+                  <label for="llmTopP"
+                    >Top-P <output id="llmTopPValue" for="llmTopP">1.00</output>
+                    <input id="llmTopP" type="range" min="0.20" max="1.00" step="0.01" value="1.00" />
+                  </label>
+                </div>
+                <ol id="llmCandidates" aria-label="Next-token probabilities before Top-P filtering"></ol>
+                <p class="llm-explainer">
+                  Bars show the odds before Top-P. Step samples from the lit tokens. Entropy measures uncertainty after the
+                  cutoff.
+                </p>
+                <p class="llm-explainer">
+                  This tiny model gets its word choices from local examples. Its three attention heads use hand-set rules.
+                </p>
+              </div>
+              <div id="llmForkView" class="llm-fork-view" hidden>
+                <div class="llm-fork-track llm-fork-low" aria-label="Low temperature greedy branch">
+                  <div class="llm-fork-head">
+                    <span class="llm-fork-tag">Greedy · Temp 0.20</span>
+                    <span id="llmForkLowEntropy" class="llm-fork-meta">–</span>
+                    <button type="button" id="llmForkUseLow" class="llm-fork-use">Inspect</button>
+                  </div>
+                  <p id="llmForkLowOut" class="llm-fork-out"></p>
+                </div>
+                <div class="llm-fork-track llm-fork-high" aria-label="High temperature creative branch">
+                  <div class="llm-fork-head">
+                    <span class="llm-fork-tag">Creative · Temp 1.40</span>
+                    <span id="llmForkHighEntropy" class="llm-fork-meta">–</span>
+                    <button type="button" id="llmForkUseHigh" class="llm-fork-use">Inspect</button>
+                  </div>
+                  <p id="llmForkHighOut" class="llm-fork-out"></p>
+                </div>
+                <p id="llmForkSummary" class="llm-explainer">
+                  Same prompt, two samplers. Highlighted words mark where Creative diverges from Greedy.
+                </p>
+              </div>
+              <div class="llm-actions">
+                <button type="button" id="llmStep">Step Next Token</button>
+                <button type="button" id="llmGenerate" aria-pressed="false">Auto-Generate</button>
+                <button type="button" id="llmReset">Reset</button>
+              </div>
+              <p id="llmHint" role="status"></p>
+            </section>
+            <dl class="llm-telemetry" aria-label="Live language model telemetry">
+              <div>
+                <dt>Tokens</dt>
+                <dd id="llmTokenCount">–</dd>
+              </div>
+              <div>
+                <dt>Active head</dt>
+                <dd id="llmHeadValue">1 · Context</dd>
+              </div>
+              <div>
+                <dt>Temp</dt>
+                <dd id="llmHudTemp">0.85</dd>
+              </div>
+              <div>
+                <dt>Top-P</dt>
+                <dd id="llmHudTopP">1.00</dd>
+              </div>
+              <div title="Shannon entropy of the sampling distribution after Top-P">
+                <dt>Entropy</dt>
+                <dd id="llmEntropy">–</dd>
+              </div>
+              <div>
+                <dt>FPS</dt>
+                <dd id="llmFps">–</dd>
+              </div>
             </dl>
           </div>
-        </div>
-        <div class="swarm-controls">
-          <div class="swarm-actions">
-            <div class="swarm-tools" role="group" aria-label="Canvas tool">
-              <button id="swarmMove" type="button" aria-pressed="true">Move Goal</button>
-              <button id="swarmDraw" type="button" aria-pressed="false">Draw Walls</button>
+        </section>
+        <section id="armPanel" class="lab-mode-panel" role="tabpanel" aria-labelledby="armTab" hidden>
+          <div class="lab-stage">
+            <div class="lab-surface">
+              <canvas
+                id="armCanvas"
+                tabindex="0"
+                role="application"
+                aria-label="Robotic arm playground"
+                aria-describedby="labHelp labKeys labHint"
+                >Use the arrow keys to aim and Space to operate the claw.</canvas
+              >
             </div>
-            <button id="swarmRoam" type="button" aria-pressed="false">Auto Roam</button>
-            <button id="swarmClear" type="button">Clear Walls</button>
-            <button id="swarmReset" type="button">Reset</button>
-            <button id="swarmStep" type="button" hidden>Step</button>
-          </div>
-          <div class="swarm-sliders" role="group" aria-label="Flocking rules">
-            <label><span id="separationLabel">Separation</span><input id="swarmSeparation" aria-labelledby="separationLabel" type="range" min="0" max="200" step="5" value="110" data-weight="separation"><output for="swarmSeparation">110%</output></label>
-            <label><span id="alignmentLabel">Alignment</span><input id="swarmAlignment" aria-labelledby="alignmentLabel" type="range" min="0" max="200" step="5" value="80" data-weight="alignment"><output for="swarmAlignment">80%</output></label>
-            <label><span id="pullLabel">Goal Pull</span><input id="swarmPull" aria-labelledby="pullLabel" type="range" min="0" max="200" step="5" value="100" data-weight="pull"><output for="swarmPull">100%</output></label>
-          </div>
-          <p id="swarmHint" role="status">Tap or drag to move the beacon.</p>
-          <span id="swarmKeys" class="lab-sr-only">Arrow keys move the beacon or wall cursor. Shift takes larger steps. In Draw Walls, press Enter at each end.</span>
-        </div>
-      </section>
-      <section id="evolvePanel" class="lab-mode-panel" role="tabpanel" aria-labelledby="evolveTab" hidden>
-        <div class="lab-stage evolve-stage">
-          <div class="evolve-field">
-            <canvas id="evolveCanvas" tabindex="0" role="application" aria-label="LiDAR rover circuit" aria-describedby="evolveHint evolveKeys">Rovers learn to drive a closed circuit using five rays.</canvas>
-          </div>
-          <aside class="evolve-rail" aria-label="Rover instruments">
-            <div class="evolve-hud">
-              <h3>Run telemetry</h3>
-              <dl>
-                <div><dt>Gen #</dt><dd id="evolveGen">1</dd></div>
-                <div><dt>Alive</dt><dd id="evolveAlive">28 / 28</dd></div>
-                <div title="Full laps and extra checkpoints in the best run"><dt>Best laps / checkpoints</dt><dd id="evolveBest">0 / 00</dd></div>
-                <div><dt>Mutation</dt><dd id="evolveMutation">18%</dd></div>
-                <div><dt>FPS</dt><dd id="evolveFps">—</dd></div>
+            <div class="lab-hud" role="group" aria-label="Live arm telemetry">
+              <div class="lab-hud-title">Telemetry</div>
+              <dl class="lab-joints">
+                <div>
+                  <dt>J1</dt>
+                  <dd id="labJ1">—</dd>
+                </div>
+                <div>
+                  <dt>J2</dt>
+                  <dd id="labJ2">—</dd>
+                </div>
+                <div>
+                  <dt>J3</dt>
+                  <dd id="labJ3">—</dd>
+                </div>
+                <div>
+                  <dt>J4</dt>
+                  <dd id="labJ4">—</dd>
+                </div>
               </dl>
-              <p id="evolveBaseline">24 checkpoints per lap</p>
-            </div>
-            <figure class="evolve-brain">
-              <figcaption>Lead network <span>5 → 6 → 2</span></figcaption>
-              <canvas id="evolveNetwork" role="img" aria-label="Leading rover's neural network. Five distance readings feed six hidden neurons and two outputs. Amber connections have positive weights and slate connections have negative weights."></canvas>
-              <div class="evolve-outputs">
-                <div class="evolve-turn"><span>Steer</span><output id="evolveSteer" aria-label="Steering" aria-live="off">0%</output></div>
-                <div><span>Throttle</span><output id="evolveThrottle" aria-label="Throttle" aria-live="off">0%</output></div>
-              </div>
-            </figure>
-          </aside>
-        </div>
-        <div class="evolve-controls">
-          <label class="evolve-track-label">Track
-            <select id="evolveTrack"><option>Loop</option><option>Chicane</option><option>S-Curves</option></select>
-          </label>
-          <div id="evolveSpeeds" role="group" aria-label="Simulation speed">
-            <button type="button" data-speed="1" aria-pressed="true">1×</button>
-            <button type="button" data-speed="3" aria-pressed="false">3×</button>
-            <button type="button" data-speed="8" aria-pressed="false">8×</button>
-          </div>
-          <div class="evolve-buttons">
-            <button id="evolveObstacles" type="button" aria-pressed="false"><i aria-hidden="true"></i>Obstacles</button>
-            <button id="evolveNext" type="button">Next Gen</button>
-            <button id="evolveReset" type="button">Reset</button>
-            <button id="evolveStep" type="button" hidden>Step</button>
-          </div>
-          <p id="evolveHint" role="status">The amber rover leads this run.</p>
-          <span id="evolveKeys" class="lab-sr-only">With Obstacles on, arrow keys move the marker. Shift takes bigger steps. Enter places or removes a pylon.</span>
-        </div>
-      </section>
-      <section id="slamPanel" class="lab-mode-panel" role="tabpanel" aria-labelledby="slamTab" hidden>
-        <div class="lab-stage slam-stage">
-          <div class="slam-field">
-            <canvas id="slamCanvas" tabindex="0" role="application" aria-label="LiDAR room map" aria-describedby="slamHint slamKeys">Choose a mapped cell to send the rover there.</canvas>
-          </div>
-          <aside class="slam-rail" aria-label="Mapping telemetry and map key">
-            <div class="slam-hud">
-              <div class="slam-coverage"><span>Mapped</span><strong id="slamMapped">0%</strong>
-                <small id="slamCells">0 / 1,440 cells</small>
-                <progress id="slamProgress" max="1440" value="0" aria-label="Mapped cells"></progress>
-              </div>
-              <dl>
-                <div><dt>Frontiers</dt><dd id="slamFrontiers">0</dd></div>
-                <div><dt>Path steps</dt><dd id="slamPathSteps">0</dd></div>
-                <div><dt>LiDAR rays</dt><dd id="slamRays">56</dd></div>
-                <div><dt>FPS</dt><dd id="slamFps">—</dd></div>
+              <dl class="lab-readings">
+                <div>
+                  <dt>Tip (x, y)</dt>
+                  <dd id="labTip">—</dd>
+                </div>
+                <div>
+                  <dt>Claw</dt>
+                  <dd id="labClaw">OPEN</dd>
+                </div>
+                <div>
+                  <dt>Reach</dt>
+                  <dd id="labReach">IN RANGE</dd>
+                </div>
               </dl>
             </div>
-            <div class="slam-key" aria-label="Map key">
-              <span><i class="key-floor" aria-hidden="true"></i>Mapped floor</span>
-              <span><i class="key-wall" aria-hidden="true"></i>Wall</span>
-              <span title="Known floor next to unseen space"><i class="key-frontier" aria-hidden="true"></i>Frontier</span>
+          </div>
+          <div class="lab-controls">
+            <div class="lab-buttons">
+              <button id="labObstacles" type="button" aria-pressed="false">
+                <i class="obstacle-icon" aria-hidden="true"></i>Obstacles
+              </button>
+              <button id="labDemo" type="button" aria-pressed="false">
+                <i class="demo-icon" aria-hidden="true"></i>Auto Demo
+              </button>
+              <button id="labReset" type="button"><span aria-hidden="true">↺</span>Reset</button>
             </div>
-          </aside>
-        </div>
-        <div class="slam-controls">
-          <label>Room <select id="slamPreset"><option>Studio</option><option>Warehouse</option><option>Labyrinth</option></select></label>
-          <div id="slamSpeeds" role="group" aria-label="Mapping speed">
-            <button type="button" data-speed="1" aria-pressed="true">1×</button>
-            <button type="button" data-speed="2" aria-pressed="false">2×</button>
+            <p id="labHint" role="status"></p>
+            <p id="labKeys">
+              <kbd>↑↓←→</kbd> aim <span>·</span> <kbd>C</kbd> next cube <span>·</span> <kbd>Space</kbd> grip
+            </p>
           </div>
-          <div class="slam-actions">
-            <button id="slamAuto" type="button" aria-pressed="true">Auto Explore</button>
-            <button id="slamDraw" type="button" aria-pressed="false">Draw Walls</button>
-            <button id="slamPeek" type="button" aria-pressed="false">Peek Truth</button>
+        </section>
+        <section id="swarmPanel" class="lab-mode-panel" role="tabpanel" aria-labelledby="swarmTab" hidden>
+          <div class="lab-stage swarm-stage">
+            <div class="swarm-field">
+              <canvas
+                id="swarmCanvas"
+                tabindex="0"
+                role="application"
+                aria-label="Swarm field"
+                aria-describedby="swarmHint swarmKeys"
+                >Use the arrow keys to move the beacon or mark wall ends.</canvas
+              >
+            </div>
+            <div class="lab-hud swarm-hud" role="group" aria-label="Live swarm telemetry">
+              <div class="lab-hud-title">Telemetry</div>
+              <dl>
+                <div>
+                  <dt>AGENTS</dt>
+                  <dd id="swarmAgents">52</dd>
+                </div>
+                <div>
+                  <dt>WALL SEGMENTS</dt>
+                  <dd id="swarmWallCount">2</dd>
+                </div>
+                <div>
+                  <dt>AVG SPEED</dt>
+                  <dd id="swarmSpeed">—</dd>
+                </div>
+                <div>
+                  <dt>NEAR GOAL</dt>
+                  <dd id="swarmNear">—</dd>
+                </div>
+                <div>
+                  <dt>FPS</dt>
+                  <dd id="swarmFps">—</dd>
+                </div>
+              </dl>
+            </div>
           </div>
-          <div class="slam-actions"><button id="slamReset" type="button">Reset</button><button id="slamStep" type="button" hidden>Step</button></div>
-          <p id="slamHint" role="status">Tap mapped floor to set a waypoint.</p>
-          <span id="slamKeys" class="lab-sr-only">Arrow keys move the cursor. Shift moves four cells. Enter sets a waypoint, or adds or erases a wall when Draw Walls is on.</span>
-        </div>
-      </section>
-      <footer class="lab-caption lab-foot">
-        <span id="labCaptionText" class="lab-caption-text">Built to learn how tokens, self-attention, and Temperature shape every word an AI predicts.</span>
-        <div class="lab-export-bar" role="group" aria-label="Export and share lab">
-          <button id="labCardBtn" type="button" title="Download 1200×675 X card PNG">Save X Card</button>
-          <button id="labClipBtn" type="button" title="Record a 5-second WebM video clip">5s Clip</button>
-          <a id="labPostX" href="https://x.com/intent/tweet" target="_blank" rel="noopener noreferrer" title="Share this interactive lab on X">Post on X <span aria-hidden="true">↗</span></a>
-        </div>
-      </footer>
-    </div>
-    <section id="labNotebook" aria-labelledby="bookTitle" hidden></section>
-  </dialog>
-
-  <dialog id="cmdPalette" class="cmd-palette" aria-labelledby="cmdTitle">
-    <header class="cmd-head"><h2 id="cmdTitle">Command palette</h2><button id="cmdClose" type="button" aria-label="Close command palette">Close</button></header>
-    <div id="cmdBrowse">
-      <label class="cmd-search-wrap">
-        <span class="cmd-search-icon" aria-hidden="true"></span>
-        <input id="cmdSearch" role="combobox" aria-label="Search commands" aria-autocomplete="list" aria-expanded="true" aria-controls="cmdList" placeholder="Search commands…" autocomplete="off" spellcheck="false">
-      </label>
-      <div id="cmdList" role="listbox" aria-label="Commands"></div>
-      <p id="cmdEmpty" role="status" hidden>No matching commands.</p>
-    </div>
-    <div id="cmdInspector" hidden>
-      <div class="cmd-inspector-bar">
-        <button id="cmdBack" type="button">← Back</button><span id="cmdPath"></span>
-        <button id="cmdCopy" type="button" disabled>Copy</button>
+          <div class="swarm-controls">
+            <div class="swarm-actions">
+              <div class="swarm-tools" role="group" aria-label="Canvas tool">
+                <button id="swarmMove" type="button" aria-pressed="true">Move Goal</button>
+                <button id="swarmDraw" type="button" aria-pressed="false">Draw Walls</button>
+              </div>
+              <button id="swarmRoam" type="button" aria-pressed="false">Auto Roam</button>
+              <button id="swarmClear" type="button">Clear Walls</button>
+              <button id="swarmReset" type="button">Reset</button>
+              <button id="swarmStep" type="button" hidden>Step</button>
+            </div>
+            <div class="swarm-sliders" role="group" aria-label="Flocking rules">
+              <label
+                ><span id="separationLabel">Separation</span
+                ><input
+                  id="swarmSeparation"
+                  aria-labelledby="separationLabel"
+                  type="range"
+                  min="0"
+                  max="200"
+                  step="5"
+                  value="110"
+                  data-weight="separation"
+                /><output for="swarmSeparation">110%</output></label
+              >
+              <label
+                ><span id="alignmentLabel">Alignment</span
+                ><input
+                  id="swarmAlignment"
+                  aria-labelledby="alignmentLabel"
+                  type="range"
+                  min="0"
+                  max="200"
+                  step="5"
+                  value="80"
+                  data-weight="alignment"
+                /><output for="swarmAlignment">80%</output></label
+              >
+              <label
+                ><span id="pullLabel">Goal Pull</span
+                ><input
+                  id="swarmPull"
+                  aria-labelledby="pullLabel"
+                  type="range"
+                  min="0"
+                  max="200"
+                  step="5"
+                  value="100"
+                  data-weight="pull"
+                /><output for="swarmPull">100%</output></label
+              >
+            </div>
+            <p id="swarmHint" role="status">Tap or drag to move the beacon.</p>
+            <span id="swarmKeys" class="lab-sr-only"
+              >Arrow keys move the beacon or wall cursor. Shift takes larger steps. In Draw Walls, press Enter at each
+              end.</span
+            >
+          </div>
+        </section>
+        <section id="evolvePanel" class="lab-mode-panel" role="tabpanel" aria-labelledby="evolveTab" hidden>
+          <div class="lab-stage evolve-stage">
+            <div class="evolve-field">
+              <canvas
+                id="evolveCanvas"
+                tabindex="0"
+                role="application"
+                aria-label="LiDAR rover circuit"
+                aria-describedby="evolveHint evolveKeys"
+                >Rovers learn to drive a closed circuit using five rays.</canvas
+              >
+            </div>
+            <aside class="evolve-rail" aria-label="Rover instruments">
+              <div class="evolve-hud">
+                <h3>Run telemetry</h3>
+                <dl>
+                  <div>
+                    <dt>Gen #</dt>
+                    <dd id="evolveGen">1</dd>
+                  </div>
+                  <div>
+                    <dt>Alive</dt>
+                    <dd id="evolveAlive">28 / 28</dd>
+                  </div>
+                  <div title="Full laps and extra checkpoints in the best run">
+                    <dt>Best laps / checkpoints</dt>
+                    <dd id="evolveBest">0 / 00</dd>
+                  </div>
+                  <div>
+                    <dt>Mutation</dt>
+                    <dd id="evolveMutation">18%</dd>
+                  </div>
+                  <div>
+                    <dt>FPS</dt>
+                    <dd id="evolveFps">—</dd>
+                  </div>
+                </dl>
+                <p id="evolveBaseline">24 checkpoints per lap</p>
+              </div>
+              <figure class="evolve-brain">
+                <figcaption>Lead network <span>5 → 6 → 2</span></figcaption>
+                <canvas
+                  id="evolveNetwork"
+                  role="img"
+                  aria-label="Leading rover's neural network. Five distance readings feed six hidden neurons and two outputs. Amber connections have positive weights and slate connections have negative weights."
+                ></canvas>
+                <div class="evolve-outputs">
+                  <div class="evolve-turn">
+                    <span>Steer</span><output id="evolveSteer" aria-label="Steering" aria-live="off">0%</output>
+                  </div>
+                  <div>
+                    <span>Throttle</span><output id="evolveThrottle" aria-label="Throttle" aria-live="off">0%</output>
+                  </div>
+                </div>
+              </figure>
+            </aside>
+          </div>
+          <div class="evolve-controls">
+            <label class="evolve-track-label"
+              >Track
+              <select id="evolveTrack">
+                <option>Loop</option>
+                <option>Chicane</option>
+                <option>S-Curves</option>
+              </select>
+            </label>
+            <div id="evolveSpeeds" role="group" aria-label="Simulation speed">
+              <button type="button" data-speed="1" aria-pressed="true">1×</button>
+              <button type="button" data-speed="3" aria-pressed="false">3×</button>
+              <button type="button" data-speed="8" aria-pressed="false">8×</button>
+            </div>
+            <div class="evolve-buttons">
+              <button id="evolveObstacles" type="button" aria-pressed="false"><i aria-hidden="true"></i>Obstacles</button>
+              <button id="evolveNext" type="button">Next Gen</button>
+              <button id="evolveReset" type="button">Reset</button>
+              <button id="evolveStep" type="button" hidden>Step</button>
+            </div>
+            <p id="evolveHint" role="status">The amber rover leads this run.</p>
+            <span id="evolveKeys" class="lab-sr-only"
+              >With Obstacles on, arrow keys move the marker. Shift takes bigger steps. Enter places or removes a
+              pylon.</span
+            >
+          </div>
+        </section>
+        <section id="slamPanel" class="lab-mode-panel" role="tabpanel" aria-labelledby="slamTab" hidden>
+          <div class="lab-stage slam-stage">
+            <div class="slam-field">
+              <canvas
+                id="slamCanvas"
+                tabindex="0"
+                role="application"
+                aria-label="LiDAR room map"
+                aria-describedby="slamHint slamKeys"
+                >Choose a mapped cell to send the rover there.</canvas
+              >
+            </div>
+            <aside class="slam-rail" aria-label="Mapping telemetry and map key">
+              <div class="slam-hud">
+                <div class="slam-coverage">
+                  <span>Mapped</span><strong id="slamMapped">0%</strong>
+                  <small id="slamCells">0 / 1,440 cells</small>
+                  <progress id="slamProgress" max="1440" value="0" aria-label="Mapped cells"></progress>
+                </div>
+                <dl>
+                  <div>
+                    <dt>Frontiers</dt>
+                    <dd id="slamFrontiers">0</dd>
+                  </div>
+                  <div>
+                    <dt>Path steps</dt>
+                    <dd id="slamPathSteps">0</dd>
+                  </div>
+                  <div>
+                    <dt>LiDAR rays</dt>
+                    <dd id="slamRays">56</dd>
+                  </div>
+                  <div>
+                    <dt>FPS</dt>
+                    <dd id="slamFps">—</dd>
+                  </div>
+                </dl>
+              </div>
+              <div class="slam-key" aria-label="Map key">
+                <span><i class="key-floor" aria-hidden="true"></i>Mapped floor</span>
+                <span><i class="key-wall" aria-hidden="true"></i>Wall</span>
+                <span title="Known floor next to unseen space"><i class="key-frontier" aria-hidden="true"></i>Frontier</span>
+              </div>
+            </aside>
+          </div>
+          <div class="slam-controls">
+            <label
+              >Room
+              <select id="slamPreset">
+                <option>Studio</option>
+                <option>Warehouse</option>
+                <option>Labyrinth</option>
+              </select></label
+            >
+            <div id="slamSpeeds" role="group" aria-label="Mapping speed">
+              <button type="button" data-speed="1" aria-pressed="true">1×</button>
+              <button type="button" data-speed="2" aria-pressed="false">2×</button>
+            </div>
+            <div class="slam-actions">
+              <button id="slamAuto" type="button" aria-pressed="true">Auto Explore</button>
+              <button id="slamDraw" type="button" aria-pressed="false">Draw Walls</button>
+              <button id="slamPeek" type="button" aria-pressed="false">Peek Truth</button>
+            </div>
+            <div class="slam-actions">
+              <button id="slamReset" type="button">Reset</button><button id="slamStep" type="button" hidden>Step</button>
+            </div>
+            <p id="slamHint" role="status">Tap mapped floor to set a waypoint.</p>
+            <span id="slamKeys" class="lab-sr-only"
+              >Arrow keys move the cursor. Shift moves four cells. Enter sets a waypoint, or adds or erases a wall when Draw
+              Walls is on.</span
+            >
+          </div>
+        </section>
+        <footer class="lab-caption lab-foot">
+          <span id="labCaptionText" class="lab-caption-text"
+            >Built to learn how tokens, self-attention, and Temperature shape every word an AI predicts.</span
+          >
+          <div class="lab-export-bar" role="group" aria-label="Export and share lab">
+            <button id="labCardBtn" type="button" title="Download 1200×675 X card PNG">Save X Card</button>
+            <button id="labClipBtn" type="button" title="Record a five-second video clip">5s Clip</button>
+            <a
+              id="labPostX"
+              href="https://x.com/intent/tweet"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Share this interactive lab on X"
+              >Post on X</a
+            >
+          </div>
+        </footer>
       </div>
-      <pre id="cmdPreview" tabindex="0" aria-label="Read-only file preview"><code id="cmdCode"></code></pre>
-    </div>
-    <footer class="cmd-foot"><span id="cmdHelp"><kbd>↑ ↓</kbd> choose &nbsp; <kbd>Enter</kbd> open &nbsp; <kbd>Esc</kbd> close</span><span id="cmdStatus" role="status"></span></footer>
-  </dialog>
-
-  <audio id="ambientAudio" loop autoplay preload="auto">
-    <source src="assets/ambient-loop.mp3" type="audio/mpeg" />
-  </audio>
-
-  <div id="toast" role="status" aria-live="polite" class="toast">
-    Copied billy@billyloops.com to clipboard
-  </div>
-
-  <script type="module">
-    import { initHeroShader } from "./assets/hero-shader.js";
-    import { initLab } from "./assets/lab.js";
-    import { readReplay } from "./assets/discovery-link.js";
-    import { initLabShare, syncLabShareLinks } from "./assets/lab-share.js";
-    import { copyText, initPalette, paletteShortcut } from "./assets/cmd-palette.js";
-    import { initSignalArchive, publicSource } from "./assets/signal-archive.js";
-    import { initPulse } from "./assets/ai-pulse.js";
-    (function () {
-      const heroVideo = document.getElementById('heroVideo');
-      const heroParallax = document.getElementById('heroParallax');
-      const cursorGlow = document.getElementById('cursorGlow');
-      const canvas = document.getElementById('particleCanvas');
-      const ctx = canvas.getContext('2d');
-      const field = document.getElementById('signalField');
-      let shader, needsResize = true;
-      const coarse = matchMedia('(pointer: coarse)');
-
-      const statusToggle = document.getElementById('statusToggle');
-      const statusPopover = document.getElementById('statusPopover');
-      const emailDockBtn = document.getElementById('emailDockBtn');
-      const emailPopover = document.getElementById('emailPopover');
-      const closeEmailPopover = document.getElementById('closeEmailPopover');
-      const copyEmailBtn = document.getElementById('copyEmailBtn');
-      const motionToggle = document.getElementById('motionToggle');
-      const motionIconPause = document.getElementById('motionIconPause');
-      const motionIconPlay = document.getElementById('motionIconPlay');
-      const brandHome = document.getElementById('brandHome');
-      const toast = document.getElementById('toast');
-
-      const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-      const labDialog = document.getElementById('ikLab');
-      const paletteDialog = document.getElementById('cmdPalette');
-      let motionEnabled = true;
-      let reducedMotion = motionPreference.matches;
-      const motionAllowed = () => motionEnabled && !reducedMotion;
-      let heroVisible = false, pulse;
-      const isCovered = () => labDialog.open || paletteDialog.open;
-      const heroMotionActive = () => heroVisible && !document.hidden && motionAllowed() && !isCovered();
-      let animFrameId = null;
-      let toastTimer = null;
-      let particles = [];
-
-      function setPopoverState(panel, trigger, isOpen) {
-        panel.inert = !isOpen;
-        panel.classList.toggle('open', isOpen);
-        trigger.setAttribute('aria-expanded', String(isOpen));
-      }
-
-      let applyingLocation = false;
-      let urlQueued = false;
-      let returningHome = false;
-      const isPulseHash = hash => hash === '#pulse' || hash === '#pulse-archive';
-      const pulseOrigin = () => history.state?.billyFromPulse === '#pulse-archive' ? '#pulse-archive' : '#pulse';
-      let pulsePage = isPulseHash(location.hash) ? location.hash : history.state?.billyFromPulse ? pulseOrigin() : '';
-      const pagePath = () => location.pathname + location.search;
-
-      function parseLabHash(hash) {
-        if (!hash.startsWith('#lab=')) return null;
-        const raw = hash.slice(5);
-        const amp = raw.indexOf('&');
-        const mode = amp === -1 ? raw : raw.slice(0, amp);
-        const params = amp === -1 ? new URLSearchParams('') : new URLSearchParams(raw.slice(amp + 1));
-        if (mode === 'llm' && params.has('replay')) {
-          const replay = readReplay(params);
-          if (replay) return {mode, options: {replay}};
-        }
-        const prompt = params.get('prompt');
-        const tok = params.has('tok') ? Number(params.get('tok')) : null;
-        const head = params.has('head') ? Number(params.get('head')) : null;
-        const t = params.has('t') ? Number(params.get('t')) : null;
-        const p = params.has('p') ? Number(params.get('p')) : null;
-        const fork = params.get('fork') === '1' ? true : params.get('fork') === '0' ? false : null;
-        const hasOpts = Boolean(prompt) || tok !== null || head !== null || t !== null || p !== null || fork !== null;
-        return {
-          mode,
-          options: hasOpts ? {
-            prompt: prompt ? prompt.slice(0, 180) : null,
-            exercise: prompt ? params.get('try') : null,
-            ran: params.get('ran') === '1',
-            tok: Number.isInteger(tok) && tok >= 0 ? tok : null,
-            head: Number.isInteger(head) && head >= 0 && head <= 3 ? head : null,
-            t: Number.isFinite(t) ? t : null,
-            p: Number.isFinite(p) ? p : null,
-            fork
-          } : undefined
-        };
-      }
-
-      function syncViewUrl() {
-        if (applyingLocation || urlQueued) return;
-        urlQueued = true;
-        // A palette command can close one view and open another in the same turn.
-        queueMicrotask(() => {
-          urlQueued = false;
-          if (returningHome) return;
-          const overlay = lab.isOpen ? lab.hash : statusPopover.inert ? '' : '#signal';
-          const hash = overlay || pulsePage;
-          if (location.hash === hash) return;
-          if (overlay && (!location.hash || isPulseHash(location.hash))) {
-            history.pushState({ ...history.state, billyViewEntry: true, billyFromPulse: pulsePage }, '', pagePath() + hash);
-          } else if (!overlay && history.state?.billyViewEntry) {
-            returningHome = true;
-            history.back();
-          } else {
-            history.replaceState(history.state, '', pagePath() + hash);
-          }
-        });
-      }
-
-      function setSignalOpen(open) {
-        if (open === !statusPopover.inert) return;
-        setPopoverState(statusPopover, statusToggle, open);
-        if (!open) archive.close();
-        syncViewUrl();
-      }
-
-      // Bespoke Web Audio API Precision Instrument UI Sound Engine (decoupled from ambient loop)
-      let audioCtx = null;
-      let sfxEnabled = true;
-
-      function getAudioCtx() {
-        return sfxEnabled ? ensureAudioContext() : null;
-      }
-
-      // UI tones have their own gain path directly to the destination.
-      function ensureAudioContext() {
-        if (!audioCtx) {
-          const Ctx = window.AudioContext || window.webkitAudioContext;
-          if (!Ctx) return null;
-          try { audioCtx = new Ctx(); } catch { return null; }
-        }
-        if (audioCtx.state === 'suspended') {
-          audioCtx.resume().catch(function () {});
-        }
-        return audioCtx;
-      }
-
-      function playTone(ac, opts) {
-        const now = ac.currentTime + (opts.delay || 0);
-        const dur = opts.duration || 0.16;
-        const osc = ac.createOscillator();
-        const filter = ac.createBiquadFilter();
-        const gain = ac.createGain();
-
-        osc.type = opts.type || 'sine';
-        osc.frequency.setValueAtTime(opts.freq, now);
-        if (opts.endFreq) {
-          osc.frequency.exponentialRampToValueAtTime(Math.max(20, opts.endFreq), now + dur);
-        }
-
-        filter.type = opts.filterType || 'lowpass';
-        filter.frequency.setValueAtTime(opts.cutoff || 2800, now);
-        filter.Q.setValueAtTime(opts.q || 0.8, now);
-
-        const peak = opts.gain || 0.08;
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.exponentialRampToValueAtTime(peak, now + (opts.attack || 0.006));
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-
-        osc.connect(filter);
-        filter.connect(gain);
-        gain.connect(ac.destination);
-
-        osc.start(now);
-        osc.stop(now + dur + 0.015);
-      }
-
-      function playAirSeal(ac, duration, centerFreq, peakGain) {
-        const now = ac.currentTime;
-        const sampleCount = Math.floor(ac.sampleRate * duration);
-        const buf = ac.createBuffer(1, sampleCount, ac.sampleRate);
-        const data = buf.getChannelData(0);
-        for (let i = 0; i < sampleCount; i++) {
-          data[i] = (Math.random() * 2 - 1) * (1 - i / sampleCount);
-        }
-        const noise = ac.createBufferSource();
-        noise.buffer = buf;
-        const bp = ac.createBiquadFilter();
-        bp.type = 'bandpass';
-        bp.frequency.setValueAtTime(centerFreq, now);
-        bp.Q.setValueAtTime(2.4, now);
-        const gain = ac.createGain();
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.exponentialRampToValueAtTime(peakGain, now + 0.005);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-        noise.connect(bp);
-        bp.connect(gain);
-        gain.connect(ac.destination);
-        noise.start(now);
-      }
-
-      const UIAudio = {
-        brand: function () {
-          const ac = getAudioCtx();
-          if (!ac) return;
-          playTone(ac, { freq: 1480, endFreq: 420, duration: 0.016, type: 'triangle', gain: 0.05 });
-          playTone(ac, { freq: 587.33, duration: 0.28, type: 'sine', gain: 0.075, cutoff: 2400 });
-          playTone(ac, { freq: 880.0, delay: 0.02, duration: 0.32, type: 'sine', gain: 0.055, cutoff: 2600 });
-        },
-        statusScan: function (opening) {
-          const ac = getAudioCtx();
-          if (!ac) return;
-          if (opening) {
-            playTone(ac, { freq: 739.99, delay: 0, duration: 0.11, type: 'sine', gain: 0.065 });
-            playTone(ac, { freq: 880.0, delay: 0.038, duration: 0.12, type: 'sine', gain: 0.065 });
-            playTone(ac, { freq: 1108.73, delay: 0.076, duration: 0.18, type: 'triangle', gain: 0.05, cutoff: 2600 });
-          } else {
-            playTone(ac, { freq: 880.0, delay: 0, duration: 0.1, type: 'sine', gain: 0.055 });
-            playTone(ac, { freq: 587.33, delay: 0.04, duration: 0.15, type: 'sine', gain: 0.05 });
-          }
-        },
-        uplink: function () {
-          const ac = getAudioCtx();
-          if (!ac) return;
-          playTone(ac, { freq: 1900, endFreq: 620, duration: 0.014, type: 'triangle', gain: 0.045 });
-          playTone(ac, { freq: 880.0, delay: 0.005, duration: 0.1, type: 'sine', gain: 0.06 });
-          playTone(ac, { freq: 1318.51, delay: 0.036, duration: 0.16, type: 'sine', gain: 0.055 });
-        },
-        dockX: function () {
-          const ac = getAudioCtx();
-          if (!ac) return;
-          playTone(ac, { freq: 2300, endFreq: 520, duration: 0.014, type: 'triangle', gain: 0.065 });
-          playTone(ac, { freq: 880.0, delay: 0.008, duration: 0.15, type: 'sine', gain: 0.065 });
-        },
-        emailDrawer: function (opening) {
-          const ac = getAudioCtx();
-          if (!ac) return;
-          playAirSeal(ac, 0.042, opening ? 1900 : 1350, 0.04);
-          if (opening) {
-            playTone(ac, { freq: 587.33, delay: 0.01, duration: 0.13, type: 'sine', gain: 0.06 });
-            playTone(ac, { freq: 739.99, delay: 0.046, duration: 0.19, type: 'sine', gain: 0.06 });
-          } else {
-            playTone(ac, { freq: 739.99, delay: 0, duration: 0.1, type: 'sine', gain: 0.05 });
-            playTone(ac, { freq: 587.33, delay: 0.038, duration: 0.14, type: 'sine', gain: 0.05 });
-          }
-        },
-        copyConfirm: function () {
-          const ac = getAudioCtx();
-          if (!ac) return;
-          const notes = [587.33, 739.99, 880.0, 1174.66];
-          for (let i = 0; i < notes.length; i++) {
-            playTone(ac, {
-              freq: notes[i],
-              delay: i * 0.032,
-              duration: 0.16 + i * 0.03,
-              type: i === 3 ? 'triangle' : 'sine',
-              gain: 0.06,
-              cutoff: 3000
-            });
-          }
-        },
-        mailLaunch: function () {
-          const ac = getAudioCtx();
-          if (!ac) return;
-          playTone(ac, { freq: 587.33, endFreq: 880.0, duration: 0.13, type: 'sine', gain: 0.065 });
-          playTone(ac, { freq: 1174.66, delay: 0.07, duration: 0.2, type: 'sine', gain: 0.05 });
-        },
-        servo: function (resuming) {
-          const ac = getAudioCtx();
-          if (!ac) return;
-          if (resuming) {
-            playTone(ac, { freq: 330.0, endFreq: 660.0, duration: 0.11, type: 'triangle', gain: 0.055, cutoff: 1800 });
-          } else {
-            playTone(ac, { freq: 660.0, endFreq: 293.66, duration: 0.12, type: 'triangle', gain: 0.055, cutoff: 1600 });
-          }
-        },
-        soundSwitch: function (enabling) {
-          const ac = getAudioCtx();
-          if (!ac) return;
-          if (enabling) {
-            playTone(ac, { freq: 293.66, duration: 0.28, type: 'sine', gain: 0.065 });
-            playTone(ac, { freq: 440.0, delay: 0.03, duration: 0.3, type: 'sine', gain: 0.055 });
-            playTone(ac, { freq: 739.99, delay: 0.06, duration: 0.34, type: 'sine', gain: 0.045 });
-          } else {
-            playTone(ac, { freq: 440.0, endFreq: 293.66, duration: 0.18, type: 'sine', gain: 0.06 });
-          }
-        }
-      };
-
-      statusToggle.addEventListener('click', function (e) {
-        e.stopPropagation();
-        const willOpen = !statusPopover.classList.contains('open');
-        UIAudio.statusScan(willOpen);
-        setPopoverState(emailPopover, emailDockBtn, false);
-        setSignalOpen(willOpen);
-      });
-
-      emailDockBtn.addEventListener('click', function (e) {
-        e.stopPropagation();
-        const willOpen = !emailPopover.classList.contains('open');
-        UIAudio.emailDrawer(willOpen);
-        setSignalOpen(false);
-        setPopoverState(emailPopover, emailDockBtn, willOpen);
-      });
-
-      closeEmailPopover.addEventListener('click', function (e) {
-        e.stopPropagation();
-        UIAudio.emailDrawer(false);
-        setPopoverState(emailPopover, emailDockBtn, false);
-      });
-
-      brandHome.addEventListener('click', function (e) {
-        e.preventDefault();
-        UIAudio.brand();
-        pulsePage = '';
-        setSignalOpen(false);
-        setPopoverState(emailPopover, emailDockBtn, false);
-        syncViewUrl();
-        window.scrollTo({top: 0, behavior: motionAllowed() ? 'smooth' : 'instant'});
-      });
-
-      const xDockLink = document.getElementById('xDockLink');
-      const openMailLink = document.getElementById('openMailLink');
-      const llmsBeaconLink = document.getElementById('llmsBeaconLink');
-      const agentBeaconLink = document.getElementById('agentBeaconLink');
-      const sfxToggleBtn = document.getElementById('sfxToggleBtn');
-      const sfxStateLabel = document.getElementById('sfxStateLabel');
-
-      if (xDockLink) xDockLink.addEventListener('click', function () { UIAudio.dockX(); });
-      if (openMailLink) openMailLink.addEventListener('click', function () { UIAudio.mailLaunch(); });
-      if (llmsBeaconLink) llmsBeaconLink.addEventListener('click', function () { UIAudio.uplink(); });
-      if (agentBeaconLink) agentBeaconLink.addEventListener('click', function () { UIAudio.uplink(); });
-      function setSfxState(next) {
-        sfxEnabled = Boolean(next);
-        if (sfxToggleBtn) sfxToggleBtn.setAttribute('aria-pressed', String(sfxEnabled));
-        if (sfxStateLabel) sfxStateLabel.textContent = sfxEnabled ? 'ON' : 'OFF';
-        if (sfxEnabled) UIAudio.uplink();
-      }
-      if (sfxToggleBtn) {
-        sfxToggleBtn.addEventListener('click', function (e) {
-          e.stopPropagation();
-          setSfxState(!sfxEnabled);
-        });
-      }
-
-      document.addEventListener('click', function (e) {
-        if (paletteDialog.contains(e.target) || document.getElementById('cmdPill').contains(e.target)) return;
-        if (!statusPopover.contains(e.target) && !statusToggle.contains(e.target)) {
-          setSignalOpen(false);
-        }
-        if (!emailPopover.contains(e.target) && !emailDockBtn.contains(e.target)) {
-          setPopoverState(emailPopover, emailDockBtn, false);
-        }
-      });
-
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && !labDialog.open && !paletteDialog.open) {
-          if (statusPopover.contains(document.activeElement)) statusToggle.focus({ preventScroll: true });
-          setSignalOpen(false);
-          setPopoverState(emailPopover, emailDockBtn, false);
-        }
-      });
-
-      function showToast(msg) {
-        toast.textContent = msg;
-        toast.classList.add('visible');
-        if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () {
-          toast.classList.remove('visible');
-        }, 2400);
-      }
-
-      copyEmailBtn.addEventListener('click', async function () {
-        UIAudio.copyConfirm();
-        const email = 'billy@billyloops.com';
-        const copied = await copyText(email);
-        showToast(copied ? 'Copied ' + email + ' to clipboard' : email);
-      });
-
-      window.addEventListener('pointermove', function (e) {
-        if (e.pointerType !== 'mouse' || !heroMotionActive()) return;
-        const bounds = heroVideo.closest('.stage').getBoundingClientRect();
-        const x = (e.clientX - bounds.left) / bounds.width;
-        const y = (e.clientY - bounds.top) / bounds.height;
-        shader?.point(x, y);
-        const nx = (e.clientX / window.innerWidth) - 0.5;
-        const ny = (e.clientY / window.innerHeight) - 0.5;
-        heroParallax.style.transform = 'translate3d(' + (-nx * 14).toFixed(2) + 'px, ' + (-ny * 10).toFixed(2) + 'px, 0) scale(1.02)';
-        cursorGlow.style.opacity = '1';
-        cursorGlow.style.transform = 'translate3d(' + (x * innerWidth) + 'px, ' + (y * innerHeight) + 'px, 0) translate(-50%, -50%)';
-      });
-
-      document.addEventListener('mouseleave', function () {
-        cursorGlow.style.opacity = '0';
-        heroParallax.style.transform = 'translate3d(0px, 0px, 0) scale(1)';
-      });
-
-      function resizeCanvas() {
-        needsResize = true;
-        if (!heroMotionActive()) return;
-        const mobile = coarse.matches || window.innerWidth <= 650;
-        const dpr = Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2);
-        if (shader) {
-          shader.resize(field.clientWidth, field.clientHeight, dpr);
-        } else {
-          canvas.width = window.innerWidth * dpr;
-          canvas.height = window.innerHeight * dpr;
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          initParticles();
-        }
-        needsResize = false;
-      }
-
-      field.addEventListener('webglcontextlost', () => {
-        shader = null;
-        field.hidden = true;
-        canvas.hidden = false;
-        resizeCanvas();
-      });
-
-      function renderHero(now) {
-        animFrameId = null;
-        if (!heroMotionActive()) return;
-        if (shader === undefined) {
-          try { shader = initHeroShader(field); } catch { shader = null; }
-          field.hidden = !shader;
-          canvas.hidden = Boolean(shader);
-          needsResize = true;
-        }
-        if (needsResize) resizeCanvas();
-        if (soundPlaying && analyser) sampleAmbient();
-        if (shader) shader.draw(now, energy);
-        else drawParticles(now);
-        animFrameId = requestAnimationFrame(renderHero);
-      }
-
-      function initParticles() {
-        const count = Math.min(30, Math.max(14, Math.floor(window.innerWidth / 46)));
-        particles = [];
-        for (let i = 0; i < count; i++) {
-          const kind = i % 6 === 0 ? 'cyan' : i % 5 === 0 ? 'amber' : 'carbon';
-          particles.push({
-            x: Math.random() * window.innerWidth,
-            y: Math.random() * window.innerHeight,
-            r: Math.random() * 1.3 + 0.45,
-            vx: (Math.random() - 0.5) * 0.15,
-            vy: -Math.random() * 0.2 - 0.05,
-            alpha: kind === 'carbon' ? Math.random() * 0.22 + 0.08 : Math.random() * 0.36 + 0.14,
-            phase: Math.random() * Math.PI * 2,
-            rgb: kind === 'cyan' ? '62, 230, 255' : kind === 'amber' ? '255, 180, 76' : '210, 220, 235'
-          });
-        }
-      }
-
-      function drawParticles(time) {
-        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-        for (let i = 0; i < particles.length; i++) {
-          const p = particles[i];
-          if (heroMotionActive()) {
-            p.x += p.vx + Math.sin(time * 0.0005 + p.phase) * 0.08;
-            p.y += p.vy;
-            if (p.y < -10) {
-              p.y = window.innerHeight + 10;
-              p.x = Math.random() * window.innerWidth;
-            }
-            if (p.x < -10) p.x = window.innerWidth + 10;
-            if (p.x > window.innerWidth + 10) p.x = -10;
-          }
-          const twinkle = 0.65 + 0.35 * Math.sin(time * 0.0014 + p.phase);
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(' + p.rgb + ', ' + (p.alpha * twinkle).toFixed(3) + ')';
-          ctx.fill();
-        }
-      }
-
-      function syncVideoPlayback() {
-        if (!heroVideo) return;
-        if (heroMotionActive()) {
-          const playPromise = heroVideo.play();
-          if (playPromise && typeof playPromise.catch === 'function') {
-            playPromise.catch(function () {});
-          }
-        } else {
-          heroVideo.pause();
-        }
-      }
-
-      function updateMotionUI() {
-        const moving = motionAllowed();
-        document.body.classList.toggle('motion-paused', !moving);
-        motionToggle.setAttribute('aria-pressed', String(!moving));
-        motionToggle.setAttribute('aria-label', moving ? 'Pause motion' : 'Resume motion');
-        motionIconPause.classList.toggle('hidden', !moving);
-        motionIconPlay.classList.toggle('hidden', moving);
-        syncVideoPlayback();
-        pulse?.updateMotion();
-        if (animFrameId) {
-          cancelAnimationFrame(animFrameId);
-          animFrameId = null;
-        }
-        if (heroMotionActive()) {
-          animFrameId = requestAnimationFrame(renderHero);
-        } else {
-          cursorGlow.style.opacity = '0';
-          heroParallax.style.transform = 'translate3d(0px, 0px, 0) scale(1)';
-          shader?.pause();
-        }
-      }
-
-      motionToggle.addEventListener('click', function () {
-        if (reducedMotion) { showToast('Motion is paused by your device setting.'); return; }
-        motionEnabled = !motionEnabled;
-        UIAudio.servo(motionEnabled);
-        updateMotionUI();
-      });
-
-      // Ambient Soundtrack Toggle with smooth fade-in / fade-out
-      const ambientAudio = document.getElementById('ambientAudio');
-      const soundToggle = document.getElementById('soundToggle');
-      const soundIconMuted = document.getElementById('soundIconMuted');
-      const soundIconActive = document.getElementById('soundIconActive');
-      let soundPlaying = false;
-      let fadeInterval = null;
-      const TARGET_VOLUME = 0.38;
-      const bars = soundIconActive.querySelectorAll('.eq-bar');
-      const energy = new Float32Array(3);
-      let ambientSource, analyser, bins;
-
-      // Leave native playback alone until the context can actually carry audio.
-      function connectAmbient() {
-        if (ambientSource || !soundPlaying || audioCtx?.state !== 'running') return;
-        try {
-          const meter = audioCtx.createAnalyser();
-          meter.fftSize = 64;
-          meter.minDecibels = -115;
-          meter.smoothingTimeConstant = 0.82;
-          bins = new Uint8Array(meter.frequencyBinCount);
-          meter.connect(audioCtx.destination);
-          ambientSource = audioCtx.createMediaElementSource(ambientAudio);
-          ambientSource.connect(meter);
-          analyser = meter;
-          audioCtx.removeEventListener('statechange', connectAmbient);
-          soundIconActive.classList.add('reactive');
-        } catch {
-          // A browser without analysis support can still play the soundtrack.
-          ambientSource?.connect(audioCtx.destination);
-        }
-      }
-
-      // Peak per band keeps quiet harmonics from disappearing into empty bins.
-      function bandPeak(start, end) {
-        let peak = 0;
-        for (let i = start; i < end; i++) peak = Math.max(peak, bins[i]);
-        return peak / 255;
-      }
-
-      function sampleAmbient() {
-        analyser.getByteFrequencyData(bins);
-        energy[0] = bandPeak(0, 2);
-        energy[1] = bandPeak(2, 5);
-        energy[2] = bandPeak(5, bins.length);
-        for (let i = 0; i < bars.length; i++) {
-          bars[i].style.transform = 'scaleY(' + (0.16 + 0.84 * Math.sqrt(energy[i])).toFixed(3) + ')';
-        }
-      }
-
-      function clearFade() {
-        if (fadeInterval) {
-          clearInterval(fadeInterval);
-          fadeInterval = null;
-        }
-      }
-
-      function setSoundUI(active) {
-        soundToggle.classList.toggle('sound-active', active);
-        soundToggle.setAttribute('aria-pressed', String(active));
-        soundToggle.setAttribute('aria-label', active ? 'Mute ambient sound' : 'Enable ambient sound');
-        soundIconMuted.classList.toggle('hidden', active);
-        soundIconActive.classList.toggle('hidden', !active);
-        if (!active) {
-          energy.fill(0);
-          for (const bar of bars) bar.style.removeProperty('transform');
-        }
-      }
-
-      let playRequest = 0;
-      let userMuted = false;
-      const unlockEvents = ['pointerdown', 'touchstart', 'keydown', 'click'];
-
-      function removeUnlock() {
-        unlockEvents.forEach(type => document.removeEventListener(type, unlockSound, true));
-      }
-
-      function unlockSound(event) {
-        if (!event.isTrusted || userMuted || soundToggle.contains(event.target) ||
-            paletteDialog.open || document.getElementById('cmdPill').contains(event.target) ||
-            (event.type === 'keydown' && (paletteShortcut(event) || ['Meta','Control','Alt','Shift'].includes(event.key))) ||
-            labDialog.contains(event.target) || document.getElementById('labToggle').contains(event.target)) return;
-        removeUnlock();
-        startSound(true);
-      }
-
-      function armUnlock() {
-        for (const type of unlockEvents) {
-          document.addEventListener(type, unlockSound, { passive: true, capture: true });
-        }
-      }
-
-      function fadeVolume(target, duration, done) {
-        clearFade();
-        const initial = ambientAudio.volume;
-        const start = performance.now();
-        fadeInterval = setInterval(function () {
-          const progress = Math.min(1, (performance.now() - start) / duration);
-          ambientAudio.volume = initial + (target - initial) * progress;
-          if (progress === 1) {
-            clearFade();
-            if (done) done();
-          }
-        }, 35);
-      }
-
-      async function startSound(automatic) {
-        clearFade();
-        const request = ++playRequest;
-        soundPlaying = true;
-        if (!automatic || navigator.userActivation?.isActive) ensureAudioContext();
-        ambientAudio.volume = 0.025;
-        try {
-          await ambientAudio.play();
-        } catch (error) {
-          if (request !== playRequest) return;
-          soundPlaying = false;
-          setSoundUI(false);
-          if (automatic && error.name === 'NotAllowedError' && !userMuted) armUnlock();
-          if (!automatic) showToast('Unable to play audio in this browser');
-          return;
-        }
-        if (request !== playRequest) return;
-        removeUnlock();
-        const context = ensureAudioContext();
-        if (context && !ambientSource) {
-          context.addEventListener('statechange', connectAmbient);
-          connectAmbient();
-        }
-        setSoundUI(true);
-        fadeVolume(TARGET_VOLUME, 650);
-      }
-
-      async function toggleAmbientSound() {
-        removeUnlock();
-        userMuted = soundPlaying;
-        UIAudio.soundSwitch(!soundPlaying);
-        if (!soundPlaying) {
-          return startSound(false);
-        }
-        ++playRequest;
-        soundPlaying = false;
-        setSoundUI(false);
-        fadeVolume(0, 385, function () { ambientAudio.pause(); });
-      }
-      soundToggle.addEventListener('click', toggleAmbientSound);
-
-      function playLabSound(effect, speed) {
-        const ac = getAudioCtx();
-        if (!ac) return;
-        if (effect === 'record' || effect === 'chime') {
-          playTone(ac, { freq: 587, endFreq: 660, duration: 0.18, type: 'sine', gain: 0.028 });
-          playTone(ac, { freq: 880, duration: 0.21, type: 'sine', gain: 0.016, delay: 0.075 });
-        } else if (effect === 'focus') {
-          playTone(ac, { freq: 1046.5, endFreq: 740, duration: 0.015, type: 'sine', gain: 0.014 });
-        } else if (effect === 'radar') {
-          playTone(ac, { freq: 932.33, endFreq: 1244.5, duration: 0.032, type: 'sine', gain: 0.018 });
-        } else if (effect === 'tick') {
-          playTone(ac, { freq: 880, endFreq: 470, duration: 0.018, type: 'triangle', gain: 0.018 });
-        } else if (effect === 'servo') {
-          playTone(ac, { freq: 240 + Math.min(speed, 6) * 45, endFreq: 130, duration: 0.018,
-            type: 'triangle', gain: 0.016, cutoff: 1400 });
-        } else {
-          playTone(ac, { freq: 1350, endFreq: 290, duration: 0.035, type: 'triangle', gain: 0.048 });
-          playAirSeal(ac, 0.022, 2100, 0.022);
-        }
-      }
-
-      const lab = initLab({
-        motionAllowed,
-        onVisibilityChange: updateMotionUI,
-        onViewChange(mode) {
-          if (mode) {
-            setSignalOpen(false);
-            setPopoverState(emailPopover, emailDockBtn, false);
-          }
-          syncLabShareLinks();
-          syncViewUrl();
-        },
-        playSound: playLabSound
-      });
-      initLabShare(lab);
-      motionToggle.addEventListener('click', lab.updateMotion);
-      motionPreference.addEventListener('change', function (event) {
-        reducedMotion = event.matches;
-        updateMotionUI();
-        lab.updateMotion();
-      });
-      const archive = initSignalArchive();
-      function rememberPulse() {
-        if ((location.hash && !isPulseHash(location.hash)) ||
-            document.getElementById('pulse').getBoundingClientRect().top > innerHeight / 2) return;
-        const origin = document.getElementById('pulse-archive').getBoundingClientRect().top <= innerHeight / 2
-          ? '#pulse-archive' : '#pulse';
-        if (location.hash === origin) return;
-        pulsePage = origin;
-        history.pushState({ ...history.state, billyViewEntry: false, billyFromPulse: false }, '', pagePath() + pulsePage);
-      }
-      function openArchive() {
-        rememberPulse();
-        lab.close(false);
-        setPopoverState(emailPopover, emailDockBtn, false);
-        setSignalOpen(true);
-        loadLiveSignal();
-        archive.open();
-        window.scrollTo({top: 0, behavior: 'instant'});
-        document.getElementById('archiveToggle').focus({ preventScroll: true });
-      }
-      function openLab(mode, trigger, options) {
-        rememberPulse();
-        return lab.open(mode, trigger, options);
-      }
-      function jumpToPulse() {
-        pulsePage = '#pulse';
-        lab.close(false);
-        setSignalOpen(false);
-        setPopoverState(emailPopover, emailDockBtn, false);
-        if (location.hash !== '#pulse' && !(history.state?.billyViewEntry && history.state.billyFromPulse && pulseOrigin() === '#pulse')) {
-          const method = location.hash ? 'replaceState' : 'pushState';
-          history[method]({ ...history.state, billyViewEntry: false, billyFromPulse: false }, '', pagePath() + '#pulse');
-        }
-        pulse.jump();
-      }
-      pulse = initPulse({openArchive, openLab, motionAllowed, isCovered, playSound: playLabSound, showToast});
-      document.getElementById('pulseBridge').addEventListener('click', e => {
-        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-        e.preventDefault();
-        jumpToPulse();
-      });
-      // At the Pulse anchor the hero can still intersect with zero visible pixels.
-      new IntersectionObserver(entries => {
-        const entry = entries[entries.length - 1];
-        heroVisible = entry.isIntersecting && entry.intersectionRatio > 0;
-        updateMotionUI();
-      }, { threshold: [0, 0.000001] }).observe(document.getElementById('hero'));
-      document.addEventListener('visibilitychange', updateMotionUI);
-      const palette = initPalette({
-        visibility(open) { lab.setCovered(open); updateMotionUI(); },
-        openLab,
-        openArchive,
-        jumpToPulse,
-        jumpArchive() {
-          if (location.hash === '#pulse-archive') pulse.jumpArchive();
-          else location.hash = 'pulse-archive';
-        },
-        toggleBriefing: () => pulse?.toggleBriefing(),
-        downloadPulseCard: () => pulse?.downloadCard(),
-        toggleSound: toggleAmbientSound,
-        toggleSfx: () => setSfxState(!sfxEnabled),
-        toggleMotion: () => motionToggle.click(),
-        soundOn: () => soundToggle.getAttribute('aria-pressed') === 'true',
-        sfxOn: () => sfxEnabled,
-        motionOn: motionAllowed,
-        openX: () => xDockLink.click(),
-        email: 'billy@billyloops.com'
-      });
-
-      // Pointer-tracked specular rim highlight on Carbon instrument surfaces (desktop hover only)
-      if (window.matchMedia('(hover: hover)').matches) {
-        let rimFrame = 0, rimEvent = null;
-        document.addEventListener('pointermove', e => {
-          if (e.pointerType !== 'mouse' || !motionAllowed()) return;
-          rimEvent = e;
-          if (rimFrame) return;
-          rimFrame = requestAnimationFrame(() => {
-            rimFrame = 0;
-            const target = rimEvent?.target instanceof Element ? rimEvent.target.closest('.pulse-stage, .pulse-rail-card, .glass.dock') : null;
-            if (!target) return;
-            const rect = target.getBoundingClientRect();
-            target.style.setProperty('--mx', (rimEvent.clientX - rect.left).toFixed(1) + 'px');
-            target.style.setProperty('--my', (rimEvent.clientY - rect.top).toFixed(1) + 'px');
-          });
-        }, { passive: true });
-      }
-
-      // Global single-key power shortcuts when not typing in an input or modal
-      document.addEventListener('keydown', e => {
-        if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || paletteDialog.open) return;
-        const editing = e.target instanceof Element && (e.target.closest('input,textarea,select,[contenteditable=true]') || e.target.isContentEditable);
-        if (editing) return;
-        if (labDialog.open) {
-          if (e.key === '?' && document.getElementById('labNotebook').hidden) { e.preventDefault(); document.getElementById('labNotesToggle')?.click(); }
-          return;
-        }
-        if (e.key === 'p' || e.key === 'P') { e.preventDefault(); jumpToPulse(); }
-        else if (e.key === 'l' || e.key === 'L') { e.preventDefault(); openLab('llm', document.getElementById('labToggle')); }
-      });
-      startSound(true);
-
-      // Live Autonomous Signal Loader (assets/signal.json)
-      const signalMeta = document.getElementById('signalMeta');
-      const signalCategory = document.getElementById('signalCategory');
-      const signalSource = document.getElementById('signalSource');
-      const signalLink = document.getElementById('signalLink');
-      if (signalLink) signalLink.addEventListener('click', function () { UIAudio.uplink(); });
-      const signalHeadline = document.getElementById('signalHeadline');
-      const signalNote = document.getElementById('signalNote');
-      let latestSignalData = null;
-
-      function formatRelativeTime(isoString) {
-        if (!isoString) return 'LIVE';
-        const ts = Date.parse(isoString);
-        if (isNaN(ts)) return 'LIVE';
-        const diffSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
-        if (diffSec < 120) return 'JUST NOW';
-        const mins = Math.floor(diffSec / 60);
-        if (mins < 60) return mins + 'M AGO';
-        const hrs = Math.floor(mins / 60);
-        if (hrs < 24) return hrs + 'H AGO';
-        const days = Math.floor(hrs / 24);
-        return days + 'D AGO';
-      }
-
-      function renderSignal(data) {
-        if (!data || typeof data !== 'object') return;
-        latestSignalData = data;
-        archive.setCurrent(data);
-        const num = Number(data.loop_number) || 1;
-        const padded = String(num).padStart(3, '0');
-        const rel = formatRelativeTime(data.updated_at);
-        if (signalMeta) signalMeta.textContent = 'LOOP #' + padded + ' · ' + rel;
-        if (data.category && signalCategory) signalCategory.textContent = String(data.category);
-        if (data.source_label && signalSource) signalSource.textContent = String(data.source_label);
-        if (data.headline && signalHeadline) signalHeadline.textContent = String(data.headline);
-        if (data.builder_note && signalNote) signalNote.textContent = String(data.builder_note);
-        if (signalLink) {
-          const href = publicSource(data.source_url);
-          if (href) signalLink.href = href;
-          else signalLink.removeAttribute('href');
-        }
-      }
-
-      let lastSignalCheck = -Infinity;
-      function loadLiveSignal() {
-        if (performance.now() - lastSignalCheck < 60000) return;
-        lastSignalCheck = performance.now();
-        try {
-          fetch('assets/signal.json', { cache: 'no-cache' })
-            .then(function (res) {
-              if (!res.ok) return null;
-              return res.json();
-            })
-            .then(function (data) {
-              if (data) renderSignal(data);
-            })
-            .catch(function () {});
-        } catch (err) {}
-      }
-
-      statusToggle.addEventListener('click', function () {
-        if (latestSignalData) renderSignal(latestSignalData);
-        if (statusToggle.getAttribute('aria-expanded') === 'true') loadLiveSignal();
-      });
-
-      function openLinkedView() {
-        const hash = location.hash;
-        if (returningHome) {
-          returningHome = false;
-          // The UI already handled Close. Preserve focus and any subsequent interaction.
-          if (!hash || isPulseHash(hash)) {
-            pulsePage = hash;
-            if (pulsePage && !isCovered() && statusPopover.inert) {
-              if (pulsePage === '#pulse-archive') {
-                if (document.getElementById('pulse-archive').getBoundingClientRect().top > innerHeight / 2) pulse.jumpArchive();
-              } else if (document.activeElement === statusToggle || statusPopover.contains(document.activeElement)) {
-                pulse.jump({focus: false, behavior: 'instant'});
-                document.getElementById('pulseArchive').focus({preventScroll: true});
-              } else if (document.getElementById('pulse').getBoundingClientRect().top > innerHeight / 2) {
-                pulse.jump({focus: false, behavior: 'instant'});
-              }
-            }
-            syncViewUrl();
-            return;
-          }
-        }
-        applyingLocation = true;
-        try {
-          if (paletteDialog.open) palette.close(false);
-          const parsedLab = parseLabHash(hash);
-          pulsePage = isPulseHash(hash) ? hash :
-            history.state?.billyFromPulse && (parsedLab || hash === '#signal') ? pulseOrigin() : '';
-          if (hash === '#signal') {
-            openArchive();
-          } else if (!parsedLab || !lab.open(parsedLab.mode, undefined, parsedLab.options)) {
-            lab.close(false);
-            setSignalOpen(false);
-            setPopoverState(emailPopover, emailDockBtn, false);
-            if (hash === '#pulse') pulse.jump();
-            else if (hash === '#pulse-archive') pulse.jumpArchive();
-            else {
-              if (hash) history.replaceState(history.state, '', pagePath());
-              window.scrollTo({top: 0, behavior: 'instant'});
-            }
-          }
-        } finally {
-          applyingLocation = false;
-        }
-      }
-      window.addEventListener('hashchange', openLinkedView);
-      if (location.hash) openLinkedView();
-      loadLiveSignal();
-      window.addEventListener('resize', resizeCanvas);
-      updateMotionUI();
-    })();
-  </script>
-</body>
+      <section id="labNotebook" aria-labelledby="bookTitle" hidden></section>
+    </dialog>
+
+    <dialog id="cmdPalette" class="cmd-palette" aria-labelledby="cmdTitle">
+      <header class="cmd-head">
+        <h2 id="cmdTitle">Command palette</h2>
+        <button id="cmdClose" type="button" aria-label="Close command palette">Close</button>
+      </header>
+      <div id="cmdBrowse">
+        <label class="cmd-search-wrap">
+          <span class="cmd-search-icon" aria-hidden="true"></span>
+          <input
+            id="cmdSearch"
+            role="combobox"
+            aria-label="Search commands"
+            aria-autocomplete="list"
+            aria-expanded="true"
+            aria-controls="cmdList"
+            placeholder="Search commands…"
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </label>
+        <div id="cmdList" role="listbox" aria-label="Commands"></div>
+        <p id="cmdEmpty" role="status" hidden>No matching commands.</p>
+      </div>
+      <div id="cmdInspector" hidden>
+        <div class="cmd-inspector-bar">
+          <button id="cmdBack" type="button">← Back</button><span id="cmdPath"></span>
+          <button id="cmdCopy" type="button" disabled>Copy</button>
+        </div>
+        <pre id="cmdPreview" tabindex="0" aria-label="Read-only file preview"><code id="cmdCode"></code></pre>
+      </div>
+      <footer class="cmd-foot">
+        <span id="cmdHelp"><kbd>↑ ↓</kbd> choose &nbsp; <kbd>Enter</kbd> open &nbsp; <kbd>Esc</kbd> close</span
+        ><span id="cmdStatus" role="status"></span>
+      </footer>
+    </dialog>
+
+    <div id="toast" role="status" aria-live="polite" class="toast"></div>
+    <script type="module" src="assets/main.js"></script>
+  </body>
 </html>

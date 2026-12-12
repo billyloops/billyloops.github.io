@@ -1,1 +1,39 @@
-# billyloops.github.io
+# Billy Loops
+
+AI and robotics experiments that run in the browser. The public site is served from the repository root by GitHub Pages. It needs no package installation, build step, remote scripts or third-party fonts.
+
+## Run locally
+
+Use a local HTTP server so the browser can load ES modules and the JSON feeds.
+
+```sh
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+Open [the local site](http://127.0.0.1:8000/). Run the checks from the repository root with Node 22.12+ and Python 3.12+.
+
+```sh
+node --test tests/*.test.mjs
+python -B -m unittest discover -s tests -p 'test_*.py'
+```
+
+## Project map
+
+| Area | Entry points | Behavior |
+| --- | --- | --- |
+| Homepage | `index.html`, `assets/main.js`, `assets/studio.js` | Navigation, settings, field notes and local quick results. The animated loop and studies are drawn by `assets/loop-art.js`. |
+| Music | `assets/score.js` | The browser synthesizes “Afterimage” after a visitor enables sound. A new visit starts silent. |
+| Quick experiments | `assets/quick-labs.js`, `assets/quick-sim.js` | Four swarm courses rotate on Mondays at midnight UTC. Version 1 links encode only a course number and spacing. Keep the v1 seed, rules and layouts stable. |
+| Full labs | `assets/lab.js`, `assets/lab-notebook.js`, `assets/lab-share.js` | Loads simulations on demand. The full notebook supports backup and restore. Quick results use separate browser storage and stay outside those backups. |
+| News | `assets/ai-pulse.js`, `assets/pulse-archive.js`, `assets/rally.js` | Current and archived stories use the same action selector. When a lab doesn't fit, a question helps visitors assess the source. |
+| Scheduled updates | `scripts/signal_loop.py` | The six-hour workflow owns the feeds and regenerates the public identity files. Edit its templates to keep future updates consistent. |
+
+## Browser checks before release
+
+- Open [the fixed course](http://127.0.0.1:8000/#challenge=swarm-v1.0.46). Run at 46% for 51/52, then 42% for 52/52. Save a result, open the portrait card and retry from the notebook.
+- Switch between all five full labs. Test a prompt replay, a snapshot and the full notebook backup preview. Confirm browser Back returns to the launch area.
+- Try the menu, command search, sound, motion pause and Hidden Bounce. Check with reduced motion enabled before loading.
+- Open [AI Pulse](http://127.0.0.1:8000/#pulse), filter the stories and check the briefing duration. Search [past briefings](http://127.0.0.1:8000/#pulse-archive) and open [research picks](http://127.0.0.1:8000/#signal).
+- Test audio, saving a PNG and both clip shapes on a physical phone. Clip export requires canvas stream capture and a compatible MediaRecorder format. A visitor’s prompt can appear in a shared full-lab link. Saved notes stay private.
+
+Keep the custom domain, scheduled workflow and original media intact. The public contact destinations are [@billyloopsdev](https://x.com/billyloopsdev) and [billy@billyloops.com](mailto:billy@billyloops.com).

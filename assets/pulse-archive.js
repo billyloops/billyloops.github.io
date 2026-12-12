@@ -30,7 +30,8 @@ export function indexEditions(editions, experimentFor) {
     for (const story of stories) {
       const options = experimentFor(story, stories);
       const text = normalize([story.headline, story.what_happened, story.why_it_matters,
-        options.prompt, story.category, story.source_name, new URL(story.source_url).hostname].join(' '));
+        options.prompt, options.labOptions?.prompt, options.title, options.question,
+        story.category, story.source_name, new URL(story.source_url).hostname].join(' '));
       rows.push({time, story, options, key: sourceKey(story.source_url), text});
     }
   }
@@ -50,14 +51,14 @@ export function findStories(rows, query, category, edition) {
   });
 }
 
-export function initPulseArchive(section, {categories, readStories, experimentFor, openLab, playSound, stopBriefing}) {
+export function initPulseArchive(section, {categories, readStories, experimentFor, openLab, playSound, stopBriefing, launchTest}) {
   section.innerHTML = `
     <header class="editions-head">
       <div>
-        <h2 id="editionsTitle">Pulse archive</h2>
-        <p>Find a story from an earlier scan or pick up a Lab experiment.</p>
+        <h2 id="editionsTitle">Past briefings</h2>
+        <p>Find a source, revisit a story or pick up an experiment.</p>
       </div>
-      <a href="#pulse">Back to 24h AI Pulse <span aria-hidden="true">↑</span></a>
+      <a href="#pulse">Back to 24h AI Pulse</a>
     </header>
     <div class="editions-tools" role="search" aria-label="Pulse archive">
       <label class="editions-search">
@@ -100,22 +101,37 @@ export function initPulseArchive(section, {categories, readStories, experimentFo
     const why = node('p');
     why.append(node('strong', 'Why it matters '), story.why_it_matters);
     const links = node('div', undefined, 'edition-links');
-    const source = node('a', 'Read source ↗');
+    const source = node('a', 'Read source');
     source.href = story.source_url;
     source.target = '_blank';
     source.rel = 'noopener noreferrer';
-    const lab = node('a', 'Try this in the Lab →');
-    lab.href = '#lab=llm&prompt=' + encodeURIComponent(options.prompt) + '&try=' + options.exercise;
-    lab.setAttribute('aria-haspopup', 'dialog');
-    lab.addEventListener('click', event => {
-      if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
-      event.preventDefault();
-      stopBriefing();
-      playSound?.('tick');
-      openLab('llm', lab, options);
-    });
-    links.append(source, lab);
-    body.append(date, node('p', story.what_happened), why, links);
+    body.append(date, node('p', story.what_happened), why);
+    if (options.question) {
+      const cue = node('p', undefined, 'edition-cue');
+      cue.append(node('strong', options.mode ? 'Try this ' : 'As you read '), options.question);
+      body.append(cue);
+    }
+    if (options.mode) {
+      const lab = node('a', options.title, 'edition-test');
+      lab.href = options.href;
+      lab.setAttribute('aria-haspopup', 'dialog');
+      lab.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+        event.preventDefault();
+        stopBriefing();
+        playSound?.('tick');
+        openLab(options.mode, lab, options.labOptions);
+      });
+      links.append(lab);
+    } else if (options.rally && launchTest) {
+      const play = node('button', 'Try the bounce test', 'edition-test');
+      play.type = 'button';
+      play.setAttribute('aria-haspopup', 'dialog');
+      play.addEventListener('click', launchTest);
+      links.append(play);
+    }
+    links.append(source);
+    body.append(links);
     entry.append(body);
     return entry;
   }
@@ -157,9 +173,11 @@ export function initPulseArchive(section, {categories, readStories, experimentFo
     started = loading = true;
     notice.hidden = true;
     if (!rows.length) render();
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 12000);
     try {
       const response = await fetch('assets/pulse_archive.json', {
-        mode: 'same-origin', redirect: 'error', cache: 'no-cache'
+        mode: 'same-origin', redirect: 'error', cache: 'no-cache', signal: controller.signal
       });
       if (!response.ok) throw Error();
       const data = await response.json();
@@ -175,6 +193,7 @@ export function initPulseArchive(section, {categories, readStories, experimentFo
       notice.firstElementChild.textContent = 'Saved editions couldn’t load.';
       notice.hidden = false;
     } finally {
+      clearTimeout(timeout);
       loading = false;
       rebuild();
     }
