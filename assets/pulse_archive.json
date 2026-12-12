@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-12T17:54:13Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Zerogravity: A Rust Inference Stack Programmable by Agents",
+          "what_happened": "A developer shared Zerogravity, a Rust-built inference stack designed so agents can live-program and optimize layers during operation.",
+          "why_it_matters": "Watch for how agents dynamically manage runtime metrics and swap configurations in production.",
+          "source_name": "Show HN",
+          "lab_prompt": "Write a Rust function that lets an autonomous agent modify inference stack layers during",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=50867179",
+          "published_at": "2026-12-12T17:01:02Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Discussion on Evolution Strategies at Scale for LLM Fine-Tuning",
+          "what_happened": "A discussion on Lobsters highlighted a paper covering evolution strategies at scale for fine-tuning LLMs beyond reinforcement learning.",
+          "why_it_matters": "Evolution strategies offer an alternative fine-tuning paradigm worth tracking for model alignment.",
+          "source_name": "Lobsters AI",
+          "lab_prompt": "Compared to traditional reinforcement learning, evolution strategies scale large language model fine-tuning by",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 65,
+          "source_url": "https://arxiv.org/abs/2509.24372",
+          "published_at": "2026-12-12T00:40:38Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Browser-Based Private Email Drafting Aid Powered by Local Model",
+          "what_happened": "A developer shared a browser-based demo using a local 350M parameter model to convert terse notes into email drafts.",
+          "why_it_matters": "Running fine-tuned models directly in the browser improves privacy and removes server-side dependency.",
+          "source_name": "Show HN",
+          "lab_prompt": "Given a short messenger-style input note, generate a formal email draft that includes",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=50866433",
+          "published_at": "2026-12-12T15:38:51Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Agent-hardware: Virtual Peripherals for Testing AI Agents",
+          "what_happened": "A developer released agent-hardware, providing virtual peripherals like displays and keyboards to help agents test hardware edge cases.",
+          "why_it_matters": "Virtualizing peripherals helps uncover hidden software bugs that standard mocked code misses.",
+          "source_name": "Show HN",
+          "lab_prompt": "To test edge cases without physical hardware peripherals, the virtual display environment emulates",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=50865902",
+          "published_at": "2026-12-12T14:35:21Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Running AI Agents for Fifteen Days to Build a Video Codec",
+          "what_happened": "A creator published a project detailing the results of leaving autonomous AI agents running for fifteen days to build a video codec.",
+          "why_it_matters": "Long-running autonomous execution changes how developers approach complex multi-day engineering tasks.",
+          "source_name": "Show HN",
+          "lab_prompt": "An autonomous agent spent fifteen consecutive days writing and debugging code to implement",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 80,
+          "source_url": "https://news.ycombinator.com/item?id=50866957",
+          "published_at": "2026-12-12T16:36:49Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-12T16:54:52Z",
       "stories": [
         {
