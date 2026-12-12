@@ -1,4 +1,4 @@
-import { renderSnapshot } from './llm-export.js?v=cobalt1';
+import { renderSnapshot } from './llm-export.js?v=paired1';
 
 const MONO = '"JetBrains Mono", monospace';
 export const HEAD_NAMES = ['Context', 'Grammar', 'Meaning', 'RGB Prism'];

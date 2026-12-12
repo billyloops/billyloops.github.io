@@ -1,0 +1,164 @@
+.race-root {
+  --race-muted: #b6c3db;
+  --race-border: #2a3751;
+  --race-mono: 'JetBrains Mono', monospace;
+  color: #f4f7ff;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  container-type: inline-size;
+  min-width: 0;
+  line-height: 1.45;
+}
+.race-root h3 {
+  font-size: clamp(23px, 3vw, 34px);
+  font-weight: 620;
+  line-height: 1.14;
+  letter-spacing: -.045em;
+  margin: 0 0 6px;
+}
+.race-root p { color: var(--race-muted); font-size: 15px; margin: 0; text-wrap: pretty; }
+.race-top, .race-notes, .race-groups, .race-caption, .race-controls, .race-pick, .race-links,
+.race-choices, .race-units, .race-trackhead {
+  display: flex; align-items: center; gap: 10px;
+}
+.race-top, .race-notes, .race-groups, .race-caption, .race-trackhead { justify-content: space-between; }
+.race-top, .race-groups, .race-caption { flex-wrap: wrap; }
+.race-top > div:first-child { flex: 1 1 330px; }
+.race-root button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 15px;
+  border-radius: 14px;
+  font: 580 14px 'Inter', system-ui, sans-serif;
+  letter-spacing: -.018em;
+  white-space: nowrap;
+  background: #121c31;
+  border: 1px solid #334461;
+  color: #e9f0ff;
+}
+.race-root button:disabled { opacity: .6; }
+.race-root button:enabled:hover { background: #21304e; border-color: #84a4db; }
+.race-root :is(button, summary, input):focus-visible { outline: 2px solid #75e4fd; outline-offset: 2px; }
+.race-pick button { color: #88f3d6; background: #0a2628; border-color: #286256; }
+.race-pick button + button { color: #ffb7a7; background: #2d1b26; border-color: #733e41; }
+.race-top .race-pick button:hover { color: white; }
+.race-choices {
+  padding: 3px;
+  gap: 2px;
+  background: #060c19;
+  border: 1px solid var(--race-border);
+  border-radius: 14px;
+  color: var(--race-muted);
+  font-size: 13px;
+}
+.race-choices > span { padding: 0 8px; }
+.race-choices button {
+  background: transparent;
+  color: var(--race-muted);
+  border-radius: 11px;
+  border-color: transparent;
+  padding: 6px;
+  min-height: 40px;
+}
+.race-beams button { font-size: 13px; padding-inline: 10px; }
+.race-choices button[aria-pressed=true] { background: #35295d; border-color: #7761ac; color: #efe8ff; }
+.race-choice, .race-controls > span { color: var(--mission, #bda5ff); font: 500 13px var(--race-mono); }
+.race-tracks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+.race-panel {
+  --accent: #5bdbff;
+  overflow: hidden;
+  border: 1px solid #2a4260;
+  border-radius: 18px;
+  background: #080e1e;
+}
+.race-panel + .race-panel { --accent: #d2a5ff; border-color: #453460; }
+.race-panel canvas { display: block; width: 100%; height: auto; aspect-ratio: 16/9; }
+.race-trackhead { padding: 13px 16px 0; gap: 6px; flex-wrap: wrap; }
+.race-trackhead b { font-size: 15px; color: var(--accent); font-weight: 620; line-height: 1.2; }
+.race-trackhead span { font: 12px var(--race-mono); color: #e8ebff; }
+.race-controls { gap: clamp(8px, 1.2vw, 15px); }
+.race-controls input {
+  min-width: 0;
+  flex: 1;
+  height: 40px;
+  margin: 0;
+  accent-color: #7296ff;
+  cursor: pointer;
+}
+.race-controls span { width: 7ch; white-space: nowrap; text-align: right; color: #dfebff; }
+.race-controls > button:last-child { width: 68px; padding-inline: 0; font-family: var(--race-mono); }
+.race-root button.race-primary, .race-links button:last-child {
+  background: linear-gradient(115deg, #1257ed, #4253ed 68%, #5f40e1);
+  border: 1px solid #6588ff;
+  box-shadow: inset 0 1px 2px #98c7ff52, 0 7px 27px #3028ff1a;
+  color: #fff;
+}
+.race-root button.race-primary { min-width: 106px; font-size: 15px; }
+.race-root button.race-primary:enabled:hover, .race-links button:last-child:hover { background: #375de1; }
+.race-notes { border-top: 1px solid #25324b; padding-top: 15px; gap: 16px; }
+.race-notes p[role=status] { font-size: 15px; color: #f2f5ff; line-height: 1.45; margin: 0 0 5px; }
+.race-notes p + p, .race-science p { font-size: 14px; }
+.race-science { padding-top: 5px; }
+.race-science details { border-top: 1px solid var(--race-border); padding: 12px 0; }
+.race-science summary { font-size: 15px; font-weight: 550; cursor: pointer; }
+.race-science summary::marker { color: var(--mission, #bda5ff); }
+.race-science p { margin: 9px 0; line-height: 1.54; max-width: 84ch; }
+.race-science code { display: block; overflow-wrap: anywhere; font: 14px/1.6 var(--race-mono); color: #78ffdf; }
+.race-readings button { font-size: 13px; min-height: 38px; padding: 6px 11px; }
+.race-readings { border: 1px solid var(--race-border); padding: 16px; border-radius: 16px; background: #0e1629; font-size: 14px; }
+.race-caption strong { font-weight: 580; }
+.race-caption > span { font-size: 13px; color: #9cf9dd; }
+.race-gauges { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin: 14px 0; }
+.race-gauges span, .race-data span { font-size: 13px; display: block; color: var(--race-muted); }
+.race-gauges b, .race-data b { font: 500 14px var(--race-mono); }
+.race-bar { height: 7px; background: #233758; margin: 6px 0; overflow: hidden; border-radius: 5px; }
+.race-bar i { display: block; height: 100%; transform-origin: left; background: linear-gradient(90deg, #408eff, #63fcdd); }
+.race-data { display: grid; grid-template-columns: auto 1fr 1fr; gap: 14px; border-top: 1px solid var(--race-border); padding-top: 12px; }
+.race-data span { margin-bottom: 5px; }
+.race-data b { display: block; line-height: 30px; }
+.race-units { gap: 6px; }
+.race-units b {
+  font-size: 12px;
+  text-align: center;
+  border-radius: 7px;
+  min-width: 5.9ch;
+  padding-inline: 3px;
+  background: rgb(36 144 239 / var(--strength, 0));
+}
+.race-units .race-negative { background: rgb(150 88 223 / var(--strength, 0)); }
+@container (max-width: 750px) {
+  .race-notes { flex-direction: column; align-items: stretch; gap: 12px; }
+  .race-data { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .race-data > :first-child { grid-column: 1 / -1; }
+  .race-units b { flex: 1; min-width: 0; }
+  .race-data b { line-height: 26px; }
+  .race-trackhead { padding: 9px 12px 0; }
+  .race-trackhead b { font-size: 14px; }
+  .race-trackhead span { font-size: 11px; }
+}
+@container (max-width: 570px) {
+  .race-top > div:first-child { flex-basis: 100%; }
+  .race-root > .race-tracks { grid-template-columns: 1fr; gap: 7px; }
+  .race-panel { position: relative; border-radius: 13px; padding-top: 21px; }
+  .race-trackhead { position: absolute; inset: 0 0 auto 0; padding: 7px 11px 0; }
+  .race-trackhead b { font-size: 13px; }
+  .race-panel canvas { width: auto; max-width: 100%; max-height: min(21svh, 205px); margin-inline: auto; }
+  .race-top p, .race-notes p[role=status] { font-size: 14px; }
+  .race-root .race-controls .race-primary { min-width: 70px; font-size: 14px; padding-inline: 6px; }
+  .race-controls > button:last-child { width: 48px; font-size: 13px; }
+  .race-controls span { font-size: 12px; }
+  .race-links, .race-pick, .race-beams { width: 100%; gap: 6px; }
+  .race-links button, .race-pick button { flex: 1; font-size: 13px; padding-inline: 7px; }
+  .race-choices { width: 100%; }
+  .race-choices button { flex: 1; min-width: 0; }
+  .race-choices > span { font-size: 12px; }
+  .race-beams button { white-space: normal; font-size: 12px; padding: 3px 0; }
+  .race-groups, .race-top { gap: 7px; }
+  .race-readings { padding: 10px; }
+  .race-gauges { gap: 7px; }
+  .race-gauges span { font-size: 11px; line-height: 1.2; min-height: 2.4em; }
+  .race-units { gap: 3px; }
+  .race-units b { font-size: clamp(10px, 3.4cqi, 12px); padding-inline: 0; }
+  .race-data span { font-size: 12px; }
+}

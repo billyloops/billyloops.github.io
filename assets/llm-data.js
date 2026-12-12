@@ -132,7 +132,27 @@ for (const sentence of [...endings.flat(), ...pulseTopics.flatMap(t => [t.prefix
 for (let i = 97; i <= 122; i++) {
   for (let j = 97; j <= 122; j++) vocab.add(String.fromCharCode(i, j));
 }
+const robotWords = ['walk', 'turn', 'dance', 'wave', 'whistle'];
+const robotScores = [2.3, 1.64, 1.11, .68, .2];
+export const robotPrompt = 'The robot learned to';
+const robotExamples = [
+  'walk across narrow bridges without losing its balance.',
+  'walk around the table without touching a chair.',
+  'turn left when the path ahead was blocked.',
+  'turn toward the sound of a familiar voice.',
+  'dance in time with the music from the speakers.',
+  'dance by copying the moves of a friend.',
+  'wave at the people passing through the room.',
+  'wave when it heard the sound of a familiar voice.',
+  'whistle a tune when it reached the finish line.',
+  'whistle in time with the music from the speakers.'
+];
+
 const pieces = [...vocab].sort();
+// Append to preserve the displayed vocabulary IDs of existing pieces.
+for (const word of new Set(['robot', 'learned', ...robotExamples.flatMap(lexemes)])) {
+  if (!vocab.has(word)) pieces.push(word);
+}
 const ids = new Map(pieces.map((piece, i) => [piece, 4020 + i * 2]));
 const byInitial = new Map();
 for (const piece of pieces) {
@@ -185,15 +205,15 @@ const topicPatterns = [
 function add(counts, next, mass) {
   counts.set(next, (counts.get(next) ?? 0) + mass);
 }
-function learn(prefix, continuation, mass) {
+function learn(prefix, continuation, mass, table = contexts) {
   const history = lexemes(prefix).map(w => w.toLowerCase());
   for (const word of lexemes(continuation)) {
     const afterHyphen = history.at(-1) === '-';
     const next = lexical(word) && !afterHyphen ? ' ' + word : word;
     for (let n = 1; n <= Math.min(3, history.length); n++) {
       const key = history.slice(-n).join('|');
-      if (!contexts.has(key)) contexts.set(key, new Map());
-      add(contexts.get(key), next, mass);
+      if (!table.has(key)) table.set(key, new Map());
+      add(table.get(key), next, mass);
     }
     history.push(word.toLowerCase());
   }
@@ -217,6 +237,10 @@ for (const topic of pulseTopics) {
   endingsByTopic.push(counts);
 }
 for (const example of extra) learn('', example, 2);
+// Keep the robot's later continuations separate so that replaying an unrelated
+// preset never picks up new next-word counts from this exercise.
+const robotContexts = new Map();
+for (const example of robotExamples) learn(robotPrompt, example, 2, robotContexts);
 
 const generic = new Map([' can', ' is', ' might', ' could', ' and', ' works', ' depends', ' helps'].map((t, i) => [t, weights[i]]));
 const newSentence = new Map([' The', ' A', ' It', ' This', ' An', ' Then', ' One', ' Another'].map((t, i) => [t, weights[i]]));
@@ -227,8 +251,17 @@ function mix(scores, counts, strength) {
   for (const [next, mass] of counts) add(scores, next, strength * mass / total);
 }
 
+export function isRobotPrompt(tokens) {
+  return tokens.map(t => t.text).join('').trim() === robotPrompt;
+}
+
 export function candidates(tokens) {
+  if (isRobotPrompt(tokens)) {
+    const space = /\s$/u.test(tokens.at(-1).text) ? '' : ' ';
+    return robotWords.map((word, i) => ({text: space + word, logit: robotScores[i]}));
+  }
   const words = tokens.filter(t => t.start && t.word).map(t => t.word);
+  const table = words.slice(0, 4).join(' ') === robotPrompt.toLowerCase() ? robotContexts : contexts;
   const scores = new Map();
   if (!words.length || /^(?:[.!?])$/.test(words.at(-1))) {
     mix(scores, newSentence, 1);
@@ -239,7 +272,7 @@ export function candidates(tokens) {
     const strongest = Math.max(...hits);
     if (strongest) mix(scores, endingsByTopic[hits.indexOf(strongest)], .09);
     for (let n = 1; n <= Math.min(3, words.length); n++) {
-      const counts = contexts.get(words.slice(-n).join('|'));
+      const counts = table.get(words.slice(-n).join('|'));
       if (counts) mix(scores, counts, 4 ** (n - 1));
     }
   }

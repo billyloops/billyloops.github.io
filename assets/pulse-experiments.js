@@ -5,8 +5,8 @@ export const experiments = {
     action: 'Compare odds', start: {t: 0.2}, change: {t: 1.4}
   },
   paths: {
-    question: 'How soon do two ways of finishing the same prompt split?',
-    action: 'Find the split', change: {fork: true}
+    question: 'Do two temperatures give the same ending?',
+    action: 'Compare endings', change: {fork: true}
   },
   shortlist: {
     question: 'How many choices do I need to reach a 50% chance?',
@@ -107,8 +107,8 @@ export function describeRun(name, state, before) {
       return {
         message: 'The paths split at token ' + (i + 1) + '.',
         items: [
-          {label: 'Greedy', value: fork.lowTokens[i].trim()},
-          {label: 'Creative', value: fork.highTokens[i].trim()}
+          {label: 'Temp 0.20', value: fork.lowTokens[i].trim()},
+          {label: 'Temp 1.40', value: fork.highTokens[i].trim()}
         ]
       };
     }

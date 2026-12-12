@@ -1,3 +1,5 @@
+import { temperatureLabel } from './llm-temperature.js';
+
 const MONO = '"JetBrains Mono", monospace';
 const BLUE = '#80aaff';
 const VIOLET = '#c292ff';
@@ -54,7 +56,7 @@ function drawForkPanel(ctx, state, x, y, w, h) {
   ctx.textAlign = 'left';
   ctx.fillStyle = '#f3f7fd';
   ctx.font = '600 18px Inter, sans-serif';
-  ctx.fillText('Dual-decode fork', x + pad, y + 32);
+  ctx.fillText('Compare endings', x + pad, y + 32);
   ctx.textAlign = 'right';
   ctx.fillStyle = VIOLET;
   ctx.font = '500 10.5px ' + MONO;
@@ -64,18 +66,18 @@ function drawForkPanel(ctx, state, x, y, w, h) {
   const stem = String(fork.origin || state.prompt || '').trim();
   const tracks = [
     {
-      title: 'GREEDY · TEMP 0.20 · TOP-P 0.85',
+      title: 'LOW · TEMP 0.20 · TOP-P 1.00',
       entropy: (fork.lowEntropy ?? 0).toFixed(2) + ' bits',
       accent: BLUE,
       text: stem + (fork.lowTokens || []).join(''),
-      creative: false
+      high: false
     },
     {
-      title: 'CREATIVE · TEMP 1.40 · TOP-P 1.00',
+      title: 'HIGH · TEMP 1.40 · TOP-P 1.00',
       entropy: (fork.highEntropy ?? 0).toFixed(2) + ' bits',
       accent: VIOLET,
       text: stem + (fork.highTokens || []).join(''),
-      creative: true
+      high: true
     }
   ];
 
@@ -104,10 +106,10 @@ function drawForkPanel(ctx, state, x, y, w, h) {
     ctx.font = '400 14px Inter, sans-serif';
     const lines = wrapLines(ctx, track.text || 'Type a prompt to compare branches.', w - pad * 2 - 28, 5);
     lines.forEach((line, idx) => {
-      ctx.fillStyle = track.creative ? '#f0e7ff' : '#d5e7ff';
+      ctx.fillStyle = track.high ? '#f0e7ff' : '#d5e7ff';
       ctx.fillText(line, x + pad + 14, ty + 52 + idx * 22);
     });
-    if (track.creative && fork.divergeAt >= 0 && fork.highTokens?.[fork.divergeAt]) {
+    if (track.high && fork.divergeAt >= 0 && fork.highTokens?.[fork.divergeAt]) {
       ctx.fillStyle = AMBER;
       ctx.font = '500 10.5px ' + MONO;
       const lowWord = (fork.lowTokens?.[fork.divergeAt] || '').trim();
@@ -125,7 +127,7 @@ function drawForkPanel(ctx, state, x, y, w, h) {
   ctx.textAlign = 'left';
   ctx.fillStyle = '#9aa9bf';
   ctx.font = '400 12px Inter, sans-serif';
-  ctx.fillText('Same causal context — low temperature locks onto the top path; high temperature explores.', x + pad, y + h - 18, w - pad * 2);
+  ctx.fillText('Same prompt and random draws. Different temperatures can produce the same ending.', x + pad, y + h - 18, w - pad * 2);
 }
 
 function drawDistributionPanel(ctx, state, x, y, w, h) {
@@ -138,7 +140,7 @@ function drawDistributionPanel(ctx, state, x, y, w, h) {
   ctx.textAlign = 'right';
   ctx.fillStyle = '#9cb0cc';
   ctx.font = '500 10.5px ' + MONO;
-  ctx.fillText('TEMP ' + state.temperature.toFixed(2) + ' · TOP-P ' + state.topP.toFixed(2), x + w - pad, y + 31);
+  ctx.fillText('TEMP ' + temperatureLabel(state.temperature) + ' · TOP-P ' + state.topP.toFixed(2), x + w - pad, y + 31);
 
   const barX = x + pad + 118;
   const barW = w - pad * 2 - 196;
@@ -180,7 +182,7 @@ function drawDistributionPanel(ctx, state, x, y, w, h) {
   ctx.textAlign = 'left';
   ctx.fillStyle = '#9aa9bf';
   ctx.font = '400 12px Inter, sans-serif';
-  ctx.fillText('Bars show raw softmax odds before Top-P cutoff. Lit candidates stay in the sampling pool.', x + pad, y + h - 22, w - pad * 2);
+  ctx.fillText('Example scores set the odds. The attention demo is separate.', x + pad, y + h - 22, w - pad * 2);
 }
 
 // Render standardized 1200×675 (2400×1350 @ 2x) 16:9 X Card in 85% Matte Carbon / 15% OKLab Neon.
@@ -278,7 +280,7 @@ export function renderSnapshot(state, drawAttention, headNames) {
   ctx.textAlign = 'left';
   ctx.fillStyle = '#f3f7fd';
   ctx.font = '600 17px Inter, sans-serif';
-  ctx.fillText('Self-attention', leftX + 20, attY + 29);
+  ctx.fillText('Attention demo · hand-set rules', leftX + 20, attY + 29);
   ctx.textAlign = 'right';
   ctx.fillStyle = topAccent;
   ctx.font = '600 10.5px ' + MONO;
@@ -331,7 +333,7 @@ export function renderSnapshot(state, drawAttention, headNames) {
     : [
         'TOKENS ' + state.tokens.length,
         headLabel,
-        'TEMP ' + state.temperature.toFixed(2),
+        'TEMP ' + temperatureLabel(state.temperature),
         'TOP-P ' + state.topP.toFixed(2),
         'ENTROPY ' + state.entropy.toFixed(2) + ' BITS'
       ];

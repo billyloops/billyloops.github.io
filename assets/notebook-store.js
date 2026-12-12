@@ -1,4 +1,4 @@
-import { experiments } from './pulse-experiments.js';
+import { experiments } from './pulse-experiments.js?v=paired1';
 
 const prefix = 'billyloops.notebook.v1.';
 export const entryKey = entry => prefix + entry.id;
@@ -10,7 +10,7 @@ const integer = (n, min, max) => Number.isInteger(n) && within(n, min, max);
 export function validRun(r) {
   return r && text(r.base, 180) && text(r.prompt, 4096) && r.prompt.trim() &&
     integer(r.head, 0, 3) && integer(r.focus, 0, 4096) &&
-    integer(r.steps, 0, 24) && within(r.temperature, 0.1, 1.8) && within(r.topP, 0.2, 1) &&
+    integer(r.steps, 0, 24) && within(r.temperature, 0.1, 2) && within(r.topP, 0.2, 1) &&
     (r.selection === null || text(r.selection, 512)) &&
     typeof r.forkOpen === 'boolean' && integer(r.forkSteps, 1, 8) && integer(r.forkRun, 1, Number.MAX_SAFE_INTEGER) &&
     (r.exercise === null || (typeof r.exercise === 'string' && Object.hasOwn(experiments, r.exercise))) &&

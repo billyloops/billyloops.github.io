@@ -1,4 +1,5 @@
-import { tokenize, candidates } from './llm-data.js';
+import { tokenize, candidates } from './llm-data.js?v=paired1';
+import { temperatureLabel } from './llm-temperature.js';
 import { distribution } from './llm-math.js';
 
 const heads = ['Context', 'Grammar', 'Meaning', 'RGB Prism'];
@@ -13,8 +14,8 @@ function describe(run) {
   const tokens = tokenize(run.prompt);
   const focus = tokens[run.focus];
   const settings = {
-    Temperature: run.forkOpen ? '0.20 / 1.40' : run.temperature.toFixed(2),
-    'Top-P': run.forkOpen ? '0.85 / 1.00' : run.topP.toFixed(2),
+    Temperature: run.forkOpen ? '0.20 / 1.40' : temperatureLabel(run.temperature),
+    'Top-P': run.forkOpen ? (run.legacyFork ? '0.85 / 1.00' : '1.00') : run.topP.toFixed(2),
     Attention: heads[run.head],
     Focus: focus ? (run.focus + 1) + ' · ' + focus.piece : 'None'
   };
@@ -25,6 +26,20 @@ function describe(run) {
   }
   const {rows} = distribution(candidates(tokens), run.temperature, run.topP);
   return {settings, rows};
+}
+
+// Older notebook records used different Top-P cutoffs on each path. Keep
+// the historic labels without changing saved data or reviving forced draws.
+export function compareNotebookEntries(first, second) {
+  const unpack = ({run, settings}) => ({
+    ...run, legacyFork: run.forkOpen && /^0\.20 vs 1\.40 · [1-8] steps$/.test(settings)
+  });
+  const a = unpack(first), b = unpack(second);
+  const diff = compareRuns(a, b);
+  if (a.legacyFork || b.legacyFork) {
+    diff.message = 'This comparison includes an older run. The original endings are below. Reopening uses the current sampler and may change them.';
+  }
+  return diff;
 }
 
 // A trailing space in the prompt removes the next word’s leading space. Match visible labels.

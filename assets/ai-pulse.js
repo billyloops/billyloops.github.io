@@ -1,6 +1,6 @@
 import { openRally, paintRallyCover } from './rally.js?v=cobalt1';
 import { publicSource } from './signal-archive.js';
-import { experiments, storyExperiment } from './pulse-experiments.js';
+import { experiments, storyExperiment } from './pulse-experiments.js?v=paired1';
 import { createVisit } from './pulse-visit.js';
 import { initPulseArchive } from './pulse-archive.js';
 import { initRadar } from './ai-radar.js?v=cobalt1';

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { compareRuns, percent } from '../assets/compare-runs.js';
+import { compareRuns, compareNotebookEntries, percent } from '../assets/compare-runs.js';
 import { PRESETS } from '../assets/llm-data.js';
 
 const run = Object.freeze({
@@ -63,8 +63,20 @@ test('one or two forks show the actual fork parameters and no single distributio
   const mixed = compareRuns(fork, run);
   assert.equal(mixed.pairs, undefined);
   assert.equal(mixed.left.settings.Temperature, '0.20 / 1.40');
-  assert.equal(mixed.left.settings['Top-P'], '0.85 / 1.00');
+  assert.equal(mixed.left.settings['Top-P'], '1.00');
   const both = compareRuns(fork, {...fork, forkSteps: 4, forkRun: 2, temperature: 1});
   assert.deepEqual(both.changed, ['Fork steps', 'Fork run']);
   assert.equal(both.pairs, undefined);
+});
+
+
+test('historical saved comparisons retain their original Top-P labels without mutating their data', () => {
+  const fork = Object.freeze({...run, forkOpen: true});
+  const old = {run: fork, settings: '0.20 vs 1.40 · 6 steps'};
+  const now = {run: fork, settings: '0.20 vs 1.40 · Top-P 1.00 · 6 steps'};
+  const diff = compareNotebookEntries(old, now);
+  assert.equal(diff.left.settings['Top-P'], '0.85 / 1.00');
+  assert.equal(diff.right.settings['Top-P'], '1.00');
+  assert.deepEqual(diff.changed, ['Top-P']);
+  assert.match(diff.message, /older run/);
 });

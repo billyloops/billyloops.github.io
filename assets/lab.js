@@ -1,6 +1,7 @@
-import { initNotebook } from './lab-notebook.js?v=prism1';
-import { replaySuffix } from './discovery-link.js';
-import { initLabNotes } from './lab-notes.js';
+import { temperatureLabel } from './llm-temperature.js';
+import { initNotebook } from './lab-notebook.js?v=paired1';
+import { replaySuffix } from './discovery-link.js?v=paired1';
+import { initLabNotes } from './lab-notes.js?v=paired1';
 
 export function initLab({motionAllowed, onVisibilityChange, onViewChange, playSound}) {
   const id = name => document.getElementById(name);
@@ -48,7 +49,7 @@ export function initLab({motionAllowed, onVisibilityChange, onViewChange, playSo
     if (Number.isInteger(opts.tok) && opts.tok >= 0) parts.push('tok=' + opts.tok);
     if (opts.fork) parts.push('fork=1');
     else {
-      if (Number.isFinite(opts.t) && Math.abs(opts.t - 0.85) > 0.005) parts.push('t=' + Number(opts.t).toFixed(2));
+      if (Number.isFinite(opts.t) && opts.t !== 0.85) parts.push('t=' + temperatureLabel(opts.t));
       if (Number.isFinite(opts.p) && Math.abs(opts.p - 1.00) > 0.005) parts.push('p=' + Number(opts.p).toFixed(2));
     }
     return parts.length ? '&' + parts.join('&') : '';
@@ -120,7 +121,7 @@ export function initLab({motionAllowed, onVisibilityChange, onViewChange, playSo
       tab: id('llmTab'), panel: id('llmPanel'), canvas: id('llmCanvas'), title: 'How LLMs Think',
       help: 'Change the prompt to see which word could come next.',
       caption: 'Choose a token to trace its connections, or compare two endings from the same starting words.',
-      sim: lazySimulation('llm', () => import('./llm-lab.js?v=cobalt1').then(m => m.initLlmLab), '')
+      sim: lazySimulation('llm', () => import('./llm-lab.js?v=paired1').then(m => m.initLlmLab), '')
     },
     evolve: {
       tab: id('evolveTab'), panel: id('evolvePanel'), canvas: id('evolveCanvas'), title: 'LiDAR rover lab',

@@ -6,7 +6,7 @@
     <title>Billy Loops — Learn AI by playing</title>
     <meta
       name="description"
-      content="Learn how AI picks words, how swarms move and how robots find their way. Play five hands-on experiments, explore Billy’s field notes and catch up with AI Pulse."
+      content="Fool a robot, race a neural network and explore how AI learns. Play guided missions and short experiments, then look inside the models behind them."
     />
     <link rel="canonical" href="https://billyloops.com/" />
     <link rel="describedby" href="/llms.txt" type="text/plain" title="LLM Context" />
@@ -19,7 +19,7 @@
         "@type": "WebSite",
         "name": "Billy Loops",
         "url": "https://billyloops.com/",
-        "description": "Learn how AI picks words, how swarms move and how robots find their way. Play five hands-on experiments, explore Billy’s field notes and catch up with AI Pulse.",
+        "description": "Fool a robot, race a neural network and explore how AI learns. Play guided missions and short experiments, then look inside the models behind them.",
         "inLanguage": "en",
         "author": { "@type": "Person", "name": "Billy Loops", "url": "https://billyloops.com/" }
       }
@@ -31,7 +31,7 @@
     <meta property="og:title" content="Billy Loops — Learn AI by playing" />
     <meta
       property="og:description"
-      content="Learn how AI picks words, how swarms move and how robots find their way. Play five hands-on experiments, explore Billy’s field notes and catch up with AI Pulse."
+      content="Fool a robot, race a neural network and explore how AI learns. Play guided missions and short experiments, then look inside the models behind them."
     />
     <meta property="og:image" content="https://billyloops.com/assets/prism-loop-card.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -45,7 +45,7 @@
     <meta name="twitter:title" content="Billy Loops — Learn AI by playing" />
     <meta
       name="twitter:description"
-      content="Learn how AI picks words, how swarms move and how robots find their way. Play five hands-on experiments, explore Billy’s field notes and catch up with AI Pulse."
+      content="Fool a robot, race a neural network and explore how AI learns. Play guided missions and short experiments, then look inside the models behind them."
     />
     <meta name="twitter:image" content="https://billyloops.com/assets/prism-loop-card.jpg" />
     <meta
@@ -58,11 +58,11 @@
     <link rel="preload" href="assets/hand-rest.webp" as="image" fetchpriority="high" />
     <link rel="preload" href="assets/loop-first.webp?v=cobalt1" as="image" />
     <link rel="preload" href="assets/fonts/fraunces-italic-subset.ttf?v=play1" as="font" type="font/ttf" crossorigin />
-    <link rel="modulepreload" href="assets/main.js?v=pocketmix1" />
-    <link rel="modulepreload" href="assets/studio.js?v=pocketmix1" />
+    <link rel="modulepreload" href="assets/main.js?v=missions1" />
+    <link rel="modulepreload" href="assets/studio.js?v=missions1" />
     <link rel="modulepreload" href="assets/loop-art.js?v=cobalt1" />
     <link rel="modulepreload" href="assets/palm-loop.js?v=palm1" />
-    <link rel="modulepreload" href="assets/quick-labs.js?v=play1" />
+    <link rel="modulepreload" href="assets/quick-labs.js?v=missions1" />
     <link rel="modulepreload" href="assets/score.js?v=pocketmix1" />
     <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="assets/base.css?v=prism-hoodie1" />
@@ -79,12 +79,15 @@
     <link rel="stylesheet" href="assets/lab-tools.css" />
     <link rel="stylesheet" href="assets/lab-finish.css?v=cobalt1" />
     <link rel="stylesheet" href="assets/panel-finish.css" />
-    <link rel="stylesheet" href="assets/llm-lab.css" />
+    <link rel="stylesheet" href="assets/llm-lab.css?v=paired1" />
     <link rel="stylesheet" href="assets/lab-notebook.css" />
     <link rel="stylesheet" href="assets/notebook-compare.css" />
     <link rel="stylesheet" href="assets/notebook-backup.css" />
     <link rel="stylesheet" href="assets/discovery.css" />
     <link rel="stylesheet" href="assets/workbench.css?v=cobalt1" />
+    <link rel="stylesheet" href="assets/missions.css?v=1" />
+    <link rel="stylesheet" href="assets/sorter.css?v=1" />
+    <link rel="stylesheet" href="assets/racing.css?v=1" />
   </head>
   <body>
     <svg aria-hidden="true" width="0" height="0" style="position: absolute">
@@ -175,7 +178,7 @@
             </h1>
             <p class="deck">Explore artificial intelligence, experiment with robotics, and discover how intelligent machines work.</p>
             <div class="actions">
-              <button class="pill primary" data-lab="1">
+              <button class="pill primary" data-mission="hand" aria-haspopup="dialog">
                 <svg aria-hidden="true"><use href="#play" /></svg>Start Playing</button>
               <a class="pill bare" href="#labs"
                 ><svg aria-hidden="true"><use href="#grid" /></svg>Explore the Labs</a
@@ -201,27 +204,50 @@
         </section>
         <section id="labs" tabindex="-1" class="shelf wrap">
           <div class="sectionTop">
-            <h2>Experiments</h2>
-            <button class="tool book" id="openBook">
+            <h2>Choose a mission</h2>
+            <button class="tool book" id="openBook" aria-label="My notebook">
               <svg aria-hidden="true"><use href="#notebook" /></svg><span>My notebook</span>
             </button>
           </div>
+          <div class="missions">
+            <a class="mission-card" href="#mission=hand" data-mission="hand" aria-haspopup="dialog">
+              <canvas width="960" height="420" aria-hidden="true"></canvas>
+              <span class="mission-chip">01 &nbsp; Machine learning</span>
+              <span class="mission-check" hidden>✓ Saved</span>
+              <span class="mission-info">
+                <strong>Fool the Hand</strong>
+                <span>Trick a robot into making a mistake. Teach it with one better example.</span>
+              </span>
+              <span class="mission-launch" aria-hidden="true"><svg><use href="#play" /></svg></span>
+            </a>
+            <a class="mission-card" href="#mission=racing" data-mission="racing" aria-haspopup="dialog">
+              <canvas width="960" height="420" aria-hidden="true"></canvas>
+              <span class="mission-chip">02 &nbsp; Neural networks</span>
+              <span class="mission-check" hidden>✓ Saved</span>
+              <span class="mission-info">
+                <strong>Neural Racing</strong>
+                <span>Put the same driver on two tracks. Can it handle a turn it’s never seen?</span>
+              </span>
+              <span class="mission-launch" aria-hidden="true"><svg><use href="#play" /></svg></span>
+            </a>
+          </div>
+          <h3 class="quick-title">Quick experiments</h3>
           <div class="gallery" id="gallery">
             <a href="#lab=swarm" data-lab="0" class="tile" style="--tint: var(--tone-swarm)"
               ><canvas width="540" height="300" aria-hidden="true"></canvas><strong>Swarm</strong
-              ><small>Guide 52 bots</small></a
+              ><small>Get 52 bots through one gap</small></a
             ><a href="#lab=llm" data-lab="1" class="tile" style="--tint: var(--tone-llm)"
               ><canvas width="540" height="300" aria-hidden="true"></canvas><strong>Next word</strong
-              ><small>Change the odds</small></a
+              ><small>Make “walk” less likely</small></a
             ><a href="#lab=evolve" data-lab="2" class="tile" style="--tint: var(--tone-evolve)"
               ><canvas width="540" height="300" aria-hidden="true"></canvas><strong>Evolution</strong
-              ><small>Train a rover</small></a
+              ><small>Evolve a racing line</small></a
             ><a href="#lab=slam" data-lab="3" class="tile" style="--tint: var(--tone-slam)"
               ><canvas width="540" height="300" aria-hidden="true"></canvas><strong>Mapping</strong
-              ><small>See through LiDAR</small></a
+              ><small>Scan through a doorway</small></a
             ><a href="#lab=arm" data-lab="4" class="tile" style="--tint: var(--tone-arm)"
               ><canvas width="540" height="300" aria-hidden="true"></canvas><strong>Robot arm</strong
-              ><small>Reach for a cube</small></a
+              ><small>Find the claw’s limit</small></a
             >
           </div>
           <div class="afterShelf">
@@ -266,6 +292,32 @@
         ><button id="copyEmailBtn">Copy email</button><button id="command">Search commands</button>
       </div>
     </footer>
+    <dialog id="mission" aria-labelledby="missionTitle">
+      <div class="mission-bar">
+        <h2 id="missionTitle">AI mission</h2>
+        <div role="tablist" aria-label="Mission view" class="mission-modes">
+          <button id="view-play" role="tab" aria-selected="true" aria-controls="missionBody" data-view="play">Play</button>
+          <button id="view-discover" role="tab" aria-selected="false" tabindex="-1" aria-controls="missionBody" data-view="discover">Discover</button>
+          <button id="view-engineer" role="tab" aria-selected="false" tabindex="-1" aria-controls="missionBody" data-view="engineer">Engineer</button>
+        </div>
+        <div class="mission-actions">
+          <button type="button" id="missionAudio" aria-label="Music and lab sounds" aria-pressed="false" title="Play music">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="mission-audible" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path class="mission-quiet" d="M16 9l6 6m0-6-6 6"/></svg>
+          </button>
+          <button type="button" id="missionReset" aria-label="Restart mission" title="Restart mission">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>
+          </button>
+          <button type="button" id="missionLink" aria-label="Copy mission link" title="Copy mission link">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l2-2a5.6 5.6 0 0 1 8 8l-3 3a5.6 5.6 0 0 1-8 0M14 18l-2 2a5.6 5.6 0 0 1-8-8l3-3a5.6 5.6 0 0 1 8 0"/></svg>
+          </button>
+          <button type="button" id="missionClose" aria-label="Close mission" title="Close mission" autofocus>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="missionBody" role="tabpanel" aria-labelledby="view-play"></div>
+      <span id="missionMessage" role="status"></span>
+    </dialog>
     <dialog class="studio panel" id="prefs" aria-labelledby="prefTitle">
       <div class="flex spread">
         <h2 id="prefTitle">Menu &amp; settings</h2>
@@ -292,7 +344,11 @@
       </div>
       <p id="local"></p>
       <button id="fullBook" class="pill ghost small">Full lab notebook</button>
-      <h3 class="quickHistory">Quick experiments</h3>
+      <section id="missionHistory" hidden>
+        <h3 class="quickHistory">Mission results</h3>
+        <div id="missionRuns"></div>
+      </section>
+      <h3 class="quickHistory" id="quickHeading">Quick experiments</h3>
       <div id="runs"></div>
     </dialog>
     <dialog class="studio panel" id="statusPopover" aria-label="Current Signal">
@@ -464,7 +520,7 @@
             </section>
             <section class="llm-card llm-attention-card" aria-labelledby="llmAttentionTitle">
               <div class="llm-card-head">
-                <h3 id="llmAttentionTitle">Self-attention</h3>
+                <h3 id="llmAttentionTitle">Attention demo</h3>
                 <button id="llmTour" type="button" aria-pressed="false">Auto-Tour</button>
               </div>
               <div id="llmHeads" class="llm-heads" role="group" aria-label="Attention head">
@@ -485,12 +541,13 @@
                 <canvas
                   id="llmCanvas"
                   tabindex="0"
-                  aria-label="Live self-attention map"
+                  aria-label="Illustrative self-attention map with hand-set rules"
                   aria-describedby="llmAttentionSummary"
                   >Select a token above to inspect its strongest connections.</canvas
                 >
               </div>
               <p id="llmAttentionSummary" class="llm-explainer"></p>
+              <p class="llm-explainer">These heads use hand-set rules to illustrate attention. They don’t set the next-word odds.</p>
             </section>
             <section class="llm-card llm-prediction-card" aria-labelledby="llmNextTitle">
               <div class="llm-card-head">
@@ -499,7 +556,7 @@
                   type="button"
                   id="llmForkToggle"
                   aria-pressed="false"
-                  title="Compare low-temperature greedy decoding against high-temperature creative sampling"
+                  title="Sample at two temperatures with the same random draws"
                 >
                   Compare endings
                 </button>
@@ -508,7 +565,7 @@
                 <div class="llm-sliders">
                   <label for="llmTemp"
                     >Temperature <output id="llmTempValue" for="llmTemp">0.85</output>
-                    <input id="llmTemp" type="range" min="0.1" max="1.8" step="0.05" value="0.85" />
+                    <input id="llmTemp" type="range" min="0.1" max="2" step="0.001" value="0.85" />
                   </label>
                   <label for="llmTopP"
                     >Top-P <output id="llmTopPValue" for="llmTopP">1.00</output>
@@ -521,28 +578,30 @@
                   cutoff.
                 </p>
                 <p class="llm-explainer">
-                  This tiny model gets its word choices from local examples. Its three attention heads use hand-set rules.
+                  The sampler scores choices using word patterns from local examples and topic keywords.
                 </p>
               </div>
               <div id="llmForkView" class="llm-fork-view" hidden>
-                <div class="llm-fork-track llm-fork-low" aria-label="Low temperature greedy branch">
+                <div class="llm-fork-track llm-fork-low" aria-label="Low temperature sample">
                   <div class="llm-fork-head">
-                    <span class="llm-fork-tag">Greedy · Temp 0.20</span>
+                    <span class="llm-fork-tag">Low · Temp 0.20</span>
                     <span id="llmForkLowEntropy" class="llm-fork-meta">–</span>
-                    <button type="button" id="llmForkUseLow" class="llm-fork-use">Inspect</button>
+                    <button type="button" id="llmForkUseLow" aria-label="Inspect low temperature sample" class="llm-fork-use">Inspect</button>
                   </div>
                   <p id="llmForkLowOut" class="llm-fork-out"></p>
                 </div>
-                <div class="llm-fork-track llm-fork-high" aria-label="High temperature creative branch">
+                <div class="llm-fork-track llm-fork-high" aria-label="High temperature sample">
                   <div class="llm-fork-head">
-                    <span class="llm-fork-tag">Creative · Temp 1.40</span>
+                    <span class="llm-fork-tag">High · Temp 1.40</span>
                     <span id="llmForkHighEntropy" class="llm-fork-meta">–</span>
-                    <button type="button" id="llmForkUseHigh" class="llm-fork-use">Inspect</button>
+                    <button type="button" id="llmForkUseHigh" aria-label="Inspect high temperature sample" class="llm-fork-use">Inspect</button>
                   </div>
                   <p id="llmForkHighOut" class="llm-fork-out"></p>
                 </div>
-                <p id="llmForkSummary" class="llm-explainer">
-                  Same prompt, two samplers. Highlighted words mark where Creative diverges from Greedy.
+                <p class="llm-explainer">Both samples use Top-P 1.00 and the same random draws. Bits measure uncertainty at the first pick.</p>
+                <div id="llmTrials" hidden></div>
+                <p id="llmForkSummary" class="llm-explainer" role="status">
+                  Both samples start from the same prompt. They can match.
                 </p>
               </div>
               <div class="llm-actions">
@@ -956,6 +1015,6 @@
     </dialog>
 
     <div id="toast" role="status" aria-live="polite" class="toast"></div>
-    <script type="module" src="assets/main.js?v=pocketmix1"></script>
+    <script type="module" src="assets/main.js?v=missions1"></script>
   </body>
 </html>

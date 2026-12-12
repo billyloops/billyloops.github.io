@@ -1,5 +1,5 @@
-import { labs, readEntries } from './notebook-store.js';
-import { addEntries, makeBackup, maxBytes, parseBackup, reviewBackup } from './notebook-backup.js';
+import { labs, readEntries } from './notebook-store.js?v=paired1';
+import { addEntries, makeBackup, maxBytes, parseBackup, reviewBackup } from './notebook-backup.js?v=paired1';
 
 const count = n => n + (n === 1 ? ' entry' : ' entries');
 const date = new Intl.DateTimeFormat('en-US', {month: 'short', day: 'numeric', year: 'numeric'});

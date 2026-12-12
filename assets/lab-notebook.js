@@ -1,4 +1,4 @@
-import { labs, readEntries, writeEntry, removeEntry } from './notebook-store.js';
+import { labs, readEntries, writeEntry, removeEntry } from './notebook-store.js?v=paired1';
 
 function element(tag, className, text) {
   const item = document.createElement(tag);
@@ -145,7 +145,7 @@ export function initNotebook(dialog, {sync, restore, openQuick}) {
     }
     const request = ++viewRequest;
     try {
-      const {showComparison} = await import('./notebook-compare.js');
+      const {showComparison} = await import('./notebook-compare.js?v=paired1');
       if (request !== viewRequest || book.hidden) return;
       returnFocus = button;
       returnScroll = dialog.scrollTop;
@@ -172,7 +172,7 @@ export function initNotebook(dialog, {sync, restore, openQuick}) {
   transfer.addEventListener('click', async () => {
     const request = ++viewRequest;
     try {
-      const {openBackup} = await import('./notebook-backup-view.js');
+      const {openBackup} = await import('./notebook-backup-view.js?v=paired1');
       if (request !== viewRequest || book.hidden) return;
       const top = dialog.scrollTop;
       book.classList.add('backing-up');
@@ -207,7 +207,7 @@ export function initNotebook(dialog, {sync, restore, openQuick}) {
   async function shareEntry(entry, trigger) {
     const request = ++viewRequest;
     try {
-      const {showDiscovery} = await import('./notebook-discovery.js?v=prism1');
+      const {showDiscovery} = await import('./notebook-discovery.js?v=paired1');
       if (request !== viewRequest || book.hidden) return;
       const top = dialog.scrollTop;
       closeDiscovery = (closing = false) => {

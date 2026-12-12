@@ -1,4 +1,4 @@
-import { validRun } from './notebook-store.js';
+import { validRun } from './notebook-store.js?v=paired1';
 
 // Share only the visible prompt and controls. Prefix/suffix lengths recover the
 // reset point and highlighted sample without putting hidden text in a link.
