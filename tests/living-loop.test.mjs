@@ -188,7 +188,7 @@ test('browser modules link with all named exports and no third-party dependencie
     console.log(JSON.stringify([...graph.keys()]));
   `, ...entries], {cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe']});
   const paths = new Set(JSON.parse(linked));
-  for (const name of ['studio','score','mixer','playback','quick-labs','lab','cmd-palette','lab-notebook','ai-pulse',
+  for (const name of ['studio','hand','hand-light','hand-mesh','hand-rig','score','mixer','playback','quick-labs','lab','cmd-palette','lab-notebook','ai-pulse',
     'pulse-archive','notebook-compare','notebook-backup','notebook-discovery',
     'llm-lab','evolve-lab','swarm-lab','slam-lab','ik-lab']) {
     assert.ok(paths.has('assets/' + name + '.js'), 'Unreachable module ' + name);

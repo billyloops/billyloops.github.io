@@ -1,0 +1,175 @@
+import { pose, jointCount, lighting } from './hand-rig.js';
+import { geometry } from './hand-mesh.js';
+import { vertex, fragment } from './hand-light.js';
+
+// Only the small palette of joint transforms changes each frame. The mesh
+// and the existing hero photograph are each uploaded once per GL context.
+function prepare(gl, image) {
+  const program = gl.createProgram();
+  for (const [type, source] of [
+    [gl.VERTEX_SHADER, vertex],
+    [gl.FRAGMENT_SHADER, fragment],
+  ]) {
+    const shader = gl.createShader(type);
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    gl.attachShader(program, shader);
+    gl.deleteShader(shader);
+  }
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+    gl.deleteProgram(program);
+    return null;
+  }
+  gl.useProgram(program);
+  const mesh = geometry();
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, mesh, gl.STATIC_DRAW);
+  for (let i = 0; i < 3; i++) {
+    gl.enableVertexAttribArray(i);
+    gl.vertexAttribPointer(i, 4, gl.FLOAT, false, 48, i * 16);
+  }
+  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  for (const edge of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T])
+    gl.texParameteri(gl.TEXTURE_2D, edge, gl.CLAMP_TO_EDGE);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+  gl.generateMipmap(gl.TEXTURE_2D);
+  gl.uniform1i(gl.getUniformLocation(program, 'art'), 0);
+  const light = gl.getUniformLocation(program, 'light');
+  const matrices = gl.getUniformLocation(program, 'joints[0]');
+  const transforms = new Float32Array(jointCount * 16);
+  const count = mesh.length / 12;
+  gl.enable(gl.DEPTH_TEST);
+  gl.depthFunc(gl.LEQUAL);
+  if (gl.getError() !== gl.NO_ERROR) return null;
+
+  return (width, height, t, drift, power, reach) => {
+    const canvas = gl.canvas;
+    if (canvas.width !== width || canvas.height !== height) {
+      canvas.width = width;
+      canvas.height = height;
+    }
+    gl.viewport(0, 0, width, height);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.uniformMatrix4fv(matrices, false, pose(transforms, t, drift, power, reach));
+    gl.uniform4fv(light, lighting(t, drift, power, reach));
+    gl.drawArrays(gl.TRIANGLES, 0, count);
+  };
+}
+
+export async function createHand(art, loop, wake) {
+  const image = art.querySelector('img');
+  if (!image) return null;
+  if (image.decode) await image.decode();
+  if (!image.naturalWidth) return null;
+  const canvas = document.createElement('canvas');
+  canvas.className = 'hand';
+  canvas.setAttribute('aria-hidden', 'true');
+  const gl = canvas.getContext('webgl2', { alpha: true, antialias: true, powerPreference: 'low-power' });
+  if (!gl) return createFilm(art, loop);
+  let draw;
+  try {
+    draw = prepare(gl, image);
+  } catch {
+    return createFilm(art, loop);
+  }
+  if (!draw) return createFilm(art, loop);
+  loop.after(canvas);
+  const hide = () => art.classList.remove('articulated');
+  canvas.addEventListener('webglcontextlost', (event) => {
+    event.preventDefault();
+    draw = null;
+    hide();
+  });
+  canvas.addEventListener('webglcontextrestored', () => {
+    try {
+      draw = prepare(gl, image);
+      wake();
+    } catch {
+      hide();
+    }
+  });
+  return {
+    hide,
+    paint(t, drift, power, reach) {
+      if (!draw) return;
+      try {
+        draw(loop.width, loop.height, t, drift, power, reach);
+        if (!art.classList.contains('articulated')) {
+          if (gl.getError() !== gl.NO_ERROR || gl.isContextLost()) return;
+          art.classList.add('articulated');
+        }
+      } catch {
+        draw = null;
+        hide();
+      }
+    },
+  };
+}
+
+// No WebGL2: use a silent 9.6 s render of the same rig. The upper and lower
+// halves contain color and inverse alpha. One synchronized decode lets the
+// live ribbon pass behind the fingers without a per-pixel JavaScript loop.
+function createFilm(art, loop) {
+  if (navigator.connection?.saveData) return null;
+  const video = document.createElement('video');
+  video.muted = video.defaultMuted = video.playsInline = video.loop = true;
+  video.preload = 'none';
+  video.src = new URL('./hand-motion.mp4', import.meta.url).href;
+  const c = loop.getContext('2d');
+  const backdrop = c.createRadialGradient(387, 306, 0, 387, 306, 288);
+  backdrop.addColorStop(0, '#42160b');
+  backdrop.addColorStop(1, '#080809');
+  let requested = false,
+    failed = false;
+  function pause() {
+    if (!requested) return;
+    requested = false;
+    video.pause();
+  }
+  function hide() {
+    pause();
+    art.classList.remove('film-ready');
+  }
+  function fail() {
+    failed = true;
+    hide();
+  }
+  video.addEventListener('error', fail);
+  return {
+    pause,
+    hide,
+    paint(t, drift, energy, reach) {
+      if (failed) return;
+      if (!requested) {
+        requested = true;
+        video.play().catch((error) => {
+          if (error.name !== 'AbortError') fail();
+        });
+      }
+      if (video.readyState < 2) return;
+      const w = video.videoWidth,
+        h = video.videoHeight / 2;
+      if (!w || !h) return;
+      c.save();
+      try {
+        const rate = Math.round((1 + reach * 0.3 + energy * 0.15) * 10) / 10;
+        if (video.playbackRate !== rate) video.playbackRate = rate;
+        c.globalCompositeOperation = 'destination-over';
+        c.fillStyle = backdrop;
+        c.fillRect(0, 0, 900, 600);
+        c.globalCompositeOperation = 'multiply';
+        c.drawImage(video, 0, h, w, h, 0, 200, 900, 400);
+        c.globalCompositeOperation = 'screen';
+        c.drawImage(video, 0, 0, w, h, 0, 200, 900, 400);
+        art.classList.add('film-ready');
+      } catch {
+        fail();
+      } finally {
+        c.restore();
+      }
+    },
+  };
+}

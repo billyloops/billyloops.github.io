@@ -221,8 +221,23 @@
   inset: 0;
   pointer-events: none;
 }
-.studio .art canvas {
+.studio #loop {
   mix-blend-mode: screen;
+}
+.studio .art.film-ready #loop {
+  mix-blend-mode: normal;
+}
+.studio .hand, .studio .art.articulated img, .studio .art.film-ready img {
+  visibility: hidden;
+}
+.studio .art.articulated {
+  background: radial-gradient(circle at 43% 51%, #42160b, #080809 53%);
+}
+.studio .art.articulated .hand {
+  visibility: visible;
+}
+.studio .art #activate {
+  z-index: 1;
 }
 .studio #activate {
   position: absolute;
