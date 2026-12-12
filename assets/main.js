@@ -1,5 +1,5 @@
 import { initEngagement } from './engagement.js?v=1';
-import { initMissions, readMission } from './missions.js?v=missions4';
+import { initMissions, readMission } from './missions.js?v=missions5';
 import { initLab } from './lab.js?v=paired1';
 import { readReplay } from './discovery-link.js?v=paired1';
 import { initLabShare, syncLabShareLinks } from './lab-share.js?v=paired1';

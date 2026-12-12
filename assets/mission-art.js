@@ -1,7 +1,7 @@
 // Small canvas illustrations. Physics and model weights only load when a mission opens.
 import {rng, dot, stroke, halo} from './loop-art.js?v=cobalt1';
 import {SIZE, toPixels} from './sketch-pixels.js';
-import {paint as walk} from './walk-art.js';
+import {paint as walk, portraitReady} from './walk-art.js?v=pocket1';
 import {arena} from './duel-art.js';
 const {sin,cos,PI}=Math;
 const tau=2*PI;
@@ -217,7 +217,7 @@ export function drawMission(c,id,t) {
   else if(id==='walk') {
     const a=t*4.3;
     c.save();c.translate(0,-20);
-    walk(c,{x:2.1+t*.15%1.65,phase:t%1,feet:[-1,1].map(d=>[d*.26*cos(a),Math.max(0,d*.14*sin(a))])});
+    walk(c,{x:2.1+t*.15%1.65,phase:(a/PI)%1,feet:[-1,1].map(d=>[-d*.26*cos(a),Math.max(0,d*.14*sin(a))])});
     halo(c,480,376,86,'#ffbb6245');
     c.restore();
   } else if(id==='duel') {
@@ -250,6 +250,8 @@ export function previewCards(cards,motion){
     wake();
   });
   cards.forEach((card,i)=>{paint(i);observer?.observe(card)});
+  const walker=cards.findIndex(card=>card.dataset.mission==='walk');
+  if(walker>=0)portraitReady.then(()=>paint(walker));
   document.addEventListener('visibilitychange',wake);
   document.addEventListener('close',wake,true);
   new MutationObserver(wake).observe(document.body,{attributeFilter:['class']});

@@ -1,8 +1,8 @@
 import {poseAt,trial,trainer} from './walk-model.js';
-import {paint} from './walk-art.js';
+import {paint,portraitReady} from './walk-art.js?v=pocket1';
 
 const titles={
-  play:['First steps at sunset.','Walk 4 metres and stay upright for 16 steps. Train Billy by keeping the best walker from each generation.'],
+  play:['First steps at sunset.','Help Pocket Billy walk 4 meters in 16 steps. Each generation keeps the best stride.'],
   discover:['Give Billy a push.','Will the fastest walker survive a gust on step 7? Compare generations on the same course.'],
   engineer:['Build a steadier stride.','Try your own controller in the wind. Adjust the target pace and how strongly Billy corrects for speed.'],
 };
@@ -14,7 +14,7 @@ const html=`
   <div class="walk-layout">
     <div>
       <div class="walk-stage">
-        <canvas width="960" height="474" aria-label="Billy walking toward the four metre flag at sunset"></canvas>
+        <canvas width="960" height="474" aria-label="Pocket Billy in his cobalt hoodie walking toward the four-meter flag at sunset"></canvas>
         <span></span>
       </div>
       <div class="walk-transport">
@@ -133,5 +133,6 @@ export function mount(root,api){
   el('more').onclick=()=>custom()?api.next():api.go(mode==='play'?'discover':'engineer');
   view('play');
   t=0;pause();draw();
+  portraitReady.then(()=>{if(ctx.canvas.isConnected)draw();});
   return {view,pause,destroy:pause};
 }

@@ -448,7 +448,7 @@ def build_llms_txt(signal: dict, pulse: dict | None = None) -> str:
 - [Fool the Hand](https://billyloops.com/#mission=hand) teaches shortcut learning with a one-question classifier.
 - [Neural Racing](https://billyloops.com/#mission=racing) tests evolved neural controllers on two courses.
 - [Sketch Sense](https://billyloops.com/#mission=sketch) shows how a neural network classifies a sketch as you draw.
-- [Teach Billy to Walk](https://billyloops.com/#mission=walk) — Train a robot to stay upright as it walks.
+- [Teach Billy to Walk](https://billyloops.com/#mission=walk) — Help Pocket Billy stay upright as he walks through a gust of wind.
 - [AI Playground](https://billyloops.com/#mission=playground) — Teach a classifier with your own examples on a star map.
 - [Human vs. AI](https://billyloops.com/#mission=duel) — Dodge a scanner that learns your habits over nine rounds.
 

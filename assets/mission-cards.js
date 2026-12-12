@@ -1,5 +1,6 @@
 import {copyText} from './clipboard.js';
-import {drawMission} from './mission-art.js?v=3';
+import {drawMission} from './mission-art.js?v=4';
+import {portraitReady} from './walk-art.js?v=pocket1';
 
 // Keep challenge URLs independent of the current query, settings and notebook.
 const missions = {
@@ -223,7 +224,6 @@ export function openResultCard({id,title,summary,onShare}) {
       },'image/png');
     } catch {unavailable();}
   };
-  if (document.fonts) document.fonts.ready.then(render,render);
-  else render();
+  Promise.all([document.fonts?.ready,id==='walk' && portraitReady]).then(render,render);
   return dialog;
 }

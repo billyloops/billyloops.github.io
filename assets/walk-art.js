@@ -13,47 +13,106 @@ function fade(c,y,h,colors){
   const g=c.createLinearGradient(0,y,0,y+h);
   colors.forEach((s,i)=>g.addColorStop(i/(colors.length-1),s));return g;
 }
+// Use the same transparent portrait as the hero, including its original face
+// and infinity hoodie. Decode once across the gallery, game and PNG export.
+const portrait = typeof Image === 'function' ? new Image() : null;
+export const portraitReady = new Promise(resolve => {
+  if (!portrait) return resolve(false);
+  portrait.onload = () => resolve(true);
+  portrait.onerror = () => resolve(false);
+  portrait.src = 'assets/pocket-billy.webp?v=relaxed1';
+});
+
+function oval(c,x,y,rx,ry,fill){
+  c.beginPath();c.ellipse(x,y,rx,ry,0,0,2*PI);c.fillStyle=fill;c.fill();
+}
+function fabric(c,x,y,u,v,w,colors,outline=true){
+  const d=Math.max(1,Math.hypot(u-x,v-y)), dx=(v-y)*w/(2*d), dy=(x-u)*w/(2*d);
+  const g=c.createLinearGradient(x-dx,y-dy,x+dx,y+dy);
+  colors.forEach((color,i)=>g.addColorStop(i/(colors.length-1),color));
+  if(outline)line(c,x,y,u,v,'#050d22',w+1.8);
+  line(c,x,y,u,v,g,w);
+}
+function sneaker(c,x,y,lift,far){
+  c.save();c.translate(x,y);
+  c.rotate(-lift*.15);
+  c.beginPath();c.moveTo(-14,-7);c.quadraticCurveTo(-13,-14,-6,-12);
+  c.lineTo(6,-12);c.quadraticCurveTo(10,-6,18,-5);
+  c.quadraticCurveTo(26,-4,25,5);c.lineTo(21,9);
+  c.lineTo(-12,9);c.quadraticCurveTo(-16,3,-14,-7);c.closePath();
+  c.fillStyle=fade(c,-12,21,far?['#2443a3','#0a215c','#111938']:['#4383ff','#0c38c0','#071c70']);
+  c.fill();c.strokeStyle='#081029';c.lineWidth=2;c.stroke();
+  const white=far?'#929cc1':'#fffaff';
+  bar(c,-14,3,40,7,white,3);
+  line(c,-10,8,22,8,far?'#687093':'#b2bbd9',1.6);
+  for(let i=0;i<3;i++)line(c,4+3*i,-9+3*i,10+3*i,-10+3*i,white,1.6);
+  line(c,-11,-5,-10,0,'#68baff',2);c.restore();
+}
+function jeans(c,i,foot,hip){
+  const x=i?-10:10, px=108*foot[0], py=-10-108*foot[1];
+  // Bend the knee forward between the hip and the simulated ankle.
+  const dx=px-x, dy=py-hip, d=Math.max(1,Math.hypot(dx,dy));
+  const bend=Math.sqrt(Math.max(0,40.5**2-d*d/4))/d;
+  const mx=x+dx*.5+dy*bend, my=hip+dy*.5-dx*bend;
+  const cloth=i?['#2a4978','#11182c','#262634','#363440','#101022']:
+    ['#182544','#0a0c19','#141622','#262435','#100e21'];
+  fabric(c,x,hip, mx,my,29,cloth);
+  fabric(c,mx,my,px,py-12,23,cloth,false);
+  sneaker(c,px,py,foot[1]/.135,!i);
+  line(c,mx-8,my+2,mx+5,my-2,'#77759455',2);
+  line(c,px-10,py-12,px+6,py-12,'#535673',1.5);
+}
+function sleeve(c,i,swing,tilt){
+  const x=i?-26:26, y=-58;
+  const angle=(i?-.04:.08)+swing+tilt*.65;
+  const ex=x+32*sin(angle),ey=y+32*cos(angle);
+  const fx=ex+27*sin(angle+.56),fy=ey+27*cos(angle+.56);
+  const blue=i?['#57cdff','#1c65f6','#073fd3','#072393','#04114d']:
+    ['#4073fc','#153bc4','#082990','#071859','#030d3d'];
+  fabric(c,x,y,ex,ey,24,blue);
+  fabric(c,ex,ey,fx,fy,21,blue,false);
+  c.save();c.translate(fx,fy);c.rotate(-angle-.56);
+  oval(c,0,11,9.7,12,'#32101b');
+  oval(c,0,11,9,11,fade(c,0,22,['#a23e1a','#ffb475','#e5844e','#984127']));
+  for(let j=0;j<3;j++)line(c,-5+j*4,15,-5+j*4,19,'#9c402696',1);
+  oval(c,6,9,4.5,6,'#ffb777');
+  bar(c,-11,-4,22,9,'#061559',4);
+  bar(c,-10,-3,20,7,fade(c,-3,7,['#0d4fee','#072189']),3);
+  for(let j=-8;j<=8;j+=3)line(c,j,-2,j,3,'#587aff88',1);
+  c.restore();
+}
+function hoodie(c){
+  c.save();c.scale(.31,.31);c.translate(-192,-495);
+  // Exclude the arms and crossed legs in the static pose.
+  c.beginPath();c.moveTo(0,0);c.lineTo(420,0);c.lineTo(420,246);
+  c.lineTo(306,250);c.quadraticCurveTo(326,270,308,321);c.lineTo(284,367);
+  c.lineTo(283,414);c.lineTo(301,455);c.lineTo(278,510);
+  c.lineTo(168,498);c.lineTo(108,458);c.lineTo(105,407);
+  c.lineTo(101,300);c.quadraticCurveTo(102,268,132,255);
+  c.lineTo(0,241);c.closePath();c.clip();
+  c.drawImage(portrait,0,0);
+  c.restore();
+}
 export function paintBilly(c,x,floorY,scale=1,pose={}){
   const {feet=[[-.27,0],[.31,.07]],tilt=0,phase=.42}=pose;
   c.save();c.translate(x,floorY);c.scale(scale,scale);c.lineCap='round';
-  const hip=-89-4*sin(PI*phase)+24*abs(tilt);
-  function leg(i){
-    const px=feet[i][0]*108, py=-10-feet[i][1]*108;
-    const d=Math.hypot(px,py-hip);
-    const k=Math.sqrt(Math.max(0,46*46-d*d/4))/d;
-    const mx=px/2+(py-hip)*k, my=(py+hip)/2-px*k;
-    const tint=i?'#4279ff':'#263e90';
-    line(c,0,hip,mx,my,'#070e27',25);line(c,mx,my,px,py,'#070e27',20);
-    line(c,0,hip,mx,my,tint,18);line(c,mx,my,px,py,tint,14);
-    dot(c,mx,my,12,'#101937');dot(c,mx,my,7,i?ice:'#4a82aa');
-    bar(c,px-10,py-6,35,15,'#101a44',8);bar(c,px-11,py+5,38,5,i?'#ffd9bb':amber,4);
+  c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
+  const hip=-87-3*sin(PI*phase)+22*abs(tilt);
+  oval(c,4,1,44,4,'#02061594');
+  if(!portrait?.naturalWidth){
+    c.fillStyle='#fff';c.font='bold 16px sans-serif';c.textAlign='center';
+    c.fillText('Pocket Billy',0,-80);c.restore();return;
   }
-  leg(0);leg(1);
-  c.translate(0,hip);c.rotate(tilt+.045);
-  const blue=fade(c,-115,100,['#adebff','#477dff','#1846ea','#102b85']);
-  function arm(i){
-    c.save();c.translate(i? -12:17,-43);
-    c.rotate((feet[i][0]-feet[1-i][0])*1.07+tilt*.6);
-    line(c,0,0,0,29,'#0e143c',20);line(c,0,29,14,47,'#131e47',19);
-    line(c,0,0,0,25,i?'#417eff':'#29397a',13);line(c,0,29,14,47,i?'#bacfff':'#476aba',11);
-    dot(c,0,0,12,'#0d194a');dot(c,0,0,7,amber);dot(c,14,48,10,'#081333');c.restore();
-  }
-  arm(0);
-  bar(c,-27,-60,55,63,'#0b1440',18);bar(c,-25,-60,52,53,blue,15);
-  line(c,9,-29,20,-31,ice,4);
-  bar(c,-18,-62,47,10,'#ff8e4a',6);
-  line(c,-14,-108,-21,-134,'#9ed7ff',4);dot(c,-21,-134,7,amber);
-  bar(c,-38,-121,87,64,'#10277a',27);bar(c,-36,-121,84,61,blue,25);
-  bar(c,-16,-111,69,44,'#080e26',19);bar(c,-10,-108,55,9,'#354471',8);
-  dot(c,-28,-87,14,'#172758');dot(c,-28,-87,10,amber);dot(c,-28,-87,6,'#262d57');
-  c.shadowBlur=11;c.shadowColor=ice;
-  for(const eye of [11,38]){
-    if(tilt){line(c,eye-4,-95,eye+4,-84,amber,4);line(c,eye+4,-95,eye-4,-84,amber,4);}
-    else bar(c,eye-4,-98,8,18,ice,4);
-  }
-  c.shadowBlur=0;arm(1);c.restore();
+  jeans(c,0,feet[0],hip);
+  oval(c,0,hip+1,25,17,'#11111f');
+  jeans(c,1,feet[1],hip);
+  c.translate(0,hip);c.rotate(tilt+.025);
+  const arm=Math.max(-.85,Math.min(.85,(feet[0][0]-feet[1][0])*1.55));
+  sleeve(c,0,-arm,tilt);
+  hoodie(c);
+  sleeve(c,1,arm,tilt);
+  c.restore();
 }
-
 export function paint(c,p,inspect,gust){
   const W=960,H=474,y=383,metre=141,start=189-Math.max(0,p.x-1.7)*metre;
   c.save();
