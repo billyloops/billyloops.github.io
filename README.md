@@ -21,17 +21,25 @@ python -B -m unittest discover -s tests -p 'test_*.py'
 
 | Area | Entry points | Behavior |
 | --- | --- | --- |
-| Homepage | `index.html`, `assets/main.js`, `assets/studio.js` | Navigation, settings, field notes and local quick results. The animated loop and studies are drawn by `assets/loop-art.js`. |
+| Homepage | `index.html`, `assets/main.js`, `assets/studio.js` | Navigation, settings, field notes and local quick results. The animated loop is drawn by `assets/palm-loop.js` and the studies by `assets/loop-art.js`. |
+| Mechanical hand | `assets/hand.js`, `hand-rig.js`, `hand-mesh.js`, `hand-light.js` | A WebGL 2 rig uses the existing hand image for the metal finish. The fingers follow the wrist, pointer, touch and music. Ambient motion turns the hand and ribbon on or off together. |
 | Music | `assets/score.js` | “Afterimage” fades in when the browser allows autoplay. Otherwise choose **Play music**. Mute and zero volume keep the next visit quiet. Settings offer independent music and effects, a volume slider and an alternate MP3. If the browser cannot start or interrupts playback, choose **Retry sound**. |
 | Quick experiments | `assets/quick-labs.js`, `assets/quick-sim.js` | Four swarm courses rotate on Mondays at midnight UTC. Version 1 links encode only a course number and spacing. Keep the v1 seed, rules and layouts stable. |
 | Full labs | `assets/lab.js`, `assets/lab-notebook.js`, `assets/lab-share.js` | Loads simulations on demand. The full notebook supports backup and restore. Quick results use separate browser storage and stay outside those backups. |
 | News | `assets/ai-pulse.js`, `assets/pulse-archive.js`, `assets/rally.js` | Current and archived stories use the same action selector. When a lab doesn't fit, a question helps visitors assess the source. |
 | Scheduled updates | `scripts/signal_loop.py` | The six-hour workflow owns the feeds and regenerates the public identity files. Edit its templates to keep future updates consistent. |
 
+## Hand rendering
+
+The 9.6-second gesture shares the ribbon clock. Positions use pixels in the original 1536 × 1024 artwork, with positive Z facing the viewer. Each hinge transforms its descendants. The forearm rolls first, then the wrist tilts. `palmFrame` projects a point on the palm to place the light source and the center of the loop. Keep the pivot coordinates and their corresponding metal shells aligned.
+
+Browsers without WebGL 2 can use `hand-motion.mp4`, a silent 30 fps rendering of the gesture. Its top half stores color and its bottom half stores the inverse opacity mask. The canvas draws both over the lower two thirds of the composition so the live ribbon passes behind the fingers. The ribbon follows the video clock on this fallback path. Re-render the clip whenever the idle pose, geometry or lighting changes. With motion disabled, neither renderer starts. With data saving enabled and no WebGL 2, the hand stays still.
+
 ## Browser checks before release
 
 - Open [the fixed course](http://127.0.0.1:8000/#challenge=swarm-v1.0.46). Run at 46% for 51/52, then 42% for 52/52. Save a result, open the portrait card and retry from the notebook.
 - Switch between all five full labs. Test a prompt replay, a snapshot and the full notebook backup preview. Confirm browser Back returns to the launch area.
+- Watch one full hand cycle, move the pointer over the palm, tap the fingers and open Swarm from the ribbon. Turn Ambient motion off and reload. The original hand should appear without any movement.
 - Try the menu, command search, sound, motion pause and Hidden Bounce. Check with reduced motion enabled before loading.
 - Open [AI Pulse](http://127.0.0.1:8000/#pulse), filter the stories and check the briefing duration. Search [past briefings](http://127.0.0.1:8000/#pulse-archive) and open [research picks](http://127.0.0.1:8000/#signal).
 - Test audio, saving a PNG and both clip shapes on a physical phone. Clip export requires canvas stream capture and a compatible MediaRecorder format. A visitor’s prompt can appear in a shared full-lab link. Saved notes stay private.

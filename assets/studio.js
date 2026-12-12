@@ -1,6 +1,7 @@
 import { initMixer } from './mixer.js';
 import { initQuickLabs } from './quick-labs.js';
-import { seedArt, colors, thumb } from './loop-art.js';
+import { seedArt } from './palm-loop.js';
+import { colors, thumb } from './loop-art.js';
 import { loopAudio as audio } from './score.js?v=audio2';
 import { copyText } from './clipboard.js';
 
@@ -150,12 +151,26 @@ export function initStudio({ openFull, openFullBook, openSignal, notify, onMotio
     hover = -1,
     aim = [0, 0],
     drift = [0, 0],
-    pulse = 0;
+    pulse = 0,
+    reach = 0,
+    target = 0,
+    tapUntil = 0;
+  let hand, requested = false;
+  function loadHand() {
+    if (requested || !motion || !inHero || document.hidden) return;
+    requested = true;
+    import('./hand.js')
+      .then(({ createHand }) => createHand(art, loop, wake))
+      .then((renderer) => { hand = renderer; wake(); })
+      .catch(() => { /* The original still and moving loop work independently. */ });
+  }
   function paintHero() {
     let c = loopCtx;
     c.setTransform(loop.width / 900, 0, 0, loop.height / 600, 0, 0);
     c.clearRect(0, 0, 900, 600);
-    seedArt(c, t, drift, pulse);
+    const palm = motion ? hand?.frame(t, drift, pulse, reach) : undefined;
+    seedArt(c, t, drift, pulse, reach, palm);
+    if (motion && inHero && !document.hidden && !$('dialog[open]')) hand?.paint(t, drift, pulse, reach);
   }
   function paintTile(i, v) {
     let c = cards[i].getContext('2d');
@@ -178,20 +193,34 @@ export function initStudio({ openFull, openFullBook, openSignal, notify, onMotio
   art.onpointermove = (e) => {
     if (!motion || e.pointerType === 'touch') return;
     let b = art.getBoundingClientRect();
+    target = 1;
     aim = [((e.clientX - b.x) / b.width) * 2 - 1, ((e.clientY - b.y) / b.height) * 2 - 1];
   };
-  art.onpointerleave = () => (aim = [0, 0]);
+  art.onpointerleave = () => { target = 0; aim = [0, 0]; };
+  // A brief closing gesture on contact. Scrolling and Release the swarm
+  // keep their native behavior, and the hand never captures the pointer.
+  art.addEventListener('pointerdown', () => {
+    if (motion) tapUntil = t + 0.56;
+  }, { passive: true });
+  art.addEventListener('pointercancel', () => { target = tapUntil = 0; });
   const shouldMove = () => motion && !document.hidden && !$('dialog[open]') && (inHero || hover >= 0);
   function step(clock) {
     frame = 0;
-    if (!shouldMove()) return;
+    if (!shouldMove()) {
+      hand?.pause?.();
+      return;
+    }
     let d = clock - previous;
     if (d >= 1000 / 30 - 1) {
       t += min(66, d) / 1000;
       previous = clock;
       drift = drift.map((a, i) => a + (aim[i] - a) * 0.14);
       pulse = pulse * 0.78 + audio.level() * 0.22;
-      if (inHero) paintHero();
+      if (inHero) {
+        loadHand();
+        reach += ((t < tapUntil ? 1.55 : target) - reach) * 0.13;
+        paintHero();
+      }
       if (hover >= 0) paintTile(hover, t);
     }
     wake();
@@ -205,7 +234,9 @@ export function initStudio({ openFull, openFullBook, openSignal, notify, onMotio
     document.documentElement.classList.toggle('still', !on);
     document.body.classList.toggle('motion-paused', !on);
     if (!on) {
-      drift = [0, 0];
+      hand?.hide();
+      target = reach = tapUntil = 0;
+      aim = drift = [0, 0];
       pulse = 0;
       t = 1;
       paintHero();
@@ -215,6 +246,7 @@ export function initStudio({ openFull, openFullBook, openSignal, notify, onMotio
   if ('IntersectionObserver' in window)
     new IntersectionObserver((es) => {
       inHero = es[es.length - 1].isIntersecting;
+      if (!inHero) hand?.pause?.();
       wake();
     }).observe(art);
   paintHero();
@@ -230,7 +262,10 @@ export function initStudio({ openFull, openFullBook, openSignal, notify, onMotio
     toggleAnimation(enabled());
     onMotion();
   });
-  document.addEventListener('visibilitychange', wake);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) hand?.pause?.();
+    else wake();
+  });
   document.addEventListener('close', wake, true);
   by('noteTabs').innerHTML = labs
     .map((l, i) => '<button style="--tint:' + colors[i] + '">' + l[0] + '</button>')

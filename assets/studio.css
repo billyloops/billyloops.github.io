@@ -221,15 +221,30 @@
   inset: 0;
   pointer-events: none;
 }
-.studio .art canvas {
+.studio #loop {
   mix-blend-mode: screen;
+}
+.studio .art.film-ready #loop {
+  mix-blend-mode: normal;
+}
+.studio .hand, .studio .art.articulated img, .studio .art.film-ready img {
+  visibility: hidden;
+}
+.studio .art.articulated {
+  background: radial-gradient(circle at 43% 51%, #42160b, #080809 53%);
+}
+.studio .art.articulated .hand {
+  visibility: visible;
+}
+.studio .art #activate {
+  z-index: 1;
 }
 .studio #activate {
   position: absolute;
-  top: 2%;
-  left: 12%;
-  width: 56%;
-  height: 52%;
+  top: 8%;
+  left: 28%;
+  width: 46%;
+  height: 50%;
   border-radius: 50%;
   cursor: pointer;
   display: grid;
@@ -239,6 +254,10 @@
   transform: none;
 }
 .studio #activate > span {
+  position: absolute;
+  top: 0;
+  white-space: nowrap;
+  pointer-events: none;
   display: flex;
   gap: 8px;
   align-items: center;
@@ -1200,7 +1219,7 @@ body {
 }
 
 body:not(.art-ready) #loop {
-  background: url(loop-first.webp) center/100% 100% no-repeat;
+  background: url(loop-first.webp?v=hand2) center/100% 100% no-repeat;
 }
 body:not(.art-ready) .tile canvas {
   background: url(labs-first.webp) 0 0/500% 100% no-repeat;
