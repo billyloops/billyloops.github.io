@@ -61,9 +61,9 @@ function makeDialog() {
   }
   function draw(t = 0) {
     const bg = g.createLinearGradient(0, 0, 0, 480);
-    bg.addColorStop(0, '#191617');
-    bg.addColorStop(0.34, '#39201e');
-    bg.addColorStop(1, '#9e4529');
+    bg.addColorStop(0, '#091224');
+    bg.addColorStop(0.34, '#10235d');
+    bg.addColorStop(1, '#204bbb');
     g.fillStyle = bg;
     g.fillRect(0, 0, 1008, 480);
     for (const y of [168, 208, 365, 449])
@@ -72,7 +72,7 @@ function makeDialog() {
           [0, y],
           [1008, y],
         ],
-        '#ffdfbd7d',
+        '#c6edff7d',
         y > 300 ? 5 : 3
       );
     for (const v of [-610, -451, 451, 610])
@@ -81,7 +81,7 @@ function makeDialog() {
           [504 + v * 0.4, 168],
           [504 + v, 449],
         ],
-        '#ffdfbd95',
+        '#c6edff95',
         4
       );
     stroke(
@@ -89,11 +89,11 @@ function makeDialog() {
         [504, 208],
         [504, 365],
       ],
-      '#ffdfbd71',
+      '#c6edff71',
       4
     );
     for (let i = 0; i < 800; i++) {
-      g.fillStyle = '#ffaf721a';
+      g.fillStyle = '#85b8ff1a';
       g.fillRect((i * 233) % 1007, 170 + ((i * i) % 279), 2.3, 1.6);
     }
     if (revealed) {
@@ -118,7 +118,7 @@ function makeDialog() {
     }
     const bx = x(t),
       by = position(t);
-    g.fillStyle = '#13040399';
+    g.fillStyle = '#030c2399';
     g.beginPath();
     g.ellipse(bx, floor(t), 24, 5, 0, 0, 7);
     g.fill();
@@ -155,12 +155,12 @@ function makeDialog() {
             [a, 0],
             [a, 480],
           ],
-          '#fb835990',
+          '#67acff90',
           3
         );
       g.textAlign = 'center';
       g.font = '600 29px monospace';
-      g.fillStyle = '#ff956b';
+      g.fillStyle = '#85cbff';
       g.fillText('HIDDEN', 504, 243);
     }
     g.fillStyle = '#f9f3dc48';
@@ -318,8 +318,8 @@ export function paintRallyCover(canvas) {
   const W = canvas.width,
     H = canvas.height;
   const bg = ctx.createLinearGradient(0, 0, W, H);
-  bg.addColorStop(0, '#ba4b26');
-  bg.addColorStop(1, '#52170e');
+  bg.addColorStop(0, '#2050d0');
+  bg.addColorStop(1, '#0d1d50');
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, W, H);
   let seed = 105;
@@ -342,15 +342,15 @@ export function paintRallyCover(canvas) {
   }
   ctx.save();
   ctx.translate(W / 2, H / 2);
-  grain(5500, W / 2, '#ffdba62c', '#22080333');
+  grain(5500, W / 2, '#bedcff2c', '#04092133');
   ctx.rotate(-0.38);
-  line(-480, -113, 480, -113, '#f5cead', 4.5);
-  line(-480, 113, 480, 113, '#f5cead', 4.5);
-  line(-163, -113, -163, 113, '#f5cead', 4.5);
-  line(-163, 0, 480, 0, '#f5cead', 4.5);
+  line(-480, -113, 480, -113, '#d3ebff', 4.5);
+  line(-480, 113, 480, 113, '#d3ebff', 4.5);
+  line(-163, -113, -163, 113, '#d3ebff', 4.5);
+  line(-163, 0, 480, 0, '#d3ebff', 4.5);
   for (let i = -58; i <= 58; i++) {
     const h = Math.sin(i * 1.5) ** 2 * Math.exp(-((Math.abs(i) - 28) ** 2 / 130)) * 93 + 4;
-    line(i * 5, -h, i * 5, h, '#ffdcbc9d', 1.8);
+    line(i * 5, -h, i * 5, h, '#d2daff9d', 1.8);
   }
   const light = ctx.createRadialGradient(-26, -33, 6, -8, -11, 83);
   light.addColorStop(0, '#faff9c');
@@ -358,7 +358,7 @@ export function paintRallyCover(canvas) {
   light.addColorStop(1, '#586518');
   ctx.shadowOffsetX = 7;
   ctx.shadowOffsetY = 21;
-  ctx.shadowColor = '#2208048a';
+  ctx.shadowColor = '#0207218a';
   ctx.shadowBlur = 18;
   ctx.beginPath();
   ctx.arc(0, 0, 62, 0, 2 * Math.PI);

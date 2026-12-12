@@ -140,6 +140,7 @@ test('all stylesheets, fonts and images resolve locally with real media headers'
       (attr(tag, 'property') === 'og:image' && attr(tag, 'content'));
     if (ref && !ref.startsWith('data:') && ref !== home) files.add(localFile(ref));
     if (attr(tag, 'poster')) files.add(localFile(attr(tag, 'poster')));
+    if (attr(tag, 'data-texture')) files.add(localFile(attr(tag, 'data-texture')));
   }
   for (const [, style] of html.matchAll(/<style\b[^>]*>([^]*?)<\/style>/gi)) css(style, home);
   const magic = {'.jpg':'ffd8ff', '.jpeg':'ffd8ff', '.webp':'52494646', '.png':'89504e47',
@@ -158,6 +159,7 @@ test('all stylesheets, fonts and images resolve locally with real media headers'
     if (ext === '.woff2') assert.equal(b.readUInt32BE(8), b.length);
   }
   assert.ok(files.has('assets/loop-hand.webp'));
+  assert.ok(files.has('assets/hand-rest.webp'));
 });
 
 test('browser modules link with all named exports and no third-party dependencies', () => {

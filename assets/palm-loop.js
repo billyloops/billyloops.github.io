@@ -1,22 +1,22 @@
-import { TAU, rng, dot, halo, stroke } from './loop-art.js';
+import { TAU, rng, dot, halo, stroke } from './loop-art.js?v=cobalt1';
 const { sin, cos, sqrt, PI, hypot, min, max } = Math;
 // Emit a bundle of glass fibers from the palm. The larger projection turns
 // with the wrist. A second, narrow helix of sparks rises from the socket.
-const stillPalm = { x: 458, y: 205, palmY: 395, roll: 0, pitch: 0 };
+const stillPalm = { x: 456.03, y: 209.44, palmY: 401.22, roll: -0.033, pitch: -0.08 };
 function emitter(c, height, t, power, rand) {
   c.save();
   c.translate(0, height);
   c.save();
   c.scale(1, 0.28);
-  halo(c, 0, 0, 112, '#ff4f0680');
-  halo(c, 0, 0, 65, '#ff873aa4');
-  halo(c, 0, -4, 33, '#ffe893de');
+  halo(c, 0, 0, 112, '#1544ff95');
+  halo(c, 0, 0, 65, '#298effb7');
+  halo(c, 0, -4, 33, '#8eeaffed');
   c.restore();
   // Light, tapered trails corkscrew out of the palm, then dissipate.
   const g = c.createLinearGradient(0, 0, 0, -height);
-  g.addColorStop(0, '#ffbd6580');
-  g.addColorStop(0.38, '#ff7a3930');
-  g.addColorStop(1, '#ff551600');
+  g.addColorStop(0, '#88dfff9b');
+  g.addColorStop(0.38, '#6582ff43');
+  g.addColorStop(1, '#875cff00');
   for (let j = 0; j < 7; j++) {
     const trail = [];
     for (let k = 0; k <= 56; k++) {
@@ -29,8 +29,8 @@ function emitter(c, height, t, power, rand) {
     const step = (t * 0.59 + j / 7) % 1;
     c.globalAlpha = (1 - step) ** 2;
     const [x, y] = trail[Math.floor(step * 56)];
-    halo(c, x, y, 7, '#ff701cab');
-    dot(c, x, y, 1.15, '#ffca83');
+    halo(c, x, y, 7, '#426affcc');
+    dot(c, x, y, 1.15, '#a0f2ff');
     c.globalAlpha = 1;
   }
   for (let j = 0; j < 130; j++) {
@@ -40,8 +40,8 @@ function emitter(c, height, t, power, rand) {
       x = radius * cos(a),
       y = -height * u + radius * 0.19 * sin(a);
     c.globalAlpha = (0.28 + rand() * 0.68) * (1 - u) * (0.8 + 0.18 * power);
-    if (j % 9 === 0) halo(c, x, y, 7, '#ff5817c0');
-    dot(c, x, y, 0.29 + rand() ** 3 * 1.3, j % 5 ? '#ff9d44' : '#fff3cc');
+    if (j % 9 === 0) halo(c, x, y, 7, '#354dffc0');
+    dot(c, x, y, 0.29 + rand() ** 3 * 1.3, j % 5 ? '#609bff' : '#dabaff');
   }
   c.restore();
 }
@@ -102,16 +102,19 @@ function spine(t, point, palm, power) {
   }
   return path;
 }
+function spark(x) {
+  return x < -85 ? '#2feaff' : x < 0 ? '#407bff' : x < 94 ? '#b177ff' : '#ff6fbc';
+}
 function flare(c, x, y, size) {
   c.save();
   c.translate(x, y);
   c.scale(size, size);
-  halo(c, 0, 0, 42, '#ff520763');
-  halo(c, 0, 0, 15, '#ff9c48cc');
-  halo(c, 0, 0, 6, '#fff5d2ff');
+  halo(c, 0, 0, 42, spark(x) + '77');
+  halo(c, 0, 0, 15, spark(x) + 'ce');
+  halo(c, 0, 0, 6, '#f1ffffff');
   c.rotate(0.12);
   c.scale(1, 0.045);
-  halo(c, 0, 0, 35, '#ffe5b499');
+  halo(c, 0, 0, 35, '#e0f1ffb5');
   c.restore();
 }
 export function seedArt(c, t = 0, point = [0, 0], power = 0, reach = 0, palm = stillPalm) {
@@ -129,32 +132,42 @@ export function seedArt(c, t = 0, point = [0, 0], power = 0, reach = 0, palm = s
       y = 188 * d * sin(a) + 6 * sin(t * 0.7 + i);
     const size = 0.28 + rand() ** 4 * 1.45;
     c.globalAlpha = (0.51 + 0.41 * sin(t * (0.4 + rand()) + i)) * (1 - d * d);
-    dot(c, x, y, size, i % 3 ? '#ff834d' : '#ffddaa');
-    if (size > 1.3) halo(c, x, y, 8, '#ff591f7a');
+    dot(c, x, y, size, i % 3 ? spark(x) : '#d4eeff');
+    if (size > 1.3) halo(c, x, y, 8, spark(x) + '89');
   }
   c.globalAlpha = 1;
-  halo(c, -103, 0, 175, '#ff44072b');
-  halo(c, 106, 0, 170, '#ff420329');
+  halo(c, -103, 0, 175, '#005fff32');
+  halo(c, 106, 0, 170, '#8e18ff31');
   const path = spine(t, point, palm, charge);
   c.lineJoin = 'round';
   c.lineCap = 'round';
+  // Different wavelengths sit on opposing faces of the glass.
+  // Move their join with the twist rather than washing the scene in one hue.
+  const split = 13 * sin(0.89 * t) + point[0] * 16;
+  const gradient = c.createLinearGradient(-163 + split, 45, 163 + split, -45);
+  gradient.addColorStop(0, '#16efff');
+  gradient.addColorStop(0.18, '#008dff');
+  gradient.addColorStop(0.37, '#1642ff');
+  gradient.addColorStop(0.52, '#6142ff');
+  gradient.addColorStop(0.7, '#9c20ff');
+  gradient.addColorStop(0.9, '#ff35be');
+  gradient.addColorStop(1, '#ff867a');
+  const rimInk = c.createLinearGradient(-160, -20, 160, 20);
+  rimInk.addColorStop(0, '#98fff7');
+  rimInk.addColorStop(0.45, '#5294ff');
+  rimInk.addColorStop(0.74, '#b871ff');
+  rimInk.addColorStop(1, '#ff99a6');
   // Draw the back pass first. The nearer bundle shadows it at the crossing.
   for (let f = 0; f < 2; f++) {
     const section = path.slice(f * steps, f * steps + steps + 1);
     const mid = section.map((p) => [p.x, p.y]);
     if (f) {
       c.globalCompositeOperation = 'source-over';
-      stroke(c, mid.slice(51, -51), '#310f099c', 28);
+      stroke(c, mid.slice(51, -51), '#060b328a', 28);
       c.globalCompositeOperation = 'lighter';
     }
-    c.globalAlpha = min(1, 0.76 + 0.13 * charge);
-    for (let j = 0; j < 6; j++) stroke(c, mid, '#ff37080a', 16 + j * 10);
-    const gradient = c.createLinearGradient(-169, 0, 169, 0);
-    gradient.addColorStop(0, '#ffb052');
-    gradient.addColorStop(0.28, '#ff581b');
-    gradient.addColorStop(0.49, '#ffad4b');
-    gradient.addColorStop(0.72, '#ff5915');
-    gradient.addColorStop(1, '#ffc373');
+    c.globalAlpha = 0.036 + 0.006 * charge;
+    for (let j = 0; j < 6; j++) stroke(c, mid, gradient, 16 + j * 10);
     for (let j = 0; j < 35; j++) {
       const off = j / 17 - 1;
       const rim = j === 0 || j === 34;
@@ -167,13 +180,18 @@ export function seedArt(c, t = 0, point = [0, 0], power = 0, reach = 0, palm = s
       });
       const light = rim || j % 8 === 0;
       c.globalAlpha = (0.77 + 0.2 * cos(0.81 * j + 1.7 * t)) * (f ? 1 : 0.76);
-      if (light) stroke(c, pts, '#ff421435', 4);
+      if (light) {
+        const intensity = c.globalAlpha;
+        c.globalAlpha *= 0.19;
+        stroke(c, pts, gradient, 4);
+        c.globalAlpha = intensity;
+      }
       if (!light) c.globalAlpha *= 0.43;
-      stroke(c, pts, rim ? '#ffdd98' : gradient, light ? 1.24 : 0.69);
+      stroke(c, pts, rim ? rimInk : gradient, light ? 1.24 : 0.69);
       const k = Math.floor((j * 47 + t * (34 + (j % 7))) % (steps * 2)) - f * steps;
-      if (k >= 0 && k < steps) stroke(c, pts.slice(k, k + 16), '#fffabd', 0.94);
+      if (k >= 0 && k < steps) stroke(c, pts.slice(k, k + 16), '#e4f6ff', 0.94);
     }
-    // A pair of thin, cooler fibers winds around the amber glass.
+    // Two fine traces wrap around the brighter core.
     for (let j = 0; j < 2; j++) {
       const pts = section.map((p) => {
         const a = 2 * p.a + t * 1.55 + j * 0.13,
@@ -183,7 +201,7 @@ export function seedArt(c, t = 0, point = [0, 0], power = 0, reach = 0, palm = s
       });
       c.globalAlpha = f ? 0.8 : 0.56;
       stroke(c, pts, '#578fff34', 3);
-      stroke(c, pts, j ? '#9794ff' : '#9fefff', j ? 0.54 : 1.03);
+      stroke(c, pts, j ? '#cdfaff' : rimInk, j ? 0.54 : 1.03);
     }
     for (let i = 0; i < 420; i++) {
       const k = ((rand() + t * 0.149) % 1) * steps,
@@ -197,8 +215,8 @@ export function seedArt(c, t = 0, point = [0, 0], power = 0, reach = 0, palm = s
       const x = p.x + (q.x - p.x) * fraction + p.sx * w + p.dx * d + r * (rand() - 0.5),
         y = p.y + (q.y - p.y) * fraction + p.sy * w + p.dy * d + r * (rand() - 0.5);
       c.globalAlpha = 0.34 + 0.53 * rand();
-      if (i % 26 === 0) halo(c, x, y, 6, '#ff5e0b9f');
-      dot(c, x, y, 0.25 + 0.96 * rand() ** 2, i % 4 ? '#ff781f' : '#ffdb99');
+      if (i % 26 === 0) halo(c, x, y, 6, spark(x) + 'a0');
+      dot(c, x, y, 0.25 + 0.96 * rand() ** 2, i % 4 ? spark(x) : '#dbeaff');
     }
     // Three light pulses follow the same closed spine through both passes.
     c.globalAlpha = 1;
@@ -210,8 +228,8 @@ export function seedArt(c, t = 0, point = [0, 0], power = 0, reach = 0, palm = s
         if (k < start || k >= start + steps) continue;
         const tail = mid.slice(max(0, k - start - 6), k - start + 1);
         c.globalAlpha = 0.76 * (1 - i / 6);
-        stroke(c, tail, '#ff7c2759', 6);
-        stroke(c, tail, '#fff0a6', 1.7);
+        stroke(c, tail, spark(path[k].x) + '59', 6);
+        stroke(c, tail, '#d6f5ff', 1.7);
       }
       c.globalAlpha = 1;
       if (head >= start && head < start + steps) {

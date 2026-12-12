@@ -1,9 +1,9 @@
 :is(#blQuick, #blQuickCard) {
-  --quick-tone: #78e4ff;
-  --quick-border: #ffffff25;
+  --quick-tone: var(--tone-swarm);
+  --quick-border: color-mix(in srgb, var(--quick-tone) 27%, #172238);
   color-scheme: dark;
-  color: #f6f4ef;
-  background: #111114;
+  color: var(--text-primary);
+  background: radial-gradient(ellipse 78% 42% at 12% -12%, color-mix(in srgb, var(--quick-tone) 14%, #0e1320), #0e1320);
   font-family: Inter, system-ui, sans-serif;
   width: min(702px, calc(100% - 24px));
   max-width: none;
@@ -13,14 +13,14 @@
   margin: auto;
   border-radius: 23px;
   border: 1px solid var(--quick-border);
-  box-shadow: 0 24px 110px #0009;
+  box-shadow: 0 24px 110px #0009, 0 0 66px color-mix(in srgb, var(--quick-tone) 8%, transparent);
   overflow: auto;
   overscroll-behavior: contain;
   text-align: left;
   user-select: text;
 }
 :is(#blQuick, #blQuickCard)::backdrop {
-  background: #020204ca;
+  background: #030817c9;
   backdrop-filter: blur(12px);
 }
 :is(#blQuick, #blQuickCard) [hidden] {
@@ -39,9 +39,9 @@
   padding: 8px 16px;
   min-height: 44px;
   text-align: center;
-  background: #ffffff06;
+  background: #172036;
   color: inherit;
-  border: 1px solid #ffffff35;
+  border: 1px solid #bfd2ff40;
   border-radius: 24px;
   font:
     550 0.91rem/1.2 Inter,
@@ -69,6 +69,11 @@
   color: #08090e;
   border-color: transparent;
   font-weight: 680;
+}
+#blQuick[data-mode='llm'] .q-primary {
+  background: var(--cobalt);
+  border-color: #628dff;
+  color: white;
 }
 :is(#blQuick, #blQuickCard) .q-primary:hover {
   filter: brightness(1.14);
@@ -101,7 +106,7 @@
   font-size: 1rem;
   line-height: 1.44;
   text-wrap: pretty;
-  color: #c6c6ca;
+  color: #c3cfe3;
   margin: 0;
 }
 #blQuick .q-course {
@@ -113,7 +118,7 @@
   min-width: 0;
   padding-inline: 13px 34px;
   border-radius: 12px;
-  background: #191b20
+  background: #172036
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='9' viewBox='0 0 12 9' fill='none' stroke='%23efefee' stroke-width='1.6'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E")
     right 13px center no-repeat;
 }
@@ -130,7 +135,7 @@
   width: 100%;
   height: auto;
   border-radius: 14px;
-  border: 1px solid #ffffff12;
+  border: 1px solid var(--quick-border);
 }
 #blQuick label {
   font-size: 0.965rem;
@@ -164,7 +169,7 @@
   border-color: transparent;
   text-decoration: underline;
   text-underline-offset: 5px;
-  text-decoration-color: #77777e;
+  text-decoration-color: var(--quick-tone);
   background: none;
 }
 #blQuickCard {
@@ -198,7 +203,7 @@
   display: block;
   margin-top: 14px;
   color: inherit;
-  background: #080809;
+  background: var(--carbon-0);
   border: 1px solid var(--quick-border);
   width: 100%;
   font: inherit;
@@ -272,7 +277,7 @@
   padding-top: 14px;
   border-top: 1px solid var(--quick-border);
   font-size: 14px;
-  color: #cccad0;
+  color: #c3cfe3;
   line-height: 1.4;
 }
 #blQuick .quick-note strong {

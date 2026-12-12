@@ -1,11 +1,11 @@
-import { renderSnapshot } from './llm-export.js';
+import { renderSnapshot } from './llm-export.js?v=cobalt1';
 
 const MONO = '"JetBrains Mono", monospace';
 export const HEAD_NAMES = ['Context', 'Grammar', 'Meaning', 'RGB Prism'];
 export const HEAD_RGB = [
-  [88, 166, 255],   // H1 Context — Cobalt (#58A6FF)
-  [192, 140, 255],  // H2 Grammar — Ultraviolet (#C08CFF)
-  [48, 232, 180]    // H3 Meaning — Emerald (#30E8B4)
+  [128, 170, 255],   // H1 Context — Cobalt (#80AAFF)
+  [194, 146, 255],  // H2 Grammar — Ultraviolet (#C292FF)
+  [84, 234, 187]    // H3 Meaning — Emerald (#54EABB)
 ];
 const HEAD_SHORT = ['C', 'G', 'M'];
 
@@ -16,7 +16,7 @@ function rgba(rgb, alpha) {
 function grid(ctx, width, height, head) {
   ctx.fillStyle = '#090c12';
   ctx.fillRect(0, 0, width, height);
-  const tint = head === 3 ? 'rgba(88, 166, 255, 0.10)'
+  const tint = head === 3 ? 'rgba(128, 170, 255, 0.10)'
     : rgba(HEAD_RGB[head] || HEAD_RGB[0], 0.095);
   const wash = ctx.createRadialGradient(width * .74, height, 0, width * .74, height, Math.max(width * .74, height));
   wash.addColorStop(0, tint);

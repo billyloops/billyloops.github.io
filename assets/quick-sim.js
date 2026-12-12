@@ -1,5 +1,5 @@
 // Fixed-timestep miniature experiments. Keep the v1 seed and courses stable for shared replays.
-import { rng } from './loop-art.js';
+import { rng } from './loop-art.js?v=cobalt1';
 
 export const courses = [
   { name: 'The gap', y: 144, radius: 26 },

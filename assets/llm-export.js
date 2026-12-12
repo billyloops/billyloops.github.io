@@ -1,7 +1,7 @@
 const MONO = '"JetBrains Mono", monospace';
-const BLUE = '#58a6ff';
-const VIOLET = '#c08cff';
-const EMERALD = '#30e8b4';
+const BLUE = '#80aaff';
+const VIOLET = '#c292ff';
+const EMERALD = '#54eabb';
 const AMBER = '#ffb347';
 const WIDTH = 1200;
 const HEIGHT = 675;
@@ -195,7 +195,7 @@ export function renderSnapshot(state, drawAttention, headNames) {
   ctx.fillStyle = '#07090d';
   ctx.fillRect(0, 0, WIDTH, HEIGHT);
   const glow = ctx.createRadialGradient(WIDTH * 0.24, 0, 0, WIDTH * 0.24, 0, 620);
-  glow.addColorStop(0, 'rgba(88, 166, 255, 0.10)');
+  glow.addColorStop(0, 'rgba(128, 170, 255, 0.10)');
   glow.addColorStop(1, 'rgba(7, 9, 13, 0)');
   ctx.fillStyle = glow;
   ctx.fillRect(0, 0, WIDTH, HEIGHT);

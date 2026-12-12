@@ -1,7 +1,7 @@
 import { initMixer } from './mixer.js';
-import { initQuickLabs } from './quick-labs.js';
-import { seedArt } from './palm-loop.js';
-import { colors, thumb } from './loop-art.js';
+import { initQuickLabs } from './quick-labs.js?v=cobalt1';
+import { seedArt } from './palm-loop.js?v=cobalt1';
+import { colors, thumb } from './loop-art.js?v=cobalt1';
 import { loopAudio as audio } from './score.js?v=audio2';
 import { copyText } from './clipboard.js';
 
@@ -145,7 +145,7 @@ export function initStudio({ openFull, openFullBook, openSignal, notify, onMotio
     paintHero();
   }
   let frame = 0,
-    t = 1,
+    t = 0,
     previous = 0,
     inHero = true,
     hover = -1,
@@ -159,7 +159,7 @@ export function initStudio({ openFull, openFullBook, openSignal, notify, onMotio
   function loadHand() {
     if (requested || !motion || !inHero || document.hidden) return;
     requested = true;
-    import('./hand.js')
+    import('./hand.js?v=cobalt1')
       .then(({ createHand }) => createHand(art, loop, wake))
       .then((renderer) => { hand = renderer; wake(); })
       .catch(() => { /* The original still and moving loop work independently. */ });
@@ -238,7 +238,7 @@ export function initStudio({ openFull, openFullBook, openSignal, notify, onMotio
       target = reach = tapUntil = 0;
       aim = drift = [0, 0];
       pulse = 0;
-      t = 1;
+      t = 0;
       paintHero();
     }
     wake();
@@ -272,10 +272,9 @@ export function initStudio({ openFull, openFullBook, openSignal, notify, onMotio
     .join('');
   function noteAt(i) {
     all('#noteTabs button').forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+    by('note').style.setProperty('--tint', colors[i]);
     by('note').innerHTML =
-      '<span class="tag" style="color:' +
-      colors[i] +
-      '">' +
+      '<span class="tag">' +
       labs[i][0] +
       ' lab</span><h3>' +
       labs[i][2] +

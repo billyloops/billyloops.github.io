@@ -29,7 +29,13 @@ python -B -m unittest discover -s tests -p 'test_*.py'
 | News | `assets/ai-pulse.js`, `assets/pulse-archive.js`, `assets/rally.js` | Current and archived stories use the same action selector. When a lab doesn't fit, a question helps visitors assess the source. |
 | Scheduled updates | `scripts/signal_loop.py` | The six-hour workflow owns the feeds and regenerates the public identity files. Edit its templates to keep future updates consistent. |
 
+## Color and motion
+
+Use the cobalt fill with white text for primary actions. The lighter lab accents in `assets/base.css` identify Swarm (cyan), Next word (blue), Evolution (violet), Mapping (mint) and Robot arm (copper). Keep the canvas palette in `assets/loop-art.js` in the same order as the experiment cards. AI Pulse uses the same cool hues and adds rose for industry stories. Keep the feed's original category keys so archived editions continue to work.
+
 ## Hand rendering
+
+`hand-rest.webp` and `loop-first.webp` show the opening pose before animation starts and when motion is disabled. Only the 3D renderer needs `loop-hand.webp`, the source texture without the new lighting. Refresh the two stills alongside the fallback video when adjusting the pose or lighting.
 
 The 9.6-second gesture shares the ribbon clock. Positions use pixels in the original 1536 × 1024 artwork, with positive Z facing the viewer. Each hinge transforms its descendants. The forearm rolls first, then the wrist tilts. `palmFrame` projects a point on the palm to place the light source and the center of the loop. Keep the pivot coordinates and their corresponding metal shells aligned.
 

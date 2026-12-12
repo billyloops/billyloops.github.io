@@ -1,4 +1,4 @@
-import { colors, beam, dot, halo, stroke, ship, TAU } from './loop-art.js';
+import { colors, beam, dot, halo, stroke, ship, TAU } from './loop-art.js?v=cobalt1';
 import {
   courses,
   frames,
@@ -13,7 +13,7 @@ import {
   scan,
   arm,
   limit,
-} from './quick-sim.js';
+} from './quick-sim.js?v=cobalt1';
 import { copyText } from './clipboard.js';
 
 const labs = [
@@ -66,10 +66,10 @@ const labs = [
 
 function base(c, id) {
   c.setTransform(2, 0, 0, 2, 0, 0);
-  c.fillStyle = '#090a0f';
+  c.fillStyle = '#070b14';
   c.fillRect(0, 0, 640, 288);
-  halo(c, 335, 120, 330, colors[id] + '0d');
-  c.fillStyle = '#ffffff10';
+  halo(c, 335, 120, 330, colors[id] + '17');
+  c.fillStyle = colors[id] + '24';
   for (let x = 0; x < 640; x += 16) for (let y = 0; y < 288; y += 16) c.fillRect(x, y, 1.5, 1.5);
   c.lineCap = 'round';
   c.lineJoin = 'round';
@@ -121,7 +121,7 @@ function drawSwarm(c, sim, counter = true, phase = 1) {
       const x = (306 + 157 * Math.cos(q)) * (1 - k) + a.x * k;
       const y = (144 + 59 * Math.sin(2 * q) - 22 * Math.cos(q)) * (1 - k) + a.y * k;
       const angle = Math.atan2(118 * Math.cos(2 * q) + 22 * Math.sin(q), -157 * Math.sin(q));
-      ship(c, x, y, angle * (1 - k), 1.12, k > 0.14 ? colors[0] : '#ff9967');
+      ship(c, x, y, angle * (1 - k), 1.12, k > 0.14 ? colors[0] : colors[i % 3]);
     }
   });
 }
@@ -132,14 +132,17 @@ function drawWords(c, v, sample = false) {
   let n = Math.random();
   const selected = sample ? p.findIndex((x) => (n -= x) < 0) : -1;
   const pct = (i) => (p[i] * 100).toFixed(1) + '%';
+  const oddsBar = c.createLinearGradient(164, 0, 505, 0);
+  oddsBar.addColorStop(0, '#4c75ff');
+  oddsBar.addColorStop(1, colors[0]);
   for (let i = 0; i < p.length; i++) {
     const y = 41 + i * 51;
-    const highlight = selected === i ? colors[1] : '#e0d9ed';
+    const highlight = selected === i ? colors[3] : '#dce5fa';
     text(c, names[i], 34, y, highlight, 25);
-    beam(c, 164, y, 505, y, '#201e2a', 14);
-    beam(c, 164, y, 164 + 341 * p[i], y, selected === i ? '#fffaff' : colors[1], 14);
+    beam(c, 164, y, 505, y, '#202c42', 14);
+    beam(c, 164, y, 164 + 341 * p[i], y, selected === i ? highlight : oddsBar, 14);
     text(c, pct(i), 604, y, highlight, 24, 'right');
-    if (selected === i) dot(c, 16, y, 5, colors[1]);
+    if (selected === i) dot(c, 16, y, 5, highlight);
   }
   return selected >= 0
     ? 'Sampled “' + names[selected] + '” at ' + pct(selected) + ' odds.'
@@ -149,18 +152,19 @@ function drawWords(c, v, sample = false) {
 function drawRace(c, sim) {
   const path = (pair) => Array.from({ length: 81 }, (_, k) => [32 + k * 7.2, curve(k / 80, ...pair)]);
   const mid = path(target);
-  stroke(c, mid, '#3d3530', 65);
-  stroke(c, mid, '#201d1b', 61);
+  stroke(c, mid, '#534774', 65);
+  stroke(c, mid, '#1c1b35', 61);
   c.setLineDash([8, 8]);
-  stroke(c, mid, '#ffe6cc88', 2);
+  stroke(c, mid, '#d4cdff88', 2);
   c.setLineDash([]);
-  for (const d of sim.drivers.slice(1)) stroke(c, path(d), '#ffae6645', 1.6);
+  for (const d of sim.drivers.slice(1)) stroke(c, path(d), colors[1] + '46', 1.6);
   const lead = sim.drivers[0];
+  stroke(c, path(lead), colors[2] + '33', 10);
   stroke(c, path(lead), colors[2], 4);
   dot(c, 32, 144, 8, 'white');
   dot(c, 608, 144, 8, colors[2]);
-  text(c, 'Gen ' + sim.generation, 25, 28, '#ffca94');
-  text(c, '16 drivers', 613, 28, '#ccc5c0', 22, 'right');
+  text(c, 'Gen ' + sim.generation, 25, 28, colors[2]);
+  text(c, '16 drivers', 613, 28, '#c7d2eb', 22, 'right');
   return (
     'Gen ' + sim.generation + ' · Best average miss across 24 checkpoints was ' + lead.error.toFixed(1) + ' units.'
   );
@@ -171,7 +175,7 @@ function drawScan(c, v) {
   c.fillStyle = '#101d1b';
   c.fillRect(18, 16, 604, 256);
   for (const ray of rays) {
-    beam(c, x, y, ray.x, ray.y, ray.through ? '#74ffd595' : '#82ffcf40', 1);
+    beam(c, x, y, ray.x, ray.y, ray.through ? colors[0] + 'ab' : colors[3] + '54', 1);
     dot(c, ray.x, ray.y, 2.25, ray.through ? '#beffeb' : colors[3]);
   }
   c.strokeStyle = '#83ffd590';
@@ -190,7 +194,7 @@ function drawScan(c, v) {
 
 function drawArm(c, v) {
   const { x, y, base, elbow, end, reach, margin } = arm(v);
-  c.strokeStyle = '#ff866168';
+  c.strokeStyle = colors[4] + '7f';
   c.setLineDash([5, 8]);
   c.lineWidth = 2;
   c.beginPath();
@@ -232,10 +236,9 @@ function drawArm(c, v) {
 // A local-only portrait graphic. It includes the simulation settings, never notebook text.
 function portrait(card, v, total, layout) {
   const c = card.getContext('2d'),
-    bg = '#090a0f',
-    fg = '#f6f4ef',
-    hot = '#ff7e50',
-    cool = '#78e4ff';
+    bg = '#070910',
+    fg = '#f4f6fc',
+    cool = colors[0];
   c.fillStyle = bg;
   c.fillRect(0, 0, 1080, 1920);
   function label(s, x, y, px, cl = fg, weight = 'normal', ls = -0.04) {
@@ -251,7 +254,11 @@ function portrait(card, v, total, layout) {
   c.save();
   c.translate(69, 105);
   c.scale(2.25, 2.25);
-  c.strokeStyle = hot;
+  const mark = c.createLinearGradient(3, 0, 47, 0);
+  mark.addColorStop(0, cool);
+  mark.addColorStop(0.5, '#4675ff');
+  mark.addColorStop(1, colors[2]);
+  c.strokeStyle = mark;
   c.lineWidth = 4.8;
   c.lineCap = 'round';
   c.stroke(
@@ -271,7 +278,7 @@ function portrait(card, v, total, layout) {
   w.advance(126);
   drawSwarm(d, w, false);
   c.drawImage(temp, 0, 614, 1080, 486);
-  label('MY RESULT', 76, 1235, 34, hot, 'normal', 0.09);
+  label('MY RESULT', 76, 1235, 34, colors[1], 'normal', 0.09);
   label(total + ' / 52', 62, 1455, 229, cool, 'bold', -0.072);
   label(v + '% spacing   ·   4 seconds', 76, 1550, 58, '#dddde2', 'normal', -0.04);
   beam(c, 76, 1660, 1004, 1660, '#363942', 2);
@@ -537,7 +544,7 @@ export function initQuickLabs({ openFull, save, motion, ping, notify, observatio
   function start(index, v, course, match = null) {
     if (!Number.isInteger(index) || !labs[index]) return false;
     if (card.open) card.close();
-    const [name, , initial, title, help, control] = labs[index];
+    const [name, mode, initial, title, help, control] = labs[index];
     id = index;
     const weekly = weeklyCourse();
     layout = Number.isInteger(course) && courses[course] ? course : weekly;
@@ -553,6 +560,7 @@ export function initQuickLabs({ openFull, save, motion, ping, notify, observatio
     find('.quick-note span').textContent = observations[id] || '';
     find('.quick-note').hidden = !observations[id];
     find('#blQControl').textContent = control;
+    quick.dataset.mode = mode;
     quick.style.setProperty('--quick-tone', colors[id]);
     knob.step = id === 4 ? '0.1' : '1';
     knob.value = Number.isFinite(v) ? v : initial;

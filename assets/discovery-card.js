@@ -3,7 +3,7 @@ import { distribution } from './llm-math.js';
 import { percent } from './compare-runs.js';
 import { labs } from './notebook-store.js';
 
-const cyan = '#3ee6ff', blue = '#58a6ff', violet = '#c08cff';
+const cyan = '#55deff', blue = '#80aaff', violet = '#c292ff';
 const white = '#eef4fc', muted = '#afc0d6', mono = '"JetBrains Mono", monospace';
 const tau = Math.PI * 2;
 
@@ -71,7 +71,7 @@ function orbit(ctx, run) {
   ctx.globalAlpha = 1;
   for (let i = 0; i < 80; i++) {
     const a = i * 2.4, r = 161 + (i * 47 % 73);
-    dot(ctx, r * Math.cos(a), r * Math.sin(a), i % 9 ? 1.3 : 3.5, i % 2 ? '#58a6ffa6' : '#3ee6ffaa');
+    dot(ctx, r * Math.cos(a), r * Math.sin(a), i % 9 ? 1.3 : 3.5, i % 2 ? '#80aaffa6' : '#55deffaa');
   }
   dot(ctx, 0, 0, 139, '#0a101c');
   ctx.lineWidth = 7;

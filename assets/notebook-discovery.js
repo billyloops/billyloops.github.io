@@ -1,5 +1,5 @@
 import { copyText } from './clipboard.js';
-import { drawDiscovery } from './discovery-card.js';
+import { drawDiscovery } from './discovery-card.js?v=cobalt1';
 import { discoveryURL } from './discovery-link.js';
 
 export async function showDiscovery(host, entry, back) {
