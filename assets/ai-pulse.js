@@ -1,10 +1,10 @@
-import { openRally, paintRallyCover } from './rally.js?v=audio2';
+import { openRally, paintRallyCover } from './rally.js?v=cobalt1';
 import { publicSource } from './signal-archive.js';
 import { experiments, storyExperiment } from './pulse-experiments.js';
 import { createVisit } from './pulse-visit.js';
 import { initPulseArchive } from './pulse-archive.js';
-import { initRadar } from './ai-radar.js';
-import { buildPulseXIntent, downloadPulseCard } from './pulse-export.js';
+import { initRadar } from './ai-radar.js?v=cobalt1';
+import { buildPulseXIntent, downloadPulseCard } from './pulse-export.js?v=cobalt1';
 
 const HOUR = 3_600_000;
 const DAY = 24 * HOUR;
@@ -163,7 +163,10 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
       <header class="pulse-mast">
         <div>
           <h2 id="pulse-title"><svg aria-hidden="true" viewBox="0 0 48 48" width="48" height="48" fill="none">
-            <path d="M2 25h10l6-17 10 32 7-20 4 5h7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs><linearGradient id="pulseWave">
+              <stop stop-color="var(--tone-signal)"/><stop offset=".48" stop-color="#517aff"/><stop offset="1" stop-color="var(--tone-evolve)"/>
+            </linearGradient></defs>
+            <path d="M2 25h10l6-17 10 32 7-20 4 5h7" stroke="url(#pulseWave) currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>24h AI Pulse</h2>
           <p class="pulse-intro">AI news from the last 24 hours. Scans run every six hours.</p>
           <p id="pulseTheme"></p>
@@ -564,6 +567,7 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
         const button = el('button', '', label);
         button.type = 'button';
         button.dataset.category = label;
+        if (label !== 'All') button.dataset.accent = live.find(s => s.category === label).accent;
         button.setAttribute('aria-pressed', String(label === filter));
         filters.append(button);
       }

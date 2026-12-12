@@ -25,21 +25,24 @@
 :root {
   color-scheme: dark;
   --in-oklab: ;
-  /* ~85% Matte Carbon Structure */
-  --carbon-0: #080809;
-  --carbon-1: #0b0e13;
-  --carbon-2: #10141b;
-  --carbon-3: #161b24;
+  /* Dark surfaces keep the light effects legible. */
+  --carbon-0: #070910;
+  --carbon-1: #0b0f1a;
+  --carbon-2: #101624;
+  --carbon-3: #161e30;
   --carbon-border: rgba(255, 255, 255, 0.085);
   --carbon-border-strong: rgba(255, 255, 255, 0.15);
-  /* ~15% Neon Live Signals */
-  --tone-llm: #58a6ff;
-  --prism-llm: #7e8eff;
-  --tone-arm: #ffb347;
-  --tone-swarm: #2ee4f7;
-  --tone-evolve: #c08cff;
-  --tone-slam: #30e8b4;
-  --tone-signal: #3ee6ff;
+  /* Filled actions use cobalt with white text. Lighter lab hues are for
+     type, plots and controls on the dark surfaces. */
+  --cobalt: #2453ed;
+  --rose: #ff7dce;
+  --tone-llm: #80aaff;
+  --prism-llm: #a497ff;
+  --tone-arm: #ff9465;
+  --tone-swarm: #55deff;
+  --tone-evolve: #c292ff;
+  --tone-slam: #54eabb;
+  --tone-signal: var(--tone-swarm);
   --bg-obsidian: var(--carbon-0);
   --text-primary: #f4f6fa;
   --text-secondary: rgba(206, 214, 226, 0.92);
@@ -87,7 +90,7 @@ a {
 }
 
 ::selection {
-  background: #3e375d;
+  background: var(--cobalt);
   color: #fff;
 }
 :where(button, a, input, select, [tabindex]):focus-visible {
@@ -125,10 +128,10 @@ button {
   display: none !important;
 }
 :root {
-  --accent: #ff7848;
+  --accent: var(--tone-llm);
   --line: #ffffff21;
-  --secondary: #b8b9bf;
-  --bg: #080809;
+  --secondary: #bbc5d7;
+  --bg: var(--carbon-0);
   --pad: max(5.7vw, (100vw - 1500px)/2);
   scroll-padding-top: 12px;
 }
@@ -167,7 +170,7 @@ body:has(dialog[open]) {
   opacity: 0;
   transition: opacity 0.18s;
   z-index: 99;
-  background: #211e1e;
+  background: #1a223a;
   border: 1px solid #ffffff2e;
   color: white;
   border-radius: 18px;

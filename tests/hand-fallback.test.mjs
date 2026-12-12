@@ -19,7 +19,14 @@ async function fallback(t, { saveData = false, play = async () => {} } = {}) {
       calls.push('pause');
     },
   });
-  const canvas = { setAttribute() {}, getContext: () => null };
+  const snapshot = {
+    drawImage(source, ...xy) {
+      assert.equal(source, video);
+      assert.deepEqual(xy, [0, 0]);
+      calls.push(['capture', canvas.width, canvas.height]);
+    },
+  };
+  const canvas = { setAttribute() {}, getContext: (kind) => kind === '2d' ? snapshot : null };
   const document = {
     createElement(type) {
       elements.push(type);
@@ -51,7 +58,7 @@ async function fallback(t, { saveData = false, play = async () => {} } = {}) {
       calls.push(this.globalCompositeOperation);
     },
     drawImage(source, ...rects) {
-      assert.equal(source, video);
+      assert.equal(source, canvas);
       calls.push([this.globalCompositeOperation, ...rects]);
     },
   };
@@ -69,7 +76,7 @@ test('data saver keeps the original still without requesting a video', async (t)
 test('the silent inline fallback composites both halves only when a frame is available', async (t) => {
   const { hand, video, classes, calls, paint } = await fallback(t);
   assert.equal(video.preload, 'none');
-  assert.match(video.src, /hand-motion\.mp4$/);
+  assert.match(new URL(video.src).pathname, /hand-motion\.mp4$/);
   for (const flag of ['muted', 'defaultMuted', 'playsInline', 'loop']) assert.equal(video[flag], true);
   assert.deepEqual(calls, []);
   paint();
@@ -80,6 +87,7 @@ test('the silent inline fallback composites both halves only when a frame is ava
   assert.deepEqual(calls, [
     'play',
     'save',
+    ['capture', 1152, 1024],
     'destination-over',
     ['multiply', 0, 512, 1152, 512, 0, 200, 900, 400],
     ['screen', 0, 0, 1152, 512, 0, 200, 900, 400],
@@ -88,9 +96,9 @@ test('the silent inline fallback composites both halves only when a frame is ava
   assert.ok(classes.has('film-ready'));
   hand.pause();
   hand.pause();
-  assert.deepEqual(calls.slice(6), ['pause']);
+  assert.deepEqual(calls.slice(7), ['pause']);
   paint();
-  assert.equal(calls[7], 'play');
+  assert.equal(calls[8], 'play');
   hand.hide();
   assert.equal(calls.at(-1), 'pause');
   assert.equal(classes.size, 0);

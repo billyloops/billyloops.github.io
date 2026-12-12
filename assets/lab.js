@@ -1,4 +1,4 @@
-import { initNotebook } from './lab-notebook.js';
+import { initNotebook } from './lab-notebook.js?v=cobalt1';
 import { replaySuffix } from './discovery-link.js';
 import { initLabNotes } from './lab-notes.js';
 
@@ -120,7 +120,7 @@ export function initLab({motionAllowed, onVisibilityChange, onViewChange, playSo
       tab: id('llmTab'), panel: id('llmPanel'), canvas: id('llmCanvas'), title: 'How LLMs Think',
       help: 'Change the prompt to see which word could come next.',
       caption: 'Choose a token to trace its connections, or compare two endings from the same starting words.',
-      sim: lazySimulation('llm', () => import('./llm-lab.js').then(m => m.initLlmLab), '')
+      sim: lazySimulation('llm', () => import('./llm-lab.js?v=cobalt1').then(m => m.initLlmLab), '')
     },
     evolve: {
       tab: id('evolveTab'), panel: id('evolvePanel'), canvas: id('evolveCanvas'), title: 'LiDAR rover lab',

@@ -1,7 +1,7 @@
 import { PRESETS, tokenize, candidates } from './llm-data.js';
 import { attention, distribution, sample } from './llm-math.js';
 import { experiments, experimentOptions, describeRun } from './pulse-experiments.js';
-import { LlmView, HEAD_NAMES, drawAttention } from './llm-view.js';
+import { LlmView, HEAD_NAMES, drawAttention } from './llm-view.js?v=cobalt1';
 
 import { replaySuffix } from './discovery-link.js';
 

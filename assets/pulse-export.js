@@ -1,13 +1,8 @@
+import { pulseColor } from './ai-radar.js?v=cobalt1';
+
 const CARD_W = 1200;
 const CARD_H = 675;
 const MONO = '"JetBrains Mono", monospace';
-const PALETTE = {
-  cobalt: '#58a6ff',
-  cyan: '#2ee4f7',
-  emerald: '#30e8b4',
-  violet: '#c08cff',
-  amber: '#ffb347'
-};
 
 function wrapLines(ctx, text, maxWidth, maxLines) {
   const words = String(text || '').trim().split(/\s+/).filter(Boolean);
@@ -48,15 +43,15 @@ export function renderPulseCard({story, stories, scanLabel, theme, momentum, rad
   const ctx = canvas.getContext('2d', {alpha: false});
   ctx.scale(2, 2);
 
-  const accent = PALETTE[story.accent] || '#3ee6ff';
+  const accent = pulseColor(story.accent);
   const pad = 28;
 
   // Matte Carbon backdrop
-  ctx.fillStyle = '#07080b';
+  ctx.fillStyle = '#070910';
   ctx.fillRect(0, 0, CARD_W, CARD_H);
   const glow = ctx.createRadialGradient(CARD_W * 0.78, 80, 0, CARD_W * 0.78, 80, 560);
-  glow.addColorStop(0, accent + '1f');
-  glow.addColorStop(1, '#07080b00');
+  glow.addColorStop(0, accent + '39');
+  glow.addColorStop(1, '#07091000');
   ctx.fillStyle = glow;
   ctx.fillRect(0, 0, CARD_W, CARD_H);
 
@@ -79,7 +74,7 @@ export function renderPulseCard({story, stories, scanLabel, theme, momentum, rad
   const leftX = pad, leftY = 56, leftW = 414, colH = 548;
   ctx.beginPath();
   ctx.roundRect(leftX, leftY, leftW, colH, 16);
-  ctx.fillStyle = '#0c1016';
+  ctx.fillStyle = '#0b1224';
   ctx.fill();
   ctx.strokeStyle = 'rgba(255, 255, 255, 0.11)';
   ctx.stroke();
@@ -109,10 +104,10 @@ export function renderPulseCard({story, stories, scanLabel, theme, momentum, rad
 
   for (const item of stories.slice(0, 5)) {
     const isCurrent = item.rank === story.rank;
-    const itemAccent = PALETTE[item.accent] || '#3ee6ff';
+    const itemAccent = pulseColor(item.accent);
     ctx.beginPath();
     ctx.roundRect(leftX + 14, dy, leftW - 28, 42, 8);
-    ctx.fillStyle = isCurrent ? '#141b26' : '#0f131b';
+    ctx.fillStyle = isCurrent ? itemAccent + '22' : '#10192c';
     ctx.fill();
     ctx.strokeStyle = isCurrent ? itemAccent + '99' : 'rgba(255, 255, 255, 0.07)';
     ctx.stroke();
@@ -135,8 +130,8 @@ export function renderPulseCard({story, stories, scanLabel, theme, momentum, rad
   ctx.beginPath();
   ctx.roundRect(rightX, leftY, rightW, colH, 16);
   const spotGrad = ctx.createLinearGradient(rightX, leftY, rightX + rightW * 0.5, leftY + colH);
-  spotGrad.addColorStop(0, '#131822');
-  spotGrad.addColorStop(1, '#0b0e14');
+  spotGrad.addColorStop(0, '#182342');
+  spotGrad.addColorStop(1, '#0b101e');
   ctx.fillStyle = spotGrad;
   ctx.fill();
   ctx.strokeStyle = 'rgba(255, 255, 255, 0.11)';
@@ -223,8 +218,12 @@ export function renderPulseCard({story, stories, scanLabel, theme, momentum, rad
   ctx.fillRect(0, footY, CARD_W, CARD_H - footY);
   ctx.fillStyle = 'rgba(255, 255, 255, 0.10)';
   ctx.fillRect(0, footY, CARD_W, 1);
-  ctx.fillStyle = accent;
-  ctx.fillRect(pad, footY, 56, 2);
+  const spectrum = ctx.createLinearGradient(pad, 0, pad + 142, 0);
+  spectrum.addColorStop(0, pulseColor('cyan'));
+  spectrum.addColorStop(.42, '#2453ed');
+  spectrum.addColorStop(1, pulseColor('violet'));
+  ctx.fillStyle = spectrum;
+  ctx.fillRect(pad, footY, 142, 3);
 
   ctx.textAlign = 'left';
   ctx.fillStyle = '#b4c5dc';

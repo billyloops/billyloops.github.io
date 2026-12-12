@@ -1,6 +1,10 @@
-/* ~85% Matte Carbon lab chassis; ~15% OKLab Neon strictly for the active instrument signal. */
+/* Match each tab to its experiment, including while another one is active. */
 .ik-lab, #armTab { --instrument: var(--tone-arm); }
-.ik-lab[data-mode="llm"], #llmTab { --instrument: var(--tone-llm); }
+.ik-lab[data-mode="llm"], #llmTab {
+  --instrument: var(--tone-llm);
+  --active-fill: var(--cobalt);
+  --active-ink: white;
+}
 .tab-llm {
   display: inline-block; width: 14px; height: 14px;
   background: currentColor;
@@ -76,19 +80,19 @@
 .swarm-sliders input { accent-color: var(--tone-swarm); }
 .evolve-outputs > div::after { background: var(--tone-evolve); }
 .evolve-brain figcaption span { color: #c8cfdd; }
-.lab-surface { --field-glow: #1d1913; }
-.swarm-field { --field-glow: #111e24; --field-dot: #2ee4f72e; }
-.evolve-stage { --field-glow: #1b1726; --field-dot: #c08cff2e; }
-.slam-stage { --field-glow: #10201d; }
+.swarm-field, .evolve-stage, .slam-stage {
+  --field-glow: color-mix(in srgb, var(--instrument) 11%, #080e1b);
+  --field-dot: color-mix(in srgb, var(--instrument) 22%, transparent);
+}
 .ik-lab .swarm-field, .ik-lab .evolve-stage {
-  background-color: #0b0e13;
+  background-color: var(--carbon-0);
   background-image: radial-gradient(circle, var(--field-dot) .75px, transparent 1px),
     linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
     radial-gradient(ellipse at 49% 55%, var(--field-glow), transparent 74%);
   background-size: 18px 18px, 90px 90px, 90px 90px, 100% 100%;
 }
-.ik-lab .slam-stage { background: radial-gradient(ellipse at 45% 55%, var(--field-glow), #0b0f13 70%); }
+.ik-lab .slam-stage { background: radial-gradient(ellipse at 45% 55%, var(--field-glow), var(--carbon-0) 70%); }
 #slamProgress { background: #232d32; }
 #slamProgress::-webkit-progress-bar { background: #232d32; }
 #slamProgress::-webkit-progress-value { background: var(--tone-slam); }

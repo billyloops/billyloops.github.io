@@ -1,9 +1,14 @@
 const TAU = Math.PI * 2;
 const HOUR = 3600000;
+// The feed keeps its original category keys. Industry now uses rose,
+// reserving warm orange for high-signal badges and late scans.
 const PALETTE = {
-  cobalt: '#58a6ff', cyan: '#2ee4f7', emerald: '#30e8b4',
-  violet: '#c08cff', amber: '#ffb347'
+  cobalt: '#80aaff', cyan: '#55deff', emerald: '#54eabb',
+  violet: '#c292ff', amber: '#ff8bac'
 };
+export function pulseColor(accent) {
+  return PALETTE[accent] || PALETTE.cyan;
+}
 const MONO = '"JetBrains Mono", monospace';
 const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
 
@@ -28,7 +33,7 @@ export function radarNodes(stories, width, height, now = Date.now()) {
     // Fixed spokes keep neighbors apart and preserve the same location through filtering.
     const angle = (story.rank - 1) * TAU / 5 - Math.PI * .26;
     const radius = (Math.min(width, height) < 250 ? 6 : 7) + 4.5 * clamp((story.impact_score - 60) / 39, 0, 1);
-    return {story, distance, angle, radius, color: PALETTE[story.accent] || PALETTE.cyan,
+    return {story, distance, angle, radius, color: pulseColor(story.accent),
       x: scope.cx + Math.cos(angle) * distance, y: scope.cy + Math.sin(angle) * distance};
   });
 }
@@ -48,9 +53,10 @@ function drawField(ctx, width, height, scope) {
   const {cx, cy, outer, inner} = scope;
   ctx.clearRect(0, 0, width, height);
   const glass = ctx.createRadialGradient(cx - outer * .15, cy + outer * .12, 0, cx, cy, outer);
-  glass.addColorStop(0, '#121b23');
-  glass.addColorStop(.58, '#0c1218');
-  glass.addColorStop(1, '#080c11');
+  glass.addColorStop(0, '#193479');
+  glass.addColorStop(.36, '#112658');
+  glass.addColorStop(.76, '#0b1530');
+  glass.addColorStop(1, '#101e41');
   ctx.fillStyle = glass;
   circle(ctx, cx, cy, outer);
   ctx.fill();
@@ -58,11 +64,11 @@ function drawField(ctx, width, height, scope) {
   ctx.clip();
   const step = outer > 130 ? 12 : 9;
   const dots = Math.ceil(outer / step);
-  ctx.fillStyle = '#7cbdcf34';
+  ctx.fillStyle = '#86bfff49';
   for (let i = -dots; i <= dots; i++) {
     for (let j = -dots; j <= dots; j++) ctx.fillRect(cx + i * step, cy + j * step, 1, 1);
   }
-  ctx.strokeStyle = '#91cdd21d';
+  ctx.strokeStyle = '#8bb7ff41';
   ctx.lineWidth = 1;
   ctx.setLineDash([2, 5]);
   ctx.beginPath();
@@ -70,18 +76,22 @@ function drawField(ctx, width, height, scope) {
   ctx.stroke();
   ctx.restore();
 
+  const rim = ctx.createLinearGradient(cx - outer, cy - outer, cx + outer, cy + outer);
+  rim.addColorStop(0, '#66e2ff');
+  rim.addColorStop(.58, '#4c74ff');
+  rim.addColorStop(1, '#c38aff');
   ctx.lineWidth = 1;
   for (const hour of [0, 6, 12, 24]) {
-    ctx.strokeStyle = hour === 24 ? '#6ba8b39c' : hour === 0 ? '#47717d66' : '#6196a578';
+    ctx.strokeStyle = hour === 24 ? rim : hour === 0 ? '#6da3ff99' : '#739df880';
     circle(ctx, cx, cy, orbit(hour, scope));
     ctx.stroke();
   }
   circle(ctx, cx, cy, outer + 6);
-  ctx.strokeStyle = '#5267716e';
+  ctx.strokeStyle = '#6c94ee5e';
   ctx.stroke();
   for (let i = 0; i < 72; i++) {
     const major = i % 6 === 0;
-    ctx.strokeStyle = major ? '#9babb8ae' : '#5872806e';
+    ctx.strokeStyle = major ? '#91bcffda' : '#6490f07d';
     ctx.beginPath();
     segment(ctx, cx, cy, i * TAU / 72, outer + 2, outer + (major ? 9 : 5));
     ctx.stroke();
@@ -89,19 +99,20 @@ function drawField(ctx, width, height, scope) {
   ctx.font = (outer < 110 ? '9px ' : '10px ') + MONO;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  for (const hour of [6, 12, 24]) {
+  const hours = outer - inner < 48 ? [12, 24] : [6, 12, 24];
+  for (const hour of hours) {
     const y = cy - orbit(hour, scope);
-    ctx.fillStyle = '#101b24';
+    ctx.fillStyle = '#101d39';
     ctx.fillRect(cx - 12, y - 5, 24, 10);
-    ctx.fillStyle = '#c1d6da';
+    ctx.fillStyle = '#d5e8ff';
     ctx.fillText(hour + 'h', cx, y);
   }
   ctx.beginPath();
   for (let i = 0; i < 4; i++) segment(ctx, cx, cy, i * TAU / 4, 3, 7);
-  ctx.strokeStyle = '#98b7c0';
+  ctx.strokeStyle = '#88cbff';
   ctx.stroke();
   circle(ctx, cx, cy, 1.6);
-  ctx.fillStyle = '#c6dcdf';
+  ctx.fillStyle = '#e7ffff';
   ctx.fill();
 }
 
@@ -110,12 +121,12 @@ function drawSweep(ctx, scope, angle) {
   ctx.save();
   ctx.translate(cx, cy);
   ctx.rotate(angle);
-  const trail = .64;
+  const trail = .92;
   const glow = ctx.createConicGradient(-trail, 0, 0);
-  glow.addColorStop(0, '#68d9e000');
-  glow.addColorStop(trail / TAU * .78, '#68d9e015');
-  glow.addColorStop(trail / TAU, '#85e4f036');
-  glow.addColorStop(1, '#85e4f000');
+  glow.addColorStop(0, '#2453ed00');
+  glow.addColorStop(trail / TAU * .68, '#2453ed5e');
+  glow.addColorStop(trail / TAU, '#55deff80');
+  glow.addColorStop(1, '#55deff00');
   ctx.fillStyle = glow;
   ctx.beginPath();
   ctx.moveTo(0, 0);
@@ -123,9 +134,9 @@ function drawSweep(ctx, scope, angle) {
   ctx.closePath();
   ctx.fill();
   const line = ctx.createLinearGradient(0, 0, outer, 0);
-  line.addColorStop(0, '#a0eff311');
-  line.addColorStop(.7, '#79e0ea73');
-  line.addColorStop(1, '#3ee6ffe6');
+  line.addColorStop(0, '#80aaff42');
+  line.addColorStop(.7, '#55deffbd');
+  line.addColorStop(1, '#efffff');
   ctx.strokeStyle = line;
   ctx.lineWidth = 1.3;
   ctx.beginPath();
@@ -139,13 +150,24 @@ function drawNode(ctx, node, active, sweep, moving, briefingProgress) {
   const {x, y, radius: r, color} = node;
   const behind = (sweep - node.angle + TAU * 2) % TAU;
   const echo = moving ? Math.max(0, 1 - behind / .55) : 0;
-  const haloRadius = r * (active ? 3.5 : 2.7) + echo * 4;
+  const haloRadius = r * (active ? 4 : 3.1) + echo * 6;
   const halo = ctx.createRadialGradient(x, y, r * .3, x, y, haloRadius);
   halo.addColorStop(0, color + 'b3');
-  halo.addColorStop(.52, color + (active ? '46' : '24'));
+  halo.addColorStop(.52, color + (active ? '59' : '30'));
   halo.addColorStop(1, color + '00');
   ctx.fillStyle = halo;
   ctx.fillRect(x - haloRadius, y - haloRadius, haloRadius * 2, haloRadius * 2);
+  // Echoes radiate out from a story as the sweep passes. The story's
+  // position and radius always encode age and score, even when selected.
+  if (echo > 0) {
+    ctx.save();
+    circle(ctx, x, y, r + 4 + (1 - echo) * r * 1.55);
+    ctx.globalAlpha = echo * .85;
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+    ctx.restore();
+  }
   if (active) {
     circle(ctx, x, y, r + 4);
     ctx.strokeStyle = color + '88';
@@ -173,7 +195,7 @@ function drawNode(ctx, node, active, sweep, moving, briefingProgress) {
   ctx.strokeStyle = active ? '#f2f9ff' : '#dcebf7a0';
   ctx.lineWidth = 1;
   ctx.stroke();
-  ctx.fillStyle = '#0c1722';
+  ctx.fillStyle = '#071023';
   ctx.font = '600 ' + (r < 8 ? 9 : 11) + 'px ' + MONO;
   ctx.textBaseline = 'middle';
   ctx.textAlign = 'center';

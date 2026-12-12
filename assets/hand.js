@@ -1,6 +1,6 @@
 import { pose, jointCount, lighting, palmFrame } from './hand-rig.js';
 import { geometry } from './hand-mesh.js';
-import { vertex, fragment } from './hand-light.js';
+import { vertex, fragment } from './hand-light.js?v=cobalt1';
 
 // Only the small palette of joint transforms changes each frame. The mesh
 // and the existing hero photograph are each uploaded once per GL context.
@@ -60,17 +60,20 @@ function prepare(gl, image) {
 }
 
 export async function createHand(art, loop, wake) {
-  const image = art.querySelector('img');
-  if (!image) return null;
-  if (image.decode) await image.decode();
-  if (!image.naturalWidth) return null;
+  const poster = art.querySelector('img');
+  if (!poster) return null;
   const canvas = document.createElement('canvas');
   canvas.className = 'hand';
   canvas.setAttribute('aria-hidden', 'true');
   const gl = canvas.getContext('webgl2', { alpha: true, antialias: true, powerPreference: 'low-power' });
   if (!gl) return createFilm(art, loop);
+  // Only the live 3D renderer needs the unlit source. The poster already
+  // includes the new reflections, so using it as a texture would light it twice.
+  const image = new Image();
+  image.src = poster.dataset.texture;
   let draw;
   try {
+    await image.decode();
     draw = prepare(gl, image);
   } catch {
     return createFilm(art, loop);
@@ -120,11 +123,16 @@ function createFilm(art, loop) {
   const video = document.createElement('video');
   video.muted = video.defaultMuted = video.playsInline = video.loop = true;
   video.preload = 'none';
-  video.src = new URL('./hand-motion.mp4', import.meta.url).href;
+  video.src = new URL('./hand-motion.mp4?v=cobalt1', import.meta.url).href;
+  // A playing video can advance between two drawImage calls. Capture it
+  // once so moving fingertips and their transparency mask always agree.
+  const frame = document.createElement('canvas');
+  const snapshot = frame.getContext('2d', { alpha: false });
+  if (!snapshot) return null;
   const c = loop.getContext('2d');
-  const backdrop = c.createRadialGradient(387, 306, 0, 387, 306, 288);
-  backdrop.addColorStop(0, '#42160b');
-  backdrop.addColorStop(1, '#080809');
+  const backdrop = c.createRadialGradient(459, 282, 0, 459, 282, 306);
+  backdrop.addColorStop(0, '#0f1f52');
+  backdrop.addColorStop(1, '#070910');
   let requested = false,
     failed = false;
   function pause() {
@@ -165,13 +173,16 @@ function createFilm(art, loop) {
       try {
         const rate = Math.round((1 + reach * 0.3 + energy * 0.15) * 10) / 10;
         if (video.playbackRate !== rate) video.playbackRate = rate;
+        if (frame.width !== w) frame.width = w;
+        if (frame.height !== 2 * h) frame.height = 2 * h;
+        snapshot.drawImage(video, 0, 0);
         c.globalCompositeOperation = 'destination-over';
         c.fillStyle = backdrop;
         c.fillRect(0, 0, 900, 600);
         c.globalCompositeOperation = 'multiply';
-        c.drawImage(video, 0, h, w, h, 0, 200, 900, 400);
+        c.drawImage(frame, 0, h, w, h, 0, 200, 900, 400);
         c.globalCompositeOperation = 'screen';
-        c.drawImage(video, 0, 0, w, h, 0, 200, 900, 400);
+        c.drawImage(frame, 0, 0, w, h, 0, 200, 900, 400);
         art.classList.add('film-ready');
       } catch {
         fail();

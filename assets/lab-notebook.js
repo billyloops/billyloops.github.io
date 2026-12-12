@@ -207,7 +207,7 @@ export function initNotebook(dialog, {sync, restore, openQuick}) {
   async function shareEntry(entry, trigger) {
     const request = ++viewRequest;
     try {
-      const {showDiscovery} = await import('./notebook-discovery.js');
+      const {showDiscovery} = await import('./notebook-discovery.js?v=cobalt1');
       if (request !== viewRequest || book.hidden) return;
       const top = dialog.scrollTop;
       closeDiscovery = (closing = false) => {

@@ -1,11 +1,11 @@
-import { initLab } from './lab.js';
+import { initLab } from './lab.js?v=cobalt1';
 import { readReplay } from './discovery-link.js';
 import { initLabShare, syncLabShareLinks } from './lab-share.js';
 import { initPalette } from './cmd-palette.js?v=audio2';
 import { initSignalArchive, publicSource } from './signal-archive.js';
-import { initPulse } from './ai-pulse.js?v=audio2';
+import { initPulse } from './ai-pulse.js?v=cobalt1';
 
-import { initStudio } from './studio.js?v=hand2';
+import { initStudio } from './studio.js?v=cobalt1';
 const by = (name) => document.getElementById(name);
 const signal = by('statusPopover'),
   statusToggle = by('statusToggle');

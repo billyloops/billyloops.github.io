@@ -1,6 +1,6 @@
 const TAU = Math.PI * 2,
   { sin, cos, abs, atan2 } = Math;
-const colors = ['#78e4ff', '#c6a0ff', '#ff9b59', '#73f5c2', '#ff7651'];
+const colors = ['#55deff', '#80aaff', '#c292ff', '#54eabb', '#ff9465'];
 function rng(seed) {
   return () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
 }
@@ -74,9 +74,12 @@ function thumb(c, mode, t = 0) {
     rand = rng(405),
     P = Array.from;
   c.save();
-  c.fillStyle = '#111216';
+  c.fillStyle = '#0d1321';
   c.fillRect(0, 0, 360, 200);
-  halo(c, 178, 105, 190, col + '20');
+  // Two angled light sources give each instrument an individual finish.
+  const side = ['#2e5bff', '#614aff', '#ff55c9', '#009aff', '#fc4268'][mode];
+  halo(c, 228, 67, 204, col + '32');
+  halo(c, 56, 137, 154, side + '35');
   c.globalCompositeOperation = 'lighter';
   for (let i = 0; i < 150; i++) dot(c, rand() * 360, rand() * 200, rand() * 0.9, col + '50');
   if (mode === 0) {
@@ -95,7 +98,7 @@ function thumb(c, mode, t = 0) {
           col + ['65', '45', '25', '16'][j],
           z * 0.74
         );
-      ship(c, x, y, a, z, col);
+      ship(c, x, y, a, z, i % 4 ? col : '#6d9bff');
     }
     halo(c, 292, 71, 26, '#ff9f4e86');
     dot(c, 292, 71, 4, '#fff7c1');
@@ -117,15 +120,15 @@ function thumb(c, mode, t = 0) {
           nodes[i + 1].forEach(([u, v], j) => {
             let active = (j * 3 + k * 7 + i) % 7 === 1;
             if (active || rand() > 0.28) {
-              beam(c, x, y, u, v, active ? '#d6acff80' : '#ab7bff29', active ? 1.3 : 0.7);
+              beam(c, x, y, u, v, active ? '#85bfffad' : '#4d77ff49', active ? 1.3 : 0.7);
               if (active) {
                 let f = (t * 0.42 + j * 0.13) % 1;
-                dot(c, x + (u - x) * f, y + (v - y) * f, 1.8, '#ffdfff');
+                dot(c, x + (u - x) * f, y + (v - y) * f, 1.8, '#b8fcff');
               }
             }
           });
         halo(c, x, y, 13, col + '7d');
-        dot(c, x, y, 2.4 + rand() * 1.45, (k + i) % 4 ? col : '#fffaff');
+        dot(c, x, y, 2.4 + rand() * 1.45, (k + i) % 4 ? col : '#7bfaff');
       })
     );
   } else if (mode === 2) {
@@ -139,19 +142,19 @@ function thumb(c, mode, t = 0) {
     }
     for (let i = 0; i < 83; i++) {
       let a = (i / 83) * TAU;
-      stroke(c, [lane(a, -28), lane(a, -21)], '#ffb76d77', 2);
-      stroke(c, [lane(a, 22), lane(a, 28)], '#ffb76d77', 2);
+      stroke(c, [lane(a, -28), lane(a, -21)], '#e9a6ff89', 2);
+      stroke(c, [lane(a, 22), lane(a, 28)], '#e9a6ff89', 2);
     }
     for (let i = 0; i < 6; i++) {
       let a = t * 0.9 + i * 1.19,
         k = ((i % 4) - 1.5) * 10;
       let [x, y] = lane(a, k);
-      halo(c, x, y, 28, '#ff6c1ba8');
-      stroke(c, [lane(a - 0.11, k), lane(a + 0.04, k)], '#fff4d6', 7);
+      halo(c, x, y, 28, '#f451ffc4');
+      stroke(c, [lane(a - 0.11, k), lane(a + 0.04, k)], '#fff7fe', 7);
       stroke(
         c,
         Array.from({ length: 20 }, (_, j) => lane(a - j * 0.022, k)),
-        col + 'a5',
+        i % 2 ? '#ff74dacc' : '#bf88ffcc',
         2
       );
     }
@@ -177,14 +180,14 @@ function thumb(c, mode, t = 0) {
       for (let k = 0; k <= 1; k += 0.025) {
         for (let h = 0; h < 38; h += 4) {
           let [s, r] = proj(x + (u - x) * k, y + (v - y) * k, h);
-          dot(c, s + rand(), r + rand(), rand() * 0.8 + 0.45, col + (h === 36 ? 'fd' : '72'));
+          dot(c, s + rand(), r + rand(), rand() * 0.8 + 0.45, h === 36 ? '#a2ffe8' : col + '86');
         }
       }
     }
     const [x, y] = proj(-1, -1);
     for (let j = 0; j < 36; j++) {
       let a = j * 0.045 + t * 0.85 - 1.1;
-      beam(c, x, y, x + 95 * cos(a), y + 38 * sin(a), col + '50', 1.2);
+      beam(c, x, y, x + 95 * cos(a), y + 38 * sin(a), '#47e2ff64', 1.2);
     }
     halo(c, x, y, 27, col + 'cc');
     dot(c, x, y, 5, 'white');
@@ -220,7 +223,7 @@ function thumb(c, mode, t = 0) {
       dot(c, x, y, s + 2, '#07070a');
       dot(c, x, y, s, '#969397');
       dot(c, x, y, s - 1.3, '#26262c');
-      dot(c, x, y, s * 0.65, col);
+      dot(c, x, y, s * 0.65, i === 4 ? '#ffe699' : col);
       dot(c, x, y, s * 0.51, '#0f1116');
       dot(c, x, y, s * 0.21, '#ffe6db');
     });
@@ -237,7 +240,7 @@ function thumb(c, mode, t = 0) {
       );
     beam(c, 77, 173, 149, 173, '#8a7770', 9);
     beam(c, 80, 171, 146, 171, col, 2);
-    halo(c, 252, 145, 29, col + '99');
+    halo(c, 252, 145, 32, '#ffab38bb');
     c.fillStyle = col;
     c.fillRect(243, 139, 18, 18);
     c.strokeStyle = '#ffe8c5';
