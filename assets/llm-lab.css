@@ -348,3 +348,24 @@
   .llm-task-actions { width: 100%; }
   #llmPanel .llm-task-actions button { flex: 1; padding-inline: 5px; }
 }
+
+#llmTrials {
+  padding: 10px 12px;
+  color: #deebff;
+  font: 500 12.5px/1.45 'Inter', sans-serif;
+  background: linear-gradient(115deg, #111e36, #1c162e);
+  border: 1px solid #344161;
+  border-radius: 10px;
+}
+.llm-trial {
+  display: grid;
+  grid-template-columns: 6ch 1fr 3ch;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  font: 500 12px/1.2 var(--llm-mono);
+}
+.llm-trial .llm-track { grid-column: 2; height: 7px; }
+.llm-trial .llm-track i { background: linear-gradient(90deg, #386aff, #82deff); }
+.llm-trial:last-child .llm-track i { background: linear-gradient(90deg, #7548e8, #e0abff); }
+.llm-trial b { text-align: right; }

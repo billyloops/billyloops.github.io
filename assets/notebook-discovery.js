@@ -1,6 +1,6 @@
 import { copyText } from './clipboard.js';
-import { drawDiscovery } from './discovery-card.js?v=prism1';
-import { discoveryURL } from './discovery-link.js';
+import { drawDiscovery } from './discovery-card.js?v=paired1';
+import { discoveryURL } from './discovery-link.js?v=paired1';
 
 export async function showDiscovery(host, entry, back) {
   const url = discoveryURL(entry);

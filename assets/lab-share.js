@@ -11,7 +11,7 @@ const modes = {
     accentVar: '--tone-llm',
     fallbackAccent: '#58a6ff',
     shareText: state => state?.forkOpen
-      ? 'Comparing Temp 0.20 greedy vs Temp 1.40 creative LLM decoding live in @billyloopsdev’s interactive AI Lab:'
+      ? 'Comparing the same random draws at temperatures 0.20 and 1.40 in @billyloopsdev’s AI Lab.'
       : state?.head === 3
         ? 'Tracing multi-head RGB Prism self-attention live in @billyloopsdev’s How LLMs Think sandbox:'
         : 'Exploring live token self-attention and temperature sampling in @billyloopsdev’s AI Lab:',
@@ -169,7 +169,7 @@ function paintCardFrame(ctx, mode, scale = 1) {
       ctx.fillStyle = '#eef5ff';
       ctx.font = '600 16px Inter, sans-serif';
       ctx.textAlign = 'left';
-      ctx.fillText('Live Self-Attention', stageX + padIn, stageY + 28);
+      ctx.fillText('Attention demo', stageX + padIn, stageY + 28);
       ctx.textAlign = 'right';
       ctx.fillStyle = accent;
       ctx.font = '500 11px ' + MONO;
@@ -198,7 +198,7 @@ function paintCardFrame(ctx, mode, scale = 1) {
     ctx.textAlign = 'left';
     ctx.fillStyle = '#eef5ff';
     ctx.font = '600 16px Inter, sans-serif';
-    ctx.fillText(state?.forkOpen ? 'Dual-Decode Fork (0.20 vs 1.40)' : 'Next-Token Distribution', rightX + 20, stageY + 30);
+    ctx.fillText(state?.forkOpen ? 'Compare temperatures (0.20 vs 1.40)' : 'Next-Token Distribution', rightX + 20, stageY + 30);
 
     ctx.fillStyle = '#92a4bd';
     ctx.font = '400 13px Inter, sans-serif';
@@ -207,8 +207,8 @@ function paintCardFrame(ctx, mode, scale = 1) {
 
     if (state?.forkOpen && state.fork) {
       const boxes = [
-        ['GREEDY · TEMP 0.20', '#58a6ff', (state.fork.lowTokens || []).join('')],
-        ['CREATIVE · TEMP 1.40', '#c08cff', (state.fork.highTokens || []).join('')]
+        ['LOW · TEMP 0.20', '#58a6ff', (state.fork.lowTokens || []).join('')],
+        ['HIGH · TEMP 1.40', '#c08cff', (state.fork.highTokens || []).join('')]
       ];
       boxes.forEach(([label, col, out], idx) => {
         const by = stageY + 80 + idx * 210;
@@ -410,7 +410,7 @@ function paintPortrait(ctx, mode, fraction) {
   if (state?.forkOpen) {
     const endings = [state.fork.lowTokens, state.fork.highTokens];
     endings.forEach((tokens, i) => {
-      line(i ? 'CREATIVE  /  1.40' : 'GREEDY  /  0.20', 44, 854 + i * 123, 21, i ? '#cb9ffe' : accent, 632, true);
+      line(i ? 'HIGH  /  1.40' : 'LOW  /  0.20', 44, 854 + i * 123, 21, i ? '#cb9ffe' : accent, 632, true);
       line(tokens.join('').trim() || 'Sampling…', 44, 908 + i * 123, 35, '#f7f6f3');
     });
   } else if (state) {

@@ -24,6 +24,7 @@ python -B -m unittest discover -s tests -p 'test_*.py'
 | Homepage | `index.html`, `assets/main.js`, `assets/studio.js` | Navigation, settings, field notes and local quick results. The animated loop is drawn by `assets/palm-loop.js` and the studies by `assets/loop-art.js`. |
 | Mechanical hand | `assets/hand.js`, `hand-rig.js`, `hand-mesh.js`, `hand-light.js` | A WebGL 2 rig uses the existing hand image for the metal finish. The fingers follow the wrist, pointer, touch and music. In WebGL 2, a tap on the hand starts the 3.68-second catch in `hand-gesture.js`. The floating loop opens Swarm. Ambient motion turns the hand and ribbon on or off together. |
 | Music | `assets/score.js` | “Midnight Drive (Pocket Mix)” fades in when the browser allows autoplay. Otherwise choose **Play music**. Mute and zero volume keep the next visit quiet. Settings offer independent music and effects, a volume slider and an alternate MP3. If the browser cannot start or interrupts playback, choose **Retry sound**. |
+| Guided missions | `assets/missions.js`, `assets/sorter.js`, `assets/racing.js`, `assets/sketch.js` | Start Playing launches Fool the Hand. The gallery and command palette also launch Neural Racing and Sketch Sense. Each mission has Play, Discover and Engineer views. The last 30 saved summaries stay in this browser, outside full-lab backups. |
 | Quick experiments | `assets/quick-labs.js`, `assets/quick-sim.js` | Four swarm courses rotate on Mondays at midnight UTC. Version 1 links encode only a course number and spacing. Keep the v1 seed, rules and layouts stable. |
 | Full labs | `assets/lab.js`, `assets/lab-notebook.js`, `assets/lab-share.js` | Loads simulations on demand. The full notebook supports backup and restore. Quick results use separate browser storage and stay outside those backups. |
 | News | `assets/ai-pulse.js`, `assets/pulse-archive.js`, `assets/rally.js` | Current and archived stories use the same action selector. When a lab doesn't fit, a question helps visitors assess the source. |
@@ -41,7 +42,27 @@ The 9.6-second gesture shares the ribbon clock. Positions use pixels in the orig
 
 Browsers without WebGL 2 can use `hand-motion.mp4`, a silent 30 fps rendering of the gesture. Its top half stores color and its bottom half stores the inverse opacity mask. The canvas draws both over the lower two thirds of the composition so the live ribbon passes behind the fingers. The ribbon follows the original idle clip’s video clock. The catch is available only on the WebGL hand. With motion disabled, neither renderer starts. With data saving enabled and no WebGL 2, the hand stays still.
 
+## Guided learning
+
+- Fool the Hand fits a one-question decision tree on two binary simulator readings. Training initially ties, so the light rule wins by design. One counterexample breaks that tie. The four-case score includes familiar cases. Only the reserved combination is a new test.
+- Neural Racing trains four generations using the existing 28-driver simulation and seed 2026. Compare a champion on both courses and examine the sensor readings. Engineer simulates a failed sensor without changing the stored champion. The full training lab starts a separate session.
+- Sketch Sense centers and rasterizes each stroke sequence into a 16 × 16 input. Its small, fully connected network runs offline. The 32 hidden ReLU units appear in two columns for legibility. The six labels share a softmax. Engineer removes contributions to all outputs in a fixed order, based on the positive contributions to the original top logit. It leaves the drawing and fitted parameters intact. Only an explicitly saved summary enters the notebook.
+- Next word transfers its prompt, five illustrative scores, and precise temperature to the language lab. Compare endings uses paired random draws and Top-P 1.00. Old saved text is unchanged, but rerunning a previous comparison can produce a different sample. The hand-set attention illustration does not supply the word scores.
+
+## Reproduce the drawing model
+
+Run `node scripts/train-sketch.mjs` from the project root to regenerate `assets/sketch-weights.js` with the seeded trainer. No build step is needed to run the site. The trainer uses mini-batch Adam and cross-entropy for 14 epochs on 12,000 procedurally varied examples. It quantizes the weights to steps of 0.0001 before checking the fitted model.
+
+The stored network identified 1,779 of 1,800 new drawings from the same generator. On a separate set of 48 hand-specified synthetic examples it identified 46, calling two unusual stars suns. Neither test estimates real visitor accuracy. The five-point vs. six-point challenge intentionally exposes this limitation. Run `node --test tests/sketch.test.mjs` to check the independent set, replay, neuron contributions and the intervention.
+
 ## Browser checks before release
+
+- Open `#mission=sketch` and try six points, then five points. The guesses should be Sun, then Star. In Discover scrub the drawing, tap a neuron and use the slider. In Engineer switch off two supporters of the full five-point star. Check for Sun, then restore all for Star. Draw directly, add rays to the circle, undo and clear. Check touch, pen, reduced motion, notebook summary and the handoff to Fool the Hand.
+
+- Open `#mission=hand`, select Broken, test the robot, add a broken blue example and predict Keep. Save, try Discover and Engineer, then return to Play and confirm the result is intact.
+- Open `#mission=racing`, predict an outcome, then try Discover and Before impact. With generation 3, the oval driver passes 34 gates, S-curves 12, and a front sensor stuck at zero cuts S-curves to 1. Check the notebook, audio, Back, Escape and direct links.
+- In Next word, set the temperature to 2.00. Open the full lab and confirm “walk” stays at 32.6%. Inspect the 100-draw comparison.
+
 
 - Open [the fixed course](http://127.0.0.1:8000/#challenge=swarm-v1.0.46). Run at 46% for 51/52, then 42% for 52/52. Save a result, open the portrait card and retry from the notebook.
 - Switch between all five full labs. Test a prompt replay, a snapshot and the full notebook backup preview. Confirm browser Back returns to the launch area.

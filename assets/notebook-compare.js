@@ -1,4 +1,4 @@
-import { compareRuns, percent } from './compare-runs.js';
+import { compareNotebookEntries, percent } from './compare-runs.js?v=paired1';
 
 function el(tag, className, value) {
   const node = document.createElement(tag);
@@ -127,7 +127,7 @@ export function showComparison(host, first, second, {back, restore, date}) {
     <div class="pair-body"></div>`;
   const body = host.querySelector('.pair-body');
   const draw = () => {
-    const diff = compareRuns(first.run, second.run);
+    const diff = compareNotebookEntries(first, second);
     const overview = el('section', 'pair-overview pair-panel');
     const label = !diff.same ? 'Different prompts' : !diff.changed.length ? 'Same settings' :
       diff.changed.length === 1 ? diff.changed[0] + ' changed' : diff.changed.length + ' settings changed';

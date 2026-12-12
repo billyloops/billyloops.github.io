@@ -1,5 +1,5 @@
 import { copyText } from './clipboard.js';
-import { copyViewLink, downloadLabSnapshot, recordLabClip } from './lab-share.js';
+import { copyViewLink, downloadLabSnapshot, recordLabClip } from './lab-share.js?v=paired1';
 
 export { copyText };
 
@@ -34,7 +34,7 @@ function highlight(text, json) {
   return fragment;
 }
 
-export function initPalette({visibility,openLab,openArchive,jumpToPulse,jumpArchive,toggleBriefing,downloadPulseCard,toggleSound,toggleSfx,toggleMotion,soundOn,sfxOn,motionOn,openX,email,launchQuick,launchBounce,launchBook}) {
+export function initPalette({visibility,openLab,openArchive,jumpToPulse,jumpArchive,toggleBriefing,downloadPulseCard,toggleSound,toggleSfx,toggleMotion,soundOn,sfxOn,motionOn,openX,email,launchMission,launchQuick,launchBounce,launchBook}) {
   const id=name=>document.getElementById(name);
   const dialog=id('cmdPalette'), pill=id('cmdPill'), input=id('cmdSearch'), list=id('cmdList');
   const browse=id('cmdBrowse'), inspector=id('cmdInspector'), code=id('cmdCode'), copy=id('cmdCopy');
@@ -44,6 +44,9 @@ export function initPalette({visibility,openLab,openArchive,jumpToPulse,jumpArch
     return {group:'Explore',label,mode,run:()=>explore(()=>openLab(mode,opener,options))};
   }
   const commands=[
+    {group:'Missions',label:'Play Fool the Hand · machine learning',tone:'swarm',mark:'▶',run:()=>explore(()=>launchMission('hand'))},
+    {group:'Missions',label:'Play Neural Racing · neural networks',tone:'evolve',mark:'▶',run:()=>explore(()=>launchMission('racing'))},
+    {group:'Missions',label:'Play Sketch Sense · drawing and computer vision',tone:'slam',mark:'▶',run:()=>explore(()=>launchMission('sketch'))},
     labCommand('llm','Open How LLMs Think Lab'),
     labCommand('llm','Open LLM Lab · RGB Attention Prism',{head:3}),
     labCommand('llm','Open LLM Lab · Temp 0.2 vs 1.4 Fork',{fork:true}),

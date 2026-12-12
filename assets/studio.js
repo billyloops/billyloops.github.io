@@ -1,7 +1,7 @@
 import {advanceCatch, cancelCatch, startCatch} from './hand-gesture.js?v=palm1';
 import { createPocketBilly } from './pocket-billy.js';
 import { initMixer } from './mixer.js?v=pocketmix1';
-import { initQuickLabs } from './quick-labs.js?v=play1';
+import { initQuickLabs } from './quick-labs.js?v=missions1';
 import { seedArt } from './palm-loop.js?v=palm1';
 import { colors, thumb } from './loop-art.js?v=cobalt1';
 import { loopAudio as audio } from './score.js?v=pocketmix1';
@@ -337,10 +337,11 @@ export function initStudio({ openFull, openFullBook, openSignal, notify, onMotio
     closeMenu();
     const rows = by('runs');
     rows.replaceChildren();
+    by('quickHeading').hidden = !saved.length && !by('missionHistory').hidden;
     by('local').textContent = storage
-      ? 'The last 100 quick results stay in this browser.'
-      : 'Quick results are kept for this session only.';
-    if (!saved.length) {
+      ? 'The last 30 mission results and 100 quick results stay in this browser.'
+      : 'Results are kept for this session only.';
+    if (!saved.length && by('missionHistory').hidden) {
       rows.innerHTML =
         '<p>Save your first run here, then try a different setting.</p><button class="pill primary small">Try the swarm</button>';
       rows.querySelector('button').onclick = () => {

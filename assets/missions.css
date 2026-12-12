@@ -1,0 +1,128 @@
+/* Keep the 960 × 420 artwork proportional, even when the labels wrap. */
+.studio .missions {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,26px)}
+.studio .mission-card {
+  --accent:#78eeff;
+  --edge:#327ac2;
+  --inset:clamp(16px,1.7vw,27px);
+  isolation:isolate;position:relative;display:grid;overflow:hidden;
+  grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;
+  padding:24px var(--inset) var(--inset);column-gap:clamp(9px,1vw,16px);
+  background:linear-gradient(155deg,#101e39,#0b1324 80%);
+  border:1px solid #253d6a; border-radius:24px; color:white;
+}
+.studio .mission-card[data-mission="racing"] {
+  --accent:#e0adff; --edge:#8d58f3; border-color:#483578;
+  background:linear-gradient(155deg,#171338,#110e23 80%);
+}
+.studio .mission-card[data-mission="sketch"] {
+  --accent:#85ffce; --edge:#2addaa; border-color:#225656;
+  background:linear-gradient(155deg,#0f2a3b,#091823 80%);
+}
+.mission-card canvas {
+  grid-column:1/-1;display:block;z-index:-1;
+  width:calc(100% + 2 * var(--inset));height:auto;margin-inline:calc(-1 * var(--inset));
+  mask-image:linear-gradient(transparent,black 14%,black 74%,transparent);
+}
+.mission-card .mission-chip,.mission-check {
+  position:absolute; top:18px; left:var(--inset); font:500 clamp(10px,.85vw,12px) 'JetBrains Mono',monospace;
+  color:var(--accent); text-shadow:0 1px 4px #05081a; letter-spacing:.07em; text-transform:uppercase;
+}
+.mission-card .mission-check {left:auto;right:var(--inset);color:#9df1d1}
+.mission-card .mission-info {display:grid;gap:8px;align-content:start}
+.mission-info strong {color:#fafbff; font-size:clamp(25px,2.4vw,39px);line-height:1.05;letter-spacing:-.054em; font-weight:620}
+.mission-info span {font-size:clamp(14px,1.12vw,17px);letter-spacing:-.018em;line-height:1.45;color:#c2cde4;max-width:39ch;text-wrap:pretty}
+.mission-launch {
+  display:grid;place-items:center;align-self:flex-end;
+  width:clamp(43px,3.6vw,52px);aspect-ratio:1;background:var(--accent);border-radius:50%;color:#10152a;
+  box-shadow:0 0 27px color-mix(in srgb,var(--edge) 38%,transparent);
+  transition:transform .2s,box-shadow .2s
+}
+.studio .mission-card:is(:hover,:focus-visible) {border-color:var(--accent)}
+.mission-card:is(:hover,:focus-visible) .mission-launch {transform:scale(1.08);box-shadow:0 0 28px var(--edge)}
+.studio .mission-launch svg {margin-left:3px}
+.studio .quick-title {margin:35px 0 16px;letter-spacing:-.037em;font-weight:570;font-size:21px}
+.studio .shelf h2 {font-size:clamp(28px,3vw,47px);letter-spacing:-.056em;line-height:1.15}
+.studio .shelf .sectionTop {margin-bottom:24px}
+.studio #missionHistory {margin-bottom:18px}
+#missionHistory .saveRow button {color:var(--tone-swarm);font-size:14px;min-height:38px}
+#mission {
+  --mission:#80daff;--mission-bg:#0a0e18;
+  background:radial-gradient(ellipse at 75% 0%,#14204373,transparent 70%),var(--mission-bg);
+  padding:0; width:min(1150px,95vw); max-width:none; max-height:94vh;max-height:94dvh;
+  color:#f2f6ff; overscroll-behavior:contain;
+  border:1px solid #293958; border-radius:25px; box-shadow:0 30px 120px #000b;
+}
+#mission[data-mission=racing] {--mission:#c9abff}
+#mission[data-mission=sketch] {--mission:#85ffce}
+#mission::backdrop {background:#01030ad4;backdrop-filter:blur(10px)}
+.mission-bar {
+  display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;
+  align-items:center;padding:15px 24px;border-bottom:1px solid #24334c;
+  position:sticky;top:0;z-index:5;background:#0a0e18f7;
+}
+#missionTitle {font-size:clamp(18px,1.7vw,23px);line-height:1.17;letter-spacing:-.047em;margin:0;font-weight:620}
+.mission-actions,.mission-modes {display:flex;align-items:center;justify-content:flex-end;gap:6px}
+.mission-actions button {border-radius:50%;display:grid;place-items:center;height:42px;width:42px;color:#c1d1eb}
+.mission-actions button:hover,.mission-modes button:hover {background:#212a41;color:white}
+.mission-actions svg {width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+#missionClose {border:1px solid #34415d}
+.mission-modes {padding:4px;gap:3px;border-radius:15px;background:#050811;border:1px solid #23314c}
+.mission-modes button {font-size:14px;font-weight:570;color:#acbad4;min-height:38px;padding:0 19px;flex:1;border-radius:11px}
+.mission-modes [aria-selected=true] {color:#fff;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mission) 44%,transparent);background:color-mix(in srgb,var(--mission) 17%,#111935)}
+#missionBody {padding:24px;min-height:280px}
+#missionBody :focus {scroll-margin-top:95px}
+#missionMessage:not(:empty) {display:block;position:sticky;bottom:12px;max-width:94%;width:fit-content;margin:-48px auto 6px;border:1px solid var(--mission);border-radius:14px;background:#111b2e;color:white;font-size:14px;padding:12px 18px;z-index:4;pointer-events:none}
+.mission-loading {margin:90px 0;text-align:center;color:var(--secondary)}
+.mission-loading button {text-decoration:underline;color:var(--mission)}
+@media(max-width:959px){
+  .studio .missions{grid-template-columns:1fr}
+  .studio .mission-card{--inset:clamp(16px,5vw,24px);border-radius:20px}
+  .mission-card .mission-chip,.mission-card .mission-check {top:15px}
+  .mission-info strong {font-size:clamp(25px,6vw,31px)}
+}
+@media(min-width:620px) and (max-width:959px){
+  .studio .mission-card{grid-template-columns:45% 1fr auto;grid-template-rows:1fr;column-gap:18px;align-items:center;padding-block:33px 13px}
+  .mission-card canvas{grid-column:1;width:calc(100% + var(--inset));margin-right:0;mask-image:linear-gradient(90deg,black 80%,transparent)}
+  .mission-launch{align-self:center}
+}
+@media(max-width:930px){
+  .mission-bar{padding-inline:16px}
+  .mission-modes button{padding:0 13px}
+  #missionBody{padding:16px}
+}
+@media(max-width:740px){
+  .studio .shelf h2 {font-size:clamp(22px,5.6vw,30px)}
+  .studio .shelf .sectionTop {margin-bottom:16px;gap:7px}
+  .studio .shelf .book {font-size:13px;gap:5px}
+  .studio .quick-title {margin:27px 0 14px}
+  .studio .tile:last-child small{max-width:48%;width:auto}
+  #mission {width:100%;max-height:100vh;max-height:100dvh;min-height:100vh;min-height:100dvh;border:0;border-radius:0}
+  .mission-bar{padding:calc(env(safe-area-inset-top,0px) + 8px) 14px 10px;grid-template-columns:1fr auto;gap:7px}
+  .mission-actions {grid-row:1;grid-column:2;gap:2px}
+  .mission-modes {grid-column:1/-1;grid-row:2;padding:3px}
+  .mission-modes button {padding:0 7px}
+  #missionBody{padding:17px 14px calc(24px + env(safe-area-inset-bottom,0px))}
+  #missionBody :focus {scroll-margin-top:120px}
+}
+@media(max-width:400px){
+  .mission-info span{font-size:13px}
+  .studio .shelf .book span{display:none}
+  .studio .shelf .book {width:42px;justify-content:center}
+  .studio .shelf .book svg{width:21px}
+}
+@media(prefers-reduced-motion:reduce){
+  .mission-launch,.studio .mission-card{transition:none}
+}
+
+#missionAudio[aria-pressed="true"] {color:var(--mission)}
+#missionAudio[aria-pressed="true"] .mission-quiet,
+#missionAudio[aria-pressed="false"] .mission-audible {display:none}
+@media(max-width:850px) {
+  .mission-actions {gap:0}
+  .mission-actions button {width:39px}
+}
+@media(max-width:360px) {
+  .mission-bar{padding-inline:9px;gap:4px}
+  #missionTitle{font-size:16px}
+  .mission-actions button {width:37px}
+}

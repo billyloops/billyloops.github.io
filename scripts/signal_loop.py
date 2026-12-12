@@ -444,6 +444,11 @@ def build_llms_txt(signal: dict, pulse: dict | None = None) -> str:
 - **Watching:** [{signal['headline']}]({signal_url}) ({signal['source_label']})
 - **Builder Note:** {signal['builder_note']}
 {pulse_lines}
+## Guided missions
+- [Fool the Hand](https://billyloops.com/#mission=hand) teaches shortcut learning with a one-question classifier.
+- [Neural Racing](https://billyloops.com/#mission=racing) tests evolved neural controllers on two courses.
+- [Sketch Sense](https://billyloops.com/#mission=sketch) shows how a neural network classifies a sketch as you draw.
+
 ## Quick experiments
 - [Pick an experiment](https://billyloops.com/#labs) or read [Billy’s field notes](https://billyloops.com/#notes).
 - [Try the swarm challenge](https://billyloops.com/#challenge=swarm-v1.0.46). Change spacing and see how many bots cross the gap in four seconds. Saved results stay in this browser.
@@ -468,7 +473,7 @@ def build_agent_card(signal: dict, pulse: dict | None = None) -> dict:
         "version": "1.1",
         "name": "Billy Loops",
         "tagline": "AI you can play with.",
-        "description": "Five quick experiments, full AI and robotics labs, weekly swarm challenges, field notes and the 24h AI Pulse.",
+        "description": "Three guided missions, five quick experiments, full AI and robotics labs, weekly swarm challenges, field notes and the 24h AI Pulse.",
         "url": "https://billyloops.com/",
         "endpoints": {
             "llms_txt": "https://billyloops.com/llms.txt",

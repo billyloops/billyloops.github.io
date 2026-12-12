@@ -1,11 +1,12 @@
-import { initLab } from './lab.js?v=prism1';
-import { readReplay } from './discovery-link.js';
-import { initLabShare, syncLabShareLinks } from './lab-share.js';
-import { initPalette } from './cmd-palette.js?v=audio2';
+import { initMissions, readMission } from './missions.js?v=2';
+import { initLab } from './lab.js?v=paired1';
+import { readReplay } from './discovery-link.js?v=paired1';
+import { initLabShare, syncLabShareLinks } from './lab-share.js?v=paired1';
+import { initPalette } from './cmd-palette.js?v=missions2';
 import { initSignalArchive, publicSource } from './signal-archive.js';
-import { initPulse } from './ai-pulse.js?v=cobalt1';
+import { initPulse } from './ai-pulse.js?v=paired1';
 
-import { initStudio } from './studio.js?v=pocketmix1';
+import { initStudio } from './studio.js?v=missions1';
 const by = (name) => document.getElementById(name);
 const signal = by('statusPopover'),
   statusToggle = by('statusToggle');
@@ -30,6 +31,13 @@ const studio = initStudio({
   openSignal,
   notify: showToast,
   onMotion: updateMotionUI,
+});
+const missions = initMissions({
+  motion: motionAllowed,
+  sound: studio.ping,
+  toggleSound: studio.toggleSound,
+  onChange: syncViewUrl,
+  openFull: openLab,
 });
 window.BL = { openBook: studio.openBook, duck: studio.duck, motion: motionAllowed };
 const playSound = (type) => studio.ping({ focus: 1, radar: 3, tick: 2, chime: 4 }[type] ?? 0, type === 'chime');
@@ -98,6 +106,10 @@ const palette = initPalette({
   motionOn: motionAllowed,
   openX: () => by('xDockLink').click(),
   email: 'billy@billyloops.com',
+  launchMission(id) {
+    lab.close(false);
+    missions.start(id, by('cmdPill'));
+  },
   launchQuick() {
     lab.close(false);
     studio.quick.start(0);
@@ -245,14 +257,14 @@ function parseLabHash(hash) {
 let applyingLocation = false,
   queued = false,
   returning = false;
-const linked = (hash) => /^#(?:lab=|challenge=|signal$)/.test(hash);
+const linked = (hash) => /^#(?:mission=|lab=|challenge=|signal$)/.test(hash);
 function syncViewUrl() {
   if (applyingLocation || queued) return;
   queued = true;
   queueMicrotask(() => {
     queued = false;
     if (returning) return;
-    const hash = lab.isOpen ? lab.hash : signal.open ? '#signal' : '';
+    const hash = missions.hash || (lab.isOpen ? lab.hash : signal.open ? '#signal' : '');
     if (hash === location.hash) return;
     if (hash) {
       if (!linked(location.hash)) history.pushState({ ...history.state, billyViewEntry: true }, '', hash);
@@ -275,10 +287,16 @@ function openLinkedView() {
   applyingLocation = true;
   try {
     if (by('cmdPalette').open) palette.close(false);
+    const mission = readMission(hash);
+    if (!mission) missions.close();
     const parsed = parseLabHash(hash);
     if (hash !== '#signal' && signal.open) signal.close();
     if (!parsed) lab.close(false);
     if (by('blQuick').open) studio.quick.close();
+    if (mission) {
+      missions.start(mission, document.querySelector('.mission-card[data-mission="' + mission + '"]'));
+      return;
+    }
     if (hash === '#signal') {
       openArchive();
       return;

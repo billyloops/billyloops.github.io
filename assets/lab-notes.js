@@ -2,7 +2,7 @@ const fieldNotes = {
   llm: {
     title: 'LLM notes',
     running: 'The demo splits text into tokens. Each attention head highlights different connections between them. The colored lines follow hand-built rules. The word predictions come from a small collection of local examples.',
-    surprise: 'Turning up Temperature gives less likely words a real chance. Compare endings uses the same prompt twice. One path takes the top pick at 0.2 and the other samples at 1.4.',
+    surprise: 'Turning up Temperature gives less likely words a real chance. Compare endings uses the same prompt twice. Both paths use the same random draws at 0.2 and 1.4. Sometimes they match.',
     tryIt: 'Choose the terminal prompt, tap “it” on the canvas, and turn on RGB Prism to see Context, Grammar, and Meaning pull in three directions at once. Then choose Compare endings.'
   },
   arm: {

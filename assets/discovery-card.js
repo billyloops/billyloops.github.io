@@ -1,7 +1,8 @@
-import { candidates, tokenize } from './llm-data.js';
+import { temperatureLabel } from './llm-temperature.js';
+import { candidates, tokenize } from './llm-data.js?v=paired1';
 import { distribution } from './llm-math.js';
-import { percent } from './compare-runs.js';
-import { labs } from './notebook-store.js';
+import { percent } from './compare-runs.js?v=paired1';
+import { labs } from './notebook-store.js?v=paired1';
 
 const cyan = '#55deff', blue = '#80aaff', violet = '#c292ff';
 const white = '#eef4fc', muted = '#afc0d6', mono = '"JetBrains Mono", monospace';
@@ -178,7 +179,7 @@ export async function drawDiscovery(canvas, entry) {
   label(ctx, run ? 'PROMPT' : 'LAB SNAPSHOT', 60, start - size - 18, 20, muted, 'left', mono);
   rows.forEach((line, i) => label(ctx, line, 60, start + i * size * 1.18, size));
   const settings = !run ? entry.settings : run.forkOpen ? 'Same prompt  /  ' + run.forkSteps + (run.forkSteps === 1 ? ' step' : ' steps') :
-    'Temp ' + run.temperature.toFixed(2) + '   ·   Top-P ' + run.topP.toFixed(2);
+    'Temp ' + temperatureLabel(run.temperature) + '   ·   Top-P ' + run.topP.toFixed(2);
   label(ctx, settings, 60, 520, 22, cyan, 'left', mono, 535);
   let reading = entry.details.join(' ');
   if (!run) await snapshot(ctx, entry);

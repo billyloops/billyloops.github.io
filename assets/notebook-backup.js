@@ -1,4 +1,4 @@
-import { validEntry, readEntries, entryKey } from './notebook-store.js';
+import { validEntry, readEntries, entryKey } from './notebook-store.js?v=paired1';
 
 const format = 'billyloops.notebook';
 export const maxBytes = 32 * 1024 * 1024;

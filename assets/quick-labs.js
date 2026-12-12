@@ -1,3 +1,4 @@
+import { temperatureLabel } from './llm-temperature.js';
 import { colors, beam, dot, halo, stroke, ship, TAU } from './loop-art.js?v=cobalt1';
 import {
   courses,
@@ -377,7 +378,10 @@ export function initQuickLabs({ openFull, save, motion, ping, notify, observatio
   card.querySelector('.q-close').onclick = () => card.close();
   find('#blQFull').onclick = () => {
     close();
-    openFull(labs[id][1]);
+    const options = id === 1
+      ? {prompt: 'The robot learned to', t: temperature(Number(knob.value)), p: 1, fork: false}
+      : undefined;
+    openFull(labs[id][1], document.activeElement, options);
   };
 
   function paintBest() {
@@ -397,7 +401,7 @@ export function initQuickLabs({ openFull, save, motion, ping, notify, observatio
     const v = Number(knob.value);
     run.textContent = labs[id][6];
     run.disabled = false;
-    value.textContent = id === 1 ? temperature(v).toFixed(2) : v + '%';
+    value.textContent = id === 1 ? temperatureLabel(temperature(v)) : v + '%';
     knob.setAttribute('aria-valuetext', value.textContent);
     base(ctx, id);
     if (id === 0) {
