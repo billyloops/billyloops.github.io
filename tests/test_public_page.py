@@ -67,6 +67,17 @@ class PublicPageTests(unittest.TestCase):
         path = url.path.lstrip("/") or "index.html"
         self.assertTrue((ROOT / path).is_file(), value)
 
+    def test_wordmark_and_favicon_are_self_contained_vectors(self):
+        marks = [a["src"] for tag, a in self.page.tags if tag == "img" and a.get("alt") == "Billy Loops"]
+        self.assertEqual(len(marks), 2)
+        self.assertEqual(marks[0], marks[1])
+        icon, = [a["href"] for tag, a in self.page.tags if tag == "link" and a.get("rel") == "icon"]
+        for path in [marks[0], icon]:
+            svg = ET.parse(ROOT / path).getroot()
+            self.assertEqual(svg.tag, "{http://www.w3.org/2000/svg}svg")
+            self.assertIn("viewBox", svg.attrib)
+            self.assertFalse(svg.findall(".//{*}image") or svg.findall(".//{*}script"))
+
     def test_static_resources_and_feed_links_resolve_locally(self):
         for tag, attrs in self.page.tags:
             for key in ("src", "poster", "href") if tag == "link" else ("src", "poster"):

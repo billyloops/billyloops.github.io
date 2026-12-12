@@ -1,5 +1,5 @@
 import { initMixer } from './mixer.js';
-import { initQuickLabs } from './quick-labs.js?v=cobalt1';
+import { initQuickLabs } from './quick-labs.js?v=play1';
 import { seedArt } from './palm-loop.js?v=cobalt1';
 import { colors, thumb } from './loop-art.js?v=cobalt1';
 import { loopAudio as audio } from './score.js?v=audio2';
@@ -228,8 +228,16 @@ export function initStudio({ openFull, openFullBook, openSignal, notify, onMotio
   function wake() {
     if (!frame && shouldMove()) frame = requestAnimationFrame(step);
   }
+  const billy = by('titleBilly');
+  function syncBilly() {
+    billy.classList.toggle('shimmer', motion && inHero && !document.hidden && !$('dialog[open]'));
+  }
+  document.addEventListener('visibilitychange', syncBilly);
+  const overlays = new MutationObserver(syncBilly);
+  overlays.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['open'] });
   function toggleAnimation(on) {
     motion = on;
+    syncBilly();
     by('motionToggle').checked = on;
     document.documentElement.classList.toggle('still', !on);
     document.body.classList.toggle('motion-paused', !on);
@@ -246,6 +254,7 @@ export function initStudio({ openFull, openFullBook, openSignal, notify, onMotio
   if ('IntersectionObserver' in window)
     new IntersectionObserver((es) => {
       inHero = es[es.length - 1].isIntersecting;
+      syncBilly();
       if (!inHero) hand?.pause?.();
       wake();
     }).observe(art);
