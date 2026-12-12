@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Billy Loops — AI you can play with | Robotics Lab &amp; AI Pulse</title>
+    <title>Billy Loops — Learn AI by playing</title>
     <meta
       name="description"
-      content="Guide 52 bots, predict a word, train a rover or control a robot arm. Try five hands-on experiments, read Billy’s field notes and explore the latest 24h AI Pulse."
+      content="Learn how AI picks words, how swarms move and how robots find their way. Play five hands-on experiments, explore Billy’s field notes and catch up with AI Pulse."
     />
     <link rel="canonical" href="https://billyloops.com/" />
     <link rel="describedby" href="/llms.txt" type="text/plain" title="LLM Context" />
@@ -19,7 +19,7 @@
         "@type": "WebSite",
         "name": "Billy Loops",
         "url": "https://billyloops.com/",
-        "description": "Guide 52 bots, predict a word, train a rover or control a robot arm. Try five hands-on experiments, read Billy’s field notes and explore the latest 24h AI Pulse.",
+        "description": "Learn how AI picks words, how swarms move and how robots find their way. Play five hands-on experiments, explore Billy’s field notes and catch up with AI Pulse.",
         "inLanguage": "en",
         "author": { "@type": "Person", "name": "Billy Loops", "url": "https://billyloops.com/" }
       }
@@ -28,10 +28,10 @@
     <!-- Open Graph / X Card -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://billyloops.com/" />
-    <meta property="og:title" content="Billy Loops — AI you can play with | Robotics Lab &amp; AI Pulse" />
+    <meta property="og:title" content="Billy Loops — Learn AI by playing" />
     <meta
       property="og:description"
-      content="Guide 52 bots, predict a word, train a rover or control a robot arm. Try five hands-on experiments, read Billy’s field notes and explore the latest 24h AI Pulse."
+      content="Learn how AI picks words, how swarms move and how robots find their way. Play five hands-on experiments, explore Billy’s field notes and catch up with AI Pulse."
     />
     <meta property="og:image" content="https://billyloops.com/assets/prism-loop-card.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -42,10 +42,10 @@
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@billyloopsdev" />
-    <meta name="twitter:title" content="Billy Loops — AI you can play with | Robotics Lab &amp; AI Pulse" />
+    <meta name="twitter:title" content="Billy Loops — Learn AI by playing" />
     <meta
       name="twitter:description"
-      content="Guide 52 bots, predict a word, train a rover or control a robot arm. Try five hands-on experiments, read Billy’s field notes and explore the latest 24h AI Pulse."
+      content="Learn how AI picks words, how swarms move and how robots find their way. Play five hands-on experiments, explore Billy’s field notes and catch up with AI Pulse."
     />
     <meta name="twitter:image" content="https://billyloops.com/assets/prism-loop-card.jpg" />
     <meta
@@ -57,16 +57,16 @@
     <meta name="theme-color" content="#070910" />
     <link rel="preload" href="assets/hand-rest.webp" as="image" fetchpriority="high" />
     <link rel="preload" href="assets/loop-first.webp?v=cobalt1" as="image" />
-    <link rel="preload" href="assets/fonts/fraunces-italic-subset.ttf" as="font" type="font/ttf" crossorigin />
-    <link rel="modulepreload" href="assets/main.js?v=prism1" />
-    <link rel="modulepreload" href="assets/studio.js?v=cobalt1" />
+    <link rel="preload" href="assets/fonts/fraunces-italic-subset.ttf?v=play1" as="font" type="font/ttf" crossorigin />
+    <link rel="modulepreload" href="assets/main.js?v=prism-hoodie1" />
+    <link rel="modulepreload" href="assets/studio.js?v=prism-hoodie1" />
     <link rel="modulepreload" href="assets/loop-art.js?v=cobalt1" />
     <link rel="modulepreload" href="assets/palm-loop.js?v=cobalt1" />
-    <link rel="modulepreload" href="assets/quick-labs.js?v=cobalt1" />
+    <link rel="modulepreload" href="assets/quick-labs.js?v=play1" />
     <link rel="modulepreload" href="assets/score.js?v=audio2" />
     <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/base.css?v=cobalt1" />
-    <link rel="stylesheet" href="assets/studio.css?v=prism1" />
+    <link rel="stylesheet" href="assets/base.css?v=prism-hoodie1" />
+    <link rel="stylesheet" href="assets/studio.css?v=prism-hoodie1" />
     <link rel="stylesheet" href="assets/signal-archive.css" />
     <link rel="stylesheet" href="assets/cmd-palette.css" />
     <link rel="stylesheet" href="assets/ai-pulse.css?v=cobalt1" />
@@ -160,16 +160,27 @@
         >
         <section id="hero" class="hero wrap" aria-labelledby="title">
           <div class="intro">
-            <div class="tag"><i class="sig" aria-hidden="true"></i>Interactive AI &amp; robotics lab</div>
-            <h1 id="title">AI you can <em>play with.</em></h1>
-            <p class="deck">
-              I’m Billy. I build AI and robotics experiments. Can you get 52 bots through one gap in four seconds?
-            </p>
+            <h1 id="title">
+              <svg id="titleBilly" viewBox="0 0 420 887" width="420" height="887" aria-hidden="true" focusable="false">
+                <image id="billyPortrait" href="assets/pocket-billy.webp" width="420" height="887" />
+                <!-- Magnify the stitched mark around its center, keeping the original thread texture. -->
+                <defs>
+                  <clipPath id="billyBadge"><ellipse cx="258" cy="315" rx="36" ry="22" /></clipPath>
+                </defs>
+                <g transform="translate(258 315) scale(1.20) translate(-258 -315)">
+                  <use href="#billyPortrait" clip-path="url(#billyBadge)" />
+                  <path class="thread-light" fill="none" stroke="white" stroke-linecap="round" stroke-width="4"
+                    pathLength="100" d="M258 315 C245 304 238 305 233 311 C225 322 236 338 258 315 C273 299 280 300 285 307 C294 320 282 335 258 315Z" />
+                </g>
+              </svg>
+              <span class="first-line">Learn AI</span> <em>by playing.</em>
+            </h1>
+            <p class="deck">Explore artificial intelligence, experiment with robotics, and discover how intelligent machines work.</p>
             <div class="actions">
-              <button class="pill primary" data-lab="0">
-                <svg aria-hidden="true"><use href="#play" /></svg>Try the swarm</button
-              ><a class="pill bare" href="#labs"
-                ><svg aria-hidden="true"><use href="#grid" /></svg>All 5 labs</a
+              <button class="pill primary" data-lab="1">
+                <svg aria-hidden="true"><use href="#play" /></svg>Start Playing</button>
+              <a class="pill bare" href="#labs"
+                ><svg aria-hidden="true"><use href="#grid" /></svg>Explore the Labs</a
               >
             </div>
           </div>
@@ -947,6 +958,6 @@
     </dialog>
 
     <div id="toast" role="status" aria-live="polite" class="toast"></div>
-    <script type="module" src="assets/main.js?v=prism1"></script>
+    <script type="module" src="assets/main.js?v=prism-hoodie1"></script>
   </body>
 </html>

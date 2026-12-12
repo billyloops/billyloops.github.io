@@ -5,7 +5,7 @@ import { initPalette } from './cmd-palette.js?v=audio2';
 import { initSignalArchive, publicSource } from './signal-archive.js';
 import { initPulse } from './ai-pulse.js?v=cobalt1';
 
-import { initStudio } from './studio.js?v=cobalt1';
+import { initStudio } from './studio.js?v=prism-hoodie1';
 const by = (name) => document.getElementById(name);
 const signal = by('statusPopover'),
   statusToggle = by('statusToggle');

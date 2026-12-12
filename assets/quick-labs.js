@@ -30,8 +30,8 @@ const labs = [
     'Next word',
     'llm',
     54,
-    'What will the robot do next?',
-    '“The robot learned to …” Turn up the temperature and sample an ending. The five choices use example scores.',
+    'Can you get “walk” below 35%?',
+    '“The robot learned to …” Change the temperature to shift the odds, then pick a word. This demo uses five example scores.',
     'Temperature',
     'Pick a word',
   ],
@@ -144,6 +144,8 @@ function drawWords(c, v, sample = false) {
     text(c, pct(i), 604, y, highlight, 24, 'right');
     if (selected === i) dot(c, 16, y, 5, highlight);
   }
+  const goal = Number((p[0] * 100).toFixed(1)) < 35;
+  if (goal && !sample) return 'You did it! “Walk” is still the favorite at ' + pct(0) + ', but the other words now have a better chance.';
   return selected >= 0
     ? 'Sampled “' + names[selected] + '” at ' + pct(selected) + ' odds.'
     : '“Walk” leads at ' + pct(0) + '.';

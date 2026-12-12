@@ -314,14 +314,58 @@
   background: linear-gradient(90deg, #41f2ed, #4c70ff, var(--rose));
   mask-image: repeating-linear-gradient(to right, black 0 2px, transparent 2px 6px);
 }
-.studio h1 {
-  font-size: clamp(80px, min(7.95vw, 13.2svh), 142px);
-  font-weight: 565;
-  line-height: 0.96;
-  letter-spacing: -0.07em;
-  word-spacing: 0.022em;
-  margin: 23px 0 24px -5px;
+.studio .hero h1 {
+  position: relative;
+  font-size: clamp(72px, min(7.02vw, 12.6svh), 131px);
+  font-weight: 590;
+  letter-spacing: -.068em;
+  line-height: 1;
+  word-spacing: .022em;
+  margin: 0 0 .64em -.10em;
+  padding-left: 1.04em;
+  isolation: isolate;
+  white-space: nowrap;
 }
+/* Carry the blend surface past the baseline to include Billy’s shoes. */
+.studio .hero h1::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto auto 0;
+  height: 2.71em;
+  width: 1.35em;
+  background: var(--carbon-0);
+  pointer-events: none;
+  z-index: -1;
+}
+.studio .first-line {
+  display: block;
+  font-size: 1.13em;
+  line-height: .96;
+}
+.studio #titleBilly {
+  position: absolute;
+  width: 1.128em;
+  height: auto;
+  top: .319em;
+  left: .176em;
+  z-index: 1;
+  mix-blend-mode: lighten;
+  pointer-events: none;
+  user-select: none;
+}
+.studio .thread-light { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .studio #titleBilly.shimmer .thread-light {
+    stroke-dasharray: 12 88;
+    animation: prism-thread 7.6s linear infinite;
+  }
+}
+@keyframes prism-thread {
+  0%, 8% { stroke-dashoffset: 0; opacity: 0; }
+  11%, 24% { opacity: .88; }
+  28%, 100% { stroke-dashoffset: -100; opacity: 0; }
+}
+.studio .hero h1 em { position: relative; left: -.068em; }
 .studio h1 em {
   display: block;
   font:
@@ -713,8 +757,8 @@
     width: 61vw;
     right: -1%;
   }
-  .studio h1 {
-    font-size: 8.15vw;
+  .studio .hero h1 {
+    font-size: 7.02vw;
   }
   .studio .intro {
     max-width: 51%;
@@ -832,12 +876,11 @@
     display: none;
   }
   .studio .hero h1 {
-    font-size: clamp(54px, 16vw, 91px);
-    margin: 0 0 16px -2px;
-    line-height: 0.98;
+    font-size: min(15.7vw, 88px);
+    margin: .21em 0 .64em -.10em;
   }
   .studio .hero h1 em {
-    line-height: 1.02;
+    line-height: .99;
   }
   .studio .hero .deck {
     max-width: 24em !important;
@@ -1311,4 +1354,17 @@ body:not(.art-ready) .tile:nth-child(5) canvas {
   .studio .hero .deck {
     max-width: 31em;
   }
+}
+
+
+.studio .hero .intro .deck { text-wrap: balance; }
+
+/* Compact the two actions before the labels crowd each other. */
+@media (min-width:731px) and (max-width:950px), (max-width:400px) {
+  .studio .hero .actions { gap: 12px; }
+  .studio .hero .actions .pill {font-size: 13px; padding-inline: 12px;}
+  .studio .hero .actions .bare {padding-inline: 0;}
+}
+@media (min-width:731px) and (max-width:825px), (max-width:360px) {
+  .studio .hero .actions .bare svg {display: none;}
 }
