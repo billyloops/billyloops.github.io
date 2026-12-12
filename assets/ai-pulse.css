@@ -207,6 +207,16 @@
  #pulseSource svg{display:none!important}
  .pulse-lead{padding-inline:14px}
 }
+@media(max-width:340px){
+ .pulse-toolbar{gap:3px}
+ #pulseFilters{column-gap:7px}
+ #pulseFilters button{font-size:11.5px;padding:0}
+ #pulseMapToggle{width:34px;min-height:36px}
+ #pulseHeadline,#pulseHeadline[data-long=true]{font-size:clamp(21px,7.25vw,24px)}
+ .pulse-meta{font-size:9px;gap:5px}
+ .pulse-lead{padding-top:89px}
+ #pulseCover{min-height:360px}
+}
 @media (max-height:500px) and (orientation:landscape){
  #pulseCover{min-height:325px;aspect-ratio:auto}
  #pulseArtwork{object-position:60% 22%}
