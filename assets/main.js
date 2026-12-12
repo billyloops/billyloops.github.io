@@ -1,8 +1,8 @@
-import { initMissions, readMission } from './missions.js?v=1';
+import { initMissions, readMission } from './missions.js?v=2';
 import { initLab } from './lab.js?v=paired1';
 import { readReplay } from './discovery-link.js?v=paired1';
 import { initLabShare, syncLabShareLinks } from './lab-share.js?v=paired1';
-import { initPalette } from './cmd-palette.js?v=missions1';
+import { initPalette } from './cmd-palette.js?v=missions2';
 import { initSignalArchive, publicSource } from './signal-archive.js';
 import { initPulse } from './ai-pulse.js?v=paired1';
 

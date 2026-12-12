@@ -1,11 +1,12 @@
-/* The two wide missions sit above the short, single-control experiments. */
-.studio .missions { display:grid; grid-template-columns:1fr 1fr; gap:clamp(14px,1.6vw,26px); }
+/* Keep the 960 × 420 artwork proportional, even when the labels wrap. */
+.studio .missions {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,26px)}
 .studio .mission-card {
   --accent:#78eeff;
   --edge:#327ac2;
-  isolation:isolate; position:relative; display:flex; align-items:flex-end; overflow:hidden;
-  padding:clamp(20px,2.1vw,34px); gap:16px;
-  min-height:clamp(334px,28vw,435px);
+  --inset:clamp(16px,1.7vw,27px);
+  isolation:isolate;position:relative;display:grid;overflow:hidden;
+  grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;
+  padding:24px var(--inset) var(--inset);column-gap:clamp(9px,1vw,16px);
   background:linear-gradient(155deg,#101e39,#0b1324 80%);
   border:1px solid #253d6a; border-radius:24px; color:white;
 }
@@ -13,21 +14,26 @@
   --accent:#e0adff; --edge:#8d58f3; border-color:#483578;
   background:linear-gradient(155deg,#171338,#110e23 80%);
 }
+.studio .mission-card[data-mission="sketch"] {
+  --accent:#85ffce; --edge:#2addaa; border-color:#225656;
+  background:linear-gradient(155deg,#0f2a3b,#091823 80%);
+}
 .mission-card canvas {
-  position:absolute; top:0; left:0; width:100%; height:calc(100% - 89px); z-index:-1;
-  mask-image:linear-gradient(black 68%,transparent 100%);
+  grid-column:1/-1;display:block;z-index:-1;
+  width:calc(100% + 2 * var(--inset));height:auto;margin-inline:calc(-1 * var(--inset));
+  mask-image:linear-gradient(transparent,black 14%,black 74%,transparent);
 }
 .mission-card .mission-chip,.mission-check {
-  position:absolute; top:19px; left:22px; font:500 11px 'JetBrains Mono',monospace;
+  position:absolute; top:18px; left:var(--inset); font:500 clamp(10px,.85vw,12px) 'JetBrains Mono',monospace;
   color:var(--accent); text-shadow:0 1px 4px #05081a; letter-spacing:.07em; text-transform:uppercase;
 }
-.mission-card .mission-check {left:auto;right:21px;color:#9df1d1}
-.mission-card .mission-info {display:grid;gap:8px;flex:1}
-.mission-info strong {color:#fafbff; font-size:clamp(26px,2.4vw,39px);line-height:1.05;letter-spacing:-.054em; font-weight:620}
+.mission-card .mission-check {left:auto;right:var(--inset);color:#9df1d1}
+.mission-card .mission-info {display:grid;gap:8px;align-content:start}
+.mission-info strong {color:#fafbff; font-size:clamp(25px,2.4vw,39px);line-height:1.05;letter-spacing:-.054em; font-weight:620}
 .mission-info span {font-size:clamp(14px,1.12vw,17px);letter-spacing:-.018em;line-height:1.45;color:#c2cde4;max-width:39ch;text-wrap:pretty}
 .mission-launch {
   display:grid;place-items:center;align-self:flex-end;
-  width:52px;height:52px;flex:none;background:var(--accent);border-radius:50%;color:#10152a;
+  width:clamp(43px,3.6vw,52px);aspect-ratio:1;background:var(--accent);border-radius:50%;color:#10152a;
   box-shadow:0 0 27px color-mix(in srgb,var(--edge) 38%,transparent);
   transition:transform .2s,box-shadow .2s
 }
@@ -47,6 +53,7 @@
   border:1px solid #293958; border-radius:25px; box-shadow:0 30px 120px #000b;
 }
 #mission[data-mission=racing] {--mission:#c9abff}
+#mission[data-mission=sketch] {--mission:#85ffce}
 #mission::backdrop {background:#01030ad4;backdrop-filter:blur(10px)}
 .mission-bar {
   display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;
@@ -67,20 +74,23 @@
 #missionMessage:not(:empty) {display:block;position:sticky;bottom:12px;max-width:94%;width:fit-content;margin:-48px auto 6px;border:1px solid var(--mission);border-radius:14px;background:#111b2e;color:white;font-size:14px;padding:12px 18px;z-index:4;pointer-events:none}
 .mission-loading {margin:90px 0;text-align:center;color:var(--secondary)}
 .mission-loading button {text-decoration:underline;color:var(--mission)}
+@media(max-width:959px){
+  .studio .missions{grid-template-columns:1fr}
+  .studio .mission-card{--inset:clamp(16px,5vw,24px);border-radius:20px}
+  .mission-card .mission-chip,.mission-card .mission-check {top:15px}
+  .mission-info strong {font-size:clamp(25px,6vw,31px)}
+}
+@media(min-width:620px) and (max-width:959px){
+  .studio .mission-card{grid-template-columns:45% 1fr auto;grid-template-rows:1fr;column-gap:18px;align-items:center;padding-block:33px 13px}
+  .mission-card canvas{grid-column:1;width:calc(100% + var(--inset));margin-right:0;mask-image:linear-gradient(90deg,black 80%,transparent)}
+  .mission-launch{align-self:center}
+}
 @media(max-width:930px){
-  .studio .mission-card{min-height:322px;padding:19px;gap:9px}
-  .mission-card canvas{height:calc(100% - 112px);object-fit:contain}
-  .mission-launch{width:43px;height:43px}
   .mission-bar{padding-inline:16px}
   .mission-modes button{padding:0 13px}
   #missionBody{padding:16px}
 }
 @media(max-width:740px){
-  .studio .missions {grid-template-columns:1fr}
-  .studio .mission-card {min-height:clamp(291px,68vw,360px);border-radius:20px}
-  .mission-card canvas{height:calc(100% - 85px)}
-  .mission-card .mission-chip,.mission-card .mission-check {top:14px;font-size:10px;left:16px}
-  .mission-card .mission-check {left:auto;right:14px}
   .studio .shelf h2 {font-size:clamp(22px,5.6vw,30px)}
   .studio .shelf .sectionTop {margin-bottom:16px;gap:7px}
   .studio .shelf .book {font-size:13px;gap:5px}
@@ -95,9 +105,7 @@
   #missionBody :focus {scroll-margin-top:120px}
 }
 @media(max-width:400px){
-  .studio .mission-card{min-height:297px;padding:16px;gap:6px}
   .mission-info span{font-size:13px}
-  .mission-card canvas{height:calc(100% - 102px)}
   .studio .shelf .book span{display:none}
   .studio .shelf .book {width:42px;justify-content:center}
   .studio .shelf .book svg{width:21px}

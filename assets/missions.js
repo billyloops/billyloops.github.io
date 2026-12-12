@@ -1,12 +1,13 @@
 import { copyText } from './clipboard.js';
-import { previewCards } from './mission-art.js';
+import { previewCards } from './mission-art.js?v=2';
 
 const catalog = {
-  hand: { title: 'Fool the Hand', next: 'racing', load: () => import('./sorter.js?v=1') },
-  racing: { title: 'Neural Racing', next: 'hand', load: () => import('./racing.js?v=1') },
+  hand: { title: 'Fool the Hand', tone: 1, next: 'racing', load: () => import('./sorter.js?v=1') },
+  racing: { title: 'Neural Racing', tone: 2, next: 'sketch', load: () => import('./racing.js?v=2') },
+  sketch: { title: 'Sketch Sense', tone: 3, next: 'hand', load: () => import('./sketch.js?v=1') },
 };
 const storageKey = 'billyloops.missions.v1';
-export const readMission = hash => /^#mission=(hand|racing)$/.exec(hash)?.[1] || null;
+export const readMission = hash => /^#mission=(hand|racing|sketch)$/.exec(hash)?.[1] || null;
 
 // Only the mission id goes into the link. Results and choices stay on the device.
 export function recentMissions(rows) {
@@ -117,13 +118,13 @@ export function initMissions({motion, sound, toggleSound, onChange, openFull}) {
     select('play');
     if (!dialog.open) dialog.showModal();
     else by('missionClose').focus({preventScroll:true});
-    sound(name === 'hand' ? 1 : 2);
+    sound(details.tone);
     onChange();
     details.load().then(module => {
       if (ticket !== generation || !dialog.open) return;
       root.replaceChildren();
       mission = module.mount(root, {
-        motion, save, sound: () => sound(name === 'hand' ? 1 : 2),
+        motion, save, sound: () => sound(details.tone),
         go: mode => select(mode, true),
         next: () => start(details.next, source),
         full() {

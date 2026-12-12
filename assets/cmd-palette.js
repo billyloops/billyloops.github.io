@@ -46,6 +46,7 @@ export function initPalette({visibility,openLab,openArchive,jumpToPulse,jumpArch
   const commands=[
     {group:'Missions',label:'Play Fool the Hand · machine learning',tone:'swarm',mark:'▶',run:()=>explore(()=>launchMission('hand'))},
     {group:'Missions',label:'Play Neural Racing · neural networks',tone:'evolve',mark:'▶',run:()=>explore(()=>launchMission('racing'))},
+    {group:'Missions',label:'Play Sketch Sense · drawing and computer vision',tone:'slam',mark:'▶',run:()=>explore(()=>launchMission('sketch'))},
     labCommand('llm','Open How LLMs Think Lab'),
     labCommand('llm','Open LLM Lab · RGB Attention Prism',{head:3}),
     labCommand('llm','Open LLM Lab · Temp 0.2 vs 1.4 Fork',{fork:true}),

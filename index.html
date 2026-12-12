@@ -6,7 +6,7 @@
     <title>Billy Loops — Learn AI by playing</title>
     <meta
       name="description"
-      content="Fool a robot, race a neural network and explore how AI learns. Play guided missions and short experiments, then look inside the models behind them."
+      content="Fool a robot, race a neural network or draw a shape and watch AI guess it. Play guided missions and explore how each model works."
     />
     <link rel="canonical" href="https://billyloops.com/" />
     <link rel="describedby" href="/llms.txt" type="text/plain" title="LLM Context" />
@@ -19,7 +19,7 @@
         "@type": "WebSite",
         "name": "Billy Loops",
         "url": "https://billyloops.com/",
-        "description": "Fool a robot, race a neural network and explore how AI learns. Play guided missions and short experiments, then look inside the models behind them.",
+        "description": "Fool a robot, race a neural network or draw a shape and watch AI guess it. Play guided missions and explore how each model works.",
         "inLanguage": "en",
         "author": { "@type": "Person", "name": "Billy Loops", "url": "https://billyloops.com/" }
       }
@@ -31,7 +31,7 @@
     <meta property="og:title" content="Billy Loops — Learn AI by playing" />
     <meta
       property="og:description"
-      content="Fool a robot, race a neural network and explore how AI learns. Play guided missions and short experiments, then look inside the models behind them."
+      content="Fool a robot, race a neural network or draw a shape and watch AI guess it. Play guided missions and explore how each model works."
     />
     <meta property="og:image" content="https://billyloops.com/assets/prism-loop-card.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -45,7 +45,7 @@
     <meta name="twitter:title" content="Billy Loops — Learn AI by playing" />
     <meta
       name="twitter:description"
-      content="Fool a robot, race a neural network and explore how AI learns. Play guided missions and short experiments, then look inside the models behind them."
+      content="Fool a robot, race a neural network or draw a shape and watch AI guess it. Play guided missions and explore how each model works."
     />
     <meta name="twitter:image" content="https://billyloops.com/assets/prism-loop-card.jpg" />
     <meta
@@ -58,7 +58,7 @@
     <link rel="preload" href="assets/hand-rest.webp" as="image" fetchpriority="high" />
     <link rel="preload" href="assets/loop-first.webp?v=cobalt1" as="image" />
     <link rel="preload" href="assets/fonts/fraunces-italic-subset.ttf?v=play1" as="font" type="font/ttf" crossorigin />
-    <link rel="modulepreload" href="assets/main.js?v=missions1" />
+    <link rel="modulepreload" href="assets/main.js?v=missions2" />
     <link rel="modulepreload" href="assets/studio.js?v=missions1" />
     <link rel="modulepreload" href="assets/loop-art.js?v=cobalt1" />
     <link rel="modulepreload" href="assets/palm-loop.js?v=palm1" />
@@ -85,9 +85,10 @@
     <link rel="stylesheet" href="assets/notebook-backup.css" />
     <link rel="stylesheet" href="assets/discovery.css" />
     <link rel="stylesheet" href="assets/workbench.css?v=cobalt1" />
-    <link rel="stylesheet" href="assets/missions.css?v=1" />
+    <link rel="stylesheet" href="assets/missions.css?v=2" />
     <link rel="stylesheet" href="assets/sorter.css?v=1" />
     <link rel="stylesheet" href="assets/racing.css?v=1" />
+    <link rel="stylesheet" href="assets/sketch.css?v=1" />
   </head>
   <body>
     <svg aria-hidden="true" width="0" height="0" style="position: absolute">
@@ -227,6 +228,16 @@
               <span class="mission-info">
                 <strong>Neural Racing</strong>
                 <span>Put the same driver on two tracks. Can it handle a turn it’s never seen?</span>
+              </span>
+              <span class="mission-launch" aria-hidden="true"><svg><use href="#play" /></svg></span>
+            </a>
+            <a class="mission-card" href="#mission=sketch" data-mission="sketch" aria-haspopup="dialog">
+              <canvas width="960" height="420" aria-hidden="true"></canvas>
+              <span class="mission-chip">03 &nbsp; Computer vision</span>
+              <span class="mission-check" hidden>✓ Saved</span>
+              <span class="mission-info">
+                <strong>Sketch Sense</strong>
+                <span>Draw a shape. How many strokes will it take for AI to guess it?</span>
               </span>
               <span class="mission-launch" aria-hidden="true"><svg><use href="#play" /></svg></span>
             </a>
@@ -1015,6 +1026,6 @@
     </dialog>
 
     <div id="toast" role="status" aria-live="polite" class="toast"></div>
-    <script type="module" src="assets/main.js?v=missions1"></script>
+    <script type="module" src="assets/main.js?v=missions2"></script>
   </body>
 </html>

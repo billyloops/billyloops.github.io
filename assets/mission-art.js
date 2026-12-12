@@ -1,5 +1,6 @@
 // Small canvas illustrations. Physics and model weights only load when a mission opens.
 import {rng, dot, stroke, halo} from './loop-art.js?v=cobalt1';
+import {SIZE, toPixels} from './sketch-pixels.js';
 const {sin,cos,PI}=Math;
 const tau=2*PI;
 const line=(n,f)=>Array.from({length:n+1},(_,i)=>f(i/n));
@@ -55,6 +56,71 @@ function handScene(c,t){
     c.globalCompositeOperation='source-over';
   }
 }
+// Rasterize one star with the mission's own input transform. No classifier
+// download on the gallery page. The moving connections are illustrative.
+const starPath = line(10, u => {
+  const a = u*tau-PI/2, r = Math.round(u*10)%2 ? 78 : 163;
+  return [cos(a)*r, sin(a)*r];
+});
+const starPixels=toPixels([starPath.map(([x,y])=>[.5+x/400,.5+y/400])]);
+function sketchScene(c,t){
+  halo(c,730,220,335,'#ea724838');halo(c,490,204,295,'#285aff57');
+  halo(c,205,210,280,'#10e6ba40');stars(c,'#98ffd8',t);
+  c.globalCompositeOperation='lighter';
+  // Pulses travel from the input pixels toward the predicted shape.
+  const layers = [[[360,200]],[[420,130],[420,205],[420,280]],
+    [[511,161],[511,249]],[[572,115],[572,205],[572,295]]];
+  layers.forEach((layer,i)=>{
+    for(const a of layer){
+      for(const b of layers[i+1]||[]){
+        stroke(c,[a,b],'#58b7ff7a',2.5);
+        const u=(t*.55+a[1]*.04+i*.7)%1;
+        dot(c,a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,3.2,'#8edfff');
+      }
+      if(i){
+        halo(c,...a,26,'#3585ff');
+        dot(c,...a,8,'#68beff');dot(c,...a,4,'#fff');
+      }
+    }
+  });
+  c.save();c.translate(738,213);c.rotate(.103+sin(t*.8)*.055);
+  const pen=c.createLinearGradient(-75,-115,120,135);
+  ['#fff887','#ffa02a','#ff586a','#eb4aa5'].forEach((v,i)=>pen.addColorStop(i/3,v));
+  const at=u=>{
+    const f=(u%1)*10, i=Math.floor(f), mix=f-i, a=starPath[i], b=starPath[i+1];
+    return [a[0]+(b[0]-a[0])*mix+2*sin(31*u), a[1]+(b[1]-a[1])*mix+2*sin(45*u)];
+  };
+  const path=line(120,at);
+  stroke(c,path,'#ff7b461c',55);stroke(c,path,'#ff874830',30);
+  c.globalCompositeOperation='source-over';
+  stroke(c,path,pen,15,true,'#f4ae4815');stroke(c,path,'#fff3bac9',4);
+  c.globalCompositeOperation='lighter';
+  const phase=t*.156;
+  stroke(c,line(12,u=>at(phase+1-.056*(1-u))),'#fffcb6',8);
+  halo(c,...at(phase),39,'#ffb626');dot(c,...at(phase),9,'#fff6c2');
+  c.restore();
+  c.save();c.translate(222,207);c.rotate(-.08+sin(t*.8)*.036);
+  const cell=22, radius=cell*SIZE/2;
+  for(let x=-radius;x<=radius;x+=cell){
+    stroke(c,[[x,-radius],[x,radius]],'#50dbd51a',1.5);
+    stroke(c,[[-radius,x],[radius,x]],'#50dbd51a',1.5);
+  }
+  const scan=144*sin(t*1.5);
+  for(let k=0;k<starPixels.length;k++){
+    const amount=starPixels[k];
+    if(amount<.015)continue;
+    const x=(k%SIZE+.5)*cell-radius, y=(Math.floor(k/SIZE)+.5)*cell-radius;
+    const pulse=Math.max(0,1-Math.abs(scan-y)/77);
+    c.globalAlpha=Math.sqrt(amount);
+    c.fillStyle=pulse>.7?'#fff6be':y<20?'#56ffd1':'#44cfff';
+    c.fillRect(x-9,y-9,18,18);
+  }
+  c.globalAlpha=1;
+  glow(c,[[-169,scan],[169,scan]],'#55ffd8',1.6);
+  dot(c,-169,scan,4,'#afffee');dot(c,169,scan,4,'#afffee');
+  c.restore();
+  c.globalCompositeOperation='source-over';
+}
 function racingScene(c,t){
   const rand=rng(222);
   halo(c,605,96,380,'#8a44ff63');halo(c,355,243,360,'#175cff4a');
@@ -108,6 +174,7 @@ export function drawMission(c,id,t) {
   c.lineCap=c.lineJoin='round';
   c.clearRect(0,0,960,420);
   if(id==='hand')handScene(c,t);
+  else if(id==='sketch')sketchScene(c,t);
   else racingScene(c,t);
 }
 export function previewCards(cards,motion){

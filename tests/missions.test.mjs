@@ -4,10 +4,11 @@ import {readFileSync} from 'node:fs';
 import {recentMissions, readMission} from '../assets/missions.js';
 import {drawMission} from '../assets/mission-art.js';
 
-test('mission links accept just the two public lesson IDs', () => {
+test('mission links accept just the three public lesson IDs', () => {
   assert.equal(readMission('#mission=hand'), 'hand');
   assert.equal(readMission('#mission=racing'), 'racing');
-  for (const bad of ['#mission=hand&data=wrong','#mission=__proto__','#mission=constructor',
+  assert.equal(readMission('#mission=sketch'), 'sketch');
+  for (const bad of ['#mission=sketch&drawing=binary','#mission=hand&data=wrong','#mission=__proto__','#mission=constructor',
      '#mission=', '#lab=evolve', '#challenge=swarm-v1.0.46', '#mission=Racing']) {
     assert.equal(readMission(bad), null);
   }
@@ -16,15 +17,19 @@ test('mission links accept just the two public lesson IDs', () => {
 test('notebook rejects corrupt values, preserves order and bounds local storage', () => {
   const logs = Array.from({length: 40}, (_,i) => ({id:'racing', summary:'Lap '+i}));
   assert.deepEqual(recentMissions(null), []);
+  const sketch = {id:'sketch',summary:'Circle became sun'};
+  assert.deepEqual(recentMissions([sketch, ...logs]), [sketch, ...logs.slice(0,29)]);
   const result = recentMissions([null, [], {}, {id:'other',summary:'hi'}, {id:'constructor',summary:'hi'},
     {id:'hand',summary:' '}, {id:'hand',summary:'x'.repeat(501)}, ...logs]);
   assert.deepEqual(result, logs.slice(0,30));
 });
 
-test('start action, both cards and keyboard views have in-page destinations',()=>{
+test('start action, all cards and keyboard views have in-page destinations',()=>{
   const html = readFileSync(new URL('../index.html', import.meta.url),'utf8');
+  const palette = readFileSync(new URL('../assets/cmd-palette.js',import.meta.url),'utf8');
   assert.match(html, /class="pill primary" data-mission="hand"/);
-  for (const id of ['hand','racing']) {
+  for (const id of ['hand','racing','sketch']) {
+    assert.ok(palette.includes("launchMission('" + id + "')"));
     assert.ok(html.includes('href="#mission='+id+'" data-mission="'+id+'"'));
   }
   assert.equal((html.match(/aria-controls="missionBody"/g)||[]).length,3);
@@ -43,7 +48,7 @@ test('mission illustrations keep finite coordinates during an idle frame and aft
       };
     }
   });
-  for (const id of ['hand','racing']) for(const t of [0,.3,7,456.33]) {
+  for (const id of ['hand','racing','sketch']) for(const t of [0,.3,7,456.33]) {
     calls.length=0;
     drawMission(c,id,t);
     assert.ok(calls.includes('stroke') && calls.includes('createRadialGradient'));

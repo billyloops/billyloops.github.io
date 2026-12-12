@@ -258,7 +258,7 @@ export function mount(root, api) {
     refs.inspect.hidden = mode === 'play';
     refs.science.hidden = mode === 'play';
     refs.math.hidden = !engineer();
-    buttons.more.textContent = {play:'Inspect race →', discover:'Test a sensor →', engineer:'Fool the Hand →'}[mode];
+    buttons.more.textContent = {play:'Inspect race →', discover:'Test a sensor →', engineer:'Sketch Sense →'}[mode];
     for (let n = 1; n <= 4; n++) pressed(buttons['gen' + n], gen === n);
     BEAMS.forEach((_, i) => pressed(buttons['beam' + i], beam === i));
     if (!ready) return;
