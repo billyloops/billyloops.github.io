@@ -1,67 +1,17 @@
 import { requestPlayback, releasePlayback, resumePlayback } from './playback.js';
-/* Billy Loops — "Afterimage". Original eight-bar score synthesized in the browser. */
+// Pocket Mix shares the master volume and hero analyser with the independent lab effects.
 export const loopAudio = (() => {
   'use strict';
-  const beat = 60 / 74;
-  // Bass, then four voices. Shared tones ring through the chord changes.
-  const harmony = [
-    [38, 57, 61, 64, 66],
-    [37, 52, 57, 59, 64],
-    [35, 54, 57, 62, 64],
-    [31, 50, 57, 59, 66],
-    [42, 57, 59, 62, 64],
-    [33, 52, 57, 62, 64],
-    [35, 54, 57, 62, 66],
-    [31, 50, 57, 59, 64],
-  ];
-  // Eighth-note offsets, pitch, velocity. Leave space for the stereo echoes.
-  const melody = [
-    [
-      [0, 78, 1],
-      [2, 81, 0.58],
-      [3, 76, 0.78],
-      [6, 71, 0.68],
-    ],
-    [[5, 69, 0.38]],
-    [
-      [1, 74, 0.75],
-      [4, 76, 0.56],
-      [7, 69, 0.45],
-    ],
-    [
-      [2, 71, 0.58],
-      [5, 66, 0.42],
-    ],
-    [
-      [0, 78, 0.86],
-      [2, 81, 0.63],
-      [3, 76, 0.8],
-      [6, 71, 0.71],
-    ],
-    [
-      [3, 74, 0.5],
-      [5, 69, 0.4],
-    ],
-    [
-      [0, 71, 0.65],
-      [3, 69, 0.48],
-      [5, 66, 0.52],
-    ],
-    [
-      [1, 64, 0.51],
-      [3, 69, 0.36],
-    ],
-  ];
+  const beat = 60 / 116;
+  const track = new URL('./midnight-drive-pocket-mix.mp3', import.meta.url);
   const notes = [62, 64, 66, 69, 71];
   const hz = (midi) => 440 * 2 ** ((midi - 69) / 12);
-  let ctx, master, meter, samples, padWave, score, fx;
+  let ctx, master, meter, samples, score, fx;
+  let loading, source, startedAt = 0, position = 0;
   let music = false,
     effects = false,
     volume = 0.6;
-  let tickId,
-    sleepId,
-    next = 0,
-    step = 0,
+  let sleepId,
     lastPing = -1,
     lastWin = -1,
     epoch = 0;
@@ -115,22 +65,19 @@ export const loopAudio = (() => {
     samples = new Uint8Array(meter.fftSize);
     meter.connect(ctx.destination);
     master = gain(0, meter);
-    score = channel(0.18);
     fx = channel(0.11);
-    padWave = ctx.createPeriodicWave(new Float32Array(5), new Float32Array([0, 1, 0.24, 0.09, 0.035]));
+    source = loading = null;
+    position = 0;
     return true;
   }
   // Every voice owns its envelope. A short exponential tail avoids clicks.
-  function voice(bus, t, f, amplitude, attack, decay, pan, kind) {
+  function voice(bus, t, f, amplitude, attack, decay, pan) {
     const osc = ctx.createOscillator(),
       env = gain(0, null);
-    if (kind === 'pad') osc.setPeriodicWave(padWave);
     osc.frequency.setValueAtTime(f, t);
-    if (kind === 'pulse') osc.frequency.exponentialRampToValueAtTime(f * 0.5, t + 0.085);
     const finish = t + attack + decay;
     env.gain.setValueAtTime(0, t);
     env.gain.linearRampToValueAtTime(amplitude, t + attack);
-    if (kind === 'pad') env.gain.linearRampToValueAtTime(amplitude * 0.62, t + attack + decay * 0.46);
     env.gain.exponentialRampToValueAtTime(0.00003, finish);
     env.gain.linearRampToValueAtTime(0, finish + 0.01);
     osc.connect(env);
@@ -152,38 +99,43 @@ export const loopAudio = (() => {
     voice(bus, t, f * 2.006, 0.023 * v, 0.006, 0.76, pan);
     voice(bus, t, f * 3.018, 0.008 * v, 0.004, 0.21, -pan);
   }
-  function schedule() {
-    const now = ctx.currentTime;
-    if (next < now - 0.06) next = now + 0.02;
-    while (next < now + 0.18) {
-      const bar = step >> 3,
-        eighth = step % 8,
-        chord = harmony[bar],
-        t = Math.max(next, now);
-      if (!eighth) {
-        voice(score, t, hz(chord[0]), 0.113, 0.16, beat * 5, 0, 'pad');
-        chord.slice(1).forEach((pitch, i) => {
-          for (const side of [-1, 1]) {
-            voice(
-              score,
-              t + 0.041 * i,
-              hz(pitch) * (1 + 0.0019 * side),
-              0.035,
-              0.54 + 0.05 * i,
-              beat * 6.8,
-              0.19 * (i - 1.5) + 0.29 * side,
-              'pad'
-            );
-          }
-        });
-      }
-      if (eighth % 4 === 0) voice(score, t, 132, eighth ? 0.054 : 0.085, 0.009, 0.51, 0, 'pulse');
-      for (const [offset, n, v] of melody[bar]) {
-        if (offset === eighth) glass(score, t, n, v, 0.22 * Math.sin(step));
-      }
-      next += beat / 2;
-      step = (step + 1) % 64;
+  // Start loading only once the audio context is unlocked. Reuse the decoded
+  // clip across slider changes and pauses, and let the audio clock loop it.
+  async function loadTrack(context) {
+    const request = new AbortController();
+    const timeout = setTimeout(() => request.abort(), 20000);
+    try {
+      const response = await fetch(track, { signal: request.signal });
+      if (!response.ok) throw Error('Pocket Mix unavailable');
+      return await context.decodeAudioData(await response.arrayBuffer());
+    } finally {
+      clearTimeout(timeout);
     }
+  }
+  function pauseTrack() {
+    if (!source) return;
+    const elapsed = Math.max(0, ctx.currentTime - startedAt);
+    position = (position + elapsed) % source.buffer.duration;
+    fade(score, 0);
+    source.stop(ctx.currentTime + 0.12);
+    source = null;
+  }
+  function playTrack(buffer) {
+    const player = ctx.createBufferSource();
+    player.buffer = buffer;
+    player.loop = true;
+    // A rapid mute and restart can overlap the previous source's fading tail.
+    const output = gain(0, master);
+    player.connect(output);
+    player.onended = () => {
+      player.disconnect();
+      output.disconnect();
+    };
+    startedAt = ctx.currentTime;
+    player.start(startedAt, position);
+    source = player;
+    score = output;
+    fade(score, 0.69, 0.08);
   }
   function fade(node, target, timeConstant = 0.022) {
     node.gain.setTargetAtTime(target, ctx.currentTime, timeConstant);
@@ -198,15 +150,9 @@ export const loopAudio = (() => {
     const active = (music || effects) && !document.hidden;
     const running = music && !document.hidden;
     fade(master, active ? volume : 0, automatic ? 0.145 : 0.022);
-    fade(score.out, running ? 1 : 0);
+    if (!running) pauseTrack();
     fade(fx.out, active && effects ? 1 : 0);
     if (!effects) silence(fx);
-    if (!running && tickId != null) {
-      clearInterval(tickId);
-      tickId = null;
-      silence(score);
-      step = 0;
-    }
     if (!active) {
       sleepId = setTimeout(() => {
         if (epoch === id && ctx.state !== 'closed') ctx.suspend().catch(() => {});
@@ -217,14 +163,16 @@ export const loopAudio = (() => {
       const started = await resumePlayback(ctx, automatic ? 500 : 2000);
       if (id !== epoch) return true;
       if (!started) return false;
-      if (running && tickId == null) {
-        next = ctx.currentTime + 0.025;
-        schedule();
-        tickId = setInterval(schedule, 85);
+      if (running && !source) {
+        loading ??= loadTrack(ctx);
+        const buffer = await loading;
+        if (id !== epoch || document.hidden) return true;
+        playTrack(buffer);
       }
       return true;
     } catch {
-      return false;
+      // A superseded request must never tear down a newer playback session.
+      return id !== epoch;
     }
   }
   const loopAudio = {
@@ -244,10 +192,9 @@ export const loopAudio = (() => {
         if (await sync(automatic)) return true;
       } catch { /* A retry must start with a fresh context. */ }
       releasePlayback(loopAudio);
-      clearInterval(tickId);
       clearTimeout(sleepId);
-      tickId = null;
-      step = 0;
+      source = loading = null;
+      position = 0;
       lastPing = lastWin = -1;
       voices.clear();
       music = effects = false;

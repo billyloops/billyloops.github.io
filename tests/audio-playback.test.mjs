@@ -158,7 +158,7 @@ test('a visible load attempts music once and reflects successful playback withou
   assert.equal(f.label(), 'Mute');
   assert.equal(f.music.checked, true);
   assert.equal(f.effects.checked, false);
-  assert.match(f.audioInfo.textContent, /Afterimage is playing · 42%/);
+  assert.match(f.audioInfo.textContent, /Midnight Drive \(Pocket Mix\) is playing · 42%/);
   assert.deepEqual(f.pings, []);
 });
 

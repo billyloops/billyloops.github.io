@@ -28,7 +28,7 @@ export function initMixer({ by, read, write, audio, notify }) {
     void audio.set(false, false);
   }
   function showPlaying() {
-    const details = music.checked ? 'Afterimage is playing' : 'Lab sounds only. Turn on Music for the soundtrack';
+    const details = music.checked ? 'Midnight Drive (Pocket Mix) is playing' : 'Lab sounds only. Turn on Music for the soundtrack';
     display(music.checked ? 'Mute' : 'Mute FX', details + ' · ' + vol.value + '%', true);
   }
 
@@ -55,7 +55,7 @@ export function initMixer({ by, read, write, audio, notify }) {
     const volume = Number(vol.value);
     if (userChoice) write('studio.musicEnabled', music.checked && volume > 0);
     const audible = selected && volume > 0 && !ducked && !document.hidden;
-    if (!selected) display('Play music', 'Tap Play music or turn on Music here to hear Afterimage.');
+    if (!selected) display('Play music', 'Tap Play music or turn on Music here to hear Midnight Drive (Pocket Mix).');
     else if (!volume) display('Unmute', 'Volume is zero. Raise it here or tap Unmute.');
     else if (!audible) display('Paused', 'The soundtrack pauses while you are away or playing Hidden Bounce.');
     else if (!playing) display('Starting…', 'Starting the audio engine…');
@@ -93,7 +93,7 @@ export function initMixer({ by, read, write, audio, notify }) {
     music.checked = fx.checked = false;
     void apply();
   };
-  display('Play music', 'Tap Play music or turn on Music here to hear Afterimage.');
+  display('Play music', 'Tap Play music or turn on Music here to hear Midnight Drive (Pocket Mix).');
   function syncVisibility() {
     if (waiting) return autoplay();
     if (starting || music.checked || fx.checked) return apply(false, false);

@@ -1,9 +1,10 @@
 import {advanceCatch, cancelCatch, startCatch} from './hand-gesture.js?v=palm1';
-import { initMixer } from './mixer.js';
+import { createPocketBilly } from './pocket-billy.js';
+import { initMixer } from './mixer.js?v=pocketmix1';
 import { initQuickLabs } from './quick-labs.js?v=play1';
 import { seedArt } from './palm-loop.js?v=palm1';
 import { colors, thumb } from './loop-art.js?v=cobalt1';
-import { loopAudio as audio } from './score.js?v=audio2';
+import { loopAudio as audio } from './score.js?v=pocketmix1';
 import { copyText } from './clipboard.js';
 
 const $ = (s) => document.querySelector(s),
@@ -245,9 +246,17 @@ export function initStudio({ openFull, openFullBook, openSignal, notify, onMotio
     if (!frame && shouldMove()) frame = requestAnimationFrame(step);
   }
   const billy = by('titleBilly');
+  const playBilly = createPocketBilly(billy, by('billyMotion'));
+  // On phones the hand scrolls away before the headline does.
+  let titleVisible = !('IntersectionObserver' in window);
   function syncBilly() {
-    billy.classList.toggle('shimmer', motion && inHero && !document.hidden && !$('dialog[open]'));
+    playBilly(titleVisible && !document.hidden && !$('dialog[open]'), motion && !system.matches);
   }
+  if ('IntersectionObserver' in window)
+    new IntersectionObserver(([entry]) => {
+      titleVisible = entry.isIntersecting;
+      syncBilly();
+    }).observe(by('title'));
   document.addEventListener('visibilitychange', syncBilly);
   const overlays = new MutationObserver(syncBilly);
   overlays.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['open'] });
@@ -271,7 +280,6 @@ export function initStudio({ openFull, openFullBook, openSignal, notify, onMotio
   if ('IntersectionObserver' in window)
     new IntersectionObserver((es) => {
       inHero = es[es.length - 1].isIntersecting;
-      syncBilly();
       if (!inHero) hand?.pause?.();
       wake();
     }).observe(art);

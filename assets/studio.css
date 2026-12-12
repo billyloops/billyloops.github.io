@@ -332,7 +332,7 @@
   position: absolute;
   inset: 0 auto auto 0;
   height: 2.71em;
-  width: 1.35em;
+  width: 1.48em;
   background: var(--carbon-0);
   pointer-events: none;
   z-index: -1;
@@ -342,6 +342,7 @@
   font-size: 1.13em;
   line-height: .96;
 }
+.studio #billyMotion,
 .studio #titleBilly {
   position: absolute;
   width: 1.128em;
@@ -353,6 +354,13 @@
   pointer-events: none;
   user-select: none;
 }
+/* Same pixels per em in both assets. The clip includes room for the rising arm. */
+.studio #billyMotion {
+  width: 1.28914em;
+  opacity: 0;
+}
+.studio #billyMotion.on-film { opacity: 1; }
+.studio #titleBilly.on-film { opacity: 0; }
 .studio .thread-light { opacity: 0; }
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   .studio #titleBilly.shimmer .thread-light {

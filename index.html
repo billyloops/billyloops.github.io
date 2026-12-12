@@ -58,15 +58,15 @@
     <link rel="preload" href="assets/hand-rest.webp" as="image" fetchpriority="high" />
     <link rel="preload" href="assets/loop-first.webp?v=cobalt1" as="image" />
     <link rel="preload" href="assets/fonts/fraunces-italic-subset.ttf?v=play1" as="font" type="font/ttf" crossorigin />
-    <link rel="modulepreload" href="assets/main.js?v=palm1" />
-    <link rel="modulepreload" href="assets/studio.js?v=palm1" />
+    <link rel="modulepreload" href="assets/main.js?v=pocketmix1" />
+    <link rel="modulepreload" href="assets/studio.js?v=pocketmix1" />
     <link rel="modulepreload" href="assets/loop-art.js?v=cobalt1" />
     <link rel="modulepreload" href="assets/palm-loop.js?v=palm1" />
     <link rel="modulepreload" href="assets/quick-labs.js?v=play1" />
-    <link rel="modulepreload" href="assets/score.js?v=audio2" />
+    <link rel="modulepreload" href="assets/score.js?v=pocketmix1" />
     <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="assets/base.css?v=prism-hoodie1" />
-    <link rel="stylesheet" href="assets/studio.css?v=palm1" />
+    <link rel="stylesheet" href="assets/studio.css?v=pocket-gesture1" />
     <link rel="stylesheet" href="assets/signal-archive.css" />
     <link rel="stylesheet" href="assets/cmd-palette.css" />
     <link rel="stylesheet" href="assets/ai-pulse.css?v=cobalt1" />
@@ -162,17 +162,15 @@
           <div class="intro">
             <h1 id="title">
               <svg id="titleBilly" viewBox="0 0 420 887" width="420" height="887" aria-hidden="true" focusable="false">
-                <image id="billyPortrait" href="assets/pocket-billy.webp" width="420" height="887" />
-                <!-- Magnify the stitched mark around its center, keeping the original thread texture. -->
-                <defs>
-                  <clipPath id="billyBadge"><ellipse cx="258" cy="315" rx="36" ry="22" /></clipPath>
-                </defs>
+                <image id="billyPortrait" href="assets/pocket-billy.webp?v=relaxed1" width="420" height="887" />
                 <g transform="translate(258 315) scale(1.20) translate(-258 -315)">
-                  <use href="#billyPortrait" clip-path="url(#billyBadge)" />
                   <path class="thread-light" fill="none" stroke="white" stroke-linecap="round" stroke-width="4"
                     pathLength="100" d="M258 315 C245 304 238 305 233 311 C225 322 236 338 258 315 C273 299 280 300 285 307 C294 320 282 335 258 315Z" />
                 </g>
               </svg>
+              <video id="billyMotion" aria-hidden="true" tabindex="-1" width="320" height="592"
+                muted playsinline loop disablepictureinpicture disableremoteplayback preload="none"
+                data-src="assets/pocket-billy.mp4?v=relaxed1"></video>
               <span class="first-line">Learn AI</span> <em>by playing.</em>
             </h1>
             <p class="deck">Explore artificial intelligence, experiment with robotics, and discover how intelligent machines work.</p>
@@ -278,11 +276,11 @@
         ><button id="prefSignal">Current Signal</button><button id="prefBounce">Hidden bounce</button
         ><button id="prefBook">My notebook</button><button id="prefSearch">Search commands</button>
       </div>
-      <label class="menuLine">Music <small>Afterimage · 74 BPM</small><input type="checkbox" id="music" /></label>
+      <label class="menuLine">Music <small>Pocket Mix · 116 BPM</small><input type="checkbox" id="music" /></label>
       <label class="menuLine">Lab sounds<input type="checkbox" id="effects" /></label>
       <label class="menuLine">Volume<input type="range" id="volume" value="55" min="0" max="100" /></label>
       <label class="menuLine">Ambient motion<input type="checkbox" id="motionToggle" checked /></label>
-      <p class="setting" id="audioInfo" role="status">Tap Play music or turn on Music here to hear Afterimage.</p>
+      <p class="setting" id="audioInfo" role="status">Tap Play music or turn on Music here to hear Midnight Drive (Pocket Mix).</p>
       <a class="menuLine" id="alternateTrack" href="assets/ambient-loop.mp3" target="_blank" rel="noopener">
         Open alternate track <small>MP3 · 2:05</small>
       </a>
@@ -958,6 +956,6 @@
     </dialog>
 
     <div id="toast" role="status" aria-live="polite" class="toast"></div>
-    <script type="module" src="assets/main.js?v=palm1"></script>
+    <script type="module" src="assets/main.js?v=pocketmix1"></script>
   </body>
 </html>
