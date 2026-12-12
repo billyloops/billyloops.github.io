@@ -7,7 +7,7 @@ function fixture(t, saved = {}, start = async () => true, hidden = false) {
   const doc = Object.assign(new EventTarget(), { hidden });
   globalThis.document = doc;
   t.after(() => { delete globalThis.document; });
-  const calls = [], notices = [], pings = [];
+  const calls = [], notices = [], pings = [], cues = [];
   const sound = { lastElementChild: {}, setAttribute(key, value) { this[key] = value; } };
   const ui = { soundToggle: sound, audioInfo: {}, volume: {}, effects: {}, music: {}, alternateTrack: {} };
   let interrupt;
@@ -24,9 +24,10 @@ function fixture(t, saved = {}, start = async () => true, hidden = false) {
       },
       onInterrupted: fn => { interrupt = fn; },
       ping(note) { pings.push(note); },
+      effect(...cue) { cues.push(cue); return true; },
     },
   });
-  return { ...ui, mixer, calls, notices, pings, interrupt, tap: sound.onclick,
+  return { ...ui, mixer, calls, notices, pings, cues, interrupt, tap: sound.onclick,
     label: () => sound.lastElementChild.textContent,
     visibility: async hidden => {
       doc.hidden = hidden;
@@ -34,6 +35,45 @@ function fixture(t, saved = {}, start = async () => true, hidden = false) {
       await new Promise(resolve => setImmediate(resolve));
     } };
 }
+
+test('an intentional UI action can unlock effects after blocked autoplay without restarting music', async t => {
+  const saved = {};
+  let attempt = 0;
+  const f = fixture(t, saved, () => ++attempt > 1);
+  await new Promise(resolve => setImmediate(resolve));
+  const first = f.mixer.playEffect('launch', 7);
+  f.mixer.ping(3);
+  await first;
+  assert.deepEqual(f.pings, []);
+  assert.deepEqual(f.calls.at(-1), [false, true, .55]);
+  assert.deepEqual(f.cues, [['launch', 7]]);
+  assert.equal(saved['studio.musicEnabled'], undefined);
+  assert.equal(f.label(), 'Mute FX');
+  await f.mixer.duck(true);
+  await f.mixer.playEffect('tick');
+  await f.mixer.duck(false);
+  await f.tap();
+  await f.mixer.playEffect('open');
+  assert.equal(f.cues.length, 1);
+  assert.equal(saved['studio.effectsEnabled'], false);
+});
+
+test('clicks respect saved mute, zero volume and intentional effects-only choices', async t => {
+  for (const prefs of [{ 'studio.musicEnabled': false }, { 'studio.volume': 0 },
+      { 'studio.musicEnabled': false, 'studio.mix': { music: true, effects: true } }]) {
+    const f = fixture(t, prefs);
+    await f.mixer.playEffect('launch');
+    assert.deepEqual(f.calls, []);
+    assert.deepEqual(f.cues, []);
+  }
+  const g = fixture(t, { 'studio.effectsEnabled': true, 'studio.musicEnabled': false });
+  await g.mixer.playEffect('next', 2);
+  assert.deepEqual(g.calls, [[false, true, .55]]);
+  assert.deepEqual(g.cues, [['next', 2]]);
+  await g.mixer.toggleSfx();
+  await g.tap();
+  assert.deepEqual(g.calls.at(-1), [true, false, .55]);
+});
 
 test('Play music recovers saved zero and effects-only settings', async t => {
   const f = fixture(t, { 'studio.volume': 0, 'studio.mix': { music: false, effects: true } });

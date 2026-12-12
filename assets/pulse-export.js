@@ -1,4 +1,4 @@
-import { pulseColor } from './ai-radar.js?v=cobalt1';
+import { pulseColor } from './ai-radar.js?v=sounds1';
 
 const CARD_W = 1200;
 const CARD_H = 675;

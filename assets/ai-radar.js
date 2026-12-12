@@ -202,7 +202,7 @@ function drawNode(ctx, node, active, sweep, moving, briefingProgress) {
   ctx.fillText(String(node.story.rank), x, y + .4);
 }
 
-export function initRadar(canvas, {onSelect, motionAllowed, isCovered}) {
+export function initRadar(canvas, {onSelect, onTap, motionAllowed, isCovered}) {
   const ctx = canvas.getContext('2d');
   const field = document.createElement('canvas');
   let stories = [], activeRank, nodes = [], scope, width = 0, height = 0, scale = 0;
@@ -303,6 +303,7 @@ export function initRadar(canvas, {onSelect, motionAllowed, isCovered}) {
     if (!active || (event.type === 'pointermove' && event.pointerType === 'touch')) return;
     const node = hit(event);
     canvas.style.cursor = node ? 'pointer' : '';
+    if (node && event.type === 'click') onTap?.(node.story.rank);
     if (node && node.story.rank !== activeRank) onSelect(node.story.rank, event.type === 'click');
   }
 

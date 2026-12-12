@@ -34,7 +34,7 @@ function highlight(text, json) {
   return fragment;
 }
 
-export function initPalette({openStats,visibility,openLab,openArchive,jumpToPulse,jumpArchive,toggleBriefing,downloadPulseCard,toggleSound,toggleSfx,toggleMotion,soundOn,sfxOn,motionOn,openX,email,launchMission,launchQuick,launchBounce,launchBook}) {
+export function initPalette({playEffect,openStats,visibility,openLab,openArchive,jumpToPulse,jumpArchive,toggleBriefing,downloadPulseCard,toggleSound,toggleSfx,toggleMotion,soundOn,sfxOn,motionOn,openX,email,launchMission,launchQuick,launchBounce,launchBook}) {
   const id=name=>document.getElementById(name);
   const dialog=id('cmdPalette'), pill=id('cmdPill'), input=id('cmdSearch'), list=id('cmdList');
   const browse=id('cmdBrowse'), inspector=id('cmdInspector'), code=id('cmdCode'), copy=id('cmdCopy');
@@ -44,12 +44,12 @@ export function initPalette({openStats,visibility,openLab,openArchive,jumpToPuls
     return {group:'Explore',label,mode,run:()=>explore(()=>openLab(mode,opener,options))};
   }
   const commands=[
-    {group:'Missions',label:'Play Fool the Hand · machine learning',tone:'swarm',mark:'▶',run:()=>explore(()=>launchMission('hand'))},
-    {group:'Missions',label:'Play Neural Racing · neural networks',tone:'evolve',mark:'▶',run:()=>explore(()=>launchMission('racing'))},
-    {group:'Missions',label:'Play Sketch Sense · drawing and computer vision',tone:'slam',mark:'▶',run:()=>explore(()=>launchMission('sketch'))},
-    {group:'Missions',label:'Play Teach Billy to Walk · Evolution',tone:'evolve',mark:'↗',run:()=>explore(()=>launchMission('walk'))},
-    {group:'Missions',label:'Play AI Playground · Classification',tone:'slam',mark:'↗',run:()=>explore(()=>launchMission('playground'))},
-    {group:'Missions',label:'Play Human vs. AI · Prediction',tone:'arm',mark:'↗',run:()=>explore(()=>launchMission('duel'))},
+    {group:'Missions',launch:"hand",label:'Play Fool the Hand · machine learning',tone:'swarm',mark:'▶',run:()=>explore(()=>launchMission('hand'))},
+    {group:'Missions',launch:"racing",label:'Play Neural Racing · neural networks',tone:'evolve',mark:'▶',run:()=>explore(()=>launchMission('racing'))},
+    {group:'Missions',launch:"sketch",label:'Play Sketch Sense · drawing and computer vision',tone:'slam',mark:'▶',run:()=>explore(()=>launchMission('sketch'))},
+    {group:'Missions',launch:"walk",label:'Play Teach Billy to Walk · Evolution',tone:'evolve',mark:'↗',run:()=>explore(()=>launchMission('walk'))},
+    {group:'Missions',launch:"playground",label:'Play AI Playground · Classification',tone:'slam',mark:'↗',run:()=>explore(()=>launchMission('playground'))},
+    {group:'Missions',launch:"duel",label:'Play Human vs. AI · Prediction',tone:'arm',mark:'↗',run:()=>explore(()=>launchMission('duel'))},
     {group:'Explore',label:'My play stats & privacy',mark:'↗',run:()=>explore(openStats)},
     labCommand('llm','Open How LLMs Think Lab'),
     labCommand('llm','Open LLM Lab · RGB Attention Prism',{head:3}),
@@ -82,10 +82,10 @@ export function initPalette({openStats,visibility,openLab,openArchive,jumpToPuls
       void downloadPulseCard();
     }}] : []),
     ...files.map(([name,path])=>({group:'Inspect Live Agent Files',label:'Inspect '+name,mark:'{}',run:()=>inspect(name,path)})),
-    {group:'Controls & Connect',label:'Toggle Ambient Sound',mark:'♪',state:soundOn,run:async()=>{
+    {group:'Controls & Connect',label:'Toggle Ambient Sound',mixer:true,mark:'♪',state:soundOn,run:async()=>{
       await toggleSound(); if (dialog.open) {render();message(soundOn()?'Ambient sound on.':'Ambient sound off.');}
     }},
-    ...(toggleSfx && sfxOn ? [{group:'Controls & Connect',label:'Toggle UI Sound Effects',mark:'◈',state:sfxOn,run:async()=>{
+    ...(toggleSfx && sfxOn ? [{group:'Controls & Connect',label:'Toggle UI Sound Effects',mixer:true,mark:'◈',state:sfxOn,run:async()=>{
       await toggleSfx(); if (dialog.open) {render();message(sfxOn()?'UI sound effects on.':'UI sound effects off.');}
     }}] : []),
     {group:'Controls & Connect',label:'Toggle Ambient Motion',mark:'◌',state:motionOn,run:()=>{
@@ -121,6 +121,8 @@ export function initPalette({openStats,visibility,openLab,openArchive,jumpToPuls
         group.append(title);fragment.append(group);previous=c.group;
       }
       const row=document.createElement('div');row.id='cmdOption'+i;row.dataset.index=i;
+      if(c.launch)row.dataset.launch=c.launch;
+      if(c.mixer)row.dataset.mixer=String(true);
       row.className='cmd-option';row.setAttribute('role','option');row.setAttribute('aria-label',c.label);
       const mark=document.createElement('span');mark.className='cmd-glyph';mark.setAttribute('aria-hidden','true');
       if (c.mode) {
@@ -201,7 +203,7 @@ export function initPalette({openStats,visibility,openLab,openArchive,jumpToPuls
   document.addEventListener('keydown',e=>{
     if (!paletteShortcut(e) || document.querySelector('dialog[open]:not(#cmdPalette):not(#ikLab)')) return;
     e.preventDefault();e.stopPropagation();
-    if (!e.repeat) { if (dialog.open) close(); else open(); }
+    if (!e.repeat) { playEffect?.(dialog.open?'close':'open'); if (dialog.open) close(); else open(); }
   },true);
   return {close};
 }

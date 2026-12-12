@@ -3,11 +3,11 @@ import { initMissions, readMission } from './missions.js?v=missions5';
 import { initLab } from './lab.js?v=paired1';
 import { readReplay } from './discovery-link.js?v=paired1';
 import { initLabShare, syncLabShareLinks } from './lab-share.js?v=paired1';
-import { initPalette } from './cmd-palette.js?v=missions4';
+import { initPalette } from './cmd-palette.js?v=sounds1';
 import { initSignalArchive, publicSource } from './signal-archive.js';
-import { initPulse } from './ai-pulse.js?v=edition1';
+import { initPulse } from './ai-pulse.js?v=sounds1';
 
-import { initStudio } from './studio.js?v=missions4';
+import { initStudio } from './studio.js?v=sounds1';
 const by = (name) => document.getElementById(name);
 const signal = by('statusPopover'),
   statusToggle = by('statusToggle');
@@ -95,8 +95,9 @@ lab = initLab({
   playSound,
 });
 initLabShare(lab);
-pulse = initPulse({ openArchive, openLab, motionAllowed, isCovered, playSound, showToast });
+pulse = initPulse({ openArchive, openLab, motionAllowed, isCovered, playSound, showToast, playEffect: studio.playEffect });
 const palette = initPalette({
+  playEffect: studio.playEffect,
   openStats,
   visibility(open) {
     lab.setCovered(open);

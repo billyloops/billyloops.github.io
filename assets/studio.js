@@ -1,10 +1,11 @@
 import {advanceCatch, cancelCatch, startCatch} from './hand-gesture.js?v=palm1';
 import { createPocketBilly } from './pocket-billy.js';
-import { initMixer } from './mixer.js?v=pocketmix1';
+import { initMixer } from './mixer.js?v=sounds1';
+import { bindSounds } from './ui-sounds.js?v=sounds1';
 import { initQuickLabs } from './quick-labs.js?v=missions4';
 import { seedArt } from './palm-loop.js?v=palm1';
 import { colors, thumb } from './loop-art.js?v=cobalt1';
-import { loopAudio as audio } from './score.js?v=pocketmix1';
+import { loopAudio as audio } from './score.js?v=sounds1';
 import { copyText } from './clipboard.js';
 
 const $ = (s) => document.querySelector(s),
@@ -66,6 +67,7 @@ export function initStudio({ onQuick, openFull, openFullBook, openSignal, notify
   const enabled = () => !system.matches && read('studio.motion', true) !== false;
   let motion = enabled();
   const mixer = initMixer({ by, read, write, audio, notify });
+  bindSounds(mixer.playEffect);
   const quickKey = 'quick.runs.v1';
   const stored = read(quickKey, []);
   const saved = Array.isArray(stored)
@@ -93,7 +95,7 @@ export function initStudio({ onQuick, openFull, openFullBook, openSignal, notify
     notify,
     observations: labs.map((l) => l[2]),
     motion: () => motion,
-    ping: audio.ping,
+    ping: mixer.ping,
     save(row) {
       saved.unshift(row);
       saved.splice(100);
@@ -212,7 +214,10 @@ export function initStudio({ onQuick, openFull, openFullBook, openSignal, notify
       const y = (event.clientY - b.top) * 1024 / b.height;
       if (!hand.hitsHand(x, y, min(40, 8 * 1536 / b.width), t, drift, reach)) return;
     }
-    if (startCatch()) wake();
+    if (startCatch()) {
+      if (event.isTrusted && !event.target.closest('button')) mixer.playEffect('catch');
+      wake();
+    }
   });
   // A brief closing gesture on contact. Scrolling and Release the swarm
   // keep their native behavior, and the hand never captures the pointer.
@@ -330,7 +335,7 @@ export function initStudio({ onQuick, openFull, openFullBook, openSignal, notify
     (b, i) =>
       (b.onclick = () => {
         noteAt(i);
-        audio.ping(i);
+        mixer.ping(i);
       })
   );
   noteAt(0);
@@ -368,7 +373,6 @@ export function initStudio({ onQuick, openFull, openFullBook, openSignal, notify
     quick,
     openBook: showBook,
     motion: () => motion,
-    ping: audio.ping,
     ...mixer,
   };
 }

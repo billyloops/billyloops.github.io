@@ -5,8 +5,8 @@ import { publicSource } from './signal-archive.js';
 import { experiments, storyExperiment } from './pulse-experiments.js?v=paired1';
 import { createVisit } from './pulse-visit.js';
 import { initPulseArchive } from './pulse-archive.js?v=edition1';
-import { initRadar } from './ai-radar.js?v=cobalt1';
-import { buildPulseXIntent, downloadPulseCard } from './pulse-export.js?v=edition1';
+import { initRadar } from './ai-radar.js?v=sounds1';
+import { buildPulseXIntent, downloadPulseCard } from './pulse-export.js?v=sounds1';
 
 const HOUR = 3_600_000;
 const DAY = 24 * HOUR;
@@ -128,7 +128,7 @@ function readStories(items, scanned) {
   return stories.sort((a, b) => a.rank - b.rank);
 }
 
-export function initPulse({openArchive, openLab, motionAllowed, isCovered, playSound, showToast}) {
+export function initPulse({openArchive, openLab, motionAllowed, isCovered, playSound, showToast, playEffect}) {
   const section = document.getElementById('pulse');
   // Only this fixed template is HTML. Feed text is always written as text.
   section.innerHTML = `
@@ -278,6 +278,7 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
   let comparison, briefingOrder, visitTimer;
   const wide = matchMedia('(min-width: 900px)');
   const radar = initRadar(byId('pulseRadar'), {
+    onTap: rank => playEffect?.('select', rank - 3),
     onSelect: (rank, interactive) => {
       if (briefingPlaying) stopBriefing();
       select(rank, interactive);
@@ -534,7 +535,6 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
         scanLabel: scan.textContent !== '—' ? scan.textContent : '',
         artwork: art
       });
-      playSound?.('chime');
 
       showToast?.('Downloaded 1200×675 Pulse X card');
       return true;

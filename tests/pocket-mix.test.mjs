@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
 async function setup(t, load) {
-  const nodes = [], requests = [];
+  const nodes = [], requests = [], oscillators = [];
   let context;
   const noop = () => {};
   const node = () => ({ connect: noop, disconnect: noop });
@@ -13,7 +13,17 @@ async function setup(t, load) {
       this.currentTime = 0;
       this.state = 'running';
     }
-    createGain() { return { ...node(), gain: { setTargetAtTime: noop } }; }
+    createGain() {
+      return { ...node(), gain: { setTargetAtTime: noop, setValueAtTime: noop,
+        linearRampToValueAtTime: noop, exponentialRampToValueAtTime: noop } };
+    }
+    createOscillator() {
+      const osc = { ...node(), start: noop, stop: noop, frequency: {
+        setValueAtTime: noop, exponentialRampToValueAtTime: noop
+      }};
+      oscillators.push(osc);
+      return osc;
+    }
     createAnalyser() { return node(); }
     createDelay() { return { ...node(), delayTime: {} }; }
     createBiquadFilter() { return { ...node(), frequency: {} }; }
@@ -44,8 +54,29 @@ async function setup(t, load) {
     delete globalThis.document;
   });
   const { loopAudio } = await import('../assets/score.js?' + encodeURIComponent(t.name));
-  return { audio: loopAudio, nodes, requests, advance: seconds => { context.currentTime += seconds; } };
+  return { audio: loopAudio, nodes, requests, oscillators, advance: seconds => { context.currentTime += seconds; } };
 }
+
+test('UI cues replace duplicate lab pings and respect visibility, effects and volume', async t => {
+  const { audio, requests, oscillators, advance } = await setup(t);
+  await audio.set(false, true, .55);
+  audio.effect('launch', 7);
+  audio.ping(3);
+  assert.equal(oscillators.length, 3);
+  advance(.5);
+  audio.ping(3);
+  assert.equal(oscillators.length, 6);
+  advance(.5);
+  document.hidden = true;
+  audio.effect('close');
+  document.hidden = false;
+  await audio.set(false, true, 0);
+  audio.effect('tick');
+  await audio.set(false, false, .55);
+  audio.effect('open');
+  assert.equal(oscillators.length, 6);
+  assert.deepEqual(requests, []);
+});
 
 test('Pocket Mix loads only for music, loops once and resumes at the paused beat', async t => {
   const { audio, nodes, requests, advance } = await setup(t);

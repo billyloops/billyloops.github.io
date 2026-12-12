@@ -1,4 +1,5 @@
 import { requestPlayback, releasePlayback, resumePlayback } from './playback.js';
+import { parts } from './ui-sounds.js?v=sounds1';
 // Pocket Mix shares the master volume and hero analyser with the independent lab effects.
 export const loopAudio = (() => {
   'use strict';
@@ -6,7 +7,7 @@ export const loopAudio = (() => {
   const track = new URL('./midnight-drive-pocket-mix.mp3', import.meta.url);
   const notes = [62, 64, 66, 69, 71];
   const hz = (midi) => 440 * 2 ** ((midi - 69) / 12);
-  let ctx, master, meter, samples, score, fx;
+  let ctx, master, meter, samples, score, fx, ui;
   let loading, source, startedAt = 0, position = 0;
   let music = false,
     effects = false,
@@ -14,6 +15,7 @@ export const loopAudio = (() => {
   let sleepId,
     lastPing = -1,
     lastWin = -1,
+    lastAction = -1,
     epoch = 0;
   const voices = new Set();
   let interrupted = () => {};
@@ -66,15 +68,19 @@ export const loopAudio = (() => {
     meter.connect(ctx.destination);
     master = gain(0, meter);
     fx = channel(0.11);
+    // Bypass the lab's echo delay so rapid taps stay crisp.
+    ui = { input: fx.out };
     source = loading = null;
     position = 0;
     return true;
   }
   // Every voice owns its envelope. A short exponential tail avoids clicks.
-  function voice(bus, t, f, amplitude, attack, decay, pan) {
+  function voice(bus, t, f, amplitude, attack, decay, pan, bend = 0, wave = 'sine') {
     const osc = ctx.createOscillator(),
       env = gain(0, null);
-    osc.frequency.setValueAtTime(f, t);
+    osc.type = wave;
+    osc.frequency.setValueAtTime(f * 2 ** (bend / 12), t);
+    if (bend) osc.frequency.exponentialRampToValueAtTime(f, t + Math.min(0.038, decay * 0.28));
     const finish = t + attack + decay;
     env.gain.setValueAtTime(0, t);
     env.gain.linearRampToValueAtTime(amplitude, t + attack);
@@ -152,7 +158,10 @@ export const loopAudio = (() => {
     fade(master, active ? volume : 0, automatic ? 0.145 : 0.022);
     if (!running) pauseTrack();
     fade(fx.out, active && effects ? 1 : 0);
-    if (!effects) silence(fx);
+    if (!effects) {
+      silence(fx);
+      silence(ui);
+    }
     if (!active) {
       sleepId = setTimeout(() => {
         if (epoch === id && ctx.state !== 'closed') ctx.suspend().catch(() => {});
@@ -195,7 +204,7 @@ export const loopAudio = (() => {
       clearTimeout(sleepId);
       source = loading = null;
       position = 0;
-      lastPing = lastWin = -1;
+      lastPing = lastWin = lastAction = -1;
       voices.clear();
       music = effects = false;
       const failed = ctx;
@@ -203,10 +212,22 @@ export const loopAudio = (() => {
       if (failed && failed.state !== 'closed') failed.close().catch(() => {});
       return false;
     },
+    effect(kind, offset = 0) {
+      if (!effects || !volume || !ctx || ctx.state !== 'running' || document.hidden) return false;
+      const t = ctx.currentTime + 0.008;
+      // Sketch accepts touch saves on pointerup, before the compatibility click.
+      if (t - lastAction < 0.026 || (kind === 'save' && t - lastWin < 0.15) || voices.size > 30) return true;
+      lastAction = t;
+      for (const [note, delay, tail, level, bend = 0, pan = 0, wave] of parts(kind)) {
+        voice(ui, t + delay / 1000, hz(note + offset), music ? level * 1.5 : level, .003, tail / 1000, pan, bend, wave);
+      }
+      return true;
+    },
     ping(index = 0, success = false) {
       if (!effects || !ctx || ctx.state !== 'running' || document.hidden) return;
       const t = ctx.currentTime + 0.008;
-      if (success ? t - lastWin < 0.45 : t - lastPing < 0.085) return;
+      // Old lab handlers also ping during the same activation. Keep standalone game feedback.
+      if (t - lastAction < 0.12 || (success ? t - lastWin < 0.45 : t - lastPing < 0.085)) return;
       lastPing = t;
       const n = notes[index] || notes[0];
       glass(fx, t, n, 0.94, -0.12);

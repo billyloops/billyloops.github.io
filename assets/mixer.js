@@ -8,6 +8,7 @@ export function initMixer({ by, read, write, audio, notify }) {
   let mix = read('studio.mix', {});
   if (typeof mix?.effects !== 'boolean') mix = { effects: true };
   const wantsMusic = read('studio.musicEnabled', savedVolume !== 0 && mix.music !== false);
+  let armEffects = savedVolume !== 0 && read('studio.effectsEnabled', wantsMusic && mix.effects) === true;
   let waiting = wantsMusic === true, starting = false;
   let ducked = false, revision = 0, playing = false;
   vol.value = lastLevel;
@@ -22,13 +23,14 @@ export function initMixer({ by, read, write, audio, notify }) {
   }
   function blocked() {
     revision++;
+    armEffects = false;
     music.checked = fx.checked = false;
     display('Retry sound', 'Audio paused. Tap Retry sound or open the alternate track below.');
     notify('Audio paused. Tap Retry sound.');
     void audio.set(false, false);
   }
   function showPlaying() {
-    const details = music.checked ? 'Midnight Drive (Pocket Mix) is playing' : 'Lab sounds only. Turn on Music for the soundtrack';
+    const details = music.checked ? 'Midnight Drive (Pocket Mix) is playing' : 'Sound effects only. Turn on Music for the soundtrack';
     display(music.checked ? 'Mute' : 'Mute FX', details + ' · ' + vol.value + '%', true);
   }
 
@@ -43,6 +45,7 @@ export function initMixer({ by, read, write, audio, notify }) {
     if (version !== revision) return;
     starting = false;
     if (!ok) return;
+    armEffects = false;
     music.checked = true;
     fx.checked = mix.effects;
     showPlaying();
@@ -53,7 +56,11 @@ export function initMixer({ by, read, write, audio, notify }) {
     const selected = music.checked || fx.checked;
     if (selected && sample && !Number(vol.value)) vol.value = lastLevel;
     const volume = Number(vol.value);
-    if (userChoice) write('studio.musicEnabled', music.checked && volume > 0);
+    if (userChoice) {
+      armEffects = false;
+      write('studio.musicEnabled', music.checked && volume > 0);
+      write('studio.effectsEnabled', fx.checked && volume > 0);
+    }
     const audible = selected && volume > 0 && !ducked && !document.hidden;
     if (!selected) display('Play music', 'Tap Play music or turn on Music here to hear Midnight Drive (Pocket Mix).');
     else if (!volume) display('Unmute', 'Volume is zero. Raise it here or tap Unmute.');
@@ -63,10 +70,24 @@ export function initMixer({ by, read, write, audio, notify }) {
     if (version !== revision) return;
     if (!ok && audible) return blocked();
     if (!audible) return;
-    mix = { music: music.checked, effects: fx.checked };
-    write('studio.mix', mix);
+    if (userChoice) {
+      mix = { music: music.checked, effects: fx.checked };
+      write('studio.mix', mix);
+    }
     showPlaying();
-    if (sample) audio.ping(1);
+    if (sample && fx.checked) audio.effect?.('on');
+  }
+  // A visitor can hear a deliberate button press even when autoplay is
+  // blocked. Only unlock the effects bus here. Never retry the music.
+  async function playEffect(kind, offset) {
+    if (document.hidden || ducked || !Number(vol.value)) return;
+    if (fx.checked) return audio.effect(kind, offset);
+    if (!armEffects) return;
+    if (starting && audio.effect(kind, offset)) return;
+    armEffects = false;
+    fx.checked = true;
+    await apply(false, false);
+    if (fx.checked && !ducked && !document.hidden) audio.effect(kind, offset);
   }
   function toggleSound() {
     if ((music.checked || fx.checked) && Number(vol.value)) {
@@ -78,10 +99,17 @@ export function initMixer({ by, read, write, audio, notify }) {
     return apply(true);
   }
   sound.onclick = toggleSound;
-  fx.onchange = () => apply(fx.checked);
-  music.onchange = () => apply(music.checked);
+  fx.onchange = () => {
+    mix = { ...mix, effects: fx.checked };
+    write('studio.mix', mix);
+    return apply(fx.checked);
+  };
+  music.onchange = () => {
+    if (!music.checked && fx.checked && playing) audio.effect?.('off');
+    return apply(music.checked);
+  };
   // A drag to zero passes through 1%. Remember only the final nonzero choice.
-  vol.oninput = () => apply(false, music.checked || !Number(vol.value));
+  vol.oninput = () => apply(false, music.checked || fx.checked || !Number(vol.value));
   vol.onchange = () => {
     if (Number(vol.value) > 0) {
       lastLevel = Number(vol.value);
@@ -105,17 +133,22 @@ export function initMixer({ by, read, write, audio, notify }) {
   void autoplay();
   return {
     toggleSound,
+    playEffect,
+    ping(...args) {
+      // A first tap can also launch a lab before its UI cue finishes unlocking.
+      if (playing && fx.checked && !ducked) audio.ping(...args);
+    },
     duck(value) {
       ducked = value;
       return syncVisibility();
     },
     toggleMusic() {
       music.checked = !music.checked || !Number(vol.value);
-      return apply(music.checked);
+      return music.onchange();
     },
     toggleSfx() {
       fx.checked = !fx.checked || !Number(vol.value);
-      return apply(fx.checked);
+      return fx.onchange();
     },
   };
 }
