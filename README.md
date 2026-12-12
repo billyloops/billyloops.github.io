@@ -22,7 +22,7 @@ python -B -m unittest discover -s tests -p 'test_*.py'
 | Area | Entry points | Behavior |
 | --- | --- | --- |
 | Homepage | `index.html`, `assets/main.js`, `assets/studio.js` | Navigation, settings, field notes and local quick results. The animated loop is drawn by `assets/palm-loop.js` and the studies by `assets/loop-art.js`. |
-| Mechanical hand | `assets/hand.js`, `hand-rig.js`, `hand-mesh.js`, `hand-light.js` | A WebGL 2 rig uses the existing hand image for the metal finish. The fingers follow the wrist, pointer, touch and music. Ambient motion turns the hand and ribbon on or off together. |
+| Mechanical hand | `assets/hand.js`, `hand-rig.js`, `hand-mesh.js`, `hand-light.js` | A WebGL 2 rig uses the existing hand image for the metal finish. The fingers follow the wrist, pointer, touch and music. In WebGL 2, a tap on the hand starts the 3.68-second catch in `hand-gesture.js`. The floating loop opens Swarm. Ambient motion turns the hand and ribbon on or off together. |
 | Music | `assets/score.js` | “Afterimage” fades in when the browser allows autoplay. Otherwise choose **Play music**. Mute and zero volume keep the next visit quiet. Settings offer independent music and effects, a volume slider and an alternate MP3. If the browser cannot start or interrupts playback, choose **Retry sound**. |
 | Quick experiments | `assets/quick-labs.js`, `assets/quick-sim.js` | Four swarm courses rotate on Mondays at midnight UTC. Version 1 links encode only a course number and spacing. Keep the v1 seed, rules and layouts stable. |
 | Full labs | `assets/lab.js`, `assets/lab-notebook.js`, `assets/lab-share.js` | Loads simulations on demand. The full notebook supports backup and restore. Quick results use separate browser storage and stay outside those backups. |
@@ -39,7 +39,7 @@ Use the cobalt fill with white text for primary actions. The lighter lab accents
 
 The 9.6-second gesture shares the ribbon clock. Positions use pixels in the original 1536 × 1024 artwork, with positive Z facing the viewer. Each hinge transforms its descendants. The forearm rolls first, then the wrist tilts. `palmFrame` projects a point on the palm to place the light source and the center of the loop. Keep the pivot coordinates and their corresponding metal shells aligned.
 
-Browsers without WebGL 2 can use `hand-motion.mp4`, a silent 30 fps rendering of the gesture. Its top half stores color and its bottom half stores the inverse opacity mask. The canvas draws both over the lower two thirds of the composition so the live ribbon passes behind the fingers. The ribbon follows the video clock on this fallback path. Re-render the clip whenever the idle pose, geometry or lighting changes. With motion disabled, neither renderer starts. With data saving enabled and no WebGL 2, the hand stays still.
+Browsers without WebGL 2 can use `hand-motion.mp4`, a silent 30 fps rendering of the gesture. Its top half stores color and its bottom half stores the inverse opacity mask. The canvas draws both over the lower two thirds of the composition so the live ribbon passes behind the fingers. The ribbon follows the original idle clip’s video clock. The catch is available only on the WebGL hand. With motion disabled, neither renderer starts. With data saving enabled and no WebGL 2, the hand stays still.
 
 ## Browser checks before release
 

@@ -1,4 +1,4 @@
-import { fingers, thumb } from './hand-rig.js';
+import { fingers, thumb } from './hand-rig.js?v=palm1';
 
 // Pairs of opposite edges surveyed on the original hand. These are sections
 // through individual casings, from which we build convex metal shells.
@@ -45,8 +45,9 @@ const palm = [
   [1193, 762, 1193, 832],
 ];
 const thumbBase = [
-  [1093, 659, 1175, 682],
-  [1043, 636, 1169, 644],
+  [1105, 689, 1125, 692],
+  [1093, 659, 1163, 682],
+  [1043, 636, 1156, 644],
   [1014, 617, 1151, 593],
   [1000, 608, 1130, 570],
   [990, 589, 1110, 553],
@@ -119,7 +120,8 @@ const baseLink = [
   [608, 800, 613, 786],
 ];
 const nearLink = [
-  [568, 830, 604, 766],
+  [590, 813, 608, 781],
+  [577, 819, 604, 766],
   [549, 824, 604, 747],
   [534, 809, 577, 733],
   [513, 783, 550, 714],
@@ -128,6 +130,7 @@ const nearLink = [
   [495, 730, 520, 705],
 ];
 const middleLink = [
+  [416, 800, 465, 757],
   [400, 802, 454, 724],
   [392, 795, 451, 715],
   [377, 769, 439, 700],
@@ -290,6 +293,119 @@ export function geometry() {
       prev = row;
     }
   }
+  // The boot is a skinned sleeve between the palm casting and fixed cuff.
+  function sleeve() {
+    let prev;
+    for(let i=0;i<=48;i++) {
+      const t=i/48,a=2*Math.PI*6*t,k=.5+.5*Math.cos(a),row=[];
+      for(let j=0;j<=36;j++) {
+        const p=Math.PI*j/18,c=Math.cos(p),s=Math.sin(p);
+        row.push([1097+137*t,789+31*t+(102+6*t+4*k)*c,(112+4*t+5*k)*s,1,
+          .72*Math.sin(a),c,s,6,t,k,c,s]);
+      }
+      if(prev)connect(prev,row);prev=row;
+    }
+  }
+  // Solid fork with a crowned, beveled top. The root dives under the cuff.
+  function clevis() {
+    let prev;
+    for(const [x,y,w,z] of [[1072,790,23,95],[1095,799,37,116],[1119,801,46,143],
+          [1162,805,67,161],[1192,808,57,158],[1220,811,48,151],[1245,814,45,137],[1261,816,41,118],[1276,817,35,86]]) {
+      const row=[];
+      for(const [k,h,ny,nz] of [[-1,-118,-1,0],[-1,-11,-1,.14],[-.97,-5,-.73,.65],[-.90,-1,-.36,.89],
+        [-.86,0,-.13,1],[0,3,0,1],[.86,0,.13,1],[.9,-1,.36,.89],[.97,-5,.73,.65],[1,-11,1,.14],[1,-118,1,0]]) {
+        row.push([x,y+w*k,z+h,1,(x-1160)*.003,ny,nz,7,x,k,h,0]);
+      }
+      if(prev)connect(prev,row);prev=row;
+    }
+  }
+  // The flange and its central driven cap share one axis but rotate separately.
+  function turn(profile,bone,id) {
+    let prev;
+    for(const [r,h,n,d] of profile) {
+      const row=[];
+      for(let j=0;j<=64;j++) {
+        const a=Math.PI*j/32,u=Math.cos(a),v=Math.sin(a);
+        row.push([1159+.88*r*u,804+r*v,146+h,bone,n*u,n*v,d,8,.015625*r*u,.015625*r*v,id,h]);
+      }
+      if(prev)connect(prev,row);prev=row;
+    }
+  }
+  function coupling(){
+    sleeve();clevis();
+    turn([[72,-70,1,0],[72,2,1,.1],[70,9,.83,.45],[66,15,.45,.86],[62,17,.1,1],
+        [59,17,0,1],[58,19,1,.4],[56,21,.35,.94],[44,21,0,1],[42,19,-.73,.66],
+        [40,13,-.95,.25],[40,11,-1,0],[0,11,0,1]],1,0);
+    turn([[38,10,1,0],[38,23,1,.12],[35,26,.5,.86],[29,27,.15,1],[27,26,-.75,.66],
+        [26,24,-1,0],[24,24,.12,1],[22,28,.82,.52],[19,29,.3,.95],[0,29,0,1]],2,1);
+  }
+  // Circular cable cross sections. End crimps are part of the same sweep.
+  function hose(a,b,bow,rz,r,id,mat) {
+    let prev;
+    const outer=id>=4;
+    const profile=outer?[[0,1.4],[.022,1.54],[.074,1.54],[.09,1.26],[.11,1.2],[.12,1]]:
+      [[0,1.86],[.04,1.95],[.08,1.97],[.092,1.67],[.11,1.67],[.13,1.75],[.154,1.75],[.166,1.23],[.18,1.23],[.193,1]];
+    const ts=profile.concat(Array.from({length:24},(_,i)=>[(outer?.12:.193)+(i+1)*(outer?.88:.614)/24,1]));
+    if(!outer)ts.push(...profile.slice(0,-1).reverse().map(([t,s])=>[1-t,s]));
+    for(const [t,s] of ts) {
+      const row=[], f=t*t*(3-2*t), arch=16*t*t*(1-t)*(1-t);
+      const x=a[0]+(b[0]-a[0])*t,y=a[1]+(b[1]-a[1])*f+bow*arch,z=a[2]+(b[2]-a[2])*f+rz*arch;
+      const slope=(6*t*(1-t)*(b[1]-a[1])+bow*32*t*(1-t)*(1-2*t))/(b[0]-a[0]);
+      for(let j=0;j<=12;j++){
+        const p=Math.PI*j/6,c=Math.cos(p),sn=Math.sin(p);
+        row.push([x,y+r*s*c,z+r*s*sn,1,-slope*c,c,sn,9+mat,t,p,id,s]);
+      }
+      if(prev)connect(prev,row);prev=row;
+    }
+  }
+  // Low-profile cable saddles and a load-bearing tongue on the palm side.
+  // The inboard end of each casting sits below the existing bodywork.
+  function mount(bone,x,y,z,w,len,dir,style=0) {
+    let prev;
+    for(const [t,k,d] of [[0,.48,-55],[.14,.65,-12],[.45,.87,-1],[.76,1,1],[.90,1,0],[.98,.96,-2],[1,.91,-5],[1,.9,-49]]) {
+      const row=[];
+      for(let j=0;j<=20;j++){
+        const a=Math.PI*j/20,c=Math.cos(a),s=Math.sin(a);
+        const u=Math.sign(c)*Math.pow(Math.abs(c),.64), v=Math.pow(s,.7);
+        row.push([x+dir*(t-1)*len,y+w*k*u,z+d+25*(v-1)-(style===1?24*Math.max(0,t-.52)*2.08:15*(1-t)),bone,
+         dir*(t>=.98?1.4:t>.48?.05:-.3),c*c*c,s*s,12,t,u,style,d]);
+      }
+      if(prev)connect(prev,row);prev=row;
+    }
+  }
+  mount(2,1136,804,163,43,129,1,1);
+  mount(2,1110,722,165,26,64,1);
+  mount(2,1100,882,134,25,63,1);
+  mount(1,1238,747,128,26,43,-1);
+  mount(1,1240,888,131,25,44,-1);
+  mount(1,1406,848,145,32,48,1);
+  coupling();
+  hose([1093,712,141],[1254,737,95],-16,43,7,0,1);
+  hose([1093,733,143],[1254,758,94],-13,46,6,1,0);
+  hose([1084,872,107],[1257,878,98],17,43,7,2,0);
+  hose([1084,892,104],[1257,899,95],15,45,6,3,1);
+  hose([1391,851,121],[1630,768,126],-9,9,8.4,4,0);
+  hose([1392,865,122],[1630,802,128],-11,12,6,5,0);
+  hose([1391,833,124],[1630,735,122],-12,10,7.5,6,2);
+
+  // Rigid tail section behind the existing cuff. Overlap the old cut edge
+  // so the harness disappears beneath the new clamp during extension.
+  function extension(){
+    let prev;
+    for(const [x,r,z,n] of [[1513,169,112,-.52],[1528,188,131,-.72],[1534,194,142,-.8],[1542,196,145,-.34],
+      [1553,197,146,0],[1557,193,142,.6],[1564,192,141,0],[1570,197,146,-.8],
+      [1581,198,147,0],[1590,191,142,.46],[1600,190,141,0],[1638,184,137,.09],
+      [1705,173,132,.09],[1800,164,126,.09]]){
+      const row=[];
+      for(let j=0;j<=48;j++){
+        const a=j*Math.PI/24,c=Math.cos(a),s=Math.sin(a);
+        row.push([x,828+r*c,z*s,1,n,c,s,13,x,a,c,s]);
+      }
+      if(prev)connect(prev,row);prev=row;
+    }
+  }
+  extension();
+
   shell(1, arm, 0, 132);
   shell(2, palm, 0, 157);
   // Heel of the palm carries all four sockets, including the two on the far side.
@@ -324,6 +440,7 @@ export function geometry() {
   });
   shaft(15, thumb[0], thumb[1], 44);
   shaft(16, thumb[1], thumb[2], 23);
+  bearing(2,[1050,633,-153],76,1.06);
   shell(15, thumbBase, -135, 66);
   shell(16, thumbPad, -135, 49, 2);
   bearing(16, thumb[1], 36, 0.91);

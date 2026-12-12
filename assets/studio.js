@@ -1,6 +1,7 @@
+import {advanceCatch, cancelCatch, startCatch} from './hand-gesture.js?v=palm1';
 import { initMixer } from './mixer.js';
 import { initQuickLabs } from './quick-labs.js?v=play1';
-import { seedArt } from './palm-loop.js?v=cobalt1';
+import { seedArt } from './palm-loop.js?v=palm1';
 import { colors, thumb } from './loop-art.js?v=cobalt1';
 import { loopAudio as audio } from './score.js?v=audio2';
 import { copyText } from './clipboard.js';
@@ -155,11 +156,12 @@ export function initStudio({ openFull, openFullBook, openSignal, notify, onMotio
     reach = 0,
     target = 0,
     tapUntil = 0;
+  const catchButton = by("catchPalm");
   let hand, requested = false;
   function loadHand() {
     if (requested || !motion || !inHero || document.hidden) return;
     requested = true;
-    import('./hand.js?v=cobalt1')
+    import('./hand.js?v=palm1')
       .then(({ createHand }) => createHand(art, loop, wake))
       .then((renderer) => { hand = renderer; wake(); })
       .catch(() => { /* The original still and moving loop work independently. */ });
@@ -197,10 +199,23 @@ export function initStudio({ openFull, openFullBook, openSignal, notify, onMotio
     aim = [((e.clientX - b.x) / b.width) * 2 - 1, ((e.clientY - b.y) / b.height) * 2 - 1];
   };
   art.onpointerleave = () => { target = 0; aim = [0, 0]; };
+  // Keep the ribbon's Swarm shortcut and native scrolling. A completed
+  // click on a hand link starts one gesture. Enter/Space use the same action.
+  art.addEventListener('click', (event) => {
+    if (!motion || !hand?.hitsHand || !art.classList.contains('articulated')) return;
+    if (event.target.closest('#activate')) return;
+    if (event.target !== catchButton) {
+      const b = art.getBoundingClientRect();
+      const x = (event.clientX - b.left) * 1536 / b.width;
+      const y = (event.clientY - b.top) * 1024 / b.height;
+      if (!hand.hitsHand(x, y, min(40, 8 * 1536 / b.width), t, drift, reach)) return;
+    }
+    if (startCatch()) wake();
+  });
   // A brief closing gesture on contact. Scrolling and Release the swarm
   // keep their native behavior, and the hand never captures the pointer.
   art.addEventListener('pointerdown', () => {
-    if (motion) tapUntil = t + 0.56;
+    if (motion && !hand?.hitsHand) tapUntil = t + 0.56;
   }, { passive: true });
   art.addEventListener('pointercancel', () => { target = tapUntil = 0; });
   const shouldMove = () => motion && !document.hidden && !$('dialog[open]') && (inHero || hover >= 0);
@@ -218,6 +233,7 @@ export function initStudio({ openFull, openFullBook, openSignal, notify, onMotio
       pulse = pulse * 0.78 + audio.level() * 0.22;
       if (inHero) {
         loadHand();
+        advanceCatch(min(66,d)/1000);
         reach += ((t < tapUntil ? 1.55 : target) - reach) * 0.13;
         paintHero();
       }
@@ -242,6 +258,7 @@ export function initStudio({ openFull, openFullBook, openSignal, notify, onMotio
     document.documentElement.classList.toggle('still', !on);
     document.body.classList.toggle('motion-paused', !on);
     if (!on) {
+      cancelCatch();
       hand?.hide();
       target = reach = tapUntil = 0;
       aim = drift = [0, 0];

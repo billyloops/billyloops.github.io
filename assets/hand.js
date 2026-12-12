@@ -1,10 +1,12 @@
-import { pose, jointCount, lighting, palmFrame } from './hand-rig.js';
-import { geometry } from './hand-mesh.js';
-import { vertex, fragment } from './hand-light.js?v=cobalt1';
+import { pose, hitsHand, jointCount, lighting, palmFrame } from './hand-rig.js?v=palm1';
+import { geometry } from './hand-mesh.js?v=palm1';
+import { vertex, fragment } from './hand-light.js?v=palm1';
+
+import {gripUniform,beads,cancelCatch} from './hand-gesture.js?v=palm1';
 
 // Only the small palette of joint transforms changes each frame. The mesh
 // and the existing hero photograph are each uploaded once per GL context.
-function prepare(gl, image) {
+function prepare(gl, image, cap, loop) {
   const program = gl.createProgram();
   for (const [type, source] of [
     [gl.VERTEX_SHADER, vertex],
@@ -38,6 +40,30 @@ function prepare(gl, image) {
   gl.generateMipmap(gl.TEXTURE_2D);
   gl.uniform1i(gl.getUniformLocation(program, 'art'), 0);
   const light = gl.getUniformLocation(program, 'light');
+  gl.activeTexture(gl.TEXTURE1);
+  gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,cap);
+  gl.generateMipmap(gl.TEXTURE_2D);
+  gl.uniform1i(gl.getUniformLocation(program,'studioMap'),1);
+  gl.activeTexture(gl.TEXTURE0);
+  // The rear fingers receive the actual ribbon pixels during contact.
+  const caught=gl.getUniformLocation(program,'caught');
+  gl.activeTexture(gl.TEXTURE2);
+  const ribbon=gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D,ribbon);
+  for(const edge of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])
+    gl.texParameteri(gl.TEXTURE_2D,edge,gl.CLAMP_TO_EDGE);
+  for(const filter of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])
+    gl.texParameteri(gl.TEXTURE_2D,filter,gl.LINEAR);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4));
+  gl.uniform1i(gl.getUniformLocation(program,'filaments'),2);
+  gl.activeTexture(gl.TEXTURE0);
+
+  const studioMode=gl.getUniformLocation(program,'studioMode'), lights=gl.getUniformLocation(program,'beads[0]');
   const matrices = gl.getUniformLocation(program, 'joints[0]');
   const transforms = new Float32Array(jointCount * 16);
   const count = mesh.length / 12;
@@ -51,10 +77,17 @@ function prepare(gl, image) {
       canvas.width = width;
       canvas.height = height;
     }
-    gl.viewport(0, 0, width, height);
+    gl.viewport(0,0,width,height);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.uniformMatrix4fv(matrices, false, pose(transforms, t, drift, power, reach));
     gl.uniform4fv(light, lighting(t, drift, power, reach));
+    gl.uniform1f(studioMode,2);gl.uniform3fv(lights,beads);
+    gl.uniform4fv(caught,gripUniform);
+    if(gripUniform[3]>.001) {
+      gl.activeTexture(gl.TEXTURE2);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,loop);
+      gl.activeTexture(gl.TEXTURE0);
+    }
     gl.drawArrays(gl.TRIANGLES, 0, count);
   };
 }
@@ -71,16 +104,17 @@ export async function createHand(art, loop, wake) {
   // includes the new reflections, so using it as a texture would light it twice.
   const image = new Image();
   image.src = poster.dataset.texture;
+  const cap = new Image();cap.src = new URL('./prism-studio.webp',import.meta.url).href;
   let draw;
   try {
-    await image.decode();
-    draw = prepare(gl, image);
+    await Promise.all([image.decode(),cap.decode()]);
+    draw = prepare(gl, image, cap, loop);
   } catch {
-    return createFilm(art, loop);
+    return createFilm(art,loop);
   }
-  if (!draw) return createFilm(art, loop);
+  if (!draw) return createFilm(art,loop);
   loop.after(canvas);
-  const hide = () => art.classList.remove('articulated');
+  const hide = () => {cancelCatch();art.classList.remove('articulated')};
   canvas.addEventListener('webglcontextlost', (event) => {
     event.preventDefault();
     draw = null;
@@ -88,7 +122,7 @@ export async function createHand(art, loop, wake) {
   });
   canvas.addEventListener('webglcontextrestored', () => {
     try {
-      draw = prepare(gl, image);
+      draw = prepare(gl, image, cap, loop);
       wake();
     } catch {
       hide();
@@ -96,6 +130,7 @@ export async function createHand(art, loop, wake) {
   });
   return {
     hide,
+    hitsHand,
     frame(t, drift, power, reach) {
       return draw ? palmFrame(t, drift, power, reach) : undefined;
     },

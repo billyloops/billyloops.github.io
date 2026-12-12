@@ -1,11 +1,14 @@
 import { TAU, rng, dot, halo, stroke } from './loop-art.js?v=cobalt1';
+import {move, phase, blend, beads} from './hand-gesture.js?v=palm1';
+const enhanced=true;
+
 const { sin, cos, sqrt, PI, hypot, min, max } = Math;
 // Emit a bundle of glass fibers from the palm. The larger projection turns
 // with the wrist. A second, narrow helix of sparks rises from the socket.
 const stillPalm = { x: 456.03, y: 209.44, palmY: 401.22, roll: -0.033, pitch: -0.08 };
 function emitter(c, height, t, power, rand) {
   c.save();
-  c.translate(0, height);
+  c.translate(0, height);c.globalAlpha*=1-.85*move.float;
   c.save();
   c.scale(1, 0.28);
   halo(c, 0, 0, 112, '#1544ff95');
@@ -119,12 +122,61 @@ function flare(c, x, y, size) {
 }
 export function seedArt(c, t = 0, point = [0, 0], power = 0, reach = 0, palm = stillPalm) {
   const rand = rng(18),
-    charge = power + 0.38 * reach;
+    charge = power+.38*reach+.26*move.float+.72*move.flash;
   c.save();
   c.globalCompositeOperation = 'lighter';
-  c.translate(palm.x, palm.y);
-  emitter(c, palm.palmY - palm.y, t, charge, rand);
-  c.rotate(-0.235 + palm.roll * 0.62 + point[0] * 0.056 + 0.058 * sin(t * 0.73));
+  c.translate(palm.hoverX??palm.x, palm.y);
+  const height=palm.palmY-palm.y;
+  c.save(); c.transform(1,0,-(palm.x-(palm.hoverX??palm.x))/Math.max(1,height),1,(palm.x-(palm.hoverX??palm.x)),0); emitter(c,height,t,charge,rand);
+  if(enhanced) {
+    // Scattered light and two elliptical waves centered on the moving socket.
+    c.save();
+    c.translate(0,height);c.scale(1,.205);
+    for(let j=0;j<2;j++){
+      const u=(t*.64+j*.5)%1, r=12+u*64;
+      c.globalAlpha=Math.sin(u*PI)*(.46+.14*power)*(1-.9*move.float);
+      c.beginPath();c.arc(0,0,r,0,TAU);c.strokeStyle='#88eaff';c.lineWidth=2-u;c.stroke();
+    }
+    c.restore();
+    c.save();c.translate(0,height-2);
+    c.globalAlpha=1-.91*move.float;c.scale(1,.038);halo(c,0,0,104,'#68cbffdb');halo(c,0,0,43,'#ffffffef');c.restore();
+    c.save();
+    const column=c.createLinearGradient(0,0,0,height);
+    column.addColorStop(0,'#795dff00');column.addColorStop(.65,'#3a87ff19');column.addColorStop(1,'#8ae2ff55');
+    for(let q=0;q<3;q++){
+      c.globalAlpha=.37*(1-.94*move.float);
+      c.beginPath();c.moveTo(-4,height);c.lineTo(-45+q*12,5);c.lineTo(45-q*12,5);c.lineTo(4,height);c.fillStyle=column;c.fill();
+    }
+    c.restore();
+  }
+
+  c.restore();
+  c.translate(0,height);
+  // A wave leaves the hand at release and fades before the loop settles.
+  const wave=(phase-2.32)/.78;
+  if(wave>0 && wave<1){
+    c.save();c.scale(1,.33);
+    for(let k=0;k<2;k++){
+      c.globalAlpha=(1-wave)**2*.91;
+      c.beginPath();c.arc(0,0,24+Math.sqrt(wave)*(188-24*k),0,TAU);
+      c.strokeStyle=k?'#b683ff':'#69eeff';c.lineWidth=2.6-1.8*wave;c.stroke();
+    }
+    c.restore();
+  }
+  c.translate(palm.x-(palm.hoverX??palm.x),-height);
+  c.rotate(blend(-.235+palm.roll*.62+point[0]*.056+.058*sin(t*.73),palm.roll-.045,move.float));
+  const scale=1-.38*move.float-.055*move.grip-.027*move.squeeze+.044*move.rebound;
+  c.scale(scale,scale*(1-.19*move.float-.125*move.impact));
+  if(move.flash>.003){
+    c.save();
+    for(const sign of [-1,1]){
+      c.globalAlpha=move.flash;
+      halo(c,sign*148,0,60,sign===1?'#ff7ceea8':'#50ebffbb');
+      halo(c,sign*148,0,20,'#eeffffb4');
+    }
+    c.restore();
+  }
+
   for (let i = 0; i < 188; i++) {
     const a = rand() * TAU + 0.086 * t,
       d = sqrt(rand());
@@ -138,6 +190,7 @@ export function seedArt(c, t = 0, point = [0, 0], power = 0, reach = 0, palm = s
   c.globalAlpha = 1;
   halo(c, -103, 0, 175, '#005fff32');
   halo(c, 106, 0, 170, '#8e18ff31');
+  if(enhanced)c.scale(1.065,1.065);
   const path = spine(t, point, palm, charge);
   c.lineJoin = 'round';
   c.lineCap = 'round';
@@ -166,7 +219,7 @@ export function seedArt(c, t = 0, point = [0, 0], power = 0, reach = 0, palm = s
       stroke(c, mid.slice(51, -51), '#060b328a', 28);
       c.globalCompositeOperation = 'lighter';
     }
-    c.globalAlpha = 0.036 + 0.006 * charge;
+    c.globalAlpha = (enhanced?.042:.036) + 0.006 * charge;
     for (let j = 0; j < 6; j++) stroke(c, mid, gradient, 16 + j * 10);
     for (let j = 0; j < 35; j++) {
       const off = j / 17 - 1;
@@ -186,7 +239,7 @@ export function seedArt(c, t = 0, point = [0, 0], power = 0, reach = 0, palm = s
         stroke(c, pts, gradient, 4);
         c.globalAlpha = intensity;
       }
-      if (!light) c.globalAlpha *= 0.43;
+      if (!light) c.globalAlpha *= enhanced?.36:.43;
       stroke(c, pts, rim ? rimInk : gradient, light ? 1.24 : 0.69);
       const k = Math.floor((j * 47 + t * (34 + (j % 7))) % (steps * 2)) - f * steps;
       if (k >= 0 && k < steps) stroke(c, pts.slice(k, k + 16), '#e4f6ff', 0.94);
@@ -218,6 +271,27 @@ export function seedArt(c, t = 0, point = [0, 0], power = 0, reach = 0, palm = s
       if (i % 26 === 0) halo(c, x, y, 6, spark(x) + 'a0');
       dot(c, x, y, 0.25 + 0.96 * rand() ** 2, i % 4 ? spark(x) : '#dbeaff');
     }
+    if(enhanced) {
+      // Two glancing highlights skirt the outside faces. Each one fades along its path.
+      for(const sign of [-1,1]){
+        const rail = section.map(p=>{
+          const w=sign*(1.36+.16*cos(5*p.a-1.3*t)), z=sign*1.14*sin(3*p.a-1.22*t);
+          return [p.x+p.sx*w+p.dx*z,p.y+p.sy*w+p.dy*z]
+        });
+        c.globalAlpha=.35;stroke(c,rail,rimInk,.78);
+        for(let m=0;m<2;m++){
+          const head=((.18*t+.5*m+(sign+1)*.115)%1)*2*steps;
+          const k=Math.floor(head)-f*steps;
+          if(k>=0&&k<steps){
+            const p=rail[k],p2=rail[k+1],u=head%1;
+            const x=p[0]+(p2[0]-p[0])*u,y=p[1]+(p2[1]-p[1])*u;
+            c.globalAlpha=.89;halo(c,x,y,15,spark(x)+'aa');dot(c,x,y,1.34,'#eaffff');
+            stroke(c,rail.slice(max(0,k-14),k+1),rimInk,1.2)
+          }
+        }
+      }
+      c.globalAlpha=1;
+    }
     // Three light pulses follow the same closed spine through both passes.
     c.globalAlpha = 1;
     for (let j = 0; j < 3; j++) {
@@ -237,7 +311,9 @@ export function seedArt(c, t = 0, point = [0, 0], power = 0, reach = 0, palm = s
           frac = head - k,
           p = path[k],
           q = path[k + 1];
-        flare(c, p.x + (q.x - p.x) * frac, p.y + (q.y - p.y) * frac, 0.82 + 0.21 * cos(t * 3 + j) + 0.44 * charge);
+        const xx=p.x+(q.x-p.x)*frac,yy=p.y+(q.y-p.y)*frac;
+        if(enhanced){const v=c.getTransform().transformPoint({x:xx,y:yy});beads.set([1536*v.x/c.canvas.width,1024*v.y/c.canvas.height,xx*1.7],j*3)}
+        flare(c,xx,yy, (enhanced?1.11:.82) + 0.21 * cos(t * 3 + j) + 0.44 * charge);
       }
     }
   }

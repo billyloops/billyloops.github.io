@@ -1368,3 +1368,21 @@ body:not(.art-ready) .tile:nth-child(5) canvas {
 @media (min-width:731px) and (max-width:825px), (max-width:360px) {
   .studio .hero .actions .bare svg {display: none;}
 }
+
+/* A keyboard target only while the interactive rig is available.
+   Pointer hits follow the moving fingers and palm. */
+.studio #catchPalm { display: none; }
+.studio .art.articulated #catchPalm {
+  display: block;
+  pointer-events: none;
+  position: absolute;
+  inset: 56% 13% 10% 13%;
+  border-radius: 50%;
+  background: transparent;
+  border: none;
+  z-index: 1;
+}
+.studio .art.articulated #catchPalm:focus-visible {
+  outline: 2px solid #8cecff;
+  outline-offset: 2px;
+}

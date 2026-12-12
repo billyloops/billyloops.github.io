@@ -6,7 +6,8 @@ import { pathToFileURL } from 'node:url';
 const assets = process.env.BL_ROOT
   ? pathToFileURL(resolve(process.env.BL_ROOT, 'assets') + '/')
   : new URL('../assets/', import.meta.url);
-const { fingers, thumb, wrist, pose, period, jointCount } = await import(new URL('hand-rig.js', assets));
+const { fingers, thumb, wrist, pose, period, jointCount, hitsHand, palmFrame } = await import(new URL('hand-rig.js', assets));
+const catchState = await import(new URL('hand-gesture.js?v=palm1', assets));
 const { geometry } = await import(new URL('hand-mesh.js', assets));
 const sample = (...args) => pose(new Float32Array(jointCount * 16), ...args);
 const chains = [...fingers, thumb].map((points, i) => ({ points, first: 3 + i * 3 }));
@@ -25,6 +26,52 @@ function transform(m, bone, [x, y, z]) {
 }
 const distance = (p, q) => Math.hypot(...p.map((n, i) => n - q[i]));
 const close = (a, b) => assert.ok(Math.abs(a - b) < 0.001, a + ' differs from ' + b);
+
+test('palm and fingertips accept clicks while empty space stays inactive', () => {
+  for (let i = 0; i < 20; i++) {
+    const t = period * i / 20, drift = [Math.sin(i), Math.cos(i)], reach = i % 2;
+    const m = sample(t, drift, 0, reach);
+    const hit = ([x, y]) => hitsHand(x, y, 8, t, drift, reach);
+    assert.ok(hit(transform(m, 2, [782, 674, 30])));
+    for (const { points, first } of chains) {
+      assert.ok(hit(transform(m, first + points.length - 2, points.at(-1))));
+    }
+    assert.equal(hit([20, 20]), false);
+  }
+});
+
+test('catch seats the loop in the moving palm once and returns to hover', (t) => {
+  t.after(catchState.cancelCatch);
+  const frame = () => palmFrame(2.5, [0.5, -0.7], 0.2, 1);
+  const rest = frame();
+  assert.ok(rest.palmY - rest.y > 180);
+  assert.ok(catchState.startCatch());
+  catchState.advanceCatch(1.5);
+  assert.equal(catchState.startCatch(), false);
+  const hold = frame();
+  assert.ok(hold.palmY - hold.y > 0 && hold.palmY - hold.y < 50);
+  assert.ok(hold.y > rest.y + 80);
+  close(catchState.gripUniform[3], 1);
+  catchState.advanceCatch(2.2);
+  assert.deepEqual(frame(), rest);
+  assert.ok(catchState.startCatch());
+  catchState.advanceCatch(1.1);
+  catchState.cancelCatch();
+  assert.deepEqual(frame(), rest);
+});
+
+test('the wrist and every finger hinge stay joined throughout the catch', (t) => {
+  t.after(catchState.cancelCatch);
+  assert.ok(catchState.startCatch());
+  for (let i = 0; i < 115; i++) {
+    const m = sample(i / 30, [Math.sin(i / 30), -0.7], 0.5, 1);
+    for (const [parent, bone, point] of hinges) {
+      close(distance(transform(m, parent, point), transform(m, bone, point)), 0);
+    }
+    catchState.advanceCatch(1 / 30);
+  }
+  assert.equal(catchState.phase, -1);
+});
 
 test('the gesture joins continuously at the loop boundary, including with interaction', () => {
   assert.ok(period > 0);
@@ -101,6 +148,20 @@ test('mesh triangles use finite attributes, valid joint indices and source texel
       v = mesh[i + 9];
     assert.ok(Number.isInteger(bone) && bone >= 0 && bone < jointCount);
     bones.add(bone);
+    // Machined faces use signed local coordinates, not image texels.
+    const material = mesh[i + 7];
+    if (material === 7 || material === 12) {
+      assert.ok(u >= 0 && u <= (material === 7 ? 1536 : 1) && Math.abs(v) <= 1);
+      continue;
+    }
+    if (material === 8) {
+      assert.ok(Math.hypot(u, v) <= 1.125001);
+      continue;
+    }
+    if (material === 13) {
+      assert.ok(bone === 1 && u >= 1513 && u <= 1800 && v >= 0 && v <= 2 * Math.PI + 1e-6);
+      continue;
+    }
     // The forearm continues past the right edge with CLAMP_TO_EDGE sampling.
     if (bone === 1 && u > 1536) assert.ok(v >= 0);
     else assert.ok(u >= 0 && u <= 1536 && v >= 0 && v <= 1024);
