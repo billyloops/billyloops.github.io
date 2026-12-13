@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-13T17:55:10Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Show HN: Open-source CAD for AI agents, generates assembly instruction videos",
+          "what_happened": "Hi HN, I've been working on open-source CAD for a few years (oh boy is this a rabbit hole), but what happened in the last two months is absolutely insane.",
+          "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
+          "source_name": "Show HN",
+          "lab_prompt": "When an AI agent works on open-source CAD for AI agents, generates assembly instruction videos, it still needs",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 67,
+          "source_url": "https://news.ycombinator.com/item?id=50878382",
+          "published_at": "2026-12-13T16:38:01Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Show HN: I built a fake $10M bank and asked AI agents to rob it",
+          "what_happened": "So I have been building Flit for the past 2 years because of an article I read about bank fraud in my home country, Nigeria.",
+          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+          "source_name": "Show HN",
+          "lab_prompt": "When an AI agent works on show HN: I built a fake $10M bank and asked AI agents to rob it, it still needs",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 67,
+          "source_url": "https://news.ycombinator.com/item?id=50876390",
+          "published_at": "2026-12-13T13:53:10Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Show HN: Financial Sentiment – small MIT-licensed model for financial text tone",
+          "what_happened": "Show HN: Financial Sentiment – small MIT-licensed model for financial text tone.",
+          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
+          "source_name": "Show HN",
+          "lab_prompt": "When a language model handles small MIT-licensed model for financial text tone, the next token depends on",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 66,
+          "source_url": "https://news.ycombinator.com/item?id=50875388",
+          "published_at": "2026-12-13T11:55:28Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Show HN: Pointy – Point at anything on your Mac and ask your GPT or Claude",
+          "what_happened": "Pointy is a Mac app that let's use your own AI right on your screen, without need to open chat application for it.",
+          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
+          "source_name": "Show HN",
+          "lab_prompt": "When a language model handles point at anything on your Mac and ask your GPT or Claude, the next token depends on",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 66,
+          "source_url": "https://news.ycombinator.com/item?id=50879007",
+          "published_at": "2026-12-13T17:37:32Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Show HN: Execlock – a lockfile for the files AI coding agents run automatically",
+          "what_happened": "Show HN: Execlock – a lockfile for the files AI coding agents run automatically.",
+          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+          "source_name": "Show HN",
+          "lab_prompt": "When an AI agent works on a lockfile for the files AI coding agents run automatically, it still needs",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 66,
+          "source_url": "https://news.ycombinator.com/item?id=50877091",
+          "published_at": "2026-12-13T14:52:50Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-13T16:55:24Z",
       "stories": [
         {
@@ -36,6 +106,17 @@
           "why_it_matters": "Developers can integrate lightweight, domain-specific text models locally without relying on massive hosted APIs.",
           "source_name": "Show HN",
           "lab_prompt": "Analyze the emotional tone of a financial earnings report using a small, specialized sentiment classification",
+          "media": {
+            "page": "https://github.com/arsentev-ai/finbert-alternative-financial-sentiment",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/arsentev-ai/finbert-alternative-financial-sentiment/HEAD/assets/banner.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/arsentev-ai/finbert-alternative-financial-sentiment/HEAD/assets/demo.gif"
+              }
+            ]
+          },
           "category": "AI Models",
           "accent": "cobalt",
           "impact_score": 65,
@@ -62,6 +143,17 @@
           "why_it_matters": "Better context anchoring helps coding agents navigate large codebases with fewer hallucinations or missing dependencies.",
           "source_name": "Show HN",
           "lab_prompt": "Generate a code graph and file-anchored knowledge base to give an automated programming agent better",
+          "media": {
+            "page": "https://github.com/ai-council-io/ai-council",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/ai-council-io/ai-council/HEAD/docs/images/video.jpg"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/ai-council-io/ai-council/HEAD/docs/images/knowledge.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 71,
