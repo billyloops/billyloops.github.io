@@ -1,10 +1,25 @@
 {
-  "updated_at": "2026-12-13T20:13:09Z",
+  "updated_at": "2026-12-13T21:53:02Z",
   "next_scan_at": "2026-12-14T00:17:00Z",
-  "edition_theme": "Open source tools emerge to help developers build, secure, and test AI agents.",
+  "edition_theme": "Developers launch open-source tools and hosting designed specifically for autonomous AI agents.",
   "stories": [
     {
       "rank": 1,
+      "category": "AI Agents",
+      "headline": "Show HN: ShipSite – agentic, headless web hosting",
+      "what_happened": "ShipSite is a static web host built for agents as the primary user interface.",
+      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+      "impact_score": 81,
+      "lab_prompt": "When an AI agent works on show HN: ShipSite – agentic, headless web hosting, it still needs",
+      "accent": "cyan",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50880598",
+      "published_at": "2026-12-13T20:16:18Z",
+      "age_hours": 1.6122
+    },
+    {
+      "rank": 2,
       "category": "AI Agents",
       "headline": "Show HN: Open-source CAD for AI agents, generates assembly instruction videos",
       "what_happened": "Hi HN, I've been working on open-source CAD for a few years (oh boy is this a rabbit hole), but what happened in the last two months is absolutely insane.",
@@ -16,67 +31,22 @@
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50878382",
       "published_at": "2026-12-13T16:38:01Z",
-      "age_hours": 3.5855
-    },
-    {
-      "rank": 2,
-      "category": "AI Models",
-      "headline": "Show HN: Pointy – Point at anything on your Mac and ask your GPT or Claude",
-      "what_happened": "Pointy is a Mac app that let's use your own AI right on your screen, without need to open chat application for it.",
-      "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
-      "impact_score": 66,
-      "lab_prompt": "When a language model handles point at anything on your Mac and ask your GPT or Claude, the next token depends on",
-      "accent": "cobalt",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50879007",
-      "published_at": "2026-12-13T17:37:32Z",
-      "age_hours": 2.5936
+      "age_hours": 5.2502
     },
     {
       "rank": 3,
+      "headline": "Manage IT service desks using autonomous agents",
+      "what_happened": "A maker introduced Provost, an open-source IT service desk built specifically to be used by AI agents.",
+      "why_it_matters": "Internal IT workflows may shift from human-managed ticketing systems to automated agent interfaces.",
       "category": "AI Agents",
-      "headline": "Show HN: I built a fake $10M bank and asked AI agents to rob it",
-      "what_happened": "So I have been building Flit for the past 2 years because of an article I read about bank fraud in my home country, Nigeria.",
-      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-      "impact_score": 67,
-      "lab_prompt": "When an AI agent works on show HN: I built a fake $10M bank and asked AI agents to rob it, it still needs",
+      "impact_score": 68,
+      "lab_prompt": "Create an automated IT support ticket workflow designed to be handled entirely by an AI agent",
       "accent": "cyan",
       "status": "holding",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50876390",
-      "published_at": "2026-12-13T13:53:10Z",
-      "age_hours": 6.333
-    },
-    {
-      "rank": 4,
-      "headline": "Lock files that autonomous coding agents execute automatically",
-      "what_happened": "A developer introduced Execlock, a lockfile utility designed specifically for the files that AI coding agents run automatically.",
-      "why_it_matters": "Watch for new dependency and file-locking mechanisms to manage autonomous coding agent actions.",
-      "category": "AI Tools",
-      "impact_score": 68,
-      "lab_prompt": "To lock files that autonomous coding agents are allowed to execute automatically, developers can implement",
-      "accent": "emerald",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50877091",
-      "published_at": "2026-12-13T14:52:50Z",
-      "age_hours": 5.3386
-    },
-    {
-      "rank": 5,
-      "headline": "Deploy open-source service desks built for AI agents",
-      "what_happened": "A developer released Provost, an open-source IT service desk specifically built to support AI agents.",
-      "why_it_matters": "Expect IT service desks to increasingly incorporate native interfaces for autonomous agent integration.",
-      "category": "AI Tools",
-      "impact_score": 65,
-      "lab_prompt": "To set up an open-source IT service desk designed to handle requests from autonomous agents, you can",
-      "accent": "emerald",
-      "status": "new",
-      "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50879120",
       "published_at": "2026-12-13T17:50:26Z",
-      "age_hours": 2.3786,
+      "age_hours": 4.0433,
       "media": {
         "page": "https://github.com/vizentro-labs/provost",
         "slides": [
@@ -94,9 +64,39 @@
           }
         ]
       }
+    },
+    {
+      "rank": 4,
+      "headline": "Query screen content directly with desktop AI apps",
+      "what_happened": "A founder built Pointy, a Mac application that lets users point at anything on their screen to ask questions or request writing help from GPT or Claude without switching apps.",
+      "why_it_matters": "Desktop workflows change when querying on-screen information no longer requires manual screenshots or context switching.",
+      "category": "AI Tools",
+      "impact_score": 70,
+      "lab_prompt": "Build a mac menu bar utility script that captures selected screen coordinates to send",
+      "accent": "emerald",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50879007",
+      "published_at": "2026-12-13T17:37:32Z",
+      "age_hours": 4.2583
+    },
+    {
+      "rank": 5,
+      "headline": "Lock configuration files for autonomous coding agents",
+      "what_happened": "A developer published Execlock, a utility that acts as a lockfile for the files AI coding agents run automatically.",
+      "why_it_matters": "Watch for new locking mechanisms that prevent autonomous coding agents from modifying critical execution files.",
+      "category": "AI Tools",
+      "impact_score": 74,
+      "lab_prompt": "Configure a strict lockfile mechanism to prevent autonomous coding agents from modifying restricted system",
+      "accent": "emerald",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50877091",
+      "published_at": "2026-12-13T14:52:50Z",
+      "age_hours": 7.0033
     }
   ],
   "meta": {
-    "source_hash": "0b46046c5001ef159fda591e0bf8cd499b4460a3f146bfe168f130e9da7aa1e3"
+    "source_hash": "8a72304e246ab413dd676fd9aa430ec6f25b28480ace95d046c2d633fe026382"
   }
 }

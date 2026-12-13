@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-13T21:53:02Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Show HN: ShipSite – agentic, headless web hosting",
+          "what_happened": "ShipSite is a static web host built for agents as the primary user interface.",
+          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+          "source_name": "Show HN",
+          "lab_prompt": "When an AI agent works on show HN: ShipSite – agentic, headless web hosting, it still needs",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 81,
+          "source_url": "https://news.ycombinator.com/item?id=50880598",
+          "published_at": "2026-12-13T20:16:18Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Show HN: Open-source CAD for AI agents, generates assembly instruction videos",
+          "what_happened": "Hi HN, I've been working on open-source CAD for a few years (oh boy is this a rabbit hole), but what happened in the last two months is absolutely insane.",
+          "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
+          "source_name": "Show HN",
+          "lab_prompt": "When an AI agent works on open-source CAD for AI agents, generates assembly instruction videos, it still needs",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 67,
+          "source_url": "https://news.ycombinator.com/item?id=50878382",
+          "published_at": "2026-12-13T16:38:01Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Manage IT service desks using autonomous agents",
+          "what_happened": "A maker introduced Provost, an open-source IT service desk built specifically to be used by AI agents.",
+          "why_it_matters": "Internal IT workflows may shift from human-managed ticketing systems to automated agent interfaces.",
+          "source_name": "Show HN",
+          "lab_prompt": "Create an automated IT support ticket workflow designed to be handled entirely by an AI agent",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=50879120",
+          "published_at": "2026-12-13T17:50:26Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Query screen content directly with desktop AI apps",
+          "what_happened": "A founder built Pointy, a Mac application that lets users point at anything on their screen to ask questions or request writing help from GPT or Claude without switching apps.",
+          "why_it_matters": "Desktop workflows change when querying on-screen information no longer requires manual screenshots or context switching.",
+          "source_name": "Show HN",
+          "lab_prompt": "Build a mac menu bar utility script that captures selected screen coordinates to send",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=50879007",
+          "published_at": "2026-12-13T17:37:32Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Lock configuration files for autonomous coding agents",
+          "what_happened": "A developer published Execlock, a utility that acts as a lockfile for the files AI coding agents run automatically.",
+          "why_it_matters": "Watch for new locking mechanisms that prevent autonomous coding agents from modifying critical execution files.",
+          "source_name": "Show HN",
+          "lab_prompt": "Configure a strict lockfile mechanism to prevent autonomous coding agents from modifying restricted system",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 74,
+          "source_url": "https://news.ycombinator.com/item?id=50877091",
+          "published_at": "2026-12-13T14:52:50Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-13T20:13:09Z",
       "stories": [
         {
@@ -62,6 +132,23 @@
           "why_it_matters": "Expect IT service desks to increasingly incorporate native interfaces for autonomous agent integration.",
           "source_name": "Show HN",
           "lab_prompt": "To set up an open-source IT service desk designed to handle requests from autonomous agents, you can",
+          "media": {
+            "page": "https://github.com/vizentro-labs/provost",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/vizentro-labs/provost/HEAD/docs/images/queue.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/vizentro-labs/provost/HEAD/docs/images/portal.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/vizentro-labs/provost/HEAD/docs/images/form.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/vizentro-labs/provost/HEAD/docs/images/dashboard.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 65,
