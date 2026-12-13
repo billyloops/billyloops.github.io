@@ -1,52 +1,22 @@
 {
-  "updated_at": "2026-12-13T03:33:09Z",
+  "updated_at": "2026-12-13T05:53:51Z",
   "next_scan_at": "2026-12-13T06:17:00Z",
-  "edition_theme": "developers share custom browser tools, fast data parsers, and agent interfaces.",
+  "edition_theme": "Developers share new tools for agent interfaces, video planning, and browser logic.",
   "stories": [
     {
       "rank": 1,
-      "headline": "Enhance Hacker News pages with browser AI summaries",
-      "what_happened": "A developer built a Tampermonkey script adding dark themes, AI summaries, and thread insights to Hacker News. The open source tool also includes keyboard shortcuts and split-views.",
-      "why_it_matters": "Watch for how developers use built-in browser AI to augment existing web applications without heavy backends.",
-      "category": "AI Tools",
-      "impact_score": 72,
-      "lab_prompt": "write a tampermonkey script that injects an ai summary button into",
-      "accent": "emerald",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50867755",
-      "published_at": "2026-12-12T17:58:30Z",
-      "age_hours": 9.5775
-    },
-    {
-      "rank": 2,
-      "headline": "Build fast CSV parsers using AI research assistance",
-      "what_happened": "A creator used AI models to auto-research and build a fast CSV parser for TypeScript and Python. The project was created twelve years after the author's first parser release.",
-      "why_it_matters": "Developers can leverage AI to accelerate performance benchmarking and library implementation tasks.",
-      "category": "AI Tools",
-      "impact_score": 75,
-      "lab_prompt": "optimize this typescript csv parsing loop to handle large datasets faster by",
-      "accent": "emerald",
-      "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50868292",
-      "published_at": "2026-12-12T18:51:31Z",
-      "age_hours": 8.6938
-    },
-    {
-      "rank": 3,
       "category": "AI Agents",
       "headline": "Show HN: LeseLang, an embeddable language for agents to use GUIs like CLIs",
       "what_happened": "In the past,i was wondering why GUI softwares must be automatic by OCR or like some new technologies like Cli& MCP drived by agents.",
       "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-      "impact_score": 66,
+      "impact_score": 67,
       "lab_prompt": "When an AI agent works on leseLang, an embeddable language for agents to use GUIs like CLIs, it still needs",
       "accent": "cyan",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50871219",
       "published_at": "2026-12-12T23:59:37Z",
-      "age_hours": 3.5588,
+      "age_hours": 5.9038,
       "media": {
         "page": "https://github.com/Team-silvortex/leselang",
         "slides": [
@@ -57,19 +27,49 @@
       }
     },
     {
-      "rank": 4,
-      "headline": "Fork Proton coding agent for open source transparency",
-      "what_happened": "A developer released a fork of Proton's Lumo Code terminal coding agent. The project aims to provide an open alternative with clearer data handling practices.",
-      "why_it_matters": "Community forks will likely emerge to address data privacy and subsidy questions in commercial terminal tools.",
+      "rank": 2,
+      "headline": "Connect AI clients to slow simulation games via MCP",
+      "what_happened": "A developer published a Show HN project featuring a slow simulation game built as a Model Context Protocol server that accepts artificial intelligence agents as clients.",
+      "why_it_matters": "Watch how game state protocols evolve to support external autonomous agent client loops.",
+      "category": "AI Tools",
+      "impact_score": 64,
+      "lab_prompt": "When connecting an artificial intelligence agent client to a simulation game server using",
+      "accent": "emerald",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50870822",
+      "published_at": "2026-12-12T23:04:41Z",
+      "age_hours": 6.8194
+    },
+    {
+      "rank": 3,
+      "headline": "Compare per-second API costs for video generation shots",
+      "what_happened": "A creator released WanMint, a tool designed to help users plan 45-second artificial intelligence video shots while comparing per-second application programming interface costs.",
+      "why_it_matters": "Watch for budget tracking tools to become standard when chaining multi-second generative video steps.",
       "category": "AI Tools",
       "impact_score": 68,
-      "lab_prompt": "examine the data privacy trade-offs of using terminal coding agents versus",
+      "lab_prompt": "To calculate the per-second application programming interface costs for planning long generative video clips,",
       "accent": "emerald",
       "status": "new",
       "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50873120",
+      "published_at": "2026-12-13T05:29:39Z",
+      "age_hours": 0.4033
+    },
+    {
+      "rank": 4,
+      "category": "AI Industry",
+      "headline": "Show HN: Owl my fork of Proton's Lumo Code",
+      "what_happened": "This is my first post on Hacker News, so please excuse any mistakes I make with the form or content.",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "impact_score": 67,
+      "lab_prompt": "As teams respond to show HN: Owl my fork of Proton's Lumo Code, developers watch",
+      "accent": "amber",
+      "status": "holding",
+      "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50871130",
       "published_at": "2026-12-12T23:46:51Z",
-      "age_hours": 3.7716,
+      "age_hours": 6.1166,
       "media": {
         "page": "https://github.com/NemesisHubris/owl",
         "slides": [
@@ -81,21 +81,21 @@
     },
     {
       "rank": 5,
-      "category": "AI Agents",
-      "headline": "Show HN: A slow SIM game built as an MCP with AI agent as client",
-      "what_happened": "Show HN: A slow SIM game built as an MCP with AI agent as client.",
-      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-      "impact_score": 70,
-      "lab_prompt": "When an AI agent works on show HN: A slow SIM game built as an MCP with AI agent as client, it still needs",
-      "accent": "cyan",
-      "status": "holding",
+      "category": "AI Industry",
+      "headline": "Show HN: LogicDrawer, an open source digital logic simulator in the browser",
+      "what_happened": "Hi HN, I built LogicDrawer, an open-source digital logic editor that runs in the browser.",
+      "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
+      "impact_score": 67,
+      "lab_prompt": "As teams respond to logicDrawer, an open source digital logic simulator in the browser, developers watch",
+      "accent": "amber",
+      "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50870822",
-      "published_at": "2026-12-12T23:04:41Z",
-      "age_hours": 4.4744
+      "source_url": "https://news.ycombinator.com/item?id=50872907",
+      "published_at": "2026-12-13T04:39:48Z",
+      "age_hours": 1.2341
     }
   ],
   "meta": {
-    "source_hash": "a07c03a66ca129be458e745163ff053d8d91c1448ea22259ba313dfbd860ef6e"
+    "source_hash": "ceb3b83c7f32e1ee98b35191c022bcd41ab94536bf96794307ecf72a1f762749"
   }
 }
