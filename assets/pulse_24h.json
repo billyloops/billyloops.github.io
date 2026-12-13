@@ -1,48 +1,52 @@
 {
-  "updated_at": "2026-12-13T01:15:54Z",
+  "updated_at": "2026-12-13T03:33:09Z",
   "next_scan_at": "2026-12-13T06:17:00Z",
-  "edition_theme": "Exploring new agent stacks, custom tools, and specialized models shared across the developer community.",
+  "edition_theme": "developers share custom browser tools, fast data parsers, and agent interfaces.",
   "stories": [
     {
       "rank": 1,
-      "headline": "Program live inference stacks using rust and agents",
-      "what_happened": "A developer shared zerogravity, a rust inference stack that runs qwen35 models. It lets agents program and optimize layers during runtime.",
-      "why_it_matters": "Watch for agents dynamically swapping configurations and caches to improve performance.",
+      "headline": "Enhance Hacker News pages with browser AI summaries",
+      "what_happened": "A developer built a Tampermonkey script adding dark themes, AI summaries, and thread insights to Hacker News. The open source tool also includes keyboard shortcuts and split-views.",
+      "why_it_matters": "Watch for how developers use built-in browser AI to augment existing web applications without heavy backends.",
       "category": "AI Tools",
-      "impact_score": 75,
-      "lab_prompt": "write a rust function that allows an autonomous agent to reconfigure prefix cache optimizations during",
+      "impact_score": 72,
+      "lab_prompt": "write a tampermonkey script that injects an ai summary button into",
       "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50867179",
-      "published_at": "2026-12-12T17:01:02Z",
-      "age_hours": 8.2477,
-      "media": {
-        "page": "https://github.com/abird-ai/zerogravity",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/abird-ai/zerogravity/HEAD/docs/screenshots/cli.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/abird-ai/zerogravity/HEAD/docs/screenshots/web.png"
-          }
-        ]
-      }
+      "source_url": "https://news.ycombinator.com/item?id=50867755",
+      "published_at": "2026-12-12T17:58:30Z",
+      "age_hours": 9.5775
     },
     {
       "rank": 2,
-      "headline": "Control graphical user interfaces with leselang rust language",
-      "what_happened": "A creator released leselang, an embeddable rust language designed to help agents navigate GUIs like command line interfaces.",
-      "why_it_matters": "It changes how agents interact with graphical layouts by avoiding costly optical character recognition.",
+      "headline": "Build fast CSV parsers using AI research assistance",
+      "what_happened": "A creator used AI models to auto-research and build a fast CSV parser for TypeScript and Python. The project was created twelve years after the author's first parser release.",
+      "why_it_matters": "Developers can leverage AI to accelerate performance benchmarking and library implementation tasks.",
       "category": "AI Tools",
-      "impact_score": 70,
-      "lab_prompt": "define a type system rule in leselang that gives an AI agent permission to execute",
+      "impact_score": 75,
+      "lab_prompt": "optimize this typescript csv parsing loop to handle large datasets faster by",
       "accent": "emerald",
       "status": "new",
       "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50868292",
+      "published_at": "2026-12-12T18:51:31Z",
+      "age_hours": 8.6938
+    },
+    {
+      "rank": 3,
+      "category": "AI Agents",
+      "headline": "Show HN: LeseLang, an embeddable language for agents to use GUIs like CLIs",
+      "what_happened": "In the past,i was wondering why GUI softwares must be automatic by OCR or like some new technologies like Cli& MCP drived by agents.",
+      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+      "impact_score": 66,
+      "lab_prompt": "When an AI agent works on leseLang, an embeddable language for agents to use GUIs like CLIs, it still needs",
+      "accent": "cyan",
+      "status": "holding",
+      "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50871219",
       "published_at": "2026-12-12T23:59:37Z",
-      "age_hours": 1.2713,
+      "age_hours": 3.5588,
       "media": {
         "page": "https://github.com/Team-silvortex/leselang",
         "slides": [
@@ -53,52 +57,45 @@
       }
     },
     {
-      "rank": 3,
-      "headline": "Enhance hacker news reading with power tools",
-      "what_happened": "A user published hacker news power tools, a tampermonkey script adding dark themes, browser AI summaries, and chat panels.",
-      "why_it_matters": "Developers can see how users integrate built-in browser AI directly into daily web browsing habits.",
-      "category": "AI Tools",
-      "impact_score": 65,
-      "lab_prompt": "implement a browser javascript helper that extracts thread insights and summarizes comments using built-in",
-      "accent": "emerald",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50867755",
-      "published_at": "2026-12-12T17:58:30Z",
-      "age_hours": 7.29
-    },
-    {
       "rank": 4,
-      "headline": "Talk to personal ai acne coaching tools",
-      "what_happened": "A developer shared a personal AI acne coach that users can talk to for finding possible root causes.",
-      "why_it_matters": "Watch for niche personal health coaching applications built around conversational AI wrappers.",
+      "headline": "Fork Proton coding agent for open source transparency",
+      "what_happened": "A developer released a fork of Proton's Lumo Code terminal coding agent. The project aims to provide an open alternative with clearer data handling practices.",
+      "why_it_matters": "Community forks will likely emerge to address data privacy and subsidy questions in commercial terminal tools.",
       "category": "AI Tools",
-      "impact_score": 60,
-      "lab_prompt": "create a conversational prompt template for an AI health coach to analyze skin concerns and",
+      "impact_score": 68,
+      "lab_prompt": "examine the data privacy trade-offs of using terminal coding agents versus",
       "accent": "emerald",
       "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50867774",
-      "published_at": "2026-12-12T18:00:53Z",
-      "age_hours": 7.2502
+      "source_url": "https://news.ycombinator.com/item?id=50871130",
+      "published_at": "2026-12-12T23:46:51Z",
+      "age_hours": 3.7716,
+      "media": {
+        "page": "https://github.com/NemesisHubris/owl",
+        "slides": [
+          {
+            "url": "https://raw.githubusercontent.com/NemesisHubris/owl/HEAD/docs/img/owl-start.png"
+          }
+        ]
+      }
     },
     {
       "rank": 5,
-      "headline": "Run slow simulation games with model context protocol",
-      "what_happened": "A user introduced a slow simulation game built as a model context protocol server using an AI agent client.",
-      "why_it_matters": "It demonstrates how protocol-based servers can host interactive game environments for autonomous agents.",
-      "category": "AI Tools",
-      "impact_score": 62,
-      "lab_prompt": "configure a model context protocol server that exposes a simulation state for an agent client to",
-      "accent": "emerald",
+      "category": "AI Agents",
+      "headline": "Show HN: A slow SIM game built as an MCP with AI agent as client",
+      "what_happened": "Show HN: A slow SIM game built as an MCP with AI agent as client.",
+      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+      "impact_score": 70,
+      "lab_prompt": "When an AI agent works on show HN: A slow SIM game built as an MCP with AI agent as client, it still needs",
+      "accent": "cyan",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50870822",
       "published_at": "2026-12-12T23:04:41Z",
-      "age_hours": 2.1869
+      "age_hours": 4.4744
     }
   ],
   "meta": {
-    "source_hash": "c9c004c96d952442e7ffd0b94ea16d71d91d2f7600722dabaebafa2dcdc3129e"
+    "source_hash": "a07c03a66ca129be458e745163ff053d8d91c1448ea22259ba313dfbd860ef6e"
   }
 }
