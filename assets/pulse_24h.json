@@ -1,48 +1,22 @@
 {
-  "updated_at": "2026-12-12T23:53:00Z",
-  "next_scan_at": "2026-12-13T00:17:00Z",
-  "edition_theme": "Explore new agent inference stacks, custom browser power tools, and scaling updates for fine-tuning large language models.",
+  "updated_at": "2026-12-13T01:15:54Z",
+  "next_scan_at": "2026-12-13T06:17:00Z",
+  "edition_theme": "Exploring new agent stacks, custom tools, and specialized models shared across the developer community.",
   "stories": [
     {
       "rank": 1,
-      "headline": "Discuss evolution strategies for scaling large language model fine-tuning",
-      "what_happened": "A Lobsters discussion highlighted evolution strategies at scale for fine-tuning large language models beyond reinforcement learning.",
-      "why_it_matters": "Watch for alternative optimization methods that bypass traditional reinforcement learning constraints in production pipelines.",
-      "category": "AI Research",
-      "impact_score": 65,
-      "lab_prompt": "Evolution strategies applied to large language model fine-tuning can bypass standard reinforcement learning by",
-      "accent": "violet",
-      "status": "holding",
-      "source_name": "Lobsters AI",
-      "source_url": "https://arxiv.org/abs/2509.24372",
-      "published_at": "2026-12-12T00:40:38Z",
-      "age_hours": 23.2061,
-      "media": {
-        "page": "https://arxiv.org/abs/2509.24372",
-        "slides": [
-          {
-            "url": "https://arxiv.org/html/2509.24372v3/llama_countdown_hist.png"
-          },
-          {
-            "url": "https://arxiv.org/html/2509.24372v3/qwen_countdown_hist.png"
-          }
-        ]
-      }
-    },
-    {
-      "rank": 2,
-      "headline": "Build with a Rust inference stack programmable by live agents",
-      "what_happened": "A developer shared Zerogravity, a Rust-based inference stack designed so AI agents can program and optimize its layers live.",
-      "why_it_matters": "Watch whether agent-driven layer swapping and prefix cache optimization outperform static runtime configurations in practice.",
+      "headline": "Program live inference stacks using rust and agents",
+      "what_happened": "A developer shared zerogravity, a rust inference stack that runs qwen35 models. It lets agents program and optimize layers during runtime.",
+      "why_it_matters": "Watch for agents dynamically swapping configurations and caches to improve performance.",
       "category": "AI Tools",
-      "impact_score": 82,
-      "lab_prompt": "An inference stack written in Rust that allows live agent optimization and layer swapping works by",
+      "impact_score": 75,
+      "lab_prompt": "write a rust function that allows an autonomous agent to reconfigure prefix cache optimizations during",
       "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50867179",
       "published_at": "2026-12-12T17:01:02Z",
-      "age_hours": 6.8661,
+      "age_hours": 8.2477,
       "media": {
         "page": "https://github.com/abird-ai/zerogravity",
         "slides": [
@@ -56,52 +30,75 @@
       }
     },
     {
-      "rank": 3,
-      "headline": "Run autonomous AI agents for fifteen days to build video codecs",
-      "what_happened": "A Show HN post reported leaving AI agents running continuously for fifteen days to build a video codec.",
-      "why_it_matters": "Watch how long-running autonomous development loops handle architectural drift and error correction over extended periods.",
-      "category": "AI Agents",
-      "impact_score": 78,
-      "lab_prompt": "Leaving autonomous AI agents running continuously for fifteen days to build a complex software system requires",
-      "accent": "cyan",
-      "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50866957",
-      "published_at": "2026-12-12T16:36:49Z",
-      "age_hours": 7.2697
-    },
-    {
-      "rank": 4,
-      "headline": "Test a slow simulation game built as a Model Context Protocol",
-      "what_happened": "A developer shared a slow simulation game built specifically as a Model Context Protocol with an AI agent acting as the client.",
-      "why_it_matters": "Watch how protocol-based game loops handle state management when driven entirely by external AI clients.",
+      "rank": 2,
+      "headline": "Control graphical user interfaces with leselang rust language",
+      "what_happened": "A creator released leselang, an embeddable rust language designed to help agents navigate GUIs like command line interfaces.",
+      "why_it_matters": "It changes how agents interact with graphical layouts by avoiding costly optical character recognition.",
       "category": "AI Tools",
-      "impact_score": 68,
-      "lab_prompt": "A simulation game built as a Model Context Protocol where an AI agent acts as the client functions by",
+      "impact_score": 70,
+      "lab_prompt": "define a type system rule in leselang that gives an AI agent permission to execute",
       "accent": "emerald",
       "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50870822",
-      "published_at": "2026-12-12T23:04:41Z",
-      "age_hours": 0.8052
+      "source_url": "https://news.ycombinator.com/item?id=50871219",
+      "published_at": "2026-12-12T23:59:37Z",
+      "age_hours": 1.2713,
+      "media": {
+        "page": "https://github.com/Team-silvortex/leselang",
+        "slides": [
+          {
+            "url": "https://raw.githubusercontent.com/Team-silvortex/leselang/HEAD/docs/brand/lese-pulsar.png"
+          }
+        ]
+      }
     },
     {
-      "rank": 5,
-      "headline": "Add browser power tools with dark themes and built-in AI summaries",
-      "what_happened": "A developer published Hacker News Power Tools, requiring Tampermonkey to add dark themes, browser AI summaries, and thread insights.",
-      "why_it_matters": "Watch how client-side browser extensions leverage built-in browser AI models to process complex web threads locally.",
+      "rank": 3,
+      "headline": "Enhance hacker news reading with power tools",
+      "what_happened": "A user published hacker news power tools, a tampermonkey script adding dark themes, browser AI summaries, and chat panels.",
+      "why_it_matters": "Developers can see how users integrate built-in browser AI directly into daily web browsing habits.",
       "category": "AI Tools",
-      "impact_score": 72,
-      "lab_prompt": "Browser-based power tools that use built-in artificial intelligence to generate thread summaries and dark themes operate by",
+      "impact_score": 65,
+      "lab_prompt": "implement a browser javascript helper that extracts thread insights and summarizes comments using built-in",
       "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50867755",
       "published_at": "2026-12-12T17:58:30Z",
-      "age_hours": 5.9083
+      "age_hours": 7.29
+    },
+    {
+      "rank": 4,
+      "headline": "Talk to personal ai acne coaching tools",
+      "what_happened": "A developer shared a personal AI acne coach that users can talk to for finding possible root causes.",
+      "why_it_matters": "Watch for niche personal health coaching applications built around conversational AI wrappers.",
+      "category": "AI Tools",
+      "impact_score": 60,
+      "lab_prompt": "create a conversational prompt template for an AI health coach to analyze skin concerns and",
+      "accent": "emerald",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50867774",
+      "published_at": "2026-12-12T18:00:53Z",
+      "age_hours": 7.2502
+    },
+    {
+      "rank": 5,
+      "headline": "Run slow simulation games with model context protocol",
+      "what_happened": "A user introduced a slow simulation game built as a model context protocol server using an AI agent client.",
+      "why_it_matters": "It demonstrates how protocol-based servers can host interactive game environments for autonomous agents.",
+      "category": "AI Tools",
+      "impact_score": 62,
+      "lab_prompt": "configure a model context protocol server that exposes a simulation state for an agent client to",
+      "accent": "emerald",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50870822",
+      "published_at": "2026-12-12T23:04:41Z",
+      "age_hours": 2.1869
     }
   ],
   "meta": {
-    "source_hash": "a45c0d7b292a87c8660aaccbdba379b298b47d179f921f4ad20506e595b20d1d"
+    "source_hash": "c9c004c96d952442e7ffd0b94ea16d71d91d2f7600722dabaebafa2dcdc3129e"
   }
 }
