@@ -1,10 +1,25 @@
 {
-  "updated_at": "2026-12-13T15:53:57Z",
+  "updated_at": "2026-12-13T16:55:24Z",
   "next_scan_at": "2026-12-13T18:17:00Z",
-  "edition_theme": "Independent developers build practical safeguards and simulation tools for autonomous AI agents.",
+  "edition_theme": "Open source tools emerge to help developers build, secure, and evaluate AI agents.",
   "stories": [
     {
       "rank": 1,
+      "category": "AI Agents",
+      "headline": "Show HN: Open-source CAD for AI agents, generates assembly instruction videos",
+      "what_happened": "Hi HN, I've been working on open-source CAD for a few years (oh boy is this a rabbit hole), but what happened in the last two months is absolutely insane.",
+      "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
+      "impact_score": 67,
+      "lab_prompt": "When an AI agent works on open-source CAD for AI agents, generates assembly instruction videos, it still needs",
+      "accent": "cyan",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50878382",
+      "published_at": "2026-12-13T16:38:01Z",
+      "age_hours": 0.2897
+    },
+    {
+      "rank": 2,
       "category": "AI Agents",
       "headline": "Show HN: I built a fake $10M bank and asked AI agents to rob it",
       "what_happened": "So I have been building Flit for the past 2 years because of an article I read about bank fraud in my home country, Nigeria.",
@@ -16,52 +31,63 @@
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50876390",
       "published_at": "2026-12-13T13:53:10Z",
-      "age_hours": 2.013
-    },
-    {
-      "rank": 2,
-      "headline": "Lock files that autonomous coding agents run automatically",
-      "what_happened": "A developer introduced Execlock, a new utility described as a lockfile designed specifically for the files that AI coding agents execute automatically.",
-      "why_it_matters": "Watch if file-locking mechanisms become standard for preventing unwanted modifications by autonomous assistants.",
-      "category": "AI Tools",
-      "impact_score": 72,
-      "lab_prompt": "configure a strict lockfile that prevents an autonomous coding assistant from modifying critical",
-      "accent": "emerald",
-      "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50877091",
-      "published_at": "2026-12-13T14:52:50Z",
-      "age_hours": 1.0186
+      "age_hours": 3.0372
     },
     {
       "rank": 3,
-      "headline": "Keep web apps online using simple voice commands",
-      "what_happened": "A developer published Dockhold, a utility that allows users to tell their AI tool to put an application online and keep it running.",
-      "why_it_matters": "Watch how deployment workflows shift when simple text commands handle continuous hosting tasks.",
-      "category": "AI Tools",
-      "impact_score": 68,
-      "lab_prompt": "write a deployment script that instructs an automated helper to keep a web application",
-      "accent": "emerald",
-      "status": "holding",
+      "headline": "Developer shares small MIT-licensed financial sentiment model",
+      "what_happened": "A developer published Financial Sentiment, a small MIT-licensed machine learning model specifically designed to analyze tone in financial text documents.",
+      "why_it_matters": "Developers can integrate lightweight, domain-specific text models locally without relying on massive hosted APIs.",
+      "category": "AI Models",
+      "impact_score": 65,
+      "lab_prompt": "Analyze the emotional tone of a financial earnings report using a small, specialized sentiment classification",
+      "accent": "cobalt",
+      "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50875703",
-      "published_at": "2026-12-13T12:37:27Z",
-      "age_hours": 3.275
+      "source_url": "https://news.ycombinator.com/item?id=50875388",
+      "published_at": "2026-12-13T11:55:28Z",
+      "age_hours": 4.9988,
+      "media": {
+        "page": "https://github.com/arsentev-ai/finbert-alternative-financial-sentiment",
+        "slides": [
+          {
+            "url": "https://raw.githubusercontent.com/arsentev-ai/finbert-alternative-financial-sentiment/HEAD/assets/banner.png"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/arsentev-ai/finbert-alternative-financial-sentiment/HEAD/assets/demo.gif"
+          }
+        ]
+      }
     },
     {
       "rank": 4,
-      "headline": "Provide code graphs and file-anchored knowledge to coding agents",
-      "what_happened": "A developer released AI Council, a tool designed to supply code graphs and file-anchored knowledge directly to coding agents.",
-      "why_it_matters": "Watch whether structured code graphs improve the accuracy of large language models during complex multi-file edits.",
+      "headline": "Lockfile project controls files for autonomous coding agents",
+      "what_happened": "A developer released Execlock, a specialized lockfile designed to manage and secure the files that autonomous AI coding agents execute automatically.",
+      "why_it_matters": "Watch for new dependency and file-access controls as teams hand more execution power directly to coding agents.",
       "category": "AI Tools",
-      "impact_score": 75,
-      "lab_prompt": "generate a structured code graph that provides file-anchored context for an automated programming",
+      "impact_score": 70,
+      "lab_prompt": "Create a secure lockfile configuration to restrict which local system files an autonomous coding",
+      "accent": "emerald",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50877091",
+      "published_at": "2026-12-13T14:52:50Z",
+      "age_hours": 2.0427
+    },
+    {
+      "rank": 5,
+      "headline": "Tool provides code graphs and knowledge for coding agents",
+      "what_happened": "A developer introduced AI Council, a utility that supplies code graphs and file-anchored knowledge to improve the context awareness of coding agents.",
+      "why_it_matters": "Better context anchoring helps coding agents navigate large codebases with fewer hallucinations or missing dependencies.",
+      "category": "AI Tools",
+      "impact_score": 71,
+      "lab_prompt": "Generate a code graph and file-anchored knowledge base to give an automated programming agent better",
       "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50874379",
       "published_at": "2026-12-13T09:37:47Z",
-      "age_hours": 6.2694,
+      "age_hours": 7.2936,
       "media": {
         "page": "https://github.com/ai-council-io/ai-council",
         "slides": [
@@ -73,35 +99,9 @@
           }
         ]
       }
-    },
-    {
-      "rank": 5,
-      "headline": "Catch authentication and database bugs before reaching production",
-      "what_happened": "A developer launched Igotchu to catch authentication, payment, and database bugs in applications built by AI before they reach production.",
-      "why_it_matters": "Watch for dedicated validation layers designed to catch logic errors in software generated by language models.",
-      "category": "AI Tools",
-      "impact_score": 70,
-      "lab_prompt": "inspect an AI-generated codebase to detect hidden authentication and database logic errors prior to",
-      "accent": "emerald",
-      "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50873600",
-      "published_at": "2026-12-13T07:24:58Z",
-      "age_hours": 8.483,
-      "media": {
-        "page": "https://github.com/abhijeeth12/igotchu",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/abhijeeth12/igotchu/HEAD/assets/igotchu-meme.jpg"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/abhijeeth12/igotchu/HEAD/assets/cute-auditor-cat.jpg"
-          }
-        ]
-      }
     }
   ],
   "meta": {
-    "source_hash": "bb7d82194049f2d9ab948daeca075f4b9ca89977dabd7b7a3ed209c98cb2a568"
+    "source_hash": "544d1c97d1d92edc6b5581887b2cf8e7dc82b58e95865e9d04975ed003d091b9"
   }
 }
