@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-14T18:08:28Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Hacker News discussion: DeepSeek-v4.1-Flash-1214",
+          "what_happened": "Readers are discussing DeepSeek-v4.1-Flash-1214.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Hacker News",
+          "lab_prompt": "As teams respond to deepSeek-v4.1-Flash-1214, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 60,
+          "source_url": "https://news.ycombinator.com/item?id=50889013",
+          "published_at": "2026-12-14T12:40:17Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Access new free Gemini agent across platforms",
+          "what_happened": "Ars Technica reported that the free Gemini Agent begins rolling out in the Gemini app today, operating across mobile, web, macOS, and Windows. It lives in a single continuous chat.",
+          "why_it_matters": "Watch for how continuous multi-platform availability changes daily user interaction patterns with assistant interfaces.",
+          "source_name": "Ars Technica",
+          "lab_prompt": "To test how continuous chat agents maintain context across multiple platforms, write a prompt that",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 85,
+          "source_url": "https://arstechnica.com/ai/2026/12/the-free-gemini-agent-begins-rolling-out-in-gemini-app-today/",
+          "published_at": "2026-12-14T17:00:04Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Publishers say Meta planned book-scanning operation to train AI on millions of…",
+          "what_happened": "Publishers say Meta planned book-scanning operation to train AI on millions of titles.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "The Verge",
+          "lab_prompt": "As teams respond to publishers say Meta planned book-scanning operation to train AI on, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 76,
+          "source_url": "https://www.theverge.com/tech/1055677/meta-project-vellum-book-scanning",
+          "published_at": "2026-12-14T15:27:04Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Show HN: Sparrow. Apache 2.0 sub-millisecond segmentation model",
+          "what_happened": "Sparrow is a tiny detection and segmentation model, 2.72M-param, aimed to be higher accuracy and lower inference cost than existing tiny yolo ones.",
+          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
+          "source_name": "Show HN",
+          "lab_prompt": "When a language model handles show HN: Sparrow. Apache 2.0 sub-millisecond segmentation model, the next token depends on",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 66,
+          "source_url": "https://news.ycombinator.com/item?id=50891942",
+          "published_at": "2026-12-14T16:03:52Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Show HN: Grad – open-source post-training stack for developers",
+          "what_happened": "Show HN: Grad – open-source post-training stack for developers.",
+          "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
+          "source_name": "Show HN",
+          "lab_prompt": "Before trusting a study on show HN: Grad – open-source post-training stack for developers, a builder checks",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=50893397",
+          "published_at": "2026-12-14T17:25:06Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-14T16:27:23Z",
       "stories": [
         {
@@ -10,6 +80,17 @@
           "why_it_matters": "Watch whether tiny segmentation models can match larger architectures while maintaining sub-millisecond speeds.",
           "source_name": "Show HN",
           "lab_prompt": "compare the inference speed and mask accuracy of sparrow against standard yolo models by",
+          "media": {
+            "page": "https://github.com/Solenvo/sparrow",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/Solenvo/sparrow/HEAD/assets/banner.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/Solenvo/sparrow/HEAD/assets/showcase_grid.jpg"
+              }
+            ]
+          },
           "category": "AI Models",
           "accent": "cobalt",
           "impact_score": 75,
@@ -36,6 +117,14 @@
           "why_it_matters": "Watch if isolated context simulation improves regression testing efficiency without driving up LLM costs.",
           "source_name": "Show HN",
           "lab_prompt": "replay production traces to test prompt and context window changes using the rsim framework by",
+          "media": {
+            "page": "https://github.com/runtypelabs/rsim",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/runtypelabs/rsim/HEAD/assets/demo.gif"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 80,
