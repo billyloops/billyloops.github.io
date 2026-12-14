@@ -1,101 +1,22 @@
 {
-  "updated_at": "2026-12-14T18:08:28Z",
-  "next_scan_at": "2026-12-14T18:17:00Z",
-  "edition_theme": "Today's scan covers new segmentation models, agent rollouts, and training disclosures.",
+  "updated_at": "2026-12-14T20:07:13Z",
+  "next_scan_at": "2026-12-15T00:17:00Z",
+  "edition_theme": "Developers share new open-source stacks, testing utilities, and hosting environments for AI agents and models.",
   "stories": [
     {
       "rank": 1,
-      "category": "AI Industry",
-      "headline": "Hacker News discussion: DeepSeek-v4.1-Flash-1214",
-      "what_happened": "Readers are discussing DeepSeek-v4.1-Flash-1214.",
-      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 60,
-      "lab_prompt": "As teams respond to deepSeek-v4.1-Flash-1214, developers watch",
-      "accent": "amber",
-      "status": "new",
-      "source_name": "Hacker News",
-      "source_url": "https://news.ycombinator.com/item?id=50889013",
-      "published_at": "2026-12-14T12:40:17Z",
-      "age_hours": 5.4697
-    },
-    {
-      "rank": 2,
-      "headline": "Access new free Gemini agent across platforms",
-      "what_happened": "Ars Technica reported that the free Gemini Agent begins rolling out in the Gemini app today, operating across mobile, web, macOS, and Windows. It lives in a single continuous chat.",
-      "why_it_matters": "Watch for how continuous multi-platform availability changes daily user interaction patterns with assistant interfaces.",
-      "category": "AI Tools",
-      "impact_score": 85,
-      "lab_prompt": "To test how continuous chat agents maintain context across multiple platforms, write a prompt that",
-      "accent": "emerald",
-      "status": "new",
-      "source_name": "Ars Technica",
-      "source_url": "https://arstechnica.com/ai/2026/12/the-free-gemini-agent-begins-rolling-out-in-gemini-app-today/",
-      "published_at": "2026-12-14T17:00:04Z",
-      "age_hours": 1.1399
-    },
-    {
-      "rank": 3,
-      "category": "AI Industry",
-      "headline": "Publishers say Meta planned book-scanning operation to train AI on millions of…",
-      "what_happened": "Publishers say Meta planned book-scanning operation to train AI on millions of titles.",
-      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 76,
-      "lab_prompt": "As teams respond to publishers say Meta planned book-scanning operation to train AI on, developers watch",
-      "accent": "amber",
-      "status": "new",
-      "source_name": "The Verge",
-      "source_url": "https://www.theverge.com/tech/1055677/meta-project-vellum-book-scanning",
-      "published_at": "2026-12-14T15:27:04Z",
-      "age_hours": 2.69,
-      "media": {
-        "page": "https://www.theverge.com/tech/1055677/meta-project-vellum-book-scanning",
-        "slides": [
-          {
-            "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/10/STK043_VRG_Illo_N_Barclay_1_Meta-1.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
-          }
-        ]
-      }
-    },
-    {
-      "rank": 4,
-      "category": "AI Models",
-      "headline": "Show HN: Sparrow. Apache 2.0 sub-millisecond segmentation model",
-      "what_happened": "Sparrow is a tiny detection and segmentation model, 2.72M-param, aimed to be higher accuracy and lower inference cost than existing tiny yolo ones.",
-      "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
-      "impact_score": 66,
-      "lab_prompt": "When a language model handles show HN: Sparrow. Apache 2.0 sub-millisecond segmentation model, the next token depends on",
-      "accent": "cobalt",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50891942",
-      "published_at": "2026-12-14T16:03:52Z",
-      "age_hours": 2.0766,
-      "media": {
-        "page": "https://github.com/Solenvo/sparrow",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/Solenvo/sparrow/HEAD/assets/banner.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/Solenvo/sparrow/HEAD/assets/showcase_grid.jpg"
-          }
-        ]
-      }
-    },
-    {
-      "rank": 5,
       "category": "AI Research",
       "headline": "Show HN: Grad – open-source post-training stack for developers",
       "what_happened": "Show HN: Grad – open-source post-training stack for developers.",
       "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
-      "impact_score": 68,
+      "impact_score": 69,
       "lab_prompt": "Before trusting a study on show HN: Grad – open-source post-training stack for developers, a builder checks",
       "accent": "violet",
-      "status": "new",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50893397",
       "published_at": "2026-12-14T17:25:06Z",
-      "age_hours": 0.7227,
+      "age_hours": 2.7019,
       "media": {
         "page": "https://github.com/gradiated/grad",
         "slides": [
@@ -107,9 +28,77 @@
           }
         ]
       }
+    },
+    {
+      "rank": 2,
+      "category": "AI Agents",
+      "headline": "Show HN: The simplest cloud for AI Agents",
+      "what_happened": "Hi HN!",
+      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+      "impact_score": 70,
+      "lab_prompt": "When an AI agent works on show HN: The simplest cloud for AI Agents, it still needs",
+      "accent": "cyan",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50892929",
+      "published_at": "2026-12-14T16:59:21Z",
+      "age_hours": 3.1311
+    },
+    {
+      "rank": 3,
+      "category": "AI Agents",
+      "headline": "Show HN: Rsim – Rust CLI for simulating changes to agents quickly (MIT)",
+      "what_happened": "Show HN: Rsim – Rust CLI for simulating changes to agents quickly (MIT).",
+      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+      "impact_score": 67,
+      "lab_prompt": "When an AI agent works on show HN: Rsim – Rust CLI for simulating changes to agents quickly (MIT), it still needs",
+      "accent": "cyan",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50892330",
+      "published_at": "2026-12-14T16:26:53Z",
+      "age_hours": 3.6722,
+      "media": {
+        "page": "https://github.com/runtypelabs/rsim",
+        "slides": [
+          {
+            "url": "https://raw.githubusercontent.com/runtypelabs/rsim/HEAD/assets/demo.gif"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 4,
+      "category": "AI Industry",
+      "headline": "Show HN: EigenEnterprise – Your whole company on your VPS",
+      "what_happened": "As a founder I got tired of solving the same problems over and over again, plugging different tools together and sharing my data with everyone involved.",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "impact_score": 67,
+      "lab_prompt": "As teams respond to show HN: EigenEnterprise – Your whole company on your VPS, developers watch",
+      "accent": "amber",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50893958",
+      "published_at": "2026-12-14T18:00:08Z",
+      "age_hours": 2.118
+    },
+    {
+      "rank": 5,
+      "category": "AI Agents",
+      "headline": "Show HN: Substrate, have your testers talk to your local agent",
+      "what_happened": "Show HN: Substrate, have your testers talk to your local agent.",
+      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+      "impact_score": 67,
+      "lab_prompt": "When an AI agent works on show HN: Substrate, have your testers talk to your local agent, it still needs",
+      "accent": "cyan",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50893168",
+      "published_at": "2026-12-14T17:12:30Z",
+      "age_hours": 2.9119
     }
   ],
   "meta": {
-    "source_hash": "5873d7b9e0f23188741fa8632cef067ed3218c850216a6e8b0a68dcf629e28ff"
+    "source_hash": "41ee30b4c9c85c8d39864f07941365b69e3bd452be4108fd3c2097bb7656d3c2"
   }
 }
