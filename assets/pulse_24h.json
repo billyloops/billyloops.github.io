@@ -1,85 +1,102 @@
 {
-  "updated_at": "2026-12-14T01:05:38Z",
+  "updated_at": "2026-12-14T03:25:45Z",
   "next_scan_at": "2026-12-14T06:17:00Z",
-  "edition_theme": "today's developer scan highlights new open-source tools building context, hosting, and interfaces for ai agents.",
+  "edition_theme": "new open source tools emerge to give coding agents screen context and local infrastructure control",
   "stories": [
     {
       "rank": 1,
-      "headline": "Build parametric cad with open-source software",
-      "what_happened": "A developer released Workpiece, an open-source parametric CAD project featuring its own kernel and AI-driven workflows.",
-      "why_it_matters": "Watch for how open-source CAD tools catch up to decades-old commercial software.",
+      "headline": "Give coding agents access to your local screen history",
+      "what_happened": "A developer shared Taset Neo, an open source tool that reads screen text locally so AI agents can search past activity.",
+      "why_it_matters": "Watch if local text indexers replace manual copy pasting for giving context to coding agents.",
       "category": "AI Tools",
-      "impact_score": 65,
-      "lab_prompt": "explore how parametric cad software can be designed specifically for artificial intelligence agents to generate",
+      "impact_score": 75,
+      "lab_prompt": "write a local python script that reads recent screen text logs and passes them to",
       "accent": "emerald",
       "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50878382",
-      "published_at": "2026-12-13T16:38:01Z",
-      "age_hours": 8.4602
-    },
-    {
-      "rank": 2,
-      "headline": "Track screen activity for local coding agents",
-      "what_happened": "The author built Taset Neo, an open-source tool that reads text on your screen and keeps it encrypted locally so agents can search it.",
-      "why_it_matters": "Coding agents can access your workflow history without requiring separate connectors.",
-      "category": "AI Tools",
-      "impact_score": 70,
-      "lab_prompt": "write a python script that reads screen text locally and securely exposes it as",
-      "accent": "emerald",
-      "status": "new",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50883577",
       "published_at": "2026-12-14T00:54:55Z",
-      "age_hours": 0.1786
+      "age_hours": 2.5138
     },
     {
-      "rank": 3,
-      "headline": "Design software architecture with agent-friendly diagramming",
-      "what_happened": "A creator built Superglass, a local diagramming tool featuring 2D and 3D layers built for agents via CLI, MCP, and skills.",
-      "why_it_matters": "Watch whether nested 3D diagramming layers improve how agents interpret complex system architecture.",
+      "rank": 2,
+      "headline": "Host websites directly through agentic web hosting workflows",
+      "what_happened": "An author published ShipSite, a static web host designed for agents to buy domains, host content, and manage email.",
+      "why_it_matters": "Watch for agents managing infrastructure via chat without manual dashboard token handling.",
       "category": "AI Tools",
-      "impact_score": 68,
-      "lab_prompt": "design a multi-layered architectural diagram format that allows artificial intelligence agents to navigate nested",
-      "accent": "emerald",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50882732",
-      "published_at": "2026-12-13T23:15:13Z",
-      "age_hours": 1.8402
-    },
-    {
-      "rank": 4,
-      "headline": "Host static websites using agentic workflows",
-      "what_happened": "ShipSite launched as a static web host designed for agents as the primary user interface, supporting domains and pay-as-you-go pricing.",
-      "why_it_matters": "Developers can provision web hosting and handle payments directly through agent chat flows.",
-      "category": "AI Tools",
-      "impact_score": 66,
-      "lab_prompt": "create an agent-driven web hosting interface that processes domain registration and pay-as-you-go billing via",
+      "impact_score": 70,
+      "lab_prompt": "configure an api endpoint that lets an autonomous agent purchase a custom domain and",
       "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50880598",
       "published_at": "2026-12-13T20:16:18Z",
-      "age_hours": 4.8222
+      "age_hours": 7.1575
     },
     {
-      "rank": 5,
-      "headline": "Query screen elements directly with mac app",
-      "what_happened": "The creator built Pointy, a Mac app that lets users point at anything on their screen to query GPT or Claude without switching context.",
-      "why_it_matters": "Developers can query screen text directly without manually taking screenshots or copying and pasting.",
+      "rank": 3,
+      "headline": "Build 3d architecture diagrams with agent friendly tools",
+      "what_happened": "A creator released Superglass, a local 2D and 3D diagramming tool built with a CLI and model context protocol support.",
+      "why_it_matters": "Watch if layered, nested diagram formats improve how coding agents understand complex software architecture.",
       "category": "AI Tools",
-      "impact_score": 67,
-      "lab_prompt": "build a context-aware mac utility that captures screen content at cursor coordinates and sends",
+      "impact_score": 72,
+      "lab_prompt": "generate a multi layered 3d software architecture diagram using a command line interface for",
+      "accent": "emerald",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50882732",
+      "published_at": "2026-12-13T23:15:13Z",
+      "age_hours": 4.1755
+    },
+    {
+      "rank": 4,
+      "headline": "Query screen elements directly with desktop AI apps",
+      "what_happened": "A founder built Pointy, a Mac app that lets users point at screen items to query models without opening chat windows.",
+      "why_it_matters": "Watch whether direct screen pointing features reduce context switching overhead in daily developer workflows.",
+      "category": "AI Tools",
+      "impact_score": 68,
+      "lab_prompt": "build a desktop interaction loop that captures screen coordinates and queries a vision model about",
       "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50879007",
       "published_at": "2026-12-13T17:37:32Z",
-      "age_hours": 7.4683
+      "age_hours": 9.8036
+    },
+    {
+      "rank": 5,
+      "headline": "Deploy open source service desks for AI agents",
+      "what_happened": "A developer published Provost, an open source IT service desk built specifically to handle requests from AI agents.",
+      "why_it_matters": "Watch how specialized service desks handle automated ticketing and task resolution from autonomous agents.",
+      "category": "AI Tools",
+      "impact_score": 65,
+      "lab_prompt": "design an IT service desk api schema that accepts inbound support tickets from",
+      "accent": "emerald",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50879120",
+      "published_at": "2026-12-13T17:50:26Z",
+      "age_hours": 9.5886,
+      "media": {
+        "page": "https://github.com/vizentro-labs/provost",
+        "slides": [
+          {
+            "url": "https://raw.githubusercontent.com/vizentro-labs/provost/HEAD/docs/images/queue.png"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/vizentro-labs/provost/HEAD/docs/images/portal.png"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/vizentro-labs/provost/HEAD/docs/images/form.png"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/vizentro-labs/provost/HEAD/docs/images/dashboard.png"
+          }
+        ]
+      }
     }
   ],
   "meta": {
-    "source_hash": "16144e7a9c2684c9a98e925e22b5a5fd33dbbcdf0a215d06cc9d0254574106a9"
+    "source_hash": "71dead27067dfdea5019fe432c5b7b21149881236c0f1d9c3c552ae3cff840d3"
   }
 }
