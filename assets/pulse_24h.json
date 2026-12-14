@@ -1,102 +1,85 @@
 {
-  "updated_at": "2026-12-14T03:25:45Z",
+  "updated_at": "2026-12-14T05:35:35Z",
   "next_scan_at": "2026-12-14T06:17:00Z",
-  "edition_theme": "new open source tools emerge to give coding agents screen context and local infrastructure control",
+  "edition_theme": "Recent developer projects introduce agent-focused web hosting, diagramming, and local activity tracking tools.",
   "stories": [
     {
       "rank": 1,
-      "headline": "Give coding agents access to your local screen history",
-      "what_happened": "A developer shared Taset Neo, an open source tool that reads screen text locally so AI agents can search past activity.",
-      "why_it_matters": "Watch if local text indexers replace manual copy pasting for giving context to coding agents.",
-      "category": "AI Tools",
-      "impact_score": 75,
-      "lab_prompt": "write a local python script that reads recent screen text logs and passes them to",
-      "accent": "emerald",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50883577",
-      "published_at": "2026-12-14T00:54:55Z",
-      "age_hours": 2.5138
-    },
-    {
-      "rank": 2,
-      "headline": "Host websites directly through agentic web hosting workflows",
-      "what_happened": "An author published ShipSite, a static web host designed for agents to buy domains, host content, and manage email.",
-      "why_it_matters": "Watch for agents managing infrastructure via chat without manual dashboard token handling.",
-      "category": "AI Tools",
-      "impact_score": 70,
-      "lab_prompt": "configure an api endpoint that lets an autonomous agent purchase a custom domain and",
-      "accent": "emerald",
+      "category": "AI Agents",
+      "headline": "Show HN: ShipSite – agentic, headless web hosting",
+      "what_happened": "ShipSite is a static web host built for agents as the primary user interface.",
+      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+      "impact_score": 81,
+      "lab_prompt": "When an AI agent works on show HN: ShipSite – agentic, headless web hosting, it still needs",
+      "accent": "cyan",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50880598",
       "published_at": "2026-12-13T20:16:18Z",
-      "age_hours": 7.1575
+      "age_hours": 9.3213
     },
     {
-      "rank": 3,
-      "headline": "Build 3d architecture diagrams with agent friendly tools",
-      "what_happened": "A creator released Superglass, a local 2D and 3D diagramming tool built with a CLI and model context protocol support.",
-      "why_it_matters": "Watch if layered, nested diagram formats improve how coding agents understand complex software architecture.",
+      "rank": 2,
+      "headline": "Build local 2D and 3D diagramming tool for agents",
+      "what_happened": "Superglass was introduced as a local diagramming tool supporting 2D and 3D layers, nested exploding diagrams, and CLI or model context protocol access for software agents.",
+      "why_it_matters": "Watch whether multi-layered spatial tools improve how coding agents navigate complex software architectures.",
       "category": "AI Tools",
-      "impact_score": 72,
-      "lab_prompt": "generate a multi layered 3d software architecture diagram using a command line interface for",
+      "impact_score": 68,
+      "lab_prompt": "To configure a local diagramming environment with command-line tools for multi-layered architecture",
       "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50882732",
       "published_at": "2026-12-13T23:15:13Z",
-      "age_hours": 4.1755
+      "age_hours": 6.3394
     },
     {
-      "rank": 4,
-      "headline": "Query screen elements directly with desktop AI apps",
-      "what_happened": "A founder built Pointy, a Mac app that lets users point at screen items to query models without opening chat windows.",
-      "why_it_matters": "Watch whether direct screen pointing features reduce context switching overhead in daily developer workflows.",
+      "rank": 3,
+      "headline": "Track screen activity locally to give coding agents context",
+      "what_happened": "The creator of Taset Neo built an open-source tool that reads on-screen text, keeps it encrypted locally, and lets coding agents search it to understand past user activity.",
+      "why_it_matters": "Watch how local screen-reading utilities alter privacy considerations for automated development assistants.",
       "category": "AI Tools",
-      "impact_score": 68,
-      "lab_prompt": "build a desktop interaction loop that captures screen coordinates and queries a vision model about",
+      "impact_score": 70,
+      "lab_prompt": "To let a coding assistant search encrypted screen text histories for contextual problem solving",
       "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50879007",
-      "published_at": "2026-12-13T17:37:32Z",
-      "age_hours": 9.8036
+      "source_url": "https://news.ycombinator.com/item?id=50883577",
+      "published_at": "2026-12-14T00:54:55Z",
+      "age_hours": 4.6777
     },
     {
-      "rank": 5,
-      "headline": "Deploy open source service desks for AI agents",
-      "what_happened": "A developer published Provost, an open source IT service desk built specifically to handle requests from AI agents.",
-      "why_it_matters": "Watch how specialized service desks handle automated ticketing and task resolution from autonomous agents.",
+      "rank": 4,
+      "headline": "Package code tracing tools built mostly through vibe coding",
+      "what_happened": "A developer released Mict, a Nix package bundle for tracking large codebases and controlling network connections, noting that most of the code was implemented via vibe coding.",
+      "why_it_matters": "Watch how non-professional developers leverage package bundles to manage large repositories built with AI.",
       "category": "AI Tools",
-      "impact_score": 65,
-      "lab_prompt": "design an IT service desk api schema that accepts inbound support tickets from",
+      "impact_score": 60,
+      "lab_prompt": "To manage large codebases and network controls using a packaged bundle of development tools",
       "accent": "emerald",
       "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50879120",
-      "published_at": "2026-12-13T17:50:26Z",
-      "age_hours": 9.5886,
-      "media": {
-        "page": "https://github.com/vizentro-labs/provost",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/vizentro-labs/provost/HEAD/docs/images/queue.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/vizentro-labs/provost/HEAD/docs/images/portal.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/vizentro-labs/provost/HEAD/docs/images/form.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/vizentro-labs/provost/HEAD/docs/images/dashboard.png"
-          }
-        ]
-      }
+      "source_url": "https://news.ycombinator.com/item?id=50884807",
+      "published_at": "2026-12-14T03:35:34Z",
+      "age_hours": 2.0002
+    },
+    {
+      "rank": 5,
+      "category": "AI Industry",
+      "headline": "Show HN: An interactive guide to how GPUs are made",
+      "what_happened": "I used AI chips to help me understand AI chips As an AI researcher, I work with AI every day, but I feel so removed from the actual chips that power everything.",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "impact_score": 67,
+      "lab_prompt": "As teams respond to show HN: An interactive guide to how GPUs are made, developers watch",
+      "accent": "amber",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50883791",
+      "published_at": "2026-12-14T01:21:59Z",
+      "age_hours": 4.2266
     }
   ],
   "meta": {
-    "source_hash": "71dead27067dfdea5019fe432c5b7b21149881236c0f1d9c3c552ae3cff840d3"
+    "source_hash": "3c1c1867f700e99b0abe7785e07162836e7283ae82eb696fe22629ed505b6044"
   }
 }
