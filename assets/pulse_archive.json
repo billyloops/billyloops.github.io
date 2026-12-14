@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-14T14:45:38Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Control a spare Windows PC using your AI agent",
+          "what_happened": "WinPod was shared on Hacker News as a tool allowing an AI agent to drive a spare Windows PC over the Model Context Protocol.",
+          "why_it_matters": "Watch for how developers integrate remote machine automation into standard agent workflows.",
+          "source_name": "Show HN",
+          "lab_prompt": "To connect an AI agent to a remote Windows PC over the Model Context Protocol, you",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=50889633",
+          "published_at": "2026-12-14T13:29:46Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Manage self-hosted inference workloads on Kubernetes",
+          "what_happened": "An open-source inference control plane called Kinference was published to handle routing decisions using user-created YAML policies alongside vLLM.",
+          "why_it_matters": "Watch for improved routing efficiency when deploying latency-prone self-hosted AI models on Kubernetes clusters.",
+          "source_name": "Show HN",
+          "lab_prompt": "To route self-hosted model inference requests using YAML policies on Kubernetes, you should configure",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=50888667",
+          "published_at": "2026-12-14T12:03:22Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Compile a local AI model into a native executable",
+          "what_happened": "A developer shared a Show HN project that compiles a local artificial intelligence model into a single native executable file.",
+          "why_it_matters": "Watch for simplified deployment steps when packaging small local models for standalone client distribution.",
+          "source_name": "Show HN",
+          "lab_prompt": "To compile a local artificial intelligence model into a single standalone native executable file, first",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=50886364",
+          "published_at": "2026-12-14T06:53:46Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Run a local CRM application with MCP support",
+          "what_happened": "CabinCRM was released as a local Mac customer relationship management application featuring an MCP server for connecting AI agents.",
+          "why_it_matters": "Watch for local business tools exposing model context servers to automate rule-based client workflows.",
+          "source_name": "Show HN",
+          "lab_prompt": "To connect an AI agent to a local customer relationship management application via an MCP server,",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 62,
+          "source_url": "https://news.ycombinator.com/item?id=50890033",
+          "published_at": "2026-12-14T13:58:37Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Save running agents into reusable agent capsules",
+          "what_happened": "A project called agent capsule was shared, allowing users to save a running agent into a reusable capsule using a commit approach.",
+          "why_it_matters": "Watch for new ways to package and distribute active stateful agent configurations across environments.",
+          "source_name": "Show HN",
+          "lab_prompt": "To save a running artificial intelligence agent into a reusable capsule using a commit process,",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 64,
+          "source_url": "https://news.ycombinator.com/item?id=50890583",
+          "published_at": "2026-12-14T14:37:40Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-14T12:28:32Z",
       "stories": [
         {
@@ -10,6 +80,23 @@
           "why_it_matters": "Watch for how advanced video and 3D generation models change creative workflows and output quality.",
           "source_name": "Simon Willison",
           "lab_prompt": "Demonstrate how GPT-6.3 Astra handles 3D modeling and animated video generation by",
+          "media": {
+            "page": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
+            "slides": [
+              {
+                "url": "https://static.simonwillison.net/static/2026/slop-video.mp4"
+              },
+              {
+                "url": "https://static.simonwillison.net/static/2026/Zero-Likes-breakdown.mp4"
+              },
+              {
+                "url": "https://static.simonwillison.net/static/2026/Kakapo-largest.mp4"
+              },
+              {
+                "url": "https://static.simonwillison.net/static/2026/triptych.jpg"
+              }
+            ]
+          },
           "category": "AI Models",
           "accent": "cobalt",
           "impact_score": 85,
@@ -23,6 +110,14 @@
           "why_it_matters": "Watch for whether pharmaceutical market research shifts from human interviews to scalable AI interactions.",
           "source_name": "MIT Technology Review",
           "lab_prompt": "Explain the methodology used to create realistic AI clones of medical professionals for",
+          "media": {
+            "page": "https://www.technologyreview.com/2026/12/14/1152751/doctors-are-getting-paid-500-an-hour-to-create-ai-clones-of-themselves/",
+            "slides": [
+              {
+                "url": "https://wp.technologyreview.com/wp-content/uploads/2026/12/261210_DoctorsTrainingClones.jpg?resize=1200,600"
+              }
+            ]
+          },
           "category": "AI Industry",
           "accent": "amber",
           "impact_score": 75,

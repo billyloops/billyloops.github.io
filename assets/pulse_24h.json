@@ -1,110 +1,85 @@
 {
-  "updated_at": "2026-12-14T12:28:32Z",
+  "updated_at": "2026-12-14T14:45:38Z",
   "next_scan_at": "2026-12-14T18:17:00Z",
-  "edition_theme": "Today's scan covers new AI video creation, doctor clones, Kubernetes inference controls, and employee data sales.",
+  "edition_theme": "Today's scan highlights new local CRM, Windows control, inference routing, and executable AI tools.",
   "stories": [
     {
       "rank": 1,
-      "headline": "Test GPT-6.3 Astra video creation and 3D modeling",
-      "what_happened": "Simon Willison reported that OpenAI's newly available GPT-6.3 Astra demonstrates strong capabilities in 2D and 3D animation and modeling.",
-      "why_it_matters": "Watch for how advanced video and 3D generation models change creative workflows and output quality.",
-      "category": "AI Models",
-      "impact_score": 85,
-      "lab_prompt": "Demonstrate how GPT-6.3 Astra handles 3D modeling and animated video generation by",
-      "accent": "cobalt",
+      "headline": "Control a spare Windows PC using your AI agent",
+      "what_happened": "WinPod was shared on Hacker News as a tool allowing an AI agent to drive a spare Windows PC over the Model Context Protocol.",
+      "why_it_matters": "Watch for how developers integrate remote machine automation into standard agent workflows.",
+      "category": "AI Agents",
+      "impact_score": 65,
+      "lab_prompt": "To connect an AI agent to a remote Windows PC over the Model Context Protocol, you",
+      "accent": "cyan",
       "status": "new",
-      "source_name": "Simon Willison",
-      "source_url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
-      "published_at": "2026-12-13T22:16:51Z",
-      "age_hours": 14.1947,
-      "media": {
-        "page": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
-        "slides": [
-          {
-            "url": "https://static.simonwillison.net/static/2026/slop-video.mp4"
-          },
-          {
-            "url": "https://static.simonwillison.net/static/2026/Zero-Likes-breakdown.mp4"
-          },
-          {
-            "url": "https://static.simonwillison.net/static/2026/Kakapo-largest.mp4"
-          },
-          {
-            "url": "https://static.simonwillison.net/static/2026/triptych.jpg"
-          }
-        ]
-      }
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50889633",
+      "published_at": "2026-12-14T13:29:46Z",
+      "age_hours": 1.2644
     },
     {
       "rank": 2,
-      "headline": "Startups build AI clones of doctors for research",
-      "what_happened": "According to MIT Technology Review, startups are paying doctors to create AI clones so drug companies can conduct faster market research.",
-      "why_it_matters": "Watch for whether pharmaceutical market research shifts from human interviews to scalable AI interactions.",
-      "category": "AI Industry",
-      "impact_score": 75,
-      "lab_prompt": "Explain the methodology used to create realistic AI clones of medical professionals for",
-      "accent": "amber",
-      "status": "new",
-      "source_name": "MIT Technology Review",
-      "source_url": "https://www.technologyreview.com/2026/12/14/1152751/doctors-are-getting-paid-500-an-hour-to-create-ai-clones-of-themselves/",
-      "published_at": "2026-12-14T10:00:00Z",
-      "age_hours": 2.4755,
-      "media": {
-        "page": "https://www.technologyreview.com/2026/12/14/1152751/doctors-are-getting-paid-500-an-hour-to-create-ai-clones-of-themselves/",
-        "slides": [
-          {
-            "url": "https://wp.technologyreview.com/wp-content/uploads/2026/12/261210_DoctorsTrainingClones.jpg?resize=1200,600"
-          }
-        ]
-      }
-    },
-    {
-      "rank": 3,
-      "headline": "Deploy inference control plane for Kubernetes workloads",
-      "what_happened": "An open source project called Kinference uses YAML policies and vLLM to route self-hosted inference workloads on Kubernetes.",
-      "why_it_matters": "Platform engineers can now route self-hosted AI inference workloads using declarative YAML policies.",
+      "headline": "Manage self-hosted inference workloads on Kubernetes",
+      "what_happened": "An open-source inference control plane called Kinference was published to handle routing decisions using user-created YAML policies alongside vLLM.",
+      "why_it_matters": "Watch for improved routing efficiency when deploying latency-prone self-hosted AI models on Kubernetes clusters.",
       "category": "AI Tools",
       "impact_score": 70,
-      "lab_prompt": "Configure a Kubernetes inference control plane using YAML policies to route traffic through",
-      "accent": "emerald",
-      "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50888667",
-      "published_at": "2026-12-14T12:03:22Z",
-      "age_hours": 0.4194
-    },
-    {
-      "rank": 4,
-      "headline": "Connect coding agents to local screen history",
-      "what_happened": "An open source tool called Taset Neo reads on-screen text locally so coding agents can search past user activities.",
-      "why_it_matters": "Developers can give coding agents persistent context without relying on app-specific connectors or cloud storage.",
-      "category": "AI Tools",
-      "impact_score": 72,
-      "lab_prompt": "Write a protocol that allows an MCP coding agent to securely search local screen",
+      "lab_prompt": "To route self-hosted model inference requests using YAML policies on Kubernetes, you should configure",
       "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50883577",
-      "published_at": "2026-12-14T00:54:55Z",
-      "age_hours": 11.5602
+      "source_url": "https://news.ycombinator.com/item?id=50888667",
+      "published_at": "2026-12-14T12:03:22Z",
+      "age_hours": 2.7044
+    },
+    {
+      "rank": 3,
+      "headline": "Compile a local AI model into a native executable",
+      "what_happened": "A developer shared a Show HN project that compiles a local artificial intelligence model into a single native executable file.",
+      "why_it_matters": "Watch for simplified deployment steps when packaging small local models for standalone client distribution.",
+      "category": "AI Models",
+      "impact_score": 68,
+      "lab_prompt": "To compile a local artificial intelligence model into a single standalone native executable file, first",
+      "accent": "cobalt",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50886364",
+      "published_at": "2026-12-14T06:53:46Z",
+      "age_hours": 7.8644
+    },
+    {
+      "rank": 4,
+      "headline": "Run a local CRM application with MCP support",
+      "what_happened": "CabinCRM was released as a local Mac customer relationship management application featuring an MCP server for connecting AI agents.",
+      "why_it_matters": "Watch for local business tools exposing model context servers to automate rule-based client workflows.",
+      "category": "AI Tools",
+      "impact_score": 62,
+      "lab_prompt": "To connect an AI agent to a local customer relationship management application via an MCP server,",
+      "accent": "emerald",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50890033",
+      "published_at": "2026-12-14T13:58:37Z",
+      "age_hours": 0.7836
     },
     {
       "rank": 5,
-      "headline": "Regulate AI acquisitions of bankrupt company employee data",
-      "what_happened": "Ars Technica reported that the FTC is being urged to halt bankruptcy sales of employee data to companies like Google.",
-      "why_it_matters": "Watch for regulatory changes affecting how bankrupt corporate data and employee information are sold to tech firms.",
-      "category": "AI Industry",
-      "impact_score": 80,
-      "lab_prompt": "Analyze the legal arguments surrounding the FTC intervention in bankrupt company data sales to",
-      "accent": "amber",
+      "headline": "Save running agents into reusable agent capsules",
+      "what_happened": "A project called agent capsule was shared, allowing users to save a running agent into a reusable capsule using a commit approach.",
+      "why_it_matters": "Watch for new ways to package and distribute active stateful agent configurations across environments.",
+      "category": "AI Agents",
+      "impact_score": 64,
+      "lab_prompt": "To save a running artificial intelligence agent into a reusable capsule using a commit process,",
+      "accent": "cyan",
       "status": "new",
-      "source_name": "Ars Technica",
-      "source_url": "https://arstechnica.com/tech-policy/2026/12/ai-vultures-devour-remains-of-bankrupt-companies-and-feast-on-employee-data/",
-      "published_at": "2026-12-14T12:00:59Z",
-      "age_hours": 0.4591
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50890583",
+      "published_at": "2026-12-14T14:37:40Z",
+      "age_hours": 0.1327
     }
   ],
   "meta": {
-    "source_hash": "a5e6298c03445d795b3b0258c4167a8f890ac614188af0290482bcc68c0d66d7"
+    "source_hash": "6e42616077a726f1069a43eeb1c86c861f57ac305b789437d76392855e6f2bd5"
   }
 }
