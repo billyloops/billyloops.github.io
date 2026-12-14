@@ -1,85 +1,104 @@
 {
-  "updated_at": "2026-12-14T14:45:38Z",
+  "updated_at": "2026-12-14T16:27:23Z",
   "next_scan_at": "2026-12-14T18:17:00Z",
-  "edition_theme": "Today's scan highlights new local CRM, Windows control, inference routing, and executable AI tools.",
+  "edition_theme": "Explore new open-source models, agent tooling, and local infrastructure updates.",
   "stories": [
     {
       "rank": 1,
-      "headline": "Control a spare Windows PC using your AI agent",
-      "what_happened": "WinPod was shared on Hacker News as a tool allowing an AI agent to drive a spare Windows PC over the Model Context Protocol.",
-      "why_it_matters": "Watch for how developers integrate remote machine automation into standard agent workflows.",
-      "category": "AI Agents",
-      "impact_score": 65,
-      "lab_prompt": "To connect an AI agent to a remote Windows PC over the Model Context Protocol, you",
-      "accent": "cyan",
-      "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50889633",
-      "published_at": "2026-12-14T13:29:46Z",
-      "age_hours": 1.2644
-    },
-    {
-      "rank": 2,
-      "headline": "Manage self-hosted inference workloads on Kubernetes",
-      "what_happened": "An open-source inference control plane called Kinference was published to handle routing decisions using user-created YAML policies alongside vLLM.",
-      "why_it_matters": "Watch for improved routing efficiency when deploying latency-prone self-hosted AI models on Kubernetes clusters.",
-      "category": "AI Tools",
-      "impact_score": 70,
-      "lab_prompt": "To route self-hosted model inference requests using YAML policies on Kubernetes, you should configure",
-      "accent": "emerald",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50888667",
-      "published_at": "2026-12-14T12:03:22Z",
-      "age_hours": 2.7044
-    },
-    {
-      "rank": 3,
-      "headline": "Compile a local AI model into a native executable",
-      "what_happened": "A developer shared a Show HN project that compiles a local artificial intelligence model into a single native executable file.",
-      "why_it_matters": "Watch for simplified deployment steps when packaging small local models for standalone client distribution.",
+      "headline": "Benchmark tiny open-source segmentation models",
+      "what_happened": "Developers introduced Sparrow, an open-source 2.72M-parameter detection and segmentation model aiming for low inference costs. Benchmarks claim 0.55 ms per image on an RTX 4090.",
+      "why_it_matters": "Watch whether tiny segmentation models can match larger architectures while maintaining sub-millisecond speeds.",
       "category": "AI Models",
-      "impact_score": 68,
-      "lab_prompt": "To compile a local artificial intelligence model into a single standalone native executable file, first",
+      "impact_score": 75,
+      "lab_prompt": "compare the inference speed and mask accuracy of sparrow against standard yolo models by",
       "accent": "cobalt",
       "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50886364",
-      "published_at": "2026-12-14T06:53:46Z",
-      "age_hours": 7.8644
+      "source_url": "https://news.ycombinator.com/item?id=50891942",
+      "published_at": "2026-12-14T16:03:52Z",
+      "age_hours": 0.3919,
+      "media": {
+        "page": "https://github.com/Solenvo/sparrow",
+        "slides": [
+          {
+            "url": "https://raw.githubusercontent.com/Solenvo/sparrow/HEAD/assets/banner.png"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/Solenvo/sparrow/HEAD/assets/showcase_grid.jpg"
+          }
+        ]
+      }
     },
     {
-      "rank": 4,
-      "headline": "Run a local CRM application with MCP support",
-      "what_happened": "CabinCRM was released as a local Mac customer relationship management application featuring an MCP server for connecting AI agents.",
-      "why_it_matters": "Watch for local business tools exposing model context servers to automate rule-based client workflows.",
+      "rank": 2,
+      "headline": "Control spare Windows PCs via AI agents",
+      "what_happened": "A developer shared WinPod, a tool designed to let an AI agent drive a spare Windows PC over the Model Context Protocol.",
+      "why_it_matters": "Watch how Model Context Protocol integrations expand operating system control for local agents.",
+      "category": "AI Agents",
+      "impact_score": 70,
+      "lab_prompt": "configure an agent connection to drive a secondary windows machine using the model context protocol by",
+      "accent": "cyan",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50889633",
+      "published_at": "2026-12-14T13:29:46Z",
+      "age_hours": 2.9602
+    },
+    {
+      "rank": 3,
+      "headline": "Test AI agent changes with Rust",
+      "what_happened": "An open-source Rust command-line interface called Rsim was published to simulate context window changes and replay production traces for agents.",
+      "why_it_matters": "Watch if isolated context simulation improves regression testing efficiency without driving up LLM costs.",
       "category": "AI Tools",
-      "impact_score": 62,
-      "lab_prompt": "To connect an AI agent to a local customer relationship management application via an MCP server,",
+      "impact_score": 80,
+      "lab_prompt": "replay production traces to test prompt and context window changes using the rsim framework by",
       "accent": "emerald",
       "status": "new",
       "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50892330",
+      "published_at": "2026-12-14T16:26:53Z",
+      "age_hours": 0.0083,
+      "media": {
+        "page": "https://github.com/runtypelabs/rsim",
+        "slides": [
+          {
+            "url": "https://raw.githubusercontent.com/runtypelabs/rsim/HEAD/assets/demo.gif"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 4,
+      "headline": "Manage local CRM data with agent servers",
+      "what_happened": "A local Mac application called CabinCRM was released featuring a Model Context Protocol server for AI agent automation workflows.",
+      "why_it_matters": "Watch how local-first software adopts Model Context Protocol servers to expose databases to AI harness tools.",
+      "category": "AI Tools",
+      "impact_score": 72,
+      "lab_prompt": "connect an AI agent to a local CRM database server to automate rule-based workflows by",
+      "accent": "emerald",
+      "status": "holding",
+      "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50890033",
       "published_at": "2026-12-14T13:58:37Z",
-      "age_hours": 0.7836
+      "age_hours": 2.4794
     },
     {
       "rank": 5,
-      "headline": "Save running agents into reusable agent capsules",
-      "what_happened": "A project called agent capsule was shared, allowing users to save a running agent into a reusable capsule using a commit approach.",
-      "why_it_matters": "Watch for new ways to package and distribute active stateful agent configurations across environments.",
-      "category": "AI Agents",
-      "impact_score": 64,
-      "lab_prompt": "To save a running artificial intelligence agent into a reusable capsule using a commit process,",
-      "accent": "cyan",
+      "headline": "Build systems with AI-friendly language Pomar",
+      "what_happened": "Pomar was introduced as a fast-compiling system programming language with a small codebase guide designed to be AI-friendly.",
+      "why_it_matters": "Watch if compact system languages with fast compile times improve coding assistant reliability.",
+      "category": "AI Research",
+      "impact_score": 78,
+      "lab_prompt": "write a low-level routine in the pomar programming language keeping all resource allocations visible by",
+      "accent": "violet",
       "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50890583",
-      "published_at": "2026-12-14T14:37:40Z",
-      "age_hours": 0.1327
+      "source_url": "https://news.ycombinator.com/item?id=50891170",
+      "published_at": "2026-12-14T15:18:16Z",
+      "age_hours": 1.1519
     }
   ],
   "meta": {
-    "source_hash": "6e42616077a726f1069a43eeb1c86c861f57ac305b789437d76392855e6f2bd5"
+    "source_hash": "1b78379066ef7e75e3ae8cac6c3070baaba915bc72dc459b5f63c15714434f14"
   }
 }
