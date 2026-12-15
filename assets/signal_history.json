@@ -1,5 +1,15 @@
 [
   {
+    "loop_number": 54,
+    "updated_at": "2026-12-15T13:17:12Z",
+    "category": "AI Models",
+    "headline": "Turning simple video trackers into robot hand controls",
+    "builder_note": "It turns a pretrained 3D video tracker into a robot policy trained purely on synthetic data. It is neat to see how visual motion models can power physical actions.",
+    "source_label": "Hugging Face Papers",
+    "source_url": "https://huggingface.co/papers/2612.22942",
+    "engine": "gemini-2-pass-loop"
+  },
+  {
     "loop_number": 53,
     "updated_at": "2026-12-15T11:27:30Z",
     "category": "AI Agents",
@@ -287,16 +297,6 @@
     "builder_note": "It tracks beliefs so agents don't blindly copy old steps that don't fit the current task. Neat way to make learned skills actually useful.",
     "source_label": "Hugging Face Papers",
     "source_url": "https://huggingface.co/papers/2612.16400",
-    "engine": "gemini-2-pass-loop"
-  },
-  {
-    "loop_number": 24,
-    "updated_at": "2026-12-13T07:41:51Z",
-    "category": "AI Models",
-    "headline": "New training method helps flow models learn better from rewards",
-    "builder_note": "It matches samples to reward-weighted distributions to guide updates without gradients. It is worth watching for better control tasks.",
-    "source_label": "Hugging Face Papers",
-    "source_url": "https://huggingface.co/papers/2612.16508",
     "engine": "gemini-2-pass-loop"
   }
 ]

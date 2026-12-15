@@ -1,22 +1,48 @@
 {
-  "updated_at": "2026-12-15T11:27:27Z",
-  "next_scan_at": "2026-12-15T12:17:00Z",
-  "edition_theme": "Tracking ai agents, ai industry, ai tools across 1 verified source.",
+  "updated_at": "2026-12-15T13:17:10Z",
+  "next_scan_at": "2026-12-15T18:17:00Z",
+  "edition_theme": "Tracking ai agents, ai tools, ai industry across 1 verified source.",
   "stories": [
     {
       "rank": 1,
+      "headline": "Open-source 3d agent harness navigates real-world scans",
+      "what_happened": "Developers open-sourced CADground, a 3D agent harness giving AI virtual drone capabilities to navigate spaces, take measurements, and build editable CAD models.",
+      "why_it_matters": "Watch for how physical inspection workflows change when agents directly process spatial and structural data.",
       "category": "AI Agents",
-      "headline": "Show HN: Mirabase – a shared context layer for agentic networks is open-source",
-      "what_happened": "Mirabase has recently gone open source, which aims to help multiple AI Agents co-operate smoothly with coherent and interoperable context.",
-      "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
-      "impact_score": 66,
-      "lab_prompt": "When an AI agent works on a shared context layer for agentic networks is open-source, it still needs",
+      "impact_score": 75,
+      "lab_prompt": "write a python function using a virtual drone harness to inspect cell tower antennas and",
       "accent": "cyan",
       "status": "new",
       "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50903628",
+      "published_at": "2026-12-15T11:42:08Z",
+      "age_hours": 1.5838,
+      "media": {
+        "page": "https://github.com/flatlogic/cadground",
+        "slides": [
+          {
+            "url": "https://raw.githubusercontent.com/flatlogic/cadground/HEAD/docs/media/roof-inspection.png"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/flatlogic/cadground/HEAD/docs/media/first-measurement.gif"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 2,
+      "headline": "Shared context layer organizes multi-agent network workflows",
+      "what_happened": "Mirabase launched an open-source shared context layer featuring a versioned file system, knowledge base, long-term memory, and a context compiler for APIs.",
+      "why_it_matters": "Watch whether unified context compilation reduces token limits and fragmentation issues across collaborative agent teams.",
+      "category": "AI Tools",
+      "impact_score": 70,
+      "lab_prompt": "implement a context compiler that merges a versioned file system and long term memory into",
+      "accent": "emerald",
+      "status": "holding",
+      "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50903377",
       "published_at": "2026-12-15T11:03:56Z",
-      "age_hours": 0.3919,
+      "age_hours": 2.2205,
       "media": {
         "page": "https://github.com/mirabase/mirabase",
         "slides": [
@@ -36,64 +62,19 @@
       }
     },
     {
-      "rank": 2,
-      "category": "AI Agents",
-      "headline": "Show HN: N-fold, an MCP group chat for AI agents",
-      "what_happened": "Hi HN, Lately, I have been using many AI agents across multiple harnesses and machines to work on mathematics and puzzles.",
-      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-      "impact_score": 71,
-      "lab_prompt": "When an AI agent works on show HN: N-fold, an MCP group chat for AI agents, it still needs",
-      "accent": "cyan",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50897858",
-      "published_at": "2026-12-14T22:02:27Z",
-      "age_hours": 13.4166
-    },
-    {
       "rank": 3,
-      "category": "AI Industry",
-      "headline": "Show HN: LedaChat – Open-source ManyChat alt with MCP",
-      "what_happened": "Hi Hacker News, I’m Mika.",
-      "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
-      "impact_score": 67,
-      "lab_prompt": "As teams respond to show HN: LedaChat – Open-source ManyChat alt with MCP, developers watch",
-      "accent": "amber",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50896936",
-      "published_at": "2026-12-14T20:53:16Z",
-      "age_hours": 14.5697
-    },
-    {
-      "rank": 4,
-      "headline": "Upload STEP files to get machining prices quickly",
-      "what_happened": "KinetiCAD released a tool that generates a machining price in about a minute after a user uploads a STEP file.",
-      "why_it_matters": "Watch if fast automated quoting tools integrate more deeply with computer-aided design software.",
+      "headline": "Visual c/c++ code auditor aids agentic bug finding",
+      "what_happened": "The creator introduced SrcWranglr v1.8, a visual C and C++ code auditor designed to complement agentic bug finding by generating fuzz harnesses and enumerating attack vectors.",
+      "why_it_matters": "Watch if combining static analysis with automated fuzz generation eliminates minor or unrealistic vulnerability alerts.",
       "category": "AI Tools",
-      "impact_score": 65,
-      "lab_prompt": "To calculate an automated manufacturing price estimate from an uploaded STEP geometry file,",
+      "impact_score": 68,
+      "lab_prompt": "write a static analysis rule to detect ipc attack vectors in c plus plus code",
       "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50894621",
-      "published_at": "2026-12-14T18:39:29Z",
-      "age_hours": 16.7994
-    },
-    {
-      "rank": 5,
-      "category": "AI Industry",
-      "headline": "Show HN: SrcWranglr v1.8 – Reliable/Fast Vuln Discovery",
-      "what_happened": "Show HN: SrcWranglr v1.8 – Reliable/Fast Vuln Discovery.",
-      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 70,
-      "lab_prompt": "As teams respond to show HN: SrcWranglr v1.8 – Reliable/Fast Vuln Discovery, developers watch",
-      "accent": "amber",
-      "status": "new",
-      "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50903346",
       "published_at": "2026-12-15T10:57:50Z",
-      "age_hours": 0.4936,
+      "age_hours": 2.3222,
       "media": {
         "page": "https://github.com/jdefrancesco/SrcWranglr",
         "slides": [
@@ -102,9 +83,50 @@
           }
         ]
       }
+    },
+    {
+      "rank": 4,
+      "headline": "Self-hostable open-source tool tracks buyer search answers",
+      "what_happened": "Koi launched as a self-hostable open-source alternative to Profound that queries ChatGPT, Gemini, and Google AI search modes daily regarding buyer questions.",
+      "why_it_matters": "Watch how self-hosted tracking of AI search overviews changes how engineering teams monitor product positioning.",
+      "category": "AI Tools",
+      "impact_score": 65,
+      "lab_prompt": "query multiple ai search engines via api to check what buyers see when asking about",
+      "accent": "emerald",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50904121",
+      "published_at": "2026-12-15T12:46:22Z",
+      "age_hours": 0.5133,
+      "media": {
+        "page": "https://github.com/koihq/koi",
+        "slides": [
+          {
+            "url": "https://raw.githubusercontent.com/koihq/koi/HEAD/ui/src/assets/koi-mark.png"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/koihq/koi/HEAD/docs/assets/koi-overview.png"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 5,
+      "headline": "Terminal-based platform aggregates coding agent news and lessons",
+      "what_happened": "An engineer released Swfactory, a terminal-accessible open-source platform providing AI coding agent news updates, free lessons on harness engineering, and evaluation strategies.",
+      "why_it_matters": "Watch how developers utilize open-source curricula for building reliable harness engineering and verification pipelines.",
+      "category": "AI Industry",
+      "impact_score": 60,
+      "lab_prompt": "summarize the core principles of harness engineering and verification for ai coding agents by",
+      "accent": "amber",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50903665",
+      "published_at": "2026-12-15T11:49:51Z",
+      "age_hours": 1.4552
     }
   ],
   "meta": {
-    "source_hash": "352d0a496b7ed06fb77745a0bd43c5d871f13f8810eb5a4aef22ad4b69e3e233"
+    "source_hash": "6c400caf617f167ebe747a5c6c0cacb9351c2b0751884684561b04719ef27c96"
   }
 }
