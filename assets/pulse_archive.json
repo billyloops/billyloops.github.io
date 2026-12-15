@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-15T01:06:55Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Release open-source post-training stack for small models",
+          "what_happened": "Developers published an open-source post-training stack trained on anonymized production llm traces to simplify model fine-tuning.",
+          "why_it_matters": "Watch whether production traces improve small open-weight model performance on scoped tasks.",
+          "source_name": "Show HN",
+          "lab_prompt": "to fine-tune small open-weight models using production traces, developers need a stack that",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=50893397",
+          "published_at": "2026-12-14T17:25:06Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Build agent group chat platform using mcp",
+          "what_happened": "A developer created a platform called n-fold that lets multiple ai agents communicate directly through mcp threads.",
+          "why_it_matters": "Expect fewer human bottlenecks when coordinating multiple remote ai agents toward shared goals.",
+          "source_name": "Show HN",
+          "lab_prompt": "when multiple ai agents collaborate in a shared group chat via mcp, they can",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=50897858",
+          "published_at": "2026-12-14T22:02:27Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Host all-in-one company enterprise app on vps",
+          "what_happened": "A founder released eigenEnterprise, a self-hosted app running on a virtual private server with command line and mcp interfaces for agents.",
+          "why_it_matters": "Watch if exposing all core company tools to mcp makes agentic workflows easier to manage locally.",
+          "source_name": "Show HN",
+          "lab_prompt": "by making every interaction in a self-hosted company app callable over mcp, agents and humans",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=50893958",
+          "published_at": "2026-12-14T18:00:08Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Launch mac podcast player with on-device ai",
+          "what_happened": "Creators built swatcast, a mac podcast player running qwen locally for transcripts, summaries, and ad skipping without telemetry.",
+          "why_it_matters": "Notice how local models handle privacy-focused tasks like summarization and ad detection entirely on device.",
+          "source_name": "Show HN",
+          "lab_prompt": "running qwen locally on a mac allows a podcast player to automatically summarize episodes and",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 60,
+          "source_url": "https://news.ycombinator.com/item?id=50893209",
+          "published_at": "2026-12-14T17:14:19Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Get instant machining prices from step files",
+          "what_happened": "A creator shared kineticad, a tool that generates a machining price about a minute after uploading a step file.",
+          "why_it_matters": "Check if automated quoting tools speed up manufacturing workflows for hardware developers.",
+          "source_name": "Show HN",
+          "lab_prompt": "when users upload a step file to generate an automated machining price, the system should",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 60,
+          "source_url": "https://news.ycombinator.com/item?id=50894621",
+          "published_at": "2026-12-14T18:39:29Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-14T23:04:50Z",
       "stories": [
         {
@@ -10,6 +80,17 @@
           "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
           "source_name": "Show HN",
           "lab_prompt": "Before trusting a study on show HN: Grad – open-source post-training stack for developers, a builder checks",
+          "media": {
+            "page": "https://github.com/gradiated/grad",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/gradiated/grad/HEAD/docs/assets/demo.gif"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/gradiated/grad/HEAD/docs/assets/train-loss.png"
+              }
+            ]
+          },
           "category": "AI Research",
           "accent": "violet",
           "impact_score": 70,
