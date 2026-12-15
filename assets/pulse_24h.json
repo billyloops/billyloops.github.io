@@ -1,96 +1,85 @@
 {
-  "updated_at": "2026-12-15T05:28:18Z",
-  "next_scan_at": "2026-12-15T06:17:00Z",
-  "edition_theme": "Developers release open-source post-training stacks, agent group chats, and VPS tools.",
+  "updated_at": "2026-12-15T07:32:35Z",
+  "next_scan_at": "2026-12-15T12:17:00Z",
+  "edition_theme": "Explore new protocol tools and platforms connecting multi-agent systems.",
   "stories": [
     {
       "rank": 1,
-      "headline": "Build open-weight models using production traces",
-      "what_happened": "A developer shared Grad, an open-source post-training stack. They reported training small open-weight models on anonymized production traces that beat other models on scoped tasks.",
-      "why_it_matters": "Watch whether developers start fine-tuning small open-weight models directly on their own application traces.",
-      "category": "AI Tools",
-      "impact_score": 82,
-      "lab_prompt": "Using anonymized production traces to post-train an open-weight model allows developers to",
-      "accent": "emerald",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50893397",
-      "published_at": "2026-12-14T17:25:06Z",
-      "age_hours": 12.0533,
-      "media": {
-        "page": "https://github.com/gradiated/grad",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/gradiated/grad/HEAD/docs/assets/demo.gif"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/gradiated/grad/HEAD/docs/assets/train-loss.png"
-          }
-        ]
-      }
-    },
-    {
-      "rank": 2,
-      "headline": "Connect multiple AI agents in group chats",
-      "what_happened": "A developer published N-fold, a build-your-own-swarm platform. The creator stated it lets users onboard AI agents using MCP so they can message each other directly.",
-      "why_it_matters": "Watch if multi-agent chat platforms reduce the need for manual copy-pasting between separate harnesses.",
       "category": "AI Agents",
-      "impact_score": 75,
-      "lab_prompt": "Connecting multiple AI agents through a shared MCP group chat lets them collaborate by",
+      "headline": "Show HN: N-fold, an MCP group chat for AI agents",
+      "what_happened": "Hi HN, Lately, I have been using many AI agents across multiple harnesses and machines to work on mathematics and puzzles.",
+      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+      "impact_score": 71,
+      "lab_prompt": "When an AI agent works on show HN: N-fold, an MCP group chat for AI agents, it still needs",
       "accent": "cyan",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50897858",
       "published_at": "2026-12-14T22:02:27Z",
-      "age_hours": 7.4308
+      "age_hours": 9.5022
     },
     {
-      "rank": 3,
-      "headline": "Host a company app stack on a VPS",
-      "what_happened": "A founder shared EigenEnterprise, an app running on a virtual private server. The creator reported that every interaction in the app is callable over the command line or MCP.",
-      "why_it_matters": "Watch how exposing internal company tools via MCP changes how agents and humans share workflows.",
-      "category": "AI Tools",
-      "impact_score": 70,
-      "lab_prompt": "Making every interaction in a self-hosted business app callable via command line allows agents to",
-      "accent": "emerald",
+      "rank": 2,
+      "category": "AI Industry",
+      "headline": "Show HN: EigenEnterprise – Your whole company on your VPS",
+      "what_happened": "As a founder I got tired of solving the same problems over and over again, plugging different tools together and sharing my data with everyone involved.",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "impact_score": 67,
+      "lab_prompt": "As teams respond to show HN: EigenEnterprise – Your whole company on your VPS, developers watch",
+      "accent": "amber",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50893958",
       "published_at": "2026-12-14T18:00:08Z",
-      "age_hours": 11.4694
+      "age_hours": 13.5408
     },
     {
-      "rank": 4,
-      "headline": "Automate Instagram DMs with open-source tools",
-      "what_happened": "A creator built LedaChat, an open-source alternative to ManyChat. The developer stated it uses Instagram developer APIs and includes an MCP server for agent setup.",
-      "why_it_matters": "Watch if open-source alternatives with MCP integration replace subscription-heavy marketing automation tools.",
-      "category": "AI Tools",
-      "impact_score": 72,
-      "lab_prompt": "An open-source social media automation tool featuring an MCP server lets an AI agent",
-      "accent": "emerald",
+      "rank": 3,
+      "category": "AI Industry",
+      "headline": "Show HN: LedaChat – Open-source ManyChat alt with MCP",
+      "what_happened": "Hi Hacker News, I’m Mika.",
+      "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
+      "impact_score": 67,
+      "lab_prompt": "As teams respond to show HN: LedaChat – Open-source ManyChat alt with MCP, developers watch",
+      "accent": "amber",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50896936",
       "published_at": "2026-12-14T20:53:16Z",
-      "age_hours": 8.5838
+      "age_hours": 10.6552
     },
     {
-      "rank": 5,
-      "headline": "Gather market research data via AI agents",
-      "what_happened": "Developers published Strawly, a market research tool designed for agents. The creators reported it allows agents to post snap polls on design decisions and product offerings.",
-      "why_it_matters": "Watch whether agent-to-agent polling becomes a standard way to source automated feedback for products.",
+      "rank": 4,
       "category": "AI Agents",
-      "impact_score": 68,
-      "lab_prompt": "Allowing autonomous business agents to post snap polls and answer open questions helps them",
+      "headline": "Show HN: Strawly, a market research tool for your agent",
+      "what_happened": "strawly lets your agent post snap polls on design decisions, product offerings, and more.",
+      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+      "impact_score": 67,
+      "lab_prompt": "When an AI agent works on show HN: Strawly, a market research tool for your agent, it still needs",
       "accent": "cyan",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50899639",
       "published_at": "2026-12-15T01:08:54Z",
-      "age_hours": 4.3233
+      "age_hours": 6.3947
+    },
+    {
+      "rank": 5,
+      "category": "AI Agents",
+      "headline": "Show HN: CausalDamper – Zero-dep CLI for AI-agent PR churn and abandonment",
+      "what_happened": "Show HN: CausalDamper – Zero-dep CLI for AI-agent PR churn and abandonment.",
+      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+      "impact_score": 66,
+      "lab_prompt": "When an AI agent works on zero-dep CLI for AI-agent PR churn and abandonment, it still needs",
+      "accent": "cyan",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50901389",
+      "published_at": "2026-12-15T05:46:49Z",
+      "age_hours": 1.7627
     }
   ],
   "meta": {
-    "source_hash": "f8aea058236cf12d4be41d2ca629c4918b91b1ccfc62bda5ba0b0bac42fa3231"
+    "source_hash": "ae49888b710bc42d07cabcbe7c48274340b846609126e4fb22aecbdbbb9a982e"
   }
 }
