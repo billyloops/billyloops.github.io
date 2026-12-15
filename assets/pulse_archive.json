@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-15T05:28:18Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Build open-weight models using production traces",
+          "what_happened": "A developer shared Grad, an open-source post-training stack. They reported training small open-weight models on anonymized production traces that beat other models on scoped tasks.",
+          "why_it_matters": "Watch whether developers start fine-tuning small open-weight models directly on their own application traces.",
+          "source_name": "Show HN",
+          "lab_prompt": "Using anonymized production traces to post-train an open-weight model allows developers to",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 82,
+          "source_url": "https://news.ycombinator.com/item?id=50893397",
+          "published_at": "2026-12-14T17:25:06Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Connect multiple AI agents in group chats",
+          "what_happened": "A developer published N-fold, a build-your-own-swarm platform. The creator stated it lets users onboard AI agents using MCP so they can message each other directly.",
+          "why_it_matters": "Watch if multi-agent chat platforms reduce the need for manual copy-pasting between separate harnesses.",
+          "source_name": "Show HN",
+          "lab_prompt": "Connecting multiple AI agents through a shared MCP group chat lets them collaborate by",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=50897858",
+          "published_at": "2026-12-14T22:02:27Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Host a company app stack on a VPS",
+          "what_happened": "A founder shared EigenEnterprise, an app running on a virtual private server. The creator reported that every interaction in the app is callable over the command line or MCP.",
+          "why_it_matters": "Watch how exposing internal company tools via MCP changes how agents and humans share workflows.",
+          "source_name": "Show HN",
+          "lab_prompt": "Making every interaction in a self-hosted business app callable via command line allows agents to",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=50893958",
+          "published_at": "2026-12-14T18:00:08Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Automate Instagram DMs with open-source tools",
+          "what_happened": "A creator built LedaChat, an open-source alternative to ManyChat. The developer stated it uses Instagram developer APIs and includes an MCP server for agent setup.",
+          "why_it_matters": "Watch if open-source alternatives with MCP integration replace subscription-heavy marketing automation tools.",
+          "source_name": "Show HN",
+          "lab_prompt": "An open-source social media automation tool featuring an MCP server lets an AI agent",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=50896936",
+          "published_at": "2026-12-14T20:53:16Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Gather market research data via AI agents",
+          "what_happened": "Developers published Strawly, a market research tool designed for agents. The creators reported it allows agents to post snap polls on design decisions and product offerings.",
+          "why_it_matters": "Watch whether agent-to-agent polling becomes a standard way to source automated feedback for products.",
+          "source_name": "Show HN",
+          "lab_prompt": "Allowing autonomous business agents to post snap polls and answer open questions helps them",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=50899639",
+          "published_at": "2026-12-15T01:08:54Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-15T03:26:36Z",
       "stories": [
         {
@@ -10,6 +80,17 @@
           "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
           "source_name": "Show HN",
           "lab_prompt": "Before trusting a study on show HN: Grad – open-source post-training stack for developers, a builder checks",
+          "media": {
+            "page": "https://github.com/gradiated/grad",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/gradiated/grad/HEAD/docs/assets/demo.gif"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/gradiated/grad/HEAD/docs/assets/train-loss.png"
+              }
+            ]
+          },
           "category": "AI Research",
           "accent": "violet",
           "impact_score": 70,
