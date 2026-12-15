@@ -1,103 +1,54 @@
 {
-  "updated_at": "2026-12-15T13:17:10Z",
+  "updated_at": "2026-12-15T15:26:12Z",
   "next_scan_at": "2026-12-15T18:17:00Z",
-  "edition_theme": "Tracking ai agents, ai tools, ai industry across 1 verified source.",
+  "edition_theme": "New developer tools connect local code editing and workflow automation directly to AI assistants.",
   "stories": [
     {
       "rank": 1,
-      "headline": "Open-source 3d agent harness navigates real-world scans",
-      "what_happened": "Developers open-sourced CADground, a 3D agent harness giving AI virtual drone capabilities to navigate spaces, take measurements, and build editable CAD models.",
-      "why_it_matters": "Watch for how physical inspection workflows change when agents directly process spatial and structural data.",
-      "category": "AI Agents",
-      "impact_score": 75,
-      "lab_prompt": "write a python function using a virtual drone harness to inspect cell tower antennas and",
-      "accent": "cyan",
+      "category": "AI Tools",
+      "headline": "Show HN: Tandem, an editor where Claude Code edits your local files with you",
+      "what_happened": "Hi HN.",
+      "why_it_matters": "The question for me is where this fits into a real project and how much setup it takes.",
+      "impact_score": 67,
+      "lab_prompt": "To put an AI tool to work on tandem, an editor where Claude Code edits your local files with you, a developer checks",
+      "accent": "emerald",
       "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50903628",
-      "published_at": "2026-12-15T11:42:08Z",
-      "age_hours": 1.5838,
+      "source_url": "https://news.ycombinator.com/item?id=50905358",
+      "published_at": "2026-12-15T14:30:01Z",
+      "age_hours": 0.9363,
       "media": {
-        "page": "https://github.com/flatlogic/cadground",
+        "page": "https://github.com/bloknayrb/tandem",
         "slides": [
           {
-            "url": "https://raw.githubusercontent.com/flatlogic/cadground/HEAD/docs/media/roof-inspection.png"
+            "url": "https://raw.githubusercontent.com/bloknayrb/tandem/HEAD/docs/screenshots/14-desktop-window.png"
           },
           {
-            "url": "https://raw.githubusercontent.com/flatlogic/cadground/HEAD/docs/media/first-measurement.gif"
+            "url": "https://raw.githubusercontent.com/bloknayrb/tandem/HEAD/docs/assets/logotype-light.png"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/bloknayrb/tandem/HEAD/docs/screenshots/demo-walkthrough.gif"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/bloknayrb/tandem/HEAD/docs/screenshots/demo-comment-thread.gif"
           }
         ]
       }
     },
     {
       "rank": 2,
-      "headline": "Shared context layer organizes multi-agent network workflows",
-      "what_happened": "Mirabase launched an open-source shared context layer featuring a versioned file system, knowledge base, long-term memory, and a context compiler for APIs.",
-      "why_it_matters": "Watch whether unified context compilation reduces token limits and fragmentation issues across collaborative agent teams.",
-      "category": "AI Tools",
+      "category": "AI Industry",
+      "headline": "Show HN: Koi – Open-source Profound alternative, self-hostable",
+      "what_happened": "Hi all, today I’m launching Koi.",
+      "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
       "impact_score": 70,
-      "lab_prompt": "implement a context compiler that merges a versioned file system and long term memory into",
-      "accent": "emerald",
+      "lab_prompt": "As teams respond to show HN: Koi – Open-source Profound alternative, self-hostable, developers watch",
+      "accent": "amber",
       "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50903377",
-      "published_at": "2026-12-15T11:03:56Z",
-      "age_hours": 2.2205,
-      "media": {
-        "page": "https://github.com/mirabase/mirabase",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/mirabase/mirabase/HEAD/docs/assets/brand/mirabase-banner-dark.webp"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/mirabase/mirabase/HEAD/docs/assets/films/console-graph.gif"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/mirabase/mirabase/HEAD/docs/assets/films/00-layers-compiler.gif"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/mirabase/mirabase/HEAD/docs/assets/demo.gif"
-          }
-        ]
-      }
-    },
-    {
-      "rank": 3,
-      "headline": "Visual c/c++ code auditor aids agentic bug finding",
-      "what_happened": "The creator introduced SrcWranglr v1.8, a visual C and C++ code auditor designed to complement agentic bug finding by generating fuzz harnesses and enumerating attack vectors.",
-      "why_it_matters": "Watch if combining static analysis with automated fuzz generation eliminates minor or unrealistic vulnerability alerts.",
-      "category": "AI Tools",
-      "impact_score": 68,
-      "lab_prompt": "write a static analysis rule to detect ipc attack vectors in c plus plus code",
-      "accent": "emerald",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50903346",
-      "published_at": "2026-12-15T10:57:50Z",
-      "age_hours": 2.3222,
-      "media": {
-        "page": "https://github.com/jdefrancesco/SrcWranglr",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/jdefrancesco/SrcWranglr/HEAD/docs/screenshots/slideshow.webp"
-          }
-        ]
-      }
-    },
-    {
-      "rank": 4,
-      "headline": "Self-hostable open-source tool tracks buyer search answers",
-      "what_happened": "Koi launched as a self-hostable open-source alternative to Profound that queries ChatGPT, Gemini, and Google AI search modes daily regarding buyer questions.",
-      "why_it_matters": "Watch how self-hosted tracking of AI search overviews changes how engineering teams monitor product positioning.",
-      "category": "AI Tools",
-      "impact_score": 65,
-      "lab_prompt": "query multiple ai search engines via api to check what buyers see when asking about",
-      "accent": "emerald",
-      "status": "new",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50904121",
       "published_at": "2026-12-15T12:46:22Z",
-      "age_hours": 0.5133,
+      "age_hours": 2.6638,
       "media": {
         "page": "https://github.com/koihq/koi",
         "slides": [
@@ -111,22 +62,60 @@
       }
     },
     {
-      "rank": 5,
-      "headline": "Terminal-based platform aggregates coding agent news and lessons",
-      "what_happened": "An engineer released Swfactory, a terminal-accessible open-source platform providing AI coding agent news updates, free lessons on harness engineering, and evaluation strategies.",
-      "why_it_matters": "Watch how developers utilize open-source curricula for building reliable harness engineering and verification pipelines.",
-      "category": "AI Industry",
-      "impact_score": 60,
-      "lab_prompt": "summarize the core principles of harness engineering and verification for ai coding agents by",
-      "accent": "amber",
+      "rank": 3,
+      "category": "AI Models",
+      "headline": "Show HN: CV Maker – a local-first job search app that works with Claude (MCP)",
+      "what_happened": "Hi HN, I built CV Maker during my own job search, because it was long and tedious in ways software should fix.",
+      "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
+      "impact_score": 67,
+      "lab_prompt": "When a language model handles a local-first job search app that works with Claude (MCP), the next token depends on",
+      "accent": "cobalt",
       "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50903665",
-      "published_at": "2026-12-15T11:49:51Z",
-      "age_hours": 1.4552
+      "source_url": "https://news.ycombinator.com/item?id=50905802",
+      "published_at": "2026-12-15T15:03:55Z",
+      "age_hours": 0.3713,
+      "media": {
+        "page": "https://github.com/Tibab222/cvMaker",
+        "slides": [
+          {
+            "url": "https://raw.githubusercontent.com/Tibab222/cvMaker/HEAD/docs/demo.gif"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 4,
+      "category": "AI Agents",
+      "headline": "Show HN: Graview – a context-graph dev kit for agents to build on, with a view",
+      "what_happened": "AIs (and people) can build amazing UIs.",
+      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+      "impact_score": 67,
+      "lab_prompt": "When an AI agent works on a context-graph dev kit for agents to build on, with a view, it still needs",
+      "accent": "cyan",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50904670",
+      "published_at": "2026-12-15T13:38:54Z",
+      "age_hours": 1.7883
+    },
+    {
+      "rank": 5,
+      "category": "AI Models",
+      "headline": "Show HN: Let Claude create or fix broken ComfyUI workflows over MCP",
+      "what_happened": "Show HN: Let Claude create or fix broken ComfyUI workflows over MCP.",
+      "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
+      "impact_score": 67,
+      "lab_prompt": "When a language model handles show HN: Let Claude create or fix broken ComfyUI workflows over MCP, the next token depends on",
+      "accent": "cobalt",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50904978",
+      "published_at": "2026-12-15T14:02:06Z",
+      "age_hours": 1.4016
     }
   ],
   "meta": {
-    "source_hash": "6c400caf617f167ebe747a5c6c0cacb9351c2b0751884684561b04719ef27c96"
+    "source_hash": "ea586cc967792768bec47f469062e2db64422bcdad597ff4fcf9a9e8b0eb1d5e"
   }
 }
