@@ -1,48 +1,52 @@
 {
-  "updated_at": "2026-12-16T21:28:32Z",
+  "updated_at": "2026-12-16T22:24:00Z",
   "next_scan_at": "2026-12-17T00:17:00Z",
-  "edition_theme": "Explore local developer tools and utilities built to streamline AI workflows.",
+  "edition_theme": "A practical roundup of new developer tools for managing, monitoring, and briefing AI agents locally.",
   "stories": [
     {
       "rank": 1,
-      "headline": "Review pull requests locally with ai findings and guidance",
-      "what_happened": "A developer shared Megareviewer, a local tool that runs on tools like Claude Code to place AI findings under changed lines and guide users through pull requests.",
-      "why_it_matters": "Watch how local code review harnesses change how developers navigate large pull requests without relying on external APIs.",
-      "category": "AI Tools",
-      "impact_score": 75,
-      "lab_prompt": "To review a pull request locally with ai findings, write a function that",
-      "accent": "emerald",
-      "status": "holding",
+      "category": "AI Agents",
+      "headline": "Show HN: Tracy – draw and talk to brief an AI agent on your Mac",
+      "what_happened": "Hi HN, I made Tracy, a Mac app for showing an AI agent what you want changed on your screen without trying to describe every detail in a text prompt or relying on screenshots.",
+      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+      "impact_score": 69,
+      "lab_prompt": "When an AI agent works on show HN: Tracy – draw and talk to brief an AI agent on your Mac, it still needs",
+      "accent": "cyan",
+      "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50920936",
-      "published_at": "2026-12-16T15:20:54Z",
-      "age_hours": 6.1272,
-      "media": {
-        "page": "https://github.com/markdorofeev/megareviewer",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/markdorofeev/megareviewer/HEAD/docs/images/t3code-174-finding.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/markdorofeev/megareviewer/HEAD/docs/images/t3code-174-tour.png"
-          }
-        ]
-      }
+      "source_url": "https://news.ycombinator.com/item?id=50927103",
+      "published_at": "2026-12-16T22:17:36Z",
+      "age_hours": 0.1066
     },
     {
       "rank": 2,
-      "headline": "Brokers data transparently for ai labs using local tools",
-      "what_happened": "An open-source service called Pittari was introduced to let users score projects locally with a coding agent and get quotes without opaque middlemen.",
-      "why_it_matters": "See whether transparent data brokering services change how developers share project scorecards and codebases with AI labs.",
-      "category": "AI Tools",
-      "impact_score": 70,
-      "lab_prompt": "To broker data transparently for ai labs using local tools, evaluate",
-      "accent": "emerald",
-      "status": "new",
+      "category": "AI Agents",
+      "headline": "Show HN: Track what all your AI agents did in one feed",
+      "what_happened": "I run a bunch of agents: Claude Code, Codex, a couple of Grok Bots, ChatGPT, Muse.",
+      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+      "impact_score": 67,
+      "lab_prompt": "When an AI agent works on show HN: Track what all your AI agents did in one feed, it still needs",
+      "accent": "cyan",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50924067",
+      "published_at": "2026-12-16T18:51:10Z",
+      "age_hours": 3.5472
+    },
+    {
+      "rank": 3,
+      "category": "AI Industry",
+      "headline": "Show HN: Pittari – open-source and transparent data brokering service",
+      "what_happened": "Lots of money is being made in selling data to AI labs, but the process is incredibly opaque.",
+      "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
+      "impact_score": 67,
+      "lab_prompt": "As teams respond to show HN: Pittari – open-source and transparent data brokering service, developers watch",
+      "accent": "amber",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50925598",
       "published_at": "2026-12-16T20:28:33Z",
-      "age_hours": 0.9997,
+      "age_hours": 1.9241,
       "media": {
         "page": "https://github.com/pittari-hq/pittari",
         "slides": [
@@ -62,52 +66,37 @@
       }
     },
     {
-      "rank": 3,
-      "headline": "Track multiple ai agent actions in one unified feed",
-      "what_happened": "A creator built Monologue to collect one-line reports from various active AI agents into a single feed with links to their results.",
-      "why_it_matters": "Watch whether centralized feeds improve how developers monitor proactive actions taken by multiple autonomous agents.",
-      "category": "AI Agents",
-      "impact_score": 72,
-      "lab_prompt": "To track multiple ai agent actions in a single feed, collect",
-      "accent": "cyan",
+      "rank": 4,
+      "category": "AI Tools",
+      "headline": "Show HN: DRYScala – compiler plugin makes it harder for AI to repeat itself",
+      "what_happened": "Show HN: DRYScala – compiler plugin makes it harder for AI to repeat itself.",
+      "why_it_matters": "The question for me is where this fits into a real project and how much setup it takes.",
+      "impact_score": 66,
+      "lab_prompt": "To put an AI tool to work on compiler plugin makes it harder for AI to repeat itself, a developer checks",
+      "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50924067",
-      "published_at": "2026-12-16T18:51:10Z",
-      "age_hours": 2.6227
+      "source_url": "https://news.ycombinator.com/item?id=50926326",
+      "published_at": "2026-12-16T21:17:20Z",
+      "age_hours": 1.1111
     },
     {
-      "rank": 4,
-      "headline": "Keep macbooks cool while running background agents closed",
-      "what_happened": "A traveler built Simmer to manage scheduled work and thermal pressure on closed MacBooks so background processes do not overheat the device.",
-      "why_it_matters": "Watch how thermal management utilities affect the reliability of running unmonitored background agents on portable hardware.",
-      "category": "AI Tools",
-      "impact_score": 68,
-      "lab_prompt": "To keep macbooks cool while running background agents closed, monitor",
-      "accent": "emerald",
+      "rank": 5,
+      "category": "AI Agents",
+      "headline": "Show HN: Simmer, keep agents running on a closed MacBook without cooking it",
+      "what_happened": "I work from a MacBook Air and travel a lot for work.",
+      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+      "impact_score": 66,
+      "lab_prompt": "When an AI agent works on simmer, keep agents running on a closed MacBook without cooking it, it still needs",
+      "accent": "cyan",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50923714",
       "published_at": "2026-12-16T18:28:42Z",
-      "age_hours": 2.9972
-    },
-    {
-      "rank": 5,
-      "headline": "Catch duplicated code and ai repetition using scala compiler",
-      "what_happened": "A developer released DRYScala, a compiler plugin that compares typed method bodies and flags expressions matching existing helpers or constants.",
-      "why_it_matters": "See if compiler-level checks help developers and coding assistants avoid repeating existing code implementations.",
-      "category": "AI Research",
-      "impact_score": 74,
-      "lab_prompt": "To catch duplicated code and ai repetition using a compiler plugin,",
-      "accent": "violet",
-      "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50926326",
-      "published_at": "2026-12-16T21:17:20Z",
-      "age_hours": 0.1866
+      "age_hours": 3.9216
     }
   ],
   "meta": {
-    "source_hash": "5b43ca07a07b4ef236f2a9cf4a6e9b585e0d7628117816a24ed9ab5f0170b0a9"
+    "source_hash": "e7a3222e0f1acc4c6e65f1b96ddc3d395d415f1db1770bd1ce9b872eb304cae5"
   }
 }

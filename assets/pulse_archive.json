@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-16T22:24:00Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Show HN: Tracy – draw and talk to brief an AI agent on your Mac",
+          "what_happened": "Hi HN, I made Tracy, a Mac app for showing an AI agent what you want changed on your screen without trying to describe every detail in a text prompt or relying on screenshots.",
+          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+          "source_name": "Show HN",
+          "lab_prompt": "When an AI agent works on show HN: Tracy – draw and talk to brief an AI agent on your Mac, it still needs",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 69,
+          "source_url": "https://news.ycombinator.com/item?id=50927103",
+          "published_at": "2026-12-16T22:17:36Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Show HN: Track what all your AI agents did in one feed",
+          "what_happened": "I run a bunch of agents: Claude Code, Codex, a couple of Grok Bots, ChatGPT, Muse.",
+          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+          "source_name": "Show HN",
+          "lab_prompt": "When an AI agent works on show HN: Track what all your AI agents did in one feed, it still needs",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 67,
+          "source_url": "https://news.ycombinator.com/item?id=50924067",
+          "published_at": "2026-12-16T18:51:10Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Show HN: Pittari – open-source and transparent data brokering service",
+          "what_happened": "Lots of money is being made in selling data to AI labs, but the process is incredibly opaque.",
+          "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
+          "source_name": "Show HN",
+          "lab_prompt": "As teams respond to show HN: Pittari – open-source and transparent data brokering service, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 67,
+          "source_url": "https://news.ycombinator.com/item?id=50925598",
+          "published_at": "2026-12-16T20:28:33Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Show HN: DRYScala – compiler plugin makes it harder for AI to repeat itself",
+          "what_happened": "Show HN: DRYScala – compiler plugin makes it harder for AI to repeat itself.",
+          "why_it_matters": "The question for me is where this fits into a real project and how much setup it takes.",
+          "source_name": "Show HN",
+          "lab_prompt": "To put an AI tool to work on compiler plugin makes it harder for AI to repeat itself, a developer checks",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 66,
+          "source_url": "https://news.ycombinator.com/item?id=50926326",
+          "published_at": "2026-12-16T21:17:20Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Show HN: Simmer, keep agents running on a closed MacBook without cooking it",
+          "what_happened": "I work from a MacBook Air and travel a lot for work.",
+          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+          "source_name": "Show HN",
+          "lab_prompt": "When an AI agent works on simmer, keep agents running on a closed MacBook without cooking it, it still needs",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 66,
+          "source_url": "https://news.ycombinator.com/item?id=50923714",
+          "published_at": "2026-12-16T18:28:42Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-16T21:28:32Z",
       "stories": [
         {
@@ -10,6 +80,17 @@
           "why_it_matters": "Watch how local code review harnesses change how developers navigate large pull requests without relying on external APIs.",
           "source_name": "Show HN",
           "lab_prompt": "To review a pull request locally with ai findings, write a function that",
+          "media": {
+            "page": "https://github.com/markdorofeev/megareviewer",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/markdorofeev/megareviewer/HEAD/docs/images/t3code-174-finding.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/markdorofeev/megareviewer/HEAD/docs/images/t3code-174-tour.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 75,
@@ -23,6 +104,23 @@
           "why_it_matters": "See whether transparent data brokering services change how developers share project scorecards and codebases with AI labs.",
           "source_name": "Show HN",
           "lab_prompt": "To broker data transparently for ai labs using local tools, evaluate",
+          "media": {
+            "page": "https://github.com/pittari-hq/pittari",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/pittari-hq/pittari/HEAD/docs/images/scorecards/pittari-prove-a-rate-limiter-stays-fair-under-clock-skew.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/pittari-hq/pittari/HEAD/docs/images/scorecards/pittari-add-offline-sync-to-a-mobile-notes-app.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/pittari-hq/pittari/HEAD/docs/images/scorecards/pittari-fix-duplicate-charges-when-a-payment-webhook-is-retried.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/pittari-hq/pittari/HEAD/docs/images/scorecards/pittari-move-a-job-queue-from-polling-to-push-delivery.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 70,
