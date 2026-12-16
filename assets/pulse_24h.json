@@ -1,107 +1,102 @@
 {
-  "updated_at": "2026-12-16T07:46:49Z",
+  "updated_at": "2026-12-16T09:40:49Z",
   "next_scan_at": "2026-12-16T12:17:00Z",
-  "edition_theme": "Explore new developer tools and memory platforms shared by builders today.",
+  "edition_theme": "Developers share new approaches for modifying model weights, sharing memories, and running local proximity chat.",
   "stories": [
     {
       "rank": 1,
-      "headline": "Modify model weights manually using mechanistic interpretability",
-      "what_happened": "A developer shared an experiment where GPT-6.3 Astra manually modified model weights and adjusted them based on scores instead of using gradient descent.",
-      "why_it_matters": "Watch whether manual weight manipulation becomes a viable alternative to traditional training.",
-      "category": "AI Research",
-      "impact_score": 65,
-      "lab_prompt": "To test if manual weight tuning can replace gradient descent, write a function that",
-      "accent": "violet",
-      "status": "new",
+      "category": "AI Models",
+      "headline": "Show HN: I vibesweighted an AI with GPT-6.3 Astra",
+      "what_happened": "Rather than train an AI in the conventional way, I had Astra manually modify the model's weights, run the model, and then use the score of the model to readjust the weights.",
+      "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
+      "impact_score": 81,
+      "lab_prompt": "When a language model handles show HN: I vibesweighted an AI with GPT-6.3 Astra, the next token depends on",
+      "accent": "cobalt",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50914565",
       "published_at": "2026-12-16T03:44:03Z",
-      "age_hours": 4.0461
+      "age_hours": 5.9461
     },
     {
       "rank": 2,
-      "headline": "Scan code locally with Kavach AI security tool",
-      "what_happened": "A developer launched Kavach AI, a local security scanner providing AST analysis with context-preserving patch diffs for multiple languages.",
-      "why_it_matters": "Developers can run local security checks without sending source code to external cloud servers.",
-      "category": "AI Tools",
-      "impact_score": 75,
-      "lab_prompt": "To implement a local deterministic AST security scanner that outputs git patches, start by",
-      "accent": "emerald",
-      "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50906837",
-      "published_at": "2026-12-15T16:23:46Z",
-      "age_hours": 15.3841,
-      "media": {
-        "page": "https://github.com/rajrajak99/kavach-ai",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/rajrajak99/kavach-ai/HEAD/assets/pr-inline-suggestion.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/rajrajak99/kavach-ai/HEAD/assets/pr-review-summary.png"
-          }
-        ]
-      }
-    },
-    {
-      "rank": 3,
-      "headline": "Connect AI assistant memories across multiple platforms",
-      "what_happened": "A developer released an early alpha platform called Entrpy that stores and shares AI memories using MCP to connect different assistants.",
-      "why_it_matters": "Watch if cross-platform memory sharing improves context retention between different AI chat interfaces.",
-      "category": "AI Tools",
-      "impact_score": 70,
-      "lab_prompt": "To share stored memories between different AI assistants using an MCP connection, configure the",
-      "accent": "emerald",
-      "status": "new",
+      "category": "AI Industry",
+      "headline": "Show HN: Entrpy – Social Memory for AI",
+      "what_happened": "Hey HN, I've been building Entrpy, a platform for storing, sharing and discovering AI memories.",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "impact_score": 67,
+      "lab_prompt": "As teams respond to show HN: Entrpy – Social Memory for AI, developers watch",
+      "accent": "amber",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50907851",
       "published_at": "2026-12-15T17:31:38Z",
-      "age_hours": 14.253
+      "age_hours": 16.153
     },
     {
-      "rank": 4,
-      "headline": "Run training apps with AI coaching teams",
-      "what_happened": "A developer shared Momentum, a training application operated by a team of five artificial intelligence coaches.",
-      "why_it_matters": "Multi-agent setups are moving into specialized coaching applications for users.",
+      "rank": 3,
       "category": "AI Agents",
-      "impact_score": 60,
-      "lab_prompt": "To build a training application managed by a team of multiple AI coaches, set up",
+      "headline": "Show HN: Reactifact – typed artifacts and receipts for auditable AI agents",
+      "what_happened": "Show HN: Reactifact – typed artifacts and receipts for auditable AI agents.",
+      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+      "impact_score": 66,
+      "lab_prompt": "When an AI agent works on typed artifacts and receipts for auditable AI agents, it still needs",
       "accent": "cyan",
       "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50910607",
-      "published_at": "2026-12-15T20:56:14Z",
-      "age_hours": 10.843
-    },
-    {
-      "rank": 5,
-      "headline": "Review AI generated code using Purr tool",
-      "what_happened": "A developer published Purr, a code review tool designed specifically for inspecting artificial intelligence generated code.",
-      "why_it_matters": "Dedicated review tools help catch errors in machine-generated codebases.",
-      "category": "AI Tools",
-      "impact_score": 62,
-      "lab_prompt": "To build a specialized code review utility for checking machine-generated code, configure the parser to",
-      "accent": "emerald",
-      "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50908330",
-      "published_at": "2026-12-15T18:02:28Z",
-      "age_hours": 13.7391,
+      "source_url": "https://news.ycombinator.com/item?id=50916921",
+      "published_at": "2026-12-16T09:21:31Z",
+      "age_hours": 0.3216,
       "media": {
-        "page": "https://github.com/tautvilas/purr",
+        "page": "https://github.com/bzdvdn/reactifact",
         "slides": [
           {
-            "url": "https://raw.githubusercontent.com/tautvilas/purr/HEAD/assets/screenshots/explain-dark.png"
+            "url": "https://raw.githubusercontent.com/bzdvdn/reactifact/HEAD/docs/img/demo-web.gif"
           },
           {
-            "url": "https://raw.githubusercontent.com/tautvilas/purr/HEAD/assets/screenshots/hide-removed-light.png"
+            "url": "https://raw.githubusercontent.com/bzdvdn/reactifact/HEAD/docs/img/support-demo.gif"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/bzdvdn/reactifact/HEAD/docs/img/reactifact-hero-animated.gif"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/bzdvdn/reactifact/HEAD/docs/img/reactifact-hero.png"
           }
         ]
       }
+    },
+    {
+      "rank": 4,
+      "category": "AI Research",
+      "headline": "Show HN: Momentum – a training app run by a team of five AI coaches (MIT)",
+      "what_happened": "Show HN: Momentum – a training app run by a team of five AI coaches (MIT).",
+      "why_it_matters": "I'd start with what the team actually tested before trying the idea on a different problem.",
+      "impact_score": 67,
+      "lab_prompt": "Before trusting a study on a training app run by a team of five AI coaches (MIT), a builder checks",
+      "accent": "violet",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50910607",
+      "published_at": "2026-12-15T20:56:14Z",
+      "age_hours": 12.743
+    },
+    {
+      "rank": 5,
+      "category": "AI Agents",
+      "headline": "Show HN: Voxima- offline proximity voice chat, with AI agents (iOS)",
+      "what_happened": "I built IRL proximity chat, that makes connections happen for you while you're hanging out!",
+      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+      "impact_score": 66,
+      "lab_prompt": "When an AI agent works on show HN: Voxima- offline proximity voice chat, with AI agents (iOS), it still needs",
+      "accent": "cyan",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50910989",
+      "published_at": "2026-12-15T21:27:26Z",
+      "age_hours": 12.223
     }
   ],
   "meta": {
-    "source_hash": "4800b69829e871124b0f4e94859877ee14463a92fb9fe13ae710eacdbda64838"
+    "source_hash": "d949c149334438df40ec7243894921d4bd997eb746f6a0b59564c7a579dc12f7"
   }
 }

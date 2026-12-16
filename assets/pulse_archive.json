@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-16T09:40:49Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Show HN: I vibesweighted an AI with GPT-6.3 Astra",
+          "what_happened": "Rather than train an AI in the conventional way, I had Astra manually modify the model's weights, run the model, and then use the score of the model to readjust the weights.",
+          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
+          "source_name": "Show HN",
+          "lab_prompt": "When a language model handles show HN: I vibesweighted an AI with GPT-6.3 Astra, the next token depends on",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 81,
+          "source_url": "https://news.ycombinator.com/item?id=50914565",
+          "published_at": "2026-12-16T03:44:03Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Show HN: Entrpy – Social Memory for AI",
+          "what_happened": "Hey HN, I've been building Entrpy, a platform for storing, sharing and discovering AI memories.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Show HN",
+          "lab_prompt": "As teams respond to show HN: Entrpy – Social Memory for AI, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 67,
+          "source_url": "https://news.ycombinator.com/item?id=50907851",
+          "published_at": "2026-12-15T17:31:38Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Show HN: Reactifact – typed artifacts and receipts for auditable AI agents",
+          "what_happened": "Show HN: Reactifact – typed artifacts and receipts for auditable AI agents.",
+          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+          "source_name": "Show HN",
+          "lab_prompt": "When an AI agent works on typed artifacts and receipts for auditable AI agents, it still needs",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 66,
+          "source_url": "https://news.ycombinator.com/item?id=50916921",
+          "published_at": "2026-12-16T09:21:31Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Show HN: Momentum – a training app run by a team of five AI coaches (MIT)",
+          "what_happened": "Show HN: Momentum – a training app run by a team of five AI coaches (MIT).",
+          "why_it_matters": "I'd start with what the team actually tested before trying the idea on a different problem.",
+          "source_name": "Show HN",
+          "lab_prompt": "Before trusting a study on a training app run by a team of five AI coaches (MIT), a builder checks",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 67,
+          "source_url": "https://news.ycombinator.com/item?id=50910607",
+          "published_at": "2026-12-15T20:56:14Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Show HN: Voxima- offline proximity voice chat, with AI agents (iOS)",
+          "what_happened": "I built IRL proximity chat, that makes connections happen for you while you're hanging out!",
+          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+          "source_name": "Show HN",
+          "lab_prompt": "When an AI agent works on show HN: Voxima- offline proximity voice chat, with AI agents (iOS), it still needs",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 66,
+          "source_url": "https://news.ycombinator.com/item?id=50910989",
+          "published_at": "2026-12-15T21:27:26Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-16T07:46:49Z",
       "stories": [
         {
@@ -23,6 +93,17 @@
           "why_it_matters": "Developers can run local security checks without sending source code to external cloud servers.",
           "source_name": "Show HN",
           "lab_prompt": "To implement a local deterministic AST security scanner that outputs git patches, start by",
+          "media": {
+            "page": "https://github.com/rajrajak99/kavach-ai",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/rajrajak99/kavach-ai/HEAD/assets/pr-inline-suggestion.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/rajrajak99/kavach-ai/HEAD/assets/pr-review-summary.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 75,
@@ -62,6 +143,17 @@
           "why_it_matters": "Dedicated review tools help catch errors in machine-generated codebases.",
           "source_name": "Show HN",
           "lab_prompt": "To build a specialized code review utility for checking machine-generated code, configure the parser to",
+          "media": {
+            "page": "https://github.com/tautvilas/purr",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/tautvilas/purr/HEAD/assets/screenshots/explain-dark.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/tautvilas/purr/HEAD/assets/screenshots/hide-removed-light.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 62,
