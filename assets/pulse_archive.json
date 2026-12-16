@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-16T00:00:17Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "The New York Times reaches AI licensing deal with Google",
+          "what_happened": "The New York Times has struck an AI content licensing deal with Google, the publisher announced on Tuesday.",
+          "why_it_matters": "I'm watching which uses the decision or terms cover, especially for people shipping small tools.",
+          "source_name": "The Verge",
+          "lab_prompt": "As teams respond to the New York Times reaches AI licensing deal with Google, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 70,
+          "source_url": "https://www.theverge.com/tech/1056950/nyt-google-ai-licensing-deal",
+          "published_at": "2026-12-15T21:09:49Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Google announces Lyria 4 music AI model",
+          "what_happened": "Google introduced Lyria 4 with an emphasis on providing users with enhanced creative control. The DeepMind team positions the model as a tool for creative expression.",
+          "why_it_matters": "Watch for how granular creative controls change audio generation workflows in practice.",
+          "source_name": "Ars Technica",
+          "lab_prompt": "Describe a musical composition in detail and specify the exact parameters for generation using",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 68,
+          "source_url": "https://arstechnica.com/google/2026/12/google-announces-lyria-4-music-ai-with-more-creative-control/",
+          "published_at": "2026-12-15T18:00:31Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Nvidia reportedly pauses AI chip shipments to China",
+          "what_happened": "Nvidia is pausing shipments of several AI chips to China despite being legally permitted to sell them under current U.S. export-control laws.",
+          "why_it_matters": "Watch for sudden shifts in hardware supply chains and regional hardware availability for builders.",
+          "source_name": "TechCrunch",
+          "lab_prompt": "Evaluate the economic and logistical impact of semiconductor export restrictions on regional AI",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 82,
+          "source_url": "https://techcrunch.com/2026/12/15/nvidia-reportedly-pauses-ai-chip-shipments-to-china/",
+          "published_at": "2026-12-15T15:11:14Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Gemini’s computer use is now free on Mac",
+          "what_happened": "Google says you can have Gemini handle tedious or repetitive tasks on your desktop now that computer use is available for free in the macOS Gemini app.",
+          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
+          "source_name": "The Verge",
+          "lab_prompt": "When a language model handles gemini’s computer use is now free on Mac, the next token depends on",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 66,
+          "source_url": "https://www.theverge.com/ai-artificial-intelligence/1057060/google-gemini-mac-computer-use-free",
+          "published_at": "2026-12-15T21:45:14Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Goodfire, one of OpenAI’s safety auditors, raises $200M at $2.1B valuation",
+          "what_happened": "Goodfire, launched in 2024, was one of a handful just hired by OpenAI to help it better understand (and control) the powerful models that it creates.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "TechCrunch",
+          "lab_prompt": "As teams respond to goodfire, one of OpenAI’s safety auditors, raises $200M at $2.1B, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 80,
+          "source_url": "https://techcrunch.com/2026/12/15/goodfire-one-of-openais-safety-auditors-raises-200m-at-2-1b-valuation/",
+          "published_at": "2026-12-15T23:35:00Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-15T22:02:04Z",
       "stories": [
         {
@@ -23,6 +93,17 @@
           "why_it_matters": "The question for me is where this fits into a real project and how much setup it takes.",
           "source_name": "Show HN",
           "lab_prompt": "To put an AI tool to work on show HN: Purr – review tool for AI generated code, a developer checks",
+          "media": {
+            "page": "https://github.com/tautvilas/purr",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/tautvilas/purr/HEAD/assets/screenshots/explain-dark.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/tautvilas/purr/HEAD/assets/screenshots/hide-removed-light.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 67,
@@ -36,6 +117,17 @@
           "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
           "source_name": "Show HN",
           "lab_prompt": "When an AI agent works on show HN: Callback – Audio-level chaos testing for voice AI agents, it still needs",
+          "media": {
+            "page": "https://github.com/imshivamb/callback",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/imshivamb/callback/HEAD/docs/assets/callback-reply-delay.gif"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/imshivamb/callback/HEAD/docs/assets/false-yield-mm-hmm.png"
+              }
+            ]
+          },
           "category": "AI Agents",
           "accent": "cyan",
           "impact_score": 66,
@@ -62,6 +154,17 @@
           "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
           "source_name": "Show HN",
           "lab_prompt": "As teams respond to local AST security scanner with 0.83% FPR and Git patches, developers watch",
+          "media": {
+            "page": "https://github.com/rajrajak99/kavach-ai",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/rajrajak99/kavach-ai/HEAD/assets/pr-inline-suggestion.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/rajrajak99/kavach-ai/HEAD/assets/pr-review-summary.png"
+              }
+            ]
+          },
           "category": "AI Industry",
           "accent": "amber",
           "impact_score": 67,
