@@ -1,117 +1,85 @@
 {
-  "updated_at": "2026-12-16T12:36:46Z",
+  "updated_at": "2026-12-16T13:43:32Z",
   "next_scan_at": "2026-12-16T18:17:00Z",
-  "edition_theme": "Today's scan covers new publisher licensing deals, free desktop AI agent features, and major industry funding rounds.",
+  "edition_theme": "Developers share creative experiments featuring manual weight adjustments, minimal bash agents, and peer-to-peer browser models.",
   "stories": [
     {
       "rank": 1,
-      "headline": "The New York Times licenses content to Google",
-      "what_happened": "The New York Times announced a multiyear agreement allowing Google to train AI models on its articles. Google can also feature excerpts and summaries across its AI products.",
-      "why_it_matters": "Watch how publishers balance direct monetization deals with ongoing concerns over automated training data scraping.",
-      "category": "AI Industry",
-      "impact_score": 82,
-      "lab_prompt": "analyze the legal terms and data usage rights within the multiyear content licensing agreement between",
-      "accent": "amber",
+      "category": "AI Models",
+      "headline": "Show HN: I vibesweighted an AI with GPT-6.3 Astra",
+      "what_happened": "Rather than train an AI in the conventional way, I had Astra manually modify the model's weights, run the model, and then use the score of the model to readjust the weights.",
+      "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
+      "impact_score": 81,
+      "lab_prompt": "When a language model handles show HN: I vibesweighted an AI with GPT-6.3 Astra, the next token depends on",
+      "accent": "cobalt",
       "status": "new",
-      "source_name": "The Verge",
-      "source_url": "https://www.theverge.com/tech/1056950/nyt-google-ai-licensing-deal",
-      "published_at": "2026-12-15T21:09:49Z",
-      "age_hours": 15.4491,
-      "media": {
-        "page": "https://www.theverge.com/tech/1056950/nyt-google-ai-licensing-deal",
-        "slides": [
-          {
-            "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2257008161.jpg?quality=90&strip=all&crop=0%2C10.735416741667%2C100%2C78.529166516666&w=1200"
-          }
-        ]
-      }
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50914565",
+      "published_at": "2026-12-16T03:44:03Z",
+      "age_hours": 9.9913
     },
     {
       "rank": 2,
-      "headline": "Google releases free computer use for macOS",
-      "what_happened": "Google made computer use available for free in the macOS Gemini app to handle repetitive desktop tasks. Users can watch a live preview in a background chat window while it works.",
-      "why_it_matters": "Expect desktop automation features to become standard across local assistant applications for handling repetitive tasks.",
-      "category": "AI Tools",
-      "impact_score": 85,
-      "lab_prompt": "demonstrate how a desktop assistant uses visual interface elements to complete repetitive tasks inside",
-      "accent": "emerald",
+      "category": "AI Agents",
+      "headline": "Show HN: General purpose AI agent (coding, bash, web search) in 69 lines of bash",
+      "what_happened": "I had a separate \"search\" tool but I realized bash can handle that too, so I deleted it and now it's down to 69 lines from 94.",
+      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+      "impact_score": 70,
+      "lab_prompt": "When an AI agent works on general purpose AI agent (coding, bash, web search) in 69 lines of bash, it still needs",
+      "accent": "cyan",
       "status": "new",
-      "source_name": "The Verge",
-      "source_url": "https://www.theverge.com/ai-artificial-intelligence/1057060/google-gemini-mac-computer-use-free",
-      "published_at": "2026-12-15T21:45:14Z",
-      "age_hours": 14.8588,
-      "media": {
-        "page": "https://www.theverge.com/ai-artificial-intelligence/1057060/google-gemini-mac-computer-use-free",
-        "slides": [
-          {
-            "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/04/Gemini-for-MacOS.webp?quality=90&strip=all&crop=0,3.4199101935869,100,93.160179612826"
-          }
-        ]
-      }
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50918700",
+      "published_at": "2026-12-16T12:35:28Z",
+      "age_hours": 1.1344
     },
     {
       "rank": 3,
       "category": "AI Industry",
-      "headline": "Google announces Lyria 4 music AI with more \"creative control\"",
-      "what_happened": "The DeepMind team believes Lyria 4 can be an element of your creative expression.",
+      "headline": "Show HN: Snowman- Local AI, running on wllama spreading through WebTorrent",
+      "what_happened": "While waiting at New Delhi railway station for the train to stop, I thought about the amazing architecture thePirateBay had which made it so resilient.",
       "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 76,
-      "lab_prompt": "As teams respond to google announces Lyria 4 music AI with more \"creative control\", developers watch",
+      "impact_score": 67,
+      "lab_prompt": "As teams respond to snowman- Local AI, running on wllama spreading through WebTorrent, developers watch",
       "accent": "amber",
       "status": "new",
-      "source_name": "Ars Technica",
-      "source_url": "https://arstechnica.com/google/2026/12/google-announces-lyria-4-music-ai-with-more-creative-control/",
-      "published_at": "2026-12-15T18:00:31Z",
-      "age_hours": 18.6041
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50918732",
+      "published_at": "2026-12-16T12:38:48Z",
+      "age_hours": 1.0788
     },
     {
       "rank": 4,
-      "headline": "Meta launches Muse AI agent for Windows",
-      "what_happened": "Meta began rolling out a Windows app for its Muse AI agent on the Microsoft Store. This follows the initial launch of a Mac app in September and an October preview.",
-      "why_it_matters": "Cross-platform desktop availability signals a push to embed conversational agents directly into native operating systems.",
-      "category": "AI Agents",
-      "impact_score": 78,
-      "lab_prompt": "write a desktop integration script that connects the Muse AI agent interface with local Windows",
-      "accent": "cyan",
+      "category": "AI Industry",
+      "headline": "Show HN: Drag the pitch of a text-to-speech voice",
+      "what_happened": "Kokoro, a small text-to-speech model, plans the melody of a sentence before it says it.",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "impact_score": 66,
+      "lab_prompt": "As teams respond to show HN: Drag the pitch of a text-to-speech voice, developers watch",
+      "accent": "amber",
       "status": "new",
-      "source_name": "The Verge",
-      "source_url": "https://www.theverge.com/games/1056824/meta-muse-windows-app",
-      "published_at": "2026-12-15T18:46:25Z",
-      "age_hours": 17.8391,
-      "media": {
-        "page": "https://www.theverge.com/games/1056824/meta-muse-windows-app",
-        "slides": [
-          {
-            "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/apps.13769.14325599819234386.7ff47740-58c6-4e2e-b03b-aee3db111d92.ee4f1b8e-8e09-41d8-9e3e-f888dec85289.jpeg?quality=90&strip=all&crop=0%2C3.4613147178592%2C100%2C93.077370564282&w=1200"
-          }
-        ]
-      }
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50918549",
+      "published_at": "2026-12-16T12:20:10Z",
+      "age_hours": 1.3894
     },
     {
       "rank": 5,
-      "headline": "Goodfire raises $200 million in funding",
-      "what_happened": "Safety auditor Goodfire raised $200 million at a $2.1 billion valuation. The startup, launched in 2024, was hired by OpenAI to help understand and control powerful models.",
-      "why_it_matters": "Expect increased venture capital allocation toward internal model interpretability and safety auditing startups.",
-      "category": "AI Industry",
-      "impact_score": 80,
-      "lab_prompt": "explain how interpretability tools help safety auditors understand and control the internal representations of",
-      "accent": "amber",
+      "category": "AI Agents",
+      "headline": "Show HN: An AI agent for iOS developers who struggle with app marketing",
+      "what_happened": "Building iOS apps has never been easier.",
+      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+      "impact_score": 70,
+      "lab_prompt": "When an AI agent works on show HN: An AI agent for iOS developers who struggle with app marketing, it still needs",
+      "accent": "cyan",
       "status": "new",
-      "source_name": "TechCrunch",
-      "source_url": "https://techcrunch.com/2026/12/15/goodfire-one-of-openais-safety-auditors-raises-200m-at-2-1b-valuation/",
-      "published_at": "2026-12-15T23:35:00Z",
-      "age_hours": 13.0294,
-      "media": {
-        "page": "https://techcrunch.com/2026/12/15/goodfire-one-of-openais-safety-auditors-raises-200m-at-2-1b-valuation/",
-        "slides": [
-          {
-            "url": "https://techcrunch.com/wp-content/uploads/2023/01/GettyImages-1399944506.jpg?resize=1200,701"
-          }
-        ]
-      }
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50919011",
+      "published_at": "2026-12-16T13:02:08Z",
+      "age_hours": 0.6899
     }
   ],
   "meta": {
-    "source_hash": "2ca778a836180b00be3ce8b251e2072d1a3a9e7a8dd33ff21ab14c58f5ce5053"
+    "source_hash": "c541f18d6451492d4ffa1952dbf3838fff0c04f6585d0170945dc4e110f20850"
   }
 }
