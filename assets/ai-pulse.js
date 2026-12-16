@@ -281,7 +281,7 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
     onTap: rank => playEffect?.('select', rank - 3),
     onSelect: (rank, interactive) => {
       if (briefingPlaying) stopBriefing();
-      select(rank, interactive);
+      select(rank, {animate: interactive});
       if (interactive) revealHeadline();
     },
     motionAllowed,
@@ -383,7 +383,7 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
         showToast?.('AI Pulse briefing complete');
         return;
       }
-      select(briefingOrder[briefingDone], true, true);
+      select(briefingOrder[briefingDone], {animate:true, chime:true, fromBriefing:true});
       briefingStepStart = now;
       updateBriefingUI(briefingDone + 1);
       radar.setBriefing(0, true);
@@ -424,7 +424,7 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
         briefingOrder = [...briefingOrder.slice(start), ...briefingOrder.slice(0, start)];
       }
     }
-    select(briefingOrder[0], false, true);
+    select(briefingOrder[0], {fromBriefing:true});
     showCatchUp('smooth');
     updateBriefingUI(1);
     radar.setBriefing(0.01, true);
@@ -501,7 +501,7 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
     if (shareXLink) shareXLink.href = buildPulseXIntent(story);
   }
 
-  function select(rank, audible = false, fromBriefing = false) {
+  function select(rank, {animate=false, chime=false, fromBriefing=false} = {}) {
     if (!fromBriefing && briefingPlaying) stopBriefing();
     const story = visible.find(item => item.rank === rank);
     if (!story) return;
@@ -509,7 +509,7 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
     selected = story.rank;
     applySpotlight(story);
     // Transition just one headline. Crossfading two blocks of text obscures both.
-    if (changed && audible && motionAllowed()) {
+    if (changed && animate && motionAllowed()) {
       byId('pulseHeadline').animate?.(
         [{opacity: .74, transform: 'translateY(4px)'}, {opacity: 1, transform: 'none'}],
         {duration: 175, easing: 'ease-out'}
@@ -517,7 +517,9 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
     }
     for (const card of rail.children) card.setAttribute('aria-pressed', String(Number(card.dataset.rank) === selected));
     radar.update(visible, selected);
-    if (changed && audible) playSound?.('radar');
+    // Button and radar taps already play a UI cue before the story is drawn.
+    // Only chime for navigation without a click, even on a slow redraw.
+    if (changed && chime) playSound?.('radar');
   }
 
   async function savePulseCard() {
@@ -597,7 +599,7 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
       byId('pulseNodeCount').textContent = all.length > visible.length ?
         visible.length + ' of ' + all.length + ' stories' :
         visible.length + (visible.length === 1 ? ' story' : ' stories');
-      select(visible.some(s => s.rank === selected) ? selected : visible[0].rank, false, true);
+      select(visible.some(s => s.rank === selected) ? selected : visible[0].rank, {fromBriefing:true});
     }
     updateBriefingUI();
     if (focusedFilter || focusedRank) {
@@ -624,10 +626,10 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
       spot.scrollIntoView({block: 'start', behavior: motionAllowed() ? 'smooth' : 'instant'});
     }
   }
-  function advance(delta) {
+  function advance(delta, chime=false) {
     if (visible.length<2) return;
     const i = visible.findIndex(s => s.rank===selected);
-    select(visible[(i+delta+visible.length)%visible.length].rank,true);
+    select(visible[(i+delta+visible.length)%visible.length].rank,{animate:true, chime});
     revealHeadline();
   }
   byId('pulseAdvance').onclick = () => advance(1);
@@ -653,13 +655,13 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
       }
     }else if(Math.abs(dx)>50 && Math.abs(dx)>2*Math.abs(dy)){
       if(e.cancelable)e.preventDefault();
-      advance(dx<0?1:-1);
+      advance(dx<0?1:-1,true);
     }
   },{passive:false});
   rail.addEventListener('click', event => {
     const card = event.target.closest('button[data-rank]');
     if (!card) return;
-    select(Number(card.dataset.rank), true);
+    select(Number(card.dataset.rank), {animate:true});
     revealHeadline();
   });
   rail.addEventListener('keydown', event => {
@@ -668,7 +670,7 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
     event.preventDefault();
     const i = visible.findIndex(s => s.rank === Number(card.dataset.rank)), n = visible.length;
     const next = ({Home: 0, End: n - 1, ArrowUp:(i+n-1)%n, ArrowDown:(i+1)%n, ArrowLeft: (i + n - 1) % n, ArrowRight: (i + 1) % n})[event.key];
-    select(visible[next].rank, true);
+    select(visible[next].rank, {animate:true, chime:true});
     rail.children[next].focus();
     if(innerWidth>=960) revealHeadline();
   });
