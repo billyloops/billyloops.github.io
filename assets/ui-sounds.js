@@ -23,7 +23,7 @@ const cues = {
   spark: [[69,0,330,.042,2,-.3], [81,56,280,.033,-3,.3]],
   badge: [[69,0,223,.07], [74,74,238,.07], [78,142,320,.054], [86,212,380,.052]],
 };
-const missions = { hand:0, racing:2, sketch:4, walk:7, playground:9, duel:12, loophole:-5, sculptor:14, pixel:16 };
+const missions = { hand:0, racing:2, sketch:4, walk:7, playground:9, duel:12, loophole:-5, sculptor:14, pixel:16, mountain:-3, compass:5, forger:11 };
 const scale = [0, 2, 4, 7, 9];
 
 export function parts(kind) {

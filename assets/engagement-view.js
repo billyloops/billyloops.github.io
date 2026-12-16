@@ -1,4 +1,4 @@
-import { missions, labs, stages, channels, summarize } from './engagement-schema.js?v=wave1';
+import { missions, labs, stages, channels, summarize } from './engagement-schema.js?v=wave2';
 
 const style = `
 #playStats {color:#f0f5ff;background:radial-gradient(ellipse at 85% 0%,#162857,transparent 42%),#0a101e;

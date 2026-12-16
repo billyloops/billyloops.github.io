@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {makeChallenge,wrapResult} from '../assets/mission-cards.js';
 
 test('all missions use distinct prompts and clean public URLs',()=>{
-  const ids=['hand','racing','sketch','walk','playground','duel','loophole','sculptor','pixel'];
+  const ids=['hand','racing','sketch','walk','playground','duel','loophole','sculptor','pixel','mountain','compass','forger'];
   const prompts=new Set();
   for(const id of ids){
     const challenge=makeChallenge({id,title:'Mission',summary:'  My   result.\n',ink:'private drawing',name:'private name'});
@@ -13,7 +13,7 @@ test('all missions use distinct prompts and clean public URLs',()=>{
     assert.ok(!challenge.text.includes('private'));
     prompts.add(challenge.question);
   }
-  assert.equal(prompts.size,9);
+  assert.equal(prompts.size,12);
 });
 
 test('invalid IDs and missing summaries cannot become challenge cards',()=>{

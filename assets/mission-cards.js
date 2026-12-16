@@ -1,5 +1,5 @@
 import {copyText} from './clipboard.js';
-import {drawMission} from './mission-art.js?v=wave1';
+import {drawMission} from './mission-art.js?v=wave2';
 import {portraitReady} from './walk-art.js?v=pocket1';
 
 // Keep challenge URLs independent of the current query, settings and notebook.
@@ -7,6 +7,9 @@ const missions = {
   loophole: ['07', '#ffda73', 'Can you fix Billy’s reward loop?'],
   sculptor: ['08', '#bfa2ff', 'What will you pull out of static?'],
   pixel: ['09', '#ff98c3', 'Can you fool it in fewer edits?'],
+  mountain: ['10', '#57f9d0', 'Can you reach the valley in fewer steps?'],
+  compass: ['11', '#beacff', 'Can you find the secret word in fewer guesses?'],
+  forger: ['12', '#ffad70', 'Can you match the collection faster?'],
   hand:       ['01', '#78dfff', 'Can you fool the hand?'],
   racing:     ['02', '#d3adff', 'Can you outdrive my AI?'],
   sketch:     ['03', '#71f8c8', 'Can you fool the sketch model?'],

@@ -4,7 +4,7 @@ const limit=12;
 export function mount(root,api){
   const cells=Array.from({length:80},(_,i)=>'<button type="button" data-cell="'+i+'" tabindex="'+(i?-1:0)+'"></button>').join('');
   const {el,q,range,say,pressed,reward,...shell}=stage(root,api,{
-    id:'pixel',number:'09',topic:'Computer vision',headline:'Can you fool the classifier?',badge:'Pixel trickster',next:'Fool the Hand',
+    id:'pixel',number:'09',topic:'Computer vision',headline:'Can you fool the classifier?',badge:'Pixel trickster',next:'Blind Mountain',
     board:`<div class="px-arena"><div class="px-board"><div class="wa-small">Your edit</div><div class="px-grid" role="group" aria-label="Edit the digit using taps or arrow keys and space">${cells}</div></div>
     <div class="px-reader"><div class="wa-small">Original</div><canvas width="80" height="100" aria-label="Original digit"></canvas>
     <div class="wa-small">AI reads</div><strong data-read></strong><div data-guess></div></div></div>

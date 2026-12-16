@@ -91,3 +91,6 @@ Keep the custom domain, scheduled workflow and original media intact. The public
 - `#mission=loophole` — Billy found a way to earn points forever. Can you fix the rules and get him to the flag?
 - `#mission=sculptor` — Turn a storm of noise into cosmic art. How much guidance is too much?
 - `#mission=pixel` — Fool a digit classifier with just 12 pixel edits. Can a friend still read the number?
+- `#mission=mountain` — Launch a probe into the fog. Can you find the deepest valley in 24 steps?
+- `#mission=compass` — Hunt a hidden word among the stars, then solve a puzzle with word arrows.
+- `#mission=forger` — Train two rivals to copy a collection of holographic stamps. Keep all four designs alive.

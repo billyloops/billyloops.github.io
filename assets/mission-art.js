@@ -1,3 +1,4 @@
+import {secondPreview} from './wave-two-art.js?v=1';
 // Small canvas illustrations. Physics and model weights only load when a mission opens.
 import {rng, dot, stroke, halo} from './loop-art.js?v=cobalt1';
 import {SIZE, toPixels} from './sketch-pixels.js';
@@ -227,6 +228,7 @@ export function drawMission(c,id,t) {
     c.restore();
   }
   else if(['loophole','sculptor','pixel'].includes(id))preview(c,id,t);
+  else if(['mountain','compass','forger'].includes(id))secondPreview(c,id,t);
   else racingScene(c,t);
 }
 export function previewCards(cards,motion){
