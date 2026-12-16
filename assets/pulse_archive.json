@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-16T11:33:41Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Show HN: I vibesweighted an AI with GPT-6.3 Astra",
+          "what_happened": "Rather than train an AI in the conventional way, I had Astra manually modify the model's weights, run the model, and then use the score of the model to readjust the weights.",
+          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
+          "source_name": "Show HN",
+          "lab_prompt": "When a language model handles show HN: I vibesweighted an AI with GPT-6.3 Astra, the next token depends on",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 81,
+          "source_url": "https://news.ycombinator.com/item?id=50914565",
+          "published_at": "2026-12-16T03:44:03Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Show HN: Entrpy – Social Memory for AI",
+          "what_happened": "Hey HN, I've been building Entrpy, a platform for storing, sharing and discovering AI memories.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Show HN",
+          "lab_prompt": "As teams respond to show HN: Entrpy – Social Memory for AI, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 67,
+          "source_url": "https://news.ycombinator.com/item?id=50907851",
+          "published_at": "2026-12-15T17:31:38Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Audit AI agents using Reactifact typed artifacts",
+          "what_happened": "A developer published Reactifact, a project providing typed artifacts and receipts designed for auditable AI agents.",
+          "why_it_matters": "Watch for adoption of typed artifacts to improve the transparency and auditability of agent workflows.",
+          "source_name": "Show HN",
+          "lab_prompt": "To make agent actions auditable using typed artifacts and receipts, the project named Reactifact provides",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=50916921",
+          "published_at": "2026-12-16T09:21:31Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Control browsers inside Scalix desktop AI workspace",
+          "what_happened": "A developer launched Scalix Desktop, an AI workspace featuring inline browser take over and bring-your-own-key support.",
+          "why_it_matters": "Watch whether inline browser take over features become standard in desktop-based AI workspaces.",
+          "source_name": "Show HN",
+          "lab_prompt": "To enable inline browser take over capabilities within a desktop AI workspace, the Scalix platform utilizes",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=50917039",
+          "published_at": "2026-12-16T09:38:27Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Recall local notes with character-verified citations",
+          "what_happened": "A developer released NoteRecall, a local-first note-taking tool featuring character-verified citations and Model Context Protocol support.",
+          "why_it_matters": "Watch if character-verified citations improve accuracy in local-first retrieval augmented generation systems.",
+          "source_name": "Show HN",
+          "lab_prompt": "To ensure accurate local-first note retrieval with character-verified citations and Model Context Protocol, NoteRecall",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 67,
+          "source_url": "https://news.ycombinator.com/item?id=50916660",
+          "published_at": "2026-12-16T08:44:08Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-16T10:38:06Z",
       "stories": [
         {
@@ -36,6 +106,23 @@
           "why_it_matters": "Watch how typed receipts change how developers trace and audit actions taken by autonomous AI agents.",
           "source_name": "Show HN",
           "lab_prompt": "To generate typed artifacts and verifiable receipts for tracking autonomous agent actions, set up a structure that",
+          "media": {
+            "page": "https://github.com/bzdvdn/reactifact",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/bzdvdn/reactifact/HEAD/docs/img/demo-web.gif"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/bzdvdn/reactifact/HEAD/docs/img/support-demo.gif"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/bzdvdn/reactifact/HEAD/docs/img/reactifact-hero-animated.gif"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/bzdvdn/reactifact/HEAD/docs/img/reactifact-hero.png"
+              }
+            ]
+          },
           "category": "AI Agents",
           "accent": "cyan",
           "impact_score": 65,
