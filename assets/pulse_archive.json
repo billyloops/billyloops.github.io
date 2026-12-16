@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-16T16:24:27Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Build a general purpose ai agent in bash",
+          "what_happened": "A developer shared a general purpose AI agent written in sixty nine lines of bash that omits search tools.",
+          "why_it_matters": "Watch whether stripping tool overhead improves raw command line agent performance in practice.",
+          "source_name": "Show HN",
+          "lab_prompt": "write a sixty nine line bash script that executes agent tasks using only",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=50918700",
+          "published_at": "2026-12-16T12:35:28Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Review github pull requests locally with ai",
+          "what_happened": "A creator built Megareviewer to run locally, placing AI code review findings directly under changed lines.",
+          "why_it_matters": "Watch how local code review harnesses change how developers parse large pull request diffs.",
+          "source_name": "Show HN",
+          "lab_prompt": "explain this pull request diff by prioritizing changes by importance and placing",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=50920936",
+          "published_at": "2026-12-16T15:20:54Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Distribute local ai models using webtorrent",
+          "what_happened": "A developer released Snowman, which loads a small local AI model via wllama and spreads via WebTorrent.",
+          "why_it_matters": "Watch if peer-to-peer distribution networks become a viable way to share browser based AI models.",
+          "source_name": "Show HN",
+          "lab_prompt": "load a local language model into browser storage and share the weights",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=50918732",
+          "published_at": "2026-12-16T12:38:48Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Automate app store keyword research with agents",
+          "what_happened": "A creator launched an AI agent designed to help iOS developers with keyword research and competitor analysis.",
+          "why_it_matters": "Watch if specialized marketing agents change how independent developers handle organic app store growth.",
+          "source_name": "Show HN",
+          "lab_prompt": "analyze app store data to generate keyword research and organic growth strategies for",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=50919011",
+          "published_at": "2026-12-16T13:02:08Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Manage api requests with a native swift client",
+          "what_happened": "A developer built Relay, a lightweight open source API client written in Swift and SwiftUI for macOS.",
+          "why_it_matters": "Watch if lightweight, ecosystem native developer utilities reduce reliance on heavier API testing suites.",
+          "source_name": "Show HN",
+          "lab_prompt": "construct an api request client in swift that handles environment variables and authentication",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 62,
+          "source_url": "https://news.ycombinator.com/item?id=50921514",
+          "published_at": "2026-12-16T16:01:11Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-16T15:29:48Z",
       "stories": [
         {
@@ -10,6 +80,17 @@
           "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
           "source_name": "Show HN",
           "lab_prompt": "As teams respond to show HN: Megareviewer – Code Review Harness, developers watch",
+          "media": {
+            "page": "https://github.com/markdorofeev/megareviewer",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/markdorofeev/megareviewer/HEAD/docs/images/t3code-174-finding.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/markdorofeev/megareviewer/HEAD/docs/images/t3code-174-tour.png"
+              }
+            ]
+          },
           "category": "AI Industry",
           "accent": "amber",
           "impact_score": 67,
