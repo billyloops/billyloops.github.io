@@ -1,4 +1,4 @@
-import { encode, validCode } from './engagement-schema.js';
+import { encode, validCode } from './engagement-schema.js?v=wave1';
 
 // Keep blank for a local-only build. Only the operator can configure a collector.
 const COLLECTOR = '';
@@ -117,7 +117,7 @@ export function initEngagement() {
   return {
     track: counts.track,
     async open() {
-      const { openStats } = await import('./engagement-view.js');
+      const { openStats } = await import('./engagement-view.js?v=wave1');
       openStats(counts);
     },
   };

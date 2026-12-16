@@ -19,8 +19,11 @@ const cues = {
   link: [[66,0,114,.084,-2], [78,24,170,.064,-5]],
   catch: [[57,0,168,.12,12], [81,25,90,.048,4,0,'triangle']],
   slide: [[69,0,91,.075,-3]],
+  coin: [[83,0,120,.064], [88,55,200,.058]],
+  spark: [[69,0,330,.042,2,-.3], [81,56,280,.033,-3,.3]],
+  badge: [[69,0,223,.07], [74,74,238,.07], [78,142,320,.054], [86,212,380,.052]],
 };
-const missions = { hand:0, racing:2, sketch:4, walk:7, playground:9, duel:12 };
+const missions = { hand:0, racing:2, sketch:4, walk:7, playground:9, duel:12, loophole:-5, sculptor:14, pixel:16 };
 const scale = [0, 2, 4, 7, 9];
 
 export function parts(kind) {
@@ -32,7 +35,7 @@ export function cueFor(el) {
   const mission = d.mission || d.launch;
   if (Object.hasOwn(missions, mission)) return ['launch', missions[mission]];
   const label = el.getAttribute('aria-label') || el.textContent.trim();
-  const key = el.id || d.walk || d.pg || d.race || d.sk || d.duel || d.card || d.cell || d.lab || d.rank || d.category || label;
+  const key = el.id || d.fx || d.walk || d.pg || d.race || d.sk || d.duel || d.card || d.cell || d.lab || d.rank || d.category || label;
   const offset = scale[Array.from(key).reduce((n, c) => n + c.charCodeAt(0), 0) % scale.length] - 4;
   if (el.type === 'range') {
     const low = Number(el.min || 0), high = Number(el.max || 100);
@@ -60,7 +63,7 @@ export function cueFor(el) {
 // Capture covers controls created after startup, including dialogs and lab tools.
 // A label forwards its click to the input. Only its committed change should sound.
 const clickable = 'a[href],button,summary,[role=button],[role=tab],[role=option],textarea,input,' +
-  '#llmCanvas,#armCanvas,#evolveCanvas,#swarmCanvas,#slamCanvas,canvas[data-net]';
+  '#llmCanvas,#armCanvas,#evolveCanvas,#swarmCanvas,#slamCanvas,canvas[data-net],.wa-stage canvas[tabindex]';
 const committed = 'input[type=range],input[type=checkbox],input[type=radio],select';
 function activate(el, play) {
   if (!el || el.matches(':disabled,[aria-disabled=true],#music,#effects,#soundToggle,#missionAudio,#alternateTrack,[data-mixer]') ||

@@ -1,5 +1,5 @@
 import { requestPlayback, releasePlayback, resumePlayback } from './playback.js';
-import { parts } from './ui-sounds.js?v=sounds1';
+import { parts } from './ui-sounds.js?v=wave1';
 // Pocket Mix shares the master volume and hero analyser with the independent lab effects.
 export const loopAudio = (() => {
   'use strict';

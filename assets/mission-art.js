@@ -2,6 +2,7 @@
 import {rng, dot, stroke, halo} from './loop-art.js?v=cobalt1';
 import {SIZE, toPixels} from './sketch-pixels.js';
 import {paint as walk, portraitReady} from './walk-art.js?v=pocket1';
+import {preview} from './wave-art.js';
 import {arena} from './duel-art.js';
 const {sin,cos,PI}=Math;
 const tau=2*PI;
@@ -225,6 +226,7 @@ export function drawMission(c,id,t) {
     arena(c,{guess:'R',pick:'L',escaped:true},.62+.29*sin(t*1.6));
     c.restore();
   }
+  else if(['loophole','sculptor','pixel'].includes(id))preview(c,id,t);
   else racingScene(c,t);
 }
 export function previewCards(cards,motion){
@@ -251,7 +253,8 @@ export function previewCards(cards,motion){
   });
   cards.forEach((card,i)=>{paint(i);observer?.observe(card)});
   const walker=cards.findIndex(card=>card.dataset.mission==='walk');
-  if(walker>=0)portraitReady.then(()=>paint(walker));
+  const bot=cards.findIndex(card=>card.dataset.mission==='loophole');
+  portraitReady.then(()=>{if(walker>=0)paint(walker);if(bot>=0)paint(bot)});
   document.addEventListener('visibilitychange',wake);
   document.addEventListener('close',wake,true);
   new MutationObserver(wake).observe(document.body,{attributeFilter:['class']});

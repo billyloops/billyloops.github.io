@@ -37,7 +37,7 @@ Open **Menu & settings → Play stats & privacy** to view or export this browser
 | Homepage | `index.html`, `assets/main.js`, `assets/studio.js` | Navigation, settings, field notes and local quick results. The animated loop is drawn by `assets/palm-loop.js` and the studies by `assets/loop-art.js`. |
 | Mechanical hand | `assets/hand.js`, `hand-rig.js`, `hand-mesh.js`, `hand-light.js` | A WebGL 2 rig uses the existing hand image for the metal finish. The fingers follow the wrist, pointer, touch and music. In WebGL 2, a tap on the hand starts the 3.68-second catch in `hand-gesture.js`. The floating loop opens Swarm. Ambient motion turns the hand and ribbon on or off together. |
 | Music | `assets/score.js` | “Midnight Drive (Pocket Mix)” fades in when the browser allows autoplay. Otherwise choose **Play music**. Mute and zero volume keep the next visit quiet. Settings offer independent music and effects, a volume slider and an alternate MP3. If the browser cannot start or interrupts playback, choose **Retry sound**. |
-| Guided missions | `assets/missions.js`, `assets/sorter.js`, `assets/racing.js`, `assets/sketch.js` | Start Playing launches Fool the Hand. The gallery and command palette also launch Neural Racing, Sketch Sense, Teach Billy to Walk, AI Playground and Human vs. AI. Each mission has Play, Discover and Engineer views. The last 30 saved summaries stay in this browser, outside full-lab backups. |
+| Guided missions | `assets/missions.js`, `assets/sorter.js`, `assets/racing.js`, `assets/sketch.js` | Start Playing launches Fool the Hand. The gallery and command palette also launch Neural Racing, Sketch Sense, Teach Billy to Walk, AI Playground, Human vs. AI, Loophole Bot, Static Sculptor and Pixel Sabotage. Each mission has Play, Discover and Engineer views. The last 30 saved summaries stay in this browser, outside full-lab backups. |
 | Quick experiments | `assets/quick-labs.js`, `assets/quick-sim.js` | Four swarm courses rotate on Mondays at midnight UTC. Version 1 links encode only a course number and spacing. Keep the v1 seed, rules and layouts stable. |
 | Full labs | `assets/lab.js`, `assets/lab-notebook.js`, `assets/lab-share.js` | Loads simulations on demand. The full notebook supports backup and restore. Quick results use separate browser storage and stay outside those backups. |
 | News | `assets/ai-pulse.js`, `assets/pulse-archive.js`, `assets/rally.js` | Current and archived stories use the same action selector. When a lab doesn't fit, a question helps visitors assess the source. |
@@ -85,3 +85,9 @@ The stored network identified 1,779 of 1,800 new drawings from the same generato
 - Test audio, saving a PNG and both clip shapes on a physical phone. Clip export requires canvas stream capture and a compatible MediaRecorder format. A visitor’s prompt can appear in a shared full-lab link. Saved notes stay private.
 
 Keep the custom domain, scheduled workflow and original media intact. The public contact destinations are [@billyloopsdev](https://x.com/billyloopsdev) and [billy@billyloops.com](mailto:billy@billyloops.com).
+
+## Wave 1
+
+- `#mission=loophole` — Billy found a way to earn points forever. Can you fix the rules and get him to the flag?
+- `#mission=sculptor` — Turn a storm of noise into cosmic art. How much guidance is too much?
+- `#mission=pixel` — Fool a digit classifier with just 12 pixel edits. Can a friend still read the number?

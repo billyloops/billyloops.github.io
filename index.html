@@ -58,12 +58,12 @@
     <link rel="preload" href="assets/hand-rest.webp" as="image" fetchpriority="high" />
     <link rel="preload" href="assets/loop-first.webp?v=cobalt1" as="image" />
     <link rel="preload" href="assets/fonts/fraunces-italic-subset.ttf?v=play1" as="font" type="font/ttf" crossorigin />
-    <link rel="modulepreload" href="assets/main.js?v=sounds1" />
-    <link rel="modulepreload" href="assets/studio.js?v=sounds1" />
+    <link rel="modulepreload" href="assets/main.js?v=wave1" />
+    <link rel="modulepreload" href="assets/studio.js?v=wave1" />
     <link rel="modulepreload" href="assets/loop-art.js?v=cobalt1" />
     <link rel="modulepreload" href="assets/palm-loop.js?v=palm1" />
     <link rel="modulepreload" href="assets/quick-labs.js?v=missions4" />
-    <link rel="modulepreload" href="assets/score.js?v=sounds1" />
+    <link rel="modulepreload" href="assets/score.js?v=wave1" />
     <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="assets/base.css?v=prism-hoodie1" />
     <link rel="stylesheet" href="assets/studio.css?v=pocket-gesture1" />
@@ -92,6 +92,7 @@
     <link rel="stylesheet" href="assets/walk.css?v=1" />
     <link rel="stylesheet" href="assets/playground.css?v=1" />
     <link rel="stylesheet" href="assets/duel.css?v=1" />
+    <link rel="stylesheet" href="assets/wave.css?v=1" />
     <link rel="stylesheet" href="assets/mission-cards.css?v=1" />
   </head>
   <body>
@@ -272,6 +273,36 @@
               <span class="mission-info">
                 <strong>Human vs. AI</strong>
                 <span>A scanner learns your moves. Can you slip past it five times in nine rounds?</span>
+              </span>
+              <span class="mission-launch" aria-hidden="true"><svg><use href="#play" /></svg></span>
+            </a>
+            <a class="mission-card" href="#mission=loophole" data-mission="loophole" aria-haspopup="dialog">
+              <canvas width="960" height="420" aria-hidden="true"></canvas>
+              <span class="mission-chip">07 &nbsp; Reward hacking</span>
+              <span class="mission-check" hidden>✓ Saved</span>
+              <span class="mission-info">
+                <strong>Loophole Bot</strong>
+                <span>Billy found a way to earn points forever. Can you fix the rules and get him to the flag?</span>
+              </span>
+              <span class="mission-launch" aria-hidden="true"><svg><use href="#play" /></svg></span>
+            </a>
+            <a class="mission-card" href="#mission=sculptor" data-mission="sculptor" aria-haspopup="dialog">
+              <canvas width="960" height="420" aria-hidden="true"></canvas>
+              <span class="mission-chip">08 &nbsp; Diffusion</span>
+              <span class="mission-check" hidden>✓ Saved</span>
+              <span class="mission-info">
+                <strong>Static Sculptor</strong>
+                <span>Turn a storm of noise into cosmic art. How much guidance is too much?</span>
+              </span>
+              <span class="mission-launch" aria-hidden="true"><svg><use href="#play" /></svg></span>
+            </a>
+            <a class="mission-card" href="#mission=pixel" data-mission="pixel" aria-haspopup="dialog">
+              <canvas width="960" height="420" aria-hidden="true"></canvas>
+              <span class="mission-chip">09 &nbsp; Computer vision</span>
+              <span class="mission-check" hidden>✓ Saved</span>
+              <span class="mission-info">
+                <strong>Pixel Sabotage</strong>
+                <span>Fool a digit classifier with just 12 pixel edits. Can a friend still read the number?</span>
               </span>
               <span class="mission-launch" aria-hidden="true"><svg><use href="#play" /></svg></span>
             </a>
@@ -1065,6 +1096,6 @@
     </dialog>
 
     <div id="toast" role="status" aria-live="polite" class="toast"></div>
-    <script type="module" src="assets/main.js?v=sounds1"></script>
+    <script type="module" src="assets/main.js?v=wave1"></script>
   </body>
 </html>

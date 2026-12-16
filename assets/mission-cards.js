@@ -1,9 +1,12 @@
 import {copyText} from './clipboard.js';
-import {drawMission} from './mission-art.js?v=4';
+import {drawMission} from './mission-art.js?v=wave1';
 import {portraitReady} from './walk-art.js?v=pocket1';
 
 // Keep challenge URLs independent of the current query, settings and notebook.
 const missions = {
+  loophole: ['07', '#ffda73', 'Can you fix Billy’s reward loop?'],
+  sculptor: ['08', '#bfa2ff', 'What will you pull out of static?'],
+  pixel: ['09', '#ff98c3', 'Can you fool it in fewer edits?'],
   hand:       ['01', '#78dfff', 'Can you fool the hand?'],
   racing:     ['02', '#d3adff', 'Can you outdrive my AI?'],
   sketch:     ['03', '#71f8c8', 'Can you fool the sketch model?'],
@@ -224,6 +227,6 @@ export function openResultCard({id,title,summary,onShare}) {
       },'image/png');
     } catch {unavailable();}
   };
-  Promise.all([document.fonts?.ready,id==='walk' && portraitReady]).then(render,render);
+  Promise.all([document.fonts?.ready,(id==='walk'||id==='loophole') && portraitReady]).then(render,render);
   return dialog;
 }

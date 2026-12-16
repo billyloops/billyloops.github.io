@@ -2,6 +2,7 @@
 export const missions = {
   hand: 'Fool the Hand', racing: 'Neural Racing', sketch: 'Sketch Sense',
   walk: 'Teach Billy to Walk', playground: 'AI Playground', duel: 'Human vs. AI',
+  loophole: 'Loophole Bot', sculptor: 'Static Sculptor', pixel: 'Pixel Sabotage',
 };
 export const labs = {
   llm: 'Next word', swarm: 'Swarm', evolve: 'Evolution', slam: 'Mapping', arm: 'Robot arm',

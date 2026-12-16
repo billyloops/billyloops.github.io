@@ -1,13 +1,16 @@
 import { copyText } from './clipboard.js';
-import { previewCards } from './mission-art.js?v=4';
+import { previewCards } from './mission-art.js?v=wave1';
 
 const catalog = {
+  loophole: { title: 'Loophole Bot', tone: 4, next: 'sculptor', load: () => import('./loophole.js?v=1') },
+  sculptor: { title: 'Static Sculptor', tone: 3, next: 'pixel', load: () => import('./sculptor.js?v=1') },
+  pixel: { title: 'Pixel Sabotage', tone: 1, next: 'hand', load: () => import('./pixel.js?v=1') },
   hand: { title: 'Fool the Hand', tone: 1, next: 'racing', load: () => import('./sorter.js?v=2') },
   racing: { title: 'Neural Racing', tone: 2, next: 'sketch', load: () => import('./racing.js?v=3') },
   sketch: { title: 'Sketch Sense', tone: 3, next: 'walk', load: () => import('./sketch.js?v=3') },
   walk: { title: 'Teach Billy to Walk', tone: 4, next: 'playground', load: () => import('./walk.js?v=2') },
   playground: { title: 'AI Playground', tone: 1, next: 'duel', load: () => import('./playground.js?v=1') },
-  duel: { title: 'Human vs. AI', tone: 2, next: 'hand', load: () => import('./duel.js?v=1') },
+  duel: { title: 'Human vs. AI', tone: 2, next: 'loophole', load: () => import('./duel.js?v=1') },
 };
 const storageKey = 'billyloops.missions.v1';
 export function readMission(hash) {
@@ -22,7 +25,7 @@ export function recentMissions(rows) {
     typeof row.summary === 'string' && row.summary.trim() && row.summary.length <= 500).slice(0, 30);
 }
 
-export function initMissions({motion, sound, toggleSound, onChange, openFull, track = () => {}}) {
+export function initMissions({motion, sound, effect = () => {}, toggleSound, onChange, openFull, track = () => {}}) {
   const by = id => document.getElementById(id);
   const dialog = by('mission'), root = by('missionBody'), journal = by('journal');
   const tabs = [...dialog.querySelectorAll('[data-view]')];
@@ -48,7 +51,7 @@ export function initMissions({motion, sound, toggleSound, onChange, openFull, tr
   async function share(entry,trigger) {
     trigger.setAttribute('aria-busy','true');
     try {
-      const {openResultCard} = await import('./mission-cards.js?v=2');
+      const {openResultCard} = await import('./mission-cards.js?v=wave1');
       if (!trigger.closest('dialog[open]') || trigger.closest('[hidden]')) return;
       openResultCard({...entry,title:catalog[entry.id].title,
         onShare: action => track('share',entry.id,action)});
@@ -168,7 +171,7 @@ export function initMissions({motion, sound, toggleSound, onChange, openFull, tr
       if (ticket !== generation || !dialog.open) return;
       root.replaceChildren();
       mission = module.mount(root, {
-        motion, save, complete, sound: () => sound(details.tone),
+        motion, save, complete, effect, sound: () => sound(details.tone),
         go: mode => select(mode, true),
         next: () => start(details.next, source),
         full() {

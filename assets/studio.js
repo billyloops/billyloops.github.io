@@ -1,11 +1,11 @@
 import {advanceCatch, cancelCatch, startCatch} from './hand-gesture.js?v=palm1';
 import { createPocketBilly } from './pocket-billy.js';
-import { initMixer } from './mixer.js?v=sounds1';
-import { bindSounds } from './ui-sounds.js?v=sounds1';
+import { initMixer } from './mixer.js?v=wave1';
+import { bindSounds } from './ui-sounds.js?v=wave1';
 import { initQuickLabs } from './quick-labs.js?v=missions4';
 import { seedArt } from './palm-loop.js?v=palm1';
 import { colors, thumb } from './loop-art.js?v=cobalt1';
-import { loopAudio as audio } from './score.js?v=sounds1';
+import { loopAudio as audio } from './score.js?v=wave1';
 import { copyText } from './clipboard.js';
 
 const $ = (s) => document.querySelector(s),
