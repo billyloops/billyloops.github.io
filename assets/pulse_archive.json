@@ -1,7 +1,7 @@
 {
   "editions": [
     {
-      "updated_at": "2026-12-16T19:29:05Z",
+      "updated_at": "2026-12-16T20:25:27Z",
       "stories": [
         {
           "rank": 1,
@@ -31,11 +31,109 @@
         },
         {
           "rank": 3,
+          "headline": "Automate software factories from tickets to production",
+          "what_happened": "A developer shared Autopilot, an open-source software factory designed to handle tasks ranging from processing a ticket all the way to production deployment.",
+          "why_it_matters": "Watch for adoption of end-to-end open-source pipelines in automated software engineering workflows.",
+          "source_name": "Show HN",
+          "lab_prompt": "Define the pipeline steps required to take a software ticket directly to production",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=50923999",
+          "published_at": "2026-12-16T18:46:52Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Show HN: Simmer, keep agents running on a closed MacBook without cooking it",
+          "what_happened": "I work from a MacBook Air and travel a lot for work.",
+          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+          "source_name": "Show HN",
+          "lab_prompt": "When an AI agent works on simmer, keep agents running on a closed MacBook without cooking it, it still needs",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 66,
+          "source_url": "https://news.ycombinator.com/item?id=50923714",
+          "published_at": "2026-12-16T18:28:42Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Monitor ai coding agent spend with a dashboard",
+          "what_happened": "A developer published Tokenkitty, a self-hosted dashboard designed to track expenses associated with running artificial intelligence coding agents.",
+          "why_it_matters": "Watch for increased demand for local cost-monitoring tools as agent usage scales across teams.",
+          "source_name": "Show HN",
+          "lab_prompt": "Calculate the cumulative token spend across multiple distinct coding agent sessions using",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 62,
+          "source_url": "https://news.ycombinator.com/item?id=50920502",
+          "published_at": "2026-12-16T14:50:56Z"
+        }
+      ]
+    },
+    {
+      "updated_at": "2026-12-16T19:29:05Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Show HN: Track what all your AI agents did in one feed",
+          "what_happened": "I run a bunch of agents: Claude Code, Codex, a couple of Grok Bots, ChatGPT, Muse.",
+          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+          "source_name": "Show HN",
+          "lab_prompt": "When an AI agent works on show HN: Track what all your AI agents did in one feed, it still needs",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 67,
+          "source_url": "https://news.ycombinator.com/item?id=50924067",
+          "published_at": "2026-12-16T18:51:10Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Show HN: Megareviewer – Code Review Harness",
+          "what_happened": "Hey folks, I’ve struggled a lot at my job with everyday reviews of 1k+ LOC PRs.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Show HN",
+          "lab_prompt": "As teams respond to show HN: Megareviewer – Code Review Harness, developers watch",
+          "media": {
+            "page": "https://github.com/markdorofeev/megareviewer",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/markdorofeev/megareviewer/HEAD/docs/images/t3code-174-finding.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/markdorofeev/megareviewer/HEAD/docs/images/t3code-174-tour.png"
+              }
+            ]
+          },
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 67,
+          "source_url": "https://news.ycombinator.com/item?id=50920936",
+          "published_at": "2026-12-16T15:20:54Z"
+        },
+        {
+          "rank": 3,
           "headline": "Build software automatically from ticket to production",
           "what_happened": "An author published Autopilot, an open-source AI software factory designed to handle development tasks starting from a ticket and moving all the way through to production.",
           "why_it_matters": "Watch how open-source software factories handle end-to-end deployment tasks without human intervention.",
           "source_name": "Show HN",
           "lab_prompt": "Design an automated software factory pipeline that takes a product ticket and deploys code to",
+          "media": {
+            "page": "https://github.com/skill-hub-xyz/autopilot-oss",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/skill-hub-xyz/autopilot-oss/HEAD/docs/screenshots/home.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/skill-hub-xyz/autopilot-oss/HEAD/docs/screenshots/run.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/skill-hub-xyz/autopilot-oss/HEAD/docs/screenshots/ticket.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/skill-hub-xyz/autopilot-oss/HEAD/docs/screenshots/development.png"
+              }
+            ]
+          },
           "category": "AI Agents",
           "accent": "cyan",
           "impact_score": 80,
@@ -62,6 +160,14 @@
           "why_it_matters": "Watch for increased adoption of local cost-monitoring utilities as teams scale their usage of AI coding assistants.",
           "source_name": "Show HN",
           "lab_prompt": "Build a self-hosted dashboard application that tracks and visualizes token usage and spend for",
+          "media": {
+            "page": "https://github.com/tokenkitty/tokenkitty",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/tokenkitty/tokenkitty/HEAD/assets/demo/tokenkitty-demo.gif"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 72,
