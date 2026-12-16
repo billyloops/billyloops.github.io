@@ -1,5 +1,15 @@
 [
   {
+    "loop_number": 77,
+    "updated_at": "2026-12-16T19:29:07Z",
+    "category": "AI Models",
+    "headline": "A new AI model that reads and compresses neural network weights",
+    "builder_note": "Theta takes weights from open-source models and encodes them directly. It's a neat way to study how AI models are built by looking under the hood.",
+    "source_label": "Hugging Face Papers",
+    "source_url": "https://huggingface.co/papers/2612.25075",
+    "engine": "gemini-2-pass-loop"
+  },
+  {
     "loop_number": 76,
     "updated_at": "2026-12-16T18:28:45Z",
     "category": "AI Models",
@@ -287,16 +297,6 @@
     "builder_note": "An agent edited trained models without gradients to correct drug effect predictions in a simulated ICU, showing how models might fix themselves.",
     "source_label": "Hugging Face Papers",
     "source_url": "https://huggingface.co/papers/2612.13763",
-    "engine": "gemini-2-pass-loop"
-  },
-  {
-    "loop_number": 47,
-    "updated_at": "2026-12-14T23:04:52Z",
-    "category": "Open Models",
-    "headline": "Config2Weights skips training by generating model weights directly",
-    "builder_note": "It turns architecture settings into ready-to-use model weights. It is a neat way to bypass costly training from scratch.",
-    "source_label": "Hugging Face Papers",
-    "source_url": "https://huggingface.co/papers/2612.18451",
     "engine": "gemini-2-pass-loop"
   }
 ]

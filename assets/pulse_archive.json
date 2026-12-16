@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-16T19:29:05Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Show HN: Track what all your AI agents did in one feed",
+          "what_happened": "I run a bunch of agents: Claude Code, Codex, a couple of Grok Bots, ChatGPT, Muse.",
+          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+          "source_name": "Show HN",
+          "lab_prompt": "When an AI agent works on show HN: Track what all your AI agents did in one feed, it still needs",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 67,
+          "source_url": "https://news.ycombinator.com/item?id=50924067",
+          "published_at": "2026-12-16T18:51:10Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Show HN: Megareviewer – Code Review Harness",
+          "what_happened": "Hey folks, I’ve struggled a lot at my job with everyday reviews of 1k+ LOC PRs.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Show HN",
+          "lab_prompt": "As teams respond to show HN: Megareviewer – Code Review Harness, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 67,
+          "source_url": "https://news.ycombinator.com/item?id=50920936",
+          "published_at": "2026-12-16T15:20:54Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Build software automatically from ticket to production",
+          "what_happened": "An author published Autopilot, an open-source AI software factory designed to handle development tasks starting from a ticket and moving all the way through to production.",
+          "why_it_matters": "Watch how open-source software factories handle end-to-end deployment tasks without human intervention.",
+          "source_name": "Show HN",
+          "lab_prompt": "Design an automated software factory pipeline that takes a product ticket and deploys code to",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 80,
+          "source_url": "https://news.ycombinator.com/item?id=50923999",
+          "published_at": "2026-12-16T18:46:52Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Provide login-free notes specifically for ai agents",
+          "what_happened": "A creator shared Notedux MCP, a utility designed to provide login-free note-taking capabilities directly accessible to AI agents.",
+          "why_it_matters": "Watch for how specialized Model Context Protocol servers improve agent memory persistence during local tasks.",
+          "source_name": "Show HN",
+          "lab_prompt": "Configure a Model Context Protocol server that provides login-free note storage for AI agents to",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=50923536",
+          "published_at": "2026-12-16T18:18:29Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Monitor ai coding agent spend with self-hosted dashboards",
+          "what_happened": "A developer introduced Tokenkitty, a self-hosted dashboard designed to track and display expenses incurred by AI coding agents.",
+          "why_it_matters": "Watch for increased adoption of local cost-monitoring utilities as teams scale their usage of AI coding assistants.",
+          "source_name": "Show HN",
+          "lab_prompt": "Build a self-hosted dashboard application that tracks and visualizes token usage and spend for",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=50920502",
+          "published_at": "2026-12-16T14:50:56Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-16T18:28:43Z",
       "stories": [
         {
@@ -23,6 +93,14 @@
           "why_it_matters": "Watch for user adoption trends across desktop environments as agent features expand beyond web interfaces.",
           "source_name": "The Verge",
           "lab_prompt": "Describe the core capabilities of the Muse AI agent and how its new Windows application functions by",
+          "media": {
+            "page": "https://www.theverge.com/games/1056824/meta-muse-windows-app",
+            "slides": [
+              {
+                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/apps.13769.14325599819234386.7ff47740-58c6-4e2e-b03b-aee3db111d92.ee4f1b8e-8e09-41d8-9e3e-f888dec85289.jpeg?quality=90&strip=all&crop=0%2C3.4613147178592%2C100%2C93.077370564282&w=1200"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 75,
@@ -36,6 +114,14 @@
           "why_it_matters": "Watch for similar publisher agreements that shape how training datasets are legally sourced for future foundational models.",
           "source_name": "The Verge",
           "lab_prompt": "Summarize the terms and implications of the multiyear AI content licensing agreement between The New York Times and Google by",
+          "media": {
+            "page": "https://www.theverge.com/tech/1056950/nyt-google-ai-licensing-deal",
+            "slides": [
+              {
+                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2257008161.jpg?quality=90&strip=all&crop=0%2C10.735416741667%2C100%2C78.529166516666&w=1200"
+              }
+            ]
+          },
           "category": "AI Industry",
           "accent": "amber",
           "impact_score": 80,
@@ -49,6 +135,14 @@
           "why_it_matters": "Watch whether other creative software suites adopt opt-out controls for embedded generative features.",
           "source_name": "The Verge",
           "lab_prompt": "Detail how the new setting in Photoshop and Lightroom lets users block generative AI features by",
+          "media": {
+            "page": "https://www.theverge.com/tech/1057449/adobe-photoshop-lightroom-disable-generative-ai",
+            "slides": [
+              {
+                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/GenAI_Setting_Hero.png?quality=90&strip=all&crop=14.571%2C0%2C83.658%2C100&w=1200"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 70,
@@ -62,6 +156,14 @@
           "why_it_matters": "Watch for incident post-mortems detailing how organizations secure infrastructure against automated threats.",
           "source_name": "TechCrunch",
           "lab_prompt": "Analyze the reported connection between automated cyberattacks and enterprise infrastructure outages based on",
+          "media": {
+            "page": "https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/",
+            "slides": [
+              {
+                "url": "https://techcrunch.com/wp-content/uploads/2026/12/allstate.jpg?resize=1200,628"
+              }
+            ]
+          },
           "category": "AI Industry",
           "accent": "amber",
           "impact_score": 85,

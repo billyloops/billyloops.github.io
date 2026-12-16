@@ -1,117 +1,121 @@
 {
-  "updated_at": "2026-12-16T18:28:43Z",
+  "updated_at": "2026-12-16T19:29:05Z",
   "next_scan_at": "2026-12-17T00:17:00Z",
-  "edition_theme": "Recent updates cover new cyber defense models, platform apps, publisher deals, and app controls.",
+  "edition_theme": "Developers share new local tools to track, review, and manage AI agent workflows.",
   "stories": [
     {
       "rank": 1,
-      "headline": "Google announces Gemini Titanium frontier cyber defense model",
-      "what_happened": "Google AI reported the release of Gemini Titanium, described as a frontier cybersecurity model offering state-of-the-art performance for cyber defense.",
-      "why_it_matters": "Watch for adoption metrics in security operations to see how frontier models handle specialized defense tasks.",
-      "category": "AI Models",
-      "impact_score": 82,
-      "lab_prompt": "Explain how Gemini Titanium approaches frontier cybersecurity tasks compared to standard language models by",
-      "accent": "cobalt",
+      "category": "AI Agents",
+      "headline": "Show HN: Track what all your AI agents did in one feed",
+      "what_happened": "I run a bunch of agents: Claude Code, Codex, a couple of Grok Bots, ChatGPT, Muse.",
+      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+      "impact_score": 67,
+      "lab_prompt": "When an AI agent works on show HN: Track what all your AI agents did in one feed, it still needs",
+      "accent": "cyan",
       "status": "new",
-      "source_name": "Google AI",
-      "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
-      "published_at": "2026-12-16T16:00:00Z",
-      "age_hours": 2.4786
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50924067",
+      "published_at": "2026-12-16T18:51:10Z",
+      "age_hours": 0.6319
     },
     {
       "rank": 2,
-      "headline": "Meta rolls out Muse AI Windows desktop app",
-      "what_happened": "Meta is rolling out a Windows application for its Muse AI agent on the Microsoft Store, following an earlier Mac release.",
-      "why_it_matters": "Watch for user adoption trends across desktop environments as agent features expand beyond web interfaces.",
-      "category": "AI Tools",
-      "impact_score": 75,
-      "lab_prompt": "Describe the core capabilities of the Muse AI agent and how its new Windows application functions by",
-      "accent": "emerald",
+      "category": "AI Industry",
+      "headline": "Show HN: Megareviewer – Code Review Harness",
+      "what_happened": "Hey folks, I’ve struggled a lot at my job with everyday reviews of 1k+ LOC PRs.",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "impact_score": 67,
+      "lab_prompt": "As teams respond to show HN: Megareviewer – Code Review Harness, developers watch",
+      "accent": "amber",
       "status": "new",
-      "source_name": "The Verge",
-      "source_url": "https://www.theverge.com/games/1056824/meta-muse-windows-app",
-      "published_at": "2026-12-15T18:46:25Z",
-      "age_hours": 23.7049,
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50920936",
+      "published_at": "2026-12-16T15:20:54Z",
+      "age_hours": 4.1363,
       "media": {
-        "page": "https://www.theverge.com/games/1056824/meta-muse-windows-app",
+        "page": "https://github.com/markdorofeev/megareviewer",
         "slides": [
           {
-            "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/apps.13769.14325599819234386.7ff47740-58c6-4e2e-b03b-aee3db111d92.ee4f1b8e-8e09-41d8-9e3e-f888dec85289.jpeg?quality=90&strip=all&crop=0%2C3.4613147178592%2C100%2C93.077370564282&w=1200"
+            "url": "https://raw.githubusercontent.com/markdorofeev/megareviewer/HEAD/docs/images/t3code-174-finding.png"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/markdorofeev/megareviewer/HEAD/docs/images/t3code-174-tour.png"
           }
         ]
       }
     },
     {
       "rank": 3,
-      "headline": "The New York Times signs Google AI licensing deal",
-      "what_happened": "The New York Times reached a multiyear agreement allowing Google to train AI models on its articles and display excerpts in AI products.",
-      "why_it_matters": "Watch for similar publisher agreements that shape how training datasets are legally sourced for future foundational models.",
-      "category": "AI Industry",
+      "headline": "Build software automatically from ticket to production",
+      "what_happened": "An author published Autopilot, an open-source AI software factory designed to handle development tasks starting from a ticket and moving all the way through to production.",
+      "why_it_matters": "Watch how open-source software factories handle end-to-end deployment tasks without human intervention.",
+      "category": "AI Agents",
       "impact_score": 80,
-      "lab_prompt": "Summarize the terms and implications of the multiyear AI content licensing agreement between The New York Times and Google by",
-      "accent": "amber",
+      "lab_prompt": "Design an automated software factory pipeline that takes a product ticket and deploys code to",
+      "accent": "cyan",
       "status": "new",
-      "source_name": "The Verge",
-      "source_url": "https://www.theverge.com/tech/1056950/nyt-google-ai-licensing-deal",
-      "published_at": "2026-12-15T21:09:49Z",
-      "age_hours": 21.315,
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50923999",
+      "published_at": "2026-12-16T18:46:52Z",
+      "age_hours": 0.7036,
       "media": {
-        "page": "https://www.theverge.com/tech/1056950/nyt-google-ai-licensing-deal",
+        "page": "https://github.com/skill-hub-xyz/autopilot-oss",
         "slides": [
           {
-            "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2257008161.jpg?quality=90&strip=all&crop=0%2C10.735416741667%2C100%2C78.529166516666&w=1200"
+            "url": "https://raw.githubusercontent.com/skill-hub-xyz/autopilot-oss/HEAD/docs/screenshots/home.png"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/skill-hub-xyz/autopilot-oss/HEAD/docs/screenshots/run.png"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/skill-hub-xyz/autopilot-oss/HEAD/docs/screenshots/ticket.png"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/skill-hub-xyz/autopilot-oss/HEAD/docs/screenshots/development.png"
           }
         ]
       }
     },
     {
       "rank": 4,
-      "headline": "Adobe adds toggle to disable Creative Cloud generative AI",
-      "what_happened": "Adobe is introducing a new setting in Photoshop and Lightroom that allows users to turn off all generative AI features across Creative Cloud.",
-      "why_it_matters": "Watch whether other creative software suites adopt opt-out controls for embedded generative features.",
+      "headline": "Provide login-free notes specifically for ai agents",
+      "what_happened": "A creator shared Notedux MCP, a utility designed to provide login-free note-taking capabilities directly accessible to AI agents.",
+      "why_it_matters": "Watch for how specialized Model Context Protocol servers improve agent memory persistence during local tasks.",
       "category": "AI Tools",
       "impact_score": 70,
-      "lab_prompt": "Detail how the new setting in Photoshop and Lightroom lets users block generative AI features by",
+      "lab_prompt": "Configure a Model Context Protocol server that provides login-free note storage for AI agents to",
       "accent": "emerald",
       "status": "new",
-      "source_name": "The Verge",
-      "source_url": "https://www.theverge.com/tech/1057449/adobe-photoshop-lightroom-disable-generative-ai",
-      "published_at": "2026-12-16T15:45:27Z",
-      "age_hours": 2.7211,
-      "media": {
-        "page": "https://www.theverge.com/tech/1057449/adobe-photoshop-lightroom-disable-generative-ai",
-        "slides": [
-          {
-            "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/GenAI_Setting_Hero.png?quality=90&strip=all&crop=14.571%2C0%2C83.658%2C100&w=1200"
-          }
-        ]
-      }
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50923536",
+      "published_at": "2026-12-16T18:18:29Z",
+      "age_hours": 1.1766
     },
     {
       "rank": 5,
-      "headline": "Allstate attributes tech outage to AI-driven cyberattacks",
-      "what_happened": "Insurance giant Allstate stated that a massive tech outage was caused by AI-driven cyberattacks while continuing to investigate the full incident scope.",
-      "why_it_matters": "Watch for incident post-mortems detailing how organizations secure infrastructure against automated threats.",
-      "category": "AI Industry",
-      "impact_score": 85,
-      "lab_prompt": "Analyze the reported connection between automated cyberattacks and enterprise infrastructure outages based on",
-      "accent": "amber",
+      "headline": "Monitor ai coding agent spend with self-hosted dashboards",
+      "what_happened": "A developer introduced Tokenkitty, a self-hosted dashboard designed to track and display expenses incurred by AI coding agents.",
+      "why_it_matters": "Watch for increased adoption of local cost-monitoring utilities as teams scale their usage of AI coding assistants.",
+      "category": "AI Tools",
+      "impact_score": 72,
+      "lab_prompt": "Build a self-hosted dashboard application that tracks and visualizes token usage and spend for",
+      "accent": "emerald",
       "status": "new",
-      "source_name": "TechCrunch",
-      "source_url": "https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/",
-      "published_at": "2026-12-15T23:48:41Z",
-      "age_hours": 18.6672,
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50920502",
+      "published_at": "2026-12-16T14:50:56Z",
+      "age_hours": 4.6358,
       "media": {
-        "page": "https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/",
+        "page": "https://github.com/tokenkitty/tokenkitty",
         "slides": [
           {
-            "url": "https://techcrunch.com/wp-content/uploads/2026/12/allstate.jpg?resize=1200,628"
+            "url": "https://raw.githubusercontent.com/tokenkitty/tokenkitty/HEAD/assets/demo/tokenkitty-demo.gif"
           }
         ]
       }
     }
   ],
   "meta": {
-    "source_hash": "3c774d82f7c2a18fe51fe7920122a7798f1f0f9eb1122e8a31dd4e463a44848d"
+    "source_hash": "4d9acbd4a6aa4175e585e7bdbfe0fe4b2d89387e8123b4f17a88fe4049c0a4b7"
   }
 }
