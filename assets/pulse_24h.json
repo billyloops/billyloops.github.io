@@ -1,37 +1,22 @@
 {
-  "updated_at": "2026-12-16T01:53:20Z",
+  "updated_at": "2026-12-16T03:30:01Z",
   "next_scan_at": "2026-12-16T06:17:00Z",
-  "edition_theme": "Developers share new local security scanners and offline voice tools for AI builders.",
+  "edition_theme": "Explore new local AI scanners, memory sync tools, and offline voice applications.",
   "stories": [
     {
       "rank": 1,
-      "headline": "Share AI memories across different chat assistants",
-      "what_happened": "A developer released an early alpha platform called Entrpy that connects ChatGPT and Claude via the Model Context Protocol to share stored memories.",
-      "why_it_matters": "Watch if cross-client memory sync becomes a standard way to maintain context across different AI tools.",
+      "headline": "Scan code locally with kavach ai security tool",
+      "what_happened": "A developer shared Kavach AI, an open-source local security scanner using AST and taint analysis to generate git patches without cloud uploads.",
+      "why_it_matters": "Watch if local-first security tools can reduce false positives in continuous integration pipelines.",
       "category": "AI Tools",
-      "impact_score": 65,
-      "lab_prompt": "To build a shared memory layer that connects multiple chat assistants using the model context protocol, you should",
+      "impact_score": 75,
+      "lab_prompt": "write a python function that parses abstract syntax trees and checks for cross-file taint",
       "accent": "emerald",
-      "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50907851",
-      "published_at": "2026-12-15T17:31:38Z",
-      "age_hours": 8.3616
-    },
-    {
-      "rank": 2,
-      "headline": "Scan code locally with a new security tool",
-      "what_happened": "A developer built Kavach AI, a local static application security testing tool designed to generate git patches without uploading source code.",
-      "why_it_matters": "Local AST scanning changes practice by keeping sensitive source code off external cloud servers during security reviews.",
-      "category": "AI Tools",
-      "impact_score": 70,
-      "lab_prompt": "To run a local abstract syntax tree security scanner that generates automated patch files without uploading code, start by",
-      "accent": "emerald",
-      "status": "new",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50906837",
       "published_at": "2026-12-15T16:23:46Z",
-      "age_hours": 9.4927,
+      "age_hours": 11.1041,
       "media": {
         "page": "https://github.com/rajrajak99/kavach-ai",
         "slides": [
@@ -45,60 +30,78 @@
       }
     },
     {
-      "rank": 3,
-      "headline": "Run offline proximity chat with AI agents",
-      "what_happened": "An iOS application called Voxima uses ultra-wideband and Bluetooth Low Energy to run offline proximity chat and match users via a local model.",
-      "why_it_matters": "Watch how offline hardware protocols enable peer-to-peer AI matching without requiring an active internet connection.",
+      "rank": 2,
+      "headline": "Share memories across chatgpt and claude",
+      "what_happened": "A solo developer introduced Entrpy, an early alpha platform connecting ChatGPT and Claude via MCP to share memories.",
+      "why_it_matters": "Watch how model context protocol implementations enable persistent shared memory across different chat assistants.",
       "category": "AI Tools",
-      "impact_score": 62,
-      "lab_prompt": "To match user profiles locally using offline wireless protocols and onboard AI agents on mobile devices, you need to",
+      "impact_score": 70,
+      "lab_prompt": "implement a model context protocol server that stores and retrieves shared user memories across",
       "accent": "emerald",
-      "status": "new",
+      "status": "holding",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50910989",
-      "published_at": "2026-12-15T21:27:26Z",
-      "age_hours": 4.4316
+      "source_url": "https://news.ycombinator.com/item?id=50907851",
+      "published_at": "2026-12-15T17:31:38Z",
+      "age_hours": 9.973
+    },
+    {
+      "rank": 3,
+      "headline": "Train with five artificial intelligence coaches",
+      "what_happened": "A developer showcased Momentum, a training application managed by a team of five artificial intelligence coaches.",
+      "why_it_matters": "Watch whether multi-agent coaching systems improve personalized training plans compared to single models.",
+      "category": "AI Agents",
+      "impact_score": 65,
+      "lab_prompt": "simulate a team of five coaching agents that analyze workout data and provide coordinated",
+      "accent": "cyan",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50910607",
+      "published_at": "2026-12-15T20:56:14Z",
+      "age_hours": 6.563
     },
     {
       "rank": 4,
-      "headline": "Edit talking videos with local AI software",
-      "what_happened": "A developer published Hubnx Video, a free and open-source editor for talking videos powered by local artificial intelligence.",
-      "why_it_matters": "Local video editing tools give creators a free way to process media entirely on their own hardware.",
+      "headline": "Review artificial intelligence generated code effectively",
+      "what_happened": "A creator published Purr, a dedicated review tool designed specifically for checking code generated by artificial intelligence models.",
+      "why_it_matters": "Watch if dedicated review interfaces catch distinct bugs that standard linters miss in generated code.",
       "category": "AI Tools",
-      "impact_score": 60,
-      "lab_prompt": "To build an open-source video editor that processes talking head footage using local AI models, developers must implement",
+      "impact_score": 62,
+      "lab_prompt": "analyze this generated code snippet and list potential logic errors edge cases and security",
       "accent": "emerald",
       "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50909662",
-      "published_at": "2026-12-15T19:41:30Z",
-      "age_hours": 6.1972,
+      "source_url": "https://news.ycombinator.com/item?id=50908330",
+      "published_at": "2026-12-15T18:02:28Z",
+      "age_hours": 9.4591,
       "media": {
-        "page": "https://github.com/hubnx/video",
+        "page": "https://github.com/tautvilas/purr",
         "slides": [
           {
-            "url": "https://raw.githubusercontent.com/hubnx/video/HEAD/site/public/screens/clean-up-light.webp"
+            "url": "https://raw.githubusercontent.com/tautvilas/purr/HEAD/assets/screenshots/explain-dark.png"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/tautvilas/purr/HEAD/assets/screenshots/hide-removed-light.png"
           }
         ]
       }
     },
     {
       "rank": 5,
-      "headline": "Train with a team of AI coaches",
-      "what_happened": "A developer launched Momentum, a training application operated by a team of five artificial intelligence coaches.",
-      "why_it_matters": "Watch whether multi-agent coaching systems improve personalized training outcomes compared to single assistants.",
-      "category": "AI Agents",
-      "impact_score": 64,
-      "lab_prompt": "To coordinate a team of multiple artificial intelligence coaches within a single training application, your system architecture should",
-      "accent": "cyan",
-      "status": "new",
+      "headline": "Chat offline using proximity voice and agents",
+      "what_happened": "An iOS developer built Voxima, an offline proximity voice chat that uses local models and hardware signals to find matches.",
+      "why_it_matters": "Watch how local models handle peer-to-peer matching without relying on continuous cloud connectivity.",
+      "category": "AI Tools",
+      "impact_score": 68,
+      "lab_prompt": "build a local matching system using bluetooth low energy signals and user profile attributes",
+      "accent": "emerald",
+      "status": "holding",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50910607",
-      "published_at": "2026-12-15T20:56:14Z",
-      "age_hours": 4.9516
+      "source_url": "https://news.ycombinator.com/item?id=50910989",
+      "published_at": "2026-12-15T21:27:26Z",
+      "age_hours": 6.043
     }
   ],
   "meta": {
-    "source_hash": "11fb6d05a06bfcffb0604e95c9dbc804ecb4469a0cc364230d708cf93249c75f"
+    "source_hash": "91b24f8fac40094416abf02ec7c9c60bcd478201abf5dc7c46bc26fb2039c107"
   }
 }
