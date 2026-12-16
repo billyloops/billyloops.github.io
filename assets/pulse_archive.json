@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-16T06:35:06Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "The New York Times licenses content to Google",
+          "what_happened": "The New York Times announced a multiyear agreement allowing Google to train AI models on its articles. Google can also feature excerpts and summaries across its AI products.",
+          "why_it_matters": "Watch for more traditional publishers formalizing content usage terms with major labs.",
+          "source_name": "The Verge",
+          "lab_prompt": "Draft an agreement summary that grants a technology provider permission to",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 75,
+          "source_url": "https://www.theverge.com/tech/1056950/nyt-google-ai-licensing-deal",
+          "published_at": "2026-12-15T21:09:49Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Google releases Lyria 4 music AI model",
+          "what_happened": "The DeepMind team introduced Lyria 4, a music generation model designed to offer users increased creative control over AI expression.",
+          "why_it_matters": "Test how granularly generative audio tools let creators adjust specific musical elements.",
+          "source_name": "Ars Technica",
+          "lab_prompt": "Generate a rhythmic audio prompt description that gives the model control over",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 70,
+          "source_url": "https://arstechnica.com/google/2026/12/google-announces-lyria-4-music-ai-with-more-creative-control/",
+          "published_at": "2026-12-15T18:00:31Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Nvidia releases its first decision model",
+          "what_happened": "Nvidia launched its first open weight decision model, marking a new addition to its available model lineup.",
+          "why_it_matters": "Watch for how developers integrate open weight decision models into reasoning pipelines.",
+          "source_name": "TechCrunch",
+          "lab_prompt": "Write a reasoning step for a decision model that evaluates alternative choices by",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 80,
+          "source_url": "https://techcrunch.com/2026/12/15/nvidia-is-latest-to-challenge-jev-with-its-first-open-weight-decision-model/",
+          "published_at": "2026-12-15T21:34:10Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Google offers computer use free on Mac",
+          "what_happened": "Google made computer use available for free inside the macOS Gemini app. Users can watch the agent handle repetitive desktop tasks in a background window with a live preview.",
+          "why_it_matters": "Expect developers to build more desktop workflows around free background assistant tools.",
+          "source_name": "The Verge",
+          "lab_prompt": "Instruct a desktop assistant app to parse the specifications from a PDF and",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 85,
+          "source_url": "https://www.theverge.com/ai-artificial-intelligence/1057060/google-gemini-mac-computer-use-free",
+          "published_at": "2026-12-15T21:45:14Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Meta launches Muse AI Windows app",
+          "what_happened": "Meta rolled out a Windows app for its Muse AI agent following the earlier Mac release. Users can now download the application directly from the Microsoft Store.",
+          "why_it_matters": "Watch for user adoption trends as desktop AI agents expand across major operating systems.",
+          "source_name": "The Verge",
+          "lab_prompt": "Construct a system prompt for a desktop agent that coordinates tasks across",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 72,
+          "source_url": "https://www.theverge.com/games/1056824/meta-muse-windows-app",
+          "published_at": "2026-12-15T18:46:25Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-16T05:30:01Z",
       "stories": [
         {
@@ -23,6 +93,17 @@
           "why_it_matters": "Local security tools reduce privacy risks and speed up continuous integration pipelines by avoiding cloud uploads.",
           "source_name": "Show HN",
           "lab_prompt": "Write a python function to demonstrate local abstract syntax tree parsing for security vulnerability",
+          "media": {
+            "page": "https://github.com/rajrajak99/kavach-ai",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/rajrajak99/kavach-ai/HEAD/assets/pr-inline-suggestion.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/rajrajak99/kavach-ai/HEAD/assets/pr-review-summary.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 72,
@@ -49,6 +130,17 @@
           "why_it_matters": "Watch for specialized code review workflows tailored to machine-generated software output.",
           "source_name": "Show HN",
           "lab_prompt": "Explain the key challenges developers face when reviewing code written by artificial intelligence assistants",
+          "media": {
+            "page": "https://github.com/tautvilas/purr",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/tautvilas/purr/HEAD/assets/screenshots/explain-dark.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/tautvilas/purr/HEAD/assets/screenshots/hide-removed-light.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 60,

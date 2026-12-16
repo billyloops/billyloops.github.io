@@ -1,5 +1,15 @@
 [
   {
+    "loop_number": 65,
+    "updated_at": "2026-12-16T06:35:09Z",
+    "category": "AI Agents",
+    "headline": "An AI agent that tracks moving objects in videos using text",
+    "builder_note": "It uses a multimodal language model with tools to look, track, and reconsider objects across frames. Neat approach to handling tricky video edits.",
+    "source_label": "arXiv · cs.CV",
+    "source_url": "https://arxiv.org/abs/2612.25148v1",
+    "engine": "gemini-2-pass-loop"
+  },
+  {
     "loop_number": 64,
     "updated_at": "2026-12-16T05:30:02Z",
     "category": "AI Models",
@@ -287,16 +297,6 @@
     "builder_note": "It grounds retrieved skills in an explicit belief state so agents avoid bad procedures. It's a neat way to make complex task execution more dependable.",
     "source_label": "Hugging Face Papers",
     "source_url": "https://huggingface.co/papers/2612.16400",
-    "engine": "gemini-2-pass-loop"
-  },
-  {
-    "loop_number": 35,
-    "updated_at": "2026-12-13T23:50:16Z",
-    "category": "Video Models",
-    "headline": "Testing if video models can tell time or just read compression",
-    "builder_note": "Research shows AI video models often cheat on time tests by spotting hidden compression flaws instead of understanding motion.",
-    "source_label": "Hugging Face Papers",
-    "source_url": "https://huggingface.co/papers/2612.17284",
     "engine": "gemini-2-pass-loop"
   }
 ]
