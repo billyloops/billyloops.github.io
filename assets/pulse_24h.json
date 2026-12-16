@@ -1,117 +1,107 @@
 {
-  "updated_at": "2026-12-16T06:35:06Z",
+  "updated_at": "2026-12-16T07:46:49Z",
   "next_scan_at": "2026-12-16T12:17:00Z",
-  "edition_theme": "Today's scan covers publisher deals, new desktop tools, and open models.",
+  "edition_theme": "Explore new developer tools and memory platforms shared by builders today.",
   "stories": [
     {
       "rank": 1,
-      "headline": "The New York Times licenses content to Google",
-      "what_happened": "The New York Times announced a multiyear agreement allowing Google to train AI models on its articles. Google can also feature excerpts and summaries across its AI products.",
-      "why_it_matters": "Watch for more traditional publishers formalizing content usage terms with major labs.",
-      "category": "AI Industry",
-      "impact_score": 75,
-      "lab_prompt": "Draft an agreement summary that grants a technology provider permission to",
-      "accent": "amber",
+      "headline": "Modify model weights manually using mechanistic interpretability",
+      "what_happened": "A developer shared an experiment where GPT-6.3 Astra manually modified model weights and adjusted them based on scores instead of using gradient descent.",
+      "why_it_matters": "Watch whether manual weight manipulation becomes a viable alternative to traditional training.",
+      "category": "AI Research",
+      "impact_score": 65,
+      "lab_prompt": "To test if manual weight tuning can replace gradient descent, write a function that",
+      "accent": "violet",
       "status": "new",
-      "source_name": "The Verge",
-      "source_url": "https://www.theverge.com/tech/1056950/nyt-google-ai-licensing-deal",
-      "published_at": "2026-12-15T21:09:49Z",
-      "age_hours": 9.4213,
-      "media": {
-        "page": "https://www.theverge.com/tech/1056950/nyt-google-ai-licensing-deal",
-        "slides": [
-          {
-            "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2257008161.jpg?quality=90&strip=all&crop=0%2C10.735416741667%2C100%2C78.529166516666&w=1200"
-          }
-        ]
-      }
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50914565",
+      "published_at": "2026-12-16T03:44:03Z",
+      "age_hours": 4.0461
     },
     {
       "rank": 2,
-      "headline": "Google releases Lyria 4 music AI model",
-      "what_happened": "The DeepMind team introduced Lyria 4, a music generation model designed to offer users increased creative control over AI expression.",
-      "why_it_matters": "Test how granularly generative audio tools let creators adjust specific musical elements.",
-      "category": "AI Models",
-      "impact_score": 70,
-      "lab_prompt": "Generate a rhythmic audio prompt description that gives the model control over",
-      "accent": "cobalt",
+      "headline": "Scan code locally with Kavach AI security tool",
+      "what_happened": "A developer launched Kavach AI, a local security scanner providing AST analysis with context-preserving patch diffs for multiple languages.",
+      "why_it_matters": "Developers can run local security checks without sending source code to external cloud servers.",
+      "category": "AI Tools",
+      "impact_score": 75,
+      "lab_prompt": "To implement a local deterministic AST security scanner that outputs git patches, start by",
+      "accent": "emerald",
       "status": "new",
-      "source_name": "Ars Technica",
-      "source_url": "https://arstechnica.com/google/2026/12/google-announces-lyria-4-music-ai-with-more-creative-control/",
-      "published_at": "2026-12-15T18:00:31Z",
-      "age_hours": 12.5763
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50906837",
+      "published_at": "2026-12-15T16:23:46Z",
+      "age_hours": 15.3841,
+      "media": {
+        "page": "https://github.com/rajrajak99/kavach-ai",
+        "slides": [
+          {
+            "url": "https://raw.githubusercontent.com/rajrajak99/kavach-ai/HEAD/assets/pr-inline-suggestion.png"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/rajrajak99/kavach-ai/HEAD/assets/pr-review-summary.png"
+          }
+        ]
+      }
     },
     {
       "rank": 3,
-      "headline": "Nvidia releases its first decision model",
-      "what_happened": "Nvidia launched its first open weight decision model, marking a new addition to its available model lineup.",
-      "why_it_matters": "Watch for how developers integrate open weight decision models into reasoning pipelines.",
-      "category": "AI Models",
-      "impact_score": 80,
-      "lab_prompt": "Write a reasoning step for a decision model that evaluates alternative choices by",
-      "accent": "cobalt",
+      "headline": "Connect AI assistant memories across multiple platforms",
+      "what_happened": "A developer released an early alpha platform called Entrpy that stores and shares AI memories using MCP to connect different assistants.",
+      "why_it_matters": "Watch if cross-platform memory sharing improves context retention between different AI chat interfaces.",
+      "category": "AI Tools",
+      "impact_score": 70,
+      "lab_prompt": "To share stored memories between different AI assistants using an MCP connection, configure the",
+      "accent": "emerald",
       "status": "new",
-      "source_name": "TechCrunch",
-      "source_url": "https://techcrunch.com/2026/12/15/nvidia-is-latest-to-challenge-jev-with-its-first-open-weight-decision-model/",
-      "published_at": "2026-12-15T21:34:10Z",
-      "age_hours": 9.0155,
-      "media": {
-        "page": "https://techcrunch.com/2026/12/15/nvidia-is-latest-to-challenge-jev-with-its-first-open-weight-decision-model/",
-        "slides": [
-          {
-            "url": "https://techcrunch.com/wp-content/uploads/2019/10/GettyImages-491580488.jpg?resize=1200,900"
-          }
-        ]
-      }
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50907851",
+      "published_at": "2026-12-15T17:31:38Z",
+      "age_hours": 14.253
     },
     {
       "rank": 4,
-      "headline": "Google offers computer use free on Mac",
-      "what_happened": "Google made computer use available for free inside the macOS Gemini app. Users can watch the agent handle repetitive desktop tasks in a background window with a live preview.",
-      "why_it_matters": "Expect developers to build more desktop workflows around free background assistant tools.",
-      "category": "AI Tools",
-      "impact_score": 85,
-      "lab_prompt": "Instruct a desktop assistant app to parse the specifications from a PDF and",
-      "accent": "emerald",
+      "headline": "Run training apps with AI coaching teams",
+      "what_happened": "A developer shared Momentum, a training application operated by a team of five artificial intelligence coaches.",
+      "why_it_matters": "Multi-agent setups are moving into specialized coaching applications for users.",
+      "category": "AI Agents",
+      "impact_score": 60,
+      "lab_prompt": "To build a training application managed by a team of multiple AI coaches, set up",
+      "accent": "cyan",
       "status": "new",
-      "source_name": "The Verge",
-      "source_url": "https://www.theverge.com/ai-artificial-intelligence/1057060/google-gemini-mac-computer-use-free",
-      "published_at": "2026-12-15T21:45:14Z",
-      "age_hours": 8.8311,
-      "media": {
-        "page": "https://www.theverge.com/ai-artificial-intelligence/1057060/google-gemini-mac-computer-use-free",
-        "slides": [
-          {
-            "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/04/Gemini-for-MacOS.webp?quality=90&strip=all&crop=0,3.4199101935869,100,93.160179612826"
-          }
-        ]
-      }
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50910607",
+      "published_at": "2026-12-15T20:56:14Z",
+      "age_hours": 10.843
     },
     {
       "rank": 5,
-      "headline": "Meta launches Muse AI Windows app",
-      "what_happened": "Meta rolled out a Windows app for its Muse AI agent following the earlier Mac release. Users can now download the application directly from the Microsoft Store.",
-      "why_it_matters": "Watch for user adoption trends as desktop AI agents expand across major operating systems.",
+      "headline": "Review AI generated code using Purr tool",
+      "what_happened": "A developer published Purr, a code review tool designed specifically for inspecting artificial intelligence generated code.",
+      "why_it_matters": "Dedicated review tools help catch errors in machine-generated codebases.",
       "category": "AI Tools",
-      "impact_score": 72,
-      "lab_prompt": "Construct a system prompt for a desktop agent that coordinates tasks across",
+      "impact_score": 62,
+      "lab_prompt": "To build a specialized code review utility for checking machine-generated code, configure the parser to",
       "accent": "emerald",
       "status": "new",
-      "source_name": "The Verge",
-      "source_url": "https://www.theverge.com/games/1056824/meta-muse-windows-app",
-      "published_at": "2026-12-15T18:46:25Z",
-      "age_hours": 11.8113,
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50908330",
+      "published_at": "2026-12-15T18:02:28Z",
+      "age_hours": 13.7391,
       "media": {
-        "page": "https://www.theverge.com/games/1056824/meta-muse-windows-app",
+        "page": "https://github.com/tautvilas/purr",
         "slides": [
           {
-            "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/apps.13769.14325599819234386.7ff47740-58c6-4e2e-b03b-aee3db111d92.ee4f1b8e-8e09-41d8-9e3e-f888dec85289.jpeg?quality=90&strip=all&crop=0%2C3.4613147178592%2C100%2C93.077370564282&w=1200"
+            "url": "https://raw.githubusercontent.com/tautvilas/purr/HEAD/assets/screenshots/explain-dark.png"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/tautvilas/purr/HEAD/assets/screenshots/hide-removed-light.png"
           }
         ]
       }
     }
   ],
   "meta": {
-    "source_hash": "eaa57f9fc9c23caa9e80a1216b2b8f72ff2a4d6106774f65b729d818b13e338b"
+    "source_hash": "4800b69829e871124b0f4e94859877ee14463a92fb9fe13ae710eacdbda64838"
   }
 }
