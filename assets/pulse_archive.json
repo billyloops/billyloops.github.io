@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-16T01:53:20Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Share AI memories across different chat assistants",
+          "what_happened": "A developer released an early alpha platform called Entrpy that connects ChatGPT and Claude via the Model Context Protocol to share stored memories.",
+          "why_it_matters": "Watch if cross-client memory sync becomes a standard way to maintain context across different AI tools.",
+          "source_name": "Show HN",
+          "lab_prompt": "To build a shared memory layer that connects multiple chat assistants using the model context protocol, you should",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=50907851",
+          "published_at": "2026-12-15T17:31:38Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Scan code locally with a new security tool",
+          "what_happened": "A developer built Kavach AI, a local static application security testing tool designed to generate git patches without uploading source code.",
+          "why_it_matters": "Local AST scanning changes practice by keeping sensitive source code off external cloud servers during security reviews.",
+          "source_name": "Show HN",
+          "lab_prompt": "To run a local abstract syntax tree security scanner that generates automated patch files without uploading code, start by",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=50906837",
+          "published_at": "2026-12-15T16:23:46Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Run offline proximity chat with AI agents",
+          "what_happened": "An iOS application called Voxima uses ultra-wideband and Bluetooth Low Energy to run offline proximity chat and match users via a local model.",
+          "why_it_matters": "Watch how offline hardware protocols enable peer-to-peer AI matching without requiring an active internet connection.",
+          "source_name": "Show HN",
+          "lab_prompt": "To match user profiles locally using offline wireless protocols and onboard AI agents on mobile devices, you need to",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 62,
+          "source_url": "https://news.ycombinator.com/item?id=50910989",
+          "published_at": "2026-12-15T21:27:26Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Edit talking videos with local AI software",
+          "what_happened": "A developer published Hubnx Video, a free and open-source editor for talking videos powered by local artificial intelligence.",
+          "why_it_matters": "Local video editing tools give creators a free way to process media entirely on their own hardware.",
+          "source_name": "Show HN",
+          "lab_prompt": "To build an open-source video editor that processes talking head footage using local AI models, developers must implement",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 60,
+          "source_url": "https://news.ycombinator.com/item?id=50909662",
+          "published_at": "2026-12-15T19:41:30Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Train with a team of AI coaches",
+          "what_happened": "A developer launched Momentum, a training application operated by a team of five artificial intelligence coaches.",
+          "why_it_matters": "Watch whether multi-agent coaching systems improve personalized training outcomes compared to single assistants.",
+          "source_name": "Show HN",
+          "lab_prompt": "To coordinate a team of multiple artificial intelligence coaches within a single training application, your system architecture should",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 64,
+          "source_url": "https://news.ycombinator.com/item?id=50910607",
+          "published_at": "2026-12-15T20:56:14Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-16T00:00:17Z",
       "stories": [
         {
@@ -10,6 +80,14 @@
           "why_it_matters": "I'm watching which uses the decision or terms cover, especially for people shipping small tools.",
           "source_name": "The Verge",
           "lab_prompt": "As teams respond to the New York Times reaches AI licensing deal with Google, developers watch",
+          "media": {
+            "page": "https://www.theverge.com/tech/1056950/nyt-google-ai-licensing-deal",
+            "slides": [
+              {
+                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2257008161.jpg?quality=90&strip=all&crop=0%2C10.735416741667%2C100%2C78.529166516666&w=1200"
+              }
+            ]
+          },
           "category": "AI Industry",
           "accent": "amber",
           "impact_score": 70,
@@ -36,6 +114,14 @@
           "why_it_matters": "Watch for sudden shifts in hardware supply chains and regional hardware availability for builders.",
           "source_name": "TechCrunch",
           "lab_prompt": "Evaluate the economic and logistical impact of semiconductor export restrictions on regional AI",
+          "media": {
+            "page": "https://techcrunch.com/2026/12/15/nvidia-reportedly-pauses-ai-chip-shipments-to-china/",
+            "slides": [
+              {
+                "url": "https://techcrunch.com/wp-content/uploads/2025/05/GettyImages-2216028442.jpg?w=1024"
+              }
+            ]
+          },
           "category": "AI Industry",
           "accent": "amber",
           "impact_score": 82,
@@ -49,6 +135,14 @@
           "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
           "source_name": "The Verge",
           "lab_prompt": "When a language model handles gemini’s computer use is now free on Mac, the next token depends on",
+          "media": {
+            "page": "https://www.theverge.com/ai-artificial-intelligence/1057060/google-gemini-mac-computer-use-free",
+            "slides": [
+              {
+                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/04/Gemini-for-MacOS.webp?quality=90&strip=all&crop=0,3.4199101935869,100,93.160179612826"
+              }
+            ]
+          },
           "category": "AI Models",
           "accent": "cobalt",
           "impact_score": 66,
@@ -62,6 +156,14 @@
           "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
           "source_name": "TechCrunch",
           "lab_prompt": "As teams respond to goodfire, one of OpenAI’s safety auditors, raises $200M at $2.1B, developers watch",
+          "media": {
+            "page": "https://techcrunch.com/2026/12/15/goodfire-one-of-openais-safety-auditors-raises-200m-at-2-1b-valuation/",
+            "slides": [
+              {
+                "url": "https://techcrunch.com/wp-content/uploads/2023/01/GettyImages-1399944506.jpg?resize=1200,701"
+              }
+            ]
+          },
           "category": "AI Industry",
           "accent": "amber",
           "impact_score": 80,
