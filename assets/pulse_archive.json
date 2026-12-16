@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-16T12:36:46Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "The New York Times licenses content to Google",
+          "what_happened": "The New York Times announced a multiyear agreement allowing Google to train AI models on its articles. Google can also feature excerpts and summaries across its AI products.",
+          "why_it_matters": "Watch how publishers balance direct monetization deals with ongoing concerns over automated training data scraping.",
+          "source_name": "The Verge",
+          "lab_prompt": "analyze the legal terms and data usage rights within the multiyear content licensing agreement between",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 82,
+          "source_url": "https://www.theverge.com/tech/1056950/nyt-google-ai-licensing-deal",
+          "published_at": "2026-12-15T21:09:49Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Google releases free computer use for macOS",
+          "what_happened": "Google made computer use available for free in the macOS Gemini app to handle repetitive desktop tasks. Users can watch a live preview in a background chat window while it works.",
+          "why_it_matters": "Expect desktop automation features to become standard across local assistant applications for handling repetitive tasks.",
+          "source_name": "The Verge",
+          "lab_prompt": "demonstrate how a desktop assistant uses visual interface elements to complete repetitive tasks inside",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 85,
+          "source_url": "https://www.theverge.com/ai-artificial-intelligence/1057060/google-gemini-mac-computer-use-free",
+          "published_at": "2026-12-15T21:45:14Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Google announces Lyria 4 music AI with more \"creative control\"",
+          "what_happened": "The DeepMind team believes Lyria 4 can be an element of your creative expression.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Ars Technica",
+          "lab_prompt": "As teams respond to google announces Lyria 4 music AI with more \"creative control\", developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 76,
+          "source_url": "https://arstechnica.com/google/2026/12/google-announces-lyria-4-music-ai-with-more-creative-control/",
+          "published_at": "2026-12-15T18:00:31Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Meta launches Muse AI agent for Windows",
+          "what_happened": "Meta began rolling out a Windows app for its Muse AI agent on the Microsoft Store. This follows the initial launch of a Mac app in September and an October preview.",
+          "why_it_matters": "Cross-platform desktop availability signals a push to embed conversational agents directly into native operating systems.",
+          "source_name": "The Verge",
+          "lab_prompt": "write a desktop integration script that connects the Muse AI agent interface with local Windows",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 78,
+          "source_url": "https://www.theverge.com/games/1056824/meta-muse-windows-app",
+          "published_at": "2026-12-15T18:46:25Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Goodfire raises $200 million in funding",
+          "what_happened": "Safety auditor Goodfire raised $200 million at a $2.1 billion valuation. The startup, launched in 2024, was hired by OpenAI to help understand and control powerful models.",
+          "why_it_matters": "Expect increased venture capital allocation toward internal model interpretability and safety auditing startups.",
+          "source_name": "TechCrunch",
+          "lab_prompt": "explain how interpretability tools help safety auditors understand and control the internal representations of",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 80,
+          "source_url": "https://techcrunch.com/2026/12/15/goodfire-one-of-openais-safety-auditors-raises-200m-at-2-1b-valuation/",
+          "published_at": "2026-12-15T23:35:00Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-16T11:33:41Z",
       "stories": [
         {
@@ -36,6 +106,23 @@
           "why_it_matters": "Watch for adoption of typed artifacts to improve the transparency and auditability of agent workflows.",
           "source_name": "Show HN",
           "lab_prompt": "To make agent actions auditable using typed artifacts and receipts, the project named Reactifact provides",
+          "media": {
+            "page": "https://github.com/bzdvdn/reactifact",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/bzdvdn/reactifact/HEAD/docs/img/demo-web.gif"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/bzdvdn/reactifact/HEAD/docs/img/support-demo.gif"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/bzdvdn/reactifact/HEAD/docs/img/reactifact-hero-animated.gif"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/bzdvdn/reactifact/HEAD/docs/img/reactifact-hero.png"
+              }
+            ]
+          },
           "category": "AI Agents",
           "accent": "cyan",
           "impact_score": 65,
