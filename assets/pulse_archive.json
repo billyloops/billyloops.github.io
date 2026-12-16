@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-16T10:38:06Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Show HN: I vibesweighted an AI with GPT-6.3 Astra",
+          "what_happened": "Rather than train an AI in the conventional way, I had Astra manually modify the model's weights, run the model, and then use the score of the model to readjust the weights.",
+          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
+          "source_name": "Show HN",
+          "lab_prompt": "When a language model handles show HN: I vibesweighted an AI with GPT-6.3 Astra, the next token depends on",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 81,
+          "source_url": "https://news.ycombinator.com/item?id=50914565",
+          "published_at": "2026-12-16T03:44:03Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Show HN: Entrpy – Social Memory for AI",
+          "what_happened": "Hey HN, I've been building Entrpy, a platform for storing, sharing and discovering AI memories.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Show HN",
+          "lab_prompt": "As teams respond to show HN: Entrpy – Social Memory for AI, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 67,
+          "source_url": "https://news.ycombinator.com/item?id=50907851",
+          "published_at": "2026-12-15T17:31:38Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Build auditable AI agents with typed artifacts",
+          "what_happened": "A developer shared a project named Reactifact, which focuses on providing typed artifacts and receipts for building auditable AI agents.",
+          "why_it_matters": "Watch how typed receipts change how developers trace and audit actions taken by autonomous AI agents.",
+          "source_name": "Show HN",
+          "lab_prompt": "To generate typed artifacts and verifiable receipts for tracking autonomous agent actions, set up a structure that",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=50916921",
+          "published_at": "2026-12-16T09:21:31Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Recall local notes with character verified citations",
+          "what_happened": "A developer published NoteRecall, a local-first notes application featuring character-verified citations and Model Context Protocol support.",
+          "why_it_matters": "Watch for local-first note systems that use strict verification methods to anchor AI responses in source text.",
+          "source_name": "Show HN",
+          "lab_prompt": "To retrieve local notes while ensuring character-verified citations are attached to every generated response, configure a tool that",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 62,
+          "source_url": "https://news.ycombinator.com/item?id=50916660",
+          "published_at": "2026-12-16T08:44:08Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Control desktop workspaces with inline browser take over",
+          "what_happened": "A developer introduced Scalix Desktop, an artificial intelligence workspace featuring inline browser take over capabilities and bring-your-own-key support.",
+          "why_it_matters": "Watch how bring-your-own-key desktop environments handle automated browser control and user intervention.",
+          "source_name": "Show HN",
+          "lab_prompt": "To implement an AI workspace assistant capable of taking over an inline browser session securely, design an interface where",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 64,
+          "source_url": "https://news.ycombinator.com/item?id=50917039",
+          "published_at": "2026-12-16T09:38:27Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-16T09:40:49Z",
       "stories": [
         {
@@ -36,6 +106,23 @@
           "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
           "source_name": "Show HN",
           "lab_prompt": "When an AI agent works on typed artifacts and receipts for auditable AI agents, it still needs",
+          "media": {
+            "page": "https://github.com/bzdvdn/reactifact",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/bzdvdn/reactifact/HEAD/docs/img/demo-web.gif"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/bzdvdn/reactifact/HEAD/docs/img/support-demo.gif"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/bzdvdn/reactifact/HEAD/docs/img/reactifact-hero-animated.gif"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/bzdvdn/reactifact/HEAD/docs/img/reactifact-hero.png"
+              }
+            ]
+          },
           "category": "AI Agents",
           "accent": "cyan",
           "impact_score": 66,
