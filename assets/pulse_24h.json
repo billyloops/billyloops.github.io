@@ -1,37 +1,22 @@
 {
-  "updated_at": "2026-12-16T16:24:27Z",
+  "updated_at": "2026-12-16T17:25:57Z",
   "next_scan_at": "2026-12-16T18:17:00Z",
-  "edition_theme": "Explore compact AI developer tools built with minimal bash scripts, local runtimes, and peer-to-peer torrent distribution.",
+  "edition_theme": "Developers share practical local tools for AI code review, peer-to-peer distribution, and agent tracking.",
   "stories": [
     {
       "rank": 1,
-      "headline": "Build a general purpose ai agent in bash",
-      "what_happened": "A developer shared a general purpose AI agent written in sixty nine lines of bash that omits search tools.",
-      "why_it_matters": "Watch whether stripping tool overhead improves raw command line agent performance in practice.",
-      "category": "AI Agents",
-      "impact_score": 75,
-      "lab_prompt": "write a sixty nine line bash script that executes agent tasks using only",
-      "accent": "cyan",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50918700",
-      "published_at": "2026-12-16T12:35:28Z",
-      "age_hours": 3.8163
-    },
-    {
-      "rank": 2,
-      "headline": "Review github pull requests locally with ai",
-      "what_happened": "A creator built Megareviewer to run locally, placing AI code review findings directly under changed lines.",
-      "why_it_matters": "Watch how local code review harnesses change how developers parse large pull request diffs.",
-      "category": "AI Tools",
-      "impact_score": 70,
-      "lab_prompt": "explain this pull request diff by prioritizing changes by importance and placing",
-      "accent": "emerald",
+      "category": "AI Industry",
+      "headline": "Show HN: Megareviewer – Code Review Harness",
+      "what_happened": "Hey folks, I’ve struggled a lot at my job with everyday reviews of 1k+ LOC PRs.",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "impact_score": 67,
+      "lab_prompt": "As teams respond to show HN: Megareviewer – Code Review Harness, developers watch",
+      "accent": "amber",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50920936",
       "published_at": "2026-12-16T15:20:54Z",
-      "age_hours": 1.0591,
+      "age_hours": 2.0841,
       "media": {
         "page": "https://github.com/markdorofeev/megareviewer",
         "slides": [
@@ -45,52 +30,75 @@
       }
     },
     {
-      "rank": 3,
-      "headline": "Distribute local ai models using webtorrent",
-      "what_happened": "A developer released Snowman, which loads a small local AI model via wllama and spreads via WebTorrent.",
-      "why_it_matters": "Watch if peer-to-peer distribution networks become a viable way to share browser based AI models.",
-      "category": "AI Tools",
-      "impact_score": 68,
-      "lab_prompt": "load a local language model into browser storage and share the weights",
-      "accent": "emerald",
+      "rank": 2,
+      "category": "AI Industry",
+      "headline": "Show HN: Snowman- Local AI, running on wllama spreading through WebTorrent",
+      "what_happened": "While waiting at New Delhi railway station for the train to stop, I thought about the amazing architecture thePirateBay had which made it so resilient.",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "impact_score": 67,
+      "lab_prompt": "As teams respond to snowman- Local AI, running on wllama spreading through WebTorrent, developers watch",
+      "accent": "amber",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50918732",
       "published_at": "2026-12-16T12:38:48Z",
-      "age_hours": 3.7608
+      "age_hours": 4.7858
     },
     {
-      "rank": 4,
-      "headline": "Automate app store keyword research with agents",
-      "what_happened": "A creator launched an AI agent designed to help iOS developers with keyword research and competitor analysis.",
-      "why_it_matters": "Watch if specialized marketing agents change how independent developers handle organic app store growth.",
-      "category": "AI Agents",
-      "impact_score": 65,
-      "lab_prompt": "analyze app store data to generate keyword research and organic growth strategies for",
-      "accent": "cyan",
-      "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50919011",
-      "published_at": "2026-12-16T13:02:08Z",
-      "age_hours": 3.3719
-    },
-    {
-      "rank": 5,
-      "headline": "Manage api requests with a native swift client",
-      "what_happened": "A developer built Relay, a lightweight open source API client written in Swift and SwiftUI for macOS.",
-      "why_it_matters": "Watch if lightweight, ecosystem native developer utilities reduce reliance on heavier API testing suites.",
+      "rank": 3,
+      "headline": "Bypass bot checks with Stealthbox local browser",
+      "what_happened": "A developer released Stealthbox, described as a local browser designed specifically for AI agents to navigate web applications past standard bot detection mechanisms.",
+      "why_it_matters": "Watch how specialized local browsers alter the reliability of automated web scraping and agent interactions.",
       "category": "AI Tools",
-      "impact_score": 62,
-      "lab_prompt": "construct an api request client in swift that handles environment variables and authentication",
+      "impact_score": 70,
+      "lab_prompt": "Describe the security mechanisms that web servers use to detect automated browsers and how a local client",
       "accent": "emerald",
       "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50921514",
-      "published_at": "2026-12-16T16:01:11Z",
-      "age_hours": 0.3877
+      "source_url": "https://news.ycombinator.com/item?id=50920259",
+      "published_at": "2026-12-16T14:36:08Z",
+      "age_hours": 2.8302
+    },
+    {
+      "rank": 4,
+      "headline": "Optimize app store marketing using dedicated AI agent",
+      "what_happened": "A builder launched an AI agent designed to help iOS developers with keyword research, competitor analysis, app store optimization, and organic growth using real data.",
+      "why_it_matters": "Watch if specialized domain agents streamline organic marketing tasks for solo mobile developers.",
+      "category": "AI Agents",
+      "impact_score": 72,
+      "lab_prompt": "Generate a list of keyword optimization strategies for mobile applications based on competitive analysis and",
+      "accent": "cyan",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50919011",
+      "published_at": "2026-12-16T13:02:08Z",
+      "age_hours": 4.3969
+    },
+    {
+      "rank": 5,
+      "headline": "Track coding agent spend with Tokenkitty dashboard",
+      "what_happened": "A creator published Tokenkitty, a self-hosted dashboard built to monitor and manage expenses generated by AI coding agents.",
+      "why_it_matters": "Watch for increased adoption of self-hosted cost tracking as development teams rely more heavily on autonomous coding agents.",
+      "category": "AI Tools",
+      "impact_score": 71,
+      "lab_prompt": "Create a Node.js middleware function that logs token usage and calculates costs for incoming API calls to",
+      "accent": "emerald",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50920502",
+      "published_at": "2026-12-16T14:50:56Z",
+      "age_hours": 2.5836,
+      "media": {
+        "page": "https://github.com/tokenkitty/tokenkitty",
+        "slides": [
+          {
+            "url": "https://raw.githubusercontent.com/tokenkitty/tokenkitty/HEAD/assets/demo/tokenkitty-demo.gif"
+          }
+        ]
+      }
     }
   ],
   "meta": {
-    "source_hash": "90045bf7209598e22fb4bd01283efe02d105eb52ea5d0a4b6a34ddf94fa64df3"
+    "source_hash": "9d9f82d5774686d828d4ee6921ff9b40ffdcb233045816466ecde1b64274e3a5"
   }
 }
