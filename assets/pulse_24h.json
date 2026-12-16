@@ -1,10 +1,25 @@
 {
-  "updated_at": "2026-12-16T22:24:00Z",
+  "updated_at": "2026-12-16T23:22:27Z",
   "next_scan_at": "2026-12-17T00:17:00Z",
-  "edition_theme": "A practical roundup of new developer tools for managing, monitoring, and briefing AI agents locally.",
+  "edition_theme": "Tracking ai industry, ai agents across 2 verified sources.",
   "stories": [
     {
       "rank": 1,
+      "category": "AI Industry",
+      "headline": "Subexponential L[1/2, sqrt(12)] Elliptic Curve Discrete Logarithms",
+      "what_happened": "Subexponential L[1/2, sqrt(12)] Elliptic Curve Discrete Logarithms.",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "impact_score": 70,
+      "lab_prompt": "As teams respond to subexponential L[1/2, sqrt(12)] Elliptic Curve Discrete Logarithms, developers watch",
+      "accent": "amber",
+      "status": "new",
+      "source_name": "Lobsters AI",
+      "source_url": "https://hexagonmath.org/pdf/2612.02490v1",
+      "published_at": "2026-12-16T12:11:31Z",
+      "age_hours": 11.1822
+    },
+    {
+      "rank": 2,
       "category": "AI Agents",
       "headline": "Show HN: Tracy – draw and talk to brief an AI agent on your Mac",
       "what_happened": "Hi HN, I made Tracy, a Mac app for showing an AI agent what you want changed on your screen without trying to describe every detail in a text prompt or relying on screenshots.",
@@ -12,14 +27,14 @@
       "impact_score": 69,
       "lab_prompt": "When an AI agent works on show HN: Tracy – draw and talk to brief an AI agent on your Mac, it still needs",
       "accent": "cyan",
-      "status": "new",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50927103",
       "published_at": "2026-12-16T22:17:36Z",
-      "age_hours": 0.1066
+      "age_hours": 1.0808
     },
     {
-      "rank": 2,
+      "rank": 3,
       "category": "AI Agents",
       "headline": "Show HN: Track what all your AI agents did in one feed",
       "what_happened": "I run a bunch of agents: Claude Code, Codex, a couple of Grok Bots, ChatGPT, Muse.",
@@ -31,57 +46,10 @@
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50924067",
       "published_at": "2026-12-16T18:51:10Z",
-      "age_hours": 3.5472
-    },
-    {
-      "rank": 3,
-      "category": "AI Industry",
-      "headline": "Show HN: Pittari – open-source and transparent data brokering service",
-      "what_happened": "Lots of money is being made in selling data to AI labs, but the process is incredibly opaque.",
-      "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
-      "impact_score": 67,
-      "lab_prompt": "As teams respond to show HN: Pittari – open-source and transparent data brokering service, developers watch",
-      "accent": "amber",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50925598",
-      "published_at": "2026-12-16T20:28:33Z",
-      "age_hours": 1.9241,
-      "media": {
-        "page": "https://github.com/pittari-hq/pittari",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/pittari-hq/pittari/HEAD/docs/images/scorecards/pittari-prove-a-rate-limiter-stays-fair-under-clock-skew.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/pittari-hq/pittari/HEAD/docs/images/scorecards/pittari-add-offline-sync-to-a-mobile-notes-app.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/pittari-hq/pittari/HEAD/docs/images/scorecards/pittari-fix-duplicate-charges-when-a-payment-webhook-is-retried.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/pittari-hq/pittari/HEAD/docs/images/scorecards/pittari-move-a-job-queue-from-polling-to-push-delivery.png"
-          }
-        ]
-      }
+      "age_hours": 4.5213
     },
     {
       "rank": 4,
-      "category": "AI Tools",
-      "headline": "Show HN: DRYScala – compiler plugin makes it harder for AI to repeat itself",
-      "what_happened": "Show HN: DRYScala – compiler plugin makes it harder for AI to repeat itself.",
-      "why_it_matters": "The question for me is where this fits into a real project and how much setup it takes.",
-      "impact_score": 66,
-      "lab_prompt": "To put an AI tool to work on compiler plugin makes it harder for AI to repeat itself, a developer checks",
-      "accent": "emerald",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50926326",
-      "published_at": "2026-12-16T21:17:20Z",
-      "age_hours": 1.1111
-    },
-    {
-      "rank": 5,
       "category": "AI Agents",
       "headline": "Show HN: Simmer, keep agents running on a closed MacBook without cooking it",
       "what_happened": "I work from a MacBook Air and travel a lot for work.",
@@ -93,10 +61,25 @@
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50923714",
       "published_at": "2026-12-16T18:28:42Z",
-      "age_hours": 3.9216
+      "age_hours": 4.8958
+    },
+    {
+      "rank": 5,
+      "category": "AI Agents",
+      "headline": "Show HN: Dssh – Durable SSH sessions with working agent forwarding",
+      "what_happened": "Due to slow Rust compilation times and long-running AI agents, I do most of my work on a beefy machine I ssh into rather than my laptop.",
+      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+      "impact_score": 66,
+      "lab_prompt": "When an AI agent works on show HN: Dssh – Durable SSH sessions with working agent forwarding, it still needs",
+      "accent": "cyan",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50921867",
+      "published_at": "2026-12-16T16:26:47Z",
+      "age_hours": 6.9277
     }
   ],
   "meta": {
-    "source_hash": "e7a3222e0f1acc4c6e65f1b96ddc3d395d415f1db1770bd1ce9b872eb304cae5"
+    "source_hash": "0b2be5aa365f11124fbe92c71e2ec5c76eb158bac6717f564733e0db684525d7"
   }
 }
