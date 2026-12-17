@@ -60,21 +60,31 @@
     }
   ],
   "current_signal": {
-    "loop_number": 102,
-    "updated_at": "2026-12-17T21:27:46Z",
+    "loop_number": 103,
+    "updated_at": "2026-12-17T22:22:48Z",
     "category": "AI Agents",
-    "headline": "AI agents that improve themselves from everyday feedback",
-    "builder_note": "This lets AI agents tweak their own setups using regular data streams instead of expensive human reviews. It is a neat way to handle ongoing system updates.",
+    "headline": "Vision agents learn quiet reasoning to solve visual puzzles",
+    "builder_note": "This approach trains vision agents to think ahead silently before making a move. It makes long-term visual puzzle solving much cheaper and faster.",
     "source_label": "Hugging Face Papers",
-    "source_url": "https://huggingface.co/papers/2612.25282"
+    "source_url": "https://huggingface.co/papers/2612.15943"
   },
   "pulse_24h": {
-    "updated_at": "2026-12-17T21:27:45Z",
-    "next_scan_at": "2026-12-17T22:00:00Z",
-    "edition_theme": "Developers share new tools for managing agent workflows, token costs, and code review.",
+    "updated_at": "2026-12-17T22:22:47Z",
+    "next_scan_at": "2026-12-17T23:00:00Z",
+    "edition_theme": "Explore new developer tools turning complex pull requests and coding agents into interactive visual interfaces.",
     "stories": [
       {
         "rank": 1,
+        "category": "AI Industry",
+        "headline": "Show HN: Whiteboard (YC W26) – code review for the 10k-line PR",
+        "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+        "impact_score": 68,
+        "source_name": "Show HN",
+        "source_url": "https://news.ycombinator.com/item?id=50941287",
+        "published_at": "2026-12-17T19:35:30Z"
+      },
+      {
+        "rank": 2,
         "category": "AI Agents",
         "headline": "Show HN: Sudoer – a Vim-first IDE built around agent CLIs and actor-driven flows",
         "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
@@ -84,7 +94,7 @@
         "published_at": "2026-12-17T17:16:13Z"
       },
       {
-        "rank": 2,
+        "rank": 3,
         "category": "AI Agents",
         "headline": "Show HN: Omnimodal harness to increase the bandwidth of human-agent interaction",
         "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
@@ -94,34 +104,24 @@
         "published_at": "2026-12-17T16:03:12Z"
       },
       {
-        "rank": 3,
-        "category": "AI Industry",
-        "headline": "Show HN: Monaa-Guard – Rust MCP proxy that cuts AI input token bloat by 78.3%",
-        "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-        "impact_score": 66,
+        "rank": 4,
+        "category": "AI Tools",
+        "headline": "Cut ai input token bloat with rust proxy",
+        "why_it_matters": "Watch for adoption of proxy-level filtering to reduce input token overhead in model context protocol setups.",
+        "impact_score": 68,
         "source_name": "Show HN",
         "source_url": "https://news.ycombinator.com/item?id=50938179",
         "published_at": "2026-12-17T16:22:11Z"
       },
       {
-        "rank": 4,
-        "category": "AI Industry",
-        "headline": "Show HN: Mailspring 2.0 – Sandboxed email plugins with local AI",
-        "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-        "impact_score": 67,
-        "source_name": "Show HN",
-        "source_url": "https://news.ycombinator.com/item?id=50937849",
-        "published_at": "2026-12-17T16:00:55Z"
-      },
-      {
         "rank": 5,
-        "category": "AI Industry",
-        "headline": "Show HN: Whiteboard (YC W26) – code review for the 10k-line PR",
-        "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-        "impact_score": 67,
+        "category": "AI Tools",
+        "headline": "Run ai assisted coding inside isolated project micro-vms",
+        "why_it_matters": "Watch if per-project micro-VM isolation becomes a standard practice for safely running AI-assisted coding tools.",
+        "impact_score": 65,
         "source_name": "Show HN",
-        "source_url": "https://news.ycombinator.com/item?id=50941287",
-        "published_at": "2026-12-17T19:35:30Z"
+        "source_url": "https://news.ycombinator.com/item?id=50938491",
+        "published_at": "2026-12-17T16:42:46Z"
       }
     ]
   }
