@@ -1,5 +1,15 @@
 [
   {
+    "loop_number": 85,
+    "updated_at": "2026-12-17T03:29:19Z",
+    "category": "AI Models",
+    "headline": "Voice models that remember your mood in long chats",
+    "builder_note": "It keeps track of spoken cues like tone changes over long chats using tiny session weights instead of rereading everything. Worth watching for better voice assistants.",
+    "source_label": "arXiv · cs.CL",
+    "source_url": "https://arxiv.org/abs/2612.25816v1",
+    "engine": "gemini-2-pass-loop"
+  },
+  {
     "loop_number": 84,
     "updated_at": "2026-12-17T02:34:29Z",
     "category": "AI Models",
@@ -287,16 +297,6 @@
     "builder_note": "This technique lets models train in 4-bit or 8-bit formats from start to finish. It is neat because it makes heavy reinforcement learning much cheaper to run.",
     "source_label": "Hugging Face Papers",
     "source_url": "https://huggingface.co/papers/2612.18291",
-    "engine": "gemini-2-pass-loop"
-  },
-  {
-    "loop_number": 55,
-    "updated_at": "2026-12-15T15:26:13Z",
-    "category": "Open Models",
-    "headline": "Open audio model makes direct choices from sound clips",
-    "builder_note": "It answers audio questions in a single pass using typed output heads. It is neat to see how it handles classification without converting to text first.",
-    "source_label": "Hugging Face Papers",
-    "source_url": "https://huggingface.co/papers/2612.04027",
     "engine": "gemini-2-pass-loop"
   }
 ]
