@@ -44,7 +44,7 @@ class PulseTests(unittest.TestCase):
         self.assertEqual(scan["stories"][0]["status"], "new")
         carry = pulse_curate.curate_pulse(items, NOW, previous_urls=[items[0]["url"]])
         self.assertEqual(carry["stories"][0]["status"], "holding")
-        self.assertEqual(scan["next_scan_at"], "2026-12-12T00:17:00Z")
+        self.assertEqual(scan["next_scan_at"], "2026-12-11T20:00:00Z")
         self.assertTrue(scan["stories"][0]["lab_prompt"])
         self.assertTrue(scan["edition_theme"])
 

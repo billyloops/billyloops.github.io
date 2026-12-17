@@ -228,6 +228,13 @@ def write_signal_history(previous: dict, current: dict) -> None:
     atomic_write_text(HISTORY_PATH, json.dumps(newest, indent=2, ensure_ascii=False) + "\n")
 
 
+def _scrub_secret(msg: str, api_key: str) -> str:
+    text = str(msg or "")
+    if api_key:
+        text = text.replace(api_key, "[REDACTED_KEY]")
+    return re.sub(r"AIza[0-9A-Za-z\-_]{16,}", "[REDACTED_GCP_KEY]", text)
+
+
 def call_gemini_json(api_key: str, prompt: str, schema: dict | None = None) -> dict | None:
     gen_config: dict = {
         "temperature": 0.35,
@@ -248,7 +255,7 @@ def call_gemini_json(api_key: str, prompt: str, schema: dict | None = None) -> d
         seen.add(model)
         url = (
             f"https://generativelanguage.googleapis.com/v1beta/models/"
-            f"{urllib.parse.quote(model)}:generateContent?key={urllib.parse.quote(api_key)}"
+            f"{urllib.parse.quote(model)}:generateContent"
         )
         req = urllib.request.Request(
             url,
@@ -256,6 +263,7 @@ def call_gemini_json(api_key: str, prompt: str, schema: dict | None = None) -> d
             headers={
                 "Content-Type": "application/json",
                 "User-Agent": USER_AGENT,
+                "x-goog-api-key": api_key,
             },
             method="POST",
         )
@@ -271,10 +279,10 @@ def call_gemini_json(api_key: str, prompt: str, schema: dict | None = None) -> d
             if text:
                 return json.loads(text)
         except urllib.error.HTTPError as exc:
-            err_body = exc.read().decode("utf-8", errors="replace")[:240]
+            err_body = _scrub_secret(exc.read().decode("utf-8", errors="replace")[:240], api_key)
             print(f"[warn] Gemini model {model} HTTP {exc.code}: {err_body}", file=sys.stderr)
         except Exception as exc:
-            print(f"[warn] Gemini model {model} error: {exc}", file=sys.stderr)
+            print(f"[warn] Gemini model {model} error: {_scrub_secret(str(exc), api_key)}", file=sys.stderr)
     return None
 
 
