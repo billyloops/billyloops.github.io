@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-17T18:26:51Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Google releases Titanium cyber model for vulnerability discovery",
+          "what_happened": "Google says its new Titanium model helped researchers uncover zero-day vulnerabilities in critical systems.",
+          "why_it_matters": "Watch for how frontier security models integrate into automated vulnerability scanning workflows.",
+          "source_name": "TechCrunch",
+          "lab_prompt": "Evaluate whether the newly released Google Titanium model can detect complex vulnerabilities in",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 85,
+          "source_url": "https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model/",
+          "published_at": "2026-12-16T22:01:11Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Google introduces EmbeddingGemma for private biomedical search",
+          "what_happened": "Google AI released EmbeddingGemma to support multimodal search and classification across text, images, and single-cell data.",
+          "why_it_matters": "Developers can now build localized search systems combining text, image, and biological datasets.",
+          "source_name": "Google AI",
+          "lab_prompt": "Configure EmbeddingGemma to process multimodal inputs combining biomedical text and single-cell data by",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 80,
+          "source_url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+          "published_at": "2026-12-17T17:00:00Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Claude desktop app adds quick write dictation beta",
+          "what_happened": "A new beta feature in the Claude desktop app lets users speak text directly into other apps on Windows, Mac, and Linux.",
+          "why_it_matters": "This changes desktop dictation workflows by eliminating the need to copy text manually from chat interfaces.",
+          "source_name": "The Verge",
+          "lab_prompt": "Simulate a quick write dictation workflow that types spoken input directly into external text fields by",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 75,
+          "source_url": "https://www.theverge.com/ai-artificial-intelligence/1058421/anthropic-claude-quick-write-dictation",
+          "published_at": "2026-12-17T18:12:25Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Lovable expands vibe-coding to native mobile apps",
+          "what_happened": "The AI app builder now helps users create, test, and submit native mobile applications to mobile app stores.",
+          "why_it_matters": "Builders can now prototype and deploy native iOS and Android applications entirely through conversational interfaces.",
+          "source_name": "TechCrunch",
+          "lab_prompt": "Generate the core navigation logic for a native mobile application using conversational prompts that",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 82,
+          "source_url": "https://techcrunch.com/2026/12/17/lovable-now-lets-you-vibe-code-native-ios-and-android-apps/",
+          "published_at": "2026-12-17T18:09:35Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Meta rolls out Muse voice assistant beta on smart glasses",
+          "what_happened": "Meta is starting to roll out Muse as a beta feature on compatible AI smart glasses in the United States.",
+          "why_it_matters": "Watch for how contextual voice assistants embedded in hardware change everyday productivity and shopping habits.",
+          "source_name": "The Verge",
+          "lab_prompt": "Write a voice assistant command handler for smart glasses that triggers a reminder when",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 70,
+          "source_url": "https://www.theverge.com/ai-artificial-intelligence/1057612/meta-ray-ban-ai-glasses-muse",
+          "published_at": "2026-12-16T18:30:00Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-17T17:24:26Z",
       "stories": [
         {
@@ -36,6 +106,14 @@
           "why_it_matters": "Watch if proxy-level filtering becomes a standard pattern for lowering operational token costs in agent workflows.",
           "source_name": "Show HN",
           "lab_prompt": "To filter redundant input tokens before passing context to an AI proxy, a developer should configure the parser to",
+          "media": {
+            "page": "https://github.com/monaa-research/monaa-guard",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/monaa-research/monaa-guard/HEAD/assets/demo.gif"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 70,
