@@ -233,14 +233,21 @@ def trusted_copy(edit):
     if type(impact) is not int or not 60 <= impact <= 99:
         return None
     copy = {key: words(edit.get(key)) for key in LIMITS}
-    for key, value in copy.items():
-        if not value or len(value) > LIMITS[key] or EXTERNAL_TEXT.search(value) or HYPE.search(value):
+    for key, value in list(copy.items()):
+        if not value or EXTERNAL_TEXT.search(value) or HYPE.search(value):
             return None
         if key != "headline":
-            plain = re.sub(r"\b(?:U\.S|U\.K|e\.g|i\.e|Dr|Inc)\.", "abbr", value)
-            breaks = re.findall(r"""[.!?]["”']?\s+(?=[A-Z0-9"“'])""", plain)
-            if len(breaks) >= 2:
-                return None
+            plain = re.sub(r"\b(?:U\.S|U\.K|e\.g|i\.e|Dr|Inc|v\d+)\.", "abbr", value)
+            sentences = re.split(r"""(?<=[.!?]["”'])\s+(?=[A-Z0-9"“'])|(?<=[.!?])\s+(?=[A-Z0-9"“'])""", value)
+            if len(sentences) > 2 and len(re.findall(r"""[.!?]["”']?\s+(?=[A-Z0-9"“'])""", plain)) >= 2:
+                trimmed = " ".join(sentences[:2]).strip()
+                if trimmed and len(trimmed) <= LIMITS[key]:
+                    value = trimmed
+                    copy[key] = value
+                else:
+                    return None
+        if len(value) > LIMITS[key]:
+            return None
     raw_prompt = words(edit.get("lab_prompt"))
     if raw_prompt and len(raw_prompt) <= LAB_PROMPT_LIMIT and not EXTERNAL_TEXT.search(raw_prompt) and not HYPE.search(raw_prompt):
         lab_prompt = raw_prompt.rstrip(".?!")
@@ -272,7 +279,20 @@ Use only integer IDs from these candidates.\n""" + json.dumps([evidence(i) for i
     if not isinstance(first, dict) or not isinstance(first.get("ranked_ids"), list):
         return [], {}, set(), ""
     valid = set(ids)
-    ranked = list(dict.fromkeys(i for i in first["ranked_ids"] if type(i) is int and i in valid))[:5]
+    raw_ranked = list(dict.fromkeys(i for i in first["ranked_ids"] if type(i) is int and i in valid))
+    # Cap self-announced Show HN items to <= 2 of 5 slots whenever independent non-Show-HN sources exist
+    non_show_avail = sum(1 for i in valid if not pool[i]["title"].lower().startswith("show hn:"))
+    ranked = []
+    show_count = 0
+    for i in raw_ranked:
+        is_show = pool[i]["title"].lower().startswith("show hn:")
+        if is_show and show_count >= 2 and non_show_avail >= 3:
+            continue
+        ranked.append(i)
+        if is_show:
+            show_count += 1
+        if len(ranked) == 5:
+            break
     if not ranked:
         return [], {}, set(), ""
     duplicates = first.get("duplicate_ids", [])
@@ -330,7 +350,10 @@ def curate_pulse(candidates, now, ask=None, previous_urls=None):
             score, recency = priority(pool[idx])
             publisher = pool[idx]["source_name"]
             previous = sum(pool[i]["source_name"] == publisher for i in ranked)
-            return score - 3 * previous, recency
+            is_show = pool[idx]["title"].lower().startswith("show hn:")
+            show_prior = sum(pool[i]["title"].lower().startswith("show hn:") for i in ranked)
+            show_penalty = 18 if (is_show and show_prior >= 2) else 0
+            return score - 3 * previous - show_penalty, recency
         best = max(remaining, key=pick_score)
         ranked.append(best)
         remaining.remove(best)
@@ -343,10 +366,8 @@ def curate_pulse(candidates, now, ask=None, previous_urls=None):
                         "status": status,
                         "source_name": item["source_name"], "source_url": item["url"],
                         "published_at": item["published_at"], "age_hours": math.floor(item["age_hours"] * 10000) / 10000})
-    # Match the workflow's actual 00:17, 06:17, 12:17 and 18:17 UTC slots, including manual scans.
-    next_scan = now.replace(hour=now.hour // 6 * 6, minute=17, second=0)
-    if next_scan <= now:
-        next_scan += dt.timedelta(hours=6)
+    # Match the authorized hourly (`0 * * * *`) UTC workflow cadence.
+    next_scan = now.replace(minute=0, second=0) + dt.timedelta(hours=1)
     return {
         "updated_at": iso(now),
         "next_scan_at": iso(next_scan),

@@ -1,0 +1,19 @@
+#!/bin/sh
+# Tracked pre-commit guardrail hook for BillyLoops (billyloops.github.io).
+set -e
+
+branch=$(git symbolic-ref --short HEAD 2>/dev/null || true)
+if [ "$branch" = "main" ] && [ "${GITHUB_ACTIONS:-false}" != "true" ]; then
+  echo "BillyLoops pre-commit blocked: direct local commits to 'main' are forbidden. Work on an isolated branch." >&2
+  exit 1
+fi
+
+author_email=$(git config user.email 2>/dev/null || true)
+case "$author_email" in
+  billy@billyloops.com|github@billyloops.com)
+    ;;
+  *)
+    echo "BillyLoops pre-commit blocked: git user.email is '$author_email' (expected 'billy@billyloops.com')." >&2
+    exit 1
+    ;;
+esac
