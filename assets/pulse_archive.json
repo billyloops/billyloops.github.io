@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-17T19:32:47Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Cut input token bloat with rust proxy",
+          "what_happened": "Monaa-Guard is a reported Rust Model Context Protocol proxy designed to reduce AI input token bloat.",
+          "why_it_matters": "Watch for proxy tools that help manage token usage and costs during agent interactions.",
+          "source_name": "Show HN",
+          "lab_prompt": "Write a proxy configuration in Rust that intercepts incoming messages and filters out",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=50938179",
+          "published_at": "2026-12-17T16:22:11Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Connect human agents using multimodal harness",
+          "what_happened": "Bicycle is a reported Mac application enabling users to talk to coding agents and receive multimodal feedback.",
+          "why_it_matters": "Watch whether richer feedback formats improve shared understanding between humans and coding agents.",
+          "source_name": "Show HN",
+          "lab_prompt": "Explain the current state of the codebase by generating a spoken summary and a matching",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=50937887",
+          "published_at": "2026-12-17T16:03:12Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Build vim ide around agent workflows",
+          "what_happened": "Sudoer is a reported vim-first integrated development environment built around agent command-line interfaces and actor-driven flows.",
+          "why_it_matters": "Watch how terminal-based actor engines manage token spending for deterministic background tasks.",
+          "source_name": "Show HN",
+          "lab_prompt": "Define a deterministic text-based actor workflow using Rust types to handle background tasks and",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=50939015",
+          "published_at": "2026-12-17T17:16:13Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Add sandboxed plugins to mail clients",
+          "what_happened": "Mailspring 2.0 reported a new sandboxed plugin system paired with local artificial intelligence models for data extraction.",
+          "why_it_matters": "Watch how local models and Chromium sandboxing manage security risks in desktop mail clients.",
+          "source_name": "Show HN",
+          "lab_prompt": "Extract sensitive user data from incoming email messages using a local model inside a secure",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=50937849",
+          "published_at": "2026-12-17T16:00:55Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Convert performance profiles to markdown format",
+          "what_happened": "Profiler-md is a reported command-line interface and library that converts performance profiles into Markdown for coding agents.",
+          "why_it_matters": "Watch if providing readable performance traces helps coding agents diagnose software bottlenecks faster.",
+          "source_name": "Show HN",
+          "lab_prompt": "Parse a heap snapshot file and convert the call stack profile into a structured",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=50937712",
+          "published_at": "2026-12-17T15:52:11Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-17T18:26:51Z",
       "stories": [
         {
@@ -10,6 +80,14 @@
           "why_it_matters": "Watch for how frontier security models integrate into automated vulnerability scanning workflows.",
           "source_name": "TechCrunch",
           "lab_prompt": "Evaluate whether the newly released Google Titanium model can detect complex vulnerabilities in",
+          "media": {
+            "page": "https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model/",
+            "slides": [
+              {
+                "url": "https://techcrunch.com/wp-content/uploads/2026/06/gemini-app-GettyImages-2276204472.jpg?w=1024"
+              }
+            ]
+          },
           "category": "AI Models",
           "accent": "cobalt",
           "impact_score": 85,
@@ -36,6 +114,14 @@
           "why_it_matters": "This changes desktop dictation workflows by eliminating the need to copy text manually from chat interfaces.",
           "source_name": "The Verge",
           "lab_prompt": "Simulate a quick write dictation workflow that types spoken input directly into external text fields by",
+          "media": {
+            "page": "https://www.theverge.com/ai-artificial-intelligence/1058421/anthropic-claude-quick-write-dictation",
+            "slides": [
+              {
+                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/claude-quick-write-beta.jpg?quality=90&strip=all&crop=0%2C3.4613147178592%2C100%2C93.077370564282&w=1200"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 75,
@@ -49,6 +135,14 @@
           "why_it_matters": "Builders can now prototype and deploy native iOS and Android applications entirely through conversational interfaces.",
           "source_name": "TechCrunch",
           "lab_prompt": "Generate the core navigation logic for a native mobile application using conversational prompts that",
+          "media": {
+            "page": "https://techcrunch.com/2026/12/17/lovable-now-lets-you-vibe-code-native-ios-and-android-apps/",
+            "slides": [
+              {
+                "url": "https://techcrunch.com/wp-content/uploads/2018/02/tc-backlight-e1689786273147.png?w=1200"
+              }
+            ]
+          },
           "category": "AI Agents",
           "accent": "cyan",
           "impact_score": 82,
@@ -62,6 +156,14 @@
           "why_it_matters": "Watch for how contextual voice assistants embedded in hardware change everyday productivity and shopping habits.",
           "source_name": "The Verge",
           "lab_prompt": "Write a voice assistant command handler for smart glasses that triggers a reminder when",
+          "media": {
+            "page": "https://www.theverge.com/ai-artificial-intelligence/1057612/meta-ray-ban-ai-glasses-muse",
+            "slides": [
+              {
+                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/07/268640_RayBan_Meta_Gen2_AKrales_0059.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
+              }
+            ]
+          },
           "category": "AI Industry",
           "accent": "amber",
           "impact_score": 70,

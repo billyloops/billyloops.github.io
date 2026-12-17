@@ -1,117 +1,93 @@
 {
-  "updated_at": "2026-12-17T18:26:51Z",
-  "next_scan_at": "2026-12-17T19:00:00Z",
-  "edition_theme": "Today's updates span cyber defense models, biomedical search tools, and new native app builders.",
+  "updated_at": "2026-12-17T19:32:47Z",
+  "next_scan_at": "2026-12-17T20:00:00Z",
+  "edition_theme": "Today's scan covers new proxy tools, agent interfaces, and developer utilities for building with AI.",
   "stories": [
     {
       "rank": 1,
-      "headline": "Google releases Titanium cyber model for vulnerability discovery",
-      "what_happened": "Google says its new Titanium model helped researchers uncover zero-day vulnerabilities in critical systems.",
-      "why_it_matters": "Watch for how frontier security models integrate into automated vulnerability scanning workflows.",
-      "category": "AI Models",
-      "impact_score": 85,
-      "lab_prompt": "Evaluate whether the newly released Google Titanium model can detect complex vulnerabilities in",
-      "accent": "cobalt",
+      "headline": "Cut input token bloat with rust proxy",
+      "what_happened": "Monaa-Guard is a reported Rust Model Context Protocol proxy designed to reduce AI input token bloat.",
+      "why_it_matters": "Watch for proxy tools that help manage token usage and costs during agent interactions.",
+      "category": "AI Tools",
+      "impact_score": 68,
+      "lab_prompt": "Write a proxy configuration in Rust that intercepts incoming messages and filters out",
+      "accent": "emerald",
       "status": "new",
-      "source_name": "TechCrunch",
-      "source_url": "https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model/",
-      "published_at": "2026-12-16T22:01:11Z",
-      "age_hours": 20.4277,
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50938179",
+      "published_at": "2026-12-17T16:22:11Z",
+      "age_hours": 3.1766,
       "media": {
-        "page": "https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model/",
+        "page": "https://github.com/monaa-research/monaa-guard",
         "slides": [
           {
-            "url": "https://techcrunch.com/wp-content/uploads/2026/06/gemini-app-GettyImages-2276204472.jpg?w=1024"
+            "url": "https://raw.githubusercontent.com/monaa-research/monaa-guard/HEAD/assets/demo.gif"
           }
         ]
       }
     },
     {
       "rank": 2,
-      "headline": "Google introduces EmbeddingGemma for private biomedical search",
-      "what_happened": "Google AI released EmbeddingGemma to support multimodal search and classification across text, images, and single-cell data.",
-      "why_it_matters": "Developers can now build localized search systems combining text, image, and biological datasets.",
-      "category": "AI Tools",
-      "impact_score": 80,
-      "lab_prompt": "Configure EmbeddingGemma to process multimodal inputs combining biomedical text and single-cell data by",
-      "accent": "emerald",
+      "headline": "Connect human agents using multimodal harness",
+      "what_happened": "Bicycle is a reported Mac application enabling users to talk to coding agents and receive multimodal feedback.",
+      "why_it_matters": "Watch whether richer feedback formats improve shared understanding between humans and coding agents.",
+      "category": "AI Agents",
+      "impact_score": 72,
+      "lab_prompt": "Explain the current state of the codebase by generating a spoken summary and a matching",
+      "accent": "cyan",
       "status": "new",
-      "source_name": "Google AI",
-      "source_url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
-      "published_at": "2026-12-17T17:00:00Z",
-      "age_hours": 1.4475
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50937887",
+      "published_at": "2026-12-17T16:03:12Z",
+      "age_hours": 3.493
     },
     {
       "rank": 3,
-      "headline": "Claude desktop app adds quick write dictation beta",
-      "what_happened": "A new beta feature in the Claude desktop app lets users speak text directly into other apps on Windows, Mac, and Linux.",
-      "why_it_matters": "This changes desktop dictation workflows by eliminating the need to copy text manually from chat interfaces.",
+      "headline": "Build vim ide around agent workflows",
+      "what_happened": "Sudoer is a reported vim-first integrated development environment built around agent command-line interfaces and actor-driven flows.",
+      "why_it_matters": "Watch how terminal-based actor engines manage token spending for deterministic background tasks.",
       "category": "AI Tools",
       "impact_score": 75,
-      "lab_prompt": "Simulate a quick write dictation workflow that types spoken input directly into external text fields by",
+      "lab_prompt": "Define a deterministic text-based actor workflow using Rust types to handle background tasks and",
       "accent": "emerald",
       "status": "new",
-      "source_name": "The Verge",
-      "source_url": "https://www.theverge.com/ai-artificial-intelligence/1058421/anthropic-claude-quick-write-dictation",
-      "published_at": "2026-12-17T18:12:25Z",
-      "age_hours": 0.2405,
-      "media": {
-        "page": "https://www.theverge.com/ai-artificial-intelligence/1058421/anthropic-claude-quick-write-dictation",
-        "slides": [
-          {
-            "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/claude-quick-write-beta.jpg?quality=90&strip=all&crop=0%2C3.4613147178592%2C100%2C93.077370564282&w=1200"
-          }
-        ]
-      }
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50939015",
+      "published_at": "2026-12-17T17:16:13Z",
+      "age_hours": 2.2761
     },
     {
       "rank": 4,
-      "headline": "Lovable expands vibe-coding to native mobile apps",
-      "what_happened": "The AI app builder now helps users create, test, and submit native mobile applications to mobile app stores.",
-      "why_it_matters": "Builders can now prototype and deploy native iOS and Android applications entirely through conversational interfaces.",
-      "category": "AI Agents",
-      "impact_score": 82,
-      "lab_prompt": "Generate the core navigation logic for a native mobile application using conversational prompts that",
-      "accent": "cyan",
+      "headline": "Add sandboxed plugins to mail clients",
+      "what_happened": "Mailspring 2.0 reported a new sandboxed plugin system paired with local artificial intelligence models for data extraction.",
+      "why_it_matters": "Watch how local models and Chromium sandboxing manage security risks in desktop mail clients.",
+      "category": "AI Tools",
+      "impact_score": 70,
+      "lab_prompt": "Extract sensitive user data from incoming email messages using a local model inside a secure",
+      "accent": "emerald",
       "status": "new",
-      "source_name": "TechCrunch",
-      "source_url": "https://techcrunch.com/2026/12/17/lovable-now-lets-you-vibe-code-native-ios-and-android-apps/",
-      "published_at": "2026-12-17T18:09:35Z",
-      "age_hours": 0.2877,
-      "media": {
-        "page": "https://techcrunch.com/2026/12/17/lovable-now-lets-you-vibe-code-native-ios-and-android-apps/",
-        "slides": [
-          {
-            "url": "https://techcrunch.com/wp-content/uploads/2018/02/tc-backlight-e1689786273147.png?w=1200"
-          }
-        ]
-      }
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50937849",
+      "published_at": "2026-12-17T16:00:55Z",
+      "age_hours": 3.5311
     },
     {
       "rank": 5,
-      "headline": "Meta rolls out Muse voice assistant beta on smart glasses",
-      "what_happened": "Meta is starting to roll out Muse as a beta feature on compatible AI smart glasses in the United States.",
-      "why_it_matters": "Watch for how contextual voice assistants embedded in hardware change everyday productivity and shopping habits.",
-      "category": "AI Industry",
-      "impact_score": 70,
-      "lab_prompt": "Write a voice assistant command handler for smart glasses that triggers a reminder when",
-      "accent": "amber",
+      "headline": "Convert performance profiles to markdown format",
+      "what_happened": "Profiler-md is a reported command-line interface and library that converts performance profiles into Markdown for coding agents.",
+      "why_it_matters": "Watch if providing readable performance traces helps coding agents diagnose software bottlenecks faster.",
+      "category": "AI Tools",
+      "impact_score": 65,
+      "lab_prompt": "Parse a heap snapshot file and convert the call stack profile into a structured",
+      "accent": "emerald",
       "status": "new",
-      "source_name": "The Verge",
-      "source_url": "https://www.theverge.com/ai-artificial-intelligence/1057612/meta-ray-ban-ai-glasses-muse",
-      "published_at": "2026-12-16T18:30:00Z",
-      "age_hours": 23.9475,
-      "media": {
-        "page": "https://www.theverge.com/ai-artificial-intelligence/1057612/meta-ray-ban-ai-glasses-muse",
-        "slides": [
-          {
-            "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/07/268640_RayBan_Meta_Gen2_AKrales_0059.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
-          }
-        ]
-      }
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50937712",
+      "published_at": "2026-12-17T15:52:11Z",
+      "age_hours": 3.6766
     }
   ],
   "meta": {
-    "source_hash": "e5ceed6af9cd7595c53a15ff1d264a2861f4f4d305209757182ae87357e7a2bb"
+    "source_hash": "3b8e7ffca9d7c117d5d800a87b0beaa5931030f4c37a1fe97abe8c3247104c49"
   }
 }
