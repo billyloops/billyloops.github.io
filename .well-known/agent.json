@@ -60,18 +60,18 @@
     }
   ],
   "current_signal": {
-    "loop_number": 97,
-    "updated_at": "2026-12-17T16:29:04Z",
+    "loop_number": 98,
+    "updated_at": "2026-12-17T17:24:28Z",
     "category": "AI Models",
-    "headline": "Isolates twelve different music stems from a single song",
-    "builder_note": "This audio model splits stereo recordings into twelve distinct instrument tracks instead of just four. It is a neat approach to detailed audio separation.",
-    "source_label": "arXiv · cs.SD",
-    "source_url": "https://arxiv.org/abs/2612.27220v1"
+    "headline": "A new memory trick lets AI recall old facts without slowing down",
+    "builder_note": "It adds an external memory to language models so they can remember past info without needing extra training. Neat way to keep context efficient.",
+    "source_label": "Hugging Face Papers",
+    "source_url": "https://huggingface.co/papers/2612.27029"
   },
   "pulse_24h": {
-    "updated_at": "2026-12-17T16:29:03Z",
-    "next_scan_at": "2026-12-17T17:00:00Z",
-    "edition_theme": "Today's scan covers new AI agents, Rust proxies, sandboxed email clients, trace routers, and performance profilers.",
+    "updated_at": "2026-12-17T17:24:26Z",
+    "next_scan_at": "2026-12-17T18:00:00Z",
+    "edition_theme": "Today's scan covers new coding agents, proxy tools, mail plugins, and profiling utilities for builders.",
     "stories": [
       {
         "rank": 1,
@@ -85,16 +85,26 @@
       },
       {
         "rank": 2,
+        "category": "AI Agents",
+        "headline": "Show HN: Omnimodal harness to increase the bandwidth of human-agent interaction",
+        "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+        "impact_score": 67,
+        "source_name": "Show HN",
+        "source_url": "https://news.ycombinator.com/item?id=50937887",
+        "published_at": "2026-12-17T16:03:12Z"
+      },
+      {
+        "rank": 3,
         "category": "AI Tools",
-        "headline": "Cut AI input token bloat using Rust proxies",
-        "why_it_matters": "Watch if proxy-based token reduction helps teams lower API costs during heavy model interactions.",
-        "impact_score": 72,
+        "headline": "Monaa-guard proxy cuts input token bloat",
+        "why_it_matters": "Watch if proxy-level filtering becomes a standard pattern for lowering operational token costs in agent workflows.",
+        "impact_score": 70,
         "source_name": "Show HN",
         "source_url": "https://news.ycombinator.com/item?id=50938179",
         "published_at": "2026-12-17T16:22:11Z"
       },
       {
-        "rank": 3,
+        "rank": 4,
         "category": "AI Industry",
         "headline": "Show HN: Mailspring 2.0 – Sandboxed email plugins with local AI",
         "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
@@ -104,21 +114,11 @@
         "published_at": "2026-12-17T16:00:55Z"
       },
       {
-        "rank": 4,
-        "category": "AI Agents",
-        "headline": "Show HN: OpenSpans – Open-source router for AI agent traces, in Rust",
-        "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
-        "impact_score": 70,
-        "source_name": "Show HN",
-        "source_url": "https://news.ycombinator.com/item?id=50936318",
-        "published_at": "2026-12-17T14:33:08Z"
-      },
-      {
         "rank": 5,
-        "category": "AI Agents",
-        "headline": "Show HN: profiler-md – Let your coding agent read performance profiles",
-        "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-        "impact_score": 66,
+        "category": "AI Tools",
+        "headline": "Profiler-md converts performance profiles into markdown",
+        "why_it_matters": "Watch if standardizing profile data into markdown format helps coding agents parse performance bottlenecks more easily.",
+        "impact_score": 65,
         "source_name": "Show HN",
         "source_url": "https://news.ycombinator.com/item?id=50937712",
         "published_at": "2026-12-17T15:52:11Z"

@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-17T16:29:03Z",
-  "next_scan_at": "2026-12-17T17:00:00Z",
-  "edition_theme": "Today's scan covers new AI agents, Rust proxies, sandboxed email clients, trace routers, and performance profilers.",
+  "updated_at": "2026-12-17T17:24:26Z",
+  "next_scan_at": "2026-12-17T18:00:00Z",
+  "edition_theme": "Today's scan covers new coding agents, proxy tools, mail plugins, and profiling utilities for builders.",
   "stories": [
     {
       "rank": 1,
@@ -16,22 +16,37 @@
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50936869",
       "published_at": "2026-12-17T15:08:05Z",
-      "age_hours": 1.3494
+      "age_hours": 2.2725
     },
     {
       "rank": 2,
-      "headline": "Cut AI input token bloat using Rust proxies",
-      "what_happened": "A developer shared Monaa-Guard, a Rust Model Context Protocol proxy designed to reduce AI input token counts. The tool reportedly cuts input token bloat by a significant margin.",
-      "why_it_matters": "Watch if proxy-based token reduction helps teams lower API costs during heavy model interactions.",
-      "category": "AI Tools",
-      "impact_score": 72,
-      "lab_prompt": "Set up a Rust proxy to intercept context requests and reduce input token bloat by filtering",
-      "accent": "emerald",
+      "category": "AI Agents",
+      "headline": "Show HN: Omnimodal harness to increase the bandwidth of human-agent interaction",
+      "what_happened": "Show HN: Omnimodal harness to increase the bandwidth of human-agent interaction.",
+      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+      "impact_score": 67,
+      "lab_prompt": "When an AI agent works on omnimodal harness to increase the bandwidth of human-agent interaction, it still needs",
+      "accent": "cyan",
       "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50937887",
+      "published_at": "2026-12-17T16:03:12Z",
+      "age_hours": 1.3538
+    },
+    {
+      "rank": 3,
+      "headline": "Monaa-guard proxy cuts input token bloat",
+      "what_happened": "A developer shared Monaa-Guard, a Rust MCP proxy designed to reduce AI input token bloat by a reported 78.3 percent.",
+      "why_it_matters": "Watch if proxy-level filtering becomes a standard pattern for lowering operational token costs in agent workflows.",
+      "category": "AI Tools",
+      "impact_score": 70,
+      "lab_prompt": "To filter redundant input tokens before passing context to an AI proxy, a developer should configure the parser to",
+      "accent": "emerald",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50938179",
       "published_at": "2026-12-17T16:22:11Z",
-      "age_hours": 0.1144,
+      "age_hours": 1.0375,
       "media": {
         "page": "https://github.com/monaa-research/monaa-guard",
         "slides": [
@@ -42,7 +57,7 @@
       }
     },
     {
-      "rank": 3,
+      "rank": 4,
       "category": "AI Industry",
       "headline": "Show HN: Mailspring 2.0 – Sandboxed email plugins with local AI",
       "what_happened": "Hi HN!",
@@ -50,44 +65,29 @@
       "impact_score": 67,
       "lab_prompt": "As teams respond to show HN: Mailspring 2.0 – Sandboxed email plugins with local AI, developers watch",
       "accent": "amber",
-      "status": "new",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50937849",
       "published_at": "2026-12-17T16:00:55Z",
-      "age_hours": 0.4688
-    },
-    {
-      "rank": 4,
-      "category": "AI Agents",
-      "headline": "Show HN: OpenSpans – Open-source router for AI agent traces, in Rust",
-      "what_happened": "Show HN: OpenSpans – Open-source router for AI agent traces, in Rust.",
-      "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
-      "impact_score": 70,
-      "lab_prompt": "When an AI agent works on show HN: OpenSpans – Open-source router for AI agent traces, in Rust, it still needs",
-      "accent": "cyan",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50936318",
-      "published_at": "2026-12-17T14:33:08Z",
-      "age_hours": 1.9319
+      "age_hours": 1.3919
     },
     {
       "rank": 5,
-      "category": "AI Agents",
-      "headline": "Show HN: profiler-md – Let your coding agent read performance profiles",
-      "what_happened": "Hi HN! profiler-md is a CLI and JS library that converts performance profiles to Markdown across many formats (e.g. pprof), profilers (e.g. py-spy), and languages (e.g.",
-      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-      "impact_score": 66,
-      "lab_prompt": "When an AI agent works on show HN: profiler-md – Let your coding agent read performance profiles, it still needs",
-      "accent": "cyan",
-      "status": "new",
+      "headline": "Profiler-md converts performance profiles into markdown",
+      "what_happened": "A creator published profiler-md, a CLI and JavaScript library that converts performance profiles, heap snapshots, and traces into Markdown across various profilers and languages.",
+      "why_it_matters": "Watch if standardizing profile data into markdown format helps coding agents parse performance bottlenecks more easily.",
+      "category": "AI Tools",
+      "impact_score": 65,
+      "lab_prompt": "When converting raw performance profile data into markdown format for an AI coding assistant, the parser needs to",
+      "accent": "emerald",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50937712",
       "published_at": "2026-12-17T15:52:11Z",
-      "age_hours": 0.6144
+      "age_hours": 1.5375
     }
   ],
   "meta": {
-    "source_hash": "dfe41418504b7cee0680236dc33bd286c2236d121094f21f416a20d1f52b8fd9"
+    "source_hash": "4524ca6eccefce4ffefa8db3f8a87e25e8f10c902b3615ff63315ea40a463064"
   }
 }

@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-17T17:24:26Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Show HN: We built an ML engineer agent that topped OpenAI's MLE-bench",
+          "what_happened": "Hi HN, I'm Eshan, founder & CEO of Impulse AI.",
+          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+          "source_name": "Show HN",
+          "lab_prompt": "When an AI agent works on show HN: We built an ML engineer agent that topped OpenAI's MLE-bench, it still needs",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 67,
+          "source_url": "https://news.ycombinator.com/item?id=50936869",
+          "published_at": "2026-12-17T15:08:05Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Show HN: Omnimodal harness to increase the bandwidth of human-agent interaction",
+          "what_happened": "Show HN: Omnimodal harness to increase the bandwidth of human-agent interaction.",
+          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+          "source_name": "Show HN",
+          "lab_prompt": "When an AI agent works on omnimodal harness to increase the bandwidth of human-agent interaction, it still needs",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 67,
+          "source_url": "https://news.ycombinator.com/item?id=50937887",
+          "published_at": "2026-12-17T16:03:12Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Monaa-guard proxy cuts input token bloat",
+          "what_happened": "A developer shared Monaa-Guard, a Rust MCP proxy designed to reduce AI input token bloat by a reported 78.3 percent.",
+          "why_it_matters": "Watch if proxy-level filtering becomes a standard pattern for lowering operational token costs in agent workflows.",
+          "source_name": "Show HN",
+          "lab_prompt": "To filter redundant input tokens before passing context to an AI proxy, a developer should configure the parser to",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=50938179",
+          "published_at": "2026-12-17T16:22:11Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Show HN: Mailspring 2.0 – Sandboxed email plugins with local AI",
+          "what_happened": "Hi HN!",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Show HN",
+          "lab_prompt": "As teams respond to show HN: Mailspring 2.0 – Sandboxed email plugins with local AI, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 67,
+          "source_url": "https://news.ycombinator.com/item?id=50937849",
+          "published_at": "2026-12-17T16:00:55Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Profiler-md converts performance profiles into markdown",
+          "what_happened": "A creator published profiler-md, a CLI and JavaScript library that converts performance profiles, heap snapshots, and traces into Markdown across various profilers and languages.",
+          "why_it_matters": "Watch if standardizing profile data into markdown format helps coding agents parse performance bottlenecks more easily.",
+          "source_name": "Show HN",
+          "lab_prompt": "When converting raw performance profile data into markdown format for an AI coding assistant, the parser needs to",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=50937712",
+          "published_at": "2026-12-17T15:52:11Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-17T16:29:03Z",
       "stories": [
         {
@@ -23,6 +93,14 @@
           "why_it_matters": "Watch if proxy-based token reduction helps teams lower API costs during heavy model interactions.",
           "source_name": "Show HN",
           "lab_prompt": "Set up a Rust proxy to intercept context requests and reduce input token bloat by filtering",
+          "media": {
+            "page": "https://github.com/monaa-research/monaa-guard",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/monaa-research/monaa-guard/HEAD/assets/demo.gif"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 72,
