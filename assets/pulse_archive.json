@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-17T16:29:03Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Show HN: We built an ML engineer agent that topped OpenAI's MLE-bench",
+          "what_happened": "Hi HN, I'm Eshan, founder & CEO of Impulse AI.",
+          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+          "source_name": "Show HN",
+          "lab_prompt": "When an AI agent works on show HN: We built an ML engineer agent that topped OpenAI's MLE-bench, it still needs",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 67,
+          "source_url": "https://news.ycombinator.com/item?id=50936869",
+          "published_at": "2026-12-17T15:08:05Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Cut AI input token bloat using Rust proxies",
+          "what_happened": "A developer shared Monaa-Guard, a Rust Model Context Protocol proxy designed to reduce AI input token counts. The tool reportedly cuts input token bloat by a significant margin.",
+          "why_it_matters": "Watch if proxy-based token reduction helps teams lower API costs during heavy model interactions.",
+          "source_name": "Show HN",
+          "lab_prompt": "Set up a Rust proxy to intercept context requests and reduce input token bloat by filtering",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=50938179",
+          "published_at": "2026-12-17T16:22:11Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Show HN: Mailspring 2.0 – Sandboxed email plugins with local AI",
+          "what_happened": "Hi HN!",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Show HN",
+          "lab_prompt": "As teams respond to show HN: Mailspring 2.0 – Sandboxed email plugins with local AI, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 67,
+          "source_url": "https://news.ycombinator.com/item?id=50937849",
+          "published_at": "2026-12-17T16:00:55Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Show HN: OpenSpans – Open-source router for AI agent traces, in Rust",
+          "what_happened": "Show HN: OpenSpans – Open-source router for AI agent traces, in Rust.",
+          "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
+          "source_name": "Show HN",
+          "lab_prompt": "When an AI agent works on show HN: OpenSpans – Open-source router for AI agent traces, in Rust, it still needs",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=50936318",
+          "published_at": "2026-12-17T14:33:08Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Show HN: profiler-md – Let your coding agent read performance profiles",
+          "what_happened": "Hi HN! profiler-md is a CLI and JS library that converts performance profiles to Markdown across many formats (e.g. pprof), profilers (e.g. py-spy), and languages (e.g.",
+          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+          "source_name": "Show HN",
+          "lab_prompt": "When an AI agent works on show HN: profiler-md – Let your coding agent read performance profiles, it still needs",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 66,
+          "source_url": "https://news.ycombinator.com/item?id=50937712",
+          "published_at": "2026-12-17T15:52:11Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-17T15:29:37Z",
       "stories": [
         {
@@ -49,6 +119,23 @@
           "why_it_matters": "ERP architecture may need to adapt specifically for deterministic agent execution environments.",
           "source_name": "Show HN",
           "lab_prompt": "create a schema for a deterministic financial ledger that can be queried accurately by an ai agent",
+          "media": {
+            "page": "https://github.com/integrated-ee/newday-erp",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/integrated-ee/newday-erp/HEAD/docs/design/screenshots/readme-home.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/integrated-ee/newday-erp/HEAD/docs/design/screenshots/readme-invoice-simulate.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/integrated-ee/newday-erp/HEAD/docs/design/screenshots/readme-vat-return.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/integrated-ee/newday-erp/HEAD/docs/design/screenshots/readme-agent-reasons.png"
+              }
+            ]
+          },
           "category": "AI Agents",
           "accent": "cyan",
           "impact_score": 68,

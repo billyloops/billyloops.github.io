@@ -60,18 +60,18 @@
     }
   ],
   "current_signal": {
-    "loop_number": 96,
-    "updated_at": "2026-12-17T15:29:38Z",
+    "loop_number": 97,
+    "updated_at": "2026-12-17T16:29:04Z",
     "category": "AI Models",
-    "headline": "Small and large models team up to catch reasoning mistakes early",
-    "builder_note": "Instead of waiting for the end of a task, a small model checks its steps and calls a bigger model only when it hits trouble. It is a neat way to balance speed and smarts.",
-    "source_label": "Hugging Face Papers",
-    "source_url": "https://huggingface.co/papers/2612.07094"
+    "headline": "Isolates twelve different music stems from a single song",
+    "builder_note": "This audio model splits stereo recordings into twelve distinct instrument tracks instead of just four. It is a neat approach to detailed audio separation.",
+    "source_label": "arXiv · cs.SD",
+    "source_url": "https://arxiv.org/abs/2612.27220v1"
   },
   "pulse_24h": {
-    "updated_at": "2026-12-17T15:29:37Z",
-    "next_scan_at": "2026-12-17T16:00:00Z",
-    "edition_theme": "Today's scan covers new agent routers, Mac orchestration apps, autonomous engineering benchmarks, and specialized ERP ledgers.",
+    "updated_at": "2026-12-17T16:29:03Z",
+    "next_scan_at": "2026-12-17T17:00:00Z",
+    "edition_theme": "Today's scan covers new AI agents, Rust proxies, sandboxed email clients, trace routers, and performance profilers.",
     "stories": [
       {
         "rank": 1,
@@ -85,6 +85,26 @@
       },
       {
         "rank": 2,
+        "category": "AI Tools",
+        "headline": "Cut AI input token bloat using Rust proxies",
+        "why_it_matters": "Watch if proxy-based token reduction helps teams lower API costs during heavy model interactions.",
+        "impact_score": 72,
+        "source_name": "Show HN",
+        "source_url": "https://news.ycombinator.com/item?id=50938179",
+        "published_at": "2026-12-17T16:22:11Z"
+      },
+      {
+        "rank": 3,
+        "category": "AI Industry",
+        "headline": "Show HN: Mailspring 2.0 – Sandboxed email plugins with local AI",
+        "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+        "impact_score": 67,
+        "source_name": "Show HN",
+        "source_url": "https://news.ycombinator.com/item?id=50937849",
+        "published_at": "2026-12-17T16:00:55Z"
+      },
+      {
+        "rank": 4,
         "category": "AI Agents",
         "headline": "Show HN: OpenSpans – Open-source router for AI agent traces, in Rust",
         "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
@@ -94,34 +114,14 @@
         "published_at": "2026-12-17T14:33:08Z"
       },
       {
-        "rank": 3,
-        "category": "AI Agents",
-        "headline": "Show HN: Dockazor – a Mac app to run coding agents in parallel",
-        "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-        "impact_score": 71,
-        "source_name": "Show HN",
-        "source_url": "https://news.ycombinator.com/item?id=50936654",
-        "published_at": "2026-12-17T14:55:13Z"
-      },
-      {
-        "rank": 4,
-        "category": "AI Agents",
-        "headline": "Build deterministic ERP ledgers for AI agents",
-        "why_it_matters": "ERP architecture may need to adapt specifically for deterministic agent execution environments.",
-        "impact_score": 68,
-        "source_name": "Show HN",
-        "source_url": "https://news.ycombinator.com/item?id=50934224",
-        "published_at": "2026-12-17T11:30:25Z"
-      },
-      {
         "rank": 5,
-        "category": "AI Industry",
-        "headline": "Show HN: Peak, autoresearch for your pull requests",
-        "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+        "category": "AI Agents",
+        "headline": "Show HN: profiler-md – Let your coding agent read performance profiles",
+        "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
         "impact_score": 66,
         "source_name": "Show HN",
-        "source_url": "https://news.ycombinator.com/item?id=50935015",
-        "published_at": "2026-12-17T12:51:45Z"
+        "source_url": "https://news.ycombinator.com/item?id=50937712",
+        "published_at": "2026-12-17T15:52:11Z"
       }
     ]
   }

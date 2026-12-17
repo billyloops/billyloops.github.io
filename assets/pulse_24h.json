@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-17T15:29:37Z",
-  "next_scan_at": "2026-12-17T16:00:00Z",
-  "edition_theme": "Today's scan covers new agent routers, Mac orchestration apps, autonomous engineering benchmarks, and specialized ERP ledgers.",
+  "updated_at": "2026-12-17T16:29:03Z",
+  "next_scan_at": "2026-12-17T17:00:00Z",
+  "edition_theme": "Today's scan covers new AI agents, Rust proxies, sandboxed email clients, trace routers, and performance profilers.",
   "stories": [
     {
       "rank": 1,
@@ -12,14 +12,52 @@
       "impact_score": 67,
       "lab_prompt": "When an AI agent works on show HN: We built an ML engineer agent that topped OpenAI's MLE-bench, it still needs",
       "accent": "cyan",
-      "status": "new",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50936869",
       "published_at": "2026-12-17T15:08:05Z",
-      "age_hours": 0.3588
+      "age_hours": 1.3494
     },
     {
       "rank": 2,
+      "headline": "Cut AI input token bloat using Rust proxies",
+      "what_happened": "A developer shared Monaa-Guard, a Rust Model Context Protocol proxy designed to reduce AI input token counts. The tool reportedly cuts input token bloat by a significant margin.",
+      "why_it_matters": "Watch if proxy-based token reduction helps teams lower API costs during heavy model interactions.",
+      "category": "AI Tools",
+      "impact_score": 72,
+      "lab_prompt": "Set up a Rust proxy to intercept context requests and reduce input token bloat by filtering",
+      "accent": "emerald",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50938179",
+      "published_at": "2026-12-17T16:22:11Z",
+      "age_hours": 0.1144,
+      "media": {
+        "page": "https://github.com/monaa-research/monaa-guard",
+        "slides": [
+          {
+            "url": "https://raw.githubusercontent.com/monaa-research/monaa-guard/HEAD/assets/demo.gif"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 3,
+      "category": "AI Industry",
+      "headline": "Show HN: Mailspring 2.0 – Sandboxed email plugins with local AI",
+      "what_happened": "Hi HN!",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "impact_score": 67,
+      "lab_prompt": "As teams respond to show HN: Mailspring 2.0 – Sandboxed email plugins with local AI, developers watch",
+      "accent": "amber",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50937849",
+      "published_at": "2026-12-17T16:00:55Z",
+      "age_hours": 0.4688
+    },
+    {
+      "rank": 4,
       "category": "AI Agents",
       "headline": "Show HN: OpenSpans – Open-source router for AI agent traces, in Rust",
       "what_happened": "Show HN: OpenSpans – Open-source router for AI agent traces, in Rust.",
@@ -31,72 +69,25 @@
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50936318",
       "published_at": "2026-12-17T14:33:08Z",
-      "age_hours": 0.9413
-    },
-    {
-      "rank": 3,
-      "category": "AI Agents",
-      "headline": "Show HN: Dockazor – a Mac app to run coding agents in parallel",
-      "what_happened": "Hello HN, I haven't been posting here for a few years, since the start-up I co-founded called Froala, the rich text editor, was acquired in 2018.",
-      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-      "impact_score": 71,
-      "lab_prompt": "When an AI agent works on show HN: Dockazor – a Mac app to run coding agents in parallel, it still needs",
-      "accent": "cyan",
-      "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50936654",
-      "published_at": "2026-12-17T14:55:13Z",
-      "age_hours": 0.5733
-    },
-    {
-      "rank": 4,
-      "headline": "Build deterministic ERP ledgers for AI agents",
-      "what_happened": "A developer released New Day, an open-source enterprise resource planning system built specifically for AI agents featuring a deterministic ledger.",
-      "why_it_matters": "ERP architecture may need to adapt specifically for deterministic agent execution environments.",
-      "category": "AI Agents",
-      "impact_score": 68,
-      "lab_prompt": "create a schema for a deterministic financial ledger that can be queried accurately by an ai agent",
-      "accent": "cyan",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50934224",
-      "published_at": "2026-12-17T11:30:25Z",
-      "age_hours": 3.9866,
-      "media": {
-        "page": "https://github.com/integrated-ee/newday-erp",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/integrated-ee/newday-erp/HEAD/docs/design/screenshots/readme-home.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/integrated-ee/newday-erp/HEAD/docs/design/screenshots/readme-invoice-simulate.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/integrated-ee/newday-erp/HEAD/docs/design/screenshots/readme-vat-return.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/integrated-ee/newday-erp/HEAD/docs/design/screenshots/readme-agent-reasons.png"
-          }
-        ]
-      }
+      "age_hours": 1.9319
     },
     {
       "rank": 5,
-      "category": "AI Industry",
-      "headline": "Show HN: Peak, autoresearch for your pull requests",
-      "what_happened": "Hello HN !",
-      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "category": "AI Agents",
+      "headline": "Show HN: profiler-md – Let your coding agent read performance profiles",
+      "what_happened": "Hi HN! profiler-md is a CLI and JS library that converts performance profiles to Markdown across many formats (e.g. pprof), profilers (e.g. py-spy), and languages (e.g.",
+      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
       "impact_score": 66,
-      "lab_prompt": "As teams respond to show HN: Peak, autoresearch for your pull requests, developers watch",
-      "accent": "amber",
+      "lab_prompt": "When an AI agent works on show HN: profiler-md – Let your coding agent read performance profiles, it still needs",
+      "accent": "cyan",
       "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50935015",
-      "published_at": "2026-12-17T12:51:45Z",
-      "age_hours": 2.6311
+      "source_url": "https://news.ycombinator.com/item?id=50937712",
+      "published_at": "2026-12-17T15:52:11Z",
+      "age_hours": 0.6144
     }
   ],
   "meta": {
-    "source_hash": "00800d94a781fa5869f2525dd77693838373253d9473a661333114899579ce06"
+    "source_hash": "dfe41418504b7cee0680236dc33bd286c2236d121094f21f416a20d1f52b8fd9"
   }
 }
