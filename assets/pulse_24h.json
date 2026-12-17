@@ -1,102 +1,85 @@
 {
-  "updated_at": "2026-12-17T07:47:47Z",
+  "updated_at": "2026-12-17T08:39:21Z",
   "next_scan_at": "2026-12-17T12:17:00Z",
-  "edition_theme": "Explore new community-built AI tools, compiler plugins, and open models.",
+  "edition_theme": "Today's scan covers new cryptographic findings, security-tested regional models, local agent tools, and compiler aids.",
   "stories": [
     {
       "rank": 1,
-      "headline": "Build wisdom playgrounds using conversational AI on an iPad",
-      "what_happened": "An 80-year-old creator used Claude on an iPad to build a wisdom playground where users consult up to ten diverse voices at once.",
-      "why_it_matters": "Watch for how non-programmers leverage conversational workflows to build multi-persona applications.",
-      "category": "AI Tools",
+      "headline": "Researchers discuss new subexponential elliptic curve algorithm",
+      "what_happened": "A discussion highlighted a new L[1/2] subexponential algorithm for elliptic curve discrete logarithms. The source notes secp256k1 is weaker to this attack than P-256 and Ec25519.",
+      "why_it_matters": "Watch for potential implications on curve security standards as cryptographic analysis advances.",
+      "category": "AI Research",
       "impact_score": 75,
-      "lab_prompt": "simulate a philosophical debate between the Buddha, Marcus Aurelius, and Mary Oliver about",
-      "accent": "emerald",
+      "lab_prompt": "An elliptic curve discrete logarithm algorithm with subexponential complexity can impact cryptography because",
+      "accent": "violet",
       "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50927560",
-      "published_at": "2026-12-16T23:02:25Z",
-      "age_hours": 8.7561
+      "source_name": "Lobsters AI",
+      "source_url": "https://hexagonmath.org/pdf/2612.02490v1",
+      "published_at": "2026-12-16T12:11:31Z",
+      "age_hours": 20.4638
     },
     {
       "rank": 2,
-      "headline": "Record screen drawings to brief local AI coding agents",
-      "what_happened": "A developer released Tracy, a local Mac app that records screen video, voice, and drawings to generate briefs for AI agents.",
-      "why_it_matters": "Watch for local multimodal capture tools replacing text prompts in developer workflows.",
-      "category": "AI Tools",
-      "impact_score": 70,
-      "lab_prompt": "generate a structured developer brief combining transcript notes and visual annotations for",
-      "accent": "emerald",
-      "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50927103",
-      "published_at": "2026-12-16T22:17:36Z",
-      "age_hours": 9.503
-    },
-    {
-      "rank": 3,
-      "headline": "German 4B model tops prompt injection safety benchmarks",
-      "what_happened": "An independent German developer reported that a small 4B model achieved rank one on Perplexity's prompt injection safety benchmark.",
-      "why_it_matters": "Watch for small open models matching or exceeding large architectures in safety evaluations.",
+      "headline": "Developer releases German four billion parameter model",
+      "what_happened": "An independent developer shared a German 4B model that reportedly achieved high ranks on text and picture prompt injection safety benchmarks.",
+      "why_it_matters": "Watch whether smaller regional models continue to match or exceed larger models on specific security evaluations.",
       "category": "AI Models",
-      "impact_score": 82,
-      "lab_prompt": "evaluate the robustness of safety classifiers against hidden pixel attacks and prompt",
+      "impact_score": 72,
+      "lab_prompt": "To test prompt injection safety on a small language model, developers evaluate",
       "accent": "cobalt",
-      "status": "new",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50928664",
       "published_at": "2026-12-17T00:44:31Z",
-      "age_hours": 7.0544
+      "age_hours": 7.9138
+    },
+    {
+      "rank": 3,
+      "headline": "Mac tool lets users draw and talk to agents",
+      "what_happened": "A developer released Tracy, a local Mac application that lets users record a screen region, draw over it, and talk through changes to generate an agent brief.",
+      "why_it_matters": "Multimodal local capture tools change how developers feed visual context and instructions into coding agents.",
+      "category": "AI Tools",
+      "impact_score": 78,
+      "lab_prompt": "When building a local Mac utility to record screens and generate agent briefs, the core architecture requires",
+      "accent": "emerald",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50927103",
+      "published_at": "2026-12-16T22:17:36Z",
+      "age_hours": 10.3625
     },
     {
       "rank": 4,
-      "headline": "Catch AI code repetition using a custom Scala plugin",
-      "what_happened": "A developer vibecoded DryScala, a compiler plugin that compares typed method bodies to catch duplicated logic from AI coding assistants.",
-      "why_it_matters": "Watch for compiler-level checks to prevent AI assistants from generating redundant code.",
+      "headline": "Eighty-year-old creator builds AI wisdom playground",
+      "what_happened": "An 80-year-old creator built a wisdom playground application by talking through the concept with Claude on an iPad to synthesize multiple historical and philosophical voices.",
+      "why_it_matters": "Non-programmers can prototype complex multi-persona conversational applications using conversational AI development.",
       "category": "AI Tools",
-      "impact_score": 78,
-      "lab_prompt": "analyze typed method expressions to detect duplicate logic and unnamed literals in",
+      "impact_score": 68,
+      "lab_prompt": "A conversational application that simulates a panel of historical figures responding to a user prompt must",
       "accent": "emerald",
-      "status": "new",
+      "status": "holding",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50926326",
-      "published_at": "2026-12-16T21:17:20Z",
-      "age_hours": 10.5075
+      "source_url": "https://news.ycombinator.com/item?id=50927560",
+      "published_at": "2026-12-16T23:02:25Z",
+      "age_hours": 9.6155
     },
     {
       "rank": 5,
-      "headline": "Broker training data transparently with open-source coding agents",
-      "what_happened": "An open-source service called Pittari allows developers to use local coding agents to score projects and get data quotes without sharing source code.",
-      "why_it_matters": "Watch for transparent data brokering models changing how developers monetize local agent traces.",
-      "category": "AI Industry",
-      "impact_score": 68,
-      "lab_prompt": "score a local codebase against a public rubric to generate a training data",
-      "accent": "amber",
-      "status": "new",
+      "headline": "Compiler plugin prevents duplicated code in AI workflows",
+      "what_happened": "A developer built DryScala, a Scala compiler plugin designed to catch cases where developers or AI assistants reimplement existing helpers or literals.",
+      "why_it_matters": "Watch for compiler-level guardrails to automatically reduce code duplication in AI-assisted development workflows.",
+      "category": "AI Tools",
+      "impact_score": 70,
+      "lab_prompt": "A compiler plugin that detects duplicated code patterns by comparing typed method bodies helps developers by",
+      "accent": "emerald",
+      "status": "holding",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50925598",
-      "published_at": "2026-12-16T20:28:33Z",
-      "age_hours": 11.3205,
-      "media": {
-        "page": "https://github.com/pittari-hq/pittari",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/pittari-hq/pittari/HEAD/docs/images/scorecards/pittari-prove-a-rate-limiter-stays-fair-under-clock-skew.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/pittari-hq/pittari/HEAD/docs/images/scorecards/pittari-add-offline-sync-to-a-mobile-notes-app.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/pittari-hq/pittari/HEAD/docs/images/scorecards/pittari-fix-duplicate-charges-when-a-payment-webhook-is-retried.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/pittari-hq/pittari/HEAD/docs/images/scorecards/pittari-move-a-job-queue-from-polling-to-push-delivery.png"
-          }
-        ]
-      }
+      "source_url": "https://news.ycombinator.com/item?id=50926326",
+      "published_at": "2026-12-16T21:17:20Z",
+      "age_hours": 11.3669
     }
   ],
   "meta": {
-    "source_hash": "3e9409894939dc89eec2e8e729b4f99b3a8361dd936399e84cc7ddff9cfd03c8"
+    "source_hash": "ae623216d6a277a8c4f039f35c57da3e898d97a861a768d9d495a54db6221155"
   }
 }
