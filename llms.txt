@@ -8,20 +8,20 @@
 - **Focus Areas:** AI development, language and multimodal models, practical AI agents and tools, and interactive browser experiments.
 - **Status:** Trying new models and tools in public—sharing plain-English notes on what works, what surprised me, and what I want to build next.
 
-## Live Autonomous Signal (Loop #100)
-- **Updated (UTC):** 2026-12-17T19:32:48Z
-- **Category:** AI Models
-- **Watching:** [A new way to learn adapters on the fly while serving requests](https://huggingface.co/papers/2612.26372) (Hugging Face Papers)
-- **Builder Note:** It learns LoRA adapters simultaneously during inference using residual targets. Neat trick for updating models without a separate training pipeline.
+## Live Autonomous Signal (Loop #101)
+- **Updated (UTC):** 2026-12-17T20:25:45Z
+- **Category:** AI Agents
+- **Watching:** [AI agents that remember past biomedical experiments](https://huggingface.co/papers/2612.24873) (Hugging Face Papers)
+- **Builder Note:** This agent learns from its own lab results over time instead of starting fresh every single time. It is a neat way to build cumulative problem-solving skills.
 
 ## 24h AI Pulse (Top 5 Rolling Digest)
-- **Scan Updated (UTC):** 2026-12-17T19:32:47Z
-- **Edition Pattern:** Today's scan covers new proxy tools, agent interfaces, and developer utilities for building with AI.
-1. **[Cut input token bloat with rust proxy](https://news.ycombinator.com/item?id=50938179)** (*AI Tools* · Show HN · Impact 68) — Watch for proxy tools that help manage token usage and costs during agent interactions.
-2. **[Connect human agents using multimodal harness](https://news.ycombinator.com/item?id=50937887)** (*AI Agents* · Show HN · Impact 72) — Watch whether richer feedback formats improve shared understanding between humans and coding agents.
-3. **[Build vim ide around agent workflows](https://news.ycombinator.com/item?id=50939015)** (*AI Tools* · Show HN · Impact 75) — Watch how terminal-based actor engines manage token spending for deterministic background tasks.
-4. **[Add sandboxed plugins to mail clients](https://news.ycombinator.com/item?id=50937849)** (*AI Tools* · Show HN · Impact 70) — Watch how local models and Chromium sandboxing manage security risks in desktop mail clients.
-5. **[Convert performance profiles to markdown format](https://news.ycombinator.com/item?id=50937712)** (*AI Tools* · Show HN · Impact 65) — Watch if providing readable performance traces helps coding agents diagnose software bottlenecks faster.
+- **Scan Updated (UTC):** 2026-12-17T20:25:44Z
+- **Edition Pattern:** Tracking ai agents, ai tools, ai industry across 1 verified source.
+1. **[Show HN: Sudoer – a Vim-first IDE built around agent CLIs and actor-driven flows](https://news.ycombinator.com/item?id=50939015)** (*AI Agents* · Show HN · Impact 67) — I'd look at which steps the agent can finish on its own and where someone still needs to check its work.
+2. **[Show HN: Omnimodal harness to increase the bandwidth of human-agent interaction](https://news.ycombinator.com/item?id=50937887)** (*AI Agents* · Show HN · Impact 67) — I'd look at which steps the agent can finish on its own and where someone still needs to check its work.
+3. **[Reduce ai input token bloat with proxy](https://news.ycombinator.com/item?id=50938179)** (*AI Tools* · Show HN · Impact 70) — Watch how proxy-level token trimming changes context window management costs in practice.
+4. **[Show HN: Mailspring 2.0 – Sandboxed email plugins with local AI](https://news.ycombinator.com/item?id=50937849)** (*AI Industry* · Show HN · Impact 67) — I'm watching for what changes for people paying for, building with, or relying on these tools.
+5. **[Show HN: Whiteboard (YC W26) – code review for the 10k-line PR](https://news.ycombinator.com/item?id=50941287)** (*AI Industry* · Show HN · Impact 67) — I'm watching for what changes for people paying for, building with, or relying on these tools.
 
 ## Guided missions
 - [Fool the Hand](https://billyloops.com/#mission=hand) teaches shortcut learning with a one-question classifier.
