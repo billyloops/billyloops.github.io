@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-18T17:25:30Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Show HN: Email MCP server for Claude and ChatGPT – works with any IMAP mailbox",
+          "what_happened": "Hi, I'm Kamil, founder of an applied AI agency in Warsaw.",
+          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
+          "source_name": "Show HN",
+          "lab_prompt": "When a language model handles email MCP server for Claude and ChatGPT, the next token depends on",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 66,
+          "source_url": "https://news.ycombinator.com/item?id=50952533",
+          "published_at": "2026-12-18T15:12:59Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Build self-hosted e-signatures for AI agents",
+          "what_happened": "A Show HN project introduced Firma, which provides open-source, self-hosted e-signatures specifically designed for AI agents using the Model Context Protocol.",
+          "why_it_matters": "Agents can now programmatically handle document signing tasks securely.",
+          "source_name": "Show HN",
+          "lab_prompt": "When an AI agent needs to sign a document securely, it should verify",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=50951857",
+          "published_at": "2026-12-18T14:22:32Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Show HN: Nery – Local screen and audio memory for Windows",
+          "what_happened": "Nery is a local AI that becomes your memory assistant from your screen and audio.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Show HN",
+          "lab_prompt": "As teams respond to show HN: Nery – Local screen and audio memory for Windows, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 66,
+          "source_url": "https://news.ycombinator.com/item?id=50952378",
+          "published_at": "2026-12-18T15:00:24Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Explore Almanac as an offline AI assistant platform",
+          "what_happened": "A developer shared Almanac, which is presented as an offline AI assistant platform for local deployment.",
+          "why_it_matters": "Watch for standard architectural patterns in local-first AI applications.",
+          "source_name": "Show HN",
+          "lab_prompt": "Running an offline AI assistant platform entirely on local hardware requires managing",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 60,
+          "source_url": "https://news.ycombinator.com/item?id=50952020",
+          "published_at": "2026-12-18T14:34:28Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Run an open-source home assistant on Windows",
+          "what_happened": "Tactwell is an open-source Windows home assistant running local Ollama models alongside optional Claude API keys to manage smart home tasks and personal data.",
+          "why_it_matters": "Developers can experiment with hybrid local-cloud architectures for home automation.",
+          "source_name": "Show HN",
+          "lab_prompt": "Integrating a local language model with an external API for home automation involves",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=50953475",
+          "published_at": "2026-12-18T16:25:41Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-18T15:28:49Z",
       "stories": [
         {
@@ -49,6 +119,20 @@
           "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
           "source_name": "Show HN",
           "lab_prompt": "When an AI agent works on open-source, self-hosted e-signatures for AI agents (MCP), it still needs",
+          "media": {
+            "page": "https://github.com/mmajoris/firma",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/mmajoris/firma/HEAD/docs/screenshots/landing.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/mmajoris/firma/HEAD/docs/screenshots/demo-signing.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/mmajoris/firma/HEAD/docs/screenshots/verify.png"
+              }
+            ]
+          },
           "category": "AI Agents",
           "accent": "cyan",
           "impact_score": 67,
@@ -62,6 +146,14 @@
           "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
           "source_name": "Show HN",
           "lab_prompt": "When an AI agent works on single-binary C++17 full-stack web and agentic AI framework, it still needs",
+          "media": {
+            "page": "https://github.com/CfRadar/NovaCPP",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/CfRadar/NovaCPP/main/src/assets/NovaCPP.png"
+              }
+            ]
+          },
           "category": "AI Agents",
           "accent": "cyan",
           "impact_score": 66,
