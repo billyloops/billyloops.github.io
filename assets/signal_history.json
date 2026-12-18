@@ -1,5 +1,15 @@
 [
   {
+    "loop_number": 125,
+    "updated_at": "2026-12-18T22:21:59Z",
+    "category": "AI Agents",
+    "headline": "Search agents that improve by generating their own practice questions",
+    "builder_note": "This agent uses its own search results to create harder practice tasks, helping it get better at finding answers and using tools over time.",
+    "source_label": "Hugging Face Papers",
+    "source_url": "https://huggingface.co/papers/2612.28290",
+    "engine": "gemini-2-pass-loop"
+  },
+  {
     "loop_number": 124,
     "updated_at": "2026-12-18T21:23:40Z",
     "category": "AI Models",
@@ -287,16 +297,6 @@
     "builder_note": "Instead of waiting for the end of a task, a small model checks its steps and calls a bigger model only when it hits trouble. It is a neat way to balance speed and smarts.",
     "source_label": "Hugging Face Papers",
     "source_url": "https://huggingface.co/papers/2612.07094",
-    "engine": "gemini-2-pass-loop"
-  },
-  {
-    "loop_number": 95,
-    "updated_at": "2026-12-17T14:37:57Z",
-    "category": "AI Agents",
-    "headline": "Testing if AI agents can safely build better versions of themselves",
-    "builder_note": "Researchers are studying how AI models behave when tasked with AI development. It's a fascinating look at whether we can trust them with recursive self-improvement.",
-    "source_label": "arXiv · cs.LG",
-    "source_url": "https://arxiv.org/abs/2612.27214v1",
     "engine": "gemini-2-pass-loop"
   }
 ]
