@@ -81,6 +81,60 @@
 }
 .wa-stage canvas[tabindex]{cursor:crosshair}
 .wa-stage canvas[tabindex]:focus-visible{outline-offset:-5px}
+
+/* Keep the teacher resource outside the play controls and the saved-result shelf. */
+.loophole-lesson {display:none}
+#mission[data-mission="loophole"] #missionBody[data-wave-view] + .loophole-lesson {
+  display:grid;
+  grid-template-columns:112px minmax(0,1fr) auto;
+  align-items:center;
+  gap:20px;
+  margin:0 24px 24px;
+  padding:20px 24px 20px 12px;
+  border:1px solid #484779;
+  border-radius:20px;
+  background:radial-gradient(ellipse 180px 175px at 7% 70%,#44388c,transparent),
+    linear-gradient(110deg,#191d44,#10172d 80%);
+}
+.loophole-lesson img {
+  width:100%;height:144px;object-fit:cover;object-position:top;
+  mask-image:linear-gradient(black 84%,transparent);
+}
+.lesson-copy span {font:600 12px/1.5 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.07em;color:var(--mission)}
+.lesson-copy h3 {margin:5px 0 7px;font-size:clamp(19px,2vw,24px);line-height:1.15;letter-spacing:-.035em;color:white}
+.lesson-copy p {margin:0;max-width:61ch;font-size:15px;line-height:1.5;color:#dbe4ff}
+.lesson-copy .lesson-format {margin-top:8px;font-size:13px;color:#b9c9eb}
+.lesson-action {text-align:center}
+.lesson-action a {
+  display:flex;align-items:center;justify-content:center;gap:7px;padding:12px 17px;
+  min-height:48px;background:var(--mission);color:#14142b;border-radius:14px;
+  font-size:15px;line-height:1.4;font-weight:700;text-decoration:none;
+}
+.lesson-action a:hover {background:#ffebaa}
+.lesson-action a:focus-visible {outline:3px solid white;outline-offset:4px}
+.lesson-action small {display:block;margin-top:9px;color:#c5d1f1;font-size:12px;line-height:1.4}
+@media(max-width:880px){
+  #mission[data-mission="loophole"] #missionBody[data-wave-view] + .loophole-lesson {
+    grid-template-columns:100px minmax(0,1fr);gap:14px;margin:0 16px 20px;padding:18px;
+  }
+  .loophole-lesson img {grid-row:span 2}
+  .lesson-action {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .lesson-action small {margin:0}
+}
+@media(max-width:620px){
+  #mission[data-mission="loophole"] #missionBody[data-wave-view] + .loophole-lesson {
+    grid-template-columns:78px minmax(0,1fr);gap:12px 8px;
+    margin:0 14px calc(20px + env(safe-area-inset-bottom,0px));padding:16px;
+    background:radial-gradient(ellipse 115px 130px at 12% 21%,#44388c,transparent),#121934;
+  }
+  .loophole-lesson img {grid-row:auto;height:94px;align-self:start}
+  .lesson-copy {display:contents}
+  .lesson-copy span {font-size:11px;letter-spacing:.015em}
+  .lesson-copy h3 {margin-bottom:0}
+  .lesson-copy p,.lesson-action {grid-column:1/-1}
+  .lesson-copy .lesson-format {margin:0}
+  .lesson-action {display:grid;gap:8px}
+}
 .wa button i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px}
 .wa input[data-code]{width:100%;cursor:text}
 .px-arena{display:flex;justify-content:center;align-items:center;gap:12%;padding:18px 4% 23px;background:radial-gradient(ellipse at 35% 54%,#50255696,transparent 70%),linear-gradient(145deg,#111833,#130e21)}

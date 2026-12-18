@@ -44,6 +44,21 @@ test('English page identity, valid social metadata, no unfinished copy', () => {
   assert.doesNotMatch(markup + js, /\blorem ipsum\b|\b(?:TODO|FIXME|TBD)\b|https?:\/\/example\.com\b|\{\{[\w.-]+\}\}/i);
 });
 
+const lessonUrl = 'https://classful.com/product/ai-literacy-game-sub-plan-loophole-bot-with-lumi-grades-6-8/';
+
+test('Loophole Bot has one clearly priced Classful link and keeps the game open', () => {
+  const card = html.match(/<aside class="loophole-lesson"[\s\S]*?<\/aside>/)?.[0];
+  assert.ok(card);
+  const links = tags(card, 'a');
+  assert.equal(links.length, 1);
+  assert.equal(attr(links[0], 'href'), lessonUrl);
+  assert.equal(attr(links[0], 'target'), '_blank');
+  assert.equal(attr(links[0], 'rel'), 'noopener noreferrer');
+  assert.equal(html.split(lessonUrl).length, 2);
+  assert.match(card, /Classful · \$5\.99/);
+  assert.match(card, /Game stays free/);
+});
+
 test('only Billy Loops contact destinations appear in the UI and public metadata', () => {
   const x = 'https://x.com/billyloopsdev', email = 'billy@billyloops.com';
   const agent = JSON.parse(read('.well-known/agent.json'));
@@ -54,7 +69,8 @@ test('only Billy Loops contact destinations appear in the UI and public metadata
     const url = new URL(link, home);
     if (url.protocol === 'mailto:') assert.equal(url.pathname, email);
     else if (url.origin !== new URL(home).origin) {
-      // The static Signal fallback and the X sharing intent are not profile links.
+      // Only the exact product URL is a valid classroom resource.
+      if (link === lessonUrl) continue;
       assert.ok([x, 'https://x.com/intent/tweet', 'https://arxiv.org/list/cs.AI/recent'].includes(url.origin + url.pathname), link);
     }
   }
