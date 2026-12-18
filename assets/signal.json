@@ -1,13 +1,14 @@
 {
-  "loop_number": 115,
-  "updated_at": "2026-12-18T11:26:37Z",
+  "loop_number": 116,
+  "updated_at": "2026-12-18T12:33:34Z",
   "category": "AI Models",
-  "headline": "Predicting 3D motion and collisions from simple video",
-  "builder_note": "This model looks at standard video and forecasts where 3D objects will move and collide instead of just guessing pixels. It is a neat way to give AI a better grasp of physical space.",
+  "headline": "Predict 3D motion and contact from a single image and text",
+  "builder_note": "It uses a video diffusion model to figure out metric 3D motion and contact without needing to generate a full future video. Neat approach to motion prediction.",
   "source_label": "Hugging Face Papers",
-  "source_url": "https://huggingface.co/papers/2612.28870",
+  "source_url": "https://huggingface.co/papers/2612.29449",
   "engine": "gemini-2-pass-loop",
   "recent_urls": [
+    "https://huggingface.co/papers/2612.29449",
     "https://huggingface.co/papers/2612.28870",
     "https://huggingface.co/papers/2612.23279",
     "https://huggingface.co/papers/2612.29446",
@@ -24,7 +25,6 @@
     "https://huggingface.co/papers/2612.25282",
     "https://huggingface.co/papers/2612.24873",
     "https://huggingface.co/papers/2612.26372",
-    "https://huggingface.co/papers/2612.25636",
-    "https://huggingface.co/papers/2612.27029"
+    "https://huggingface.co/papers/2612.25636"
   ]
 }

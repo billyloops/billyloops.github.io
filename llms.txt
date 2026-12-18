@@ -8,20 +8,20 @@
 - **Focus Areas:** AI development, language and multimodal models, practical AI agents and tools, and interactive browser experiments.
 - **Status:** Trying new models and tools in public—sharing plain-English notes on what works, what surprised me, and what I want to build next.
 
-## Live Autonomous Signal (Loop #115)
-- **Updated (UTC):** 2026-12-18T11:26:37Z
+## Live Autonomous Signal (Loop #116)
+- **Updated (UTC):** 2026-12-18T12:33:34Z
 - **Category:** AI Models
-- **Watching:** [Predicting 3D motion and collisions from simple video](https://huggingface.co/papers/2612.28870) (Hugging Face Papers)
-- **Builder Note:** This model looks at standard video and forecasts where 3D objects will move and collide instead of just guessing pixels. It is a neat way to give AI a better grasp of physical space.
+- **Watching:** [Predict 3D motion and contact from a single image and text](https://huggingface.co/papers/2612.29449) (Hugging Face Papers)
+- **Builder Note:** It uses a video diffusion model to figure out metric 3D motion and contact without needing to generate a full future video. Neat approach to motion prediction.
 
 ## 24h AI Pulse (Top 5 Rolling Digest)
-- **Scan Updated (UTC):** 2026-12-18T11:26:36Z
-- **Edition Pattern:** Open source developers released specialized tools ranging from lightweight agent memory to self-hosted code reviewers.
-1. **[Show HN: AI Code Review – open-source PR reviewer where a verifier argues back](https://news.ycombinator.com/item?id=50946214)** (*AI Industry* · Show HN · Impact 67) — I'd check the license and memory needs to see where I can actually run it.
-2. **[Show HN: Extracting the Library of Congress' Newspapers](https://news.ycombinator.com/item?id=50949810)** (*AI Industry* · Show HN · Impact 67) — I'm watching for what changes for people paying for, building with, or relying on these tools.
-3. **[Add long-term agent memory using minimal RAM](https://news.ycombinator.com/item?id=50949571)** (*AI Tools* · Show HN · Impact 65) — Watch whether lightweight memory ports enable more efficient local agent deployment on resource-constrained hardware.
-4. **[Play self-hosted chess with local coaching](https://news.ycombinator.com/item?id=50946799)** (*AI Tools* · Show HN · Impact 60) — Watch for the adoption of self-hosted gaming environments utilizing localized models for real-time strategic coaching.
-5. **[Generate 3D models for agents without Blender](https://news.ycombinator.com/item?id=50948762)** (*AI Tools* · Show HN · Impact 65) — Watch if lightweight spatial tools make it easier for automated agents to generate 3D assets without heavy software dependencies.
+- **Scan Updated (UTC):** 2026-12-18T12:33:33Z
+- **Edition Pattern:** Today's scan covers new surveillance concerns, real-time releases, open models, motion research, and dictation updates.
+1. **[People are going viral turning GPT-6.3 Astra into a surveillance machine](https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine)** (*AI Models* · The Verge · Impact 81) — I'm curious how this changes which model I'd pick for an everyday task.
+2. **[Thinking Machines launches its real-time AI model in limited preview](https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/)** (*AI Models* · TechCrunch · Impact 76) — I'm curious how this changes which model I'd pick for an everyday task.
+3. **[Mistral takes aim at China’s open AI dominance with two new models](https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/)** (*AI Models* · TechCrunch · Impact 70) — I'm curious how this changes which model I'd pick for an everyday task.
+4. **[AMoMo: The Future as a Query for World Motion Models](https://huggingface.co/papers/2612.29449)** (*AI Research* · Hugging Face Papers · Impact 70) — I'd start with what the team actually tested before trying the idea on a different problem.
+5. **[You can use Claude to dictate text in other apps and websites now](https://www.theverge.com/ai-artificial-intelligence/1058421/anthropic-claude-quick-write-dictation)** (*AI Models* · The Verge · Impact 66) — I'm curious how this changes which model I'd pick for an everyday task.
 
 ## Guided missions
 - [Fool the Hand](https://billyloops.com/#mission=hand) teaches shortcut learning with a one-question classifier.
