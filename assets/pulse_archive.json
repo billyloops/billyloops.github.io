@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-18T13:41:51Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Embed Rust hybrid database and server for agent memory",
+          "what_happened": "A developer shared SutraDB, an embedded Rust hybrid vector and BM25 database combined with an MCP server designed for AI agent memory.",
+          "why_it_matters": "Watch for simpler ways to handle hybrid search directly inside local Rust agent stacks.",
+          "source_name": "Show HN",
+          "lab_prompt": "Configure an embedded Rust vector database with built-in BM25 support and an MCP",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=50950205",
+          "published_at": "2026-12-18T11:55:35Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Manage task boards where developers are AI agents",
+          "what_happened": "A developer released XTeam, which is a task board project where the active developers are autonomous AI agents.",
+          "why_it_matters": "Watch whether role-based task delegation boards improve multi-agent coding workflows.",
+          "source_name": "Show HN",
+          "lab_prompt": "Set up a shared task board where autonomous AI agents pick up and",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 74,
+          "source_url": "https://news.ycombinator.com/item?id=50949621",
+          "published_at": "2026-12-18T10:44:32Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Port long-term memory for AI agents in Go",
+          "what_happened": "A creator published a Go port of Hindsight that provides long-term memory for AI agents using only 70 megabytes of RAM.",
+          "why_it_matters": "Watch for memory layers that keep resource overhead low on constrained local servers.",
+          "source_name": "Show HN",
+          "lab_prompt": "Implement a lightweight agent memory system in Go that operates within seventy megabytes",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=50949571",
+          "published_at": "2026-12-18T10:38:57Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Integrate historical newspaper extractor with Claude and ChatGPT",
+          "what_happened": "The creator of SNEWPapers updated the historical newspaper extraction tool to include official plugin integrations for Claude and ChatGPT.",
+          "why_it_matters": "Watch how specialized archive tools integrate directly into general-purpose assistant directories.",
+          "source_name": "Show HN",
+          "lab_prompt": "Query historical newspaper archives inside a conversational AI assistant using the SNEWPapers",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=50949810",
+          "published_at": "2026-12-18T11:05:17Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Replace Blender with lightweight 3D modeling tool",
+          "what_happened": "A developer launched CodeSculpt, a 3D modeling tool tailored for AI agents that runs in a 4.6 megabyte package.",
+          "why_it_matters": "Watch if lightweight procedural geometry tools reduce the token and compute cost for spatial agents.",
+          "source_name": "Show HN",
+          "lab_prompt": "Generate basic 3D geometry using a lightweight modeling tool designed specifically for AI",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 71,
+          "source_url": "https://news.ycombinator.com/item?id=50948762",
+          "published_at": "2026-12-18T08:59:11Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-18T12:33:33Z",
       "stories": [
         {
@@ -10,6 +80,14 @@
           "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
           "source_name": "The Verge",
           "lab_prompt": "When a language model handles people are going viral turning GPT-6.3 Astra into a surveillance machine, the next token depends on",
+          "media": {
+            "page": "https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine",
+            "slides": [
+              {
+                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/ASTRA_LIP_READ.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
+              }
+            ]
+          },
           "category": "AI Models",
           "accent": "cobalt",
           "impact_score": 81,
@@ -23,6 +101,14 @@
           "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
           "source_name": "TechCrunch",
           "lab_prompt": "When a language model handles thinking Machines launches its real-time AI model in limited preview, the next token depends on",
+          "media": {
+            "page": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/",
+            "slides": [
+              {
+                "url": "https://techcrunch.com/wp-content/uploads/2025/04/GettyImages-1730510668.jpg?resize=1200,800"
+              }
+            ]
+          },
           "category": "AI Models",
           "accent": "cobalt",
           "impact_score": 76,
@@ -36,6 +122,14 @@
           "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
           "source_name": "TechCrunch",
           "lab_prompt": "When a language model handles mistral takes aim at China’s open AI dominance with two new models, the next token depends on",
+          "media": {
+            "page": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/",
+            "slides": [
+              {
+                "url": "https://techcrunch.com/wp-content/uploads/2026/03/GettyImages-2264771189.jpg?resize=1200,800"
+              }
+            ]
+          },
           "category": "AI Models",
           "accent": "cobalt",
           "impact_score": 70,
@@ -49,6 +143,14 @@
           "why_it_matters": "I'd start with what the team actually tested before trying the idea on a different problem.",
           "source_name": "Hugging Face Papers",
           "lab_prompt": "Before trusting a study on aMoMo: The Future as a Query for World Motion Models, a builder checks",
+          "media": {
+            "page": "https://huggingface.co/papers/2612.29449",
+            "slides": [
+              {
+                "url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.29449/gradient.png"
+              }
+            ]
+          },
           "category": "AI Research",
           "accent": "violet",
           "impact_score": 70,
@@ -62,6 +164,14 @@
           "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
           "source_name": "The Verge",
           "lab_prompt": "When a language model handles you can use Claude to dictate text in other apps and websites now, the next token depends on",
+          "media": {
+            "page": "https://www.theverge.com/ai-artificial-intelligence/1058421/anthropic-claude-quick-write-dictation",
+            "slides": [
+              {
+                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/claude-quick-write-beta.jpg?quality=90&strip=all&crop=0%2C3.4613147178592%2C100%2C93.077370564282&w=1200"
+              }
+            ]
+          },
           "category": "AI Models",
           "accent": "cobalt",
           "impact_score": 66,
