@@ -1,107 +1,99 @@
 {
-  "updated_at": "2026-12-18T13:41:51Z",
-  "next_scan_at": "2026-12-18T14:00:00Z",
-  "edition_theme": "Developers share lightweight Rust, Go, and Python tools for AI agent memory, tasks, and 3D modeling.",
+  "updated_at": "2026-12-18T14:36:32Z",
+  "next_scan_at": "2026-12-18T15:00:00Z",
+  "edition_theme": "developers share new local agent tools, databases, and historical plugins",
   "stories": [
     {
       "rank": 1,
-      "headline": "Embed Rust hybrid database and server for agent memory",
-      "what_happened": "A developer shared SutraDB, an embedded Rust hybrid vector and BM25 database combined with an MCP server designed for AI agent memory.",
-      "why_it_matters": "Watch for simpler ways to handle hybrid search directly inside local Rust agent stacks.",
+      "headline": "Build rust agent memory using sutradb vector databases",
+      "what_happened": "A developer shared SutraDB, an embedded Rust hybrid vector and BM25 database that functions as an MCP server for AI agent memory.",
+      "why_it_matters": "Watch for how embedded rust databases simplify persistent memory storage in local agent setups.",
       "category": "AI Tools",
-      "impact_score": 75,
-      "lab_prompt": "Configure an embedded Rust vector database with built-in BM25 support and an MCP",
+      "impact_score": 72,
+      "lab_prompt": "write a rust function that connects to an embedded vector database and retrieves matching BM25",
       "accent": "emerald",
-      "status": "new",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50950205",
       "published_at": "2026-12-18T11:55:35Z",
-      "age_hours": 1.7711
+      "age_hours": 2.6825
     },
     {
       "rank": 2,
-      "headline": "Manage task boards where developers are AI agents",
-      "what_happened": "A developer released XTeam, which is a task board project where the active developers are autonomous AI agents.",
-      "why_it_matters": "Watch whether role-based task delegation boards improve multi-agent coding workflows.",
-      "category": "AI Agents",
-      "impact_score": 74,
-      "lab_prompt": "Set up a shared task board where autonomous AI agents pick up and",
-      "accent": "cyan",
-      "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50949621",
-      "published_at": "2026-12-18T10:44:32Z",
-      "age_hours": 2.9552,
-      "media": {
-        "page": "https://github.com/odosui/xteam/",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/odosui/xteam/HEAD/docs/screenshots/overview-light.png"
-          }
-        ]
-      }
-    },
-    {
-      "rank": 3,
-      "headline": "Port long-term memory for AI agents in Go",
-      "what_happened": "A creator published a Go port of Hindsight that provides long-term memory for AI agents using only 70 megabytes of RAM.",
-      "why_it_matters": "Watch for memory layers that keep resource overhead low on constrained local servers.",
+      "headline": "Search historical newspapers through official claude and chatgpt plugins",
+      "what_happened": "The SNEWPapers project updated its extraction tool to integrate directly as an LLM plugin in official directories.",
+      "why_it_matters": "This brings direct historical archive searching into conversational AI interfaces without separate web searches.",
       "category": "AI Tools",
-      "impact_score": 72,
-      "lab_prompt": "Implement a lightweight agent memory system in Go that operates within seventy megabytes",
+      "impact_score": 75,
+      "lab_prompt": "query the library of congress newspaper archive to find historical mentions of",
       "accent": "emerald",
-      "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50949571",
-      "published_at": "2026-12-18T10:38:57Z",
-      "age_hours": 3.0483
-    },
-    {
-      "rank": 4,
-      "headline": "Integrate historical newspaper extractor with Claude and ChatGPT",
-      "what_happened": "The creator of SNEWPapers updated the historical newspaper extraction tool to include official plugin integrations for Claude and ChatGPT.",
-      "why_it_matters": "Watch how specialized archive tools integrate directly into general-purpose assistant directories.",
-      "category": "AI Tools",
-      "impact_score": 70,
-      "lab_prompt": "Query historical newspaper archives inside a conversational AI assistant using the SNEWPapers",
-      "accent": "emerald",
-      "status": "new",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50949810",
       "published_at": "2026-12-18T11:05:17Z",
-      "age_hours": 2.6094
+      "age_hours": 3.5208
     },
     {
-      "rank": 5,
-      "headline": "Replace Blender with lightweight 3D modeling tool",
-      "what_happened": "A developer launched CodeSculpt, a 3D modeling tool tailored for AI agents that runs in a 4.6 megabyte package.",
-      "why_it_matters": "Watch if lightweight procedural geometry tools reduce the token and compute cost for spatial agents.",
+      "rank": 3,
+      "headline": "Manage emails and phone calls with sidekick pro",
+      "what_happened": "A creator published Sidekick Pro, an agentic executive assistant designed to answer phone calls, triage email, and manage schedules.",
+      "why_it_matters": "Watch for adoption of multi-channel personal assistants that combine phone handling with browser automation.",
+      "category": "AI Agents",
+      "impact_score": 70,
+      "lab_prompt": "triage incoming executive emails by urgency and draft polite responses for",
+      "accent": "cyan",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50951383",
+      "published_at": "2026-12-18T13:46:12Z",
+      "age_hours": 0.8388
+    },
+    {
+      "rank": 4,
+      "headline": "Sign documents autonomously using open source firma e-signatures",
+      "what_happened": "A developer released Firma, an open-source and self-hosted e-signature tool equipped with model context protocol support for AI agents.",
+      "why_it_matters": "Self-hosted signature tooling allows autonomous agents to execute paperwork workflows securely on local infrastructure.",
       "category": "AI Tools",
       "impact_score": 71,
-      "lab_prompt": "Generate basic 3D geometry using a lightweight modeling tool designed specifically for AI",
+      "lab_prompt": "generate a secure signature request payload for an autonomous agent to execute",
       "accent": "emerald",
       "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50948762",
-      "published_at": "2026-12-18T08:59:11Z",
-      "age_hours": 4.7111,
+      "source_url": "https://news.ycombinator.com/item?id=50951857",
+      "published_at": "2026-12-18T14:22:32Z",
+      "age_hours": 0.2333,
       "media": {
-        "page": "https://github.com/AmChuri/codesculpt",
+        "page": "https://github.com/mmajoris/firma",
         "slides": [
           {
-            "url": "https://raw.githubusercontent.com/AmChuri/codesculpt/main/assets/banner-light.png"
+            "url": "https://raw.githubusercontent.com/mmajoris/firma/HEAD/docs/screenshots/landing.png"
           },
           {
-            "url": "https://raw.githubusercontent.com/AmChuri/codesculpt/main/assets/demo.gif"
+            "url": "https://raw.githubusercontent.com/mmajoris/firma/HEAD/docs/screenshots/demo-signing.png"
           },
           {
-            "url": "https://raw.githubusercontent.com/AmChuri/codesculpt/main/assets/readme-scene-light.png"
+            "url": "https://raw.githubusercontent.com/mmajoris/firma/HEAD/docs/screenshots/verify.png"
           }
         ]
       }
+    },
+    {
+      "rank": 5,
+      "headline": "Run offline tasks securely with almanac AI assistant",
+      "what_happened": "A developer posted Almanac, described as an offline AI assistant platform built for local execution.",
+      "why_it_matters": "Watch for how offline platforms handle resource constraints while maintaining responsiveness for everyday tasks.",
+      "category": "AI Tools",
+      "impact_score": 68,
+      "lab_prompt": "execute a local summarization task on my device without connecting to external servers",
+      "accent": "emerald",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50952020",
+      "published_at": "2026-12-18T14:34:28Z",
+      "age_hours": 0.0344
     }
   ],
   "meta": {
-    "source_hash": "5e4b40f8decdb20bd11ea04ba806d51249a145869ef195a9443fca68bbd4aa07"
+    "source_hash": "4d635464b06fd68053add9116c6020f7cded638eb704af9d30cc3cb8e9273e2c"
   }
 }

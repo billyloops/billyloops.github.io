@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-18T14:36:32Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Build rust agent memory using sutradb vector databases",
+          "what_happened": "A developer shared SutraDB, an embedded Rust hybrid vector and BM25 database that functions as an MCP server for AI agent memory.",
+          "why_it_matters": "Watch for how embedded rust databases simplify persistent memory storage in local agent setups.",
+          "source_name": "Show HN",
+          "lab_prompt": "write a rust function that connects to an embedded vector database and retrieves matching BM25",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=50950205",
+          "published_at": "2026-12-18T11:55:35Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Search historical newspapers through official claude and chatgpt plugins",
+          "what_happened": "The SNEWPapers project updated its extraction tool to integrate directly as an LLM plugin in official directories.",
+          "why_it_matters": "This brings direct historical archive searching into conversational AI interfaces without separate web searches.",
+          "source_name": "Show HN",
+          "lab_prompt": "query the library of congress newspaper archive to find historical mentions of",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=50949810",
+          "published_at": "2026-12-18T11:05:17Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Manage emails and phone calls with sidekick pro",
+          "what_happened": "A creator published Sidekick Pro, an agentic executive assistant designed to answer phone calls, triage email, and manage schedules.",
+          "why_it_matters": "Watch for adoption of multi-channel personal assistants that combine phone handling with browser automation.",
+          "source_name": "Show HN",
+          "lab_prompt": "triage incoming executive emails by urgency and draft polite responses for",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=50951383",
+          "published_at": "2026-12-18T13:46:12Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Sign documents autonomously using open source firma e-signatures",
+          "what_happened": "A developer released Firma, an open-source and self-hosted e-signature tool equipped with model context protocol support for AI agents.",
+          "why_it_matters": "Self-hosted signature tooling allows autonomous agents to execute paperwork workflows securely on local infrastructure.",
+          "source_name": "Show HN",
+          "lab_prompt": "generate a secure signature request payload for an autonomous agent to execute",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 71,
+          "source_url": "https://news.ycombinator.com/item?id=50951857",
+          "published_at": "2026-12-18T14:22:32Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Run offline tasks securely with almanac AI assistant",
+          "what_happened": "A developer posted Almanac, described as an offline AI assistant platform built for local execution.",
+          "why_it_matters": "Watch for how offline platforms handle resource constraints while maintaining responsiveness for everyday tasks.",
+          "source_name": "Show HN",
+          "lab_prompt": "execute a local summarization task on my device without connecting to external servers",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=50952020",
+          "published_at": "2026-12-18T14:34:28Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-18T13:41:51Z",
       "stories": [
         {
@@ -23,6 +93,14 @@
           "why_it_matters": "Watch whether role-based task delegation boards improve multi-agent coding workflows.",
           "source_name": "Show HN",
           "lab_prompt": "Set up a shared task board where autonomous AI agents pick up and",
+          "media": {
+            "page": "https://github.com/odosui/xteam/",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/odosui/xteam/HEAD/docs/screenshots/overview-light.png"
+              }
+            ]
+          },
           "category": "AI Agents",
           "accent": "cyan",
           "impact_score": 74,
@@ -62,6 +140,20 @@
           "why_it_matters": "Watch if lightweight procedural geometry tools reduce the token and compute cost for spatial agents.",
           "source_name": "Show HN",
           "lab_prompt": "Generate basic 3D geometry using a lightweight modeling tool designed specifically for AI",
+          "media": {
+            "page": "https://github.com/AmChuri/codesculpt",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/AmChuri/codesculpt/main/assets/banner-light.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/AmChuri/codesculpt/main/assets/demo.gif"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/AmChuri/codesculpt/main/assets/readme-scene-light.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 71,
