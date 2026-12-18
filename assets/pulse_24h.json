@@ -1,52 +1,37 @@
 {
-  "updated_at": "2026-12-18T08:38:43Z",
-  "next_scan_at": "2026-12-18T09:00:00Z",
-  "edition_theme": "Explore new open-source code reviewers, local-first sync engines, and AI-native CRM architectures.",
+  "updated_at": "2026-12-18T09:34:38Z",
+  "next_scan_at": "2026-12-18T10:00:00Z",
+  "edition_theme": "Developers share new open-source AI tools, code reviewers, and agent-first database projects.",
   "stories": [
     {
       "rank": 1,
-      "category": "AI Industry",
-      "headline": "Show HN: AI Code Review – open-source PR reviewer where a verifier argues back",
-      "what_happened": "A self-hosted PR reviewer for GitHub and Bitbucket.",
-      "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
-      "impact_score": 67,
-      "lab_prompt": "As teams respond to open-source PR reviewer where a verifier argues back, developers watch",
-      "accent": "amber",
+      "headline": "Open-source code reviewer uses a verifier model to challenge agent findings",
+      "what_happened": "An open-source pull request reviewer runs four agents to check code before a separate model tries to prove each finding wrong.",
+      "why_it_matters": "Watch for reduced false positives in automated code reviews by adding an adversarial verification step.",
+      "category": "AI Tools",
+      "impact_score": 75,
+      "lab_prompt": "Write a prompt for an AI code reviewer that cross-examines its own security findings before",
+      "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50946214",
       "published_at": "2026-12-18T02:37:38Z",
-      "age_hours": 6.018
+      "age_hours": 6.95
     },
     {
       "rank": 2,
-      "category": "AI Industry",
-      "headline": "Show HN: Sofatofu, a CRM not designed for humans",
-      "what_happened": "Late August this year my partner and I started wondering whether a tool designed for agents would be fundamentally different than the same tool designed for humans.",
-      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 67,
-      "lab_prompt": "As teams respond to show HN: Sofatofu, a CRM not designed for humans, developers watch",
-      "accent": "amber",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50943964",
-      "published_at": "2026-12-17T22:36:51Z",
-      "age_hours": 10.0311
-    },
-    {
-      "rank": 3,
-      "category": "AI Industry",
-      "headline": "Show HN: Postgres –> SQLite sync for local-first apps",
-      "what_happened": "I built WarpSync, a sync engine for local-first apps.",
-      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 71,
-      "lab_prompt": "As teams respond to show HN: Postgres –> SQLite sync for local-first apps, developers watch",
-      "accent": "amber",
+      "headline": "Sync engine connects postgres to sqlite for local-first application development",
+      "what_happened": "WarpSync provides reactive updates and local queries while keeping reads and writes working offline.",
+      "why_it_matters": "Developers can build local-first desktop and mobile apps that retain collaborative sync capabilities offline.",
+      "category": "AI Tools",
+      "impact_score": 70,
+      "lab_prompt": "Explain how a local-first sync engine buffers writes locally while synchronizing with a",
+      "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50945610",
       "published_at": "2026-12-18T01:14:31Z",
-      "age_hours": 7.4033,
+      "age_hours": 8.3352,
       "media": {
         "page": "https://github.com/eddiew/warpsync",
         "slides": [
@@ -57,54 +42,66 @@
       }
     },
     {
+      "rank": 3,
+      "headline": "Developers build a crm tailored specifically for artificial intelligence agents",
+      "what_happened": "Makers designed a CRM to explore whether agent-first tools differ from human-centric software.",
+      "why_it_matters": "Watch how removing human UI friction changes data validation and API design for automated agents.",
+      "category": "AI Agents",
+      "impact_score": 68,
+      "lab_prompt": "List three API design choices that make a database suitable for autonomous AI agents rather",
+      "accent": "cyan",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50943964",
+      "published_at": "2026-12-17T22:36:51Z",
+      "age_hours": 10.963
+    },
+    {
       "rank": 4,
-      "headline": "Build a local ai assistant blueprint",
-      "what_happened": "A developer shared a blueprint for setting up a local AI assistant directly on a personal computer. The project provides a starting point for running personal models locally.",
-      "why_it_matters": "Watch for more self-hosted developer setups replacing cloud-dependent AI workflows.",
+      "headline": "Codesculpt offers lightweight 3d modelling for ai agents instead of blender",
+      "what_happened": "A tiny 4.6 megabyte 3D modelling tool was built specifically for AI agents to use.",
+      "why_it_matters": "Watch if lightweight, non-human-centric binaries improve execution speed for autonomous agent workflows.",
       "category": "AI Tools",
-      "impact_score": 62,
-      "lab_prompt": "Configure a local ai assistant blueprint to run completely offline using",
+      "impact_score": 65,
+      "lab_prompt": "Describe why a 3D modelling tool built for AI agents might omit traditional user interface",
       "accent": "emerald",
       "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50948491",
-      "published_at": "2026-12-18T08:24:00Z",
-      "age_hours": 0.2452
-    },
-    {
-      "rank": 5,
-      "category": "AI Industry",
-      "headline": "Show HN: Patzer – self-hosted Chess.com with an AI coach on your own Ollama",
-      "what_happened": "Show HN: Patzer – self-hosted Chess.com with an AI coach on your own Ollama.",
-      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 67,
-      "lab_prompt": "As teams respond to self-hosted Chess.com with an AI coach on your own Ollama, developers watch",
-      "accent": "amber",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50946799",
-      "published_at": "2026-12-18T03:59:41Z",
-      "age_hours": 4.6505,
+      "source_url": "https://news.ycombinator.com/item?id=50948762",
+      "published_at": "2026-12-18T08:59:11Z",
+      "age_hours": 0.5908,
       "media": {
-        "page": "https://github.com/SikamikanikoBG/patzer",
+        "page": "https://github.com/AmChuri/codesculpt",
         "slides": [
           {
-            "url": "https://raw.githubusercontent.com/SikamikanikoBG/patzer/HEAD/docs/screenshots/analyzer.png"
+            "url": "https://raw.githubusercontent.com/AmChuri/codesculpt/main/assets/banner-light.png"
           },
           {
-            "url": "https://raw.githubusercontent.com/SikamikanikoBG/patzer/HEAD/docs/screenshots/profile.png"
+            "url": "https://raw.githubusercontent.com/AmChuri/codesculpt/main/assets/demo.gif"
           },
           {
-            "url": "https://raw.githubusercontent.com/SikamikanikoBG/patzer/HEAD/docs/screenshots/home.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/SikamikanikoBG/patzer/HEAD/docs/screenshots/players.png"
+            "url": "https://raw.githubusercontent.com/AmChuri/codesculpt/main/assets/readme-scene-light.png"
           }
         ]
       }
+    },
+    {
+      "rank": 5,
+      "headline": "Creator releases an automated artificial intelligence builder that updates itself",
+      "what_happened": "The creator shared an automated AI builder that modifies its own codebase and asked for community feedback.",
+      "why_it_matters": "Watch how self-updating software architectures handle error correction during autonomous code iterations.",
+      "category": "AI Agents",
+      "impact_score": 62,
+      "lab_prompt": "Write a system instruction for an autonomous software builder that safely updates its own",
+      "accent": "cyan",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50947774",
+      "published_at": "2026-12-18T06:42:17Z",
+      "age_hours": 2.8725
     }
   ],
   "meta": {
-    "source_hash": "64e36d9ced43225249d07693ee7b5f1700cc0f961d7d93b2a4cf002060448264"
+    "source_hash": "4e4c05d0893c3a765170c302d41ea10ea4da84e507525426448541f7ce3b76d2"
   }
 }

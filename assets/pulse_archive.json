@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-18T09:34:38Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Open-source code reviewer uses a verifier model to challenge agent findings",
+          "what_happened": "An open-source pull request reviewer runs four agents to check code before a separate model tries to prove each finding wrong.",
+          "why_it_matters": "Watch for reduced false positives in automated code reviews by adding an adversarial verification step.",
+          "source_name": "Show HN",
+          "lab_prompt": "Write a prompt for an AI code reviewer that cross-examines its own security findings before",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=50946214",
+          "published_at": "2026-12-18T02:37:38Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Sync engine connects postgres to sqlite for local-first application development",
+          "what_happened": "WarpSync provides reactive updates and local queries while keeping reads and writes working offline.",
+          "why_it_matters": "Developers can build local-first desktop and mobile apps that retain collaborative sync capabilities offline.",
+          "source_name": "Show HN",
+          "lab_prompt": "Explain how a local-first sync engine buffers writes locally while synchronizing with a",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=50945610",
+          "published_at": "2026-12-18T01:14:31Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Developers build a crm tailored specifically for artificial intelligence agents",
+          "what_happened": "Makers designed a CRM to explore whether agent-first tools differ from human-centric software.",
+          "why_it_matters": "Watch how removing human UI friction changes data validation and API design for automated agents.",
+          "source_name": "Show HN",
+          "lab_prompt": "List three API design choices that make a database suitable for autonomous AI agents rather",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=50943964",
+          "published_at": "2026-12-17T22:36:51Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Codesculpt offers lightweight 3d modelling for ai agents instead of blender",
+          "what_happened": "A tiny 4.6 megabyte 3D modelling tool was built specifically for AI agents to use.",
+          "why_it_matters": "Watch if lightweight, non-human-centric binaries improve execution speed for autonomous agent workflows.",
+          "source_name": "Show HN",
+          "lab_prompt": "Describe why a 3D modelling tool built for AI agents might omit traditional user interface",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=50948762",
+          "published_at": "2026-12-18T08:59:11Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Creator releases an automated artificial intelligence builder that updates itself",
+          "what_happened": "The creator shared an automated AI builder that modifies its own codebase and asked for community feedback.",
+          "why_it_matters": "Watch how self-updating software architectures handle error correction during autonomous code iterations.",
+          "source_name": "Show HN",
+          "lab_prompt": "Write a system instruction for an autonomous software builder that safely updates its own",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 62,
+          "source_url": "https://news.ycombinator.com/item?id=50947774",
+          "published_at": "2026-12-18T06:42:17Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-18T08:38:43Z",
       "stories": [
         {
@@ -36,6 +106,14 @@
           "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
           "source_name": "Show HN",
           "lab_prompt": "As teams respond to show HN: Postgres –> SQLite sync for local-first apps, developers watch",
+          "media": {
+            "page": "https://github.com/eddiew/warpsync",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/eddiew/warpsync/HEAD/docs/assets/warpsync-demo.webp"
+              }
+            ]
+          },
           "category": "AI Industry",
           "accent": "amber",
           "impact_score": 71,
@@ -62,6 +140,23 @@
           "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
           "source_name": "Show HN",
           "lab_prompt": "As teams respond to self-hosted Chess.com with an AI coach on your own Ollama, developers watch",
+          "media": {
+            "page": "https://github.com/SikamikanikoBG/patzer",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/SikamikanikoBG/patzer/HEAD/docs/screenshots/analyzer.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/SikamikanikoBG/patzer/HEAD/docs/screenshots/profile.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/SikamikanikoBG/patzer/HEAD/docs/screenshots/home.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/SikamikanikoBG/patzer/HEAD/docs/screenshots/players.png"
+              }
+            ]
+          },
           "category": "AI Industry",
           "accent": "amber",
           "impact_score": 67,
