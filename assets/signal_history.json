@@ -1,5 +1,15 @@
 [
   {
+    "loop_number": 105,
+    "updated_at": "2026-12-18T00:30:36Z",
+    "category": "AI Models",
+    "headline": "Tweaking model weights instead of tokens to generate text",
+    "builder_note": "Instead of picking output words one by one, this technique tweaks the model's inner weights to sample new text. It's a neat shift in how we might steer models.",
+    "source_label": "arXiv · cs.AI",
+    "source_url": "https://arxiv.org/abs/2612.27227v1",
+    "engine": "gemini-2-pass-loop"
+  },
+  {
     "loop_number": 104,
     "updated_at": "2026-12-17T23:21:41Z",
     "category": "AI Models",
@@ -287,16 +297,6 @@
     "builder_note": "This approach estimates AI serving speed on unmeasured hardware using public specs and learned corrections. It is a handy way to figure out deployment costs without running every test.",
     "source_label": "Hugging Face Papers",
     "source_url": "https://huggingface.co/papers/2612.25078",
-    "engine": "gemini-2-pass-loop"
-  },
-  {
-    "loop_number": 75,
-    "updated_at": "2026-12-16T17:26:07Z",
-    "category": "AI Agents",
-    "headline": "Planning actions using video, images, and text",
-    "builder_note": "This system helps AI plan steps by adapting to its own weaknesses over time instead of relying on fixed datasets. It's a neat way to improve multimodal reasoning.",
-    "source_label": "Hugging Face Papers",
-    "source_url": "https://huggingface.co/papers/2612.12715",
     "engine": "gemini-2-pass-loop"
   }
 ]
