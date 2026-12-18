@@ -1,99 +1,101 @@
 {
-  "updated_at": "2026-12-18T17:25:30Z",
-  "next_scan_at": "2026-12-18T18:00:00Z",
-  "edition_theme": "Developers share new open-source MCP servers and local Windows assistants.",
+  "updated_at": "2026-12-18T18:30:03Z",
+  "next_scan_at": "2026-12-18T19:00:00Z",
+  "edition_theme": "Latest releases bring real-time video, new models, and grant funding for biology.",
   "stories": [
     {
       "rank": 1,
+      "headline": "OpenAI releases GPT-Live-1.2 with full-duplex video support",
+      "what_happened": "OpenAI introduced GPT-Live-1.2 for ChatGPT and the API. The update allows the model to see shared video while listening and responding in real time.",
+      "why_it_matters": "Developers can now build applications that combine live video inputs with real-time audio responses.",
       "category": "AI Models",
-      "headline": "Show HN: Email MCP server for Claude and ChatGPT – works with any IMAP mailbox",
-      "what_happened": "Hi, I'm Kamil, founder of an applied AI agency in Warsaw.",
-      "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
-      "impact_score": 66,
-      "lab_prompt": "When a language model handles email MCP server for Claude and ChatGPT, the next token depends on",
+      "impact_score": 92,
+      "lab_prompt": "Write a python function that handles real-time video streaming inputs alongside audio",
       "accent": "cobalt",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50952533",
-      "published_at": "2026-12-18T15:12:59Z",
-      "age_hours": 2.2086
+      "status": "new",
+      "source_name": "OpenAI",
+      "source_url": "https://openai.com/index/introducing-gpt-live-1-2",
+      "published_at": "2026-12-18T08:00:00Z",
+      "age_hours": 10.5008
     },
     {
       "rank": 2,
-      "headline": "Build self-hosted e-signatures for AI agents",
-      "what_happened": "A Show HN project introduced Firma, which provides open-source, self-hosted e-signatures specifically designed for AI agents using the Model Context Protocol.",
-      "why_it_matters": "Agents can now programmatically handle document signing tasks securely.",
-      "category": "AI Agents",
-      "impact_score": 65,
-      "lab_prompt": "When an AI agent needs to sign a document securely, it should verify",
-      "accent": "cyan",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50951857",
-      "published_at": "2026-12-18T14:22:32Z",
-      "age_hours": 3.0494,
+      "category": "AI Models",
+      "headline": "Gemini Helium is available today, replacing the month-old Gemini 4 Hydrogen",
+      "what_happened": "Gemini Helium outclasses Hydrogen while using fewer tokens.",
+      "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
+      "impact_score": 66,
+      "lab_prompt": "When a language model handles gemini Helium is available today, replacing the month-old Gemini 4, the next token depends on",
+      "accent": "cobalt",
+      "status": "new",
+      "source_name": "Ars Technica",
+      "source_url": "https://arstechnica.com/ai/2026/12/google-drops-ai-version-numbers-announces-gemini-helium-as-new-lightweight-option/",
+      "published_at": "2026-12-18T16:33:45Z",
+      "age_hours": 1.9383
+    },
+    {
+      "rank": 3,
+      "category": "AI Models",
+      "headline": "Anthropic wants scientists to test Claude’s thousands of biology ‘discoveries’",
+      "what_happened": "Anthropic says its Claude AI agents have generated \"tens of thousands\" of potential discoveries in biology.",
+      "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
+      "impact_score": 66,
+      "lab_prompt": "When a language model handles anthropic wants scientists to test Claude’s thousands of biology, the next token depends on",
+      "accent": "cobalt",
+      "status": "new",
+      "source_name": "The Verge",
+      "source_url": "https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses",
+      "published_at": "2026-12-18T13:00:03Z",
+      "age_hours": 5.5,
       "media": {
-        "page": "https://github.com/mmajoris/firma",
+        "page": "https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses",
         "slides": [
           {
-            "url": "https://raw.githubusercontent.com/mmajoris/firma/HEAD/docs/screenshots/landing.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/mmajoris/firma/HEAD/docs/screenshots/demo-signing.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/mmajoris/firma/HEAD/docs/screenshots/verify.png"
+            "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/STKB364_CLAUDE_2_C_96d15c-3.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
           }
         ]
       }
     },
     {
-      "rank": 3,
-      "category": "AI Industry",
-      "headline": "Show HN: Nery – Local screen and audio memory for Windows",
-      "what_happened": "Nery is a local AI that becomes your memory assistant from your screen and audio.",
-      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 66,
-      "lab_prompt": "As teams respond to show HN: Nery – Local screen and audio memory for Windows, developers watch",
-      "accent": "amber",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50952378",
-      "published_at": "2026-12-18T15:00:24Z",
-      "age_hours": 2.4183
-    },
-    {
       "rank": 4,
-      "headline": "Explore Almanac as an offline AI assistant platform",
-      "what_happened": "A developer shared Almanac, which is presented as an offline AI assistant platform for local deployment.",
-      "why_it_matters": "Watch for standard architectural patterns in local-first AI applications.",
-      "category": "AI Tools",
-      "impact_score": 60,
-      "lab_prompt": "Running an offline AI assistant platform entirely on local hardware requires managing",
-      "accent": "emerald",
+      "headline": "Thinking Machines launches real-time AI in limited preview",
+      "what_happened": "TechCrunch reported that Murati's Thinking Machines launched its real-time AI model in limited preview following a bumpy year.",
+      "why_it_matters": "Preview access lets early evaluators test the practical limits of new real-time architectural approaches.",
+      "category": "AI Models",
+      "impact_score": 78,
+      "lab_prompt": "Test the latency limits of real-time streaming architectures by simulating concurrent user",
+      "accent": "cobalt",
       "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50952020",
-      "published_at": "2026-12-18T14:34:28Z",
-      "age_hours": 2.8505
+      "source_name": "TechCrunch",
+      "source_url": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/",
+      "published_at": "2026-12-18T01:32:25Z",
+      "age_hours": 16.9605,
+      "media": {
+        "page": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/",
+        "slides": [
+          {
+            "url": "https://techcrunch.com/wp-content/uploads/2025/04/GettyImages-1730510668.jpg?resize=1200,800"
+          }
+        ]
+      }
     },
     {
       "rank": 5,
-      "headline": "Run an open-source home assistant on Windows",
-      "what_happened": "Tactwell is an open-source Windows home assistant running local Ollama models alongside optional Claude API keys to manage smart home tasks and personal data.",
-      "why_it_matters": "Developers can experiment with hybrid local-cloud architectures for home automation.",
+      "headline": "LG announces AI sidekick software for 2027 monitors",
+      "what_happened": "LG announced AIbyME software for its upcoming 2027 monitors. The software provides a dedicated screen area for a chatbot.",
+      "why_it_matters": "Hardware manufacturers are embedding dedicated chatbot interfaces directly into upcoming display peripherals.",
       "category": "AI Tools",
-      "impact_score": 68,
-      "lab_prompt": "Integrating a local language model with an external API for home automation involves",
+      "impact_score": 65,
+      "lab_prompt": "Create a desktop layout manager that reserves a dedicated sidebar pane for",
       "accent": "emerald",
       "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50953475",
-      "published_at": "2026-12-18T16:25:41Z",
-      "age_hours": 0.9969
+      "source_name": "Ars Technica",
+      "source_url": "https://arstechnica.com/gadgets/2026/12/lg-announces-ai-sidekick-software-for-its-2027-monitors/",
+      "published_at": "2026-12-17T19:18:22Z",
+      "age_hours": 23.1947
     }
   ],
   "meta": {
-    "source_hash": "0db7f172683101a7ab094370882d7e6b9799e05fa8f49b9b711ed73b685ea501"
+    "source_hash": "4939a04d75cfc9041198d1aea478b4f70b83ae7cb0dc1b597d224c2c27d02376"
   }
 }
