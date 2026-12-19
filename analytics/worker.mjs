@@ -1,17 +1,18 @@
-import {validCode, summarize, missions, stages, labs, channels} from '../assets/engagement-schema.js';
+import {validCode, summarize, lessonTotals, missions, stages, labs, channels} from '../assets/engagement-schema.js';
 
 const origin = 'https://billyloops.com';
 const headers = {'Cache-Control':'no-store'};
 const empty = status => new Response(null, {status, headers});
 const since = "date('now','-29 days')";
 
-function totals(rows, width) {
-  const count = summarize({period: Object.fromEntries(rows.map(r=>[r.code, r.n]))}, width);
+function totals(days, width) {
+  const count = summarize(days, width);
   const map = (keys, f) => Object.fromEntries(keys.map(k=>[k,f(k)]));
   return {
+    lesson:lessonTotals(count),
     visits:count('visit'), returns:count('visit/return'),
     missions:map(Object.keys(missions), id => ({
-      starts:count('start/'+id), finishes:count('complete/'+id),
+      launches:count('launch/'+id), starts:count('start/'+id), finishes:count('complete/'+id),
       views:map(stages, stage => count('step/'+id+'/'+stage)),
       exits:map(stages, stage => count('exit/'+id+'/'+stage)),
       shares:map(channels, channel => count('share/'+id+'/'+channel)),
@@ -37,12 +38,15 @@ export default {
     if (search) return empty(400);
     if (pathname === '/report' && request.method === 'GET') {
       if (!await authorized(request, env.REPORT_TOKEN)) return empty(401);
-      const {results} = await env.DB.prepare(
-        'SELECT code, sum(n) n FROM daily WHERE day >= ' + since + ' GROUP BY code'
+      const daily = await env.DB.prepare(
+        'SELECT day, code, n FROM daily WHERE day >= ' + since + ' ORDER BY day'
       ).all();
+      const days = {};
+      for (const {day, code, n} of daily.results) (days[day] ??= {})[code] = n;
       return Response.json({
         scope:'Opted-in actions during the last 30 UTC days',
-        all:totals(results,'all'), compact:totals(results,'compact'), wide:totals(results,'wide'),
+        daily:Object.entries(days).map(([day,counts])=>({day,...lessonTotals(summarize({counts}))})),
+        all:totals(days,'all'), compact:totals(days,'compact'), wide:totals(days,'wide'),
       }, {headers});
     }
     if (pathname !== '/event' || request.method !== 'POST') return empty(404);

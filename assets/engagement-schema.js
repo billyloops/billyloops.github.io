@@ -15,12 +15,15 @@ export const channels = ['link', 'copy', 'download', 'share'];
 export const layouts = ['compact', 'wide'];
 const allowed = new Set();
 for (const layout of layouts) {
+  for (const action of ['page/home','page/night','lesson/hero','classful/home','classful/game']) {
+    allowed.add(layout + '/' + action);
+  }
   for (const kind of ['first', 'return']) allowed.add([layout, 'visit', kind].join('/'));
   for (const id of Object.keys(labs)) {
     for (const kind of ['lab', 'quick']) allowed.add([layout, kind, id].join('/'));
   }
   for (const id of Object.keys(missions)) {
-    for (const kind of ['start', 'complete']) allowed.add([layout, kind, id].join('/'));
+    for (const kind of ['start', 'complete', 'launch']) allowed.add([layout, kind, id].join('/'));
     for (const kind of ['step', 'exit']) {
       for (const stage of stages) allowed.add([layout, kind, id, stage].join('/'));
     }
@@ -55,4 +58,13 @@ export function summarize(days, filter = 'all') {
     }
   }
   return k => counts[k] || 0;
+}
+
+export function lessonTotals(count) {
+  return {
+    visits: count('visit'), homepageViews: count('page/home'), gameNightViews: count('page/night'),
+    launches: count('launch'), loopholeLaunches: count('launch/loophole'),
+    lessonJumps: count('lesson/hero'), classfulClicks: count('classful'),
+    fromHomepage: count('classful/home'), fromGame: count('classful/game'),
+  };
 }

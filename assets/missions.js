@@ -153,7 +153,7 @@ export function initMissions({motion, sound, effect = () => {}, toggleSound, onC
     if (dialog.open) dialog.close();
     release();
   }
-  function start(name, trigger = document.activeElement) {
+  function start(name, trigger = document.activeElement, countLaunch = true) {
     if (!Object.hasOwn(catalog,name)) return false;
     dispose();
     const ticket = generation;
@@ -183,11 +183,12 @@ export function initMissions({motion, sound, effect = () => {}, toggleSound, onC
         },
       });
       if (view !== 'play') mission.view(view);
+      if (countLaunch) track('launch',name);
     }).catch(error => {
       if (ticket !== generation || !dialog.open) return;
       console.error('Mission unavailable',error);
       root.innerHTML = '<p class="mission-loading" role="alert">This mission couldn’t load. <button type="button">Try again</button></p>';
-      root.querySelector('button').onclick = () => start(name,source);
+      root.querySelector('button').onclick = () => start(name,source,countLaunch);
     });
     return true;
   }
@@ -201,7 +202,7 @@ export function initMissions({motion, sound, effect = () => {}, toggleSound, onC
   audioButton.onclick = toggleSound;
   new MutationObserver(mirrorAudio).observe(master, {attributes:true,attributeFilter:['aria-pressed'],childList:true,subtree:true});
   by('missionClose').onclick = close;
-  by('missionReset').onclick = () => start(id,source);
+  by('missionReset').onclick = () => start(id,source,false);
   by('missionLink').onclick = async () => {
     const ticket = generation;
     const url = 'https://billyloops.com/#mission=' + id;

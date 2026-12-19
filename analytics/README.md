@@ -2,6 +2,15 @@
 
 **Default build** — Open **Menu & settings → Play stats & privacy** or search for “stats” in the command palette. The dashboard and JSON export cover the current browser only. No requests leave the page for analytics. No account or external service is required.
 
+## Lesson activity
+
+Open the homepage with the fragment `#play-stats` to view this browser's report directly without adding a visit or a page view. Counts cover the last 30 UTC dates. Earlier starts cannot be converted to launches. New counters begin with this release.
+
+- Visits follow the existing 30-minute inactivity rule. Homepage views count loads of the main page including reloads and direct game links. Game Night views are separate. Hash navigation within a page adds no view.
+- A launch counts when a mission mounts successfully. A reset adds an attempt only. Loophole Bot launches are a subset of game launches.
+- The classroom button jumps to the lesson. Store clicks are counted separately on the homepage lesson card and the Loophole Bot panel. A visitor can take either path or click repeatedly. No destination URL, order, customer or price is collected.
+- For the optional owner report, read `all.lesson`, `compact.lesson`, `wide.lesson` and `daily` (UTC dates with activity). Compare daily click totals with confirmed orders in Classful separately. Aggregate actions do not establish conversion by any individual or tie a purchase to a click.
+
 ## Using the numbers
 
 - Starts include restarts. Each start counts as one Play view. Each later tab change counts as another view.

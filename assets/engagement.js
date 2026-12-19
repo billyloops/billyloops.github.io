@@ -1,4 +1,4 @@
-import { encode, validCode } from './engagement-schema.js?v=wave2';
+import { encode, validCode } from './engagement-schema.js?v=counts1';
 
 // Keep blank for a local-only build. Only the operator can configure a collector.
 const COLLECTOR = '';
@@ -32,7 +32,7 @@ function endpoint(url) {
   return '';
 }
 
-export function counter(env, url = COLLECTOR) {
+export function counter(env, url = COLLECTOR, countVisit = true) {
   const collector = endpoint(url);
   const blocked = () => env.navigator.globalPrivacyControl === true ||
     ['1', 'yes'].includes(env.navigator.doNotTrack) || env.doNotTrack === '1';
@@ -87,7 +87,7 @@ export function counter(env, url = COLLECTOR) {
     }
   }
   const layout = () => env.innerWidth <= 760 ? 'compact' : 'wide';
-  record();
+  if (countVisit) record();
   return {
     track(event, id, detail) {
       const code = encode(layout(), event, id, detail);
@@ -112,12 +112,34 @@ export function counter(env, url = COLLECTOR) {
   };
 }
 
+// Only bind the three known lesson links. Never send link text, URLs or referrers.
+export function bindLessonLinks(doc, track) {
+  const links = [
+    ['#hero a[href="#teach"]','lesson','hero'],
+    ['#teach a[href^="https://classful.com/product/"]','classful','home'],
+    ['.loophole-lesson a[href^="https://classful.com/product/"]','classful','game'],
+  ];
+  for (const [selector, action, placement] of links) {
+    const link = doc.querySelector(selector);
+    if (!link) continue;
+    const record = e => {
+      if (e.defaultPrevented || e.isTrusted === false) return;
+      if (e.type === 'click' ? e.button === 0 : e.button === 1) track(action, placement);
+    };
+    link.addEventListener('click', record);
+    link.addEventListener('auxclick', record);
+  }
+}
+
 export function initEngagement() {
-  const counts = counter(window);
+  const reportOnly = location.hash === '#play-stats';
+  const counts = counter(window, COLLECTOR, !reportOnly);
+  if (!reportOnly) counts.track('page', location.pathname.startsWith('/game-night/') ? 'night' : 'home');
+  bindLessonLinks(document, counts.track);
   return {
     track: counts.track,
     async open() {
-      const { openStats } = await import('./engagement-view.js?v=wave2');
+      const { openStats } = await import('./engagement-view.js?v=counts1');
       openStats(counts);
     },
   };

@@ -1,5 +1,5 @@
-import { initEngagement } from './engagement.js?v=wave2';
-import { initMissions, readMission } from './missions.js?v=stride1';
+import { initEngagement } from './engagement.js?v=counts1';
+import { initMissions, readMission } from './missions.js?v=counts1';
 import { initLab } from './lab.js?v=paired1';
 import { readReplay } from './discovery-link.js?v=paired1';
 import { initLabShare, syncLabShareLinks } from './lab-share.js?v=paired1';
@@ -311,6 +311,11 @@ function openLinkedView() {
     if (by('blQuick').open) studio.quick.close();
     if (mission) {
       missions.start(mission, document.querySelector('.mission-card[data-mission="' + mission + '"]'));
+      return;
+    }
+    if (hash === '#play-stats') {
+      openStats();
+      history.replaceState(history.state, '', location.pathname + location.search);
       return;
     }
     if (hash === '#signal') {
