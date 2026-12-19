@@ -1,22 +1,22 @@
 {
-  "updated_at": "2026-12-19T20:18:48Z",
-  "next_scan_at": "2026-12-19T21:00:00Z",
-  "edition_theme": "today's scan covers new security guards and proxies for defending AI agents.",
+  "updated_at": "2026-12-19T21:19:23Z",
+  "next_scan_at": "2026-12-19T22:00:00Z",
+  "edition_theme": "Security tools emerge to protect AI agents and trick penetration testers.",
   "stories": [
     {
       "rank": 1,
-      "headline": "Lock down AI agents with a deterministic network guard",
-      "what_happened": "A developer shared Aura v0.3.0 on Hacker News, offering a deterministic, zero-network guard for AI agents via NPM.",
-      "why_it_matters": "Watch whether developers adopt local guards to prevent unauthorized network calls during agent execution.",
+      "headline": "Block agent network access with Aura v0.3.0",
+      "what_happened": "A developer shared Aura v0.3.0 on Hacker News as an NPM package providing a deterministic, zero-network guard specifically for AI agents.",
+      "why_it_matters": "Watch for adoption in agent workflows needing strict isolation.",
       "category": "AI Tools",
-      "impact_score": 75,
-      "lab_prompt": "write a security guard function that intercepts and blocks all unauthorized network requests from an",
+      "impact_score": 72,
+      "lab_prompt": "Write a security policy that prevents an autonomous agent from making external network requests by",
       "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50968071",
       "published_at": "2026-12-19T18:05:19Z",
-      "age_hours": 2.2247,
+      "age_hours": 3.2344,
       "media": {
         "page": "https://github.com/kate8382/AURA",
         "slides": [
@@ -28,18 +28,18 @@
     },
     {
       "rank": 2,
-      "headline": "Trap AI pentest agents using a deceptive proxy",
-      "what_happened": "A new Show HN submission introduced Chicane, a proxy designed to answer AI pentest agents with fake secrets.",
-      "why_it_matters": "This approach changes how security teams can mislead automated penetration testing agents during evaluations.",
+      "headline": "Trap AI pentest agents using Chicane proxy",
+      "what_happened": "A developer published Chicane on Hacker News, a proxy designed to answer AI penetration testing agents with fake secrets.",
+      "why_it_matters": "Teams can test how automated hacking agents handle deceptive environments.",
       "category": "AI Tools",
-      "impact_score": 70,
-      "lab_prompt": "configure an HTTP proxy that intercepts requests from automated security agents and responds with",
+      "impact_score": 75,
+      "lab_prompt": "Configure a decoy server endpoint to respond with convincing fake API keys when",
       "accent": "emerald",
-      "status": "new",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50967734",
       "published_at": "2026-12-19T17:37:37Z",
-      "age_hours": 2.6863,
+      "age_hours": 3.6961,
       "media": {
         "page": "https://github.com/manifold-security/chicane",
         "slides": [
@@ -62,7 +62,7 @@
       "source_name": "Lobsters AI",
       "source_url": "https://vimeo.com/showcase/10072326",
       "published_at": "2026-12-19T16:34:31Z",
-      "age_hours": 3.738
+      "age_hours": 4.7477
     },
     {
       "rank": 4,
@@ -77,7 +77,7 @@
       "source_name": "Lobsters AI",
       "source_url": "https://avartha.ai/blog/cascaded-approach-to-duplex/",
       "published_at": "2026-12-18T23:29:52Z",
-      "age_hours": 20.8155
+      "age_hours": 21.8252
     },
     {
       "rank": 5,
@@ -88,14 +88,14 @@
       "impact_score": 61,
       "lab_prompt": "As teams respond to what Was AlphaFold, developers watch",
       "accent": "amber",
-      "status": "new",
+      "status": "holding",
       "source_name": "Lobsters AI",
       "source_url": "https://blog.cappnc.org/blog/alphafold-part-two/",
       "published_at": "2026-12-19T02:15:37Z",
-      "age_hours": 18.053
+      "age_hours": 19.0627
     }
   ],
   "meta": {
-    "source_hash": "441c97afe0fba5e35a1e10f7701c071dfeca5572cbd645d9a2950e96c9bca615"
+    "source_hash": "3791128f0559195a9889898b55567b2e16587f89c5f5fb0e4571a2ad6a4e5cbe"
   }
 }

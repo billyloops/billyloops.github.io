@@ -60,25 +60,25 @@
     }
   ],
   "current_signal": {
-    "loop_number": 146,
-    "updated_at": "2026-12-19T20:18:49Z",
+    "loop_number": 147,
+    "updated_at": "2026-12-19T21:19:24Z",
     "category": "AI Models",
-    "headline": "Training language models to resist multi-turn attacks",
-    "builder_note": "It uses online self-play to test how models handle tricky, multi-step prompts. It is a neat way to make safety checks tougher.",
-    "source_label": "Hugging Face Papers",
-    "source_url": "https://huggingface.co/papers/2612.23707"
+    "headline": "Speeding up video models by smartly skipping steps",
+    "builder_note": "It caches steps in video generation without losing track of quality. It is a neat trick for making heavy models run faster.",
+    "source_label": "arXiv · cs.CV",
+    "source_url": "https://arxiv.org/abs/2612.29444v1"
   },
   "pulse_24h": {
-    "updated_at": "2026-12-19T20:18:48Z",
-    "next_scan_at": "2026-12-19T21:00:00Z",
-    "edition_theme": "today's scan covers new security guards and proxies for defending AI agents.",
+    "updated_at": "2026-12-19T21:19:23Z",
+    "next_scan_at": "2026-12-19T22:00:00Z",
+    "edition_theme": "Security tools emerge to protect AI agents and trick penetration testers.",
     "stories": [
       {
         "rank": 1,
         "category": "AI Tools",
-        "headline": "Lock down AI agents with a deterministic network guard",
-        "why_it_matters": "Watch whether developers adopt local guards to prevent unauthorized network calls during agent execution.",
-        "impact_score": 75,
+        "headline": "Block agent network access with Aura v0.3.0",
+        "why_it_matters": "Watch for adoption in agent workflows needing strict isolation.",
+        "impact_score": 72,
         "source_name": "Show HN",
         "source_url": "https://news.ycombinator.com/item?id=50968071",
         "published_at": "2026-12-19T18:05:19Z"
@@ -86,9 +86,9 @@
       {
         "rank": 2,
         "category": "AI Tools",
-        "headline": "Trap AI pentest agents using a deceptive proxy",
-        "why_it_matters": "This approach changes how security teams can mislead automated penetration testing agents during evaluations.",
-        "impact_score": 70,
+        "headline": "Trap AI pentest agents using Chicane proxy",
+        "why_it_matters": "Teams can test how automated hacking agents handle deceptive environments.",
+        "impact_score": 75,
         "source_name": "Show HN",
         "source_url": "https://news.ycombinator.com/item?id=50967734",
         "published_at": "2026-12-19T17:37:37Z"

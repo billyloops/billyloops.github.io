@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-19T21:19:23Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Block agent network access with Aura v0.3.0",
+          "what_happened": "A developer shared Aura v0.3.0 on Hacker News as an NPM package providing a deterministic, zero-network guard specifically for AI agents.",
+          "why_it_matters": "Watch for adoption in agent workflows needing strict isolation.",
+          "source_name": "Show HN",
+          "lab_prompt": "Write a security policy that prevents an autonomous agent from making external network requests by",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=50968071",
+          "published_at": "2026-12-19T18:05:19Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Trap AI pentest agents using Chicane proxy",
+          "what_happened": "A developer published Chicane on Hacker News, a proxy designed to answer AI penetration testing agents with fake secrets.",
+          "why_it_matters": "Teams can test how automated hacking agents handle deceptive environments.",
+          "source_name": "Show HN",
+          "lab_prompt": "Configure a decoy server endpoint to respond with convincing fake API keys when",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=50967734",
+          "published_at": "2026-12-19T17:37:37Z"
+        },
+        {
+          "rank": 3,
+          "headline": "La Faute à L'Algo",
+          "what_happened": "Comments.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Lobsters AI",
+          "lab_prompt": "As teams respond to la Faute à L'Algo, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 66,
+          "source_url": "https://vimeo.com/showcase/10072326",
+          "published_at": "2026-12-19T16:34:31Z"
+        },
+        {
+          "rank": 4,
+          "headline": "A Cascaded Approach to Duplex Problems",
+          "what_happened": "Comments.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Lobsters AI",
+          "lab_prompt": "As teams respond to a Cascaded Approach to Duplex Problems, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 66,
+          "source_url": "https://avartha.ai/blog/cascaded-approach-to-duplex/",
+          "published_at": "2026-12-18T23:29:52Z"
+        },
+        {
+          "rank": 5,
+          "headline": "What Was AlphaFold?",
+          "what_happened": "Comments.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Lobsters AI",
+          "lab_prompt": "As teams respond to what Was AlphaFold, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 61,
+          "source_url": "https://blog.cappnc.org/blog/alphafold-part-two/",
+          "published_at": "2026-12-19T02:15:37Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-19T20:18:48Z",
       "stories": [
         {
@@ -10,6 +80,14 @@
           "why_it_matters": "Watch whether developers adopt local guards to prevent unauthorized network calls during agent execution.",
           "source_name": "Show HN",
           "lab_prompt": "write a security guard function that intercepts and blocks all unauthorized network requests from an",
+          "media": {
+            "page": "https://github.com/kate8382/AURA",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/kate8382/AURA/HEAD/assets/banner_1.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 75,
@@ -23,6 +101,14 @@
           "why_it_matters": "This approach changes how security teams can mislead automated penetration testing agents during evaluations.",
           "source_name": "Show HN",
           "lab_prompt": "configure an HTTP proxy that intercepts requests from automated security agents and responds with",
+          "media": {
+            "page": "https://github.com/manifold-security/chicane",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/manifold-security/chicane/HEAD/docs/assets/demo.gif"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 70,
@@ -10078,87 +10164,6 @@
           "impact_score": 70,
           "source_url": "https://news.ycombinator.com/item?id=50873600",
           "published_at": "2026-12-13T07:24:58Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-13T14:22:34Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Release temper v0.1.0 software factory",
-          "what_happened": "A developer published Temper version zero point one point zero as a reliable, scalable, and flexible software factory. The project was shared on Hacker News.",
-          "why_it_matters": "Watch for adoption in automated workflows.",
-          "source_name": "Show HN",
-          "lab_prompt": "write a configuration file for a scalable software factory that handles",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 65,
-          "source_url": "https://news.ycombinator.com/item?id=50873303",
-          "published_at": "2026-12-13T06:14:12Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Show HN: I built a fake $10M bank and asked AI agents to rob it",
-          "what_happened": "So I have been building Flit for the past 2 years because of an article I read about bank fraud in my home country, Nigeria.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on show HN: I built a fake $10M bank and asked AI agents to rob it, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50876390",
-          "published_at": "2026-12-13T13:53:10Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Launch AI council for coding agents",
-          "what_happened": "A developer released AI Council, a tool providing code graphs and file-anchored knowledge for coding agents. The project was shared as a Show HN post.",
-          "why_it_matters": "Watch whether file-anchored knowledge improves coding agent accuracy.",
-          "source_name": "Show HN",
-          "lab_prompt": "construct a code graph context window that supplies file-anchored knowledge for",
-          "media": {
-            "page": "https://github.com/ai-council-io/ai-council",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/ai-council-io/ai-council/HEAD/docs/images/video.jpg"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/ai-council-io/ai-council/HEAD/docs/images/knowledge.png"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 70,
-          "source_url": "https://news.ycombinator.com/item?id=50874379",
-          "published_at": "2026-12-13T09:37:47Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Show HN: LogicDrawer, an open source digital logic simulator in the browser",
-          "what_happened": "Hi HN, I built LogicDrawer, an open-source digital logic editor that runs in the browser.",
-          "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to logicDrawer, an open source digital logic simulator in the browser, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50872907",
-          "published_at": "2026-12-13T04:39:48Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Keep applications online with dockhold",
-          "what_happened": "A developer shared Dockhold, a tool designed to keep applications online when directed by an AI tool. The project was submitted to Show HN.",
-          "why_it_matters": "Watch how deployment tools simplify agent hosting.",
-          "source_name": "Show HN",
-          "lab_prompt": "deploy a containerized application to maintain uptime after an AI command to",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 64,
-          "source_url": "https://news.ycombinator.com/item?id=50875703",
-          "published_at": "2026-12-13T12:37:27Z"
         }
       ]
     }
