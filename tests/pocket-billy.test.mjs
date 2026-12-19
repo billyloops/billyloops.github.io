@@ -16,10 +16,17 @@ function fixture(t, saveData = false) {
       classList: {toggle: (name, on) => on ? names.add(name) : names.delete(name)},
     });
   };
+  const originalDocument = Object.getOwnPropertyDescriptor(globalThis, 'document');
+  Object.defineProperty(globalThis, 'document', {configurable: true, value: {createElement: el}});
+  t.after(() => {
+    if (originalDocument) Object.defineProperty(globalThis, 'document', originalDocument);
+    else delete globalThis.document;
+  });
   const still = el();
   const clip = Object.assign(el(), {
+    after(button) { this.start = button; },
     paused: true,
-    dataset: {src: 'assets/pocket-billy.mp4'},
+    dataset: {src: 'assets/learning-sparks.mp4'},
     hasAttribute(key) { return Boolean(this[key]); },
     async play() { this.paused = false; },
     pause() { this.paused = true; },
@@ -62,8 +69,15 @@ test('if video playback fails, restore the original pose', async t => {
 });
 test('a blocked play promise never hides the portrait', async t => {
   const {clip, still, sync} = fixture(t);
+  const play = clip.play;
   clip.play = async () => {throw new Error('Playback blocked');};
   sync(true, true);
   await Promise.resolve();
   assert.ok(!still.names.has('on-film'));
+  assert.equal(clip.start.hidden, false);
+  clip.play = play;
+  clip.start.onclick();
+  clip.dispatchEvent(new Event('playing'));
+  assert.equal(clip.start.hidden, true);
+  assert.ok(still.names.has('on-film'));
 });

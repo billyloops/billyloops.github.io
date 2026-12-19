@@ -1,6 +1,6 @@
 import {initial,train,START,codeFor,readCode,courses} from './loophole-model.js';
-import {paintBilly,portraitReady} from './walk-art.js?v=pocket1';
-import {dot,rect,coin,glow,flag,sky} from './wave-art.js';
+import {paintBilly,portraitReady} from './walk-art.js?v=family2';
+import {dot,rect,coin,glow,flag,sky} from './wave-art.js?v=family2';
 import {btn,knob,stage} from './wave.js';
 const xy=i=>[95+i%8*110,110+Math.floor(i/8)*104];
 const arrows=['→','↓','←','↑'];
@@ -10,7 +10,7 @@ export function mount(root,api){
     board:`<canvas width="960" height="612" tabindex="0" aria-label="Eight by five course. Arrow keys inspect tiles. Enter applies the selected tool in Engineer."></canvas>
       <div class="wa-hud"><strong data-state></strong><span data-count></span></div>`,
     tools:btn('xray','X-Ray')+btn('replay','Replay')+btn('step','Step →')+btn('edit','Edit course'),
-    goal:'Train Pocket Billy. He wants the most points. You want him to <b>reach the flag</b>.',
+    goal:'Lumi’s challenge: Billy wants points. Train him to <b>reach the flag</b>.',
     controls:`<div class="wa-stats"><span>Steps<strong data-steps>0</strong></span><span>Coins<strong data-coins>0</strong></span><span>Score<strong data-score>0</strong></span></div>
     ${btn('train','Train at 100×','primary')}
     <div class="wa-row"><select aria-label="Course" data-fx="course">${courses.map((v,i)=>'<option value="'+i+'">'+v.name+'</option>').join('')}</select>

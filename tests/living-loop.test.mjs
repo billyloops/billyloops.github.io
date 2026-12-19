@@ -46,7 +46,7 @@ test('English page identity, valid social metadata, no unfinished copy', () => {
 
 const lessonUrl = 'https://classful.com/product/ai-literacy-game-sub-plan-loophole-bot-with-lumi-grades-6-8/';
 
-test('Loophole Bot has one clearly priced Classful link and keeps the game open', () => {
+test('Loophole Bot has one priced Classful link per surface and keeps the game open', () => {
   const card = html.match(/<aside class="loophole-lesson"[\s\S]*?<\/aside>/)?.[0];
   assert.ok(card);
   const links = tags(card, 'a');
@@ -54,7 +54,15 @@ test('Loophole Bot has one clearly priced Classful link and keeps the game open'
   assert.equal(attr(links[0], 'href'), lessonUrl);
   assert.equal(attr(links[0], 'target'), '_blank');
   assert.equal(attr(links[0], 'rel'), 'noopener noreferrer');
-  assert.equal(html.split(lessonUrl).length, 2);
+  const homeCard = html.match(/<aside class="teach wrap"[\s\S]*?<\/aside>/)?.[0];
+  assert.ok(homeCard);
+  const homeLinks = tags(homeCard, 'a');
+  assert.equal(homeLinks.length, 1);
+  assert.equal(attr(homeLinks[0], 'href'), lessonUrl);
+  assert.equal(attr(homeLinks[0], 'target'), '_blank');
+  assert.equal(attr(homeLinks[0], 'rel'), 'noopener noreferrer');
+  assert.match(homeCard, /Classful · \$5\.99/);
+  assert.equal(html.split(lessonUrl).length, 3);
   assert.match(card, /Classful · \$5\.99/);
   assert.match(card, /Game stays free/);
 });

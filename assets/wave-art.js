@@ -1,4 +1,4 @@
-import {paintBilly} from './walk-art.js?v=pocket1';
+import {paintBilly} from './walk-art.js?v=family2';
 const {PI,sin,cos}=Math;
 export function dot(c,x,y,r,color){
   c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,PI*2);c.fill();
