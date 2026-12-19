@@ -1,85 +1,109 @@
 {
-  "updated_at": "2026-12-19T05:22:41Z",
-  "next_scan_at": "2026-12-19T06:00:00Z",
-  "edition_theme": "Developers share new tools for managing ad campaigns and voice agents.",
+  "updated_at": "2026-12-19T06:27:56Z",
+  "next_scan_at": "2026-12-19T07:00:00Z",
+  "edition_theme": "Today's scan covers new full-duplex video, model releases, biology grants, and antitrust rules.",
   "stories": [
     {
       "rank": 1,
+      "headline": "OpenAI releases GPT-Live-1.2 with full-duplex video support",
+      "what_happened": "OpenAI reported that GPT-Live-1.2 brings full-duplex video to ChatGPT and its API. The product can see shared video while listening and responding in real time.",
+      "why_it_matters": "Watch for real-time multimodal interaction patterns in your applications.",
       "category": "AI Models",
-      "headline": "Show HN: Distribution Factory – Manage Ad Campaigns from Claude Code or Codex",
-      "what_happened": "Hi HN, I'm Saad the CEO and founder of TelosPlatforms and AI infrastructure company.",
-      "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
-      "impact_score": 66,
-      "lab_prompt": "When a language model handles manage Ad Campaigns from Claude Code or Codex, the next token depends on",
+      "impact_score": 90,
+      "lab_prompt": "Configure a multimodal api endpoint that accepts live video streams and generates",
       "accent": "cobalt",
       "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50958480",
-      "published_at": "2026-12-18T22:44:37Z",
-      "age_hours": 6.6344
+      "source_name": "OpenAI",
+      "source_url": "https://openai.com/index/introducing-gpt-live-1-2",
+      "published_at": "2026-12-18T08:00:00Z",
+      "age_hours": 22.4655
     },
     {
       "rank": 2,
-      "headline": "Run voice AI agents on twenty-nine dollar hardware",
-      "what_happened": "A developer shared Niblings, a voice artificial intelligence agent designed to run on a twenty-nine dollar hardware puck.",
-      "why_it_matters": "Watch for more lightweight voice agent implementations deployed on very cheap edge hardware.",
-      "category": "AI Tools",
-      "impact_score": 70,
-      "lab_prompt": "Set up a lightweight voice artificial intelligence agent to run efficiently on cheap hardware by",
-      "accent": "emerald",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50957440",
-      "published_at": "2026-12-18T21:19:07Z",
-      "age_hours": 8.0594
+      "headline": "Google launches Gemini Helium as a replacement for Hydrogen",
+      "what_happened": "Ars Technica reported that Gemini Helium is available today to replace the month-old Gemini 4 Hydrogen. The report states that Helium outclasses Hydrogen while using fewer tokens.",
+      "why_it_matters": "Watch for token efficiency gains when migrating between successive model versions.",
+      "category": "AI Models",
+      "impact_score": 85,
+      "lab_prompt": "Compare token consumption rates between the two models by submitting identical",
+      "accent": "cobalt",
+      "status": "new",
+      "source_name": "Ars Technica",
+      "source_url": "https://arstechnica.com/ai/2026/12/google-drops-ai-version-numbers-announces-gemini-helium-as-new-lightweight-option/",
+      "published_at": "2026-12-18T16:33:45Z",
+      "age_hours": 13.903
     },
     {
       "rank": 3,
-      "category": "AI Research",
-      "headline": "Expanding our safeguards on AI research",
-      "what_happened": "Comments.",
-      "why_it_matters": "I'd start with what the team actually tested before trying the idea on a different problem.",
+      "category": "AI Models",
+      "headline": "Anthropic wants scientists to test Claude’s thousands of biology ‘discoveries’",
+      "what_happened": "Anthropic says its Claude AI agents have generated \"tens of thousands\" of potential discoveries in biology.",
+      "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
       "impact_score": 66,
-      "lab_prompt": "Before trusting a study on expanding our safeguards on AI research, a builder checks",
-      "accent": "violet",
-      "status": "holding",
-      "source_name": "Lobsters AI",
-      "source_url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
-      "published_at": "2026-12-19T02:07:26Z",
-      "age_hours": 3.2541
+      "lab_prompt": "When a language model handles anthropic wants scientists to test Claude’s thousands of biology, the next token depends on",
+      "accent": "cobalt",
+      "status": "new",
+      "source_name": "The Verge",
+      "source_url": "https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses",
+      "published_at": "2026-12-18T13:00:03Z",
+      "age_hours": 17.4647,
+      "media": {
+        "page": "https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses",
+        "slides": [
+          {
+            "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/STKB364_CLAUDE_2_C_96d15c-3.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
+          }
+        ]
+      }
     },
     {
       "rank": 4,
       "category": "AI Industry",
-      "headline": "A Cascaded Approach to Duplex Problems",
-      "what_happened": "Comments.",
+      "headline": "EFF calls on Google to let everyone turn off AI in Search, launches an…",
+      "what_happened": "The digital rights group also introduced a free browser extension that removes AI-generated summaries from Google and Bing.",
       "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 66,
-      "lab_prompt": "As teams respond to a Cascaded Approach to Duplex Problems, developers watch",
+      "impact_score": 80,
+      "lab_prompt": "As teams respond to eFF calls on Google to let everyone turn off AI in Search, launches an, developers watch",
       "accent": "amber",
-      "status": "holding",
-      "source_name": "Lobsters AI",
-      "source_url": "https://avartha.ai/blog/cascaded-approach-to-duplex/",
-      "published_at": "2026-12-18T23:29:52Z",
-      "age_hours": 5.8802
+      "status": "new",
+      "source_name": "TechCrunch",
+      "source_url": "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/",
+      "published_at": "2026-12-18T22:19:44Z",
+      "age_hours": 8.1366,
+      "media": {
+        "page": "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/",
+        "slides": [
+          {
+            "url": "https://techcrunch.com/wp-content/uploads/2019/10/google-search-app-ios.jpg?resize=1200,644"
+          }
+        ]
+      }
     },
     {
       "rank": 5,
       "category": "AI Industry",
-      "headline": "What Was AlphaFold?",
-      "what_happened": "Comments.",
+      "headline": "FTC and DOJ say that reverse acquihires need to go through antitrust review",
+      "what_happened": "Deals where one company acquires both talent and technology from another have become common for tech giants swallowing up startups, particularly in the age of AI.",
       "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 61,
-      "lab_prompt": "As teams respond to what Was AlphaFold, developers watch",
+      "impact_score": 70,
+      "lab_prompt": "As teams respond to fTC and DOJ say that reverse acquihires need to go through antitrust, developers watch",
       "accent": "amber",
-      "status": "holding",
-      "source_name": "Lobsters AI",
-      "source_url": "https://blog.cappnc.org/blog/alphafold-part-two/",
-      "published_at": "2026-12-19T02:15:37Z",
-      "age_hours": 3.1177
+      "status": "new",
+      "source_name": "The Verge",
+      "source_url": "https://www.theverge.com/policy/1059671/ftc-doj-reverse-acquihires-antitrust",
+      "published_at": "2026-12-18T22:37:33Z",
+      "age_hours": 7.8397,
+      "media": {
+        "page": "https://www.theverge.com/policy/1059671/ftc-doj-reverse-acquihires-antitrust",
+        "slides": [
+          {
+            "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/03/STKS500_FTC_B.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
+          }
+        ]
+      }
     }
   ],
   "meta": {
-    "source_hash": "c7ae6998473a763ff6bca89c6b780b9b9cf15526a9af995ec04468e1320e24b3"
+    "source_hash": "edc0cf49482e823d4fecc3a9d8c82637f49b17bc5966b9d729d92dc9a3e7c911"
   }
 }
