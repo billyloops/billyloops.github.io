@@ -18,16 +18,6 @@
 .studio .scene #titleBilly,.studio .scene #billyMotion {
   position:absolute; inset:0; width:100%; height:100%; object-fit:cover; mix-blend-mode:normal
 }
-.studio .scenes {
-  display:inline-flex; margin-top:12px; padding:3px; border:1px solid #ffffff24; border-radius:40px;
-  background:#ffffff06; gap:2px
-}
-.studio .scenes button {
-  padding:0 clamp(11px,1.2vw,23px); min-height:38px; border-radius:32px;
-  font:500 13px/1 Inter,sans-serif; color:#c4cbe4
-}
-.studio .scenes button[aria-pressed=true] {background:#343960;color:white}
-.studio .scenes button:hover {color:#86f4ff}
 .studio .teach {margin:0 auto clamp(36px,4vw,80px);scroll-margin-top:90px}
 .studio .teach-panel {
   display:grid; grid-template-columns:auto 1fr auto; gap:clamp(14px,2vw,42px);
@@ -63,7 +53,6 @@
   .studio #hero .actions {margin-top:16px;gap:20px}
   .studio #hero .actions .pill {min-width:0;width:auto; height:48px;padding:0 18px; font-size:15px}
   .studio #hero .actions .bare {padding:0}
-  .studio .scenes {margin-top:9px}
 }
 @media(max-width:600px) {
   .studio .teach-panel {grid-template-columns:68px 1fr;gap:12px;padding:18px;border-radius:18px}
@@ -76,7 +65,6 @@
 }
 @media(max-width:380px) {
   .studio #hero .actions .pill {font-size:13px}
-  .studio .scenes button {padding:0 9px;font-size:12px}
 }
 
 .studio #portraitScene, .studio #lineupScene {object-fit:contain; background:#0a1837}
@@ -84,15 +72,109 @@
 .studio #gameStill,.studio #gameClip {width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
 .studio #gameClip,.studio #gameStill.on-film {opacity:0}
 .studio #gameClip.on-film {opacity:1}
-.studio .scenes {max-width:100%;white-space:nowrap;align-items:center}
-.studio .scenes button {min-height:40px;padding-inline:clamp(7px,1.1vw,19px)}
-@media (max-width: 420px) {
-  .studio .scenes {width:100%;justify-content:space-between}
-  .studio .scenes button {font-size:clamp(11px,3.12vw,13px);padding-inline:1.38vw;flex-grow:1}
-}
-@media (max-width: 350px) {
-  .studio .scenes {gap:0}
-  .studio .scenes button {padding-inline:3px}
-}
-
 .studio .family-stage .start-clip {position:absolute; bottom:10px; right:10px; z-index:3; padding:11px 16px; min-height:44px; background:#10152fee; color:white; border:1px solid #a3ccff77; border-radius:30px; font:600 14px Inter,sans-serif}
+
+/* Solo Billy: keep the video and its still on the same softly lit plane. */
+.studio #hero {
+  grid-template-columns: 47% 53%;
+  padding-block: clamp(26px, 3.3vw, 64px) clamp(36px, 4vw, 72px);
+}
+.studio #hero .family-stage { position: relative; isolation: isolate; }
+.studio #hero .family-stage::before {
+  content: ""; position: absolute; pointer-events: none; z-index: -1;
+  inset: -24% -8% -18% -37%;
+  background: radial-gradient(ellipse 50% 59% at 63% 48%, #26339280, transparent),
+              radial-gradient(ellipse 43% 49% at 47% 51%, #075cb346, transparent),
+              radial-gradient(ellipse 40% 46% at 67% 62%, #7635d552, transparent);
+}
+.studio #hero #welcomeScene {
+  box-shadow: none; border-radius: 0; background: transparent;
+  width: 118%; margin-inline: -10% -8%; overflow: visible;
+}
+.studio #hero #welcomeScene :is(#billyMotion, #titleBilly) {
+  --sides: linear-gradient(90deg, transparent, #000 16% 83%, transparent);
+  --ends: linear-gradient(0deg, transparent, #000 22% 94%, transparent);
+  -webkit-mask-image: var(--sides), var(--ends);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--sides), var(--ends);
+  mask-composite: intersect;
+}
+.studio #hero .start-clip { right: 12%; bottom: 9%; }
+.studio .learning-sparks {
+  position: absolute; inset: 0; pointer-events: none; z-index: 2;
+  color: #87eaff;
+}
+.studio .learning-sparks i {
+  position: absolute; left: 6%; top: 35%;
+  width: 9px; aspect-ratio: 1; filter: drop-shadow(0 0 5px currentColor);
+}
+.studio .learning-sparks i::before {
+  content: ""; position: absolute; inset: 0;
+  background: currentColor; clip-path: polygon(50% 0, 60% 36%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 36%);
+}
+.studio .learning-sparks i:nth-child(2) {top: 46%; left: -2%; width: 6px; color: #cf9aff; animation-delay: -4s}
+.studio .learning-sparks i:nth-child(3) {top: 58%; left: 5%; width: 5px; animation-delay: -2s}
+.studio .learning-sparks i:nth-child(4) {top: 25%; left: 15%; width: 6px; color: #e2bcff; animation-delay: -1s}
+.studio .learning-sparks i:nth-child(5) {top: 37%; left: 96%; width: 10px; color: #b680ff; animation-delay: -5s}
+.studio .learning-sparks i:nth-child(6) {top: 66%; left: 98%; width: 5px; animation-delay: -3s}
+@keyframes idea-drift {
+  0% {opacity: 0; transform: translate(0,12px) scale(.45)}
+  32% {opacity: .95}
+  65% {opacity: .46}
+  100% {opacity: 0; transform: translate(-5vw,-28px) scale(1.28)}
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.still) .studio .learning-sparks i { animation-name: idea-drift; animation-duration: 6s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+}
+.studio #hero h1 {margin-bottom: .29em}
+.studio #hero .deck {max-width: 24em; text-wrap: balance; line-height: 1.52}
+.studio #hero .actions {gap: 12px; margin-top: 24px; flex-wrap: wrap}
+.studio #hero .actions .pill {
+  justify-content: center; gap: 9px; min-width: 0; padding-inline: clamp(16px,1.55vw,28px);
+  font-size: clamp(14px,1.12vw,17px); white-space: nowrap; min-height: 48px;
+}
+.studio #hero .actions .primary {
+  background: linear-gradient(115deg,#1263f6,#533be8);
+  box-shadow: 0 6px 28px #344aff38, inset 0 1px 0 #ffffff42;
+}
+.studio #hero .actions .primary:hover {filter:brightness(1.12)}
+.studio #hero .lesson-link {
+  color: #ece6ff; background: #20164299; border: 1px solid #a58aff;
+  box-shadow: inset 0 0 18px #834bff10;
+}
+.studio #hero .lesson-link svg { color: #c8aeff; display: block; width: 20px; height: 20px; flex: none }
+.studio #hero .lesson-link:hover { color: white; background: #392872; border-color: #c0aeff }
+.studio #hero .loop-benefits {
+  display: flex; flex-wrap: wrap; align-items: center; margin-top: 17px;
+  color: #b6c0d9; font: 450 clamp(13px,1vw,15px)/1.5 Inter,sans-serif; letter-spacing: -.01em;
+}
+.loop-benefits span+span::before {content: "";display:inline-block;width:4px;height:4px;border-radius:50%;background:#9585e9;vertical-align:middle;margin:0 .84em}
+@media (max-width: 1150px) {
+  .studio #hero .explore-label {display:none}
+  .studio #hero .actions .pill {padding-inline: 15px;gap: 6px}
+}
+@media (min-width: 801px) and (max-width: 964px) {
+  .studio #hero .actions .pill {padding-inline: 12px}
+  .studio #hero .lesson-link svg,.studio #hero .loop-benefits span:first-child {display:none}
+  .studio #hero .loop-benefits span:nth-child(2)::before {display:none}
+  .studio #hero .actions {gap:8px}
+}
+@media (max-width: 800px) {
+  .studio #hero {padding-block: 8px 24px; gap: 3px}
+  .studio #hero #welcomeScene {width:110%;margin-inline:-5%}
+  .studio #hero .family-stage::before {inset:-16% -5% -19% -6%}
+  .studio #hero h1 {font-size:clamp(42px,12.8vw,66px);margin-bottom:.26em}
+  .studio #hero .deck {font-size: 16px!important; line-height:1.45; text-wrap: pretty}
+  .studio #hero .actions {margin-top:16px;gap:9px;display:grid;grid-template-columns:1fr 1.08fr}
+  .studio #hero .actions .pill {padding-inline:6px;font-size:clamp(13px,3.5vw,16px);height:46px;min-height:46px}
+  .studio #hero .actions .pill svg {width:16px;height:16px}
+  .studio #hero .loop-benefits {margin-top:11px;justify-content:center;font-size:13px}
+  .studio #hero .loop-benefits span:first-child, .studio #hero .loop-benefits span:nth-child(2)::before {display:none}
+  #top #soundToggle {position:relative;min-width:44px; width:44px; padding:0}
+  #top #soundToggle > span:last-child {position:absolute; width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+@media (max-width: 369px) {
+  .studio #hero .actions .pill svg {display:none}
+  .studio #hero .loop-benefits {font-size:12px}
+  .loop-benefits span+span::before {margin-inline:.6em}
+}

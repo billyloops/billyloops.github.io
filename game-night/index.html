@@ -57,8 +57,8 @@
     <link rel="icon" type="image/svg+xml" href="assets/loop-icon.svg" />
     <meta name="theme-color" content="#070910" />
     <link rel="preload" href="assets/fonts/fraunces-italic-subset.ttf?v=play1" as="font" type="font/ttf" crossorigin />
-    <link rel="modulepreload" href="assets/main.js?v=family2" />
-    <link rel="modulepreload" href="assets/studio.js?v=family2" />
+    <link rel="modulepreload" href="assets/main.js?v=studio3" />
+    <link rel="modulepreload" href="assets/studio.js?v=studio3" />
     <link rel="modulepreload" href="assets/loop-art.js?v=cobalt1" />
     <link rel="modulepreload" href="assets/palm-loop.js?v=palm1" />
     <link rel="modulepreload" href="assets/quick-labs.js?v=missions4" />
@@ -131,8 +131,7 @@
       <nav>
         <a href="#labs">All missions</a
         ><a href="#pulse"
-          ><svg aria-hidden="true"><use href="#pulseIcon" /></svg>AI Pulse</a
-        ><a href="#notes">Field notes</a>
+          ><svg aria-hidden="true"><use href="#pulseIcon" /></svg>AI Pulse</a>
       </nav>
       <div class="tools flex">
         <button id="soundToggle" title="Music and sound effects" class="tool tone" aria-pressed="false">
@@ -404,14 +403,6 @@
           <a class="pulse-feed-link" href="/feed.json">Read the latest scan as JSON</a>
         </div>
       </section>
-
-      <section class="studio notes" id="notes" tabindex="-1">
-        <h2>Billy’s field notes</h2>
-        <div class="noteGrid">
-          <div class="noteTabs" id="noteTabs" role="group" aria-label="Choose field note"></div>
-          <article id="note" class="noteCopy" aria-live="polite"></article>
-        </div>
-      </section>
     </main>
     <footer class="studio foot flex spread">
       <a class="mark" href="#top"
@@ -477,8 +468,7 @@
         <button class="x" aria-label="Close settings" data-dismiss>×</button>
       </div>
       <div class="navbox">
-        <a href="#labs">Experiments</a><a href="#pulse">AI Pulse</a><a href="#notes">Field notes</a
-        ><button id="prefSignal">Current Signal</button><button id="prefBounce">Hidden bounce</button
+        <a href="#labs">Experiments</a><a href="#pulse">AI Pulse</a><button id="prefSignal">Current Signal</button><button id="prefBounce">Hidden bounce</button
         ><button id="prefBook">My notebook</button><button id="prefStats">Play stats &amp; privacy</button><button id="prefSearch">Search commands</button>
       </div>
       <label class="menuLine">Music <small>Pocket Mix · 116 BPM</small><input type="checkbox" id="music" /></label>
@@ -1168,6 +1158,6 @@
     </dialog>
 
     <div id="toast" role="status" aria-live="polite" class="toast"></div>
-    <script type="module" src="assets/main.js?v=family2"></script>
+    <script type="module" src="assets/main.js?v=studio3"></script>
   </body>
 </html>
