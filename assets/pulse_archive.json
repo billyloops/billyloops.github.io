@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-19T22:18:32Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Redact personal data using open source pii detector",
+          "what_happened": "A developer shared an mit-licensed model designed specifically for redacting personal data from text inputs. The project is available on hacker news.",
+          "why_it_matters": "Developers can integrate this model to easily handle data privacy requirements in local pipelines.",
+          "source_name": "Show HN",
+          "lab_prompt": "to build a local text redaction pipeline that automatically scrubs sensitive personal details using",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=50970455",
+          "published_at": "2026-12-19T21:39:07Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Secure ai agents with deterministic network guards",
+          "what_happened": "A developer published aura version 0.3.0, a deterministic and zero-network guard for ai agents available on npm.",
+          "why_it_matters": "Watch for adoption of local guard packages to prevent unauthorized network requests in agent workflows.",
+          "source_name": "Show HN",
+          "lab_prompt": "to configure a deterministic zero-network guard that blocks unauthorized external requests from an",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=50968071",
+          "published_at": "2026-12-19T18:05:19Z"
+        },
+        {
+          "rank": 3,
+          "headline": "La Faute à L'Algo",
+          "what_happened": "Comments.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Lobsters AI",
+          "lab_prompt": "As teams respond to la Faute à L'Algo, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 66,
+          "source_url": "https://vimeo.com/showcase/10072326",
+          "published_at": "2026-12-19T16:34:31Z"
+        },
+        {
+          "rank": 4,
+          "headline": "A Cascaded Approach to Duplex Problems",
+          "what_happened": "Comments.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Lobsters AI",
+          "lab_prompt": "As teams respond to a Cascaded Approach to Duplex Problems, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 66,
+          "source_url": "https://avartha.ai/blog/cascaded-approach-to-duplex/",
+          "published_at": "2026-12-18T23:29:52Z"
+        },
+        {
+          "rank": 5,
+          "headline": "What Was AlphaFold?",
+          "what_happened": "Comments.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Lobsters AI",
+          "lab_prompt": "As teams respond to what Was AlphaFold, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 61,
+          "source_url": "https://blog.cappnc.org/blog/alphafold-part-two/",
+          "published_at": "2026-12-19T02:15:37Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-19T21:19:23Z",
       "stories": [
         {
@@ -10,6 +80,14 @@
           "why_it_matters": "Watch for adoption in agent workflows needing strict isolation.",
           "source_name": "Show HN",
           "lab_prompt": "Write a security policy that prevents an autonomous agent from making external network requests by",
+          "media": {
+            "page": "https://github.com/kate8382/AURA",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/kate8382/AURA/HEAD/assets/banner_1.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 72,
@@ -23,6 +101,14 @@
           "why_it_matters": "Teams can test how automated hacking agents handle deceptive environments.",
           "source_name": "Show HN",
           "lab_prompt": "Configure a decoy server endpoint to respond with convincing fake API keys when",
+          "media": {
+            "page": "https://github.com/manifold-security/chicane",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/manifold-security/chicane/HEAD/docs/assets/demo.gif"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 75,
@@ -10072,98 +10158,6 @@
           "impact_score": 71,
           "source_url": "https://news.ycombinator.com/item?id=50874379",
           "published_at": "2026-12-13T09:37:47Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-13T15:53:57Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: I built a fake $10M bank and asked AI agents to rob it",
-          "what_happened": "So I have been building Flit for the past 2 years because of an article I read about bank fraud in my home country, Nigeria.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on show HN: I built a fake $10M bank and asked AI agents to rob it, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50876390",
-          "published_at": "2026-12-13T13:53:10Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Lock files that autonomous coding agents run automatically",
-          "what_happened": "A developer introduced Execlock, a new utility described as a lockfile designed specifically for the files that AI coding agents execute automatically.",
-          "why_it_matters": "Watch if file-locking mechanisms become standard for preventing unwanted modifications by autonomous assistants.",
-          "source_name": "Show HN",
-          "lab_prompt": "configure a strict lockfile that prevents an autonomous coding assistant from modifying critical",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 72,
-          "source_url": "https://news.ycombinator.com/item?id=50877091",
-          "published_at": "2026-12-13T14:52:50Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Keep web apps online using simple voice commands",
-          "what_happened": "A developer published Dockhold, a utility that allows users to tell their AI tool to put an application online and keep it running.",
-          "why_it_matters": "Watch how deployment workflows shift when simple text commands handle continuous hosting tasks.",
-          "source_name": "Show HN",
-          "lab_prompt": "write a deployment script that instructs an automated helper to keep a web application",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 68,
-          "source_url": "https://news.ycombinator.com/item?id=50875703",
-          "published_at": "2026-12-13T12:37:27Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Provide code graphs and file-anchored knowledge to coding agents",
-          "what_happened": "A developer released AI Council, a tool designed to supply code graphs and file-anchored knowledge directly to coding agents.",
-          "why_it_matters": "Watch whether structured code graphs improve the accuracy of large language models during complex multi-file edits.",
-          "source_name": "Show HN",
-          "lab_prompt": "generate a structured code graph that provides file-anchored context for an automated programming",
-          "media": {
-            "page": "https://github.com/ai-council-io/ai-council",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/ai-council-io/ai-council/HEAD/docs/images/video.jpg"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/ai-council-io/ai-council/HEAD/docs/images/knowledge.png"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 75,
-          "source_url": "https://news.ycombinator.com/item?id=50874379",
-          "published_at": "2026-12-13T09:37:47Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Catch authentication and database bugs before reaching production",
-          "what_happened": "A developer launched Igotchu to catch authentication, payment, and database bugs in applications built by AI before they reach production.",
-          "why_it_matters": "Watch for dedicated validation layers designed to catch logic errors in software generated by language models.",
-          "source_name": "Show HN",
-          "lab_prompt": "inspect an AI-generated codebase to detect hidden authentication and database logic errors prior to",
-          "media": {
-            "page": "https://github.com/abhijeeth12/igotchu",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/abhijeeth12/igotchu/HEAD/assets/igotchu-meme.jpg"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/abhijeeth12/igotchu/HEAD/assets/cute-auditor-cat.jpg"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 70,
-          "source_url": "https://news.ycombinator.com/item?id=50873600",
-          "published_at": "2026-12-13T07:24:58Z"
         }
       ]
     }
