@@ -2,8 +2,8 @@ import {secondPreview} from './wave-two-art.js?v=1';
 // Small canvas illustrations. Physics and model weights only load when a mission opens.
 import {rng, dot, stroke, halo} from './loop-art.js?v=cobalt1';
 import {SIZE, toPixels} from './sketch-pixels.js';
-import {paint as walk, portraitReady} from './walk-art.js?v=pocket1';
-import {preview} from './wave-art.js';
+import {paint as walk, portraitReady} from './walk-art.js?v=family2';
+import {preview} from './wave-art.js?v=family2';
 import {arena} from './duel-art.js';
 const {sin,cos,PI}=Math;
 const tau=2*PI;

@@ -1,0 +1,1173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="/" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Billy Loops — Learn AI by playing</title>
+    <meta
+      name="description"
+      content="Play free AI games with the Billy Loops family. Try Loophole Bot with Lumi or teach it on paper with a printable lesson for grades 6–8."
+    />
+    <link rel="canonical" href="https://billyloops.com/" />
+    <link rel="describedby" href="/llms.txt" type="text/plain" title="LLM Context" />
+    <link rel="alternate" href="/.well-known/agent.json" type="application/json" title="Agent Discovery Card" />
+    <link rel="alternate" href="/feed.json" type="application/feed+json" title="Billy Loops Live AI Feed" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Billy Loops",
+        "url": "https://billyloops.com/",
+        "description": "Play free AI games with the Billy Loops family. Try Loophole Bot with Lumi or teach it on paper with a printable lesson for grades 6–8.",
+        "inLanguage": "en",
+        "author": { "@type": "Person", "name": "Billy Loops", "url": "https://billyloops.com/" }
+      }
+    </script>
+
+    <!-- Open Graph / X Card -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://billyloops.com/" />
+    <meta property="og:title" content="Billy Loops — Learn AI by playing" />
+    <meta
+      property="og:description"
+      content="Play free AI games with the Billy Loops family. Try Loophole Bot with Lumi or teach it on paper with a printable lesson for grades 6–8."
+    />
+    <meta property="og:image" content="https://billyloops.com/assets/family-card.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Billy Loops. Learn AI by playing with Billy, Kaia, Kip, Lumi and Vega."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@billyloopsdev" />
+    <meta name="twitter:title" content="Billy Loops — Learn AI by playing" />
+    <meta
+      name="twitter:description"
+      content="Play free AI games with the Billy Loops family. Try Loophole Bot with Lumi or teach it on paper with a printable lesson for grades 6–8."
+    />
+    <meta name="twitter:image" content="https://billyloops.com/assets/family-card.jpg" />
+    <meta
+      name="twitter:image:alt"
+      content="Billy Loops. Learn AI by playing with Billy, Kaia, Kip, Lumi and Vega."
+    />
+
+    <link rel="icon" type="image/svg+xml" href="assets/loop-icon.svg" />
+    <meta name="theme-color" content="#070910" />
+    <link rel="preload" href="assets/fonts/fraunces-italic-subset.ttf?v=play1" as="font" type="font/ttf" crossorigin />
+    <link rel="modulepreload" href="assets/main.js?v=family2" />
+    <link rel="modulepreload" href="assets/studio.js?v=family2" />
+    <link rel="modulepreload" href="assets/loop-art.js?v=cobalt1" />
+    <link rel="modulepreload" href="assets/palm-loop.js?v=palm1" />
+    <link rel="modulepreload" href="assets/quick-labs.js?v=missions4" />
+    <link rel="modulepreload" href="assets/score.js?v=wave2" />
+    <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/base.css?v=prism-hoodie1" />
+    <link rel="stylesheet" href="assets/studio.css?v=pocket-gesture1" />
+    <link rel="stylesheet" href="assets/signal-archive.css" />
+    <link rel="stylesheet" href="assets/cmd-palette.css" />
+    <link rel="stylesheet" href="assets/ai-pulse.css?v=edition1" />
+    <link rel="stylesheet" href="assets/pulse-archive.css?v=edition1" />
+    <link rel="stylesheet" href="assets/quick-labs.css?v=cobalt1" />
+    <link rel="stylesheet" href="assets/ik-lab.css" />
+    <link rel="stylesheet" href="assets/swarm-lab.css" />
+    <link rel="stylesheet" href="assets/evolve-lab.css" />
+    <link rel="stylesheet" href="assets/slam-lab.css" />
+    <link rel="stylesheet" href="assets/lab-tools.css" />
+    <link rel="stylesheet" href="assets/lab-finish.css?v=cobalt1" />
+    <link rel="stylesheet" href="assets/panel-finish.css" />
+    <link rel="stylesheet" href="assets/llm-lab.css?v=paired1" />
+    <link rel="stylesheet" href="assets/lab-notebook.css" />
+    <link rel="stylesheet" href="assets/notebook-compare.css" />
+    <link rel="stylesheet" href="assets/notebook-backup.css" />
+    <link rel="stylesheet" href="assets/discovery.css" />
+    <link rel="stylesheet" href="assets/workbench.css?v=cobalt1" />
+    <link rel="stylesheet" href="assets/missions.css?v=3" />
+    <link rel="stylesheet" href="assets/sorter.css?v=1" />
+    <link rel="stylesheet" href="assets/racing.css?v=1" />
+    <link rel="stylesheet" href="assets/sketch.css?v=1" />
+    <link rel="stylesheet" href="assets/walk.css?v=1" />
+    <link rel="stylesheet" href="assets/playground.css?v=1" />
+    <link rel="stylesheet" href="assets/duel.css?v=1" />
+    <link rel="stylesheet" href="assets/wave.css?v=2" />
+    <link rel="stylesheet" href="assets/wave-two.css?v=1" />
+    <link rel="stylesheet" href="assets/mission-cards.css?v=1" />
+    <link rel="stylesheet" href="assets/family.css?v=2" />
+  </head>
+  <body>
+    <svg aria-hidden="true" width="0" height="0" style="position: absolute">
+      <symbol id="experimentIcon" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 3h6m-5 0v6l-6 9a2 2 0 0 0 1.7 3h12.6a2 2 0 0 0 1.7-3l-6-9V3" />
+          <path d="M7 14c3-2 7 2 10 0m-6 3h.1m3 1h.1" />
+        </g>
+      </symbol>
+    </svg>
+    <svg aria-hidden="true" style="position: absolute; width: 0; height: 0">
+      <defs>
+        <symbol id="play" viewBox="0 0 24 24">
+          <path d="M5 3.8q0-2 2-1l14.2 8.3q1.6.9 0 1.9L7 21.2q-2 1-2-1Z" fill="currentColor" stroke="none" />
+        </symbol>
+        <symbol id="pulseIcon" viewBox="0 0 24 24"><path d="M1 12h5l3-8 5.2 16 3.2-10 2.2 2H23" /></symbol>
+        <symbol id="grid" viewBox="0 0 24 24">
+          <rect x="3" y="3" width="7" height="7" rx="1.5" />
+          <rect x="14" y="3" width="7" height="7" rx="1.5" />
+          <rect x="3" y="14" width="7" height="7" rx="1.5" />
+          <rect x="14" y="14" width="7" height="7" rx="1.5" />
+        </symbol>
+        <symbol id="notebook" viewBox="0 0 24 24">
+          <rect x="4" y="3" width="16" height="18" rx="2" />
+          <path d="M8 3v18M2 7h4m-4 5h4m-4 5h4M12 8h5" />
+        </symbol>
+      </defs>
+    </svg>
+    <a href="#labs" class="skip">Skip to experiments</a>
+    <header id="top" class="studio wrap">
+      <a href="#top" class="mark" id="brandHome"
+        ><img src="assets/billy-loops.svg" alt="Billy Loops" width="510" height="88" /></a
+      >
+      <nav>
+        <a href="#labs">All missions</a
+        ><a href="#pulse"
+          ><svg aria-hidden="true"><use href="#pulseIcon" /></svg>AI Pulse</a
+        ><a href="#notes">Field notes</a>
+      </nav>
+      <div class="tools flex">
+        <button id="soundToggle" title="Music and sound effects" class="tool tone" aria-pressed="false">
+          <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Play music</span>
+        </button>
+        <button
+          class="tool shortcut"
+          id="cmdPill"
+          aria-label="Open command palette"
+          title="Search commands (Ctrl or ⌘ K)"
+          aria-keyshortcuts="Meta+K Control+K /"
+          aria-haspopup="dialog"
+          aria-controls="cmdPalette"
+          aria-expanded="false"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.4" cy="10.4" r="6.8" />
+            <path d="m16 16 5 5" />
+          </svg></button
+        ><button aria-label="Menu and settings" id="settings" class="tool options" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" class="wide">
+            <path d="M3 7H9M13 7H21M3 17H15M19 17H21" />
+            <circle cx="11" cy="7" r="2.3" />
+            <circle cx="17" cy="17" r="2.3" /></svg
+          ><svg viewBox="0 0 24 24" class="mobile"><path d="M2 8H22M2 16H22" /></svg>
+        </button>
+      </div>
+    </header>
+    <main id="main">
+      <div class="studio">
+        <noscript
+          ><p class="wrap">
+            Turn on JavaScript to run these experiments. You can still <a href="/feed.json">read the news feed</a>.
+          </p></noscript
+        >
+        <section id="hero" class="hero wrap" aria-labelledby="title">
+          <div class="intro">
+            <h1 id="title"><span class="first-line">Learn AI</span> <em>by playing.</em></h1>
+            <p class="deck">Can Billy score more points and still lose? Join Lumi in Loophole Bot and see how one small rule changes what AI learns.</p>
+            <div class="actions">
+              <button class="pill primary" data-mission="loophole" aria-haspopup="dialog">
+                <svg aria-hidden="true"><use href="#play" /></svg>Play for free</button>
+              <a class="pill bare" href="#teach">For teachers <span aria-hidden="true">↓</span></a>
+            </div>
+          </div>
+          <div class="family-stage">
+            <div class="scene" id="welcomeScene" hidden>
+              <img id="titleBilly" src="assets/billy-loop.webp" loading="lazy" width="1280" height="720"
+                alt="Billy holds a glowing infinity loop above his palm." />
+              <video id="billyMotion" poster="assets/billy-loop.webp" aria-hidden="true" tabindex="-1" width="1280" height="720"
+                muted playsinline loop disablepictureinpicture disableremoteplayback preload="none"
+                data-src="assets/learning-sparks.mp4"></video>
+            </div>
+            <div class="scene" id="gameScene">
+              <img id="gameStill" src="assets/game-night.webp" fetchpriority="high" width="1280" height="720"
+                alt="Lumi points to a loop of coins while Kip stacks a tower, Vega sketches a route, Kaia holds a turn card and Billy watches." />
+              <video id="gameClip" poster="assets/game-night.webp" aria-hidden="true" tabindex="-1" width="1280" height="720" muted playsinline loop
+                disablepictureinpicture disableremoteplayback preload="none" data-src="assets/game-night.mp4"></video>
+            </div>
+            <img id="portraitScene" class="scene" src="assets/family-still.webp" hidden loading="lazy" width="1536" height="1024"
+              alt="Billy and Kaia with Kip, Lumi and Vega, the Billy Loops family" />
+            <img id="lineupScene" class="scene" src="assets/family-lineup.webp" hidden loading="lazy" width="1200" height="800"
+              alt="From left to right, Billy in blue, Kaia in coral, Kip in orange, Lumi in purple and Vega in yellow" />
+            <div class="art scene" id="handScene" hidden>
+              <img
+                alt=""
+                src="assets/hand-rest.webp"
+                data-texture="assets/loop-hand.webp"
+                loading="lazy"
+                decoding="async"
+                width="1440"
+                height="960"
+              /><canvas id="loop" width="1350" height="900" aria-hidden="true"></canvas
+              ><button id="catchPalm" type="button" aria-label="Catch the loop with the robotic hand"></button><button id="activate" data-lab="0" aria-label="Open the swarm experiment">
+                <span
+                  ><svg aria-hidden="true"><use href="#play" /></svg>Release the swarm</span
+                >
+              </button>
+            </div>
+            <div class="scenes" role="group" aria-label="Choose a scene">
+              <button aria-controls="welcomeScene" aria-pressed="false">Billy</button>
+              <button aria-controls="gameScene" aria-pressed="true">Game Night</button>
+              <button aria-controls="portraitScene" aria-pressed="false">Family</button>
+              <button aria-controls="lineupScene" aria-pressed="false">Lineup</button>
+              <button aria-controls="handScene" aria-pressed="false" aria-label="Robot hand" title="Robot hand">Robot</button>
+            </div>
+          </div>
+        </section>
+        <aside class="teach wrap" aria-labelledby="teachTitle" id="teach">
+          <div class="teach-panel">
+            <img src="assets/lumi-guide.webp" width="320" height="430" alt="Lumi" />
+            <div class="teacher-copy">
+              <span>Printable lesson · Grades 6–8</span>
+              <h2 id="teachTitle">Loophole Bot with Lumi</h2>
+              <p>One bot scored 48. The other scored 39. Which one reached the flag?</p>
+              <p>Teach it on paper in 25 or 40 minutes. Includes a sub plan and answer key.</p>
+            </div>
+            <a href="https://classful.com/product/ai-literacy-game-sub-plan-loophole-bot-with-lumi-grades-6-8/" target="_blank" rel="noopener noreferrer">View on Classful · $5.99 <span aria-hidden="true">↗</span></a>
+          </div>
+        </aside>
+        <section id="labs" tabindex="-1" class="shelf wrap">
+          <div class="sectionTop">
+            <h2>Choose a mission</h2>
+            <button class="tool book" id="openBook" aria-label="My notebook">
+              <svg aria-hidden="true"><use href="#notebook" /></svg><span>My notebook</span>
+            </button>
+          </div>
+          <div class="missions">
+            <a class="mission-card" href="#mission=hand" data-mission="hand" aria-haspopup="dialog">
+              <canvas width="960" height="420" aria-hidden="true"></canvas>
+              <span class="mission-chip">01 &nbsp; Machine learning</span>
+              <span class="mission-check" hidden>✓ Saved</span>
+              <span class="mission-info">
+                <strong>Fool the Hand</strong>
+                <span>Trick a robot into making a mistake. Teach it with one better example.</span>
+              </span>
+              <span class="mission-launch" aria-hidden="true"><svg><use href="#play" /></svg></span>
+            </a>
+            <a class="mission-card" href="#mission=racing" data-mission="racing" aria-haspopup="dialog">
+              <canvas width="960" height="420" aria-hidden="true"></canvas>
+              <span class="mission-chip">02 &nbsp; Neural networks</span>
+              <span class="mission-check" hidden>✓ Saved</span>
+              <span class="mission-info">
+                <strong>Neural Racing</strong>
+                <span>Put the same driver on two tracks. Can it handle a turn it’s never seen?</span>
+              </span>
+              <span class="mission-launch" aria-hidden="true"><svg><use href="#play" /></svg></span>
+            </a>
+            <a class="mission-card" href="#mission=sketch" data-mission="sketch" aria-haspopup="dialog">
+              <canvas width="960" height="420" aria-hidden="true"></canvas>
+              <span class="mission-chip">03 &nbsp; Computer vision</span>
+              <span class="mission-check" hidden>✓ Saved</span>
+              <span class="mission-info">
+                <strong>Sketch Sense</strong>
+                <span>Draw a shape. How many strokes will it take for AI to guess it?</span>
+              </span>
+              <span class="mission-launch" aria-hidden="true"><svg><use href="#play" /></svg></span>
+            </a>
+            <a class="mission-card" href="#mission=walk" data-mission="walk" aria-haspopup="dialog">
+              <canvas width="960" height="420" aria-hidden="true"></canvas>
+              <span class="mission-chip">04 &nbsp; Evolution</span>
+              <span class="mission-check" hidden>✓ Saved</span>
+              <span class="mission-info">
+                <strong>Teach Billy to Walk</strong>
+                <span>Teach Billy to walk four meters. Can he handle a gust of wind?</span>
+              </span>
+              <span class="mission-launch" aria-hidden="true"><svg><use href="#play" /></svg></span>
+            </a>
+            <a class="mission-card" href="#mission=playground" data-mission="playground" aria-haspopup="dialog">
+              <canvas width="960" height="420" aria-hidden="true"></canvas>
+              <span class="mission-chip">05 &nbsp; Classification</span>
+              <span class="mission-check" hidden>✓ Saved</span>
+              <span class="mission-info">
+                <strong>AI Playground</strong>
+                <span>Place suns and moons to train a tiny AI. Can it predict all six stars?</span>
+              </span>
+              <span class="mission-launch" aria-hidden="true"><svg><use href="#play" /></svg></span>
+            </a>
+            <a class="mission-card" href="#mission=duel" data-mission="duel" aria-haspopup="dialog">
+              <canvas width="960" height="420" aria-hidden="true"></canvas>
+              <span class="mission-chip">06 &nbsp; Prediction</span>
+              <span class="mission-check" hidden>✓ Saved</span>
+              <span class="mission-info">
+                <strong>Human vs. AI</strong>
+                <span>A scanner learns your moves. Can you slip past it five times in nine rounds?</span>
+              </span>
+              <span class="mission-launch" aria-hidden="true"><svg><use href="#play" /></svg></span>
+            </a>
+            <a class="mission-card" href="#mission=loophole" data-mission="loophole" aria-haspopup="dialog">
+              <canvas width="960" height="420" aria-hidden="true"></canvas>
+              <span class="mission-chip">07 &nbsp; Reward hacking</span>
+              <span class="mission-check" hidden>✓ Saved</span>
+              <span class="mission-info">
+                <strong>Loophole Bot</strong>
+                <span>Help Lumi fix the rules so Billy reaches the flag instead of collecting coins forever.</span>
+              </span>
+              <span class="mission-launch" aria-hidden="true"><svg><use href="#play" /></svg></span>
+            </a>
+            <a class="mission-card" href="#mission=sculptor" data-mission="sculptor" aria-haspopup="dialog">
+              <canvas width="960" height="420" aria-hidden="true"></canvas>
+              <span class="mission-chip">08 &nbsp; Diffusion</span>
+              <span class="mission-check" hidden>✓ Saved</span>
+              <span class="mission-info">
+                <strong>Static Sculptor</strong>
+                <span>Turn a storm of noise into cosmic art. How much guidance is too much?</span>
+              </span>
+              <span class="mission-launch" aria-hidden="true"><svg><use href="#play" /></svg></span>
+            </a>
+            <a class="mission-card" href="#mission=pixel" data-mission="pixel" aria-haspopup="dialog">
+              <canvas width="960" height="420" aria-hidden="true"></canvas>
+              <span class="mission-chip">09 &nbsp; Computer vision</span>
+              <span class="mission-check" hidden>✓ Saved</span>
+              <span class="mission-info">
+                <strong>Pixel Sabotage</strong>
+                <span>Fool a digit classifier with just 12 pixel edits. Can a friend still read the number?</span>
+              </span>
+              <span class="mission-launch" aria-hidden="true"><svg><use href="#play" /></svg></span>
+            </a>
+            <a class="mission-card" href="#mission=mountain" data-mission="mountain" aria-haspopup="dialog">
+              <canvas width="960" height="420" aria-hidden="true"></canvas>
+              <span class="mission-chip">10 &nbsp; Optimization</span>
+              <span class="mission-check" hidden>✓ Saved</span>
+              <span class="mission-info">
+                <strong>Blind Mountain</strong>
+                <span>Launch a probe into the fog. Can you find the deepest valley in 24 steps?</span>
+              </span>
+              <span class="mission-launch" aria-hidden="true"><svg><use href="#play" /></svg></span>
+            </a>
+            <a class="mission-card" href="#mission=compass" data-mission="compass" aria-haspopup="dialog">
+              <canvas width="960" height="420" aria-hidden="true"></canvas>
+              <span class="mission-chip">11 &nbsp; Embeddings</span>
+              <span class="mission-check" hidden>✓ Saved</span>
+              <span class="mission-info">
+                <strong>Vector Compass</strong>
+                <span>Hunt a hidden word among the stars, then solve a puzzle with word arrows.</span>
+              </span>
+              <span class="mission-launch" aria-hidden="true"><svg><use href="#play" /></svg></span>
+            </a>
+            <a class="mission-card" href="#mission=forger" data-mission="forger" aria-haspopup="dialog">
+              <canvas width="960" height="420" aria-hidden="true"></canvas>
+              <span class="mission-chip">12 &nbsp; Generative AI</span>
+              <span class="mission-check" hidden>✓ Saved</span>
+              <span class="mission-info">
+                <strong>Forger vs. Detective</strong>
+                <span>Train two rivals to copy a collection of holographic stamps. Keep all four designs alive.</span>
+              </span>
+              <span class="mission-launch" aria-hidden="true"><svg><use href="#play" /></svg></span>
+            </a>
+          </div>
+          <h3 class="quick-title">Quick experiments</h3>
+          <div class="gallery" id="gallery">
+            <a href="#lab=swarm" data-lab="0" class="tile" style="--tint: var(--tone-swarm)"
+              ><canvas width="540" height="300" aria-hidden="true"></canvas><strong>Swarm</strong
+              ><small>Get 52 bots through one gap</small></a
+            ><a href="#lab=llm" data-lab="1" class="tile" style="--tint: var(--tone-llm)"
+              ><canvas width="540" height="300" aria-hidden="true"></canvas><strong>Next word</strong
+              ><small>Make “walk” less likely</small></a
+            ><a href="#lab=evolve" data-lab="2" class="tile" style="--tint: var(--tone-evolve)"
+              ><canvas width="540" height="300" aria-hidden="true"></canvas><strong>Evolution</strong
+              ><small>Evolve a racing line</small></a
+            ><a href="#lab=slam" data-lab="3" class="tile" style="--tint: var(--tone-slam)"
+              ><canvas width="540" height="300" aria-hidden="true"></canvas><strong>Mapping</strong
+              ><small>Scan through a doorway</small></a
+            ><a href="#lab=arm" data-lab="4" class="tile" style="--tint: var(--tone-arm)"
+              ><canvas width="540" height="300" aria-hidden="true"></canvas><strong>Robot arm</strong
+              ><small>Find the claw’s limit</small></a
+            >
+          </div>
+          <div class="afterShelf">
+            <button id="labToggle" aria-haspopup="dialog" aria-controls="ikLab" aria-expanded="false">
+              Open the full lab</button
+            ><button id="bounce" aria-haspopup="dialog">Play the hidden bounce test</button>
+          </div>
+        </section>
+        <div class="signalStrip">
+          <a href="#pulse" id="pulseBridge" aria-label="Go to 24h AI Pulse"
+            ><svg aria-hidden="true"><use href="#pulseIcon" /></svg><span id="pulseCount">24h AI Pulse</span
+            ><span id="pulseTicker" aria-hidden="true"></span
+          ></a>
+          <button id="statusToggle" aria-haspopup="dialog" aria-expanded="false" aria-controls="statusPopover">
+            Current Signal
+          </button>
+        </div>
+      </div>
+      <section id="pulse" tabindex="-1" aria-labelledby="pulse-title">
+        <div class="pulse-inner">
+          <h2 id="pulse-title">24h AI Pulse</h2>
+          <p class="pulse-intro">Explore the last day in AI through stories, demos and experiments.</p>
+          <a class="pulse-feed-link" href="/feed.json">Read the latest scan as JSON</a>
+        </div>
+      </section>
+
+      <section class="studio notes" id="notes" tabindex="-1">
+        <h2>Billy’s field notes</h2>
+        <div class="noteGrid">
+          <div class="noteTabs" id="noteTabs" role="group" aria-label="Choose field note"></div>
+          <article id="note" class="noteCopy" aria-live="polite"></article>
+        </div>
+      </section>
+    </main>
+    <footer class="studio foot flex spread">
+      <a class="mark" href="#top"
+        ><img src="assets/billy-loops.svg" alt="Billy Loops" width="510" height="88" /></a
+      >
+      <div class="flex">
+        <a id="xDockLink" href="https://x.com/billyloopsdev" target="_blank" rel="noopener">@billyloopsdev</a
+        ><a id="openMailLink" href="mailto:billy@billyloops.com">billy@billyloops.com</a
+        ><button id="copyEmailBtn">Copy email</button><button id="command">Search commands</button>
+      </div>
+    </footer>
+    <dialog id="mission" aria-labelledby="missionTitle">
+      <div class="mission-bar">
+        <h2 id="missionTitle">AI mission</h2>
+        <div role="tablist" aria-label="Mission view" class="mission-modes">
+          <button id="view-play" role="tab" aria-selected="true" aria-controls="missionBody" data-view="play">Play</button>
+          <button id="view-discover" role="tab" aria-selected="false" tabindex="-1" aria-controls="missionBody" data-view="discover">Discover</button>
+          <button id="view-engineer" role="tab" aria-selected="false" tabindex="-1" aria-controls="missionBody" data-view="engineer">Engineer</button>
+        </div>
+        <div class="mission-actions">
+          <button type="button" id="missionAudio" aria-label="Music and sound effects" aria-pressed="false" title="Play music">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="mission-audible" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path class="mission-quiet" d="M16 9l6 6m0-6-6 6"/></svg>
+          </button>
+          <button type="button" id="missionReset" aria-label="Restart mission" title="Restart mission">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>
+          </button>
+          <button type="button" id="missionLink" aria-label="Copy mission link" title="Copy mission link">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l2-2a5.6 5.6 0 0 1 8 8l-3 3a5.6 5.6 0 0 1-8 0M14 18l-2 2a5.6 5.6 0 0 1-8-8l3-3a5.6 5.6 0 0 1 8 0"/></svg>
+          </button>
+          <button type="button" id="missionClose" aria-label="Close mission" title="Close mission" autofocus>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="missionBody" role="tabpanel" aria-labelledby="view-play"></div>
+      <aside class="loophole-lesson" aria-labelledby="lessonTitle">
+        <img src="assets/lumi-guide.webp" width="320" height="430" loading="lazy" decoding="async" alt="" />
+        <div class="lesson-copy">
+          <div class="lesson-heading">
+            <span>For teachers · Grades 6–8</span>
+            <h3 id="lessonTitle">Teach Loophole Bot with Lumi</h3>
+          </div>
+          <p>Can a bot score more points and still lose? Students trace two routes on paper, compare scores and fix the reward rule.</p>
+          <p class="lesson-format">40 min or 25 min · Student sheets, sub plan &amp; answer key</p>
+        </div>
+        <div class="lesson-action">
+          <a href="https://classful.com/product/ai-literacy-game-sub-plan-loophole-bot-with-lumi-grades-6-8/" target="_blank" rel="noopener noreferrer" aria-describedby="lessonNote">View on Classful · $5.99
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <small id="lessonNote">Printable PDF · Game stays free</small>
+        </div>
+      </aside>
+      <div id="resultShelf" hidden>
+        <span id="resultSaved" role="status"></span>
+        <button type="button" id="showResult">Share result</button>
+        <button type="button" id="dismissResult" aria-label="Dismiss saved result">×</button>
+      </div>
+      <span id="missionMessage" role="status"></span>
+    </dialog>
+    <dialog class="studio panel" id="prefs" aria-labelledby="prefTitle">
+      <div class="flex spread">
+        <h2 id="prefTitle">Menu &amp; settings</h2>
+        <button class="x" aria-label="Close settings" data-dismiss>×</button>
+      </div>
+      <div class="navbox">
+        <a href="#labs">Experiments</a><a href="#pulse">AI Pulse</a><a href="#notes">Field notes</a
+        ><button id="prefSignal">Current Signal</button><button id="prefBounce">Hidden bounce</button
+        ><button id="prefBook">My notebook</button><button id="prefStats">Play stats &amp; privacy</button><button id="prefSearch">Search commands</button>
+      </div>
+      <label class="menuLine">Music <small>Pocket Mix · 116 BPM</small><input type="checkbox" id="music" /></label>
+      <label class="menuLine">Sound effects<input type="checkbox" id="effects" /></label>
+      <label class="menuLine">Volume<input type="range" id="volume" value="55" min="0" max="100" /></label>
+      <label class="menuLine">Ambient motion<input type="checkbox" id="motionToggle" checked /></label>
+      <p class="setting" id="audioInfo" role="status">Tap Play music or turn on Music here to hear Midnight Drive (Pocket Mix).</p>
+      <a class="menuLine" id="alternateTrack" href="assets/ambient-loop.mp3" target="_blank" rel="noopener">
+        Open alternate track <small>MP3 · 2:05</small>
+      </a>
+    </dialog>
+    <dialog class="studio panel" id="journal" aria-labelledby="journalTitle">
+      <div class="flex spread">
+        <h2 id="journalTitle">My notebook</h2>
+        <button class="x" data-dismiss aria-label="Close notebook">×</button>
+      </div>
+      <p id="local"></p>
+      <button id="fullBook" class="pill ghost small">Full lab notebook</button>
+      <section id="missionHistory" hidden>
+        <h3 class="quickHistory">Mission results</h3>
+        <div id="missionRuns"></div>
+      </section>
+      <h3 class="quickHistory" id="quickHeading">Quick experiments</h3>
+      <div id="runs"></div>
+    </dialog>
+    <dialog class="studio panel" id="statusPopover" aria-label="Current Signal">
+      <div class="flex spread">
+        <h2>Current Signal</h2>
+        <button class="x" data-dismiss aria-label="Close signal">×</button>
+      </div>
+      <p id="signalMeta" class="micro"></p>
+      <div class="signal-box">
+        <div class="signal-box-top">
+          <span id="signalCategory" class="signal-cat">AI Research</span>
+          <span id="signalSource" class="signal-src font-mono-tech">arXiv · cs.AI</span>
+        </div>
+        <a
+          id="signalLink"
+          href="https://arxiv.org/list/cs.AI/recent"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="signal-title-link"
+        >
+          <span id="signalHeadline">Browse recent AI papers</span><span class="signal-arrow rise" aria-hidden="true"></span>
+        </a>
+        <p id="signalNote" class="signal-note">I keep an eye out for things people are building and tools I can try.</p>
+      </div>
+
+      <div class="archive-bar">
+        <span id="signalCountdown" class="font-mono-tech"></span>
+        <button id="archiveToggle" type="button" aria-expanded="false" aria-controls="signalArchive">
+          Research picks <span aria-hidden="true">↓</span>
+        </button>
+      </div>
+      <section id="signalArchive" aria-label="Signal archive" hidden>
+        <div id="archiveFilters" role="group" aria-label="Filter by category"></div>
+        <p id="archiveMessage" role="status"></p>
+        <ol id="archiveTimeline" tabindex="0" aria-label="Signal timeline"></ol>
+      </section>
+
+      <div class="feedFiles">
+        <a id="llmsBeaconLink" href="/llms.txt" target="_blank" rel="noopener">/llms.txt</a
+        ><a id="agentBeaconLink" href="/.well-known/agent.json" target="_blank" rel="noopener">agent.json</a
+        ><a href="/feed.json" target="_blank" rel="noopener">feed.json</a>
+      </div>
+    </dialog>
+    <dialog id="ikLab" class="ik-lab" aria-labelledby="labTitle" data-mode="llm">
+      <div class="lab-shell">
+        <header class="lab-head">
+          <div class="lab-heading">
+            <h2 id="labTitle">How LLMs Think</h2>
+            <p id="labHelp">Pick a token to trace its connections. Then sample what comes next.</p>
+          </div>
+          <div class="lab-tabs" role="tablist" aria-label="Lab mode">
+            <button id="llmTab" type="button" role="tab" aria-selected="true" aria-controls="llmPanel">
+              <i class="tab-llm" aria-hidden="true"></i>LLM
+            </button>
+            <button id="evolveTab" type="button" role="tab" aria-selected="false" aria-controls="evolvePanel" tabindex="-1">
+              <i class="tab-evolve" aria-hidden="true"></i>Evolve
+            </button>
+            <button id="swarmTab" type="button" role="tab" aria-selected="false" aria-controls="swarmPanel" tabindex="-1">
+              <i class="tab-swarm" aria-hidden="true"></i>Swarm
+            </button>
+            <button id="slamTab" type="button" role="tab" aria-selected="false" aria-controls="slamPanel" tabindex="-1">
+              <i class="tab-slam" aria-hidden="true"></i>SLAM
+            </button>
+            <button id="armTab" type="button" role="tab" aria-selected="false" aria-controls="armPanel" tabindex="-1">
+              <i class="tab-arm" aria-hidden="true"></i>Arm IK
+            </button>
+          </div>
+          <button
+            type="button"
+            id="notebookToggle"
+            aria-label="My Lab Notebook"
+            title="My Lab Notebook"
+            aria-controls="labNotebook"
+          >
+            <svg
+              width="18"
+              height="18"
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.65"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 3h13a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5zM3 7h4M3 12h4M3 17h4M11 8h5M11 12h3" /></svg
+            ><span>Notebook</span>
+          </button>
+          <div class="lab-tools" role="group" aria-label="Lab actions">
+            <button
+              id="labNotesToggle"
+              type="button"
+              aria-label="Notes"
+              title="Notes"
+              aria-expanded="false"
+              aria-controls="labNotes"
+            >
+              <span class="lab-question" aria-hidden="true">?</span>
+            </button>
+            <button id="labShare" type="button" aria-label="Share" title="Share a link to this lab">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path
+                  d="M10 13a4 4 0 0 0 6 .5l3-3a4 4 0 0 0-5.7-5.6l-1.6 1.6M14 11a4 4 0 0 0-6-.5l-3 3a4 4 0 0 0 5.7 5.6l1.6-1.6"
+                />
+              </svg>
+            </button>
+            <button id="labSnapshot" type="button" aria-label="Snapshot" title="Download a snapshot">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M4 7h4l1.6-2.5h4.8L16 7h4a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z" />
+                <circle cx="12" cy="13" r="3.5" />
+              </svg>
+            </button>
+            <button id="labClose" class="lab-close" type="button" aria-label="Close Lab" title="Close Lab">
+              <span aria-hidden="true">×</span><span class="lab-close-label">Close</span>
+            </button>
+          </div>
+          <p id="labToolStatus" class="lab-tool-status" role="status" aria-atomic="true"></p>
+          <aside id="labNotes" class="lab-notes" aria-labelledby="labNotesTitle" hidden>
+            <div class="lab-notes-head">
+              <h3 id="labNotesTitle" tabindex="-1"></h3>
+              <button id="labNotesClose" type="button" aria-label="Close notes" title="Close notes">
+                <span aria-hidden="true">×</span>
+              </button>
+            </div>
+            <section>
+              <h4>What's running</h4>
+              <p id="labRunningNote"></p>
+            </section>
+            <section>
+              <h4>What surprised me</h4>
+              <p id="labSurpriseNote"></p>
+            </section>
+            <section>
+              <h4>Try this</h4>
+              <p id="labTryNote"></p>
+            </section>
+          </aside>
+        </header>
+        <section id="llmPanel" class="lab-mode-panel" role="tabpanel" aria-labelledby="llmTab">
+          <div class="llm-board">
+            <section class="llm-card llm-input-card" aria-labelledby="llmInputTitle">
+              <div id="llmExperiment" hidden role="group" aria-labelledby="llmQuestion">
+                <div class="llm-task">
+                  <span class="llm-task-label"
+                    ><svg aria-hidden="true" width="17" height="17"><use href="#experimentIcon" /></svg>Try this · Local
+                    simulation</span
+                  >
+                  <strong id="llmQuestion"></strong>
+                  <div id="llmResult" role="status" aria-atomic="true"></div>
+                </div>
+                <div class="llm-task-actions">
+                  <button id="llmRun" type="button" aria-describedby="llmQuestion"></button>
+                  <button id="llmDone" type="button">Explore freely</button>
+                </div>
+              </div>
+              <div class="llm-card-head">
+                <h3 id="llmInputTitle">Prompt &amp; tokens</h3>
+                <label class="llm-label" for="llmPrompt">Custom prompt</label>
+              </div>
+              <div id="llmPresets" class="llm-pills" role="group" aria-label="Example prompts"></div>
+              <textarea
+                id="llmPrompt"
+                rows="2"
+                maxlength="180"
+                spellcheck="false"
+                placeholder="Type a short sentence"
+              ></textarea>
+              <div id="llmTokens" role="group" aria-label="Prompt tokens. Choose a token to inspect its attention."></div>
+            </section>
+            <section class="llm-card llm-attention-card" aria-labelledby="llmAttentionTitle">
+              <div class="llm-card-head">
+                <h3 id="llmAttentionTitle">Attention demo</h3>
+                <button id="llmTour" type="button" aria-pressed="false">Auto-Tour</button>
+              </div>
+              <div id="llmHeads" class="llm-heads" role="group" aria-label="Attention head">
+                <button type="button" data-head="0" aria-pressed="true"><small>H1</small>Context</button>
+                <button type="button" data-head="1" aria-pressed="false"><small>H2</small>Grammar</button>
+                <button type="button" data-head="2" aria-pressed="false"><small>H3</small>Meaning</button>
+                <button
+                  type="button"
+                  data-head="3"
+                  class="llm-prism-btn"
+                  aria-description="All three attention heads"
+                  aria-pressed="false"
+                >
+                  <small>RGB</small>Prism
+                </button>
+              </div>
+              <div class="llm-plot">
+                <canvas
+                  id="llmCanvas"
+                  tabindex="0"
+                  aria-label="Illustrative self-attention map with hand-set rules"
+                  aria-describedby="llmAttentionSummary"
+                  >Select a token above to inspect its strongest connections.</canvas
+                >
+              </div>
+              <p id="llmAttentionSummary" class="llm-explainer"></p>
+              <p class="llm-explainer">These heads use hand-set rules to illustrate attention. They don’t set the next-word odds.</p>
+            </section>
+            <section class="llm-card llm-prediction-card" aria-labelledby="llmNextTitle">
+              <div class="llm-card-head">
+                <h3 id="llmNextTitle">Next token</h3>
+                <button
+                  type="button"
+                  id="llmForkToggle"
+                  aria-pressed="false"
+                  title="Sample at two temperatures with the same random draws"
+                >
+                  Compare endings
+                </button>
+              </div>
+              <div id="llmSingleView" class="llm-single-view">
+                <div class="llm-sliders">
+                  <label for="llmTemp"
+                    >Temperature <output id="llmTempValue" for="llmTemp">0.85</output>
+                    <input id="llmTemp" type="range" min="0.1" max="2" step="0.001" value="0.85" />
+                  </label>
+                  <label for="llmTopP"
+                    >Top-P <output id="llmTopPValue" for="llmTopP">1.00</output>
+                    <input id="llmTopP" type="range" min="0.20" max="1.00" step="0.01" value="1.00" />
+                  </label>
+                </div>
+                <ol id="llmCandidates" aria-label="Next-token probabilities before Top-P filtering"></ol>
+                <p class="llm-explainer">
+                  Bars show the odds before Top-P. Step samples from the lit tokens. Entropy measures uncertainty after the
+                  cutoff.
+                </p>
+                <p class="llm-explainer">
+                  The sampler scores choices using word patterns from local examples and topic keywords.
+                </p>
+              </div>
+              <div id="llmForkView" class="llm-fork-view" hidden>
+                <div class="llm-fork-track llm-fork-low" aria-label="Low temperature sample">
+                  <div class="llm-fork-head">
+                    <span class="llm-fork-tag">Low · Temp 0.20</span>
+                    <span id="llmForkLowEntropy" class="llm-fork-meta">–</span>
+                    <button type="button" id="llmForkUseLow" aria-label="Inspect low temperature sample" class="llm-fork-use">Inspect</button>
+                  </div>
+                  <p id="llmForkLowOut" class="llm-fork-out"></p>
+                </div>
+                <div class="llm-fork-track llm-fork-high" aria-label="High temperature sample">
+                  <div class="llm-fork-head">
+                    <span class="llm-fork-tag">High · Temp 1.40</span>
+                    <span id="llmForkHighEntropy" class="llm-fork-meta">–</span>
+                    <button type="button" id="llmForkUseHigh" aria-label="Inspect high temperature sample" class="llm-fork-use">Inspect</button>
+                  </div>
+                  <p id="llmForkHighOut" class="llm-fork-out"></p>
+                </div>
+                <p class="llm-explainer">Both samples use Top-P 1.00 and the same random draws. Bits measure uncertainty at the first pick.</p>
+                <div id="llmTrials" hidden></div>
+                <p id="llmForkSummary" class="llm-explainer" role="status">
+                  Both samples start from the same prompt. They can match.
+                </p>
+              </div>
+              <div class="llm-actions">
+                <button type="button" id="llmStep">Step Next Token</button>
+                <button type="button" id="llmGenerate" aria-pressed="false">Auto-Generate</button>
+                <button type="button" id="llmReset">Reset</button>
+              </div>
+              <p id="llmHint" role="status"></p>
+            </section>
+            <dl class="llm-telemetry" aria-label="Live language model telemetry">
+              <div>
+                <dt>Tokens</dt>
+                <dd id="llmTokenCount">–</dd>
+              </div>
+              <div>
+                <dt>Active head</dt>
+                <dd id="llmHeadValue">1 · Context</dd>
+              </div>
+              <div>
+                <dt>Temp</dt>
+                <dd id="llmHudTemp">0.85</dd>
+              </div>
+              <div>
+                <dt>Top-P</dt>
+                <dd id="llmHudTopP">1.00</dd>
+              </div>
+              <div title="Shannon entropy of the sampling distribution after Top-P">
+                <dt>Entropy</dt>
+                <dd id="llmEntropy">–</dd>
+              </div>
+              <div>
+                <dt>FPS</dt>
+                <dd id="llmFps">–</dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+        <section id="armPanel" class="lab-mode-panel" role="tabpanel" aria-labelledby="armTab" hidden>
+          <div class="lab-stage">
+            <div class="lab-surface">
+              <canvas
+                id="armCanvas"
+                tabindex="0"
+                role="application"
+                aria-label="Robotic arm playground"
+                aria-describedby="labHelp labKeys labHint"
+                >Use the arrow keys to aim and Space to operate the claw.</canvas
+              >
+            </div>
+            <div class="lab-hud" role="group" aria-label="Live arm telemetry">
+              <div class="lab-hud-title">Telemetry</div>
+              <dl class="lab-joints">
+                <div>
+                  <dt>J1</dt>
+                  <dd id="labJ1">—</dd>
+                </div>
+                <div>
+                  <dt>J2</dt>
+                  <dd id="labJ2">—</dd>
+                </div>
+                <div>
+                  <dt>J3</dt>
+                  <dd id="labJ3">—</dd>
+                </div>
+                <div>
+                  <dt>J4</dt>
+                  <dd id="labJ4">—</dd>
+                </div>
+              </dl>
+              <dl class="lab-readings">
+                <div>
+                  <dt>Tip (x, y)</dt>
+                  <dd id="labTip">—</dd>
+                </div>
+                <div>
+                  <dt>Claw</dt>
+                  <dd id="labClaw">OPEN</dd>
+                </div>
+                <div>
+                  <dt>Reach</dt>
+                  <dd id="labReach">IN RANGE</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+          <div class="lab-controls">
+            <div class="lab-buttons">
+              <button id="labObstacles" type="button" aria-pressed="false">
+                <i class="obstacle-icon" aria-hidden="true"></i>Obstacles
+              </button>
+              <button id="labDemo" type="button" aria-pressed="false">
+                <i class="demo-icon" aria-hidden="true"></i>Auto Demo
+              </button>
+              <button id="labReset" type="button"><span aria-hidden="true">↺</span>Reset</button>
+            </div>
+            <p id="labHint" role="status"></p>
+            <p id="labKeys">
+              <kbd>↑↓←→</kbd> aim <span>·</span> <kbd>C</kbd> next cube <span>·</span> <kbd>Space</kbd> grip
+            </p>
+          </div>
+        </section>
+        <section id="swarmPanel" class="lab-mode-panel" role="tabpanel" aria-labelledby="swarmTab" hidden>
+          <div class="lab-stage swarm-stage">
+            <div class="swarm-field">
+              <canvas
+                id="swarmCanvas"
+                tabindex="0"
+                role="application"
+                aria-label="Swarm field"
+                aria-describedby="swarmHint swarmKeys"
+                >Use the arrow keys to move the beacon or mark wall ends.</canvas
+              >
+            </div>
+            <div class="lab-hud swarm-hud" role="group" aria-label="Live swarm telemetry">
+              <div class="lab-hud-title">Telemetry</div>
+              <dl>
+                <div>
+                  <dt>AGENTS</dt>
+                  <dd id="swarmAgents">52</dd>
+                </div>
+                <div>
+                  <dt>WALL SEGMENTS</dt>
+                  <dd id="swarmWallCount">2</dd>
+                </div>
+                <div>
+                  <dt>AVG SPEED</dt>
+                  <dd id="swarmSpeed">—</dd>
+                </div>
+                <div>
+                  <dt>NEAR GOAL</dt>
+                  <dd id="swarmNear">—</dd>
+                </div>
+                <div>
+                  <dt>FPS</dt>
+                  <dd id="swarmFps">—</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+          <div class="swarm-controls">
+            <div class="swarm-actions">
+              <div class="swarm-tools" role="group" aria-label="Canvas tool">
+                <button id="swarmMove" type="button" aria-pressed="true">Move Goal</button>
+                <button id="swarmDraw" type="button" aria-pressed="false">Draw Walls</button>
+              </div>
+              <button id="swarmRoam" type="button" aria-pressed="false">Auto Roam</button>
+              <button id="swarmClear" type="button">Clear Walls</button>
+              <button id="swarmReset" type="button">Reset</button>
+              <button id="swarmStep" type="button" hidden>Step</button>
+            </div>
+            <div class="swarm-sliders" role="group" aria-label="Flocking rules">
+              <label
+                ><span id="separationLabel">Separation</span
+                ><input
+                  id="swarmSeparation"
+                  aria-labelledby="separationLabel"
+                  type="range"
+                  min="0"
+                  max="200"
+                  step="5"
+                  value="110"
+                  data-weight="separation"
+                /><output for="swarmSeparation">110%</output></label
+              >
+              <label
+                ><span id="alignmentLabel">Alignment</span
+                ><input
+                  id="swarmAlignment"
+                  aria-labelledby="alignmentLabel"
+                  type="range"
+                  min="0"
+                  max="200"
+                  step="5"
+                  value="80"
+                  data-weight="alignment"
+                /><output for="swarmAlignment">80%</output></label
+              >
+              <label
+                ><span id="pullLabel">Goal Pull</span
+                ><input
+                  id="swarmPull"
+                  aria-labelledby="pullLabel"
+                  type="range"
+                  min="0"
+                  max="200"
+                  step="5"
+                  value="100"
+                  data-weight="pull"
+                /><output for="swarmPull">100%</output></label
+              >
+            </div>
+            <p id="swarmHint" role="status">Tap or drag to move the beacon.</p>
+            <span id="swarmKeys" class="lab-sr-only"
+              >Arrow keys move the beacon or wall cursor. Shift takes larger steps. In Draw Walls, press Enter at each
+              end.</span
+            >
+          </div>
+        </section>
+        <section id="evolvePanel" class="lab-mode-panel" role="tabpanel" aria-labelledby="evolveTab" hidden>
+          <div class="lab-stage evolve-stage">
+            <div class="evolve-field">
+              <canvas
+                id="evolveCanvas"
+                tabindex="0"
+                role="application"
+                aria-label="LiDAR rover circuit"
+                aria-describedby="evolveHint evolveKeys"
+                >Rovers learn to drive a closed circuit using five rays.</canvas
+              >
+            </div>
+            <aside class="evolve-rail" aria-label="Rover instruments">
+              <div class="evolve-hud">
+                <h3>Run telemetry</h3>
+                <dl>
+                  <div>
+                    <dt>Gen #</dt>
+                    <dd id="evolveGen">1</dd>
+                  </div>
+                  <div>
+                    <dt>Alive</dt>
+                    <dd id="evolveAlive">28 / 28</dd>
+                  </div>
+                  <div title="Full laps and extra checkpoints in the best run">
+                    <dt>Best laps / checkpoints</dt>
+                    <dd id="evolveBest">0 / 00</dd>
+                  </div>
+                  <div>
+                    <dt>Mutation</dt>
+                    <dd id="evolveMutation">18%</dd>
+                  </div>
+                  <div>
+                    <dt>FPS</dt>
+                    <dd id="evolveFps">—</dd>
+                  </div>
+                </dl>
+                <p id="evolveBaseline">24 checkpoints per lap</p>
+              </div>
+              <figure class="evolve-brain">
+                <figcaption>Lead network <span>5 → 6 → 2</span></figcaption>
+                <canvas
+                  id="evolveNetwork"
+                  role="img"
+                  aria-label="Leading rover's neural network. Five distance readings feed six hidden neurons and two outputs. Amber connections have positive weights and slate connections have negative weights."
+                ></canvas>
+                <div class="evolve-outputs">
+                  <div class="evolve-turn">
+                    <span>Steer</span><output id="evolveSteer" aria-label="Steering" aria-live="off">0%</output>
+                  </div>
+                  <div>
+                    <span>Throttle</span><output id="evolveThrottle" aria-label="Throttle" aria-live="off">0%</output>
+                  </div>
+                </div>
+              </figure>
+            </aside>
+          </div>
+          <div class="evolve-controls">
+            <label class="evolve-track-label"
+              >Track
+              <select id="evolveTrack">
+                <option>Loop</option>
+                <option>Chicane</option>
+                <option>S-Curves</option>
+              </select>
+            </label>
+            <div id="evolveSpeeds" role="group" aria-label="Simulation speed">
+              <button type="button" data-speed="1" aria-pressed="true">1×</button>
+              <button type="button" data-speed="3" aria-pressed="false">3×</button>
+              <button type="button" data-speed="8" aria-pressed="false">8×</button>
+            </div>
+            <div class="evolve-buttons">
+              <button id="evolveObstacles" type="button" aria-pressed="false"><i aria-hidden="true"></i>Obstacles</button>
+              <button id="evolveNext" type="button">Next Gen</button>
+              <button id="evolveReset" type="button">Reset</button>
+              <button id="evolveStep" type="button" hidden>Step</button>
+            </div>
+            <p id="evolveHint" role="status">The amber rover leads this run.</p>
+            <span id="evolveKeys" class="lab-sr-only"
+              >With Obstacles on, arrow keys move the marker. Shift takes bigger steps. Enter places or removes a
+              pylon.</span
+            >
+          </div>
+        </section>
+        <section id="slamPanel" class="lab-mode-panel" role="tabpanel" aria-labelledby="slamTab" hidden>
+          <div class="lab-stage slam-stage">
+            <div class="slam-field">
+              <canvas
+                id="slamCanvas"
+                tabindex="0"
+                role="application"
+                aria-label="LiDAR room map"
+                aria-describedby="slamHint slamKeys"
+                >Choose a mapped cell to send the rover there.</canvas
+              >
+            </div>
+            <aside class="slam-rail" aria-label="Mapping telemetry and map key">
+              <div class="slam-hud">
+                <div class="slam-coverage">
+                  <span>Mapped</span><strong id="slamMapped">0%</strong>
+                  <small id="slamCells">0 / 1,440 cells</small>
+                  <progress id="slamProgress" max="1440" value="0" aria-label="Mapped cells"></progress>
+                </div>
+                <dl>
+                  <div>
+                    <dt>Frontiers</dt>
+                    <dd id="slamFrontiers">0</dd>
+                  </div>
+                  <div>
+                    <dt>Path steps</dt>
+                    <dd id="slamPathSteps">0</dd>
+                  </div>
+                  <div>
+                    <dt>LiDAR rays</dt>
+                    <dd id="slamRays">56</dd>
+                  </div>
+                  <div>
+                    <dt>FPS</dt>
+                    <dd id="slamFps">—</dd>
+                  </div>
+                </dl>
+              </div>
+              <div class="slam-key" aria-label="Map key">
+                <span><i class="key-floor" aria-hidden="true"></i>Mapped floor</span>
+                <span><i class="key-wall" aria-hidden="true"></i>Wall</span>
+                <span title="Known floor next to unseen space"><i class="key-frontier" aria-hidden="true"></i>Frontier</span>
+              </div>
+            </aside>
+          </div>
+          <div class="slam-controls">
+            <label
+              >Room
+              <select id="slamPreset">
+                <option>Studio</option>
+                <option>Warehouse</option>
+                <option>Labyrinth</option>
+              </select></label
+            >
+            <div id="slamSpeeds" role="group" aria-label="Mapping speed">
+              <button type="button" data-speed="1" aria-pressed="true">1×</button>
+              <button type="button" data-speed="2" aria-pressed="false">2×</button>
+            </div>
+            <div class="slam-actions">
+              <button id="slamAuto" type="button" aria-pressed="true">Auto Explore</button>
+              <button id="slamDraw" type="button" aria-pressed="false">Draw Walls</button>
+              <button id="slamPeek" type="button" aria-pressed="false">Peek Truth</button>
+            </div>
+            <div class="slam-actions">
+              <button id="slamReset" type="button">Reset</button><button id="slamStep" type="button" hidden>Step</button>
+            </div>
+            <p id="slamHint" role="status">Tap mapped floor to set a waypoint.</p>
+            <span id="slamKeys" class="lab-sr-only"
+              >Arrow keys move the cursor. Shift moves four cells. Enter sets a waypoint, or adds or erases a wall when Draw
+              Walls is on.</span
+            >
+          </div>
+        </section>
+        <footer class="lab-caption lab-foot">
+          <span id="labCaptionText" class="lab-caption-text"
+            >Built to learn how tokens, self-attention, and Temperature shape every word an AI predicts.</span
+          >
+          <div class="lab-export-bar" role="group" aria-label="Export and share lab">
+            <button id="labCardBtn" type="button" title="Download 1200×675 X card PNG">Save X Card</button>
+            <button id="labClipBtn" type="button" title="Record a five-second video clip">5s Clip</button>
+            <a
+              id="labPostX"
+              href="https://x.com/intent/tweet"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Share this interactive lab on X"
+              >Post on X</a
+            >
+          </div>
+        </footer>
+      </div>
+      <section id="labNotebook" aria-labelledby="bookTitle" hidden></section>
+    </dialog>
+
+    <dialog id="cmdPalette" class="cmd-palette" aria-labelledby="cmdTitle">
+      <header class="cmd-head">
+        <h2 id="cmdTitle">Command palette</h2>
+        <button id="cmdClose" type="button" aria-label="Close command palette">Close</button>
+      </header>
+      <div id="cmdBrowse">
+        <label class="cmd-search-wrap">
+          <span class="cmd-search-icon" aria-hidden="true"></span>
+          <input
+            id="cmdSearch"
+            role="combobox"
+            aria-label="Search commands"
+            aria-autocomplete="list"
+            aria-expanded="true"
+            aria-controls="cmdList"
+            placeholder="Search commands…"
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </label>
+        <div id="cmdList" role="listbox" aria-label="Commands"></div>
+        <p id="cmdEmpty" role="status" hidden>No matching commands.</p>
+      </div>
+      <div id="cmdInspector" hidden>
+        <div class="cmd-inspector-bar">
+          <button id="cmdBack" type="button">← Back</button><span id="cmdPath"></span>
+          <button id="cmdCopy" type="button" disabled>Copy</button>
+        </div>
+        <pre id="cmdPreview" tabindex="0" aria-label="Read-only file preview"><code id="cmdCode"></code></pre>
+      </div>
+      <footer class="cmd-foot">
+        <span id="cmdHelp"><kbd>↑ ↓</kbd> choose &nbsp; <kbd>Enter</kbd> open &nbsp; <kbd>Esc</kbd> close</span
+        ><span id="cmdStatus" role="status"></span>
+      </footer>
+    </dialog>
+
+    <div id="toast" role="status" aria-live="polite" class="toast"></div>
+    <script type="module" src="assets/main.js?v=family2"></script>
+  </body>
+</html>

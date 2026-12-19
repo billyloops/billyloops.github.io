@@ -27,7 +27,7 @@ test('notebook rejects corrupt values, preserves order and bounds local storage'
 test('start action, all cards and keyboard views have in-page destinations',()=>{
   const html = readFileSync(new URL('../index.html', import.meta.url),'utf8');
   const palette = readFileSync(new URL('../assets/cmd-palette.js',import.meta.url),'utf8');
-  assert.match(html, /class="pill primary" data-mission="hand"/);
+  assert.match(html, /class="pill primary" data-mission="loophole"/);
   for (const id of ['hand','racing','sketch','walk','playground','duel','loophole','sculptor','pixel','mountain','compass','forger']) {
     assert.ok(palette.includes("launchMission('" + id + "')"));
     assert.ok(html.includes('href="#mission='+id+'" data-mission="'+id+'"'));

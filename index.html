@@ -6,7 +6,7 @@
     <title>Billy Loops — Learn AI by playing</title>
     <meta
       name="description"
-      content="Fool a robot, race a neural network or draw a shape and watch AI guess it. Play guided missions and explore how each model works."
+      content="Play free AI games with the Billy Loops family. Try Loophole Bot with Lumi or teach it on paper with a printable lesson for grades 6–8."
     />
     <link rel="canonical" href="https://billyloops.com/" />
     <link rel="describedby" href="/llms.txt" type="text/plain" title="LLM Context" />
@@ -19,7 +19,7 @@
         "@type": "WebSite",
         "name": "Billy Loops",
         "url": "https://billyloops.com/",
-        "description": "Fool a robot, race a neural network or draw a shape and watch AI guess it. Play guided missions and explore how each model works.",
+        "description": "Play free AI games with the Billy Loops family. Try Loophole Bot with Lumi or teach it on paper with a printable lesson for grades 6–8.",
         "inLanguage": "en",
         "author": { "@type": "Person", "name": "Billy Loops", "url": "https://billyloops.com/" }
       }
@@ -31,35 +31,33 @@
     <meta property="og:title" content="Billy Loops — Learn AI by playing" />
     <meta
       property="og:description"
-      content="Fool a robot, race a neural network or draw a shape and watch AI guess it. Play guided missions and explore how each model works."
+      content="Play free AI games with the Billy Loops family. Try Loophole Bot with Lumi or teach it on paper with a printable lesson for grades 6–8."
     />
-    <meta property="og:image" content="https://billyloops.com/assets/prism-loop-card.jpg" />
+    <meta property="og:image" content="https://billyloops.com/assets/family-card.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Billy Loops. AI you can play with. Cobalt, cyan and violet strands form an infinity loop above a robotic palm."
+      content="Billy Loops. Learn AI by playing with Billy, Kaia, Kip, Lumi and Vega."
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@billyloopsdev" />
     <meta name="twitter:title" content="Billy Loops — Learn AI by playing" />
     <meta
       name="twitter:description"
-      content="Fool a robot, race a neural network or draw a shape and watch AI guess it. Play guided missions and explore how each model works."
+      content="Play free AI games with the Billy Loops family. Try Loophole Bot with Lumi or teach it on paper with a printable lesson for grades 6–8."
     />
-    <meta name="twitter:image" content="https://billyloops.com/assets/prism-loop-card.jpg" />
+    <meta name="twitter:image" content="https://billyloops.com/assets/family-card.jpg" />
     <meta
       name="twitter:image:alt"
-      content="Billy Loops. AI you can play with. Cobalt, cyan and violet strands form an infinity loop above a robotic palm."
+      content="Billy Loops. Learn AI by playing with Billy, Kaia, Kip, Lumi and Vega."
     />
 
     <link rel="icon" type="image/svg+xml" href="assets/loop-icon.svg" />
     <meta name="theme-color" content="#070910" />
-    <link rel="preload" href="assets/hand-rest.webp" as="image" fetchpriority="high" />
-    <link rel="preload" href="assets/loop-first.webp?v=cobalt1" as="image" />
     <link rel="preload" href="assets/fonts/fraunces-italic-subset.ttf?v=play1" as="font" type="font/ttf" crossorigin />
-    <link rel="modulepreload" href="assets/main.js?v=wave2" />
-    <link rel="modulepreload" href="assets/studio.js?v=wave2" />
+    <link rel="modulepreload" href="assets/main.js?v=family2" />
+    <link rel="modulepreload" href="assets/studio.js?v=family2" />
     <link rel="modulepreload" href="assets/loop-art.js?v=cobalt1" />
     <link rel="modulepreload" href="assets/palm-loop.js?v=palm1" />
     <link rel="modulepreload" href="assets/quick-labs.js?v=missions4" />
@@ -95,6 +93,7 @@
     <link rel="stylesheet" href="assets/wave.css?v=2" />
     <link rel="stylesheet" href="assets/wave-two.css?v=1" />
     <link rel="stylesheet" href="assets/mission-cards.css?v=1" />
+    <link rel="stylesheet" href="assets/family.css?v=2" />
   </head>
   <body>
     <svg aria-hidden="true" width="0" height="0" style="position: absolute">
@@ -129,7 +128,7 @@
         ><img src="assets/billy-loops.svg" alt="Billy Loops" width="510" height="88" /></a
       >
       <nav>
-        <a href="#labs">Experiments</a
+        <a href="#labs">All missions</a
         ><a href="#pulse"
           ><svg aria-hidden="true"><use href="#pulseIcon" /></svg>AI Pulse</a
         ><a href="#notes">Field notes</a>
@@ -170,45 +169,69 @@
         >
         <section id="hero" class="hero wrap" aria-labelledby="title">
           <div class="intro">
-            <h1 id="title">
-              <svg id="titleBilly" viewBox="0 0 420 887" width="420" height="887" aria-hidden="true" focusable="false">
-                <image id="billyPortrait" href="assets/pocket-billy.webp?v=relaxed1" width="420" height="887" />
-                <g transform="translate(258 315) scale(1.20) translate(-258 -315)">
-                  <path class="thread-light" fill="none" stroke="white" stroke-linecap="round" stroke-width="4"
-                    pathLength="100" d="M258 315 C245 304 238 305 233 311 C225 322 236 338 258 315 C273 299 280 300 285 307 C294 320 282 335 258 315Z" />
-                </g>
-              </svg>
-              <video id="billyMotion" aria-hidden="true" tabindex="-1" width="320" height="592"
-                muted playsinline loop disablepictureinpicture disableremoteplayback preload="none"
-                data-src="assets/pocket-billy.mp4?v=relaxed1"></video>
-              <span class="first-line">Learn AI</span> <em>by playing.</em>
-            </h1>
-            <p class="deck">Explore artificial intelligence, experiment with robotics, and discover how intelligent machines work.</p>
+            <h1 id="title"><span class="first-line">Learn AI</span> <em>by playing.</em></h1>
+            <p class="deck">Can Billy score more points and still lose? Join Lumi in Loophole Bot and see how one small rule changes what AI learns.</p>
             <div class="actions">
-              <button class="pill primary" data-mission="hand" aria-haspopup="dialog">
-                <svg aria-hidden="true"><use href="#play" /></svg>Start Playing</button>
-              <a class="pill bare" href="#labs"
-                ><svg aria-hidden="true"><use href="#grid" /></svg>Explore the Labs</a
-              >
+              <button class="pill primary" data-mission="loophole" aria-haspopup="dialog">
+                <svg aria-hidden="true"><use href="#play" /></svg>Play for free</button>
+              <a class="pill bare" href="#teach">For teachers <span aria-hidden="true">↓</span></a>
             </div>
           </div>
-          <div class="art">
-            <img
-              alt=""
-              src="assets/hand-rest.webp"
-              data-texture="assets/loop-hand.webp"
-              fetchpriority="high"
-              decoding="async"
-              width="1440"
-              height="960"
-            /><canvas id="loop" width="1350" height="900" aria-hidden="true"></canvas
-            ><button id="catchPalm" type="button" aria-label="Catch the loop with the robotic hand"></button><button id="activate" data-lab="0" aria-label="Open the swarm experiment">
-              <span
-                ><svg aria-hidden="true"><use href="#play" /></svg>Release the swarm</span
-              >
-            </button>
+          <div class="family-stage">
+            <div class="scene" id="welcomeScene">
+              <img id="titleBilly" src="assets/billy-loop.webp" fetchpriority="high" width="1280" height="720"
+                alt="Billy holds a glowing infinity loop above his palm." />
+              <video id="billyMotion" poster="assets/billy-loop.webp" aria-hidden="true" tabindex="-1" width="1280" height="720"
+                muted playsinline loop disablepictureinpicture disableremoteplayback preload="none"
+                data-src="assets/learning-sparks.mp4"></video>
+            </div>
+            <div class="scene" id="gameScene" hidden>
+              <img id="gameStill" src="assets/game-night.webp" loading="lazy" width="1280" height="720"
+                alt="Lumi points to a loop of coins while Kip stacks a tower, Vega sketches a route, Kaia holds a turn card and Billy watches." />
+              <video id="gameClip" poster="assets/game-night.webp" aria-hidden="true" tabindex="-1" width="1280" height="720" muted playsinline loop
+                disablepictureinpicture disableremoteplayback preload="none" data-src="assets/game-night.mp4"></video>
+            </div>
+            <img id="portraitScene" class="scene" src="assets/family-still.webp" hidden loading="lazy" width="1536" height="1024"
+              alt="Billy and Kaia with Kip, Lumi and Vega, the Billy Loops family" />
+            <img id="lineupScene" class="scene" src="assets/family-lineup.webp" hidden loading="lazy" width="1200" height="800"
+              alt="From left to right, Billy in blue, Kaia in coral, Kip in orange, Lumi in purple and Vega in yellow" />
+            <div class="art scene" id="handScene" hidden>
+              <img
+                alt=""
+                src="assets/hand-rest.webp"
+                data-texture="assets/loop-hand.webp"
+                loading="lazy"
+                decoding="async"
+                width="1440"
+                height="960"
+              /><canvas id="loop" width="1350" height="900" aria-hidden="true"></canvas
+              ><button id="catchPalm" type="button" aria-label="Catch the loop with the robotic hand"></button><button id="activate" data-lab="0" aria-label="Open the swarm experiment">
+                <span
+                  ><svg aria-hidden="true"><use href="#play" /></svg>Release the swarm</span
+                >
+              </button>
+            </div>
+            <div class="scenes" role="group" aria-label="Choose a scene">
+              <button aria-controls="welcomeScene" aria-pressed="true">Billy</button>
+              <button aria-controls="gameScene" aria-pressed="false">Game Night</button>
+              <button aria-controls="portraitScene" aria-pressed="false">Family</button>
+              <button aria-controls="lineupScene" aria-pressed="false">Lineup</button>
+              <button aria-controls="handScene" aria-pressed="false" aria-label="Robot hand" title="Robot hand">Robot</button>
+            </div>
           </div>
         </section>
+        <aside class="teach wrap" aria-labelledby="teachTitle" id="teach">
+          <div class="teach-panel">
+            <img src="assets/lumi-guide.webp" width="320" height="430" alt="Lumi" />
+            <div class="teacher-copy">
+              <span>Printable lesson · Grades 6–8</span>
+              <h2 id="teachTitle">Loophole Bot with Lumi</h2>
+              <p>One bot scored 48. The other scored 39. Which one reached the flag?</p>
+              <p>Teach it on paper in 25 or 40 minutes. Includes a sub plan and answer key.</p>
+            </div>
+            <a href="https://classful.com/product/ai-literacy-game-sub-plan-loophole-bot-with-lumi-grades-6-8/" target="_blank" rel="noopener noreferrer">View on Classful · $5.99 <span aria-hidden="true">↗</span></a>
+          </div>
+        </aside>
         <section id="labs" tabindex="-1" class="shelf wrap">
           <div class="sectionTop">
             <h2>Choose a mission</h2>
@@ -253,7 +276,7 @@
               <span class="mission-check" hidden>✓ Saved</span>
               <span class="mission-info">
                 <strong>Teach Billy to Walk</strong>
-                <span>Teach Pocket Billy to walk four meters. Can he handle a gust of wind?</span>
+                <span>Teach Billy to walk four meters. Can he handle a gust of wind?</span>
               </span>
               <span class="mission-launch" aria-hidden="true"><svg><use href="#play" /></svg></span>
             </a>
@@ -283,7 +306,7 @@
               <span class="mission-check" hidden>✓ Saved</span>
               <span class="mission-info">
                 <strong>Loophole Bot</strong>
-                <span>Billy found a way to earn points forever. Can you fix the rules and get him to the flag?</span>
+                <span>Help Lumi fix the rules so Billy reaches the flag instead of collecting coins forever.</span>
               </span>
               <span class="mission-launch" aria-hidden="true"><svg><use href="#play" /></svg></span>
             </a>
@@ -424,7 +447,7 @@
       </div>
       <div id="missionBody" role="tabpanel" aria-labelledby="view-play"></div>
       <aside class="loophole-lesson" aria-labelledby="lessonTitle">
-        <img src="assets/lumi-lesson.webp" width="320" height="480" loading="lazy" decoding="async" alt="" />
+        <img src="assets/lumi-guide.webp" width="320" height="430" loading="lazy" decoding="async" alt="" />
         <div class="lesson-copy">
           <div class="lesson-heading">
             <span>For teachers · Grades 6–8</span>
@@ -1144,6 +1167,6 @@
     </dialog>
 
     <div id="toast" role="status" aria-live="polite" class="toast"></div>
-    <script type="module" src="assets/main.js?v=wave2"></script>
+    <script type="module" src="assets/main.js?v=family2"></script>
   </body>
 </html>

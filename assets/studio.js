@@ -1,5 +1,5 @@
 import {advanceCatch, cancelCatch, startCatch} from './hand-gesture.js?v=palm1';
-import { createPocketBilly } from './pocket-billy.js';
+import { createPocketBilly } from './pocket-billy.js?v=family2';
 import { initMixer } from './mixer.js?v=wave1';
 import { bindSounds } from './ui-sounds.js?v=wave2';
 import { initQuickLabs } from './quick-labs.js?v=missions4';
@@ -152,7 +152,7 @@ export function initStudio({ onQuick, openFull, openFullBook, openSignal, notify
   let frame = 0,
     t = 0,
     previous = 0,
-    inHero = true,
+    inHero = !art.hidden,
     hover = -1,
     aim = [0, 0],
     drift = [0, 0],
@@ -253,16 +253,33 @@ export function initStudio({ onQuick, openFull, openFullBook, openSignal, notify
   }
   const billy = by('titleBilly');
   const playBilly = createPocketBilly(billy, by('billyMotion'));
-  // On phones the hand scrolls away before the headline does.
+  const playGameNight = createPocketBilly(by('gameStill'), by('gameClip'));
+  const scenes = all('.scenes button');
+  for (const choice of scenes) {
+    choice.onclick = () => {
+      for (const button of scenes) {
+        const selected = button === choice;
+        button.setAttribute('aria-pressed', String(selected));
+        by(button.getAttribute('aria-controls')).hidden = !selected;
+      }
+      inHero = !art.hidden;
+      if (art.hidden) hand?.pause?.();
+      else sizeLoop();
+      syncBilly();
+      wake();
+    };
+  }
   let titleVisible = !('IntersectionObserver' in window);
   function syncBilly() {
-    playBilly(titleVisible && !document.hidden && !$('dialog[open]'), motion && !system.matches);
+    const visible = titleVisible && !document.hidden && !$('dialog[open]');
+    playBilly(visible && !by('welcomeScene').hidden, motion && !system.matches);
+    playGameNight(visible && !by('gameScene').hidden, motion && !system.matches);
   }
   if ('IntersectionObserver' in window)
     new IntersectionObserver(([entry]) => {
       titleVisible = entry.isIntersecting;
       syncBilly();
-    }).observe(by('title'));
+    }).observe($('.family-stage'));
   document.addEventListener('visibilitychange', syncBilly);
   const overlays = new MutationObserver(syncBilly);
   overlays.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['open'] });
@@ -285,7 +302,7 @@ export function initStudio({ onQuick, openFull, openFullBook, openSignal, notify
   }
   if ('IntersectionObserver' in window)
     new IntersectionObserver((es) => {
-      inHero = es[es.length - 1].isIntersecting;
+      inHero = !art.hidden && es[es.length - 1].isIntersecting;
       if (!inHero) hand?.pause?.();
       wake();
     }).observe(art);

@@ -20,7 +20,7 @@ export const portraitReady = new Promise(resolve => {
   if (!portrait) return resolve(false);
   portrait.onload = () => resolve(true);
   portrait.onerror = () => resolve(false);
-  portrait.src = 'assets/pocket-billy.webp?v=relaxed1';
+  portrait.src = 'assets/billy-guide.webp';
 });
 
 function oval(c,x,y,rx,ry,fill){
@@ -73,9 +73,9 @@ function sleeve(c,i,swing,tilt){
   fabric(c,ex,ey,fx,fy,21,blue,false);
   c.save();c.translate(fx,fy);c.rotate(-angle-.56);
   oval(c,0,11,9.7,12,'#32101b');
-  oval(c,0,11,9,11,fade(c,0,22,['#a23e1a','#ffb475','#e5844e','#984127']));
-  for(let j=0;j<3;j++)line(c,-5+j*4,15,-5+j*4,19,'#9c402696',1);
-  oval(c,6,9,4.5,6,'#ffb777');
+  oval(c,0,11,9,11,fade(c,0,22,['#4b4489','#d3c8ff','#9283ec','#5c50b3']));
+  for(let j=0;j<3;j++)line(c,-5+j*4,15,-5+j*4,19,'#30236396',1);
+  oval(c,6,9,4.5,6,'#bbb5fc');
   bar(c,-11,-4,22,9,'#061559',4);
   bar(c,-10,-3,20,7,fade(c,-3,7,['#0d4fee','#072189']),3);
   for(let j=-8;j<=8;j+=3)line(c,j,-2,j,3,'#587aff88',1);
@@ -101,7 +101,7 @@ export function paintBilly(c,x,floorY,scale=1,pose={}){
   oval(c,4,1,44,4,'#02061594');
   if(!portrait?.naturalWidth){
     c.fillStyle='#fff';c.font='bold 16px sans-serif';c.textAlign='center';
-    c.fillText('Pocket Billy',0,-80);c.restore();return;
+    c.fillText('Billy',0,-80);c.restore();return;
   }
   jeans(c,0,feet[0],hip);
   oval(c,0,hip+1,25,17,'#11111f');

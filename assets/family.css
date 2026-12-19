@@ -1,0 +1,98 @@
+/* Family scenes share one frame. Changing scenes never moves the play button. */
+.studio #hero {
+  display:grid; grid-template-columns:46% 54%; align-items:center;
+  min-height:0; padding-block:clamp(26px,3vw,64px); overflow:visible;
+}
+.studio #hero .intro {max-width:none; padding:0; margin:0; order:0}
+.studio #hero h1 {padding:0; margin:0 0 .37em -.04em; font-size:clamp(54px,7.1vw,124px)}
+.studio #hero h1::before {display:none}
+.studio #hero .deck {max-width:23em; text-wrap:pretty; padding-right:10px}
+.studio .family-stage {min-width:0; text-align:center}
+.studio .family-stage [hidden] {display:none}
+.studio #hero .scene {
+  width:100%; height:auto; aspect-ratio:16/9; border-radius:clamp(18px,2.2vw,42px);
+  margin:0; position:relative; overflow:hidden; top:auto; right:auto; transform:none;
+  vertical-align:top;
+}
+.studio :is(#gameScene,#welcomeScene) {box-shadow:0 14px 70px -16px #5035d547; background:#161643}
+.studio .scene #titleBilly,.studio .scene #billyMotion {
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover; mix-blend-mode:normal
+}
+.studio .scenes {
+  display:inline-flex; margin-top:12px; padding:3px; border:1px solid #ffffff24; border-radius:40px;
+  background:#ffffff06; gap:2px
+}
+.studio .scenes button {
+  padding:0 clamp(11px,1.2vw,23px); min-height:38px; border-radius:32px;
+  font:500 13px/1 Inter,sans-serif; color:#c4cbe4
+}
+.studio .scenes button[aria-pressed=true] {background:#343960;color:white}
+.studio .scenes button:hover {color:#86f4ff}
+.studio .teach {margin:0 auto clamp(36px,4vw,80px);scroll-margin-top:90px}
+.studio .teach-panel {
+  display:grid; grid-template-columns:auto 1fr auto; gap:clamp(14px,2vw,42px);
+  align-items:center; padding:24px clamp(22px,2.6vw,54px);
+  background:linear-gradient(112deg,#292550,#151a31 72%); border:1px solid #9286ff52;
+  border-radius:24px; color:#fff
+}
+.studio .teach-panel img {width:clamp(92px,8.8vw,150px);height:auto;border-radius:100px;aspect-ratio:1;object-fit:cover;object-position:top}
+.studio .teacher-copy span {
+  font:500 12px/1.4 'JetBrains Mono',monospace; text-transform:uppercase;
+  letter-spacing:.07em; color:#a2e4ff
+}
+.studio .teacher-copy h2 {font:650 clamp(23px,2vw,35px)/1.12 Inter,sans-serif;letter-spacing:-.045em;margin:5px 0 9px}
+.studio .teacher-copy p {font:400 clamp(14px,1.07vw,17px)/1.45 Inter,sans-serif;letter-spacing:-.01em;color:#d8def4;margin:3px 0}
+.studio .teach-panel a {
+  background:#ffda86;color:#191633;font:650 15px/1.35 Inter,sans-serif; padding:15px 20px;
+  text-align:center;border-radius:40px;white-space:nowrap
+}
+.studio .teach-panel a:hover {background:#ffebb1}
+.studio .teach-panel a span {margin-left:4px}
+.loophole-lesson img {border-radius:55px; mask-image:none;object-fit:cover}
+@media(max-width:1040px) {
+  .studio .teach-panel {grid-template-columns:auto 1fr;gap:12px 22px}
+  .studio .teach-panel img {grid-row:span 2}
+  .studio .teach-panel a {justify-self:start;grid-column:2}
+}
+@media(max-width:800px) {
+  .studio #hero {display:flex;flex-direction:column;gap:22px;padding:14px var(--pad) 28px}
+  .studio .family-stage {width:min(100%,480px);order:-1;margin:auto}
+  .studio #hero .intro {width:min(100%,480px);margin:auto}
+  .studio #hero h1 {font-size:clamp(43px,13vw,68px);margin-bottom:.39em}
+  .studio #hero .deck {font-size:17px!important; max-width:29em!important;padding:0}
+  .studio #hero .actions {margin-top:16px;gap:20px}
+  .studio #hero .actions .pill {min-width:0;width:auto; height:48px;padding:0 18px; font-size:15px}
+  .studio #hero .actions .bare {padding:0}
+  .studio .scenes {margin-top:9px}
+}
+@media(max-width:600px) {
+  .studio .teach-panel {grid-template-columns:68px 1fr;gap:12px;padding:18px;border-radius:18px}
+  .studio .teach-panel img {width:68px;grid-row:1/3}
+  .studio .teacher-copy {display:contents}
+  .studio .teacher-copy span {font-size:10.5px;letter-spacing:0;align-self:end}
+  .studio .teacher-copy h2 {margin:-6px 0 0;font-size:21px;align-self:start}
+  .studio .teacher-copy p,.studio .teach-panel a {grid-column:1/-1;justify-self:stretch;white-space:normal;margin:0}
+  .studio .teacher-copy p {font-size:15px}
+}
+@media(max-width:380px) {
+  .studio #hero .actions .pill {font-size:13px}
+  .studio .scenes button {padding:0 9px;font-size:12px}
+}
+
+.studio #portraitScene, .studio #lineupScene {object-fit:contain; background:#0a1837}
+.studio #lineupScene {background:#cfc3e0}
+.studio #gameStill,.studio #gameClip {width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
+.studio #gameClip,.studio #gameStill.on-film {opacity:0}
+.studio #gameClip.on-film {opacity:1}
+.studio .scenes {max-width:100%;white-space:nowrap;align-items:center}
+.studio .scenes button {min-height:40px;padding-inline:clamp(7px,1.1vw,19px)}
+@media (max-width: 420px) {
+  .studio .scenes {width:100%;justify-content:space-between}
+  .studio .scenes button {font-size:clamp(11px,3.12vw,13px);padding-inline:1.38vw;flex-grow:1}
+}
+@media (max-width: 350px) {
+  .studio .scenes {gap:0}
+  .studio .scenes button {padding-inline:3px}
+}
+
+.studio .family-stage .start-clip {position:absolute; bottom:10px; right:10px; z-index:3; padding:11px 16px; min-height:44px; background:#10152fee; color:white; border:1px solid #a3ccff77; border-radius:30px; font:600 14px Inter,sans-serif}

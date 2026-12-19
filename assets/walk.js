@@ -1,8 +1,8 @@
 import {poseAt,trial,trainer} from './walk-model.js';
-import {paint,portraitReady} from './walk-art.js?v=pocket1';
+import {paint,portraitReady} from './walk-art.js?v=family2';
 
 const titles={
-  play:['First steps at sunset.','Help Pocket Billy walk 4 meters in 16 steps. Each generation keeps the best stride.'],
+  play:['First steps at sunset.','Help Billy walk 4 meters in 16 steps. Each generation keeps the best stride.'],
   discover:['Give Billy a push.','Will the fastest walker survive a gust on step 7? Compare generations on the same course.'],
   engineer:['Build a steadier stride.','Try your own controller in the wind. Adjust the target pace and how strongly Billy corrects for speed.'],
 };
@@ -14,7 +14,7 @@ const html=`
   <div class="walk-layout">
     <div>
       <div class="walk-stage">
-        <canvas width="960" height="474" aria-label="Pocket Billy in his cobalt hoodie walking toward the four-meter flag at sunset"></canvas>
+        <canvas width="960" height="474" aria-label="Billy in his cobalt hoodie walking toward the four-meter flag at sunset"></canvas>
         <span></span>
       </div>
       <div class="walk-transport">
