@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-19T23:16:12Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Show HN: PII Detector – MIT-licensed model for redacting personal data",
+          "what_happened": "Show HN: PII Detector – MIT-licensed model for redacting personal data.",
+          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
+          "source_name": "Show HN",
+          "lab_prompt": "When a language model handles show HN: PII Detector – MIT-licensed model for redacting personal data, the next token depends on",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 67,
+          "source_url": "https://news.ycombinator.com/item?id=50970455",
+          "published_at": "2026-12-19T21:39:07Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Show HN: Chicane, a proxy that answers AI pentest agents with fake secrets",
+          "what_happened": "Show HN: Chicane, a proxy that answers AI pentest agents with fake secrets.",
+          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+          "source_name": "Show HN",
+          "lab_prompt": "When an AI agent works on chicane, a proxy that answers AI pentest agents with fake secrets, it still needs",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 67,
+          "source_url": "https://news.ycombinator.com/item?id=50967734",
+          "published_at": "2026-12-19T17:37:37Z"
+        },
+        {
+          "rank": 3,
+          "headline": "La Faute à L'Algo",
+          "what_happened": "Comments.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Lobsters AI",
+          "lab_prompt": "As teams respond to la Faute à L'Algo, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 66,
+          "source_url": "https://vimeo.com/showcase/10072326",
+          "published_at": "2026-12-19T16:34:31Z"
+        },
+        {
+          "rank": 4,
+          "headline": "A Cascaded Approach to Duplex Problems",
+          "what_happened": "Comments.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Lobsters AI",
+          "lab_prompt": "As teams respond to a Cascaded Approach to Duplex Problems, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 66,
+          "source_url": "https://avartha.ai/blog/cascaded-approach-to-duplex/",
+          "published_at": "2026-12-18T23:29:52Z"
+        },
+        {
+          "rank": 5,
+          "headline": "What Was AlphaFold?",
+          "what_happened": "Comments.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Lobsters AI",
+          "lab_prompt": "As teams respond to what Was AlphaFold, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 61,
+          "source_url": "https://blog.cappnc.org/blog/alphafold-part-two/",
+          "published_at": "2026-12-19T02:15:37Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-19T22:18:32Z",
       "stories": [
         {
@@ -10,6 +80,14 @@
           "why_it_matters": "Developers can integrate this model to easily handle data privacy requirements in local pipelines.",
           "source_name": "Show HN",
           "lab_prompt": "to build a local text redaction pipeline that automatically scrubs sensitive personal details using",
+          "media": {
+            "page": "https://github.com/arsentev-ai/piiranha-alternative-detect-personal-information",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/arsentev-ai/piiranha-alternative-detect-personal-information/HEAD/assets/banner.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 72,
@@ -23,6 +101,14 @@
           "why_it_matters": "Watch for adoption of local guard packages to prevent unauthorized network requests in agent workflows.",
           "source_name": "Show HN",
           "lab_prompt": "to configure a deterministic zero-network guard that blocks unauthorized external requests from an",
+          "media": {
+            "page": "https://github.com/kate8382/AURA",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/kate8382/AURA/HEAD/assets/banner_1.png"
+              }
+            ]
+          },
           "category": "AI Agents",
           "accent": "cyan",
           "impact_score": 75,
@@ -10066,98 +10152,6 @@
           "impact_score": 66,
           "source_url": "https://news.ycombinator.com/item?id=50877091",
           "published_at": "2026-12-13T14:52:50Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-13T16:55:24Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: Open-source CAD for AI agents, generates assembly instruction videos",
-          "what_happened": "Hi HN, I've been working on open-source CAD for a few years (oh boy is this a rabbit hole), but what happened in the last two months is absolutely insane.",
-          "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on open-source CAD for AI agents, generates assembly instruction videos, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50878382",
-          "published_at": "2026-12-13T16:38:01Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Show HN: I built a fake $10M bank and asked AI agents to rob it",
-          "what_happened": "So I have been building Flit for the past 2 years because of an article I read about bank fraud in my home country, Nigeria.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on show HN: I built a fake $10M bank and asked AI agents to rob it, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50876390",
-          "published_at": "2026-12-13T13:53:10Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Developer shares small MIT-licensed financial sentiment model",
-          "what_happened": "A developer published Financial Sentiment, a small MIT-licensed machine learning model specifically designed to analyze tone in financial text documents.",
-          "why_it_matters": "Developers can integrate lightweight, domain-specific text models locally without relying on massive hosted APIs.",
-          "source_name": "Show HN",
-          "lab_prompt": "Analyze the emotional tone of a financial earnings report using a small, specialized sentiment classification",
-          "media": {
-            "page": "https://github.com/arsentev-ai/finbert-alternative-financial-sentiment",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/arsentev-ai/finbert-alternative-financial-sentiment/HEAD/assets/banner.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/arsentev-ai/finbert-alternative-financial-sentiment/HEAD/assets/demo.gif"
-              }
-            ]
-          },
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 65,
-          "source_url": "https://news.ycombinator.com/item?id=50875388",
-          "published_at": "2026-12-13T11:55:28Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Lockfile project controls files for autonomous coding agents",
-          "what_happened": "A developer released Execlock, a specialized lockfile designed to manage and secure the files that autonomous AI coding agents execute automatically.",
-          "why_it_matters": "Watch for new dependency and file-access controls as teams hand more execution power directly to coding agents.",
-          "source_name": "Show HN",
-          "lab_prompt": "Create a secure lockfile configuration to restrict which local system files an autonomous coding",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 70,
-          "source_url": "https://news.ycombinator.com/item?id=50877091",
-          "published_at": "2026-12-13T14:52:50Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Tool provides code graphs and knowledge for coding agents",
-          "what_happened": "A developer introduced AI Council, a utility that supplies code graphs and file-anchored knowledge to improve the context awareness of coding agents.",
-          "why_it_matters": "Better context anchoring helps coding agents navigate large codebases with fewer hallucinations or missing dependencies.",
-          "source_name": "Show HN",
-          "lab_prompt": "Generate a code graph and file-anchored knowledge base to give an automated programming agent better",
-          "media": {
-            "page": "https://github.com/ai-council-io/ai-council",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/ai-council-io/ai-council/HEAD/docs/images/video.jpg"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/ai-council-io/ai-council/HEAD/docs/images/knowledge.png"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 71,
-          "source_url": "https://news.ycombinator.com/item?id=50874379",
-          "published_at": "2026-12-13T09:37:47Z"
         }
       ]
     }

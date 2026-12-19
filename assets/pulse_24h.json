@@ -1,22 +1,22 @@
 {
-  "updated_at": "2026-12-19T22:18:32Z",
-  "next_scan_at": "2026-12-19T23:00:00Z",
-  "edition_theme": "Today's scan covers new open source tools for redacting personal data and securing AI agents.",
+  "updated_at": "2026-12-19T23:16:12Z",
+  "next_scan_at": "2026-12-20T00:00:00Z",
+  "edition_theme": "New developer tools target personal data redacting and simulated pentest defenses for AI agents.",
   "stories": [
     {
       "rank": 1,
-      "headline": "Redact personal data using open source pii detector",
-      "what_happened": "A developer shared an mit-licensed model designed specifically for redacting personal data from text inputs. The project is available on hacker news.",
-      "why_it_matters": "Developers can integrate this model to easily handle data privacy requirements in local pipelines.",
-      "category": "AI Tools",
-      "impact_score": 72,
-      "lab_prompt": "to build a local text redaction pipeline that automatically scrubs sensitive personal details using",
-      "accent": "emerald",
-      "status": "new",
+      "category": "AI Models",
+      "headline": "Show HN: PII Detector – MIT-licensed model for redacting personal data",
+      "what_happened": "Show HN: PII Detector – MIT-licensed model for redacting personal data.",
+      "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
+      "impact_score": 67,
+      "lab_prompt": "When a language model handles show HN: PII Detector – MIT-licensed model for redacting personal data, the next token depends on",
+      "accent": "cobalt",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50970455",
       "published_at": "2026-12-19T21:39:07Z",
-      "age_hours": 0.6569,
+      "age_hours": 1.618,
       "media": {
         "page": "https://github.com/arsentev-ai/piiranha-alternative-detect-personal-information",
         "slides": [
@@ -28,23 +28,23 @@
     },
     {
       "rank": 2,
-      "headline": "Secure ai agents with deterministic network guards",
-      "what_happened": "A developer published aura version 0.3.0, a deterministic and zero-network guard for ai agents available on npm.",
-      "why_it_matters": "Watch for adoption of local guard packages to prevent unauthorized network requests in agent workflows.",
       "category": "AI Agents",
-      "impact_score": 75,
-      "lab_prompt": "to configure a deterministic zero-network guard that blocks unauthorized external requests from an",
+      "headline": "Show HN: Chicane, a proxy that answers AI pentest agents with fake secrets",
+      "what_happened": "Show HN: Chicane, a proxy that answers AI pentest agents with fake secrets.",
+      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+      "impact_score": 67,
+      "lab_prompt": "When an AI agent works on chicane, a proxy that answers AI pentest agents with fake secrets, it still needs",
       "accent": "cyan",
-      "status": "holding",
+      "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50968071",
-      "published_at": "2026-12-19T18:05:19Z",
-      "age_hours": 4.2202,
+      "source_url": "https://news.ycombinator.com/item?id=50967734",
+      "published_at": "2026-12-19T17:37:37Z",
+      "age_hours": 5.643,
       "media": {
-        "page": "https://github.com/kate8382/AURA",
+        "page": "https://github.com/manifold-security/chicane",
         "slides": [
           {
-            "url": "https://raw.githubusercontent.com/kate8382/AURA/HEAD/assets/banner_1.png"
+            "url": "https://raw.githubusercontent.com/manifold-security/chicane/HEAD/docs/assets/demo.gif"
           }
         ]
       }
@@ -62,7 +62,7 @@
       "source_name": "Lobsters AI",
       "source_url": "https://vimeo.com/showcase/10072326",
       "published_at": "2026-12-19T16:34:31Z",
-      "age_hours": 5.7336
+      "age_hours": 6.6947
     },
     {
       "rank": 4,
@@ -77,7 +77,7 @@
       "source_name": "Lobsters AI",
       "source_url": "https://avartha.ai/blog/cascaded-approach-to-duplex/",
       "published_at": "2026-12-18T23:29:52Z",
-      "age_hours": 22.8111
+      "age_hours": 23.7722
     },
     {
       "rank": 5,
@@ -92,10 +92,10 @@
       "source_name": "Lobsters AI",
       "source_url": "https://blog.cappnc.org/blog/alphafold-part-two/",
       "published_at": "2026-12-19T02:15:37Z",
-      "age_hours": 20.0486
+      "age_hours": 21.0097
     }
   ],
   "meta": {
-    "source_hash": "e87e3635dec466b60be325a716fd47fbb934f6b0024a40febfc6d5a548f34331"
+    "source_hash": "668a783a9093332b4c9ac851620d68cce82b3f55034ec441a46e529b1a5591ed"
   }
 }
