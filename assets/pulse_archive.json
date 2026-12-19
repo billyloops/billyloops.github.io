@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-19T15:21:57Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "discuss AI research safeguards on Lobsters",
+          "what_happened": "Users on Lobsters AI discussed the expansion of safeguards concerning artificial intelligence research. The discussion focused on current safety practices.",
+          "why_it_matters": "watch for evolving community standards regarding safety guardrails in AI research.",
+          "source_name": "Lobsters AI",
+          "lab_prompt": "discuss how artificial intelligence research safeguards should balance",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 65,
+          "source_url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+          "published_at": "2026-12-19T02:07:26Z"
+        },
+        {
+          "rank": 2,
+          "headline": "share open robotics and physics-ai data index",
+          "what_happened": "A developer shared Eyro.ai on Show HN as an open robotics and physics-AI data index. The project provides data for robotics and physics applications.",
+          "why_it_matters": "watch for how open data indices influence physics-based machine learning models.",
+          "source_name": "Show HN",
+          "lab_prompt": "build a python script that queries open robotics data from",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=50965387",
+          "published_at": "2026-12-19T14:37:56Z"
+        },
+        {
+          "rank": 3,
+          "headline": "launch open-source authorization platform for agents",
+          "what_happened": "Naresh released Sentinel version two as an open-source authorization platform for microservices and AI agents. It addresses access rule challenges in organizations.",
+          "why_it_matters": "developers can test this platform to handle access policies and enforcement layers for AI agents.",
+          "source_name": "Show HN",
+          "lab_prompt": "configure an authorization policy for an autonomous ai agent using",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=50964253",
+          "published_at": "2026-12-19T12:10:23Z"
+        },
+        {
+          "rank": 4,
+          "headline": "explore cascaded approach to duplex problems",
+          "what_happened": "A technical discussion on Lobsters AI highlighted a cascaded approach for solving duplex problems. Participants reviewed the methodology in a shared post.",
+          "why_it_matters": "watch how cascaded models are applied to complex interactive problem-solving tasks.",
+          "source_name": "Lobsters AI",
+          "lab_prompt": "implement a cascaded pipeline to process duplex problem inputs by",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 68,
+          "source_url": "https://avartha.ai/blog/cascaded-approach-to-duplex/",
+          "published_at": "2026-12-18T23:29:52Z"
+        },
+        {
+          "rank": 5,
+          "headline": "What Was AlphaFold?",
+          "what_happened": "Comments.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Lobsters AI",
+          "lab_prompt": "As teams respond to what Was AlphaFold, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 61,
+          "source_url": "https://blog.cappnc.org/blog/alphafold-part-two/",
+          "published_at": "2026-12-19T02:15:37Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-19T14:19:14Z",
       "stories": [
         {
@@ -10135,95 +10205,6 @@
           "category": "AI Agents",
           "accent": "cyan",
           "impact_score": 70,
-          "source_url": "https://news.ycombinator.com/item?id=50870822",
-          "published_at": "2026-12-12T23:04:41Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-13T01:15:54Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Program live inference stacks using rust and agents",
-          "what_happened": "A developer shared zerogravity, a rust inference stack that runs qwen35 models. It lets agents program and optimize layers during runtime.",
-          "why_it_matters": "Watch for agents dynamically swapping configurations and caches to improve performance.",
-          "source_name": "Show HN",
-          "lab_prompt": "write a rust function that allows an autonomous agent to reconfigure prefix cache optimizations during",
-          "media": {
-            "page": "https://github.com/abird-ai/zerogravity",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/abird-ai/zerogravity/HEAD/docs/screenshots/cli.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/abird-ai/zerogravity/HEAD/docs/screenshots/web.png"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 75,
-          "source_url": "https://news.ycombinator.com/item?id=50867179",
-          "published_at": "2026-12-12T17:01:02Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Control graphical user interfaces with leselang rust language",
-          "what_happened": "A creator released leselang, an embeddable rust language designed to help agents navigate GUIs like command line interfaces.",
-          "why_it_matters": "It changes how agents interact with graphical layouts by avoiding costly optical character recognition.",
-          "source_name": "Show HN",
-          "lab_prompt": "define a type system rule in leselang that gives an AI agent permission to execute",
-          "media": {
-            "page": "https://github.com/Team-silvortex/leselang",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/Team-silvortex/leselang/HEAD/docs/brand/lese-pulsar.png"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 70,
-          "source_url": "https://news.ycombinator.com/item?id=50871219",
-          "published_at": "2026-12-12T23:59:37Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Enhance hacker news reading with power tools",
-          "what_happened": "A user published hacker news power tools, a tampermonkey script adding dark themes, browser AI summaries, and chat panels.",
-          "why_it_matters": "Developers can see how users integrate built-in browser AI directly into daily web browsing habits.",
-          "source_name": "Show HN",
-          "lab_prompt": "implement a browser javascript helper that extracts thread insights and summarizes comments using built-in",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 65,
-          "source_url": "https://news.ycombinator.com/item?id=50867755",
-          "published_at": "2026-12-12T17:58:30Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Talk to personal ai acne coaching tools",
-          "what_happened": "A developer shared a personal AI acne coach that users can talk to for finding possible root causes.",
-          "why_it_matters": "Watch for niche personal health coaching applications built around conversational AI wrappers.",
-          "source_name": "Show HN",
-          "lab_prompt": "create a conversational prompt template for an AI health coach to analyze skin concerns and",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 60,
-          "source_url": "https://news.ycombinator.com/item?id=50867774",
-          "published_at": "2026-12-12T18:00:53Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Run slow simulation games with model context protocol",
-          "what_happened": "A user introduced a slow simulation game built as a model context protocol server using an AI agent client.",
-          "why_it_matters": "It demonstrates how protocol-based servers can host interactive game environments for autonomous agents.",
-          "source_name": "Show HN",
-          "lab_prompt": "configure a model context protocol server that exposes a simulation state for an agent client to",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 62,
           "source_url": "https://news.ycombinator.com/item?id=50870822",
           "published_at": "2026-12-12T23:04:41Z"
         }
