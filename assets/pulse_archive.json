@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-19T20:18:48Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Lock down AI agents with a deterministic network guard",
+          "what_happened": "A developer shared Aura v0.3.0 on Hacker News, offering a deterministic, zero-network guard for AI agents via NPM.",
+          "why_it_matters": "Watch whether developers adopt local guards to prevent unauthorized network calls during agent execution.",
+          "source_name": "Show HN",
+          "lab_prompt": "write a security guard function that intercepts and blocks all unauthorized network requests from an",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=50968071",
+          "published_at": "2026-12-19T18:05:19Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Trap AI pentest agents using a deceptive proxy",
+          "what_happened": "A new Show HN submission introduced Chicane, a proxy designed to answer AI pentest agents with fake secrets.",
+          "why_it_matters": "This approach changes how security teams can mislead automated penetration testing agents during evaluations.",
+          "source_name": "Show HN",
+          "lab_prompt": "configure an HTTP proxy that intercepts requests from automated security agents and responds with",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=50967734",
+          "published_at": "2026-12-19T17:37:37Z"
+        },
+        {
+          "rank": 3,
+          "headline": "La Faute à L'Algo",
+          "what_happened": "Comments.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Lobsters AI",
+          "lab_prompt": "As teams respond to la Faute à L'Algo, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 66,
+          "source_url": "https://vimeo.com/showcase/10072326",
+          "published_at": "2026-12-19T16:34:31Z"
+        },
+        {
+          "rank": 4,
+          "headline": "A Cascaded Approach to Duplex Problems",
+          "what_happened": "Comments.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Lobsters AI",
+          "lab_prompt": "As teams respond to a Cascaded Approach to Duplex Problems, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 66,
+          "source_url": "https://avartha.ai/blog/cascaded-approach-to-duplex/",
+          "published_at": "2026-12-18T23:29:52Z"
+        },
+        {
+          "rank": 5,
+          "headline": "What Was AlphaFold?",
+          "what_happened": "Comments.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Lobsters AI",
+          "lab_prompt": "As teams respond to what Was AlphaFold, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 61,
+          "source_url": "https://blog.cappnc.org/blog/alphafold-part-two/",
+          "published_at": "2026-12-19T02:15:37Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-19T19:26:27Z",
       "stories": [
         {
@@ -10,6 +80,14 @@
           "why_it_matters": "watch for how offline runtime barriers change local execution security for autonomous agents.",
           "source_name": "Show HN",
           "lab_prompt": "write a security policy configuration that blocks all network access for",
+          "media": {
+            "page": "https://github.com/kate8382/AURA",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/kate8382/AURA/HEAD/assets/banner_1.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 72,
@@ -10081,108 +10159,6 @@
           "impact_score": 64,
           "source_url": "https://news.ycombinator.com/item?id=50875703",
           "published_at": "2026-12-13T12:37:27Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-13T12:56:56Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Researchers derailed AI cyberattacks with video games",
-          "what_happened": "Security firm Tracebit demonstrated that, in some cases, video games could distract AI agents tasked with executing cyberattacks.",
-          "why_it_matters": "I'd start with what the team actually tested before trying the idea on a different problem.",
-          "source_name": "The Verge",
-          "lab_prompt": "Before trusting a study on researchers derailed AI cyberattacks with video games, a builder checks",
-          "media": {
-            "page": "https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games",
-            "slides": [
-              {
-                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/AI-games-tracebit.jpg?quality=90&strip=all&crop=0.10125%2C0%2C99.7975%2C100&w=1200"
-              }
-            ]
-          },
-          "category": "AI Research",
-          "accent": "violet",
-          "impact_score": 66,
-          "source_url": "https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games",
-          "published_at": "2026-12-12T19:13:02Z"
-        },
-        {
-          "rank": 2,
-          "headline": "OpenAI’s new water and power numbers are missing the big picture",
-          "what_happened": "OpenAI is measuring its environmental impact in sesame seeds and seconds of TV watched, not the toll data centers actually take in communities.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "The Verge",
-          "lab_prompt": "As teams respond to openAI’s new water and power numbers are missing the big picture, developers watch",
-          "media": {
-            "page": "https://www.theverge.com/report/1055225/openai-chatgpt-water-electricity-disclosures",
-            "slides": [
-              {
-                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/04/STKS528_DATA_CENTERS_D.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
-              }
-            ]
-          },
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://www.theverge.com/report/1055225/openai-chatgpt-water-electricity-disclosures",
-          "published_at": "2026-12-12T17:24:57Z"
-        },
-        {
-          "rank": 3,
-          "headline": "OpenAI reportedly misses monthly revenue growth targets",
-          "what_happened": "Reports indicate that OpenAI missed most of its revenue targets during November. The company experienced a major slowdown according to the coverage.",
-          "why_it_matters": "Watch for shifts in commercial pricing models as frontier lab revenue growth rates face market reality checks.",
-          "source_name": "TechCrunch",
-          "lab_prompt": "Analyze the financial sustainability of commercial large language model deployments when enterprise revenue targets face",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 70,
-          "source_url": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/",
-          "published_at": "2026-12-12T17:27:55Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Ex-OpenAI and Anthropic safety insiders turn to lawmakers to rein in former…",
-          "what_happened": "Ex-OpenAI and Anthropic safety insiders turn to lawmakers to rein in former employers.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "TechCrunch",
-          "lab_prompt": "As teams respond to ex-OpenAI and Anthropic safety insiders turn to lawmakers to rein in, developers watch",
-          "media": {
-            "page": "https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/",
-            "slides": [
-              {
-                "url": "https://techcrunch.com/wp-content/uploads/2024/08/GettyImages-950173010.jpg?resize=1200,861"
-              }
-            ]
-          },
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/",
-          "published_at": "2026-12-12T18:00:00Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Google reportedly pauses work with startup Mercor",
-          "what_happened": "Reports indicate Google may have paused its work with data labeling startup Mercor. The news reportedly occurred independently of accusations regarding Mercor's business in China.",
-          "why_it_matters": "Watch for changes in how major labs vet and manage external data labeling and vendor partnerships.",
-          "source_name": "TechCrunch",
-          "lab_prompt": "Evaluate the risks and continuity challenges of relying on third-party data labeling vendors for model",
-          "media": {
-            "page": "https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor/",
-            "slides": [
-              {
-                "url": "https://techcrunch.com/wp-content/uploads/2025/10/54888410931_c37fed4674_k.jpg?resize=1200,800"
-              }
-            ]
-          },
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 65,
-          "source_url": "https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor/",
-          "published_at": "2026-12-12T20:50:56Z"
         }
       ]
     }

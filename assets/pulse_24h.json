@@ -1,22 +1,22 @@
 {
-  "updated_at": "2026-12-19T19:26:27Z",
-  "next_scan_at": "2026-12-19T20:00:00Z",
-  "edition_theme": "developer tools target agent safety and multi-account CLI workflows",
+  "updated_at": "2026-12-19T20:18:48Z",
+  "next_scan_at": "2026-12-19T21:00:00Z",
+  "edition_theme": "today's scan covers new security guards and proxies for defending AI agents.",
   "stories": [
     {
       "rank": 1,
-      "headline": "secure ai agents with aura v0.3.0",
-      "what_happened": "a new npm release called aura v0.3.0 provides a deterministic and zero-network guard specifically for ai agents.",
-      "why_it_matters": "watch for how offline runtime barriers change local execution security for autonomous agents.",
+      "headline": "Lock down AI agents with a deterministic network guard",
+      "what_happened": "A developer shared Aura v0.3.0 on Hacker News, offering a deterministic, zero-network guard for AI agents via NPM.",
+      "why_it_matters": "Watch whether developers adopt local guards to prevent unauthorized network calls during agent execution.",
       "category": "AI Tools",
-      "impact_score": 72,
-      "lab_prompt": "write a security policy configuration that blocks all network access for",
+      "impact_score": 75,
+      "lab_prompt": "write a security guard function that intercepts and blocks all unauthorized network requests from an",
       "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50968071",
       "published_at": "2026-12-19T18:05:19Z",
-      "age_hours": 1.3522,
+      "age_hours": 2.2247,
       "media": {
         "page": "https://github.com/kate8382/AURA",
         "slides": [
@@ -28,18 +28,26 @@
     },
     {
       "rank": 2,
-      "headline": "manage multi-account cli tools with guise",
-      "what_happened": "a developer released guise to switch accounts across multiple cli tools like claude code and codex using a single command or directory change.",
-      "why_it_matters": "developers juggling multiple contracts can automate context switches without manual credential updates.",
+      "headline": "Trap AI pentest agents using a deceptive proxy",
+      "what_happened": "A new Show HN submission introduced Chicane, a proxy designed to answer AI pentest agents with fake secrets.",
+      "why_it_matters": "This approach changes how security teams can mislead automated penetration testing agents during evaluations.",
       "category": "AI Tools",
-      "impact_score": 68,
-      "lab_prompt": "configure an automatic profile switcher that detects directory changes to update",
+      "impact_score": 70,
+      "lab_prompt": "configure an HTTP proxy that intercepts requests from automated security agents and responds with",
       "accent": "emerald",
       "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50968169",
-      "published_at": "2026-12-19T18:13:08Z",
-      "age_hours": 1.2219
+      "source_url": "https://news.ycombinator.com/item?id=50967734",
+      "published_at": "2026-12-19T17:37:37Z",
+      "age_hours": 2.6863,
+      "media": {
+        "page": "https://github.com/manifold-security/chicane",
+        "slides": [
+          {
+            "url": "https://raw.githubusercontent.com/manifold-security/chicane/HEAD/docs/assets/demo.gif"
+          }
+        ]
+      }
     },
     {
       "rank": 3,
@@ -50,29 +58,14 @@
       "impact_score": 66,
       "lab_prompt": "As teams respond to la Faute à L'Algo, developers watch",
       "accent": "amber",
-      "status": "new",
+      "status": "holding",
       "source_name": "Lobsters AI",
       "source_url": "https://vimeo.com/showcase/10072326",
       "published_at": "2026-12-19T16:34:31Z",
-      "age_hours": 2.8655
+      "age_hours": 3.738
     },
     {
       "rank": 4,
-      "category": "AI Research",
-      "headline": "Expanding our safeguards on AI research",
-      "what_happened": "Comments.",
-      "why_it_matters": "I'd start with what the team actually tested before trying the idea on a different problem.",
-      "impact_score": 66,
-      "lab_prompt": "Before trusting a study on expanding our safeguards on AI research, a builder checks",
-      "accent": "violet",
-      "status": "new",
-      "source_name": "Lobsters AI",
-      "source_url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
-      "published_at": "2026-12-19T02:07:26Z",
-      "age_hours": 17.3169
-    },
-    {
-      "rank": 5,
       "category": "AI Industry",
       "headline": "A Cascaded Approach to Duplex Problems",
       "what_happened": "Comments.",
@@ -80,14 +73,29 @@
       "impact_score": 66,
       "lab_prompt": "As teams respond to a Cascaded Approach to Duplex Problems, developers watch",
       "accent": "amber",
-      "status": "new",
+      "status": "holding",
       "source_name": "Lobsters AI",
       "source_url": "https://avartha.ai/blog/cascaded-approach-to-duplex/",
       "published_at": "2026-12-18T23:29:52Z",
-      "age_hours": 19.943
+      "age_hours": 20.8155
+    },
+    {
+      "rank": 5,
+      "category": "AI Industry",
+      "headline": "What Was AlphaFold?",
+      "what_happened": "Comments.",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "impact_score": 61,
+      "lab_prompt": "As teams respond to what Was AlphaFold, developers watch",
+      "accent": "amber",
+      "status": "new",
+      "source_name": "Lobsters AI",
+      "source_url": "https://blog.cappnc.org/blog/alphafold-part-two/",
+      "published_at": "2026-12-19T02:15:37Z",
+      "age_hours": 18.053
     }
   ],
   "meta": {
-    "source_hash": "2c87cef90ef7bf4ed291977d59d9865653bfd2a748b409fe22c54f26f401ed44"
+    "source_hash": "441c97afe0fba5e35a1e10f7701c071dfeca5572cbd645d9a2950e96c9bca615"
   }
 }

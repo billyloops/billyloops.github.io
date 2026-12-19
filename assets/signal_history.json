@@ -1,5 +1,15 @@
 [
   {
+    "loop_number": 146,
+    "updated_at": "2026-12-19T20:18:49Z",
+    "category": "AI Models",
+    "headline": "Training language models to resist multi-turn attacks",
+    "builder_note": "It uses online self-play to test how models handle tricky, multi-step prompts. It is a neat way to make safety checks tougher.",
+    "source_label": "Hugging Face Papers",
+    "source_url": "https://huggingface.co/papers/2612.23707",
+    "engine": "gemini-2-pass-loop"
+  },
+  {
     "loop_number": 145,
     "updated_at": "2026-12-19T19:26:28Z",
     "category": "AI Models",
@@ -287,16 +297,6 @@
     "builder_note": "This new benchmark tests how well AI agents plan and figure out rules in simulated 3D environments. It's a neat way to see how AI handles physical reasoning from goals.",
     "source_label": "Hugging Face Papers",
     "source_url": "https://huggingface.co/papers/2612.28817",
-    "engine": "gemini-2-pass-loop"
-  },
-  {
-    "loop_number": 116,
-    "updated_at": "2026-12-18T12:33:34Z",
-    "category": "AI Models",
-    "headline": "Predict 3D motion and contact from a single image and text",
-    "builder_note": "It uses a video diffusion model to figure out metric 3D motion and contact without needing to generate a full future video. Neat approach to motion prediction.",
-    "source_label": "Hugging Face Papers",
-    "source_url": "https://huggingface.co/papers/2612.29449",
     "engine": "gemini-2-pass-loop"
   }
 ]
