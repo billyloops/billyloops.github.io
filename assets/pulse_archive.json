@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-19T18:21:23Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "ChatGPT’s Skydive voice control is now on Windows",
+          "what_happened": "OpenAI just launched its Skydive voice control mode for computers on macOS earlier this week, but it's now available on the ChatGPT desktop app for Windows, OpenAI announced today.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "The Verge",
+          "lab_prompt": "As teams respond to chatGPT’s Skydive voice control is now on Windows, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 70,
+          "source_url": "https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control",
+          "published_at": "2026-12-18T23:04:08Z"
+        },
+        {
+          "rank": 2,
+          "headline": "regulators target reverse tech acquihires for antitrust review",
+          "what_happened": "The FTC and DOJ issued a policy statement declaring that reverse acquihires, where companies acquire startup talent and tech, must face antitrust reporting.",
+          "why_it_matters": "startup acquisition strategies and talent buyout structures face stricter compliance checks.",
+          "source_name": "The Verge",
+          "lab_prompt": "analyze the legal boundaries of tech talent acquisitions by evaluating",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 78,
+          "source_url": "https://www.theverge.com/policy/1059671/ftc-doj-reverse-acquihires-antitrust",
+          "published_at": "2026-12-18T22:37:33Z"
+        },
+        {
+          "rank": 3,
+          "headline": "EFF launches extension to strip AI search summaries",
+          "what_happened": "The EFF asked Google to let all users turn off search summaries and released a browser extension removing AI results from Google and Bing.",
+          "why_it_matters": "watch for whether search providers introduce native toggles to disable AI summaries.",
+          "source_name": "TechCrunch",
+          "lab_prompt": "evaluate user control over generated web content by explaining how",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 65,
+          "source_url": "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/",
+          "published_at": "2026-12-18T22:19:44Z"
+        },
+        {
+          "rank": 4,
+          "headline": "developers build proxy to feed fake secrets to agents",
+          "what_happened": "A show hn submission introduced chicane, a proxy tool designed to answer AI pentest agents with fake secrets.",
+          "why_it_matters": "security testing workflows need robust handling of deceptive or simulated endpoints.",
+          "source_name": "Show HN",
+          "lab_prompt": "protect an automated security scanner against poisoned responses by writing",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=50967734",
+          "published_at": "2026-12-19T17:37:37Z"
+        },
+        {
+          "rank": 5,
+          "headline": "aura v0.3.0 offers zero network guard for agents",
+          "what_happened": "A new npm package named aura version 0.3.0 provides a deterministic, zero-network guard for AI agents.",
+          "why_it_matters": "developers can enforce strict offline execution constraints on autonomous agent runtimes.",
+          "source_name": "Show HN",
+          "lab_prompt": "sandbox an autonomous agent tool execution loop by enforcing",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=50968071",
+          "published_at": "2026-12-19T18:05:19Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-19T17:18:05Z",
       "stories": [
         {
@@ -10087,92 +10157,6 @@
           "category": "AI Agents",
           "accent": "cyan",
           "impact_score": 74,
-          "source_url": "https://news.ycombinator.com/item?id=50873267",
-          "published_at": "2026-12-13T06:05:44Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-13T07:41:50Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Embed new agent language to operate graphical interfaces",
-          "what_happened": "A developer shared LeseLang, a Rust-built embeddable language with a compiler and virtual machine designed to let agents use GUIs like command-line tools.",
-          "why_it_matters": "Watch whether structured interface languages replace heavy visual processing for reliable agent automation.",
-          "source_name": "Show HN",
-          "lab_prompt": "To let autonomous agents control software interfaces without expensive optical character recognition, developers can build",
-          "media": {
-            "page": "https://github.com/Team-silvortex/leselang",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/Team-silvortex/leselang/HEAD/docs/brand/lese-pulsar.png"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 72,
-          "source_url": "https://news.ycombinator.com/item?id=50871219",
-          "published_at": "2026-12-12T23:59:37Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Build slow simulation game using model context protocol",
-          "what_happened": "A developer published a slow simulation game built specifically as a model context protocol server with an artificial intelligence agent acting as the client.",
-          "why_it_matters": "Watch how game loops and environment states are exposed directly to protocol-driven agents.",
-          "source_name": "Show HN",
-          "lab_prompt": "Designing a persistent simulation game where the client is an autonomous agent requires defining protocol endpoints for",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 64,
-          "source_url": "https://news.ycombinator.com/item?id=50870822",
-          "published_at": "2026-12-12T23:04:41Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Fork open source terminal coding agent for transparency",
-          "what_happened": "A developer posted Owl, a fork of Proton's Lumo Code terminal coding agent, created to address data privacy and subsidy concerns in existing tools.",
-          "why_it_matters": "Watch for a shift toward transparent, community-owned forks of proprietary terminal coding assistants.",
-          "source_name": "Show HN",
-          "lab_prompt": "When examining terminal coding assistants for data privacy risks and unknown telemetry, developers should inspect",
-          "media": {
-            "page": "https://github.com/NemesisHubris/owl",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/NemesisHubris/owl/HEAD/docs/img/owl-start.png"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 68,
-          "source_url": "https://news.ycombinator.com/item?id=50871130",
-          "published_at": "2026-12-12T23:46:51Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Create open source browser digital logic circuit simulator",
-          "what_happened": "A developer released LogicDrawer, a browser-based digital logic editor featuring truth table generation, Verilog import, and local artificial intelligence integration.",
-          "why_it_matters": "Watch how local model keys are integrated into browser design tools to modify canvases automatically.",
-          "source_name": "Show HN",
-          "lab_prompt": "Building a browser-based digital logic simulator that supports local artificial intelligence assistance for circuit generation involves",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 75,
-          "source_url": "https://news.ycombinator.com/item?id=50872907",
-          "published_at": "2026-12-13T04:39:48Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Copy paste free library of seventy two routines",
-          "what_happened": "A developer published Agent Routines, a free library offering seventy-two copy-paste routines for artificial intelligence agents.",
-          "why_it_matters": "Watch for standardized routine libraries speeding up boilerplate development for common agent workflows.",
-          "source_name": "Show HN",
-          "lab_prompt": "To speed up the implementation of common autonomous tasks, developers can reuse prebuilt routine patterns for",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 65,
           "source_url": "https://news.ycombinator.com/item?id=50873267",
           "published_at": "2026-12-13T06:05:44Z"
         }
