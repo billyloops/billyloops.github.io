@@ -1,4 +1,4 @@
-import { missions, labs, stages, channels, lessonTotals, summarize } from './engagement-schema.js?v=counts1';
+import { missions, labs, stages, channels, lessonTotals, summarize } from './engagement-schema.js?v=counts2';
 
 const style = `
 #playStats {color:#f0f5ff;background:radial-gradient(ellipse at 85% 0%,#162857,transparent 42%),#0a101e;
@@ -23,6 +23,7 @@ const style = `
 #playStats summary::before {content:'+';color:#96deff;margin-right:10px}
 #playStats details[open] summary::before {content:'−'}
 #playStats p {color:#bdcde7;font-size:13px;margin-block:8px}
+#playStats #contributionInfo {overflow-wrap:anywhere}
 #playStats .bar {display:block;position:relative;background:#1a2948;margin:6px 0;height:5px;border-radius:6px}
 #playStats .bar i {display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#4784ff,#54eabb)}
 #playStats .right {color:#89f1cf;font-size:13px}
@@ -50,8 +51,9 @@ export function renderStats(days, layout) {
     <section class="lesson-counts" aria-label="Loophole Bot with Lumi">
       <b>Loophole Bot with Lumi</b>
       ${row("Loophole Bot launches",lesson.loopholeLaunches)}
+      ${row("Loophole Bot completions",lesson.loopholeCompletions)}
       ${row("Classroom button clicks",lesson.lessonJumps)}
-      ${row("Classful from homepage",lesson.fromHomepage)}
+      ${row("Classful from lesson card",lesson.fromHomepage)}
       ${row("Classful from game",lesson.fromGame)}
       <p>Classful clicks count link activations. Only Classful can confirm a purchase.</p>
     </section>
@@ -89,11 +91,11 @@ export function openStats(counter) {
     const controls = get('[data-controls]');
     controls.innerHTML = setting==='blocked' ? '<p>Stats paused by your browser privacy settings.</p>' :
       `<label><input type="checkbox" data-local ${opt?'checked':''}>Count my activity here</label>
-      <p>${temporary?'Session only. Browser storage is unavailable.':'Only totals and the last active minute are stored here.'}
+      <p>${temporary?'Session only. Browser storage is unavailable.':'This browser saves daily totals, the last active minute, your choice and whether the visit was shared.'}
       Includes page views, games and lesson clicks. No drawings, prompts, scores or player IDs.</p>` +
       (collector && opt && !temporary ?
-        `<label><input type="checkbox" data-out ${setting==='share'?'checked':''}>Contribute future actions to site totals</label>
-        <p>Each action sends its category, activity or button, stage or share type and width group to <span></span>. The host receives standard network information including your IP address. Turning this off stops future contributions.</p>` :
+        `<label><input type="checkbox" data-out aria-describedby="contributionInfo" ${setting==='share'?'checked':''}>Grown-ups can share future counts with Billy Loops</label>
+        <p id="contributionInfo">Optional. Games work either way. From the next action, we send the action type, game or button, tab or share method and screen width group to <span></span>. Cloudflare processes your IP address to receive the request. We store only daily counts for 30 UTC dates. Cloudflare recovery copies can last 7 more days. Uncheck to stop. Earlier local activity stays here.</p>` :
         '<p>These stats stay on this device.</p>');
     if (get('[data-out]')) controls.querySelector('span').textContent = new URL(collector).hostname;
     get('[data-export]').disabled = !Object.keys(days).length;

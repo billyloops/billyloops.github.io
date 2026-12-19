@@ -1,4 +1,4 @@
-import { initEngagement } from './engagement.js?v=counts1';
+import { initEngagement } from './engagement.js?v=counts2';
 import { initMissions, readMission } from './missions.js?v=counts1';
 import { initLab } from './lab.js?v=paired1';
 import { readReplay } from './discovery-link.js?v=paired1';

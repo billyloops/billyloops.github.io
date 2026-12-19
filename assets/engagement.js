@@ -1,4 +1,4 @@
-import { encode, validCode } from './engagement-schema.js?v=counts1';
+import { encode, validCode } from './engagement-schema.js?v=counts2';
 
 // Keep blank for a local-only build. Only the operator can configure a collector.
 const COLLECTOR = '';
@@ -21,7 +21,8 @@ export function clean(raw, now) {
   }
   const minute = Math.floor(now / 60000);
   const last = raw?.last;
-  return { days, last: Number.isSafeInteger(last) && last > minute - 43200 && last <= minute ? last : 0 };
+  return { days, last: Number.isSafeInteger(last) && last > minute - 43200 && last <= minute &&
+    day(last * 60000) >= min ? last : 0 };
 }
 
 function endpoint(url) {
@@ -48,10 +49,21 @@ export function counter(env, url = COLLECTOR, countVisit = true) {
       else env.localStorage.setItem(key, value);
     } catch { temporary = true; }
   }
-  function state(now) {
+  function state(now, prune = false) {
     let raw;
     try { raw = JSON.parse(read(DATA, null)); } catch { /* Discard malformed data. */ }
-    return clean(temporary ? memory : raw, now);
+    const stored = temporary ? memory : raw;
+    const current = clean(stored, now);
+    // Only classify a return if the prior activity was itself contributed.
+    if (current.last && stored?.shared === true) current.shared = true;
+    // No background access. Expire stale data on the next permitted open,
+    // even if counting is off or the owner only opens the stats dialog.
+    if (prune && stored && !temporary && (stored.last !== current.last ||
+        Object.keys(stored.days || {}).length !== Object.keys(current.days).length)) {
+      memory = current;
+      write(DATA, current.last || Object.keys(current.days).length ? JSON.stringify(current) : null);
+    }
+    return current;
   }
   function mode() {
     if (blocked()) return 'blocked';
@@ -67,16 +79,27 @@ export function counter(env, url = COLLECTOR, countVisit = true) {
     const minute = Math.floor(now / 60000);
     const counts = current.days[day(now)] ??= {};
     const events = [];
-    if (!current.last || minute - current.last >= 30) {
+    const newVisit = !current.last || minute - current.last >= 30;
+    const participating = current.shared === true;
+    if (newVisit) {
       events.push(encode(layout(), 'visit', current.last ? 'return' : 'first'));
     }
     if (code) events.push(code);
     current.last = minute;
+    if (setting === 'share') current.shared = true;
+    else delete current.shared;
     for (const key of events) counts[key] = Math.min(MAX_COUNT, (counts[key] || 0) + 1);
     memory = current;
     if (!temporary) write(DATA, JSON.stringify(current));
     if (setting !== 'share' || temporary) return;
-    for (const body of events) {
+    // Consent never replays a page view or discloses a previous local visit.
+    // The first new action can start a shared visit midway through a local one.
+    const outgoing = [];
+    if (newVisit || !participating) {
+      outgoing.push(encode(layout(), 'visit', participating ? 'return' : 'first'));
+    }
+    if (code) outgoing.push(code);
+    for (const body of outgoing) {
       // Never defer, retry or send earlier counts after a change of preference.
       try {
         env.fetch(collector, {
@@ -87,7 +110,8 @@ export function counter(env, url = COLLECTOR, countVisit = true) {
     }
   }
   const layout = () => env.innerWidth <= 760 ? 'compact' : 'wide';
-  if (countVisit) record();
+  if (countVisit && mode() !== 'off') record();
+  else if (!blocked()) state(Date.now(), true);
   return {
     track(event, id, detail) {
       const code = encode(layout(), event, id, detail);
@@ -95,15 +119,25 @@ export function counter(env, url = COLLECTOR, countVisit = true) {
     },
     snapshot() {
       const setting = mode();
-      const days = setting === 'blocked' ? {} : state(Date.now()).days;
+      const days = setting === 'blocked' ? {} : state(Date.now(), true).days;
       return {days, setting, temporary, collector};
     },
     setMode(next) {
       if (blocked() || !['off', 'local', 'share'].includes(next)) return;
       const before = mode();
       preference = next === 'share' && collector && !temporary ? collector : next === 'off' ? 'off' : '';
+      if (before !== next && (before === 'share' || next === 'share')) {
+        // Drop prior consent before persisting a new choice. A changed
+        // endpoint must never inherit the previous endpoint's visit flag.
+        write(PREF,null);
+        const current = state(Date.now());
+        delete current.shared;
+        memory = current;
+        if (!temporary && current.last) write(DATA, JSON.stringify(current));
+        if (temporary && next === 'share') preference = '';
+      }
       write(PREF, preference);
-      if (before === 'off' && next !== 'off') record();
+      if (before === 'off' && next === 'local') record();
     },
     clear() {
       memory = {};
@@ -139,7 +173,7 @@ export function initEngagement() {
   return {
     track: counts.track,
     async open() {
-      const { openStats } = await import('./engagement-view.js?v=counts1');
+      const { openStats } = await import('./engagement-view.js?v=counts2');
       openStats(counts);
     },
   };

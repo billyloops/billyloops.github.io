@@ -1,9 +1,18 @@
 import {validCode, summarize, lessonTotals, missions, stages, labs, channels} from '../assets/engagement-schema.js';
 
-const origin = 'https://billyloops.com';
-const headers = {'Cache-Control':'no-store'};
+const headers = {
+  'Cache-Control':'no-store', 'X-Content-Type-Options':'nosniff',
+  'Content-Security-Policy':"default-src 'none'; frame-ancestors 'none'",
+  'Referrer-Policy':'no-referrer', 'X-Robots-Tag':'noindex, nofollow',
+};
 const empty = status => new Response(null, {status, headers});
 const since = "date('now','-29 days')";
+
+// The test Worker has no binding to the real counters. Never allow both.
+function database(env) {
+  if (env.STAGING_DB && env.DB) return null;
+  return env.STAGING_DB || env.DB;
+}
 
 function totals(days, width) {
   const count = summarize(days, width);
@@ -34,33 +43,53 @@ async function authorized(request, secret) {
 
 export default {
   async fetch(request, env) {
-    const {pathname, search} = new URL(request.url);
-    if (search) return empty(400);
-    if (pathname === '/report' && request.method === 'GET') {
-      if (!await authorized(request, env.REPORT_TOKEN)) return empty(401);
-      const daily = await env.DB.prepare(
-        'SELECT day, code, n FROM daily WHERE day >= ' + since + ' ORDER BY day'
-      ).all();
-      const days = {};
-      for (const {day, code, n} of daily.results) (days[day] ??= {})[code] = n;
-      return Response.json({
-        scope:'Opted-in actions during the last 30 UTC days',
-        daily:Object.entries(days).map(([day,counts])=>({day,...lessonTotals(summarize({counts}))})),
-        all:totals(days,'all'), compact:totals(days,'compact'), wide:totals(days,'wide'),
-      }, {headers});
+    try {
+      return await handle(request, env);
+    } catch {
+      // No request details or SQL errors in the response or application logs.
+      return empty(503);
     }
-    if (pathname !== '/event' || request.method !== 'POST') return empty(404);
-    const h = request.headers;
-    if (h.get('Origin') !== origin || h.get('DNT')==='1' || h.get('Sec-GPC')==='1') return empty(403);
-    if (h.get('Content-Type')?.split(';')[0] !== 'text/plain') return empty(415);
-    if (!/^[1-9]\d?$/.test(h.get('Content-Length')) || h.has('Content-Encoding')) return empty(413);
-    const code = await request.text();
-    if (!validCode(code)) return empty(400);
-    await env.DB.prepare("INSERT INTO daily(day,code,n) VALUES(date('now'),?,1) ON CONFLICT(day,code) DO UPDATE SET n=n+1")
-      .bind(code).run();
-    return new Response(null,{status:204, headers:{...headers, 'Access-Control-Allow-Origin':origin}});
   },
   async scheduled(_event, env) {
-    await env.DB.prepare('DELETE FROM daily WHERE day < ' + since).run();
+    const db = database(env);
+    if (!db) throw new Error('Expected exactly one counter database');
+    await db.prepare('DELETE FROM daily WHERE day < ' + since).run();
   },
 };
+
+async function handle(request, env) {
+  const {pathname, search, protocol} = new URL(request.url);
+  const db = database(env);
+  if (search) return empty(400);
+  if (pathname === '/report' && request.method === 'GET') {
+    // Studio uses the account login. The optional JSON interface is off
+    // without a separate secret, and never has browser CORS access.
+    if (!await authorized(request, env.REPORT_TOKEN)) return empty(401);
+    if (protocol !== 'https:' || !db) return empty(503);
+    const daily = await db.prepare(
+      "SELECT day, code, n FROM daily WHERE day BETWEEN " + since + " AND date('now') ORDER BY day"
+    ).all();
+    const days = Object.create(null);
+    for (const {day, code, n} of daily.results) {
+      if (validCode(code)) (days[day] ??= {})[code] = n;
+    }
+    return Response.json({
+      scope:env.STAGING_DB?'Synthetic test actions only':'Opted-in actions during the last 30 UTC days',
+      daily:Object.entries(days).map(([day,counts])=>({day,...lessonTotals(summarize({counts}))})),
+      all:totals(days,'all'), compact:totals(days,'compact'), wide:totals(days,'wide'),
+    }, {headers});
+  }
+  if (pathname !== '/event' || request.method !== 'POST') return empty(404);
+  if (!db || protocol !== 'https:') return empty(503);
+  if (!env.STAGING_DB && env.COLLECTION !== 'enabled') return empty(503);
+  const origin = env.STAGING_DB ? 'https://billyloops-preview.invalid' : 'https://billyloops.com';
+  const h = request.headers;
+  if (h.get('Origin') !== origin || /^(1|yes)$/i.test(h.get('DNT')) || h.get('Sec-GPC')==='1') return empty(403);
+  if (h.get('Content-Type')?.split(';')[0].trim().toLowerCase() !== 'text/plain') return empty(415);
+  if (!/^[1-9]\d?$/.test(h.get('Content-Length')) || h.has('Content-Encoding')) return empty(413);
+  const code = await request.text();
+  if (!validCode(code) || code.length !== Number(h.get('Content-Length'))) return empty(400);
+  await db.prepare("INSERT INTO daily(day,code,n) VALUES(date('now'),?,1) ON CONFLICT(day,code) DO UPDATE SET n=n+1")
+    .bind(code).run();
+  return new Response(null,{status:204, headers:{...headers, 'Access-Control-Allow-Origin':origin}});
+}

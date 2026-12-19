@@ -63,7 +63,8 @@ export function summarize(days, filter = 'all') {
 export function lessonTotals(count) {
   return {
     visits: count('visit'), homepageViews: count('page/home'), gameNightViews: count('page/night'),
-    launches: count('launch'), loopholeLaunches: count('launch/loophole'),
+    launches: count('launch'), completions: count('complete'),
+    loopholeLaunches: count('launch/loophole'), loopholeCompletions: count('complete/loophole'),
     lessonJumps: count('lesson/hero'), classfulClicks: count('classful'),
     fromHomepage: count('classful/home'), fromGame: count('classful/game'),
   };

@@ -70,8 +70,8 @@ test('no sharing by default, after revocation, under GPC/DNT or if storage fails
   c.setMode('share');
   c.track('complete','walk');
   c.track('share','walk','not-an-action');
-  assert.equal(env.sent.length,1);
-  const [url,opts]=env.sent[0];
+  assert.deepEqual(env.sent.map(([,o])=>o.body),['compact/visit/first','compact/complete/walk']);
+  const [url,opts]=env.sent[1];
   assert.equal(url,endpoint);
   assert.equal(opts.referrerPolicy,'no-referrer');
   assert.equal(opts.credentials,'omit');
@@ -89,7 +89,7 @@ test('no sharing by default, after revocation, under GPC/DNT or if storage fails
   env.localStorage=null;
   c.track('start','walk');
   assert.equal(c.snapshot().temporary,true);
-  assert.equal(env.sent.length,1);
+  assert.equal(env.sent.length,2);
   for(const disabled of [undefined,'http://x.com/event','https://x.com/event?q=foo','https://x.com/other']) {
     const b=browser(), counts=counter(b,disabled);
     counts.setMode('share');
@@ -118,7 +118,7 @@ test('collector validates events and authenticates reports against the actual SQ
   const db=new DatabaseSync(':memory:');
   t.after(()=>db.close());
   db.exec(readFileSync(new URL('../analytics/schema.sql',import.meta.url),'utf8'));
-  const env={REPORT_TOKEN:'test'.repeat(10), DB:{prepare(sql){
+  const env={COLLECTION:'enabled', REPORT_TOKEN:'test'.repeat(10), DB:{prepare(sql){
     const stmt=db.prepare(sql);
     return {bind:(...args)=>({run:()=>stmt.run(...args)}),run:()=>stmt.run(),all:()=>({results:stmt.all()})};
   }}};
@@ -175,7 +175,7 @@ test('page views, launches, restarts and store actions use distinct counters', (
   c.track('sale','game');
   const days=c.snapshot().days;
   assert.deepEqual(lessonTotals(summarize(days)),{
-    visits:1,homepageViews:1,gameNightViews:0,launches:1,loopholeLaunches:1,
+    visits:1,homepageViews:1,gameNightViews:0,launches:1,completions:0,loopholeLaunches:1,loopholeCompletions:0,
     lessonJumps:1,classfulClicks:2,fromHomepage:1,fromGame:1,
   });
   assert.equal(summarize(days)('start'),2);
@@ -210,6 +210,6 @@ test('no retroactive reporting or reporting after opt-out, and dashboard entry a
   c.track('classful','game');
   c.setMode('off');
   c.track('classful','home');
-  assert.deepEqual(env.sent.map(([,o])=>o.body),['compact/classful/game']);
+  assert.deepEqual(env.sent.map(([,o])=>o.body),['compact/visit/first','compact/classful/game']);
   assert.equal(summarize(c.snapshot().days)('classful'),1);
 });
