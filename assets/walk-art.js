@@ -62,42 +62,67 @@ function jeans(c,i,foot,hip){
   line(c,mx-8,my+2,mx+5,my-2,'#77759455',2);
   line(c,px-10,py-12,px+6,py-12,'#535673',1.5);
 }
-function sleeve(c,i,swing,tilt){
-  const x=i?-26:26, y=-58;
-  const angle=(i?-.04:.08)+swing+tilt*.65;
-  const ex=x+32*sin(angle),ey=y+32*cos(angle);
-  const fx=ex+27*sin(angle+.56),fy=ey+27*cos(angle+.56);
-  const blue=i?['#57cdff','#1c65f6','#073fd3','#072393','#04114d']:
-    ['#4073fc','#153bc4','#082990','#071859','#030d3d'];
-  fabric(c,x,y,ex,ey,24,blue);
-  fabric(c,ex,ey,fx,fy,21,blue,false);
-  c.save();c.translate(fx,fy);c.rotate(-angle-.56);
-  oval(c,0,11,9.7,12,'#32101b');
-  oval(c,0,11,9,11,fade(c,0,22,['#4b4489','#d3c8ff','#9283ec','#5c50b3']));
-  for(let j=0;j<3;j++)line(c,-5+j*4,15,-5+j*4,19,'#30236396',1);
-  oval(c,6,9,4.5,6,'#bbb5fc');
-  bar(c,-11,-4,22,9,'#061559',4);
-  bar(c,-10,-3,20,7,fade(c,-3,7,['#0d4fee','#072189']),3);
-  for(let j=-8;j<=8;j+=3)line(c,j,-2,j,3,'#587aff88',1);
+function sleeve(c,near,swing){
+  // Pivot the real rolled sleeve at the shoulder. Only the near wrist has a watch.
+  c.save();
+  c.translate(near?144:320,240);
+  c.rotate(swing-.07);
+  if(!near)c.scale(.90,.94);
+  c.translate(-144,-240);
+  c.save();
+  c.beginPath();c.moveTo(125,201);
+  c.bezierCurveTo(186,195,195,267,164,327);
+  c.lineTo(156,368);c.lineTo(near?188:169,427);
+  c.lineTo(near?154:128,near?455:433);
+  c.lineTo(47,376);c.lineTo(47,249);
+  c.closePath();c.clip();
+  c.drawImage(portrait,0,0);
+  c.restore();
+  // A relaxed hand continues beyond the cuff instead of returning to the pocket.
+  c.translate(near?169:144,near?432:412);c.rotate(-.58);
+  const skin=fade(c,-4,69,['#bf623d','#ffb576','#fb9e61','#b7583d']);
+  bar(c,-23,0,49,60,skin,20);
+  oval(c,19,23,12,18,skin);
+  for(let j=-1;j<=1;j++)line(c,10*j,51,10*j,57,'#a14c3980',2.4);
+  if(near){
+    bar(c,-27,-10,54,22,'#201933',6);
+    bar(c,-18,-16,36,34,'#4b5471',9);
+    bar(c,-15,-13,30,28,'#0d1021',7);
+    dot(c,-5,1,5,'#59dfff');dot(c,5,1,5,'#ef8aff');
+  }
   c.restore();
 }
 function hoodie(c){
-  c.save();c.scale(.31,.31);c.translate(-192,-495);
-  // Exclude the arms and crossed legs in the static pose.
-  c.beginPath();c.moveTo(0,0);c.lineTo(420,0);c.lineTo(420,246);
-  c.lineTo(306,250);c.quadraticCurveTo(326,270,308,321);c.lineTo(284,367);
-  c.lineTo(283,414);c.lineTo(301,455);c.lineTo(278,510);
-  c.lineTo(168,498);c.lineTo(108,458);c.lineTo(105,407);
-  c.lineTo(101,300);c.quadraticCurveTo(102,268,132,255);
-  c.lineTo(0,241);c.closePath();c.clip();
+  // Portrait coordinates are in the 420 x 887 guide. Fill under the pocket
+  // where the stationary wrist and thumb used to cross the jacket.
+  c.save();
+  c.beginPath();c.moveTo(126,199);c.lineTo(123,150);c.lineTo(148,1);
+  c.lineTo(314,1);c.lineTo(348,200);c.quadraticCurveTo(377,225,369,287);
+  c.quadraticCurveTo(368,368,357,459);
+  c.lineTo(268,456);c.lineTo(249,468);c.lineTo(155,456);
+  c.lineTo(158,353);c.lineTo(146,269);c.closePath();c.clip();
   c.drawImage(portrait,0,0);
+  c.beginPath();c.moveTo(145,355);c.lineTo(168,367);
+  c.quadraticCurveTo(170,418,222,429);c.lineTo(260,459);
+  c.lineTo(241,486);c.lineTo(142,470);c.closePath();
+  c.fillStyle=fade(c,359,99,['#071645','#01103b','#0c2b72','#051237']);c.fill();
   c.restore();
 }
+
+// One grid move is one step. Only the advancing foot leaves the ground.
+// Teach Billy to Walk supplies its own simulated foot positions instead.
+export function stepPose(travel){
+  const phase=travel%1, swing=Math.floor(travel)%2, reach=.26*cos(PI*phase);
+  const feet=[[-reach,.13*sin(PI*phase)],[reach,0]];
+  if(swing)feet.reverse();
+  return {feet,phase,tilt:.035};
+}
+
 export function paintBilly(c,x,floorY,scale=1,pose={}){
-  const {feet=[[-.27,0],[.31,.07]],tilt=0,phase=.42}=pose;
+  const {feet=[[.16,0],[-.16,0]],tilt=0,phase=0}=pose;
   c.save();c.translate(x,floorY);c.scale(scale,scale);c.lineCap='round';
   c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
-  const hip=-87-3*sin(PI*phase)+22*abs(tilt);
+  const hip=pose.feet ? -88-3*sin(PI*phase)+22*abs(tilt) : -90.5;
   oval(c,4,1,44,4,'#02061594');
   if(!portrait?.naturalWidth){
     c.fillStyle='#fff';c.font='bold 16px sans-serif';c.textAlign='center';
@@ -107,10 +132,11 @@ export function paintBilly(c,x,floorY,scale=1,pose={}){
   oval(c,0,hip+1,25,17,'#11111f');
   jeans(c,1,feet[1],hip);
   c.translate(0,hip);c.rotate(tilt+.025);
-  const arm=Math.max(-.85,Math.min(.85,(feet[0][0]-feet[1][0])*1.55));
-  sleeve(c,0,-arm,tilt);
+  const swing=!pose.feet?0:Math.max(-.68,Math.min(.68,(feet[1][0]-feet[0][0])*1.12));
+  c.scale(.29,.29);c.translate(-242,-456);
+  sleeve(c,false,-swing-.20);
   hoodie(c);
-  sleeve(c,1,arm,tilt);
+  sleeve(c,true,swing+.12);
   c.restore();
 }
 export function paint(c,p,inspect,gust){

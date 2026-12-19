@@ -1,8 +1,8 @@
 import { copyText } from './clipboard.js';
-import { previewCards } from './mission-art.js?v=family2';
+import { previewCards } from './mission-art.js?v=stride1';
 
 const catalog = {
-  loophole: { title: 'Loophole Bot', tone: 4, next: 'sculptor', load: () => import('./loophole.js?v=family2') },
+  loophole: { title: 'Loophole Bot', tone: 4, next: 'sculptor', load: () => import('./loophole.js?v=stride1') },
   sculptor: { title: 'Static Sculptor', tone: 3, next: 'pixel', load: () => import('./sculptor.js?v=1') },
   pixel: { title: 'Pixel Sabotage', tone: 1, next: 'mountain', load: () => import('./pixel.js?v=2') },
   mountain: { title: 'Blind Mountain', tone: 1, next: 'compass', load: () => import('./mountain.js?v=1') },
@@ -11,7 +11,7 @@ const catalog = {
   hand: { title: 'Fool the Hand', tone: 1, next: 'racing', load: () => import('./sorter.js?v=family2') },
   racing: { title: 'Neural Racing', tone: 2, next: 'sketch', load: () => import('./racing.js?v=3') },
   sketch: { title: 'Sketch Sense', tone: 3, next: 'walk', load: () => import('./sketch.js?v=family2') },
-  walk: { title: 'Teach Billy to Walk', tone: 4, next: 'playground', load: () => import('./walk.js?v=family2') },
+  walk: { title: 'Teach Billy to Walk', tone: 4, next: 'playground', load: () => import('./walk.js?v=stride1') },
   playground: { title: 'AI Playground', tone: 1, next: 'duel', load: () => import('./playground.js?v=1') },
   duel: { title: 'Human vs. AI', tone: 2, next: 'loophole', load: () => import('./duel.js?v=1') },
 };
@@ -54,7 +54,7 @@ export function initMissions({motion, sound, effect = () => {}, toggleSound, onC
   async function share(entry,trigger) {
     trigger.setAttribute('aria-busy','true');
     try {
-      const {openResultCard} = await import('./mission-cards.js?v=family2');
+      const {openResultCard} = await import('./mission-cards.js?v=stride1');
       if (!trigger.closest('dialog[open]') || trigger.closest('[hidden]')) return;
       openResultCard({...entry,title:catalog[entry.id].title,
         onShare: action => track('share',entry.id,action)});
