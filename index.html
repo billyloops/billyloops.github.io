@@ -56,8 +56,8 @@
     <link rel="icon" type="image/svg+xml" href="assets/loop-icon.svg" />
     <meta name="theme-color" content="#070910" />
     <link rel="preload" href="assets/fonts/fraunces-italic-subset.ttf?v=play1" as="font" type="font/ttf" crossorigin />
-    <link rel="modulepreload" href="assets/main.js?v=stride1" />
-    <link rel="modulepreload" href="assets/studio.js?v=family2" />
+    <link rel="modulepreload" href="assets/main.js?v=studio3" />
+    <link rel="modulepreload" href="assets/studio.js?v=studio3" />
     <link rel="modulepreload" href="assets/loop-art.js?v=cobalt1" />
     <link rel="modulepreload" href="assets/palm-loop.js?v=palm1" />
     <link rel="modulepreload" href="assets/quick-labs.js?v=missions4" />
@@ -93,7 +93,7 @@
     <link rel="stylesheet" href="assets/wave.css?v=2" />
     <link rel="stylesheet" href="assets/wave-two.css?v=1" />
     <link rel="stylesheet" href="assets/mission-cards.css?v=1" />
-    <link rel="stylesheet" href="assets/family.css?v=2" />
+    <link rel="stylesheet" href="assets/family.css?v=hero2" />
   </head>
   <body>
     <svg aria-hidden="true" width="0" height="0" style="position: absolute">
@@ -130,8 +130,7 @@
       <nav>
         <a href="#labs">All missions</a
         ><a href="#pulse"
-          ><svg aria-hidden="true"><use href="#pulseIcon" /></svg>AI Pulse</a
-        ><a href="#notes">Field notes</a>
+          ><svg aria-hidden="true"><use href="#pulseIcon" /></svg>AI Pulse</a>
       </nav>
       <div class="tools flex">
         <button id="soundToggle" title="Music and sound effects" class="tool tone" aria-pressed="false">
@@ -170,14 +169,22 @@
         <section id="hero" class="hero wrap" aria-labelledby="title">
           <div class="intro">
             <h1 id="title"><span class="first-line">Learn AI</span> <em>by playing.</em></h1>
-            <p class="deck">Can Billy score more points and still lose? Join Lumi in Loophole Bot and see how one small rule changes what AI learns.</p>
+            <p class="deck">Train a bot, test an AI driver, and see how small changes can shape what AI learns.</p>
             <div class="actions">
               <button class="pill primary" data-mission="loophole" aria-haspopup="dialog">
-                <svg aria-hidden="true"><use href="#play" /></svg>Play for free</button>
-              <a class="pill bare" href="#teach">For teachers <span aria-hidden="true">↓</span></a>
+                <svg aria-hidden="true"><use href="#play" /></svg>Start Playing Free</button>
+              <a class="pill lesson-link" href="#teach">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15" />
+                </svg><span><span class="explore-label">Explore </span>Classroom Lessons</span>
+              </a>
             </div>
+            <p class="loop-benefits"><span>Free games</span><span>No account required</span><span>Learn at your own pace</span></p>
           </div>
           <div class="family-stage">
+            <div class="learning-sparks" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
             <div class="scene" id="welcomeScene">
               <img id="titleBilly" src="assets/billy-loop.webp" fetchpriority="high" width="1280" height="720"
                 alt="Billy holds a glowing infinity loop above his palm." />
@@ -396,14 +403,6 @@
           <a class="pulse-feed-link" href="/feed.json">Read the latest scan as JSON</a>
         </div>
       </section>
-
-      <section class="studio notes" id="notes" tabindex="-1">
-        <h2>Billy’s field notes</h2>
-        <div class="noteGrid">
-          <div class="noteTabs" id="noteTabs" role="group" aria-label="Choose field note"></div>
-          <article id="note" class="noteCopy" aria-live="polite"></article>
-        </div>
-      </section>
     </main>
     <footer class="studio foot flex spread">
       <a class="mark" href="#top"
@@ -469,8 +468,7 @@
         <button class="x" aria-label="Close settings" data-dismiss>×</button>
       </div>
       <div class="navbox">
-        <a href="#labs">Experiments</a><a href="#pulse">AI Pulse</a><a href="#notes">Field notes</a
-        ><button id="prefSignal">Current Signal</button><button id="prefBounce">Hidden bounce</button
+        <a href="#labs">Experiments</a><a href="#pulse">AI Pulse</a><button id="prefSignal">Current Signal</button><button id="prefBounce">Hidden bounce</button
         ><button id="prefBook">My notebook</button><button id="prefStats">Play stats &amp; privacy</button><button id="prefSearch">Search commands</button>
       </div>
       <label class="menuLine">Music <small>Pocket Mix · 116 BPM</small><input type="checkbox" id="music" /></label>
@@ -1160,6 +1158,6 @@
     </dialog>
 
     <div id="toast" role="status" aria-live="polite" class="toast"></div>
-    <script type="module" src="assets/main.js?v=stride1"></script>
+    <script type="module" src="assets/main.js?v=studio3"></script>
   </body>
 </html>

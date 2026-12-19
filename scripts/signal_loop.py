@@ -467,7 +467,7 @@ def build_llms_txt(signal: dict, pulse: dict | None = None) -> str:
 - [Forger vs. Detective](https://billyloops.com/#mission=forger) — Train two rivals to copy a collection of holographic stamps. Keep all four designs alive.
 
 ## Quick experiments
-- [Pick an experiment](https://billyloops.com/#labs) or read [Billy’s field notes](https://billyloops.com/#notes).
+- [Pick an experiment](https://billyloops.com/#labs).
 - [Try the swarm challenge](https://billyloops.com/#challenge=swarm-v1.0.46). Change spacing and see how many bots cross the gap in four seconds. Saved results stay in this browser.
 
 ## Interactive AI Labs (Zero-Dependency Browser Experiments)
@@ -490,7 +490,7 @@ def build_agent_card(signal: dict, pulse: dict | None = None) -> dict:
         "version": "1.1",
         "name": "Billy Loops",
         "tagline": "AI you can play with.",
-        "description": "Six guided missions, five quick experiments, full AI and robotics labs, weekly swarm challenges, field notes and the 24h AI Pulse.",
+        "description": "Six guided missions, five quick experiments, full AI and robotics labs, weekly swarm challenges and the 24h AI Pulse.",
         "url": "https://billyloops.com/",
         "endpoints": {
             "llms_txt": "https://billyloops.com/llms.txt",

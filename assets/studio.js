@@ -324,38 +324,41 @@ export function initStudio({ onQuick, openFull, openFullBook, openSignal, notify
     else wake();
   });
   document.addEventListener('close', wake, true);
-  by('noteTabs').innerHTML = labs
-    .map((l, i) => '<button style="--tint:' + colors[i] + '">' + l[0] + '</button>')
-    .join('');
-  function noteAt(i) {
-    all('#noteTabs button').forEach((b, k) => b.setAttribute('aria-pressed', k === i));
-    by('note').style.setProperty('--tint', colors[i]);
-    by('note').innerHTML =
-      '<span class="tag">' +
-      labs[i][0] +
-      ' lab</span><h3>' +
-      labs[i][2] +
-      '</h3><p>' +
-      labs[i][3] +
-      '</p><a class="pill ghost small" href="' +
-      base +
-      labs[i][1] +
-      '">Open full lab</a>';
+  const noteTabs = by('noteTabs');
+  if (noteTabs && by('note')) {
+    noteTabs.innerHTML = labs
+      .map((l, i) => '<button style="--tint:' + colors[i] + '">' + l[0] + '</button>')
+      .join('');
+    function noteAt(i) {
+      all('#noteTabs button').forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+      by('note').style.setProperty('--tint', colors[i]);
+      by('note').innerHTML =
+        '<span class="tag">' +
+        labs[i][0] +
+        ' lab</span><h3>' +
+        labs[i][2] +
+        '</h3><p>' +
+        labs[i][3] +
+        '</p><a class="pill ghost small" href="' +
+        base +
+        labs[i][1] +
+        '">Open full lab</a>';
+    }
+    by('note').addEventListener('click', (event) => {
+      const link = event.target.closest('a');
+      if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      openFull(link.hash.slice(5), link);
+    });
+    all('#noteTabs button').forEach(
+      (b, i) =>
+        (b.onclick = () => {
+          noteAt(i);
+          mixer.ping(i);
+        })
+    );
+    noteAt(0);
   }
-  by('note').addEventListener('click', (event) => {
-    const link = event.target.closest('a');
-    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    openFull(link.hash.slice(5), link);
-  });
-  all('#noteTabs button').forEach(
-    (b, i) =>
-      (b.onclick = () => {
-        noteAt(i);
-        mixer.ping(i);
-      })
-  );
-  noteAt(0);
   function showBook() {
     closeMenu();
     const rows = by('runs');
