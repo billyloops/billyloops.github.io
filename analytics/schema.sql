@@ -4,3 +4,54 @@ CREATE TABLE IF NOT EXISTS daily (
   n INTEGER NOT NULL,
   PRIMARY KEY(day,code)
 ) WITHOUT ROWID;
+
+-- A second cleanup path when a new day/code arrives after a missed cron run.
+CREATE TRIGGER IF NOT EXISTS trim_daily AFTER INSERT ON daily
+BEGIN
+  DELETE FROM daily WHERE day < date('now','-29 days');
+END;
+
+-- Only aggregate counts, no second copy of events. Empty dates read as zero.
+CREATE VIEW IF NOT EXISTS owner_daily AS
+WITH RECURSIVE calendar(day) AS (
+  SELECT date('now')
+  UNION ALL
+  SELECT date(day,'-1 day') FROM calendar WHERE day > date('now','-29 days')
+), actions AS (
+  SELECT day, substr(code,instr(code,'/')+1) AS action, n FROM daily
+  WHERE day BETWEEN date('now','-29 days') AND date('now')
+    AND (code GLOB 'compact/*' OR code GLOB 'wide/*') AND n > 0
+)
+SELECT calendar.day AS day,
+  sum(CASE WHEN action IN ('visit/first','visit/return') THEN n ELSE 0 END) AS visits,
+  sum(CASE WHEN action GLOB 'launch/*' THEN n ELSE 0 END) AS launches,
+  sum(CASE WHEN action GLOB 'complete/*' THEN n ELSE 0 END) AS completions,
+  sum(CASE WHEN action='lesson/hero' THEN n ELSE 0 END) AS lesson_clicks,
+  sum(CASE WHEN action IN ('classful/home','classful/game') THEN n ELSE 0 END) AS classful_clicks,
+  sum(CASE WHEN action='classful/home' THEN n ELSE 0 END) AS from_lesson,
+  sum(CASE WHEN action='classful/game' THEN n ELSE 0 END) AS from_game,
+  sum(CASE WHEN action='launch/loophole' THEN n ELSE 0 END) AS bot_launches,
+  sum(CASE WHEN action='complete/loophole' THEN n ELSE 0 END) AS bot_completions
+FROM calendar LEFT JOIN actions USING(day)
+GROUP BY calendar.day ORDER BY calendar.day DESC;
+
+-- Short rows keep the private Studio view readable on a laptop.
+CREATE VIEW IF NOT EXISTS owner_dashboard AS
+WITH metrics(id,label) AS (VALUES
+  (1,'Website visits'), (2,'Game launches'), (3,'Game completions'),
+  (4,'Classroom lesson clicks'), (5,'Classful clicks'),
+  (6,'From lesson card'), (7,'From game panel'),
+  (8,'Loophole Bot launches'), (9,'Loophole Bot completions')
+), series AS (
+  SELECT id, label, day, CASE id
+    WHEN 1 THEN visits WHEN 2 THEN launches WHEN 3 THEN completions
+    WHEN 4 THEN lesson_clicks WHEN 5 THEN classful_clicks
+    WHEN 6 THEN from_lesson WHEN 7 THEN from_game
+    WHEN 8 THEN bot_launches WHEN 9 THEN bot_completions END AS n
+  FROM owner_daily CROSS JOIN metrics
+)
+SELECT label AS "Opted-in activity",
+  sum(CASE WHEN day = date('now') THEN n ELSE 0 END) AS "Today UTC",
+  sum(CASE WHEN day >= date('now','-6 days') THEN n ELSE 0 END) AS "Last 7 days",
+  sum(n) AS "Last 30 days"
+FROM series GROUP BY id,label ORDER BY id;
