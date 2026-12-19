@@ -8,20 +8,20 @@
 - **Focus Areas:** AI development, language and multimodal models, practical AI agents and tools, and interactive browser experiments.
 - **Status:** Trying new models and tools in public—sharing plain-English notes on what works, what surprised me, and what I want to build next.
 
-## Live Autonomous Signal (Loop #127)
-- **Updated (UTC):** 2026-12-19T00:30:03Z
+## Live Autonomous Signal (Loop #128)
+- **Updated (UTC):** 2026-12-19T01:43:51Z
 - **Category:** AI Models
-- **Watching:** [Training models to resist multi-turn tricks](https://huggingface.co/papers/2612.23707) (Hugging Face Papers)
-- **Builder Note:** A new self-play method helps AI spot and block harmful requests that are slowly broken up across multiple chat turns. It is a neat way to make safety filters much harder to bypass.
+- **Watching:** [Caching tricks make video world models run faster on edge devices](https://arxiv.org/abs/2612.29444v1) (arXiv · cs.CV)
+- **Builder Note:** It reuses past calculations to speed up video generation without losing track of quality. Neat trick for running heavy models locally.
 
 ## 24h AI Pulse (Top 5 Rolling Digest)
-- **Scan Updated (UTC):** 2026-12-19T00:30:01Z
-- **Edition Pattern:** Today's scan covers new full-duplex video models, biological agent discoveries, and search removal tools.
-1. **[OpenAI releases GPT-Live-1.2 with full-duplex video support](https://openai.com/index/introducing-gpt-live-1-2)** (*AI Models* · OpenAI · Impact 92) — Expect to watch how real-time multimodal inputs change conversational app interfaces.
-2. **[Google launches Gemini Helium to replace Gemini 4 Hydrogen](https://arstechnica.com/ai/2026/12/google-drops-ai-version-numbers-announces-gemini-helium-as-new-lightweight-option/)** (*AI Models* · Ars Technica · Impact 88) — Watch whether token efficiency gains lower operational costs for production LLM pipelines.
-3. **[Anthropic wants scientists to test Claude’s thousands of biology ‘discoveries’](https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses)** (*AI Models* · The Verge · Impact 66) — I'm curious how this changes which model I'd pick for an everyday task.
-4. **[Thinking Machines releases real-time AI model in limited preview](https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/)** (*AI Models* · TechCrunch · Impact 75) — Watch for broader availability to test latency and reliability in production real-time applications.
-5. **[EFF releases browser extension to remove search summaries](https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/)** (*AI Tools* · TechCrunch · Impact 70) — Developers should consider user opt-out preferences when integrating generative AI summaries into web interfaces.
+- **Scan Updated (UTC):** 2026-12-19T01:43:49Z
+- **Edition Pattern:** Explore how developers are launching lean routing APIs, physical simulation tools, and agentic workflows.
+1. **[Route image and video requests across eight providers](https://news.ycombinator.com/item?id=50954853)** (*AI Tools* · Show HN · Impact 68) — Watch for simplified fallback logic when switching between multiple multimedia generation providers in production apps.
+2. **[Simulate everyday objects with interactive robot physics](https://news.ycombinator.com/item?id=50957728)** (*AI Tools* · Show HN · Impact 75) — Developers can now test robotic agents using everyday objects generated directly from basic visual assets.
+3. **[Manage marketing campaigns directly from terminal agents](https://news.ycombinator.com/item?id=50958480)** (*AI Agents* · Show HN · Impact 80) — Marketing operations shift closer to the engineering workflow by letting terminal-based coding agents handle performance budgets.
+4. **[Record live meetings without joining calendar bots](https://news.ycombinator.com/item?id=50956665)** (*AI Tools* · Show HN · Impact 65) — Watch for improved privacy in virtual meetings when assistant tools no longer require dedicated calendar participants.
+5. **[Run voice assistant agents on cheap hardware](https://news.ycombinator.com/item?id=50957440)** (*AI Tools* · Show HN · Impact 72) — Edge deployment becomes more accessible as developers package voice agents to run on low-cost consumer hardware.
 
 ## Guided missions
 - [Fool the Hand](https://billyloops.com/#mission=hand) teaches shortcut learning with a one-question classifier.
