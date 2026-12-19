@@ -1,6 +1,6 @@
 import {copyText} from './clipboard.js';
-import {drawMission} from './mission-art.js?v=family2';
-import {portraitReady} from './walk-art.js?v=family2';
+import {drawMission} from './mission-art.js?v=stride1';
+import {portraitReady} from './walk-art.js?v=stride1';
 
 // Keep challenge URLs independent of the current query, settings and notebook.
 const missions = {

@@ -1,4 +1,4 @@
-import {paintBilly} from './walk-art.js?v=family2';
+import {paintBilly,stepPose} from './walk-art.js?v=stride1';
 const {PI,sin,cos}=Math;
 export function dot(c,x,y,r,color){
   c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,PI*2);c.fill();
@@ -133,7 +133,7 @@ export function preview(c,id,t){
     const route=[[57,270],[164,270],[273,270],[377,270],[483,270],[593,270],[701,270],[812,270]];
     path(c,route,'#ffaa3980',15);path(c,route,'#ffe580',4);
     for(let i=0;i<4;i++)coin(c,146+180*i,192-33*sin(t*2+i),40,t+i);
-    flag(c,850,207,65);paintBilly(c,410+80*sin(t*2),303,.95,{phase:t%1,feet:[[-.3,.13*(1+sin(6*t))],[.3,.13*(1-sin(6*t))]]});
+    flag(c,850,207,65);paintBilly(c,410+80*sin(t*2),303,.95,stepPose(t*3));
   }else if(id==='sculptor'){
     c.translate(86,-36);c.scale(.83,.83);spaceArt(c,0,0,480,284+12*sin(t),t);
     for(let i=1;i<900;i++){

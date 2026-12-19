@@ -1,6 +1,6 @@
 import {initial,train,START,codeFor,readCode,courses} from './loophole-model.js';
-import {paintBilly,portraitReady} from './walk-art.js?v=family2';
-import {dot,rect,coin,glow,flag,sky} from './wave-art.js?v=family2';
+import {paintBilly,portraitReady,stepPose} from './walk-art.js?v=stride1';
+import {dot,rect,coin,glow,flag,sky} from './wave-art.js?v=stride1';
 import {btn,knob,stage} from './wave.js';
 const xy=i=>[95+i%8*110,110+Math.floor(i/8)*104];
 const arrows=['→','↓','←','↑'];
@@ -73,7 +73,7 @@ export function mount(root,api){
       x=u+(x-u)*f;y=v+(y-v)*f-13*Math.sin(Math.PI*f);
     }
     glow(c,x,y,77,'#569aff8e');
-    paintBilly(c,x,y+39,.53,{tilt:active ? .075*Math.sin(t*6) : 0,phase:t%1,feet:[[-.29,.09*(1+Math.sin(t*6))],[.29,.09*(1-Math.sin(t*6))]]});
+    paintBilly(c,x,y+39,.53,active&&result&&index ? stepPose(travel) : undefined);
     if(!scan&&!active&&result&&index===result.path.length-1){
       const msg=result.won?'Made it!':result.farming?'Free coins forever!':'Going in circles…';
       const pos=Math.max(154,Math.min(x,806)),top=y>170?y-142:y+59;

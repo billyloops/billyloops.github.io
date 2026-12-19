@@ -1,5 +1,5 @@
 import {poseAt,trial,trainer} from './walk-model.js';
-import {paint,portraitReady} from './walk-art.js?v=family2';
+import {paint,portraitReady} from './walk-art.js?v=stride1';
 
 const titles={
   play:['First steps at sunset.','Help Billy walk 4 meters in 16 steps. Each generation keeps the best stride.'],
