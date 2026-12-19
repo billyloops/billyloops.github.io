@@ -1,85 +1,109 @@
 {
-  "updated_at": "2026-12-18T23:18:58Z",
-  "next_scan_at": "2026-12-19T00:00:00Z",
-  "edition_theme": "today's scan covers new developer tools ranging from unified media routers to agentic marketing and meeting assistants.",
+  "updated_at": "2026-12-19T00:30:01Z",
+  "next_scan_at": "2026-12-19T01:00:00Z",
+  "edition_theme": "Today's scan covers new full-duplex video models, biological agent discoveries, and search removal tools.",
   "stories": [
     {
       "rank": 1,
-      "category": "AI Tools",
-      "headline": "Show HN: Pixel Router, one API for image and video models across 8 providers",
-      "what_happened": "Show HN: Pixel Router, one API for image and video models across 8 providers.",
-      "why_it_matters": "The question for me is where this fits into a real project and how much setup it takes.",
-      "impact_score": 67,
-      "lab_prompt": "To put an AI tool to work on pixel Router, one API for image and video models across 8 providers, a developer checks",
-      "accent": "emerald",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50954853",
-      "published_at": "2026-12-18T17:53:11Z",
-      "age_hours": 5.4297
+      "headline": "OpenAI releases GPT-Live-1.2 with full-duplex video support",
+      "what_happened": "OpenAI introduced GPT-Live-1.2, bringing full-duplex video to ChatGPT and its API. According to the company, it sees shared video while listening and responding in real time.",
+      "why_it_matters": "Expect to watch how real-time multimodal inputs change conversational app interfaces.",
+      "category": "AI Models",
+      "impact_score": 92,
+      "lab_prompt": "Demonstrate how a multimodal language model processes simultaneous video and audio streams by",
+      "accent": "cobalt",
+      "status": "new",
+      "source_name": "OpenAI",
+      "source_url": "https://openai.com/index/introducing-gpt-live-1-2",
+      "published_at": "2026-12-18T08:00:00Z",
+      "age_hours": 16.5002
     },
     {
       "rank": 2,
-      "category": "AI Industry",
-      "headline": "Show HN: Rumio Assets, the physics layer for SIM-ready objects",
-      "what_happened": "Meet your AI physicist.",
-      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 66,
-      "lab_prompt": "As teams respond to show HN: Rumio Assets, the physics layer for SIM-ready objects, developers watch",
-      "accent": "amber",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50957728",
-      "published_at": "2026-12-18T21:41:34Z",
-      "age_hours": 1.6233
+      "headline": "Google launches Gemini Helium to replace Gemini 4 Hydrogen",
+      "what_happened": "Google released Gemini Helium, which Ars Technica reported replaces the month-old Gemini 4 Hydrogen. The new model reportedly outclasses Hydrogen while using fewer tokens.",
+      "why_it_matters": "Watch whether token efficiency gains lower operational costs for production LLM pipelines.",
+      "category": "AI Models",
+      "impact_score": 88,
+      "lab_prompt": "Compare the token efficiency and output quality of Gemini Helium against older models by",
+      "accent": "cobalt",
+      "status": "new",
+      "source_name": "Ars Technica",
+      "source_url": "https://arstechnica.com/ai/2026/12/google-drops-ai-version-numbers-announces-gemini-helium-as-new-lightweight-option/",
+      "published_at": "2026-12-18T16:33:45Z",
+      "age_hours": 7.9377
     },
     {
       "rank": 3,
       "category": "AI Models",
-      "headline": "Show HN: Distribution Factory – Manage Ad Campaigns from Claude Code or Codex",
-      "what_happened": "Hi HN, I'm Saad the CEO and founder of TelosPlatforms and AI infrastructure company.",
+      "headline": "Anthropic wants scientists to test Claude’s thousands of biology ‘discoveries’",
+      "what_happened": "Anthropic says its Claude AI agents have generated \"tens of thousands\" of potential discoveries in biology.",
       "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
       "impact_score": 66,
-      "lab_prompt": "When a language model handles manage Ad Campaigns from Claude Code or Codex, the next token depends on",
+      "lab_prompt": "When a language model handles anthropic wants scientists to test Claude’s thousands of biology, the next token depends on",
       "accent": "cobalt",
       "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50958480",
-      "published_at": "2026-12-18T22:44:37Z",
-      "age_hours": 0.5725
+      "source_name": "The Verge",
+      "source_url": "https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses",
+      "published_at": "2026-12-18T13:00:03Z",
+      "age_hours": 11.4994,
+      "media": {
+        "page": "https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses",
+        "slides": [
+          {
+            "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/STKB364_CLAUDE_2_C_96d15c-3.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
+          }
+        ]
+      }
     },
     {
       "rank": 4,
-      "headline": "assist meetings in real time without bots",
-      "what_happened": "Peeky was shared on Hacker News as a real-time ai assistant designed for meetings. The developer notes it functions without requiring an automated bot to join the call.",
-      "why_it_matters": "watch for client-side meeting assistants replacing traditional recording bots that require meeting permission.",
-      "category": "AI Tools",
-      "impact_score": 62,
-      "lab_prompt": "capture system audio locally to generate real-time meeting transcription summaries without inviting an external participant by",
-      "accent": "emerald",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50956665",
-      "published_at": "2026-12-18T20:07:28Z",
-      "age_hours": 3.1916
+      "headline": "Thinking Machines releases real-time AI model in limited preview",
+      "what_happened": "TechCrunch reported that Thinking Machines delivered its anticipated real-time AI model in a limited preview following a bumpy year.",
+      "why_it_matters": "Watch for broader availability to test latency and reliability in production real-time applications.",
+      "category": "AI Models",
+      "impact_score": 75,
+      "lab_prompt": "Simulate a real-time streaming response architecture for a language model by writing a function that",
+      "accent": "cobalt",
+      "status": "new",
+      "source_name": "TechCrunch",
+      "source_url": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/",
+      "published_at": "2026-12-18T01:32:25Z",
+      "age_hours": 22.96,
+      "media": {
+        "page": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/",
+        "slides": [
+          {
+            "url": "https://techcrunch.com/wp-content/uploads/2025/04/GettyImages-1730510668.jpg?resize=1200,800"
+          }
+        ]
+      }
     },
     {
       "rank": 5,
-      "headline": "run voice ai agents on cheap hardware",
-      "what_happened": "Niblings was shared on Hacker News as a voice ai agent running on a twenty-nine dollar puck. It operates similarly to existing voice tools like Muse Charm on low-cost hardware.",
-      "why_it_matters": "watch for edge voice agents deployed on affordable hardware configurations instead of cloud infrastructure.",
+      "headline": "EFF releases browser extension to remove search summaries",
+      "what_happened": "The Electronic Frontier Foundation called on Google to let users turn off AI in Search and introduced a free browser extension that removes AI summaries from Google and Bing.",
+      "why_it_matters": "Developers should consider user opt-out preferences when integrating generative AI summaries into web interfaces.",
       "category": "AI Tools",
-      "impact_score": 64,
-      "lab_prompt": "configure a low-cost hardware puck to stream audio input directly to a local voice ai agent model by",
+      "impact_score": 70,
+      "lab_prompt": "Write a content script parser that detects and strips synthetic search summaries from web pages by",
       "accent": "emerald",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50957440",
-      "published_at": "2026-12-18T21:19:07Z",
-      "age_hours": 1.9975
+      "status": "new",
+      "source_name": "TechCrunch",
+      "source_url": "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/",
+      "published_at": "2026-12-18T22:19:44Z",
+      "age_hours": 2.1713,
+      "media": {
+        "page": "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/",
+        "slides": [
+          {
+            "url": "https://techcrunch.com/wp-content/uploads/2019/10/google-search-app-ios.jpg?resize=1200,644"
+          }
+        ]
+      }
     }
   ],
   "meta": {
-    "source_hash": "60c1ceaab6c376a87bc3a5f076e840ed238c4f8ed58ea9f57cb8cf24b77c81ef"
+    "source_hash": "3ecef5997b86ff1b5866ccad3134e7f76204d06cf465f6c6d77d900aa56ebdff"
   }
 }

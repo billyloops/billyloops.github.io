@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-19T00:30:01Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "OpenAI releases GPT-Live-1.2 with full-duplex video support",
+          "what_happened": "OpenAI introduced GPT-Live-1.2, bringing full-duplex video to ChatGPT and its API. According to the company, it sees shared video while listening and responding in real time.",
+          "why_it_matters": "Expect to watch how real-time multimodal inputs change conversational app interfaces.",
+          "source_name": "OpenAI",
+          "lab_prompt": "Demonstrate how a multimodal language model processes simultaneous video and audio streams by",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 92,
+          "source_url": "https://openai.com/index/introducing-gpt-live-1-2",
+          "published_at": "2026-12-18T08:00:00Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Google launches Gemini Helium to replace Gemini 4 Hydrogen",
+          "what_happened": "Google released Gemini Helium, which Ars Technica reported replaces the month-old Gemini 4 Hydrogen. The new model reportedly outclasses Hydrogen while using fewer tokens.",
+          "why_it_matters": "Watch whether token efficiency gains lower operational costs for production LLM pipelines.",
+          "source_name": "Ars Technica",
+          "lab_prompt": "Compare the token efficiency and output quality of Gemini Helium against older models by",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 88,
+          "source_url": "https://arstechnica.com/ai/2026/12/google-drops-ai-version-numbers-announces-gemini-helium-as-new-lightweight-option/",
+          "published_at": "2026-12-18T16:33:45Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Anthropic wants scientists to test Claude’s thousands of biology ‘discoveries’",
+          "what_happened": "Anthropic says its Claude AI agents have generated \"tens of thousands\" of potential discoveries in biology.",
+          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
+          "source_name": "The Verge",
+          "lab_prompt": "When a language model handles anthropic wants scientists to test Claude’s thousands of biology, the next token depends on",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 66,
+          "source_url": "https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses",
+          "published_at": "2026-12-18T13:00:03Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Thinking Machines releases real-time AI model in limited preview",
+          "what_happened": "TechCrunch reported that Thinking Machines delivered its anticipated real-time AI model in a limited preview following a bumpy year.",
+          "why_it_matters": "Watch for broader availability to test latency and reliability in production real-time applications.",
+          "source_name": "TechCrunch",
+          "lab_prompt": "Simulate a real-time streaming response architecture for a language model by writing a function that",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 75,
+          "source_url": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/",
+          "published_at": "2026-12-18T01:32:25Z"
+        },
+        {
+          "rank": 5,
+          "headline": "EFF releases browser extension to remove search summaries",
+          "what_happened": "The Electronic Frontier Foundation called on Google to let users turn off AI in Search and introduced a free browser extension that removes AI summaries from Google and Bing.",
+          "why_it_matters": "Developers should consider user opt-out preferences when integrating generative AI summaries into web interfaces.",
+          "source_name": "TechCrunch",
+          "lab_prompt": "Write a content script parser that detects and strips synthetic search summaries from web pages by",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/",
+          "published_at": "2026-12-18T22:19:44Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-18T23:18:58Z",
       "stories": [
         {

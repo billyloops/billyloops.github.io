@@ -8,20 +8,20 @@
 - **Focus Areas:** AI development, language and multimodal models, practical AI agents and tools, and interactive browser experiments.
 - **Status:** Trying new models and tools in public—sharing plain-English notes on what works, what surprised me, and what I want to build next.
 
-## Live Autonomous Signal (Loop #126)
-- **Updated (UTC):** 2026-12-18T23:19:00Z
+## Live Autonomous Signal (Loop #127)
+- **Updated (UTC):** 2026-12-19T00:30:03Z
 - **Category:** AI Models
-- **Watching:** [Turning AI internal features into clear boolean rules](https://arxiv.org/abs/2612.29416v1) (arXiv · cs.LG)
-- **Builder Note:** It maps what AI internal concepts actually mean in context. Worth watching for better ways to read how models think.
+- **Watching:** [Training models to resist multi-turn tricks](https://huggingface.co/papers/2612.23707) (Hugging Face Papers)
+- **Builder Note:** A new self-play method helps AI spot and block harmful requests that are slowly broken up across multiple chat turns. It is a neat way to make safety filters much harder to bypass.
 
 ## 24h AI Pulse (Top 5 Rolling Digest)
-- **Scan Updated (UTC):** 2026-12-18T23:18:58Z
-- **Edition Pattern:** today's scan covers new developer tools ranging from unified media routers to agentic marketing and meeting assistants.
-1. **[Show HN: Pixel Router, one API for image and video models across 8 providers](https://news.ycombinator.com/item?id=50954853)** (*AI Tools* · Show HN · Impact 67) — The question for me is where this fits into a real project and how much setup it takes.
-2. **[Show HN: Rumio Assets, the physics layer for SIM-ready objects](https://news.ycombinator.com/item?id=50957728)** (*AI Industry* · Show HN · Impact 66) — I'm watching for what changes for people paying for, building with, or relying on these tools.
-3. **[Show HN: Distribution Factory – Manage Ad Campaigns from Claude Code or Codex](https://news.ycombinator.com/item?id=50958480)** (*AI Models* · Show HN · Impact 66) — I'm curious how this changes which model I'd pick for an everyday task.
-4. **[assist meetings in real time without bots](https://news.ycombinator.com/item?id=50956665)** (*AI Tools* · Show HN · Impact 62) — watch for client-side meeting assistants replacing traditional recording bots that require meeting permission.
-5. **[run voice ai agents on cheap hardware](https://news.ycombinator.com/item?id=50957440)** (*AI Tools* · Show HN · Impact 64) — watch for edge voice agents deployed on affordable hardware configurations instead of cloud infrastructure.
+- **Scan Updated (UTC):** 2026-12-19T00:30:01Z
+- **Edition Pattern:** Today's scan covers new full-duplex video models, biological agent discoveries, and search removal tools.
+1. **[OpenAI releases GPT-Live-1.2 with full-duplex video support](https://openai.com/index/introducing-gpt-live-1-2)** (*AI Models* · OpenAI · Impact 92) — Expect to watch how real-time multimodal inputs change conversational app interfaces.
+2. **[Google launches Gemini Helium to replace Gemini 4 Hydrogen](https://arstechnica.com/ai/2026/12/google-drops-ai-version-numbers-announces-gemini-helium-as-new-lightweight-option/)** (*AI Models* · Ars Technica · Impact 88) — Watch whether token efficiency gains lower operational costs for production LLM pipelines.
+3. **[Anthropic wants scientists to test Claude’s thousands of biology ‘discoveries’](https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses)** (*AI Models* · The Verge · Impact 66) — I'm curious how this changes which model I'd pick for an everyday task.
+4. **[Thinking Machines releases real-time AI model in limited preview](https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/)** (*AI Models* · TechCrunch · Impact 75) — Watch for broader availability to test latency and reliability in production real-time applications.
+5. **[EFF releases browser extension to remove search summaries](https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/)** (*AI Tools* · TechCrunch · Impact 70) — Developers should consider user opt-out preferences when integrating generative AI summaries into web interfaces.
 
 ## Guided missions
 - [Fool the Hand](https://billyloops.com/#mission=hand) teaches shortcut learning with a one-question classifier.

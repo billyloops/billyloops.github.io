@@ -1,5 +1,15 @@
 [
   {
+    "loop_number": 127,
+    "updated_at": "2026-12-19T00:30:03Z",
+    "category": "AI Models",
+    "headline": "Training models to resist multi-turn tricks",
+    "builder_note": "A new self-play method helps AI spot and block harmful requests that are slowly broken up across multiple chat turns. It is a neat way to make safety filters much harder to bypass.",
+    "source_label": "Hugging Face Papers",
+    "source_url": "https://huggingface.co/papers/2612.23707",
+    "engine": "gemini-2-pass-loop"
+  },
+  {
     "loop_number": 126,
     "updated_at": "2026-12-18T23:19:00Z",
     "category": "AI Models",
@@ -287,16 +297,6 @@
     "builder_note": "It adds an external memory to language models so they can remember past info without needing extra training. Neat way to keep context efficient.",
     "source_label": "Hugging Face Papers",
     "source_url": "https://huggingface.co/papers/2612.27029",
-    "engine": "gemini-2-pass-loop"
-  },
-  {
-    "loop_number": 97,
-    "updated_at": "2026-12-17T16:29:04Z",
-    "category": "AI Models",
-    "headline": "Isolates twelve different music stems from a single song",
-    "builder_note": "This audio model splits stereo recordings into twelve distinct instrument tracks instead of just four. It is a neat approach to detailed audio separation.",
-    "source_label": "arXiv · cs.SD",
-    "source_url": "https://arxiv.org/abs/2612.27220v1",
     "engine": "gemini-2-pass-loop"
   }
 ]
