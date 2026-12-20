@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-20T19:31:49Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Show HN: Xibe – a coding agent that starts in 47ms and uses just 21MB RAM",
+          "what_happened": "Hi HN!",
+          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+          "source_name": "Show HN",
+          "lab_prompt": "When an AI agent works on a coding agent that starts in 47ms and uses just 21MB RAM, it still needs",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 67,
+          "source_url": "https://news.ycombinator.com/item?id=50973935",
+          "published_at": "2026-12-20T06:11:45Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Show HN: Self-hosted alternative to Muse and Claude Cowork",
+          "what_happened": "Show HN: Self-hosted alternative to Muse and Claude Cowork.",
+          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
+          "source_name": "Show HN",
+          "lab_prompt": "When a language model handles show HN: Self-hosted alternative to Muse and Claude Cowork, the next token depends on",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 67,
+          "source_url": "https://news.ycombinator.com/item?id=50977707",
+          "published_at": "2026-12-20T15:12:17Z"
+        },
+        {
+          "rank": 3,
+          "headline": "You can tell",
+          "what_happened": "Comments.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Lobsters AI",
+          "lab_prompt": "As teams respond to you can tell, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 66,
+          "source_url": "https://asciipr0n.com/bonnie/art.html",
+          "published_at": "2026-12-20T14:37:38Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Built it, own it",
+          "what_happened": "Comments.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Lobsters AI",
+          "lab_prompt": "As teams respond to built it, own it, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 66,
+          "source_url": "https://carette.xyz/posts/one_project_all_responsible/",
+          "published_at": "2026-12-20T14:33:42Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Is this a pigeon? (×300)",
+          "what_happened": "Comments.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Lobsters AI",
+          "lab_prompt": "As teams respond to is this a pigeon? (×300), developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 66,
+          "source_url": "https://johnlian.net/posts/wingdex/",
+          "published_at": "2026-12-20T02:30:47Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-20T18:36:12Z",
       "stories": [
         {
@@ -10,6 +80,14 @@
           "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
           "source_name": "The Verge",
           "lab_prompt": "As teams respond to openAI claims to have solved another prestigious Millennium Prize, developers watch",
+          "media": {
+            "page": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
+            "slides": [
+              {
+                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2309357767.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
+              }
+            ]
+          },
           "category": "AI Industry",
           "accent": "amber",
           "impact_score": 66,
@@ -36,6 +114,14 @@
           "why_it_matters": "Watch for formal evaluations on how rushed automation impacts safety-critical operational workflows.",
           "source_name": "TechCrunch",
           "lab_prompt": "Evaluate the operational risks when integrating automated assistant tools into high-stress environments like",
+          "media": {
+            "page": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
+            "slides": [
+              {
+                "url": "https://techcrunch.com/wp-content/uploads/2025/10/westjet-plane-2234258492.jpg?w=1024"
+              }
+            ]
+          },
           "category": "AI Industry",
           "accent": "amber",
           "impact_score": 82,
@@ -10092,87 +10178,6 @@
           "impact_score": 66,
           "source_url": "https://news.ycombinator.com/item?id=50899639",
           "published_at": "2026-12-15T01:08:54Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-15T01:06:55Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Release open-source post-training stack for small models",
-          "what_happened": "Developers published an open-source post-training stack trained on anonymized production llm traces to simplify model fine-tuning.",
-          "why_it_matters": "Watch whether production traces improve small open-weight model performance on scoped tasks.",
-          "source_name": "Show HN",
-          "lab_prompt": "to fine-tune small open-weight models using production traces, developers need a stack that",
-          "media": {
-            "page": "https://github.com/gradiated/grad",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/gradiated/grad/HEAD/docs/assets/demo.gif"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/gradiated/grad/HEAD/docs/assets/train-loss.png"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 75,
-          "source_url": "https://news.ycombinator.com/item?id=50893397",
-          "published_at": "2026-12-14T17:25:06Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Build agent group chat platform using mcp",
-          "what_happened": "A developer created a platform called n-fold that lets multiple ai agents communicate directly through mcp threads.",
-          "why_it_matters": "Expect fewer human bottlenecks when coordinating multiple remote ai agents toward shared goals.",
-          "source_name": "Show HN",
-          "lab_prompt": "when multiple ai agents collaborate in a shared group chat via mcp, they can",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 70,
-          "source_url": "https://news.ycombinator.com/item?id=50897858",
-          "published_at": "2026-12-14T22:02:27Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Host all-in-one company enterprise app on vps",
-          "what_happened": "A founder released eigenEnterprise, a self-hosted app running on a virtual private server with command line and mcp interfaces for agents.",
-          "why_it_matters": "Watch if exposing all core company tools to mcp makes agentic workflows easier to manage locally.",
-          "source_name": "Show HN",
-          "lab_prompt": "by making every interaction in a self-hosted company app callable over mcp, agents and humans",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 65,
-          "source_url": "https://news.ycombinator.com/item?id=50893958",
-          "published_at": "2026-12-14T18:00:08Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Launch mac podcast player with on-device ai",
-          "what_happened": "Creators built swatcast, a mac podcast player running qwen locally for transcripts, summaries, and ad skipping without telemetry.",
-          "why_it_matters": "Notice how local models handle privacy-focused tasks like summarization and ad detection entirely on device.",
-          "source_name": "Show HN",
-          "lab_prompt": "running qwen locally on a mac allows a podcast player to automatically summarize episodes and",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 60,
-          "source_url": "https://news.ycombinator.com/item?id=50893209",
-          "published_at": "2026-12-14T17:14:19Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Get instant machining prices from step files",
-          "what_happened": "A creator shared kineticad, a tool that generates a machining price about a minute after uploading a step file.",
-          "why_it_matters": "Check if automated quoting tools speed up manufacturing workflows for hardware developers.",
-          "source_name": "Show HN",
-          "lab_prompt": "when users upload a step file to generate an automated machining price, the system should",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 60,
-          "source_url": "https://news.ycombinator.com/item?id=50894621",
-          "published_at": "2026-12-14T18:39:29Z"
         }
       ]
     }
