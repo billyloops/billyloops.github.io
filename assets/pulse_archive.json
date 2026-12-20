@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-20T04:28:51Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Lock down AI agents with a zero-network guard",
+          "what_happened": "A developer published Aura version 0.3.0 on NPM as a deterministic, zero-network guard for AI agents.",
+          "why_it_matters": "Watch whether deterministic local guards become standard for restricting autonomous agent network calls.",
+          "source_name": "Show HN",
+          "lab_prompt": "Write a security rule that blocks an AI agent from making any outbound network requests during",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=50968071",
+          "published_at": "2026-12-19T18:05:19Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Redact personal data using a new open model",
+          "what_happened": "A creator shared a Show HN post for PII Detector, an MIT-licensed model built to redact personal data.",
+          "why_it_matters": "Developers can now integrate a dedicated open-source model to handle personal information redaction locally.",
+          "source_name": "Show HN",
+          "lab_prompt": "Create a regex pattern and local function that identifies and redacts phone numbers from",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=50970455",
+          "published_at": "2026-12-19T21:39:07Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Turn plain-language tasks into local sandbox apps",
+          "what_happened": "A developer introduced CapyRun on Show HN to turn plain-language instructions into local, sandboxed AI applications.",
+          "why_it_matters": "Watch for simpler ways to prototype small single-purpose software utilities directly from text prompts.",
+          "source_name": "Show HN",
+          "lab_prompt": "Translate this user prompt into a secure configuration for a local sandboxed application runner that",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=50973385",
+          "published_at": "2026-12-20T04:15:15Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Build mobile app back ends with agent harnesses",
+          "what_happened": "An open-source agent harness for mobile app back ends was shared on Hacker News as a version one release.",
+          "why_it_matters": "Mobile developers gain a specialized harness tailored to consumer app priorities rather than coding assistants.",
+          "source_name": "Show HN",
+          "lab_prompt": "Define the state machine and tool-use loop for a mobile consumer app agent handling",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=50971829",
+          "published_at": "2026-12-20T00:07:45Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Secure AI code with SoC approval gateways",
+          "what_happened": "VeriLine launched on Show HN to provide SoC approval and LLM gateway attestation specifically for AI-generated code.",
+          "why_it_matters": "Teams gain a mechanism to verify and gate machine-written code against hardware-level security approvals.",
+          "source_name": "Show HN",
+          "lab_prompt": "Write a validation check that verifies an LLM-generated code snippet against system-on-chip security",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 71,
+          "source_url": "https://news.ycombinator.com/item?id=50969600",
+          "published_at": "2026-12-19T20:13:15Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-20T03:28:33Z",
       "stories": [
         {
@@ -10,6 +80,14 @@
           "why_it_matters": "Watch whether deterministic network isolation becomes a standard security layer for autonomous agent runtimes.",
           "source_name": "Show HN",
           "lab_prompt": "write a security guard function that blocks all outbound network requests from an AI agent unless",
+          "media": {
+            "page": "https://github.com/kate8382/AURA",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/kate8382/AURA/HEAD/assets/banner_1.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 72,
@@ -23,6 +101,14 @@
           "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
           "source_name": "Show HN",
           "lab_prompt": "When an AI agent works on show HN: Agent Harness for Mobile App Back Ends, Open Source, it still needs",
+          "media": {
+            "page": "https://github.com/odtboun/app-harness",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/odtboun/app-harness/HEAD/docs/assets/cover.png"
+              }
+            ]
+          },
           "category": "AI Agents",
           "accent": "cyan",
           "impact_score": 66,
@@ -49,6 +135,14 @@
           "why_it_matters": "Developers can use deceptive proxies to evaluate how autonomous pentesting agents handle misleading reconnaissance data.",
           "source_name": "Show HN",
           "lab_prompt": "configure a proxy interceptor that detects AI penetration testing probes and responds dynamically with realistic fake",
+          "media": {
+            "page": "https://github.com/manifold-security/chicane",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/manifold-security/chicane/HEAD/docs/assets/demo.gif"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 74,
@@ -62,6 +156,14 @@
           "why_it_matters": "Teams can integrate open-source PII models locally to strip sensitive user information before processing.",
           "source_name": "Show HN",
           "lab_prompt": "build a preprocessing pipeline using a lightweight model to scan text and redact all personally identifiable",
+          "media": {
+            "page": "https://github.com/arsentev-ai/piiranha-alternative-detect-personal-information",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/arsentev-ai/piiranha-alternative-detect-personal-information/HEAD/assets/banner.png"
+              }
+            ]
+          },
           "category": "AI Models",
           "accent": "cobalt",
           "impact_score": 73,
@@ -10124,93 +10226,6 @@
           "impact_score": 65,
           "source_url": "https://news.ycombinator.com/item?id=50879120",
           "published_at": "2026-12-13T17:50:26Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-13T22:54:43Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: Open-source CAD for AI agents, generates assembly instruction videos",
-          "what_happened": "Hi HN, I've been working on open-source CAD for a few years (oh boy is this a rabbit hole), but what happened in the last two months is absolutely insane.",
-          "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on open-source CAD for AI agents, generates assembly instruction videos, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50878382",
-          "published_at": "2026-12-13T16:38:01Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Show HN: ShipSite – agentic, headless web hosting",
-          "what_happened": "ShipSite is a static web host built for agents as the primary user interface.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on show HN: ShipSite – agentic, headless web hosting, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 81,
-          "source_url": "https://news.ycombinator.com/item?id=50880598",
-          "published_at": "2026-12-13T20:16:18Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Manage IT service desks with open-source AI agents",
-          "what_happened": "A developer published Provost, an open-source IT service desk built specifically for AI agents. The project was submitted to Hacker News as a show-and-tell release.",
-          "why_it_matters": "IT support infrastructure is shifting toward native agent integration rather than human-first dashboards.",
-          "source_name": "Show HN",
-          "lab_prompt": "Build an IT service desk workflow that automatically routes incoming support tickets to",
-          "media": {
-            "page": "https://github.com/vizentro-labs/provost",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/vizentro-labs/provost/HEAD/docs/images/queue.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/vizentro-labs/provost/HEAD/docs/images/portal.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/vizentro-labs/provost/HEAD/docs/images/form.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/vizentro-labs/provost/HEAD/docs/images/dashboard.png"
-              }
-            ]
-          },
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 65,
-          "source_url": "https://news.ycombinator.com/item?id=50879120",
-          "published_at": "2026-12-13T17:50:26Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Show HN: Pointy – Point at anything on your Mac and ask your GPT or Claude",
-          "what_happened": "Pointy is a Mac app that let's use your own AI right on your screen, without need to open chat application for it.",
-          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
-          "source_name": "Show HN",
-          "lab_prompt": "When a language model handles point at anything on your Mac and ask your GPT or Claude, the next token depends on",
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 66,
-          "source_url": "https://news.ycombinator.com/item?id=50879007",
-          "published_at": "2026-12-13T17:37:32Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Assist system operations with native macOS AI tools",
-          "what_happened": "A developer shared Ponter, described as an all-hands AI assistant designed for macOS. The project was submitted to Hacker News as an early-stage open release.",
-          "why_it_matters": "Watch for operating systems incorporating deeper, native multi-purpose AI assistant layers out of the box.",
-          "source_name": "Show HN",
-          "lab_prompt": "Design an all-hands system assistant for macOS that can execute terminal commands",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 68,
-          "source_url": "https://news.ycombinator.com/item?id=50882383",
-          "published_at": "2026-12-13T22:41:12Z"
         }
       ]
     }
