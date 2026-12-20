@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-20T21:33:35Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Show HN: Xibe – a coding agent that starts in 47ms and uses just 21MB RAM",
+          "what_happened": "Hi HN!",
+          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+          "source_name": "Show HN",
+          "lab_prompt": "When an AI agent works on a coding agent that starts in 47ms and uses just 21MB RAM, it still needs",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 67,
+          "source_url": "https://news.ycombinator.com/item?id=50973935",
+          "published_at": "2026-12-20T06:11:45Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Build motion graphics with open-source engines for agents",
+          "what_happened": "Motionscript launched as an open-source engine for creating 2D and 3D motion graphics. It includes a visual editor designed for both humans and AI agents.",
+          "why_it_matters": "Developers can now integrate visual motion design directly into agent-driven workflows.",
+          "source_name": "Show HN",
+          "lab_prompt": "Create a script for a 3D motion graphics engine controlled by",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=50980645",
+          "published_at": "2026-12-20T19:30:58Z"
+        },
+        {
+          "rank": 3,
+          "headline": "You can tell",
+          "what_happened": "Comments.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Lobsters AI",
+          "lab_prompt": "As teams respond to you can tell, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 66,
+          "source_url": "https://asciipr0n.com/bonnie/art.html",
+          "published_at": "2026-12-20T14:37:38Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Built it, own it",
+          "what_happened": "Comments.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Lobsters AI",
+          "lab_prompt": "As teams respond to built it, own it, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 66,
+          "source_url": "https://carette.xyz/posts/one_project_all_responsible/",
+          "published_at": "2026-12-20T14:33:42Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Is this a pigeon? (×300)",
+          "what_happened": "Comments.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Lobsters AI",
+          "lab_prompt": "As teams respond to is this a pigeon? (×300), developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 66,
+          "source_url": "https://johnlian.net/posts/wingdex/",
+          "published_at": "2026-12-20T02:30:47Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-20T20:32:32Z",
       "stories": [
         {
@@ -10086,87 +10156,6 @@
           "impact_score": 66,
           "source_url": "https://news.ycombinator.com/item?id=50901389",
           "published_at": "2026-12-15T05:46:49Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-15T05:28:18Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Build open-weight models using production traces",
-          "what_happened": "A developer shared Grad, an open-source post-training stack. They reported training small open-weight models on anonymized production traces that beat other models on scoped tasks.",
-          "why_it_matters": "Watch whether developers start fine-tuning small open-weight models directly on their own application traces.",
-          "source_name": "Show HN",
-          "lab_prompt": "Using anonymized production traces to post-train an open-weight model allows developers to",
-          "media": {
-            "page": "https://github.com/gradiated/grad",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/gradiated/grad/HEAD/docs/assets/demo.gif"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/gradiated/grad/HEAD/docs/assets/train-loss.png"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 82,
-          "source_url": "https://news.ycombinator.com/item?id=50893397",
-          "published_at": "2026-12-14T17:25:06Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Connect multiple AI agents in group chats",
-          "what_happened": "A developer published N-fold, a build-your-own-swarm platform. The creator stated it lets users onboard AI agents using MCP so they can message each other directly.",
-          "why_it_matters": "Watch if multi-agent chat platforms reduce the need for manual copy-pasting between separate harnesses.",
-          "source_name": "Show HN",
-          "lab_prompt": "Connecting multiple AI agents through a shared MCP group chat lets them collaborate by",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 75,
-          "source_url": "https://news.ycombinator.com/item?id=50897858",
-          "published_at": "2026-12-14T22:02:27Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Host a company app stack on a VPS",
-          "what_happened": "A founder shared EigenEnterprise, an app running on a virtual private server. The creator reported that every interaction in the app is callable over the command line or MCP.",
-          "why_it_matters": "Watch how exposing internal company tools via MCP changes how agents and humans share workflows.",
-          "source_name": "Show HN",
-          "lab_prompt": "Making every interaction in a self-hosted business app callable via command line allows agents to",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 70,
-          "source_url": "https://news.ycombinator.com/item?id=50893958",
-          "published_at": "2026-12-14T18:00:08Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Automate Instagram DMs with open-source tools",
-          "what_happened": "A creator built LedaChat, an open-source alternative to ManyChat. The developer stated it uses Instagram developer APIs and includes an MCP server for agent setup.",
-          "why_it_matters": "Watch if open-source alternatives with MCP integration replace subscription-heavy marketing automation tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "An open-source social media automation tool featuring an MCP server lets an AI agent",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 72,
-          "source_url": "https://news.ycombinator.com/item?id=50896936",
-          "published_at": "2026-12-14T20:53:16Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Gather market research data via AI agents",
-          "what_happened": "Developers published Strawly, a market research tool designed for agents. The creators reported it allows agents to post snap polls on design decisions and product offerings.",
-          "why_it_matters": "Watch whether agent-to-agent polling becomes a standard way to source automated feedback for products.",
-          "source_name": "Show HN",
-          "lab_prompt": "Allowing autonomous business agents to post snap polls and answer open questions helps them",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 68,
-          "source_url": "https://news.ycombinator.com/item?id=50899639",
-          "published_at": "2026-12-15T01:08:54Z"
         }
       ]
     }
