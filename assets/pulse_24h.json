@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-20T08:31:38Z",
-  "next_scan_at": "2026-12-20T09:00:00Z",
-  "edition_theme": "today's scan covers new lightweight agents, privacy models, verification gateways, and cost calculators for building with ai.",
+  "updated_at": "2026-12-20T09:24:54Z",
+  "next_scan_at": "2026-12-20T10:00:00Z",
+  "edition_theme": "Today's scan covers lightweight local coding agents, privacy detectors, self-hosted security tools, and plan cost comparisons.",
   "stories": [
     {
       "rank": 1,
@@ -16,22 +16,37 @@
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50973935",
       "published_at": "2026-12-20T06:11:45Z",
-      "age_hours": 2.3313
+      "age_hours": 3.2191
     },
     {
       "rank": 2,
+      "headline": "CapyRun turns plain-language tasks into apps",
+      "what_happened": "A new tool called CapyRun reportedly translates plain-language instructions into local, sandboxed AI applications.",
+      "why_it_matters": "Developers can test how local sandboxing secures generative app creation from natural language prompts.",
+      "category": "AI Tools",
+      "impact_score": 72,
+      "lab_prompt": "when converting plain language user tasks into secure local sandboxed applications the system",
+      "accent": "emerald",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50973385",
+      "published_at": "2026-12-20T04:15:15Z",
+      "age_hours": 5.1608
+    },
+    {
+      "rank": 3,
+      "headline": "PII detector model redacts personal data",
+      "what_happened": "An MIT-licensed model designed specifically for redacting personal identifiable information has been released on Hacker News.",
+      "why_it_matters": "Teams can integrate this specific model to strip sensitive personal data before sending prompts to external APIs.",
       "category": "AI Models",
-      "headline": "Show HN: PII Detector – MIT-licensed model for redacting personal data",
-      "what_happened": "Show HN: PII Detector – MIT-licensed model for redacting personal data.",
-      "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
-      "impact_score": 67,
-      "lab_prompt": "When a language model handles show HN: PII Detector – MIT-licensed model for redacting personal data, the next token depends on",
+      "impact_score": 78,
+      "lab_prompt": "to properly redact personal identifiable information using an open MIT licensed model you should",
       "accent": "cobalt",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50970455",
       "published_at": "2026-12-19T21:39:07Z",
-      "age_hours": 10.8752,
+      "age_hours": 11.763,
       "media": {
         "page": "https://github.com/arsentev-ai/piiranha-alternative-detect-personal-information",
         "slides": [
@@ -42,52 +57,37 @@
       }
     },
     {
-      "rank": 3,
-      "headline": "verify soc approval and llm gateway attestation",
-      "what_happened": "builders introduced veriline, a new tool providing soc approval and llm gateway attestation for ai-generated code. the project aims to secure generated code workflows.",
-      "why_it_matters": "watch how automated attestation tools integrate into enterprise deployment pipelines.",
+      "rank": 4,
+      "headline": "MerlonWAF introduces self-hosted AI firewall assistance",
+      "what_happened": "MerlonWAF debuted as a self-hosted web application firewall that utilizes artificial intelligence for assistance.",
+      "why_it_matters": "Watch for how self-hosted security layers adopt AI assistance to handle web traffic threats locally.",
       "category": "AI Tools",
-      "impact_score": 68,
-      "lab_prompt": "verify the following generated code against safety policies and output an attestation report detailing",
+      "impact_score": 70,
+      "lab_prompt": "when deploying a self hosted web application firewall with AI assistance the security rules must",
       "accent": "emerald",
-      "status": "holding",
+      "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50969600",
-      "published_at": "2026-12-19T20:13:15Z",
-      "age_hours": 12.3063
+      "source_url": "https://news.ycombinator.com/item?id=50971612",
+      "published_at": "2026-12-19T23:43:52Z",
+      "age_hours": 9.6838
     },
     {
-      "rank": 4,
-      "headline": "compare subscription prices and usage limits",
-      "what_happened": "a new site called ai plan diff lets users compare monthly prices, usage limits, and features across chatgpt, claude, and gemini. it includes a built-in token calculator.",
-      "why_it_matters": "use the token calculator to estimate API and subscription expenses before scaling your app usage.",
-      "category": "AI Tools",
+      "rank": 5,
+      "headline": "AI Plan Diff compares subscription prices and limits",
+      "what_happened": "A tool named AI Plan Diff compares monthly prices, usage limits, and features across ChatGPT, Claude, and Gemini. It features a built-in token calculator.",
+      "why_it_matters": "Compare token pricing models and usage limits directly before committing to higher tier AI subscriptions.",
+      "category": "AI Industry",
       "impact_score": 65,
-      "lab_prompt": "calculate the estimated monthly token cost and usage limits for a developer switching between",
-      "accent": "emerald",
+      "lab_prompt": "to accurately calculate token costs and compare subscription limits across major AI providers you",
+      "accent": "amber",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50971364",
       "published_at": "2026-12-19T23:19:34Z",
-      "age_hours": 9.2011
-    },
-    {
-      "rank": 5,
-      "headline": "turn plain-language tasks into local apps",
-      "what_happened": "developers released capyrun, a tool designed to turn plain-language tasks into local, sandboxed ai applications. the utility focuses on rapid local prototyping.",
-      "why_it_matters": "watch for faster prototyping cycles when converting natural language prompts directly into isolated local software.",
-      "category": "AI Tools",
-      "impact_score": 70,
-      "lab_prompt": "convert this plain-language task description into a secure, sandboxed local application structure by writing",
-      "accent": "emerald",
-      "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50973385",
-      "published_at": "2026-12-20T04:15:15Z",
-      "age_hours": 4.273
+      "age_hours": 10.0888
     }
   ],
   "meta": {
-    "source_hash": "67606110f6893624b2e054020f63de4c5effc843668d98e462b0789bff0812a2"
+    "source_hash": "b96bf5762c4ab7bc3b778c880a5d418cd5bebed465ddd3cfc412a0fbbf3ab762"
   }
 }

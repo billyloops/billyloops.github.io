@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-20T09:24:54Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Show HN: Xibe – a coding agent that starts in 47ms and uses just 21MB RAM",
+          "what_happened": "Hi HN!",
+          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+          "source_name": "Show HN",
+          "lab_prompt": "When an AI agent works on a coding agent that starts in 47ms and uses just 21MB RAM, it still needs",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 66,
+          "source_url": "https://news.ycombinator.com/item?id=50973935",
+          "published_at": "2026-12-20T06:11:45Z"
+        },
+        {
+          "rank": 2,
+          "headline": "CapyRun turns plain-language tasks into apps",
+          "what_happened": "A new tool called CapyRun reportedly translates plain-language instructions into local, sandboxed AI applications.",
+          "why_it_matters": "Developers can test how local sandboxing secures generative app creation from natural language prompts.",
+          "source_name": "Show HN",
+          "lab_prompt": "when converting plain language user tasks into secure local sandboxed applications the system",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=50973385",
+          "published_at": "2026-12-20T04:15:15Z"
+        },
+        {
+          "rank": 3,
+          "headline": "PII detector model redacts personal data",
+          "what_happened": "An MIT-licensed model designed specifically for redacting personal identifiable information has been released on Hacker News.",
+          "why_it_matters": "Teams can integrate this specific model to strip sensitive personal data before sending prompts to external APIs.",
+          "source_name": "Show HN",
+          "lab_prompt": "to properly redact personal identifiable information using an open MIT licensed model you should",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 78,
+          "source_url": "https://news.ycombinator.com/item?id=50970455",
+          "published_at": "2026-12-19T21:39:07Z"
+        },
+        {
+          "rank": 4,
+          "headline": "MerlonWAF introduces self-hosted AI firewall assistance",
+          "what_happened": "MerlonWAF debuted as a self-hosted web application firewall that utilizes artificial intelligence for assistance.",
+          "why_it_matters": "Watch for how self-hosted security layers adopt AI assistance to handle web traffic threats locally.",
+          "source_name": "Show HN",
+          "lab_prompt": "when deploying a self hosted web application firewall with AI assistance the security rules must",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=50971612",
+          "published_at": "2026-12-19T23:43:52Z"
+        },
+        {
+          "rank": 5,
+          "headline": "AI Plan Diff compares subscription prices and limits",
+          "what_happened": "A tool named AI Plan Diff compares monthly prices, usage limits, and features across ChatGPT, Claude, and Gemini. It features a built-in token calculator.",
+          "why_it_matters": "Compare token pricing models and usage limits directly before committing to higher tier AI subscriptions.",
+          "source_name": "Show HN",
+          "lab_prompt": "to accurately calculate token costs and compare subscription limits across major AI providers you",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=50971364",
+          "published_at": "2026-12-19T23:19:34Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-20T08:31:38Z",
       "stories": [
         {
@@ -23,6 +93,14 @@
           "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
           "source_name": "Show HN",
           "lab_prompt": "When a language model handles show HN: PII Detector – MIT-licensed model for redacting personal data, the next token depends on",
+          "media": {
+            "page": "https://github.com/arsentev-ai/piiranha-alternative-detect-personal-information",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/arsentev-ai/piiranha-alternative-detect-personal-information/HEAD/assets/banner.png"
+              }
+            ]
+          },
           "category": "AI Models",
           "accent": "cobalt",
           "impact_score": 67,
@@ -10170,76 +10248,6 @@
           "impact_score": 68,
           "source_url": "https://news.ycombinator.com/item?id=50884807",
           "published_at": "2026-12-14T03:35:34Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-14T05:35:35Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: ShipSite – agentic, headless web hosting",
-          "what_happened": "ShipSite is a static web host built for agents as the primary user interface.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on show HN: ShipSite – agentic, headless web hosting, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 81,
-          "source_url": "https://news.ycombinator.com/item?id=50880598",
-          "published_at": "2026-12-13T20:16:18Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Build local 2D and 3D diagramming tool for agents",
-          "what_happened": "Superglass was introduced as a local diagramming tool supporting 2D and 3D layers, nested exploding diagrams, and CLI or model context protocol access for software agents.",
-          "why_it_matters": "Watch whether multi-layered spatial tools improve how coding agents navigate complex software architectures.",
-          "source_name": "Show HN",
-          "lab_prompt": "To configure a local diagramming environment with command-line tools for multi-layered architecture",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 68,
-          "source_url": "https://news.ycombinator.com/item?id=50882732",
-          "published_at": "2026-12-13T23:15:13Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Track screen activity locally to give coding agents context",
-          "what_happened": "The creator of Taset Neo built an open-source tool that reads on-screen text, keeps it encrypted locally, and lets coding agents search it to understand past user activity.",
-          "why_it_matters": "Watch how local screen-reading utilities alter privacy considerations for automated development assistants.",
-          "source_name": "Show HN",
-          "lab_prompt": "To let a coding assistant search encrypted screen text histories for contextual problem solving",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 70,
-          "source_url": "https://news.ycombinator.com/item?id=50883577",
-          "published_at": "2026-12-14T00:54:55Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Package code tracing tools built mostly through vibe coding",
-          "what_happened": "A developer released Mict, a Nix package bundle for tracking large codebases and controlling network connections, noting that most of the code was implemented via vibe coding.",
-          "why_it_matters": "Watch how non-professional developers leverage package bundles to manage large repositories built with AI.",
-          "source_name": "Show HN",
-          "lab_prompt": "To manage large codebases and network controls using a packaged bundle of development tools",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 60,
-          "source_url": "https://news.ycombinator.com/item?id=50884807",
-          "published_at": "2026-12-14T03:35:34Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Show HN: An interactive guide to how GPUs are made",
-          "what_happened": "I used AI chips to help me understand AI chips As an AI researcher, I work with AI every day, but I feel so removed from the actual chips that power everything.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to show HN: An interactive guide to how GPUs are made, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50883791",
-          "published_at": "2026-12-14T01:21:59Z"
         }
       ]
     }
