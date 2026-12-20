@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-20T02:26:10Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Open source a mobile app agent harness",
+          "what_happened": "A developer released an open-source v1 harness designed specifically for building agents and AI features into mobile consumer app back ends.",
+          "why_it_matters": "Watch for whether specialized mobile harnesses replace desktop coding loops for app back ends.",
+          "source_name": "Show HN",
+          "lab_prompt": "To build an AI agent harness tailored specifically for mobile app back ends, start by",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=50971829",
+          "published_at": "2026-12-20T00:07:45Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Release a deterministic guard for AI agents",
+          "what_happened": "A developer published Aura version 0.3.0 on NPM as a deterministic, zero-network guard intended for AI agents.",
+          "why_it_matters": "Developers can test zero-network guards to restrict agent traffic during local execution.",
+          "source_name": "Show HN",
+          "lab_prompt": "To implement a deterministic and zero-network guard for securing AI agents, you should configure",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=50968071",
+          "published_at": "2026-12-19T18:05:19Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Build a gateway attestation tool for code",
+          "what_happened": "A Show HN project called VeriLine was shared, offering SoC approval and LLM gateway attestation for AI generated code.",
+          "why_it_matters": "Teams can evaluate gateway attestation utilities to audit automated code generation steps.",
+          "source_name": "Show HN",
+          "lab_prompt": "To verify system-on-chip approvals and LLM gateway attestation for AI code outputs, the system must check",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=50969600",
+          "published_at": "2026-12-19T20:13:15Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Publish an MIT licensed personal data detector",
+          "what_happened": "An MIT-licensed model named PII Detector was posted to Hacker News for redacting personal data.",
+          "why_it_matters": "Developers can integrate open models to handle sensitive personal information locally before sending payloads.",
+          "source_name": "Show HN",
+          "lab_prompt": "To automatically detect and redact personal identifiable information using an open model, the pipeline should",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=50970455",
+          "published_at": "2026-12-19T21:39:07Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Compare subscription prices and limits",
+          "what_happened": "A tool called AI Plan Diff was introduced to compare ChatGPT, Claude, and Gemini subscription prices, usage limits, and features alongside a token calculator.",
+          "why_it_matters": "Use the token calculator to forecast costs before committing to higher AI service tiers.",
+          "source_name": "Show HN",
+          "lab_prompt": "To compare monthly subscription prices and token usage limits across major AI models, developers should evaluate",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=50971364",
+          "published_at": "2026-12-19T23:19:34Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-20T01:38:26Z",
       "stories": [
         {
@@ -10,6 +80,14 @@
           "why_it_matters": "Watch for tighter security controls when running autonomous agents that need strict environment boundaries.",
           "source_name": "Show HN",
           "lab_prompt": "Configure an agent network guard that blocks all external requests except",
+          "media": {
+            "page": "https://github.com/kate8382/AURA",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/kate8382/AURA/HEAD/assets/banner_1.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 72,
@@ -23,6 +101,14 @@
           "why_it_matters": "Watch how security tooling adapts to deceive automated vulnerability scanners during audits.",
           "source_name": "Show HN",
           "lab_prompt": "Write a proxy response rule that intercepts unauthorized token requests and returns",
+          "media": {
+            "page": "https://github.com/manifold-security/chicane",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/manifold-security/chicane/HEAD/docs/assets/demo.gif"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 75,
@@ -36,6 +122,14 @@
           "why_it_matters": "Developers can integrate open source redaction models to handle privacy compliance locally.",
           "source_name": "Show HN",
           "lab_prompt": "Parse an incoming user prompt and replace all sensitive personal identifiers with",
+          "media": {
+            "page": "https://github.com/arsentev-ai/piiranha-alternative-detect-personal-information",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/arsentev-ai/piiranha-alternative-detect-personal-information/HEAD/assets/banner.png"
+              }
+            ]
+          },
           "category": "AI Models",
           "accent": "cobalt",
           "impact_score": 70,
@@ -49,6 +143,14 @@
           "why_it_matters": "Mobile consumer applications require different agent priorities than standard coding environments.",
           "source_name": "Show HN",
           "lab_prompt": "Structure a mobile app back end harness that delegates user intents to",
+          "media": {
+            "page": "https://github.com/odtboun/app-harness",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/odtboun/app-harness/HEAD/docs/assets/cover.png"
+              }
+            ]
+          },
           "category": "AI Agents",
           "accent": "cyan",
           "impact_score": 78,
@@ -10102,93 +10204,6 @@
           "impact_score": 74,
           "source_url": "https://news.ycombinator.com/item?id=50877091",
           "published_at": "2026-12-13T14:52:50Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-13T20:13:09Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: Open-source CAD for AI agents, generates assembly instruction videos",
-          "what_happened": "Hi HN, I've been working on open-source CAD for a few years (oh boy is this a rabbit hole), but what happened in the last two months is absolutely insane.",
-          "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on open-source CAD for AI agents, generates assembly instruction videos, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50878382",
-          "published_at": "2026-12-13T16:38:01Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Show HN: Pointy – Point at anything on your Mac and ask your GPT or Claude",
-          "what_happened": "Pointy is a Mac app that let's use your own AI right on your screen, without need to open chat application for it.",
-          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
-          "source_name": "Show HN",
-          "lab_prompt": "When a language model handles point at anything on your Mac and ask your GPT or Claude, the next token depends on",
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 66,
-          "source_url": "https://news.ycombinator.com/item?id=50879007",
-          "published_at": "2026-12-13T17:37:32Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Show HN: I built a fake $10M bank and asked AI agents to rob it",
-          "what_happened": "So I have been building Flit for the past 2 years because of an article I read about bank fraud in my home country, Nigeria.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on show HN: I built a fake $10M bank and asked AI agents to rob it, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50876390",
-          "published_at": "2026-12-13T13:53:10Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Lock files that autonomous coding agents execute automatically",
-          "what_happened": "A developer introduced Execlock, a lockfile utility designed specifically for the files that AI coding agents run automatically.",
-          "why_it_matters": "Watch for new dependency and file-locking mechanisms to manage autonomous coding agent actions.",
-          "source_name": "Show HN",
-          "lab_prompt": "To lock files that autonomous coding agents are allowed to execute automatically, developers can implement",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 68,
-          "source_url": "https://news.ycombinator.com/item?id=50877091",
-          "published_at": "2026-12-13T14:52:50Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Deploy open-source service desks built for AI agents",
-          "what_happened": "A developer released Provost, an open-source IT service desk specifically built to support AI agents.",
-          "why_it_matters": "Expect IT service desks to increasingly incorporate native interfaces for autonomous agent integration.",
-          "source_name": "Show HN",
-          "lab_prompt": "To set up an open-source IT service desk designed to handle requests from autonomous agents, you can",
-          "media": {
-            "page": "https://github.com/vizentro-labs/provost",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/vizentro-labs/provost/HEAD/docs/images/queue.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/vizentro-labs/provost/HEAD/docs/images/portal.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/vizentro-labs/provost/HEAD/docs/images/form.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/vizentro-labs/provost/HEAD/docs/images/dashboard.png"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 65,
-          "source_url": "https://news.ycombinator.com/item?id=50879120",
-          "published_at": "2026-12-13T17:50:26Z"
         }
       ]
     }

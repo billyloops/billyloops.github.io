@@ -1,91 +1,22 @@
 {
-  "updated_at": "2026-12-20T01:38:26Z",
-  "next_scan_at": "2026-12-20T02:00:00Z",
-  "edition_theme": "Developers share new open source guards, proxies, and harnesses for building secure and structured AI applications.",
+  "updated_at": "2026-12-20T02:26:10Z",
+  "next_scan_at": "2026-12-20T03:00:00Z",
+  "edition_theme": "Explore new open-source harnesses, PII detectors, and cost comparison utilities for building AI applications.",
   "stories": [
     {
       "rank": 1,
-      "headline": "Lock down AI agents using deterministic network guards",
-      "what_happened": "A developer published Aura v0.3.0 on NPM to serve as a deterministic, zero-network guard for AI agents.",
-      "why_it_matters": "Watch for tighter security controls when running autonomous agents that need strict environment boundaries.",
-      "category": "AI Tools",
-      "impact_score": 72,
-      "lab_prompt": "Configure an agent network guard that blocks all external requests except",
-      "accent": "emerald",
-      "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50968071",
-      "published_at": "2026-12-19T18:05:19Z",
-      "age_hours": 7.5519,
-      "media": {
-        "page": "https://github.com/kate8382/AURA",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/kate8382/AURA/HEAD/assets/banner_1.png"
-          }
-        ]
-      }
-    },
-    {
-      "rank": 2,
-      "headline": "Feed fake secrets to probing AI pentest agents",
-      "what_happened": "Show HN featured Chicane, a proxy tool designed to answer AI penetration testing agents with fake secrets.",
-      "why_it_matters": "Watch how security tooling adapts to deceive automated vulnerability scanners during audits.",
-      "category": "AI Tools",
-      "impact_score": 75,
-      "lab_prompt": "Write a proxy response rule that intercepts unauthorized token requests and returns",
-      "accent": "emerald",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50967734",
-      "published_at": "2026-12-19T17:37:37Z",
-      "age_hours": 8.0136,
-      "media": {
-        "page": "https://github.com/manifold-security/chicane",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/manifold-security/chicane/HEAD/docs/assets/demo.gif"
-          }
-        ]
-      }
-    },
-    {
-      "rank": 3,
-      "headline": "Redact personal data using MIT licensed detector models",
-      "what_happened": "An MIT-licensed model was released on Show HN specifically for detecting and redacting personal identifiable information.",
-      "why_it_matters": "Developers can integrate open source redaction models to handle privacy compliance locally.",
-      "category": "AI Models",
-      "impact_score": 70,
-      "lab_prompt": "Parse an incoming user prompt and replace all sensitive personal identifiers with",
-      "accent": "cobalt",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50970455",
-      "published_at": "2026-12-19T21:39:07Z",
-      "age_hours": 3.9886,
-      "media": {
-        "page": "https://github.com/arsentev-ai/piiranha-alternative-detect-personal-information",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/arsentev-ai/piiranha-alternative-detect-personal-information/HEAD/assets/banner.png"
-          }
-        ]
-      }
-    },
-    {
-      "rank": 4,
-      "headline": "Build mobile consumer apps with dedicated agent harnesses",
-      "what_happened": "A developer shared an open source v1 agent harness tailored for mobile app back ends to handle consumer AI features.",
-      "why_it_matters": "Mobile consumer applications require different agent priorities than standard coding environments.",
+      "headline": "Open source a mobile app agent harness",
+      "what_happened": "A developer released an open-source v1 harness designed specifically for building agents and AI features into mobile consumer app back ends.",
+      "why_it_matters": "Watch for whether specialized mobile harnesses replace desktop coding loops for app back ends.",
       "category": "AI Agents",
-      "impact_score": 78,
-      "lab_prompt": "Structure a mobile app back end harness that delegates user intents to",
+      "impact_score": 75,
+      "lab_prompt": "To build an AI agent harness tailored specifically for mobile app back ends, start by",
       "accent": "cyan",
-      "status": "new",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50971829",
       "published_at": "2026-12-20T00:07:45Z",
-      "age_hours": 1.5113,
+      "age_hours": 2.3069,
       "media": {
         "page": "https://github.com/odtboun/app-harness",
         "slides": [
@@ -96,22 +27,83 @@
       }
     },
     {
-      "rank": 5,
-      "headline": "Deploy self hosted web application firewalls with AI",
-      "what_happened": "MerlonWAF was introduced as a self-hosted web application firewall that incorporates AI assistance.",
-      "why_it_matters": "Self-hosted infrastructure can now leverage integrated machine learning assistance for traffic filtering.",
+      "rank": 2,
+      "headline": "Release a deterministic guard for AI agents",
+      "what_happened": "A developer published Aura version 0.3.0 on NPM as a deterministic, zero-network guard intended for AI agents.",
+      "why_it_matters": "Developers can test zero-network guards to restrict agent traffic during local execution.",
+      "category": "AI Tools",
+      "impact_score": 70,
+      "lab_prompt": "To implement a deterministic and zero-network guard for securing AI agents, you should configure",
+      "accent": "emerald",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50968071",
+      "published_at": "2026-12-19T18:05:19Z",
+      "age_hours": 8.3475,
+      "media": {
+        "page": "https://github.com/kate8382/AURA",
+        "slides": [
+          {
+            "url": "https://raw.githubusercontent.com/kate8382/AURA/HEAD/assets/banner_1.png"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 3,
+      "headline": "Build a gateway attestation tool for code",
+      "what_happened": "A Show HN project called VeriLine was shared, offering SoC approval and LLM gateway attestation for AI generated code.",
+      "why_it_matters": "Teams can evaluate gateway attestation utilities to audit automated code generation steps.",
       "category": "AI Tools",
       "impact_score": 68,
-      "lab_prompt": "Analyze incoming HTTP traffic payloads through an AI assistant to detect",
+      "lab_prompt": "To verify system-on-chip approvals and LLM gateway attestation for AI code outputs, the system must check",
       "accent": "emerald",
       "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50971612",
-      "published_at": "2026-12-19T23:43:52Z",
-      "age_hours": 1.9094
+      "source_url": "https://news.ycombinator.com/item?id=50969600",
+      "published_at": "2026-12-19T20:13:15Z",
+      "age_hours": 6.2152
+    },
+    {
+      "rank": 4,
+      "headline": "Publish an MIT licensed personal data detector",
+      "what_happened": "An MIT-licensed model named PII Detector was posted to Hacker News for redacting personal data.",
+      "why_it_matters": "Developers can integrate open models to handle sensitive personal information locally before sending payloads.",
+      "category": "AI Tools",
+      "impact_score": 72,
+      "lab_prompt": "To automatically detect and redact personal identifiable information using an open model, the pipeline should",
+      "accent": "emerald",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50970455",
+      "published_at": "2026-12-19T21:39:07Z",
+      "age_hours": 4.7841,
+      "media": {
+        "page": "https://github.com/arsentev-ai/piiranha-alternative-detect-personal-information",
+        "slides": [
+          {
+            "url": "https://raw.githubusercontent.com/arsentev-ai/piiranha-alternative-detect-personal-information/HEAD/assets/banner.png"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 5,
+      "headline": "Compare subscription prices and limits",
+      "what_happened": "A tool called AI Plan Diff was introduced to compare ChatGPT, Claude, and Gemini subscription prices, usage limits, and features alongside a token calculator.",
+      "why_it_matters": "Use the token calculator to forecast costs before committing to higher AI service tiers.",
+      "category": "AI Industry",
+      "impact_score": 65,
+      "lab_prompt": "To compare monthly subscription prices and token usage limits across major AI models, developers should evaluate",
+      "accent": "amber",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50971364",
+      "published_at": "2026-12-19T23:19:34Z",
+      "age_hours": 3.11
     }
   ],
   "meta": {
-    "source_hash": "8ac8ee8333fbb9420a95e2245304929bf66d103ec3b09afec0e3b67bfd58323f"
+    "source_hash": "0fa89dda318d650bbe6f669cfe7bedbe08553a1f58fb5d87d1dca0a22586fcb1"
   }
 }
