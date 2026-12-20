@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-20T08:31:38Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Show HN: Xibe – a coding agent that starts in 47ms and uses just 21MB RAM",
+          "what_happened": "Hi HN!",
+          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+          "source_name": "Show HN",
+          "lab_prompt": "When an AI agent works on a coding agent that starts in 47ms and uses just 21MB RAM, it still needs",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 66,
+          "source_url": "https://news.ycombinator.com/item?id=50973935",
+          "published_at": "2026-12-20T06:11:45Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Show HN: PII Detector – MIT-licensed model for redacting personal data",
+          "what_happened": "Show HN: PII Detector – MIT-licensed model for redacting personal data.",
+          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
+          "source_name": "Show HN",
+          "lab_prompt": "When a language model handles show HN: PII Detector – MIT-licensed model for redacting personal data, the next token depends on",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 67,
+          "source_url": "https://news.ycombinator.com/item?id=50970455",
+          "published_at": "2026-12-19T21:39:07Z"
+        },
+        {
+          "rank": 3,
+          "headline": "verify soc approval and llm gateway attestation",
+          "what_happened": "builders introduced veriline, a new tool providing soc approval and llm gateway attestation for ai-generated code. the project aims to secure generated code workflows.",
+          "why_it_matters": "watch how automated attestation tools integrate into enterprise deployment pipelines.",
+          "source_name": "Show HN",
+          "lab_prompt": "verify the following generated code against safety policies and output an attestation report detailing",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=50969600",
+          "published_at": "2026-12-19T20:13:15Z"
+        },
+        {
+          "rank": 4,
+          "headline": "compare subscription prices and usage limits",
+          "what_happened": "a new site called ai plan diff lets users compare monthly prices, usage limits, and features across chatgpt, claude, and gemini. it includes a built-in token calculator.",
+          "why_it_matters": "use the token calculator to estimate API and subscription expenses before scaling your app usage.",
+          "source_name": "Show HN",
+          "lab_prompt": "calculate the estimated monthly token cost and usage limits for a developer switching between",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=50971364",
+          "published_at": "2026-12-19T23:19:34Z"
+        },
+        {
+          "rank": 5,
+          "headline": "turn plain-language tasks into local apps",
+          "what_happened": "developers released capyrun, a tool designed to turn plain-language tasks into local, sandboxed ai applications. the utility focuses on rapid local prototyping.",
+          "why_it_matters": "watch for faster prototyping cycles when converting natural language prompts directly into isolated local software.",
+          "source_name": "Show HN",
+          "lab_prompt": "convert this plain-language task description into a secure, sandboxed local application structure by writing",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=50973385",
+          "published_at": "2026-12-20T04:15:15Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-20T07:40:38Z",
       "stories": [
         {
@@ -23,6 +93,14 @@
           "why_it_matters": "Test this model on local datasets to see if it simplifies compliance workflows without heavy cloud dependencies.",
           "source_name": "Show HN",
           "lab_prompt": "write a python script using an mit licensed model to redact personal data from user inputs",
+          "media": {
+            "page": "https://github.com/arsentev-ai/piiranha-alternative-detect-personal-information",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/arsentev-ai/piiranha-alternative-detect-personal-information/HEAD/assets/banner.png"
+              }
+            ]
+          },
           "category": "AI Models",
           "accent": "cobalt",
           "impact_score": 71,
@@ -62,6 +140,14 @@
           "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
           "source_name": "Show HN",
           "lab_prompt": "When an AI agent works on show HN: Agent Harness for Mobile App Back Ends, Open Source, it still needs",
+          "media": {
+            "page": "https://github.com/odtboun/app-harness",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/odtboun/app-harness/HEAD/docs/assets/cover.png"
+              }
+            ]
+          },
           "category": "AI Agents",
           "accent": "cyan",
           "impact_score": 66,
@@ -10154,93 +10240,6 @@
           "impact_score": 67,
           "source_url": "https://news.ycombinator.com/item?id=50883791",
           "published_at": "2026-12-14T01:21:59Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-14T03:25:45Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Give coding agents access to your local screen history",
-          "what_happened": "A developer shared Taset Neo, an open source tool that reads screen text locally so AI agents can search past activity.",
-          "why_it_matters": "Watch if local text indexers replace manual copy pasting for giving context to coding agents.",
-          "source_name": "Show HN",
-          "lab_prompt": "write a local python script that reads recent screen text logs and passes them to",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 75,
-          "source_url": "https://news.ycombinator.com/item?id=50883577",
-          "published_at": "2026-12-14T00:54:55Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Host websites directly through agentic web hosting workflows",
-          "what_happened": "An author published ShipSite, a static web host designed for agents to buy domains, host content, and manage email.",
-          "why_it_matters": "Watch for agents managing infrastructure via chat without manual dashboard token handling.",
-          "source_name": "Show HN",
-          "lab_prompt": "configure an api endpoint that lets an autonomous agent purchase a custom domain and",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 70,
-          "source_url": "https://news.ycombinator.com/item?id=50880598",
-          "published_at": "2026-12-13T20:16:18Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Build 3d architecture diagrams with agent friendly tools",
-          "what_happened": "A creator released Superglass, a local 2D and 3D diagramming tool built with a CLI and model context protocol support.",
-          "why_it_matters": "Watch if layered, nested diagram formats improve how coding agents understand complex software architecture.",
-          "source_name": "Show HN",
-          "lab_prompt": "generate a multi layered 3d software architecture diagram using a command line interface for",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 72,
-          "source_url": "https://news.ycombinator.com/item?id=50882732",
-          "published_at": "2026-12-13T23:15:13Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Query screen elements directly with desktop AI apps",
-          "what_happened": "A founder built Pointy, a Mac app that lets users point at screen items to query models without opening chat windows.",
-          "why_it_matters": "Watch whether direct screen pointing features reduce context switching overhead in daily developer workflows.",
-          "source_name": "Show HN",
-          "lab_prompt": "build a desktop interaction loop that captures screen coordinates and queries a vision model about",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 68,
-          "source_url": "https://news.ycombinator.com/item?id=50879007",
-          "published_at": "2026-12-13T17:37:32Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Deploy open source service desks for AI agents",
-          "what_happened": "A developer published Provost, an open source IT service desk built specifically to handle requests from AI agents.",
-          "why_it_matters": "Watch how specialized service desks handle automated ticketing and task resolution from autonomous agents.",
-          "source_name": "Show HN",
-          "lab_prompt": "design an IT service desk api schema that accepts inbound support tickets from",
-          "media": {
-            "page": "https://github.com/vizentro-labs/provost",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/vizentro-labs/provost/HEAD/docs/images/queue.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/vizentro-labs/provost/HEAD/docs/images/portal.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/vizentro-labs/provost/HEAD/docs/images/form.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/vizentro-labs/provost/HEAD/docs/images/dashboard.png"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 65,
-          "source_url": "https://news.ycombinator.com/item?id=50879120",
-          "published_at": "2026-12-13T17:50:26Z"
         }
       ]
     }

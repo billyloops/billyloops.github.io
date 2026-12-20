@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-20T07:40:38Z",
-  "next_scan_at": "2026-12-20T08:00:00Z",
-  "edition_theme": "today's scan covers new open source tools for coding agents, mobile app agent harnesses, and model plan comparisons.",
+  "updated_at": "2026-12-20T08:31:38Z",
+  "next_scan_at": "2026-12-20T09:00:00Z",
+  "edition_theme": "today's scan covers new lightweight agents, privacy models, verification gateways, and cost calculators for building with ai.",
   "stories": [
     {
       "rank": 1,
@@ -16,22 +16,22 @@
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50973935",
       "published_at": "2026-12-20T06:11:45Z",
-      "age_hours": 1.4813
+      "age_hours": 2.3313
     },
     {
       "rank": 2,
-      "headline": "Redact personal data using a new model",
-      "what_happened": "A developer published an MIT-licensed model designed specifically for redacting personal identifiable information. The release offers an open option for data privacy tasks.",
-      "why_it_matters": "Test this model on local datasets to see if it simplifies compliance workflows without heavy cloud dependencies.",
       "category": "AI Models",
-      "impact_score": 71,
-      "lab_prompt": "write a python script using an mit licensed model to redact personal data from user inputs",
+      "headline": "Show HN: PII Detector – MIT-licensed model for redacting personal data",
+      "what_happened": "Show HN: PII Detector – MIT-licensed model for redacting personal data.",
+      "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
+      "impact_score": 67,
+      "lab_prompt": "When a language model handles show HN: PII Detector – MIT-licensed model for redacting personal data, the next token depends on",
       "accent": "cobalt",
-      "status": "new",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50970455",
       "published_at": "2026-12-19T21:39:07Z",
-      "age_hours": 10.0252,
+      "age_hours": 10.8752,
       "media": {
         "page": "https://github.com/arsentev-ai/piiranha-alternative-detect-personal-information",
         "slides": [
@@ -43,59 +43,51 @@
     },
     {
       "rank": 3,
-      "category": "AI Models",
-      "headline": "Show HN: VeriLine – SoC Approval and LLM gateway attestation for AI code",
-      "what_happened": "Show HN: VeriLine – SoC Approval and LLM gateway attestation for AI code.",
-      "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
-      "impact_score": 76,
-      "lab_prompt": "When a language model handles show HN: VeriLine – SoC Approval and LLM gateway attestation for AI code, the next token depends on",
-      "accent": "cobalt",
+      "headline": "verify soc approval and llm gateway attestation",
+      "what_happened": "builders introduced veriline, a new tool providing soc approval and llm gateway attestation for ai-generated code. the project aims to secure generated code workflows.",
+      "why_it_matters": "watch how automated attestation tools integrate into enterprise deployment pipelines.",
+      "category": "AI Tools",
+      "impact_score": 68,
+      "lab_prompt": "verify the following generated code against safety policies and output an attestation report detailing",
+      "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50969600",
       "published_at": "2026-12-19T20:13:15Z",
-      "age_hours": 11.4563
+      "age_hours": 12.3063
     },
     {
       "rank": 4,
-      "category": "AI Industry",
-      "headline": "Show HN: AI Plan Diff – Compare AI subscription prices and usage limits",
-      "what_happened": "AI Plan Diff compares ChatGPT, Claude and Gemini plans by monthly price, usage limits and included features.",
-      "why_it_matters": "I'd compare the cost on the same task to see whose monthly bill actually changes.",
-      "impact_score": 81,
-      "lab_prompt": "As teams respond to show HN: AI Plan Diff – Compare AI subscription prices and usage limits, developers watch",
-      "accent": "amber",
-      "status": "new",
+      "headline": "compare subscription prices and usage limits",
+      "what_happened": "a new site called ai plan diff lets users compare monthly prices, usage limits, and features across chatgpt, claude, and gemini. it includes a built-in token calculator.",
+      "why_it_matters": "use the token calculator to estimate API and subscription expenses before scaling your app usage.",
+      "category": "AI Tools",
+      "impact_score": 65,
+      "lab_prompt": "calculate the estimated monthly token cost and usage limits for a developer switching between",
+      "accent": "emerald",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50971364",
       "published_at": "2026-12-19T23:19:34Z",
-      "age_hours": 8.3511
+      "age_hours": 9.2011
     },
     {
       "rank": 5,
-      "category": "AI Agents",
-      "headline": "Show HN: Agent Harness for Mobile App Back Ends, Open Source",
-      "what_happened": "Hi HN!",
-      "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
-      "impact_score": 66,
-      "lab_prompt": "When an AI agent works on show HN: Agent Harness for Mobile App Back Ends, Open Source, it still needs",
-      "accent": "cyan",
+      "headline": "turn plain-language tasks into local apps",
+      "what_happened": "developers released capyrun, a tool designed to turn plain-language tasks into local, sandboxed ai applications. the utility focuses on rapid local prototyping.",
+      "why_it_matters": "watch for faster prototyping cycles when converting natural language prompts directly into isolated local software.",
+      "category": "AI Tools",
+      "impact_score": 70,
+      "lab_prompt": "convert this plain-language task description into a secure, sandboxed local application structure by writing",
+      "accent": "emerald",
       "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50971829",
-      "published_at": "2026-12-20T00:07:45Z",
-      "age_hours": 7.548,
-      "media": {
-        "page": "https://github.com/odtboun/app-harness",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/odtboun/app-harness/HEAD/docs/assets/cover.png"
-          }
-        ]
-      }
+      "source_url": "https://news.ycombinator.com/item?id=50973385",
+      "published_at": "2026-12-20T04:15:15Z",
+      "age_hours": 4.273
     }
   ],
   "meta": {
-    "source_hash": "67b81950a55c4810812daaca308dcbf2e79c163bfb8029c02b350a0711917c7e"
+    "source_hash": "67606110f6893624b2e054020f63de4c5effc843668d98e462b0789bff0812a2"
   }
 }
