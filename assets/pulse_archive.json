@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-20T12:29:24Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Discuss OpenAI math proof for elliptic curves",
+          "what_happened": "A Hacker News discussion focused on OpenAI's proof of the rank conjecture of Birch and Swinnerton-Dyer for elliptic curves over rational numbers.",
+          "why_it_matters": "Watch for how formal verification methods impact complex mathematical research.",
+          "source_name": "Hacker News",
+          "lab_prompt": "explore how language models approach advanced mathematical proofs by generating the next steps for",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=50972351",
+          "published_at": "2026-12-20T01:22:26Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Build apps with lightweight C++ coding agent",
+          "what_happened": "An open-source coding agent written in C++ was shared on Hacker News, boasting a 47 millisecond startup time and minimal RAM usage.",
+          "why_it_matters": "Watch whether developers adopt low-resource native runtimes for local AI workflows.",
+          "source_name": "Show HN",
+          "lab_prompt": "write a function that optimizes memory usage for a command line agent by parsing",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=50973935",
+          "published_at": "2026-12-20T06:11:45Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Report FAA air traffic AI rollout issues",
+          "what_happened": "An FAA whistleblower reported that the hasty integration of an AI tool named SMART left air traffic controllers confused and frustrated.",
+          "why_it_matters": "Watch for usability breakdowns when deploying autonomous decision support systems in safety-critical sectors.",
+          "source_name": "TechCrunch",
+          "lab_prompt": "simulate a safety report addressing user frustration during the sudden rollout of an automated",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 80,
+          "source_url": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
+          "published_at": "2026-12-19T20:43:28Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Defend systems using open-source chicane tool",
+          "what_happened": "Hacker News users discussed Manifold open-sourcing Chicane to help defend digital infrastructure against AI-powered cyber attacks.",
+          "why_it_matters": "Watch for broader adoption of automated defensive layers against generative security threats.",
+          "source_name": "Hacker News",
+          "lab_prompt": "list three defensive strategies against automated attacks by completing the following security checklist for",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=50967788",
+          "published_at": "2026-12-19T17:41:33Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Reduce coding agent token usage with tool",
+          "what_happened": "Discussions on Hacker News highlighted a Google open-source tool designed to reduce token usage in coding agents.",
+          "why_it_matters": "Watch for lower inference costs when building multi-step software engineering agent loops.",
+          "source_name": "Hacker News",
+          "lab_prompt": "explain how context compression reduces token overhead in software engineering assistants by detailing",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 78,
+          "source_url": "https://news.ycombinator.com/item?id=50967147",
+          "published_at": "2026-12-19T16:58:16Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-20T11:18:58Z",
       "stories": [
         {
@@ -23,6 +93,14 @@
           "why_it_matters": "Developers can integrate an open model to handle data privacy locally.",
           "source_name": "Show HN",
           "lab_prompt": "To identify and mask sensitive personal data within raw text inputs, apply the model to",
+          "media": {
+            "page": "https://github.com/arsentev-ai/piiranha-alternative-detect-personal-information",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/arsentev-ai/piiranha-alternative-detect-personal-information/HEAD/assets/banner.png"
+              }
+            ]
+          },
           "category": "AI Models",
           "accent": "cobalt",
           "impact_score": 72,
@@ -10169,101 +10247,6 @@
           "impact_score": 64,
           "source_url": "https://news.ycombinator.com/item?id=50890583",
           "published_at": "2026-12-14T14:37:40Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-14T12:28:32Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Test GPT-6.3 Astra video creation and 3D modeling",
-          "what_happened": "Simon Willison reported that OpenAI's newly available GPT-6.3 Astra demonstrates strong capabilities in 2D and 3D animation and modeling.",
-          "why_it_matters": "Watch for how advanced video and 3D generation models change creative workflows and output quality.",
-          "source_name": "Simon Willison",
-          "lab_prompt": "Demonstrate how GPT-6.3 Astra handles 3D modeling and animated video generation by",
-          "media": {
-            "page": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
-            "slides": [
-              {
-                "url": "https://static.simonwillison.net/static/2026/slop-video.mp4"
-              },
-              {
-                "url": "https://static.simonwillison.net/static/2026/Zero-Likes-breakdown.mp4"
-              },
-              {
-                "url": "https://static.simonwillison.net/static/2026/Kakapo-largest.mp4"
-              },
-              {
-                "url": "https://static.simonwillison.net/static/2026/triptych.jpg"
-              }
-            ]
-          },
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 85,
-          "source_url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
-          "published_at": "2026-12-13T22:16:51Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Startups build AI clones of doctors for research",
-          "what_happened": "According to MIT Technology Review, startups are paying doctors to create AI clones so drug companies can conduct faster market research.",
-          "why_it_matters": "Watch for whether pharmaceutical market research shifts from human interviews to scalable AI interactions.",
-          "source_name": "MIT Technology Review",
-          "lab_prompt": "Explain the methodology used to create realistic AI clones of medical professionals for",
-          "media": {
-            "page": "https://www.technologyreview.com/2026/12/14/1152751/doctors-are-getting-paid-500-an-hour-to-create-ai-clones-of-themselves/",
-            "slides": [
-              {
-                "url": "https://wp.technologyreview.com/wp-content/uploads/2026/12/261210_DoctorsTrainingClones.jpg?resize=1200,600"
-              }
-            ]
-          },
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 75,
-          "source_url": "https://www.technologyreview.com/2026/12/14/1152751/doctors-are-getting-paid-500-an-hour-to-create-ai-clones-of-themselves/",
-          "published_at": "2026-12-14T10:00:00Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Deploy inference control plane for Kubernetes workloads",
-          "what_happened": "An open source project called Kinference uses YAML policies and vLLM to route self-hosted inference workloads on Kubernetes.",
-          "why_it_matters": "Platform engineers can now route self-hosted AI inference workloads using declarative YAML policies.",
-          "source_name": "Show HN",
-          "lab_prompt": "Configure a Kubernetes inference control plane using YAML policies to route traffic through",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 70,
-          "source_url": "https://news.ycombinator.com/item?id=50888667",
-          "published_at": "2026-12-14T12:03:22Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Connect coding agents to local screen history",
-          "what_happened": "An open source tool called Taset Neo reads on-screen text locally so coding agents can search past user activities.",
-          "why_it_matters": "Developers can give coding agents persistent context without relying on app-specific connectors or cloud storage.",
-          "source_name": "Show HN",
-          "lab_prompt": "Write a protocol that allows an MCP coding agent to securely search local screen",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 72,
-          "source_url": "https://news.ycombinator.com/item?id=50883577",
-          "published_at": "2026-12-14T00:54:55Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Regulate AI acquisitions of bankrupt company employee data",
-          "what_happened": "Ars Technica reported that the FTC is being urged to halt bankruptcy sales of employee data to companies like Google.",
-          "why_it_matters": "Watch for regulatory changes affecting how bankrupt corporate data and employee information are sold to tech firms.",
-          "source_name": "Ars Technica",
-          "lab_prompt": "Analyze the legal arguments surrounding the FTC intervention in bankrupt company data sales to",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 80,
-          "source_url": "https://arstechnica.com/tech-policy/2026/12/ai-vultures-devour-remains-of-bankrupt-companies-and-feast-on-employee-data/",
-          "published_at": "2026-12-14T12:00:59Z"
         }
       ]
     }
