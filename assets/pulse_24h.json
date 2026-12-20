@@ -1,109 +1,93 @@
 {
-  "updated_at": "2026-12-20T04:28:51Z",
-  "next_scan_at": "2026-12-20T05:00:00Z",
-  "edition_theme": "New open-source tools emerge for securing, running, and testing AI systems locally.",
+  "updated_at": "2026-12-20T06:31:41Z",
+  "next_scan_at": "2026-12-20T07:00:00Z",
+  "edition_theme": "Exploring lightweight agents, strict model refusals, and aviation AI integration.",
   "stories": [
     {
       "rank": 1,
-      "headline": "Lock down AI agents with a zero-network guard",
-      "what_happened": "A developer published Aura version 0.3.0 on NPM as a deterministic, zero-network guard for AI agents.",
-      "why_it_matters": "Watch whether deterministic local guards become standard for restricting autonomous agent network calls.",
-      "category": "AI Tools",
-      "impact_score": 72,
-      "lab_prompt": "Write a security rule that blocks an AI agent from making any outbound network requests during",
-      "accent": "emerald",
-      "status": "holding",
+      "category": "AI Agents",
+      "headline": "Show HN: Xibe – a coding agent that starts in 47ms and uses just 21MB RAM",
+      "what_happened": "Hi HN!",
+      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+      "impact_score": 66,
+      "lab_prompt": "When an AI agent works on a coding agent that starts in 47ms and uses just 21MB RAM, it still needs",
+      "accent": "cyan",
+      "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50968071",
-      "published_at": "2026-12-19T18:05:19Z",
-      "age_hours": 10.3922,
-      "media": {
-        "page": "https://github.com/kate8382/AURA",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/kate8382/AURA/HEAD/assets/banner_1.png"
-          }
-        ]
-      }
+      "source_url": "https://news.ycombinator.com/item?id=50973935",
+      "published_at": "2026-12-20T06:11:45Z",
+      "age_hours": 0.3322
     },
     {
       "rank": 2,
-      "headline": "Redact personal data using a new open model",
-      "what_happened": "A creator shared a Show HN post for PII Detector, an MIT-licensed model built to redact personal data.",
-      "why_it_matters": "Developers can now integrate a dedicated open-source model to handle personal information redaction locally.",
-      "category": "AI Models",
-      "impact_score": 68,
-      "lab_prompt": "Create a regex pattern and local function that identifies and redacts phone numbers from",
-      "accent": "cobalt",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50970455",
-      "published_at": "2026-12-19T21:39:07Z",
-      "age_hours": 6.8288,
+      "headline": "FAA whistleblower reports confusion over AI integration",
+      "what_happened": "An FAA air traffic controller reported that the hasty integration of the SMART AI system left colleagues confused and frustrated.",
+      "why_it_matters": "Watch for usability breakdowns when deploying rapid automation in critical infrastructure.",
+      "category": "AI Industry",
+      "impact_score": 78,
+      "lab_prompt": "When integrating automated decision tools into safety-critical air traffic control systems, developers must",
+      "accent": "amber",
+      "status": "new",
+      "source_name": "TechCrunch",
+      "source_url": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
+      "published_at": "2026-12-19T20:43:28Z",
+      "age_hours": 9.8036,
       "media": {
-        "page": "https://github.com/arsentev-ai/piiranha-alternative-detect-personal-information",
+        "page": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
         "slides": [
           {
-            "url": "https://raw.githubusercontent.com/arsentev-ai/piiranha-alternative-detect-personal-information/HEAD/assets/banner.png"
+            "url": "https://techcrunch.com/wp-content/uploads/2025/10/westjet-plane-2234258492.jpg?w=1024"
           }
         ]
       }
     },
     {
       "rank": 3,
-      "headline": "Turn plain-language tasks into local sandbox apps",
-      "what_happened": "A developer introduced CapyRun on Show HN to turn plain-language instructions into local, sandboxed AI applications.",
-      "why_it_matters": "Watch for simpler ways to prototype small single-purpose software utilities directly from text prompts.",
-      "category": "AI Tools",
-      "impact_score": 70,
-      "lab_prompt": "Translate this user prompt into a secure configuration for a local sandboxed application runner that",
-      "accent": "emerald",
+      "headline": "Researchers discuss Opus 5.5 biology code refusals",
+      "what_happened": "A Hacker News discussion highlighted that researchers using Claude for Science experienced Opus 5.5 refusing to work on biology-adjacent code.",
+      "why_it_matters": "Watch how safety guardrails impact scientific workflows when models incorrectly flag harmless code.",
+      "category": "AI Models",
+      "impact_score": 82,
+      "lab_prompt": "An AI assistant might refuse to edit biomedical analysis code if its safety filters mistakenly",
+      "accent": "cobalt",
       "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50973385",
-      "published_at": "2026-12-20T04:15:15Z",
-      "age_hours": 0.2266
+      "source_name": "Hacker News",
+      "source_url": "https://news.ycombinator.com/item?id=50968353",
+      "published_at": "2026-12-19T18:29:30Z",
+      "age_hours": 12.0363
     },
     {
       "rank": 4,
-      "headline": "Build mobile app back ends with agent harnesses",
-      "what_happened": "An open-source agent harness for mobile app back ends was shared on Hacker News as a version one release.",
-      "why_it_matters": "Mobile developers gain a specialized harness tailored to consumer app priorities rather than coding assistants.",
-      "category": "AI Agents",
-      "impact_score": 75,
-      "lab_prompt": "Define the state machine and tool-use loop for a mobile consumer app agent handling",
-      "accent": "cyan",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50971829",
-      "published_at": "2026-12-20T00:07:45Z",
-      "age_hours": 4.3516,
-      "media": {
-        "page": "https://github.com/odtboun/app-harness",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/odtboun/app-harness/HEAD/docs/assets/cover.png"
-          }
-        ]
-      }
+      "headline": "Google releases open-source token reduction tool",
+      "what_happened": "A Hacker News discussion covered Google's release of an open-source tool designed to reduce token usage for coding agents.",
+      "why_it_matters": "Watch for adoption of token-reduction strategies to lower operational costs for automated workflows.",
+      "category": "AI Tools",
+      "impact_score": 80,
+      "lab_prompt": "To minimize expensive token consumption in large coding agent pipelines, developers can implement",
+      "accent": "emerald",
+      "status": "new",
+      "source_name": "Hacker News",
+      "source_url": "https://news.ycombinator.com/item?id=50967147",
+      "published_at": "2026-12-19T16:58:16Z",
+      "age_hours": 13.5569
     },
     {
       "rank": 5,
-      "headline": "Secure AI code with SoC approval gateways",
-      "what_happened": "VeriLine launched on Show HN to provide SoC approval and LLM gateway attestation specifically for AI-generated code.",
-      "why_it_matters": "Teams gain a mechanism to verify and gate machine-written code against hardware-level security approvals.",
+      "headline": "Build VeriLine for SoC approval and LLM gateways",
+      "what_happened": "A developer shared VeriLine, a tool providing SoC approval and LLM gateway attestation specifically for AI-generated code.",
+      "why_it_matters": "Watch how gateway attestation tools help teams audit and verify machine-written codebases.",
       "category": "AI Tools",
-      "impact_score": 71,
-      "lab_prompt": "Write a validation check that verifies an LLM-generated code snippet against system-on-chip security",
+      "impact_score": 74,
+      "lab_prompt": "VeriLine provides hardware approval and gateway attestation for AI code by checking that",
       "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50969600",
       "published_at": "2026-12-19T20:13:15Z",
-      "age_hours": 8.26
+      "age_hours": 10.3072
     }
   ],
   "meta": {
-    "source_hash": "62a968b035e8757009638a28ef70bd916f5ea6a9bc9d5aa84e8e03a307e9d670"
+    "source_hash": "7bd6bae51ec0c0fe516082d55ed07cfefcbe21606225e0f46f984a4203a512b2"
   }
 }

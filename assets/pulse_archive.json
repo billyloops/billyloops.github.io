@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-20T06:31:41Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Show HN: Xibe – a coding agent that starts in 47ms and uses just 21MB RAM",
+          "what_happened": "Hi HN!",
+          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+          "source_name": "Show HN",
+          "lab_prompt": "When an AI agent works on a coding agent that starts in 47ms and uses just 21MB RAM, it still needs",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 66,
+          "source_url": "https://news.ycombinator.com/item?id=50973935",
+          "published_at": "2026-12-20T06:11:45Z"
+        },
+        {
+          "rank": 2,
+          "headline": "FAA whistleblower reports confusion over AI integration",
+          "what_happened": "An FAA air traffic controller reported that the hasty integration of the SMART AI system left colleagues confused and frustrated.",
+          "why_it_matters": "Watch for usability breakdowns when deploying rapid automation in critical infrastructure.",
+          "source_name": "TechCrunch",
+          "lab_prompt": "When integrating automated decision tools into safety-critical air traffic control systems, developers must",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 78,
+          "source_url": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
+          "published_at": "2026-12-19T20:43:28Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Researchers discuss Opus 5.5 biology code refusals",
+          "what_happened": "A Hacker News discussion highlighted that researchers using Claude for Science experienced Opus 5.5 refusing to work on biology-adjacent code.",
+          "why_it_matters": "Watch how safety guardrails impact scientific workflows when models incorrectly flag harmless code.",
+          "source_name": "Hacker News",
+          "lab_prompt": "An AI assistant might refuse to edit biomedical analysis code if its safety filters mistakenly",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 82,
+          "source_url": "https://news.ycombinator.com/item?id=50968353",
+          "published_at": "2026-12-19T18:29:30Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Google releases open-source token reduction tool",
+          "what_happened": "A Hacker News discussion covered Google's release of an open-source tool designed to reduce token usage for coding agents.",
+          "why_it_matters": "Watch for adoption of token-reduction strategies to lower operational costs for automated workflows.",
+          "source_name": "Hacker News",
+          "lab_prompt": "To minimize expensive token consumption in large coding agent pipelines, developers can implement",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 80,
+          "source_url": "https://news.ycombinator.com/item?id=50967147",
+          "published_at": "2026-12-19T16:58:16Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Build VeriLine for SoC approval and LLM gateways",
+          "what_happened": "A developer shared VeriLine, a tool providing SoC approval and LLM gateway attestation specifically for AI-generated code.",
+          "why_it_matters": "Watch how gateway attestation tools help teams audit and verify machine-written codebases.",
+          "source_name": "Show HN",
+          "lab_prompt": "VeriLine provides hardware approval and gateway attestation for AI code by checking that",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 74,
+          "source_url": "https://news.ycombinator.com/item?id=50969600",
+          "published_at": "2026-12-19T20:13:15Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-20T04:28:51Z",
       "stories": [
         {
@@ -10,6 +80,14 @@
           "why_it_matters": "Watch whether deterministic local guards become standard for restricting autonomous agent network calls.",
           "source_name": "Show HN",
           "lab_prompt": "Write a security rule that blocks an AI agent from making any outbound network requests during",
+          "media": {
+            "page": "https://github.com/kate8382/AURA",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/kate8382/AURA/HEAD/assets/banner_1.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 72,
@@ -23,6 +101,14 @@
           "why_it_matters": "Developers can now integrate a dedicated open-source model to handle personal information redaction locally.",
           "source_name": "Show HN",
           "lab_prompt": "Create a regex pattern and local function that identifies and redacts phone numbers from",
+          "media": {
+            "page": "https://github.com/arsentev-ai/piiranha-alternative-detect-personal-information",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/arsentev-ai/piiranha-alternative-detect-personal-information/HEAD/assets/banner.png"
+              }
+            ]
+          },
           "category": "AI Models",
           "accent": "cobalt",
           "impact_score": 68,
@@ -49,6 +135,14 @@
           "why_it_matters": "Mobile developers gain a specialized harness tailored to consumer app priorities rather than coding assistants.",
           "source_name": "Show HN",
           "lab_prompt": "Define the state machine and tool-use loop for a mobile consumer app agent handling",
+          "media": {
+            "page": "https://github.com/odtboun/app-harness",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/odtboun/app-harness/HEAD/docs/assets/cover.png"
+              }
+            ]
+          },
           "category": "AI Agents",
           "accent": "cyan",
           "impact_score": 75,
@@ -10139,93 +10233,6 @@
           "impact_score": 67,
           "source_url": "https://news.ycombinator.com/item?id=50879007",
           "published_at": "2026-12-13T17:37:32Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-13T23:50:15Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: Open-source CAD for AI agents, generates assembly instruction videos",
-          "what_happened": "Hi HN, I've been working on open-source CAD for a few years (oh boy is this a rabbit hole), but what happened in the last two months is absolutely insane.",
-          "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on open-source CAD for AI agents, generates assembly instruction videos, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50878382",
-          "published_at": "2026-12-13T16:38:01Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Show HN: Superglass – 2D/3D Agent Friendly Diagramming for Software Factories",
-          "what_happened": "Hi HN.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on 2D/3D Agent Friendly Diagramming for Software Factories, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50882732",
-          "published_at": "2026-12-13T23:15:13Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Show HN: ShipSite – agentic, headless web hosting",
-          "what_happened": "ShipSite is a static web host built for agents as the primary user interface.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on show HN: ShipSite – agentic, headless web hosting, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 81,
-          "source_url": "https://news.ycombinator.com/item?id=50880598",
-          "published_at": "2026-12-13T20:16:18Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Show HN: Pointy – Point at anything on your Mac and ask your GPT or Claude",
-          "what_happened": "Pointy is a Mac app that let's use your own AI right on your screen, without need to open chat application for it.",
-          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
-          "source_name": "Show HN",
-          "lab_prompt": "When a language model handles point at anything on your Mac and ask your GPT or Claude, the next token depends on",
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 66,
-          "source_url": "https://news.ycombinator.com/item?id=50879007",
-          "published_at": "2026-12-13T17:37:32Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Provost introduces open-source IT service desk for AI agents",
-          "what_happened": "A developer released Provost, an open-source IT service desk built specifically for AI agents. The project aims to handle technical support tasks through automated agent workflows.",
-          "why_it_matters": "Watch for more administrative IT platforms opening up their interfaces for native agent management.",
-          "source_name": "Show HN",
-          "lab_prompt": "To configure an open-source IT service desk so that autonomous agents can resolve internal support tickets,",
-          "media": {
-            "page": "https://github.com/vizentro-labs/provost",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/vizentro-labs/provost/HEAD/docs/images/queue.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/vizentro-labs/provost/HEAD/docs/images/portal.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/vizentro-labs/provost/HEAD/docs/images/form.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/vizentro-labs/provost/HEAD/docs/images/dashboard.png"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 65,
-          "source_url": "https://news.ycombinator.com/item?id=50879120",
-          "published_at": "2026-12-13T17:50:26Z"
         }
       ]
     }
