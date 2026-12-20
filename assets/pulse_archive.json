@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-20T11:18:58Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Show HN: Xibe – a coding agent that starts in 47ms and uses just 21MB RAM",
+          "what_happened": "Hi HN!",
+          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+          "source_name": "Show HN",
+          "lab_prompt": "When an AI agent works on a coding agent that starts in 47ms and uses just 21MB RAM, it still needs",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 66,
+          "source_url": "https://news.ycombinator.com/item?id=50973935",
+          "published_at": "2026-12-20T06:11:45Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Redact personal data using MIT-licensed PII model",
+          "what_happened": "A developer published PII Detector, an MIT-licensed model designed specifically for redacting personal data.",
+          "why_it_matters": "Developers can integrate an open model to handle data privacy locally.",
+          "source_name": "Show HN",
+          "lab_prompt": "To identify and mask sensitive personal data within raw text inputs, apply the model to",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=50970455",
+          "published_at": "2026-12-19T21:39:07Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Turn plain language prompts into sandboxed apps",
+          "what_happened": "A builder released CapyRun, a tool that turns plain-language tasks into local, sandboxed AI applications.",
+          "why_it_matters": "It simplifies prototyping by generating isolated apps directly from text descriptions.",
+          "source_name": "Show HN",
+          "lab_prompt": "To transform a simple user request into a functioning local application script, generate",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 74,
+          "source_url": "https://news.ycombinator.com/item?id=50973385",
+          "published_at": "2026-12-20T04:15:15Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Secure web applications with MerlonWAF",
+          "what_happened": "An author introduced MerlonWAF, a self-hosted web application firewall that utilizes artificial intelligence assistance.",
+          "why_it_matters": "Teams gain an open, self-hosted option for AI-assisted security filtering.",
+          "source_name": "Show HN",
+          "lab_prompt": "To detect and block malicious web traffic using an AI-assisted firewall filter, analyze",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=50971612",
+          "published_at": "2026-12-19T23:43:52Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Compare AI subscription prices and usage limits",
+          "what_happened": "AI Plan Diff launched a tool to compare ChatGPT, Claude, and Gemini plans by monthly price, features, and limits, including a token calculator.",
+          "why_it_matters": "Users can evaluate subscription costs and token expenses before upgrading plans.",
+          "source_name": "Show HN",
+          "lab_prompt": "To calculate expected token expenses and compare subscription limits across different AI models,",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=50971364",
+          "published_at": "2026-12-19T23:19:34Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-20T10:22:19Z",
       "stories": [
         {
@@ -23,6 +93,14 @@
           "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
           "source_name": "Show HN",
           "lab_prompt": "When a language model handles show HN: PII Detector – MIT-licensed model for redacting personal data, the next token depends on",
+          "media": {
+            "page": "https://github.com/arsentev-ai/piiranha-alternative-detect-personal-information",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/arsentev-ai/piiranha-alternative-detect-personal-information/HEAD/assets/banner.png"
+              }
+            ]
+          },
           "category": "AI Models",
           "accent": "cobalt",
           "impact_score": 67,
@@ -10186,76 +10264,6 @@
           "impact_score": 80,
           "source_url": "https://arstechnica.com/tech-policy/2026/12/ai-vultures-devour-remains-of-bankrupt-companies-and-feast-on-employee-data/",
           "published_at": "2026-12-14T12:00:59Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-14T10:15:28Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Compile local AI models into one native executable",
-          "what_happened": "A developer shared a Show HN project for compiling a local AI model into a single native executable file.",
-          "why_it_matters": "Watch for easier deployment options when packaging small local models for standalone applications.",
-          "source_name": "Show HN",
-          "lab_prompt": "To compile a local language model into a single native binary file, the build process should",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 65,
-          "source_url": "https://news.ycombinator.com/item?id=50886364",
-          "published_at": "2026-12-14T06:53:46Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Track offline work history for coding agents",
-          "what_happened": "A creator built an open-source tool that reads text on your screen locally so coding agents can search your past activity.",
-          "why_it_matters": "Watch whether local screen-reading utilities become a standard way to give coding assistants broader context.",
-          "source_name": "Show HN",
-          "lab_prompt": "To provide coding agents with context about previous offline work, the local monitoring utility should securely",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 75,
-          "source_url": "https://news.ycombinator.com/item?id=50883577",
-          "published_at": "2026-12-14T00:54:55Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Draw agent-friendly 2D and 3D architecture diagrams",
-          "what_happened": "A developer introduced a local diagramming tool featuring a CLI, MCP support, and nested 2D and 3D layers for agents.",
-          "why_it_matters": "Watch how specialized visual tools with command-line interfaces change how agents plan software architectures.",
-          "source_name": "Show HN",
-          "lab_prompt": "To help software agents navigate complex system designs, the local diagramming tool provides hierarchical layers and",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 70,
-          "source_url": "https://news.ycombinator.com/item?id=50882732",
-          "published_at": "2026-12-13T23:15:13Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Reduce agent rework and runner minutes in CI/CD",
-          "what_happened": "A project called Agentscm.ai appeared on Hacker News promising to reduce agent rework and runner minutes for CI/CD pipelines.",
-          "why_it_matters": "Watch for workflow optimizations that lower the execution costs of running automated coding agents.",
-          "source_name": "Show HN",
-          "lab_prompt": "To minimize wasted runner minutes during continuous integration tasks, the AI agent management platform should",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 62,
-          "source_url": "https://news.ycombinator.com/item?id=50884737",
-          "published_at": "2026-12-14T03:26:16Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Bait and trick AI agents scanning website vulnerabilities",
-          "what_happened": "A Show HN submission highlighted a project designed to bait and trick automated AI agents scanning websites for vulnerabilities.",
-          "why_it_matters": "Watch how site owners implement defensive deception tactics against unauthorized automated scrapers and scanners.",
-          "source_name": "Show HN",
-          "lab_prompt": "To protect web applications from automated vulnerability scanning agents, the deceptive defense system should",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 60,
-          "source_url": "https://news.ycombinator.com/item?id=50887483",
-          "published_at": "2026-12-14T09:17:35Z"
         }
       ]
     }
