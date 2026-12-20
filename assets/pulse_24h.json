@@ -1,45 +1,60 @@
 {
-  "updated_at": "2026-12-19T23:16:12Z",
-  "next_scan_at": "2026-12-20T00:00:00Z",
-  "edition_theme": "New developer tools target personal data redacting and simulated pentest defenses for AI agents.",
+  "updated_at": "2026-12-20T00:21:23Z",
+  "next_scan_at": "2026-12-20T01:00:00Z",
+  "edition_theme": "Today's scan covers safety filters, proxy defenses, redacting models, and agency tool rollouts.",
   "stories": [
     {
       "rank": 1,
-      "category": "AI Models",
-      "headline": "Show HN: PII Detector – MIT-licensed model for redacting personal data",
-      "what_happened": "Show HN: PII Detector – MIT-licensed model for redacting personal data.",
-      "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
-      "impact_score": 67,
-      "lab_prompt": "When a language model handles show HN: PII Detector – MIT-licensed model for redacting personal data, the next token depends on",
-      "accent": "cobalt",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50970455",
-      "published_at": "2026-12-19T21:39:07Z",
-      "age_hours": 1.618,
+      "category": "AI Industry",
+      "headline": "Opus 5.5 refuses to work on any “biology-adjacent” code",
+      "what_happened": "Readers are discussing Tell HN: Opus 5.5 refuses to work on any “biology-adjacent” code.",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "impact_score": 60,
+      "lab_prompt": "As teams respond to opus 5.5 refuses to work on any “biology-adjacent” code, developers watch",
+      "accent": "amber",
+      "status": "new",
+      "source_name": "Hacker News",
+      "source_url": "https://news.ycombinator.com/item?id=50968353",
+      "published_at": "2026-12-19T18:29:30Z",
+      "age_hours": 5.8647
+    },
+    {
+      "rank": 2,
+      "headline": "Report FAA ai rollout leaving controllers confused",
+      "what_happened": "A TechCrunch report cited an FAA whistleblower stating that the hasty integration of the SMART AI tool leaves air traffic controllers confused and frustrated.",
+      "why_it_matters": "Hasty enterprise integrations risk operational friction. Watch for usability feedback in critical infrastructure deployments.",
+      "category": "AI Industry",
+      "impact_score": 75,
+      "lab_prompt": "Examine the challenges of integrating automated decision support systems into high stress environments by",
+      "accent": "amber",
+      "status": "new",
+      "source_name": "TechCrunch",
+      "source_url": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
+      "published_at": "2026-12-19T20:43:28Z",
+      "age_hours": 3.6319,
       "media": {
-        "page": "https://github.com/arsentev-ai/piiranha-alternative-detect-personal-information",
+        "page": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
         "slides": [
           {
-            "url": "https://raw.githubusercontent.com/arsentev-ai/piiranha-alternative-detect-personal-information/HEAD/assets/banner.png"
+            "url": "https://techcrunch.com/wp-content/uploads/2025/10/westjet-plane-2234258492.jpg?w=1024"
           }
         ]
       }
     },
     {
-      "rank": 2,
-      "category": "AI Agents",
-      "headline": "Show HN: Chicane, a proxy that answers AI pentest agents with fake secrets",
-      "what_happened": "Show HN: Chicane, a proxy that answers AI pentest agents with fake secrets.",
-      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-      "impact_score": 67,
-      "lab_prompt": "When an AI agent works on chicane, a proxy that answers AI pentest agents with fake secrets, it still needs",
-      "accent": "cyan",
-      "status": "new",
+      "rank": 3,
+      "headline": "Release chicane proxy for answering ai pentest agents",
+      "what_happened": "A Show HN submission introduced Chicane, a proxy tool designed to answer AI penetration testing agents with fake secrets.",
+      "why_it_matters": "Test your security workflows against deceptive proxies that feed fabricated credentials to autonomous agents.",
+      "category": "AI Tools",
+      "impact_score": 65,
+      "lab_prompt": "Build a proxy server that intercepts automated vulnerability scanners and returns realistic decoy credentials to",
+      "accent": "emerald",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50967734",
       "published_at": "2026-12-19T17:37:37Z",
-      "age_hours": 5.643,
+      "age_hours": 6.7294,
       "media": {
         "page": "https://github.com/manifold-security/chicane",
         "slides": [
@@ -50,52 +65,53 @@
       }
     },
     {
-      "rank": 3,
-      "category": "AI Industry",
-      "headline": "La Faute à L'Algo",
-      "what_happened": "Comments.",
-      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 66,
-      "lab_prompt": "As teams respond to la Faute à L'Algo, developers watch",
-      "accent": "amber",
-      "status": "holding",
-      "source_name": "Lobsters AI",
-      "source_url": "https://vimeo.com/showcase/10072326",
-      "published_at": "2026-12-19T16:34:31Z",
-      "age_hours": 6.6947
-    },
-    {
       "rank": 4,
-      "category": "AI Industry",
-      "headline": "A Cascaded Approach to Duplex Problems",
-      "what_happened": "Comments.",
-      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 66,
-      "lab_prompt": "As teams respond to a Cascaded Approach to Duplex Problems, developers watch",
-      "accent": "amber",
+      "headline": "Publish mit licensed pii detector for redacting data",
+      "what_happened": "A Show HN post shared an MIT-licensed model specifically built for detecting and redacting personal identifiable information.",
+      "why_it_matters": "Integrate specialized open-source privacy models into your data pipelines to scrub sensitive information before processing.",
+      "category": "AI Tools",
+      "impact_score": 68,
+      "lab_prompt": "Implement a lightweight pattern recognition function that scans user input streams to redact",
+      "accent": "emerald",
       "status": "holding",
-      "source_name": "Lobsters AI",
-      "source_url": "https://avartha.ai/blog/cascaded-approach-to-duplex/",
-      "published_at": "2026-12-18T23:29:52Z",
-      "age_hours": 23.7722
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50970455",
+      "published_at": "2026-12-19T21:39:07Z",
+      "age_hours": 2.7044,
+      "media": {
+        "page": "https://github.com/arsentev-ai/piiranha-alternative-detect-personal-information",
+        "slides": [
+          {
+            "url": "https://raw.githubusercontent.com/arsentev-ai/piiranha-alternative-detect-personal-information/HEAD/assets/banner.png"
+          }
+        ]
+      }
     },
     {
       "rank": 5,
       "category": "AI Industry",
-      "headline": "What Was AlphaFold?",
-      "what_happened": "Comments.",
+      "headline": "Of course AI can’t make GTA VI",
+      "what_happened": "The biggest and most influential piece of culture from this year is notable in large part because it was made by people.",
       "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 61,
-      "lab_prompt": "As teams respond to what Was AlphaFold, developers watch",
+      "impact_score": 70,
+      "lab_prompt": "As teams respond to of course AI can’t make GTA VI, developers watch",
       "accent": "amber",
-      "status": "holding",
-      "source_name": "Lobsters AI",
-      "source_url": "https://blog.cappnc.org/blog/alphafold-part-two/",
-      "published_at": "2026-12-19T02:15:37Z",
-      "age_hours": 21.0097
+      "status": "new",
+      "source_name": "The Verge",
+      "source_url": "https://www.theverge.com/entertainment/1059453/gta-6-ai-epic-games",
+      "published_at": "2026-12-19T14:00:00Z",
+      "age_hours": 10.3563,
+      "media": {
+        "page": "https://www.theverge.com/entertainment/1059453/gta-6-ai-epic-games",
+        "slides": [
+          {
+            "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/GTAVI-18-copy.jpg?quality=90&strip=all&crop=0%2C3.4613147178592%2C100%2C93.077370564282&w=1200"
+          }
+        ]
+      }
     }
   ],
   "meta": {
-    "source_hash": "668a783a9093332b4c9ac851620d68cce82b3f55034ec441a46e529b1a5591ed"
+    "source_hash": "9de9d30389ca4e28d8ff4c7e80ebb887741abb1669475b19600bf367b31015e4"
   }
 }
