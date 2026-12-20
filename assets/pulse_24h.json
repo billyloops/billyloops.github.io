@@ -1,60 +1,45 @@
 {
-  "updated_at": "2026-12-20T00:21:23Z",
-  "next_scan_at": "2026-12-20T01:00:00Z",
-  "edition_theme": "Today's scan covers safety filters, proxy defenses, redacting models, and agency tool rollouts.",
+  "updated_at": "2026-12-20T01:38:26Z",
+  "next_scan_at": "2026-12-20T02:00:00Z",
+  "edition_theme": "Developers share new open source guards, proxies, and harnesses for building secure and structured AI applications.",
   "stories": [
     {
       "rank": 1,
-      "category": "AI Industry",
-      "headline": "Opus 5.5 refuses to work on any “biology-adjacent” code",
-      "what_happened": "Readers are discussing Tell HN: Opus 5.5 refuses to work on any “biology-adjacent” code.",
-      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 60,
-      "lab_prompt": "As teams respond to opus 5.5 refuses to work on any “biology-adjacent” code, developers watch",
-      "accent": "amber",
+      "headline": "Lock down AI agents using deterministic network guards",
+      "what_happened": "A developer published Aura v0.3.0 on NPM to serve as a deterministic, zero-network guard for AI agents.",
+      "why_it_matters": "Watch for tighter security controls when running autonomous agents that need strict environment boundaries.",
+      "category": "AI Tools",
+      "impact_score": 72,
+      "lab_prompt": "Configure an agent network guard that blocks all external requests except",
+      "accent": "emerald",
       "status": "new",
-      "source_name": "Hacker News",
-      "source_url": "https://news.ycombinator.com/item?id=50968353",
-      "published_at": "2026-12-19T18:29:30Z",
-      "age_hours": 5.8647
-    },
-    {
-      "rank": 2,
-      "headline": "Report FAA ai rollout leaving controllers confused",
-      "what_happened": "A TechCrunch report cited an FAA whistleblower stating that the hasty integration of the SMART AI tool leaves air traffic controllers confused and frustrated.",
-      "why_it_matters": "Hasty enterprise integrations risk operational friction. Watch for usability feedback in critical infrastructure deployments.",
-      "category": "AI Industry",
-      "impact_score": 75,
-      "lab_prompt": "Examine the challenges of integrating automated decision support systems into high stress environments by",
-      "accent": "amber",
-      "status": "new",
-      "source_name": "TechCrunch",
-      "source_url": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
-      "published_at": "2026-12-19T20:43:28Z",
-      "age_hours": 3.6319,
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50968071",
+      "published_at": "2026-12-19T18:05:19Z",
+      "age_hours": 7.5519,
       "media": {
-        "page": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
+        "page": "https://github.com/kate8382/AURA",
         "slides": [
           {
-            "url": "https://techcrunch.com/wp-content/uploads/2025/10/westjet-plane-2234258492.jpg?w=1024"
+            "url": "https://raw.githubusercontent.com/kate8382/AURA/HEAD/assets/banner_1.png"
           }
         ]
       }
     },
     {
-      "rank": 3,
-      "headline": "Release chicane proxy for answering ai pentest agents",
-      "what_happened": "A Show HN submission introduced Chicane, a proxy tool designed to answer AI penetration testing agents with fake secrets.",
-      "why_it_matters": "Test your security workflows against deceptive proxies that feed fabricated credentials to autonomous agents.",
+      "rank": 2,
+      "headline": "Feed fake secrets to probing AI pentest agents",
+      "what_happened": "Show HN featured Chicane, a proxy tool designed to answer AI penetration testing agents with fake secrets.",
+      "why_it_matters": "Watch how security tooling adapts to deceive automated vulnerability scanners during audits.",
       "category": "AI Tools",
-      "impact_score": 65,
-      "lab_prompt": "Build a proxy server that intercepts automated vulnerability scanners and returns realistic decoy credentials to",
+      "impact_score": 75,
+      "lab_prompt": "Write a proxy response rule that intercepts unauthorized token requests and returns",
       "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50967734",
       "published_at": "2026-12-19T17:37:37Z",
-      "age_hours": 6.7294,
+      "age_hours": 8.0136,
       "media": {
         "page": "https://github.com/manifold-security/chicane",
         "slides": [
@@ -65,19 +50,19 @@
       }
     },
     {
-      "rank": 4,
-      "headline": "Publish mit licensed pii detector for redacting data",
-      "what_happened": "A Show HN post shared an MIT-licensed model specifically built for detecting and redacting personal identifiable information.",
-      "why_it_matters": "Integrate specialized open-source privacy models into your data pipelines to scrub sensitive information before processing.",
-      "category": "AI Tools",
-      "impact_score": 68,
-      "lab_prompt": "Implement a lightweight pattern recognition function that scans user input streams to redact",
-      "accent": "emerald",
+      "rank": 3,
+      "headline": "Redact personal data using MIT licensed detector models",
+      "what_happened": "An MIT-licensed model was released on Show HN specifically for detecting and redacting personal identifiable information.",
+      "why_it_matters": "Developers can integrate open source redaction models to handle privacy compliance locally.",
+      "category": "AI Models",
+      "impact_score": 70,
+      "lab_prompt": "Parse an incoming user prompt and replace all sensitive personal identifiers with",
+      "accent": "cobalt",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50970455",
       "published_at": "2026-12-19T21:39:07Z",
-      "age_hours": 2.7044,
+      "age_hours": 3.9886,
       "media": {
         "page": "https://github.com/arsentev-ai/piiranha-alternative-detect-personal-information",
         "slides": [
@@ -88,30 +73,45 @@
       }
     },
     {
-      "rank": 5,
-      "category": "AI Industry",
-      "headline": "Of course AI can’t make GTA VI",
-      "what_happened": "The biggest and most influential piece of culture from this year is notable in large part because it was made by people.",
-      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 70,
-      "lab_prompt": "As teams respond to of course AI can’t make GTA VI, developers watch",
-      "accent": "amber",
+      "rank": 4,
+      "headline": "Build mobile consumer apps with dedicated agent harnesses",
+      "what_happened": "A developer shared an open source v1 agent harness tailored for mobile app back ends to handle consumer AI features.",
+      "why_it_matters": "Mobile consumer applications require different agent priorities than standard coding environments.",
+      "category": "AI Agents",
+      "impact_score": 78,
+      "lab_prompt": "Structure a mobile app back end harness that delegates user intents to",
+      "accent": "cyan",
       "status": "new",
-      "source_name": "The Verge",
-      "source_url": "https://www.theverge.com/entertainment/1059453/gta-6-ai-epic-games",
-      "published_at": "2026-12-19T14:00:00Z",
-      "age_hours": 10.3563,
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50971829",
+      "published_at": "2026-12-20T00:07:45Z",
+      "age_hours": 1.5113,
       "media": {
-        "page": "https://www.theverge.com/entertainment/1059453/gta-6-ai-epic-games",
+        "page": "https://github.com/odtboun/app-harness",
         "slides": [
           {
-            "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/GTAVI-18-copy.jpg?quality=90&strip=all&crop=0%2C3.4613147178592%2C100%2C93.077370564282&w=1200"
+            "url": "https://raw.githubusercontent.com/odtboun/app-harness/HEAD/docs/assets/cover.png"
           }
         ]
       }
+    },
+    {
+      "rank": 5,
+      "headline": "Deploy self hosted web application firewalls with AI",
+      "what_happened": "MerlonWAF was introduced as a self-hosted web application firewall that incorporates AI assistance.",
+      "why_it_matters": "Self-hosted infrastructure can now leverage integrated machine learning assistance for traffic filtering.",
+      "category": "AI Tools",
+      "impact_score": 68,
+      "lab_prompt": "Analyze incoming HTTP traffic payloads through an AI assistant to detect",
+      "accent": "emerald",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50971612",
+      "published_at": "2026-12-19T23:43:52Z",
+      "age_hours": 1.9094
     }
   ],
   "meta": {
-    "source_hash": "9de9d30389ca4e28d8ff4c7e80ebb887741abb1669475b19600bf367b31015e4"
+    "source_hash": "8ac8ee8333fbb9420a95e2245304929bf66d103ec3b09afec0e3b67bfd58323f"
   }
 }

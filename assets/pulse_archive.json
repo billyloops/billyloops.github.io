@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-20T01:38:26Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Lock down AI agents using deterministic network guards",
+          "what_happened": "A developer published Aura v0.3.0 on NPM to serve as a deterministic, zero-network guard for AI agents.",
+          "why_it_matters": "Watch for tighter security controls when running autonomous agents that need strict environment boundaries.",
+          "source_name": "Show HN",
+          "lab_prompt": "Configure an agent network guard that blocks all external requests except",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=50968071",
+          "published_at": "2026-12-19T18:05:19Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Feed fake secrets to probing AI pentest agents",
+          "what_happened": "Show HN featured Chicane, a proxy tool designed to answer AI penetration testing agents with fake secrets.",
+          "why_it_matters": "Watch how security tooling adapts to deceive automated vulnerability scanners during audits.",
+          "source_name": "Show HN",
+          "lab_prompt": "Write a proxy response rule that intercepts unauthorized token requests and returns",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=50967734",
+          "published_at": "2026-12-19T17:37:37Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Redact personal data using MIT licensed detector models",
+          "what_happened": "An MIT-licensed model was released on Show HN specifically for detecting and redacting personal identifiable information.",
+          "why_it_matters": "Developers can integrate open source redaction models to handle privacy compliance locally.",
+          "source_name": "Show HN",
+          "lab_prompt": "Parse an incoming user prompt and replace all sensitive personal identifiers with",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=50970455",
+          "published_at": "2026-12-19T21:39:07Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Build mobile consumer apps with dedicated agent harnesses",
+          "what_happened": "A developer shared an open source v1 agent harness tailored for mobile app back ends to handle consumer AI features.",
+          "why_it_matters": "Mobile consumer applications require different agent priorities than standard coding environments.",
+          "source_name": "Show HN",
+          "lab_prompt": "Structure a mobile app back end harness that delegates user intents to",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 78,
+          "source_url": "https://news.ycombinator.com/item?id=50971829",
+          "published_at": "2026-12-20T00:07:45Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Deploy self hosted web application firewalls with AI",
+          "what_happened": "MerlonWAF was introduced as a self-hosted web application firewall that incorporates AI assistance.",
+          "why_it_matters": "Self-hosted infrastructure can now leverage integrated machine learning assistance for traffic filtering.",
+          "source_name": "Show HN",
+          "lab_prompt": "Analyze incoming HTTP traffic payloads through an AI assistant to detect",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=50971612",
+          "published_at": "2026-12-19T23:43:52Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-20T00:21:23Z",
       "stories": [
         {
@@ -23,6 +93,14 @@
           "why_it_matters": "Hasty enterprise integrations risk operational friction. Watch for usability feedback in critical infrastructure deployments.",
           "source_name": "TechCrunch",
           "lab_prompt": "Examine the challenges of integrating automated decision support systems into high stress environments by",
+          "media": {
+            "page": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
+            "slides": [
+              {
+                "url": "https://techcrunch.com/wp-content/uploads/2025/10/westjet-plane-2234258492.jpg?w=1024"
+              }
+            ]
+          },
           "category": "AI Industry",
           "accent": "amber",
           "impact_score": 75,
@@ -36,6 +114,14 @@
           "why_it_matters": "Test your security workflows against deceptive proxies that feed fabricated credentials to autonomous agents.",
           "source_name": "Show HN",
           "lab_prompt": "Build a proxy server that intercepts automated vulnerability scanners and returns realistic decoy credentials to",
+          "media": {
+            "page": "https://github.com/manifold-security/chicane",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/manifold-security/chicane/HEAD/docs/assets/demo.gif"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 65,
@@ -49,6 +135,14 @@
           "why_it_matters": "Integrate specialized open-source privacy models into your data pipelines to scrub sensitive information before processing.",
           "source_name": "Show HN",
           "lab_prompt": "Implement a lightweight pattern recognition function that scans user input streams to redact",
+          "media": {
+            "page": "https://github.com/arsentev-ai/piiranha-alternative-detect-personal-information",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/arsentev-ai/piiranha-alternative-detect-personal-information/HEAD/assets/banner.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 68,
@@ -62,6 +156,14 @@
           "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
           "source_name": "The Verge",
           "lab_prompt": "As teams respond to of course AI can’t make GTA VI, developers watch",
+          "media": {
+            "page": "https://www.theverge.com/entertainment/1059453/gta-6-ai-epic-games",
+            "slides": [
+              {
+                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/GTAVI-18-copy.jpg?quality=90&strip=all&crop=0%2C3.4613147178592%2C100%2C93.077370564282&w=1200"
+              }
+            ]
+          },
           "category": "AI Industry",
           "accent": "amber",
           "impact_score": 70,
@@ -10087,76 +10189,6 @@
           "impact_score": 65,
           "source_url": "https://news.ycombinator.com/item?id=50879120",
           "published_at": "2026-12-13T17:50:26Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-13T18:54:55Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: Open-source CAD for AI agents, generates assembly instruction videos",
-          "what_happened": "Hi HN, I've been working on open-source CAD for a few years (oh boy is this a rabbit hole), but what happened in the last two months is absolutely insane.",
-          "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on open-source CAD for AI agents, generates assembly instruction videos, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50878382",
-          "published_at": "2026-12-13T16:38:01Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Show HN: I built a fake $10M bank and asked AI agents to rob it",
-          "what_happened": "So I have been building Flit for the past 2 years because of an article I read about bank fraud in my home country, Nigeria.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on show HN: I built a fake $10M bank and asked AI agents to rob it, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50876390",
-          "published_at": "2026-12-13T13:53:10Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Show HN: Pointy – Point at anything on your Mac and ask your GPT or Claude",
-          "what_happened": "Pointy is a Mac app that let's use your own AI right on your screen, without need to open chat application for it.",
-          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
-          "source_name": "Show HN",
-          "lab_prompt": "When a language model handles point at anything on your Mac and ask your GPT or Claude, the next token depends on",
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 66,
-          "source_url": "https://news.ycombinator.com/item?id=50879007",
-          "published_at": "2026-12-13T17:37:32Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Lock files that AI coding agents run",
-          "what_happened": "A developer shared Execlock, a lockfile designed specifically for the files that automated AI coding agents run automatically.",
-          "why_it_matters": "Watch for new utility formats emerging to manage state and safety for autonomous coding assistants.",
-          "source_name": "Show HN",
-          "lab_prompt": "To secure and manage the specific files that autonomous AI coding agents execute automatically",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 68,
-          "source_url": "https://news.ycombinator.com/item?id=50877091",
-          "published_at": "2026-12-13T14:52:50Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Keep apps online using AI deployment tools",
-          "what_happened": "A developer published Dockhold, an application that keeps software online when instructed by an AI tool to put something online.",
-          "why_it_matters": "Watch for infrastructure wrappers that simplify deployment commands given to AI coding assistants.",
-          "source_name": "Show HN",
-          "lab_prompt": "To maintain application uptime after instructing an AI assistant to deploy software online",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 65,
-          "source_url": "https://news.ycombinator.com/item?id=50875703",
-          "published_at": "2026-12-13T12:37:27Z"
         }
       ]
     }
