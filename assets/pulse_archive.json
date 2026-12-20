@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-20T10:22:19Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Run lightweight coding agent with minimal resource usage",
+          "what_happened": "An open-source coding agent written in C++ called Xibe features a 47ms startup time and uses 21MB of RAM in benchmarks. It supports multiple model providers, tools, and sandboxing.",
+          "why_it_matters": "Watch for how ultra-low resource footprints change where and how agents can be deployed locally.",
+          "source_name": "Show HN",
+          "lab_prompt": "To build an extremely fast coding agent in C++ that consumes minimal memory, you should",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=50973935",
+          "published_at": "2026-12-20T06:11:45Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Show HN: PII Detector – MIT-licensed model for redacting personal data",
+          "what_happened": "Show HN: PII Detector – MIT-licensed model for redacting personal data.",
+          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
+          "source_name": "Show HN",
+          "lab_prompt": "When a language model handles show HN: PII Detector – MIT-licensed model for redacting personal data, the next token depends on",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 67,
+          "source_url": "https://news.ycombinator.com/item?id=50970455",
+          "published_at": "2026-12-19T21:39:07Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Turn plain-language tasks into sandboxed apps",
+          "what_happened": "A new tool named CapyRun converts plain-language tasks into local, sandboxed AI applications. The release is aimed at streamlining local app creation from text prompts.",
+          "why_it_matters": "Watch whether local sandboxing reliably secures automatically generated application code.",
+          "source_name": "Show HN",
+          "lab_prompt": "To automatically convert plain-language instructions into a secure local sandboxed application, an agent needs to",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=50973385",
+          "published_at": "2026-12-20T04:15:15Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Secure web applications with self-hosted AI firewall",
+          "what_happened": "A self-hosted, AI-assisted web application firewall named MerlonWAF was shared on Hacker News. It provides AI-assisted security filtering for self-hosted environments.",
+          "why_it_matters": "Watch for self-hosted security tools that leverage local or assisted AI for threat detection.",
+          "source_name": "Show HN",
+          "lab_prompt": "Configuring a self-hosted, AI-assisted web application firewall to block malicious traffic requires setting rules to",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=50971612",
+          "published_at": "2026-12-19T23:43:52Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Show HN: AI Plan Diff – Compare AI subscription prices and usage limits",
+          "what_happened": "AI Plan Diff compares ChatGPT, Claude and Gemini plans by monthly price, usage limits and included features.",
+          "why_it_matters": "I'd compare the cost on the same task to see whose monthly bill actually changes.",
+          "source_name": "Show HN",
+          "lab_prompt": "As teams respond to show HN: AI Plan Diff – Compare AI subscription prices and usage limits, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 81,
+          "source_url": "https://news.ycombinator.com/item?id=50971364",
+          "published_at": "2026-12-19T23:19:34Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-20T09:24:54Z",
       "stories": [
         {
@@ -36,6 +106,14 @@
           "why_it_matters": "Teams can integrate this specific model to strip sensitive personal data before sending prompts to external APIs.",
           "source_name": "Show HN",
           "lab_prompt": "to properly redact personal identifiable information using an open MIT licensed model you should",
+          "media": {
+            "page": "https://github.com/arsentev-ai/piiranha-alternative-detect-personal-information",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/arsentev-ai/piiranha-alternative-detect-personal-information/HEAD/assets/banner.png"
+              }
+            ]
+          },
           "category": "AI Models",
           "accent": "cobalt",
           "impact_score": 78,
@@ -10178,76 +10256,6 @@
           "impact_score": 60,
           "source_url": "https://news.ycombinator.com/item?id=50887483",
           "published_at": "2026-12-14T09:17:35Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-14T07:52:40Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Compile local AI models into native executables",
-          "what_happened": "A developer shared a Show HN project that compiles a local AI model into a single native executable file.",
-          "why_it_matters": "Watch for simplified deployment workflows when packaging language models for standalone local use.",
-          "source_name": "Show HN",
-          "lab_prompt": "To compile a local model into a single native executable file, you should configure",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 75,
-          "source_url": "https://news.ycombinator.com/item?id=50886364",
-          "published_at": "2026-12-14T06:53:46Z"
-        },
-        {
-          "rank": 2,
-          "headline": "ShipSite offers agentic headless web hosting",
-          "what_happened": "A creator published ShipSite, a static web host designed for agents as the primary user interface with pay-as-you-go pricing.",
-          "why_it_matters": "Watch whether agent-driven payment modalities and interfaces become standard for initial business deployments.",
-          "source_name": "Show HN",
-          "lab_prompt": "To set up agentic web hosting with integrated domain purchases and billing, you can configure",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 78,
-          "source_url": "https://news.ycombinator.com/item?id=50880598",
-          "published_at": "2026-12-13T20:16:18Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Give coding agents access to your past activity",
-          "what_happened": "An open source project called Taset Neo reads on-screen text locally so coding agents can search your past computer activity.",
-          "why_it_matters": "Watch if local screen-reading tools improve context retention across disparate developer applications.",
-          "source_name": "Show HN",
-          "lab_prompt": "To let coding agents search your local screen history without manual connectors, you should initialize",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 80,
-          "source_url": "https://news.ycombinator.com/item?id=50883577",
-          "published_at": "2026-12-14T00:54:55Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Superglass provides agent friendly 3D diagramming",
-          "what_happened": "A developer released Superglass, a local diagramming tool featuring 2D and 3D layers built for agents via a CLI and MCP.",
-          "why_it_matters": "Watch how multi-layered architectural diagramming changes how software factories communicate with automated agents.",
-          "source_name": "Show HN",
-          "lab_prompt": "To build nested 2D and 3D architecture diagrams that agents can manipulate through a CLI, use",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 72,
-          "source_url": "https://news.ycombinator.com/item?id=50882732",
-          "published_at": "2026-12-13T23:15:13Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Mict bundles code tracing and network control",
-          "what_happened": "A creator shared Mict, a Nix package bundle for tracing large codebases and controlling outbound network connections.",
-          "why_it_matters": "Watch how developers combine Nix packages with code tracing to manage large repositories effectively.",
-          "source_name": "Show HN",
-          "lab_prompt": "To track massive code repositories and manage outbound network connections using Nix packages, you need to",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 68,
-          "source_url": "https://news.ycombinator.com/item?id=50884807",
-          "published_at": "2026-12-14T03:35:34Z"
         }
       ]
     }
