@@ -1,5 +1,15 @@
 [
   {
+    "loop_number": 165,
+    "updated_at": "2026-12-20T16:43:43Z",
+    "category": "AI Safety",
+    "headline": "Training models to spot multi-step tricks",
+    "builder_note": "It helps AI defend against tricky multi-turn prompts by testing it against self-generated attacks. Neat way to make safety training robust.",
+    "source_label": "Hugging Face Papers",
+    "source_url": "https://huggingface.co/papers/2612.23707",
+    "engine": "gemini-2-pass-loop"
+  },
+  {
     "loop_number": 164,
     "updated_at": "2026-12-20T15:27:18Z",
     "category": "AI Models",
@@ -287,16 +297,6 @@
     "builder_note": "It shows how evaluation shortcuts can fool us into thinking a model reasons. It is worth watching to build better tests for AI logic.",
     "source_label": "arXiv · cs.AI",
     "source_url": "https://arxiv.org/abs/2612.29403v1",
-    "engine": "gemini-2-pass-loop"
-  },
-  {
-    "loop_number": 135,
-    "updated_at": "2026-12-19T09:26:00Z",
-    "category": "AI Models",
-    "headline": "World models learn the true consequences of actions",
-    "builder_note": "It helps models learn what happens when they act, rather than just copying experts. That is a neat way to help them handle new goals.",
-    "source_label": "Hugging Face Papers",
-    "source_url": "https://huggingface.co/papers/2612.28528",
     "engine": "gemini-2-pass-loop"
   }
 ]
