@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-20T14:38:06Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Show HN: Xibe – a coding agent that starts in 47ms and uses just 21MB RAM",
+          "what_happened": "Hi HN!",
+          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+          "source_name": "Show HN",
+          "lab_prompt": "When an AI agent works on a coding agent that starts in 47ms and uses just 21MB RAM, it still needs",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 67,
+          "source_url": "https://news.ycombinator.com/item?id=50973935",
+          "published_at": "2026-12-20T06:11:45Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Show HN: AI Plan Diff – Compare AI subscription prices and usage limits",
+          "what_happened": "AI Plan Diff compares ChatGPT, Claude and Gemini plans by monthly price, usage limits and included features.",
+          "why_it_matters": "I'd compare the cost on the same task to see whose monthly bill actually changes.",
+          "source_name": "Show HN",
+          "lab_prompt": "As teams respond to show HN: AI Plan Diff – Compare AI subscription prices and usage limits, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 81,
+          "source_url": "https://news.ycombinator.com/item?id=50971364",
+          "published_at": "2026-12-19T23:19:34Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Built it, own it",
+          "what_happened": "Comments.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Lobsters AI",
+          "lab_prompt": "As teams respond to built it, own it, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 66,
+          "source_url": "https://carette.xyz/posts/one_project_all_responsible/",
+          "published_at": "2026-12-20T14:33:42Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Is this a pigeon? (×300)",
+          "what_happened": "Comments.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Lobsters AI",
+          "lab_prompt": "As teams respond to is this a pigeon? (×300), developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 66,
+          "source_url": "https://johnlian.net/posts/wingdex/",
+          "published_at": "2026-12-20T02:30:47Z"
+        },
+        {
+          "rank": 5,
+          "headline": "La Faute à L'Algo",
+          "what_happened": "Comments.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Lobsters AI",
+          "lab_prompt": "As teams respond to la Faute à L'Algo, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 66,
+          "source_url": "https://vimeo.com/showcase/10072326",
+          "published_at": "2026-12-19T16:34:31Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-20T13:41:27Z",
       "stories": [
         {
@@ -23,6 +93,14 @@
           "why_it_matters": "Watch for adoption of specialized open-source models for privacy compliance instead of relying solely on general-purpose LLMs.",
           "source_name": "Show HN",
           "lab_prompt": "Write a Python script to filter sensitive personal information from raw user inputs using",
+          "media": {
+            "page": "https://github.com/arsentev-ai/piiranha-alternative-detect-personal-information",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/arsentev-ai/piiranha-alternative-detect-personal-information/HEAD/assets/banner.png"
+              }
+            ]
+          },
           "category": "AI Models",
           "accent": "cobalt",
           "impact_score": 68,
@@ -49,6 +127,14 @@
           "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
           "source_name": "Show HN",
           "lab_prompt": "When an AI agent works on show HN: Agent Harness for Mobile App Back Ends, Open Source, it still needs",
+          "media": {
+            "page": "https://github.com/odtboun/app-harness",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/odtboun/app-harness/HEAD/docs/assets/cover.png"
+              }
+            ]
+          },
           "category": "AI Agents",
           "accent": "cyan",
           "impact_score": 66,
@@ -10166,95 +10252,6 @@
           "impact_score": 68,
           "source_url": "https://news.ycombinator.com/item?id=50893397",
           "published_at": "2026-12-14T17:25:06Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-14T16:27:23Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Benchmark tiny open-source segmentation models",
-          "what_happened": "Developers introduced Sparrow, an open-source 2.72M-parameter detection and segmentation model aiming for low inference costs. Benchmarks claim 0.55 ms per image on an RTX 4090.",
-          "why_it_matters": "Watch whether tiny segmentation models can match larger architectures while maintaining sub-millisecond speeds.",
-          "source_name": "Show HN",
-          "lab_prompt": "compare the inference speed and mask accuracy of sparrow against standard yolo models by",
-          "media": {
-            "page": "https://github.com/Solenvo/sparrow",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/Solenvo/sparrow/HEAD/assets/banner.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/Solenvo/sparrow/HEAD/assets/showcase_grid.jpg"
-              }
-            ]
-          },
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 75,
-          "source_url": "https://news.ycombinator.com/item?id=50891942",
-          "published_at": "2026-12-14T16:03:52Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Control spare Windows PCs via AI agents",
-          "what_happened": "A developer shared WinPod, a tool designed to let an AI agent drive a spare Windows PC over the Model Context Protocol.",
-          "why_it_matters": "Watch how Model Context Protocol integrations expand operating system control for local agents.",
-          "source_name": "Show HN",
-          "lab_prompt": "configure an agent connection to drive a secondary windows machine using the model context protocol by",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 70,
-          "source_url": "https://news.ycombinator.com/item?id=50889633",
-          "published_at": "2026-12-14T13:29:46Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Test AI agent changes with Rust",
-          "what_happened": "An open-source Rust command-line interface called Rsim was published to simulate context window changes and replay production traces for agents.",
-          "why_it_matters": "Watch if isolated context simulation improves regression testing efficiency without driving up LLM costs.",
-          "source_name": "Show HN",
-          "lab_prompt": "replay production traces to test prompt and context window changes using the rsim framework by",
-          "media": {
-            "page": "https://github.com/runtypelabs/rsim",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/runtypelabs/rsim/HEAD/assets/demo.gif"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 80,
-          "source_url": "https://news.ycombinator.com/item?id=50892330",
-          "published_at": "2026-12-14T16:26:53Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Manage local CRM data with agent servers",
-          "what_happened": "A local Mac application called CabinCRM was released featuring a Model Context Protocol server for AI agent automation workflows.",
-          "why_it_matters": "Watch how local-first software adopts Model Context Protocol servers to expose databases to AI harness tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "connect an AI agent to a local CRM database server to automate rule-based workflows by",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 72,
-          "source_url": "https://news.ycombinator.com/item?id=50890033",
-          "published_at": "2026-12-14T13:58:37Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Build systems with AI-friendly language Pomar",
-          "what_happened": "Pomar was introduced as a fast-compiling system programming language with a small codebase guide designed to be AI-friendly.",
-          "why_it_matters": "Watch if compact system languages with fast compile times improve coding assistant reliability.",
-          "source_name": "Show HN",
-          "lab_prompt": "write a low-level routine in the pomar programming language keeping all resource allocations visible by",
-          "category": "AI Research",
-          "accent": "violet",
-          "impact_score": 78,
-          "source_url": "https://news.ycombinator.com/item?id=50891170",
-          "published_at": "2026-12-14T15:18:16Z"
         }
       ]
     }

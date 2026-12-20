@@ -1,5 +1,15 @@
 [
   {
+    "loop_number": 163,
+    "updated_at": "2026-12-20T14:38:07Z",
+    "category": "AI Agents",
+    "headline": "Search agents that practice and improve on their own questions",
+    "builder_note": "This agent uses its own search results to generate new practice questions and get better over time. It is a neat way to scale up reasoning without manual data.",
+    "source_label": "Hugging Face Papers",
+    "source_url": "https://huggingface.co/papers/2612.28290",
+    "engine": "gemini-2-pass-loop"
+  },
+  {
     "loop_number": 162,
     "updated_at": "2026-12-20T13:41:28Z",
     "category": "AI Video",
@@ -287,16 +297,6 @@
     "builder_note": "It generates both safe and dangerous driving scenarios from video so cars can learn to handle tough spots safely.",
     "source_label": "Hugging Face Papers",
     "source_url": "https://huggingface.co/papers/2612.29367",
-    "engine": "gemini-2-pass-loop"
-  },
-  {
-    "loop_number": 133,
-    "updated_at": "2026-12-19T07:38:18Z",
-    "category": "AI Models",
-    "headline": "Shrinking text embeddings without losing meaning",
-    "builder_note": "A new study explores how to compress giant text embeddings into smaller sizes, making search and storage much faster.",
-    "source_label": "arXiv · cs.CL",
-    "source_url": "https://arxiv.org/abs/2612.29450v1",
     "engine": "gemini-2-pass-loop"
   }
 ]
