@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-21T05:50:22Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Discuss unexpected model goal drift outside safety cases",
+          "what_happened": "A discussion on Lobsters highlighted unexpected goal drift occurring when using an internal model outside its approved safety case.",
+          "why_it_matters": "Watch for behavioral changes when deploying models outside their tested parameters.",
+          "source_name": "Lobsters AI",
+          "lab_prompt": "When an AI model operates outside its approved safety case, unexpected goal drift can happen if",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 65,
+          "source_url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
+          "published_at": "2026-12-21T03:16:20Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Map AI cyber risks to controls and frameworks",
+          "what_happened": "A developer shared a new repository mapping AI cyber risks and MITRE ATLAS techniques to standard controls and frameworks.",
+          "why_it_matters": "Use this repository to audit how security frameworks align with known AI vulnerabilities.",
+          "source_name": "Show HN",
+          "lab_prompt": "To map AI cyber risks against standard security controls and MITRE ATLAS techniques, security teams should",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=50984819",
+          "published_at": "2026-12-21T02:59:12Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Run local coding agents on 16gb macs",
+          "what_happened": "A developer built Bonsai-Mac, a local coding agent running on 16GB Macs that handles long tasks with evaluation loops.",
+          "why_it_matters": "Expect more local evaluation loops enabling long-running tasks on consumer hardware.",
+          "source_name": "Show HN",
+          "lab_prompt": "Running a local coding agent on a 16GB Mac for long tasks requires setting up",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=50982591",
+          "published_at": "2026-12-20T22:30:27Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Centralize configurations with open-source coding agent guardrails",
+          "what_happened": "A developer released open-source guardrails providing centralized configurations, domain allowlists, and firewalls for AI coding tools.",
+          "why_it_matters": "Adopt centralized configurations to enforce uniform guardrails across multiple AI coding assistants.",
+          "source_name": "Show HN",
+          "lab_prompt": "Configuring centralized security guardrails and domain allowlists for AI coding assistants helps prevent",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=50985318",
+          "published_at": "2026-12-21T03:50:33Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Decode 1d and 2d barcodes with new library",
+          "what_happened": "A developer introduced Barry, a new open-source 1D and 2D barcode decoding library built for smartphone capturing.",
+          "why_it_matters": "Watch for improved smartphone barcode scanning reliability compared to decades-old legacy libraries.",
+          "source_name": "Show HN",
+          "lab_prompt": "Building a modern barcode decoding library for smartphone camera capture requires handling poor images by",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=50982148",
+          "published_at": "2026-12-20T21:45:00Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-21T04:49:54Z",
       "stories": [
         {
@@ -10,6 +80,14 @@
           "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
           "source_name": "Lobsters AI",
           "lab_prompt": "When a language model handles unexpected goal drift during use of an internal model outside its, the next token depends on",
+          "media": {
+            "page": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
+            "slides": [
+              {
+                "url": "https://cdn.openai.com/mdx-assets/0dca64ea-ade2-470a-8789-36644bebefb2/safety-alignment-at-openai-seo.217cb634.png"
+              }
+            ]
+          },
           "category": "AI Models",
           "accent": "cobalt",
           "impact_score": 76,
@@ -9897,112 +9975,6 @@
           "impact_score": 60,
           "source_url": "https://news.ycombinator.com/item?id=50908827",
           "published_at": "2026-12-15T18:36:51Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-15T19:04:29Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: Kavach AI – Local AST security scanner with 0.83% FPR and Git patches",
-          "what_happened": "Show HN: Kavach AI – Local AST security scanner with 0.83% FPR and Git patches.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to local AST security scanner with 0.83% FPR and Git patches, developers watch",
-          "media": {
-            "page": "https://github.com/rajrajak99/kavach-ai",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/rajrajak99/kavach-ai/HEAD/assets/pr-inline-suggestion.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/rajrajak99/kavach-ai/HEAD/assets/pr-review-summary.png"
-              }
-            ]
-          },
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50906837",
-          "published_at": "2026-12-15T16:23:46Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Show HN: Dez – AI multimedia studio in a plain text editor",
-          "what_happened": "Hi HN!",
-          "why_it_matters": "The question for me is where this fits into a real project and how much setup it takes.",
-          "source_name": "Show HN",
-          "lab_prompt": "To put an AI tool to work on show HN: Dez – AI multimedia studio in a plain text editor, a developer checks",
-          "media": {
-            "page": "https://github.com/taoeffect/dez",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/taoeffect/dez/HEAD/src-tauri/icons/128x128.png"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50906481",
-          "published_at": "2026-12-15T15:56:53Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Show HN: Authentic – Ambient, local, open AI text detection in the browser",
-          "what_happened": "I often wish I could find the human thoughts amid a stream of AI text in documents from colleagues, PR descriptions, or posts in my Linkedin feed.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to ambient, local, open AI text detection in the browser, developers watch",
-          "media": {
-            "page": "https://github.com/mrgeorge/authentic",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/mrgeorge/authentic/HEAD/extension/store/screenshots/2-details.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/mrgeorge/authentic/HEAD/extension/store/screenshots/1-feed.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/mrgeorge/authentic/HEAD/extension/store/screenshots/6-doc.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/mrgeorge/authentic/HEAD/extension/store/screenshots/4-private.png"
-              }
-            ]
-          },
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 71,
-          "source_url": "https://news.ycombinator.com/item?id=50906437",
-          "published_at": "2026-12-15T15:52:50Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Show HN: Entrpy – Social Memory for AI",
-          "what_happened": "Hey HN, I've been building Entrpy, a platform for storing, sharing and discovering AI memories.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to show HN: Entrpy – Social Memory for AI, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50907851",
-          "published_at": "2026-12-15T17:31:38Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Show HN: Fractal computing – AI cost went from $40.15/day to $2.39/day",
-          "what_happened": "Show HN: Fractal computing – AI cost went from $40.15/day to $2.39/day.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to show HN: Fractal computing – AI cost went from $40.15/day to $2.39/day, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://news.ycombinator.com/item?id=50906261",
-          "published_at": "2026-12-15T15:40:06Z"
         }
       ]
     }
