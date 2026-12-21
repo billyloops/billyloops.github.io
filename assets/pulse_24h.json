@@ -1,10 +1,33 @@
 {
-  "updated_at": "2026-12-21T03:44:16Z",
-  "next_scan_at": "2026-12-21T04:00:00Z",
-  "edition_theme": "today's scan covers local coding agents, open source decoding libraries, and security mapping.",
+  "updated_at": "2026-12-21T04:49:54Z",
+  "next_scan_at": "2026-12-21T05:00:00Z",
+  "edition_theme": "Today's scan covers local coding agents, open guardrails, motion engines, and risk mapping.",
   "stories": [
     {
       "rank": 1,
+      "category": "AI Models",
+      "headline": "Unexpected goal drift during use of an internal model outside its approved…",
+      "what_happened": "Comments.",
+      "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
+      "impact_score": 76,
+      "lab_prompt": "When a language model handles unexpected goal drift during use of an internal model outside its, the next token depends on",
+      "accent": "cobalt",
+      "status": "new",
+      "source_name": "Lobsters AI",
+      "source_url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
+      "published_at": "2026-12-21T03:16:20Z",
+      "age_hours": 1.5594,
+      "media": {
+        "page": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
+        "slides": [
+          {
+            "url": "https://cdn.openai.com/mdx-assets/0dca64ea-ade2-470a-8789-36644bebefb2/safety-alignment-at-openai-seo.217cb634.png"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 2,
       "category": "AI Agents",
       "headline": "Show HN: Bonsai-Mac – local coding agent on 16+GB Macs for long running tasks",
       "what_happened": "I've been wanting to utilize my 16 GB of unified memory for a while, but my last try in summer was underwhelming.",
@@ -16,70 +39,55 @@
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50982591",
       "published_at": "2026-12-20T22:30:27Z",
-      "age_hours": 5.2302
-    },
-    {
-      "rank": 2,
-      "category": "AI Industry",
-      "headline": "Show HN: Barry – A new open-source barcode decoding library",
-      "what_happened": "I've been missing a modern open source 1D and 2D barcode decoding library suitable for smartphone capturing.",
-      "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
-      "impact_score": 67,
-      "lab_prompt": "As teams respond to show HN: Barry – A new open-source barcode decoding library, developers watch",
-      "accent": "amber",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50982148",
-      "published_at": "2026-12-20T21:45:00Z",
-      "age_hours": 5.9877
+      "age_hours": 6.3241
     },
     {
       "rank": 3,
-      "headline": "Create motion graphics with humans and ai agents",
-      "what_happened": "motionscript was introduced as an open-source engine for building 2d and 3d motion graphics. it features a visual editor designed for both humans and ai agents to collaborate.",
-      "why_it_matters": "watch how dual-user visual editors change collaborative workflows between humans and automated agents.",
-      "category": "AI Tools",
-      "impact_score": 68,
-      "lab_prompt": "to design an open-source motion graphics engine that supports both human and ai agent workflows,",
-      "accent": "emerald",
+      "category": "AI Agents",
+      "headline": "Show HN: Open-source guardrails for AI coding agents",
+      "what_happened": "Show HN: Open-source guardrails for AI coding agents.",
+      "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
+      "impact_score": 67,
+      "lab_prompt": "When an AI agent works on show HN: Open-source guardrails for AI coding agents, it still needs",
+      "accent": "cyan",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50985318",
+      "published_at": "2026-12-21T03:50:33Z",
+      "age_hours": 0.9891
+    },
+    {
+      "rank": 4,
+      "category": "AI Industry",
+      "headline": "Show HN: AI Risk Repository – Mapping AI cyber risks to controls and frameworks",
+      "what_happened": "I worked on this repository to map AI risks and MITRE ATLAS techniques to controls, and controls to frameworks.",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "impact_score": 66,
+      "lab_prompt": "As teams respond to mapping AI cyber risks to controls and frameworks, developers watch",
+      "accent": "amber",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50984819",
+      "published_at": "2026-12-21T02:59:12Z",
+      "age_hours": 1.845
+    },
+    {
+      "rank": 5,
+      "category": "AI Agents",
+      "headline": "Show HN: Motionscript – open-source motion graphics for humans and AI agents",
+      "what_happened": "Motionscript is an open source engine for building powerful 2D and 3D motion graphics while providing a visual editor for humans and agents alike to work on it.",
+      "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
+      "impact_score": 67,
+      "lab_prompt": "When an AI agent works on open-source motion graphics for humans and AI agents, it still needs",
+      "accent": "cyan",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50980645",
       "published_at": "2026-12-20T19:30:58Z",
-      "age_hours": 8.2216
-    },
-    {
-      "rank": 4,
-      "headline": "Run fine-tuned three billion parameter models offline",
-      "what_happened": "sanctuary was released as a project for running fine-tuned 3b language models offline on ios devices via metal. the summary notes it targets mobile hardware capabilities.",
-      "why_it_matters": "watch how small language models perform during offline mobile execution using hardware acceleration.",
-      "category": "AI Models",
-      "impact_score": 70,
-      "lab_prompt": "when deploying fine-tuned three billion parameter models offline on ios devices using metal, developers must optimize",
-      "accent": "cobalt",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50978923",
-      "published_at": "2026-12-20T17:07:44Z",
-      "age_hours": 10.6088
-    },
-    {
-      "rank": 5,
-      "headline": "Map artificial intelligence cyber risks to control frameworks",
-      "what_happened": "a developer built an ai risk repository that maps cybersecurity risks and mitre atlas techniques to specific controls and frameworks. it draws data from existing mit repositories.",
-      "why_it_matters": "watch how security teams integrate standardized risk mapping repositories into compliance workflows.",
-      "category": "AI Research",
-      "impact_score": 66,
-      "lab_prompt": "to map artificial intelligence security risks and mitre atlas techniques to compliance frameworks, security engineers should",
-      "accent": "violet",
-      "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50984819",
-      "published_at": "2026-12-21T02:59:12Z",
-      "age_hours": 0.7511
+      "age_hours": 9.3155
     }
   ],
   "meta": {
-    "source_hash": "a5dce8d70bb9287f812328922ec6f4638030b1dc518575cc40edf8b7c6b2838f"
+    "source_hash": "4fe5dd37ad91d5100f44222e820df43cb831b02fa364a12fadd0b44b6002cb12"
   }
 }

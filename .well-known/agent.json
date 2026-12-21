@@ -60,21 +60,31 @@
     }
   ],
   "current_signal": {
-    "loop_number": 175,
-    "updated_at": "2026-12-21T03:44:18Z",
-    "category": "AI Agents",
-    "headline": "Making AI agent tool controls safer and more reliable",
-    "builder_note": "It helps prevent agent bugs from corrupting tasks or modifying files after you cancel. Worth watching for safer local execution.",
-    "source_label": "Hugging Face Papers",
-    "source_url": "https://huggingface.co/papers/2612.20556"
+    "loop_number": 176,
+    "updated_at": "2026-12-21T04:49:55Z",
+    "category": "Open Models",
+    "headline": "New open AI models handle five European languages and vision",
+    "builder_note": "Villanova-2B is an open model family built for English, German, French, Italian, and Spanish. It is neat to see open work on multilingual vision tools.",
+    "source_label": "arXiv · cs.CL",
+    "source_url": "https://arxiv.org/abs/2612.31152v1"
   },
   "pulse_24h": {
-    "updated_at": "2026-12-21T03:44:16Z",
-    "next_scan_at": "2026-12-21T04:00:00Z",
-    "edition_theme": "today's scan covers local coding agents, open source decoding libraries, and security mapping.",
+    "updated_at": "2026-12-21T04:49:54Z",
+    "next_scan_at": "2026-12-21T05:00:00Z",
+    "edition_theme": "Today's scan covers local coding agents, open guardrails, motion engines, and risk mapping.",
     "stories": [
       {
         "rank": 1,
+        "category": "AI Models",
+        "headline": "Unexpected goal drift during use of an internal model outside its approved…",
+        "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
+        "impact_score": 76,
+        "source_name": "Lobsters AI",
+        "source_url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
+        "published_at": "2026-12-21T03:16:20Z"
+      },
+      {
+        "rank": 2,
         "category": "AI Agents",
         "headline": "Show HN: Bonsai-Mac – local coding agent on 16+GB Macs for long running tasks",
         "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
@@ -84,44 +94,34 @@
         "published_at": "2026-12-20T22:30:27Z"
       },
       {
-        "rank": 2,
-        "category": "AI Industry",
-        "headline": "Show HN: Barry – A new open-source barcode decoding library",
+        "rank": 3,
+        "category": "AI Agents",
+        "headline": "Show HN: Open-source guardrails for AI coding agents",
         "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
         "impact_score": 67,
         "source_name": "Show HN",
-        "source_url": "https://news.ycombinator.com/item?id=50982148",
-        "published_at": "2026-12-20T21:45:00Z"
-      },
-      {
-        "rank": 3,
-        "category": "AI Tools",
-        "headline": "Create motion graphics with humans and ai agents",
-        "why_it_matters": "watch how dual-user visual editors change collaborative workflows between humans and automated agents.",
-        "impact_score": 68,
-        "source_name": "Show HN",
-        "source_url": "https://news.ycombinator.com/item?id=50980645",
-        "published_at": "2026-12-20T19:30:58Z"
+        "source_url": "https://news.ycombinator.com/item?id=50985318",
+        "published_at": "2026-12-21T03:50:33Z"
       },
       {
         "rank": 4,
-        "category": "AI Models",
-        "headline": "Run fine-tuned three billion parameter models offline",
-        "why_it_matters": "watch how small language models perform during offline mobile execution using hardware acceleration.",
-        "impact_score": 70,
-        "source_name": "Show HN",
-        "source_url": "https://news.ycombinator.com/item?id=50978923",
-        "published_at": "2026-12-20T17:07:44Z"
-      },
-      {
-        "rank": 5,
-        "category": "AI Research",
-        "headline": "Map artificial intelligence cyber risks to control frameworks",
-        "why_it_matters": "watch how security teams integrate standardized risk mapping repositories into compliance workflows.",
+        "category": "AI Industry",
+        "headline": "Show HN: AI Risk Repository – Mapping AI cyber risks to controls and frameworks",
+        "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
         "impact_score": 66,
         "source_name": "Show HN",
         "source_url": "https://news.ycombinator.com/item?id=50984819",
         "published_at": "2026-12-21T02:59:12Z"
+      },
+      {
+        "rank": 5,
+        "category": "AI Agents",
+        "headline": "Show HN: Motionscript – open-source motion graphics for humans and AI agents",
+        "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
+        "impact_score": 67,
+        "source_name": "Show HN",
+        "source_url": "https://news.ycombinator.com/item?id=50980645",
+        "published_at": "2026-12-20T19:30:58Z"
       }
     ]
   }
