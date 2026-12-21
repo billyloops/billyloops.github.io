@@ -1,10 +1,33 @@
 {
-  "updated_at": "2026-12-21T15:37:04Z",
-  "next_scan_at": "2026-12-21T16:00:00Z",
-  "edition_theme": "Developers release practical open-source tools to manage local AI agents, transcripts, and git workflows.",
+  "updated_at": "2026-12-21T16:34:51Z",
+  "next_scan_at": "2026-12-21T17:00:00Z",
+  "edition_theme": "Open source developers released microVMs, servers, and security tools to help manage AI agents.",
   "stories": [
     {
       "rank": 1,
+      "headline": "Run open-source microvms for agent code",
+      "what_happened": "A developer shared BoxLite, a new open-source microVM project designed specifically for code written by AI agents. The tool provides isolated execution environments.",
+      "why_it_matters": "Watch for how microVM isolation changes how safely teams run untrusted agent-generated code.",
+      "category": "AI Tools",
+      "impact_score": 68,
+      "lab_prompt": "To test code safely, developers can run AI agent tasks inside isolated microvms using",
+      "accent": "emerald",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50992317",
+      "published_at": "2026-12-21T15:49:15Z",
+      "age_hours": 0.76,
+      "media": {
+        "page": "https://github.com/boxlite-ai/boxlite",
+        "slides": [
+          {
+            "url": "https://raw.githubusercontent.com/boxlite-ai/boxlite/HEAD/.github/assets/boxlite-banner-light.png"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 2,
       "category": "AI Models",
       "headline": "Show HN: Olivares AI, a Linux server for all the AI and local models",
       "what_happened": "Show HN: Olivares AI, a Linux server for all the AI and local models.",
@@ -12,29 +35,29 @@
       "impact_score": 66,
       "lab_prompt": "When a language model handles show HN: Olivares AI, a Linux server for all the AI and local models, the next token depends on",
       "accent": "cobalt",
-      "status": "new",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50991787",
       "published_at": "2026-12-21T15:18:05Z",
-      "age_hours": 0.3163
-    },
-    {
-      "rank": 2,
-      "category": "AI Agents",
-      "headline": "Show HN: Agent-compress – open-source tool to shrink AI agent chats on macOS",
-      "what_happened": "Show HN: Agent-compress – open-source tool to shrink AI agent chats on macOS.",
-      "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
-      "impact_score": 69,
-      "lab_prompt": "When an AI agent works on open-source tool to shrink AI agent chats on macOS, it still needs",
-      "accent": "cyan",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50987235",
-      "published_at": "2026-12-21T07:43:15Z",
-      "age_hours": 7.8969
+      "age_hours": 1.2794
     },
     {
       "rank": 3,
+      "headline": "Scan security on ai-written web apps locally",
+      "what_happened": "An engineer published Percival, which functions as a local security scanner built to inspect web applications written by AI assistants. It runs locally to check code safety.",
+      "why_it_matters": "Watch for whether automated local security scanners catch the unique vulnerability patterns introduced by AI coders.",
+      "category": "AI Tools",
+      "impact_score": 65,
+      "lab_prompt": "To find security vulnerabilities in software written by automated assistants, engineers can run a local",
+      "accent": "emerald",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50992705",
+      "published_at": "2026-12-21T16:17:18Z",
+      "age_hours": 0.2925
+    },
+    {
+      "rank": 4,
       "category": "AI Agents",
       "headline": "Show HN: Roomkey – Automatic Git worktree management for AI coding agents",
       "what_happened": "Hey HN!",
@@ -42,44 +65,29 @@
       "impact_score": 66,
       "lab_prompt": "When an AI agent works on automatic Git worktree management for AI coding agents, it still needs",
       "accent": "cyan",
-      "status": "new",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50991685",
       "published_at": "2026-12-21T15:10:07Z",
-      "age_hours": 0.4491
-    },
-    {
-      "rank": 4,
-      "headline": "Publish test vectors for agent approval",
-      "what_happened": "A developer shared test vectors designed for one-time, action-bound approval of AI agent actions. The submission provides a testing framework for handling permissions securely.",
-      "why_it_matters": "Watch for standardized security patterns that require explicit authorization for individual agent tasks.",
-      "category": "AI Agents",
-      "impact_score": 65,
-      "lab_prompt": "Implement test vectors for one-time action-bound approval to secure agentic workflows against",
-      "accent": "cyan",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50990165",
-      "published_at": "2026-12-21T13:16:37Z",
-      "age_hours": 2.3408
+      "age_hours": 1.4122
     },
     {
       "rank": 5,
+      "headline": "Coordinate a small team of agents locally",
+      "what_happened": "A developer shared Orchez, a local dashboard where a small team of AI agents can collaborate to handle job tasks. The project creates a shared board for multi-agent workflows.",
+      "why_it_matters": "Watch for how local agent team boards change the way solo developers delegate multi-step workflows.",
       "category": "AI Agents",
-      "headline": "Show HN: Orchez, a local board where a small AI agent team does your job",
-      "what_happened": "Show HN: Orchez, a local board where a small AI agent team does your job.",
-      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-      "impact_score": 69,
-      "lab_prompt": "When an AI agent works on show HN: Orchez, a local board where a small AI agent team does your job, it still needs",
+      "impact_score": 67,
+      "lab_prompt": "To delegate complex multi-step workflows to a coordinated team of autonomous agents on a local board, try",
       "accent": "cyan",
-      "status": "new",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50991794",
       "published_at": "2026-12-21T15:18:46Z",
-      "age_hours": 0.305
+      "age_hours": 1.268
     }
   ],
   "meta": {
-    "source_hash": "200e6d57ccca3dec7042717c00ad6a92ff3588861f754ddfc9704518834199db"
+    "source_hash": "fdb54e86094dbc8ba0d94b9f0f12d0185e66e8538967d2f32d424f9bbf6b39f2"
   }
 }

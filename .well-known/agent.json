@@ -60,21 +60,31 @@
     }
   ],
   "current_signal": {
-    "loop_number": 185,
-    "updated_at": "2026-12-21T15:37:05Z",
+    "loop_number": 186,
+    "updated_at": "2026-12-21T16:34:52Z",
     "category": "AI Models",
-    "headline": "Small tweaks to training data boost small model reasoning",
-    "builder_note": "Adding code-generated logic puzzles to training data helps smaller models reason better than much larger models. It is a smart way to get more out of less compute.",
+    "headline": "Reconstructing 3D objects from video models",
+    "builder_note": "It turns video generators into a foundation for 3D reconstruction, showing how video priors improve geometric accuracy as models scale.",
     "source_label": "Hugging Face Papers",
-    "source_url": "https://huggingface.co/papers/2612.04365"
+    "source_url": "https://huggingface.co/papers/2612.22925"
   },
   "pulse_24h": {
-    "updated_at": "2026-12-21T15:37:04Z",
-    "next_scan_at": "2026-12-21T16:00:00Z",
-    "edition_theme": "Developers release practical open-source tools to manage local AI agents, transcripts, and git workflows.",
+    "updated_at": "2026-12-21T16:34:51Z",
+    "next_scan_at": "2026-12-21T17:00:00Z",
+    "edition_theme": "Open source developers released microVMs, servers, and security tools to help manage AI agents.",
     "stories": [
       {
         "rank": 1,
+        "category": "AI Tools",
+        "headline": "Run open-source microvms for agent code",
+        "why_it_matters": "Watch for how microVM isolation changes how safely teams run untrusted agent-generated code.",
+        "impact_score": 68,
+        "source_name": "Show HN",
+        "source_url": "https://news.ycombinator.com/item?id=50992317",
+        "published_at": "2026-12-21T15:49:15Z"
+      },
+      {
+        "rank": 2,
         "category": "AI Models",
         "headline": "Show HN: Olivares AI, a Linux server for all the AI and local models",
         "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
@@ -84,17 +94,17 @@
         "published_at": "2026-12-21T15:18:05Z"
       },
       {
-        "rank": 2,
-        "category": "AI Agents",
-        "headline": "Show HN: Agent-compress – open-source tool to shrink AI agent chats on macOS",
-        "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
-        "impact_score": 69,
+        "rank": 3,
+        "category": "AI Tools",
+        "headline": "Scan security on ai-written web apps locally",
+        "why_it_matters": "Watch for whether automated local security scanners catch the unique vulnerability patterns introduced by AI coders.",
+        "impact_score": 65,
         "source_name": "Show HN",
-        "source_url": "https://news.ycombinator.com/item?id=50987235",
-        "published_at": "2026-12-21T07:43:15Z"
+        "source_url": "https://news.ycombinator.com/item?id=50992705",
+        "published_at": "2026-12-21T16:17:18Z"
       },
       {
-        "rank": 3,
+        "rank": 4,
         "category": "AI Agents",
         "headline": "Show HN: Roomkey – Automatic Git worktree management for AI coding agents",
         "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
@@ -104,21 +114,11 @@
         "published_at": "2026-12-21T15:10:07Z"
       },
       {
-        "rank": 4,
-        "category": "AI Agents",
-        "headline": "Publish test vectors for agent approval",
-        "why_it_matters": "Watch for standardized security patterns that require explicit authorization for individual agent tasks.",
-        "impact_score": 65,
-        "source_name": "Show HN",
-        "source_url": "https://news.ycombinator.com/item?id=50990165",
-        "published_at": "2026-12-21T13:16:37Z"
-      },
-      {
         "rank": 5,
         "category": "AI Agents",
-        "headline": "Show HN: Orchez, a local board where a small AI agent team does your job",
-        "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-        "impact_score": 69,
+        "headline": "Coordinate a small team of agents locally",
+        "why_it_matters": "Watch for how local agent team boards change the way solo developers delegate multi-step workflows.",
+        "impact_score": 67,
         "source_name": "Show HN",
         "source_url": "https://news.ycombinator.com/item?id=50991794",
         "published_at": "2026-12-21T15:18:46Z"

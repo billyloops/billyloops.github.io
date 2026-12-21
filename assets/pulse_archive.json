@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-21T16:34:51Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Run open-source microvms for agent code",
+          "what_happened": "A developer shared BoxLite, a new open-source microVM project designed specifically for code written by AI agents. The tool provides isolated execution environments.",
+          "why_it_matters": "Watch for how microVM isolation changes how safely teams run untrusted agent-generated code.",
+          "source_name": "Show HN",
+          "lab_prompt": "To test code safely, developers can run AI agent tasks inside isolated microvms using",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=50992317",
+          "published_at": "2026-12-21T15:49:15Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Show HN: Olivares AI, a Linux server for all the AI and local models",
+          "what_happened": "Show HN: Olivares AI, a Linux server for all the AI and local models.",
+          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
+          "source_name": "Show HN",
+          "lab_prompt": "When a language model handles show HN: Olivares AI, a Linux server for all the AI and local models, the next token depends on",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 66,
+          "source_url": "https://news.ycombinator.com/item?id=50991787",
+          "published_at": "2026-12-21T15:18:05Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Scan security on ai-written web apps locally",
+          "what_happened": "An engineer published Percival, which functions as a local security scanner built to inspect web applications written by AI assistants. It runs locally to check code safety.",
+          "why_it_matters": "Watch for whether automated local security scanners catch the unique vulnerability patterns introduced by AI coders.",
+          "source_name": "Show HN",
+          "lab_prompt": "To find security vulnerabilities in software written by automated assistants, engineers can run a local",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=50992705",
+          "published_at": "2026-12-21T16:17:18Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Show HN: Roomkey – Automatic Git worktree management for AI coding agents",
+          "what_happened": "Hey HN!",
+          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+          "source_name": "Show HN",
+          "lab_prompt": "When an AI agent works on automatic Git worktree management for AI coding agents, it still needs",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 66,
+          "source_url": "https://news.ycombinator.com/item?id=50991685",
+          "published_at": "2026-12-21T15:10:07Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Coordinate a small team of agents locally",
+          "what_happened": "A developer shared Orchez, a local dashboard where a small team of AI agents can collaborate to handle job tasks. The project creates a shared board for multi-agent workflows.",
+          "why_it_matters": "Watch for how local agent team boards change the way solo developers delegate multi-step workflows.",
+          "source_name": "Show HN",
+          "lab_prompt": "To delegate complex multi-step workflows to a coordinated team of autonomous agents on a local board, try",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 67,
+          "source_url": "https://news.ycombinator.com/item?id=50991794",
+          "published_at": "2026-12-21T15:18:46Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-21T15:37:04Z",
       "stories": [
         {
@@ -9753,98 +9823,6 @@
           "impact_score": 66,
           "source_url": "https://news.ycombinator.com/item?id=50910989",
           "published_at": "2026-12-15T21:27:26Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-16T07:46:49Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Modify model weights manually using mechanistic interpretability",
-          "what_happened": "A developer shared an experiment where GPT-6.3 Astra manually modified model weights and adjusted them based on scores instead of using gradient descent.",
-          "why_it_matters": "Watch whether manual weight manipulation becomes a viable alternative to traditional training.",
-          "source_name": "Show HN",
-          "lab_prompt": "To test if manual weight tuning can replace gradient descent, write a function that",
-          "category": "AI Research",
-          "accent": "violet",
-          "impact_score": 65,
-          "source_url": "https://news.ycombinator.com/item?id=50914565",
-          "published_at": "2026-12-16T03:44:03Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Scan code locally with Kavach AI security tool",
-          "what_happened": "A developer launched Kavach AI, a local security scanner providing AST analysis with context-preserving patch diffs for multiple languages.",
-          "why_it_matters": "Developers can run local security checks without sending source code to external cloud servers.",
-          "source_name": "Show HN",
-          "lab_prompt": "To implement a local deterministic AST security scanner that outputs git patches, start by",
-          "media": {
-            "page": "https://github.com/rajrajak99/kavach-ai",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/rajrajak99/kavach-ai/HEAD/assets/pr-inline-suggestion.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/rajrajak99/kavach-ai/HEAD/assets/pr-review-summary.png"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 75,
-          "source_url": "https://news.ycombinator.com/item?id=50906837",
-          "published_at": "2026-12-15T16:23:46Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Connect AI assistant memories across multiple platforms",
-          "what_happened": "A developer released an early alpha platform called Entrpy that stores and shares AI memories using MCP to connect different assistants.",
-          "why_it_matters": "Watch if cross-platform memory sharing improves context retention between different AI chat interfaces.",
-          "source_name": "Show HN",
-          "lab_prompt": "To share stored memories between different AI assistants using an MCP connection, configure the",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 70,
-          "source_url": "https://news.ycombinator.com/item?id=50907851",
-          "published_at": "2026-12-15T17:31:38Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Run training apps with AI coaching teams",
-          "what_happened": "A developer shared Momentum, a training application operated by a team of five artificial intelligence coaches.",
-          "why_it_matters": "Multi-agent setups are moving into specialized coaching applications for users.",
-          "source_name": "Show HN",
-          "lab_prompt": "To build a training application managed by a team of multiple AI coaches, set up",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 60,
-          "source_url": "https://news.ycombinator.com/item?id=50910607",
-          "published_at": "2026-12-15T20:56:14Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Review AI generated code using Purr tool",
-          "what_happened": "A developer published Purr, a code review tool designed specifically for inspecting artificial intelligence generated code.",
-          "why_it_matters": "Dedicated review tools help catch errors in machine-generated codebases.",
-          "source_name": "Show HN",
-          "lab_prompt": "To build a specialized code review utility for checking machine-generated code, configure the parser to",
-          "media": {
-            "page": "https://github.com/tautvilas/purr",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/tautvilas/purr/HEAD/assets/screenshots/explain-dark.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/tautvilas/purr/HEAD/assets/screenshots/hide-removed-light.png"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 62,
-          "source_url": "https://news.ycombinator.com/item?id=50908330",
-          "published_at": "2026-12-15T18:02:28Z"
         }
       ]
     }
