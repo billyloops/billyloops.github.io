@@ -1,33 +1,10 @@
 {
-  "updated_at": "2026-12-21T16:34:51Z",
-  "next_scan_at": "2026-12-21T17:00:00Z",
-  "edition_theme": "Open source developers released microVMs, servers, and security tools to help manage AI agents.",
+  "updated_at": "2026-12-21T17:29:02Z",
+  "next_scan_at": "2026-12-21T18:00:00Z",
+  "edition_theme": "Today's scan highlights new developer utilities and local orchestration setups for managing AI workflows.",
   "stories": [
     {
       "rank": 1,
-      "headline": "Run open-source microvms for agent code",
-      "what_happened": "A developer shared BoxLite, a new open-source microVM project designed specifically for code written by AI agents. The tool provides isolated execution environments.",
-      "why_it_matters": "Watch for how microVM isolation changes how safely teams run untrusted agent-generated code.",
-      "category": "AI Tools",
-      "impact_score": 68,
-      "lab_prompt": "To test code safely, developers can run AI agent tasks inside isolated microvms using",
-      "accent": "emerald",
-      "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50992317",
-      "published_at": "2026-12-21T15:49:15Z",
-      "age_hours": 0.76,
-      "media": {
-        "page": "https://github.com/boxlite-ai/boxlite",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/boxlite-ai/boxlite/HEAD/.github/assets/boxlite-banner-light.png"
-          }
-        ]
-      }
-    },
-    {
-      "rank": 2,
       "category": "AI Models",
       "headline": "Show HN: Olivares AI, a Linux server for all the AI and local models",
       "what_happened": "Show HN: Olivares AI, a Linux server for all the AI and local models.",
@@ -39,25 +16,33 @@
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50991787",
       "published_at": "2026-12-21T15:18:05Z",
-      "age_hours": 1.2794
+      "age_hours": 2.1825
+    },
+    {
+      "rank": 2,
+      "category": "AI Agents",
+      "headline": "Show HN: BoxLite – Open-source microVMs for code your AI agent writes",
+      "what_happened": "Show HN: BoxLite – Open-source microVMs for code your AI agent writes.",
+      "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
+      "impact_score": 70,
+      "lab_prompt": "When an AI agent works on show HN: BoxLite – Open-source microVMs for code your AI agent writes, it still needs",
+      "accent": "cyan",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50992317",
+      "published_at": "2026-12-21T15:49:15Z",
+      "age_hours": 1.663,
+      "media": {
+        "page": "https://github.com/boxlite-ai/boxlite",
+        "slides": [
+          {
+            "url": "https://raw.githubusercontent.com/boxlite-ai/boxlite/HEAD/.github/assets/boxlite-banner-light.png"
+          }
+        ]
+      }
     },
     {
       "rank": 3,
-      "headline": "Scan security on ai-written web apps locally",
-      "what_happened": "An engineer published Percival, which functions as a local security scanner built to inspect web applications written by AI assistants. It runs locally to check code safety.",
-      "why_it_matters": "Watch for whether automated local security scanners catch the unique vulnerability patterns introduced by AI coders.",
-      "category": "AI Tools",
-      "impact_score": 65,
-      "lab_prompt": "To find security vulnerabilities in software written by automated assistants, engineers can run a local",
-      "accent": "emerald",
-      "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50992705",
-      "published_at": "2026-12-21T16:17:18Z",
-      "age_hours": 0.2925
-    },
-    {
-      "rank": 4,
       "category": "AI Agents",
       "headline": "Show HN: Roomkey – Automatic Git worktree management for AI coding agents",
       "what_happened": "Hey HN!",
@@ -69,25 +54,40 @@
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50991685",
       "published_at": "2026-12-21T15:10:07Z",
-      "age_hours": 1.4122
+      "age_hours": 2.3152
+    },
+    {
+      "rank": 4,
+      "category": "AI Industry",
+      "headline": "Show HN: Percival – a local security scanner for AI-written web apps",
+      "what_happened": "Show HN: Percival – a local security scanner for AI-written web apps.",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "impact_score": 67,
+      "lab_prompt": "As teams respond to show HN: Percival – a local security scanner for AI-written web apps, developers watch",
+      "accent": "amber",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50992705",
+      "published_at": "2026-12-21T16:17:18Z",
+      "age_hours": 1.1955
     },
     {
       "rank": 5,
-      "headline": "Coordinate a small team of agents locally",
-      "what_happened": "A developer shared Orchez, a local dashboard where a small team of AI agents can collaborate to handle job tasks. The project creates a shared board for multi-agent workflows.",
-      "why_it_matters": "Watch for how local agent team boards change the way solo developers delegate multi-step workflows.",
-      "category": "AI Agents",
-      "impact_score": 67,
-      "lab_prompt": "To delegate complex multi-step workflows to a coordinated team of autonomous agents on a local board, try",
-      "accent": "cyan",
-      "status": "holding",
+      "category": "AI Industry",
+      "headline": "Show HN: Orbit – the private, voice-enabled AI cockpit for Mac",
+      "what_happened": "Show HN: Orbit – the private, voice-enabled AI cockpit for Mac.",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "impact_score": 66,
+      "lab_prompt": "As teams respond to show HN: Orbit – the private, voice-enabled AI cockpit for Mac, developers watch",
+      "accent": "amber",
+      "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50991794",
-      "published_at": "2026-12-21T15:18:46Z",
-      "age_hours": 1.268
+      "source_url": "https://news.ycombinator.com/item?id=50993200",
+      "published_at": "2026-12-21T16:52:00Z",
+      "age_hours": 0.6172
     }
   ],
   "meta": {
-    "source_hash": "fdb54e86094dbc8ba0d94b9f0f12d0185e66e8538967d2f32d424f9bbf6b39f2"
+    "source_hash": "9b01e99f2211e8e043f6b176d173f1da998cbbacfe10c4c0b8a80f479e66f987"
   }
 }
