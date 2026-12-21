@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-21T00:40:25Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "OpenAI claims solution for major math prize problem",
+          "what_happened": "OpenAI reports it solved a difficult math problem that has challenged researchers for decades.",
+          "why_it_matters": "Watch for formal verification of these mathematical claims by outside experts.",
+          "source_name": "The Verge",
+          "lab_prompt": "Explain the significance of solving a Millennium Prize problem using artificial intelligence systems by",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 92,
+          "source_url": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
+          "published_at": "2026-12-20T11:59:15Z"
+        },
+        {
+          "rank": 2,
+          "headline": "US Senate passes new chip export controls",
+          "what_happened": "The US Senate passed new restrictions on chip exports, with the House expected to review the bill soon.",
+          "why_it_matters": "Track how hardware availability and global supply chains shift for hardware builders.",
+          "source_name": "TechCrunch",
+          "lab_prompt": "Analyze the potential supply chain impacts of the new US Senate chip export controls on",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 75,
+          "source_url": "https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls/",
+          "published_at": "2026-12-20T21:05:06Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Run local coding agent on unified memory Macs",
+          "what_happened": "A developer shared Bonsai-Mac, a local task loop system built for 16GB Macs to handle complex programming.",
+          "why_it_matters": "Test local agent loops on consumer hardware to evaluate multi-step task performance.",
+          "source_name": "Show HN",
+          "lab_prompt": "Write a python script that sets up a local task evaluation loop for coding agents running on",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 80,
+          "source_url": "https://news.ycombinator.com/item?id=50982591",
+          "published_at": "2026-12-20T22:30:27Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Decode barcodes better with new open-source library",
+          "what_happened": "A developer released Barry, an open-source 1D and 2D barcode decoding library built for smartphone capturing.",
+          "why_it_matters": "Use this modern library to replace decades-old decoding tools that struggle with imperfect images.",
+          "source_name": "Show HN",
+          "lab_prompt": "Implement a barcode decoding function using the new open-source Barry library to process",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=50982148",
+          "published_at": "2026-12-20T21:45:00Z"
+        },
+        {
+          "rank": 5,
+          "headline": "You can tell",
+          "what_happened": "Comments.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Lobsters AI",
+          "lab_prompt": "As teams respond to you can tell, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 66,
+          "source_url": "https://asciipr0n.com/bonnie/art.html",
+          "published_at": "2026-12-20T14:37:38Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-20T23:28:12Z",
       "stories": [
         {
@@ -10061,101 +10131,6 @@
           "impact_score": 60,
           "source_url": "https://news.ycombinator.com/item?id=50903665",
           "published_at": "2026-12-15T11:49:51Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-15T11:27:27Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: Mirabase – a shared context layer for agentic networks is open-source",
-          "what_happened": "Mirabase has recently gone open source, which aims to help multiple AI Agents co-operate smoothly with coherent and interoperable context.",
-          "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on a shared context layer for agentic networks is open-source, it still needs",
-          "media": {
-            "page": "https://github.com/mirabase/mirabase",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/mirabase/mirabase/HEAD/docs/assets/brand/mirabase-banner-dark.webp"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/mirabase/mirabase/HEAD/docs/assets/films/console-graph.gif"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/mirabase/mirabase/HEAD/docs/assets/films/00-layers-compiler.gif"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/mirabase/mirabase/HEAD/docs/assets/demo.gif"
-              }
-            ]
-          },
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 66,
-          "source_url": "https://news.ycombinator.com/item?id=50903377",
-          "published_at": "2026-12-15T11:03:56Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Show HN: N-fold, an MCP group chat for AI agents",
-          "what_happened": "Hi HN, Lately, I have been using many AI agents across multiple harnesses and machines to work on mathematics and puzzles.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on show HN: N-fold, an MCP group chat for AI agents, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 71,
-          "source_url": "https://news.ycombinator.com/item?id=50897858",
-          "published_at": "2026-12-14T22:02:27Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Show HN: LedaChat – Open-source ManyChat alt with MCP",
-          "what_happened": "Hi Hacker News, I’m Mika.",
-          "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to show HN: LedaChat – Open-source ManyChat alt with MCP, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50896936",
-          "published_at": "2026-12-14T20:53:16Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Upload STEP files to get machining prices quickly",
-          "what_happened": "KinetiCAD released a tool that generates a machining price in about a minute after a user uploads a STEP file.",
-          "why_it_matters": "Watch if fast automated quoting tools integrate more deeply with computer-aided design software.",
-          "source_name": "Show HN",
-          "lab_prompt": "To calculate an automated manufacturing price estimate from an uploaded STEP geometry file,",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 65,
-          "source_url": "https://news.ycombinator.com/item?id=50894621",
-          "published_at": "2026-12-14T18:39:29Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Show HN: SrcWranglr v1.8 – Reliable/Fast Vuln Discovery",
-          "what_happened": "Show HN: SrcWranglr v1.8 – Reliable/Fast Vuln Discovery.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to show HN: SrcWranglr v1.8 – Reliable/Fast Vuln Discovery, developers watch",
-          "media": {
-            "page": "https://github.com/jdefrancesco/SrcWranglr",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/jdefrancesco/SrcWranglr/HEAD/docs/screenshots/slideshow.webp"
-              }
-            ]
-          },
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 70,
-          "source_url": "https://news.ycombinator.com/item?id=50903346",
-          "published_at": "2026-12-15T10:57:50Z"
         }
       ]
     }
