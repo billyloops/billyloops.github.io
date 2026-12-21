@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-21T14:41:43Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Shrink local agent chat transcripts using macOS filesystem compression",
+          "what_happened": "A developer released an open-source tool to deduplicate media and compress transcripts on macOS, reducing 45gb of logs to 11.8gb.",
+          "why_it_matters": "Watch how local disk space usage changes when running multiple coding assistants over long periods.",
+          "source_name": "Show HN",
+          "lab_prompt": "To optimize local storage for AI agent chat transcripts and media sessions without losing searchability",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=50987235",
+          "published_at": "2026-12-21T07:43:15Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Manage centralized guardrails and configurations for multiple AI coding tools",
+          "what_happened": "A creator published an open-source terminal setup providing centralized domain allowlists, guardrails, and tokenomics across coding tools.",
+          "why_it_matters": "Standardizing safety configurations across different terminal assistants changes how teams enforce boundaries.",
+          "source_name": "Show HN",
+          "lab_prompt": "Configure centralized guardrails and domain allowlists for multiple AI coding agents within an",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=50985318",
+          "published_at": "2026-12-21T03:50:33Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Publish satirical AI news using an autonomous agentic editorial staff",
+          "what_happened": "A creator built a satirical news site run entirely by agents that collect news, check quotes, and write through specific personas.",
+          "why_it_matters": "Observe how multi-agent pipelines handle fact-checking and editorial rejection loops in practical workflows.",
+          "source_name": "Show HN",
+          "lab_prompt": "Design an autonomous agentic editorial pipeline that generates satirical articles while verifying facts against",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=50989724",
+          "published_at": "2026-12-21T12:34:23Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Test vectors for one-time, action-bound approval of AI agent actions",
+          "what_happened": "A developer shared test vectors intended for managing one-time, action-bound approvals for AI agent executions.",
+          "why_it_matters": "Watch for new authorization patterns governing how agents request and receive specific operational permissions.",
+          "source_name": "Show HN",
+          "lab_prompt": "Implement test vectors for one-time, action-bound approvals to secure agentic execution environments against",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=50990165",
+          "published_at": "2026-12-21T13:16:37Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Map AI cyber risks and mitre atlas techniques to security controls",
+          "what_happened": "A contributor released an AI Risk Repository that connects AI risks and MITRE ATLAS techniques to standard controls and frameworks.",
+          "why_it_matters": "Security teams can use these mappings to align AI deployments with established compliance frameworks.",
+          "source_name": "Show HN",
+          "lab_prompt": "Map specific AI cyber risks and MITRE ATLAS threat techniques to operational security frameworks by",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=50984819",
+          "published_at": "2026-12-21T02:59:12Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-21T13:50:38Z",
       "stories": [
         {
@@ -36,6 +106,14 @@
           "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
           "source_name": "Show HN",
           "lab_prompt": "When a language model handles claude Code and Codex limits without touching credentials, the next token depends on",
+          "media": {
+            "page": "https://github.com/simoneamico-ux-dev/allowance",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/simoneamico-ux-dev/allowance/HEAD/docs/bar.png"
+              }
+            ]
+          },
           "category": "AI Models",
           "accent": "cobalt",
           "impact_score": 66,
@@ -9799,98 +9877,6 @@
           "impact_score": 72,
           "source_url": "https://www.theverge.com/games/1056824/meta-muse-windows-app",
           "published_at": "2026-12-15T18:46:25Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-16T05:30:01Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Run training routines guided by five AI coaches",
-          "what_happened": "A team showcased Momentum, a training app operated by five distinct artificial intelligence coaches developed out of MIT.",
-          "why_it_matters": "Watch how multi-agent coaching systems handle personalized user guidance in practice.",
-          "source_name": "Show HN",
-          "lab_prompt": "Describe how a team of five different artificial intelligence coaches can collaborate to structure",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 62,
-          "source_url": "https://news.ycombinator.com/item?id=50910607",
-          "published_at": "2026-12-15T20:56:14Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Scan code locally with Kavach AI security tool",
-          "what_happened": "A developer released Kavach AI, an Apache-2.0 local abstract syntax tree security scanner that generates git patches without sending source code to external servers.",
-          "why_it_matters": "Local security tools reduce privacy risks and speed up continuous integration pipelines by avoiding cloud uploads.",
-          "source_name": "Show HN",
-          "lab_prompt": "Write a python function to demonstrate local abstract syntax tree parsing for security vulnerability",
-          "media": {
-            "page": "https://github.com/rajrajak99/kavach-ai",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/rajrajak99/kavach-ai/HEAD/assets/pr-inline-suggestion.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/rajrajak99/kavach-ai/HEAD/assets/pr-review-summary.png"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 72,
-          "source_url": "https://news.ycombinator.com/item?id=50906837",
-          "published_at": "2026-12-15T16:23:46Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Share AI memories across different chat applications",
-          "what_happened": "A solo developer introduced Entrpy, an early alpha platform that connects Claude and ChatGPT using the Model Context Protocol to share stored memories.",
-          "why_it_matters": "Watch if cross-application memory sharing protocols become standard for connecting separate assistant sessions.",
-          "source_name": "Show HN",
-          "lab_prompt": "Discuss the privacy and technical implications of sharing assistant memories across multiple chat platforms",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 65,
-          "source_url": "https://news.ycombinator.com/item?id=50907851",
-          "published_at": "2026-12-15T17:31:38Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Review artificial intelligence generated code with Purr",
-          "what_happened": "A creator published Purr, a review tool built specifically for examining code generated by artificial intelligence models.",
-          "why_it_matters": "Watch for specialized code review workflows tailored to machine-generated software output.",
-          "source_name": "Show HN",
-          "lab_prompt": "Explain the key challenges developers face when reviewing code written by artificial intelligence assistants",
-          "media": {
-            "page": "https://github.com/tautvilas/purr",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/tautvilas/purr/HEAD/assets/screenshots/explain-dark.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/tautvilas/purr/HEAD/assets/screenshots/hide-removed-light.png"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 60,
-          "source_url": "https://news.ycombinator.com/item?id=50908330",
-          "published_at": "2026-12-15T18:02:28Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Modify model weights manually using a reasoning assistant",
-          "what_happened": "A developer shared an experiment where an assistant manually modified model weights and adjusted them based on output scores instead of using gradient descent.",
-          "why_it_matters": "Watch whether manual weight manipulation techniques gain traction as alternatives to standard training.",
-          "source_name": "Show HN",
-          "lab_prompt": "Explore how manual weight adjustments through mechanistic interpretability compare to traditional gradient",
-          "category": "AI Research",
-          "accent": "violet",
-          "impact_score": 68,
-          "source_url": "https://news.ycombinator.com/item?id=50914565",
-          "published_at": "2026-12-16T03:44:03Z"
         }
       ]
     }
