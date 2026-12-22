@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-22T07:54:58Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Watch AI agents build precise Blender parts",
+          "what_happened": "A developer shared Davinci3D, a project where AI agents build mechanical parts in Blender checked to 0.02 mm.",
+          "why_it_matters": "Watch for how agents handle tight physical constraints in computer-aided design environments.",
+          "source_name": "Show HN",
+          "lab_prompt": "Write a python script that instructs an AI agent to generate a 3D model in Blender with",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=50999395",
+          "published_at": "2026-12-21T23:49:54Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Fine-tune models to avoid robotic writing",
+          "what_happened": "A creator built Moonshi, a custom model trained to reduce robotic writing patterns in everyday emails and blog posts.",
+          "why_it_matters": "Custom reward models can be fine-tuned to produce more natural, human-readable text drafts.",
+          "source_name": "Show HN",
+          "lab_prompt": "Revise this robotic email draft to sound more natural and conversational by removing standard AI",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 60,
+          "source_url": "https://news.ycombinator.com/item?id=50997454",
+          "published_at": "2026-12-21T21:10:41Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Search job listings via open-source agent tools",
+          "what_happened": "An open-source job search engine called Poros was released as an MCP server for AI agents.",
+          "why_it_matters": "Agent workflows can now query deduplicated job boards directly through standardized server protocols.",
+          "source_name": "Show HN",
+          "lab_prompt": "Query the job search tool to find open AI engineering roles and return the ranked results",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=50994446",
+          "published_at": "2026-12-21T18:19:52Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Control Minecraft via command-line agent interfaces",
+          "what_happened": "A developer created agent-minecraft, a command-line interface that runs a Java Edition client to control the game.",
+          "why_it_matters": "Agents can now visually preview and test interactive game environments instead of relying on human feedback.",
+          "source_name": "Show HN",
+          "lab_prompt": "Execute a command in the terminal client to spawn a block inside the Minecraft game",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 62,
+          "source_url": "https://news.ycombinator.com/item?id=50998270",
+          "published_at": "2026-12-21T22:10:15Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Benchmark two AI models on custom workflows",
+          "what_happened": "Gladiator Bench was introduced as a head-to-head benchmarking tool that tests two models on the same workflow instructions.",
+          "why_it_matters": "Teams can evaluate model speed, cost, and token efficiency on proprietary tasks rather than generic tests.",
+          "source_name": "Show HN",
+          "lab_prompt": "Compare the token efficiency and completion success rate of model a versus model b on",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=50995389",
+          "published_at": "2026-12-21T19:17:59Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-22T06:42:40Z",
       "stories": [
         {
@@ -23,6 +93,14 @@
           "why_it_matters": "Watch for how open source agentic operating systems change local workflow automation design.",
           "source_name": "TechCrunch",
           "lab_prompt": "Explain the core architecture of an open source agentic operating system like",
+          "media": {
+            "page": "https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/",
+            "slides": [
+              {
+                "url": "https://techcrunch.com/wp-content/uploads/2026/12/IMG_3296.jpg?resize=1200,650"
+              }
+            ]
+          },
           "category": "AI Agents",
           "accent": "cyan",
           "impact_score": 85,
@@ -36,6 +114,14 @@
           "why_it_matters": "Watch for other e-commerce platforms opening approved API channels for third-party AI shopping agents.",
           "source_name": "The Verge",
           "lab_prompt": "Describe how an AI agent safely integrates with a major retail catalog using",
+          "media": {
+            "page": "https://www.theverge.com/tech/1060096/amazon-shopping-instinct-ai-agent-integration",
+            "slides": [
+              {
+                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/02/acastro_STK103__02.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
+              }
+            ]
+          },
           "category": "AI Agents",
           "accent": "cyan",
           "impact_score": 88,
@@ -49,6 +135,14 @@
           "why_it_matters": "Watch how specialized defender models alter the speed and approach of vulnerability patching in enterprises.",
           "source_name": "TechCrunch",
           "lab_prompt": "Detail how a cybersecurity defense model assists engineers in finding and patching",
+          "media": {
+            "page": "https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros/",
+            "slides": [
+              {
+                "url": "https://techcrunch.com/wp-content/uploads/2026/12/Wschod_slonca_nad_Kanalem_Laczanskim_w_Brzeznicy_20211009_0711_3152.jpg?resize=1200,801"
+              }
+            ]
+          },
           "category": "AI Models",
           "accent": "cobalt",
           "impact_score": 82,
@@ -62,6 +156,14 @@
           "why_it_matters": "Watch if zero-retention translation guarantees become a standard requirement for enterprise language tools.",
           "source_name": "TechCrunch",
           "lab_prompt": "Translate the following technical document into Spanish while ensuring no data is retained for",
+          "media": {
+            "page": "https://techcrunch.com/2026/12/21/proton-takes-on-google-translate-with-a-privacy-focused-translation-service/",
+            "slides": [
+              {
+                "url": "https://techcrunch.com/wp-content/uploads/2026/12/proton-translate.jpg?resize=1200,602"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 78,
@@ -9805,93 +9907,6 @@
           "impact_score": 66,
           "source_url": "https://news.ycombinator.com/item?id=50921867",
           "published_at": "2026-12-16T16:26:47Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-16T22:24:00Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: Tracy – draw and talk to brief an AI agent on your Mac",
-          "what_happened": "Hi HN, I made Tracy, a Mac app for showing an AI agent what you want changed on your screen without trying to describe every detail in a text prompt or relying on screenshots.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on show HN: Tracy – draw and talk to brief an AI agent on your Mac, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 69,
-          "source_url": "https://news.ycombinator.com/item?id=50927103",
-          "published_at": "2026-12-16T22:17:36Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Show HN: Track what all your AI agents did in one feed",
-          "what_happened": "I run a bunch of agents: Claude Code, Codex, a couple of Grok Bots, ChatGPT, Muse.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on show HN: Track what all your AI agents did in one feed, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50924067",
-          "published_at": "2026-12-16T18:51:10Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Show HN: Pittari – open-source and transparent data brokering service",
-          "what_happened": "Lots of money is being made in selling data to AI labs, but the process is incredibly opaque.",
-          "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to show HN: Pittari – open-source and transparent data brokering service, developers watch",
-          "media": {
-            "page": "https://github.com/pittari-hq/pittari",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/pittari-hq/pittari/HEAD/docs/images/scorecards/pittari-prove-a-rate-limiter-stays-fair-under-clock-skew.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/pittari-hq/pittari/HEAD/docs/images/scorecards/pittari-add-offline-sync-to-a-mobile-notes-app.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/pittari-hq/pittari/HEAD/docs/images/scorecards/pittari-fix-duplicate-charges-when-a-payment-webhook-is-retried.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/pittari-hq/pittari/HEAD/docs/images/scorecards/pittari-move-a-job-queue-from-polling-to-push-delivery.png"
-              }
-            ]
-          },
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50925598",
-          "published_at": "2026-12-16T20:28:33Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Show HN: DRYScala – compiler plugin makes it harder for AI to repeat itself",
-          "what_happened": "Show HN: DRYScala – compiler plugin makes it harder for AI to repeat itself.",
-          "why_it_matters": "The question for me is where this fits into a real project and how much setup it takes.",
-          "source_name": "Show HN",
-          "lab_prompt": "To put an AI tool to work on compiler plugin makes it harder for AI to repeat itself, a developer checks",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 66,
-          "source_url": "https://news.ycombinator.com/item?id=50926326",
-          "published_at": "2026-12-16T21:17:20Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Show HN: Simmer, keep agents running on a closed MacBook without cooking it",
-          "what_happened": "I work from a MacBook Air and travel a lot for work.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on simmer, keep agents running on a closed MacBook without cooking it, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 66,
-          "source_url": "https://news.ycombinator.com/item?id=50923714",
-          "published_at": "2026-12-16T18:28:42Z"
         }
       ]
     }
