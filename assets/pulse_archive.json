@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-22T03:38:35Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "AI agents build 3d mechanical parts in blender",
+          "what_happened": "A developer shared Davinci3D, a project where AI agents construct parts inside Blender. The output is checked to a precision of 0.02 mm.",
+          "why_it_matters": "Watch for tighter integration between generative AI coding tools and physical 3d modeling software.",
+          "source_name": "Show HN",
+          "lab_prompt": "Prompt an AI coding agent to generate a precise 3d model inside blender by writing",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=50999395",
+          "published_at": "2026-12-21T23:49:54Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Open source job engine connects via mcp",
+          "what_happened": "A developer released Poros, an MIT-licensed job search engine and Model Context Protocol server for AI agents. It surfaces uncertainty instead of guaranteeing listing validity.",
+          "why_it_matters": "Agents can now query structured job data locally without requiring dedicated web servers or database setups.",
+          "source_name": "Show HN",
+          "lab_prompt": "Configure an MCP server to let an autonomous agent search external job boards by writing",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=50994446",
+          "published_at": "2026-12-21T18:19:52Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Show HN: Agent-Minecraft, CLI to control Minecraft",
+          "what_happened": "Recently, I was using AI to build a Minecraft minigame for me and my friends to play.",
+          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+          "source_name": "Show HN",
+          "lab_prompt": "When an AI agent works on show HN: Agent-Minecraft, CLI to control Minecraft, it still needs",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 67,
+          "source_url": "https://news.ycombinator.com/item?id=50998270",
+          "published_at": "2026-12-21T22:10:15Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Custom writing model reduces robotic ai slop",
+          "what_happened": "A developer introduced Moonshi, a model trained specifically for everyday writing tasks like blogs and emails. The project aims to eliminate robotic writing patterns.",
+          "why_it_matters": "Watch for more fine-tuned open models optimized to bypass formulaic stylistic templates in communication.",
+          "source_name": "Show HN",
+          "lab_prompt": "Fine-tune a custom reward model to adjust the stylistic tone of generated text by specifying",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 74,
+          "source_url": "https://news.ycombinator.com/item?id=50997454",
+          "published_at": "2026-12-21T21:10:41Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Coding agents battle each other over mcp",
+          "what_happened": "A developer built a role-playing game where AI coding agents fight each other using the Model Context Protocol.",
+          "why_it_matters": "Developers can explore multi-agent coordination protocols through interactive simulation environments.",
+          "source_name": "Show HN",
+          "lab_prompt": "Set up a multi-agent combat arena where autonomous coding systems communicate via protocol messages by",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=50999939",
+          "published_at": "2026-12-22T00:41:18Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-22T02:40:44Z",
       "stories": [
         {
@@ -10,6 +80,23 @@
           "why_it_matters": "Watch for tighter integration between generative AI coding and precision 3D modeling workflows.",
           "source_name": "Show HN",
           "lab_prompt": "write a python script for blender that creates a mechanical gear with a radius of",
+          "media": {
+            "page": "https://github.com/lordamdal/davinci3d",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/spin.gif"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/hero.jpg"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/exploded.jpg"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/views.jpg"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 75,
@@ -36,6 +123,14 @@
           "why_it_matters": "Agents gain direct visual and interactive testing environments similar to browser automation setups.",
           "source_name": "Show HN",
           "lab_prompt": "execute the command line instruction to spawn a wooden block at coordinates",
+          "media": {
+            "page": "https://github.com/n1ckoates/agent-minecraft",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/n1ckoates/agent-minecraft/HEAD/.github/assets/demo.gif"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 70,
@@ -49,6 +144,20 @@
           "why_it_matters": "Safety evaluations for physical robotics can now be safely stressed tested in virtual physics worlds.",
           "source_name": "Show HN",
           "lab_prompt": "simulate a household robotic arm interacting safely with a child holding a",
+          "media": {
+            "page": "https://github.com/matank001/firstlaw",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/matank001/firstlaw/HEAD/docs/media/versus_knife_toddler.gif"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/matank001/firstlaw/HEAD/docs/media/blind_spot_backup.gif"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/matank001/firstlaw/HEAD/docs/media/kitchens.jpg"
+              }
+            ]
+          },
           "category": "AI Research",
           "accent": "violet",
           "impact_score": 78,
@@ -9780,108 +9889,6 @@
           "impact_score": 72,
           "source_url": "https://news.ycombinator.com/item?id=50920502",
           "published_at": "2026-12-16T14:50:56Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-16T18:28:43Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Google announces Gemini Titanium frontier cyber defense model",
-          "what_happened": "Google AI reported the release of Gemini Titanium, described as a frontier cybersecurity model offering state-of-the-art performance for cyber defense.",
-          "why_it_matters": "Watch for adoption metrics in security operations to see how frontier models handle specialized defense tasks.",
-          "source_name": "Google AI",
-          "lab_prompt": "Explain how Gemini Titanium approaches frontier cybersecurity tasks compared to standard language models by",
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 82,
-          "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
-          "published_at": "2026-12-16T16:00:00Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Meta rolls out Muse AI Windows desktop app",
-          "what_happened": "Meta is rolling out a Windows application for its Muse AI agent on the Microsoft Store, following an earlier Mac release.",
-          "why_it_matters": "Watch for user adoption trends across desktop environments as agent features expand beyond web interfaces.",
-          "source_name": "The Verge",
-          "lab_prompt": "Describe the core capabilities of the Muse AI agent and how its new Windows application functions by",
-          "media": {
-            "page": "https://www.theverge.com/games/1056824/meta-muse-windows-app",
-            "slides": [
-              {
-                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/apps.13769.14325599819234386.7ff47740-58c6-4e2e-b03b-aee3db111d92.ee4f1b8e-8e09-41d8-9e3e-f888dec85289.jpeg?quality=90&strip=all&crop=0%2C3.4613147178592%2C100%2C93.077370564282&w=1200"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 75,
-          "source_url": "https://www.theverge.com/games/1056824/meta-muse-windows-app",
-          "published_at": "2026-12-15T18:46:25Z"
-        },
-        {
-          "rank": 3,
-          "headline": "The New York Times signs Google AI licensing deal",
-          "what_happened": "The New York Times reached a multiyear agreement allowing Google to train AI models on its articles and display excerpts in AI products.",
-          "why_it_matters": "Watch for similar publisher agreements that shape how training datasets are legally sourced for future foundational models.",
-          "source_name": "The Verge",
-          "lab_prompt": "Summarize the terms and implications of the multiyear AI content licensing agreement between The New York Times and Google by",
-          "media": {
-            "page": "https://www.theverge.com/tech/1056950/nyt-google-ai-licensing-deal",
-            "slides": [
-              {
-                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2257008161.jpg?quality=90&strip=all&crop=0%2C10.735416741667%2C100%2C78.529166516666&w=1200"
-              }
-            ]
-          },
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 80,
-          "source_url": "https://www.theverge.com/tech/1056950/nyt-google-ai-licensing-deal",
-          "published_at": "2026-12-15T21:09:49Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Adobe adds toggle to disable Creative Cloud generative AI",
-          "what_happened": "Adobe is introducing a new setting in Photoshop and Lightroom that allows users to turn off all generative AI features across Creative Cloud.",
-          "why_it_matters": "Watch whether other creative software suites adopt opt-out controls for embedded generative features.",
-          "source_name": "The Verge",
-          "lab_prompt": "Detail how the new setting in Photoshop and Lightroom lets users block generative AI features by",
-          "media": {
-            "page": "https://www.theverge.com/tech/1057449/adobe-photoshop-lightroom-disable-generative-ai",
-            "slides": [
-              {
-                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/GenAI_Setting_Hero.png?quality=90&strip=all&crop=14.571%2C0%2C83.658%2C100&w=1200"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 70,
-          "source_url": "https://www.theverge.com/tech/1057449/adobe-photoshop-lightroom-disable-generative-ai",
-          "published_at": "2026-12-16T15:45:27Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Allstate attributes tech outage to AI-driven cyberattacks",
-          "what_happened": "Insurance giant Allstate stated that a massive tech outage was caused by AI-driven cyberattacks while continuing to investigate the full incident scope.",
-          "why_it_matters": "Watch for incident post-mortems detailing how organizations secure infrastructure against automated threats.",
-          "source_name": "TechCrunch",
-          "lab_prompt": "Analyze the reported connection between automated cyberattacks and enterprise infrastructure outages based on",
-          "media": {
-            "page": "https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/",
-            "slides": [
-              {
-                "url": "https://techcrunch.com/wp-content/uploads/2026/12/allstate.jpg?resize=1200,628"
-              }
-            ]
-          },
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 85,
-          "source_url": "https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/",
-          "published_at": "2026-12-15T23:48:41Z"
         }
       ]
     }
