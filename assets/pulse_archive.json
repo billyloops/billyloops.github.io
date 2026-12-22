@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-22T19:39:04Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Show HN: Execution Tracing for Agents",
+          "what_happened": "Introducing Pinpoint Execution tracing that helps coding agents reason more accurately by grounding their decisions in real runtime data.",
+          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+          "source_name": "Show HN",
+          "lab_prompt": "When an AI agent works on show HN: Execution Tracing for Agents, it still needs",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 71,
+          "source_url": "https://news.ycombinator.com/item?id=51010177",
+          "published_at": "2026-12-22T17:36:20Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Show HN: Office Kit, open source SDKs to read, render, and edit Office files",
+          "what_happened": "Extend Office Kit is a suite of open source SDKs to read, render, and edit Office files for your apps and agents.",
+          "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
+          "source_name": "Show HN",
+          "lab_prompt": "As teams respond to office Kit, open source SDKs to read, render, and edit Office files, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 67,
+          "source_url": "https://news.ycombinator.com/item?id=51009979",
+          "published_at": "2026-12-22T17:23:17Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Investigating Pangram's false positives and building my own AI detector",
+          "what_happened": "Comments.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Lobsters AI",
+          "lab_prompt": "As teams respond to investigating Pangram's false positives and building my own AI detector, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 76,
+          "source_url": "https://www.xda-developers.com/spent-three-months-investigating-pangram-building-own-ai-detector/",
+          "published_at": "2026-12-22T10:13:44Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Proofs and Prompts",
+          "what_happened": "Comments.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Lobsters AI",
+          "lab_prompt": "As teams respond to proofs and Prompts, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 66,
+          "source_url": "https://proofsandprompts.com/",
+          "published_at": "2026-12-22T16:44:21Z"
+        },
+        {
+          "rank": 5,
+          "headline": "AI in programming languages theory: a position paper",
+          "what_happened": "Comments.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Lobsters AI",
+          "lab_prompt": "As teams respond to AI in programming languages theory: a position paper, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 66,
+          "source_url": "https://www.irif.fr/~scherer/ai/position-paper/ai-position-paper.pdf",
+          "published_at": "2026-12-22T10:59:44Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-22T18:31:53Z",
       "stories": [
         {
@@ -10,6 +80,14 @@
           "why_it_matters": "watch for how these updated models handle spatial and 3d tasks in your workflows.",
           "source_name": "TechCrunch",
           "lab_prompt": "test how the new sonnet and opus models handle spatial reasoning and",
+          "media": {
+            "page": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/",
+            "slides": [
+              {
+                "url": "https://techcrunch.com/wp-content/uploads/2026/04/GettyImages-2269811684.jpg?w=1024"
+              }
+            ]
+          },
           "category": "AI Models",
           "accent": "cobalt",
           "impact_score": 85,
@@ -23,6 +101,14 @@
           "why_it_matters": "watch for how multi-agent background coordination changes how personal and shared tasks are managed.",
           "source_name": "The Verge",
           "lab_prompt": "simulate a conversation between two autonomous agent networks coordinating shared background tasks and",
+          "media": {
+            "page": "https://www.theverge.com/tech/1060822/meta-muse-agent-network-shared-spaces",
+            "slides": [
+              {
+                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Meta-Muse-Network-hero.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
+              }
+            ]
+          },
           "category": "AI Agents",
           "accent": "cyan",
           "impact_score": 82,
@@ -36,6 +122,14 @@
           "why_it_matters": "watch for changes in organic web traffic patterns as search engines integrate more generative answers.",
           "source_name": "The Verge",
           "lab_prompt": "analyze how generative search features impact referral traffic for independent publishers by",
+          "media": {
+            "page": "https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites",
+            "slides": [
+              {
+                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/25842654/STK093_GOOGLE_E.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
+              }
+            ]
+          },
           "category": "AI Industry",
           "accent": "amber",
           "impact_score": 78,
@@ -49,6 +143,14 @@
           "why_it_matters": "developers can now review pull requests and delegate coding tasks directly from mobile devices.",
           "source_name": "TechCrunch",
           "lab_prompt": "write a mobile workflow script to delegate a software pull request review to",
+          "media": {
+            "page": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/",
+            "slides": [
+              {
+                "url": "https://techcrunch.com/wp-content/uploads/2026/05/Scott-wu-headshot-e1780070238342.png?resize=1200,1004"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 80,
@@ -62,6 +164,23 @@
           "why_it_matters": "watch for how implicit few-step models improve efficiency in multi-view video generation and streaming.",
           "source_name": "arXiv",
           "lab_prompt": "explain how syncstream generates synchronized two-view video in four denoising steps without",
+          "media": {
+            "page": "https://arxiv.org/abs/2612.35477v1",
+            "slides": [
+              {
+                "url": "https://arxiv.org/html/2612.35477v1/io_quartet.png"
+              },
+              {
+                "url": "https://arxiv.org/html/2612.35477v1/inference.png"
+              },
+              {
+                "url": "https://arxiv.org/html/2612.35477v1/training-fig.png"
+              },
+              {
+                "url": "https://arxiv.org/html/2612.35477v1/qual_t2mv_mvf-fig.png"
+              }
+            ]
+          },
           "category": "AI Research",
           "accent": "violet",
           "impact_score": 75,
@@ -9974,76 +10093,6 @@
           "impact_score": 75,
           "source_url": "https://news.ycombinator.com/item?id=50934156",
           "published_at": "2026-12-17T11:22:02Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-17T11:25:32Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Subexponential L[1/2, sqrt(12)] Elliptic Curve Discrete Logarithms",
-          "what_happened": "Subexponential L[1/2, sqrt(12)] Elliptic Curve Discrete Logarithms.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "As teams respond to subexponential L[1/2, sqrt(12)] Elliptic Curve Discrete Logarithms, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 70,
-          "source_url": "https://hexagonmath.org/pdf/2612.02490v1",
-          "published_at": "2026-12-16T12:11:31Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Show HN: Atacama 1 – A large language model trained from scratch in Belfast",
-          "what_happened": "Hi HN, I’m Luke Lucas, founder of Atacama in Belfast.",
-          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
-          "source_name": "Show HN",
-          "lab_prompt": "When a language model handles a large language model trained from scratch in Belfast, the next token depends on",
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 70,
-          "source_url": "https://news.ycombinator.com/item?id=50934156",
-          "published_at": "2026-12-17T11:22:02Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Show HN: Extruct – Structured data extraction with 3× less compute",
-          "what_happened": "Show HN: Extruct – Structured data extraction with 3× less compute.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to show HN: Extruct – Structured data extraction with 3× less compute, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50928977",
-          "published_at": "2026-12-17T01:10:51Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Show HN: My coding agents launch from tasks with full context (no signup)",
-          "what_happened": "No sign-up, on karea.app I started off setting up a Claude Code plugin that used my Macbook's Reminders app as a task manager, but with in-Claude UI.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on my coding agents launch from tasks with full context (no signup), it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 77,
-          "source_url": "https://news.ycombinator.com/item?id=50933468",
-          "published_at": "2026-12-17T09:59:01Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Show HN: Ritto AI – teach a Windows app a web form task by example",
-          "what_happened": "Show HN: Ritto AI – teach a Windows app a web form task by example.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to show HN: Ritto AI – teach a Windows app a web form task by example, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50933243",
-          "published_at": "2026-12-17T09:34:46Z"
         }
       ]
     }

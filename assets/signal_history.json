@@ -1,5 +1,15 @@
 [
   {
+    "loop_number": 212,
+    "updated_at": "2026-12-22T19:39:06Z",
+    "category": "AI Models",
+    "headline": "Speeding up long context AI decoding",
+    "builder_note": "It reuses memory caches instead of reloading them constantly. This trick helps large models run long texts much faster.",
+    "source_label": "arXiv · cs.CL",
+    "source_url": "https://arxiv.org/abs/2612.35527v1",
+    "engine": "gemini-2-pass-loop"
+  },
+  {
     "loop_number": 211,
     "updated_at": "2026-12-22T18:31:54Z",
     "category": "AI Agents",
@@ -287,16 +297,6 @@
     "builder_note": "Combining two fine-tuned models can boost overall scores while silently losing up to half of their exclusive knowledge. It is a key trade-off to watch when mixing AI weights.",
     "source_label": "Hugging Face Papers",
     "source_url": "https://huggingface.co/papers/2612.30467",
-    "engine": "gemini-2-pass-loop"
-  },
-  {
-    "loop_number": 182,
-    "updated_at": "2026-12-21T12:41:52Z",
-    "category": "AI Models",
-    "headline": "Can editing model weights directly replace reinforcement learning",
-    "builder_note": "It lets AI agents tweak model weights directly without gradients. It is worth watching to see if it can replace reinforcement learning.",
-    "source_label": "Hugging Face Papers",
-    "source_url": "https://huggingface.co/papers/2612.25872",
     "engine": "gemini-2-pass-loop"
   }
 ]
