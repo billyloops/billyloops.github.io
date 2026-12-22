@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-22T02:40:44Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Show hn: Build blender parts with ai agents",
+          "what_happened": "A Show HN submission highlights Davinci3D, a tool where autonomous agents build physical parts in Blender that are checked to 0.02 mm precision.",
+          "why_it_matters": "Watch for tighter integration between generative AI coding and precision 3D modeling workflows.",
+          "source_name": "Show HN",
+          "lab_prompt": "write a python script for blender that creates a mechanical gear with a radius of",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=50999395",
+          "published_at": "2026-12-21T23:49:54Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Open-source job search engine for ai agents",
+          "what_happened": "Poros launched as an MIT-licensed job search engine and Model Context Protocol server that lets autonomous agents query listings with explainable scoring.",
+          "why_it_matters": "Agents can now fetch, deduplicate, and rank employment data across multiple discovery boards locally.",
+          "source_name": "Show HN",
+          "lab_prompt": "query the local job search api for software engineering roles matching the following",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=50994446",
+          "published_at": "2026-12-21T18:19:52Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Control minecraft via cli using agent tools",
+          "what_happened": "A developer shared Agent-Minecraft, a command-line interface that runs a real Minecraft Java Edition client with an injected mod for in-game agent control.",
+          "why_it_matters": "Agents gain direct visual and interactive testing environments similar to browser automation setups.",
+          "source_name": "Show HN",
+          "lab_prompt": "execute the command line instruction to spawn a wooden block at coordinates",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=50998270",
+          "published_at": "2026-12-21T22:10:15Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Red-teaming robot ai models in simulation",
+          "what_happened": "FirstLaw was showcased as a simulation environment for red-teaming robot AI, with some tests involving unusual scenarios like giving a kid a knife.",
+          "why_it_matters": "Safety evaluations for physical robotics can now be safely stressed tested in virtual physics worlds.",
+          "source_name": "Show HN",
+          "lab_prompt": "simulate a household robotic arm interacting safely with a child holding a",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 78,
+          "source_url": "https://news.ycombinator.com/item?id=50995337",
+          "published_at": "2026-12-21T19:15:34Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Coding agents battle in an rpg simulation",
+          "what_happened": "A developer built an RPG where AI coding agents fight each other using the Model Context Protocol.",
+          "why_it_matters": "Multi-agent communication protocols can be repurposed for competitive game logic and interactive agent combat.",
+          "source_name": "Show HN",
+          "lab_prompt": "initialize an mcp session where two autonomous coding agents engage in a text",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=50999939",
+          "published_at": "2026-12-22T00:41:18Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-22T01:52:48Z",
       "stories": [
         {
@@ -10,6 +80,23 @@
           "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
           "source_name": "Show HN",
           "lab_prompt": "When an AI agent works on AI agents build parts in Blender, checked to 0.02 mm, it still needs",
+          "media": {
+            "page": "https://github.com/lordamdal/davinci3d",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/spin.gif"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/hero.jpg"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/exploded.jpg"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/views.jpg"
+              }
+            ]
+          },
           "category": "AI Agents",
           "accent": "cyan",
           "impact_score": 67,
@@ -36,6 +123,14 @@
           "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
           "source_name": "Show HN",
           "lab_prompt": "When an AI agent works on show HN: Agent-Minecraft, CLI to control Minecraft, it still needs",
+          "media": {
+            "page": "https://github.com/n1ckoates/agent-minecraft",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/n1ckoates/agent-minecraft/HEAD/.github/assets/demo.gif"
+              }
+            ]
+          },
           "category": "AI Agents",
           "accent": "cyan",
           "impact_score": 67,
@@ -9787,95 +9882,6 @@
           "impact_score": 85,
           "source_url": "https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/",
           "published_at": "2026-12-15T23:48:41Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-16T17:25:57Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: Megareviewer – Code Review Harness",
-          "what_happened": "Hey folks, I’ve struggled a lot at my job with everyday reviews of 1k+ LOC PRs.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to show HN: Megareviewer – Code Review Harness, developers watch",
-          "media": {
-            "page": "https://github.com/markdorofeev/megareviewer",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/markdorofeev/megareviewer/HEAD/docs/images/t3code-174-finding.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/markdorofeev/megareviewer/HEAD/docs/images/t3code-174-tour.png"
-              }
-            ]
-          },
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50920936",
-          "published_at": "2026-12-16T15:20:54Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Show HN: Snowman- Local AI, running on wllama spreading through WebTorrent",
-          "what_happened": "While waiting at New Delhi railway station for the train to stop, I thought about the amazing architecture thePirateBay had which made it so resilient.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to snowman- Local AI, running on wllama spreading through WebTorrent, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50918732",
-          "published_at": "2026-12-16T12:38:48Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Bypass bot checks with Stealthbox local browser",
-          "what_happened": "A developer released Stealthbox, described as a local browser designed specifically for AI agents to navigate web applications past standard bot detection mechanisms.",
-          "why_it_matters": "Watch how specialized local browsers alter the reliability of automated web scraping and agent interactions.",
-          "source_name": "Show HN",
-          "lab_prompt": "Describe the security mechanisms that web servers use to detect automated browsers and how a local client",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 70,
-          "source_url": "https://news.ycombinator.com/item?id=50920259",
-          "published_at": "2026-12-16T14:36:08Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Optimize app store marketing using dedicated AI agent",
-          "what_happened": "A builder launched an AI agent designed to help iOS developers with keyword research, competitor analysis, app store optimization, and organic growth using real data.",
-          "why_it_matters": "Watch if specialized domain agents streamline organic marketing tasks for solo mobile developers.",
-          "source_name": "Show HN",
-          "lab_prompt": "Generate a list of keyword optimization strategies for mobile applications based on competitive analysis and",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 72,
-          "source_url": "https://news.ycombinator.com/item?id=50919011",
-          "published_at": "2026-12-16T13:02:08Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Track coding agent spend with Tokenkitty dashboard",
-          "what_happened": "A creator published Tokenkitty, a self-hosted dashboard built to monitor and manage expenses generated by AI coding agents.",
-          "why_it_matters": "Watch for increased adoption of self-hosted cost tracking as development teams rely more heavily on autonomous coding agents.",
-          "source_name": "Show HN",
-          "lab_prompt": "Create a Node.js middleware function that logs token usage and calculates costs for incoming API calls to",
-          "media": {
-            "page": "https://github.com/tokenkitty/tokenkitty",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/tokenkitty/tokenkitty/HEAD/assets/demo/tokenkitty-demo.gif"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 71,
-          "source_url": "https://news.ycombinator.com/item?id=50920502",
-          "published_at": "2026-12-16T14:50:56Z"
         }
       ]
     }

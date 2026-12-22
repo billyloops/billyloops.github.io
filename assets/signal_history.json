@@ -1,5 +1,15 @@
 [
   {
+    "loop_number": 195,
+    "updated_at": "2026-12-22T02:40:45Z",
+    "category": "AI Tools",
+    "headline": "Testing how well document parsers know when they make mistakes",
+    "builder_note": "It evaluates how trustworthy a parser's confidence scores actually are at the word level. Worth watching to catch hidden extraction errors early.",
+    "source_label": "arXiv · cs.LG",
+    "source_url": "https://arxiv.org/abs/2612.31361v1",
+    "engine": "gemini-2-pass-loop"
+  },
+  {
     "loop_number": 194,
     "updated_at": "2026-12-22T01:52:49Z",
     "category": "AI Agents",
@@ -287,16 +297,6 @@
     "builder_note": "It reuses past calculations to speed up video generation without losing track. This trick helps models run smoothly on smaller devices.",
     "source_label": "arXiv · cs.CV",
     "source_url": "https://arxiv.org/abs/2612.29444v1",
-    "engine": "gemini-2-pass-loop"
-  },
-  {
-    "loop_number": 165,
-    "updated_at": "2026-12-20T16:43:43Z",
-    "category": "AI Safety",
-    "headline": "Training models to spot multi-step tricks",
-    "builder_note": "It helps AI defend against tricky multi-turn prompts by testing it against self-generated attacks. Neat way to make safety training robust.",
-    "source_label": "Hugging Face Papers",
-    "source_url": "https://huggingface.co/papers/2612.23707",
     "engine": "gemini-2-pass-loop"
   }
 ]
