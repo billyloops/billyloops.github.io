@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-22T13:49:23Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Show HN: LightsOff – from GitHub issue to a PR for review",
+          "what_happened": "How it works?",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Show HN",
+          "lab_prompt": "As teams respond to show HN: LightsOff – from GitHub issue to a PR for review, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 67,
+          "source_url": "https://news.ycombinator.com/item?id=51005555",
+          "published_at": "2026-12-22T12:14:00Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Trace agent actions locally using SQLite databases",
+          "what_happened": "A Show HN submission introduced Mole, a local OTLP tracer stored in SQLite that includes a Model Context Protocol server designed for AI agents.",
+          "why_it_matters": "Local tracing options change how developers debug autonomous agent execution steps.",
+          "source_name": "Show HN",
+          "lab_prompt": "Implement an open telemetry tracer in SQLite that connects directly to an agent server to",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=51006196",
+          "published_at": "2026-12-22T13:16:44Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Build vector graphics editors with AI assistance",
+          "what_happened": "A creator released Hyvector, an SVG editor built over six years that used AI assistance during its final stretch to solve complex math problems like Bézier curve intersections.",
+          "why_it_matters": "Watch how generative tools accelerate difficult geometric calculations in legacy software domains.",
+          "source_name": "Show HN",
+          "lab_prompt": "Use an AI assistant to solve complex math problems like finding intersections between cubic Bézier",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=51003559",
+          "published_at": "2026-12-22T08:44:37Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Track active and waiting time with AI agents",
+          "what_happened": "Makers launched HeyTimer to track the time spent actively working versus waiting while interacting with AI agents.",
+          "why_it_matters": "Tracking wait times helps developers measure actual productivity bottlenecks during agentic workflows.",
+          "source_name": "Show HN",
+          "lab_prompt": "Calculate the ratio of active coding time versus waiting time spent interacting with autonomous agents",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 62,
+          "source_url": "https://news.ycombinator.com/item?id=51005843",
+          "published_at": "2026-12-22T12:44:58Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Deploy self-hosted harness for trusted AI interactions",
+          "what_happened": "A builder published Sibillo, described as an open AI harness that users can self-host and trust.",
+          "why_it_matters": "Self-hosted harnesses provide an alternative for teams wanting full control over their AI infrastructure.",
+          "source_name": "Show HN",
+          "lab_prompt": "Set up a secure and self-hosted open AI harness designed to manage agent interactions reliably",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=51006229",
+          "published_at": "2026-12-22T13:19:27Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-22T12:37:09Z",
       "stories": [
         {
@@ -23,6 +93,14 @@
           "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
           "source_name": "The Verge",
           "lab_prompt": "When an AI agent works on instinct is the first AI agent given access to Amazon listings, it still needs",
+          "media": {
+            "page": "https://www.theverge.com/tech/1060096/amazon-shopping-instinct-ai-agent-integration",
+            "slides": [
+              {
+                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/02/acastro_STK103__02.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
+              }
+            ]
+          },
           "category": "AI Agents",
           "accent": "cyan",
           "impact_score": 69,
@@ -36,6 +114,14 @@
           "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
           "source_name": "TechCrunch",
           "lab_prompt": "When an AI agent works on earendil releases Pi Roam, an open source agentic operating system, it still needs",
+          "media": {
+            "page": "https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/",
+            "slides": [
+              {
+                "url": "https://techcrunch.com/wp-content/uploads/2026/12/IMG_3296.jpg?resize=1200,650"
+              }
+            ]
+          },
           "category": "AI Agents",
           "accent": "cyan",
           "impact_score": 80,
@@ -49,6 +135,14 @@
           "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
           "source_name": "The Verge",
           "lab_prompt": "As teams respond to nvidia scandal propels Congress to crack down on chip exports, developers watch",
+          "media": {
+            "page": "https://www.theverge.com/policy/1060680/congress-chip-export-controls-nvidia",
+            "slides": [
+              {
+                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2308110806.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
+              }
+            ]
+          },
           "category": "AI Industry",
           "accent": "amber",
           "impact_score": 66,
@@ -62,6 +156,14 @@
           "why_it_matters": "Test how specialized security models improve vulnerability patching workflows compared to standard general-purpose models.",
           "source_name": "TechCrunch",
           "lab_prompt": "Generate a security patch analysis using the updated OpenAI cybersecurity model configuration for",
+          "media": {
+            "page": "https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros/",
+            "slides": [
+              {
+                "url": "https://techcrunch.com/wp-content/uploads/2026/12/Wschod_slonca_nad_Kanalem_Laczanskim_w_Brzeznicy_20211009_0711_3152.jpg?resize=1200,801"
+              }
+            ]
+          },
           "category": "AI Models",
           "accent": "cobalt",
           "impact_score": 82,
@@ -9924,76 +10026,6 @@
           "impact_score": 80,
           "source_url": "https://techcrunch.com/2026/12/16/cyera-a-cybersecurity-startup-focused-on-agent-safety-raises-1b/",
           "published_at": "2026-12-16T19:13:34Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-17T04:33:11Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Subexponential L[1/2, sqrt(12)] Elliptic Curve Discrete Logarithms",
-          "what_happened": "Subexponential L[1/2, sqrt(12)] Elliptic Curve Discrete Logarithms.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "As teams respond to subexponential L[1/2, sqrt(12)] Elliptic Curve Discrete Logarithms, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 70,
-          "source_url": "https://hexagonmath.org/pdf/2612.02490v1",
-          "published_at": "2026-12-16T12:11:31Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Show HN: German 4B Modell Beats Fable/Astra on Perplexity Browsersafe Benchmark",
-          "what_happened": "Hey There !",
-          "why_it_matters": "I'd look at the misses alongside the score to see which tasks still need a person checking.",
-          "source_name": "Show HN",
-          "lab_prompt": "Before trusting a study on german 4B Modell Beats Fable/Astra on Perplexity Browsersafe Benchmark, a builder checks",
-          "category": "AI Research",
-          "accent": "violet",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50928664",
-          "published_at": "2026-12-17T00:44:31Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Show HN: Tracy – draw and talk to brief an AI agent on your Mac",
-          "what_happened": "Hi HN, I made Tracy, a Mac app for showing an AI agent what you want changed on your screen without trying to describe every detail in a text prompt or relying on screenshots.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on show HN: Tracy – draw and talk to brief an AI agent on your Mac, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 69,
-          "source_url": "https://news.ycombinator.com/item?id=50927103",
-          "published_at": "2026-12-16T22:17:36Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Show HN: Track what all your AI agents did in one feed",
-          "what_happened": "I run a bunch of agents: Claude Code, Codex, a couple of Grok Bots, ChatGPT, Muse.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on show HN: Track what all your AI agents did in one feed, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50924067",
-          "published_at": "2026-12-16T18:51:10Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Show HN: I'm 80 and built a wisdom playground with AI",
-          "what_happened": "Hi HN.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to show HN: I'm 80 and built a wisdom playground with AI, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 74,
-          "source_url": "https://news.ycombinator.com/item?id=50927560",
-          "published_at": "2026-12-16T23:02:25Z"
         }
       ]
     }
