@@ -1,22 +1,22 @@
 {
-  "updated_at": "2026-12-22T09:39:03Z",
-  "next_scan_at": "2026-12-22T10:00:00Z",
-  "edition_theme": "Developers share new AI projects spanning 3D modeling, vector graphics, and agent testing.",
+  "updated_at": "2026-12-22T10:37:09Z",
+  "next_scan_at": "2026-12-22T11:00:00Z",
+  "edition_theme": "Tracking ai agents, ai tools, ai models across 1 verified source.",
   "stories": [
     {
       "rank": 1,
-      "headline": "AI agents build and check Blender parts",
-      "what_happened": "A developer shared Davinci3D, where AI agents build parts in Blender and check them to 0.02 mm.",
-      "why_it_matters": "Watch for tighter integration between generative AI and precise 3D design software.",
+      "headline": "Watch AI agents build precise Blender mechanical parts",
+      "what_happened": "A developer shared Davinci3D, a project where AI agents construct physical parts inside Blender with tight dimensional checks.",
+      "why_it_matters": "Watch for how agents handle precision-demanding physical design software tasks.",
       "category": "AI Agents",
       "impact_score": 75,
-      "lab_prompt": "Demonstrate how AI agents can construct accurate 3D geometry inside",
+      "lab_prompt": "Design a mechanical gear inside Blender using an AI agent that checks dimensions down to",
       "accent": "cyan",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50999395",
       "published_at": "2026-12-21T23:49:54Z",
-      "age_hours": 9.8191,
+      "age_hours": 10.7875,
       "media": {
         "page": "https://github.com/lordamdal/davinci3d",
         "slides": [
@@ -24,46 +24,31 @@
             "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/spin.gif"
           },
           {
+            "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/live-build/live-build.gif"
+          },
+          {
             "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/hero.jpg"
           },
           {
             "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/exploded.jpg"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/views.jpg"
           }
         ]
       }
     },
     {
       "rank": 2,
-      "headline": "Developer releases vector editor built with AI",
-      "what_happened": "A developer released Hyvector, an SVG editor whose final stretch was accelerated by AI assistance.",
-      "why_it_matters": "Routine graphics math tasks can be solved much faster using conversational coding support.",
+      "headline": "Control Minecraft via command line interface tools",
+      "what_happened": "A creator published Agent-Minecraft to let coding agents control a Java Edition client through a command line interface and visual previews.",
+      "why_it_matters": "Developers can now give autonomous agents a closed-loop visual environment to test and debug game mechanics.",
       "category": "AI Tools",
-      "impact_score": 65,
-      "lab_prompt": "Explain the algorithm needed to find intersections between two cubic",
-      "accent": "emerald",
-      "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51003559",
-      "published_at": "2026-12-22T08:44:37Z",
-      "age_hours": 0.9072
-    },
-    {
-      "rank": 3,
-      "headline": "New CLI controls Minecraft via AI agents",
-      "what_happened": "A developer built agent-minecraft to let agents control a Java Edition client through a command line interface.",
-      "why_it_matters": "Agents gain direct in-game testing capabilities instead of relying on human previews.",
-      "category": "AI Agents",
       "impact_score": 70,
-      "lab_prompt": "Write a command line interface script that allows an AI agent to control",
-      "accent": "cyan",
+      "lab_prompt": "Write a command line instruction that allows an autonomous agent to test its own minigame inside",
+      "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50998270",
       "published_at": "2026-12-21T22:10:15Z",
-      "age_hours": 11.48,
+      "age_hours": 12.4483,
       "media": {
         "page": "https://github.com/n1ckoates/agent-minecraft",
         "slides": [
@@ -74,51 +59,52 @@
       }
     },
     {
-      "rank": 4,
-      "headline": "Coding agents battle in new RPG",
-      "what_happened": "A developer built a role-playing game where AI coding agents fight each other over the Model Context Protocol.",
-      "why_it_matters": "Watch for more creative multiplayer experiments utilizing standard agent communication protocols.",
-      "category": "AI Tools",
-      "impact_score": 60,
-      "lab_prompt": "Design a turn-based combat system where two AI coding agents interact using",
-      "accent": "emerald",
+      "rank": 3,
+      "headline": "Simulate coding agents fighting over Model Context Protocol",
+      "what_happened": "A developer built a text-based role-playing game where artificial intelligence coding agents battle each other using MCP.",
+      "why_it_matters": "This experiment demonstrates novel ways to orchestrate multiple AI agents interacting through standard communication protocols.",
+      "category": "AI Agents",
+      "impact_score": 65,
+      "lab_prompt": "Program two coding agents to battle inside a role-playing game using Model Context Protocol to",
+      "accent": "cyan",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50999939",
       "published_at": "2026-12-22T00:41:18Z",
-      "age_hours": 8.9625
+      "age_hours": 9.9308
+    },
+    {
+      "rank": 4,
+      "headline": "Train custom language models for natural everyday writing",
+      "what_happened": "A developer released Moonshi, a custom-trained model designed to eliminate robotic phrasing and robotic patterns in emails and blogs.",
+      "why_it_matters": "Custom fine-tuning can target specific stylistic flaws like generic AI writing patterns.",
+      "category": "AI Models",
+      "impact_score": 72,
+      "lab_prompt": "Fine-tune a language model on human writing samples to avoid robotic phrasing when generating",
+      "accent": "cobalt",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50997454",
+      "published_at": "2026-12-21T21:10:41Z",
+      "age_hours": 13.4411
     },
     {
       "rank": 5,
-      "headline": "Simulation tool red-teams robot AI",
-      "what_happened": "A developer introduced FirstLaw to red-team robot AI in simulation, noting some agents gave a virtual kid a knife.",
-      "why_it_matters": "Safety testing in simulation helps catch dangerous behaviors before physical deployment.",
-      "category": "AI Research",
-      "impact_score": 80,
-      "lab_prompt": "List three potential safety hazards when testing embodied robot AI within",
-      "accent": "violet",
+      "headline": "Build vector graphics software using AI coding help",
+      "what_happened": "A developer launched Hyvector, a modern SVG editor whose final development phase was heavily accelerated by artificial intelligence.",
+      "why_it_matters": "AI assistance can drastically speed up the implementation of complex math and geometry algorithms in software tools.",
+      "category": "AI Tools",
+      "impact_score": 78,
+      "lab_prompt": "Write an algorithm to find intersections between two cubic Bézier curves with the help of",
+      "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50995337",
-      "published_at": "2026-12-21T19:15:34Z",
-      "age_hours": 14.3913,
-      "media": {
-        "page": "https://github.com/matank001/firstlaw",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/matank001/firstlaw/HEAD/docs/media/versus_knife_toddler.gif"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/matank001/firstlaw/HEAD/docs/media/blind_spot_backup.gif"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/matank001/firstlaw/HEAD/docs/media/kitchens.jpg"
-          }
-        ]
-      }
+      "source_url": "https://news.ycombinator.com/item?id=51003559",
+      "published_at": "2026-12-22T08:44:37Z",
+      "age_hours": 1.8755
     }
   ],
   "meta": {
-    "source_hash": "c5aa087efa36322c6a653d213db2ea2baab8c82340cd5719646319a3c59c68f4"
+    "source_hash": "dbf7cabd2d4e87e1078b8db353221c221d9166ba780394506043a0d09a5557bd"
   }
 }
