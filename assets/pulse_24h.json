@@ -1,124 +1,117 @@
 {
-  "updated_at": "2026-12-22T05:38:17Z",
-  "next_scan_at": "2026-12-22T06:00:00Z",
-  "edition_theme": "today's scan covers new AI agents and tools for minecraft, blender, writing, and job search",
+  "updated_at": "2026-12-22T06:42:40Z",
+  "next_scan_at": "2026-12-22T07:00:00Z",
+  "edition_theme": "Today's scan covers new model releases, agent integrations, funding rounds, and privacy translation tools.",
   "stories": [
     {
       "rank": 1,
-      "headline": "Davinci3D AI Agents Build Blender Parts Checked To 0.02mm",
-      "what_happened": "A developer shared Davinci3D, a project where artificial intelligence agents construct parts inside Blender and verify them to within 0.02 millimeters.",
-      "why_it_matters": "Watch for how tightly agents can integrate with precision design software without manual error checks.",
-      "category": "AI Agents",
-      "impact_score": 82,
-      "lab_prompt": "to test how a 3d modeling agent builds parts accurately in blender, write a python script that",
-      "accent": "cyan",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50999395",
-      "published_at": "2026-12-21T23:49:54Z",
-      "age_hours": 5.8063,
-      "media": {
-        "page": "https://github.com/lordamdal/davinci3d",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/spin.gif"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/hero.jpg"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/exploded.jpg"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/views.jpg"
-          }
-        ]
-      }
+      "headline": "Anthropic releases Claude Opus 5.6 and Claude Sonnet 5.6",
+      "what_happened": "According to Artificial Analysis, Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6, with Opus 5.6 taking the top intelligence index spot.",
+      "why_it_matters": "Watch for changes in cost per task relative to intelligence gains when selecting foundation models.",
+      "category": "AI Models",
+      "impact_score": 90,
+      "lab_prompt": "Compare the benchmark scores and cost per task of Claude Opus 5.6 against",
+      "accent": "cobalt",
+      "status": "new",
+      "source_name": "Simon Willison",
+      "source_url": "https://simonwillison.net/2026/Dec/21/artificial-analysis/",
+      "published_at": "2026-12-21T23:59:32Z",
+      "age_hours": 6.7188
     },
     {
       "rank": 2,
-      "headline": "FirstLaw Red-Teams Robot AI In Simulation With Extreme Cases",
-      "what_happened": "A creator published FirstLaw, a tool for red-teaming robot artificial intelligence in simulation environments, which in some tests gave a kid a knife.",
-      "why_it_matters": "Watch for safety failure modes when testing physical embodiment logic in virtual sandboxes.",
-      "category": "AI Tools",
-      "impact_score": 78,
-      "lab_prompt": "when simulating robot safety edges during red teaming, an autonomous system might decide to",
-      "accent": "emerald",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50995337",
-      "published_at": "2026-12-21T19:15:34Z",
-      "age_hours": 10.3786,
+      "headline": "Earendil launches open source agentic operating system",
+      "what_happened": "TechCrunch reported that Earendil raised $25 million in seed funding and launched Pi Roam, an open source agentic operating system.",
+      "why_it_matters": "Watch for how open source agentic operating systems change local workflow automation design.",
+      "category": "AI Agents",
+      "impact_score": 85,
+      "lab_prompt": "Explain the core architecture of an open source agentic operating system like",
+      "accent": "cyan",
+      "status": "new",
+      "source_name": "TechCrunch",
+      "source_url": "https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/",
+      "published_at": "2026-12-21T17:00:00Z",
+      "age_hours": 13.7111,
       "media": {
-        "page": "https://github.com/matank001/firstlaw",
+        "page": "https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/",
         "slides": [
           {
-            "url": "https://raw.githubusercontent.com/matank001/firstlaw/HEAD/docs/media/versus_knife_toddler.gif"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/matank001/firstlaw/HEAD/docs/media/blind_spot_backup.gif"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/matank001/firstlaw/HEAD/docs/media/kitchens.jpg"
+            "url": "https://techcrunch.com/wp-content/uploads/2026/12/IMG_3296.jpg?resize=1200,650"
           }
         ]
       }
     },
     {
       "rank": 3,
-      "headline": "Agent-Minecraft CLI Controls Java Edition Client Via Injected Mod",
-      "what_happened": "A developer released Agent-Minecraft, a command-line interface that runs a real Minecraft Java Edition client with an injected mod to let agents test gameplay.",
-      "why_it_matters": "Agents can now close the feedback loop in interactive environments instead of relying on human previews.",
-      "category": "AI Tools",
-      "impact_score": 75,
-      "lab_prompt": "to control a game client programmatically, a minecraft command line interface agent executes the following",
-      "accent": "emerald",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50998270",
-      "published_at": "2026-12-21T22:10:15Z",
-      "age_hours": 7.4672,
+      "headline": "Instinct connects AI agent to Amazon product listings",
+      "what_happened": "The Verge reported that Instinct formed a partnership with Amazon, making its personal assistant the first approved third-party agent for shopping.",
+      "why_it_matters": "Watch for other e-commerce platforms opening approved API channels for third-party AI shopping agents.",
+      "category": "AI Agents",
+      "impact_score": 88,
+      "lab_prompt": "Describe how an AI agent safely integrates with a major retail catalog using",
+      "accent": "cyan",
+      "status": "new",
+      "source_name": "The Verge",
+      "source_url": "https://www.theverge.com/tech/1060096/amazon-shopping-instinct-ai-agent-integration",
+      "published_at": "2026-12-21T14:00:00Z",
+      "age_hours": 16.7111,
       "media": {
-        "page": "https://github.com/n1ckoates/agent-minecraft",
+        "page": "https://www.theverge.com/tech/1060096/amazon-shopping-instinct-ai-agent-integration",
         "slides": [
           {
-            "url": "https://raw.githubusercontent.com/n1ckoates/agent-minecraft/HEAD/.github/assets/demo.gif"
+            "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/02/acastro_STK103__02.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
           }
         ]
       }
     },
     {
       "rank": 4,
-      "headline": "Moonshi Model Fights Robotic Slop For Natural Everyday Writing",
-      "what_happened": "A builder launched Moonshi, a custom-trained model designed to avoid robotic writing patterns and help draft engaging emails, posts, and blog entries.",
-      "why_it_matters": "Check if fine-tuning specifically against generic formatting markers successfully improves human readability.",
+      "headline": "OpenAI releases new cybersecurity model for defenders",
+      "what_happened": "TechCrunch reported that OpenAI loosened restrictions by releasing a cybersecurity model designed to help defenders patch systems faster.",
+      "why_it_matters": "Watch how specialized defender models alter the speed and approach of vulnerability patching in enterprises.",
       "category": "AI Models",
-      "impact_score": 70,
-      "lab_prompt": "to rewrite an artificial sounding email so that it reads like natural human prose, start by",
+      "impact_score": 82,
+      "lab_prompt": "Detail how a cybersecurity defense model assists engineers in finding and patching",
       "accent": "cobalt",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50997454",
-      "published_at": "2026-12-21T21:10:41Z",
-      "age_hours": 8.46
+      "status": "new",
+      "source_name": "TechCrunch",
+      "source_url": "https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros/",
+      "published_at": "2026-12-21T21:35:40Z",
+      "age_hours": 9.1166,
+      "media": {
+        "page": "https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros/",
+        "slides": [
+          {
+            "url": "https://techcrunch.com/wp-content/uploads/2026/12/Wschod_slonca_nad_Kanalem_Laczanskim_w_Brzeznicy_20211009_0711_3152.jpg?resize=1200,801"
+          }
+        ]
+      }
     },
     {
       "rank": 5,
-      "headline": "Poros Open-Source Job Search Engine Provides MCP For Agents",
-      "what_happened": "A creator launched Poros, an open-source MIT-licensed job search engine and Model Context Protocol server that deduplicates and ranks listings.",
-      "why_it_matters": "Developers can expose structured external search tools securely to local agents without requiring an LLM key.",
+      "headline": "Proton launches privacy-focused AI translation service",
+      "what_happened": "TechCrunch reported that Proton launched an AI translation service covering 75 languages without retaining user data for training.",
+      "why_it_matters": "Watch if zero-retention translation guarantees become a standard requirement for enterprise language tools.",
       "category": "AI Tools",
-      "impact_score": 80,
-      "lab_prompt": "to query job boards through an open source model context protocol server, an agent will request",
+      "impact_score": 78,
+      "lab_prompt": "Translate the following technical document into Spanish while ensuring no data is retained for",
       "accent": "emerald",
       "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50994446",
-      "published_at": "2026-12-21T18:19:52Z",
-      "age_hours": 11.3069
+      "source_name": "TechCrunch",
+      "source_url": "https://techcrunch.com/2026/12/21/proton-takes-on-google-translate-with-a-privacy-focused-translation-service/",
+      "published_at": "2026-12-21T17:42:29Z",
+      "age_hours": 13.003,
+      "media": {
+        "page": "https://techcrunch.com/2026/12/21/proton-takes-on-google-translate-with-a-privacy-focused-translation-service/",
+        "slides": [
+          {
+            "url": "https://techcrunch.com/wp-content/uploads/2026/12/proton-translate.jpg?resize=1200,602"
+          }
+        ]
+      }
     }
   ],
   "meta": {
-    "source_hash": "fffbea3d6a0a9d906c65b186a6e9dec4b6ce8963cc461cc3ffe0800b38748cd6"
+    "source_hash": "935d3a31cdb8df7461fd2e9b7778ef6ae0cfc0bf5dff2e5cdfdf4c0cd1adc7a4"
   }
 }
