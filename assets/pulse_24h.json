@@ -1,67 +1,90 @@
 {
-  "updated_at": "2026-12-22T14:38:13Z",
-  "next_scan_at": "2026-12-22T15:00:00Z",
-  "edition_theme": "Today's scan covers new developer tools, AI agent security harnesses, and compliance checkers.",
+  "updated_at": "2026-12-22T15:36:17Z",
+  "next_scan_at": "2026-12-22T16:00:00Z",
+  "edition_theme": "Explore new developer tools and testing harnesses designed to keep generated AI code structured and maintainable.",
   "stories": [
     {
       "rank": 1,
-      "category": "AI Industry",
-      "headline": "Show HN: LightsOff – from GitHub issue to a PR for review",
-      "what_happened": "How it works?",
-      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 67,
-      "lab_prompt": "As teams respond to show HN: LightsOff – from GitHub issue to a PR for review, developers watch",
-      "accent": "amber",
-      "status": "holding",
+      "headline": "Bezier brings AI agents to hardware engineering",
+      "what_happened": "A Show HN submission introduced Bezier, a new AI agent designed specifically for hardware engineering and computer-aided design tasks.",
+      "why_it_matters": "Watch if specialized domain agents can successfully handle complex spatial and physical constraints in engineering workflows.",
+      "category": "AI Agents",
+      "impact_score": 70,
+      "lab_prompt": "define the core constraints an AI hardware agent must follow when generating a valid computer aided design",
+      "accent": "cyan",
+      "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51005555",
-      "published_at": "2026-12-22T12:14:00Z",
-      "age_hours": 2.4036
+      "source_url": "https://news.ycombinator.com/item?id=51007643",
+      "published_at": "2026-12-22T14:59:35Z",
+      "age_hours": 0.6116
     },
     {
       "rank": 2,
-      "headline": "Mole provides local OTLP tracing for AI agents",
-      "what_happened": "A Show HN submission introduces Mole, a local OpenTelemetry Protocol tracer stored in SQLite with a Model Context Protocol server built for AI agents.",
-      "why_it_matters": "Watch for how local tracing tools improve debugging visibility for autonomous coding agents.",
+      "category": "AI Industry",
+      "headline": "Show HN: DigitalWorker ships 4–6× faster day one, pulls away as code stays clean",
+      "what_happened": "Show HN: DigitalWorker ships 4–6× faster day one, pulls away as code stays clean.",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "impact_score": 76,
+      "lab_prompt": "As teams respond to digitalWorker ships 4–6× faster day one, pulls away as code stays clean, developers watch",
+      "accent": "amber",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51007656",
+      "published_at": "2026-12-22T15:00:15Z",
+      "age_hours": 0.6005,
+      "media": {
+        "page": "https://github.com/grandua/Digital-Worker-Demo",
+        "slides": [
+          {
+            "url": "https://raw.githubusercontent.com/grandua/Digital-Worker-Demo/HEAD/Calculator/SciCalc-app-screenshot.png"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 3,
+      "category": "AI Industry",
+      "headline": "Show HN: TUI-Test – E2E Testing for CLIs,TUIs,AI Harnesses",
+      "what_happened": "Show HN: TUI-Test – E2E Testing for CLIs,TUIs,AI Harnesses.",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "impact_score": 67,
+      "lab_prompt": "As teams respond to show HN: TUI-Test – E2E Testing for CLIs,TUIs,AI Harnesses, developers watch",
+      "accent": "amber",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51007829",
+      "published_at": "2026-12-22T15:12:38Z",
+      "age_hours": 0.3941
+    },
+    {
+      "rank": 4,
+      "headline": "Mole provides local trace logging for ai agents",
+      "what_happened": "A developer released Mole, a local OpenTelemetry Protocol tracer stored in SQLite with a Model Context Protocol server built for AI agents.",
+      "why_it_matters": "Watch whether lightweight local tracing tools simplify debugging complex agent execution loops without relying on heavy cloud telemetry.",
       "category": "AI Tools",
-      "impact_score": 70,
-      "lab_prompt": "Set up a local OpenTelemetry tracer in SQLite that intercepts agent traces using",
+      "impact_score": 68,
+      "lab_prompt": "capture agent execution traces in a local sqlite database to debug multi step reasoning tasks",
       "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51006196",
       "published_at": "2026-12-22T13:16:44Z",
-      "age_hours": 1.358
+      "age_hours": 2.3258
     },
     {
-      "rank": 3,
-      "headline": "ShipCheck tests web apps as an AI user",
-      "what_happened": "A Show HN release called ShipCheck by WestLabs acts as an artificial intelligence first-time user for web applications.",
-      "why_it_matters": "Watch for how synthetic user testing alters initial usability and onboarding feedback loops.",
+      "rank": 5,
+      "headline": "Sibillo offers self hosted open ai harness",
+      "what_happened": "A developer shared Sibillo, an open-source AI harness that users can self-host and trust for their workflows.",
+      "why_it_matters": "Watch if self-hosted harness options gain traction among developers seeking more control over their local AI infrastructure.",
       "category": "AI Tools",
-      "impact_score": 72,
-      "lab_prompt": "Simulate a first-time user navigation session on a web application to identify friction points where",
-      "accent": "emerald",
-      "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51006641",
-      "published_at": "2026-12-22T13:50:24Z",
-      "age_hours": 0.7969
-    },
-    {
-      "rank": 4,
-      "headline": "Sibillo offers a self-hosted open AI harness",
-      "what_happened": "A Show HN discussion presents Sibillo, described as an open artificial intelligence harness that users can self-host.",
-      "why_it_matters": "Watch for how self-hosted harnesses provide alternatives to managed proprietary infrastructure layers.",
-      "category": "AI Tools",
-      "impact_score": 74,
-      "lab_prompt": "Deploy a self-hosted AI harness that securely routes prompts and manages tool calls by configuring",
+      "impact_score": 65,
+      "lab_prompt": "configure a secure self hosted AI harness that allows local execution while maintaining strict access",
       "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51006229",
       "published_at": "2026-12-22T13:19:27Z",
-      "age_hours": 1.3127,
+      "age_hours": 2.2805,
       "media": {
         "page": "https://github.com/sibillo-ai/sibillo",
         "slides": [
@@ -70,24 +93,9 @@
           }
         ]
       }
-    },
-    {
-      "rank": 5,
-      "headline": "Art 50 Badge checks EU AI Act compliance",
-      "what_happened": "A Show HN project introduces Art. 50 Badge, a free EU AI Act disclosure checker featuring a hash-chained log.",
-      "why_it_matters": "Watch for how automated compliance checkers integrate into standard deployment pipelines.",
-      "category": "AI Tools",
-      "impact_score": 76,
-      "lab_prompt": "Verify regulatory compliance for an AI generated output by generating a hash-chained log of",
-      "accent": "emerald",
-      "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51005408",
-      "published_at": "2026-12-22T12:00:46Z",
-      "age_hours": 2.6241
     }
   ],
   "meta": {
-    "source_hash": "a395180acf59c271a795f7196e2de022bf4320890923f9e49dc7b7b29a4ed81d"
+    "source_hash": "231abbeffbceacd9f2fb2f808e7a2606dbe0b7e079f98c7945d263f0761a47da"
   }
 }

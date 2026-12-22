@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-22T15:36:17Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Bezier brings AI agents to hardware engineering",
+          "what_happened": "A Show HN submission introduced Bezier, a new AI agent designed specifically for hardware engineering and computer-aided design tasks.",
+          "why_it_matters": "Watch if specialized domain agents can successfully handle complex spatial and physical constraints in engineering workflows.",
+          "source_name": "Show HN",
+          "lab_prompt": "define the core constraints an AI hardware agent must follow when generating a valid computer aided design",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=51007643",
+          "published_at": "2026-12-22T14:59:35Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Show HN: DigitalWorker ships 4–6× faster day one, pulls away as code stays clean",
+          "what_happened": "Show HN: DigitalWorker ships 4–6× faster day one, pulls away as code stays clean.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Show HN",
+          "lab_prompt": "As teams respond to digitalWorker ships 4–6× faster day one, pulls away as code stays clean, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 76,
+          "source_url": "https://news.ycombinator.com/item?id=51007656",
+          "published_at": "2026-12-22T15:00:15Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Show HN: TUI-Test – E2E Testing for CLIs,TUIs,AI Harnesses",
+          "what_happened": "Show HN: TUI-Test – E2E Testing for CLIs,TUIs,AI Harnesses.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Show HN",
+          "lab_prompt": "As teams respond to show HN: TUI-Test – E2E Testing for CLIs,TUIs,AI Harnesses, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 67,
+          "source_url": "https://news.ycombinator.com/item?id=51007829",
+          "published_at": "2026-12-22T15:12:38Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Mole provides local trace logging for ai agents",
+          "what_happened": "A developer released Mole, a local OpenTelemetry Protocol tracer stored in SQLite with a Model Context Protocol server built for AI agents.",
+          "why_it_matters": "Watch whether lightweight local tracing tools simplify debugging complex agent execution loops without relying on heavy cloud telemetry.",
+          "source_name": "Show HN",
+          "lab_prompt": "capture agent execution traces in a local sqlite database to debug multi step reasoning tasks",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=51006196",
+          "published_at": "2026-12-22T13:16:44Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Sibillo offers self hosted open ai harness",
+          "what_happened": "A developer shared Sibillo, an open-source AI harness that users can self-host and trust for their workflows.",
+          "why_it_matters": "Watch if self-hosted harness options gain traction among developers seeking more control over their local AI infrastructure.",
+          "source_name": "Show HN",
+          "lab_prompt": "configure a secure self hosted AI harness that allows local execution while maintaining strict access",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=51006229",
+          "published_at": "2026-12-22T13:19:27Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-22T14:38:13Z",
       "stories": [
         {
@@ -49,6 +119,14 @@
           "why_it_matters": "Watch for how self-hosted harnesses provide alternatives to managed proprietary infrastructure layers.",
           "source_name": "Show HN",
           "lab_prompt": "Deploy a self-hosted AI harness that securely routes prompts and manages tool calls by configuring",
+          "media": {
+            "page": "https://github.com/sibillo-ai/sibillo",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/sibillo-ai/sibillo/HEAD/docs/images/hero-dark.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 74,
@@ -9923,93 +10001,6 @@
           "impact_score": 70,
           "source_url": "https://news.ycombinator.com/item?id=50926326",
           "published_at": "2026-12-16T21:17:20Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-17T07:47:47Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Build wisdom playgrounds using conversational AI on an iPad",
-          "what_happened": "An 80-year-old creator used Claude on an iPad to build a wisdom playground where users consult up to ten diverse voices at once.",
-          "why_it_matters": "Watch for how non-programmers leverage conversational workflows to build multi-persona applications.",
-          "source_name": "Show HN",
-          "lab_prompt": "simulate a philosophical debate between the Buddha, Marcus Aurelius, and Mary Oliver about",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 75,
-          "source_url": "https://news.ycombinator.com/item?id=50927560",
-          "published_at": "2026-12-16T23:02:25Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Record screen drawings to brief local AI coding agents",
-          "what_happened": "A developer released Tracy, a local Mac app that records screen video, voice, and drawings to generate briefs for AI agents.",
-          "why_it_matters": "Watch for local multimodal capture tools replacing text prompts in developer workflows.",
-          "source_name": "Show HN",
-          "lab_prompt": "generate a structured developer brief combining transcript notes and visual annotations for",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 70,
-          "source_url": "https://news.ycombinator.com/item?id=50927103",
-          "published_at": "2026-12-16T22:17:36Z"
-        },
-        {
-          "rank": 3,
-          "headline": "German 4B model tops prompt injection safety benchmarks",
-          "what_happened": "An independent German developer reported that a small 4B model achieved rank one on Perplexity's prompt injection safety benchmark.",
-          "why_it_matters": "Watch for small open models matching or exceeding large architectures in safety evaluations.",
-          "source_name": "Show HN",
-          "lab_prompt": "evaluate the robustness of safety classifiers against hidden pixel attacks and prompt",
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 82,
-          "source_url": "https://news.ycombinator.com/item?id=50928664",
-          "published_at": "2026-12-17T00:44:31Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Catch AI code repetition using a custom Scala plugin",
-          "what_happened": "A developer vibecoded DryScala, a compiler plugin that compares typed method bodies to catch duplicated logic from AI coding assistants.",
-          "why_it_matters": "Watch for compiler-level checks to prevent AI assistants from generating redundant code.",
-          "source_name": "Show HN",
-          "lab_prompt": "analyze typed method expressions to detect duplicate logic and unnamed literals in",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 78,
-          "source_url": "https://news.ycombinator.com/item?id=50926326",
-          "published_at": "2026-12-16T21:17:20Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Broker training data transparently with open-source coding agents",
-          "what_happened": "An open-source service called Pittari allows developers to use local coding agents to score projects and get data quotes without sharing source code.",
-          "why_it_matters": "Watch for transparent data brokering models changing how developers monetize local agent traces.",
-          "source_name": "Show HN",
-          "lab_prompt": "score a local codebase against a public rubric to generate a training data",
-          "media": {
-            "page": "https://github.com/pittari-hq/pittari",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/pittari-hq/pittari/HEAD/docs/images/scorecards/pittari-prove-a-rate-limiter-stays-fair-under-clock-skew.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/pittari-hq/pittari/HEAD/docs/images/scorecards/pittari-add-offline-sync-to-a-mobile-notes-app.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/pittari-hq/pittari/HEAD/docs/images/scorecards/pittari-fix-duplicate-charges-when-a-payment-webhook-is-retried.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/pittari-hq/pittari/HEAD/docs/images/scorecards/pittari-move-a-job-queue-from-polling-to-push-delivery.png"
-              }
-            ]
-          },
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 68,
-          "source_url": "https://news.ycombinator.com/item?id=50925598",
-          "published_at": "2026-12-16T20:28:33Z"
         }
       ]
     }
