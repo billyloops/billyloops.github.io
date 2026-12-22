@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-22T18:31:53Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Anthropic releases new sonnet and opus models with 3d skills",
+          "what_happened": "techcrunch reports anthropic released new sonnet and opus models featuring enhanced 3d skills while pricing remains the same for both models.",
+          "why_it_matters": "watch for how these updated models handle spatial and 3d tasks in your workflows.",
+          "source_name": "TechCrunch",
+          "lab_prompt": "test how the new sonnet and opus models handle spatial reasoning and",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 85,
+          "source_url": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/",
+          "published_at": "2026-12-21T19:30:00Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Meta enables muse agents to communicate with each other",
+          "what_happened": "the verge reports meta announced the muse network, letting personal muse agents talk, collaborate, and exchange information in the background.",
+          "why_it_matters": "watch for how multi-agent background coordination changes how personal and shared tasks are managed.",
+          "source_name": "The Verge",
+          "lab_prompt": "simulate a conversation between two autonomous agent networks coordinating shared background tasks and",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 82,
+          "source_url": "https://www.theverge.com/tech/1060822/meta-muse-agent-network-shared-spaces",
+          "published_at": "2026-12-22T10:41:22Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Google acknowledges ai search reduces website traffic sources",
+          "what_happened": "the verge reports google acknowledged in a deleted blog post that ai search features actively result in far fewer people visiting source websites.",
+          "why_it_matters": "watch for changes in organic web traffic patterns as search engines integrate more generative answers.",
+          "source_name": "The Verge",
+          "lab_prompt": "analyze how generative search features impact referral traffic for independent publishers by",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 78,
+          "source_url": "https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites",
+          "published_at": "2026-12-22T13:27:18Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Cognition brings devin coding agent to mobile devices",
+          "what_happened": "techcrunch reports cognition brought its ai coding agent devin to iphone and ipad, allowing developers to delegate tasks away from computers.",
+          "why_it_matters": "developers can now review pull requests and delegate coding tasks directly from mobile devices.",
+          "source_name": "TechCrunch",
+          "lab_prompt": "write a mobile workflow script to delegate a software pull request review to",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 80,
+          "source_url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/",
+          "published_at": "2026-12-22T16:41:50Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Syncstream introduces implicit two view video streaming research",
+          "what_happened": "an arxiv paper introduces syncstream, an implicit few step model that streams synchronized two view video generated jointly in four steps.",
+          "why_it_matters": "watch for how implicit few-step models improve efficiency in multi-view video generation and streaming.",
+          "source_name": "arXiv",
+          "lab_prompt": "explain how syncstream generates synchronized two-view video in four denoising steps without",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 75,
+          "source_url": "https://arxiv.org/abs/2612.35477v1",
+          "published_at": "2026-12-21T18:50:11Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-22T17:31:29Z",
       "stories": [
         {
@@ -9972,76 +10042,6 @@
           "category": "AI Industry",
           "accent": "amber",
           "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50933243",
-          "published_at": "2026-12-17T09:34:46Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-17T10:30:23Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Subexponential L[1/2, sqrt(12)] Elliptic Curve Discrete Logarithms",
-          "what_happened": "Subexponential L[1/2, sqrt(12)] Elliptic Curve Discrete Logarithms.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "As teams respond to subexponential L[1/2, sqrt(12)] Elliptic Curve Discrete Logarithms, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 70,
-          "source_url": "https://hexagonmath.org/pdf/2612.02490v1",
-          "published_at": "2026-12-16T12:11:31Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Show HN: German 4B Modell Beats Fable/Astra on Perplexity Browsersafe Benchmark",
-          "what_happened": "Hey There !",
-          "why_it_matters": "I'd look at the misses alongside the score to see which tasks still need a person checking.",
-          "source_name": "Show HN",
-          "lab_prompt": "Before trusting a study on german 4B Modell Beats Fable/Astra on Perplexity Browsersafe Benchmark, a builder checks",
-          "category": "AI Research",
-          "accent": "violet",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50928664",
-          "published_at": "2026-12-17T00:44:31Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Extruct extracts structured data with less compute",
-          "what_happened": "A developer published Extruct, a tool designed for structured data extraction. The creator reports it accomplishes this task with three times less compute.",
-          "why_it_matters": "Watch for benchmarks comparing its extraction accuracy and resource usage against standard LLM pipelines.",
-          "source_name": "Show HN",
-          "lab_prompt": "Write a python function that uses the Extruct tool to parse structured data while minimizing",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 65,
-          "source_url": "https://news.ycombinator.com/item?id=50928977",
-          "published_at": "2026-12-17T01:10:51Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Show HN: My coding agents launch from tasks with full context (no signup)",
-          "what_happened": "No sign-up, on karea.app I started off setting up a Claude Code plugin that used my Macbook's Reminders app as a task manager, but with in-Claude UI.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on my coding agents launch from tasks with full context (no signup), it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 77,
-          "source_url": "https://news.ycombinator.com/item?id=50933468",
-          "published_at": "2026-12-17T09:59:01Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Ritto AI teaches Windows apps web tasks",
-          "what_happened": "A developer introduced Ritto AI, a tool that lets users teach a Windows app a web form task by example. The project was shared on Show HN with a link to test the approach.",
-          "why_it_matters": "Watch for adoption of learning-by-example workflows for automating repetitive desktop browser forms.",
-          "source_name": "Show HN",
-          "lab_prompt": "Describe how a Windows application can learn a web form automation task simply by watching",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 68,
           "source_url": "https://news.ycombinator.com/item?id=50933243",
           "published_at": "2026-12-17T09:34:46Z"
         }
