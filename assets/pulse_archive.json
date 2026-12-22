@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-22T05:38:17Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Davinci3D AI Agents Build Blender Parts Checked To 0.02mm",
+          "what_happened": "A developer shared Davinci3D, a project where artificial intelligence agents construct parts inside Blender and verify them to within 0.02 millimeters.",
+          "why_it_matters": "Watch for how tightly agents can integrate with precision design software without manual error checks.",
+          "source_name": "Show HN",
+          "lab_prompt": "to test how a 3d modeling agent builds parts accurately in blender, write a python script that",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 82,
+          "source_url": "https://news.ycombinator.com/item?id=50999395",
+          "published_at": "2026-12-21T23:49:54Z"
+        },
+        {
+          "rank": 2,
+          "headline": "FirstLaw Red-Teams Robot AI In Simulation With Extreme Cases",
+          "what_happened": "A creator published FirstLaw, a tool for red-teaming robot artificial intelligence in simulation environments, which in some tests gave a kid a knife.",
+          "why_it_matters": "Watch for safety failure modes when testing physical embodiment logic in virtual sandboxes.",
+          "source_name": "Show HN",
+          "lab_prompt": "when simulating robot safety edges during red teaming, an autonomous system might decide to",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 78,
+          "source_url": "https://news.ycombinator.com/item?id=50995337",
+          "published_at": "2026-12-21T19:15:34Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Agent-Minecraft CLI Controls Java Edition Client Via Injected Mod",
+          "what_happened": "A developer released Agent-Minecraft, a command-line interface that runs a real Minecraft Java Edition client with an injected mod to let agents test gameplay.",
+          "why_it_matters": "Agents can now close the feedback loop in interactive environments instead of relying on human previews.",
+          "source_name": "Show HN",
+          "lab_prompt": "to control a game client programmatically, a minecraft command line interface agent executes the following",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=50998270",
+          "published_at": "2026-12-21T22:10:15Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Moonshi Model Fights Robotic Slop For Natural Everyday Writing",
+          "what_happened": "A builder launched Moonshi, a custom-trained model designed to avoid robotic writing patterns and help draft engaging emails, posts, and blog entries.",
+          "why_it_matters": "Check if fine-tuning specifically against generic formatting markers successfully improves human readability.",
+          "source_name": "Show HN",
+          "lab_prompt": "to rewrite an artificial sounding email so that it reads like natural human prose, start by",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=50997454",
+          "published_at": "2026-12-21T21:10:41Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Poros Open-Source Job Search Engine Provides MCP For Agents",
+          "what_happened": "A creator launched Poros, an open-source MIT-licensed job search engine and Model Context Protocol server that deduplicates and ranks listings.",
+          "why_it_matters": "Developers can expose structured external search tools securely to local agents without requiring an LLM key.",
+          "source_name": "Show HN",
+          "lab_prompt": "to query job boards through an open source model context protocol server, an agent will request",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 80,
+          "source_url": "https://news.ycombinator.com/item?id=50994446",
+          "published_at": "2026-12-21T18:19:52Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-22T04:39:30Z",
       "stories": [
         {
@@ -10,6 +80,23 @@
           "why_it_matters": "Watch whether automated validation catches manufacturing flaws early in the design loop.",
           "source_name": "Show HN",
           "lab_prompt": "write a python function to instruct a blender AI agent to model a gear with",
+          "media": {
+            "page": "https://github.com/lordamdal/davinci3d",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/spin.gif"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/hero.jpg"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/exploded.jpg"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/views.jpg"
+              }
+            ]
+          },
           "category": "AI Agents",
           "accent": "cyan",
           "impact_score": 75,
@@ -23,6 +110,20 @@
           "why_it_matters": "Developers must test physical AI edge cases in virtual environments before deploying to hardware.",
           "source_name": "Show HN",
           "lab_prompt": "simulate a domestic robot safety scenario where the policy must decide whether",
+          "media": {
+            "page": "https://github.com/matank001/firstlaw",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/matank001/firstlaw/HEAD/docs/media/versus_knife_toddler.gif"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/matank001/firstlaw/HEAD/docs/media/blind_spot_backup.gif"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/matank001/firstlaw/HEAD/docs/media/kitchens.jpg"
+              }
+            ]
+          },
           "category": "AI Research",
           "accent": "violet",
           "impact_score": 78,
@@ -49,6 +150,14 @@
           "why_it_matters": "Autonomous agents need direct in-game feedback loops rather than relying on human testers for visual bugs.",
           "source_name": "Show HN",
           "lab_prompt": "write a cli command parser that sends movement actions to a minecraft java client",
+          "media": {
+            "page": "https://github.com/n1ckoates/agent-minecraft",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/n1ckoates/agent-minecraft/HEAD/.github/assets/demo.gif"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 70,
@@ -9772,112 +9881,6 @@
           "impact_score": 74,
           "source_url": "https://news.ycombinator.com/item?id=50926326",
           "published_at": "2026-12-16T21:17:20Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-16T20:25:27Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: Track what all your AI agents did in one feed",
-          "what_happened": "I run a bunch of agents: Claude Code, Codex, a couple of Grok Bots, ChatGPT, Muse.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on show HN: Track what all your AI agents did in one feed, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50924067",
-          "published_at": "2026-12-16T18:51:10Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Show HN: Megareviewer – Code Review Harness",
-          "what_happened": "Hey folks, I’ve struggled a lot at my job with everyday reviews of 1k+ LOC PRs.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to show HN: Megareviewer – Code Review Harness, developers watch",
-          "media": {
-            "page": "https://github.com/markdorofeev/megareviewer",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/markdorofeev/megareviewer/HEAD/docs/images/t3code-174-finding.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/markdorofeev/megareviewer/HEAD/docs/images/t3code-174-tour.png"
-              }
-            ]
-          },
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50920936",
-          "published_at": "2026-12-16T15:20:54Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Automate software factories from tickets to production",
-          "what_happened": "A developer shared Autopilot, an open-source software factory designed to handle tasks ranging from processing a ticket all the way to production deployment.",
-          "why_it_matters": "Watch for adoption of end-to-end open-source pipelines in automated software engineering workflows.",
-          "source_name": "Show HN",
-          "lab_prompt": "Define the pipeline steps required to take a software ticket directly to production",
-          "media": {
-            "page": "https://github.com/skill-hub-xyz/autopilot-oss",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/skill-hub-xyz/autopilot-oss/HEAD/docs/screenshots/home.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/skill-hub-xyz/autopilot-oss/HEAD/docs/screenshots/run.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/skill-hub-xyz/autopilot-oss/HEAD/docs/screenshots/ticket.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/skill-hub-xyz/autopilot-oss/HEAD/docs/screenshots/development.png"
-              }
-            ]
-          },
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 68,
-          "source_url": "https://news.ycombinator.com/item?id=50923999",
-          "published_at": "2026-12-16T18:46:52Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Show HN: Simmer, keep agents running on a closed MacBook without cooking it",
-          "what_happened": "I work from a MacBook Air and travel a lot for work.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on simmer, keep agents running on a closed MacBook without cooking it, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 66,
-          "source_url": "https://news.ycombinator.com/item?id=50923714",
-          "published_at": "2026-12-16T18:28:42Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Monitor ai coding agent spend with a dashboard",
-          "what_happened": "A developer published Tokenkitty, a self-hosted dashboard designed to track expenses associated with running artificial intelligence coding agents.",
-          "why_it_matters": "Watch for increased demand for local cost-monitoring tools as agent usage scales across teams.",
-          "source_name": "Show HN",
-          "lab_prompt": "Calculate the cumulative token spend across multiple distinct coding agent sessions using",
-          "media": {
-            "page": "https://github.com/tokenkitty/tokenkitty",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/tokenkitty/tokenkitty/HEAD/assets/demo/tokenkitty-demo.gif"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 62,
-          "source_url": "https://news.ycombinator.com/item?id=50920502",
-          "published_at": "2026-12-16T14:50:56Z"
         }
       ]
     }

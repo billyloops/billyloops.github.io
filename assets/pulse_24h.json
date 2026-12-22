@@ -1,22 +1,22 @@
 {
-  "updated_at": "2026-12-22T04:39:30Z",
-  "next_scan_at": "2026-12-22T05:00:00Z",
-  "edition_theme": "Developers share new tools for testing AI agents across 3D modeling, robotics, games, and writing.",
+  "updated_at": "2026-12-22T05:38:17Z",
+  "next_scan_at": "2026-12-22T06:00:00Z",
+  "edition_theme": "today's scan covers new AI agents and tools for minecraft, blender, writing, and job search",
   "stories": [
     {
       "rank": 1,
-      "headline": "Build 3D Blender parts using AI agents",
-      "what_happened": "A developer shared Davinci3D, a project where AI agents build parts in Blender that are checked to 0.02 mm precision. The system was posted to Hacker News.",
-      "why_it_matters": "Watch whether automated validation catches manufacturing flaws early in the design loop.",
+      "headline": "Davinci3D AI Agents Build Blender Parts Checked To 0.02mm",
+      "what_happened": "A developer shared Davinci3D, a project where artificial intelligence agents construct parts inside Blender and verify them to within 0.02 millimeters.",
+      "why_it_matters": "Watch for how tightly agents can integrate with precision design software without manual error checks.",
       "category": "AI Agents",
-      "impact_score": 75,
-      "lab_prompt": "write a python function to instruct a blender AI agent to model a gear with",
+      "impact_score": 82,
+      "lab_prompt": "to test how a 3d modeling agent builds parts accurately in blender, write a python script that",
       "accent": "cyan",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50999395",
       "published_at": "2026-12-21T23:49:54Z",
-      "age_hours": 4.8266,
+      "age_hours": 5.8063,
       "media": {
         "page": "https://github.com/lordamdal/davinci3d",
         "slides": [
@@ -37,18 +37,18 @@
     },
     {
       "rank": 2,
-      "headline": "Red-team robot AI safely in simulation",
-      "what_happened": "A Show HN project called FirstLaw tests robot AI safety in simulation environments. The author noted that some tested models gave a knife to a child.",
-      "why_it_matters": "Developers must test physical AI edge cases in virtual environments before deploying to hardware.",
-      "category": "AI Research",
+      "headline": "FirstLaw Red-Teams Robot AI In Simulation With Extreme Cases",
+      "what_happened": "A creator published FirstLaw, a tool for red-teaming robot artificial intelligence in simulation environments, which in some tests gave a kid a knife.",
+      "why_it_matters": "Watch for safety failure modes when testing physical embodiment logic in virtual sandboxes.",
+      "category": "AI Tools",
       "impact_score": 78,
-      "lab_prompt": "simulate a domestic robot safety scenario where the policy must decide whether",
-      "accent": "violet",
-      "status": "new",
+      "lab_prompt": "when simulating robot safety edges during red teaming, an autonomous system might decide to",
+      "accent": "emerald",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50995337",
       "published_at": "2026-12-21T19:15:34Z",
-      "age_hours": 9.3988,
+      "age_hours": 10.3786,
       "media": {
         "page": "https://github.com/matank001/firstlaw",
         "slides": [
@@ -66,33 +66,18 @@
     },
     {
       "rank": 3,
-      "headline": "Manage SO-101 hardware with self-evolving AI",
-      "what_happened": "A new Show HN project named Robot Arm Operations introduces a self-evolving AI organization for the SO-101 robotic hardware.",
-      "why_it_matters": "Watch how multi-agent organizations adapt physical control policies without manual tuning.",
-      "category": "AI Agents",
-      "impact_score": 72,
-      "lab_prompt": "configure a self-evolving multi-agent loop to optimize trajectories for the SO-101",
-      "accent": "cyan",
-      "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51001533",
-      "published_at": "2026-12-22T03:46:32Z",
-      "age_hours": 0.8827
-    },
-    {
-      "rank": 4,
-      "headline": "Control Minecraft via a command-line interface",
-      "what_happened": "A developer built Agent-Minecraft to let coding agents test minigames inside a real Java Edition client. The tool runs an injected mod controlled by a CLI.",
-      "why_it_matters": "Autonomous agents need direct in-game feedback loops rather than relying on human testers for visual bugs.",
+      "headline": "Agent-Minecraft CLI Controls Java Edition Client Via Injected Mod",
+      "what_happened": "A developer released Agent-Minecraft, a command-line interface that runs a real Minecraft Java Edition client with an injected mod to let agents test gameplay.",
+      "why_it_matters": "Agents can now close the feedback loop in interactive environments instead of relying on human previews.",
       "category": "AI Tools",
-      "impact_score": 70,
-      "lab_prompt": "write a cli command parser that sends movement actions to a minecraft java client",
+      "impact_score": 75,
+      "lab_prompt": "to control a game client programmatically, a minecraft command line interface agent executes the following",
       "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50998270",
       "published_at": "2026-12-21T22:10:15Z",
-      "age_hours": 6.4875,
+      "age_hours": 7.4672,
       "media": {
         "page": "https://github.com/n1ckoates/agent-minecraft",
         "slides": [
@@ -103,22 +88,37 @@
       }
     },
     {
-      "rank": 5,
-      "headline": "Train custom models to avoid robotic writing",
-      "what_happened": "A developer created Moonshi, a model fine-tuned for everyday writing tasks like blogs and emails. The project aims to eliminate predictable robotic writing patterns.",
-      "why_it_matters": "Custom reward models let builders steer language outputs away from repetitive phrasing.",
+      "rank": 4,
+      "headline": "Moonshi Model Fights Robotic Slop For Natural Everyday Writing",
+      "what_happened": "A builder launched Moonshi, a custom-trained model designed to avoid robotic writing patterns and help draft engaging emails, posts, and blog entries.",
+      "why_it_matters": "Check if fine-tuning specifically against generic formatting markers successfully improves human readability.",
       "category": "AI Models",
-      "impact_score": 74,
-      "lab_prompt": "fine-tune a base language model using custom reward preferences to eliminate robotic",
+      "impact_score": 70,
+      "lab_prompt": "to rewrite an artificial sounding email so that it reads like natural human prose, start by",
       "accent": "cobalt",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50997454",
       "published_at": "2026-12-21T21:10:41Z",
-      "age_hours": 7.4802
+      "age_hours": 8.46
+    },
+    {
+      "rank": 5,
+      "headline": "Poros Open-Source Job Search Engine Provides MCP For Agents",
+      "what_happened": "A creator launched Poros, an open-source MIT-licensed job search engine and Model Context Protocol server that deduplicates and ranks listings.",
+      "why_it_matters": "Developers can expose structured external search tools securely to local agents without requiring an LLM key.",
+      "category": "AI Tools",
+      "impact_score": 80,
+      "lab_prompt": "to query job boards through an open source model context protocol server, an agent will request",
+      "accent": "emerald",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50994446",
+      "published_at": "2026-12-21T18:19:52Z",
+      "age_hours": 11.3069
     }
   ],
   "meta": {
-    "source_hash": "3e867aaf4f5fa50599a739f5584fad67756379b54f059a82a573d9c9a01148c4"
+    "source_hash": "fffbea3d6a0a9d906c65b186a6e9dec4b6ce8963cc461cc3ffe0800b38748cd6"
   }
 }
