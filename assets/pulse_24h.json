@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-22T13:49:23Z",
-  "next_scan_at": "2026-12-22T14:00:00Z",
-  "edition_theme": "Developers share new tools for tracking, tracing, editing, and automating agent workflows.",
+  "updated_at": "2026-12-22T14:38:13Z",
+  "next_scan_at": "2026-12-22T15:00:00Z",
+  "edition_theme": "Today's scan covers new developer tools, AI agent security harnesses, and compliance checkers.",
   "stories": [
     {
       "rank": 1,
@@ -12,71 +12,56 @@
       "impact_score": 67,
       "lab_prompt": "As teams respond to show HN: LightsOff – from GitHub issue to a PR for review, developers watch",
       "accent": "amber",
-      "status": "new",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51005555",
       "published_at": "2026-12-22T12:14:00Z",
-      "age_hours": 1.5897
+      "age_hours": 2.4036
     },
     {
       "rank": 2,
-      "headline": "Trace agent actions locally using SQLite databases",
-      "what_happened": "A Show HN submission introduced Mole, a local OTLP tracer stored in SQLite that includes a Model Context Protocol server designed for AI agents.",
-      "why_it_matters": "Local tracing options change how developers debug autonomous agent execution steps.",
+      "headline": "Mole provides local OTLP tracing for AI agents",
+      "what_happened": "A Show HN submission introduces Mole, a local OpenTelemetry Protocol tracer stored in SQLite with a Model Context Protocol server built for AI agents.",
+      "why_it_matters": "Watch for how local tracing tools improve debugging visibility for autonomous coding agents.",
       "category": "AI Tools",
       "impact_score": 70,
-      "lab_prompt": "Implement an open telemetry tracer in SQLite that connects directly to an agent server to",
+      "lab_prompt": "Set up a local OpenTelemetry tracer in SQLite that intercepts agent traces using",
       "accent": "emerald",
-      "status": "new",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51006196",
       "published_at": "2026-12-22T13:16:44Z",
-      "age_hours": 0.5441
+      "age_hours": 1.358
     },
     {
       "rank": 3,
-      "headline": "Build vector graphics editors with AI assistance",
-      "what_happened": "A creator released Hyvector, an SVG editor built over six years that used AI assistance during its final stretch to solve complex math problems like Bézier curve intersections.",
-      "why_it_matters": "Watch how generative tools accelerate difficult geometric calculations in legacy software domains.",
+      "headline": "ShipCheck tests web apps as an AI user",
+      "what_happened": "A Show HN release called ShipCheck by WestLabs acts as an artificial intelligence first-time user for web applications.",
+      "why_it_matters": "Watch for how synthetic user testing alters initial usability and onboarding feedback loops.",
       "category": "AI Tools",
-      "impact_score": 75,
-      "lab_prompt": "Use an AI assistant to solve complex math problems like finding intersections between cubic Bézier",
+      "impact_score": 72,
+      "lab_prompt": "Simulate a first-time user navigation session on a web application to identify friction points where",
       "accent": "emerald",
       "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51003559",
-      "published_at": "2026-12-22T08:44:37Z",
-      "age_hours": 5.0794
+      "source_url": "https://news.ycombinator.com/item?id=51006641",
+      "published_at": "2026-12-22T13:50:24Z",
+      "age_hours": 0.7969
     },
     {
       "rank": 4,
-      "headline": "Track active and waiting time with AI agents",
-      "what_happened": "Makers launched HeyTimer to track the time spent actively working versus waiting while interacting with AI agents.",
-      "why_it_matters": "Tracking wait times helps developers measure actual productivity bottlenecks during agentic workflows.",
+      "headline": "Sibillo offers a self-hosted open AI harness",
+      "what_happened": "A Show HN discussion presents Sibillo, described as an open artificial intelligence harness that users can self-host.",
+      "why_it_matters": "Watch for how self-hosted harnesses provide alternatives to managed proprietary infrastructure layers.",
       "category": "AI Tools",
-      "impact_score": 62,
-      "lab_prompt": "Calculate the ratio of active coding time versus waiting time spent interacting with autonomous agents",
+      "impact_score": 74,
+      "lab_prompt": "Deploy a self-hosted AI harness that securely routes prompts and manages tool calls by configuring",
       "accent": "emerald",
-      "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51005843",
-      "published_at": "2026-12-22T12:44:58Z",
-      "age_hours": 1.0736
-    },
-    {
-      "rank": 5,
-      "headline": "Deploy self-hosted harness for trusted AI interactions",
-      "what_happened": "A builder published Sibillo, described as an open AI harness that users can self-host and trust.",
-      "why_it_matters": "Self-hosted harnesses provide an alternative for teams wanting full control over their AI infrastructure.",
-      "category": "AI Tools",
-      "impact_score": 68,
-      "lab_prompt": "Set up a secure and self-hosted open AI harness designed to manage agent interactions reliably",
-      "accent": "emerald",
-      "status": "new",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51006229",
       "published_at": "2026-12-22T13:19:27Z",
-      "age_hours": 0.4988,
+      "age_hours": 1.3127,
       "media": {
         "page": "https://github.com/sibillo-ai/sibillo",
         "slides": [
@@ -85,9 +70,24 @@
           }
         ]
       }
+    },
+    {
+      "rank": 5,
+      "headline": "Art 50 Badge checks EU AI Act compliance",
+      "what_happened": "A Show HN project introduces Art. 50 Badge, a free EU AI Act disclosure checker featuring a hash-chained log.",
+      "why_it_matters": "Watch for how automated compliance checkers integrate into standard deployment pipelines.",
+      "category": "AI Tools",
+      "impact_score": 76,
+      "lab_prompt": "Verify regulatory compliance for an AI generated output by generating a hash-chained log of",
+      "accent": "emerald",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51005408",
+      "published_at": "2026-12-22T12:00:46Z",
+      "age_hours": 2.6241
     }
   ],
   "meta": {
-    "source_hash": "7bf0573cac4a37707af86ab4417ed8080760d61c83cf7d860a20f1527adb6042"
+    "source_hash": "a395180acf59c271a795f7196e2de022bf4320890923f9e49dc7b7b29a4ed81d"
   }
 }
