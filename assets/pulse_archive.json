@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-22T11:29:51Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Watch AI agents build precise Blender parts",
+          "what_happened": "A developer shared Davinci3D, a Show HN project where AI agents build mechanical parts in Blender and check them to 0.02 mm.",
+          "why_it_matters": "Watch how agents handle tight physical tolerances in visual software.",
+          "source_name": "Show HN",
+          "lab_prompt": "Simulate an AI agent generating precise 3D CAD coordinates for a mechanical part inside Blender with tolerances under",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=50999395",
+          "published_at": "2026-12-21T23:49:54Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Control Minecraft via a command line interface",
+          "what_happened": "A developer published Agent-Minecraft, a CLI tool that runs a real Minecraft Java Edition client with an injected mod for agent control.",
+          "why_it_matters": "Developers can now give autonomous agents a direct visual feedback loop in a complex 3D game environment.",
+          "source_name": "Show HN",
+          "lab_prompt": "Write the CLI command structure for an autonomous coding agent to launch and test a custom Minecraft minigame by",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=50998270",
+          "published_at": "2026-12-21T22:10:15Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Detect anomalies in nondeterministic AI agents",
+          "what_happened": "A Show HN submission introduced a deterministic anomaly detector specifically designed for monitoring nondeterministic AI agents.",
+          "why_it_matters": "Watch how deterministic guardrails handle unpredictable agent behaviors in production workflows.",
+          "source_name": "Show HN",
+          "lab_prompt": "Implement a deterministic monitoring function that flags unexpected state changes in a nondeterministic agent loop by checking",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=51004379",
+          "published_at": "2026-12-22T10:12:17Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Bypass robotic writing patterns with Moonshi",
+          "what_happened": "A creator built Moonshi, a model trained on custom rewards to avoid robotic writing patterns and generate readable everyday prose.",
+          "why_it_matters": "Check how custom reward fine-tuning changes model tone for routine correspondence and blog posts.",
+          "source_name": "Show HN",
+          "lab_prompt": "Fine-tune a custom reward model to rewrite robotic email templates into natural human phrasing by focusing on",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=50997454",
+          "published_at": "2026-12-21T21:10:41Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Build an SVG editor using AI assistance",
+          "what_happened": "A developer launched Hyvector, an SVG vector graphics editor built over six years where AI accelerated complex math solutions.",
+          "why_it_matters": "Observe how AI helps developers solve difficult algorithmic challenges like Bézier curve intersections during final software pushes.",
+          "source_name": "Show HN",
+          "lab_prompt": "Calculate the mathematical intersections between two cubic Bézier curves inside a vector graphics editor by applying",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 74,
+          "source_url": "https://news.ycombinator.com/item?id=51003559",
+          "published_at": "2026-12-22T08:44:37Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-22T10:37:09Z",
       "stories": [
         {
@@ -10,6 +80,23 @@
           "why_it_matters": "Watch for how agents handle precision-demanding physical design software tasks.",
           "source_name": "Show HN",
           "lab_prompt": "Design a mechanical gear inside Blender using an AI agent that checks dimensions down to",
+          "media": {
+            "page": "https://github.com/lordamdal/davinci3d",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/spin.gif"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/live-build/live-build.gif"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/hero.jpg"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/exploded.jpg"
+              }
+            ]
+          },
           "category": "AI Agents",
           "accent": "cyan",
           "impact_score": 75,
@@ -23,6 +110,14 @@
           "why_it_matters": "Developers can now give autonomous agents a closed-loop visual environment to test and debug game mechanics.",
           "source_name": "Show HN",
           "lab_prompt": "Write a command line instruction that allows an autonomous agent to test its own minigame inside",
+          "media": {
+            "page": "https://github.com/n1ckoates/agent-minecraft",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/n1ckoates/agent-minecraft/HEAD/.github/assets/demo.gif"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 70,
@@ -9889,76 +9984,6 @@
           "category": "AI Industry",
           "accent": "amber",
           "impact_score": 74,
-          "source_url": "https://news.ycombinator.com/item?id=50927560",
-          "published_at": "2026-12-16T23:02:25Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-17T02:34:28Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: German 4B Modell Beats Fable/Astra on Perplexity Browsersafe Benchmark",
-          "what_happened": "Hey There !",
-          "why_it_matters": "I'd look at the misses alongside the score to see which tasks still need a person checking.",
-          "source_name": "Show HN",
-          "lab_prompt": "Before trusting a study on german 4B Modell Beats Fable/Astra on Perplexity Browsersafe Benchmark, a builder checks",
-          "category": "AI Research",
-          "accent": "violet",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50928664",
-          "published_at": "2026-12-17T00:44:31Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Compiler plugin prevents ai from repeating existing code",
-          "what_happened": "A developer built a Scala 3.3.7 compiler plugin called DryScala using Astra 6.3 Pro to catch cases where developers or AI assistants reimplement existing logic.",
-          "why_it_matters": "See if static analysis tools can effectively reduce redundant code generated by AI assistants.",
-          "source_name": "Show HN",
-          "lab_prompt": "Write a scala compiler plugin snippet that compares typed method bodies to detect duplicate implementations",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 70,
-          "source_url": "https://news.ycombinator.com/item?id=50926326",
-          "published_at": "2026-12-16T21:17:20Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Mac app lets users draw and talk to brief agents",
-          "what_happened": "A developer built Tracy, a local Mac app that records screen regions while users draw and talk through changes, then packages the media into a brief.",
-          "why_it_matters": "Multimodal recording inputs could change how developers communicate UI changes to coding agents.",
-          "source_name": "Show HN",
-          "lab_prompt": "Describe how a local desktop application can capture screen recordings and generate structured agent briefs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 72,
-          "source_url": "https://news.ycombinator.com/item?id=50927103",
-          "published_at": "2026-12-16T22:17:36Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Feed tool aggregates actions from multiple ai agents",
-          "what_happened": "A developer built Monologue to collect one-line action reports from various AI agents like Claude Code and ChatGPT into a single unified feed.",
-          "why_it_matters": "Unified activity feeds may become standard practice for monitoring multiple autonomous coding agents.",
-          "source_name": "Show HN",
-          "lab_prompt": "Write a python function that ingests log lines from multiple distinct ai agents and formats",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 74,
-          "source_url": "https://news.ycombinator.com/item?id=50924067",
-          "published_at": "2026-12-16T18:51:10Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Eighty year old builds multi-persona wisdom playground app",
-          "what_happened": "An eighty-year-old non-programmer built a wisdom playground app using Claude on an iPad, allowing users to ask questions and receive answers from historical or custom personas.",
-          "why_it_matters": "Natural language app creation lowers the barrier for domain experts to build functional AI software.",
-          "source_name": "Show HN",
-          "lab_prompt": "Simulate a conversation where multiple historical personas discuss a user question by referencing and",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 68,
           "source_url": "https://news.ycombinator.com/item?id=50927560",
           "published_at": "2026-12-16T23:02:25Z"
         }
