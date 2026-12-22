@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-22T16:37:21Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Bezier AI agent assists hardware engineering",
+          "what_happened": "A new Show HN project called Bezier was posted as an AI agent designed specifically for hardware engineering and CAD workflows.",
+          "why_it_matters": "This highlights the ongoing expansion of domain-specific coding and design agents beyond standard software development.",
+          "source_name": "Show HN",
+          "lab_prompt": "When applying AI agents to hardware engineering and computer-aided design tasks, the primary challenge involves",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=51007643",
+          "published_at": "2026-12-22T14:59:35Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Show HN: DigitalWorker ships 4–6× faster day one, pulls away as code stays clean",
+          "what_happened": "Show HN: DigitalWorker ships 4–6× faster day one, pulls away as code stays clean.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Show HN",
+          "lab_prompt": "As teams respond to digitalWorker ships 4–6× faster day one, pulls away as code stays clean, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 76,
+          "source_url": "https://news.ycombinator.com/item?id=51007656",
+          "published_at": "2026-12-22T15:00:15Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Inferazo introduces open-source office AI bots",
+          "what_happened": "A developer published Inferazo, an open-source project that lets teams run AI bots for their office using their own underlying models.",
+          "why_it_matters": "Self-hosted office bots give teams more direct control over model data and internal workflow execution.",
+          "source_name": "Show HN",
+          "lab_prompt": "Deploying open-source AI office bots on local models requires careful configuration of security parameters and",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=51008150",
+          "published_at": "2026-12-22T15:31:19Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Show HN: TUI-Test – E2E Testing for CLIs,TUIs,AI Harnesses",
+          "what_happened": "Show HN: TUI-Test – E2E Testing for CLIs,TUIs,AI Harnesses.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Show HN",
+          "lab_prompt": "As teams respond to show HN: TUI-Test – E2E Testing for CLIs,TUIs,AI Harnesses, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 67,
+          "source_url": "https://news.ycombinator.com/item?id=51007829",
+          "published_at": "2026-12-22T15:12:38Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Syrup AI kit targets Siri iOS tools",
+          "what_happened": "A developer shared the Syrup AI Kit on Show HN, designed to help build and test Siri AI tools.",
+          "why_it_matters": "Watch for specialized developer kits designed to integrate custom AI functions into native mobile operating system assistants.",
+          "source_name": "Show HN",
+          "lab_prompt": "Building and testing custom AI tools for mobile operating system assistants like Siri involves managing",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=51008121",
+          "published_at": "2026-12-22T15:29:34Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-22T15:36:17Z",
       "stories": [
         {
@@ -23,6 +93,14 @@
           "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
           "source_name": "Show HN",
           "lab_prompt": "As teams respond to digitalWorker ships 4–6× faster day one, pulls away as code stays clean, developers watch",
+          "media": {
+            "page": "https://github.com/grandua/Digital-Worker-Demo",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/grandua/Digital-Worker-Demo/HEAD/Calculator/SciCalc-app-screenshot.png"
+              }
+            ]
+          },
           "category": "AI Industry",
           "accent": "amber",
           "impact_score": 76,
@@ -62,6 +140,14 @@
           "why_it_matters": "Watch if self-hosted harness options gain traction among developers seeking more control over their local AI infrastructure.",
           "source_name": "Show HN",
           "lab_prompt": "configure a secure self hosted AI harness that allows local execution while maintaining strict access",
+          "media": {
+            "page": "https://github.com/sibillo-ai/sibillo",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/sibillo-ai/sibillo/HEAD/docs/images/hero-dark.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 65,
@@ -9931,76 +10017,6 @@
           "impact_score": 66,
           "source_url": "https://news.ycombinator.com/item?id=50933243",
           "published_at": "2026-12-17T09:34:46Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-17T08:39:21Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Researchers discuss new subexponential elliptic curve algorithm",
-          "what_happened": "A discussion highlighted a new L[1/2] subexponential algorithm for elliptic curve discrete logarithms. The source notes secp256k1 is weaker to this attack than P-256 and Ec25519.",
-          "why_it_matters": "Watch for potential implications on curve security standards as cryptographic analysis advances.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "An elliptic curve discrete logarithm algorithm with subexponential complexity can impact cryptography because",
-          "category": "AI Research",
-          "accent": "violet",
-          "impact_score": 75,
-          "source_url": "https://hexagonmath.org/pdf/2612.02490v1",
-          "published_at": "2026-12-16T12:11:31Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Developer releases German four billion parameter model",
-          "what_happened": "An independent developer shared a German 4B model that reportedly achieved high ranks on text and picture prompt injection safety benchmarks.",
-          "why_it_matters": "Watch whether smaller regional models continue to match or exceed larger models on specific security evaluations.",
-          "source_name": "Show HN",
-          "lab_prompt": "To test prompt injection safety on a small language model, developers evaluate",
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 72,
-          "source_url": "https://news.ycombinator.com/item?id=50928664",
-          "published_at": "2026-12-17T00:44:31Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Mac tool lets users draw and talk to agents",
-          "what_happened": "A developer released Tracy, a local Mac application that lets users record a screen region, draw over it, and talk through changes to generate an agent brief.",
-          "why_it_matters": "Multimodal local capture tools change how developers feed visual context and instructions into coding agents.",
-          "source_name": "Show HN",
-          "lab_prompt": "When building a local Mac utility to record screens and generate agent briefs, the core architecture requires",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 78,
-          "source_url": "https://news.ycombinator.com/item?id=50927103",
-          "published_at": "2026-12-16T22:17:36Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Eighty-year-old creator builds AI wisdom playground",
-          "what_happened": "An 80-year-old creator built a wisdom playground application by talking through the concept with Claude on an iPad to synthesize multiple historical and philosophical voices.",
-          "why_it_matters": "Non-programmers can prototype complex multi-persona conversational applications using conversational AI development.",
-          "source_name": "Show HN",
-          "lab_prompt": "A conversational application that simulates a panel of historical figures responding to a user prompt must",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 68,
-          "source_url": "https://news.ycombinator.com/item?id=50927560",
-          "published_at": "2026-12-16T23:02:25Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Compiler plugin prevents duplicated code in AI workflows",
-          "what_happened": "A developer built DryScala, a Scala compiler plugin designed to catch cases where developers or AI assistants reimplement existing helpers or literals.",
-          "why_it_matters": "Watch for compiler-level guardrails to automatically reduce code duplication in AI-assisted development workflows.",
-          "source_name": "Show HN",
-          "lab_prompt": "A compiler plugin that detects duplicated code patterns by comparing typed method bodies helps developers by",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 70,
-          "source_url": "https://news.ycombinator.com/item?id=50926326",
-          "published_at": "2026-12-16T21:17:20Z"
         }
       ]
     }

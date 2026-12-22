@@ -1,22 +1,22 @@
 {
-  "updated_at": "2026-12-22T15:36:17Z",
-  "next_scan_at": "2026-12-22T16:00:00Z",
-  "edition_theme": "Explore new developer tools and testing harnesses designed to keep generated AI code structured and maintainable.",
+  "updated_at": "2026-12-22T16:37:21Z",
+  "next_scan_at": "2026-12-22T17:00:00Z",
+  "edition_theme": "Today's developer showcases highlight specialized AI agents, testing harnesses, and local office bots.",
   "stories": [
     {
       "rank": 1,
-      "headline": "Bezier brings AI agents to hardware engineering",
-      "what_happened": "A Show HN submission introduced Bezier, a new AI agent designed specifically for hardware engineering and computer-aided design tasks.",
-      "why_it_matters": "Watch if specialized domain agents can successfully handle complex spatial and physical constraints in engineering workflows.",
+      "headline": "Bezier AI agent assists hardware engineering",
+      "what_happened": "A new Show HN project called Bezier was posted as an AI agent designed specifically for hardware engineering and CAD workflows.",
+      "why_it_matters": "This highlights the ongoing expansion of domain-specific coding and design agents beyond standard software development.",
       "category": "AI Agents",
       "impact_score": 70,
-      "lab_prompt": "define the core constraints an AI hardware agent must follow when generating a valid computer aided design",
+      "lab_prompt": "When applying AI agents to hardware engineering and computer-aided design tasks, the primary challenge involves",
       "accent": "cyan",
-      "status": "new",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51007643",
       "published_at": "2026-12-22T14:59:35Z",
-      "age_hours": 0.6116
+      "age_hours": 1.6294
     },
     {
       "rank": 2,
@@ -27,11 +27,11 @@
       "impact_score": 76,
       "lab_prompt": "As teams respond to digitalWorker ships 4–6× faster day one, pulls away as code stays clean, developers watch",
       "accent": "amber",
-      "status": "new",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51007656",
       "published_at": "2026-12-22T15:00:15Z",
-      "age_hours": 0.6005,
+      "age_hours": 1.6183,
       "media": {
         "page": "https://github.com/grandua/Digital-Worker-Demo",
         "slides": [
@@ -43,6 +43,29 @@
     },
     {
       "rank": 3,
+      "headline": "Inferazo introduces open-source office AI bots",
+      "what_happened": "A developer published Inferazo, an open-source project that lets teams run AI bots for their office using their own underlying models.",
+      "why_it_matters": "Self-hosted office bots give teams more direct control over model data and internal workflow execution.",
+      "category": "AI Tools",
+      "impact_score": 68,
+      "lab_prompt": "Deploying open-source AI office bots on local models requires careful configuration of security parameters and",
+      "accent": "emerald",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51008150",
+      "published_at": "2026-12-22T15:31:19Z",
+      "age_hours": 1.1005,
+      "media": {
+        "page": "https://github.com/inferazo/inferazo",
+        "slides": [
+          {
+            "url": "https://raw.githubusercontent.com/inferazo/inferazo/HEAD/docs/media/inferazo-demo.jpg"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 4,
       "category": "AI Industry",
       "headline": "Show HN: TUI-Test – E2E Testing for CLIs,TUIs,AI Harnesses",
       "what_happened": "Show HN: TUI-Test – E2E Testing for CLIs,TUIs,AI Harnesses.",
@@ -50,52 +73,40 @@
       "impact_score": 67,
       "lab_prompt": "As teams respond to show HN: TUI-Test – E2E Testing for CLIs,TUIs,AI Harnesses, developers watch",
       "accent": "amber",
-      "status": "new",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51007829",
       "published_at": "2026-12-22T15:12:38Z",
-      "age_hours": 0.3941
-    },
-    {
-      "rank": 4,
-      "headline": "Mole provides local trace logging for ai agents",
-      "what_happened": "A developer released Mole, a local OpenTelemetry Protocol tracer stored in SQLite with a Model Context Protocol server built for AI agents.",
-      "why_it_matters": "Watch whether lightweight local tracing tools simplify debugging complex agent execution loops without relying on heavy cloud telemetry.",
-      "category": "AI Tools",
-      "impact_score": 68,
-      "lab_prompt": "capture agent execution traces in a local sqlite database to debug multi step reasoning tasks",
-      "accent": "emerald",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51006196",
-      "published_at": "2026-12-22T13:16:44Z",
-      "age_hours": 2.3258
+      "age_hours": 1.4119
     },
     {
       "rank": 5,
-      "headline": "Sibillo offers self hosted open ai harness",
-      "what_happened": "A developer shared Sibillo, an open-source AI harness that users can self-host and trust for their workflows.",
-      "why_it_matters": "Watch if self-hosted harness options gain traction among developers seeking more control over their local AI infrastructure.",
+      "headline": "Syrup AI kit targets Siri iOS tools",
+      "what_happened": "A developer shared the Syrup AI Kit on Show HN, designed to help build and test Siri AI tools.",
+      "why_it_matters": "Watch for specialized developer kits designed to integrate custom AI functions into native mobile operating system assistants.",
       "category": "AI Tools",
       "impact_score": 65,
-      "lab_prompt": "configure a secure self hosted AI harness that allows local execution while maintaining strict access",
+      "lab_prompt": "Building and testing custom AI tools for mobile operating system assistants like Siri involves managing",
       "accent": "emerald",
-      "status": "holding",
+      "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51006229",
-      "published_at": "2026-12-22T13:19:27Z",
-      "age_hours": 2.2805,
+      "source_url": "https://news.ycombinator.com/item?id=51008121",
+      "published_at": "2026-12-22T15:29:34Z",
+      "age_hours": 1.1297,
       "media": {
-        "page": "https://github.com/sibillo-ai/sibillo",
+        "page": "https://github.com/airowe/syrup-ai-kit",
         "slides": [
           {
-            "url": "https://raw.githubusercontent.com/sibillo-ai/sibillo/HEAD/docs/images/hero-dark.png"
+            "url": "https://raw.githubusercontent.com/airowe/syrup-ai-kit/HEAD/docs/demo.gif"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/airowe/syrup-ai-kit/HEAD/docs/tool-outcome.png"
           }
         ]
       }
     }
   ],
   "meta": {
-    "source_hash": "231abbeffbceacd9f2fb2f808e7a2606dbe0b7e079f98c7945d263f0761a47da"
+    "source_hash": "bca914e8743118ddd313b712f61f10191e335656d730fa03db21823bdea82a2a"
   }
 }
