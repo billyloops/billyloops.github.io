@@ -1,71 +1,25 @@
 {
-  "updated_at": "2026-12-22T16:37:21Z",
-  "next_scan_at": "2026-12-22T17:00:00Z",
-  "edition_theme": "Today's developer showcases highlight specialized AI agents, testing harnesses, and local office bots.",
+  "updated_at": "2026-12-22T17:31:29Z",
+  "next_scan_at": "2026-12-22T18:00:00Z",
+  "edition_theme": "Open source tools expand text parsing and terminal testing for autonomous agents.",
   "stories": [
     {
       "rank": 1,
-      "headline": "Bezier AI agent assists hardware engineering",
-      "what_happened": "A new Show HN project called Bezier was posted as an AI agent designed specifically for hardware engineering and CAD workflows.",
-      "why_it_matters": "This highlights the ongoing expansion of domain-specific coding and design agents beyond standard software development.",
-      "category": "AI Agents",
-      "impact_score": 70,
-      "lab_prompt": "When applying AI agents to hardware engineering and computer-aided design tasks, the primary challenge involves",
-      "accent": "cyan",
-      "status": "holding",
+      "category": "AI Industry",
+      "headline": "Show HN: Office Kit, open source SDKs to read, render, and edit Office files",
+      "what_happened": "Extend Office Kit is a suite of open source SDKs to read, render, and edit Office files for your apps and agents.",
+      "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
+      "impact_score": 67,
+      "lab_prompt": "As teams respond to office Kit, open source SDKs to read, render, and edit Office files, developers watch",
+      "accent": "amber",
+      "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51007643",
-      "published_at": "2026-12-22T14:59:35Z",
-      "age_hours": 1.6294
+      "source_url": "https://news.ycombinator.com/item?id=51009979",
+      "published_at": "2026-12-22T17:23:17Z",
+      "age_hours": 0.1366
     },
     {
       "rank": 2,
-      "category": "AI Industry",
-      "headline": "Show HN: DigitalWorker ships 4–6× faster day one, pulls away as code stays clean",
-      "what_happened": "Show HN: DigitalWorker ships 4–6× faster day one, pulls away as code stays clean.",
-      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 76,
-      "lab_prompt": "As teams respond to digitalWorker ships 4–6× faster day one, pulls away as code stays clean, developers watch",
-      "accent": "amber",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51007656",
-      "published_at": "2026-12-22T15:00:15Z",
-      "age_hours": 1.6183,
-      "media": {
-        "page": "https://github.com/grandua/Digital-Worker-Demo",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/grandua/Digital-Worker-Demo/HEAD/Calculator/SciCalc-app-screenshot.png"
-          }
-        ]
-      }
-    },
-    {
-      "rank": 3,
-      "headline": "Inferazo introduces open-source office AI bots",
-      "what_happened": "A developer published Inferazo, an open-source project that lets teams run AI bots for their office using their own underlying models.",
-      "why_it_matters": "Self-hosted office bots give teams more direct control over model data and internal workflow execution.",
-      "category": "AI Tools",
-      "impact_score": 68,
-      "lab_prompt": "Deploying open-source AI office bots on local models requires careful configuration of security parameters and",
-      "accent": "emerald",
-      "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51008150",
-      "published_at": "2026-12-22T15:31:19Z",
-      "age_hours": 1.1005,
-      "media": {
-        "page": "https://github.com/inferazo/inferazo",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/inferazo/inferazo/HEAD/docs/media/inferazo-demo.jpg"
-          }
-        ]
-      }
-    },
-    {
-      "rank": 4,
       "category": "AI Industry",
       "headline": "Show HN: TUI-Test – E2E Testing for CLIs,TUIs,AI Harnesses",
       "what_happened": "Show HN: TUI-Test – E2E Testing for CLIs,TUIs,AI Harnesses.",
@@ -77,36 +31,55 @@
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51007829",
       "published_at": "2026-12-22T15:12:38Z",
-      "age_hours": 1.4119
+      "age_hours": 2.3141
+    },
+    {
+      "rank": 3,
+      "category": "AI Industry",
+      "headline": "Investigating Pangram's false positives and building my own AI detector",
+      "what_happened": "Comments.",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "impact_score": 76,
+      "lab_prompt": "As teams respond to investigating Pangram's false positives and building my own AI detector, developers watch",
+      "accent": "amber",
+      "status": "new",
+      "source_name": "Lobsters AI",
+      "source_url": "https://www.xda-developers.com/spent-three-months-investigating-pangram-building-own-ai-detector/",
+      "published_at": "2026-12-22T10:13:44Z",
+      "age_hours": 7.2958
+    },
+    {
+      "rank": 4,
+      "category": "AI Industry",
+      "headline": "Proofs and Prompts",
+      "what_happened": "Comments.",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "impact_score": 66,
+      "lab_prompt": "As teams respond to proofs and Prompts, developers watch",
+      "accent": "amber",
+      "status": "new",
+      "source_name": "Lobsters AI",
+      "source_url": "https://proofsandprompts.com/",
+      "published_at": "2026-12-22T16:44:21Z",
+      "age_hours": 0.7855
     },
     {
       "rank": 5,
-      "headline": "Syrup AI kit targets Siri iOS tools",
-      "what_happened": "A developer shared the Syrup AI Kit on Show HN, designed to help build and test Siri AI tools.",
-      "why_it_matters": "Watch for specialized developer kits designed to integrate custom AI functions into native mobile operating system assistants.",
-      "category": "AI Tools",
-      "impact_score": 65,
-      "lab_prompt": "Building and testing custom AI tools for mobile operating system assistants like Siri involves managing",
-      "accent": "emerald",
+      "category": "AI Industry",
+      "headline": "AI in programming languages theory: a position paper",
+      "what_happened": "Comments.",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "impact_score": 66,
+      "lab_prompt": "As teams respond to AI in programming languages theory: a position paper, developers watch",
+      "accent": "amber",
       "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51008121",
-      "published_at": "2026-12-22T15:29:34Z",
-      "age_hours": 1.1297,
-      "media": {
-        "page": "https://github.com/airowe/syrup-ai-kit",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/airowe/syrup-ai-kit/HEAD/docs/demo.gif"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/airowe/syrup-ai-kit/HEAD/docs/tool-outcome.png"
-          }
-        ]
-      }
+      "source_name": "Lobsters AI",
+      "source_url": "https://www.irif.fr/~scherer/ai/position-paper/ai-position-paper.pdf",
+      "published_at": "2026-12-22T10:59:44Z",
+      "age_hours": 6.5291
     }
   ],
   "meta": {
-    "source_hash": "bca914e8743118ddd313b712f61f10191e335656d730fa03db21823bdea82a2a"
+    "source_hash": "3bbc81d2230e3672116144027c8435158c4670b8dff4bf391dc062a9f06a9aac"
   }
 }
