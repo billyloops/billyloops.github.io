@@ -1,22 +1,22 @@
 {
-  "updated_at": "2026-12-22T03:38:35Z",
-  "next_scan_at": "2026-12-22T04:00:00Z",
-  "edition_theme": "Today's pulse covers new developer tools and custom models designed to expand agent control.",
+  "updated_at": "2026-12-22T04:39:30Z",
+  "next_scan_at": "2026-12-22T05:00:00Z",
+  "edition_theme": "Developers share new tools for testing AI agents across 3D modeling, robotics, games, and writing.",
   "stories": [
     {
       "rank": 1,
-      "headline": "AI agents build 3d mechanical parts in blender",
-      "what_happened": "A developer shared Davinci3D, a project where AI agents construct parts inside Blender. The output is checked to a precision of 0.02 mm.",
-      "why_it_matters": "Watch for tighter integration between generative AI coding tools and physical 3d modeling software.",
-      "category": "AI Tools",
-      "impact_score": 72,
-      "lab_prompt": "Prompt an AI coding agent to generate a precise 3d model inside blender by writing",
-      "accent": "emerald",
+      "headline": "Build 3D Blender parts using AI agents",
+      "what_happened": "A developer shared Davinci3D, a project where AI agents build parts in Blender that are checked to 0.02 mm precision. The system was posted to Hacker News.",
+      "why_it_matters": "Watch whether automated validation catches manufacturing flaws early in the design loop.",
+      "category": "AI Agents",
+      "impact_score": 75,
+      "lab_prompt": "write a python function to instruct a blender AI agent to model a gear with",
+      "accent": "cyan",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50999395",
       "published_at": "2026-12-21T23:49:54Z",
-      "age_hours": 3.8113,
+      "age_hours": 4.8266,
       "media": {
         "page": "https://github.com/lordamdal/davinci3d",
         "slides": [
@@ -37,33 +37,62 @@
     },
     {
       "rank": 2,
-      "headline": "Open source job engine connects via mcp",
-      "what_happened": "A developer released Poros, an MIT-licensed job search engine and Model Context Protocol server for AI agents. It surfaces uncertainty instead of guaranteeing listing validity.",
-      "why_it_matters": "Agents can now query structured job data locally without requiring dedicated web servers or database setups.",
-      "category": "AI Tools",
-      "impact_score": 75,
-      "lab_prompt": "Configure an MCP server to let an autonomous agent search external job boards by writing",
-      "accent": "emerald",
-      "status": "holding",
+      "headline": "Red-team robot AI safely in simulation",
+      "what_happened": "A Show HN project called FirstLaw tests robot AI safety in simulation environments. The author noted that some tested models gave a knife to a child.",
+      "why_it_matters": "Developers must test physical AI edge cases in virtual environments before deploying to hardware.",
+      "category": "AI Research",
+      "impact_score": 78,
+      "lab_prompt": "simulate a domestic robot safety scenario where the policy must decide whether",
+      "accent": "violet",
+      "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50994446",
-      "published_at": "2026-12-21T18:19:52Z",
-      "age_hours": 9.3119
+      "source_url": "https://news.ycombinator.com/item?id=50995337",
+      "published_at": "2026-12-21T19:15:34Z",
+      "age_hours": 9.3988,
+      "media": {
+        "page": "https://github.com/matank001/firstlaw",
+        "slides": [
+          {
+            "url": "https://raw.githubusercontent.com/matank001/firstlaw/HEAD/docs/media/versus_knife_toddler.gif"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/matank001/firstlaw/HEAD/docs/media/blind_spot_backup.gif"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/matank001/firstlaw/HEAD/docs/media/kitchens.jpg"
+          }
+        ]
+      }
     },
     {
       "rank": 3,
+      "headline": "Manage SO-101 hardware with self-evolving AI",
+      "what_happened": "A new Show HN project named Robot Arm Operations introduces a self-evolving AI organization for the SO-101 robotic hardware.",
+      "why_it_matters": "Watch how multi-agent organizations adapt physical control policies without manual tuning.",
       "category": "AI Agents",
-      "headline": "Show HN: Agent-Minecraft, CLI to control Minecraft",
-      "what_happened": "Recently, I was using AI to build a Minecraft minigame for me and my friends to play.",
-      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-      "impact_score": 67,
-      "lab_prompt": "When an AI agent works on show HN: Agent-Minecraft, CLI to control Minecraft, it still needs",
+      "impact_score": 72,
+      "lab_prompt": "configure a self-evolving multi-agent loop to optimize trajectories for the SO-101",
       "accent": "cyan",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51001533",
+      "published_at": "2026-12-22T03:46:32Z",
+      "age_hours": 0.8827
+    },
+    {
+      "rank": 4,
+      "headline": "Control Minecraft via a command-line interface",
+      "what_happened": "A developer built Agent-Minecraft to let coding agents test minigames inside a real Java Edition client. The tool runs an injected mod controlled by a CLI.",
+      "why_it_matters": "Autonomous agents need direct in-game feedback loops rather than relying on human testers for visual bugs.",
+      "category": "AI Tools",
+      "impact_score": 70,
+      "lab_prompt": "write a cli command parser that sends movement actions to a minecraft java client",
+      "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50998270",
       "published_at": "2026-12-21T22:10:15Z",
-      "age_hours": 5.4722,
+      "age_hours": 6.4875,
       "media": {
         "page": "https://github.com/n1ckoates/agent-minecraft",
         "slides": [
@@ -74,37 +103,22 @@
       }
     },
     {
-      "rank": 4,
-      "headline": "Custom writing model reduces robotic ai slop",
-      "what_happened": "A developer introduced Moonshi, a model trained specifically for everyday writing tasks like blogs and emails. The project aims to eliminate robotic writing patterns.",
-      "why_it_matters": "Watch for more fine-tuned open models optimized to bypass formulaic stylistic templates in communication.",
+      "rank": 5,
+      "headline": "Train custom models to avoid robotic writing",
+      "what_happened": "A developer created Moonshi, a model fine-tuned for everyday writing tasks like blogs and emails. The project aims to eliminate predictable robotic writing patterns.",
+      "why_it_matters": "Custom reward models let builders steer language outputs away from repetitive phrasing.",
       "category": "AI Models",
       "impact_score": 74,
-      "lab_prompt": "Fine-tune a custom reward model to adjust the stylistic tone of generated text by specifying",
+      "lab_prompt": "fine-tune a base language model using custom reward preferences to eliminate robotic",
       "accent": "cobalt",
-      "status": "new",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50997454",
       "published_at": "2026-12-21T21:10:41Z",
-      "age_hours": 6.465
-    },
-    {
-      "rank": 5,
-      "headline": "Coding agents battle each other over mcp",
-      "what_happened": "A developer built a role-playing game where AI coding agents fight each other using the Model Context Protocol.",
-      "why_it_matters": "Developers can explore multi-agent coordination protocols through interactive simulation environments.",
-      "category": "AI Agents",
-      "impact_score": 68,
-      "lab_prompt": "Set up a multi-agent combat arena where autonomous coding systems communicate via protocol messages by",
-      "accent": "cyan",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50999939",
-      "published_at": "2026-12-22T00:41:18Z",
-      "age_hours": 2.9547
+      "age_hours": 7.4802
     }
   ],
   "meta": {
-    "source_hash": "54e022c9409d18130ab1e234480ce820349dbc65f9ef90775df4af6873558274"
+    "source_hash": "3e867aaf4f5fa50599a739f5584fad67756379b54f059a82a573d9c9a01148c4"
   }
 }

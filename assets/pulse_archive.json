@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-22T04:39:30Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Build 3D Blender parts using AI agents",
+          "what_happened": "A developer shared Davinci3D, a project where AI agents build parts in Blender that are checked to 0.02 mm precision. The system was posted to Hacker News.",
+          "why_it_matters": "Watch whether automated validation catches manufacturing flaws early in the design loop.",
+          "source_name": "Show HN",
+          "lab_prompt": "write a python function to instruct a blender AI agent to model a gear with",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=50999395",
+          "published_at": "2026-12-21T23:49:54Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Red-team robot AI safely in simulation",
+          "what_happened": "A Show HN project called FirstLaw tests robot AI safety in simulation environments. The author noted that some tested models gave a knife to a child.",
+          "why_it_matters": "Developers must test physical AI edge cases in virtual environments before deploying to hardware.",
+          "source_name": "Show HN",
+          "lab_prompt": "simulate a domestic robot safety scenario where the policy must decide whether",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 78,
+          "source_url": "https://news.ycombinator.com/item?id=50995337",
+          "published_at": "2026-12-21T19:15:34Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Manage SO-101 hardware with self-evolving AI",
+          "what_happened": "A new Show HN project named Robot Arm Operations introduces a self-evolving AI organization for the SO-101 robotic hardware.",
+          "why_it_matters": "Watch how multi-agent organizations adapt physical control policies without manual tuning.",
+          "source_name": "Show HN",
+          "lab_prompt": "configure a self-evolving multi-agent loop to optimize trajectories for the SO-101",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=51001533",
+          "published_at": "2026-12-22T03:46:32Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Control Minecraft via a command-line interface",
+          "what_happened": "A developer built Agent-Minecraft to let coding agents test minigames inside a real Java Edition client. The tool runs an injected mod controlled by a CLI.",
+          "why_it_matters": "Autonomous agents need direct in-game feedback loops rather than relying on human testers for visual bugs.",
+          "source_name": "Show HN",
+          "lab_prompt": "write a cli command parser that sends movement actions to a minecraft java client",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=50998270",
+          "published_at": "2026-12-21T22:10:15Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Train custom models to avoid robotic writing",
+          "what_happened": "A developer created Moonshi, a model fine-tuned for everyday writing tasks like blogs and emails. The project aims to eliminate predictable robotic writing patterns.",
+          "why_it_matters": "Custom reward models let builders steer language outputs away from repetitive phrasing.",
+          "source_name": "Show HN",
+          "lab_prompt": "fine-tune a base language model using custom reward preferences to eliminate robotic",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 74,
+          "source_url": "https://news.ycombinator.com/item?id=50997454",
+          "published_at": "2026-12-21T21:10:41Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-22T03:38:35Z",
       "stories": [
         {
@@ -10,6 +80,23 @@
           "why_it_matters": "Watch for tighter integration between generative AI coding tools and physical 3d modeling software.",
           "source_name": "Show HN",
           "lab_prompt": "Prompt an AI coding agent to generate a precise 3d model inside blender by writing",
+          "media": {
+            "page": "https://github.com/lordamdal/davinci3d",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/spin.gif"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/hero.jpg"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/exploded.jpg"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/views.jpg"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 72,
@@ -36,6 +123,14 @@
           "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
           "source_name": "Show HN",
           "lab_prompt": "When an AI agent works on show HN: Agent-Minecraft, CLI to control Minecraft, it still needs",
+          "media": {
+            "page": "https://github.com/n1ckoates/agent-minecraft",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/n1ckoates/agent-minecraft/HEAD/.github/assets/demo.gif"
+              }
+            ]
+          },
           "category": "AI Agents",
           "accent": "cyan",
           "impact_score": 67,
@@ -9781,112 +9876,6 @@
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 62,
-          "source_url": "https://news.ycombinator.com/item?id=50920502",
-          "published_at": "2026-12-16T14:50:56Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-16T19:29:05Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: Track what all your AI agents did in one feed",
-          "what_happened": "I run a bunch of agents: Claude Code, Codex, a couple of Grok Bots, ChatGPT, Muse.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on show HN: Track what all your AI agents did in one feed, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50924067",
-          "published_at": "2026-12-16T18:51:10Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Show HN: Megareviewer – Code Review Harness",
-          "what_happened": "Hey folks, I’ve struggled a lot at my job with everyday reviews of 1k+ LOC PRs.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to show HN: Megareviewer – Code Review Harness, developers watch",
-          "media": {
-            "page": "https://github.com/markdorofeev/megareviewer",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/markdorofeev/megareviewer/HEAD/docs/images/t3code-174-finding.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/markdorofeev/megareviewer/HEAD/docs/images/t3code-174-tour.png"
-              }
-            ]
-          },
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50920936",
-          "published_at": "2026-12-16T15:20:54Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Build software automatically from ticket to production",
-          "what_happened": "An author published Autopilot, an open-source AI software factory designed to handle development tasks starting from a ticket and moving all the way through to production.",
-          "why_it_matters": "Watch how open-source software factories handle end-to-end deployment tasks without human intervention.",
-          "source_name": "Show HN",
-          "lab_prompt": "Design an automated software factory pipeline that takes a product ticket and deploys code to",
-          "media": {
-            "page": "https://github.com/skill-hub-xyz/autopilot-oss",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/skill-hub-xyz/autopilot-oss/HEAD/docs/screenshots/home.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/skill-hub-xyz/autopilot-oss/HEAD/docs/screenshots/run.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/skill-hub-xyz/autopilot-oss/HEAD/docs/screenshots/ticket.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/skill-hub-xyz/autopilot-oss/HEAD/docs/screenshots/development.png"
-              }
-            ]
-          },
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 80,
-          "source_url": "https://news.ycombinator.com/item?id=50923999",
-          "published_at": "2026-12-16T18:46:52Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Provide login-free notes specifically for ai agents",
-          "what_happened": "A creator shared Notedux MCP, a utility designed to provide login-free note-taking capabilities directly accessible to AI agents.",
-          "why_it_matters": "Watch for how specialized Model Context Protocol servers improve agent memory persistence during local tasks.",
-          "source_name": "Show HN",
-          "lab_prompt": "Configure a Model Context Protocol server that provides login-free note storage for AI agents to",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 70,
-          "source_url": "https://news.ycombinator.com/item?id=50923536",
-          "published_at": "2026-12-16T18:18:29Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Monitor ai coding agent spend with self-hosted dashboards",
-          "what_happened": "A developer introduced Tokenkitty, a self-hosted dashboard designed to track and display expenses incurred by AI coding agents.",
-          "why_it_matters": "Watch for increased adoption of local cost-monitoring utilities as teams scale their usage of AI coding assistants.",
-          "source_name": "Show HN",
-          "lab_prompt": "Build a self-hosted dashboard application that tracks and visualizes token usage and spend for",
-          "media": {
-            "page": "https://github.com/tokenkitty/tokenkitty",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/tokenkitty/tokenkitty/HEAD/assets/demo/tokenkitty-demo.gif"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 72,
           "source_url": "https://news.ycombinator.com/item?id=50920502",
           "published_at": "2026-12-16T14:50:56Z"
         }
