@@ -1,5 +1,15 @@
 [
   {
+    "loop_number": 201,
+    "updated_at": "2026-12-22T08:43:07Z",
+    "category": "AI Models",
+    "headline": "Directly edit model weights to decide when it should think",
+    "builder_note": "It tweaks a model's internal weights to choose when to reason, saving tokens and costs while keeping high accuracy.",
+    "source_label": "Hugging Face Papers",
+    "source_url": "https://huggingface.co/papers/2612.35187",
+    "engine": "gemini-2-pass-loop"
+  },
+  {
     "loop_number": 200,
     "updated_at": "2026-12-22T07:54:59Z",
     "category": "AI Agents",
@@ -287,16 +297,6 @@
     "builder_note": "It measures how well training data shows what robots need to see to act correctly. Good for learning how to curate better robot datasets.",
     "source_label": "arXiv · cs.RO",
     "source_url": "https://arxiv.org/abs/2612.29411v1",
-    "engine": "gemini-2-pass-loop"
-  },
-  {
-    "loop_number": 171,
-    "updated_at": "2026-12-20T22:31:28Z",
-    "category": "AI Models",
-    "headline": "Shrink text embeddings without losing meaning",
-    "builder_note": "This research explores shrinking massive text embeddings down to size while keeping them useful. It is a handy trick for saving storage and speeding up search at scale.",
-    "source_label": "arXiv · cs.CL",
-    "source_url": "https://arxiv.org/abs/2612.29450v1",
     "engine": "gemini-2-pass-loop"
   }
 ]

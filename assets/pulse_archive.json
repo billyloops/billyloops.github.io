@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-22T08:43:06Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Agents build blender parts checked to tight tolerances",
+          "what_happened": "A developer shared Davinci3D, where AI agents build parts in Blender checked to 0.02 mm.",
+          "why_it_matters": "Watch for agents handling precise physical design work.",
+          "source_name": "Show HN",
+          "lab_prompt": "Write a python script that instructs an AI agent to build a mechanical part in Blender",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=50999395",
+          "published_at": "2026-12-21T23:49:54Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Firstlaw red-teams robot ai in simulation software",
+          "what_happened": "A developer posted FirstLaw to red-team robot AI in simulation, noting some gave a kid a knife.",
+          "why_it_matters": "Watch how safety evaluations catch dangerous physical behaviors in simulation.",
+          "source_name": "Show HN",
+          "lab_prompt": "Simulate a household robot AI and test its safety responses when encountering a sharp object",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=50995337",
+          "published_at": "2026-12-21T19:15:34Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Moonshi model trained to bypass robotic writing",
+          "what_happened": "A developer shared Moonshi, a custom-trained model built to avoid robotic writing patterns in everyday text.",
+          "why_it_matters": "Custom reward models can help fine-tune language models away from generic phrasing.",
+          "source_name": "Show HN",
+          "lab_prompt": "Fine-tune a language model using a custom reward function to generate natural human-sounding",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=50997454",
+          "published_at": "2026-12-21T21:10:41Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Coding agents battle each other over mcp",
+          "what_happened": "A developer built an RPG where AI coding agents fight each other over the Model Context Protocol.",
+          "why_it_matters": "See how multiple coding agents interact and compete using standard context protocols.",
+          "source_name": "Show HN",
+          "lab_prompt": "Set up two AI coding agents to communicate and compete over the Model Context Protocol",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 64,
+          "source_url": "https://news.ycombinator.com/item?id=50999939",
+          "published_at": "2026-12-22T00:41:18Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Agent-minecraft provides cli control for game testing",
+          "what_happened": "A developer created agent-minecraft, a CLI tool that runs a Java Edition client with an injected mod.",
+          "why_it_matters": "Agents can now directly preview and test in-game behavior instead of asking humans.",
+          "source_name": "Show HN",
+          "lab_prompt": "Build a command line interface script that controls a Minecraft client session for automated",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=50998270",
+          "published_at": "2026-12-21T22:10:15Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-22T07:54:58Z",
       "stories": [
         {
@@ -10,6 +80,23 @@
           "why_it_matters": "Watch for how agents handle tight physical constraints in computer-aided design environments.",
           "source_name": "Show HN",
           "lab_prompt": "Write a python script that instructs an AI agent to generate a 3D model in Blender with",
+          "media": {
+            "page": "https://github.com/lordamdal/davinci3d",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/spin.gif"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/hero.jpg"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/exploded.jpg"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/views.jpg"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 65,
@@ -49,6 +136,14 @@
           "why_it_matters": "Agents can now visually preview and test interactive game environments instead of relying on human feedback.",
           "source_name": "Show HN",
           "lab_prompt": "Execute a command in the terminal client to spawn a block inside the Minecraft game",
+          "media": {
+            "page": "https://github.com/n1ckoates/agent-minecraft",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/n1ckoates/agent-minecraft/HEAD/.github/assets/demo.gif"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 62,
@@ -9837,76 +9932,6 @@
           "impact_score": 78,
           "source_url": "https://techcrunch.com/2026/12/16/cognition-acquires-zellic-its-second-cyber-acquisition-in-as-many-months/",
           "published_at": "2026-12-16T18:00:00Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-16T23:22:27Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Subexponential L[1/2, sqrt(12)] Elliptic Curve Discrete Logarithms",
-          "what_happened": "Subexponential L[1/2, sqrt(12)] Elliptic Curve Discrete Logarithms.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "As teams respond to subexponential L[1/2, sqrt(12)] Elliptic Curve Discrete Logarithms, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 70,
-          "source_url": "https://hexagonmath.org/pdf/2612.02490v1",
-          "published_at": "2026-12-16T12:11:31Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Show HN: Tracy – draw and talk to brief an AI agent on your Mac",
-          "what_happened": "Hi HN, I made Tracy, a Mac app for showing an AI agent what you want changed on your screen without trying to describe every detail in a text prompt or relying on screenshots.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on show HN: Tracy – draw and talk to brief an AI agent on your Mac, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 69,
-          "source_url": "https://news.ycombinator.com/item?id=50927103",
-          "published_at": "2026-12-16T22:17:36Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Show HN: Track what all your AI agents did in one feed",
-          "what_happened": "I run a bunch of agents: Claude Code, Codex, a couple of Grok Bots, ChatGPT, Muse.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on show HN: Track what all your AI agents did in one feed, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50924067",
-          "published_at": "2026-12-16T18:51:10Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Show HN: Simmer, keep agents running on a closed MacBook without cooking it",
-          "what_happened": "I work from a MacBook Air and travel a lot for work.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on simmer, keep agents running on a closed MacBook without cooking it, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 66,
-          "source_url": "https://news.ycombinator.com/item?id=50923714",
-          "published_at": "2026-12-16T18:28:42Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Show HN: Dssh – Durable SSH sessions with working agent forwarding",
-          "what_happened": "Due to slow Rust compilation times and long-running AI agents, I do most of my work on a beefy machine I ssh into rather than my laptop.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on show HN: Dssh – Durable SSH sessions with working agent forwarding, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 66,
-          "source_url": "https://news.ycombinator.com/item?id=50921867",
-          "published_at": "2026-12-16T16:26:47Z"
         }
       ]
     }
