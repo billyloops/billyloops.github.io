@@ -1,5 +1,15 @@
 [
   {
+    "loop_number": 215,
+    "updated_at": "2026-12-22T22:28:05Z",
+    "category": "AI Models",
+    "headline": "Serving many fast image generation models on shared GPUs",
+    "builder_note": "It helps manage GPU memory for fast image models with uneven workloads. It is worth watching for anyone running shared model infrastructure.",
+    "source_label": "Hugging Face Papers",
+    "source_url": "https://huggingface.co/papers/2612.32299",
+    "engine": "gemini-2-pass-loop"
+  },
+  {
     "loop_number": 214,
     "updated_at": "2026-12-22T21:24:48Z",
     "category": "Open Models",
@@ -287,16 +297,6 @@
     "builder_note": "It turns video generators into a foundation for 3D reconstruction, showing how video priors improve geometric accuracy as models scale.",
     "source_label": "Hugging Face Papers",
     "source_url": "https://huggingface.co/papers/2612.22925",
-    "engine": "gemini-2-pass-loop"
-  },
-  {
-    "loop_number": 185,
-    "updated_at": "2026-12-21T15:37:05Z",
-    "category": "AI Models",
-    "headline": "Small tweaks to training data boost small model reasoning",
-    "builder_note": "Adding code-generated logic puzzles to training data helps smaller models reason better than much larger models. It is a smart way to get more out of less compute.",
-    "source_label": "Hugging Face Papers",
-    "source_url": "https://huggingface.co/papers/2612.04365",
     "engine": "gemini-2-pass-loop"
   }
 ]
