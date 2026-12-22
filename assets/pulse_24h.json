@@ -1,22 +1,22 @@
 {
-  "updated_at": "2026-12-22T08:43:06Z",
-  "next_scan_at": "2026-12-22T09:00:00Z",
-  "edition_theme": "Developers share new tools for testing robot safety, coding agents, and custom writing models.",
+  "updated_at": "2026-12-22T09:39:03Z",
+  "next_scan_at": "2026-12-22T10:00:00Z",
+  "edition_theme": "Developers share new AI projects spanning 3D modeling, vector graphics, and agent testing.",
   "stories": [
     {
       "rank": 1,
-      "headline": "Agents build blender parts checked to tight tolerances",
-      "what_happened": "A developer shared Davinci3D, where AI agents build parts in Blender checked to 0.02 mm.",
-      "why_it_matters": "Watch for agents handling precise physical design work.",
-      "category": "AI Tools",
-      "impact_score": 65,
-      "lab_prompt": "Write a python script that instructs an AI agent to build a mechanical part in Blender",
-      "accent": "emerald",
+      "headline": "AI agents build and check Blender parts",
+      "what_happened": "A developer shared Davinci3D, where AI agents build parts in Blender and check them to 0.02 mm.",
+      "why_it_matters": "Watch for tighter integration between generative AI and precise 3D design software.",
+      "category": "AI Agents",
+      "impact_score": 75,
+      "lab_prompt": "Demonstrate how AI agents can construct accurate 3D geometry inside",
+      "accent": "cyan",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50999395",
       "published_at": "2026-12-21T23:49:54Z",
-      "age_hours": 8.8866,
+      "age_hours": 9.8191,
       "media": {
         "page": "https://github.com/lordamdal/davinci3d",
         "slides": [
@@ -37,18 +37,71 @@
     },
     {
       "rank": 2,
-      "headline": "Firstlaw red-teams robot ai in simulation software",
-      "what_happened": "A developer posted FirstLaw to red-team robot AI in simulation, noting some gave a kid a knife.",
-      "why_it_matters": "Watch how safety evaluations catch dangerous physical behaviors in simulation.",
-      "category": "AI Research",
-      "impact_score": 72,
-      "lab_prompt": "Simulate a household robot AI and test its safety responses when encountering a sharp object",
-      "accent": "violet",
+      "headline": "Developer releases vector editor built with AI",
+      "what_happened": "A developer released Hyvector, an SVG editor whose final stretch was accelerated by AI assistance.",
+      "why_it_matters": "Routine graphics math tasks can be solved much faster using conversational coding support.",
+      "category": "AI Tools",
+      "impact_score": 65,
+      "lab_prompt": "Explain the algorithm needed to find intersections between two cubic",
+      "accent": "emerald",
       "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51003559",
+      "published_at": "2026-12-22T08:44:37Z",
+      "age_hours": 0.9072
+    },
+    {
+      "rank": 3,
+      "headline": "New CLI controls Minecraft via AI agents",
+      "what_happened": "A developer built agent-minecraft to let agents control a Java Edition client through a command line interface.",
+      "why_it_matters": "Agents gain direct in-game testing capabilities instead of relying on human previews.",
+      "category": "AI Agents",
+      "impact_score": 70,
+      "lab_prompt": "Write a command line interface script that allows an AI agent to control",
+      "accent": "cyan",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50998270",
+      "published_at": "2026-12-21T22:10:15Z",
+      "age_hours": 11.48,
+      "media": {
+        "page": "https://github.com/n1ckoates/agent-minecraft",
+        "slides": [
+          {
+            "url": "https://raw.githubusercontent.com/n1ckoates/agent-minecraft/HEAD/.github/assets/demo.gif"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 4,
+      "headline": "Coding agents battle in new RPG",
+      "what_happened": "A developer built a role-playing game where AI coding agents fight each other over the Model Context Protocol.",
+      "why_it_matters": "Watch for more creative multiplayer experiments utilizing standard agent communication protocols.",
+      "category": "AI Tools",
+      "impact_score": 60,
+      "lab_prompt": "Design a turn-based combat system where two AI coding agents interact using",
+      "accent": "emerald",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=50999939",
+      "published_at": "2026-12-22T00:41:18Z",
+      "age_hours": 8.9625
+    },
+    {
+      "rank": 5,
+      "headline": "Simulation tool red-teams robot AI",
+      "what_happened": "A developer introduced FirstLaw to red-team robot AI in simulation, noting some agents gave a virtual kid a knife.",
+      "why_it_matters": "Safety testing in simulation helps catch dangerous behaviors before physical deployment.",
+      "category": "AI Research",
+      "impact_score": 80,
+      "lab_prompt": "List three potential safety hazards when testing embodied robot AI within",
+      "accent": "violet",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=50995337",
       "published_at": "2026-12-21T19:15:34Z",
-      "age_hours": 13.4588,
+      "age_hours": 14.3913,
       "media": {
         "page": "https://github.com/matank001/firstlaw",
         "slides": [
@@ -63,62 +116,9 @@
           }
         ]
       }
-    },
-    {
-      "rank": 3,
-      "headline": "Moonshi model trained to bypass robotic writing",
-      "what_happened": "A developer shared Moonshi, a custom-trained model built to avoid robotic writing patterns in everyday text.",
-      "why_it_matters": "Custom reward models can help fine-tune language models away from generic phrasing.",
-      "category": "AI Models",
-      "impact_score": 68,
-      "lab_prompt": "Fine-tune a language model using a custom reward function to generate natural human-sounding",
-      "accent": "cobalt",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50997454",
-      "published_at": "2026-12-21T21:10:41Z",
-      "age_hours": 11.5402
-    },
-    {
-      "rank": 4,
-      "headline": "Coding agents battle each other over mcp",
-      "what_happened": "A developer built an RPG where AI coding agents fight each other over the Model Context Protocol.",
-      "why_it_matters": "See how multiple coding agents interact and compete using standard context protocols.",
-      "category": "AI Agents",
-      "impact_score": 64,
-      "lab_prompt": "Set up two AI coding agents to communicate and compete over the Model Context Protocol",
-      "accent": "cyan",
-      "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50999939",
-      "published_at": "2026-12-22T00:41:18Z",
-      "age_hours": 8.03
-    },
-    {
-      "rank": 5,
-      "headline": "Agent-minecraft provides cli control for game testing",
-      "what_happened": "A developer created agent-minecraft, a CLI tool that runs a Java Edition client with an injected mod.",
-      "why_it_matters": "Agents can now directly preview and test in-game behavior instead of asking humans.",
-      "category": "AI Tools",
-      "impact_score": 70,
-      "lab_prompt": "Build a command line interface script that controls a Minecraft client session for automated",
-      "accent": "emerald",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=50998270",
-      "published_at": "2026-12-21T22:10:15Z",
-      "age_hours": 10.5475,
-      "media": {
-        "page": "https://github.com/n1ckoates/agent-minecraft",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/n1ckoates/agent-minecraft/HEAD/.github/assets/demo.gif"
-          }
-        ]
-      }
     }
   ],
   "meta": {
-    "source_hash": "a9fdb41b75c58e8413eeccb618b504243b4585865e1bce769f677d44fb8e3d53"
+    "source_hash": "c5aa087efa36322c6a653d213db2ea2baab8c82340cd5719646319a3c59c68f4"
   }
 }

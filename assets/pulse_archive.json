@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-22T09:39:03Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "AI agents build and check Blender parts",
+          "what_happened": "A developer shared Davinci3D, where AI agents build parts in Blender and check them to 0.02 mm.",
+          "why_it_matters": "Watch for tighter integration between generative AI and precise 3D design software.",
+          "source_name": "Show HN",
+          "lab_prompt": "Demonstrate how AI agents can construct accurate 3D geometry inside",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=50999395",
+          "published_at": "2026-12-21T23:49:54Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Developer releases vector editor built with AI",
+          "what_happened": "A developer released Hyvector, an SVG editor whose final stretch was accelerated by AI assistance.",
+          "why_it_matters": "Routine graphics math tasks can be solved much faster using conversational coding support.",
+          "source_name": "Show HN",
+          "lab_prompt": "Explain the algorithm needed to find intersections between two cubic",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=51003559",
+          "published_at": "2026-12-22T08:44:37Z"
+        },
+        {
+          "rank": 3,
+          "headline": "New CLI controls Minecraft via AI agents",
+          "what_happened": "A developer built agent-minecraft to let agents control a Java Edition client through a command line interface.",
+          "why_it_matters": "Agents gain direct in-game testing capabilities instead of relying on human previews.",
+          "source_name": "Show HN",
+          "lab_prompt": "Write a command line interface script that allows an AI agent to control",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=50998270",
+          "published_at": "2026-12-21T22:10:15Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Coding agents battle in new RPG",
+          "what_happened": "A developer built a role-playing game where AI coding agents fight each other over the Model Context Protocol.",
+          "why_it_matters": "Watch for more creative multiplayer experiments utilizing standard agent communication protocols.",
+          "source_name": "Show HN",
+          "lab_prompt": "Design a turn-based combat system where two AI coding agents interact using",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 60,
+          "source_url": "https://news.ycombinator.com/item?id=50999939",
+          "published_at": "2026-12-22T00:41:18Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Simulation tool red-teams robot AI",
+          "what_happened": "A developer introduced FirstLaw to red-team robot AI in simulation, noting some agents gave a virtual kid a knife.",
+          "why_it_matters": "Safety testing in simulation helps catch dangerous behaviors before physical deployment.",
+          "source_name": "Show HN",
+          "lab_prompt": "List three potential safety hazards when testing embodied robot AI within",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 80,
+          "source_url": "https://news.ycombinator.com/item?id=50995337",
+          "published_at": "2026-12-21T19:15:34Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-22T08:43:06Z",
       "stories": [
         {
@@ -10,6 +80,23 @@
           "why_it_matters": "Watch for agents handling precise physical design work.",
           "source_name": "Show HN",
           "lab_prompt": "Write a python script that instructs an AI agent to build a mechanical part in Blender",
+          "media": {
+            "page": "https://github.com/lordamdal/davinci3d",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/spin.gif"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/hero.jpg"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/exploded.jpg"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/views.jpg"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 65,
@@ -23,6 +110,20 @@
           "why_it_matters": "Watch how safety evaluations catch dangerous physical behaviors in simulation.",
           "source_name": "Show HN",
           "lab_prompt": "Simulate a household robot AI and test its safety responses when encountering a sharp object",
+          "media": {
+            "page": "https://github.com/matank001/firstlaw",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/matank001/firstlaw/HEAD/docs/media/versus_knife_toddler.gif"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/matank001/firstlaw/HEAD/docs/media/blind_spot_backup.gif"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/matank001/firstlaw/HEAD/docs/media/kitchens.jpg"
+              }
+            ]
+          },
           "category": "AI Research",
           "accent": "violet",
           "impact_score": 72,
@@ -62,6 +163,14 @@
           "why_it_matters": "Agents can now directly preview and test in-game behavior instead of asking humans.",
           "source_name": "Show HN",
           "lab_prompt": "Build a command line interface script that controls a Minecraft client session for automated",
+          "media": {
+            "page": "https://github.com/n1ckoates/agent-minecraft",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/n1ckoates/agent-minecraft/HEAD/.github/assets/demo.gif"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 70,
@@ -9830,108 +9939,6 @@
           "impact_score": 66,
           "source_url": "https://news.ycombinator.com/item?id=50923714",
           "published_at": "2026-12-16T18:28:42Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-17T00:32:39Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Google introduces Gemini Titanium for advanced cyber defense",
-          "what_happened": "Google AI announced Gemini Titanium, describing it as a frontier cybersecurity model with state-of-the-art performance for defending systems.",
-          "why_it_matters": "Watch for how specialized frontier models integrate into security operations and vulnerability analysis workflows.",
-          "source_name": "Google AI",
-          "lab_prompt": "analyze this network log for vulnerabilities using the new cyber defense model by",
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 85,
-          "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
-          "published_at": "2026-12-16T16:00:00Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Google reverses school search policy after FTC settlement",
-          "what_happened": "Google changed its policy regarding school-focused products following a settlement with the Federal Trade Commission.",
-          "why_it_matters": "School administrators gain the ability to disable unwanted search features in educational deployments.",
-          "source_name": "The Verge",
-          "lab_prompt": "summarize the search results for lesson planning without including generated overviews by",
-          "media": {
-            "page": "https://www.theverge.com/policy/1057620/google-search-ai-schools-ftc",
-            "slides": [
-              {
-                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/09/STK483_EDUCATION_D.jpg?quality=90&strip=all&crop=0%2C9.9676601489831%2C100%2C80.064679702034&w=1200"
-              }
-            ]
-          },
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 75,
-          "source_url": "https://www.theverge.com/policy/1057620/google-search-ai-schools-ftc",
-          "published_at": "2026-12-16T18:20:59Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Adobe adds setting to disable generative AI features",
-          "what_happened": "The update responds to requests from creative professionals who want more control and transparency in their software.",
-          "why_it_matters": "Practitioners can now completely opt out of automated generative tools within standard editing software.",
-          "source_name": "The Verge",
-          "lab_prompt": "disable all automated image generation and content expansion tools in the creative suite by",
-          "media": {
-            "page": "https://www.theverge.com/tech/1057449/adobe-photoshop-lightroom-disable-generative-ai",
-            "slides": [
-              {
-                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/GenAI_Setting_Hero.png?quality=90&strip=all&crop=14.571%2C0%2C83.658%2C100&w=1200"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 80,
-          "source_url": "https://www.theverge.com/tech/1057449/adobe-photoshop-lightroom-disable-generative-ai",
-          "published_at": "2026-12-16T15:45:27Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Meta rolls out Muse beta on smart glasses",
-          "what_happened": "Users can wake up compatible glasses using their Muse's name to handle tasks like setting shopping reminders.",
-          "why_it_matters": "Watch for how voice-activated personal assistants perform during everyday wearable interactions.",
-          "source_name": "The Verge",
-          "lab_prompt": "set a reminder for the item viewed through the wearable camera by",
-          "media": {
-            "page": "https://www.theverge.com/ai-artificial-intelligence/1057612/meta-ray-ban-ai-glasses-muse",
-            "slides": [
-              {
-                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/07/268640_RayBan_Meta_Gen2_AKrales_0059.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
-              }
-            ]
-          },
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 70,
-          "source_url": "https://www.theverge.com/ai-artificial-intelligence/1057612/meta-ray-ban-ai-glasses-muse",
-          "published_at": "2026-12-16T18:30:00Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Cognition acquires Zellic for expanded cybersecurity offerings",
-          "what_happened": "The coding agent maker is actively building out its cybersecurity capabilities through startup acquisitions.",
-          "why_it_matters": "Coding agent developers are heavily investing in specialized security capabilities for automated software engineering.",
-          "source_name": "TechCrunch",
-          "lab_prompt": "integrate the newly acquired vulnerability scanning tools into the coding agent workflow by",
-          "media": {
-            "page": "https://techcrunch.com/2026/12/16/cognition-acquires-zellic-its-second-cyber-acquisition-in-as-many-months/",
-            "slides": [
-              {
-                "url": "https://techcrunch.com/wp-content/uploads/2026/12/Screenshot-2026-12-16-at-12.38.12-PM.jpg?resize=1200,809"
-              }
-            ]
-          },
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 78,
-          "source_url": "https://techcrunch.com/2026/12/16/cognition-acquires-zellic-its-second-cyber-acquisition-in-as-many-months/",
-          "published_at": "2026-12-16T18:00:00Z"
         }
       ]
     }
