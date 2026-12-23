@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-23T12:37:30Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "OpenAI releases ChatGPT for finance with GPT-6.3 Astra",
+          "what_happened": "OpenAI introduced a financial services version of ChatGPT powered by GPT-6.3 Astra. The system includes stronger financial reasoning, improved search, and company screening tools.",
+          "why_it_matters": "Financial builders can integrate specialized reasoning and data tools directly into their workflows.",
+          "source_name": "OpenAI",
+          "lab_prompt": "Analyze the financial impact and breaking changes of this dependency update using",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 85,
+          "source_url": "https://openai.com/index/chatgpt-financial-services-updates",
+          "published_at": "2026-12-22T19:00:00Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Feed dependency update diffs to your coding agent",
+          "what_happened": "A developer built Truediff to give AI agents the full diff of a dependency update. This reveals hidden package changes and breaking updates that a simple version bump hides.",
+          "why_it_matters": "Coding agents can automatically scan complex dependency updates for malicious code and breaking changes.",
+          "source_name": "Show HN",
+          "lab_prompt": "Write a script for an AI agent to parse the full dependency diff and find",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 78,
+          "source_url": "https://news.ycombinator.com/item?id=51014124",
+          "published_at": "2026-12-22T21:40:07Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Grammarly settles lawsuit from authors over its AI ‘expert review’ feature",
+          "what_happened": "Grammarly settles lawsuit from authors over its AI ‘expert review’ feature.",
+          "why_it_matters": "I'm watching which uses the decision or terms cover, especially for people shipping small tools.",
+          "source_name": "The Verge",
+          "lab_prompt": "As teams respond to grammarly settles lawsuit from authors over its AI ‘expert review’, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 80,
+          "source_url": "https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement",
+          "published_at": "2026-12-22T22:54:35Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Friend adds errands and web browsing to pendant",
+          "what_happened": "The Friend AI pendant startup added web browsing and shopping capabilities alongside a new premium subscription priced at $999 a month.",
+          "why_it_matters": "Watch for high-priced subscription models targeting dedicated hardware companions with advanced web tasks.",
+          "source_name": "TechCrunch",
+          "lab_prompt": "Design a shopping and errand delegation workflow for a wearable AI assistant that handles",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 65,
+          "source_url": "https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month/",
+          "published_at": "2026-12-22T21:13:30Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Cognition brings Devin coding agent to mobile devices",
+          "what_happened": "Cognition released its AI coding agent Devin on iPhone and iPad. Developers can delegate tasks, review pull requests, and merge code away from their computers.",
+          "why_it_matters": "Developers can manage and monitor automated coding pipelines directly from mobile devices.",
+          "source_name": "TechCrunch",
+          "lab_prompt": "Review this incoming pull request on my iPad and summarize the breaking changes for",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 80,
+          "source_url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/",
+          "published_at": "2026-12-22T16:41:50Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-23T11:30:25Z",
       "stories": [
         {
@@ -9884,84 +9954,6 @@
           "impact_score": 66,
           "source_url": "https://news.ycombinator.com/item?id=50941442",
           "published_at": "2026-12-17T19:45:40Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-18T03:33:16Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: Whiteboard (YC W26) – code review for the 10k-line PR",
-          "what_happened": "Show HN: Whiteboard (YC W26) – code review for the 10k-line PR.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to show HN: Whiteboard (YC W26) – code review for the 10k-line PR, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 69,
-          "source_url": "https://news.ycombinator.com/item?id=50941287",
-          "published_at": "2026-12-17T19:35:30Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Show HN: AI Code Review – open-source PR reviewer where a verifier argues back",
-          "what_happened": "A self-hosted PR reviewer for GitHub and Bitbucket.",
-          "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to open-source PR reviewer where a verifier argues back, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://news.ycombinator.com/item?id=50946214",
-          "published_at": "2026-12-18T02:37:38Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Show HN: Postgres –> SQLite sync for local-first apps",
-          "what_happened": "I built WarpSync, a sync engine for local-first apps.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to show HN: Postgres –> SQLite sync for local-first apps, developers watch",
-          "media": {
-            "page": "https://github.com/eddiew/warpsync",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/eddiew/warpsync/HEAD/docs/assets/warpsync-demo.webp"
-              }
-            ]
-          },
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 71,
-          "source_url": "https://news.ycombinator.com/item?id=50945610",
-          "published_at": "2026-12-18T01:14:31Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Show HN: Sofatofu, a CRM not designed for humans",
-          "what_happened": "Late August this year my partner and I started wondering whether a tool designed for agents would be fundamentally different than the same tool designed for humans.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to show HN: Sofatofu, a CRM not designed for humans, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50943964",
-          "published_at": "2026-12-17T22:36:51Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Show HN: Remote MCP server for US stock data (SEC insiders, filings, screener)",
-          "what_happened": "Show HN: Remote MCP server for US stock data (SEC insiders, filings, screener).",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to remote MCP server for US stock data (SEC insiders, filings, screener), developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://news.ycombinator.com/item?id=50943820",
-          "published_at": "2026-12-17T22:25:24Z"
         }
       ]
     }
