@@ -1,60 +1,37 @@
 {
-  "updated_at": "2026-12-23T20:27:45Z",
-  "next_scan_at": "2026-12-23T21:00:00Z",
-  "edition_theme": "developers ship new local tools, private browsers, and risk trackers for ai agents.",
+  "updated_at": "2026-12-23T21:27:14Z",
+  "next_scan_at": "2026-12-23T22:00:00Z",
+  "edition_theme": "Developers share new local workspaces, safety checkers, and tracking portals for building with AI.",
   "stories": [
     {
       "rank": 1,
-      "category": "AI Industry",
-      "headline": "Show HN: I log AI outages, breaches, CVEs, capability, etc. from 170 sources",
-      "what_happened": "Show HN: I log AI outages, breaches, CVEs, capability, etc. from 170 sources.",
-      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 78,
-      "lab_prompt": "As teams respond to i log AI outages, breaches, CVEs, capability, etc. from 170 sources, developers watch",
-      "accent": "amber",
+      "headline": "Track AI outages and frontier strain from multiple sources",
+      "what_happened": "A developer launched a portal that logs AI outages, breaches, and capability changes by pulling data from over 170 sources every fifteen minutes.",
+      "why_it_matters": "Watch for how the pace and strain indices shift over time to gauge real-world industry stress.",
+      "category": "AI Tools",
+      "impact_score": 72,
+      "lab_prompt": "Analyze how aggregating multiple data feeds can quantitatively measure the pace and strain of artificial",
+      "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51025861",
       "published_at": "2026-12-23T17:11:26Z",
-      "age_hours": 3.2719
+      "age_hours": 4.2633
     },
     {
       "rank": 2,
-      "headline": "browser built for private users and AI agents",
-      "what_happened": "a developer published sumo, described as a private chromium browser built specifically to accommodate individuals and their autonomous ai agents.",
-      "why_it_matters": "watch for whether specialized browser environments become standard infrastructure for running autonomous local agent workflows.",
-      "category": "AI Agents",
-      "impact_score": 65,
-      "lab_prompt": "sumo is a private chromium browser designed specifically to support users and",
-      "accent": "cyan",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51027635",
-      "published_at": "2026-12-23T19:20:12Z",
-      "age_hours": 1.1258,
-      "media": {
-        "page": "https://github.com/amplifiedarchitect/SumoBrowser",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/amplifiedarchitect/SumoBrowser/HEAD/packages/agent/apps/app/public/icon/128.png"
-          }
-        ]
-      }
-    },
-    {
-      "rank": 3,
-      "headline": "workspace lets builders manage local AI models",
-      "what_happened": "a developer released catbox as a local workspace designed to integrate tools like claude, codex, and gemini.",
-      "why_it_matters": "builders can test local orchestration patterns without relying entirely on remote cloud provider environments.",
+      "headline": "Build local AI workspaces for multiple language models",
+      "what_happened": "A Show HN user shared CatBox, a project designed to help users build their own local artificial intelligence workspace supporting models like Claude, Codex, and Gemini.",
+      "why_it_matters": "Watch for adoption of local developer environments that integrate multiple frontier coding models.",
       "category": "AI Tools",
       "impact_score": 68,
-      "lab_prompt": "catbox enables developers to build their own local ai workspace combining models like",
+      "lab_prompt": "Configure a local developer workspace that connects securely to multiple distinct language models like",
       "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51026523",
       "published_at": "2026-12-23T18:02:10Z",
-      "age_hours": 2.4263,
+      "age_hours": 3.4177,
       "media": {
         "page": "https://github.com/guigulaoshi/catbox",
         "slides": [
@@ -74,37 +51,60 @@
       }
     },
     {
+      "rank": 3,
+      "headline": "Run private Chromium browsers for users and AI agents",
+      "what_happened": "An engineer published Sumo, described as a private Chromium browser built specifically to accommodate both human users and their artificial intelligence agents.",
+      "why_it_matters": "Watch for specialized browser architectures designed to safely host autonomous agent workflows.",
+      "category": "AI Tools",
+      "impact_score": 65,
+      "lab_prompt": "Implement browser isolation techniques to safely run autonomous software agents alongside human users without",
+      "accent": "emerald",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51027635",
+      "published_at": "2026-12-23T19:20:12Z",
+      "age_hours": 2.1172,
+      "media": {
+        "page": "https://github.com/amplifiedarchitect/SumoBrowser",
+        "slides": [
+          {
+            "url": "https://raw.githubusercontent.com/amplifiedarchitect/SumoBrowser/HEAD/packages/agent/apps/app/public/icon/128.png"
+          }
+        ]
+      }
+    },
+    {
       "rank": 4,
-      "headline": "workspace provides ephemeral environments and spend caps",
-      "what_happened": "a developer launched tillpad, offering ephemeral workspaces paired with hard spend limits explicitly designed for ai agents.",
-      "why_it_matters": "strict financial caps change how builders test autonomous agents by preventing runaway token generation costs.",
+      "headline": "Manage ephemeral workspaces and hard spend caps for agents",
+      "what_happened": "A maker released Tillpad to provide ephemeral workspaces and enforce hard spending limits for autonomous artificial intelligence agents.",
+      "why_it_matters": "Watch for financial control layers becoming standard practice in autonomous agent development.",
       "category": "AI Agents",
       "impact_score": 70,
-      "lab_prompt": "tillpad provides ephemeral workspaces and hard spend caps for ai agents to prevent",
+      "lab_prompt": "Design an ephemeral execution environment that enforces strict financial spending limits on autonomous software",
       "accent": "cyan",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51027239",
       "published_at": "2026-12-23T18:53:34Z",
-      "age_hours": 1.5697
+      "age_hours": 2.5611
     },
     {
       "rank": 5,
-      "headline": "security tool checks keys in AI built apps",
-      "what_happened": "a developer shared stillsustainable, a utility built to check what api keys and source maps are shipped inside applications generated by artificial intelligence.",
-      "why_it_matters": "developers should audit generated outputs for leaked secrets before deploying applications to production environments.",
+      "headline": "Check keys and source maps in AI-built applications",
+      "what_happened": "A developer released StillSafe, a utility built to check what sensitive API keys and source maps are accidentally shipped inside applications generated by artificial intelligence.",
+      "why_it_matters": "Watch for security scanners tailored specifically to catch vulnerabilities in generated codebases.",
       "category": "AI Tools",
       "impact_score": 67,
-      "lab_prompt": "stillsafe checks what keys and source maps your ai built app ships by scanning",
+      "lab_prompt": "Scan an application built by an artificial intelligence model to identify exposed API keys and",
       "accent": "emerald",
-      "status": "new",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51026199",
       "published_at": "2026-12-23T17:37:15Z",
-      "age_hours": 2.8416
+      "age_hours": 3.833
     }
   ],
   "meta": {
-    "source_hash": "41142a6cc4087498c328a354695de970ad221aa915b540829f0293e345e3027a"
+    "source_hash": "8288e89d1c7683d561b74e2830bbb555fdd3cfddce547a9b2247d2daaed24613"
   }
 }
