@@ -20,7 +20,7 @@ export const portraitReady = new Promise(resolve => {
   if (!portrait) return resolve(false);
   portrait.onload = () => resolve(true);
   portrait.onerror = () => resolve(false);
-  portrait.src = 'assets/billy-guide.webp';
+  portrait.src = 'assets/billy-guide-new.webp';
 });
 
 function oval(c,x,y,rx,ry,fill){
@@ -84,12 +84,6 @@ function sleeve(c,near,swing){
   bar(c,-23,0,49,60,skin,20);
   oval(c,19,23,12,18,skin);
   for(let j=-1;j<=1;j++)line(c,10*j,51,10*j,57,'#a14c3980',2.4);
-  if(near){
-    bar(c,-27,-10,54,22,'#201933',6);
-    bar(c,-18,-16,36,34,'#4b5471',9);
-    bar(c,-15,-13,30,28,'#0d1021',7);
-    dot(c,-5,1,5,'#59dfff');dot(c,5,1,5,'#ef8aff');
-  }
   c.restore();
 }
 function hoodie(c){

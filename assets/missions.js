@@ -2,7 +2,7 @@ import { copyText } from './clipboard.js';
 import { previewCards } from './mission-art.js?v=stride1';
 
 const catalog = {
-  loophole: { title: 'Loophole Bot', tone: 4, next: 'sculptor', load: () => import('./loophole.js?v=stride1') },
+  loophole: { title: 'Loophole Bot', tone: 4, next: 'sculptor', load: () => import('./loophole.js?v=character2') },
   sculptor: { title: 'Static Sculptor', tone: 3, next: 'pixel', load: () => import('./sculptor.js?v=1') },
   pixel: { title: 'Pixel Sabotage', tone: 1, next: 'mountain', load: () => import('./pixel.js?v=2') },
   mountain: { title: 'Blind Mountain', tone: 1, next: 'compass', load: () => import('./mountain.js?v=1') },
@@ -11,7 +11,7 @@ const catalog = {
   hand: { title: 'Fool the Hand', tone: 1, next: 'racing', load: () => import('./sorter.js?v=family2') },
   racing: { title: 'Neural Racing', tone: 2, next: 'sketch', load: () => import('./racing.js?v=3') },
   sketch: { title: 'Sketch Sense', tone: 3, next: 'walk', load: () => import('./sketch.js?v=family2') },
-  walk: { title: 'Teach Billy to Walk', tone: 4, next: 'playground', load: () => import('./walk.js?v=stride1') },
+  walk: { title: 'Teach Billy to Walk', tone: 4, next: 'playground', load: () => import('./walk.js?v=character2') },
   playground: { title: 'AI Playground', tone: 1, next: 'duel', load: () => import('./playground.js?v=1') },
   duel: { title: 'Human vs. AI', tone: 2, next: 'loophole', load: () => import('./duel.js?v=1') },
 };
