@@ -1,37 +1,37 @@
 {
-  "updated_at": "2026-12-23T01:51:57Z",
-  "next_scan_at": "2026-12-23T02:00:00Z",
-  "edition_theme": "Today's scan covers new local browser protection and dependency analysis tools for developers.",
+  "updated_at": "2026-12-23T02:39:14Z",
+  "next_scan_at": "2026-12-23T03:00:00Z",
+  "edition_theme": "Local browser models and deep dependency diffs improve developer safety.",
   "stories": [
     {
       "rank": 1,
-      "category": "AI Models",
-      "headline": "Show HN: Scam Shield – a Chrome scam detector running on built-in Gemini Nano",
-      "what_happened": "Hey all!",
-      "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
-      "impact_score": 67,
-      "lab_prompt": "When a language model handles a Chrome scam detector running on built-in Gemini Nano, the next token depends on",
-      "accent": "cobalt",
-      "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51014305",
-      "published_at": "2026-12-22T21:50:47Z",
-      "age_hours": 4.0194
-    },
-    {
-      "rank": 2,
-      "category": "AI Agents",
-      "headline": "Show HN: Truediff – give your AI agent the full diff of a dependency update",
-      "what_happened": "Hi HN, I'm Medad.",
-      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-      "impact_score": 80,
-      "lab_prompt": "When an AI agent works on give your AI agent the full diff of a dependency update, it still needs",
-      "accent": "cyan",
-      "status": "new",
+      "headline": "Feed full dependency diffs to your coding agent",
+      "what_happened": "Developer Medad built truediff to supply coding agents with the complete change set of updated dependency packages, such as thousands of lines hidden behind a single version bump.",
+      "why_it_matters": "Agents can now analyze hidden breaking changes and malicious code within large package updates.",
+      "category": "AI Tools",
+      "impact_score": 75,
+      "lab_prompt": "Analyze this dependency pull request diff to identify potential breaking changes or hidden malicious code by",
+      "accent": "emerald",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51014124",
       "published_at": "2026-12-22T21:40:07Z",
-      "age_hours": 4.1972
+      "age_hours": 4.9852
+    },
+    {
+      "rank": 2,
+      "headline": "Run local scam detection using Gemini Nano",
+      "what_happened": "A developer shared Scam Shield, a Chrome extension that detects social engineering scams entirely on the user's local machine using built-in Gemini Nano.",
+      "why_it_matters": "Developers can build privacy-first browser tools that process sensitive user data locally without external API calls.",
+      "category": "AI Tools",
+      "impact_score": 70,
+      "lab_prompt": "Evaluate this webpage content for social engineering tactics and explain why it might be a scam by",
+      "accent": "emerald",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51014305",
+      "published_at": "2026-12-22T21:50:47Z",
+      "age_hours": 4.8075
     },
     {
       "rank": 3,
@@ -42,11 +42,11 @@
       "impact_score": 76,
       "lab_prompt": "As teams respond to investigating Pangram's false positives and building my own AI detector, developers watch",
       "accent": "amber",
-      "status": "new",
+      "status": "holding",
       "source_name": "Lobsters AI",
       "source_url": "https://www.xda-developers.com/spent-three-months-investigating-pangram-building-own-ai-detector/",
       "published_at": "2026-12-22T10:13:44Z",
-      "age_hours": 15.6369
+      "age_hours": 16.425
     },
     {
       "rank": 4,
@@ -57,11 +57,11 @@
       "impact_score": 66,
       "lab_prompt": "As teams respond to tufazip: Learning to Compress a Billion Bytes of Wikipedia, developers watch",
       "accent": "amber",
-      "status": "new",
+      "status": "holding",
       "source_name": "Lobsters AI",
       "source_url": "https://tufalabs.ai/research/tufazip/",
       "published_at": "2026-12-22T22:25:31Z",
-      "age_hours": 3.4405
+      "age_hours": 4.2286
     },
     {
       "rank": 5,
@@ -72,14 +72,14 @@
       "impact_score": 66,
       "lab_prompt": "As teams respond to proofs and Prompts, developers watch",
       "accent": "amber",
-      "status": "new",
+      "status": "holding",
       "source_name": "Lobsters AI",
       "source_url": "https://proofsandprompts.com/",
       "published_at": "2026-12-22T16:44:21Z",
-      "age_hours": 9.1266
+      "age_hours": 9.9147
     }
   ],
   "meta": {
-    "source_hash": "21eaaa8e79d1b07b4f4ec3b8f0fbd87f158e6b6d6eff997f884fad9dceabb8dd"
+    "source_hash": "83ed809afb1d97c8ce6b67dfbbab80b596ba01c50cc00ffc0f8f2ec5b96d807b"
   }
 }
