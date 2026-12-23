@@ -1,13 +1,14 @@
 {
-  "loop_number": 226,
-  "updated_at": "2026-12-23T10:37:43Z",
+  "loop_number": 227,
+  "updated_at": "2026-12-23T11:30:30Z",
   "category": "AI Models",
-  "headline": "Re-render videos from new camera angles without extra training",
-  "builder_note": "It keeps new camera angles consistent in video re-rendering without needing training or depth estimation. It is a neat trick for cleaner video edits.",
-  "source_label": "Hugging Face Papers",
-  "source_url": "https://huggingface.co/papers/2612.37715",
+  "headline": "Make a main AI model draft and check its own answers at once",
+  "builder_note": "It uses a single model pass to verify tokens while drafting the next ones, speeding things up without needing a separate helper model.",
+  "source_label": "arXiv · cs.LG",
+  "source_url": "https://arxiv.org/abs/2612.37709v1",
   "engine": "gemini-2-pass-loop",
   "recent_urls": [
+    "https://arxiv.org/abs/2612.37709v1",
     "https://huggingface.co/papers/2612.37715",
     "https://huggingface.co/papers/2612.36561",
     "https://arxiv.org/abs/2612.37697v1",
@@ -24,7 +25,6 @@
     "https://arxiv.org/abs/2612.35528v1",
     "https://arxiv.org/abs/2612.35527v1",
     "https://huggingface.co/papers/2612.18871",
-    "https://huggingface.co/papers/2612.35428",
-    "https://huggingface.co/papers/2612.35038"
+    "https://huggingface.co/papers/2612.35428"
   ]
 }
