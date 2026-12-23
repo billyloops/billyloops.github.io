@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-23T18:32:59Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Anthropic throttles new Claude models to block recursive self-improvement",
+          "what_happened": "According to The Verge, Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6, implementing conservative safeguards to prevent them from helping pretrain new AI models.",
+          "why_it_matters": "Watch whether developers find workarounds when advanced models refuse complex mathematical assistance.",
+          "source_name": "The Verge",
+          "lab_prompt": "explore how model safeguards restrict math problem solving by analyzing",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 85,
+          "source_url": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
+          "published_at": "2026-12-23T15:13:22Z"
+        },
+        {
+          "rank": 2,
+          "headline": "OpenAI releases ChatGPT for financial services using GPT-6.3 Astra",
+          "what_happened": "OpenAI introduced a new ChatGPT version for financial services powered by GPT-6.3 Astra, featuring stronger financial reasoning, screening tools, and expanded data.",
+          "why_it_matters": "Watch how specialized domain models integrate broader search capabilities into institutional workflows.",
+          "source_name": "OpenAI",
+          "lab_prompt": "test financial reasoning capabilities of language models by prompting",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 80,
+          "source_url": "https://openai.com/index/chatgpt-financial-services-updates",
+          "published_at": "2026-12-22T19:00:00Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Show HN: PhantomEnvironments - Training Agents in Fictional Worlds",
+          "what_happened": "Can an agent that learns to search only in fictional worlds answer real questions on the live web?",
+          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+          "source_name": "Show HN",
+          "lab_prompt": "When an AI agent works on show HN: PhantomEnvironments - Training Agents in Fictional Worlds, it still needs",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 67,
+          "source_url": "https://news.ycombinator.com/item?id=51025071",
+          "published_at": "2026-12-23T16:16:31Z"
+        },
+        {
+          "rank": 4,
+          "headline": "FuseSpec uses a single model for parallel drafting and verification",
+          "what_happened": "An arXiv paper introduced FuseSpec, a framework that equips a frozen target model with a LoRA adapter to draft next-round tokens in parallel with verification.",
+          "why_it_matters": "Watch if single-model parallel drafting outperforms traditional lightweight auxiliary drafters in production.",
+          "source_name": "arXiv",
+          "lab_prompt": "implement speculative decoding by running draft proposal generation and verification in",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 75,
+          "source_url": "https://arxiv.org/abs/2612.37709v1",
+          "published_at": "2026-12-22T18:51:19Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Inferrax runs a ninety-five billion parameter mixture of experts model",
+          "what_happened": "A Hacker News project titled Inferrax presented a Rust and Metal 4.1 LLM engine capable of running a 95B MoE model in 23 GiB.",
+          "why_it_matters": "Watch for memory footprint reductions when running massive mixture of experts models locally.",
+          "source_name": "Hacker News",
+          "lab_prompt": "optimize large mixture of experts model memory consumption using rust by",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 82,
+          "source_url": "https://news.ycombinator.com/item?id=51022963",
+          "published_at": "2026-12-23T13:43:24Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-23T17:34:01Z",
       "stories": [
         {
@@ -23,6 +93,14 @@
           "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
           "source_name": "Show HN",
           "lab_prompt": "As teams respond to show HN: PlotJuggler4, multi-modal robotic data visualization, developers watch",
+          "media": {
+            "page": "https://github.com/PlotJuggler/PlotJuggler",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/PlotJuggler/PlotJuggler/HEAD/docs/images/anymal.png"
+              }
+            ]
+          },
           "category": "AI Industry",
           "accent": "amber",
           "impact_score": 66,
@@ -9827,98 +9905,6 @@
           "impact_score": 65,
           "source_url": "https://news.ycombinator.com/item?id=50948762",
           "published_at": "2026-12-18T08:59:11Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-18T09:34:38Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Open-source code reviewer uses a verifier model to challenge agent findings",
-          "what_happened": "An open-source pull request reviewer runs four agents to check code before a separate model tries to prove each finding wrong.",
-          "why_it_matters": "Watch for reduced false positives in automated code reviews by adding an adversarial verification step.",
-          "source_name": "Show HN",
-          "lab_prompt": "Write a prompt for an AI code reviewer that cross-examines its own security findings before",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 75,
-          "source_url": "https://news.ycombinator.com/item?id=50946214",
-          "published_at": "2026-12-18T02:37:38Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Sync engine connects postgres to sqlite for local-first application development",
-          "what_happened": "WarpSync provides reactive updates and local queries while keeping reads and writes working offline.",
-          "why_it_matters": "Developers can build local-first desktop and mobile apps that retain collaborative sync capabilities offline.",
-          "source_name": "Show HN",
-          "lab_prompt": "Explain how a local-first sync engine buffers writes locally while synchronizing with a",
-          "media": {
-            "page": "https://github.com/eddiew/warpsync",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/eddiew/warpsync/HEAD/docs/assets/warpsync-demo.webp"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 70,
-          "source_url": "https://news.ycombinator.com/item?id=50945610",
-          "published_at": "2026-12-18T01:14:31Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Developers build a crm tailored specifically for artificial intelligence agents",
-          "what_happened": "Makers designed a CRM to explore whether agent-first tools differ from human-centric software.",
-          "why_it_matters": "Watch how removing human UI friction changes data validation and API design for automated agents.",
-          "source_name": "Show HN",
-          "lab_prompt": "List three API design choices that make a database suitable for autonomous AI agents rather",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 68,
-          "source_url": "https://news.ycombinator.com/item?id=50943964",
-          "published_at": "2026-12-17T22:36:51Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Codesculpt offers lightweight 3d modelling for ai agents instead of blender",
-          "what_happened": "A tiny 4.6 megabyte 3D modelling tool was built specifically for AI agents to use.",
-          "why_it_matters": "Watch if lightweight, non-human-centric binaries improve execution speed for autonomous agent workflows.",
-          "source_name": "Show HN",
-          "lab_prompt": "Describe why a 3D modelling tool built for AI agents might omit traditional user interface",
-          "media": {
-            "page": "https://github.com/AmChuri/codesculpt",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/AmChuri/codesculpt/main/assets/banner-light.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/AmChuri/codesculpt/main/assets/demo.gif"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/AmChuri/codesculpt/main/assets/readme-scene-light.png"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 65,
-          "source_url": "https://news.ycombinator.com/item?id=50948762",
-          "published_at": "2026-12-18T08:59:11Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Creator releases an automated artificial intelligence builder that updates itself",
-          "what_happened": "The creator shared an automated AI builder that modifies its own codebase and asked for community feedback.",
-          "why_it_matters": "Watch how self-updating software architectures handle error correction during autonomous code iterations.",
-          "source_name": "Show HN",
-          "lab_prompt": "Write a system instruction for an autonomous software builder that safely updates its own",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 62,
-          "source_url": "https://news.ycombinator.com/item?id=50947774",
-          "published_at": "2026-12-18T06:42:17Z"
         }
       ]
     }

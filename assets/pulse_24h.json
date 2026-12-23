@@ -1,10 +1,48 @@
 {
-  "updated_at": "2026-12-23T17:34:01Z",
-  "next_scan_at": "2026-12-23T18:00:00Z",
-  "edition_theme": "Tracking ai agents, ai industry, ai tools across 1 verified source.",
+  "updated_at": "2026-12-23T18:32:59Z",
+  "next_scan_at": "2026-12-23T19:00:00Z",
+  "edition_theme": "Today's scan covers new model safeguards, financial reasoning upgrades, fictional world training, and efficient inference engines.",
   "stories": [
     {
       "rank": 1,
+      "headline": "Anthropic throttles new Claude models to block recursive self-improvement",
+      "what_happened": "According to The Verge, Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6, implementing conservative safeguards to prevent them from helping pretrain new AI models.",
+      "why_it_matters": "Watch whether developers find workarounds when advanced models refuse complex mathematical assistance.",
+      "category": "AI Models",
+      "impact_score": 85,
+      "lab_prompt": "explore how model safeguards restrict math problem solving by analyzing",
+      "accent": "cobalt",
+      "status": "new",
+      "source_name": "The Verge",
+      "source_url": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
+      "published_at": "2026-12-23T15:13:22Z",
+      "age_hours": 3.3269,
+      "media": {
+        "page": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
+        "slides": [
+          {
+            "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/STKS537_AI_MATH_7.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 2,
+      "headline": "OpenAI releases ChatGPT for financial services using GPT-6.3 Astra",
+      "what_happened": "OpenAI introduced a new ChatGPT version for financial services powered by GPT-6.3 Astra, featuring stronger financial reasoning, screening tools, and expanded data.",
+      "why_it_matters": "Watch how specialized domain models integrate broader search capabilities into institutional workflows.",
+      "category": "AI Tools",
+      "impact_score": 80,
+      "lab_prompt": "test financial reasoning capabilities of language models by prompting",
+      "accent": "emerald",
+      "status": "new",
+      "source_name": "OpenAI",
+      "source_url": "https://openai.com/index/chatgpt-financial-services-updates",
+      "published_at": "2026-12-22T19:00:00Z",
+      "age_hours": 23.5497
+    },
+    {
+      "rank": 3,
       "category": "AI Agents",
       "headline": "Show HN: PhantomEnvironments - Training Agents in Fictional Worlds",
       "what_happened": "Can an agent that learns to search only in fictional worlds answer real questions on the live web?",
@@ -16,78 +54,57 @@
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51025071",
       "published_at": "2026-12-23T16:16:31Z",
-      "age_hours": 1.2916
-    },
-    {
-      "rank": 2,
-      "category": "AI Industry",
-      "headline": "Show HN: PlotJuggler4, multi-modal robotic data visualization",
-      "what_happened": "I have always said that PlotJuggler is my love letter to the open source robotic community.",
-      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 66,
-      "lab_prompt": "As teams respond to show HN: PlotJuggler4, multi-modal robotic data visualization, developers watch",
-      "accent": "amber",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51023549",
-      "published_at": "2026-12-23T14:29:50Z",
-      "age_hours": 3.0697,
-      "media": {
-        "page": "https://github.com/PlotJuggler/PlotJuggler",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/PlotJuggler/PlotJuggler/HEAD/docs/images/anymal.png"
-          }
-        ]
-      }
-    },
-    {
-      "rank": 3,
-      "category": "AI Industry",
-      "headline": "Show HN: Gametape - Logs to create hyper-personalized software",
-      "what_happened": "I'm Arnav - I run a startup called Morphik.",
-      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 67,
-      "lab_prompt": "As teams respond to show HN: Gametape - Logs to create hyper-personalized software, developers watch",
-      "accent": "amber",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51025096",
-      "published_at": "2026-12-23T16:17:54Z",
-      "age_hours": 1.2686
+      "age_hours": 2.2744
     },
     {
       "rank": 4,
-      "headline": "Release Freefall for Windows as an open-source voice agent",
-      "what_happened": "A developer shared Freefall for Windows, an open-source voice and screen artificial intelligence desktop agent.",
-      "why_it_matters": "Watch for adoption trends in open-source desktop voice and screen agents built for Windows environments.",
-      "category": "AI Tools",
-      "impact_score": 72,
-      "lab_prompt": "Build a basic desktop event listener that captures microphone audio and screen frames for a local agent",
-      "accent": "emerald",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51023533",
-      "published_at": "2026-12-23T14:28:53Z",
-      "age_hours": 3.0855
+      "headline": "FuseSpec uses a single model for parallel drafting and verification",
+      "what_happened": "An arXiv paper introduced FuseSpec, a framework that equips a frozen target model with a LoRA adapter to draft next-round tokens in parallel with verification.",
+      "why_it_matters": "Watch if single-model parallel drafting outperforms traditional lightweight auxiliary drafters in production.",
+      "category": "AI Research",
+      "impact_score": 75,
+      "lab_prompt": "implement speculative decoding by running draft proposal generation and verification in",
+      "accent": "violet",
+      "status": "new",
+      "source_name": "arXiv",
+      "source_url": "https://arxiv.org/abs/2612.37709v1",
+      "published_at": "2026-12-22T18:51:19Z",
+      "age_hours": 23.6944
     },
     {
       "rank": 5,
-      "category": "AI Industry",
-      "headline": "Show HN: I log AI outages, breaches, CVEs, capability, etc. from 170 sources",
-      "what_happened": "Show HN: I log AI outages, breaches, CVEs, capability, etc. from 170 sources.",
-      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 77,
-      "lab_prompt": "As teams respond to i log AI outages, breaches, CVEs, capability, etc. from 170 sources, developers watch",
-      "accent": "amber",
+      "headline": "Inferrax runs a ninety-five billion parameter mixture of experts model",
+      "what_happened": "A Hacker News project titled Inferrax presented a Rust and Metal 4.1 LLM engine capable of running a 95B MoE model in 23 GiB.",
+      "why_it_matters": "Watch for memory footprint reductions when running massive mixture of experts models locally.",
+      "category": "AI Tools",
+      "impact_score": 82,
+      "lab_prompt": "optimize large mixture of experts model memory consumption using rust by",
+      "accent": "emerald",
       "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51025861",
-      "published_at": "2026-12-23T17:11:26Z",
-      "age_hours": 0.3763
+      "source_name": "Hacker News",
+      "source_url": "https://news.ycombinator.com/item?id=51022963",
+      "published_at": "2026-12-23T13:43:24Z",
+      "age_hours": 4.8263,
+      "media": {
+        "page": "https://github.com/erfanzar/inferrex",
+        "slides": [
+          {
+            "url": "https://raw.githubusercontent.com/erfanzar/inferrex/HEAD/docs/speedup-light.gif"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/erfanzar/inferrex/HEAD/docs/pipeline-light.png"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/erfanzar/inferrex/HEAD/docs/memory-light.png"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/erfanzar/inferrex/HEAD/docs/hud-dark.gif"
+          }
+        ]
+      }
     }
   ],
   "meta": {
-    "source_hash": "892e0c9e578b937cdcec68a0e84201d0bb9d3e75516d72d0f5872fc65f606f3a"
+    "source_hash": "500da26d8d45218b154671b7e296a47eb06119a3d0b984d5de3c87ef1d47f700"
   }
 }
