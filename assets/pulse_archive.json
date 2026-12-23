@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-23T22:28:03Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Show HN: I log AI outages, breaches, CVEs, capability, etc. from 170 sources",
+          "what_happened": "Show HN: I log AI outages, breaches, CVEs, capability, etc. from 170 sources.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Show HN",
+          "lab_prompt": "As teams respond to i log AI outages, breaches, CVEs, capability, etc. from 170 sources, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 78,
+          "source_url": "https://news.ycombinator.com/item?id=51025861",
+          "published_at": "2026-12-23T17:11:26Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Show HN: CatBox – Build your own local AI workspace (Claude, Codex, Gemini)",
+          "what_happened": "Show HN: CatBox – Build your own local AI workspace (Claude, Codex, Gemini).",
+          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
+          "source_name": "Show HN",
+          "lab_prompt": "When a language model handles build your own local AI workspace (Claude, Codex, Gemini), the next token depends on",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 67,
+          "source_url": "https://news.ycombinator.com/item?id=51026523",
+          "published_at": "2026-12-23T18:02:10Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Show HN: Tillpad – Ephemeral workspaces and hard spend caps for AI agents",
+          "what_happened": "Show HN: Tillpad – Ephemeral workspaces and hard spend caps for AI agents.",
+          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+          "source_name": "Show HN",
+          "lab_prompt": "When an AI agent works on ephemeral workspaces and hard spend caps for AI agents, it still needs",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 66,
+          "source_url": "https://news.ycombinator.com/item?id=51027239",
+          "published_at": "2026-12-23T18:53:34Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Show HN: Sumo – A private Chromium browser built for you and your AI agents",
+          "what_happened": "Show HN: Sumo – A private Chromium browser built for you and your AI agents.",
+          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+          "source_name": "Show HN",
+          "lab_prompt": "When an AI agent works on a private Chromium browser built for you and your AI agents, it still needs",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 67,
+          "source_url": "https://news.ycombinator.com/item?id=51027635",
+          "published_at": "2026-12-23T19:20:12Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Use math proven web frameworks for autonomous agents",
+          "what_happened": "A builder introduced Z0, described as a math-proven web framework intended for use by artificial intelligence agents. The tool was shared directly on Hacker News.",
+          "why_it_matters": "Formal verification approaches may improve reliability when web frameworks interact directly with agent systems.",
+          "source_name": "Show HN",
+          "lab_prompt": "Apply mathematical proofs to verify the correct behavior of web framework components used by",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 64,
+          "source_url": "https://news.ycombinator.com/item?id=51025939",
+          "published_at": "2026-12-23T17:17:52Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-23T21:27:14Z",
       "stories": [
         {
@@ -23,6 +93,23 @@
           "why_it_matters": "Watch for adoption of local developer environments that integrate multiple frontier coding models.",
           "source_name": "Show HN",
           "lab_prompt": "Configure a local developer workspace that connects securely to multiple distinct language models like",
+          "media": {
+            "page": "https://github.com/guigulaoshi/catbox",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/guigulaoshi/catbox/HEAD/docs/images/hero.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/guigulaoshi/catbox/HEAD/docs/images/switch.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/guigulaoshi/catbox/HEAD/docs/images/apps.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/guigulaoshi/catbox/HEAD/docs/images/phone.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 68,
@@ -36,6 +123,14 @@
           "why_it_matters": "Watch for specialized browser architectures designed to safely host autonomous agent workflows.",
           "source_name": "Show HN",
           "lab_prompt": "Implement browser isolation techniques to safely run autonomous software agents alongside human users without",
+          "media": {
+            "page": "https://github.com/amplifiedarchitect/SumoBrowser",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/amplifiedarchitect/SumoBrowser/HEAD/packages/agent/apps/app/public/icon/128.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 65,
@@ -9803,90 +9898,6 @@
           "impact_score": 66,
           "source_url": "https://news.ycombinator.com/item?id=50952680",
           "published_at": "2026-12-18T15:22:29Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-18T14:36:32Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Build rust agent memory using sutradb vector databases",
-          "what_happened": "A developer shared SutraDB, an embedded Rust hybrid vector and BM25 database that functions as an MCP server for AI agent memory.",
-          "why_it_matters": "Watch for how embedded rust databases simplify persistent memory storage in local agent setups.",
-          "source_name": "Show HN",
-          "lab_prompt": "write a rust function that connects to an embedded vector database and retrieves matching BM25",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 72,
-          "source_url": "https://news.ycombinator.com/item?id=50950205",
-          "published_at": "2026-12-18T11:55:35Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Search historical newspapers through official claude and chatgpt plugins",
-          "what_happened": "The SNEWPapers project updated its extraction tool to integrate directly as an LLM plugin in official directories.",
-          "why_it_matters": "This brings direct historical archive searching into conversational AI interfaces without separate web searches.",
-          "source_name": "Show HN",
-          "lab_prompt": "query the library of congress newspaper archive to find historical mentions of",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 75,
-          "source_url": "https://news.ycombinator.com/item?id=50949810",
-          "published_at": "2026-12-18T11:05:17Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Manage emails and phone calls with sidekick pro",
-          "what_happened": "A creator published Sidekick Pro, an agentic executive assistant designed to answer phone calls, triage email, and manage schedules.",
-          "why_it_matters": "Watch for adoption of multi-channel personal assistants that combine phone handling with browser automation.",
-          "source_name": "Show HN",
-          "lab_prompt": "triage incoming executive emails by urgency and draft polite responses for",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 70,
-          "source_url": "https://news.ycombinator.com/item?id=50951383",
-          "published_at": "2026-12-18T13:46:12Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Sign documents autonomously using open source firma e-signatures",
-          "what_happened": "A developer released Firma, an open-source and self-hosted e-signature tool equipped with model context protocol support for AI agents.",
-          "why_it_matters": "Self-hosted signature tooling allows autonomous agents to execute paperwork workflows securely on local infrastructure.",
-          "source_name": "Show HN",
-          "lab_prompt": "generate a secure signature request payload for an autonomous agent to execute",
-          "media": {
-            "page": "https://github.com/mmajoris/firma",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/mmajoris/firma/HEAD/docs/screenshots/landing.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/mmajoris/firma/HEAD/docs/screenshots/demo-signing.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/mmajoris/firma/HEAD/docs/screenshots/verify.png"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 71,
-          "source_url": "https://news.ycombinator.com/item?id=50951857",
-          "published_at": "2026-12-18T14:22:32Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Run offline tasks securely with almanac AI assistant",
-          "what_happened": "A developer posted Almanac, described as an offline AI assistant platform built for local execution.",
-          "why_it_matters": "Watch for how offline platforms handle resource constraints while maintaining responsiveness for everyday tasks.",
-          "source_name": "Show HN",
-          "lab_prompt": "execute a local summarization task on my device without connecting to external servers",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 68,
-          "source_url": "https://news.ycombinator.com/item?id=50952020",
-          "published_at": "2026-12-18T14:34:28Z"
         }
       ]
     }
