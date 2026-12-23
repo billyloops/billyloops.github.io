@@ -1,5 +1,5 @@
 import {initial,train,START,codeFor,readCode,courses} from './loophole-model.js';
-import {paintBilly,portraitReady,stepPose} from './walk-art.js?v=stride1';
+import {paintBilly,portraitReady,stepPose} from './walk-art.js?v=character2';
 import {dot,rect,coin,glow,flag,sky} from './wave-art.js?v=stride1';
 import {btn,knob,stage} from './wave.js';
 const xy=i=>[95+i%8*110,110+Math.floor(i/8)*104];
