@@ -1,55 +1,40 @@
 {
-  "updated_at": "2026-12-23T09:39:26Z",
-  "next_scan_at": "2026-12-23T10:00:00Z",
-  "edition_theme": "Explore new developer tools for parsing dependency updates and detecting browser scams.",
+  "updated_at": "2026-12-23T10:37:42Z",
+  "next_scan_at": "2026-12-23T11:00:00Z",
+  "edition_theme": "Today's scan highlights local browser security extensions and automated dependency analysis tools for agents.",
   "stories": [
     {
       "rank": 1,
-      "headline": "Provide dependency diffs to coding agents",
-      "what_happened": "Medad released Truediff to feed full dependency diffs to coding agents. It uncovers breaking changes and malicious code hidden inside small version bumps.",
-      "why_it_matters": "Watch if coding agents successfully spot hidden dependency vulnerabilities before deployment.",
-      "category": "AI Tools",
-      "impact_score": 75,
-      "lab_prompt": "Analyze this dependency upgrade diff to identify hidden breaking changes or security risks in",
-      "accent": "emerald",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51014124",
-      "published_at": "2026-12-22T21:40:07Z",
-      "age_hours": 11.9886
-    },
-    {
-      "rank": 2,
-      "headline": "Run local scam detection with Gemini Nano",
-      "what_happened": "A developer launched Scam Shield, a Chrome extension that warns users about social engineering pages. It runs entirely on-device using built-in Gemini Nano for privacy.",
-      "why_it_matters": "Local execution lets developers build privacy-first browser extensions without external API calls.",
-      "category": "AI Tools",
-      "impact_score": 72,
-      "lab_prompt": "Examine this webpage text for subtle social engineering tactics and write a scam warning message for",
-      "accent": "emerald",
+      "category": "AI Models",
+      "headline": "Show HN: Scam Shield – a Chrome scam detector running on built-in Gemini Nano",
+      "what_happened": "Hey all!",
+      "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
+      "impact_score": 67,
+      "lab_prompt": "When a language model handles a Chrome scam detector running on built-in Gemini Nano, the next token depends on",
+      "accent": "cobalt",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51014305",
       "published_at": "2026-12-22T21:50:47Z",
-      "age_hours": 11.8108
+      "age_hours": 12.7819
+    },
+    {
+      "rank": 2,
+      "headline": "Feed full dependency diffs to coding agents",
+      "what_happened": "A developer released Truediff, a tool that provides coding agents with the complete package diff of a dependency update instead of a single-line version bump.",
+      "why_it_matters": "Changes how developers audit dependency upgrades by letting agents analyze thousands of hidden lines for breaking changes.",
+      "category": "AI Agents",
+      "impact_score": 75,
+      "lab_prompt": "Configure a coding agent to parse the full recursive diff of a dependency update and flag potential breaking changes or",
+      "accent": "cyan",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51014124",
+      "published_at": "2026-12-22T21:40:07Z",
+      "age_hours": 12.9597
     },
     {
       "rank": 3,
-      "category": "AI Industry",
-      "headline": "Investigating Pangram's false positives and building my own AI detector",
-      "what_happened": "Comments.",
-      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 76,
-      "lab_prompt": "As teams respond to investigating Pangram's false positives and building my own AI detector, developers watch",
-      "accent": "amber",
-      "status": "holding",
-      "source_name": "Lobsters AI",
-      "source_url": "https://www.xda-developers.com/spent-three-months-investigating-pangram-building-own-ai-detector/",
-      "published_at": "2026-12-22T10:13:44Z",
-      "age_hours": 23.4283
-    },
-    {
-      "rank": 4,
       "category": "AI Industry",
       "headline": "tufazip: Learning to Compress a Billion Bytes of Wikipedia",
       "what_happened": "Comments.",
@@ -61,10 +46,10 @@
       "source_name": "Lobsters AI",
       "source_url": "https://tufalabs.ai/research/tufazip/",
       "published_at": "2026-12-22T22:25:31Z",
-      "age_hours": 11.2319
+      "age_hours": 12.203
     },
     {
-      "rank": 5,
+      "rank": 4,
       "category": "AI Industry",
       "headline": "Proofs and Prompts",
       "what_happened": "Comments.",
@@ -76,10 +61,25 @@
       "source_name": "Lobsters AI",
       "source_url": "https://proofsandprompts.com/",
       "published_at": "2026-12-22T16:44:21Z",
-      "age_hours": 16.918
+      "age_hours": 17.8891
+    },
+    {
+      "rank": 5,
+      "category": "AI Industry",
+      "headline": "AI in programming languages theory: a position paper",
+      "what_happened": "Comments.",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "impact_score": 66,
+      "lab_prompt": "As teams respond to AI in programming languages theory: a position paper, developers watch",
+      "accent": "amber",
+      "status": "new",
+      "source_name": "Lobsters AI",
+      "source_url": "https://www.irif.fr/~scherer/ai/position-paper/ai-position-paper.pdf",
+      "published_at": "2026-12-22T10:59:44Z",
+      "age_hours": 23.6327
     }
   ],
   "meta": {
-    "source_hash": "8dac035b4d19b85491f0ccadbe895aa59fb721dc6b90a28d17fe51d67dd394c1"
+    "source_hash": "5c4e0f98ecf1036e20c0da9997c78a3d3604d8f9f51b6fa56b3e0c50ae08dacc"
   }
 }
