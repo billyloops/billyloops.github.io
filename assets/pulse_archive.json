@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-23T03:38:38Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Show HN: Scam Shield – a Chrome scam detector running on built-in Gemini Nano",
+          "what_happened": "Hey all!",
+          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
+          "source_name": "Show HN",
+          "lab_prompt": "When a language model handles a Chrome scam detector running on built-in Gemini Nano, the next token depends on",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 67,
+          "source_url": "https://news.ycombinator.com/item?id=51014305",
+          "published_at": "2026-12-22T21:50:47Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Show HN: Truediff – give your AI agent the full diff of a dependency update",
+          "what_happened": "Hi HN, I'm Medad.",
+          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+          "source_name": "Show HN",
+          "lab_prompt": "When an AI agent works on give your AI agent the full diff of a dependency update, it still needs",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 80,
+          "source_url": "https://news.ycombinator.com/item?id=51014124",
+          "published_at": "2026-12-22T21:40:07Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Investigating Pangram's false positives and building my own AI detector",
+          "what_happened": "Comments.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Lobsters AI",
+          "lab_prompt": "As teams respond to investigating Pangram's false positives and building my own AI detector, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 76,
+          "source_url": "https://www.xda-developers.com/spent-three-months-investigating-pangram-building-own-ai-detector/",
+          "published_at": "2026-12-22T10:13:44Z"
+        },
+        {
+          "rank": 4,
+          "headline": "tufazip: Learning to Compress a Billion Bytes of Wikipedia",
+          "what_happened": "Comments.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Lobsters AI",
+          "lab_prompt": "As teams respond to tufazip: Learning to Compress a Billion Bytes of Wikipedia, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 66,
+          "source_url": "https://tufalabs.ai/research/tufazip/",
+          "published_at": "2026-12-22T22:25:31Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Proofs and Prompts",
+          "what_happened": "Comments.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Lobsters AI",
+          "lab_prompt": "As teams respond to proofs and Prompts, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 66,
+          "source_url": "https://proofsandprompts.com/",
+          "published_at": "2026-12-22T16:44:21Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-23T02:39:14Z",
       "stories": [
         {
@@ -9932,84 +10002,6 @@
           "impact_score": 67,
           "source_url": "https://news.ycombinator.com/item?id=50941287",
           "published_at": "2026-12-17T19:35:30Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-17T19:32:47Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Cut input token bloat with rust proxy",
-          "what_happened": "Monaa-Guard is a reported Rust Model Context Protocol proxy designed to reduce AI input token bloat.",
-          "why_it_matters": "Watch for proxy tools that help manage token usage and costs during agent interactions.",
-          "source_name": "Show HN",
-          "lab_prompt": "Write a proxy configuration in Rust that intercepts incoming messages and filters out",
-          "media": {
-            "page": "https://github.com/monaa-research/monaa-guard",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/monaa-research/monaa-guard/HEAD/assets/demo.gif"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 68,
-          "source_url": "https://news.ycombinator.com/item?id=50938179",
-          "published_at": "2026-12-17T16:22:11Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Connect human agents using multimodal harness",
-          "what_happened": "Bicycle is a reported Mac application enabling users to talk to coding agents and receive multimodal feedback.",
-          "why_it_matters": "Watch whether richer feedback formats improve shared understanding between humans and coding agents.",
-          "source_name": "Show HN",
-          "lab_prompt": "Explain the current state of the codebase by generating a spoken summary and a matching",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 72,
-          "source_url": "https://news.ycombinator.com/item?id=50937887",
-          "published_at": "2026-12-17T16:03:12Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Build vim ide around agent workflows",
-          "what_happened": "Sudoer is a reported vim-first integrated development environment built around agent command-line interfaces and actor-driven flows.",
-          "why_it_matters": "Watch how terminal-based actor engines manage token spending for deterministic background tasks.",
-          "source_name": "Show HN",
-          "lab_prompt": "Define a deterministic text-based actor workflow using Rust types to handle background tasks and",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 75,
-          "source_url": "https://news.ycombinator.com/item?id=50939015",
-          "published_at": "2026-12-17T17:16:13Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Add sandboxed plugins to mail clients",
-          "what_happened": "Mailspring 2.0 reported a new sandboxed plugin system paired with local artificial intelligence models for data extraction.",
-          "why_it_matters": "Watch how local models and Chromium sandboxing manage security risks in desktop mail clients.",
-          "source_name": "Show HN",
-          "lab_prompt": "Extract sensitive user data from incoming email messages using a local model inside a secure",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 70,
-          "source_url": "https://news.ycombinator.com/item?id=50937849",
-          "published_at": "2026-12-17T16:00:55Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Convert performance profiles to markdown format",
-          "what_happened": "Profiler-md is a reported command-line interface and library that converts performance profiles into Markdown for coding agents.",
-          "why_it_matters": "Watch if providing readable performance traces helps coding agents diagnose software bottlenecks faster.",
-          "source_name": "Show HN",
-          "lab_prompt": "Parse a heap snapshot file and convert the call stack profile into a structured",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 65,
-          "source_url": "https://news.ycombinator.com/item?id=50937712",
-          "published_at": "2026-12-17T15:52:11Z"
         }
       ]
     }
