@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-23T23:27:03Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Launch Sumo, a private Chromium browser for AI agents",
+          "what_happened": "A developer shared Sumo, a private Chromium browser built specifically to support users and their AI agents. The project appeared on Hacker News.",
+          "why_it_matters": "Watch for how specialized agent browsers alter local automation workflows.",
+          "source_name": "Show HN",
+          "lab_prompt": "Configure a local browser extension that allows autonomous AI agents to safely",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 62,
+          "source_url": "https://news.ycombinator.com/item?id=51027635",
+          "published_at": "2026-12-23T19:20:12Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Build local AI workspaces with CatBox",
+          "what_happened": "A new Show HN project called CatBox lets users build their own local AI workspace integrating models like Claude, Codex, and Gemini.",
+          "why_it_matters": "Developers can now more easily unify multiple frontier models into a single local environment.",
+          "source_name": "Show HN",
+          "lab_prompt": "Set up a local development dashboard that connects multiple language models into",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=51026523",
+          "published_at": "2026-12-23T18:02:10Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Introduce Tillpad for ephemeral workspaces and spend caps",
+          "what_happened": "An independent developer published Tillpad, offering ephemeral workspaces and hard spend caps designed for AI agents.",
+          "why_it_matters": "Watch for stricter cost controls as autonomous agent usage scales up.",
+          "source_name": "Show HN",
+          "lab_prompt": "Write a middleware function that automatically halts agent execution when spending exceeds",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 64,
+          "source_url": "https://news.ycombinator.com/item?id=51027239",
+          "published_at": "2026-12-23T18:53:34Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Track AI outages and frontier pace across sources",
+          "what_happened": "A college creator built a portal pulling from 170 sources every 15 minutes to log AI outages, breaches, and capability changes using a classifier named Jev.",
+          "why_it_matters": "The tracker measures frontier pace and societal strain, giving builders a quantitative view of ecosystem stress.",
+          "source_name": "Show HN",
+          "lab_prompt": "Analyze the following incident logs to classify whether the reported event represents",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 71,
+          "source_url": "https://news.ycombinator.com/item?id=51025861",
+          "published_at": "2026-12-23T17:11:26Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Monitor Hacker News sentiment on AI labs",
+          "what_happened": "A discussion on Hacker News gathered nearly 300 points tracking community sentiment regarding major AI labs and their respective models.",
+          "why_it_matters": "Track shifts in developer trust and public perception surrounding prominent AI model releases.",
+          "source_name": "Show HN",
+          "lab_prompt": "Summarize the key community arguments regarding the reliability and safety of leading",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=51026332",
+          "published_at": "2026-12-23T17:46:50Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-23T22:28:03Z",
       "stories": [
         {
@@ -23,6 +93,23 @@
           "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
           "source_name": "Show HN",
           "lab_prompt": "When a language model handles build your own local AI workspace (Claude, Codex, Gemini), the next token depends on",
+          "media": {
+            "page": "https://github.com/guigulaoshi/catbox",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/guigulaoshi/catbox/HEAD/docs/images/hero.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/guigulaoshi/catbox/HEAD/docs/images/switch.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/guigulaoshi/catbox/HEAD/docs/images/apps.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/guigulaoshi/catbox/HEAD/docs/images/phone.png"
+              }
+            ]
+          },
           "category": "AI Models",
           "accent": "cobalt",
           "impact_score": 67,
@@ -49,6 +136,14 @@
           "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
           "source_name": "Show HN",
           "lab_prompt": "When an AI agent works on a private Chromium browser built for you and your AI agents, it still needs",
+          "media": {
+            "page": "https://github.com/amplifiedarchitect/SumoBrowser",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/amplifiedarchitect/SumoBrowser/HEAD/packages/agent/apps/app/public/icon/128.png"
+              }
+            ]
+          },
           "category": "AI Agents",
           "accent": "cyan",
           "impact_score": 67,
@@ -9806,98 +9901,6 @@
           "impact_score": 68,
           "source_url": "https://news.ycombinator.com/item?id=50953475",
           "published_at": "2026-12-18T16:25:41Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-18T15:28:49Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: Email MCP server for Claude and ChatGPT – works with any IMAP mailbox",
-          "what_happened": "Hi, I'm Kamil, founder of an applied AI agency in Warsaw.",
-          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
-          "source_name": "Show HN",
-          "lab_prompt": "When a language model handles email MCP server for Claude and ChatGPT, the next token depends on",
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 66,
-          "source_url": "https://news.ycombinator.com/item?id=50952533",
-          "published_at": "2026-12-18T15:12:59Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Show HN: Sidekick Pro AGI assistant that answers your phone and triages email",
-          "what_happened": "Sidekick Pro is an AGI executive assistant with a consolidated agentic inbox for important emails, calendar, phone calls, and tasks.",
-          "why_it_matters": "The question for me is where this fits into a real project and how much setup it takes.",
-          "source_name": "Show HN",
-          "lab_prompt": "To put an AI tool to work on sidekick Pro AGI assistant that answers your phone and triages email, a developer checks",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 66,
-          "source_url": "https://news.ycombinator.com/item?id=50951383",
-          "published_at": "2026-12-18T13:46:12Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Show HN: Nery – Local screen and audio memory for Windows",
-          "what_happened": "Nery is a local AI that becomes your memory assistant from your screen and audio.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to show HN: Nery – Local screen and audio memory for Windows, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://news.ycombinator.com/item?id=50952378",
-          "published_at": "2026-12-18T15:00:24Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Show HN: Firma – Open-source, self-hosted e-signatures for AI agents (MCP)",
-          "what_happened": "Show HN: Firma – Open-source, self-hosted e-signatures for AI agents (MCP).",
-          "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on open-source, self-hosted e-signatures for AI agents (MCP), it still needs",
-          "media": {
-            "page": "https://github.com/mmajoris/firma",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/mmajoris/firma/HEAD/docs/screenshots/landing.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/mmajoris/firma/HEAD/docs/screenshots/demo-signing.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/mmajoris/firma/HEAD/docs/screenshots/verify.png"
-              }
-            ]
-          },
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50951857",
-          "published_at": "2026-12-18T14:22:32Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Show HN: NovaCPP – Single-binary C++17 full-stack web and agentic AI framework",
-          "what_happened": "Show HN: NovaCPP – Single-binary C++17 full-stack web and agentic AI framework.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on single-binary C++17 full-stack web and agentic AI framework, it still needs",
-          "media": {
-            "page": "https://github.com/CfRadar/NovaCPP",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/CfRadar/NovaCPP/main/src/assets/NovaCPP.png"
-              }
-            ]
-          },
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 66,
-          "source_url": "https://news.ycombinator.com/item?id=50952680",
-          "published_at": "2026-12-18T15:22:29Z"
         }
       ]
     }

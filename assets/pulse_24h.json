@@ -1,37 +1,45 @@
 {
-  "updated_at": "2026-12-23T22:28:03Z",
-  "next_scan_at": "2026-12-23T23:00:00Z",
-  "edition_theme": "Developers share new local workspaces, tracking trackers, and security tools for building with AI agents.",
+  "updated_at": "2026-12-23T23:27:03Z",
+  "next_scan_at": "2026-12-24T00:00:00Z",
+  "edition_theme": "Today's developer scans highlight new local tools, private browsers, and risk tracking systems.",
   "stories": [
     {
       "rank": 1,
-      "category": "AI Industry",
-      "headline": "Show HN: I log AI outages, breaches, CVEs, capability, etc. from 170 sources",
-      "what_happened": "Show HN: I log AI outages, breaches, CVEs, capability, etc. from 170 sources.",
-      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 78,
-      "lab_prompt": "As teams respond to i log AI outages, breaches, CVEs, capability, etc. from 170 sources, developers watch",
-      "accent": "amber",
+      "headline": "Launch Sumo, a private Chromium browser for AI agents",
+      "what_happened": "A developer shared Sumo, a private Chromium browser built specifically to support users and their AI agents. The project appeared on Hacker News.",
+      "why_it_matters": "Watch for how specialized agent browsers alter local automation workflows.",
+      "category": "AI Tools",
+      "impact_score": 62,
+      "lab_prompt": "Configure a local browser extension that allows autonomous AI agents to safely",
+      "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51025861",
-      "published_at": "2026-12-23T17:11:26Z",
-      "age_hours": 5.2769
+      "source_url": "https://news.ycombinator.com/item?id=51027635",
+      "published_at": "2026-12-23T19:20:12Z",
+      "age_hours": 4.1141,
+      "media": {
+        "page": "https://github.com/amplifiedarchitect/SumoBrowser",
+        "slides": [
+          {
+            "url": "https://raw.githubusercontent.com/amplifiedarchitect/SumoBrowser/HEAD/packages/agent/apps/app/public/icon/128.png"
+          }
+        ]
+      }
     },
     {
       "rank": 2,
-      "category": "AI Models",
-      "headline": "Show HN: CatBox – Build your own local AI workspace (Claude, Codex, Gemini)",
-      "what_happened": "Show HN: CatBox – Build your own local AI workspace (Claude, Codex, Gemini).",
-      "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
-      "impact_score": 67,
-      "lab_prompt": "When a language model handles build your own local AI workspace (Claude, Codex, Gemini), the next token depends on",
-      "accent": "cobalt",
+      "headline": "Build local AI workspaces with CatBox",
+      "what_happened": "A new Show HN project called CatBox lets users build their own local AI workspace integrating models like Claude, Codex, and Gemini.",
+      "why_it_matters": "Developers can now more easily unify multiple frontier models into a single local environment.",
+      "category": "AI Tools",
+      "impact_score": 65,
+      "lab_prompt": "Set up a local development dashboard that connects multiple language models into",
+      "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51026523",
       "published_at": "2026-12-23T18:02:10Z",
-      "age_hours": 4.4313,
+      "age_hours": 5.4147,
       "media": {
         "page": "https://github.com/guigulaoshi/catbox",
         "slides": [
@@ -52,59 +60,51 @@
     },
     {
       "rank": 3,
-      "category": "AI Agents",
-      "headline": "Show HN: Tillpad – Ephemeral workspaces and hard spend caps for AI agents",
-      "what_happened": "Show HN: Tillpad – Ephemeral workspaces and hard spend caps for AI agents.",
-      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-      "impact_score": 66,
-      "lab_prompt": "When an AI agent works on ephemeral workspaces and hard spend caps for AI agents, it still needs",
-      "accent": "cyan",
+      "headline": "Introduce Tillpad for ephemeral workspaces and spend caps",
+      "what_happened": "An independent developer published Tillpad, offering ephemeral workspaces and hard spend caps designed for AI agents.",
+      "why_it_matters": "Watch for stricter cost controls as autonomous agent usage scales up.",
+      "category": "AI Tools",
+      "impact_score": 64,
+      "lab_prompt": "Write a middleware function that automatically halts agent execution when spending exceeds",
+      "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51027239",
       "published_at": "2026-12-23T18:53:34Z",
-      "age_hours": 3.5747
+      "age_hours": 4.558
     },
     {
       "rank": 4,
-      "category": "AI Agents",
-      "headline": "Show HN: Sumo – A private Chromium browser built for you and your AI agents",
-      "what_happened": "Show HN: Sumo – A private Chromium browser built for you and your AI agents.",
-      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-      "impact_score": 67,
-      "lab_prompt": "When an AI agent works on a private Chromium browser built for you and your AI agents, it still needs",
-      "accent": "cyan",
+      "headline": "Track AI outages and frontier pace across sources",
+      "what_happened": "A college creator built a portal pulling from 170 sources every 15 minutes to log AI outages, breaches, and capability changes using a classifier named Jev.",
+      "why_it_matters": "The tracker measures frontier pace and societal strain, giving builders a quantitative view of ecosystem stress.",
+      "category": "AI Research",
+      "impact_score": 71,
+      "lab_prompt": "Analyze the following incident logs to classify whether the reported event represents",
+      "accent": "violet",
       "status": "holding",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51027635",
-      "published_at": "2026-12-23T19:20:12Z",
-      "age_hours": 3.1308,
-      "media": {
-        "page": "https://github.com/amplifiedarchitect/SumoBrowser",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/amplifiedarchitect/SumoBrowser/HEAD/packages/agent/apps/app/public/icon/128.png"
-          }
-        ]
-      }
+      "source_url": "https://news.ycombinator.com/item?id=51025861",
+      "published_at": "2026-12-23T17:11:26Z",
+      "age_hours": 6.2602
     },
     {
       "rank": 5,
-      "headline": "Use math proven web frameworks for autonomous agents",
-      "what_happened": "A builder introduced Z0, described as a math-proven web framework intended for use by artificial intelligence agents. The tool was shared directly on Hacker News.",
-      "why_it_matters": "Formal verification approaches may improve reliability when web frameworks interact directly with agent systems.",
-      "category": "AI Tools",
-      "impact_score": 64,
-      "lab_prompt": "Apply mathematical proofs to verify the correct behavior of web framework components used by",
-      "accent": "emerald",
+      "headline": "Monitor Hacker News sentiment on AI labs",
+      "what_happened": "A discussion on Hacker News gathered nearly 300 points tracking community sentiment regarding major AI labs and their respective models.",
+      "why_it_matters": "Track shifts in developer trust and public perception surrounding prominent AI model releases.",
+      "category": "AI Industry",
+      "impact_score": 70,
+      "lab_prompt": "Summarize the key community arguments regarding the reliability and safety of leading",
+      "accent": "amber",
       "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51025939",
-      "published_at": "2026-12-23T17:17:52Z",
-      "age_hours": 5.1697
+      "source_url": "https://news.ycombinator.com/item?id=51026332",
+      "published_at": "2026-12-23T17:46:50Z",
+      "age_hours": 5.6702
     }
   ],
   "meta": {
-    "source_hash": "2b475e8d1b44edeac9e7148ccf93f31c0469e833d0f92fb825d3dccdcbee5bf7"
+    "source_hash": "3ea858cd7d7d23e62b604929ae4402dab46ccf95b95efddb5be0c0756f53bdbb"
   }
 }
