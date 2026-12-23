@@ -252,7 +252,7 @@ export function initStudio({ onQuick, openFull, openFullBook, openSignal, notify
     if (!frame && shouldMove()) frame = requestAnimationFrame(step);
   }
   const billy = by('titleBilly');
-  const playBilly = createPocketBilly(billy, by('billyMotion'));
+  const playBilly = () => {}; // Keep the updated character still until matching animation is available.
   const playGameNight = createPocketBilly(by('gameStill'), by('gameClip'));
   const scenes = all('.scenes button');
   for (const choice of scenes) {
