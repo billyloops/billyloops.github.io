@@ -60,21 +60,41 @@
     }
   ],
   "current_signal": {
-    "loop_number": 231,
-    "updated_at": "2026-12-23T15:36:53Z",
+    "loop_number": 232,
+    "updated_at": "2026-12-23T16:36:01Z",
     "category": "AI Models",
-    "headline": "A 3D world model that remembers and updates its environment",
-    "builder_note": "VoxWM uses a voxel map to store spatial memory separately from physics. It's neat to see how it keeps virtual worlds consistent over time.",
+    "headline": "Testing how models predict future video and actions",
+    "builder_note": "Researchers trained over 200 policies to see what actually works when building world action models for robots. It is a neat look at making physical AI more reliable.",
     "source_label": "Hugging Face Papers",
-    "source_url": "https://huggingface.co/papers/2612.37697"
+    "source_url": "https://huggingface.co/papers/2612.29375"
   },
   "pulse_24h": {
-    "updated_at": "2026-12-23T15:36:51Z",
-    "next_scan_at": "2026-12-23T16:00:00Z",
-    "edition_theme": "Open source developers release new visualization, agent, and compute tools.",
+    "updated_at": "2026-12-23T16:36:00Z",
+    "next_scan_at": "2026-12-23T17:00:00Z",
+    "edition_theme": "Today's scan highlights new agent training methods, screen-recording tools, and multi-modal visualization software.",
     "stories": [
       {
         "rank": 1,
+        "category": "AI Agents",
+        "headline": "Show HN: PhantomEnvironments - Training Agents in Fictional Worlds",
+        "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+        "impact_score": 66,
+        "source_name": "Show HN",
+        "source_url": "https://news.ycombinator.com/item?id=51025071",
+        "published_at": "2026-12-23T16:16:31Z"
+      },
+      {
+        "rank": 2,
+        "category": "AI Industry",
+        "headline": "Show HN: Gametape - Logs to create hyper-personalized software",
+        "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+        "impact_score": 67,
+        "source_name": "Show HN",
+        "source_url": "https://news.ycombinator.com/item?id=51025096",
+        "published_at": "2026-12-23T16:17:54Z"
+      },
+      {
+        "rank": 3,
         "category": "AI Industry",
         "headline": "Show HN: PlotJuggler4, multi-modal robotic data visualization",
         "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
@@ -84,44 +104,24 @@
         "published_at": "2026-12-23T14:29:50Z"
       },
       {
-        "rank": 2,
-        "category": "AI Tools",
-        "headline": "Jade launches local-first workspace for humans and agents",
-        "why_it_matters": "Watch for local-first file structures becoming standard for agent-assisted writing workflows.",
-        "impact_score": 65,
-        "source_name": "Show HN",
-        "source_url": "https://news.ycombinator.com/item?id=51022099",
-        "published_at": "2026-12-23T12:25:59Z"
-      },
-      {
-        "rank": 3,
+        "rank": 4,
         "category": "AI Agents",
-        "headline": "Freefall brings open-source voice and screen AI to Windows",
-        "why_it_matters": "Watch how open-source Windows desktop agents handle system-level voice and screen inputs.",
-        "impact_score": 68,
+        "headline": "Run Freefall open-source voice and screen desktop agent",
+        "why_it_matters": "Watch for open-source desktop agents to make voice-driven system control more accessible for local Windows workflows.",
+        "impact_score": 65,
         "source_name": "Show HN",
         "source_url": "https://news.ycombinator.com/item?id=51023533",
         "published_at": "2026-12-23T14:28:53Z"
       },
       {
-        "rank": 4,
-        "category": "AI Industry",
-        "headline": "InfiniteGPU launches open-source AI compute network",
-        "why_it_matters": "Watch whether distributed compute networks can reliably host standard HuggingFace open-weight models.",
-        "impact_score": 70,
-        "source_name": "Show HN",
-        "source_url": "https://news.ycombinator.com/item?id=51021560",
-        "published_at": "2026-12-23T11:31:35Z"
-      },
-      {
         "rank": 5,
-        "category": "AI Research",
-        "headline": "Tufazip explores learning to compress large Wikipedia datasets",
-        "why_it_matters": "Watch for new machine learning compression techniques applied to massive text datasets.",
-        "impact_score": 62,
-        "source_name": "Lobsters AI",
-        "source_url": "https://tufalabs.ai/research/tufazip/",
-        "published_at": "2026-12-22T22:25:31Z"
+        "category": "AI Industry",
+        "headline": "Show HN: HN Wrapped 2026",
+        "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+        "impact_score": 72,
+        "source_name": "Show HN",
+        "source_url": "https://news.ycombinator.com/item?id=51023598",
+        "published_at": "2026-12-23T14:33:23Z"
       }
     ]
   }

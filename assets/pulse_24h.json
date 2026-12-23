@@ -1,10 +1,40 @@
 {
-  "updated_at": "2026-12-23T15:36:51Z",
-  "next_scan_at": "2026-12-23T16:00:00Z",
-  "edition_theme": "Open source developers release new visualization, agent, and compute tools.",
+  "updated_at": "2026-12-23T16:36:00Z",
+  "next_scan_at": "2026-12-23T17:00:00Z",
+  "edition_theme": "Today's scan highlights new agent training methods, screen-recording tools, and multi-modal visualization software.",
   "stories": [
     {
       "rank": 1,
+      "category": "AI Agents",
+      "headline": "Show HN: PhantomEnvironments - Training Agents in Fictional Worlds",
+      "what_happened": "Can an agent that learns to search only in fictional worlds answer real questions on the live web?",
+      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+      "impact_score": 66,
+      "lab_prompt": "When an AI agent works on show HN: PhantomEnvironments - Training Agents in Fictional Worlds, it still needs",
+      "accent": "cyan",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51025071",
+      "published_at": "2026-12-23T16:16:31Z",
+      "age_hours": 0.3247
+    },
+    {
+      "rank": 2,
+      "category": "AI Industry",
+      "headline": "Show HN: Gametape - Logs to create hyper-personalized software",
+      "what_happened": "Gametape lives in your menu bar and records your screen as you work.",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "impact_score": 67,
+      "lab_prompt": "As teams respond to show HN: Gametape - Logs to create hyper-personalized software, developers watch",
+      "accent": "amber",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51025096",
+      "published_at": "2026-12-23T16:17:54Z",
+      "age_hours": 0.3016
+    },
+    {
+      "rank": 3,
       "category": "AI Industry",
       "headline": "Show HN: PlotJuggler4, multi-modal robotic data visualization",
       "what_happened": "I have always said that PlotJuggler is my love letter to the open source robotic community.",
@@ -16,7 +46,7 @@
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51023549",
       "published_at": "2026-12-23T14:29:50Z",
-      "age_hours": 1.1169,
+      "age_hours": 2.1027,
       "media": {
         "page": "https://github.com/PlotJuggler/PlotJuggler",
         "slides": [
@@ -27,75 +57,37 @@
       }
     },
     {
-      "rank": 2,
-      "headline": "Jade launches local-first workspace for humans and agents",
-      "what_happened": "A developer shared Jade on Hacker News as an open-source, local-first Markdown workspace designed for both human users and AI agents.",
-      "why_it_matters": "Watch for local-first file structures becoming standard for agent-assisted writing workflows.",
-      "category": "AI Tools",
-      "impact_score": 65,
-      "lab_prompt": "Set up a local Markdown workspace that exposes files safely to an autonomous",
-      "accent": "emerald",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51022099",
-      "published_at": "2026-12-23T12:25:59Z",
-      "age_hours": 3.1811,
-      "media": {
-        "page": "https://github.com/ianchitdas/Jade",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/ianchitdas/Jade/assets/....png"
-          }
-        ]
-      }
-    },
-    {
-      "rank": 3,
-      "headline": "Freefall brings open-source voice and screen AI to Windows",
-      "what_happened": "A new open-source desktop agent for Windows called Freefall was shared on Hacker News featuring voice and screen interaction capabilities.",
-      "why_it_matters": "Watch how open-source Windows desktop agents handle system-level voice and screen inputs.",
+      "rank": 4,
+      "headline": "Run Freefall open-source voice and screen desktop agent",
+      "what_happened": "A developer shared Freefall for Windows, an open-source voice and screen AI desktop agent. The project provides local desktop interaction capabilities.",
+      "why_it_matters": "Watch for open-source desktop agents to make voice-driven system control more accessible for local Windows workflows.",
       "category": "AI Agents",
-      "impact_score": 68,
-      "lab_prompt": "Design a Windows desktop agent loop that captures screen pixels and processes",
+      "impact_score": 65,
+      "lab_prompt": "Implement a basic event listener that captures voice and screen inputs to trigger automated actions on",
       "accent": "cyan",
-      "status": "new",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51023533",
       "published_at": "2026-12-23T14:28:53Z",
-      "age_hours": 1.1327
-    },
-    {
-      "rank": 4,
-      "headline": "InfiniteGPU launches open-source AI compute network",
-      "what_happened": "Developers introduced InfiniteGPU, an open-source AI compute network designed to run HuggingFace models across decentralized resources.",
-      "why_it_matters": "Watch whether distributed compute networks can reliably host standard HuggingFace open-weight models.",
-      "category": "AI Industry",
-      "impact_score": 70,
-      "lab_prompt": "Route a text generation request across a decentralized cluster of GPUs running",
-      "accent": "amber",
-      "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51021560",
-      "published_at": "2026-12-23T11:31:35Z",
-      "age_hours": 4.0877
+      "age_hours": 2.1186
     },
     {
       "rank": 5,
-      "headline": "Tufazip explores learning to compress large Wikipedia datasets",
-      "what_happened": "A discussion on Lobsters highlighted tufazip, a project focused on learning to compress a billion bytes of Wikipedia data.",
-      "why_it_matters": "Watch for new machine learning compression techniques applied to massive text datasets.",
-      "category": "AI Research",
-      "impact_score": 62,
-      "lab_prompt": "Implement a neural compression algorithm to reduce the byte size of a large",
-      "accent": "violet",
+      "category": "AI Industry",
+      "headline": "Show HN: HN Wrapped 2026",
+      "what_happened": "Show HN: HN Wrapped 2026.",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "impact_score": 72,
+      "lab_prompt": "As teams respond to show HN: HN Wrapped 2026, developers watch",
+      "accent": "amber",
       "status": "new",
-      "source_name": "Lobsters AI",
-      "source_url": "https://tufalabs.ai/research/tufazip/",
-      "published_at": "2026-12-22T22:25:31Z",
-      "age_hours": 17.1888
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51023598",
+      "published_at": "2026-12-23T14:33:23Z",
+      "age_hours": 2.0436
     }
   ],
   "meta": {
-    "source_hash": "929fbefa2b557c5958a5fc5361676038888c8aa0f646230c5082763fbcffbd6c"
+    "source_hash": "48da4c3e1df5e322ab18cc4a544dbd30da147b92523007db5b151beeb20301af"
   }
 }
