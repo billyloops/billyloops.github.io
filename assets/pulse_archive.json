@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-23T06:42:20Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "OpenAI releases ChatGPT for financial services with GPT-6.3 Astra",
+          "what_happened": "OpenAI introduced a financial services version featuring stronger reasoning, better search, screening tools, and expanded data.",
+          "why_it_matters": "Watch for domain-specific models reshaping financial data workflows.",
+          "source_name": "OpenAI",
+          "lab_prompt": "Test the financial reasoning capabilities of GPT-6.3 Astra by asking it to screen companies using",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 85,
+          "source_url": "https://openai.com/index/chatgpt-financial-services-updates",
+          "published_at": "2026-12-22T19:00:00Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Superhuman settles lawsuit over Grammarly expert review feature",
+          "what_happened": "Superhuman agreed to pay up to $3.5 million to settle claims that its AI feature used real expert names without permission.",
+          "why_it_matters": "Watch for stricter compliance regarding author publicity rights in AI tools.",
+          "source_name": "The Verge",
+          "lab_prompt": "Draft a policy warning users against unauthorized attribution when generating expert reviews using",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 70,
+          "source_url": "https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement",
+          "published_at": "2026-12-22T22:54:35Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Meta enables Muse agents to communicate with each other",
+          "what_happened": "Meta announced the Muse Network, allowing personal AI agents to collaborate and share information in the background.",
+          "why_it_matters": "Watch for multi-agent coordination changing personal task automation workflows.",
+          "source_name": "The Verge",
+          "lab_prompt": "Write a coordination prompt for two AI agents negotiating a schedule update via",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 88,
+          "source_url": "https://www.theverge.com/tech/1060822/meta-muse-agent-network-shared-spaces",
+          "published_at": "2026-12-22T10:41:22Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Cognition brings AI coding agent Devin to mobile devices",
+          "what_happened": "Developers can now use Devin on iPhone and iPad to delegate tasks, review pull requests, and merge code.",
+          "why_it_matters": "Watch for developers managing software engineering workflows entirely from mobile devices.",
+          "source_name": "TechCrunch",
+          "lab_prompt": "Simulate a mobile code review workflow by asking the AI coding agent to verify",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 82,
+          "source_url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/",
+          "published_at": "2026-12-22T16:41:50Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Google acknowledges AI search reduces website traffic significantly",
+          "what_happened": "A deleted Google Cloud blog post admitted that AI search features result in far fewer clicks to source websites.",
+          "why_it_matters": "Watch for publishers adapting content strategies as referral traffic declines.",
+          "source_name": "The Verge",
+          "lab_prompt": "Summarize the impact of zero-click search engine results on web publisher traffic by analyzing",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 78,
+          "source_url": "https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites",
+          "published_at": "2026-12-22T13:27:18Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-23T04:40:33Z",
       "stories": [
         {
@@ -9916,84 +9986,6 @@
           "impact_score": 65,
           "source_url": "https://news.ycombinator.com/item?id=50938491",
           "published_at": "2026-12-17T16:42:46Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-17T21:27:45Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: Sudoer – a Vim-first IDE built around agent CLIs and actor-driven flows",
-          "what_happened": "Sudoer is a vim-first IDE that blends agentic CLIs, Neovim, and other terminal apps with an actor-driven workflow engine.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on a Vim-first IDE built around agent CLIs and actor-driven flows, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50939015",
-          "published_at": "2026-12-17T17:16:13Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Show HN: Omnimodal harness to increase the bandwidth of human-agent interaction",
-          "what_happened": "Show HN: Omnimodal harness to increase the bandwidth of human-agent interaction.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on omnimodal harness to increase the bandwidth of human-agent interaction, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50937887",
-          "published_at": "2026-12-17T16:03:12Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Show HN: Monaa-Guard – Rust MCP proxy that cuts AI input token bloat by 78.3%",
-          "what_happened": "Show HN: Monaa-Guard – Rust MCP proxy that cuts AI input token bloat by 78.3%.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to rust MCP proxy that cuts AI input token bloat by 78.3%, developers watch",
-          "media": {
-            "page": "https://github.com/monaa-research/monaa-guard",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/monaa-research/monaa-guard/HEAD/assets/demo.gif"
-              }
-            ]
-          },
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://news.ycombinator.com/item?id=50938179",
-          "published_at": "2026-12-17T16:22:11Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Show HN: Mailspring 2.0 – Sandboxed email plugins with local AI",
-          "what_happened": "Hi HN!",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to show HN: Mailspring 2.0 – Sandboxed email plugins with local AI, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50937849",
-          "published_at": "2026-12-17T16:00:55Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Show HN: Whiteboard (YC W26) – code review for the 10k-line PR",
-          "what_happened": "Show HN: Whiteboard (YC W26) – code review for the 10k-line PR.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to show HN: Whiteboard (YC W26) – code review for the 10k-line PR, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50941287",
-          "published_at": "2026-12-17T19:35:30Z"
         }
       ]
     }

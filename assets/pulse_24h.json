@@ -1,85 +1,117 @@
 {
-  "updated_at": "2026-12-23T04:40:33Z",
-  "next_scan_at": "2026-12-23T05:00:00Z",
-  "edition_theme": "Recent builder releases demonstrate local browser defenses and automated dependency analysis for agents.",
+  "updated_at": "2026-12-23T06:42:20Z",
+  "next_scan_at": "2026-12-23T07:00:00Z",
+  "edition_theme": "Tracking ai models, ai industry, ai agents across 3 verified sources.",
   "stories": [
     {
       "rank": 1,
+      "headline": "OpenAI releases ChatGPT for financial services with GPT-6.3 Astra",
+      "what_happened": "OpenAI introduced a financial services version featuring stronger reasoning, better search, screening tools, and expanded data.",
+      "why_it_matters": "Watch for domain-specific models reshaping financial data workflows.",
       "category": "AI Models",
-      "headline": "Show HN: Scam Shield – a Chrome scam detector running on built-in Gemini Nano",
-      "what_happened": "Hey all!",
-      "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
-      "impact_score": 67,
-      "lab_prompt": "When a language model handles a Chrome scam detector running on built-in Gemini Nano, the next token depends on",
+      "impact_score": 85,
+      "lab_prompt": "Test the financial reasoning capabilities of GPT-6.3 Astra by asking it to screen companies using",
       "accent": "cobalt",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51014305",
-      "published_at": "2026-12-22T21:50:47Z",
-      "age_hours": 6.8294
+      "status": "new",
+      "source_name": "OpenAI",
+      "source_url": "https://openai.com/index/chatgpt-financial-services-updates",
+      "published_at": "2026-12-22T19:00:00Z",
+      "age_hours": 11.7055
     },
     {
       "rank": 2,
-      "category": "AI Agents",
-      "headline": "Show HN: Truediff – give your AI agent the full diff of a dependency update",
-      "what_happened": "Hi HN, I'm Medad.",
-      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-      "impact_score": 80,
-      "lab_prompt": "When an AI agent works on give your AI agent the full diff of a dependency update, it still needs",
-      "accent": "cyan",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51014124",
-      "published_at": "2026-12-22T21:40:07Z",
-      "age_hours": 7.0072
+      "headline": "Superhuman settles lawsuit over Grammarly expert review feature",
+      "what_happened": "Superhuman agreed to pay up to $3.5 million to settle claims that its AI feature used real expert names without permission.",
+      "why_it_matters": "Watch for stricter compliance regarding author publicity rights in AI tools.",
+      "category": "AI Industry",
+      "impact_score": 70,
+      "lab_prompt": "Draft a policy warning users against unauthorized attribution when generating expert reviews using",
+      "accent": "amber",
+      "status": "new",
+      "source_name": "The Verge",
+      "source_url": "https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement",
+      "published_at": "2026-12-22T22:54:35Z",
+      "age_hours": 7.7958,
+      "media": {
+        "page": "https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement",
+        "slides": [
+          {
+            "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/03/grammr-crop.jpg?quality=90&strip=all&crop=9.622877930477,0,80.754244139046,100"
+          }
+        ]
+      }
     },
     {
       "rank": 3,
-      "category": "AI Industry",
-      "headline": "Investigating Pangram's false positives and building my own AI detector",
-      "what_happened": "Comments.",
-      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 76,
-      "lab_prompt": "As teams respond to investigating Pangram's false positives and building my own AI detector, developers watch",
-      "accent": "amber",
-      "status": "holding",
-      "source_name": "Lobsters AI",
-      "source_url": "https://www.xda-developers.com/spent-three-months-investigating-pangram-building-own-ai-detector/",
-      "published_at": "2026-12-22T10:13:44Z",
-      "age_hours": 18.4469
+      "headline": "Meta enables Muse agents to communicate with each other",
+      "what_happened": "Meta announced the Muse Network, allowing personal AI agents to collaborate and share information in the background.",
+      "why_it_matters": "Watch for multi-agent coordination changing personal task automation workflows.",
+      "category": "AI Agents",
+      "impact_score": 88,
+      "lab_prompt": "Write a coordination prompt for two AI agents negotiating a schedule update via",
+      "accent": "cyan",
+      "status": "new",
+      "source_name": "The Verge",
+      "source_url": "https://www.theverge.com/tech/1060822/meta-muse-agent-network-shared-spaces",
+      "published_at": "2026-12-22T10:41:22Z",
+      "age_hours": 20.0161,
+      "media": {
+        "page": "https://www.theverge.com/tech/1060822/meta-muse-agent-network-shared-spaces",
+        "slides": [
+          {
+            "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Meta-Muse-Network-hero.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
+          }
+        ]
+      }
     },
     {
       "rank": 4,
-      "category": "AI Industry",
-      "headline": "tufazip: Learning to Compress a Billion Bytes of Wikipedia",
-      "what_happened": "Comments.",
-      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 66,
-      "lab_prompt": "As teams respond to tufazip: Learning to Compress a Billion Bytes of Wikipedia, developers watch",
-      "accent": "amber",
-      "status": "holding",
-      "source_name": "Lobsters AI",
-      "source_url": "https://tufalabs.ai/research/tufazip/",
-      "published_at": "2026-12-22T22:25:31Z",
-      "age_hours": 6.2505
+      "headline": "Cognition brings AI coding agent Devin to mobile devices",
+      "what_happened": "Developers can now use Devin on iPhone and iPad to delegate tasks, review pull requests, and merge code.",
+      "why_it_matters": "Watch for developers managing software engineering workflows entirely from mobile devices.",
+      "category": "AI Tools",
+      "impact_score": 82,
+      "lab_prompt": "Simulate a mobile code review workflow by asking the AI coding agent to verify",
+      "accent": "emerald",
+      "status": "new",
+      "source_name": "TechCrunch",
+      "source_url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/",
+      "published_at": "2026-12-22T16:41:50Z",
+      "age_hours": 14.0083,
+      "media": {
+        "page": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/",
+        "slides": [
+          {
+            "url": "https://techcrunch.com/wp-content/uploads/2026/05/Scott-wu-headshot-e1780070238342.png?resize=1200,1004"
+          }
+        ]
+      }
     },
     {
       "rank": 5,
-      "category": "AI Industry",
-      "headline": "Proofs and Prompts",
-      "what_happened": "Comments.",
-      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 66,
-      "lab_prompt": "As teams respond to proofs and Prompts, developers watch",
-      "accent": "amber",
-      "status": "holding",
-      "source_name": "Lobsters AI",
-      "source_url": "https://proofsandprompts.com/",
-      "published_at": "2026-12-22T16:44:21Z",
-      "age_hours": 11.9366
+      "headline": "Google acknowledges AI search reduces website traffic significantly",
+      "what_happened": "A deleted Google Cloud blog post admitted that AI search features result in far fewer clicks to source websites.",
+      "why_it_matters": "Watch for publishers adapting content strategies as referral traffic declines.",
+      "category": "AI Research",
+      "impact_score": 78,
+      "lab_prompt": "Summarize the impact of zero-click search engine results on web publisher traffic by analyzing",
+      "accent": "violet",
+      "status": "new",
+      "source_name": "The Verge",
+      "source_url": "https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites",
+      "published_at": "2026-12-22T13:27:18Z",
+      "age_hours": 17.2505,
+      "media": {
+        "page": "https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites",
+        "slides": [
+          {
+            "url": "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/25842654/STK093_GOOGLE_E.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
+          }
+        ]
+      }
     }
   ],
   "meta": {
-    "source_hash": "39ec3833a593a50fbc1403aca448cbd6a5461838b0a2ac1f94ebd40006ccd01d"
+    "source_hash": "b1a1a878b450face7548efc19b0576e6f3ec690066e54be7c75fbdb5281ca474"
   }
 }
