@@ -1,7 +1,7 @@
 {
   "editions": [
     {
-      "updated_at": "2026-12-23T14:39:58Z",
+      "updated_at": "2026-12-23T15:36:51Z",
       "stories": [
         {
           "rank": 1,
@@ -18,11 +18,97 @@
         },
         {
           "rank": 2,
+          "headline": "Jade launches local-first workspace for humans and agents",
+          "what_happened": "A developer shared Jade on Hacker News as an open-source, local-first Markdown workspace designed for both human users and AI agents.",
+          "why_it_matters": "Watch for local-first file structures becoming standard for agent-assisted writing workflows.",
+          "source_name": "Show HN",
+          "lab_prompt": "Set up a local Markdown workspace that exposes files safely to an autonomous",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=51022099",
+          "published_at": "2026-12-23T12:25:59Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Freefall brings open-source voice and screen AI to Windows",
+          "what_happened": "A new open-source desktop agent for Windows called Freefall was shared on Hacker News featuring voice and screen interaction capabilities.",
+          "why_it_matters": "Watch how open-source Windows desktop agents handle system-level voice and screen inputs.",
+          "source_name": "Show HN",
+          "lab_prompt": "Design a Windows desktop agent loop that captures screen pixels and processes",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=51023533",
+          "published_at": "2026-12-23T14:28:53Z"
+        },
+        {
+          "rank": 4,
+          "headline": "InfiniteGPU launches open-source AI compute network",
+          "what_happened": "Developers introduced InfiniteGPU, an open-source AI compute network designed to run HuggingFace models across decentralized resources.",
+          "why_it_matters": "Watch whether distributed compute networks can reliably host standard HuggingFace open-weight models.",
+          "source_name": "Show HN",
+          "lab_prompt": "Route a text generation request across a decentralized cluster of GPUs running",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=51021560",
+          "published_at": "2026-12-23T11:31:35Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Tufazip explores learning to compress large Wikipedia datasets",
+          "what_happened": "A discussion on Lobsters highlighted tufazip, a project focused on learning to compress a billion bytes of Wikipedia data.",
+          "why_it_matters": "Watch for new machine learning compression techniques applied to massive text datasets.",
+          "source_name": "Lobsters AI",
+          "lab_prompt": "Implement a neural compression algorithm to reduce the byte size of a large",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 62,
+          "source_url": "https://tufalabs.ai/research/tufazip/",
+          "published_at": "2026-12-22T22:25:31Z"
+        }
+      ]
+    },
+    {
+      "updated_at": "2026-12-23T14:39:58Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Show HN: PlotJuggler4, multi-modal robotic data visualization",
+          "what_happened": "I have always said that PlotJuggler is my love letter to the open source robotic community.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Show HN",
+          "lab_prompt": "As teams respond to show HN: PlotJuggler4, multi-modal robotic data visualization, developers watch",
+          "media": {
+            "page": "https://github.com/PlotJuggler/PlotJuggler",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/PlotJuggler/PlotJuggler/HEAD/docs/images/anymal.png"
+              }
+            ]
+          },
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 66,
+          "source_url": "https://news.ycombinator.com/item?id=51023549",
+          "published_at": "2026-12-23T14:29:50Z"
+        },
+        {
+          "rank": 2,
           "headline": "Manage local markdown files with a new workspace",
           "what_happened": "A developer shared Jade, a local-first markdown workspace designed for both human users and AI agents.",
           "why_it_matters": "Local-first architectures let developers maintain data privacy while pairing with local or cloud AI assistants.",
           "source_name": "Show HN",
           "lab_prompt": "Set up a local-first markdown workspace that allows AI agents to read and write files without",
+          "media": {
+            "page": "https://github.com/ianchitdas/Jade",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/ianchitdas/Jade/assets/....png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 65,
@@ -36,6 +122,14 @@
           "why_it_matters": "Running terminal assistants locally on CPUs lowers the hardware barrier for everyday command-line tasks.",
           "source_name": "Show HN",
           "lab_prompt": "Write a command-line script to integrate an open-source AI terminal assistant running entirely on",
+          "media": {
+            "page": "https://github.com/Kanai2003/shelp",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/Kanai2003/shelp/HEAD/docs/media/shelp-demo.gif"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 68,
@@ -9851,100 +9945,6 @@
           "impact_score": 66,
           "source_url": "https://news.ycombinator.com/item?id=50946799",
           "published_at": "2026-12-18T03:59:41Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-18T06:32:38Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Mistral takes aim at China’s open AI dominance with two new models",
-          "what_happened": "Mistral takes aim at China’s open AI dominance with two new models.",
-          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
-          "source_name": "TechCrunch",
-          "lab_prompt": "When a language model handles mistral takes aim at China’s open AI dominance with two new models, the next token depends on",
-          "media": {
-            "page": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/",
-            "slides": [
-              {
-                "url": "https://techcrunch.com/wp-content/uploads/2026/03/GettyImages-2264771189.jpg?resize=1200,800"
-              }
-            ]
-          },
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 70,
-          "source_url": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/",
-          "published_at": "2026-12-17T18:29:37Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Thinking Machines launches its real-time AI model in limited preview, about…",
-          "what_happened": "After a bumpy year, Murati's Thinking Machines delivered a small but real win -- the real-time AI model it said was coming.",
-          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
-          "source_name": "TechCrunch",
-          "lab_prompt": "When a language model handles thinking Machines launches its real-time AI model in limited preview, the next token depends on",
-          "media": {
-            "page": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/",
-            "slides": [
-              {
-                "url": "https://techcrunch.com/wp-content/uploads/2025/04/GettyImages-1730510668.jpg?resize=1200,800"
-              }
-            ]
-          },
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 76,
-          "source_url": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/",
-          "published_at": "2026-12-18T01:32:25Z"
-        },
-        {
-          "rank": 3,
-          "headline": "You can use Claude to dictate text in other apps and websites now",
-          "what_happened": "You can use Claude to dictate text in other apps and websites now.",
-          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
-          "source_name": "The Verge",
-          "lab_prompt": "When a language model handles you can use Claude to dictate text in other apps and websites now, the next token depends on",
-          "media": {
-            "page": "https://www.theverge.com/ai-artificial-intelligence/1058421/anthropic-claude-quick-write-dictation",
-            "slides": [
-              {
-                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/claude-quick-write-beta.jpg?quality=90&strip=all&crop=0%2C3.4613147178592%2C100%2C93.077370564282&w=1200"
-              }
-            ]
-          },
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 66,
-          "source_url": "https://www.theverge.com/ai-artificial-intelligence/1058421/anthropic-claude-quick-write-dictation",
-          "published_at": "2026-12-17T18:12:25Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Introducing EmbeddingGemma for Biomedicine",
-          "what_happened": "Build private, multimodal search and classification across text, images, and single-cell data with EmbeddingGemma for biomedicine.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Google AI",
-          "lab_prompt": "As teams respond to introducing EmbeddingGemma for Biomedicine, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 76,
-          "source_url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
-          "published_at": "2026-12-17T17:00:00Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Show HN: We built an ML engineer agent that topped OpenAI's MLE-bench",
-          "what_happened": "Hi HN, I'm Eshan, founder & CEO of Impulse AI.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Hacker News",
-          "lab_prompt": "When an AI agent works on show HN: We built an ML engineer agent that topped OpenAI's MLE-bench, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 68,
-          "source_url": "https://news.ycombinator.com/item?id=50936869",
-          "published_at": "2026-12-17T15:08:05Z"
         }
       ]
     }

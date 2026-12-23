@@ -1,5 +1,15 @@
 [
   {
+    "loop_number": 231,
+    "updated_at": "2026-12-23T15:36:53Z",
+    "category": "AI Models",
+    "headline": "A 3D world model that remembers and updates its environment",
+    "builder_note": "VoxWM uses a voxel map to store spatial memory separately from physics. It's neat to see how it keeps virtual worlds consistent over time.",
+    "source_label": "Hugging Face Papers",
+    "source_url": "https://huggingface.co/papers/2612.37697",
+    "engine": "gemini-2-pass-loop"
+  },
+  {
     "loop_number": 230,
     "updated_at": "2026-12-23T14:40:00Z",
     "category": "AI Agents",
@@ -287,16 +297,6 @@
     "builder_note": "Language model agents designed custom chip placement tools from scratch that beat commercial software. It's wild to watch agents handle complex engineering tasks.",
     "source_label": "arXiv · cs.LG",
     "source_url": "https://arxiv.org/abs/2612.35488v1",
-    "engine": "gemini-2-pass-loop"
-  },
-  {
-    "loop_number": 201,
-    "updated_at": "2026-12-22T08:43:07Z",
-    "category": "AI Models",
-    "headline": "Directly edit model weights to decide when it should think",
-    "builder_note": "It tweaks a model's internal weights to choose when to reason, saving tokens and costs while keeping high accuracy.",
-    "source_label": "Hugging Face Papers",
-    "source_url": "https://huggingface.co/papers/2612.35187",
     "engine": "gemini-2-pass-loop"
   }
 ]
