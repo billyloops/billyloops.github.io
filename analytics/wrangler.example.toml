@@ -1,14 +1,44 @@
-name = "billyloops-counts"
+# An omitted --env has no database, trigger or public endpoint.
+name = "billyloops-counts-local"
 main = "worker.mjs"
 compatibility_date = "2026-02-01"
+workers_dev = false
+preview_urls = false
 
 [observability]
 enabled = false
 
-[triggers]
-crons = ["12 0 * * *"]
+[env.production]
+name = "billyloops-counts"
+workers_dev = true
+preview_urls = false
 
-[[d1_databases]]
+[env.production.vars]
+COLLECTION = "disabled"
+
+[env.production.observability]
+enabled = false
+
+[env.production.triggers]
+crons = ["0 0 * * *"]
+
+[[env.production.d1_databases]]
 binding = "DB"
 database_name = "billyloops-counts"
 database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+[env.staging]
+name = "billyloops-counts-staging"
+workers_dev = true
+preview_urls = false
+
+[env.staging.observability]
+enabled = false
+
+[env.staging.triggers]
+crons = ["0 * * * *"]
+
+[[env.staging.d1_databases]]
+binding = "STAGING_DB"
+database_name = "billyloops-counts-staging"
+database_id = "REPLACE_WITH_STAGING_D1_DATABASE_ID"
