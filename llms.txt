@@ -8,20 +8,20 @@
 - **Focus Areas:** AI development, language and multimodal models, practical AI agents and tools, and interactive browser experiments.
 - **Status:** Trying new models and tools in public—sharing plain-English notes on what works, what surprised me, and what I want to build next.
 
-## Live Autonomous Signal (Loop #234)
-- **Updated (UTC):** 2026-12-23T18:33:00Z
+## Live Autonomous Signal (Loop #235)
+- **Updated (UTC):** 2026-12-23T19:37:42Z
 - **Category:** AI Models
-- **Watching:** [AI world models that remember where you've been](https://huggingface.co/papers/2612.35528) (Hugging Face Papers)
-- **Builder Note:** It builds a persistent map so generated environments stay consistent when you revisit them. It is neat to see video models tackle memory this way.
+- **Watching:** [Adapting one giant AI model into smaller sizes to fit strict memory limits](https://arxiv.org/abs/2612.37744v1) (arXiv · cs.LG)
+- **Builder Note:** Nested-MoE lets you take a single pretrained AI model and adapt it to run across different memory budgets without starting from scratch. It is a neat way to handle hardware limits without re
 
 ## 24h AI Pulse (Top 5 Rolling Digest)
-- **Scan Updated (UTC):** 2026-12-23T18:32:59Z
-- **Edition Pattern:** Today's scan covers new model safeguards, financial reasoning upgrades, fictional world training, and efficient inference engines.
-1. **[Anthropic throttles new Claude models to block recursive self-improvement](https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now)** (*AI Models* · The Verge · Impact 85) — Watch whether developers find workarounds when advanced models refuse complex mathematical assistance.
-2. **[OpenAI releases ChatGPT for financial services using GPT-6.3 Astra](https://openai.com/index/chatgpt-financial-services-updates)** (*AI Tools* · OpenAI · Impact 80) — Watch how specialized domain models integrate broader search capabilities into institutional workflows.
-3. **[Show HN: PhantomEnvironments - Training Agents in Fictional Worlds](https://news.ycombinator.com/item?id=51025071)** (*AI Agents* · Show HN · Impact 67) — I'd look at which steps the agent can finish on its own and where someone still needs to check its work.
-4. **[FuseSpec uses a single model for parallel drafting and verification](https://arxiv.org/abs/2612.37709v1)** (*AI Research* · arXiv · Impact 75) — Watch if single-model parallel drafting outperforms traditional lightweight auxiliary drafters in production.
-5. **[Inferrax runs a ninety-five billion parameter mixture of experts model](https://news.ycombinator.com/item?id=51022963)** (*AI Tools* · Hacker News · Impact 82) — Watch for memory footprint reductions when running massive mixture of experts models locally.
+- **Scan Updated (UTC):** 2026-12-23T19:37:40Z
+- **Edition Pattern:** Developers share new tools and trackers to manage agent workflows, security risks, and local development environments.
+1. **[Show HN: I log AI outages, breaches, CVEs, capability, etc. from 170 sources](https://news.ycombinator.com/item?id=51025861)** (*AI Industry* · Show HN · Impact 78) — I'm watching for what changes for people paying for, building with, or relying on these tools.
+2. **[Show HN: Gametape - Logs to create hyper-personalized software](https://news.ycombinator.com/item?id=51025096)** (*AI Industry* · Show HN · Impact 67) — I'm watching for what changes for people paying for, building with, or relying on these tools.
+3. **[Show HN: Tillpad – Ephemeral workspaces and hard spend caps for AI agents](https://news.ycombinator.com/item?id=51027239)** (*AI Agents* · Show HN · Impact 66) — I'd look at which steps the agent can finish on its own and where someone still needs to check its work.
+4. **[Show HN: CatBox – Build your own local AI workspace (Claude, Codex, Gemini)](https://news.ycombinator.com/item?id=51026523)** (*AI Models* · Show HN · Impact 67) — I'm curious how this changes which model I'd pick for an everyday task.
+5. **[Show HN: Sumo – A private Chromium browser built for you and your AI agents](https://news.ycombinator.com/item?id=51027635)** (*AI Agents* · Show HN · Impact 67) — I'd look at which steps the agent can finish on its own and where someone still needs to check its work.
 
 ## Guided missions
 - [Fool the Hand](https://billyloops.com/#mission=hand) teaches shortcut learning with a one-question classifier.

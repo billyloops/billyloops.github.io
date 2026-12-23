@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-23T19:37:40Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Show HN: I log AI outages, breaches, CVEs, capability, etc. from 170 sources",
+          "what_happened": "Show HN: I log AI outages, breaches, CVEs, capability, etc. from 170 sources.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Show HN",
+          "lab_prompt": "As teams respond to i log AI outages, breaches, CVEs, capability, etc. from 170 sources, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 78,
+          "source_url": "https://news.ycombinator.com/item?id=51025861",
+          "published_at": "2026-12-23T17:11:26Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Show HN: Gametape - Logs to create hyper-personalized software",
+          "what_happened": "I'm Arnav - I run a startup called Morphik.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Show HN",
+          "lab_prompt": "As teams respond to show HN: Gametape - Logs to create hyper-personalized software, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 67,
+          "source_url": "https://news.ycombinator.com/item?id=51025096",
+          "published_at": "2026-12-23T16:17:54Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Show HN: Tillpad – Ephemeral workspaces and hard spend caps for AI agents",
+          "what_happened": "Show HN: Tillpad – Ephemeral workspaces and hard spend caps for AI agents.",
+          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+          "source_name": "Show HN",
+          "lab_prompt": "When an AI agent works on ephemeral workspaces and hard spend caps for AI agents, it still needs",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 66,
+          "source_url": "https://news.ycombinator.com/item?id=51027239",
+          "published_at": "2026-12-23T18:53:34Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Show HN: CatBox – Build your own local AI workspace (Claude, Codex, Gemini)",
+          "what_happened": "Show HN: CatBox – Build your own local AI workspace (Claude, Codex, Gemini).",
+          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
+          "source_name": "Show HN",
+          "lab_prompt": "When a language model handles build your own local AI workspace (Claude, Codex, Gemini), the next token depends on",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 67,
+          "source_url": "https://news.ycombinator.com/item?id=51026523",
+          "published_at": "2026-12-23T18:02:10Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Show HN: Sumo – A private Chromium browser built for you and your AI agents",
+          "what_happened": "Show HN: Sumo – A private Chromium browser built for you and your AI agents.",
+          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+          "source_name": "Show HN",
+          "lab_prompt": "When an AI agent works on a private Chromium browser built for you and your AI agents, it still needs",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 67,
+          "source_url": "https://news.ycombinator.com/item?id=51027635",
+          "published_at": "2026-12-23T19:20:12Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-23T18:32:59Z",
       "stories": [
         {
@@ -10,6 +80,14 @@
           "why_it_matters": "Watch whether developers find workarounds when advanced models refuse complex mathematical assistance.",
           "source_name": "The Verge",
           "lab_prompt": "explore how model safeguards restrict math problem solving by analyzing",
+          "media": {
+            "page": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
+            "slides": [
+              {
+                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/STKS537_AI_MATH_7.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
+              }
+            ]
+          },
           "category": "AI Models",
           "accent": "cobalt",
           "impact_score": 85,
@@ -62,6 +140,23 @@
           "why_it_matters": "Watch for memory footprint reductions when running massive mixture of experts models locally.",
           "source_name": "Hacker News",
           "lab_prompt": "optimize large mixture of experts model memory consumption using rust by",
+          "media": {
+            "page": "https://github.com/erfanzar/inferrex",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/erfanzar/inferrex/HEAD/docs/speedup-light.gif"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/erfanzar/inferrex/HEAD/docs/pipeline-light.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/erfanzar/inferrex/HEAD/docs/memory-light.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/erfanzar/inferrex/HEAD/docs/hud-dark.gif"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 82,
@@ -9804,107 +9899,6 @@
           "impact_score": 66,
           "source_url": "https://www.theverge.com/ai-artificial-intelligence/1058421/anthropic-claude-quick-write-dictation",
           "published_at": "2026-12-17T18:12:25Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-18T11:26:36Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: AI Code Review – open-source PR reviewer where a verifier argues back",
-          "what_happened": "A self-hosted PR reviewer for GitHub and Bitbucket.",
-          "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to open-source PR reviewer where a verifier argues back, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50946214",
-          "published_at": "2026-12-18T02:37:38Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Show HN: Extracting the Library of Congress' Newspapers",
-          "what_happened": "Show HN: Extracting the Library of Congress' Newspapers.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to show HN: Extracting the Library of Congress' Newspapers, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50949810",
-          "published_at": "2026-12-18T11:05:17Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Add long-term agent memory using minimal RAM",
-          "what_happened": "A developer published a Go port of Hindsight designed to provide long-term memory for artificial intelligence agents using 70 megabytes of RAM.",
-          "why_it_matters": "Watch whether lightweight memory ports enable more efficient local agent deployment on resource-constrained hardware.",
-          "source_name": "Show HN",
-          "lab_prompt": "Store this user preference in long-term agent memory and retrieve it during the next",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 65,
-          "source_url": "https://news.ycombinator.com/item?id=50949571",
-          "published_at": "2026-12-18T10:38:57Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Play self-hosted chess with local coaching",
-          "what_happened": "A Show HN submission introduced Patzer, a self-hosted chess platform featuring an artificial intelligence coach powered by local Ollama models.",
-          "why_it_matters": "Watch for the adoption of self-hosted gaming environments utilizing localized models for real-time strategic coaching.",
-          "source_name": "Show HN",
-          "lab_prompt": "Analyze this chess board state and explain the best tactical move using local",
-          "media": {
-            "page": "https://github.com/SikamikanikoBG/patzer",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/SikamikanikoBG/patzer/HEAD/docs/screenshots/analyzer.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/SikamikanikoBG/patzer/HEAD/docs/screenshots/profile.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/SikamikanikoBG/patzer/HEAD/docs/screenshots/home.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/SikamikanikoBG/patzer/HEAD/docs/screenshots/players.png"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 60,
-          "source_url": "https://news.ycombinator.com/item?id=50946799",
-          "published_at": "2026-12-18T03:59:41Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Generate 3D models for agents without Blender",
-          "what_happened": "A creator released CodeSculpt, a lightweight 3D modeling alternative designed specifically for artificial intelligence agents that operates within 4.6 megabytes.",
-          "why_it_matters": "Watch if lightweight spatial tools make it easier for automated agents to generate 3D assets without heavy software dependencies.",
-          "source_name": "Show HN",
-          "lab_prompt": "Write a lightweight 3D model script for the autonomous agent using the minimalist",
-          "media": {
-            "page": "https://github.com/AmChuri/codesculpt",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/AmChuri/codesculpt/main/assets/banner-light.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/AmChuri/codesculpt/main/assets/demo.gif"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/AmChuri/codesculpt/main/assets/readme-scene-light.png"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 65,
-          "source_url": "https://news.ycombinator.com/item?id=50948762",
-          "published_at": "2026-12-18T08:59:11Z"
         }
       ]
     }
