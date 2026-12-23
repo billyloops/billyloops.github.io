@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-23T09:39:26Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Provide dependency diffs to coding agents",
+          "what_happened": "Medad released Truediff to feed full dependency diffs to coding agents. It uncovers breaking changes and malicious code hidden inside small version bumps.",
+          "why_it_matters": "Watch if coding agents successfully spot hidden dependency vulnerabilities before deployment.",
+          "source_name": "Show HN",
+          "lab_prompt": "Analyze this dependency upgrade diff to identify hidden breaking changes or security risks in",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=51014124",
+          "published_at": "2026-12-22T21:40:07Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Run local scam detection with Gemini Nano",
+          "what_happened": "A developer launched Scam Shield, a Chrome extension that warns users about social engineering pages. It runs entirely on-device using built-in Gemini Nano for privacy.",
+          "why_it_matters": "Local execution lets developers build privacy-first browser extensions without external API calls.",
+          "source_name": "Show HN",
+          "lab_prompt": "Examine this webpage text for subtle social engineering tactics and write a scam warning message for",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=51014305",
+          "published_at": "2026-12-22T21:50:47Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Investigating Pangram's false positives and building my own AI detector",
+          "what_happened": "Comments.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Lobsters AI",
+          "lab_prompt": "As teams respond to investigating Pangram's false positives and building my own AI detector, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 76,
+          "source_url": "https://www.xda-developers.com/spent-three-months-investigating-pangram-building-own-ai-detector/",
+          "published_at": "2026-12-22T10:13:44Z"
+        },
+        {
+          "rank": 4,
+          "headline": "tufazip: Learning to Compress a Billion Bytes of Wikipedia",
+          "what_happened": "Comments.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Lobsters AI",
+          "lab_prompt": "As teams respond to tufazip: Learning to Compress a Billion Bytes of Wikipedia, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 66,
+          "source_url": "https://tufalabs.ai/research/tufazip/",
+          "published_at": "2026-12-22T22:25:31Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Proofs and Prompts",
+          "what_happened": "Comments.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Lobsters AI",
+          "lab_prompt": "As teams respond to proofs and Prompts, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 66,
+          "source_url": "https://proofsandprompts.com/",
+          "published_at": "2026-12-22T16:44:21Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-23T08:43:47Z",
       "stories": [
         {
@@ -9908,108 +9978,6 @@
           "impact_score": 66,
           "source_url": "https://news.ycombinator.com/item?id=50941442",
           "published_at": "2026-12-17T19:45:40Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-18T00:30:32Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Mistral releases two smaller open-weight models",
-          "what_happened": "French startup Mistral released two new smaller, highly capable open-weight models that reportedly rival Chinese competitors on performance and efficiency.",
-          "why_it_matters": "Watch for how these efficient open-weight models perform in local developer workflows.",
-          "source_name": "TechCrunch",
-          "lab_prompt": "compare the efficiency and performance of Mistral's new open-weight models against",
-          "media": {
-            "page": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/",
-            "slides": [
-              {
-                "url": "https://techcrunch.com/wp-content/uploads/2026/03/GettyImages-2264771189.jpg?resize=1200,800"
-              }
-            ]
-          },
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 85,
-          "source_url": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/",
-          "published_at": "2026-12-17T18:29:37Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Claude desktop app adds quick write dictation beta",
-          "what_happened": "A new quick write beta feature in the Claude desktop app lets users have the AI type text as they speak directly into other apps across Windows, Mac, and Linux.",
-          "why_it_matters": "Text entry workflows change as dictation integrates directly into external apps and websites.",
-          "source_name": "The Verge",
-          "lab_prompt": "test dictating text directly into an external application using the Claude desktop app by",
-          "media": {
-            "page": "https://www.theverge.com/ai-artificial-intelligence/1058421/anthropic-claude-quick-write-dictation",
-            "slides": [
-              {
-                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/claude-quick-write-beta.jpg?quality=90&strip=all&crop=0%2C3.4613147178592%2C100%2C93.077370564282&w=1200"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 80,
-          "source_url": "https://www.theverge.com/ai-artificial-intelligence/1058421/anthropic-claude-quick-write-dictation",
-          "published_at": "2026-12-17T18:12:25Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Google introduces EmbeddingGemma for biomedicine search",
-          "what_happened": "Google introduced EmbeddingGemma for biomedicine, enabling private, multimodal search and classification across text, images, and single-cell data.",
-          "why_it_matters": "Developers can now build private multimodal biomedical search tools across diverse data types.",
-          "source_name": "Google AI",
-          "lab_prompt": "classify single-cell data and medical images privately using the new EmbeddingGemma model by",
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 82,
-          "source_url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
-          "published_at": "2026-12-17T17:00:00Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Lovable expands vibe-coding to native mobile apps",
-          "what_happened": "The AI app builder Lovable is expanding beyond web apps to help users create, test, and submit native mobile apps to Apple and Google app stores.",
-          "why_it_matters": "Watch for how AI builders streamline the end-to-end submission process for native mobile apps.",
-          "source_name": "TechCrunch",
-          "lab_prompt": "generate and test a native mobile application ready for app store submission by",
-          "media": {
-            "page": "https://techcrunch.com/2026/12/17/lovable-now-lets-you-vibe-code-native-ios-and-android-apps/",
-            "slides": [
-              {
-                "url": "https://techcrunch.com/wp-content/uploads/2018/02/tc-backlight-e1689786273147.png?w=1200"
-              }
-            ]
-          },
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 88,
-          "source_url": "https://techcrunch.com/2026/12/17/lovable-now-lets-you-vibe-code-native-ios-and-android-apps/",
-          "published_at": "2026-12-17T18:09:35Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Meta makes Muse voice interaction model available",
-          "what_happened": "TechCrunch reported that Meta's Muse voice interaction model is now available to developers to power voice features in their own applications.",
-          "why_it_matters": "Developers can integrate native voice interaction capabilities directly into their software products.",
-          "source_name": "TechCrunch",
-          "lab_prompt": "implement voice interactions in an application using the newly available Muse model by",
-          "media": {
-            "page": "https://techcrunch.com/2026/12/17/metas-muse-wants-to-be-the-voice-of-your-app/",
-            "slides": [
-              {
-                "url": "https://techcrunch.com/wp-content/uploads/2026/09/muse-ai-meta.jpg?w=1200"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 81,
-          "source_url": "https://techcrunch.com/2026/12/17/metas-muse-wants-to-be-the-voice-of-your-app/",
-          "published_at": "2026-12-17T18:00:31Z"
         }
       ]
     }
