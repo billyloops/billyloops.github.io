@@ -2302,10 +2302,19 @@ header#top.el-nav {
   color: var(--el-muted);
 }
 
-.el-email-form {
+.el-email-form,
+.el-loop-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   width: 100%;
+  justify-content: flex-start;
+}
+
+@media (min-width: 780px) {
+  .el-loop-actions {
+    justify-content: flex-end;
+  }
 }
 
 .el-email-input {
@@ -2426,28 +2435,16 @@ dialog.el-dialog::backdrop {
   color: var(--el-muted);
 }
 
-.el-tip-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+.el-support-actions {
+  display: flex;
+  flex-direction: column;
   gap: 8px;
 }
 
-.el-tip-btn {
-  padding: 12px 8px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.055);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #ffffff;
-  font-size: 14px;
-  font-weight: 800;
-  transition: background 0.15s ease, border-color 0.15s ease;
-}
-
-.el-tip-btn:hover,
-.el-tip-btn.featured {
-  background: rgba(34, 211, 238, 0.18);
-  border-color: rgba(34, 211, 238, 0.5);
-  color: #a5f3fc;
+.el-support-actions .el-btn {
+  width: 100%;
+  justify-content: center;
+  padding: 10px 14px;
 }
 
 .el-confetti-canvas {

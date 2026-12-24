@@ -281,12 +281,11 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
         if (pressedOutside && outside(e)) supportModal.close();
       });
     }
-    supportModal.querySelectorAll('.el-tip-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        ping?.(3, true);
-        supportModal.close();
-        notify(`Thanks! ${btn.dataset.tip} reader tip preview selected.`);
-      });
+    by('supportShareBtn')?.addEventListener('click', async () => {
+      ping?.(3, true);
+      const copied = await copyText('https://billyloops.com/');
+      supportModal.close();
+      notify(copied ? 'Copied billyloops.com — thanks for sharing!' : 'Share https://billyloops.com/');
     });
   }
 
@@ -1302,18 +1301,19 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
 
       const toolsHtml = (pb.tools_i_tested || [])
         .map((tool) => {
-          const isPlaceholder = !tool.url_placeholder || !/^https:\/\//.test(tool.url_placeholder);
-          const tag = tool.affiliate_slot
-            ? '<span class="el-pill amber">Affiliate Slot</span>'
-            : '<span class="el-pill emerald">Free / Tested</span>';
-          const action = isPlaceholder
-            ? '<span style="font-size:11px;color:#94a3b8">Link ready for affiliate launch</span>'
-            : `<a class="el-link-btn" href="${escapeHtml(tool.url_placeholder)}" target="_blank" rel="noopener noreferrer">Open tool ↗</a>`;
+          const toolUrl = typeof tool.url === 'string' ? tool.url.trim() : '';
+          const hasValidUrl = /^https:\/\//.test(toolUrl);
+          const badgeLabel = typeof tool.badge === 'string' && tool.badge.trim() ? tool.badge.trim() : 'Tested Pick';
+          const pillTone = badgeLabel.toLowerCase() === 'optional' ? 'blue' : 'emerald';
+          const tag = `<span class="el-pill ${pillTone}">${escapeHtml(badgeLabel)}</span>`;
+          const action = hasValidUrl
+            ? `<div style="margin-top:5px"><a class="el-link-btn" href="${escapeHtml(toolUrl)}" target="_blank" rel="noopener noreferrer">Open tool ↗</a></div>`
+            : '';
           return (
             `<div class="el-tested-item">` +
             `<div class="el-tested-item-head"><strong>${escapeHtml(tool.name)}</strong>${tag}</div>` +
             `<p>${escapeHtml(tool.verdict)}</p>` +
-            `<div style="margin-top:5px">${action}</div>` +
+            action +
             `</div>`
           );
         })
@@ -1361,22 +1361,18 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
       if (!res.ok) return;
       const data = await res.json();
       allPlaybooks = Array.isArray(data?.playbooks) ? data.playbooks : [];
-      if (playbooksDisclosure && data?.affiliate_disclosure) {
-        playbooksDisclosure.textContent = data.affiliate_disclosure;
+      const disclosure = data?.disclosure || data?.affiliate_disclosure;
+      if (playbooksDisclosure && disclosure) {
+        playbooksDisclosure.textContent = disclosure;
       }
       renderPlaybooks();
     } catch {}
   }
 
-  // --- BAND 6: DAILY LOOP EMAIL SIGNUP ---
-  const emailForm = by('emailSignupForm');
-  const emailInput = by('emailInput');
-  emailForm?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    if (!emailInput?.value.trim()) return;
-    ping?.(4, true);
-    notify("✅ You're on the Daily Loop preview list!");
-    emailInput.value = '';
+  // --- STAY IN THE LOOP SHARE ACTION ---
+  by('copySiteLinkBtn')?.addEventListener('click', async () => {
+    ping?.(3, true);
+    notify((await copyText('https://billyloops.com/')) ? 'Copied billyloops.com!' : 'https://billyloops.com/');
   });
 
   // Boot async JSON hydration
