@@ -57,9 +57,9 @@
     <meta name="theme-color" content="#0b0d12" />
     <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/fraunces-italic-subset.ttf?v=play1" as="font" type="font/ttf" crossorigin />
-    <link rel="modulepreload" href="assets/main.js?v=billy1" />
+    <link rel="modulepreload" href="assets/main.js?v=billy3" />
     <link rel="modulepreload" href="assets/studio.js?v=animatedhero1" />
-    <link rel="modulepreload" href="assets/everyday-loop.js?v=billy1" />
+    <link rel="modulepreload" href="assets/everyday-loop.js?v=billy3" />
     <link rel="modulepreload" href="assets/loop-art.js?v=cobalt1" />
     <link rel="modulepreload" href="assets/palm-loop.js?v=palm1" />
     <link rel="modulepreload" href="assets/quick-labs.js?v=missions4" />
@@ -95,7 +95,7 @@
     <link rel="stylesheet" href="assets/wave.css?v=2" />
     <link rel="stylesheet" href="assets/wave-two.css?v=1" />
     <link rel="stylesheet" href="assets/mission-cards.css?v=1" />
-    <link rel="stylesheet" href="assets/everyday-loop.css?v=billy2" />
+    <link rel="stylesheet" href="assets/everyday-loop.css?v=billy3" />
   </head>
   <body class="el-rebrand">
     <svg aria-hidden="true" width="0" height="0" style="position: absolute">
@@ -251,14 +251,30 @@
             <div>
               <div class="el-bio-row">
                 <span class="el-billy-stage" id="heroBillyStage">
+                  <video
+                    id="heroBillyVideo"
+                    class="el-billy-video"
+                    src="assets/character/billy-live.mp4"
+                    poster="assets/character/billy-live-poster.webp"
+                    width="192"
+                    height="192"
+                    loop
+                    muted
+                    playsinline
+                    disablepictureinpicture
+                    disableremoteplayback
+                    preload="auto"
+                    aria-label="Billy Loops waving warmly"
+                  ></video>
                   <img
                     id="heroBillyImg"
                     src="assets/character/friendly-wave.png"
-                    alt="Billy Loops waving"
-                    width="196"
-                    height="179"
-                    fetchpriority="high"
+                    alt=""
+                    width="192"
+                    height="175"
+                    aria-hidden="true"
                     class="el-billy-pose"
+                    hidden
                   />
                 </span>
                 <div>
@@ -1947,6 +1963,6 @@
     </dialog>
 
     <div id="toast" role="status" aria-live="polite" class="toast"></div>
-    <script type="module" src="assets/main.js?v=billy1"></script>
+    <script type="module" src="assets/main.js?v=billy3"></script>
   </body>
 </html>

@@ -170,11 +170,30 @@ function renderInlineReaction(won, innerHtml) {
 export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, notify }) {
   const by = (id) => document.getElementById(id);
 
-  // --- VEO HERO AMBIENT VIDEO (OPTION 1) ---
+  // --- VEO HERO AMBIENT VIDEO & BILLY LIVE PORTRAIT ---
   const heroVideo = by('heroAmbientVideo');
+  const heroBillyVideo = by('heroBillyVideo');
   const motionToggleBtn = by('motionToggleBtn');
   const motionIcon = by('motionIcon');
   const prefsMotion = by('motionToggle');
+
+  function syncLoopingVideo(videoEl, active) {
+    if (!videoEl) return;
+    if (!active || navigator.connection?.saveData) {
+      videoEl.pause();
+      return;
+    }
+    videoEl.defaultMuted = true;
+    videoEl.muted = true;
+    videoEl.playsInline = true;
+    videoEl.loop = true;
+    if (!videoEl.getAttribute('src') && videoEl.dataset.src) {
+      videoEl.src = videoEl.dataset.src;
+    }
+    if (videoEl.paused) {
+      videoEl.play().catch(() => {});
+    }
+  }
 
   function syncHeroVideo() {
     const active = motionAllowed() && !document.hidden;
@@ -183,32 +202,21 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
       motionToggleBtn.setAttribute('aria-pressed', String(!motionAllowed()));
       motionToggleBtn.title = motionAllowed() ? 'Pause ambient hero motion' : 'Resume ambient hero motion';
     }
-    if (!heroVideo) return;
-    if (!active || navigator.connection?.saveData) {
-      heroVideo.pause();
-      return;
-    }
-    heroVideo.defaultMuted = true;
-    heroVideo.muted = true;
-    heroVideo.playsInline = true;
-    heroVideo.loop = true;
-    if (!heroVideo.getAttribute('src') && heroVideo.dataset.src) {
-      heroVideo.src = heroVideo.dataset.src;
-    }
-    if (heroVideo.paused) {
-      heroVideo.play().catch(() => {});
-    }
+    syncLoopingVideo(heroVideo, active);
+    syncLoopingVideo(heroBillyVideo, active);
   }
 
-  heroVideo?.addEventListener('loadeddata', () => {
-    if (motionAllowed() && !document.hidden && heroVideo.paused) {
-      heroVideo.play().catch(() => {});
-    }
-  });
-  heroVideo?.addEventListener('canplay', () => {
-    if (motionAllowed() && !document.hidden && heroVideo.paused) {
-      heroVideo.play().catch(() => {});
-    }
+  [heroVideo, heroBillyVideo].forEach((videoEl) => {
+    videoEl?.addEventListener('loadeddata', () => {
+      if (motionAllowed() && !document.hidden && !navigator.connection?.saveData && videoEl.paused) {
+        videoEl.play().catch(() => {});
+      }
+    });
+    videoEl?.addEventListener('canplay', () => {
+      if (motionAllowed() && !document.hidden && !navigator.connection?.saveData && videoEl.paused) {
+        videoEl.play().catch(() => {});
+      }
+    });
   });
 
   if (motionToggleBtn && prefsMotion) {
@@ -245,31 +253,24 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
   }
   setTimeout(syncSfxButton, 120);
 
-  // --- BILLY EXPRESSION SWAPPING & SUBTLE ANIMATION ---
+  // --- BILLY LIVE PORTRAIT & CHALLENGE REACTION OVERLAY ---
   const heroBillyStage = by('heroBillyStage');
   const heroBillyImg = by('heroBillyImg');
-
-  function triggerBillyWave() {
-    if (!heroBillyStage || !heroBillyImg || !motionAllowed()) return;
-    heroBillyStage.classList.remove('is-waving');
-    void heroBillyImg.offsetWidth;
-    heroBillyStage.classList.add('is-waving');
-  }
-
-  if (heroBillyStage && heroBillyImg) {
-    heroBillyStage.addEventListener('click', triggerBillyWave);
-    heroBillyImg.addEventListener('animationend', (event) => {
-      const name = event.animation?.animationName || event.animationName;
-      if (name === 'elBillyWave') {
-        heroBillyStage.classList.remove('is-waving');
-      }
-    });
-  }
+  let billyPoseTimer = null;
 
   function setBillyPose(pose) {
     if (!heroBillyImg || !POSES[pose]) return;
+    clearTimeout(billyPoseTimer);
+    if (pose === 'wave' || !heroBillyVideo) {
+      heroBillyImg.hidden = Boolean(heroBillyVideo);
+      if (!heroBillyVideo) heroBillyImg.src = POSES[pose];
+      return;
+    }
     heroBillyImg.src = POSES[pose];
-    triggerBillyWave();
+    heroBillyImg.hidden = false;
+    billyPoseTimer = setTimeout(() => {
+      heroBillyImg.hidden = true;
+    }, 3400);
   }
 
   // --- NATIVE SUPPORT DIALOG (with light-dismiss fallback for Safari) ---
