@@ -1,0 +1,62 @@
+name: Generate Billy Live Portrait Video
+
+on:
+  workflow_dispatch:
+    inputs:
+      duration:
+        description: "Clip duration (3s-10s)"
+        required: false
+        default: "6s"
+      resolution:
+        description: "Output resolution (360p, 720p, 1080p)"
+        required: false
+        default: "720p"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: generate-billy-video
+  cancel-in-progress: false
+
+jobs:
+  generate-billy-video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Ensure ffmpeg is available
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+
+      - name: Generate Billy seamless live portrait video via Gemini Omni 1.2 Flash
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          BILLY_VIDEO_DURATION: ${{ github.event.inputs.duration || '6s' }}
+          BILLY_VIDEO_RESOLUTION: ${{ github.event.inputs.resolution || '720p' }}
+        run: python3 scripts/generate_billy_video.py
+
+      - name: Commit generated Billy video and poster
+        run: |
+          git config user.name "billyloops"
+          git config user.email "billy@billyloops.com"
+          git add assets/character/billy-live.mp4 assets/character/billy-live-poster.webp
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "feat(hero): add Gemini Omni seamless live portrait video of Billy"
+          git pull --rebase origin main
+          git push origin main

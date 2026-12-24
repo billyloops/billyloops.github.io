@@ -173,9 +173,15 @@ def encode_web_portrait(raw_mp4: bytes, out_mp4: Path, out_poster: Path) -> None
 
 
 def main() -> int:
-    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    api_key = (
+        os.environ.get("GEMINI_PAID_KEY")
+        or os.environ.get("GEMINI_VIDEO_KEY")
+        or os.environ.get("BILLY_GEMINI_API_KEY")
+        or os.environ.get("GEMINI_API_KEY")
+        or ""
+    ).strip()
     if not api_key:
-        print("Error: GEMINI_API_KEY environment variable is required.", file=sys.stderr)
+        print("Error: GEMINI_PAID_KEY, GEMINI_VIDEO_KEY, or GEMINI_API_KEY is required.", file=sys.stderr)
         return 1
     if not KEYFRAME.exists():
         print(f"Error: Missing studio keyframe at {KEYFRAME}", file=sys.stderr)
