@@ -73,12 +73,17 @@ test('only Billy Loops contact destinations appear in the UI and public metadata
   assert.deepEqual(agent.contact, {x, handle: '@billyloopsdev', email});
   const links = tags(markup, 'a').map(t => attr(t, 'href')).filter(Boolean);
   assert.ok(links.includes(x) && links.some(url => url.split('?')[0] === 'mailto:' + email));
+  const echoTide = 'https://echo-tide-07-flight-m4nz.billy-cfpg.chatgpt.site';
+  const gameLinks = new Set([
+    ...['arctic', 'whiteout', 'mirror', 'ace'].map(mission => echoTide + '/flight?play=' + mission),
+    echoTide + '/assets/preview/echo-tide.mp4',
+  ]);
   for (const link of links) {
     const url = new URL(link, home);
     if (url.protocol === 'mailto:') assert.equal(url.pathname, email);
     else if (url.origin !== new URL(home).origin) {
-      // Only the exact product URL is a valid classroom resource.
-      if (link === lessonUrl) continue;
+      // Allow the exact classroom product and the official Echo Tide launch links.
+      if (link === lessonUrl || gameLinks.has(link)) continue;
       assert.ok([x, 'https://x.com/intent/tweet', 'https://arxiv.org/list/cs.AI/recent'].includes(url.origin + url.pathname), link);
     }
   }
