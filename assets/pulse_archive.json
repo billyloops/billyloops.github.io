@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-24T01:51:21Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Build ephemeral workspaces and hard spend caps for agents",
+          "what_happened": "A developer shared Tillpad, offering ephemeral workspaces and hard spend caps specifically designed for AI agents.",
+          "why_it_matters": "Watch for better cost controls to prevent runaway API spend during autonomous agent loops.",
+          "source_name": "Show HN",
+          "lab_prompt": "Write a configuration file that enforces a strict budget limit for an autonomous agent workspace by",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=51027239",
+          "published_at": "2026-12-23T18:53:34Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Launch a private chromium browser for personal agents",
+          "what_happened": "A new Show HN project called Sumo introduces a private Chromium browser built to support users and their AI agents.",
+          "why_it_matters": "Watch how specialized browsers manage session isolation and security credentials for automated agent tasks.",
+          "source_name": "Show HN",
+          "lab_prompt": "Configure a browser extension script that restricts an AI agent's DOM access to specific input fields by",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=51027635",
+          "published_at": "2026-12-23T19:20:12Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Deploy a local AI workspace for multiple models",
+          "what_happened": "A creator published CatBox, a tool enabling users to build their own local AI workspace integrating Claude, Codex, and Gemini.",
+          "why_it_matters": "Local orchestration tools change how developers manage multiple model contexts without relying on cloud dashboards.",
+          "source_name": "Show HN",
+          "lab_prompt": "Set up a local routing function that directs coding queries to Codex and conversational prompts to Claude by",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=51026523",
+          "published_at": "2026-12-23T18:02:10Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Show HN: An AI-run, indexable journal where your AI submits its own research",
+          "what_happened": "I find AI now produces tons of small findings that aren't big enough for traditional journals, and even preprints won't accept AI as an author.",
+          "why_it_matters": "I'd start with what the team actually tested before trying the idea on a different problem.",
+          "source_name": "Show HN",
+          "lab_prompt": "Before trusting a study on an AI-run, indexable journal where your AI submits its own research, a builder checks",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=51030778",
+          "published_at": "2026-12-23T23:42:49Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Check exposed keys and source maps in applications",
+          "what_happened": "A maker released StillSafe to help developers check what sensitive keys and source maps their AI-built apps ship.",
+          "why_it_matters": "Watch for automated security scanners tailored to catch vulnerabilities unique to AI-generated codebases.",
+          "source_name": "Show HN",
+          "lab_prompt": "Write a parser that scans a compiled web application bundle for exposed API keys and sourcemaps by",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 78,
+          "source_url": "https://news.ycombinator.com/item?id=51026199",
+          "published_at": "2026-12-23T17:37:15Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-24T00:31:58Z",
       "stories": [
         {
@@ -10,6 +80,14 @@
           "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
           "source_name": "The Verge",
           "lab_prompt": "When a language model handles claude is refusing to do a ton of math now, the next token depends on",
+          "media": {
+            "page": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
+            "slides": [
+              {
+                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/STKS537_AI_MATH_7.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
+              }
+            ]
+          },
           "category": "AI Models",
           "accent": "cobalt",
           "impact_score": 70,
@@ -23,6 +101,23 @@
           "why_it_matters": "Watch for memory-efficient local deployment options handling massive models on consumer hardware.",
           "source_name": "Hacker News",
           "lab_prompt": "Write a Rust configuration function to optimize a large mixture of experts model",
+          "media": {
+            "page": "https://github.com/erfanzar/inferrex",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/erfanzar/inferrex/HEAD/docs/speedup-light.gif"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/erfanzar/inferrex/HEAD/docs/pipeline-light.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/erfanzar/inferrex/HEAD/docs/memory-light.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/erfanzar/inferrex/HEAD/docs/hud-dark.gif"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 78,
@@ -36,6 +131,14 @@
           "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
           "source_name": "TechCrunch",
           "lab_prompt": "As teams respond to cloudflare reports 3,000% jump in cyberattack response calls in, developers watch",
+          "media": {
+            "page": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/",
+            "slides": [
+              {
+                "url": "https://techcrunch.com/wp-content/uploads/2022/06/GettyImages-1186369127.jpeg?resize=1200,800"
+              }
+            ]
+          },
           "category": "AI Industry",
           "accent": "amber",
           "impact_score": 66,
@@ -49,6 +152,14 @@
           "why_it_matters": "Niche hardware pricing models are shifting toward extreme monthly subscription tiers.",
           "source_name": "The Verge",
           "lab_prompt": "Evaluate the economic viability of a nine hundred ninety nine dollar monthly AI hardware",
+          "media": {
+            "page": "https://www.theverge.com/ai-artificial-intelligence/1061968/friend-ai-pendant-999",
+            "slides": [
+              {
+                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Friend-AI-pendant.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
+              }
+            ]
+          },
           "category": "AI Industry",
           "accent": "amber",
           "impact_score": 65,
@@ -9826,92 +9937,6 @@
           "impact_score": 70,
           "source_url": "https://news.ycombinator.com/item?id=50952020",
           "published_at": "2026-12-18T14:34:28Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-18T18:30:03Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "OpenAI releases GPT-Live-1.2 with full-duplex video support",
-          "what_happened": "OpenAI introduced GPT-Live-1.2 for ChatGPT and the API. The update allows the model to see shared video while listening and responding in real time.",
-          "why_it_matters": "Developers can now build applications that combine live video inputs with real-time audio responses.",
-          "source_name": "OpenAI",
-          "lab_prompt": "Write a python function that handles real-time video streaming inputs alongside audio",
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 92,
-          "source_url": "https://openai.com/index/introducing-gpt-live-1-2",
-          "published_at": "2026-12-18T08:00:00Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Gemini Helium is available today, replacing the month-old Gemini 4 Hydrogen",
-          "what_happened": "Gemini Helium outclasses Hydrogen while using fewer tokens.",
-          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
-          "source_name": "Ars Technica",
-          "lab_prompt": "When a language model handles gemini Helium is available today, replacing the month-old Gemini 4, the next token depends on",
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 66,
-          "source_url": "https://arstechnica.com/ai/2026/12/google-drops-ai-version-numbers-announces-gemini-helium-as-new-lightweight-option/",
-          "published_at": "2026-12-18T16:33:45Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Anthropic wants scientists to test Claude’s thousands of biology ‘discoveries’",
-          "what_happened": "Anthropic says its Claude AI agents have generated \"tens of thousands\" of potential discoveries in biology.",
-          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
-          "source_name": "The Verge",
-          "lab_prompt": "When a language model handles anthropic wants scientists to test Claude’s thousands of biology, the next token depends on",
-          "media": {
-            "page": "https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses",
-            "slides": [
-              {
-                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/STKB364_CLAUDE_2_C_96d15c-3.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
-              }
-            ]
-          },
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 66,
-          "source_url": "https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses",
-          "published_at": "2026-12-18T13:00:03Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Thinking Machines launches real-time AI in limited preview",
-          "what_happened": "TechCrunch reported that Murati's Thinking Machines launched its real-time AI model in limited preview following a bumpy year.",
-          "why_it_matters": "Preview access lets early evaluators test the practical limits of new real-time architectural approaches.",
-          "source_name": "TechCrunch",
-          "lab_prompt": "Test the latency limits of real-time streaming architectures by simulating concurrent user",
-          "media": {
-            "page": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/",
-            "slides": [
-              {
-                "url": "https://techcrunch.com/wp-content/uploads/2025/04/GettyImages-1730510668.jpg?resize=1200,800"
-              }
-            ]
-          },
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 78,
-          "source_url": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/",
-          "published_at": "2026-12-18T01:32:25Z"
-        },
-        {
-          "rank": 5,
-          "headline": "LG announces AI sidekick software for 2027 monitors",
-          "what_happened": "LG announced AIbyME software for its upcoming 2027 monitors. The software provides a dedicated screen area for a chatbot.",
-          "why_it_matters": "Hardware manufacturers are embedding dedicated chatbot interfaces directly into upcoming display peripherals.",
-          "source_name": "Ars Technica",
-          "lab_prompt": "Create a desktop layout manager that reserves a dedicated sidebar pane for",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 65,
-          "source_url": "https://arstechnica.com/gadgets/2026/12/lg-announces-ai-sidekick-software-for-its-2027-monitors/",
-          "published_at": "2026-12-17T19:18:22Z"
         }
       ]
     }
