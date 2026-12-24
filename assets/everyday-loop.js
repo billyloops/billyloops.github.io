@@ -245,17 +245,31 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
   }
   setTimeout(syncSfxButton, 120);
 
-  // --- BILLY EXPRESSION SWAPPING ---
+  // --- BILLY EXPRESSION SWAPPING & SUBTLE ANIMATION ---
+  const heroBillyStage = by('heroBillyStage');
   const heroBillyImg = by('heroBillyImg');
+
+  function triggerBillyWave() {
+    if (!heroBillyStage || !heroBillyImg || !motionAllowed()) return;
+    heroBillyStage.classList.remove('is-waving');
+    void heroBillyImg.offsetWidth;
+    heroBillyStage.classList.add('is-waving');
+  }
+
+  if (heroBillyStage && heroBillyImg) {
+    heroBillyStage.addEventListener('click', triggerBillyWave);
+    heroBillyImg.addEventListener('animationend', (event) => {
+      const name = event.animation?.animationName || event.animationName;
+      if (name === 'elBillyWave') {
+        heroBillyStage.classList.remove('is-waving');
+      }
+    });
+  }
+
   function setBillyPose(pose) {
     if (!heroBillyImg || !POSES[pose]) return;
     heroBillyImg.src = POSES[pose];
-    if (motionAllowed()) {
-      heroBillyImg.style.transform = 'scale(1.06)';
-      setTimeout(() => {
-        heroBillyImg.style.transform = 'scale(1)';
-      }, 220);
-    }
+    triggerBillyWave();
   }
 
   // --- NATIVE SUPPORT DIALOG (with light-dismiss fallback for Safari) ---
@@ -372,6 +386,7 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
       );
     }
     eqBars?.classList.toggle('playing', playing);
+    heroBillyStage?.classList.toggle('is-speaking', playing);
     if (audioStatusBadge && badgeText) audioStatusBadge.textContent = badgeText;
   }
 
