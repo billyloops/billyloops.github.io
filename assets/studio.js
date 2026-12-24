@@ -136,10 +136,11 @@ export function initStudio({ onQuick, openFull, openFullBook, openSignal, notify
 
   const art = $('.art'),
     loop = by('loop'),
-    loopCtx = loop.getContext('2d'),
+    loopCtx = loop?.getContext('2d'),
     cards = all('.tile canvas');
   // Bound the drawing surface on smaller screens, including when rotating a phone.
   function sizeLoop() {
+    if (!art || !loop || !loopCtx) return;
     const width = Math.min(
       1350,
       Math.max(600, Math.ceil((art.clientWidth * Math.min(2, window.devicePixelRatio || 1)) / 3) * 3)
@@ -152,7 +153,7 @@ export function initStudio({ onQuick, openFull, openFullBook, openSignal, notify
   let frame = 0,
     t = 0,
     previous = 0,
-    inHero = !art.hidden,
+    inHero = Boolean(art && !art.hidden),
     hover = -1,
     aim = [0, 0],
     drift = [0, 0],
@@ -163,7 +164,7 @@ export function initStudio({ onQuick, openFull, openFullBook, openSignal, notify
   const catchButton = by("catchPalm");
   let hand, requested = false;
   function loadHand() {
-    if (requested || !motion || !inHero || document.hidden) return;
+    if (!art || !loop || requested || !motion || !inHero || document.hidden) return;
     requested = true;
     import('./hand.js?v=palm1')
       .then(({ createHand }) => createHand(art, loop, wake))
@@ -171,6 +172,7 @@ export function initStudio({ onQuick, openFull, openFullBook, openSignal, notify
       .catch(() => { /* The original still and moving loop work independently. */ });
   }
   function paintHero() {
+    if (!loop || !loopCtx) return;
     let c = loopCtx;
     c.setTransform(loop.width / 900, 0, 0, loop.height / 600, 0, 0);
     c.clearRect(0, 0, 900, 600);
@@ -196,35 +198,37 @@ export function initStudio({ onQuick, openFull, openFullBook, openSignal, notify
       paintTile(i, 0.55);
     };
   });
-  art.onpointermove = (e) => {
-    if (!motion || e.pointerType === 'touch') return;
-    let b = art.getBoundingClientRect();
-    target = 1;
-    aim = [((e.clientX - b.x) / b.width) * 2 - 1, ((e.clientY - b.y) / b.height) * 2 - 1];
-  };
-  art.onpointerleave = () => { target = 0; aim = [0, 0]; };
-  // Keep the ribbon's Swarm shortcut and native scrolling. A completed
-  // click on a hand link starts one gesture. Enter/Space use the same action.
-  art.addEventListener('click', (event) => {
-    if (!motion || !hand?.hitsHand || !art.classList.contains('articulated')) return;
-    if (event.target.closest('#activate')) return;
-    if (event.target !== catchButton) {
-      const b = art.getBoundingClientRect();
-      const x = (event.clientX - b.left) * 1536 / b.width;
-      const y = (event.clientY - b.top) * 1024 / b.height;
-      if (!hand.hitsHand(x, y, min(40, 8 * 1536 / b.width), t, drift, reach)) return;
-    }
-    if (startCatch()) {
-      if (event.isTrusted && !event.target.closest('button')) mixer.playEffect('catch');
-      wake();
-    }
-  });
-  // A brief closing gesture on contact. Scrolling and Release the swarm
-  // keep their native behavior, and the hand never captures the pointer.
-  art.addEventListener('pointerdown', () => {
-    if (motion && !hand?.hitsHand) tapUntil = t + 0.56;
-  }, { passive: true });
-  art.addEventListener('pointercancel', () => { target = tapUntil = 0; });
+  if (art) {
+    art.onpointermove = (e) => {
+      if (!motion || e.pointerType === 'touch') return;
+      let b = art.getBoundingClientRect();
+      target = 1;
+      aim = [((e.clientX - b.x) / b.width) * 2 - 1, ((e.clientY - b.y) / b.height) * 2 - 1];
+    };
+    art.onpointerleave = () => { target = 0; aim = [0, 0]; };
+    // Keep the ribbon's Swarm shortcut and native scrolling. A completed
+    // click on a hand link starts one gesture. Enter/Space use the same action.
+    art.addEventListener('click', (event) => {
+      if (!motion || !hand?.hitsHand || !art.classList.contains('articulated')) return;
+      if (event.target.closest('#activate')) return;
+      if (event.target !== catchButton) {
+        const b = art.getBoundingClientRect();
+        const x = (event.clientX - b.left) * 1536 / b.width;
+        const y = (event.clientY - b.top) * 1024 / b.height;
+        if (!hand.hitsHand(x, y, min(40, 8 * 1536 / b.width), t, drift, reach)) return;
+      }
+      if (startCatch()) {
+        if (event.isTrusted && !event.target.closest('button')) mixer.playEffect('catch');
+        wake();
+      }
+    });
+    // A brief closing gesture on contact. Scrolling and Release the swarm
+    // keep their native behavior, and the hand never captures the pointer.
+    art.addEventListener('pointerdown', () => {
+      if (motion && !hand?.hitsHand) tapUntil = t + 0.56;
+    }, { passive: true });
+    art.addEventListener('pointercancel', () => { target = tapUntil = 0; });
+  }
   const shouldMove = () => motion && !document.hidden && !$('dialog[open]') && (inHero || hover >= 0);
   function step(clock) {
     frame = 0;
@@ -252,7 +256,8 @@ export function initStudio({ onQuick, openFull, openFullBook, openSignal, notify
     if (!frame && shouldMove()) frame = requestAnimationFrame(step);
   }
   const billy = by('titleBilly');
-  const playBilly = createPocketBilly(billy, by('billyMotion'));
+  const billyMotion = by('billyMotion');
+  const playBilly = billy && billyMotion ? createPocketBilly(billy, billyMotion) : () => {};
   const playGameNight = () => {}; // Retain the updated still until a matching animation is available.
   const scenes = all('.scenes button');
   for (const choice of scenes) {
@@ -262,8 +267,8 @@ export function initStudio({ onQuick, openFull, openFullBook, openSignal, notify
         button.setAttribute('aria-pressed', String(selected));
         by(button.getAttribute('aria-controls')).hidden = !selected;
       }
-      inHero = !art.hidden;
-      if (art.hidden) hand?.pause?.();
+      inHero = Boolean(art && !art.hidden);
+      if (!art || art.hidden) hand?.pause?.();
       else sizeLoop();
       syncBilly();
       wake();
@@ -272,14 +277,17 @@ export function initStudio({ onQuick, openFull, openFullBook, openSignal, notify
   let titleVisible = !('IntersectionObserver' in window);
   function syncBilly() {
     const visible = titleVisible && !document.hidden && !$('dialog[open]');
-    playBilly(visible && !by('welcomeScene').hidden, motion && !system.matches);
-    playGameNight(visible && !by('gameScene').hidden, motion && !system.matches);
+    const welcome = by('welcomeScene');
+    const game = by('gameScene');
+    if (welcome) playBilly(visible && !welcome.hidden, motion && !system.matches);
+    if (game) playGameNight(visible && !game.hidden, motion && !system.matches);
   }
-  if ('IntersectionObserver' in window)
+  const stage = $('.family-stage');
+  if ('IntersectionObserver' in window && stage)
     new IntersectionObserver(([entry]) => {
       titleVisible = entry.isIntersecting;
       syncBilly();
-    }).observe($('.family-stage'));
+    }).observe(stage);
   document.addEventListener('visibilitychange', syncBilly);
   const overlays = new MutationObserver(syncBilly);
   overlays.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['open'] });
@@ -300,14 +308,14 @@ export function initStudio({ onQuick, openFull, openFullBook, openSignal, notify
     }
     wake();
   }
-  if ('IntersectionObserver' in window)
+  if ('IntersectionObserver' in window && art)
     new IntersectionObserver((es) => {
       inHero = !art.hidden && es[es.length - 1].isIntersecting;
       if (!inHero) hand?.pause?.();
       wake();
     }).observe(art);
   paintHero();
-  if (window.ResizeObserver) new ResizeObserver(sizeLoop).observe(art);
+  if (window.ResizeObserver && art) new ResizeObserver(sizeLoop).observe(art);
   document.body.classList.add('art-ready');
   toggleAnimation(motion);
   by('motionToggle').onchange = (e) => {

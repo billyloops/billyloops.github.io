@@ -1,0 +1,1125 @@
+import { copyText } from './clipboard.js';
+
+const POSES = {
+  wave: 'assets/character/friendly-wave.png',
+  excited: 'assets/character/excited.png',
+  curious: 'assets/character/curious.png',
+};
+
+const STREAK_KEY = 'billyloops.daily_streak.v1';
+
+const WORDS_DATA = {
+  hallucination: {
+    title: 'Hallucination',
+    plain:
+      'When an AI confidently invents a fake fact, quote, or detail because it predicts what sounds right rather than checking a verified database.',
+    analogy:
+      'Like a friendly stranger who has no idea where the restaurant is, but still gives you super confident turn-by-turn directions.',
+    svg:
+      '<svg viewBox="0 0 420 190" role="img" aria-label="Diagram showing a question flowing into AI word guessing and producing a confident fake fact" xmlns="http://www.w3.org/2000/svg">' +
+      '<rect x="10" y="10" width="400" height="170" rx="14" fill="#111624" stroke="#22d3ee" stroke-opacity="0.25"/>' +
+      '<rect x="28" y="62" width="104" height="56" rx="10" fill="#1e293b" stroke="#38bdf8"/>' +
+      '<text x="80" y="87" fill="#e2e8f0" font-size="12" font-weight="700" text-anchor="middle">Your Question</text>' +
+      '<text x="80" y="104" fill="#94a3b8" font-size="10" text-anchor="middle">"Who won in 1969?"</text>' +
+      '<path d="M132 90 L166 90" stroke="#22d3ee" stroke-width="2" stroke-dasharray="4 3"/>' +
+      '<rect x="168" y="54" width="110" height="72" rx="10" fill="#0f172a" stroke="#fbbf24"/>' +
+      '<text x="223" y="82" fill="#fde68a" font-size="12" font-weight="700" text-anchor="middle">AI Guessing</text>' +
+      '<text x="223" y="99" fill="#cbd5e1" font-size="10" text-anchor="middle">Picks words that</text>' +
+      '<text x="223" y="113" fill="#cbd5e1" font-size="10" text-anchor="middle">sound smooth</text>' +
+      '<path d="M278 90 L306 90" stroke="#fb7185" stroke-width="2"/>' +
+      '<rect x="308" y="62" width="84" height="56" rx="10" fill="#3f1623" stroke="#fb7185"/>' +
+      '<text x="350" y="87" fill="#fda4af" font-size="12" font-weight="700" text-anchor="middle">Fake Fact!</text>' +
+      '<text x="350" y="104" fill="#fecdd3" font-size="10" text-anchor="middle">100% confident</text>' +
+      '</svg>',
+  },
+  token: {
+    title: 'Token',
+    plain:
+      'The bite-sized chunks of text (about three-quarters of a word) that AI breaks your message into so it can read, count, and reply.',
+    analogy:
+      'Like LEGO bricks of language—short words like "cat" are 1 brick, while big words like "unbelievable" snap together from 3 bricks.',
+    svg:
+      '<svg viewBox="0 0 420 190" role="img" aria-label="Diagram showing the word unbelievable split into three token bricks: un, believ, and able" xmlns="http://www.w3.org/2000/svg">' +
+      '<rect x="10" y="10" width="400" height="170" rx="14" fill="#111624" stroke="#22d3ee" stroke-opacity="0.25"/>' +
+      '<text x="210" y="48" fill="#94a3b8" font-size="12" text-anchor="middle">How AI slices a word into tokens:</text>' +
+      '<rect x="46" y="72" width="84" height="48" rx="10" fill="#164e63" stroke="#22d3ee"/>' +
+      '<text x="88" y="101" fill="#ecfeff" font-size="16" font-weight="700" text-anchor="middle">un</text>' +
+      '<rect x="142" y="72" width="118" height="48" rx="10" fill="#1e3a8a" stroke="#60a5fa"/>' +
+      '<text x="201" y="101" fill="#eff6ff" font-size="16" font-weight="700" text-anchor="middle">believ</text>' +
+      '<rect x="272" y="72" width="102" height="48" rx="10" fill="#064e3b" stroke="#34d399"/>' +
+      '<text x="323" y="101" fill="#ecfdf5" font-size="16" font-weight="700" text-anchor="middle">able</text>' +
+      '<text x="210" y="150" fill="#cbd5e1" font-size="12" text-anchor="middle">1 everyday word = 3 AI tokens</text>' +
+      '</svg>',
+  },
+  agent: {
+    title: 'AI Agent',
+    plain:
+      'An AI that does not just answer a question—it can plan multiple steps, use tools (like search or a calendar), and finish a task for you.',
+    analogy:
+      'A chatbot gives you a recipe; an AI agent checks your fridge, orders missing groceries, and sets your oven timer.',
+    svg:
+      '<svg viewBox="0 0 420 190" role="img" aria-label="Diagram showing an AI Agent moving through 1 Plan, 2 Use Tools, and 3 Done" xmlns="http://www.w3.org/2000/svg">' +
+      '<rect x="10" y="10" width="400" height="170" rx="14" fill="#111624" stroke="#22d3ee" stroke-opacity="0.25"/>' +
+      '<rect x="30" y="65" width="90" height="54" rx="10" fill="#1e293b" stroke="#38bdf8"/>' +
+      '<text x="75" y="96" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">1. Plan</text>' +
+      '<path d="M120 92 L156 92" stroke="#22d3ee" stroke-width="2"/>' +
+      '<rect x="158" y="65" width="104" height="54" rx="10" fill="#164e63" stroke="#22d3ee"/>' +
+      '<text x="210" y="96" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">2. Use Tools</text>' +
+      '<path d="M262 92 L296 92" stroke="#34d399" stroke-width="2"/>' +
+      '<rect x="298" y="65" width="92" height="54" rx="10" fill="#064e3b" stroke="#34d399"/>' +
+      '<text x="344" y="96" fill="#ecfdf5" font-size="12" font-weight="700" text-anchor="middle">3. Done ✓</text>' +
+      '</svg>',
+  },
+};
+
+const SCAM_EXPLANATIONS = [
+  'Red Flag #1 (Lookalike Sender): Real carriers use official domains—not random ".co" alert addresses.',
+  'Red Flag #2 (Fake 45-Minute Panic): Scammers create artificial urgency so you click before thinking.',
+  'Red Flag #3 (Tiny $1.99 Fee): They do not want $1.99—they want your credit card number once you type it in.',
+];
+
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function escapeRegExp(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function localDateISO(now = new Date()) {
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+function dayOfYear(now = new Date()) {
+  const start = new Date(now.getFullYear(), 0, 0);
+  return Math.floor((now - start) / 86400000);
+}
+
+function launchConfetti(motionAllowed) {
+  if (!motionAllowed()) return;
+  const canvas = document.createElement('canvas');
+  canvas.className = 'el-confetti-canvas';
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  document.body.append(canvas);
+  const ctx = canvas.getContext('2d');
+  if (!ctx) {
+    canvas.remove();
+    return;
+  }
+  const palette = ['#22d3ee', '#3b82f6', '#ec4899', '#34d399', '#fbbf24'];
+  const pieces = Array.from({ length: 42 }, (_, i) => ({
+    x: canvas.width * (0.45 + (Math.random() - 0.5) * 0.28),
+    y: canvas.height * 0.45,
+    vx: (Math.random() - 0.5) * 10,
+    vy: -Math.random() * 9 - 3,
+    size: 5 + Math.random() * 5,
+    rot: Math.random() * Math.PI * 2,
+    vrot: (Math.random() - 0.5) * 0.22,
+    color: palette[i % palette.length],
+    life: 1,
+  }));
+  let frame = 0;
+  function tick() {
+    frame += 1;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    let alive = false;
+    for (const p of pieces) {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.28;
+      p.rot += p.vrot;
+      p.life -= 0.017;
+      if (p.life > 0 && p.y < canvas.height + 20) {
+        alive = true;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+        ctx.restore();
+      }
+    }
+    if (alive && frame < 95) requestAnimationFrame(tick);
+    else canvas.remove();
+  }
+  requestAnimationFrame(tick);
+}
+
+export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, notify }) {
+  const by = (id) => document.getElementById(id);
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+  // --- VE0 HERO AMBIENT VIDEO (OPTION 1) ---
+  const heroVideo = by('heroAmbientVideo');
+  const motionToggleBtn = by('motionToggleBtn');
+  const motionIcon = by('motionIcon');
+  const prefsMotion = by('motionToggle');
+
+  function syncHeroVideo() {
+    const active = motionAllowed() && !reducedMotion.matches && !document.hidden;
+    if (motionIcon) motionIcon.textContent = motionAllowed() ? '✨' : '⏸';
+    if (motionToggleBtn) {
+      motionToggleBtn.setAttribute('aria-pressed', String(!motionAllowed()));
+      motionToggleBtn.title = motionAllowed() ? 'Pause ambient hero motion' : 'Resume ambient hero motion';
+    }
+    if (!heroVideo) return;
+    if (!active || navigator.connection?.saveData) {
+      heroVideo.pause();
+      return;
+    }
+    heroVideo.muted = true;
+    if (!heroVideo.hasAttribute('src') && heroVideo.dataset.src) {
+      heroVideo.src = heroVideo.dataset.src;
+    }
+    heroVideo.play().catch(() => {});
+  }
+
+  if (motionToggleBtn && prefsMotion) {
+    motionToggleBtn.addEventListener('click', () => {
+      prefsMotion.click();
+      syncHeroVideo();
+      notify(motionAllowed() ? 'Ambient hero motion active' : 'Ambient hero motion paused');
+    });
+    prefsMotion.addEventListener('change', syncHeroVideo);
+  }
+  document.addEventListener('visibilitychange', syncHeroVideo);
+  reducedMotion.addEventListener('change', syncHeroVideo);
+  syncHeroVideo();
+
+  // --- NAV SFX TOGGLE ---
+  const sfxToggleBtn = by('sfxToggleBtn');
+  const sfxIcon = by('sfxIcon');
+  const prefsEffects = by('effects');
+
+  function syncSfxButton() {
+    const on = Boolean(sfxOn?.());
+    if (sfxIcon) sfxIcon.textContent = on ? '🔊' : '🔇';
+    if (sfxToggleBtn) sfxToggleBtn.setAttribute('aria-pressed', String(on));
+  }
+
+  if (sfxToggleBtn) {
+    sfxToggleBtn.addEventListener('click', async () => {
+      await toggleSfx?.();
+      syncSfxButton();
+      notify(sfxOn?.() ? 'UI sound effects on' : 'UI sound effects muted');
+    });
+  }
+  if (prefsEffects) {
+    prefsEffects.addEventListener('change', () => setTimeout(syncSfxButton, 0));
+  }
+  setTimeout(syncSfxButton, 120);
+
+  // --- BILLY EXPRESSION SWAPPING ---
+  const heroBillyImg = by('heroBillyImg');
+  function setBillyPose(pose) {
+    if (!heroBillyImg || !POSES[pose]) return;
+    heroBillyImg.src = POSES[pose];
+    if (motionAllowed()) {
+      heroBillyImg.style.transform = 'scale(1.06)';
+      setTimeout(() => {
+        heroBillyImg.style.transform = 'scale(1)';
+      }, 220);
+    }
+  }
+
+  // --- NATIVE SUPPORT DIALOG (with light-dismiss fallback for Safari) ---
+  const supportModal = by('supportModal');
+  const openSupportBtn = by('openSupportBtn');
+  const closeSupportBtn = by('closeSupportBtn');
+  if (supportModal && openSupportBtn) {
+    openSupportBtn.addEventListener('click', () => {
+      ping?.(1);
+      if (!supportModal.open) supportModal.showModal();
+    });
+    closeSupportBtn?.addEventListener('click', () => supportModal.close());
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      let pressedOutside = false;
+      const outside = (e) => {
+        const r = supportModal.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      supportModal.addEventListener('pointerdown', (e) => {
+        pressedOutside = outside(e);
+      });
+      supportModal.addEventListener('pointerup', (e) => {
+        if (pressedOutside && outside(e)) supportModal.close();
+      });
+    }
+    supportModal.querySelectorAll('.el-tip-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        ping?.(3, true);
+        supportModal.close();
+        notify(`Thanks! ${btn.dataset.tip} reader tip preview selected.`);
+      });
+    });
+  }
+
+  // --- 90-SECOND AUDIO LOOP PLAYER (AUTO-DUCKS LYRIA SOUNDTRACK) ---
+  const audioPlayBtn = by('audioPlayBtn');
+  const audioPlayIcon = by('audioPlayIcon');
+  const audioStatusBadge = by('audioStatusBadge');
+  const audioScrubber = by('audioScrubber');
+  const audioCurrentTime = by('audioCurrentTime');
+  const audioSpeedBtn = by('audioSpeedBtn');
+  const eqBars = by('eqBars');
+  const toggleTranscriptBtn = by('toggleTranscriptBtn');
+  const audioTranscript = by('audioTranscript');
+
+  const speeds = [1, 1.25, 1.5];
+  let speedIdx = 0;
+  let audioPlaying = false;
+  let wordAudioPlaying = false;
+  let elapsedSec = 0;
+  let audioInterval = null;
+  let briefingScript =
+    "Hey, I'm Billy, and here's your 90-second AI loop. First, the big story: new phone updates are running smaller local AI models right on your device, meaning your phone can summarize long group texts without sending your messages to a cloud server. Second, try this today: snap a photo of your open fridge and ask AI for three easy 20-minute dinner ideas using only what you see. Finally, watch out for 3-second voice-clone scams. Agree on a simple family safe-word so nobody can fake an urgent emergency call.";
+
+  function syncDuckState() {
+    duck?.(audioPlaying || wordAudioPlaying);
+  }
+
+  function formatTime(sec) {
+    const s = Math.floor(sec);
+    const m = Math.floor(s / 60);
+    const rem = s % 60;
+    return `${m}:${rem < 10 ? '0' : ''}${rem}`;
+  }
+
+  function stopAudio(reset) {
+    audioPlaying = false;
+    clearInterval(audioInterval);
+    audioInterval = null;
+    if (audioPlayIcon) audioPlayIcon.textContent = '▶';
+    if (audioPlayBtn) audioPlayBtn.setAttribute('aria-pressed', 'false');
+    eqBars?.classList.remove('playing');
+    if (audioStatusBadge) audioStatusBadge.textContent = reset ? 'Done' : 'Paused';
+    try {
+      window.speechSynthesis?.cancel();
+    } catch {}
+    if (reset) {
+      elapsedSec = 0;
+      if (audioScrubber) audioScrubber.value = '0';
+      if (audioCurrentTime) audioCurrentTime.textContent = '0:00';
+    }
+    syncDuckState();
+  }
+
+  function startAudio() {
+    if (elapsedSec >= 90) elapsedSec = 0;
+    wordAudioPlaying = false;
+    audioPlaying = true;
+    syncDuckState();
+    if (audioPlayIcon) audioPlayIcon.textContent = '❚❚';
+    if (audioPlayBtn) audioPlayBtn.setAttribute('aria-pressed', 'true');
+    eqBars?.classList.add('playing');
+    if (audioStatusBadge) audioStatusBadge.textContent = 'Playing';
+
+    try {
+      if (window.speechSynthesis) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(briefingScript);
+        utter.rate = speeds[speedIdx];
+        utter.onend = () => {
+          // Only stop automatically if real TTS actually played for several seconds;
+          // otherwise keep the 90-second scrubber and Lyria ducking active.
+          if (audioPlaying && elapsedSec >= 3) stopAudio(true);
+        };
+        utter.onerror = () => {
+          // Keep timer fallback running cleanly even if TTS voice is unavailable.
+        };
+        window.speechSynthesis.speak(utter);
+      }
+    } catch {}
+
+    clearInterval(audioInterval);
+    audioInterval = setInterval(() => {
+      elapsedSec += 0.5 * speeds[speedIdx];
+      if (elapsedSec >= 90) {
+        stopAudio(true);
+        notify("Finished today's 90-second AI Loop!");
+        return;
+      }
+      if (audioScrubber) audioScrubber.value = String(Math.floor(elapsedSec));
+      if (audioCurrentTime) audioCurrentTime.textContent = formatTime(elapsedSec);
+    }, 500);
+  }
+
+  audioPlayBtn?.addEventListener('click', () => {
+    if (audioPlaying) stopAudio(false);
+    else startAudio();
+  });
+
+  audioScrubber?.addEventListener('input', () => {
+    elapsedSec = Number(audioScrubber.value);
+    if (audioCurrentTime) audioCurrentTime.textContent = formatTime(elapsedSec);
+  });
+
+  audioSpeedBtn?.addEventListener('click', () => {
+    speedIdx = (speedIdx + 1) % speeds.length;
+    audioSpeedBtn.textContent = `${speeds[speedIdx]}×`;
+    ping?.(2);
+    if (audioPlaying) {
+      stopAudio(false);
+      startAudio();
+    }
+  });
+
+  toggleTranscriptBtn?.addEventListener('click', () => {
+    const isHidden = audioTranscript.toggleAttribute('hidden');
+    toggleTranscriptBtn.textContent = isHidden ? 'Show transcript' : 'Hide transcript';
+    toggleTranscriptBtn.setAttribute('aria-expanded', String(!isHidden));
+  });
+
+  window.addEventListener('pagehide', () => {
+    if (audioPlaying || wordAudioPlaying) {
+      wordAudioPlaying = false;
+      stopAudio(false);
+    }
+  });
+
+  // --- STREAK PERSISTENCE ---
+  const streakPill = by('streakPill');
+  let streakState = { count: 0, lastDate: '' };
+  try {
+    const saved = JSON.parse(localStorage.getItem(STREAK_KEY) || 'null');
+    if (saved && Number.isInteger(saved.count) && saved.count >= 0) {
+      streakState = { count: saved.count, lastDate: String(saved.lastDate || '') };
+    }
+  } catch {}
+
+  function renderStreak() {
+    if (streakPill) streakPill.textContent = `🔥 Streak: ${streakState.count}`;
+  }
+  function bumpStreak() {
+    const today = localDateISO();
+    if (streakState.lastDate !== today) {
+      streakState = { count: streakState.count + 1, lastDate: today };
+      try {
+        localStorage.setItem(STREAK_KEY, JSON.stringify(streakState));
+      } catch {}
+    } else if (streakState.count === 0) {
+      streakState = { count: 1, lastDate: today };
+    }
+    renderStreak();
+  }
+  renderStreak();
+
+  // --- TODAY'S 60-SECOND CHALLENGE (HYDRATED FROM assets/challenges.json) ---
+  const modeRealBtn = by('modeRealOrAiBtn');
+  const modeHallBtn = by('modeHallucinationBtn');
+  const engineReal = by('engineRealOrAi');
+  const engineHall = by('engineHallucination');
+
+  function setChallengeMode(mode, announce = false) {
+    if (announce) ping?.(1);
+    const isReal = mode === 'real_or_ai';
+    engineReal.hidden = !isReal;
+    engineHall.hidden = isReal;
+    modeRealBtn?.classList.toggle('active', isReal);
+    modeHallBtn?.classList.toggle('active', !isReal);
+    modeRealBtn?.setAttribute('aria-pressed', String(isReal));
+    modeHallBtn?.setAttribute('aria-pressed', String(!isReal));
+  }
+
+  modeRealBtn?.addEventListener('click', () => setChallengeMode('real_or_ai', true));
+  modeHallBtn?.addEventListener('click', () => setChallengeMode('hallucination_hunter', true));
+
+  const realPromptEl = by('realOrAiPrompt');
+  const pickPhotoA = by('pickPhotoA');
+  const pickPhotoB = by('pickPhotoB');
+  const imgPhotoA = by('imgPhotoA');
+  const imgPhotoB = by('imgPhotoB');
+  const badgePhotoA = by('badgePhotoA');
+  const badgePhotoB = by('badgePhotoB');
+  const tellsOverlayA = by('tellsOverlayA');
+  const tellsOverlayB = by('tellsOverlayB');
+  const realOrAiResult = by('realOrAiResult');
+  const realOrAiActions = by('realOrAiActions');
+  const shareRealBtn = by('shareRealOrAiBtn');
+  const resetRealBtn = by('resetRealOrAiBtn');
+
+  let activeRealChallenge = null;
+  let realSolved = false;
+  let realWon = false;
+
+  function renderRealChallenge(ch) {
+    activeRealChallenge = ch;
+    realSolved = false;
+    realWon = false;
+    if (realPromptEl) realPromptEl.textContent = ch.prompt_question;
+    if (imgPhotoA) {
+      imgPhotoA.src = ch.assets.photo_a.src;
+      imgPhotoA.alt = `${ch.title} — ${ch.assets.photo_a.label}`;
+    }
+    if (imgPhotoB) {
+      imgPhotoB.src = ch.assets.photo_b.src;
+      imgPhotoB.alt = `${ch.title} — ${ch.assets.photo_b.label}`;
+    }
+    [badgePhotoA, badgePhotoB].forEach((b) => {
+      if (!b) return;
+      b.hidden = true;
+      b.className = 'el-photo-verdict';
+    });
+    [pickPhotoA, pickPhotoB].forEach((btn) => {
+      btn?.classList.remove('is-real', 'is-ai');
+      if (btn) btn.disabled = false;
+    });
+    [tellsOverlayA, tellsOverlayB].forEach((ov) => {
+      if (!ov) return;
+      ov.hidden = true;
+      ov.replaceChildren();
+    });
+    const targetOverlay = ch.assets.photo_a.is_ai ? tellsOverlayA : tellsOverlayB;
+    (ch.tells || []).forEach((tell, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'el-tell-hotspot';
+      btn.style.left = `${tell.x_pct}%`;
+      btn.style.top = `${tell.y_pct}%`;
+      btn.textContent = String(idx + 1);
+      btn.setAttribute('aria-label', `Inspect AI tell ${idx + 1}: ${tell.label}`);
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        ping?.(2);
+        targetOverlay.querySelectorAll('.el-tell-hotspot').forEach((el) => el.classList.remove('active'));
+        btn.classList.add('active');
+        realOrAiResult.innerHTML = `<strong style="color:#fda4af">Tell #${idx + 1} (${escapeHtml(tell.label)}):</strong> ${escapeHtml(tell.detail)}`;
+      });
+      targetOverlay?.append(btn);
+    });
+    if (realOrAiActions) realOrAiActions.hidden = true;
+    if (realOrAiResult) {
+      realOrAiResult.textContent = '👀 Look closely at the lighting, reflections, and small objects before you tap.';
+    }
+  }
+
+  function resolveRealOrAi(choiceKey) {
+    if (!activeRealChallenge || realSolved) return;
+    realSolved = true;
+    const ch = activeRealChallenge;
+    const aiSide = ch.assets.photo_a.is_ai ? 'A' : 'B';
+    realWon = choiceKey === aiSide;
+
+    const aIsAi = ch.assets.photo_a.is_ai;
+    badgePhotoA.textContent = aIsAi ? 'AI GENERATED' : 'REAL PHOTO';
+    badgePhotoA.className = `el-photo-verdict ${aIsAi ? 'ai' : 'real'}`;
+    badgePhotoA.hidden = false;
+    badgePhotoB.textContent = aIsAi ? 'REAL PHOTO' : 'AI GENERATED';
+    badgePhotoB.className = `el-photo-verdict ${aIsAi ? 'real' : 'ai'}`;
+    badgePhotoB.hidden = false;
+
+    pickPhotoA.classList.add(aIsAi ? 'is-ai' : 'is-real');
+    pickPhotoB.classList.add(aIsAi ? 'is-real' : 'is-ai');
+    pickPhotoA.disabled = true;
+    pickPhotoB.disabled = true;
+
+    const aiOverlay = aIsAi ? tellsOverlayA : tellsOverlayB;
+    if (aiOverlay) aiOverlay.hidden = false;
+    if (realOrAiActions) realOrAiActions.hidden = false;
+
+    if (realWon) {
+      bumpStreak();
+      setBillyPose('excited');
+      ping?.(4, true);
+      launchConfetti(motionAllowed);
+      realOrAiResult.innerHTML =
+        `<strong style="color:#6ee7b7">🎯 Nice eye! Photo ${aiSide} is AI.</strong> ` +
+        `Tap numbers <strong>1, 2, or 3</strong> on Photo ${aiSide} to inspect the tells. ` +
+        `<span style="color:#94a3b8">${escapeHtml(ch.billy_takeaway)}</span>`;
+    } else {
+      setBillyPose('curious');
+      ping?.(0);
+      realOrAiResult.innerHTML =
+        `<strong style="color:#fda4af">Tricky one! Photo ${aiSide} was the AI image.</strong> ` +
+        `Tap numbers <strong>1, 2, or 3</strong> on Photo ${aiSide} to see the giveaways. ` +
+        `<span style="color:#94a3b8">${escapeHtml(ch.billy_takeaway)}</span>`;
+    }
+  }
+
+  pickPhotoA?.addEventListener('click', () => resolveRealOrAi('A'));
+  pickPhotoB?.addEventListener('click', () => resolveRealOrAi('B'));
+  resetRealBtn?.addEventListener('click', () => {
+    setBillyPose('wave');
+    if (activeRealChallenge) renderRealChallenge(activeRealChallenge);
+  });
+  shareRealBtn?.addEventListener('click', async () => {
+    if (!activeRealChallenge) return;
+    const badge = realWon ? '🟢' : '🔴';
+    const text = (activeRealChallenge.share_template || 'BillyLoops Daily (Real or AI?) {badge} — billyloops.com').replace(
+      '{badge}',
+      badge
+    );
+    notify((await copyText(text)) ? 'Score copied to clipboard!' : text);
+  });
+
+  // Engine 2: Hallucination Hunter
+  const hallPromptEl = by('hallucinationPrompt');
+  const hallListEl = by('hallucinationList');
+  const hallResultEl = by('hallucinationResult');
+  const hallActionsEl = by('hallucinationActions');
+  const shareHallBtn = by('shareHallucinationBtn');
+  const resetHallBtn = by('resetHallucinationBtn');
+
+  let activeHallChallenge = null;
+  let hallSolved = false;
+  let hallWon = false;
+
+  function renderHallChallenge(ch) {
+    activeHallChallenge = ch;
+    hallSolved = false;
+    hallWon = false;
+    if (hallPromptEl) hallPromptEl.textContent = `${ch.title}: ${ch.prompt_question}`;
+    if (hallListEl) {
+      hallListEl.replaceChildren();
+      (ch.statements || []).forEach((stmt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'el-hall-btn';
+        btn.textContent = `${idx + 1}. ${stmt}`;
+        btn.addEventListener('click', () => resolveHallucination(idx));
+        hallListEl.append(btn);
+      });
+    }
+    if (hallActionsEl) hallActionsEl.hidden = true;
+    if (hallResultEl) hallResultEl.textContent = 'Tap the 1 sentence that sounds confident—but was invented by AI.';
+  }
+
+  function resolveHallucination(pickedIdx) {
+    if (!activeHallChallenge || hallSolved) return;
+    hallSolved = true;
+    const ch = activeHallChallenge;
+    const lieIdx = Number(ch.hallucination_index);
+    hallWon = pickedIdx === lieIdx;
+
+    const btns = [...hallListEl.querySelectorAll('.el-hall-btn')];
+    btns.forEach((btn, idx) => {
+      btn.disabled = true;
+      if (idx === lieIdx) btn.classList.add('is-lie');
+      else if (idx === pickedIdx && !hallWon) btn.classList.add('is-wrong-pick');
+      else btn.classList.add('is-dim');
+    });
+    if (hallActionsEl) hallActionsEl.hidden = false;
+
+    if (hallWon) {
+      bumpStreak();
+      setBillyPose('excited');
+      ping?.(4, true);
+      launchConfetti(motionAllowed);
+      hallResultEl.innerHTML =
+        `<strong style="color:#6ee7b7">🎯 Caught the hallucination!</strong> ` +
+        `${escapeHtml(ch.explanation)} <span style="color:#94a3b8">${escapeHtml(ch.billy_takeaway)}</span>`;
+    } else {
+      setBillyPose('curious');
+      ping?.(0);
+      hallResultEl.innerHTML =
+        `<strong style="color:#fda4af">That one is true—sentence #${lieIdx + 1} was the hallucination.</strong> ` +
+        `${escapeHtml(ch.explanation)} <span style="color:#94a3b8">${escapeHtml(ch.billy_takeaway)}</span>`;
+    }
+  }
+
+  resetHallBtn?.addEventListener('click', () => {
+    setBillyPose('wave');
+    if (activeHallChallenge) renderHallChallenge(activeHallChallenge);
+  });
+  shareHallBtn?.addEventListener('click', async () => {
+    if (!activeHallChallenge) return;
+    const badge = hallWon ? '🟢' : '🔴';
+    const text = (activeHallChallenge.share_template || 'BillyLoops Daily (Hallucination Hunter) {badge} — billyloops.com').replace(
+      '{badge}',
+      badge
+    );
+    notify((await copyText(text)) ? 'Score copied to clipboard!' : text);
+  });
+
+  const READY_REAL_IMAGES = new Set([
+    'assets/challenges/day1-cafe-real.jpg',
+    'assets/challenges/day1-cafe-ai.jpg',
+  ]);
+
+  function hasBothRealPhotos(ch) {
+    const a = ch?.assets?.photo_a?.src;
+    const b = ch?.assets?.photo_b?.src;
+    return Boolean(a && b && READY_REAL_IMAGES.has(a) && READY_REAL_IMAGES.has(b));
+  }
+
+  async function loadChallenges() {
+    try {
+      const res = await fetch('assets/challenges.json', { cache: 'no-cache' });
+      if (!res.ok) return;
+      const data = await res.json();
+      const list = Array.isArray(data?.challenges) ? data.challenges : [];
+      if (!list.length) return;
+
+      const today = localDateISO();
+      const todays = list.find((c) => c.id === today) || list[dayOfYear() % list.length] || list[0];
+
+      const realPool = list.filter((c) => c.type === 'real_or_ai');
+      const hallPool = list.filter((c) => c.type === 'hallucination_hunter');
+
+      // Prefer today's real_or_ai puzzle when both local images are staged; otherwise fall back cleanly to Day 1.
+      const chosenReal =
+        (todays.type === 'real_or_ai' && hasBothRealPhotos(todays) ? todays : null) ||
+        realPool.find(hasBothRealPhotos) ||
+        realPool[0];
+      const chosenHall = todays.type === 'hallucination_hunter' ? todays : hallPool[0];
+
+      if (chosenReal) renderRealChallenge(chosenReal);
+      if (chosenHall) renderHallChallenge(chosenHall);
+
+      const initialMode = todays.type === 'hallucination_hunter' ? 'hallucination_hunter' : 'real_or_ai';
+      setChallengeMode(initialMode, false);
+    } catch {}
+  }
+
+  // --- BAND 3: 4-TAB SELECTOR DOCK (LAZY-LOADS INACTIVE TAB MEDIA) ---
+  const tabOrder = ['news', 'slider', 'word', 'safety'];
+  const visitedTabs = { news: true, slider: false, word: false, safety: false };
+  const dockProgressBadge = by('dockProgressBadge');
+  const tabButtons = tabOrder.map((name) => by(`tabBtn-${name}`)).filter(Boolean);
+
+  function hydrateLazyMedia(panel) {
+    if (!panel) return;
+    panel.querySelectorAll('img[data-src]').forEach((img) => {
+      if (!img.getAttribute('src')) img.src = img.dataset.src;
+    });
+  }
+
+  function selectDockTab(tabName, focusTab = false) {
+    if (!tabOrder.includes(tabName)) return;
+    visitedTabs[tabName] = true;
+    tabOrder.forEach((name) => {
+      const btn = by(`tabBtn-${name}`);
+      const panel = by(`panel-${name}`);
+      const status = by(`tabStatus-${name}`);
+      const active = name === tabName;
+      if (btn) {
+        btn.setAttribute('aria-selected', String(active));
+        btn.tabIndex = active ? 0 : -1;
+      }
+      if (panel) {
+        if (active) {
+          panel.removeAttribute('hidden');
+          hydrateLazyMedia(panel);
+        } else {
+          panel.setAttribute('hidden', 'until-found');
+        }
+      }
+      if (status && visitedTabs[name]) {
+        status.className = 'el-read-check';
+        status.textContent = '✓';
+      }
+    });
+    const count = Object.values(visitedTabs).filter(Boolean).length;
+    if (dockProgressBadge) {
+      dockProgressBadge.textContent = `${count} / 4 Explored`;
+      dockProgressBadge.classList.toggle('complete', count === 4);
+    }
+    if (focusTab) by(`tabBtn-${tabName}`)?.focus({ preventScroll: true });
+  }
+
+  tabButtons.forEach((btn, i) => {
+    const name = btn.dataset.tab;
+    btn.addEventListener('click', () => {
+      ping?.(1);
+      selectDockTab(name);
+    });
+    btn.addEventListener('keydown', (e) => {
+      const map = {
+        ArrowRight: (i + 1) % tabButtons.length,
+        ArrowLeft: (i + tabButtons.length - 1) % tabButtons.length,
+        Home: 0,
+        End: tabButtons.length - 1,
+      };
+      if (!Number.isInteger(map[e.key])) return;
+      e.preventDefault();
+      ping?.(1);
+      selectDockTab(tabButtons[map[e.key]].dataset.tab, true);
+    });
+    const panel = by(`panel-${name}`);
+    panel?.addEventListener('beforematch', () => selectDockTab(name));
+  });
+
+  // --- DAILY LOOP JSON HYDRATION (NEWS CARDS + JARGON BUSTER + AUDIO SCRIPT) ---
+  let jargonMap = new Map([
+    [
+      'local model',
+      {
+        term: 'Local Model',
+        plain_english:
+          'An AI small enough to run directly on your phone or laptop chip so your info stays private instead of traveling to a company server.',
+      },
+    ],
+    [
+      'voice clone',
+      {
+        term: 'Voice Clone',
+        plain_english:
+          "Software that learns the tone of someone's voice from a tiny audio clip and can read any new script out loud sounding just like them.",
+      },
+    ],
+  ]);
+  let dailyStarterPrompt =
+    'Give me 3 easy 20-minute dinner ideas using ONLY what you see here, plus basic salt, oil, and spices.';
+
+  const jargonBar = by('jargonBar');
+  const jargonTitle = by('jargonTitle');
+  const jargonText = by('jargonText');
+
+  function showJargon(termKey) {
+    const item = jargonMap.get(termKey.toLowerCase());
+    if (!item || !jargonBar) return;
+    ping?.(2);
+    jargonTitle.textContent = `${item.term}: `;
+    jargonText.textContent = item.plain_english;
+    jargonBar.hidden = false;
+    hydrateLazyMedia(jargonBar);
+  }
+
+  by('closeJargonBtn')?.addEventListener('click', () => {
+    if (jargonBar) jargonBar.hidden = true;
+  });
+
+  function annotateJargonHtml(text) {
+    let html = escapeHtml(text);
+    for (const [key, item] of jargonMap.entries()) {
+      const re = new RegExp(`\\b(${escapeRegExp(escapeHtml(item.term))})\\b`, 'i');
+      html = html.replace(
+        re,
+        `<button type="button" class="el-jargon-chip" data-jargon="${escapeHtml(key)}">$1</button>`
+      );
+    }
+    return html;
+  }
+
+  function wireJargonChips(root) {
+    root?.querySelectorAll('.el-jargon-chip').forEach((chip) => {
+      chip.addEventListener('click', () => showJargon(chip.dataset.jargon || chip.textContent || ''));
+    });
+  }
+
+  by('copyDailyPromptBtn')?.addEventListener('click', async () => {
+    ping?.(3);
+    notify((await copyText(dailyStarterPrompt)) ? 'Starter prompt copied!' : dailyStarterPrompt);
+  });
+
+  async function loadDailyLoop() {
+    try {
+      const res = await fetch('assets/daily_loop.json', { cache: 'no-cache' });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!data || typeof data !== 'object') return;
+
+      const pillText = by('navLoopPillText');
+      if (pillText && data.loop_number) {
+        const shortDate = data.date ? ` · ${data.date}` : '';
+        pillText.textContent = `Loop #${data.loop_number}${shortDate}`;
+      }
+
+      if (typeof data.audio_script_90s === 'string' && data.audio_script_90s.trim()) {
+        briefingScript = data.audio_script_90s.trim();
+        if (audioTranscript) {
+          audioTranscript.innerHTML = `<p><strong style="color:#67e8f9">Today's 90-Second Script:</strong> ${escapeHtml(briefingScript)}</p>`;
+        }
+      }
+
+      if (Array.isArray(data.jargon_terms) && data.jargon_terms.length) {
+        jargonMap = new Map();
+        for (const entry of data.jargon_terms) {
+          if (entry?.term && entry?.plain_english) {
+            jargonMap.set(entry.term.toLowerCase(), entry);
+          }
+        }
+      }
+
+      const cards = data.news_cards || {};
+      if (cards.big_story) {
+        const bs = cards.big_story;
+        const ratingEl = by('dailyBigRating');
+        if (ratingEl) {
+          const rating = bs.reality_rating || 'Real & Useful';
+          ratingEl.textContent = rating;
+          ratingEl.className =
+            rating === 'Mostly Hype'
+              ? 'el-pill rose'
+              : rating === 'Watch & Wait'
+                ? 'el-pill amber'
+                : 'el-pill emerald';
+        }
+        const hEl = by('dailyBigHeadline');
+        if (hEl) hEl.textContent = bs.headline || hEl.textContent;
+        const sEl = by('dailyBigSummary');
+        if (sEl && bs.summary) sEl.innerHTML = annotateJargonHtml(bs.summary);
+        const wEl = by('dailyBigWhy');
+        if (wEl && bs.why_care) wEl.innerHTML = `<strong>Why care:</strong> ${escapeHtml(bs.why_care)}`;
+      }
+
+      if (cards.try_today) {
+        const tt = cards.try_today;
+        const tEl = by('dailyTryTitle');
+        if (tEl && tt.title) tEl.textContent = tt.title;
+        const hEl = by('dailyTryHow');
+        if (hEl && tt.how_to) hEl.textContent = tt.how_to;
+        const pEl = by('dailyTryPrompt');
+        if (pEl && tt.starter_prompt) {
+          dailyStarterPrompt = tt.starter_prompt;
+          pEl.textContent = `"${tt.starter_prompt}"`;
+        }
+      }
+
+      if (cards.safety_watch) {
+        const sw = cards.safety_watch;
+        const tEl = by('dailySafetyTitle');
+        if (tEl && sw.title) tEl.textContent = sw.title;
+        const sEl = by('dailySafetySummary');
+        if (sEl && sw.summary) sEl.innerHTML = annotateJargonHtml(sw.summary);
+        const qEl = by('dailySafetyFix');
+        if (qEl && sw.quick_fix) qEl.innerHTML = `<strong style="color:#fecdd3">Quick fix:</strong> ${escapeHtml(sw.quick_fix)}`;
+      }
+
+      wireJargonChips(by('panel-news'));
+    } catch {
+      wireJargonChips(by('panel-news'));
+    }
+  }
+
+  // --- TAB 2: BEFORE & AFTER SLIDER ---
+  const baRange = by('baRange');
+  const baAfterWrap = by('baAfterWrap');
+  const baDivider = by('baDivider');
+  const baHandle = by('baHandle');
+
+  function updateSlider(val) {
+    const pct = Math.max(5, Math.min(95, Number(val)));
+    if (baRange) baRange.value = String(pct);
+    if (baAfterWrap) baAfterWrap.style.clipPath = `inset(0 0 0 ${pct}%)`;
+    if (baDivider) baDivider.style.left = `${pct}%`;
+    if (baHandle) baHandle.style.left = `${pct}%`;
+  }
+
+  baRange?.addEventListener('input', () => updateSlider(baRange.value));
+  by('snapBeforeBtn')?.addEventListener('click', () => {
+    updateSlider(92);
+    ping?.(0);
+  });
+  by('snapSplitBtn')?.addEventListener('click', () => {
+    updateSlider(50);
+    ping?.(1);
+  });
+  by('snapAfterBtn')?.addEventListener('click', () => {
+    updateSlider(8);
+    ping?.(2);
+  });
+
+  // --- TAB 3: WORD OF THE DAY ---
+  let activeWordKey = 'hallucination';
+  const wordHeading = by('wordHeading');
+  const wordPlain = by('wordPlain');
+  const wordAnalogy = by('wordAnalogy');
+  const wordDiagramWrap = by('wordDiagramWrap');
+
+  function renderWord(key) {
+    const w = WORDS_DATA[key];
+    if (!w) return;
+    activeWordKey = key;
+    if (wordHeading) wordHeading.textContent = w.title;
+    if (wordPlain) wordPlain.textContent = w.plain;
+    if (wordAnalogy) wordAnalogy.textContent = w.analogy;
+    if (wordDiagramWrap) wordDiagramWrap.innerHTML = w.svg;
+    document.querySelectorAll('.el-word-pill').forEach((pill) => {
+      const active = pill.dataset.word === key;
+      pill.classList.toggle('active', active);
+      pill.setAttribute('aria-pressed', String(active));
+    });
+  }
+
+  document.querySelectorAll('.el-word-pill').forEach((pill) => {
+    pill.addEventListener('click', () => {
+      ping?.(1);
+      renderWord(pill.dataset.word);
+    });
+  });
+
+  by('playWordAudioBtn')?.addEventListener('click', () => {
+    const w = WORDS_DATA[activeWordKey];
+    if (!w) return;
+    if (audioPlaying) stopAudio(false);
+    try {
+      if (window.speechSynthesis) {
+        window.speechSynthesis.cancel();
+        wordAudioPlaying = true;
+        syncDuckState();
+        const u = new SpeechSynthesisUtterance(`${w.title}. ${w.plain} Think of it like this: ${w.analogy}`);
+        u.onend = u.onerror = () => {
+          wordAudioPlaying = false;
+          syncDuckState();
+        };
+        window.speechSynthesis.speak(u);
+        notify(`Playing 15-sec explainer for "${w.title}"`);
+        return;
+      }
+    } catch {}
+    notify(`Explainer: ${w.title}`);
+  });
+  renderWord('hallucination');
+
+  // --- TAB 4: SAFETY WATCH SCAM INSPECTOR ---
+  const foundScams = new Set();
+  const scamFoundCount = by('scamFoundCount');
+  const scamDetailBox = by('scamDetailBox');
+
+  document.querySelectorAll('.el-scam-pin').forEach((pin) => {
+    pin.addEventListener('click', () => {
+      const idx = Number(pin.dataset.scam);
+      foundScams.add(idx);
+      pin.classList.add('found');
+      ping?.(2);
+      if (scamFoundCount) scamFoundCount.textContent = `${foundScams.size} / 3 Found`;
+      if (scamDetailBox) {
+        scamDetailBox.innerHTML = `<strong style="color:#fda4af">${escapeHtml(SCAM_EXPLANATIONS[idx] || '')}</strong>`;
+      }
+      if (foundScams.size === 3) {
+        if (scamFoundCount) scamFoundCount.className = 'el-pill emerald';
+        setBillyPose('excited');
+        ping?.(4, true);
+        notify('🛡️ You spotted all 3 AI phishing red flags!');
+      }
+    });
+  });
+
+  // --- BAND 4: SHOW ALL 12 MISSIONS TOGGLE ---
+  const toggleMoreMissionsBtn = by('toggleMoreMissions');
+  const moreMissionsGrid = by('moreMissionsGrid');
+  if (toggleMoreMissionsBtn && moreMissionsGrid) {
+    toggleMoreMissionsBtn.addEventListener('click', () => {
+      const isHidden = moreMissionsGrid.toggleAttribute('hidden');
+      toggleMoreMissionsBtn.textContent = isHidden ? 'Show all 12 playable missions ↓' : 'Hide extra missions ↑';
+      toggleMoreMissionsBtn.setAttribute('aria-expanded', String(!isHidden));
+      ping?.(1);
+    });
+  }
+
+  // --- BAND 5: VISUAL PLAYBOOKS (assets/playbooks.json) ---
+  const playbooksGrid = by('playbooksGrid');
+  const playbooksDisclosure = by('playbooksDisclosure');
+  let allPlaybooks = [];
+  let playbookFilter = 'all';
+
+  function renderPlaybooks() {
+    if (!playbooksGrid) return;
+    playbooksGrid.replaceChildren();
+    const visible =
+      playbookFilter === 'all' ? allPlaybooks : allPlaybooks.filter((p) => p.category === playbookFilter);
+
+    visible.forEach((pb) => {
+      const card = document.createElement('article');
+      card.className = `el-playbook-card ${pb.category === 'stay_safe' ? 'stay-safe' : ''}`;
+
+      const badgeClass = pb.category === 'stay_safe' ? 'el-pill rose' : 'el-pill emerald';
+      const stepsHtml = (pb.steps || [])
+        .map(
+          (st) =>
+            `<li class="el-step-item">` +
+            `<span class="el-step-num">${escapeHtml(st.step)}</span>` +
+            `<div><strong>${escapeHtml(st.label)}:</strong> ${escapeHtml(st.detail)}</div>` +
+            `</li>`
+        )
+        .join('');
+
+      const toolsHtml = (pb.tools_i_tested || [])
+        .map((tool) => {
+          const isPlaceholder = !tool.url_placeholder || !/^https:\/\//.test(tool.url_placeholder);
+          const tag = tool.affiliate_slot
+            ? '<span class="el-pill amber">Affiliate Slot</span>'
+            : '<span class="el-pill emerald">Free / Tested</span>';
+          const action = isPlaceholder
+            ? '<span style="font-size:11px;color:#94a3b8">Link ready for affiliate launch</span>'
+            : `<a class="el-link-btn" href="${escapeHtml(tool.url_placeholder)}" target="_blank" rel="noopener noreferrer">Open tool ↗</a>`;
+          return (
+            `<div class="el-tested-item">` +
+            `<div class="el-tested-item-head"><strong>${escapeHtml(tool.name)}</strong>${tag}</div>` +
+            `<p>${escapeHtml(tool.verdict)}</p>` +
+            `<div style="margin-top:5px">${action}</div>` +
+            `</div>`
+          );
+        })
+        .join('');
+
+      card.innerHTML =
+        `<div>` +
+        `<div class="el-news-card-head"><span class="${badgeClass}">${escapeHtml(pb.badge)}</span></div>` +
+        `<h3>${escapeHtml(pb.title)}</h3>` +
+        `<p class="el-playbook-sub">${escapeHtml(pb.subtitle)}</p>` +
+        `<p class="el-billy-note">"${escapeHtml(pb.billy_intro)}"</p>` +
+        `<ol class="el-step-list">${stepsHtml}</ol>` +
+        `<div class="el-prompt-box">"${escapeHtml(pb.starter_prompt)}"</div>` +
+        `</div>` +
+        `<div style="display:flex;flex-direction:column;gap:10px">` +
+        `<button type="button" class="el-btn el-btn-cyan pb-copy-btn">📋 Copy Starter Prompt</button>` +
+        `<div class="el-watchout"><strong>Watch out:</strong> ${escapeHtml(pb.watch_out_for)}</div>` +
+        `<div class="el-tested-list"><span class="el-tested-label">Tools I Tested</span>${toolsHtml}</div>` +
+        `</div>`;
+
+      card.querySelector('.pb-copy-btn')?.addEventListener('click', async () => {
+        ping?.(3);
+        notify((await copyText(pb.starter_prompt)) ? `Copied prompt for "${pb.title}"!` : pb.starter_prompt);
+      });
+      playbooksGrid.append(card);
+    });
+  }
+
+  document.querySelectorAll('.pb-filter-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      playbookFilter = btn.dataset.filter || 'all';
+      document.querySelectorAll('.pb-filter-btn').forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('el-btn-cyan', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      ping?.(1);
+      renderPlaybooks();
+    });
+  });
+
+  async function loadPlaybooks() {
+    try {
+      const res = await fetch('assets/playbooks.json', { cache: 'no-cache' });
+      if (!res.ok) return;
+      const data = await res.json();
+      allPlaybooks = Array.isArray(data?.playbooks) ? data.playbooks : [];
+      if (playbooksDisclosure && data?.affiliate_disclosure) {
+        playbooksDisclosure.textContent = data.affiliate_disclosure;
+      }
+      renderPlaybooks();
+    } catch {}
+  }
+
+  // --- BAND 6: DAILY LOOP EMAIL SIGNUP ---
+  const emailForm = by('emailSignupForm');
+  const emailInput = by('emailInput');
+  emailForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!emailInput?.value.trim()) return;
+    ping?.(4, true);
+    notify("✅ You're on the Daily Loop preview list!");
+    emailInput.value = '';
+  });
+
+  // Boot async JSON hydration
+  void loadDailyLoop();
+  void loadChallenges();
+  void loadPlaybooks();
+
+  return {
+    updateMotion: syncHeroVideo,
+  };
+}

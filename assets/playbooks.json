@@ -1,0 +1,128 @@
+{
+  "schema_version": "1.0",
+  "site": "billyloops.com",
+  "section": "Band 5 · Visual Playbooks (Use It & Stay Safe)",
+  "affiliate_disclosure": "BillyLoops stays ad-free through reader tips and honest affiliate links on tools I actually test myself. Never sponsored hype.",
+  "playbooks": [
+    {
+      "id": "fridge-to-dinner",
+      "category": "use_it",
+      "badge": "Use It · 2 Min",
+      "title": "The 60-Second Fridge-to-Dinner Planner",
+      "subtitle": "Turn random weeknight leftovers into 3 realistic meals without scrolling recipe blogs.",
+      "billy_intro": "On chaotic weeknights with a toddler, staring into the fridge is the worst part of the day. Here's the 3-tap photo trick I actually use.",
+      "steps": [
+        {
+          "step": 1,
+          "label": "Snap & Upload",
+          "visual_cue": "Phone camera framing open fridge shelves",
+          "detail": "Open any vision-capable AI chat on your phone, tap the camera icon, and snap one quick photo of your open fridge."
+        },
+        {
+          "step": 2,
+          "label": "Paste the Constraints",
+          "visual_cue": "Prompt box highlighting time & picky-eater limits",
+          "detail": "Tell the AI your exact time limit, kid-friendly rules, and that it can only use what's visible plus pantry basics."
+        },
+        {
+          "step": 3,
+          "label": "Ask for a 1-Pan Version",
+          "visual_cue": "Checklist of 3 fast dinner cards",
+          "detail": "Pick your favorite idea and reply 'Make #2 a 1-pan recipe with bulleted steps' so you aren't reading a novel while cooking."
+        }
+      ],
+      "starter_prompt": "Look at what's in my fridge. Give me 3 easy, kid-friendly dinner ideas I can make in under 25 minutes using ONLY what you see here plus basic pantry staples (oil, salt, pepper, garlic, pasta, or rice). Keep each recipe under 5 steps.",
+      "watch_out_for": "AI can misread jars or miss expiration dates—always check labels for allergens and freshness yourself before cooking.",
+      "tools_i_tested": [
+        {
+          "name": "Gemini or ChatGPT Mobile App (Free Tier)",
+          "verdict": "Works great on the free tier for quick fridge photos—no paid subscription needed.",
+          "affiliate_slot": false,
+          "url_placeholder": "https://gemini.google.com"
+        }
+      ]
+    },
+    {
+      "id": "toddler-bedtime-story",
+      "category": "use_it",
+      "badge": "Use It · 3 Min",
+      "title": "5-Minute Custom Bedtime Stories",
+      "subtitle": "Create calm, personalized stories starring your kid's favorite animal—no screen required for them.",
+      "billy_intro": "When you've read the same board book 40 nights in a row, AI is a lifesaver for inventing a gentle, 3-minute story you read aloud yourself.",
+      "steps": [
+        {
+          "step": 1,
+          "label": "Pick 3 Story Seeds",
+          "visual_cue": "3 glowing chips: Hero Animal + Setting + Gentle Lesson",
+          "detail": "Ask your kid for one favorite animal, one silly object (like a blue tractor), and pick a calm bedtime vibe."
+        },
+        {
+          "step": 2,
+          "label": "Set the Wind-Down Tone",
+          "visual_cue": "Slider showing Energy dropping from Playful to Sleepy",
+          "detail": "Tell AI to keep sentences short, rhythmic, and sleepy at the end—otherwise it writes loud adventure stories that wake kids up."
+        },
+        {
+          "step": 3,
+          "label": "Read Aloud, Phone Out of Sight",
+          "visual_cue": "Parent reading softly while toddler rests",
+          "detail": "Skim the 3-paragraph story in 10 seconds, then read it aloud in your own voice so bedtime stays warm and screen-free."
+        }
+      ],
+      "starter_prompt": "Write a gentle, 3-minute bedtime story for a 3-year-old starring a friendly little otter who finds a shiny blue watering can. Keep the vocabulary simple, add one soft repeating phrase, and slow the pacing down at the end so the otter falls asleep.",
+      "watch_out_for": "Privacy habit: skip using your child's real full name, hometown, or personal details in prompts—nicknames or animal stand-ins are just as fun and keep family info private.",
+      "tools_i_tested": [
+        {
+          "name": "Claude or ChatGPT (Text Mode)",
+          "verdict": "Great at warm, rhythmic read-aloud pacing; save your best prompt in your phone notes for 1-tap reuse.",
+          "affiliate_slot": false,
+          "url_placeholder": "https://claude.ai"
+        }
+      ]
+    },
+    {
+      "id": "family-ai-scam-shield",
+      "category": "stay_safe",
+      "badge": "Stay Safe · 3 Min",
+      "title": "The Family AI Scam & Photo Safety Shield",
+      "subtitle": "Three 60-second habits that block voice-clone scams, polished phishing, and casual photo scraping.",
+      "billy_intro": "AI makes scams sound calmer and more realistic than ever. You don't need to be a security pro—just lock in these 3 everyday family rules.",
+      "steps": [
+        {
+          "step": 1,
+          "label": "Set a Family Safe-Word",
+          "visual_cue": "Phone call card with 3-Second Voice Clone warning badge",
+          "detail": "Because scammers only need a few seconds of public audio to mimic a voice, agree on one silly family code word for any 'urgent money' call. When in doubt, hang up and call back on their saved number."
+        },
+        {
+          "step": 2,
+          "label": "Use the 2-Rule Photo Check",
+          "visual_cue": "Photo frame with lock icon on public social vs. private album",
+          "detail": "Keep public social accounts free of close-up kid photos and school/neighborhood logos; share family albums via private invite-only links instead."
+        },
+        {
+          "step": 3,
+          "label": "Let Software Check Links for You",
+          "visual_cue": "Browser bar highlighting lookalike domain vs. real domain",
+          "detail": "AI phishing emails no longer have obvious typos. A trusted password manager refuses to auto-fill on fake lookalike websites—catching traps automatically."
+        }
+      ],
+      "starter_prompt": "I received this suspicious text/email. Do NOT click anything—just list the top 3 red flags that suggest it might be an AI phishing scam, and tell me the safest official way to verify it: [paste message here]",
+      "watch_out_for": "Never paste passwords, account numbers, SSNs, or private medical/bank screenshots into any AI chat when asking it to check a suspicious message.",
+      "tools_i_tested": [
+        {
+          "name": "1Password / Bitwarden (Password Manager)",
+          "verdict": "My #1 everyday defense against AI phishing—if it won't auto-fill, you're probably on a fake site.",
+          "affiliate_slot": true,
+          "url_placeholder": "AFFILIATE_URL_PASSWORD_MANAGER"
+        },
+        {
+          "name": "DeleteMe / Privacy Scrubbing Tool (Optional)",
+          "verdict": "Helpful if you want to reduce how much public phone/address data scammers can pair with AI calls.",
+          "affiliate_slot": true,
+          "url_placeholder": "AFFILIATE_URL_DATA_BROKER_REMOVAL"
+        }
+      ]
+    }
+  ]
+}

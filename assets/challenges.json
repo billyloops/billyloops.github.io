@@ -1,0 +1,212 @@
+{
+  "schema_version": "1.0",
+  "site": "billyloops.com",
+  "pack_name": "Launch Week Starter Pack (7 Daily Challenges)",
+  "rotation_note": "Date-keyed array. Front-end selects today's entry by matching YYYY-MM-DD (or falls back to modulo day-of-year).",
+  "challenges": [
+    {
+      "id": "2026-12-28",
+      "day_label": "Day 1 · Mon",
+      "type": "real_or_ai",
+      "title": "The Morning Café Table",
+      "prompt_question": "One of these café photos is AI-generated. Tap the fake!",
+      "difficulty": "Easy",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": false,
+          "src": "assets/challenges/day1-cafe-real.jpg",
+          "generation_prompt_or_source": "Use a real candid smartphone photo of an iced coffee and pastry on an outdoor wooden table in natural dappled sunlight."
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": true,
+          "src": "assets/challenges/day1-cafe-ai.jpg",
+          "generation_prompt_or_source": "Overly glossy hyper-saturated image of an iced coffee and croissant on a café table, unnaturally smooth plastic-like reflections, oddly curved spoon handle resting on the plate rim, studio-like outdoor lighting, clean composition, text-free, no watermarks"
+        }
+      },
+      "tells": [
+        {
+          "x_pct": 72,
+          "y_pct": 56,
+          "label": "Plastic-Like Sheen",
+          "detail": "The pastry glaze and table surface have an unnaturally glossy, airbrushed look that real sunlight rarely produces."
+        },
+        {
+          "x_pct": 48,
+          "y_pct": 78,
+          "label": "Weird Object Physics",
+          "detail": "Look closely at the spoon—it bends slightly and sits awkwardly against the saucer edge."
+        },
+        {
+          "x_pct": 30,
+          "y_pct": 44,
+          "label": "Too-Perfect Lighting",
+          "detail": "Hyper-saturated swirls and glowing rim light make an outdoor table look like a studio commercial."
+        }
+      ],
+      "billy_takeaway": "When a casual photo looks slightly too glossy or cinematic, zoom in on utensils, reflections, and shadows first.",
+      "share_template": "BillyLoops Daily #1 (Real or AI?) {badge} Spotted the fake café photo! — billyloops.com"
+    },
+    {
+      "id": "2026-12-29",
+      "day_label": "Day 2 · Tue",
+      "type": "hallucination_hunter",
+      "title": "Everyday Kitchen Science",
+      "prompt_question": "An AI wrote 4 kitchen facts. Tap the 1 confident hallucination!",
+      "difficulty": "Easy",
+      "statements": [
+        "Honey stored in a sealed jar can stay edible for thousands of years because its low moisture and natural acidity prevent bacteria from growing.",
+        "Bananas are technically classified as berries in botany, while strawberries are not.",
+        "Adding a pinch of salt to cold tap water lowers its boiling point by nearly 15 degrees Fahrenheit so pasta cooks faster.",
+        "Onions make your eyes water because cutting them releases a gas that reacts with the moisture on your eye to form a mild acid."
+      ],
+      "hallucination_index": 2,
+      "explanation": "Adding salt actually raises water's boiling point slightly (and a cooking pinch barely changes it at all)—we salt pasta water for flavor, not to boil it 15 degrees cooler.",
+      "billy_takeaway": "AI loves repeating common kitchen myths with exact-sounding numbers like '15 degrees.' Specific numbers are always worth a 5-second sanity check.",
+      "share_template": "BillyLoops Daily #2 (Hallucination Hunter) {badge} Caught the kitchen science lie! — billyloops.com"
+    },
+    {
+      "id": "2026-12-30",
+      "day_label": "Day 3 · Wed",
+      "type": "hallucination_hunter",
+      "title": "How Your Smartphone Works",
+      "prompt_question": "One of these phone facts is completely made up by AI. Tap the lie!",
+      "difficulty": "Medium",
+      "statements": [
+        "Your phone's GPS receiver calculates your location by measuring tiny time differences in radio signals from multiple satellites orbiting Earth.",
+        "Airplane Mode was originally required by the 1978 Federal Aviation Act after early Nokia flip phones disrupted commercial radar displays.",
+        "Most modern smartphone touchscreens detect your finger using a tiny electrical field rather than physical pressure.",
+        "Lithium-ion phone batteries degrade faster when frequently kept at 100% charge in high heat."
+      ],
+      "hallucination_index": 1,
+      "explanation": "Classic AI timeline mashup! The first commercial handheld mobile phone wasn't sold until 1983, and Nokia flip phones came decades later.",
+      "billy_takeaway": "AI often blends real brand names, real agencies, and real-sounding years into fake history. Always double-check dates and laws.",
+      "share_template": "BillyLoops Daily #3 (Hallucination Hunter) {badge} Caught the fake phone history! — billyloops.com"
+    },
+    {
+      "id": "2026-12-31",
+      "day_label": "Day 4 · Thu",
+      "type": "real_or_ai",
+      "title": "The Rainy-Day Bookstore",
+      "prompt_question": "Spot the AI-generated bookstore window!",
+      "difficulty": "Medium",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": true,
+          "src": "assets/challenges/day4-bookstore-ai.jpg",
+          "generation_prompt_or_source": "Cozy rainy evening independent bookstore window display with stacked vintage books and warm amber string lights, slightly garbled unreadable faux-letters on book spines, subtly mismatched window frame grid lines, overly glowing reflections on wet sidewalk, clean composition, no watermarks"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": false,
+          "src": "assets/challenges/day4-bookstore-real.jpg",
+          "generation_prompt_or_source": "Use a real smartphone photo of a local bookstore window or shelf where book titles and window frames are crisp and consistent."
+        }
+      },
+      "tells": [
+        {
+          "x_pct": 38,
+          "y_pct": 62,
+          "label": "Garbled Small Text",
+          "detail": "Zoom in on background book spines—AI still often turns small printed letters into squiggly pseudo-words."
+        },
+        {
+          "x_pct": 64,
+          "y_pct": 28,
+          "label": "Broken Straight Lines",
+          "detail": "Follow the window frame bars across the glass—one line shifts slightly out of alignment."
+        },
+        {
+          "x_pct": 52,
+          "y_pct": 85,
+          "label": "Dreamy Glow Reflections",
+          "detail": "The wet sidewalk reflection doesn't quite match the color and placement of the lights above it."
+        }
+      ],
+      "billy_takeaway": "Small background text (book spines, street signs, store menus) is still one of the fastest ways to spot an AI image.",
+      "share_template": "BillyLoops Daily #4 (Real or AI?) {badge} Spotted the AI bookstore! — billyloops.com"
+    },
+    {
+      "id": "2027-01-01",
+      "day_label": "Day 5 · Fri",
+      "type": "hallucination_hunter",
+      "title": "Wild Animal Trivia",
+      "prompt_question": "Three of these animal facts are real. Tap the 1 AI hallucination!",
+      "difficulty": "Medium",
+      "statements": [
+        "Octopuses have three hearts—two pump blood to the gills and one pumps blood to the rest of the body.",
+        "A group of flamingos is commonly called a flamboyance.",
+        "Sea otters sometimes hold hands while sleeping on their backs so they don't drift apart in the water.",
+        "Dolphins were officially granted dual maritime citizenship by New Zealand's Parliament in 2014 to protect their coastal migration routes."
+      ],
+      "hallucination_index": 3,
+      "explanation": "New Zealand never granted dolphins 'dual maritime citizenship' in 2014. AI loves inventing official-sounding policies using real countries and plausible conservation goals.",
+      "billy_takeaway": "Formal language like 'officially granted by Parliament in 2014' creates an illusion of authority—don't let tone fool you.",
+      "share_template": "BillyLoops Daily #5 (Hallucination Hunter) {badge} Caught the fake dolphin law! — billyloops.com"
+    },
+    {
+      "id": "2027-01-02",
+      "day_label": "Day 6 · Sat",
+      "type": "real_or_ai",
+      "title": "Backyard Evening BBQ",
+      "prompt_question": "Which backyard BBQ shot was made by AI?",
+      "difficulty": "Medium",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": false,
+          "src": "assets/challenges/day6-bbq-real.jpg",
+          "generation_prompt_or_source": "Use a real candid backyard grill photo at dusk with natural uneven shadows and normal clutter."
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": true,
+          "src": "assets/challenges/day6-bbq-ai.jpg",
+          "generation_prompt_or_source": "Warm candid backyard BBQ grill at dusk with glowing string lights, hands holding metal tongs with slightly awkward extra-long finger alignment, patio chair legs in the background subtly merging into the fence posts, hyper-smooth cinematic bokeh, clean composition, text-free, no watermarks"
+        }
+      },
+      "tells": [
+        {
+          "x_pct": 55,
+          "y_pct": 50,
+          "label": "Awkward Tool Grip",
+          "detail": "Check how fingers wrap around handles or tongs—AI still slips on complex hand-plus-object physics."
+        },
+        {
+          "x_pct": 22,
+          "y_pct": 70,
+          "label": "Melting Background Lines",
+          "detail": "Look behind the main subject: patio chair legs and fence slats blur into each other unnaturally."
+        },
+        {
+          "x_pct": 78,
+          "y_pct": 25,
+          "label": "Movie-Set Bokeh",
+          "detail": "Every single string light forms an identical, ultra-clean glowing orb—rare on a casual phone shot."
+        }
+      ],
+      "billy_takeaway": "Don't just look at the center of a photo—the background edges (chairs, fences, hands holding tools) give AI away fast.",
+      "share_template": "BillyLoops Daily #6 (Real or AI?) {badge} Caught the AI backyard BBQ! — billyloops.com"
+    },
+    {
+      "id": "2027-01-03",
+      "day_label": "Day 7 · Sun",
+      "type": "hallucination_hunter",
+      "title": "Everyday Tech History",
+      "prompt_question": "One of these tech history facts is an AI hallucination. Tap it!",
+      "difficulty": "Hard",
+      "statements": [
+        "The computer mouse was publicly demonstrated by Douglas Engelbart in 1968—more than a decade before home PCs became common.",
+        "The very first email ever sent in 1971 was the phrase 'HELLO WORLD' transmitted between Harvard and Stanford.",
+        "The term 'artificial intelligence' was coined in the mid-1950s for a summer research workshop at Dartmouth College.",
+        "CAPTCHA puzzles were originally designed not only to block bots, but also to help digitize scanned books and street signs."
+      ],
+      "hallucination_index": 1,
+      "explanation": "Ray Tomlinson sent the first network email in 1971 between two computers sitting side-by-side in Cambridge, MA—and said the test text was forgettable gibberish like 'QWERTYUIOP,' not 'HELLO WORLD.'",
+      "billy_takeaway": "AI often replaces messy real-world history with a neat, poetic cliché like 'HELLO WORLD.' Real history is usually messier!",
+      "share_template": "BillyLoops Daily #7 (Hallucination Hunter) {badge} Caught the fake first-email trivia! — billyloops.com"
+    }
+  ]
+}
