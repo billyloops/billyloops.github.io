@@ -190,6 +190,7 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
     heroVideo.defaultMuted = true;
     heroVideo.muted = true;
     heroVideo.playsInline = true;
+    heroVideo.loop = true;
     if (!heroVideo.getAttribute('src') && heroVideo.dataset.src) {
       heroVideo.src = heroVideo.dataset.src;
     }
@@ -198,6 +199,11 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
     }
   }
 
+  heroVideo?.addEventListener('loadeddata', () => {
+    if (motionAllowed() && !document.hidden && heroVideo.paused) {
+      heroVideo.play().catch(() => {});
+    }
+  });
   heroVideo?.addEventListener('canplay', () => {
     if (motionAllowed() && !document.hidden && heroVideo.paused) {
       heroVideo.play().catch(() => {});
