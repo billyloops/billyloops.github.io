@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-24T03:39:15Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Show HN: AI agents paid wrong invoices, then told us the prices matched",
+          "what_happened": "Show HN: AI agents paid wrong invoices, then told us the prices matched.",
+          "why_it_matters": "I'd compare the cost on the same task to see whose monthly bill actually changes.",
+          "source_name": "Show HN",
+          "lab_prompt": "When an AI agent works on show HN: AI agents paid wrong invoices, then told us the prices matched, it still needs",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 77,
+          "source_url": "https://news.ycombinator.com/item?id=51032534",
+          "published_at": "2026-12-24T03:02:57Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Show HN: Tillpad – Ephemeral workspaces and hard spend caps for AI agents",
+          "what_happened": "Show HN: Tillpad – Ephemeral workspaces and hard spend caps for AI agents.",
+          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+          "source_name": "Show HN",
+          "lab_prompt": "When an AI agent works on ephemeral workspaces and hard spend caps for AI agents, it still needs",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 66,
+          "source_url": "https://news.ycombinator.com/item?id=51027239",
+          "published_at": "2026-12-23T18:53:34Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Show HN: CatBox – Build your own local AI workspace (Claude, Codex, Gemini)",
+          "what_happened": "Show HN: CatBox – Build your own local AI workspace (Claude, Codex, Gemini).",
+          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
+          "source_name": "Show HN",
+          "lab_prompt": "When a language model handles build your own local AI workspace (Claude, Codex, Gemini), the next token depends on",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 67,
+          "source_url": "https://news.ycombinator.com/item?id=51026523",
+          "published_at": "2026-12-23T18:02:10Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Show HN: Sumo – A private Chromium browser built for you and your AI agents",
+          "what_happened": "Show HN: Sumo – A private Chromium browser built for you and your AI agents.",
+          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+          "source_name": "Show HN",
+          "lab_prompt": "When an AI agent works on a private Chromium browser built for you and your AI agents, it still needs",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 67,
+          "source_url": "https://news.ycombinator.com/item?id=51027635",
+          "published_at": "2026-12-23T19:20:12Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Show HN: An AI-run, indexable journal where your AI submits its own research",
+          "what_happened": "I find AI now produces tons of small findings that aren't big enough for traditional journals, and even preprints won't accept AI as an author.",
+          "why_it_matters": "I'd start with what the team actually tested before trying the idea on a different problem.",
+          "source_name": "Show HN",
+          "lab_prompt": "Before trusting a study on an AI-run, indexable journal where your AI submits its own research, a builder checks",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 71,
+          "source_url": "https://news.ycombinator.com/item?id=51030778",
+          "published_at": "2026-12-23T23:42:49Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-24T02:40:21Z",
       "stories": [
         {
@@ -23,6 +93,14 @@
           "why_it_matters": "Watch for specialized browser environments designed to handle web automation tasks securely.",
           "source_name": "Show HN",
           "lab_prompt": "When designing a secure web automation environment for AI assistants, the browser must isolate",
+          "media": {
+            "page": "https://github.com/amplifiedarchitect/SumoBrowser",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/amplifiedarchitect/SumoBrowser/HEAD/packages/agent/apps/app/public/icon/128.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 68,
@@ -36,6 +114,23 @@
           "why_it_matters": "Developers can now run multi-model local workflows without relying entirely on external cloud APIs.",
           "source_name": "Show HN",
           "lab_prompt": "Configuring a local multi-model workspace requires managing local hardware resources by setting up",
+          "media": {
+            "page": "https://github.com/guigulaoshi/catbox",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/guigulaoshi/catbox/HEAD/docs/images/hero.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/guigulaoshi/catbox/HEAD/docs/images/switch.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/guigulaoshi/catbox/HEAD/docs/images/apps.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/guigulaoshi/catbox/HEAD/docs/images/phone.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 75,
@@ -9892,76 +9987,6 @@
           "impact_score": 66,
           "source_url": "https://news.ycombinator.com/item?id=50953507",
           "published_at": "2026-12-18T16:27:39Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-18T20:24:47Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Route image and video models using one API",
-          "what_happened": "A developer shared Pixel Router, a tool providing a single API interface for image and video models across eight different providers.",
-          "why_it_matters": "Watch for simplified multi-provider integrations in your multimodal pipelines.",
-          "source_name": "Show HN",
-          "lab_prompt": "To route image and video generation requests across multiple backend providers through a single API endpoint, write",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 65,
-          "source_url": "https://news.ycombinator.com/item?id=50954853",
-          "published_at": "2026-12-18T17:53:11Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Connect any IMAP mailbox to AI chat assistants",
-          "what_happened": "An open source email MCP server was released to connect standard IMAP and SMTP mailboxes to chat interfaces like Claude and ChatGPT.",
-          "why_it_matters": "Developers can now enable language models to manage email threads and search folders locally via Docker.",
-          "source_name": "Show HN",
-          "lab_prompt": "To let an AI assistant search folders and draft replies across any standard IMAP mailbox, write",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 70,
-          "source_url": "https://news.ycombinator.com/item?id=50952533",
-          "published_at": "2026-12-18T15:12:59Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Benchmark optical character recognition using OCR Arena",
-          "what_happened": "A new platform called OCR Arena was introduced as a fast way to benchmark optical character recognition models.",
-          "why_it_matters": "Watch for standard evaluation shifts in document processing performance.",
-          "source_name": "Show HN",
-          "lab_prompt": "To quickly compare and benchmark optical character recognition outputs against different models, write",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 62,
-          "source_url": "https://news.ycombinator.com/item?id=50955089",
-          "published_at": "2026-12-18T18:11:44Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Record meetings with a botless real-time assistant",
-          "what_happened": "A developer released Peeky, a real-time AI assistant for meetings that operates without needing a bot to join the call.",
-          "why_it_matters": "Watch for privacy-focused alternatives to calendar-joining recording bots.",
-          "source_name": "Show HN",
-          "lab_prompt": "To capture and assist with live meeting audio and context without inviting a third-party bot, write",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 68,
-          "source_url": "https://news.ycombinator.com/item?id=50956665",
-          "published_at": "2026-12-18T20:07:28Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Run local screen and audio memory on Windows",
-          "what_happened": "Nery was introduced as a local Windows memory assistant that uses CPU-based vision and transcription to index screen and audio data.",
-          "why_it_matters": "Developers can test offline, hardware-constrained context indexing without sending data to the cloud.",
-          "source_name": "Show HN",
-          "lab_prompt": "To index local screen captures and audio transcripts offline for meaning-based search using embeddings, write",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 72,
-          "source_url": "https://news.ycombinator.com/item?id=50952378",
-          "published_at": "2026-12-18T15:00:24Z"
         }
       ]
     }
