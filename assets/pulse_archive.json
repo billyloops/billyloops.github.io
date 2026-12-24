@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-24T10:41:50Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Compare CPU cores against Nvidia Blackwell on AI memories",
+          "what_happened": "A developer shared a Hacker News project comparing CPU core and Nvidia Blackwell performance on one million AI memories, reaching 0.42 ms.",
+          "why_it_matters": "Watch for how hardware benchmarks shift local versus accelerated memory retrieval speeds.",
+          "source_name": "Show HN",
+          "lab_prompt": "Benchmark retrieval speeds between a standard CPU core and an Nvidia Blackwell accelerator using",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=51035040",
+          "published_at": "2026-12-24T08:55:13Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Open US healthcare prices for machines and consumers",
+          "what_happened": "A developer launched benefitpredict.org to make negotiated US healthcare prices and marketplace plan info transparent and open source.",
+          "why_it_matters": "Developers can now build machine-readable workflows directly on top of transparent healthcare pricing datasets.",
+          "source_name": "Show HN",
+          "lab_prompt": "Query the open source US healthcare price dataset to find negotiated marketplace rates for",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=51031236",
+          "published_at": "2026-12-24T00:33:12Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Search and transcribe podcasts using a Claude plugin",
+          "what_happened": "A developer posted a Show HN project introducing the Listen Notes Claude plugin for podcast search and transcription.",
+          "why_it_matters": "Watch for audio search capabilities becoming natively accessible inside conversational coding assistants.",
+          "source_name": "Show HN",
+          "lab_prompt": "Search and transcribe audio content inside Claude by configuring the new plugin to retrieve",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 62,
+          "source_url": "https://news.ycombinator.com/item?id=51035703",
+          "published_at": "2026-12-24T10:26:21Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Monitor live AI quotas and local GPU health",
+          "what_happened": "A developer shared an open source composer-dock popover called Provider Usage that tracks live quotas, spend limits, and GPU health.",
+          "why_it_matters": "Developers gain a telemetry-free dashboard to monitor token spending and hardware limits directly in their workflow.",
+          "source_name": "Show HN",
+          "lab_prompt": "Track live DeepSeek quotas, balances, and local GPU health in a composer dock popover by",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 64,
+          "source_url": "https://news.ycombinator.com/item?id=51034420",
+          "published_at": "2026-12-24T07:16:43Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Solve complex math problems with a step solver",
+          "what_happened": "A developer published AIMath, an AI-powered math solver featuring step-by-step solutions and an integrated LaTeX editor.",
+          "why_it_matters": "Watch for structured LaTeX export capabilities improving automated math reasoning workflows.",
+          "source_name": "Show HN",
+          "lab_prompt": "Generate step-by-step mathematical solutions and format the output using the built-in LaTeX editor to solve",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 63,
+          "source_url": "https://news.ycombinator.com/item?id=51033528",
+          "published_at": "2026-12-24T05:13:58Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-24T09:39:39Z",
       "stories": [
         {
@@ -23,6 +93,14 @@
           "why_it_matters": "Expect more local browser environments tailored to isolate agent web browsing sessions from personal data.",
           "source_name": "Show HN",
           "lab_prompt": "list three security features needed when running an autonomous web browsing agent inside a custom",
+          "media": {
+            "page": "https://github.com/amplifiedarchitect/SumoBrowser",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/amplifiedarchitect/SumoBrowser/HEAD/packages/agent/apps/app/public/icon/128.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 68,
@@ -36,6 +114,23 @@
           "why_it_matters": "Watch for developers adopting unified dashboard popovers to keep track of fragmented model quotas and hardware metrics.",
           "source_name": "Show HN",
           "lab_prompt": "create a json schema for tracking live api token quotas and local gpu temperatures for",
+          "media": {
+            "page": "https://github.com/krotname/dsh-opencode-go-usage",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/krotname/dsh-opencode-go-usage/HEAD/docs/assets/hero-ru.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/krotname/dsh-opencode-go-usage/HEAD/docs/assets/screenshots/feature-exhausted-ru.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/krotname/dsh-opencode-go-usage/HEAD/docs/assets/screenshots/feature-spend-ru.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/krotname/dsh-opencode-go-usage/HEAD/docs/assets/screenshots/feature-gpu-ru.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 75,
@@ -10035,76 +10130,6 @@
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 70,
-          "source_url": "https://news.ycombinator.com/item?id=50957440",
-          "published_at": "2026-12-18T21:19:07Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Expanding our safeguards on AI research",
-          "what_happened": "Comments.",
-          "why_it_matters": "I'd start with what the team actually tested before trying the idea on a different problem.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "Before trusting a study on expanding our safeguards on AI research, a builder checks",
-          "category": "AI Research",
-          "accent": "violet",
-          "impact_score": 66,
-          "source_url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
-          "published_at": "2026-12-19T02:07:26Z"
-        },
-        {
-          "rank": 4,
-          "headline": "A Cascaded Approach to Duplex Problems",
-          "what_happened": "Comments.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "As teams respond to a Cascaded Approach to Duplex Problems, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://avartha.ai/blog/cascaded-approach-to-duplex/",
-          "published_at": "2026-12-18T23:29:52Z"
-        },
-        {
-          "rank": 5,
-          "headline": "What Was AlphaFold?",
-          "what_happened": "Comments.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "As teams respond to what Was AlphaFold, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 61,
-          "source_url": "https://blog.cappnc.org/blog/alphafold-part-two/",
-          "published_at": "2026-12-19T02:15:37Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-19T03:27:50Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Route image and video models through single api",
-          "what_happened": "A developer shared Pixel Router, a tool offering a single API for image and video models across eight providers.",
-          "why_it_matters": "Simplifies multi-provider integration for developers building visual generation features.",
-          "source_name": "Show HN",
-          "lab_prompt": "Write a python function that routes a prompt to the cheapest available image model using",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 72,
-          "source_url": "https://news.ycombinator.com/item?id=50954853",
-          "published_at": "2026-12-18T17:53:11Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Run voice ai agent on cheap puck hardware",
-          "what_happened": "A Show HN post introduced Niblings, a voice AI agent comparable to Muse Charm that runs on a twenty-nine dollar puck.",
-          "why_it_matters": "Demonstrates low-cost hardware execution for interactive voice assistant projects.",
-          "source_name": "Show HN",
-          "lab_prompt": "Configure an embedded system audio loop to stream microphone input directly into a local voice",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 75,
           "source_url": "https://news.ycombinator.com/item?id=50957440",
           "published_at": "2026-12-18T21:19:07Z"
         },
