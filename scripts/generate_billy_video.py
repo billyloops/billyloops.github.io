@@ -34,8 +34,10 @@ PROMPT = (
     "locked-off studio portrait shot with zero camera movement and no scene cuts. "
     "Bring the stylized 3D character to life with natural, relaxed human movement across 10 seconds: "
     "[0-1s] He stands comfortably with both hands in his hoodie pockets, breathing gently with a warm smile. "
-    "[1-3.5s] He naturally pulls his left hand (on the viewer's right) out of his hoodie pocket, raises it "
-    "up to shoulder height, and gives a relaxed, friendly wave with his hand and fingers while giving a slight warm nod. "
+    "[1-3.5s] He naturally pulls his right hand (on the viewer's left) out of his hoodie pocket, raises it "
+    "up to shoulder height just beside his cheek and shoulder (keeping his entire hand, fingers, and elbow "
+    "comfortably inside the frame with dark background margin around them), and gives a relaxed, friendly wave "
+    "while giving a slight warm nod. "
     "[3.5-5s] He smoothly lowers his arm all the way back down and tucks his hand comfortably back into his hoodie pocket. "
     "[5-10s] He remains completely relaxed with both hands resting in his hoodie pockets, blinking naturally twice, "
     "breathing gently with subtle shoulder movement, smiling warmly with natural micro-expressions, and smoothly "
@@ -145,8 +147,9 @@ def encode_web_portrait(raw_mp4: bytes, out_mp4: Path, out_poster: Path) -> None
         draft_poster = Path(tmp) / "billy-live-poster.webp"
         raw_path.write_bytes(raw_mp4)
 
-        # Center-crop 16:9 to clean 1:1 square portrait (480x480), silent, faststart H.264.
-        vf = "crop='min(iw,ih)':'min(iw,ih)',scale=480:480:flags=lanczos"
+        # Wide 6:5 crop centered on Billy's torso (45.8% from left in 16:9 keyframe)
+        # so his waving hand & elbow keep generous breathing room on both sides (576x480).
+        vf = "crop='min(iw,ih*6/5)':'ih':'max(0,min(iw-ih*6/5,iw*0.458-ih*0.6))':0,scale=576:480:flags=lanczos"
         subprocess.run(
             [
                 ffmpeg, "-y", "-hide_banner", "-loglevel", "error",
