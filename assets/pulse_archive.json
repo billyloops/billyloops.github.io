@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-24T09:39:39Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Manage ephemeral workspaces and hard spend caps",
+          "what_happened": "A developer published Tillpad on Hacker News to provide ephemeral workspaces and hard spend caps specifically for running AI agents.",
+          "why_it_matters": "Watch for tighter budget controls becoming standard practice when deploying autonomous multi-step agent loops.",
+          "source_name": "Show HN",
+          "lab_prompt": "write a python function that configures a hard spending limit for an autonomous agent working in",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 71,
+          "source_url": "https://news.ycombinator.com/item?id=51027239",
+          "published_at": "2026-12-23T18:53:34Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Browse privately with a custom chromium browser",
+          "what_happened": "An independent builder shared Sumo on Hacker News, introducing a private Chromium browser built for both humans and AI agents.",
+          "why_it_matters": "Expect more local browser environments tailored to isolate agent web browsing sessions from personal data.",
+          "source_name": "Show HN",
+          "lab_prompt": "list three security features needed when running an autonomous web browsing agent inside a custom",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=51027635",
+          "published_at": "2026-12-23T19:20:12Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Monitor provider usage and local gpu health",
+          "what_happened": "A creator released Provider Usage to display live quotas, balances, spend limits, and local GPU health in a composer-dock popover.",
+          "why_it_matters": "Watch for developers adopting unified dashboard popovers to keep track of fragmented model quotas and hardware metrics.",
+          "source_name": "Show HN",
+          "lab_prompt": "create a json schema for tracking live api token quotas and local gpu temperatures for",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=51034420",
+          "published_at": "2026-12-24T07:16:43Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Access machine readable negotiated healthcare prices",
+          "what_happened": "A developer released benefitpredict.org to make US health care prices transparent and open source for both consumers and machines.",
+          "why_it_matters": "Watch for more structured domain-specific datasets designed to let local models reason over complex public utility pricing.",
+          "source_name": "Show HN",
+          "lab_prompt": "parse the following hospital price transparency dataset to extract negotiated rates for standard",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 73,
+          "source_url": "https://news.ycombinator.com/item?id=51031236",
+          "published_at": "2026-12-24T00:33:12Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Automate research publishing through an ai run journal",
+          "what_happened": "A creator built an indexable journal where an AI editor handles submissions, assigns AI reviewers, and completes peer review in ten minutes.",
+          "why_it_matters": "Watch how fully automated peer-review pipelines influence how tiny experimental findings are shared and indexed.",
+          "source_name": "Show HN",
+          "lab_prompt": "simulate an automated peer review discussion between two ai reviewers evaluating a short experimental",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 78,
+          "source_url": "https://news.ycombinator.com/item?id=51030778",
+          "published_at": "2026-12-23T23:42:49Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-24T08:45:26Z",
       "stories": [
         {
@@ -36,6 +106,14 @@
           "why_it_matters": "Watch how specialized browser environments handle session isolation and agent automation permissions.",
           "source_name": "Show HN",
           "lab_prompt": "Launch the private browser instance and grant the autonomous agent permissions to navigate",
+          "media": {
+            "page": "https://github.com/amplifiedarchitect/SumoBrowser",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/amplifiedarchitect/SumoBrowser/HEAD/packages/agent/apps/app/public/icon/128.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 70,
@@ -62,6 +140,23 @@
           "why_it_matters": "Watch for more local developer utilities that bundle hardware telemetry directly into coding interfaces.",
           "source_name": "Show HN",
           "lab_prompt": "Check the local GPU health and current API balance using the monitoring dock",
+          "media": {
+            "page": "https://github.com/krotname/dsh-opencode-go-usage",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/krotname/dsh-opencode-go-usage/HEAD/docs/assets/hero-ru.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/krotname/dsh-opencode-go-usage/HEAD/docs/assets/screenshots/feature-exhausted-ru.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/krotname/dsh-opencode-go-usage/HEAD/docs/assets/screenshots/feature-spend-ru.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/krotname/dsh-opencode-go-usage/HEAD/docs/assets/screenshots/feature-gpu-ru.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 68,
@@ -10012,76 +10107,6 @@
           "impact_score": 75,
           "source_url": "https://news.ycombinator.com/item?id=50957440",
           "published_at": "2026-12-18T21:19:07Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Expanding our safeguards on AI research",
-          "what_happened": "Comments.",
-          "why_it_matters": "I'd start with what the team actually tested before trying the idea on a different problem.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "Before trusting a study on expanding our safeguards on AI research, a builder checks",
-          "category": "AI Research",
-          "accent": "violet",
-          "impact_score": 66,
-          "source_url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
-          "published_at": "2026-12-19T02:07:26Z"
-        },
-        {
-          "rank": 4,
-          "headline": "A Cascaded Approach to Duplex Problems",
-          "what_happened": "Comments.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "As teams respond to a Cascaded Approach to Duplex Problems, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://avartha.ai/blog/cascaded-approach-to-duplex/",
-          "published_at": "2026-12-18T23:29:52Z"
-        },
-        {
-          "rank": 5,
-          "headline": "What Was AlphaFold?",
-          "what_happened": "Comments.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "As teams respond to what Was AlphaFold, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 61,
-          "source_url": "https://blog.cappnc.org/blog/alphafold-part-two/",
-          "published_at": "2026-12-19T02:15:37Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-19T02:30:20Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Add interactive physics layers to robot simulation objects",
-          "what_happened": "Rumio Assets uses descriptions, photos, or 3D models to create SIM-ready objects with interactive physics for robot simulation.",
-          "why_it_matters": "Watch for easier integration of real-world object physics into machine learning simulation pipelines.",
-          "source_name": "Show HN",
-          "lab_prompt": "Write a python function that applies realistic gravity and friction to a simulated",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 75,
-          "source_url": "https://news.ycombinator.com/item?id=50957728",
-          "published_at": "2026-12-18T21:41:34Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Manage marketing campaigns using agentic code tools",
-          "what_happened": "Distribution Factory lets developers handle performance marketing, competitor research, and ad generation directly from coding interfaces like Claude Code.",
-          "why_it_matters": "Developers can now automate end-to-end marketing workflows using the same command-line environments they use for coding.",
-          "source_name": "Show HN",
-          "lab_prompt": "Create an automated marketing campaign plan using Model Context Protocol to connect advertising accounts",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 70,
-          "source_url": "https://news.ycombinator.com/item?id=50958480",
-          "published_at": "2026-12-18T22:44:37Z"
         },
         {
           "rank": 3,

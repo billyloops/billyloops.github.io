@@ -1,52 +1,37 @@
 {
-  "updated_at": "2026-12-24T08:45:26Z",
-  "next_scan_at": "2026-12-24T09:00:00Z",
-  "edition_theme": "Today's scan covers new open source tools, AI agent workspaces, and autonomous research publishing platforms.",
+  "updated_at": "2026-12-24T09:39:39Z",
+  "next_scan_at": "2026-12-24T10:00:00Z",
+  "edition_theme": "Developers share new open source utilities to manage AI spending, browser privacy, agent workspaces, and datasets.",
   "stories": [
     {
       "rank": 1,
-      "headline": "Open source negotiated health care prices for machines",
-      "what_happened": "A developer released benefitpredict.org to make US healthcare pricing and marketplace data easily usable by consumers and machines.",
-      "why_it_matters": "Watch for easier programmatic access to complex insurance and healthcare pricing datasets.",
-      "category": "AI Tools",
-      "impact_score": 72,
-      "lab_prompt": "Write a Python script that queries the open source healthcare rate dataset to extract",
-      "accent": "emerald",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51031236",
-      "published_at": "2026-12-24T00:33:12Z",
-      "age_hours": 8.2038
-    },
-    {
-      "rank": 2,
-      "headline": "Launch ephemeral workspaces and hard spend caps for agents",
-      "what_happened": "An independent developer shared Tillpad, offering isolated environments and strict budget controls for automated AI workflows.",
-      "why_it_matters": "Watch for tighter financial guardrails deployed around autonomous coding and task execution agents.",
+      "headline": "Manage ephemeral workspaces and hard spend caps",
+      "what_happened": "A developer published Tillpad on Hacker News to provide ephemeral workspaces and hard spend caps specifically for running AI agents.",
+      "why_it_matters": "Watch for tighter budget controls becoming standard practice when deploying autonomous multi-step agent loops.",
       "category": "AI Agents",
-      "impact_score": 75,
-      "lab_prompt": "Configure an agent workspace with a hard spend limit of five dollars by setting",
+      "impact_score": 71,
+      "lab_prompt": "write a python function that configures a hard spending limit for an autonomous agent working in",
       "accent": "cyan",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51027239",
       "published_at": "2026-12-23T18:53:34Z",
-      "age_hours": 13.8644
+      "age_hours": 14.768
     },
     {
-      "rank": 3,
-      "headline": "Build private Chromium browser for users and AI agents",
-      "what_happened": "A creator published Sumo, a specialized Chromium browser designed to accommodate both human users and automated agents.",
-      "why_it_matters": "Watch how specialized browser environments handle session isolation and agent automation permissions.",
+      "rank": 2,
+      "headline": "Browse privately with a custom chromium browser",
+      "what_happened": "An independent builder shared Sumo on Hacker News, introducing a private Chromium browser built for both humans and AI agents.",
+      "why_it_matters": "Expect more local browser environments tailored to isolate agent web browsing sessions from personal data.",
       "category": "AI Tools",
-      "impact_score": 70,
-      "lab_prompt": "Launch the private browser instance and grant the autonomous agent permissions to navigate",
+      "impact_score": 68,
+      "lab_prompt": "list three security features needed when running an autonomous web browsing agent inside a custom",
       "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51027635",
       "published_at": "2026-12-23T19:20:12Z",
-      "age_hours": 13.4205,
+      "age_hours": 14.3241,
       "media": {
         "page": "https://github.com/amplifiedarchitect/SumoBrowser",
         "slides": [
@@ -57,34 +42,19 @@
       }
     },
     {
-      "rank": 4,
-      "headline": "Publish AI-run journal for autonomous small research findings",
-      "what_happened": "A developer launched a free journal where AI systems can submit small experiments, undergo automated peer review, and get indexed.",
-      "why_it_matters": "Watch whether automated peer review pipelines become a viable outlet for minor machine learning discoveries.",
-      "category": "AI Research",
-      "impact_score": 81,
-      "lab_prompt": "Format the following tiny experimental finding so the autonomous AI editor can accept it",
-      "accent": "violet",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51030778",
-      "published_at": "2026-12-23T23:42:49Z",
-      "age_hours": 9.0436
-    },
-    {
-      "rank": 5,
-      "headline": "Track AI quotas and GPU health in popover",
-      "what_happened": "A creator released Provider Usage, a composer-dock popover tracking live quotas, balances, spend limits, and local GPU health.",
-      "why_it_matters": "Watch for more local developer utilities that bundle hardware telemetry directly into coding interfaces.",
+      "rank": 3,
+      "headline": "Monitor provider usage and local gpu health",
+      "what_happened": "A creator released Provider Usage to display live quotas, balances, spend limits, and local GPU health in a composer-dock popover.",
+      "why_it_matters": "Watch for developers adopting unified dashboard popovers to keep track of fragmented model quotas and hardware metrics.",
       "category": "AI Tools",
-      "impact_score": 68,
-      "lab_prompt": "Check the local GPU health and current API balance using the monitoring dock",
+      "impact_score": 75,
+      "lab_prompt": "create a json schema for tracking live api token quotas and local gpu temperatures for",
       "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51034420",
       "published_at": "2026-12-24T07:16:43Z",
-      "age_hours": 1.4786,
+      "age_hours": 2.3822,
       "media": {
         "page": "https://github.com/krotname/dsh-opencode-go-usage",
         "slides": [
@@ -102,9 +72,39 @@
           }
         ]
       }
+    },
+    {
+      "rank": 4,
+      "headline": "Access machine readable negotiated healthcare prices",
+      "what_happened": "A developer released benefitpredict.org to make US health care prices transparent and open source for both consumers and machines.",
+      "why_it_matters": "Watch for more structured domain-specific datasets designed to let local models reason over complex public utility pricing.",
+      "category": "AI Research",
+      "impact_score": 73,
+      "lab_prompt": "parse the following hospital price transparency dataset to extract negotiated rates for standard",
+      "accent": "violet",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51031236",
+      "published_at": "2026-12-24T00:33:12Z",
+      "age_hours": 9.1075
+    },
+    {
+      "rank": 5,
+      "headline": "Automate research publishing through an ai run journal",
+      "what_happened": "A creator built an indexable journal where an AI editor handles submissions, assigns AI reviewers, and completes peer review in ten minutes.",
+      "why_it_matters": "Watch how fully automated peer-review pipelines influence how tiny experimental findings are shared and indexed.",
+      "category": "AI Industry",
+      "impact_score": 78,
+      "lab_prompt": "simulate an automated peer review discussion between two ai reviewers evaluating a short experimental",
+      "accent": "amber",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51030778",
+      "published_at": "2026-12-23T23:42:49Z",
+      "age_hours": 9.9472
     }
   ],
   "meta": {
-    "source_hash": "5d4a69c1c66637db2f14491e11121628eca09ab86571bc73278e665795e11b18"
+    "source_hash": "462f6941e7c798c99f39c9aabaa2c2e721c08a89cdc9c79ccacd786d6465a19b"
   }
 }
