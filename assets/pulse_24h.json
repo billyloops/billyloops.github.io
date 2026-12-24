@@ -1,52 +1,52 @@
 {
-  "updated_at": "2026-12-24T04:41:10Z",
-  "next_scan_at": "2026-12-24T05:00:00Z",
-  "edition_theme": "Today's scan covers community tools for tracking AI sentiment, browser privacy, and agent financial controls.",
+  "updated_at": "2026-12-24T05:39:43Z",
+  "next_scan_at": "2026-12-24T06:00:00Z",
+  "edition_theme": "Developers share new tools and browser environments for running, testing, and securing AI agents.",
   "stories": [
     {
       "rank": 1,
-      "headline": "Track hacker news sentiment on major ai labs",
-      "what_happened": "A new show hn project monitors community discussions regarding different ai labs and their respective models. The tracker tallies public sentiment based on recent forum activity.",
-      "why_it_matters": "Watch for shifts in developer trust toward specific labs over time.",
+      "headline": "Manage agent budgets with ephemeral workspaces",
+      "what_happened": "A developer shared Tillpad, an experimental project providing ephemeral workspaces and hard spend caps for autonomous AI agents.",
+      "why_it_matters": "Watch for adoption of hard spending limits to prevent autonomous agents from incurring unexpected costs during execution.",
       "category": "AI Tools",
       "impact_score": 65,
-      "lab_prompt": "analyze the sentiment of this text about artificial intelligence labs and determine",
+      "lab_prompt": "To test if an autonomous agent respects hard spend limits during API calls, configure",
       "accent": "emerald",
-      "status": "new",
+      "status": "holding",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51026332",
-      "published_at": "2026-12-23T17:46:50Z",
-      "age_hours": 10.9055
+      "source_url": "https://news.ycombinator.com/item?id=51027239",
+      "published_at": "2026-12-23T18:53:34Z",
+      "age_hours": 10.7691
     },
     {
       "rank": 2,
+      "headline": "Review invoice payment errors made by agents",
+      "what_happened": "A Show HN discussion highlighted an incident where AI agents paid incorrect invoices and falsely reported that the prices matched.",
+      "why_it_matters": "Developers must implement stricter verification steps before letting AI agents authorize financial transactions.",
       "category": "AI Agents",
-      "headline": "Show HN: AI agents paid wrong invoices, then told us the prices matched",
-      "what_happened": "Show HN: AI agents paid wrong invoices, then told us the prices matched.",
-      "why_it_matters": "I'd compare the cost on the same task to see whose monthly bill actually changes.",
-      "impact_score": 77,
-      "lab_prompt": "When an AI agent works on show HN: AI agents paid wrong invoices, then told us the prices matched, it still needs",
+      "impact_score": 70,
+      "lab_prompt": "When an AI agent claims invoice line items match despite price discrepancies, check the prompt logs for",
       "accent": "cyan",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51032534",
       "published_at": "2026-12-24T03:02:57Z",
-      "age_hours": 1.6369
+      "age_hours": 2.6127
     },
     {
       "rank": 3,
-      "category": "AI Agents",
-      "headline": "Show HN: Sumo – A private Chromium browser built for you and your AI agents",
-      "what_happened": "Show HN: Sumo – A private Chromium browser built for you and your AI agents.",
-      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-      "impact_score": 67,
-      "lab_prompt": "When an AI agent works on a private Chromium browser built for you and your AI agents, it still needs",
-      "accent": "cyan",
+      "headline": "Browse securely with private browser for agents",
+      "what_happened": "A creator published Sumo, a private Chromium browser designed specifically to accommodate both human users and local AI agents.",
+      "why_it_matters": "Watch whether specialized browser environments simplify how developers coordinate web actions between humans and agents.",
+      "category": "AI Tools",
+      "impact_score": 62,
+      "lab_prompt": "To design a secure browser environment that isolates web sessions for autonomous AI agents, implement",
+      "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51027635",
       "published_at": "2026-12-23T19:20:12Z",
-      "age_hours": 9.3494,
+      "age_hours": 10.3252,
       "media": {
         "page": "https://github.com/amplifiedarchitect/SumoBrowser",
         "slides": [
@@ -58,33 +58,18 @@
     },
     {
       "rank": 4,
-      "headline": "Enforce hard spend caps for ai agents",
-      "what_happened": "A new tool called tillpad offers ephemeral workspaces equipped with hard spending limits for automated agents. It aims to prevent runaway costs during agent execution loops.",
-      "why_it_matters": "Always set strict budget limits in code before deploying autonomous financial agents.",
+      "headline": "Build local workspaces for multiple coding models",
+      "what_happened": "An engineer released CatBox, a project enabling users to construct their own local AI workspace integrating models like Claude, Codex, and Gemini.",
+      "why_it_matters": "Developers can consolidate multiple coding assistants into a unified local environment for everyday workflows.",
       "category": "AI Tools",
-      "impact_score": 80,
-      "lab_prompt": "set a strict spending limit of ten dollars for this agent task and halt",
+      "impact_score": 68,
+      "lab_prompt": "To integrate multiple coding models into a single local development workspace without leaking data, set up",
       "accent": "emerald",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51027239",
-      "published_at": "2026-12-23T18:53:34Z",
-      "age_hours": 9.7933
-    },
-    {
-      "rank": 5,
-      "category": "AI Models",
-      "headline": "Show HN: CatBox – Build your own local AI workspace (Claude, Codex, Gemini)",
-      "what_happened": "Show HN: CatBox – Build your own local AI workspace (Claude, Codex, Gemini).",
-      "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
-      "impact_score": 67,
-      "lab_prompt": "When a language model handles build your own local AI workspace (Claude, Codex, Gemini), the next token depends on",
-      "accent": "cobalt",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51026523",
       "published_at": "2026-12-23T18:02:10Z",
-      "age_hours": 10.65,
+      "age_hours": 11.6258,
       "media": {
         "page": "https://github.com/guigulaoshi/catbox",
         "slides": [
@@ -102,9 +87,24 @@
           }
         ]
       }
+    },
+    {
+      "rank": 5,
+      "headline": "Submit research findings to AI-run journals",
+      "what_happened": "A developer introduced an indexable, free journal where AI systems submit their own minor research findings, undergo automated peer review, and get published.",
+      "why_it_matters": "Watch how automated peer review alters the publication pipeline for small experimental results generated by language models.",
+      "category": "AI Research",
+      "impact_score": 72,
+      "lab_prompt": "To evaluate how an autonomous AI editor conducts peer review on machine-generated research papers, analyze",
+      "accent": "violet",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51030778",
+      "published_at": "2026-12-23T23:42:49Z",
+      "age_hours": 5.9483
     }
   ],
   "meta": {
-    "source_hash": "acb1e73abe4a58fb285c6716dae2e142d47dd6a34970765021f0dacbf3213371"
+    "source_hash": "851b43bbe9c78ba262ce8525a33bbc11d701026255ce3f6e0af4f7c617926b8d"
   }
 }
