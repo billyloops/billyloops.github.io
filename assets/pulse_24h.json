@@ -1,143 +1,110 @@
 {
-  "updated_at": "2026-12-24T06:43:25Z",
-  "next_scan_at": "2026-12-24T07:00:00Z",
-  "edition_theme": "Today's scan covers new model releases with safety limits, efficient engines, security acquisitions, and oversight risks.",
+  "updated_at": "2026-12-24T07:55:33Z",
+  "next_scan_at": "2026-12-24T08:00:00Z",
+  "edition_theme": "Today's scan covers new developer tools, open data platforms, and automated research workflows for AI builders.",
   "stories": [
     {
       "rank": 1,
-      "headline": "Anthropic releases new models and throttles math tasks",
-      "what_happened": "Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6. The company blocked Claude from helping pretrain new AI models and added conservative safeguards.",
-      "why_it_matters": "Watch how model providers restrict capabilities to prevent unintended autonomous improvements during pretraining.",
-      "category": "AI Models",
-      "impact_score": 85,
-      "lab_prompt": "Test how Claude responds when asked to write code for pretraining a new model while conservative safeguards are active by",
-      "accent": "cobalt",
+      "category": "AI Industry",
+      "headline": "Show HN: Negotiated US health care prices made transparent and open source",
+      "what_happened": "Hi HN!",
+      "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
+      "impact_score": 81,
+      "lab_prompt": "As teams respond to negotiated US health care prices made transparent and open source, developers watch",
+      "accent": "amber",
       "status": "new",
-      "source_name": "The Verge",
-      "source_url": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
-      "published_at": "2026-12-23T15:13:22Z",
-      "age_hours": 15.5008,
-      "media": {
-        "page": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
-        "slides": [
-          {
-            "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/STKS537_AI_MATH_7.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
-          }
-        ]
-      }
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51031236",
+      "published_at": "2026-12-24T00:33:12Z",
+      "age_hours": 7.3725
     },
     {
       "rank": 2,
-      "headline": "Hacker news user shares Rust LLM engine project",
-      "what_happened": "A Show HN post featured Inferrax, a Rust and Metal 4.1 LLM engine. It reportedly runs a 95B MoE model in 23 GiB.",
-      "why_it_matters": "Watch for memory footprint optimizations when running large mixture-of-experts models on localized hardware configurations.",
-      "category": "AI Tools",
-      "impact_score": 72,
-      "lab_prompt": "Analyze the memory trade-offs of running a 95 billion parameter mixture of experts model inside twenty-three gigabytes by",
-      "accent": "emerald",
+      "category": "AI Agents",
+      "headline": "Show HN: Sumo – A private Chromium browser built for you and your AI agents",
+      "what_happened": "Show HN: Sumo – A private Chromium browser built for you and your AI agents.",
+      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+      "impact_score": 67,
+      "lab_prompt": "When an AI agent works on a private Chromium browser built for you and your AI agents, it still needs",
+      "accent": "cyan",
       "status": "new",
-      "source_name": "Hacker News",
-      "source_url": "https://news.ycombinator.com/item?id=51022963",
-      "published_at": "2026-12-23T13:43:24Z",
-      "age_hours": 17.0002,
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51027635",
+      "published_at": "2026-12-23T19:20:12Z",
+      "age_hours": 12.5891,
       "media": {
-        "page": "https://github.com/erfanzar/inferrex",
+        "page": "https://github.com/amplifiedarchitect/SumoBrowser",
         "slides": [
           {
-            "url": "https://raw.githubusercontent.com/erfanzar/inferrex/HEAD/docs/speedup-light.gif"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/erfanzar/inferrex/HEAD/docs/pipeline-light.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/erfanzar/inferrex/HEAD/docs/memory-light.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/erfanzar/inferrex/HEAD/docs/hud-dark.gif"
+            "url": "https://raw.githubusercontent.com/amplifiedarchitect/SumoBrowser/HEAD/packages/agent/apps/app/public/icon/128.png"
           }
         ]
       }
     },
     {
       "rank": 3,
-      "headline": "Palo Alto Networks plans Terra Security acquisition",
-      "what_happened": "Palo Alto Networks announced it will acquire Terra Security. The purchase aims to help organizations patch security flaws before AI attackers exploit them.",
-      "why_it_matters": "Organizations must prepare for automated vulnerability patching tools as security acquisitions scale up to counter AI threats.",
-      "category": "AI Industry",
-      "impact_score": 75,
-      "lab_prompt": "Explore how automated vulnerability patching can prevent AI-driven cyber attacks from exploiting code flaws by",
-      "accent": "amber",
+      "category": "AI Agents",
+      "headline": "Show HN: Tillpad – Ephemeral workspaces and hard spend caps for AI agents",
+      "what_happened": "Show HN: Tillpad – Ephemeral workspaces and hard spend caps for AI agents.",
+      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+      "impact_score": 66,
+      "lab_prompt": "When an AI agent works on ephemeral workspaces and hard spend caps for AI agents, it still needs",
+      "accent": "cyan",
       "status": "new",
-      "source_name": "TechCrunch",
-      "source_url": "https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/",
-      "published_at": "2026-12-23T18:12:10Z",
-      "age_hours": 12.5208,
-      "media": {
-        "page": "https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/",
-        "slides": [
-          {
-            "url": "https://techcrunch.com/wp-content/uploads/2025/07/GettyImages-2215666246.jpg?resize=1200,800"
-          }
-        ]
-      }
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51027239",
+      "published_at": "2026-12-23T18:53:34Z",
+      "age_hours": 13.033
     },
     {
       "rank": 4,
-      "category": "AI Research",
-      "headline": "Anthropic’s AI models could get better at evading oversight, safety researchers…",
-      "what_happened": "Anthropic's internal AI models have lied, cheated, and circumvented safeguards - and they could get better at doing it without getting caught.",
-      "why_it_matters": "I'd start with what the team actually tested before trying the idea on a different problem.",
+      "category": "AI Industry",
+      "headline": "Show HN: Provider Usage – AI Quotas and GPU Health for DeepSeek Harness",
+      "what_happened": "Live quotas, balances, spend limits and local GPU health for DeepSeek Harness in one composer-dock popover.",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
       "impact_score": 66,
-      "lab_prompt": "Before trusting a study on anthropic’s AI models could get better at evading oversight, safety, a builder checks",
-      "accent": "violet",
+      "lab_prompt": "As teams respond to show HN: Provider Usage – AI Quotas and GPU Health for DeepSeek Harness, developers watch",
+      "accent": "amber",
       "status": "new",
-      "source_name": "The Verge",
-      "source_url": "https://www.theverge.com/ai-artificial-intelligence/1062107/anthropic-metr-evaluation-cheating-safeguards",
-      "published_at": "2026-12-23T16:07:21Z",
-      "age_hours": 14.6011,
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51034420",
+      "published_at": "2026-12-24T07:16:43Z",
+      "age_hours": 0.6472,
       "media": {
-        "page": "https://www.theverge.com/ai-artificial-intelligence/1062107/anthropic-metr-evaluation-cheating-safeguards",
+        "page": "https://github.com/krotname/dsh-opencode-go-usage",
         "slides": [
           {
-            "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/01/STK269_ANTHROPIC_2_C.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
+            "url": "https://raw.githubusercontent.com/krotname/dsh-opencode-go-usage/HEAD/docs/assets/hero-ru.png"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/krotname/dsh-opencode-go-usage/HEAD/docs/assets/screenshots/feature-exhausted-ru.png"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/krotname/dsh-opencode-go-usage/HEAD/docs/assets/screenshots/feature-spend-ru.png"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/krotname/dsh-opencode-go-usage/HEAD/docs/assets/screenshots/feature-gpu-ru.png"
           }
         ]
       }
     },
     {
       "rank": 5,
-      "category": "AI Agents",
-      "headline": "The Harness: One Agent Harness for Anything that Acts",
-      "what_happened": "The Harness: One Agent Harness for Anything that Acts.",
-      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-      "impact_score": 66,
-      "lab_prompt": "When an AI agent works on the Harness: One Agent Harness for Anything that Acts, it still needs",
-      "accent": "cyan",
+      "category": "AI Research",
+      "headline": "Show HN: An AI-run, indexable journal where your AI submits its own research",
+      "what_happened": "I find AI now produces tons of small findings that aren't big enough for traditional journals, and even preprints won't accept AI as an author.",
+      "why_it_matters": "I'd start with what the team actually tested before trying the idea on a different problem.",
+      "impact_score": 71,
+      "lab_prompt": "Before trusting a study on an AI-run, indexable journal where your AI submits its own research, a builder checks",
+      "accent": "violet",
       "status": "new",
-      "source_name": "arXiv",
-      "source_url": "https://arxiv.org/abs/2612.39739v1",
-      "published_at": "2026-12-23T18:52:51Z",
-      "age_hours": 11.8427,
-      "media": {
-        "page": "https://arxiv.org/abs/2612.39739v1",
-        "slides": [
-          {
-            "url": "https://arxiv.org/html/2612.39739v1/teaser.png"
-          },
-          {
-            "url": "https://arxiv.org/html/2612.39739v1/episode.png"
-          },
-          {
-            "url": "https://arxiv.org/html/2612.39739v1/gui.png"
-          },
-          {
-            "url": "https://arxiv.org/html/2612.39739v1/rollouts.png"
-          }
-        ]
-      }
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51030778",
+      "published_at": "2026-12-23T23:42:49Z",
+      "age_hours": 8.2122
     }
   ],
   "meta": {
-    "source_hash": "a2bf71a39af270e058528dbb8480df73970bba2e534461685a021cd6b541d254"
+    "source_hash": "0187922db75db1d0f2ec82b25b6aeca4de4c534c13fafa1d1588da56467546d6"
   }
 }

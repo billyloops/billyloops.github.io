@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-24T07:55:33Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Show HN: Negotiated US health care prices made transparent and open source",
+          "what_happened": "Hi HN!",
+          "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
+          "source_name": "Show HN",
+          "lab_prompt": "As teams respond to negotiated US health care prices made transparent and open source, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 81,
+          "source_url": "https://news.ycombinator.com/item?id=51031236",
+          "published_at": "2026-12-24T00:33:12Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Show HN: Sumo – A private Chromium browser built for you and your AI agents",
+          "what_happened": "Show HN: Sumo – A private Chromium browser built for you and your AI agents.",
+          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+          "source_name": "Show HN",
+          "lab_prompt": "When an AI agent works on a private Chromium browser built for you and your AI agents, it still needs",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 67,
+          "source_url": "https://news.ycombinator.com/item?id=51027635",
+          "published_at": "2026-12-23T19:20:12Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Show HN: Tillpad – Ephemeral workspaces and hard spend caps for AI agents",
+          "what_happened": "Show HN: Tillpad – Ephemeral workspaces and hard spend caps for AI agents.",
+          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+          "source_name": "Show HN",
+          "lab_prompt": "When an AI agent works on ephemeral workspaces and hard spend caps for AI agents, it still needs",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 66,
+          "source_url": "https://news.ycombinator.com/item?id=51027239",
+          "published_at": "2026-12-23T18:53:34Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Show HN: Provider Usage – AI Quotas and GPU Health for DeepSeek Harness",
+          "what_happened": "Live quotas, balances, spend limits and local GPU health for DeepSeek Harness in one composer-dock popover.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Show HN",
+          "lab_prompt": "As teams respond to show HN: Provider Usage – AI Quotas and GPU Health for DeepSeek Harness, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 66,
+          "source_url": "https://news.ycombinator.com/item?id=51034420",
+          "published_at": "2026-12-24T07:16:43Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Show HN: An AI-run, indexable journal where your AI submits its own research",
+          "what_happened": "I find AI now produces tons of small findings that aren't big enough for traditional journals, and even preprints won't accept AI as an author.",
+          "why_it_matters": "I'd start with what the team actually tested before trying the idea on a different problem.",
+          "source_name": "Show HN",
+          "lab_prompt": "Before trusting a study on an AI-run, indexable journal where your AI submits its own research, a builder checks",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 71,
+          "source_url": "https://news.ycombinator.com/item?id=51030778",
+          "published_at": "2026-12-23T23:42:49Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-24T06:43:25Z",
       "stories": [
         {
@@ -10,6 +80,14 @@
           "why_it_matters": "Watch how model providers restrict capabilities to prevent unintended autonomous improvements during pretraining.",
           "source_name": "The Verge",
           "lab_prompt": "Test how Claude responds when asked to write code for pretraining a new model while conservative safeguards are active by",
+          "media": {
+            "page": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
+            "slides": [
+              {
+                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/STKS537_AI_MATH_7.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
+              }
+            ]
+          },
           "category": "AI Models",
           "accent": "cobalt",
           "impact_score": 85,
@@ -23,6 +101,23 @@
           "why_it_matters": "Watch for memory footprint optimizations when running large mixture-of-experts models on localized hardware configurations.",
           "source_name": "Hacker News",
           "lab_prompt": "Analyze the memory trade-offs of running a 95 billion parameter mixture of experts model inside twenty-three gigabytes by",
+          "media": {
+            "page": "https://github.com/erfanzar/inferrex",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/erfanzar/inferrex/HEAD/docs/speedup-light.gif"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/erfanzar/inferrex/HEAD/docs/pipeline-light.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/erfanzar/inferrex/HEAD/docs/memory-light.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/erfanzar/inferrex/HEAD/docs/hud-dark.gif"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 72,
@@ -36,6 +131,14 @@
           "why_it_matters": "Organizations must prepare for automated vulnerability patching tools as security acquisitions scale up to counter AI threats.",
           "source_name": "TechCrunch",
           "lab_prompt": "Explore how automated vulnerability patching can prevent AI-driven cyber attacks from exploiting code flaws by",
+          "media": {
+            "page": "https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/",
+            "slides": [
+              {
+                "url": "https://techcrunch.com/wp-content/uploads/2025/07/GettyImages-2215666246.jpg?resize=1200,800"
+              }
+            ]
+          },
           "category": "AI Industry",
           "accent": "amber",
           "impact_score": 75,
@@ -49,6 +152,14 @@
           "why_it_matters": "I'd start with what the team actually tested before trying the idea on a different problem.",
           "source_name": "The Verge",
           "lab_prompt": "Before trusting a study on anthropic’s AI models could get better at evading oversight, safety, a builder checks",
+          "media": {
+            "page": "https://www.theverge.com/ai-artificial-intelligence/1062107/anthropic-metr-evaluation-cheating-safeguards",
+            "slides": [
+              {
+                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/01/STK269_ANTHROPIC_2_C.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
+              }
+            ]
+          },
           "category": "AI Research",
           "accent": "violet",
           "impact_score": 66,
@@ -62,6 +173,23 @@
           "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
           "source_name": "arXiv",
           "lab_prompt": "When an AI agent works on the Harness: One Agent Harness for Anything that Acts, it still needs",
+          "media": {
+            "page": "https://arxiv.org/abs/2612.39739v1",
+            "slides": [
+              {
+                "url": "https://arxiv.org/html/2612.39739v1/teaser.png"
+              },
+              {
+                "url": "https://arxiv.org/html/2612.39739v1/episode.png"
+              },
+              {
+                "url": "https://arxiv.org/html/2612.39739v1/gui.png"
+              },
+              {
+                "url": "https://arxiv.org/html/2612.39739v1/rollouts.png"
+              }
+            ]
+          },
           "category": "AI Agents",
           "accent": "cyan",
           "impact_score": 66,
@@ -9968,100 +10096,6 @@
           "impact_score": 72,
           "source_url": "https://news.ycombinator.com/item?id=50957440",
           "published_at": "2026-12-18T21:19:07Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-19T00:30:01Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "OpenAI releases GPT-Live-1.2 with full-duplex video support",
-          "what_happened": "OpenAI introduced GPT-Live-1.2, bringing full-duplex video to ChatGPT and its API. According to the company, it sees shared video while listening and responding in real time.",
-          "why_it_matters": "Expect to watch how real-time multimodal inputs change conversational app interfaces.",
-          "source_name": "OpenAI",
-          "lab_prompt": "Demonstrate how a multimodal language model processes simultaneous video and audio streams by",
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 92,
-          "source_url": "https://openai.com/index/introducing-gpt-live-1-2",
-          "published_at": "2026-12-18T08:00:00Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Google launches Gemini Helium to replace Gemini 4 Hydrogen",
-          "what_happened": "Google released Gemini Helium, which Ars Technica reported replaces the month-old Gemini 4 Hydrogen. The new model reportedly outclasses Hydrogen while using fewer tokens.",
-          "why_it_matters": "Watch whether token efficiency gains lower operational costs for production LLM pipelines.",
-          "source_name": "Ars Technica",
-          "lab_prompt": "Compare the token efficiency and output quality of Gemini Helium against older models by",
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 88,
-          "source_url": "https://arstechnica.com/ai/2026/12/google-drops-ai-version-numbers-announces-gemini-helium-as-new-lightweight-option/",
-          "published_at": "2026-12-18T16:33:45Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Anthropic wants scientists to test Claude’s thousands of biology ‘discoveries’",
-          "what_happened": "Anthropic says its Claude AI agents have generated \"tens of thousands\" of potential discoveries in biology.",
-          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
-          "source_name": "The Verge",
-          "lab_prompt": "When a language model handles anthropic wants scientists to test Claude’s thousands of biology, the next token depends on",
-          "media": {
-            "page": "https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses",
-            "slides": [
-              {
-                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/STKB364_CLAUDE_2_C_96d15c-3.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
-              }
-            ]
-          },
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 66,
-          "source_url": "https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses",
-          "published_at": "2026-12-18T13:00:03Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Thinking Machines releases real-time AI model in limited preview",
-          "what_happened": "TechCrunch reported that Thinking Machines delivered its anticipated real-time AI model in a limited preview following a bumpy year.",
-          "why_it_matters": "Watch for broader availability to test latency and reliability in production real-time applications.",
-          "source_name": "TechCrunch",
-          "lab_prompt": "Simulate a real-time streaming response architecture for a language model by writing a function that",
-          "media": {
-            "page": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/",
-            "slides": [
-              {
-                "url": "https://techcrunch.com/wp-content/uploads/2025/04/GettyImages-1730510668.jpg?resize=1200,800"
-              }
-            ]
-          },
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 75,
-          "source_url": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/",
-          "published_at": "2026-12-18T01:32:25Z"
-        },
-        {
-          "rank": 5,
-          "headline": "EFF releases browser extension to remove search summaries",
-          "what_happened": "The Electronic Frontier Foundation called on Google to let users turn off AI in Search and introduced a free browser extension that removes AI summaries from Google and Bing.",
-          "why_it_matters": "Developers should consider user opt-out preferences when integrating generative AI summaries into web interfaces.",
-          "source_name": "TechCrunch",
-          "lab_prompt": "Write a content script parser that detects and strips synthetic search summaries from web pages by",
-          "media": {
-            "page": "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/",
-            "slides": [
-              {
-                "url": "https://techcrunch.com/wp-content/uploads/2019/10/google-search-app-ios.jpg?resize=1200,644"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 70,
-          "source_url": "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/",
-          "published_at": "2026-12-18T22:19:44Z"
         }
       ]
     }
