@@ -33,9 +33,11 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from scripts import pulse_sources
+from scripts import pulse_sources, signal_loop
 
 FRONTIER_PATH = ROOT / "assets" / "frontier_models.json"
+FRONTIER_AUDIO_PATH = ROOT / "assets" / "frontier_models.mp3"
+FRONTIER_AUDIO_URL = "assets/frontier_models.mp3"
 USER_AGENT = "BillyLoopsFrontierAgent/1.0 (+https://billyloops.com)"
 
 GEMINI_FRONTIER_MODELS = [
@@ -498,22 +500,139 @@ def refresh_frontier_models(
         print("[warn] Frontier Models Daily found zero fresh qualifying updates; retaining existing file.")
         return False
 
+    audio_script = build_frontier_audio_script(final_models, today_iso)
     payload = {
         "updated_at": now.replace(microsecond=0).isoformat().replace("+00:00", "Z"),
         "edition_date": today_iso,
         "engine": engine or "rss-curated",
+        "audio_script": audio_script,
         "models": final_models,
     }
+    if existing.get("audio_url"):
+        payload["audio_url"] = existing["audio_url"]
+    if existing.get("audio_updated_at"):
+        payload["audio_updated_at"] = existing["audio_updated_at"]
     _atomic_write_json(path, payload)
     print(f"[ok] Updated {path.name} ({len(final_models)} frontier labs, engine={payload['engine']}).")
     return True
 
 
+def _friendly_date(iso_date: str) -> str:
+    m = re.match(r"^(\d{4})-(\d{2})-(\d{2})", str(iso_date or ""))
+    if not m:
+        return "today"
+    months = [
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December",
+    ]
+    idx = int(m.group(2)) - 1
+    day = int(m.group(3))
+    return f"{months[idx]} {day}" if 0 <= idx < 12 else "today"
+
+
+def build_frontier_audio_script(models: list[dict], edition_date: str = "") -> str:
+    """Build a crisp ~60-second conversational audio script covering all 6 frontier labs."""
+    if not models:
+        return ""
+    date_phrase = _friendly_date(edition_date)
+    lead_ins = [
+        "First up",
+        "Over at",
+        "Next",
+        "From",
+        "At",
+        "And on the open-weights side",
+    ]
+    parts = [f"Hey, I'm Billy, and here is your Frontier Models Loop for {date_phrase}."]
+    for i, item in enumerate(models[:6]):
+        lab = _clean(item.get("lab", ""), 40)
+        headline = _clean(item.get("headline", ""), 120).rstrip(".")
+        why = _clean(item.get("why_it_matters", ""), 160).rstrip(".")
+        if not headline:
+            continue
+        if i == 0:
+            sentence = f"First up, {headline}."
+        elif i == len(models[:6]) - 1:
+            sentence = f"And finally on the open-weights frontier, {headline}."
+        else:
+            cue = lead_ins[min(i, len(lead_ins) - 1)]
+            if lab and lab.lower() not in headline.lower():
+                sentence = f"{cue} {lab}, {headline}."
+            else:
+                sentence = f"{cue}, {headline}."
+        if why:
+            sentence += f" {why}."
+        parts.append(sentence)
+    parts.append("That's your Frontier Models roundup—tap any card below to check out the full source.")
+    return " ".join(parts)
+
+
+def refresh_frontier_audio(
+    path: Path = FRONTIER_PATH,
+    audio_path: Path = FRONTIER_AUDIO_PATH,
+    *,
+    api_key: str | None = None,
+    force: bool = False,
+    now: dt.datetime | None = None,
+    synthesize=None,
+) -> bool:
+    """Synthesize assets/frontier_models.mp3 via Gemini TTS (Puck voice) and update metadata."""
+    path = Path(path)
+    audio_path = Path(audio_path)
+    now = now or dt.datetime.now(dt.timezone.utc)
+    data = _load_existing(path)
+    models = data.get("models")
+    if not data or not isinstance(models, list) or not models:
+        return False
+
+    script = _clean(data.get("audio_script", ""), 2400)
+    if not script or force:
+        script = build_frontier_audio_script(models, str(data.get("edition_date") or ""))
+    if not script:
+        return False
+
+    if (
+        not force
+        and audio_path.exists()
+        and audio_path.stat().st_size >= 1024
+        and data.get("audio_url") == FRONTIER_AUDIO_URL
+        and data.get("audio_updated_at")
+        and data.get("audio_script") == script
+    ):
+        return False
+
+    key = os.environ.get("GEMINI_API_KEY", "").strip() if api_key is None else api_key.strip()
+    if synthesize is None and not key:
+        print("[info] GEMINI_API_KEY not set; skipping Frontier Models TTS audio generation.")
+        return False
+
+    generated = synthesize(script) if synthesize is not None else signal_loop.call_gemini_tts(key, script)
+    if not generated:
+        return False
+    audio_bytes, mime_type = generated
+    if not signal_loop.convert_audio_to_mp3(audio_bytes, audio_path, mime_type=mime_type):
+        return False
+
+    stamp = now.astimezone(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+    data["audio_script"] = script
+    data["audio_url"] = FRONTIER_AUDIO_URL
+    data["audio_updated_at"] = stamp
+    _atomic_write_json(path, data)
+    size_kb = audio_path.stat().st_size / 1024.0
+    print(f"[ok] Frontier Models audio ({signal_loop.GEMINI_TTS_VOICE}): {FRONTIER_AUDIO_URL} ({size_kb:.1f} KB, updated {stamp})")
+    return True
+
+
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Refresh daily Frontier Models news JSON.")
+    parser = argparse.ArgumentParser(description="Refresh daily Frontier Models news JSON and audio loop.")
     parser.add_argument("--force", action="store_true", help="Force refresh even if today's edition already exists.")
+    parser.add_argument("--tts-only", action="store_true", help="Only synthesize assets/frontier_models.mp3 from current JSON.")
     args = parser.parse_args(argv)
-    refresh_frontier_models(force=args.force)
+    if args.tts_only:
+        refresh_frontier_audio(force=True)
+        return 0
+    wrote = refresh_frontier_models(force=args.force)
+    refresh_frontier_audio(force=wrote or args.force)
     return 0
 
 

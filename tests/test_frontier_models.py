@@ -160,6 +160,68 @@ class FrontierModelsTests(unittest.TestCase):
             self.assertEqual(by_id["google"]["published_date"], "2026-12-25")
             self.assertEqual(by_id["anthropic"]["source_url"], "https://www.anthropic.com/news/claude-update")
 
+    def test_frontier_audio_script_and_tts_mp3(self):
+        import struct
+
+        now = dt.datetime(2026, 12, 24, 18, 30, tzinfo=dt.timezone.utc)
+        models = [
+            {
+                "id": lab["id"],
+                "lab": lab["lab"],
+                "family": lab["family"],
+                "headline": f"{lab['lab']} releases a faster everyday AI model",
+                "why_it_matters": f"Everyday users get quicker responses from {lab['lab']}.",
+            }
+            for lab in fm.LABS
+        ]
+        script = fm.build_frontier_audio_script(models, "2026-12-24")
+        self.assertIn("December 24", script)
+        self.assertIn("OpenAI", script)
+        self.assertIn("open-weights frontier", script)
+
+        # Build a tiny valid 0.4s 24kHz 16-bit mono PCM buffer for ffmpeg MP3 conversion.
+        pcm = struct.pack("<" + "h" * 9600, *([0] * 9600))
+        calls = []
+
+        def fake_synth(text):
+            calls.append(text)
+            return (pcm, "audio/l16;rate=24000")
+
+        with tempfile.TemporaryDirectory() as folder:
+            base = Path(folder)
+            feed = base / "frontier_models.json"
+            mp3 = base / "frontier_models.mp3"
+            feed.write_text(
+                json.dumps({"edition_date": "2026-12-24", "models": models}),
+                encoding="utf-8",
+            )
+            wrote = fm.refresh_frontier_audio(
+                feed,
+                mp3,
+                api_key="test-key",
+                now=now,
+                synthesize=fake_synth,
+            )
+            self.assertTrue(wrote)
+            self.assertTrue(mp3.exists())
+            self.assertGreater(mp3.stat().st_size, 500)
+            updated = json.loads(feed.read_text(encoding="utf-8"))
+            self.assertEqual(updated["audio_url"], "assets/frontier_models.mp3")
+            self.assertEqual(updated["audio_updated_at"], "2026-12-24T18:30:00Z")
+            self.assertTrue(updated["audio_script"].startswith("Hey, I'm Billy"))
+            self.assertEqual(len(calls), 1)
+
+            # Second run without force skips redundant TTS call.
+            wrote_again = fm.refresh_frontier_audio(
+                feed,
+                mp3,
+                api_key="test-key",
+                now=now,
+                synthesize=fake_synth,
+            )
+            self.assertFalse(wrote_again)
+            self.assertEqual(len(calls), 1)
+
 
 if __name__ == "__main__":
     unittest.main()

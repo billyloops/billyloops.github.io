@@ -321,6 +321,8 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
   const speeds = [1, 1.25, 1.5];
   let speedIdx = 0;
   let audioPlaying = false;
+  let frontierAudioPlaying = false;
+  let stopFrontierAudio = () => {};
   let wordAudioPlaying = false;
   let usingFallbackTts = false;
   let mp3Failed = false;
@@ -333,7 +335,7 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
     "Hey, I'm Billy, and here's your 90-second AI loop. First, the big story: new phone updates are running smaller local AI models right on your device, meaning your phone can summarize long group texts without sending your messages to a cloud server. Second, try this today: snap a photo of your open fridge and ask AI for three easy 20-minute dinner ideas using only what you see. Finally, watch out for 3-second voice-clone scams. Agree on a simple family safe-word so nobody can fake an urgent emergency call.";
 
   function syncDuckState() {
-    const active = audioPlaying || wordAudioPlaying;
+    const active = audioPlaying || wordAudioPlaying || frontierAudioPlaying;
     if (active) requestPlayback(audioSessionOwner);
     else releasePlayback(audioSessionOwner);
     duck?.(active);
@@ -476,6 +478,7 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
   }
 
   function startAudio() {
+    stopFrontierAudio(false);
     wordAudioPlaying = false;
     clearFallbackPlayback();
     audioPlaying = true;
@@ -1466,6 +1469,292 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
     });
   });
 
+  // --- FRONTIER MODELS DAILY AUDIO LOOP PLAYER ---
+  const frontierLoopAudio = by('frontierLoopAudio') || document.createElement('audio');
+  const frontierAudioPlayBtn = by('frontierAudioPlayBtn');
+  const frontierAudioPlayIcon = by('frontierAudioPlayIcon');
+  const frontierAudioStatusBadge = by('frontierAudioStatusBadge');
+  const frontierAudioScrubber = by('frontierAudioScrubber');
+  const frontierAudioCurrentTime = by('frontierAudioCurrentTime');
+  const frontierAudioTotalTime = by('frontierAudioTotalTime');
+  const frontierAudioSpeedBtn = by('frontierAudioSpeedBtn');
+  const frontierEqBars = by('frontierEqBars');
+  const toggleFrontierTranscriptBtn = by('toggleFrontierTranscriptBtn');
+  const frontierAudioTranscript = by('frontierAudioTranscript');
+
+  let fmSpeedIdx = 0;
+  let fmUsingFallbackTts = false;
+  let fmMp3Failed = false;
+  let fmIsScrubbing = false;
+  let fmElapsedSec = 0;
+  let fmInterval = null;
+  let fmTargetSrc = 'assets/frontier_models.mp3';
+  let fmLoadedSrc = '';
+  let fmScript = '';
+
+  function getFmDuration() {
+    if (!fmUsingFallbackTts && !fmMp3Failed && Number.isFinite(frontierLoopAudio.duration) && frontierLoopAudio.duration > 0) {
+      return frontierLoopAudio.duration;
+    }
+    return 60;
+  }
+
+  function syncFmScrubber(current, total = getFmDuration()) {
+    const safeTotal = Number.isFinite(total) && total > 0 ? total : 60;
+    const clamped = Math.max(0, Math.min(safeTotal, Number.isFinite(current) ? current : 0));
+    if (frontierAudioScrubber) {
+      frontierAudioScrubber.min = '0';
+      frontierAudioScrubber.max = String(safeTotal);
+      frontierAudioScrubber.value = String(clamped);
+      frontierAudioScrubber.style.setProperty('--attr-min', '0');
+      frontierAudioScrubber.style.setProperty('--attr-max', String(safeTotal));
+      frontierAudioScrubber.style.setProperty('--control-value', String(clamped));
+      frontierAudioScrubber.setAttribute('aria-valuetext', `${formatTime(clamped)} of ${formatTime(safeTotal)}`);
+    }
+    if (frontierAudioCurrentTime) frontierAudioCurrentTime.textContent = formatTime(clamped);
+    if (frontierAudioTotalTime) frontierAudioTotalTime.textContent = formatTime(safeTotal);
+  }
+
+  function setFmPlayUi(playing, badgeText) {
+    if (frontierAudioPlayIcon) frontierAudioPlayIcon.textContent = playing ? '❚❚' : '▶';
+    if (frontierAudioPlayBtn) {
+      frontierAudioPlayBtn.setAttribute('aria-pressed', String(playing));
+      frontierAudioPlayBtn.setAttribute(
+        'aria-label',
+        playing ? 'Pause Frontier Models daily audio roundup' : 'Play Frontier Models daily audio roundup'
+      );
+    }
+    frontierEqBars?.classList.toggle('playing', playing);
+    if (frontierAudioStatusBadge && badgeText) frontierAudioStatusBadge.textContent = badgeText;
+  }
+
+  function ensureFmAudioAttached(shouldLoad = false) {
+    if (fmLoadedSrc !== fmTargetSrc) {
+      fmLoadedSrc = fmTargetSrc;
+      fmMp3Failed = false;
+      frontierLoopAudio.preload = 'metadata';
+      frontierLoopAudio.src = fmTargetSrc;
+      frontierLoopAudio.playbackRate = speeds[fmSpeedIdx];
+      if (shouldLoad) frontierLoopAudio.load();
+    }
+  }
+
+  function setFmAudioSource(url, updatedAt) {
+    const nextSrc = buildAudioUrl(url || 'assets/frontier_models.mp3', updatedAt);
+    if (nextSrc === fmTargetSrc && fmLoadedSrc === nextSrc) return;
+    fmTargetSrc = nextSrc;
+    fmMp3Failed = false;
+    if (!frontierAudioPlaying) {
+      ensureFmAudioAttached(true);
+    }
+  }
+
+  function clearFmFallback() {
+    clearInterval(fmInterval);
+    fmInterval = null;
+    fmUsingFallbackTts = false;
+    try {
+      window.speechSynthesis?.cancel();
+    } catch {}
+  }
+
+  stopFrontierAudio = function stopFmPlayback(reset = false) {
+    if (!frontierAudioPlaying && !reset) return;
+    frontierAudioPlaying = false;
+    clearFmFallback();
+    try {
+      frontierLoopAudio.pause();
+    } catch {}
+    if (reset) {
+      fmElapsedSec = 0;
+      if (frontierLoopAudio.readyState >= 1) {
+        try {
+          frontierLoopAudio.currentTime = 0;
+        } catch {}
+      }
+      syncFmScrubber(0, getFmDuration());
+      setFmPlayUi(false, 'Ready');
+    } else {
+      setFmPlayUi(false, 'Paused');
+    }
+    syncDuckState();
+  };
+
+  function startFmFallbackSpeech() {
+    clearFmFallback();
+    fmUsingFallbackTts = true;
+    const total = 60;
+    if (fmElapsedSec >= total) fmElapsedSec = 0;
+    syncFmScrubber(fmElapsedSec, total);
+    setFmPlayUi(true, 'Playing');
+    try {
+      if ('speechSynthesis' in window && fmScript) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(fmScript);
+        utter.rate = speeds[fmSpeedIdx];
+        utter.onend = () => {
+          if (frontierAudioPlaying && fmUsingFallbackTts) {
+            stopFrontierAudio(true);
+            notify("Finished today's Frontier Models Loop!");
+          }
+        };
+        utter.onerror = () => {};
+        window.speechSynthesis.speak(utter);
+      }
+    } catch {}
+    fmInterval = setInterval(() => {
+      if (!frontierAudioPlaying || !fmUsingFallbackTts) return;
+      fmElapsedSec += 0.25 * speeds[fmSpeedIdx];
+      if (fmElapsedSec >= total) {
+        stopFrontierAudio(true);
+        notify("Finished today's Frontier Models Loop!");
+        return;
+      }
+      if (!fmIsScrubbing) syncFmScrubber(fmElapsedSec, total);
+    }, 250);
+  }
+
+  function startFrontierAudio() {
+    if (audioPlaying) stopAudio(false);
+    wordAudioPlaying = false;
+    clearFmFallback();
+    frontierAudioPlaying = true;
+    syncDuckState();
+
+    if (fmMp3Failed) {
+      startFmFallbackSpeech();
+      return;
+    }
+
+    ensureFmAudioAttached(false);
+    const total = getFmDuration();
+    if (fmElapsedSec >= total - 0.25) {
+      fmElapsedSec = 0;
+      if (frontierLoopAudio.readyState >= 1) {
+        try {
+          frontierLoopAudio.currentTime = 0;
+        } catch {}
+      }
+    } else if (frontierLoopAudio.readyState >= 1 && Math.abs((frontierLoopAudio.currentTime || 0) - fmElapsedSec) > 0.35) {
+      try {
+        frontierLoopAudio.currentTime = fmElapsedSec;
+      } catch {}
+    }
+
+    frontierLoopAudio.playbackRate = speeds[fmSpeedIdx];
+    setFmPlayUi(true, frontierLoopAudio.readyState >= 2 ? 'Playing' : 'Loading…');
+    try {
+      const p = frontierLoopAudio.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch((err) => {
+          if (!frontierAudioPlaying || err?.name === 'AbortError') return;
+          fmMp3Failed = true;
+          startFmFallbackSpeech();
+        });
+      }
+    } catch {
+      fmMp3Failed = true;
+      startFmFallbackSpeech();
+    }
+  }
+
+  frontierLoopAudio.addEventListener('loadedmetadata', () => {
+    fmMp3Failed = false;
+    const total = getFmDuration();
+    frontierLoopAudio.playbackRate = speeds[fmSpeedIdx];
+    if (!fmIsScrubbing) syncFmScrubber(frontierLoopAudio.currentTime || fmElapsedSec, total);
+  });
+  frontierLoopAudio.addEventListener('durationchange', () => {
+    if (!fmUsingFallbackTts && !fmIsScrubbing) {
+      syncFmScrubber(frontierLoopAudio.currentTime || fmElapsedSec, getFmDuration());
+    }
+  });
+  frontierLoopAudio.addEventListener('timeupdate', () => {
+    if (fmUsingFallbackTts || fmIsScrubbing) return;
+    fmElapsedSec = frontierLoopAudio.currentTime || 0;
+    syncFmScrubber(fmElapsedSec, getFmDuration());
+  });
+  frontierLoopAudio.addEventListener('waiting', () => {
+    if (frontierAudioPlaying && !fmUsingFallbackTts && frontierAudioStatusBadge) {
+      frontierAudioStatusBadge.textContent = 'Loading…';
+    }
+  });
+  frontierLoopAudio.addEventListener('playing', () => {
+    if (frontierAudioPlaying && !fmUsingFallbackTts) setFmPlayUi(true, 'Playing');
+  });
+  frontierLoopAudio.addEventListener('pause', () => {
+    if (!fmUsingFallbackTts && frontierAudioPlaying && !frontierLoopAudio.ended) {
+      frontierAudioPlaying = false;
+      setFmPlayUi(false, 'Paused');
+      syncDuckState();
+    }
+  });
+  frontierLoopAudio.addEventListener('ended', () => {
+    if (!fmUsingFallbackTts) {
+      stopFrontierAudio(true);
+      notify("Finished today's Frontier Models Loop!");
+    }
+  });
+  frontierLoopAudio.addEventListener('error', () => {
+    fmMp3Failed = true;
+    if (frontierAudioPlaying && !fmUsingFallbackTts) startFmFallbackSpeech();
+  });
+
+  frontierAudioPlayBtn?.addEventListener('click', () => {
+    if (frontierAudioPlaying) stopFrontierAudio(false);
+    else startFrontierAudio();
+  });
+
+  function applyFmScrub(commit = false) {
+    if (!frontierAudioScrubber) return;
+    const total = getFmDuration();
+    const targetSec = Math.max(0, Math.min(total, Number(frontierAudioScrubber.value) || 0));
+    fmElapsedSec = targetSec;
+    syncFmScrubber(targetSec, total);
+    if (!fmUsingFallbackTts && !fmMp3Failed) {
+      ensureFmAudioAttached(false);
+      if (frontierLoopAudio.readyState >= 1) {
+        try {
+          frontierLoopAudio.currentTime = targetSec;
+        } catch {}
+      }
+    }
+    if (commit) fmIsScrubbing = false;
+  }
+
+  frontierAudioScrubber?.addEventListener('pointerdown', () => {
+    fmIsScrubbing = true;
+  });
+  frontierAudioScrubber?.addEventListener('touchstart', () => {
+    fmIsScrubbing = true;
+  }, { passive: true });
+  frontierAudioScrubber?.addEventListener('input', () => applyFmScrub(false));
+  frontierAudioScrubber?.addEventListener('change', () => applyFmScrub(true));
+  frontierAudioScrubber?.addEventListener('pointerup', () => {
+    fmIsScrubbing = false;
+  });
+
+  frontierAudioSpeedBtn?.addEventListener('click', () => {
+    fmSpeedIdx = (fmSpeedIdx + 1) % speeds.length;
+    const rate = speeds[fmSpeedIdx];
+    frontierAudioSpeedBtn.textContent = `${rate}×`;
+    frontierAudioSpeedBtn.setAttribute('aria-label', `Playback speed ${rate}x`);
+    frontierLoopAudio.playbackRate = rate;
+    ping?.(1);
+    if (frontierAudioPlaying && fmUsingFallbackTts) {
+      startFmFallbackSpeech();
+    }
+  });
+
+  toggleFrontierTranscriptBtn?.addEventListener('click', () => {
+    if (!frontierAudioTranscript) return;
+    const nextOpen = frontierAudioTranscript.hidden;
+    frontierAudioTranscript.hidden = !nextOpen;
+    toggleFrontierTranscriptBtn.textContent = nextOpen ? 'Hide transcript' : 'Show transcript';
+    toggleFrontierTranscriptBtn.setAttribute('aria-expanded', String(nextOpen));
+    ping?.(1);
+  });
+
   async function loadFrontierModels() {
     try {
       const res = await fetch(`assets/frontier_models.json?ts=${Math.floor(Date.now() / 300000)}`, {
@@ -1476,6 +1765,17 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
       allFrontierModels = Array.isArray(data?.models) ? data.models : [];
       if (frontierUpdatedBadge && data?.edition_date) {
         frontierUpdatedBadge.textContent = `Updated ${formatShortDate(data.edition_date)}`;
+      }
+      if (data?.audio_script) {
+        fmScript = String(data.audio_script);
+        if (frontierAudioTranscript) {
+          frontierAudioTranscript.innerHTML = `<p><strong style="color:#67e8f9">Today's Frontier Models Script:</strong> ${escapeHtml(fmScript)}</p>`;
+        }
+      }
+      if (data?.audio_url) {
+        setFmAudioSource(data.audio_url, data.audio_updated_at || data.updated_at);
+      } else {
+        setFmAudioSource('assets/frontier_models.mp3', data?.edition_date);
       }
       renderFrontierModels();
     } catch {}
