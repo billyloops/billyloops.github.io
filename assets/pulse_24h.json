@@ -1,102 +1,99 @@
 {
-  "updated_at": "2026-12-24T13:48:46Z",
-  "next_scan_at": "2026-12-24T14:00:00Z",
-  "edition_theme": "Explore new developer utilities, collaboration workspaces, and monitoring tools released for AI agents.",
+  "updated_at": "2026-12-24T14:38:37Z",
+  "next_scan_at": "2026-12-24T15:00:00Z",
+  "edition_theme": "Developers release new AI tools for team chat, agent memory, voice control, and automation.",
   "stories": [
     {
       "rank": 1,
-      "headline": "OpenNöe launches cloud memory layer for AI agents",
-      "what_happened": "A developer released OpenNöe, a cloud service functioning as an MCP server that lets AI agents record and reuse decisions and context across tools.",
-      "why_it_matters": "Watch whether shared memory servers improve context retention when switching between different AI development tools.",
-      "category": "AI Tools",
-      "impact_score": 75,
-      "lab_prompt": "To test how an agent retrieves decisions across different tools, configure a shared memory layer that stores",
-      "accent": "emerald",
-      "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51036833",
-      "published_at": "2026-12-24T12:40:07Z",
-      "age_hours": 1.1441
-    },
-    {
-      "rank": 2,
-      "headline": "Offloop introduces collaborative workspace for team AI agents",
-      "what_happened": "Yifei launched Offloop, an AI-native workspace where users and autonomous agents collaborate, converse, and delegate tasks together like Slack.",
-      "why_it_matters": "Watch if multi-agent communication protocols improve coordination inside shared team messaging spaces.",
+      "headline": "Build collaborative workspaces for human and AI teams",
+      "what_happened": "Yifei launched Offloop, an AI-native Slack where existing agents join conversations, coordinate with other agents, and work offline.",
+      "why_it_matters": "Watch how team communication changes when autonomous agents participate directly in group chats.",
       "category": "AI Tools",
       "impact_score": 72,
-      "lab_prompt": "To explore how autonomous agents collaborate in a shared workspace, simulate a conversation where an AI agent asks",
+      "lab_prompt": "Configure an autonomous workspace agent to join team discussions and request offline approvals when",
       "accent": "emerald",
-      "status": "new",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51035965",
       "published_at": "2026-12-24T11:02:34Z",
-      "age_hours": 2.77
+      "age_hours": 3.6008
+    },
+    {
+      "rank": 2,
+      "headline": "Maintain continuous project memory across different AI tools",
+      "what_happened": "A developer released OpenNöe as a cloud service and Model Context Protocol server for persistent agent memory.",
+      "why_it_matters": "Developers can reuse past decisions and records when switching between multiple AI applications.",
+      "category": "AI Tools",
+      "impact_score": 75,
+      "lab_prompt": "Store previous task decisions in a shared memory server so that secondary AI agents can",
+      "accent": "emerald",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51036833",
+      "published_at": "2026-12-24T12:40:07Z",
+      "age_hours": 1.975
     },
     {
       "rank": 3,
-      "headline": "Freefall builds hands-free voice and screen AI",
-      "what_happened": "A developer built Freefall for Windows, a hands-free voice and screen AI agent developed using Rust and Tauri v2.",
-      "why_it_matters": "Watch how lightweight desktop wrappers handle low-latency voice and screen interaction loops in practice.",
+      "headline": "Control Windows computers using hands-free voice agents",
+      "what_happened": "A developer published Freefall for Windows, a hands-free voice and screen AI agent built in Rust and Tauri.",
+      "why_it_matters": "Watch for adoption of desktop automation tools that combine continuous voice input with direct screen observation.",
       "category": "AI Tools",
       "impact_score": 68,
-      "lab_prompt": "To design a hands-free desktop voice assistant interface, write a control loop that processes screen inputs and",
+      "lab_prompt": "Process real-time voice commands and screen captures to execute desktop automation tasks by",
       "accent": "emerald",
-      "status": "new",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51037499",
       "published_at": "2026-12-24T13:39:20Z",
-      "age_hours": 0.1572
+      "age_hours": 0.988
     },
     {
       "rank": 4,
-      "headline": "Provider usage monitors DeepSeek quotas and GPUs",
-      "what_happened": "A developer released Provider Usage, an MIT-licensed composer-dock popover tracking live quotas, spend limits, and local GPU health without telemetry.",
-      "why_it_matters": "Watch how localized infrastructure dashboards change how developers monitor hardware limits during heavy model training.",
-      "category": "AI Tools",
-      "impact_score": 70,
-      "lab_prompt": "To build a telemetry-free hardware monitor for local model runners, write a dashboard function that tracks GPU health and",
-      "accent": "emerald",
-      "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51034420",
-      "published_at": "2026-12-24T07:16:43Z",
-      "age_hours": 6.5341,
-      "media": {
-        "page": "https://github.com/krotname/dsh-opencode-go-usage",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/krotname/dsh-opencode-go-usage/HEAD/docs/assets/hero-ru.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/krotname/dsh-opencode-go-usage/HEAD/docs/assets/screenshots/feature-exhausted-ru.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/krotname/dsh-opencode-go-usage/HEAD/docs/assets/screenshots/feature-spend-ru.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/krotname/dsh-opencode-go-usage/HEAD/docs/assets/screenshots/feature-gpu-ru.png"
-          }
-        ]
-      }
-    },
-    {
-      "rank": 5,
-      "headline": "Listen Notes launches Claude plugin for podcasts",
-      "what_happened": "A developer published the Listen Notes Claude plugin to enable podcast search and transcription features directly inside Claude.",
-      "why_it_matters": "Watch how specialized audio transcription plugins expand conversational search capabilities for long-form media.",
+      "headline": "Search and transcribe podcasts inside Claude",
+      "what_happened": "A developer released the Listen Notes Claude Plugin to handle podcast search and transcription tasks.",
+      "why_it_matters": "Users can now query audio databases and pull transcripts directly into their text-based AI workflow.",
       "category": "AI Tools",
       "impact_score": 65,
-      "lab_prompt": "To query external audio transcription databases inside a language model chat interface, write a tool call that searches",
+      "lab_prompt": "Query external podcast transcripts and summarize key discussion points inside a conversational assistant by",
       "accent": "emerald",
-      "status": "new",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51035703",
       "published_at": "2026-12-24T10:26:21Z",
-      "age_hours": 3.3736
+      "age_hours": 4.2044
+    },
+    {
+      "rank": 5,
+      "headline": "Automate smart homes with privacy-focused AI nodes",
+      "what_happened": "A developer shared Forge Node, a privacy-oriented and AI-supported system for smart home automation.",
+      "why_it_matters": "Watch how privacy constraints shape the design of local, AI-assisted smart home automation hubs.",
+      "category": "AI Tools",
+      "impact_score": 64,
+      "lab_prompt": "Execute local smart home automation routines using a privacy-focused assistant that processes commands by",
+      "accent": "emerald",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51038097",
+      "published_at": "2026-12-24T14:28:31Z",
+      "age_hours": 0.1683,
+      "media": {
+        "page": "https://github.com/AleksandarDamnjanovic/Forge-Node",
+        "slides": [
+          {
+            "url": "https://raw.githubusercontent.com/AleksandarDamnjanovic/Forge-Node/HEAD/docs/banner.jpg"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/AleksandarDamnjanovic/Forge-Node/HEAD/docs/Monolithic_Architecture.jpg"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/AleksandarDamnjanovic/Forge-Node/HEAD/docs/Modular_Architecture.jpg"
+          }
+        ]
+      }
     }
   ],
   "meta": {
-    "source_hash": "4c6d31f67c59d54f14f2a11a6dcdc50e96fad63c4ed96405e775c4412707c27a"
+    "source_hash": "a958f4e2008a01ac531204f3a512080c688e002c1c4b3bc47bfdded9dbe258f6"
   }
 }
