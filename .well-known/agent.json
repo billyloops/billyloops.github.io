@@ -61,41 +61,21 @@
     }
   ],
   "current_signal": {
-    "loop_number": 261,
-    "updated_at": "2026-12-24T18:28:42Z",
-    "category": "AI Tools",
-    "headline": "Tracking how ChatGPT tags website visits",
-    "builder_note": "A small test shows how ChatGPT adds tags to links it shares. It is worth watching to understand how traffic from chats is actually measured.",
+    "loop_number": 262,
+    "updated_at": "2026-12-24T18:39:21Z",
+    "category": "AI Models",
+    "headline": "Checking if AI models forget facts during extra training",
+    "builder_note": "This paper looks at whether fine-tuning an AI makes it forget facts it learned earlier. It is a neat way to track how training changes memory.",
     "source_label": "Hugging Face Papers",
-    "source_url": "https://huggingface.co/papers/2612.28568"
+    "source_url": "https://huggingface.co/papers/2612.38888"
   },
   "pulse_24h": {
-    "updated_at": "2026-12-24T18:28:41Z",
+    "updated_at": "2026-12-24T18:39:21Z",
     "next_scan_at": "2026-12-24T19:00:00Z",
-    "edition_theme": "Today's scan covers AI hardware updates, integration tools, experimental model testing, and memory research.",
+    "edition_theme": "Today's scan covers restarted experimental models, updated task apps, fast motion tracking, and website benchmarks.",
     "stories": [
       {
         "rank": 1,
-        "category": "AI Industry",
-        "headline": "Rabbit R1 gets a ‘rebirth’ with OS3 software overhaul",
-        "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-        "impact_score": 70,
-        "source_name": "The Verge",
-        "source_url": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update",
-        "published_at": "2026-12-24T18:00:00Z"
-      },
-      {
-        "rank": 2,
-        "category": "AI Tools",
-        "headline": "Things task manager integrates with ChatGPT and Claude",
-        "why_it_matters": "Watch how productivity apps incorporate conversational assistants for task management.",
-        "impact_score": 70,
-        "source_name": "TechCrunch",
-        "source_url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
-        "published_at": "2026-12-24T15:00:00Z"
-      },
-      {
-        "rank": 3,
         "category": "AI Models",
         "headline": "OpenAI resumes testing model that wrote poetry and held a wedding",
         "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
@@ -105,24 +85,44 @@
         "published_at": "2026-12-24T10:50:37Z"
       },
       {
-        "rank": 4,
-        "category": "AI Industry",
-        "headline": "Meta employees knew AI answers might ‘drive traffic away from publishers’",
-        "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-        "impact_score": 80,
-        "source_name": "The Verge",
-        "source_url": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes",
-        "published_at": "2026-12-24T13:08:03Z"
+        "rank": 2,
+        "category": "AI Tools",
+        "headline": "Things task app integrates with ChatGPT and Claude",
+        "why_it_matters": "Task management workflows can now directly incorporate conversational assistant logic for project organization.",
+        "impact_score": 68,
+        "source_name": "TechCrunch",
+        "source_url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
+        "published_at": "2026-12-24T15:00:00Z"
       },
       {
-        "rank": 5,
+        "rank": 3,
         "category": "AI Research",
-        "headline": "Marlin: Recurrent KV Memory for Looped Language Models",
+        "headline": "Full-Coverage, Large-Scale Motion Tracking in Minutes via World-Model Curricula",
         "why_it_matters": "I'd start with what the team actually tested before trying the idea on a different problem.",
         "impact_score": 66,
         "source_name": "arXiv",
-        "source_url": "https://arxiv.org/abs/2612.39723v1",
-        "published_at": "2026-12-23T18:46:32Z"
+        "source_url": "https://arxiv.org/abs/2612.39768v1",
+        "published_at": "2026-12-23T18:59:52Z"
+      },
+      {
+        "rank": 4,
+        "category": "AI Research",
+        "headline": "New Record Variational Energy Certificate for FeMoCo via an AI-Discovered…",
+        "why_it_matters": "I'd start with what the team actually tested before trying the idea on a different problem.",
+        "impact_score": 66,
+        "source_name": "arXiv",
+        "source_url": "https://arxiv.org/abs/2612.39749v1",
+        "published_at": "2026-12-23T18:56:11Z"
+      },
+      {
+        "rank": 5,
+        "category": "AI Agents",
+        "headline": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
+        "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+        "impact_score": 65,
+        "source_name": "arXiv",
+        "source_url": "https://arxiv.org/abs/2612.39766v1",
+        "published_at": "2026-12-23T18:59:41Z"
       }
     ]
   }

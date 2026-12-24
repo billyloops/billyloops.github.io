@@ -1,7 +1,8 @@
 {
-  "updated_at": "2026-12-24T18:25:37Z",
+  "updated_at": "2026-12-24T18:39:26Z",
   "edition_date": "2026-12-24",
   "engine": "gemini-helium+google-search",
+  "audio_script": "Hey, I'm Billy, and here is your Frontier Models Loop for December 24. First up, OpenAI launches GPT-6.2 Cyber for finding and patching software flaws. Security teams can spot and patch device and software bugs faster, though everyday ChatGPT users do not get direct access. Over at, Anthropic releases Claude Opus 5.6 and Sonnet 5.6 with 3D Build tools. Everyone gets a smarter free Claude, while paid users get stronger coding, editable 3D artifacts, and higher holiday limits. Next Google DeepMind, Google launches Gemini Helium for faster, lower-cost coding and tasks. Everyday projects like summarizing messy notes or automating spreadsheets run quicker and cost less for developers. From, Grok 4.7 remains xAI's latest public model as Grok 4.8 awaits launch. Builders should keep using grok-4.7 today rather than planning around unverified Grok 4.8 launch estimates. At Meta AI, Meta releases Muse Glimmer 1.5 for offline coding on consumer laptops. Teams and hobbyists can run a capable coding assistant privately on their own hardware with zero cloud token fees. And finally on the open-weights frontier, Mistral previews Mistral 5 Nano and Flash open-weight models with NVIDIA. Developers get fast open-weight models that match much larger systems like DeepSeek V4.1 Flash on less hardware. That's your Frontier Models roundup—tap any card below to check out the full source.",
   "models": [
     {
       "id": "openai",
@@ -12,12 +13,12 @@
       "accent": "emerald",
       "flagship": "GPT-6.3 Astra",
       "status": "New update",
-      "headline": "OpenAI upgrades ChatGPT for Financial Services with GPT-6.3 Astra",
-      "summary": "OpenAI added GPT-6.3 Astra to ChatGPT for Financial Services, along with a search index for long filings, Company Screeners, LSEG and Grata data, and updated Office add-ins.",
-      "why_it_matters": "Finance teams get faster filing research and side-by-side term-sheet comparisons right inside Office and email.",
-      "published_date": "2026-12-22",
+      "headline": "OpenAI launches GPT-6.2 Cyber for finding and patching software flaws",
+      "summary": "OpenAI released GPT-6.2 Cyber, an application-only model built to find vulnerabilities and test fixes, even without source code. It also expanded its Daybreak Blue defender program.",
+      "why_it_matters": "Security teams can spot and patch device and software bugs faster, though everyday ChatGPT users do not get direct access.",
+      "published_date": "2026-12-21",
       "source_label": "OpenAI News",
-      "source_url": "https://openai.com/index/chatgpt-financial-services-updates/"
+      "source_url": "https://openai.com/index/introducing-gpt-6-2-cyber/"
     },
     {
       "id": "anthropic",
@@ -28,9 +29,9 @@
       "accent": "amber",
       "flagship": "Claude Opus 5.6",
       "status": "New update",
-      "headline": "Anthropic launches Claude Opus 5.6 and Sonnet 5.6 with 3D Builds",
-      "summary": "Both models upgrade coding, chart reading, and 3D design at unchanged API prices, while Sonnet 5.6 becomes the Free plan default and Claude adds beta 3D Build artifacts.",
-      "why_it_matters": "Free users get a smarter default assistant, and builders get better coding and 3D modeling without paying more per token.",
+      "headline": "Anthropic releases Claude Opus 5.6 and Sonnet 5.6 with 3D Build tools",
+      "summary": "Anthropic upgraded Opus and Sonnet to 5.6 at the same prices, boosting coding, vision, and 3D model creation. Sonnet 5.6 is now the default on Claude's free plan.",
+      "why_it_matters": "Everyone gets a smarter free Claude, while paid users get stronger coding, editable 3D artifacts, and higher holiday limits.",
       "published_date": "2026-12-21",
       "source_label": "Anthropic",
       "source_url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
@@ -43,11 +44,11 @@
       "tier": "closed",
       "accent": "cyan",
       "flagship": "Gemini Helium",
-      "status": "New update",
-      "headline": "Google adds Gemini Helium for cyber to its new fast model lineup",
-      "summary": "Building on the Dec 18 Gemini Helium launch, Google rolled out a specialized cyber version to vetted Fairwind Program defenders at roughly half the cost of Neon.",
-      "why_it_matters": "Security teams can run automated code-patching checks faster and cheaper, while everyday apps keep Helium's lower-cost speed.",
-      "published_date": "2026-12-23",
+      "status": "Latest release",
+      "headline": "Google launches Gemini Helium for faster, lower-cost coding and tasks",
+      "summary": "Google rolled out Gemini Helium across Gemini, Search, and AI Studio. It matches Gemini Hydrogen's top score using over 40% fewer output tokens with a 1M context window.",
+      "why_it_matters": "Everyday projects like summarizing messy notes or automating spreadsheets run quicker and cost less for developers.",
+      "published_date": "2026-12-18",
       "source_label": "Google Blog",
       "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
     },
@@ -59,13 +60,13 @@
       "tier": "closed",
       "accent": "violet",
       "flagship": "Grok 4.7",
-      "status": "Recent update",
-      "headline": "Grok Build adds cloud Mac VMs and Android emulator support",
-      "summary": "Grok Build Cloud Agents now get beta Mac VMs with Xcode and Linux support for Android emulators; Grok 4.7 stays the current model while 4.8 awaits release.",
-      "why_it_matters": "App makers can ask AI coding agents to build and test iPhone and Android apps in the cloud without needing their own Mac.",
-      "published_date": "2026-12-17",
-      "source_label": "xAI",
-      "source_url": "https://grok.com/news/grok-build-adds-mac-vms"
+      "status": "Latest release",
+      "headline": "Grok 4.7 remains xAI's latest public model as Grok 4.8 awaits launch",
+      "summary": "xAI's shipping flagship is Grok 4.7 with a 500K context window and reasoning effort controls for coding and agent work. Grok 4.8 has no official release or API docs yet.",
+      "why_it_matters": "Builders should keep using grok-4.7 today rather than planning around unverified Grok 4.8 launch estimates.",
+      "published_date": "2026-09-21",
+      "source_label": "xAI Docs",
+      "source_url": "https://docs.x.ai/docs/models/grok-4.7"
     },
     {
       "id": "meta",
@@ -76,9 +77,9 @@
       "accent": "cobalt",
       "flagship": "Muse Glimmer 1.5",
       "status": "Latest release",
-      "headline": "Meta releases Muse Glimmer 1.5, a 30B local coding model",
-      "summary": "Continuing its shift from Llama 4 to the Muse line, Meta released an Apache 2.0 model supporting text, images, video, and 1M context on a single consumer GPU or 32GB Mac.",
-      "why_it_matters": "Developers and tinkerers can run a strong coding agent privately offline with no per-token API bill.",
+      "headline": "Meta releases Muse Glimmer 1.5 for offline coding on consumer laptops",
+      "summary": "Meta shipped Muse Glimmer 1.5, an Apache 2.0 30B model with text, image, and video input plus 1M context. It runs offline on a single GPU or 32GB Mac.",
+      "why_it_matters": "Teams and hobbyists can run a capable coding assistant privately on their own hardware with zero cloud token fees.",
       "published_date": "2026-12-18",
       "source_label": "Meta AI Research",
       "source_url": "https://research.meta.ai/blog/muse-glimmer-1-5"
@@ -92,12 +93,14 @@
       "accent": "pink",
       "flagship": "Mistral 5",
       "status": "Latest release",
-      "headline": "Mistral previews open-weight Mistral 5 Nano and Flash models",
-      "summary": "Built with NVIDIA, Mistral 5 Nano (95B, 7B active) runs on a single H100 GPU, while Flash (422B, 24B active) packs a 1M context and rivals larger open Chinese models.",
-      "why_it_matters": "Teams self-hosting AI get much more capability on smaller hardware, cutting server costs compared to giant open models.",
+      "headline": "Mistral previews Mistral 5 Nano and Flash open-weight models with NVIDIA",
+      "summary": "Mistral launched two open-weight MoE previews with 1M context: Flash (422B, 24B active) and Nano (95B, 7B active). Both beat Mistral Large 4 on coding and agent tasks.",
+      "why_it_matters": "Developers get fast open-weight models that match much larger systems like DeepSeek V4.1 Flash on less hardware.",
       "published_date": "2026-12-17",
       "source_label": "Mistral AI",
       "source_url": "https://mistral.ai/news/mistral-5/"
     }
-  ]
+  ],
+  "audio_url": "assets/frontier_models.mp3",
+  "audio_updated_at": "2026-12-24T18:40:04Z"
 }
