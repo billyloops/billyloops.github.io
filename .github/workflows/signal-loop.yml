@@ -24,6 +24,11 @@ on:
         required: false
         type: boolean
         default: false
+      tts_only:
+        description: 'Only synthesize assets/daily_loop.mp3 from the current daily_loop.json'
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -48,24 +53,36 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Ensure ffmpeg is available for Daily Loop MP3 encoding
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          ffmpeg -version | head -n 1
+
       - name: Check Pulse & Agent Beacon curation
         run: python -B -m unittest discover -s tests -p 'test_*.py'
 
-      - name: Curate Current Signal and the 24h AI Pulse
+      - name: Curate Current Signal, 24h AI Pulse & Daily Audio Loop
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           SCOUT_JSON: ${{ github.event.inputs.scout_json || '' }}
           PIN_HOURS: ${{ github.event.inputs.pin_hours || '12' }}
           FORCE_SLOW: ${{ github.event.inputs.force_slow || 'false' }}
           FORCE_REFRESH: ${{ github.event.inputs.force_refresh || 'false' }}
+          TTS_ONLY: ${{ github.event.inputs.tts_only || 'false' }}
           GITHUB_EVENT_NAME: ${{ github.event_name }}
         run: |
           args=()
-          if [ "$FORCE_SLOW" = "true" ]; then
-            args+=("--force-slow")
-          fi
-          if [ "$FORCE_REFRESH" = "true" ]; then
-            args+=("--force")
+          if [ "$TTS_ONLY" = "true" ]; then
+            args+=("--tts-only")
+          else
+            if [ "$FORCE_SLOW" = "true" ]; then
+              args+=("--force-slow")
+            fi
+            if [ "$FORCE_REFRESH" = "true" ]; then
+              args+=("--force")
+            fi
           fi
           python -B scripts/signal_loop.py "${args[@]}"
 
@@ -77,22 +94,21 @@ jobs:
             python -B scripts/pulse_media.py
           fi
 
-      - name: Commit updated signal & A2A beacon files
+      - name: Commit updated signal, daily audio & A2A beacon files
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if git diff --quiet; then
-            echo "No changes to commit."
-            exit 0
-          fi
           git config user.name "Billy Loops"
           git config user.email "github@billyloops.com"
           git add assets/signal.json assets/signal_history.json assets/pulse_24h.json assets/pulse_archive.json assets/daily_loop.json llms.txt .well-known/agent.json feed.json
+          if [ -f assets/daily_loop.mp3 ]; then
+            git add assets/daily_loop.mp3
+          fi
           if git diff --cached --quiet; then
             echo "No changes to commit."
             exit 0
           fi
-          git commit -m "chore(loop): refresh AI signal and 24h pulse"
+          git commit -m "chore(loop): refresh AI signal, 24h pulse and daily audio"
           git pull --rebase origin main
           git push origin main
           gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent

@@ -1,4 +1,5 @@
 import { copyText } from './clipboard.js';
+import { requestPlayback, releasePlayback } from './playback.js';
 
 const POSES = {
   wave: 'assets/character/friendly-wave.png',
@@ -289,65 +290,146 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
     });
   }
 
-  // --- 90-SECOND AUDIO LOOP PLAYER (AUTO-DUCKS LYRIA SOUNDTRACK) ---
+  // --- 90-SECOND AUDIO LOOP PLAYER (HTML5 MP3 + SILENT TTS FALLBACK, AUTO-DUCKS LYRIA SOUNDTRACK) ---
+  const dailyLoopAudio = by('dailyLoopAudio') || document.createElement('audio');
   const audioPlayBtn = by('audioPlayBtn');
   const audioPlayIcon = by('audioPlayIcon');
   const audioStatusBadge = by('audioStatusBadge');
   const audioScrubber = by('audioScrubber');
   const audioCurrentTime = by('audioCurrentTime');
+  const audioTotalTime = by('audioTotalTime');
   const audioSpeedBtn = by('audioSpeedBtn');
   const eqBars = by('eqBars');
   const toggleTranscriptBtn = by('toggleTranscriptBtn');
   const audioTranscript = by('audioTranscript');
 
+  const audioSessionOwner = {};
   const speeds = [1, 1.25, 1.5];
   let speedIdx = 0;
   let audioPlaying = false;
   let wordAudioPlaying = false;
+  let usingFallbackTts = false;
+  let mp3Failed = false;
+  let isScrubbing = false;
   let elapsedSec = 0;
   let audioInterval = null;
+  let targetAudioSrc = 'assets/daily_loop.mp3';
+  let loadedAudioSrc = '';
   let briefingScript =
     "Hey, I'm Billy, and here's your 90-second AI loop. First, the big story: new phone updates are running smaller local AI models right on your device, meaning your phone can summarize long group texts without sending your messages to a cloud server. Second, try this today: snap a photo of your open fridge and ask AI for three easy 20-minute dinner ideas using only what you see. Finally, watch out for 3-second voice-clone scams. Agree on a simple family safe-word so nobody can fake an urgent emergency call.";
 
   function syncDuckState() {
-    duck?.(audioPlaying || wordAudioPlaying);
+    const active = audioPlaying || wordAudioPlaying;
+    if (active) requestPlayback(audioSessionOwner);
+    else releasePlayback(audioSessionOwner);
+    duck?.(active);
   }
 
   function formatTime(sec) {
-    const s = Math.floor(sec);
+    const safe = Number.isFinite(sec) && sec > 0 ? sec : 0;
+    const s = Math.floor(safe);
     const m = Math.floor(s / 60);
     const rem = s % 60;
     return `${m}:${rem < 10 ? '0' : ''}${rem}`;
   }
 
-  function stopAudio(reset) {
-    audioPlaying = false;
+  function buildAudioUrl(url, updatedAt) {
+    const base = typeof url === 'string' && url.trim() ? url.trim() : 'assets/daily_loop.mp3';
+    if (!updatedAt) return base;
+    const sep = base.includes('?') ? '&' : '?';
+    return `${base}${sep}v=${encodeURIComponent(String(updatedAt))}`;
+  }
+
+  function getTotalDuration() {
+    if (!usingFallbackTts && !mp3Failed && Number.isFinite(dailyLoopAudio.duration) && dailyLoopAudio.duration > 0) {
+      return dailyLoopAudio.duration;
+    }
+    return 90;
+  }
+
+  function syncScrubberUi(current, total = getTotalDuration()) {
+    const safeTotal = Number.isFinite(total) && total > 0 ? total : 90;
+    const clamped = Math.max(0, Math.min(safeTotal, Number.isFinite(current) ? current : 0));
+    if (audioScrubber) {
+      audioScrubber.min = '0';
+      audioScrubber.max = String(safeTotal);
+      audioScrubber.value = String(clamped);
+      audioScrubber.style.setProperty('--attr-min', '0');
+      audioScrubber.style.setProperty('--attr-max', String(safeTotal));
+      audioScrubber.style.setProperty('--control-value', String(clamped));
+      audioScrubber.setAttribute('aria-valuetext', `${formatTime(clamped)} of ${formatTime(safeTotal)}`);
+    }
+    if (audioCurrentTime) audioCurrentTime.textContent = formatTime(clamped);
+    if (audioTotalTime) audioTotalTime.textContent = formatTime(safeTotal);
+  }
+
+  function setPlayUi(playing, badgeText) {
+    if (audioPlayIcon) audioPlayIcon.textContent = playing ? '❚❚' : '▶';
+    if (audioPlayBtn) {
+      audioPlayBtn.setAttribute('aria-pressed', String(playing));
+      audioPlayBtn.setAttribute(
+        'aria-label',
+        playing ? 'Pause 90-second daily AI audio briefing' : 'Play 90-second daily AI audio briefing'
+      );
+    }
+    eqBars?.classList.toggle('playing', playing);
+    if (audioStatusBadge && badgeText) audioStatusBadge.textContent = badgeText;
+  }
+
+  function ensureAudioAttached(shouldLoad = false) {
+    if (loadedAudioSrc !== targetAudioSrc) {
+      loadedAudioSrc = targetAudioSrc;
+      mp3Failed = false;
+      dailyLoopAudio.preload = 'metadata';
+      dailyLoopAudio.src = targetAudioSrc;
+      dailyLoopAudio.playbackRate = speeds[speedIdx];
+      if (shouldLoad) dailyLoopAudio.load();
+    }
+  }
+
+  function setAudioSource(url, updatedAt) {
+    const nextSrc = buildAudioUrl(url, updatedAt);
+    if (nextSrc === targetAudioSrc && loadedAudioSrc === nextSrc) return;
+    targetAudioSrc = nextSrc;
+    mp3Failed = false;
+    if (!audioPlaying) {
+      ensureAudioAttached(true);
+    }
+  }
+
+  function clearFallbackPlayback() {
     clearInterval(audioInterval);
     audioInterval = null;
-    if (audioPlayIcon) audioPlayIcon.textContent = '▶';
-    if (audioPlayBtn) audioPlayBtn.setAttribute('aria-pressed', 'false');
-    eqBars?.classList.remove('playing');
-    if (audioStatusBadge) audioStatusBadge.textContent = reset ? 'Done' : 'Paused';
+    usingFallbackTts = false;
     try {
       window.speechSynthesis?.cancel();
     } catch {}
+  }
+
+  function stopAudio(reset) {
+    audioPlaying = false;
+    clearFallbackPlayback();
+    try {
+      if (!dailyLoopAudio.paused) dailyLoopAudio.pause();
+      if (reset && dailyLoopAudio.readyState >= 1) {
+        dailyLoopAudio.currentTime = 0;
+      }
+    } catch {}
+    setPlayUi(false, reset ? 'Done' : 'Paused');
     if (reset) {
       elapsedSec = 0;
-      if (audioScrubber) audioScrubber.value = '0';
-      if (audioCurrentTime) audioCurrentTime.textContent = '0:00';
+      syncScrubberUi(0, getTotalDuration());
     }
     syncDuckState();
   }
 
-  function startAudio() {
-    if (elapsedSec >= 90) elapsedSec = 0;
-    wordAudioPlaying = false;
-    audioPlaying = true;
-    syncDuckState();
-    if (audioPlayIcon) audioPlayIcon.textContent = '❚❚';
-    if (audioPlayBtn) audioPlayBtn.setAttribute('aria-pressed', 'true');
-    eqBars?.classList.add('playing');
-    if (audioStatusBadge) audioStatusBadge.textContent = 'Playing';
+  function startFallbackSpeech() {
+    if (!audioPlaying) return;
+    usingFallbackTts = true;
+    const total = 90;
+    if (elapsedSec >= total) elapsedSec = 0;
+    setPlayUi(true, 'Playing');
+    syncScrubberUi(elapsedSec, total);
 
     try {
       if (window.speechSynthesis) {
@@ -355,47 +437,183 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
         const utter = new SpeechSynthesisUtterance(briefingScript);
         utter.rate = speeds[speedIdx];
         utter.onend = () => {
-          // Only stop automatically if real TTS actually played for several seconds;
-          // otherwise keep the 90-second scrubber and Lyria ducking active.
-          if (audioPlaying && elapsedSec >= 3) stopAudio(true);
+          if (audioPlaying && usingFallbackTts && elapsedSec >= 3) {
+            stopAudio(true);
+            notify("Finished today's 90-second AI Loop!");
+          }
         };
-        utter.onerror = () => {
-          // Keep timer fallback running cleanly even if TTS voice is unavailable.
-        };
+        utter.onerror = () => {};
         window.speechSynthesis.speak(utter);
       }
     } catch {}
 
     clearInterval(audioInterval);
     audioInterval = setInterval(() => {
-      elapsedSec += 0.5 * speeds[speedIdx];
-      if (elapsedSec >= 90) {
+      if (!audioPlaying || !usingFallbackTts) return;
+      elapsedSec += 0.25 * speeds[speedIdx];
+      if (elapsedSec >= total) {
         stopAudio(true);
         notify("Finished today's 90-second AI Loop!");
         return;
       }
-      if (audioScrubber) audioScrubber.value = String(Math.floor(elapsedSec));
-      if (audioCurrentTime) audioCurrentTime.textContent = formatTime(elapsedSec);
-    }, 500);
+      if (!isScrubbing) syncScrubberUi(elapsedSec, total);
+    }, 250);
   }
+
+  function startAudio() {
+    wordAudioPlaying = false;
+    clearFallbackPlayback();
+    audioPlaying = true;
+    syncDuckState();
+
+    if (mp3Failed) {
+      startFallbackSpeech();
+      return;
+    }
+
+    ensureAudioAttached(false);
+    const total = getTotalDuration();
+    if (elapsedSec >= total - 0.25) {
+      elapsedSec = 0;
+      if (dailyLoopAudio.readyState >= 1) {
+        try {
+          dailyLoopAudio.currentTime = 0;
+        } catch {}
+      }
+    } else if (dailyLoopAudio.readyState >= 1 && Math.abs((dailyLoopAudio.currentTime || 0) - elapsedSec) > 0.35) {
+      try {
+        dailyLoopAudio.currentTime = elapsedSec;
+      } catch {}
+    }
+
+    dailyLoopAudio.playbackRate = speeds[speedIdx];
+    setPlayUi(true, dailyLoopAudio.readyState >= 2 ? 'Playing' : 'Loading…');
+
+    try {
+      const playPromise = dailyLoopAudio.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch((err) => {
+          if (!audioPlaying) return;
+          if (err?.name === 'AbortError') return;
+          mp3Failed = true;
+          startFallbackSpeech();
+        });
+      }
+    } catch {
+      mp3Failed = true;
+      startFallbackSpeech();
+    }
+  }
+
+  dailyLoopAudio.addEventListener('loadedmetadata', () => {
+    mp3Failed = false;
+    const total = getTotalDuration();
+    dailyLoopAudio.playbackRate = speeds[speedIdx];
+    if (elapsedSec > 0 && elapsedSec < total && Math.abs((dailyLoopAudio.currentTime || 0) - elapsedSec) > 0.35) {
+      try {
+        dailyLoopAudio.currentTime = elapsedSec;
+      } catch {}
+    }
+    if (!isScrubbing) {
+      syncScrubberUi(dailyLoopAudio.currentTime || elapsedSec, total);
+    }
+  });
+
+  dailyLoopAudio.addEventListener('durationchange', () => {
+    if (!usingFallbackTts && !isScrubbing) {
+      syncScrubberUi(dailyLoopAudio.currentTime || elapsedSec, getTotalDuration());
+    }
+  });
+
+  dailyLoopAudio.addEventListener('timeupdate', () => {
+    if (usingFallbackTts || isScrubbing) return;
+    elapsedSec = dailyLoopAudio.currentTime || 0;
+    syncScrubberUi(elapsedSec, getTotalDuration());
+  });
+
+  dailyLoopAudio.addEventListener('waiting', () => {
+    if (audioPlaying && !usingFallbackTts && audioStatusBadge) {
+      audioStatusBadge.textContent = 'Loading…';
+    }
+  });
+
+  dailyLoopAudio.addEventListener('playing', () => {
+    if (audioPlaying && !usingFallbackTts) {
+      setPlayUi(true, 'Playing');
+    }
+  });
+
+  dailyLoopAudio.addEventListener('pause', () => {
+    if (!usingFallbackTts && audioPlaying && !dailyLoopAudio.ended) {
+      audioPlaying = false;
+      setPlayUi(false, 'Paused');
+      syncDuckState();
+    }
+  });
+
+  dailyLoopAudio.addEventListener('ended', () => {
+    if (!usingFallbackTts) {
+      stopAudio(true);
+      notify("Finished today's 90-second AI Loop!");
+    }
+  });
+
+  dailyLoopAudio.addEventListener('error', () => {
+    mp3Failed = true;
+    if (audioPlaying && !usingFallbackTts) {
+      startFallbackSpeech();
+    }
+  });
 
   audioPlayBtn?.addEventListener('click', () => {
     if (audioPlaying) stopAudio(false);
     else startAudio();
   });
 
-  audioScrubber?.addEventListener('input', () => {
-    elapsedSec = Number(audioScrubber.value);
-    if (audioCurrentTime) audioCurrentTime.textContent = formatTime(elapsedSec);
+  function beginScrub() {
+    isScrubbing = true;
+  }
+
+  function applyScrubPosition(commit = false) {
+    if (!audioScrubber) return;
+    const total = getTotalDuration();
+    const targetSec = Math.max(0, Math.min(total, Number(audioScrubber.value) || 0));
+    elapsedSec = targetSec;
+    syncScrubberUi(targetSec, total);
+    if (!usingFallbackTts && !mp3Failed) {
+      ensureAudioAttached(false);
+      if (dailyLoopAudio.readyState >= 1) {
+        try {
+          dailyLoopAudio.currentTime = targetSec;
+        } catch {}
+      }
+    }
+    if (commit) isScrubbing = false;
+  }
+
+  audioScrubber?.addEventListener('pointerdown', beginScrub);
+  audioScrubber?.addEventListener('touchstart', beginScrub, { passive: true });
+  audioScrubber?.addEventListener('input', () => applyScrubPosition(false));
+  audioScrubber?.addEventListener('change', () => applyScrubPosition(true));
+  audioScrubber?.addEventListener('pointerup', () => {
+    isScrubbing = false;
+  });
+  audioScrubber?.addEventListener('pointercancel', () => {
+    isScrubbing = false;
+  });
+  audioScrubber?.addEventListener('touchend', () => {
+    isScrubbing = false;
   });
 
   audioSpeedBtn?.addEventListener('click', () => {
     speedIdx = (speedIdx + 1) % speeds.length;
-    audioSpeedBtn.textContent = `${speeds[speedIdx]}×`;
-    ping?.(2);
-    if (audioPlaying) {
-      stopAudio(false);
-      startAudio();
+    const rate = speeds[speedIdx];
+    audioSpeedBtn.textContent = `${rate}×`;
+    audioSpeedBtn.setAttribute('aria-label', `Playback speed ${rate}x`);
+    dailyLoopAudio.playbackRate = rate;
+    if (!audioPlaying) ping?.(2);
+    if (audioPlaying && usingFallbackTts) {
+      startFallbackSpeech();
     }
   });
 
@@ -411,6 +629,8 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
       stopAudio(false);
     }
   });
+
+  syncScrubberUi(0, 90);
 
   // --- STREAK PERSISTENCE ---
   const streakPill = by('streakPill');
@@ -851,9 +1071,15 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
   async function loadDailyLoop() {
     try {
       const res = await fetch('assets/daily_loop.json', { cache: 'no-cache' });
-      if (!res.ok) return;
+      if (!res.ok) {
+        setAudioSource('assets/daily_loop.mp3', '');
+        return;
+      }
       const data = await res.json();
-      if (!data || typeof data !== 'object') return;
+      if (!data || typeof data !== 'object') {
+        setAudioSource('assets/daily_loop.mp3', '');
+        return;
+      }
 
       const pillText = by('navLoopPillText');
       if (pillText && data.loop_number) {
@@ -867,6 +1093,8 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
           audioTranscript.innerHTML = `<p><strong style="color:#67e8f9">Today's 90-Second Script:</strong> ${escapeHtml(briefingScript)}</p>`;
         }
       }
+
+      setAudioSource(data.audio_url, data.audio_updated_at);
 
       if (Array.isArray(data.jargon_terms) && data.jargon_terms.length) {
         jargonMap = new Map();
@@ -924,6 +1152,7 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
 
       wireJargonChips(by('panel-news'));
     } catch {
+      setAudioSource('assets/daily_loop.mp3', '');
       wireJargonChips(by('panel-news'));
     }
   }

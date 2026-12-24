@@ -384,3 +384,113 @@ class PulseTests(unittest.TestCase):
             self.assertEqual(fallback_saved["date"], "2026-12-29")
             self.assertEqual(fallback_saved["loop_number"], 43)
             self.assertIn(fallback_saved["news_cards"]["big_story"]["reality_rating"], pulse_curate.DAILY_LOOP_RATINGS)
+
+    def test_daily_loop_tts_request_transcode_and_metadata(self):
+        import base64
+
+        captured = {}
+        fake_wav = b"RIFF" + b"\x00" * 64
+
+        class FakeResp:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+            def read(self):
+                return json.dumps({
+                    "steps": [
+                        {
+                            "type": "model_output",
+                            "content": [
+                                {
+                                    "type": "audio",
+                                    "mime_type": "audio/wav",
+                                    "data": base64.b64encode(fake_wav).decode("ascii"),
+                                }
+                            ],
+                        }
+                    ]
+                }).encode("utf-8")
+
+        def fake_urlopen(req, timeout=0):
+            captured["url"] = req.full_url
+            captured["headers"] = {k.lower(): v for k, v in req.header_items()}
+            captured["body"] = json.loads(req.data.decode("utf-8"))
+            captured["timeout"] = timeout
+            return FakeResp()
+
+        with patch.object(signal_loop.urllib.request, "urlopen", side_effect=fake_urlopen):
+            result = signal_loop.call_gemini_tts("AIzaFakeSecretKey1234567890", "Hello from Billy Loops.")
+
+        self.assertIsNotNone(result)
+        raw_audio, mime = result
+        self.assertEqual(raw_audio, fake_wav)
+        self.assertEqual(mime, "audio/wav")
+        self.assertEqual(captured["url"], "https://generativelanguage.googleapis.com/v1beta/interactions")
+        self.assertNotIn("AIzaFakeSecretKey", captured["url"])
+        self.assertEqual(captured["headers"].get("x-goog-api-key"), "AIzaFakeSecretKey1234567890")
+        self.assertEqual(captured["body"]["model"], "gemini-3.8-flash-tts")
+        self.assertEqual(captured["body"]["generation_config"]["speech_config"], [{"voice": "Puck"}])
+        self.assertEqual(captured["body"]["response_format"], {"type": "audio"})
+        ann = captured["body"]["input"][0]["content"][0]["annotations"][0]
+        self.assertEqual(ann["type"], "speech_metadata")
+        self.assertIn("morning coffee", ann["style"])
+
+        # Verify refresh_daily_loop_audio writes audio_url + audio_updated_at and skips when unchanged.
+        with tempfile.TemporaryDirectory() as folder:
+            base = Path(folder)
+            loop_json = base / "daily_loop.json"
+            loop_mp3 = base / "daily_loop.mp3"
+            loop_json.write_text(
+                json.dumps({"date": "2026-12-24", "loop_number": 252, "audio_script_90s": "Hello friends!"}),
+                encoding="utf-8",
+            )
+            synth_calls = []
+
+            def fake_synth(script):
+                synth_calls.append(script)
+                return (b"\x01\x02" * 512, "audio/l16")
+
+            def fake_ffmpeg(cmd, capture_output=True, text=True, check=False):
+                # Confirm raw PCM falls back to 24kHz mono s16le input and 80k MP3 output.
+                self.assertIn("s16le", cmd)
+                self.assertIn("24000", cmd)
+                self.assertIn("libmp3lame", cmd)
+                Path(cmd[-1]).write_bytes(b"ID3" + b"\x00" * 512)
+
+                class Done:
+                    returncode = 0
+                    stderr = ""
+
+                return Done()
+
+            with patch.object(signal_loop.shutil, "which", return_value="/usr/bin/ffmpeg"), \
+                 patch.object(signal_loop.subprocess, "run", side_effect=fake_ffmpeg):
+                wrote = signal_loop.refresh_daily_loop_audio(
+                    loop_json, loop_mp3, "test-key", NOW, force=False, synthesize=fake_synth
+                )
+                self.assertTrue(wrote)
+                self.assertEqual(len(synth_calls), 1)
+                self.assertTrue(loop_mp3.exists())
+                saved = json.loads(loop_json.read_text(encoding="utf-8"))
+                self.assertEqual(saved["audio_url"], "assets/daily_loop.mp3")
+                self.assertEqual(saved["audio_updated_at"], "2026-12-11T19:30:00Z")
+
+                # Second call without force skips regeneration.
+                skipped = signal_loop.refresh_daily_loop_audio(
+                    loop_json, loop_mp3, "test-key", NOW + dt.timedelta(hours=1), force=False, synthesize=fake_synth
+                )
+                self.assertFalse(skipped)
+                self.assertEqual(len(synth_calls), 1)
+
+                # Forced call regenerates and refreshes audio_updated_at.
+                forced = signal_loop.refresh_daily_loop_audio(
+                    loop_json, loop_mp3, "test-key", NOW + dt.timedelta(hours=2), force=True, synthesize=fake_synth
+                )
+                self.assertTrue(forced)
+                self.assertEqual(len(synth_calls), 2)
+                updated = json.loads(loop_json.read_text(encoding="utf-8"))
+                self.assertEqual(updated["audio_updated_at"], "2026-12-11T21:30:00Z")
+

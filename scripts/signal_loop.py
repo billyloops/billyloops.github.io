@@ -14,10 +14,13 @@ Loop Stages:
 from __future__ import annotations
 
 import argparse
+import base64
 import datetime as dt
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
 import tempfile
 import urllib.error
@@ -31,6 +34,8 @@ SIGNAL_PATH = ROOT / "assets" / "signal.json"
 HISTORY_PATH = ROOT / "assets" / "signal_history.json"
 PULSE_PATH = ROOT / "assets" / "pulse_24h.json"
 DAILY_LOOP_PATH = ROOT / "assets" / "daily_loop.json"
+DAILY_LOOP_AUDIO_PATH = ROOT / "assets" / "daily_loop.mp3"
+DAILY_LOOP_AUDIO_URL = "assets/daily_loop.mp3"
 CHALLENGES_PATH = ROOT / "assets" / "challenges.json"
 HISTORY_FIELDS = (
     "loop_number", "updated_at", "category", "headline",
@@ -45,6 +50,15 @@ GEMINI_MODELS = [
     os.environ.get("GEMINI_MODEL", "").strip() or "gemini-3.5-flash-lite",
     "gemini-2.5-flash",
 ]
+GEMINI_TTS_MODELS = [
+    os.environ.get("GEMINI_TTS_MODEL", "").strip() or "gemini-3.8-flash-tts",
+    "gemini-3.8-flash-lite-tts",
+]
+GEMINI_TTS_VOICE = "Puck"
+GEMINI_TTS_STYLE = (
+    "Read in a warm, friendly, upbeat everyday podcast host tone at a natural "
+    "conversational pace, like a curious friend chatting over morning coffee."
+)
 
 INTERACTIVE_LABS = [
     {
@@ -286,6 +300,181 @@ def call_gemini_json(api_key: str, prompt: str, schema: dict | None = None) -> d
         except Exception as exc:
             print(f"[warn] Gemini model {model} error: {_scrub_secret(str(exc), api_key)}", file=sys.stderr)
     return None
+
+
+def _extract_interaction_audio(result: dict) -> tuple[bytes, str] | None:
+    if not isinstance(result, dict):
+        return None
+    audio_b64 = ""
+    mime_type = ""
+    for step in result.get("steps") or []:
+        if not isinstance(step, dict) or step.get("type") != "model_output":
+            continue
+        for item in step.get("content") or []:
+            if isinstance(item, dict) and item.get("type") == "audio" and item.get("data"):
+                audio_b64 = str(item["data"])
+                mime_type = str(item.get("mime_type") or "")
+    if not audio_b64:
+        for item in result.get("outputs") or []:
+            if isinstance(item, dict) and item.get("type") == "audio" and item.get("data"):
+                audio_b64 = str(item["data"])
+                mime_type = str(item.get("mime_type") or "")
+    if not audio_b64:
+        return None
+    try:
+        raw = base64.b64decode(audio_b64)
+    except Exception:
+        return None
+    return (raw, mime_type) if raw else None
+
+
+def call_gemini_tts(
+    api_key: str,
+    script: str,
+    *,
+    voice: str = GEMINI_TTS_VOICE,
+    style: str = GEMINI_TTS_STYLE,
+) -> tuple[bytes, str] | None:
+    clean_script = clean_ws(script)
+    if not api_key or not clean_script:
+        return None
+
+    url = "https://generativelanguage.googleapis.com/v1beta/interactions"
+    seen: set[str] = set()
+    for model in GEMINI_TTS_MODELS:
+        if not model or model in seen:
+            continue
+        seen.add(model)
+        payload = {
+            "model": model,
+            "input": [
+                {
+                    "type": "user_input",
+                    "content": [
+                        {
+                            "type": "text",
+                            "text": clean_script,
+                            "annotations": [
+                                {
+                                    "type": "speech_metadata",
+                                    "style": style,
+                                }
+                            ],
+                        }
+                    ],
+                }
+            ],
+            "response_format": {"type": "audio"},
+            "generation_config": {
+                "speech_config": [{"voice": voice}],
+            },
+        }
+        req = urllib.request.Request(
+            url,
+            data=json.dumps(payload).encode("utf-8"),
+            headers={
+                "Content-Type": "application/json",
+                "User-Agent": USER_AGENT,
+                "x-goog-api-key": api_key,
+            },
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=120) as resp:
+                result = json.loads(resp.read().decode("utf-8"))
+            extracted = _extract_interaction_audio(result)
+            if extracted:
+                return extracted
+            print(f"[warn] Gemini TTS model {model} returned no audio payload.", file=sys.stderr)
+        except urllib.error.HTTPError as exc:
+            err_body = _scrub_secret(exc.read().decode("utf-8", errors="replace")[:240], api_key)
+            print(f"[warn] Gemini TTS model {model} HTTP {exc.code}: {err_body}", file=sys.stderr)
+        except Exception as exc:
+            print(f"[warn] Gemini TTS model {model} error: {_scrub_secret(str(exc), api_key)}", file=sys.stderr)
+    return None
+
+
+def convert_audio_to_mp3(
+    audio_bytes: bytes,
+    target: Path,
+    *,
+    mime_type: str = "",
+    bitrate: str = "80k",
+) -> bool:
+    if not audio_bytes:
+        return False
+    ffmpeg_bin = shutil.which("ffmpeg")
+    if not ffmpeg_bin:
+        print("[warn] ffmpeg not found; cannot encode Daily Loop MP3.", file=sys.stderr)
+        return False
+
+    target = Path(target)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    is_wav = audio_bytes[:4] == b"RIFF" or "wav" in (mime_type or "").lower()
+
+    with tempfile.TemporaryDirectory(dir=target.parent) as folder:
+        raw_path = Path(folder) / ("input.wav" if is_wav else "input.pcm")
+        mp3_draft = Path(folder) / target.name
+        raw_path.write_bytes(audio_bytes)
+
+        cmd = [ffmpeg_bin, "-y", "-hide_banner", "-loglevel", "error"]
+        if is_wav:
+            cmd += ["-f", "wav", "-i", str(raw_path)]
+        else:
+            cmd += ["-f", "s16le", "-ar", "24000", "-ac", "1", "-i", str(raw_path)]
+        cmd += ["-vn", "-ac", "1", "-ar", "24000", "-codec:a", "libmp3lame", "-b:a", bitrate, str(mp3_draft)]
+
+        proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
+        if proc.returncode != 0 or not mp3_draft.exists() or mp3_draft.stat().st_size < 256:
+            err = clean_ws(proc.stderr or "")[:240]
+            print(f"[warn] ffmpeg MP3 encoding failed (exit {proc.returncode}): {err}", file=sys.stderr)
+            return False
+        mp3_draft.replace(target)
+    return True
+
+
+def refresh_daily_loop_audio(
+    daily_loop_path: Path,
+    audio_path: Path,
+    api_key: str,
+    now_utc: dt.datetime,
+    *,
+    force: bool = False,
+    synthesize=None,
+) -> bool:
+    daily_loop_path = Path(daily_loop_path)
+    audio_path = Path(audio_path)
+    data = load_json_file(daily_loop_path)
+    if not data:
+        return False
+    script = clean_ws(str(data.get("audio_script_90s") or ""))
+    if not script:
+        return False
+    if (
+        not force
+        and audio_path.exists()
+        and data.get("audio_url") == DAILY_LOOP_AUDIO_URL
+        and data.get("audio_updated_at")
+    ):
+        return False
+    if synthesize is None and not api_key:
+        print("[info] GEMINI_API_KEY not set; skipping Daily Loop TTS audio generation.")
+        return False
+
+    generated = synthesize(script) if synthesize is not None else call_gemini_tts(api_key, script)
+    if not generated:
+        return False
+    audio_bytes, mime_type = generated
+    if not convert_audio_to_mp3(audio_bytes, audio_path, mime_type=mime_type):
+        return False
+
+    stamp = now_utc.astimezone(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+    data["audio_url"] = DAILY_LOOP_AUDIO_URL
+    data["audio_updated_at"] = stamp
+    atomic_write_text(daily_loop_path, json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+    size_kb = audio_path.stat().st_size / 1024.0
+    print(f"[ok] Daily Loop audio ({GEMINI_TTS_VOICE}): {DAILY_LOOP_AUDIO_URL} ({size_kb:.1f} KB, updated {stamp})")
+    return True
 
 
 def heuristic_pick(candidates: list[dict]) -> dict | None:
@@ -735,6 +924,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--sync-beacons", action="store_true", help="Only resync llms.txt, agent.json, and feed.json")
     parser.add_argument("--force-slow", action="store_true", help="Force Slow Lane sources to run regardless of UTC hour")
     parser.add_argument("--force", action="store_true", help="Bypass pre-Gemini source_hash gate and force refresh")
+    parser.add_argument("--tts-only", action="store_true", help="Only synthesize assets/daily_loop.mp3 from daily_loop.json")
     return parser.parse_args(argv)
 
 
@@ -745,6 +935,12 @@ def main(argv: list[str] | None = None) -> int:
         print("[ok] Synchronized llms.txt, .well-known/agent.json, and feed.json.")
         return 0
 
+    now_utc = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
+    key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if args.tts_only:
+        ok = refresh_daily_loop_audio(DAILY_LOOP_PATH, DAILY_LOOP_AUDIO_PATH, key, now_utc, force=True)
+        return 0 if ok else 1
+
     if __package__:
         from .pulse_curate import compute_source_hash, previous_source_hash, refresh_daily_loop, refresh_pulse
         from .pulse_sources import fetch_candidates
@@ -752,7 +948,6 @@ def main(argv: list[str] | None = None) -> int:
         from pulse_curate import compute_source_hash, previous_source_hash, refresh_daily_loop, refresh_pulse
         from pulse_sources import fetch_candidates
 
-    now_utc = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
     scout_raw = os.environ.get("SCOUT_JSON", "").strip()
     candidates = None
     source_hash = None
@@ -762,6 +957,21 @@ def main(argv: list[str] | None = None) -> int:
         prev_pulse = load_json_file(PULSE_PATH)
         prev_hash = previous_source_hash(prev_pulse)
         if not scout_raw and not args.force and prev_hash and source_hash == prev_hash:
+            daily_meta = load_json_file(DAILY_LOOP_PATH) or {}
+            needs_daily_audio = bool(
+                key
+                and daily_meta.get("audio_script_90s")
+                and (not DAILY_LOOP_AUDIO_PATH.exists() or not daily_meta.get("audio_updated_at"))
+            )
+            if needs_daily_audio:
+                try:
+                    refresh_daily_loop_audio(DAILY_LOOP_PATH, DAILY_LOOP_AUDIO_PATH, key, now_utc, force=False)
+                except Exception as exc:
+                    print(
+                        f"[warn] Daily Loop TTS audio unavailable; keeping existing MP3: {_scrub_secret(str(exc), key)}",
+                        file=sys.stderr,
+                    )
+                return 0
             print("No new signals -- skipping Gemini & commit")
             return 0
     except Exception as exc:
@@ -770,7 +980,6 @@ def main(argv: list[str] | None = None) -> int:
     # The Pulse runs on its own clock, including when Loop Scout holds the signal.
     result = update_signal()
     if result == 0:
-        key = os.environ.get("GEMINI_API_KEY", "").strip()
         try:
             refresh_pulse(
                 PULSE_PATH,
@@ -783,20 +992,36 @@ def main(argv: list[str] | None = None) -> int:
             )
         except Exception as exc:
             print(f"[warn] Pulse scan unavailable; preserving the last scan: {exc}", file=sys.stderr)
+        daily_loop_written = False
         try:
             latest_pulse = load_json_file(PULSE_PATH)
             latest_signal = load_json_file(SIGNAL_PATH) or {}
-            refresh_daily_loop(
-                DAILY_LOOP_PATH,
-                latest_pulse,
-                now_utc,
-                loop_number=int(latest_signal.get("loop_number", 1) or 1),
-                ask=(lambda prompt, schema: call_gemini_json(key, prompt, schema)) if key else None,
-                challenges_path=CHALLENGES_PATH,
-                force=args.force,
+            daily_loop_written = bool(
+                refresh_daily_loop(
+                    DAILY_LOOP_PATH,
+                    latest_pulse,
+                    now_utc,
+                    loop_number=int(latest_signal.get("loop_number", 1) or 1),
+                    ask=(lambda prompt, schema: call_gemini_json(key, prompt, schema)) if key else None,
+                    challenges_path=CHALLENGES_PATH,
+                    force=args.force,
+                )
             )
         except Exception as exc:
             print(f"[warn] Daily Loop generation unavailable; keeping existing file: {exc}", file=sys.stderr)
+        try:
+            refresh_daily_loop_audio(
+                DAILY_LOOP_PATH,
+                DAILY_LOOP_AUDIO_PATH,
+                key,
+                now_utc,
+                force=daily_loop_written or args.force,
+            )
+        except Exception as exc:
+            print(
+                f"[warn] Daily Loop TTS audio unavailable; keeping existing MP3: {_scrub_secret(str(exc), key)}",
+                file=sys.stderr,
+            )
         sync_agent_beacons()
     return result
 
