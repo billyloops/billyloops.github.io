@@ -57,9 +57,9 @@
     <meta name="theme-color" content="#0b0d12" />
     <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/fraunces-italic-subset.ttf?v=play1" as="font" type="font/ttf" crossorigin />
-    <link rel="modulepreload" href="assets/main.js?v=billy3" />
+    <link rel="modulepreload" href="assets/main.js?v=frontier1" />
     <link rel="modulepreload" href="assets/studio.js?v=animatedhero1" />
-    <link rel="modulepreload" href="assets/everyday-loop.js?v=billy3" />
+    <link rel="modulepreload" href="assets/everyday-loop.js?v=frontier1" />
     <link rel="modulepreload" href="assets/loop-art.js?v=cobalt1" />
     <link rel="modulepreload" href="assets/palm-loop.js?v=palm1" />
     <link rel="modulepreload" href="assets/quick-labs.js?v=missions4" />
@@ -95,7 +95,7 @@
     <link rel="stylesheet" href="assets/wave.css?v=2" />
     <link rel="stylesheet" href="assets/wave-two.css?v=1" />
     <link rel="stylesheet" href="assets/mission-cards.css?v=1" />
-    <link rel="stylesheet" href="assets/everyday-loop.css?v=billy3" />
+    <link rel="stylesheet" href="assets/everyday-loop.css?v=frontier1" />
   </head>
   <body class="el-rebrand">
     <svg aria-hidden="true" width="0" height="0" style="position: absolute">
@@ -146,6 +146,7 @@
         <nav class="el-nav-links" aria-label="Primary sections">
           <a href="#top-anchor">Today</a>
           <a href="#selector-dock">Daily Dock</a>
+          <a href="#frontier-models">Frontier Models</a>
           <a href="#labs">Arcade &amp; Playbooks</a>
         </nav>
 
@@ -799,6 +800,39 @@
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <!-- FRONTIER MODELS DAILY (BIG 6 AI LABS) -->
+      <section id="frontier-models" tabindex="-1" class="el-card el-frontier" aria-labelledby="frontierHeading">
+        <div class="el-section-head">
+          <div>
+            <div class="el-fm-eyebrow-row">
+              <span class="el-card-eyebrow cyan">Frontier Models Daily</span>
+              <span id="frontierUpdatedBadge" class="el-fm-updated">Updated daily</span>
+            </div>
+            <h2 id="frontierHeading" class="el-section-title" style="margin-top: 4px">
+              Latest News on Every Frontier AI Model
+            </h2>
+            <p class="el-section-sub">
+              Daily plain-English updates from OpenAI, Anthropic, Google, xAI, Meta, and the open-weights frontier.
+            </p>
+          </div>
+          <div class="el-fm-controls" role="group" aria-label="Filter frontier models">
+            <button type="button" class="el-btn el-btn-cyan fm-filter-btn" data-filter="all" aria-pressed="true">
+              All 6
+            </button>
+            <button type="button" class="el-btn fm-filter-btn" data-filter="closed" aria-pressed="false">
+              Frontier Labs
+            </button>
+            <button type="button" class="el-btn fm-filter-btn" data-filter="open" aria-pressed="false">
+              Open Weights
+            </button>
+          </div>
+        </div>
+
+        <div id="frontierGrid" class="el-fm-grid" aria-live="polite">
+          <p class="el-fm-loading">Loading today's frontier model updates…</p>
         </div>
       </section>
 
@@ -1963,6 +1997,6 @@
     </dialog>
 
     <div id="toast" role="status" aria-live="polite" class="toast"></div>
-    <script type="module" src="assets/main.js?v=billy3"></script>
+    <script type="module" src="assets/main.js?v=frontier1"></script>
   </body>
 </html>

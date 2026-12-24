@@ -1384,6 +1384,103 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
     } catch {}
   }
 
+  // --- FRONTIER MODELS DAILY (BIG 6 AI LABS) ---
+  const frontierGrid = by('frontierGrid');
+  const frontierUpdatedBadge = by('frontierUpdatedBadge');
+  let allFrontierModels = [];
+  let frontierFilter = 'all';
+
+  function formatShortDate(isoDate) {
+    if (!isoDate || typeof isoDate !== 'string') return 'Recent';
+    const match = isoDate.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (!match) return isoDate;
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const mIdx = Number(match[2]) - 1;
+    const day = Number(match[3]);
+    return months[mIdx] ? `${months[mIdx]} ${day}` : isoDate;
+  }
+
+  function safeHttpsUrl(url) {
+    if (typeof url !== 'string') return '#frontier-models';
+    const trimmed = url.trim();
+    return trimmed.startsWith('https://') ? trimmed : '#frontier-models';
+  }
+
+  function renderFrontierModels() {
+    if (!frontierGrid) return;
+    const visible =
+      frontierFilter === 'all'
+        ? allFrontierModels
+        : allFrontierModels.filter((item) => item.tier === frontierFilter);
+    frontierGrid.innerHTML = '';
+    if (!visible.length) {
+      frontierGrid.innerHTML = '<p class="el-fm-loading">Frontier model updates are refreshing — check back shortly.</p>';
+      return;
+    }
+    visible.forEach((item) => {
+      const card = document.createElement('article');
+      card.className = 'el-fm-card';
+      card.dataset.tier = item.tier || 'closed';
+      card.dataset.accent = item.accent || 'cyan';
+      const href = safeHttpsUrl(item.source_url);
+      const isExternal = href.startsWith('https://');
+      const targetAttrs = isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
+      const dateStr = formatShortDate(item.published_date);
+      const sourceLabel = item.source_label || item.lab || 'Official source';
+
+      card.innerHTML =
+        `<header>` +
+        `<div class="el-fm-lab">` +
+        `<span class="el-fm-badge" aria-hidden="true">${escapeHtml(item.monogram || (item.lab || 'AI').slice(0, 2).toUpperCase())}</span>` +
+        `<div class="el-fm-lab-text">` +
+        `<span class="el-fm-lab-name">${escapeHtml(item.lab || '')}</span>` +
+        `<span class="el-fm-lab-family">${escapeHtml(item.family || '')}</span>` +
+        `</div>` +
+        `</div>` +
+        `<span class="el-fm-flagship" title="${escapeHtml(item.flagship || '')}">${escapeHtml(item.flagship || item.family || '')}</span>` +
+        `</header>` +
+        `<h3><a class="card-link" href="${escapeHtml(href)}"${targetAttrs}>${escapeHtml(item.headline || '')}</a></h3>` +
+        `<div class="el-fm-body">` +
+        `<p class="el-fm-summary">${escapeHtml(item.summary || '')}</p>` +
+        `<p class="el-fm-why">${escapeHtml(item.why_it_matters || '')}</p>` +
+        `</div>` +
+        `<footer>` +
+        `<span class="el-fm-meta">${escapeHtml(sourceLabel)} · ${escapeHtml(dateStr)}</span>` +
+        `<span class="el-fm-cta" aria-hidden="true">Source ↗</span>` +
+        `</footer>`;
+
+      frontierGrid.append(card);
+    });
+  }
+
+  document.querySelectorAll('.fm-filter-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      frontierFilter = btn.dataset.filter || 'all';
+      document.querySelectorAll('.fm-filter-btn').forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('el-btn-cyan', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      ping?.(1);
+      renderFrontierModels();
+    });
+  });
+
+  async function loadFrontierModels() {
+    try {
+      const res = await fetch(`assets/frontier_models.json?ts=${Math.floor(Date.now() / 300000)}`, {
+        cache: 'no-cache',
+      });
+      if (!res.ok) return;
+      const data = await res.json();
+      allFrontierModels = Array.isArray(data?.models) ? data.models : [];
+      if (frontierUpdatedBadge && data?.edition_date) {
+        frontierUpdatedBadge.textContent = `Updated ${formatShortDate(data.edition_date)}`;
+      }
+      renderFrontierModels();
+    } catch {}
+  }
+
   // --- STAY IN THE LOOP SHARE ACTION ---
   by('copySiteLinkBtn')?.addEventListener('click', async () => {
     ping?.(3, true);
@@ -1393,6 +1490,7 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
   // Boot async JSON hydration
   void loadDailyLoop();
   void loadChallenges();
+  void loadFrontierModels();
   void loadPlaybooks();
 
   return {

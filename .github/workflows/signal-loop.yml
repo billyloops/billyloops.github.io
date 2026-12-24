@@ -34,6 +34,11 @@ on:
         required: false
         type: boolean
         default: false
+      frontier_only:
+        description: 'Only refresh daily Frontier Models news (assets/frontier_models.json)'
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -69,7 +74,7 @@ jobs:
         run: python -B -m unittest discover -s tests -p 'test_*.py'
 
       - name: Curate Current Signal, 24h AI Pulse & Daily Audio Loop
-        if: ${{ github.event.inputs.media_only != true }}
+        if: ${{ github.event.inputs.media_only != true && github.event.inputs.frontier_only != true }}
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           SCOUT_JSON: ${{ github.event.inputs.scout_json || '' }}
@@ -92,7 +97,23 @@ jobs:
           fi
           python -B scripts/signal_loop.py "${args[@]}"
 
+      - name: Curate daily Frontier Models news (Big 6 AI labs)
+        if: ${{ github.event.inputs.media_only != true && github.event.inputs.tts_only != true }}
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FRONTIER_ONLY: ${{ github.event.inputs.frontier_only || 'false' }}
+          FORCE_REFRESH: ${{ github.event.inputs.force_refresh || 'false' }}
+        run: |
+          args=()
+          if [ "$FRONTIER_ONLY" = "true" ] || [ "$FORCE_REFRESH" = "true" ]; then
+            args+=("--force")
+          fi
+          python -B scripts/frontier_models.py "${args[@]}"
+
       - name: Discover article images and generate fallback AI Pulse covers
+        if: ${{ github.event.inputs.frontier_only != true }}
         continue-on-error: true
         timeout-minutes: 3
         env:
@@ -114,13 +135,16 @@ jobs:
             python -B scripts/pulse_media.py
           fi
 
-      - name: Commit updated signal, daily audio, Pulse covers & A2A beacon files
+      - name: Commit updated signal, daily audio, Frontier Models, Pulse covers & A2A beacon files
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "Billy Loops"
           git config user.email "github@billyloops.com"
           git add assets/signal.json assets/signal_history.json assets/pulse_24h.json assets/pulse_archive.json assets/daily_loop.json llms.txt .well-known/agent.json feed.json
+          if [ -f assets/frontier_models.json ]; then
+            git add assets/frontier_models.json
+          fi
           if [ -f assets/daily_loop.mp3 ]; then
             git add assets/daily_loop.mp3
           fi
@@ -131,7 +155,7 @@ jobs:
             echo "No changes to commit."
             exit 0
           fi
-          git commit -m "chore(loop): refresh AI signal, 24h pulse and media"
+          git commit -m "chore(loop): refresh AI signal, frontier models, 24h pulse and media"
           git pull --rebase origin main
           git push origin main
           gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
