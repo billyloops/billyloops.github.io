@@ -21,25 +21,28 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parent.parent
-KEYFRAME = ROOT / "assets/character/billy-studio-keyframe.jpg"
+KEYFRAME = ROOT / "assets/character/billy-studio-relaxed.jpg"
 OUT_MP4 = ROOT / "assets/character/billy-live.mp4"
 OUT_POSTER = ROOT / "assets/character/billy-live-poster.webp"
 
 MODEL = os.environ.get("GEMINI_VIDEO_MODEL", "").strip() or "gemini-omni-1.2-flash"
-DURATION = os.environ.get("BILLY_VIDEO_DURATION", "").strip() or "6s"
+DURATION = os.environ.get("BILLY_VIDEO_DURATION", "").strip() or "10s"
 RESOLUTION = os.environ.get("BILLY_VIDEO_RESOLUTION", "").strip() or "720p"
 
 PROMPT = (
     "Use this image as both the starting frame and the final frame in a single unbroken, "
     "locked-off studio portrait shot with zero camera movement and no scene cuts. "
-    "Bring the stylized 3D character to life with subtle, natural human movement: "
-    "he blinks naturally twice, breathes gently with a soft rise and fall of his shoulders, "
-    "gives a warm relaxed little wave with his raised hand and fingers, shares a slight "
-    "friendly head nod with an authentic smile, and smoothly returns to the exact starting "
-    "pose for a seamless loop. Keep his face, smart glasses, buzz cut, goatee, navy hoodie, "
-    "cobalt lining, ivory infinity-logo t-shirt, soft studio lighting, and deep midnight-navy "
-    "background completely identical and steady. Silent video, no dialogue, no extra objects, "
-    "no text, no lighting flicker."
+    "Bring the stylized 3D character to life with natural, relaxed human movement across 10 seconds: "
+    "[0-1s] He stands comfortably with both hands in his hoodie pockets, breathing gently with a warm smile. "
+    "[1-3.5s] He naturally pulls his left hand (on the viewer's right) out of his hoodie pocket, raises it "
+    "up to shoulder height, and gives a relaxed, friendly wave with his hand and fingers while giving a slight warm nod. "
+    "[3.5-5s] He smoothly lowers his arm all the way back down and tucks his hand comfortably back into his hoodie pocket. "
+    "[5-10s] He remains completely relaxed with both hands resting in his hoodie pockets, blinking naturally twice, "
+    "breathing gently with subtle shoulder movement, smiling warmly with natural micro-expressions, and smoothly "
+    "returning to the exact starting pose for a seamless loop. "
+    "Keep his face, smart glasses, buzz cut, goatee, navy hoodie, cobalt hood lining, ivory infinity-logo t-shirt, "
+    "studio lighting, and deep midnight-navy background completely consistent and steady. "
+    "Silent video, no dialogue, no extra objects, no text, no lighting flicker."
 )
 
 
