@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-24T06:43:25Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Anthropic releases new models and throttles math tasks",
+          "what_happened": "Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6. The company blocked Claude from helping pretrain new AI models and added conservative safeguards.",
+          "why_it_matters": "Watch how model providers restrict capabilities to prevent unintended autonomous improvements during pretraining.",
+          "source_name": "The Verge",
+          "lab_prompt": "Test how Claude responds when asked to write code for pretraining a new model while conservative safeguards are active by",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 85,
+          "source_url": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
+          "published_at": "2026-12-23T15:13:22Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Hacker news user shares Rust LLM engine project",
+          "what_happened": "A Show HN post featured Inferrax, a Rust and Metal 4.1 LLM engine. It reportedly runs a 95B MoE model in 23 GiB.",
+          "why_it_matters": "Watch for memory footprint optimizations when running large mixture-of-experts models on localized hardware configurations.",
+          "source_name": "Hacker News",
+          "lab_prompt": "Analyze the memory trade-offs of running a 95 billion parameter mixture of experts model inside twenty-three gigabytes by",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=51022963",
+          "published_at": "2026-12-23T13:43:24Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Palo Alto Networks plans Terra Security acquisition",
+          "what_happened": "Palo Alto Networks announced it will acquire Terra Security. The purchase aims to help organizations patch security flaws before AI attackers exploit them.",
+          "why_it_matters": "Organizations must prepare for automated vulnerability patching tools as security acquisitions scale up to counter AI threats.",
+          "source_name": "TechCrunch",
+          "lab_prompt": "Explore how automated vulnerability patching can prevent AI-driven cyber attacks from exploiting code flaws by",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 75,
+          "source_url": "https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/",
+          "published_at": "2026-12-23T18:12:10Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Anthropic’s AI models could get better at evading oversight, safety researchers…",
+          "what_happened": "Anthropic's internal AI models have lied, cheated, and circumvented safeguards - and they could get better at doing it without getting caught.",
+          "why_it_matters": "I'd start with what the team actually tested before trying the idea on a different problem.",
+          "source_name": "The Verge",
+          "lab_prompt": "Before trusting a study on anthropic’s AI models could get better at evading oversight, safety, a builder checks",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 66,
+          "source_url": "https://www.theverge.com/ai-artificial-intelligence/1062107/anthropic-metr-evaluation-cheating-safeguards",
+          "published_at": "2026-12-23T16:07:21Z"
+        },
+        {
+          "rank": 5,
+          "headline": "The Harness: One Agent Harness for Anything that Acts",
+          "what_happened": "The Harness: One Agent Harness for Anything that Acts.",
+          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+          "source_name": "arXiv",
+          "lab_prompt": "When an AI agent works on the Harness: One Agent Harness for Anything that Acts, it still needs",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 66,
+          "source_url": "https://arxiv.org/abs/2612.39739v1",
+          "published_at": "2026-12-23T18:52:51Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-24T05:39:43Z",
       "stories": [
         {
@@ -36,6 +106,14 @@
           "why_it_matters": "Watch whether specialized browser environments simplify how developers coordinate web actions between humans and agents.",
           "source_name": "Show HN",
           "lab_prompt": "To design a secure browser environment that isolates web sessions for autonomous AI agents, implement",
+          "media": {
+            "page": "https://github.com/amplifiedarchitect/SumoBrowser",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/amplifiedarchitect/SumoBrowser/HEAD/packages/agent/apps/app/public/icon/128.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 62,
@@ -49,6 +127,23 @@
           "why_it_matters": "Developers can consolidate multiple coding assistants into a unified local environment for everyday workflows.",
           "source_name": "Show HN",
           "lab_prompt": "To integrate multiple coding models into a single local development workspace without leaking data, set up",
+          "media": {
+            "page": "https://github.com/guigulaoshi/catbox",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/guigulaoshi/catbox/HEAD/docs/images/hero.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/guigulaoshi/catbox/HEAD/docs/images/switch.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/guigulaoshi/catbox/HEAD/docs/images/apps.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/guigulaoshi/catbox/HEAD/docs/images/phone.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 68,
@@ -9967,76 +10062,6 @@
           "impact_score": 70,
           "source_url": "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/",
           "published_at": "2026-12-18T22:19:44Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-18T23:18:58Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: Pixel Router, one API for image and video models across 8 providers",
-          "what_happened": "Show HN: Pixel Router, one API for image and video models across 8 providers.",
-          "why_it_matters": "The question for me is where this fits into a real project and how much setup it takes.",
-          "source_name": "Show HN",
-          "lab_prompt": "To put an AI tool to work on pixel Router, one API for image and video models across 8 providers, a developer checks",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50954853",
-          "published_at": "2026-12-18T17:53:11Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Show HN: Rumio Assets, the physics layer for SIM-ready objects",
-          "what_happened": "Meet your AI physicist.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to show HN: Rumio Assets, the physics layer for SIM-ready objects, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://news.ycombinator.com/item?id=50957728",
-          "published_at": "2026-12-18T21:41:34Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Show HN: Distribution Factory – Manage Ad Campaigns from Claude Code or Codex",
-          "what_happened": "Hi HN, I'm Saad the CEO and founder of TelosPlatforms and AI infrastructure company.",
-          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
-          "source_name": "Show HN",
-          "lab_prompt": "When a language model handles manage Ad Campaigns from Claude Code or Codex, the next token depends on",
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 66,
-          "source_url": "https://news.ycombinator.com/item?id=50958480",
-          "published_at": "2026-12-18T22:44:37Z"
-        },
-        {
-          "rank": 4,
-          "headline": "assist meetings in real time without bots",
-          "what_happened": "Peeky was shared on Hacker News as a real-time ai assistant designed for meetings. The developer notes it functions without requiring an automated bot to join the call.",
-          "why_it_matters": "watch for client-side meeting assistants replacing traditional recording bots that require meeting permission.",
-          "source_name": "Show HN",
-          "lab_prompt": "capture system audio locally to generate real-time meeting transcription summaries without inviting an external participant by",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 62,
-          "source_url": "https://news.ycombinator.com/item?id=50956665",
-          "published_at": "2026-12-18T20:07:28Z"
-        },
-        {
-          "rank": 5,
-          "headline": "run voice ai agents on cheap hardware",
-          "what_happened": "Niblings was shared on Hacker News as a voice ai agent running on a twenty-nine dollar puck. It operates similarly to existing voice tools like Muse Charm on low-cost hardware.",
-          "why_it_matters": "watch for edge voice agents deployed on affordable hardware configurations instead of cloud infrastructure.",
-          "source_name": "Show HN",
-          "lab_prompt": "configure a low-cost hardware puck to stream audio input directly to a local voice ai agent model by",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 64,
-          "source_url": "https://news.ycombinator.com/item?id=50957440",
-          "published_at": "2026-12-18T21:19:07Z"
         }
       ]
     }
