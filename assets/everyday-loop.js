@@ -931,8 +931,7 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
       if (chosenReal) renderRealChallenge(chosenReal);
       if (chosenHall) renderHallChallenge(chosenHall);
 
-      const initialMode = todays.type === 'hallucination_hunter' ? 'hallucination_hunter' : 'real_or_ai';
-      setChallengeMode(initialMode, false);
+      setChallengeMode(chosenReal ? 'real_or_ai' : 'hallucination_hunter', false);
     } catch {}
   }
 
