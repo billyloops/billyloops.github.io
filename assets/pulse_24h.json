@@ -1,110 +1,126 @@
 {
-  "updated_at": "2026-12-23T23:27:03Z",
-  "next_scan_at": "2026-12-24T00:00:00Z",
-  "edition_theme": "Today's developer scans highlight new local tools, private browsers, and risk tracking systems.",
+  "updated_at": "2026-12-24T00:31:58Z",
+  "next_scan_at": "2026-12-24T01:00:00Z",
+  "edition_theme": "Explore new model safeguards, high-performance engines, and specialized developer utilities.",
   "stories": [
     {
       "rank": 1,
-      "headline": "Launch Sumo, a private Chromium browser for AI agents",
-      "what_happened": "A developer shared Sumo, a private Chromium browser built specifically to support users and their AI agents. The project appeared on Hacker News.",
-      "why_it_matters": "Watch for how specialized agent browsers alter local automation workflows.",
-      "category": "AI Tools",
-      "impact_score": 62,
-      "lab_prompt": "Configure a local browser extension that allows autonomous AI agents to safely",
-      "accent": "emerald",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51027635",
-      "published_at": "2026-12-23T19:20:12Z",
-      "age_hours": 4.1141,
+      "category": "AI Models",
+      "headline": "Claude is refusing to do a ton of math now",
+      "what_happened": "On Monday, Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6, two of the most intelligent and capable AI models it has ever made publicly available.",
+      "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
+      "impact_score": 70,
+      "lab_prompt": "When a language model handles claude is refusing to do a ton of math now, the next token depends on",
+      "accent": "cobalt",
+      "status": "new",
+      "source_name": "The Verge",
+      "source_url": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
+      "published_at": "2026-12-23T15:13:22Z",
+      "age_hours": 9.31,
       "media": {
-        "page": "https://github.com/amplifiedarchitect/SumoBrowser",
+        "page": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
         "slides": [
           {
-            "url": "https://raw.githubusercontent.com/amplifiedarchitect/SumoBrowser/HEAD/packages/agent/apps/app/public/icon/128.png"
+            "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/STKS537_AI_MATH_7.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
           }
         ]
       }
     },
     {
       "rank": 2,
-      "headline": "Build local AI workspaces with CatBox",
-      "what_happened": "A new Show HN project called CatBox lets users build their own local AI workspace integrating models like Claude, Codex, and Gemini.",
-      "why_it_matters": "Developers can now more easily unify multiple frontier models into a single local environment.",
+      "headline": "Run large mixture of experts models efficiently",
+      "what_happened": "A developer shared Inferrax, a Rust and Metal 4.1 LLM engine running a 95B MoE model in 23 GiB. The project was published on Hacker News.",
+      "why_it_matters": "Watch for memory-efficient local deployment options handling massive models on consumer hardware.",
       "category": "AI Tools",
-      "impact_score": 65,
-      "lab_prompt": "Set up a local development dashboard that connects multiple language models into",
+      "impact_score": 78,
+      "lab_prompt": "Write a Rust configuration function to optimize a large mixture of experts model",
       "accent": "emerald",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51026523",
-      "published_at": "2026-12-23T18:02:10Z",
-      "age_hours": 5.4147,
+      "status": "new",
+      "source_name": "Hacker News",
+      "source_url": "https://news.ycombinator.com/item?id=51022963",
+      "published_at": "2026-12-23T13:43:24Z",
+      "age_hours": 10.8094,
       "media": {
-        "page": "https://github.com/guigulaoshi/catbox",
+        "page": "https://github.com/erfanzar/inferrex",
         "slides": [
           {
-            "url": "https://raw.githubusercontent.com/guigulaoshi/catbox/HEAD/docs/images/hero.png"
+            "url": "https://raw.githubusercontent.com/erfanzar/inferrex/HEAD/docs/speedup-light.gif"
           },
           {
-            "url": "https://raw.githubusercontent.com/guigulaoshi/catbox/HEAD/docs/images/switch.png"
+            "url": "https://raw.githubusercontent.com/erfanzar/inferrex/HEAD/docs/pipeline-light.png"
           },
           {
-            "url": "https://raw.githubusercontent.com/guigulaoshi/catbox/HEAD/docs/images/apps.png"
+            "url": "https://raw.githubusercontent.com/erfanzar/inferrex/HEAD/docs/memory-light.png"
           },
           {
-            "url": "https://raw.githubusercontent.com/guigulaoshi/catbox/HEAD/docs/images/phone.png"
+            "url": "https://raw.githubusercontent.com/erfanzar/inferrex/HEAD/docs/hud-dark.gif"
           }
         ]
       }
     },
     {
       "rank": 3,
-      "headline": "Introduce Tillpad for ephemeral workspaces and spend caps",
-      "what_happened": "An independent developer published Tillpad, offering ephemeral workspaces and hard spend caps designed for AI agents.",
-      "why_it_matters": "Watch for stricter cost controls as autonomous agent usage scales up.",
-      "category": "AI Tools",
-      "impact_score": 64,
-      "lab_prompt": "Write a middleware function that automatically halts agent execution when spending exceeds",
-      "accent": "emerald",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51027239",
-      "published_at": "2026-12-23T18:53:34Z",
-      "age_hours": 4.558
+      "category": "AI Industry",
+      "headline": "Cloudflare reports 3,000% jump in cyberattack response calls in December as AI…",
+      "what_happened": "AI-powered hacking tools are allowing attackers, including nation-states, to accelerate their campaigns and exploit overlooked security weaknesses.",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "impact_score": 66,
+      "lab_prompt": "As teams respond to cloudflare reports 3,000% jump in cyberattack response calls in, developers watch",
+      "accent": "amber",
+      "status": "new",
+      "source_name": "TechCrunch",
+      "source_url": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/",
+      "published_at": "2026-12-23T16:43:29Z",
+      "age_hours": 7.808,
+      "media": {
+        "page": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/",
+        "slides": [
+          {
+            "url": "https://techcrunch.com/wp-content/uploads/2022/06/GettyImages-1186369127.jpeg?resize=1200,800"
+          }
+        ]
+      }
     },
     {
       "rank": 4,
-      "headline": "Track AI outages and frontier pace across sources",
-      "what_happened": "A college creator built a portal pulling from 170 sources every 15 minutes to log AI outages, breaches, and capability changes using a classifier named Jev.",
-      "why_it_matters": "The tracker measures frontier pace and societal strain, giving builders a quantitative view of ecosystem stress.",
-      "category": "AI Research",
-      "impact_score": 71,
-      "lab_prompt": "Analyze the following incident logs to classify whether the reported event represents",
-      "accent": "violet",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51025861",
-      "published_at": "2026-12-23T17:11:26Z",
-      "age_hours": 6.2602
+      "headline": "Friend redesigns AI companionship pendant for high prices",
+      "what_happened": "Friend redesigned its AI companionship pendant into a premium experience. The startup priced the subscription service at $999 per month.",
+      "why_it_matters": "Niche hardware pricing models are shifting toward extreme monthly subscription tiers.",
+      "category": "AI Industry",
+      "impact_score": 65,
+      "lab_prompt": "Evaluate the economic viability of a nine hundred ninety nine dollar monthly AI hardware",
+      "accent": "amber",
+      "status": "new",
+      "source_name": "The Verge",
+      "source_url": "https://www.theverge.com/ai-artificial-intelligence/1061968/friend-ai-pendant-999",
+      "published_at": "2026-12-23T14:03:21Z",
+      "age_hours": 10.4769,
+      "media": {
+        "page": "https://www.theverge.com/ai-artificial-intelligence/1061968/friend-ai-pendant-999",
+        "slides": [
+          {
+            "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Friend-AI-pendant.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
+          }
+        ]
+      }
     },
     {
       "rank": 5,
-      "headline": "Monitor Hacker News sentiment on AI labs",
-      "what_happened": "A discussion on Hacker News gathered nearly 300 points tracking community sentiment regarding major AI labs and their respective models.",
-      "why_it_matters": "Track shifts in developer trust and public perception surrounding prominent AI model releases.",
-      "category": "AI Industry",
-      "impact_score": 70,
-      "lab_prompt": "Summarize the key community arguments regarding the reliability and safety of leading",
-      "accent": "amber",
+      "headline": "Launch Windows settings faster with native utility",
+      "what_happened": "A developer built Setti, a native Windows settings launcher that opens a window in 47 milliseconds. The portable 3.4 MB executable uses Go and raw Win32 without installers.",
+      "why_it_matters": "Prioritize lightweight system utilities to reduce latency in everyday developer workflows.",
+      "category": "AI Tools",
+      "impact_score": 60,
+      "lab_prompt": "Create a Go function using raw Win32 APIs to display a window under",
+      "accent": "emerald",
       "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51026332",
-      "published_at": "2026-12-23T17:46:50Z",
-      "age_hours": 5.6702
+      "source_url": "https://news.ycombinator.com/item?id=51026426",
+      "published_at": "2026-12-23T17:55:00Z",
+      "age_hours": 6.6161
     }
   ],
   "meta": {
-    "source_hash": "3ea858cd7d7d23e62b604929ae4402dab46ccf95b95efddb5be0c0756f53bdbb"
+    "source_hash": "37ab7d6c88b22561674b9725281f8ee03f44c0e4f0b3a1cd33a4f9983a6d2680"
   }
 }
