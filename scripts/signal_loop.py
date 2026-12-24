@@ -30,6 +30,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SIGNAL_PATH = ROOT / "assets" / "signal.json"
 HISTORY_PATH = ROOT / "assets" / "signal_history.json"
 PULSE_PATH = ROOT / "assets" / "pulse_24h.json"
+DAILY_LOOP_PATH = ROOT / "assets" / "daily_loop.json"
+CHALLENGES_PATH = ROOT / "assets" / "challenges.json"
 HISTORY_FIELDS = (
     "loop_number", "updated_at", "category", "headline",
     "builder_note", "source_label", "source_url", "engine",
@@ -438,13 +440,13 @@ def build_llms_txt(signal: dict, pulse: dict | None = None) -> str:
 
     return f"""# Billy Loops
 
-> AI you can play with. I’m Billy. I turn AI and robotics into experiments you can run in your browser.
+> Learn AI by playing. Understand the news. Know what's real.
 
 ## Identity & Focus
 - **Name:** Billy Loops
 - **Website:** https://billyloops.com
-- **Focus Areas:** AI development, language and multimodal models, practical AI agents and tools, and interactive browser experiments.
-- **Status:** Trying new models and tools in public—sharing plain-English notes on what works, what surprised me, and what I want to build next.
+- **Focus Areas:** Plain-English AI daily loops, 60-second Real-or-AI & Hallucination Hunter challenges, interactive AI browser games, and practical everyday safety playbooks.
+- **Status:** Busy dad and curious human—sharing plain-English notes on what works, what's hype, and how to stay safe in under 2 minutes.
 
 ## Live Autonomous Signal (Loop #{signal['loop_number']})
 - **Updated (UTC):** {signal['updated_at']}
@@ -453,16 +455,16 @@ def build_llms_txt(signal: dict, pulse: dict | None = None) -> str:
 - **Builder Note:** {signal['builder_note']}
 {pulse_lines}
 ## Guided missions
+- [Blind Mountain](https://billyloops.com/#mission=mountain) — Launch a probe into the fog. Can you find the deepest valley in 24 steps?
+- [Loophole Bot](https://billyloops.com/#mission=loophole) — Help Lumi fix the rules so Billy reaches the flag instead of collecting coins forever.
 - [Fool the Hand](https://billyloops.com/#mission=hand) teaches shortcut learning with a one-question classifier.
 - [Neural Racing](https://billyloops.com/#mission=racing) tests evolved neural controllers on two courses.
 - [Sketch Sense](https://billyloops.com/#mission=sketch) shows how a neural network classifies a sketch as you draw.
 - [Teach Billy to Walk](https://billyloops.com/#mission=walk) — Help Billy stay upright as he walks through a gust of wind.
 - [AI Playground](https://billyloops.com/#mission=playground) — Teach a classifier with your own examples on a star map.
 - [Human vs. AI](https://billyloops.com/#mission=duel) — Dodge a scanner that learns your habits over nine rounds.
-- [Loophole Bot](https://billyloops.com/#mission=loophole) — Help Lumi fix the rules so Billy reaches the flag instead of collecting coins forever.
 - [Static Sculptor](https://billyloops.com/#mission=sculptor) — Turn a storm of noise into cosmic art. How much guidance is too much?
 - [Pixel Sabotage](https://billyloops.com/#mission=pixel) — Fool a digit classifier with just 12 pixel edits. Can a friend still read the number?
-- [Blind Mountain](https://billyloops.com/#mission=mountain) — Launch a probe into the fog. Can you find the deepest valley in 24 steps?
 - [Vector Compass](https://billyloops.com/#mission=compass) — Hunt a hidden word among the stars, then solve a puzzle with word arrows.
 - [Forger vs. Detective](https://billyloops.com/#mission=forger) — Train two rivals to copy a collection of holographic stamps. Keep all four designs alive.
 
@@ -477,6 +479,7 @@ def build_llms_txt(signal: dict, pulse: dict | None = None) -> str:
 - **X (Twitter):** https://x.com/billyloopsdev (@billyloopsdev)
 - **Email:** mailto:billy@billyloops.com
 - **Machine Agent Card:** https://billyloops.com/.well-known/agent.json
+- **Daily Loop JSON:** https://billyloops.com/assets/daily_loop.json
 - **24h AI Pulse JSON:** https://billyloops.com/assets/pulse_24h.json
 - **Current Signal JSON:** https://billyloops.com/assets/signal.json
 - **Signal History JSON:** https://billyloops.com/assets/signal_history.json
@@ -489,11 +492,12 @@ def build_agent_card(signal: dict, pulse: dict | None = None) -> dict:
         "schema": "https://billyloops.com/.well-known/agent.json",
         "version": "1.1",
         "name": "Billy Loops",
-        "tagline": "AI you can play with.",
-        "description": "Six guided missions, five quick experiments, full AI and robotics labs, weekly swarm challenges and the 24h AI Pulse.",
+        "tagline": "Learn AI by playing. Understand the news. Know what's real.",
+        "description": "Everyday-learner AI daily challenges, 90-second plain-English audio loops, visual playbooks, interactive browser games, and the 24h AI Pulse.",
         "url": "https://billyloops.com/",
         "endpoints": {
             "llms_txt": "https://billyloops.com/llms.txt",
+            "daily_loop": "https://billyloops.com/assets/daily_loop.json",
             "pulse_24h": "https://billyloops.com/assets/pulse_24h.json",
             "current_signal": "https://billyloops.com/assets/signal.json",
             "signal_history": "https://billyloops.com/assets/signal_history.json",
@@ -742,10 +746,10 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if __package__:
-        from .pulse_curate import compute_source_hash, previous_source_hash, refresh_pulse
+        from .pulse_curate import compute_source_hash, previous_source_hash, refresh_daily_loop, refresh_pulse
         from .pulse_sources import fetch_candidates
     else:
-        from pulse_curate import compute_source_hash, previous_source_hash, refresh_pulse
+        from pulse_curate import compute_source_hash, previous_source_hash, refresh_daily_loop, refresh_pulse
         from pulse_sources import fetch_candidates
 
     now_utc = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
@@ -766,8 +770,8 @@ def main(argv: list[str] | None = None) -> int:
     # The Pulse runs on its own clock, including when Loop Scout holds the signal.
     result = update_signal()
     if result == 0:
+        key = os.environ.get("GEMINI_API_KEY", "").strip()
         try:
-            key = os.environ.get("GEMINI_API_KEY", "").strip()
             refresh_pulse(
                 PULSE_PATH,
                 (lambda prompt: call_gemini_json(key, prompt)) if key else None,
@@ -779,6 +783,20 @@ def main(argv: list[str] | None = None) -> int:
             )
         except Exception as exc:
             print(f"[warn] Pulse scan unavailable; preserving the last scan: {exc}", file=sys.stderr)
+        try:
+            latest_pulse = load_json_file(PULSE_PATH)
+            latest_signal = load_json_file(SIGNAL_PATH) or {}
+            refresh_daily_loop(
+                DAILY_LOOP_PATH,
+                latest_pulse,
+                now_utc,
+                loop_number=int(latest_signal.get("loop_number", 1) or 1),
+                ask=(lambda prompt, schema: call_gemini_json(key, prompt, schema)) if key else None,
+                challenges_path=CHALLENGES_PATH,
+                force=args.force,
+            )
+        except Exception as exc:
+            print(f"[warn] Daily Loop generation unavailable; keeping existing file: {exc}", file=sys.stderr)
         sync_agent_beacons()
     return result
 

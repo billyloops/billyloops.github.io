@@ -8,13 +8,14 @@ import { initSignalArchive, publicSource } from './signal-archive.js';
 import { initPulse } from './ai-pulse.js?v=wave1b';
 
 import { initStudio } from './studio.js?v=animatedhero1';
+import { initEverydayLoop } from './everyday-loop.js?v=rebrand1';
 const by = (name) => document.getElementById(name);
 const signal = by('statusPopover'),
   statusToggle = by('statusToggle');
 const archive = initSignalArchive();
 const isCovered = () => Boolean(document.querySelector('dialog[open]'));
 const motionAllowed = () => studio.motion();
-let lab, pulse, toastTime;
+let lab, pulse, everyday, toastTime;
 function showToast(text) {
   const toast = by('toast');
   toast.textContent = text;
@@ -25,6 +26,7 @@ function showToast(text) {
 function updateMotionUI() {
   lab?.updateMotion();
   pulse?.updateMotion();
+  everyday?.updateMotion();
 }
 const stats = initEngagement();
 function openStats() {
@@ -52,6 +54,14 @@ const missions = initMissions({
   openFull: openLab,
 });
 window.BL = { openBook: studio.openBook, duck: studio.duck, motion: motionAllowed };
+everyday = initEverydayLoop({
+  motionAllowed,
+  toggleSfx: studio.toggleSfx,
+  sfxOn: () => by('effects').checked && Number(by('volume').value) > 0,
+  ping: studio.ping,
+  duck: studio.duck,
+  notify: showToast,
+});
 const playSound = (type) => studio.ping({ focus: 1, radar: 3, tick: 2, chime: 4 }[type] ?? 0, type === 'chime');
 function openLab(mode, trigger = document.activeElement, options) {
   return lab.open(mode, trigger, options);

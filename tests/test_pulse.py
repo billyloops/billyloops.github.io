@@ -286,3 +286,101 @@ class PulseTests(unittest.TestCase):
         for blob in (llms, agent, feed):
             self.assertNotIn("github.com", blob.lower())
             self.assertNotIn("github.io", blob.lower())
+
+    def test_daily_loop_structured_output_fallback_opsec_and_morning_gate(self):
+        stories = [
+            {
+                "rank": 1,
+                "category": "AI Models",
+                "headline": "On-device summaries roll out to everyday phones",
+                "what_happened": "Phones now run smaller local models directly on the chip.",
+                "why_it_matters": "Private summaries without sending personal texts to cloud servers.",
+                "source_name": "Example News",
+                "source_url": "https://github.com/org/private-repo/releases/tag/v1.0",
+            },
+            {
+                "rank": 2,
+                "category": "AI Tools",
+                "headline": "Open photo organizer adds offline search",
+                "what_happened": "Users can search family albums locally on a laptop.",
+                "why_it_matters": "Faster search with zero cloud uploads.",
+                "source_name": "Example News",
+                "source_url": "https://example.org/offline-photos",
+            },
+        ]
+        seen_schemas = []
+
+        def fake_ask(prompt, schema):
+            self.assertIn("busy dad and curious everyday learner", prompt)
+            seen_schemas.append(schema)
+            return {
+                "story_id": 0,
+                "audio_script_90s": " ".join(["word"] * 60),
+                "news_cards": {
+                    "big_story": {
+                        "headline": "Phones Add Private On-Device Summaries",
+                        "reality_rating": "Real & Useful",
+                        "summary": "New updates run a small local model on your phone chip so messages stay private.",
+                        "why_care": "Faster summaries with better privacy for normal people.",
+                    },
+                    "try_today": {
+                        "title": "Fridge Photo Dinner Helper",
+                        "how_to": "Snap a photo of your open fridge and paste this prompt.",
+                        "starter_prompt": "Give me 3 easy 20-minute dinners using only what you see here.",
+                    },
+                    "safety_watch": {
+                        "title": "3-Second Voice Clones",
+                        "summary": "Scammers copy voices from short public clips to fake urgent calls.",
+                        "quick_fix": "Hang up and call back on their saved number or ask your family safe-word.",
+                    },
+                },
+                "jargon_terms": [
+                    {"term": "Local Model", "plain_english": "An AI small enough to run right on your phone."}
+                ],
+            }
+
+        morning = dt.datetime(2026, 12, 28, 11, 0, tzinfo=dt.timezone.utc)
+        early = dt.datetime(2026, 12, 29, 7, 0, tzinfo=dt.timezone.utc)
+        next_morning = dt.datetime(2026, 12, 29, 10, 0, tzinfo=dt.timezone.utc)
+
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder) / "daily_loop.json"
+            challenges = Path(folder) / "challenges.json"
+            challenges.write_text(
+                json.dumps({"challenges": [{"id": "2026-12-28", "type": "real_or_ai"}]}),
+                encoding="utf-8",
+            )
+            wrote = pulse_curate.refresh_daily_loop(
+                target,
+                {"stories": stories},
+                morning,
+                loop_number=42,
+                ask=fake_ask,
+                challenges_path=challenges,
+            )
+            self.assertTrue(wrote)
+            self.assertEqual(len(seen_schemas), 1)
+            self.assertEqual(seen_schemas[0], pulse_curate.DAILY_LOOP_SCHEMA)
+            saved = json.loads(target.read_text(encoding="utf-8"))
+            self.assertEqual(saved["date"], "2026-12-28")
+            self.assertEqual(saved["loop_number"], 42)
+            # OpSec: GitHub URL from story_id=0 must be stripped to https://billyloops.com
+            self.assertEqual(saved["news_cards"]["big_story"]["source_url"], "https://billyloops.com")
+            self.assertEqual(saved["challenge_ref"], {"type": "real_or_ai", "id": "2026-12-28"})
+
+            # Same day does not regenerate unless forced.
+            self.assertFalse(
+                pulse_curate.refresh_daily_loop(target, {"stories": stories}, morning + dt.timedelta(hours=2), ask=fake_ask)
+            )
+            # Next day before morning_hour_utc waits for morning run.
+            self.assertFalse(
+                pulse_curate.refresh_daily_loop(target, {"stories": stories}, early, ask=fake_ask)
+            )
+            # Next day morning run regenerates cleanly even with fallback (ask=None).
+            self.assertTrue(
+                pulse_curate.refresh_daily_loop(target, {"stories": stories}, next_morning, loop_number=43, ask=None)
+            )
+            fallback_saved = json.loads(target.read_text(encoding="utf-8"))
+            self.assertEqual(fallback_saved["date"], "2026-12-29")
+            self.assertEqual(fallback_saved["loop_number"], 43)
+            self.assertIn(fallback_saved["news_cards"]["big_story"]["reality_rating"], pulse_curate.DAILY_LOOP_RATINGS)

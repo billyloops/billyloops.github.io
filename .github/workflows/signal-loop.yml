@@ -87,7 +87,7 @@ jobs:
           fi
           git config user.name "Billy Loops"
           git config user.email "github@billyloops.com"
-          git add assets/signal.json assets/signal_history.json assets/pulse_24h.json assets/pulse_archive.json llms.txt .well-known/agent.json feed.json
+          git add assets/signal.json assets/signal_history.json assets/pulse_24h.json assets/pulse_archive.json assets/daily_loop.json llms.txt .well-known/agent.json feed.json
           if git diff --cached --quiet; then
             echo "No changes to commit."
             exit 0
