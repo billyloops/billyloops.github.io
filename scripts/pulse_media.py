@@ -1,11 +1,12 @@
-"""Source media discovery + hybrid local WebP cover generator for 24h AI Pulse.
+"""Source media discovery + tailored dark editorial WebP cover generator for 24h AI Pulse.
 
-Stage 1: Safely scrapes real article/project images (og:image, twitter:image,
-         GitHub README screenshots, arXiv figures) over public HTTPS and caches
-         them locally as compact 960x640 WebP files in assets/pulse-thumbs/.
-Stage 2: If a story has no usable real source image and GEMINI_API_KEY is set,
-         generates a tailored 3:2 editorial illustration via Gemini image models
-         (gemini-3.1-flash-lite-image -> gemini-nano-banana-2.1 fallback).
+- discover()/enrich(): Preserves verified publisher media slides (GitHub READMEs,
+  arXiv figures, official lab demos) for the optional Media viewer.
+- enrich_covers(): Generates bespoke, textless 3:2 dark editorial illustrations
+  for each top-5 Pulse story via Gemini image models (gemini-3.1-flash-lite-image
+  -> gemini-nano-banana-2.1 fallback), caches them as compact 960x640 WebP files
+  in assets/pulse-thumbs/, reuses cached covers for holding stories, and prunes
+  stale files when stories drop out.
 """
 from __future__ import annotations
 
@@ -449,22 +450,25 @@ def _extract_interaction_image(result: dict) -> tuple[bytes, str] | None:
 
 
 def generate_story_illustration(api_key: str, story: dict) -> tuple[bytes, str] | None:
-    """Generate a tailored 3:2 editorial illustration via Gemini Interactions REST API."""
+    """Generate a tailored, textless 3:2 dark editorial illustration via Gemini Interactions REST API."""
     if not api_key:
         return None
-    headline = re.sub(r"\s+", " ", str(story.get("headline") or "")).strip()
+    headline = re.sub(r"^(?:Show|Ask|Launch)\s+HN:\s*", "", str(story.get("headline") or ""), flags=re.I)
+    headline = re.sub(r"\s+", " ", headline).strip()
     what = re.sub(r"\s+", " ", str(story.get("what_happened") or "")).strip()
     if not headline:
         return None
     palette = ACCENT_PALETTES.get(str(story.get("accent") or ""), ACCENT_PALETTES["cyan"])
     prompt = (
-        f"Create a PURELY VISUAL, TEXTLESS 3:2 landscape editorial tech illustration inspired by this concept "
-        f"(for visual metaphor only — do NOT write or print any of these words in the image): "
-        f"{headline}. Background context: {what}. "
-        f"Style: sleek dark editorial art on deep midnight navy (#081120) with luminous {palette} accents, "
-        f"crisp studio lighting, tactile 3D glassmorphic objects and visual metaphors specific to the story topic. "
-        f"Compose the main glowing visual centerpiece in the upper-center with dark, clean negative space along the bottom third. "
-        f"STRICT REQUIREMENT: ZERO text, ZERO captions, ZERO titles, ZERO words, ZERO letters, ZERO numbers, "
+        f"Create a PURELY VISUAL, 100% TEXTLESS 3:2 landscape editorial tech illustration using visual metaphors "
+        f"inspired by this AI story (translate the concept into physical/abstract 3D objects — NEVER print any words or brand names): "
+        f"{headline}. Context: {what}. "
+        f"Art direction: luxury dark editorial 3D illustration on a deep midnight navy (#081120) background with "
+        f"luminous {palette} glassmorphic lighting, tactile sculptural depth, and crisp studio rim light. "
+        f"Composition (critical for mobile and desktop cards): place the glowing visual centerpiece comfortably inside "
+        f"the middle 55% horizontally and slightly above vertical center, surrounded by clean dark #081120 negative space "
+        f"on the sides and bottom third so nothing is ever clipped on narrow screens or behind bottom headlines. "
+        f"ABSOLUTE RULE: ZERO text, ZERO brand names, ZERO letters, ZERO numbers, ZERO glyphs, ZERO captions, "
         f"ZERO UI labels, ZERO logos, ZERO watermarks anywhere in the image."
     )
 
@@ -519,6 +523,7 @@ def _build_story_cover(
     api_key: str,
     *,
     generate_fallback: bool = True,
+    allow_source_scrape: bool = False,
     fetch_image=None,
     generate_image=None,
 ) -> tuple[str, str] | None:
@@ -527,44 +532,45 @@ def _build_story_cover(
     if not source_url:
         return None
     slug = _story_slug(source_url)
-    src_file = thumbs_dir / f"{slug}-src.webp"
     ai_file = thumbs_dir / f"{slug}-ai.webp"
+    src_file = thumbs_dir / f"{slug}-src.webp"
 
-    # Reuse existing cached WebP (0 network / 0 API calls for holding stories).
-    if src_file.exists() and src_file.stat().st_size >= 1024:
-        return (f"assets/pulse-thumbs/{src_file.name}", "source")
+    # Reuse existing cached editorial WebP (0 API calls for holding stories).
     if ai_file.exists() and ai_file.stat().st_size >= 1024:
         return (f"assets/pulse-thumbs/{ai_file.name}", "editorial")
+    if allow_source_scrape and src_file.exists() and src_file.stat().st_size >= 1024:
+        return (f"assets/pulse-thumbs/{src_file.name}", "source")
 
-    # Stage 1: Try real source image (og:image / twitter:image / README screenshot / arXiv figure).
-    candidates = _candidate_cover_urls(story)
-    for img_url in candidates:
-        try:
-            if fetch_image is not None:
-                raw, ctype = fetch_image(img_url)
-            else:
-                raw, ctype, _ = fetch_public_bytes(
-                    img_url,
-                    max_bytes=MAX_IMAGE_BYTES,
-                    timeout=8.0,
-                    accept="image/avif,image/webp,image/png,image/jpeg,image/*;q=0.8",
-                )
-            if ctype and not ctype.startswith("image/"):
-                continue
-            if ctype in {"image/svg+xml", "image/x-icon", "image/vnd.microsoft.icon"}:
-                continue
-            if encode_cover_webp(raw, src_file, content_type=ctype):
-                return (f"assets/pulse-thumbs/{src_file.name}", "source")
-        except Exception:
-            continue
-
-    # Stage 2: Gemini editorial illustration fallback when no usable source image exists.
+    # Primary: Tailored dark Gemini editorial illustration (consistent dark UI, zero cropped text banners).
     if generate_fallback and (generate_image is not None or api_key):
         generated = generate_image(story) if generate_image is not None else generate_story_illustration(api_key, story)
         if generated:
             raw, ctype = generated
             if encode_cover_webp(raw, ai_file, content_type=ctype):
                 return (f"assets/pulse-thumbs/{ai_file.name}", "editorial")
+
+    # Optional opt-in fallback to real source images when explicitly enabled.
+    if allow_source_scrape:
+        candidates = _candidate_cover_urls(story)
+        for img_url in candidates:
+            try:
+                if fetch_image is not None:
+                    raw, ctype = fetch_image(img_url)
+                else:
+                    raw, ctype, _ = fetch_public_bytes(
+                        img_url,
+                        max_bytes=MAX_IMAGE_BYTES,
+                        timeout=8.0,
+                        accept="image/avif,image/webp,image/png,image/jpeg,image/*;q=0.8",
+                    )
+                if ctype and not ctype.startswith("image/"):
+                    continue
+                if ctype in {"image/svg+xml", "image/x-icon", "image/vnd.microsoft.icon"}:
+                    continue
+                if encode_cover_webp(raw, src_file, content_type=ctype):
+                    return (f"assets/pulse-thumbs/{src_file.name}", "source")
+            except Exception:
+                continue
 
     return None
 
@@ -595,6 +601,7 @@ def enrich_covers(
     thumbs_dir: Path = THUMBS_DIR,
     api_key: str | None = None,
     generate_fallback: bool = True,
+    allow_source_scrape: bool = False,
     fetch_image=None,
     generate_image=None,
 ) -> bool:
@@ -618,6 +625,7 @@ def enrich_covers(
             thumbs_dir,
             key,
             generate_fallback=generate_fallback,
+            allow_source_scrape=allow_source_scrape,
             fetch_image=fetch_image,
             generate_image=generate_image,
         )

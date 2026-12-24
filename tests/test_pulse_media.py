@@ -122,23 +122,23 @@ class PulseMediaTests(unittest.TestCase):
         self.assertEqual(captured["body"]["model"], "gemini-3.1-flash-lite-image")
         self.assertEqual(captured["body"]["response_format"], {"type": "image", "aspect_ratio": "3:2", "image_size": "1K"})
 
-        # Verify hybrid enrich_covers: story 1 uses real source image, story 2 rejects tiny icon and uses Gemini fallback,
-        # stale thumbs are pruned, and second run reuses cached WebP without network/API calls.
+        # Verify editorial-first enrich_covers: generates tailored dark Gemini covers for stories (never cropped OG banners),
+        # prunes stale thumbs (including old -src.webp files), and reuses cached WebPs on subsequent runs with 0 API calls.
         scan = {
             "updated_at": "2026-12-24T15:00:00Z",
             "stories": [
                 {
                     "rank": 1,
-                    "headline": "Forge Node ships smart home hub",
-                    "what_happened": "Local automation hub.",
+                    "headline": "Show HN: OpenNoe — Shared memory for AI tools",
+                    "what_happened": "Cross-tool memory layer.",
                     "source_url": "https://example.org/story-1",
                     "accent": "emerald",
                     "media": {"page": "https://github.com/a/b", "slides": [{"url": "https://example.org/banner.png"}]},
                 },
                 {
                     "rank": 2,
-                    "headline": "Tiny icon story falls back to Gemini",
-                    "what_happened": "Only has a 64px icon.",
+                    "headline": "Local voice agent runs on desktop",
+                    "what_happened": "Hands-free screen control.",
                     "source_url": "https://example.org/story-2",
                     "accent": "cyan",
                     "media": {"page": "https://github.com/c/d", "slides": [{"url": "https://example.org/small.png"}]},
@@ -178,11 +178,12 @@ class PulseMediaTests(unittest.TestCase):
             self.assertTrue(wrote)
             self.assertFalse(stale.exists())
             updated = json.loads(feed.read_text(encoding="utf-8"))
-            self.assertTrue(updated["stories"][0]["cover_image"].endswith("-src.webp"))
-            self.assertEqual(updated["stories"][0]["cover_kind"], "source")
+            self.assertTrue(updated["stories"][0]["cover_image"].endswith("-ai.webp"))
+            self.assertEqual(updated["stories"][0]["cover_kind"], "editorial")
             self.assertTrue(updated["stories"][1]["cover_image"].endswith("-ai.webp"))
             self.assertEqual(updated["stories"][1]["cover_kind"], "editorial")
-            self.assertEqual(len(gen_calls), 1)
+            self.assertEqual(fetch_calls, [])
+            self.assertEqual(len(gen_calls), 2)
 
             # Second run after pulse_curate rewrites pulse_24h.json reuses cached WebPs with 0 network/API calls.
             feed.write_text(json.dumps(scan), encoding="utf-8")
