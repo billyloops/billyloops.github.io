@@ -170,17 +170,150 @@ function renderInlineReaction(won, innerHtml) {
 export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, notify }) {
   const by = (id) => document.getElementById(id);
 
-  // --- VEO HERO AMBIENT VIDEO & BILLY LIVE PORTRAIT ---
+  // --- VEO HERO AMBIENT VIDEO & BILLY 3D POP-OUT LIVE PORTRAIT ---
   const heroVideo = by('heroAmbientVideo');
   const heroBillyVideo = by('heroBillyVideo');
+  const heroBillyCanvas = by('heroBillyCanvas');
+  const heroBillyPoster = by('heroBillyPoster');
   const motionToggleBtn = by('motionToggleBtn');
   const motionIcon = by('motionIcon');
   const prefsMotion = by('motionToggle');
+
+  // Lightweight GPU WebGL (or 2D Canvas fallback) compositor for stacked-alpha MP4 (top=RGB, bottom=Alpha)
+  const billyCompositor = (() => {
+    if (!heroBillyVideo || !heroBillyCanvas) return null;
+    let painted = false;
+    let rafId = 0;
+    let vfcId = 0;
+    let lastTime = -1;
+
+    const gl =
+      heroBillyCanvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false }) ||
+      heroBillyCanvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false });
+
+    let drawFrame = null;
+    if (gl) {
+      const vsSrc =
+        'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*0.5+0.5,0.5-p.y*0.5);gl_Position=vec4(p,0.0,1.0);}';
+      const fsSrc =
+        'precision mediump float;uniform sampler2D t;varying vec2 v;void main(){' +
+        'vec3 rgb=texture2D(t,vec2(v.x,v.y*0.5)).rgb;' +
+        'float a=texture2D(t,vec2(v.x,0.5+v.y*0.5)).r;' +
+        'a=smoothstep(0.06,0.94,a);' +
+        'gl_FragColor=vec4(rgb*a,a);}';
+      const compile = (type, src) => {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        return s;
+      };
+      const prog = gl.createProgram();
+      gl.attachShader(prog, compile(gl.VERTEX_SHADER, vsSrc));
+      gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fsSrc));
+      gl.linkProgram(prog);
+      gl.useProgram(prog);
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(prog, 'p');
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      const tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.clearColor(0, 0, 0, 0);
+
+      drawFrame = () => {
+        if (heroBillyVideo.readyState < 2 || !heroBillyVideo.videoWidth) return false;
+        gl.viewport(0, 0, heroBillyCanvas.width, heroBillyCanvas.height);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, heroBillyVideo);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        return true;
+      };
+    } else {
+      const ctx = heroBillyCanvas.getContext('2d', { willReadFrequently: true });
+      const scratch = document.createElement('canvas');
+      scratch.width = 480;
+      scratch.height = 960;
+      const sctx = scratch.getContext('2d', { willReadFrequently: true });
+      if (ctx && sctx) {
+        drawFrame = () => {
+          if (heroBillyVideo.readyState < 2 || !heroBillyVideo.videoWidth) return false;
+          sctx.drawImage(heroBillyVideo, 0, 0, 480, 960);
+          const rgbData = sctx.getImageData(0, 0, 480, 480);
+          const alphaData = sctx.getImageData(0, 480, 480, 480);
+          const dst = rgbData.data;
+          const src = alphaData.data;
+          for (let i = 0; i < dst.length; i += 4) dst[i + 3] = src[i];
+          ctx.putImageData(rgbData, 0, 0);
+          return true;
+        };
+      }
+    }
+
+    function paintOnce() {
+      if (!drawFrame) return;
+      if (drawFrame() && !painted) {
+        painted = true;
+        heroBillyCanvas.hidden = false;
+        if (heroBillyPoster) heroBillyPoster.hidden = true;
+      }
+    }
+
+    function stop() {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      if (vfcId && typeof heroBillyVideo.cancelVideoFrameCallback === 'function') {
+        try {
+          heroBillyVideo.cancelVideoFrameCallback(vfcId);
+        } catch {}
+        vfcId = 0;
+      }
+    }
+
+    function schedule() {
+      if (heroBillyVideo.paused || document.hidden || !motionAllowed()) return;
+      if (typeof heroBillyVideo.requestVideoFrameCallback === 'function') {
+        vfcId = heroBillyVideo.requestVideoFrameCallback(() => {
+          vfcId = 0;
+          paintOnce();
+          schedule();
+        });
+      } else {
+        rafId = requestAnimationFrame(() => {
+          rafId = 0;
+          if (heroBillyVideo.currentTime !== lastTime) {
+            lastTime = heroBillyVideo.currentTime;
+            paintOnce();
+          }
+          schedule();
+        });
+      }
+    }
+
+    return {
+      start() {
+        stop();
+        paintOnce();
+        schedule();
+      },
+      stop,
+      paintOnce,
+    };
+  })();
 
   function syncLoopingVideo(videoEl, active) {
     if (!videoEl) return;
     if (!active || navigator.connection?.saveData) {
       videoEl.pause();
+      if (videoEl === heroBillyVideo) billyCompositor?.stop();
       return;
     }
     videoEl.defaultMuted = true;
@@ -191,7 +324,11 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
       videoEl.src = videoEl.dataset.src;
     }
     if (videoEl.paused) {
-      videoEl.play().catch(() => {});
+      videoEl.play().then(() => {
+        if (videoEl === heroBillyVideo) billyCompositor?.start();
+      }).catch(() => {});
+    } else if (videoEl === heroBillyVideo) {
+      billyCompositor?.start();
     }
   }
 
@@ -209,13 +346,23 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
   [heroVideo, heroBillyVideo].forEach((videoEl) => {
     videoEl?.addEventListener('loadeddata', () => {
       if (motionAllowed() && !document.hidden && !navigator.connection?.saveData && videoEl.paused) {
-        videoEl.play().catch(() => {});
+        videoEl.play().then(() => {
+          if (videoEl === heroBillyVideo) billyCompositor?.start();
+        }).catch(() => {});
       }
     });
     videoEl?.addEventListener('canplay', () => {
       if (motionAllowed() && !document.hidden && !navigator.connection?.saveData && videoEl.paused) {
-        videoEl.play().catch(() => {});
+        videoEl.play().then(() => {
+          if (videoEl === heroBillyVideo) billyCompositor?.start();
+        }).catch(() => {});
       }
+    });
+    videoEl?.addEventListener('playing', () => {
+      if (videoEl === heroBillyVideo) billyCompositor?.start();
+    });
+    videoEl?.addEventListener('seeked', () => {
+      if (videoEl === heroBillyVideo) billyCompositor?.paintOnce();
     });
   });
 

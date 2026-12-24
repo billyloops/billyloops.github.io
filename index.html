@@ -57,9 +57,9 @@
     <meta name="theme-color" content="#0b0d12" />
     <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/fraunces-italic-subset.ttf?v=play1" as="font" type="font/ttf" crossorigin />
-    <link rel="modulepreload" href="assets/main.js?v=frontier3" />
+    <link rel="modulepreload" href="assets/main.js?v=3d1" />
     <link rel="modulepreload" href="assets/studio.js?v=animatedhero1" />
-    <link rel="modulepreload" href="assets/everyday-loop.js?v=frontier3" />
+    <link rel="modulepreload" href="assets/everyday-loop.js?v=3d1" />
     <link rel="modulepreload" href="assets/loop-art.js?v=cobalt1" />
     <link rel="modulepreload" href="assets/palm-loop.js?v=palm1" />
     <link rel="modulepreload" href="assets/quick-labs.js?v=missions4" />
@@ -95,7 +95,7 @@
     <link rel="stylesheet" href="assets/wave.css?v=2" />
     <link rel="stylesheet" href="assets/wave-two.css?v=1" />
     <link rel="stylesheet" href="assets/mission-cards.css?v=1" />
-    <link rel="stylesheet" href="assets/everyday-loop.css?v=frontier3" />
+    <link rel="stylesheet" href="assets/everyday-loop.css?v=3d1" />
   </head>
   <body class="el-rebrand">
     <svg aria-hidden="true" width="0" height="0" style="position: absolute">
@@ -252,27 +252,43 @@
             <div>
               <div class="el-bio-row">
                 <span class="el-billy-stage" id="heroBillyStage">
+                  <span class="el-billy-frame" aria-hidden="true"></span>
+                  <img
+                    id="heroBillyPoster"
+                    class="el-billy-3d-poster"
+                    src="assets/character/billy-live-3d-poster.webp?v=3d1"
+                    alt="Billy Loops waving warmly"
+                    width="220"
+                    height="220"
+                    fetchpriority="high"
+                  />
+                  <canvas
+                    id="heroBillyCanvas"
+                    class="el-billy-canvas"
+                    width="480"
+                    height="480"
+                    role="img"
+                    aria-label="Billy Loops waving warmly"
+                    hidden
+                  ></canvas>
                   <video
                     id="heroBillyVideo"
-                    class="el-billy-video"
-                    src="assets/character/billy-live.mp4?v=wave2"
-                    poster="assets/character/billy-live-poster.webp?v=wave2"
-                    width="192"
-                    height="192"
+                    class="el-billy-video-src"
+                    src="assets/character/billy-live-alpha.mp4?v=3d1"
                     loop
                     muted
                     playsinline
                     disablepictureinpicture
                     disableremoteplayback
                     preload="auto"
-                    aria-label="Billy Loops waving warmly"
+                    aria-hidden="true"
                   ></video>
                   <img
                     id="heroBillyImg"
                     src="assets/character/friendly-wave.png"
                     alt=""
-                    width="192"
-                    height="175"
+                    width="220"
+                    height="201"
                     aria-hidden="true"
                     class="el-billy-pose"
                     hidden
@@ -286,9 +302,9 @@
               </div>
 
               <h1 id="heroTitle" class="el-hero-title">
-                Learn AI by playing.
-                <span class="el-gradient-text">Understand the news.</span>
-                Know what's real.
+                <span class="el-hero-line">Learn AI by playing.</span>
+                <span class="el-hero-line el-gradient-text">Understand the news.</span>
+                <span class="el-hero-line">Know what's real.</span>
               </h1>
               <p class="el-hero-sub">
                 Play today's 60-second challenge, listen to the 90-second briefing, or tap through today's visual dock below.
@@ -2077,6 +2093,6 @@
     </dialog>
 
     <div id="toast" role="status" aria-live="polite" class="toast"></div>
-    <script type="module" src="assets/main.js?v=frontier3"></script>
+    <script type="module" src="assets/main.js?v=3d1"></script>
   </body>
 </html>
