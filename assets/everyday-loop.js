@@ -155,18 +155,28 @@ function launchConfetti(motionAllowed) {
   requestAnimationFrame(tick);
 }
 
+function renderInlineReaction(won, innerHtml) {
+  const src = won ? POSES.excited : POSES.curious;
+  const alt = won ? 'Billy celebrating your win' : 'Curious Billy sharing a tip';
+  return (
+    `<div class="el-result-reaction">` +
+    `<img src="${src}" alt="${alt}" width="56" height="56" class="el-reaction-img" />` +
+    `<div class="el-reaction-copy">${innerHtml}</div>` +
+    `</div>`
+  );
+}
+
 export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, notify }) {
   const by = (id) => document.getElementById(id);
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-  // --- VE0 HERO AMBIENT VIDEO (OPTION 1) ---
+  // --- VEO HERO AMBIENT VIDEO (OPTION 1) ---
   const heroVideo = by('heroAmbientVideo');
   const motionToggleBtn = by('motionToggleBtn');
   const motionIcon = by('motionIcon');
   const prefsMotion = by('motionToggle');
 
   function syncHeroVideo() {
-    const active = motionAllowed() && !reducedMotion.matches && !document.hidden;
+    const active = motionAllowed() && !document.hidden;
     if (motionIcon) motionIcon.textContent = motionAllowed() ? '✨' : '⏸';
     if (motionToggleBtn) {
       motionToggleBtn.setAttribute('aria-pressed', String(!motionAllowed()));
@@ -178,7 +188,7 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
       return;
     }
     heroVideo.muted = true;
-    if (!heroVideo.hasAttribute('src') && heroVideo.dataset.src) {
+    if (!heroVideo.getAttribute('src') && heroVideo.dataset.src) {
       heroVideo.src = heroVideo.dataset.src;
     }
     heroVideo.play().catch(() => {});
@@ -193,7 +203,6 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
     prefsMotion.addEventListener('change', syncHeroVideo);
   }
   document.addEventListener('visibilitychange', syncHeroVideo);
-  reducedMotion.addEventListener('change', syncHeroVideo);
   syncHeroVideo();
 
   // --- NAV SFX TOGGLE ---
@@ -493,7 +502,10 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
         ping?.(2);
         targetOverlay.querySelectorAll('.el-tell-hotspot').forEach((el) => el.classList.remove('active'));
         btn.classList.add('active');
-        realOrAiResult.innerHTML = `<strong style="color:#fda4af">Tell #${idx + 1} (${escapeHtml(tell.label)}):</strong> ${escapeHtml(tell.detail)}`;
+        realOrAiResult.innerHTML = renderInlineReaction(
+          realWon,
+          `<strong style="color:#fda4af">Tell #${idx + 1} (${escapeHtml(tell.label)}):</strong> ${escapeHtml(tell.detail)}`
+        );
       });
       targetOverlay?.append(btn);
     });
@@ -532,17 +544,21 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
       setBillyPose('excited');
       ping?.(4, true);
       launchConfetti(motionAllowed);
-      realOrAiResult.innerHTML =
+      realOrAiResult.innerHTML = renderInlineReaction(
+        true,
         `<strong style="color:#6ee7b7">🎯 Nice eye! Photo ${aiSide} is AI.</strong> ` +
-        `Tap numbers <strong>1, 2, or 3</strong> on Photo ${aiSide} to inspect the tells. ` +
-        `<span style="color:#94a3b8">${escapeHtml(ch.billy_takeaway)}</span>`;
+          `Tap numbers <strong>1, 2, or 3</strong> on Photo ${aiSide} to inspect the tells. ` +
+          `<span style="color:#94a3b8">${escapeHtml(ch.billy_takeaway)}</span>`
+      );
     } else {
       setBillyPose('curious');
       ping?.(0);
-      realOrAiResult.innerHTML =
+      realOrAiResult.innerHTML = renderInlineReaction(
+        false,
         `<strong style="color:#fda4af">Tricky one! Photo ${aiSide} was the AI image.</strong> ` +
-        `Tap numbers <strong>1, 2, or 3</strong> on Photo ${aiSide} to see the giveaways. ` +
-        `<span style="color:#94a3b8">${escapeHtml(ch.billy_takeaway)}</span>`;
+          `Tap numbers <strong>1, 2, or 3</strong> on Photo ${aiSide} to see the giveaways. ` +
+          `<span style="color:#94a3b8">${escapeHtml(ch.billy_takeaway)}</span>`
+      );
     }
   }
 
@@ -615,15 +631,19 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
       setBillyPose('excited');
       ping?.(4, true);
       launchConfetti(motionAllowed);
-      hallResultEl.innerHTML =
+      hallResultEl.innerHTML = renderInlineReaction(
+        true,
         `<strong style="color:#6ee7b7">🎯 Caught the hallucination!</strong> ` +
-        `${escapeHtml(ch.explanation)} <span style="color:#94a3b8">${escapeHtml(ch.billy_takeaway)}</span>`;
+          `${escapeHtml(ch.explanation)} <span style="color:#94a3b8">${escapeHtml(ch.billy_takeaway)}</span>`
+      );
     } else {
       setBillyPose('curious');
       ping?.(0);
-      hallResultEl.innerHTML =
+      hallResultEl.innerHTML = renderInlineReaction(
+        false,
         `<strong style="color:#fda4af">That one is true—sentence #${lieIdx + 1} was the hallucination.</strong> ` +
-        `${escapeHtml(ch.explanation)} <span style="color:#94a3b8">${escapeHtml(ch.billy_takeaway)}</span>`;
+          `${escapeHtml(ch.explanation)} <span style="color:#94a3b8">${escapeHtml(ch.billy_takeaway)}</span>`
+      );
     }
   }
 
