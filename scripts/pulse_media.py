@@ -42,7 +42,7 @@ simonwillison.net mistral.ai nvidia.com google.com
 """.split())
 FILE = re.compile(r"\.(png|jpg|jpeg|gif|webp|avif|webm|mp4)$", re.I)
 SKIP = re.compile(
-    r"(shields\.io|/badge[s/.]|favicon|apple-touch-icon|logo[._/-]|icon[._/-]|avatar|gravatar|tracking|pixel\.gif|spacer|1x1)",
+    r"(opengraph\.githubassets\.com|shields\.io|/badge[s/.]|favicon|apple-touch-icon|logo[._/-]|icon[._/-]|avatar|gravatar|tracking|pixel\.gif|spacer|1x1)",
     re.I,
 )
 VIDEO_EXT = re.compile(r"\.(mp4|webm)$", re.I)
@@ -458,12 +458,14 @@ def generate_story_illustration(api_key: str, story: dict) -> tuple[bytes, str] 
         return None
     palette = ACCENT_PALETTES.get(str(story.get("accent") or ""), ACCENT_PALETTES["cyan"])
     prompt = (
-        f"Create a clean, modern editorial tech illustration (3:2 landscape) depicting this AI news story: "
-        f"\"{headline}\". Context: {what}. "
-        f"Visual style: sleek dark editorial art on deep midnight navy (#081120) with luminous {palette} accents, "
-        f"crisp lighting, tactile 3D glassmorphic depth, visually specific to the topic of the story. "
-        f"Keep the main subject framed slightly toward the upper-center so lower text remains legible. "
-        f"No text, no words, no letters, no numbers, no logos, no watermarks."
+        f"Create a PURELY VISUAL, TEXTLESS 3:2 landscape editorial tech illustration inspired by this concept "
+        f"(for visual metaphor only — do NOT write or print any of these words in the image): "
+        f"{headline}. Background context: {what}. "
+        f"Style: sleek dark editorial art on deep midnight navy (#081120) with luminous {palette} accents, "
+        f"crisp studio lighting, tactile 3D glassmorphic objects and visual metaphors specific to the story topic. "
+        f"Compose the main glowing visual centerpiece in the upper-center with dark, clean negative space along the bottom third. "
+        f"STRICT REQUIREMENT: ZERO text, ZERO captions, ZERO titles, ZERO words, ZERO letters, ZERO numbers, "
+        f"ZERO UI labels, ZERO logos, ZERO watermarks anywhere in the image."
     )
 
     url = "https://generativelanguage.googleapis.com/v1beta/interactions"
