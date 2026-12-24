@@ -1,0 +1,525 @@
+/* ============================================================
+   ECHO TIDE — FEATURED 3D ARCADE SHOWCASE (EVERYDAY LOOP THEME)
+   ============================================================ */
+
+/* Compact glowing pill shortcut inside the Hero column */
+.el-hero .echo-hero-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  margin-top: 12px;
+  padding: 5px 13px 5px 7px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    135deg,
+    rgba(34, 211, 238, 0.14) 0%,
+    rgba(59, 130, 246, 0.14) 100%
+  );
+  border: 1px solid rgba(34, 211, 238, 0.42);
+  color: #e0f2fe;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 8px 22px -12px rgba(34, 211, 238, 0.65);
+  transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+}
+
+.el-hero .echo-hero-link:hover {
+  border-color: rgba(34, 211, 238, 0.78);
+  background: linear-gradient(
+    135deg,
+    rgba(34, 211, 238, 0.22) 0%,
+    rgba(59, 130, 246, 0.22) 100%
+  );
+  transform: translateY(-1px);
+}
+
+.echo-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #22d3ee 0%, #3b82f6 100%);
+  color: #04101c;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.echo-hero-arrow {
+  color: var(--el-cyan);
+  font-weight: 800;
+  transition: transform 0.18s ease;
+}
+
+.el-hero .echo-hero-link:hover .echo-hero-arrow {
+  transform: translateX(2px);
+}
+
+/* Featured Echo Tide Showcase Wrapper */
+.echo-arcade {
+  display: grid;
+  gap: 16px;
+  scroll-margin-top: 84px;
+}
+
+/* Flagship Echo Tide Hero Banner */
+.echo-feature {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  min-height: clamp(320px, 38vw, 430px);
+  overflow: clip;
+  border-radius: 18px;
+  border: 1px solid rgba(34, 211, 238, 0.42);
+  background: linear-gradient(160deg, #0e1a30 0%, #0a0f1c 100%);
+  box-shadow:
+    0 22px 44px -22px rgba(2, 6, 23, 0.9),
+    0 0 36px -14px rgba(34, 211, 238, 0.35);
+  transition: border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.echo-feature:hover {
+  border-color: rgba(34, 211, 238, 0.7);
+  box-shadow:
+    0 24px 48px -20px rgba(2, 6, 23, 0.92),
+    0 0 42px -12px rgba(34, 211, 238, 0.48);
+}
+
+.echo-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 64% 52%;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.echo-feature:hover .echo-cover {
+  transform: scale(1.03);
+}
+
+.echo-feature::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(
+      92deg,
+      rgba(9, 13, 24, 0.94) 0%,
+      rgba(9, 13, 24, 0.84) 36%,
+      rgba(9, 13, 24, 0.32) 64%,
+      rgba(9, 13, 24, 0.08) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(9, 13, 24, 0.88) 0%,
+      rgba(9, 13, 24, 0.25) 42%,
+      rgba(9, 13, 24, 0) 72%
+    );
+  pointer-events: none;
+}
+
+.echo-feature-copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(20px, 3.6vw, 40px);
+  max-width: 560px;
+}
+
+.echo-campaign-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.echo-campaign {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 4px 11px;
+  border-radius: 9999px;
+  background: rgba(8, 51, 68, 0.72);
+  border: 1px solid rgba(34, 211, 238, 0.48);
+  color: #67e8f9;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+}
+
+.echo-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: rgba(11, 15, 26, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #cbd5e1;
+  font-size: 11px;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+}
+
+.echo-feature h3 {
+  margin: 0;
+  font-size: clamp(36px, 5.8vw, 68px);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  background: linear-gradient(180deg, #ffffff 30%, #bae6fd 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 4px 16px rgba(2, 6, 23, 0.65));
+}
+
+.echo-intro {
+  max-width: 42ch;
+  margin: 12px 0 20px;
+  color: #e2e8f0;
+  font-size: 15px;
+  line-height: 1.55;
+  text-shadow: 0 1px 10px rgba(2, 6, 23, 0.7);
+}
+
+.echo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.echo-actions .el-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.echo-actions .echo-play {
+  background: linear-gradient(135deg, #22d3ee 0%, #3b82f6 100%);
+  border: 1px solid rgba(165, 243, 252, 0.65);
+  color: #04101c;
+  font-weight: 800;
+  box-shadow: 0 10px 26px -10px rgba(34, 211, 238, 0.85);
+}
+
+.echo-actions .echo-play:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 30px -10px rgba(34, 211, 238, 0.95);
+}
+
+.echo-actions .echo-trailer {
+  background: rgba(11, 17, 32, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #f1f5f9;
+  backdrop-filter: blur(10px);
+}
+
+.echo-actions .echo-trailer:hover {
+  border-color: rgba(34, 211, 238, 0.65);
+  background: rgba(15, 23, 42, 0.9);
+  transform: translateY(-1px);
+}
+
+.echo-duration {
+  padding: 2px 7px;
+  border-radius: 9999px;
+  background: rgba(34, 211, 238, 0.16);
+  color: #67e8f9;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* 3 Playable Echo Tide Mission Cards — Featured Grid with Subgrid Alignment */
+.echo-missions.el-arcade-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.echo-mission {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  /* Same-cascade fallback before subgrid */
+  grid-template-rows: auto auto 1fr auto;
+  row-gap: 0;
+  overflow: clip;
+  border-radius: 16px;
+  border: 1px solid rgba(34, 211, 238, 0.28);
+  background: linear-gradient(180deg, #10192b 0%, var(--el-panel-deep) 100%);
+  color: var(--el-text);
+  text-decoration: none;
+  box-shadow:
+    0 12px 26px -18px rgba(2, 6, 23, 0.88),
+    0 0 24px -14px rgba(34, 211, 238, 0.35);
+  transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 681px) {
+    .echo-missions.el-arcade-grid {
+      grid-auto-rows: auto auto 1fr auto;
+    }
+    .echo-mission {
+      grid-row: span 4;
+      grid-template-rows: subgrid;
+    }
+  }
+}
+
+.echo-mission:hover {
+  border-color: rgba(34, 211, 238, 0.68);
+  transform: translateY(-3px);
+  box-shadow:
+    0 18px 34px -18px rgba(2, 6, 23, 0.94),
+    0 0 30px -10px rgba(34, 211, 238, 0.5);
+}
+
+.echo-mission-media {
+  position: relative;
+  overflow: clip;
+}
+
+.echo-mission img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  mask-image: linear-gradient(#000 76%, transparent 100%);
+  -webkit-mask-image: linear-gradient(#000 76%, transparent 100%);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.echo-mission:hover img {
+  transform: scale(1.04);
+}
+
+.echo-mission-chip {
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  left: 10px;
+  padding: 3px 9px;
+  border-radius: 9999px;
+  background: rgba(11, 13, 18, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #e2e8f0;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  backdrop-filter: blur(6px);
+}
+
+.echo-mission-tag {
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  right: 10px;
+  padding: 3px 9px;
+  border-radius: 9999px;
+  background: rgba(8, 51, 68, 0.85);
+  border: 1px solid rgba(34, 211, 238, 0.45);
+  color: #67e8f9;
+  font-size: 10.5px;
+  font-weight: 700;
+  backdrop-filter: blur(6px);
+}
+
+.echo-mission h4 {
+  margin: 0;
+  padding: 10px 16px 0;
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+
+.echo-mission p {
+  margin: 0;
+  padding: 6px 16px 0;
+  color: var(--el-soft);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.echo-mission-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px 14px 16px;
+}
+
+.echo-mission-play {
+  color: #67e8f9;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.echo-mission-launch {
+  width: 30px;
+  height: 30px;
+  border-radius: 9999px;
+  background: rgba(34, 211, 238, 0.16);
+  border: 1px solid rgba(34, 211, 238, 0.42);
+  color: #67e8f9;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.echo-mission-launch svg {
+  width: 11px;
+  height: 11px;
+}
+
+.echo-mission:hover .echo-mission-launch {
+  background: linear-gradient(135deg, #22d3ee 0%, #3b82f6 100%);
+  border-color: transparent;
+  color: #04101c;
+  transform: scale(1.06);
+}
+
+/* Clear Visual Divider Before Classic AI Games */
+.echo-library-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px 14px;
+  margin-top: 8px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.echo-library-head .el-card-eyebrow {
+  display: block;
+}
+
+.echo-library-title {
+  margin: 4px 0 0;
+  font-size: clamp(18px, 2.2vw, 22px);
+}
+
+.echo-library-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  color: var(--el-muted);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+/* Focus rings */
+.echo-feature a:focus-visible,
+.echo-mission:focus-visible,
+.el-hero .echo-hero-link:focus-visible {
+  outline: 2px solid var(--el-cyan);
+  outline-offset: 3px;
+}
+
+/* Respect Reduced Motion & Site Motion Pause */
+@media (prefers-reduced-motion: reduce) {
+  .echo-cover,
+  .echo-mission img,
+  .echo-mission,
+  .echo-feature,
+  .echo-actions .el-btn,
+  .el-hero .echo-hero-link {
+    transition: none;
+  }
+  .echo-feature:hover .echo-cover,
+  .echo-mission:hover img {
+    transform: none;
+  }
+}
+
+body.motion-paused .echo-feature:hover .echo-cover,
+body.motion-paused .echo-mission:hover img {
+  transform: none;
+}
+
+/* Mobile Layout (<= 680px) */
+@media (max-width: 680px) {
+  .echo-feature {
+    display: block;
+    min-height: 0;
+  }
+
+  .echo-cover {
+    position: static;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    mask-image: linear-gradient(#000 82%, transparent 100%);
+    -webkit-mask-image: linear-gradient(#000 82%, transparent 100%);
+  }
+
+  .echo-feature::before {
+    content: none;
+  }
+
+  .echo-feature-copy {
+    padding: 14px 18px 20px;
+    max-width: none;
+  }
+
+  .echo-intro {
+    font-size: 14px;
+    margin: 10px 0 16px;
+  }
+
+  .echo-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .echo-actions .el-btn {
+    padding: 0 10px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .echo-missions.el-arcade-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 359px) {
+  .echo-actions {
+    grid-template-columns: 1fr;
+  }
+}
