@@ -1,13 +1,14 @@
 {
-  "loop_number": 262,
-  "updated_at": "2026-12-24T18:39:21Z",
+  "loop_number": 263,
+  "updated_at": "2026-12-24T19:35:03Z",
   "category": "AI Models",
-  "headline": "Checking if AI models forget facts during extra training",
-  "builder_note": "This paper looks at whether fine-tuning an AI makes it forget facts it learned earlier. It is a neat way to track how training changes memory.",
+  "headline": "A new language model design that loops its layers for better reasoning",
+  "builder_note": "It applies one block of layers repeatedly so the internal state converges before decoding. It's a fascinating look at giving models more time to think.",
   "source_label": "Hugging Face Papers",
-  "source_url": "https://huggingface.co/papers/2612.38888",
+  "source_url": "https://huggingface.co/papers/2612.39608",
   "engine": "gemini-2-pass-loop",
   "recent_urls": [
+    "https://huggingface.co/papers/2612.39608",
     "https://huggingface.co/papers/2612.38888",
     "https://huggingface.co/papers/2612.28568",
     "https://arxiv.org/abs/2612.39741v1",
@@ -24,7 +25,6 @@
     "https://huggingface.co/papers/2612.39690",
     "https://arxiv.org/abs/2612.39739v1",
     "https://huggingface.co/papers/2612.39604",
-    "https://huggingface.co/papers/2612.38446",
-    "https://arxiv.org/abs/2612.39766v1"
+    "https://huggingface.co/papers/2612.38446"
   ]
 }
