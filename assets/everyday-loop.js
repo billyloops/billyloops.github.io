@@ -160,7 +160,7 @@ function renderInlineReaction(won, innerHtml) {
   const alt = won ? 'Billy celebrating your win' : 'Curious Billy sharing a tip';
   return (
     `<div class="el-result-reaction">` +
-    `<img src="${src}" alt="${alt}" width="56" height="56" class="el-reaction-img" />` +
+    `<img src="${src}" alt="${alt}" width="64" height="64" class="el-reaction-img" />` +
     `<div class="el-reaction-copy">${innerHtml}</div>` +
     `</div>`
   );
@@ -187,12 +187,22 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
       heroVideo.pause();
       return;
     }
+    heroVideo.defaultMuted = true;
     heroVideo.muted = true;
+    heroVideo.playsInline = true;
     if (!heroVideo.getAttribute('src') && heroVideo.dataset.src) {
       heroVideo.src = heroVideo.dataset.src;
     }
-    heroVideo.play().catch(() => {});
+    if (heroVideo.paused) {
+      heroVideo.play().catch(() => {});
+    }
   }
+
+  heroVideo?.addEventListener('canplay', () => {
+    if (motionAllowed() && !document.hidden && heroVideo.paused) {
+      heroVideo.play().catch(() => {});
+    }
+  });
 
   if (motionToggleBtn && prefsMotion) {
     motionToggleBtn.addEventListener('click', () => {
