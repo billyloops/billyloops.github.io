@@ -237,16 +237,18 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
       };
     } else {
       const ctx = heroBillyCanvas.getContext('2d', { willReadFrequently: true });
+      const cw = heroBillyCanvas.width || 512;
+      const ch = heroBillyCanvas.height || 480;
       const scratch = document.createElement('canvas');
-      scratch.width = 480;
-      scratch.height = 960;
+      scratch.width = cw;
+      scratch.height = ch * 2;
       const sctx = scratch.getContext('2d', { willReadFrequently: true });
       if (ctx && sctx) {
         drawFrame = () => {
           if (heroBillyVideo.readyState < 2 || !heroBillyVideo.videoWidth) return false;
-          sctx.drawImage(heroBillyVideo, 0, 0, 480, 960);
-          const rgbData = sctx.getImageData(0, 0, 480, 480);
-          const alphaData = sctx.getImageData(0, 480, 480, 480);
+          sctx.drawImage(heroBillyVideo, 0, 0, cw, ch * 2);
+          const rgbData = sctx.getImageData(0, 0, cw, ch);
+          const alphaData = sctx.getImageData(0, ch, cw, ch);
           const dst = rgbData.data;
           const src = alphaData.data;
           for (let i = 0; i < dst.length; i += 4) dst[i + 3] = src[i];
