@@ -8,7 +8,7 @@ import { initSignalArchive, publicSource } from './signal-archive.js';
 import { initPulse } from './ai-pulse.js?v=covers1';
 
 import { initStudio } from './studio.js?v=animatedhero1';
-import { initEverydayLoop } from './everyday-loop.js?v=frontier3';
+import { initEverydayLoop } from './everyday-loop.js?v=3d1';
 const by = (name) => document.getElementById(name);
 const signal = by('statusPopover'),
   statusToggle = by('statusToggle');
