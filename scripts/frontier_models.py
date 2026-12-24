@@ -535,13 +535,21 @@ def build_frontier_audio_script(models: list[dict], edition_date: str = "") -> s
     if not models:
         return ""
     date_phrase = _friendly_date(edition_date)
-    lead_ins = [
-        "First up",
+    lead_ins_with_lab = [
+        "First up from",
         "Over at",
-        "Next",
-        "From",
-        "At",
+        "Next from",
+        "Meanwhile at",
+        "Over at",
         "And on the open-weights side",
+    ]
+    lead_ins_plain = [
+        "First up",
+        "Next up",
+        "Also today",
+        "Meanwhile",
+        "Next",
+        "And finally on the open-weights frontier",
     ]
     parts = [f"Hey, I'm Billy, and here is your Frontier Models Loop for {date_phrase}."]
     for i, item in enumerate(models[:6]):
@@ -555,10 +563,11 @@ def build_frontier_audio_script(models: list[dict], edition_date: str = "") -> s
         elif i == len(models[:6]) - 1:
             sentence = f"And finally on the open-weights frontier, {headline}."
         else:
-            cue = lead_ins[min(i, len(lead_ins) - 1)]
             if lab and lab.lower() not in headline.lower():
+                cue = lead_ins_with_lab[min(i, len(lead_ins_with_lab) - 1)]
                 sentence = f"{cue} {lab}, {headline}."
             else:
+                cue = lead_ins_plain[min(i, len(lead_ins_plain) - 1)]
                 sentence = f"{cue}, {headline}."
         if why:
             sentence += f" {why}."
