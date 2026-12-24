@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-24T16:35:19Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Show HN: OpenNöe – A memory layer for all MCP agents and AI-native teams",
+          "what_happened": "As a developer, I had a difficult time changing AI tools while continuing my project's context and records.",
+          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+          "source_name": "Show HN",
+          "lab_prompt": "When an AI agent works on show HN: OpenNöe – A memory layer for all MCP agents and AI-native teams, it still needs",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 66,
+          "source_url": "https://news.ycombinator.com/item?id=51036833",
+          "published_at": "2026-12-24T12:40:07Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Show HN: Offloop – AI Native Slack",
+          "what_happened": "Hi HN, I am Yifei and I am building a collaborative workspace where people and AI agents work together.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Show HN",
+          "lab_prompt": "As teams respond to show HN: Offloop – AI Native Slack, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 67,
+          "source_url": "https://news.ycombinator.com/item?id=51035965",
+          "published_at": "2026-12-24T11:02:34Z"
+        },
+        {
+          "rank": 3,
+          "headline": "EdgeForager releases a free open-source market research agent",
+          "what_happened": "A developer published EdgeForager as a free open-source AI agent dedicated to performing market research tasks. The project was shared on Hacker News for community feedback.",
+          "why_it_matters": "Watch how specialized open-source research agents handle data gathering tasks in practice.",
+          "source_name": "Show HN",
+          "lab_prompt": "Build an open-source market research agent that gathers industry data and summarizes trends for",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=51038833",
+          "published_at": "2026-12-24T15:29:18Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Freefall releases a hands-free voice and screen agent",
+          "what_happened": "A developer shared Freefall for Windows, built using Rust and Tauri v2. The tool operates as a hands-free voice and screen AI agent.",
+          "why_it_matters": "Watch whether Rust-based desktop integrations improve voice and screen interaction speeds.",
+          "source_name": "Show HN",
+          "lab_prompt": "Program a hands-free voice and screen assistant using Rust to execute desktop commands based",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=51037499",
+          "published_at": "2026-12-24T13:39:20Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Listen Notes launches a Claude plugin for podcast search",
+          "what_happened": "A developer introduced the Listen Notes Claude Plugin for podcast search and transcription capabilities. The release allows Claude users to query audio content directly.",
+          "why_it_matters": "Watch how media search plugins expand LLM utility into audio transcription retrieval.",
+          "source_name": "Show HN",
+          "lab_prompt": "Integrate a podcast search and transcription plugin into an AI assistant to query audio",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 64,
+          "source_url": "https://news.ycombinator.com/item?id=51035703",
+          "published_at": "2026-12-24T10:26:21Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-24T16:02:32Z",
       "stories": [
         {
@@ -36,6 +106,23 @@
           "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
           "source_name": "Show HN",
           "lab_prompt": "When an AI agent works on show HN: EdgeForager is a free open-source AI agent for market research, it still needs",
+          "media": {
+            "page": "https://github.com/weijianzhg/edgeforager",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/weijianzhg/edgeforager/HEAD/docs/screenshots/prediction-example.jpg"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/weijianzhg/edgeforager/HEAD/docs/screenshots/findings.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/weijianzhg/edgeforager/HEAD/docs/screenshots/working-hours.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/weijianzhg/edgeforager/HEAD/docs/market-scan.jpg"
+              }
+            ]
+          },
           "category": "AI Agents",
           "accent": "cyan",
           "impact_score": 69,
@@ -10190,108 +10277,6 @@
           "impact_score": 61,
           "source_url": "https://blog.cappnc.org/blog/alphafold-part-two/",
           "published_at": "2026-12-19T02:15:37Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-19T12:26:25Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Gemini Helium is available today, replacing the month-old Gemini 4 Hydrogen",
-          "what_happened": "Gemini Helium outclasses Hydrogen while using fewer tokens.",
-          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
-          "source_name": "Ars Technica",
-          "lab_prompt": "When a language model handles gemini Helium is available today, replacing the month-old Gemini 4, the next token depends on",
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 66,
-          "source_url": "https://arstechnica.com/ai/2026/12/google-drops-ai-version-numbers-announces-gemini-helium-as-new-lightweight-option/",
-          "published_at": "2026-12-18T16:33:45Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Anthropic wants scientists to test Claude’s thousands of biology ‘discoveries’",
-          "what_happened": "Anthropic says its Claude AI agents have generated \"tens of thousands\" of potential discoveries in biology.",
-          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
-          "source_name": "The Verge",
-          "lab_prompt": "When a language model handles anthropic wants scientists to test Claude’s thousands of biology, the next token depends on",
-          "media": {
-            "page": "https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses",
-            "slides": [
-              {
-                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/STKB364_CLAUDE_2_C_96d15c-3.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
-              }
-            ]
-          },
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 66,
-          "source_url": "https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses",
-          "published_at": "2026-12-18T13:00:03Z"
-        },
-        {
-          "rank": 3,
-          "headline": "OpenAI adds live video chat to ChatGPT",
-          "what_happened": "TechCrunch reports that OpenAI added live video chat to ChatGPT. Users can now show the assistant their surroundings through a phone camera to receive visual-based answers.",
-          "why_it_matters": "Developers should consider how multimodal video inputs change mobile application user experience design.",
-          "source_name": "TechCrunch",
-          "lab_prompt": "Describe what is visible in this live camera feed and identify potential safety concerns when",
-          "media": {
-            "page": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/",
-            "slides": [
-              {
-                "url": "https://techcrunch.com/wp-content/uploads/2026/12/GPT-Live-translation.jpeg?resize=1200,675"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 88,
-          "source_url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/",
-          "published_at": "2026-12-18T16:00:00Z"
-        },
-        {
-          "rank": 4,
-          "headline": "ChatGPT’s Skydive voice control is now on Windows",
-          "what_happened": "OpenAI just launched its Skydive voice control mode for computers on macOS earlier this week, but it's now available on the ChatGPT desktop app for Windows, OpenAI announced today.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "The Verge",
-          "lab_prompt": "As teams respond to chatGPT’s Skydive voice control is now on Windows, developers watch",
-          "media": {
-            "page": "https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control",
-            "slides": [
-              {
-                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/DSC04475_processed.jpg?quality=90&strip=all&crop=0%2C10.723165084465%2C100%2C78.55366983107&w=1200"
-              }
-            ]
-          },
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 70,
-          "source_url": "https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control",
-          "published_at": "2026-12-18T23:04:08Z"
-        },
-        {
-          "rank": 5,
-          "headline": "FTC and DOJ say that reverse acquihires need to go through antitrust review",
-          "what_happened": "Deals where one company acquires both talent and technology from another have become common for tech giants swallowing up startups, particularly in the age of AI.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "The Verge",
-          "lab_prompt": "As teams respond to fTC and DOJ say that reverse acquihires need to go through antitrust, developers watch",
-          "media": {
-            "page": "https://www.theverge.com/policy/1059671/ftc-doj-reverse-acquihires-antitrust",
-            "slides": [
-              {
-                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/03/STKS500_FTC_B.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
-              }
-            ]
-          },
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 70,
-          "source_url": "https://www.theverge.com/policy/1059671/ftc-doj-reverse-acquihires-antitrust",
-          "published_at": "2026-12-18T22:37:33Z"
         }
       ]
     }
