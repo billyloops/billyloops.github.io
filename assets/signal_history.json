@@ -1,5 +1,15 @@
 [
   {
+    "loop_number": 244,
+    "updated_at": "2026-12-24T04:41:13Z",
+    "category": "AI Agents",
+    "headline": "Speeding up agent sandboxes from half a second to milliseconds",
+    "builder_note": "It decouples compute and disk to cut sandbox startup lag. Worth watching to see how we speed up fast-moving agent loops.",
+    "source_label": "Hugging Face Papers",
+    "source_url": "https://huggingface.co/papers/2612.29884",
+    "engine": "gemini-2-pass-loop"
+  },
+  {
     "loop_number": 243,
     "updated_at": "2026-12-24T03:39:16Z",
     "category": "AI Agents",
@@ -287,16 +297,6 @@
     "builder_note": "It helps manage GPU memory for fast image models with uneven workloads. It is worth watching for anyone running shared model infrastructure.",
     "source_label": "Hugging Face Papers",
     "source_url": "https://huggingface.co/papers/2612.32299",
-    "engine": "gemini-2-pass-loop"
-  },
-  {
-    "loop_number": 214,
-    "updated_at": "2026-12-22T21:24:48Z",
-    "category": "Open Models",
-    "headline": "Open Indonesian AI suite built for local context",
-    "builder_note": "NusaStack brings open-weight models tailored for Indonesian languages and local laws. It is a neat look at solving language gaps.",
-    "source_label": "Hugging Face Papers",
-    "source_url": "https://huggingface.co/papers/2612.31735",
     "engine": "gemini-2-pass-loop"
   }
 ]

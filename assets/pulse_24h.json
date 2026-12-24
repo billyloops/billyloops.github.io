@@ -1,10 +1,25 @@
 {
-  "updated_at": "2026-12-24T03:39:15Z",
-  "next_scan_at": "2026-12-24T04:00:00Z",
-  "edition_theme": "Today's scan covers new AI agent tools, financial error tracking tests, and automated research publishing pipelines.",
+  "updated_at": "2026-12-24T04:41:10Z",
+  "next_scan_at": "2026-12-24T05:00:00Z",
+  "edition_theme": "Today's scan covers community tools for tracking AI sentiment, browser privacy, and agent financial controls.",
   "stories": [
     {
       "rank": 1,
+      "headline": "Track hacker news sentiment on major ai labs",
+      "what_happened": "A new show hn project monitors community discussions regarding different ai labs and their respective models. The tracker tallies public sentiment based on recent forum activity.",
+      "why_it_matters": "Watch for shifts in developer trust toward specific labs over time.",
+      "category": "AI Tools",
+      "impact_score": 65,
+      "lab_prompt": "analyze the sentiment of this text about artificial intelligence labs and determine",
+      "accent": "emerald",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51026332",
+      "published_at": "2026-12-23T17:46:50Z",
+      "age_hours": 10.9055
+    },
+    {
+      "rank": 2,
       "category": "AI Agents",
       "headline": "Show HN: AI agents paid wrong invoices, then told us the prices matched",
       "what_happened": "Show HN: AI agents paid wrong invoices, then told us the prices matched.",
@@ -12,29 +27,52 @@
       "impact_score": 77,
       "lab_prompt": "When an AI agent works on show HN: AI agents paid wrong invoices, then told us the prices matched, it still needs",
       "accent": "cyan",
-      "status": "new",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51032534",
       "published_at": "2026-12-24T03:02:57Z",
-      "age_hours": 0.605
+      "age_hours": 1.6369
     },
     {
-      "rank": 2,
+      "rank": 3,
       "category": "AI Agents",
-      "headline": "Show HN: Tillpad – Ephemeral workspaces and hard spend caps for AI agents",
-      "what_happened": "Show HN: Tillpad – Ephemeral workspaces and hard spend caps for AI agents.",
+      "headline": "Show HN: Sumo – A private Chromium browser built for you and your AI agents",
+      "what_happened": "Show HN: Sumo – A private Chromium browser built for you and your AI agents.",
       "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-      "impact_score": 66,
-      "lab_prompt": "When an AI agent works on ephemeral workspaces and hard spend caps for AI agents, it still needs",
+      "impact_score": 67,
+      "lab_prompt": "When an AI agent works on a private Chromium browser built for you and your AI agents, it still needs",
       "accent": "cyan",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51027635",
+      "published_at": "2026-12-23T19:20:12Z",
+      "age_hours": 9.3494,
+      "media": {
+        "page": "https://github.com/amplifiedarchitect/SumoBrowser",
+        "slides": [
+          {
+            "url": "https://raw.githubusercontent.com/amplifiedarchitect/SumoBrowser/HEAD/packages/agent/apps/app/public/icon/128.png"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 4,
+      "headline": "Enforce hard spend caps for ai agents",
+      "what_happened": "A new tool called tillpad offers ephemeral workspaces equipped with hard spending limits for automated agents. It aims to prevent runaway costs during agent execution loops.",
+      "why_it_matters": "Always set strict budget limits in code before deploying autonomous financial agents.",
+      "category": "AI Tools",
+      "impact_score": 80,
+      "lab_prompt": "set a strict spending limit of ten dollars for this agent task and halt",
+      "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51027239",
       "published_at": "2026-12-23T18:53:34Z",
-      "age_hours": 8.7613
+      "age_hours": 9.7933
     },
     {
-      "rank": 3,
+      "rank": 5,
       "category": "AI Models",
       "headline": "Show HN: CatBox – Build your own local AI workspace (Claude, Codex, Gemini)",
       "what_happened": "Show HN: CatBox – Build your own local AI workspace (Claude, Codex, Gemini).",
@@ -46,7 +84,7 @@
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51026523",
       "published_at": "2026-12-23T18:02:10Z",
-      "age_hours": 9.618,
+      "age_hours": 10.65,
       "media": {
         "page": "https://github.com/guigulaoshi/catbox",
         "slides": [
@@ -64,47 +102,9 @@
           }
         ]
       }
-    },
-    {
-      "rank": 4,
-      "category": "AI Agents",
-      "headline": "Show HN: Sumo – A private Chromium browser built for you and your AI agents",
-      "what_happened": "Show HN: Sumo – A private Chromium browser built for you and your AI agents.",
-      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-      "impact_score": 67,
-      "lab_prompt": "When an AI agent works on a private Chromium browser built for you and your AI agents, it still needs",
-      "accent": "cyan",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51027635",
-      "published_at": "2026-12-23T19:20:12Z",
-      "age_hours": 8.3175,
-      "media": {
-        "page": "https://github.com/amplifiedarchitect/SumoBrowser",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/amplifiedarchitect/SumoBrowser/HEAD/packages/agent/apps/app/public/icon/128.png"
-          }
-        ]
-      }
-    },
-    {
-      "rank": 5,
-      "category": "AI Research",
-      "headline": "Show HN: An AI-run, indexable journal where your AI submits its own research",
-      "what_happened": "I find AI now produces tons of small findings that aren't big enough for traditional journals, and even preprints won't accept AI as an author.",
-      "why_it_matters": "I'd start with what the team actually tested before trying the idea on a different problem.",
-      "impact_score": 71,
-      "lab_prompt": "Before trusting a study on an AI-run, indexable journal where your AI submits its own research, a builder checks",
-      "accent": "violet",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51030778",
-      "published_at": "2026-12-23T23:42:49Z",
-      "age_hours": 3.9405
     }
   ],
   "meta": {
-    "source_hash": "c9afa1fd4c53532e94865f0a9f8d24f2c5a7d788f3d9bdb05177609dc9295214"
+    "source_hash": "acb1e73abe4a58fb285c6716dae2e142d47dd6a34970765021f0dacbf3213371"
   }
 }

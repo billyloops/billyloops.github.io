@@ -13,21 +13,32 @@
   "language": "en-US",
   "items": [
     {
-      "id": "https://billyloops.com/#signal-loop-243",
+      "id": "https://billyloops.com/#signal-loop-244",
       "url": "https://billyloops.com/#signal",
-      "external_url": "https://arxiv.org/abs/2612.38798v1",
-      "title": "[Signal #243] Agents can now ask questions instead of reading full tool outputs",
-      "content_text": "Instead of wasting tokens on huge text blocks, an agent asks targeted questions first to decide if it actually needs to read the whole thing. (arXiv · cs.AI)",
-      "date_published": "2026-12-24T03:39:16Z",
+      "external_url": "https://huggingface.co/papers/2612.29884",
+      "title": "[Signal #244] Speeding up agent sandboxes from half a second to milliseconds",
+      "content_text": "It decouples compute and disk to cut sandbox startup lag. Worth watching to see how we speed up fast-moving agent loops. (Hugging Face Papers)",
+      "date_published": "2026-12-24T04:41:13Z",
       "tags": [
         "AI Agents"
       ]
     },
     {
-      "id": "https://billyloops.com/#pulse-2026-12-24T03:39:15Z-rank-1",
+      "id": "https://billyloops.com/#pulse-2026-12-24T04:41:10Z-rank-1",
+      "url": "https://billyloops.com/#pulse",
+      "external_url": "https://news.ycombinator.com/item?id=51026332",
+      "title": "[24h Pulse #1] Track hacker news sentiment on major ai labs",
+      "content_text": "A new show hn project monitors community discussions regarding different ai labs and their respective models. The tracker tallies public sentiment based on recent forum activity. Why it matters: Watch for shifts in developer trust toward specific labs over time. (Source: Show HN)",
+      "date_published": "2026-12-23T17:46:50Z",
+      "tags": [
+        "AI Tools"
+      ]
+    },
+    {
+      "id": "https://billyloops.com/#pulse-2026-12-24T04:41:10Z-rank-2",
       "url": "https://billyloops.com/#pulse",
       "external_url": "https://news.ycombinator.com/item?id=51032534",
-      "title": "[24h Pulse #1] Show HN: AI agents paid wrong invoices, then told us the prices matched",
+      "title": "[24h Pulse #2] Show HN: AI agents paid wrong invoices, then told us the prices matched",
       "content_text": "Show HN: AI agents paid wrong invoices, then told us the prices matched. Why it matters: I'd compare the cost on the same task to see whose monthly bill actually changes. (Source: Show HN)",
       "date_published": "2026-12-24T03:02:57Z",
       "tags": [
@@ -35,32 +46,10 @@
       ]
     },
     {
-      "id": "https://billyloops.com/#pulse-2026-12-24T03:39:15Z-rank-2",
-      "url": "https://billyloops.com/#pulse",
-      "external_url": "https://news.ycombinator.com/item?id=51027239",
-      "title": "[24h Pulse #2] Show HN: Tillpad – Ephemeral workspaces and hard spend caps for AI agents",
-      "content_text": "Show HN: Tillpad – Ephemeral workspaces and hard spend caps for AI agents. Why it matters: I'd look at which steps the agent can finish on its own and where someone still needs to check its work. (Source: Show HN)",
-      "date_published": "2026-12-23T18:53:34Z",
-      "tags": [
-        "AI Agents"
-      ]
-    },
-    {
-      "id": "https://billyloops.com/#pulse-2026-12-24T03:39:15Z-rank-3",
-      "url": "https://billyloops.com/#pulse",
-      "external_url": "https://news.ycombinator.com/item?id=51026523",
-      "title": "[24h Pulse #3] Show HN: CatBox – Build your own local AI workspace (Claude, Codex, Gemini)",
-      "content_text": "Show HN: CatBox – Build your own local AI workspace (Claude, Codex, Gemini). Why it matters: I'm curious how this changes which model I'd pick for an everyday task. (Source: Show HN)",
-      "date_published": "2026-12-23T18:02:10Z",
-      "tags": [
-        "AI Models"
-      ]
-    },
-    {
-      "id": "https://billyloops.com/#pulse-2026-12-24T03:39:15Z-rank-4",
+      "id": "https://billyloops.com/#pulse-2026-12-24T04:41:10Z-rank-3",
       "url": "https://billyloops.com/#pulse",
       "external_url": "https://news.ycombinator.com/item?id=51027635",
-      "title": "[24h Pulse #4] Show HN: Sumo – A private Chromium browser built for you and your AI agents",
+      "title": "[24h Pulse #3] Show HN: Sumo – A private Chromium browser built for you and your AI agents",
       "content_text": "Show HN: Sumo – A private Chromium browser built for you and your AI agents. Why it matters: I'd look at which steps the agent can finish on its own and where someone still needs to check its work. (Source: Show HN)",
       "date_published": "2026-12-23T19:20:12Z",
       "tags": [
@@ -68,14 +57,25 @@
       ]
     },
     {
-      "id": "https://billyloops.com/#pulse-2026-12-24T03:39:15Z-rank-5",
+      "id": "https://billyloops.com/#pulse-2026-12-24T04:41:10Z-rank-4",
       "url": "https://billyloops.com/#pulse",
-      "external_url": "https://news.ycombinator.com/item?id=51030778",
-      "title": "[24h Pulse #5] Show HN: An AI-run, indexable journal where your AI submits its own research",
-      "content_text": "I find AI now produces tons of small findings that aren't big enough for traditional journals, and even preprints won't accept AI as an author. Why it matters: I'd start with what the team actually tested before trying the idea on a different problem. (Source: Show HN)",
-      "date_published": "2026-12-23T23:42:49Z",
+      "external_url": "https://news.ycombinator.com/item?id=51027239",
+      "title": "[24h Pulse #4] Enforce hard spend caps for ai agents",
+      "content_text": "A new tool called tillpad offers ephemeral workspaces equipped with hard spending limits for automated agents. It aims to prevent runaway costs during agent execution loops. Why it matters: Always set strict budget limits in code before deploying autonomous financial agents. (Source: Show HN)",
+      "date_published": "2026-12-23T18:53:34Z",
       "tags": [
-        "AI Research"
+        "AI Tools"
+      ]
+    },
+    {
+      "id": "https://billyloops.com/#pulse-2026-12-24T04:41:10Z-rank-5",
+      "url": "https://billyloops.com/#pulse",
+      "external_url": "https://news.ycombinator.com/item?id=51026523",
+      "title": "[24h Pulse #5] Show HN: CatBox – Build your own local AI workspace (Claude, Codex, Gemini)",
+      "content_text": "Show HN: CatBox – Build your own local AI workspace (Claude, Codex, Gemini). Why it matters: I'm curious how this changes which model I'd pick for an everyday task. (Source: Show HN)",
+      "date_published": "2026-12-23T18:02:10Z",
+      "tags": [
+        "AI Models"
       ]
     }
   ]

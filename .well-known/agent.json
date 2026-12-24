@@ -60,21 +60,31 @@
     }
   ],
   "current_signal": {
-    "loop_number": 243,
-    "updated_at": "2026-12-24T03:39:16Z",
+    "loop_number": 244,
+    "updated_at": "2026-12-24T04:41:13Z",
     "category": "AI Agents",
-    "headline": "Agents can now ask questions instead of reading full tool outputs",
-    "builder_note": "Instead of wasting tokens on huge text blocks, an agent asks targeted questions first to decide if it actually needs to read the whole thing.",
-    "source_label": "arXiv · cs.AI",
-    "source_url": "https://arxiv.org/abs/2612.38798v1"
+    "headline": "Speeding up agent sandboxes from half a second to milliseconds",
+    "builder_note": "It decouples compute and disk to cut sandbox startup lag. Worth watching to see how we speed up fast-moving agent loops.",
+    "source_label": "Hugging Face Papers",
+    "source_url": "https://huggingface.co/papers/2612.29884"
   },
   "pulse_24h": {
-    "updated_at": "2026-12-24T03:39:15Z",
-    "next_scan_at": "2026-12-24T04:00:00Z",
-    "edition_theme": "Today's scan covers new AI agent tools, financial error tracking tests, and automated research publishing pipelines.",
+    "updated_at": "2026-12-24T04:41:10Z",
+    "next_scan_at": "2026-12-24T05:00:00Z",
+    "edition_theme": "Today's scan covers community tools for tracking AI sentiment, browser privacy, and agent financial controls.",
     "stories": [
       {
         "rank": 1,
+        "category": "AI Tools",
+        "headline": "Track hacker news sentiment on major ai labs",
+        "why_it_matters": "Watch for shifts in developer trust toward specific labs over time.",
+        "impact_score": 65,
+        "source_name": "Show HN",
+        "source_url": "https://news.ycombinator.com/item?id=51026332",
+        "published_at": "2026-12-23T17:46:50Z"
+      },
+      {
+        "rank": 2,
         "category": "AI Agents",
         "headline": "Show HN: AI agents paid wrong invoices, then told us the prices matched",
         "why_it_matters": "I'd compare the cost on the same task to see whose monthly bill actually changes.",
@@ -84,27 +94,7 @@
         "published_at": "2026-12-24T03:02:57Z"
       },
       {
-        "rank": 2,
-        "category": "AI Agents",
-        "headline": "Show HN: Tillpad – Ephemeral workspaces and hard spend caps for AI agents",
-        "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-        "impact_score": 66,
-        "source_name": "Show HN",
-        "source_url": "https://news.ycombinator.com/item?id=51027239",
-        "published_at": "2026-12-23T18:53:34Z"
-      },
-      {
         "rank": 3,
-        "category": "AI Models",
-        "headline": "Show HN: CatBox – Build your own local AI workspace (Claude, Codex, Gemini)",
-        "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
-        "impact_score": 67,
-        "source_name": "Show HN",
-        "source_url": "https://news.ycombinator.com/item?id=51026523",
-        "published_at": "2026-12-23T18:02:10Z"
-      },
-      {
-        "rank": 4,
         "category": "AI Agents",
         "headline": "Show HN: Sumo – A private Chromium browser built for you and your AI agents",
         "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
@@ -114,14 +104,24 @@
         "published_at": "2026-12-23T19:20:12Z"
       },
       {
-        "rank": 5,
-        "category": "AI Research",
-        "headline": "Show HN: An AI-run, indexable journal where your AI submits its own research",
-        "why_it_matters": "I'd start with what the team actually tested before trying the idea on a different problem.",
-        "impact_score": 71,
+        "rank": 4,
+        "category": "AI Tools",
+        "headline": "Enforce hard spend caps for ai agents",
+        "why_it_matters": "Always set strict budget limits in code before deploying autonomous financial agents.",
+        "impact_score": 80,
         "source_name": "Show HN",
-        "source_url": "https://news.ycombinator.com/item?id=51030778",
-        "published_at": "2026-12-23T23:42:49Z"
+        "source_url": "https://news.ycombinator.com/item?id=51027239",
+        "published_at": "2026-12-23T18:53:34Z"
+      },
+      {
+        "rank": 5,
+        "category": "AI Models",
+        "headline": "Show HN: CatBox – Build your own local AI workspace (Claude, Codex, Gemini)",
+        "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
+        "impact_score": 67,
+        "source_name": "Show HN",
+        "source_url": "https://news.ycombinator.com/item?id=51026523",
+        "published_at": "2026-12-23T18:02:10Z"
       }
     ]
   }

@@ -8,20 +8,20 @@
 - **Focus Areas:** AI development, language and multimodal models, practical AI agents and tools, and interactive browser experiments.
 - **Status:** Trying new models and tools in public—sharing plain-English notes on what works, what surprised me, and what I want to build next.
 
-## Live Autonomous Signal (Loop #243)
-- **Updated (UTC):** 2026-12-24T03:39:16Z
+## Live Autonomous Signal (Loop #244)
+- **Updated (UTC):** 2026-12-24T04:41:13Z
 - **Category:** AI Agents
-- **Watching:** [Agents can now ask questions instead of reading full tool outputs](https://arxiv.org/abs/2612.38798v1) (arXiv · cs.AI)
-- **Builder Note:** Instead of wasting tokens on huge text blocks, an agent asks targeted questions first to decide if it actually needs to read the whole thing.
+- **Watching:** [Speeding up agent sandboxes from half a second to milliseconds](https://huggingface.co/papers/2612.29884) (Hugging Face Papers)
+- **Builder Note:** It decouples compute and disk to cut sandbox startup lag. Worth watching to see how we speed up fast-moving agent loops.
 
 ## 24h AI Pulse (Top 5 Rolling Digest)
-- **Scan Updated (UTC):** 2026-12-24T03:39:15Z
-- **Edition Pattern:** Today's scan covers new AI agent tools, financial error tracking tests, and automated research publishing pipelines.
-1. **[Show HN: AI agents paid wrong invoices, then told us the prices matched](https://news.ycombinator.com/item?id=51032534)** (*AI Agents* · Show HN · Impact 77) — I'd compare the cost on the same task to see whose monthly bill actually changes.
-2. **[Show HN: Tillpad – Ephemeral workspaces and hard spend caps for AI agents](https://news.ycombinator.com/item?id=51027239)** (*AI Agents* · Show HN · Impact 66) — I'd look at which steps the agent can finish on its own and where someone still needs to check its work.
-3. **[Show HN: CatBox – Build your own local AI workspace (Claude, Codex, Gemini)](https://news.ycombinator.com/item?id=51026523)** (*AI Models* · Show HN · Impact 67) — I'm curious how this changes which model I'd pick for an everyday task.
-4. **[Show HN: Sumo – A private Chromium browser built for you and your AI agents](https://news.ycombinator.com/item?id=51027635)** (*AI Agents* · Show HN · Impact 67) — I'd look at which steps the agent can finish on its own and where someone still needs to check its work.
-5. **[Show HN: An AI-run, indexable journal where your AI submits its own research](https://news.ycombinator.com/item?id=51030778)** (*AI Research* · Show HN · Impact 71) — I'd start with what the team actually tested before trying the idea on a different problem.
+- **Scan Updated (UTC):** 2026-12-24T04:41:10Z
+- **Edition Pattern:** Today's scan covers community tools for tracking AI sentiment, browser privacy, and agent financial controls.
+1. **[Track hacker news sentiment on major ai labs](https://news.ycombinator.com/item?id=51026332)** (*AI Tools* · Show HN · Impact 65) — Watch for shifts in developer trust toward specific labs over time.
+2. **[Show HN: AI agents paid wrong invoices, then told us the prices matched](https://news.ycombinator.com/item?id=51032534)** (*AI Agents* · Show HN · Impact 77) — I'd compare the cost on the same task to see whose monthly bill actually changes.
+3. **[Show HN: Sumo – A private Chromium browser built for you and your AI agents](https://news.ycombinator.com/item?id=51027635)** (*AI Agents* · Show HN · Impact 67) — I'd look at which steps the agent can finish on its own and where someone still needs to check its work.
+4. **[Enforce hard spend caps for ai agents](https://news.ycombinator.com/item?id=51027239)** (*AI Tools* · Show HN · Impact 80) — Always set strict budget limits in code before deploying autonomous financial agents.
+5. **[Show HN: CatBox – Build your own local AI workspace (Claude, Codex, Gemini)](https://news.ycombinator.com/item?id=51026523)** (*AI Models* · Show HN · Impact 67) — I'm curious how this changes which model I'd pick for an everyday task.
 
 ## Guided missions
 - [Fool the Hand](https://billyloops.com/#mission=hand) teaches shortcut learning with a one-question classifier.

@@ -1,13 +1,14 @@
 {
-  "loop_number": 243,
-  "updated_at": "2026-12-24T03:39:16Z",
+  "loop_number": 244,
+  "updated_at": "2026-12-24T04:41:13Z",
   "category": "AI Agents",
-  "headline": "Agents can now ask questions instead of reading full tool outputs",
-  "builder_note": "Instead of wasting tokens on huge text blocks, an agent asks targeted questions first to decide if it actually needs to read the whole thing.",
-  "source_label": "arXiv · cs.AI",
-  "source_url": "https://arxiv.org/abs/2612.38798v1",
+  "headline": "Speeding up agent sandboxes from half a second to milliseconds",
+  "builder_note": "It decouples compute and disk to cut sandbox startup lag. Worth watching to see how we speed up fast-moving agent loops.",
+  "source_label": "Hugging Face Papers",
+  "source_url": "https://huggingface.co/papers/2612.29884",
   "engine": "gemini-2-pass-loop",
   "recent_urls": [
+    "https://huggingface.co/papers/2612.29884",
     "https://arxiv.org/abs/2612.38798v1",
     "https://huggingface.co/papers/2612.34691",
     "https://arxiv.org/abs/2612.37651v1",
@@ -24,7 +25,6 @@
     "https://huggingface.co/papers/2612.18237",
     "https://arxiv.org/abs/2612.37656v1",
     "https://huggingface.co/papers/2612.36984",
-    "https://arxiv.org/abs/2612.37709v1",
-    "https://huggingface.co/papers/2612.37715"
+    "https://arxiv.org/abs/2612.37709v1"
   ]
 }
