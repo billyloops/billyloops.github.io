@@ -55,7 +55,7 @@ const markup = `
       </div>
       <div data-panel="play">
         <div class="sk-guide">
-          <span><img width="420" height="887" src="assets/billy-guide.webp" alt="Billy"/></span>
+          <span><img width="420" height="887" src="assets/billy-guide-new.webp" alt="Billy"/></span>
           <div><strong data-billy></strong><p data-explain></p></div>
           <button type="button" class="sk-call" data-sk="trick">Try 6 points</button>
         </div>

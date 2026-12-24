@@ -111,7 +111,7 @@ export function mount(root, api) {
       <div class="sorter-task">
         <div class="sorter-work"></div>
         <div class="sorter-guide">
-          <span><img width="420" height="887" src="assets/billy-guide.webp" alt="Billy"/></span>
+          <span><img width="420" height="887" src="assets/billy-guide-new.webp" alt="Billy"/></span>
           <p role="status"></p>
         </div>
         <div class="sorter-actions"></div>
