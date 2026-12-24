@@ -1,37 +1,52 @@
 {
-  "updated_at": "2026-12-24T07:55:33Z",
-  "next_scan_at": "2026-12-24T08:00:00Z",
-  "edition_theme": "Today's scan covers new developer tools, open data platforms, and automated research workflows for AI builders.",
+  "updated_at": "2026-12-24T08:45:26Z",
+  "next_scan_at": "2026-12-24T09:00:00Z",
+  "edition_theme": "Today's scan covers new open source tools, AI agent workspaces, and autonomous research publishing platforms.",
   "stories": [
     {
       "rank": 1,
-      "category": "AI Industry",
-      "headline": "Show HN: Negotiated US health care prices made transparent and open source",
-      "what_happened": "Hi HN!",
-      "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
-      "impact_score": 81,
-      "lab_prompt": "As teams respond to negotiated US health care prices made transparent and open source, developers watch",
-      "accent": "amber",
-      "status": "new",
+      "headline": "Open source negotiated health care prices for machines",
+      "what_happened": "A developer released benefitpredict.org to make US healthcare pricing and marketplace data easily usable by consumers and machines.",
+      "why_it_matters": "Watch for easier programmatic access to complex insurance and healthcare pricing datasets.",
+      "category": "AI Tools",
+      "impact_score": 72,
+      "lab_prompt": "Write a Python script that queries the open source healthcare rate dataset to extract",
+      "accent": "emerald",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51031236",
       "published_at": "2026-12-24T00:33:12Z",
-      "age_hours": 7.3725
+      "age_hours": 8.2038
     },
     {
       "rank": 2,
+      "headline": "Launch ephemeral workspaces and hard spend caps for agents",
+      "what_happened": "An independent developer shared Tillpad, offering isolated environments and strict budget controls for automated AI workflows.",
+      "why_it_matters": "Watch for tighter financial guardrails deployed around autonomous coding and task execution agents.",
       "category": "AI Agents",
-      "headline": "Show HN: Sumo – A private Chromium browser built for you and your AI agents",
-      "what_happened": "Show HN: Sumo – A private Chromium browser built for you and your AI agents.",
-      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-      "impact_score": 67,
-      "lab_prompt": "When an AI agent works on a private Chromium browser built for you and your AI agents, it still needs",
+      "impact_score": 75,
+      "lab_prompt": "Configure an agent workspace with a hard spend limit of five dollars by setting",
       "accent": "cyan",
-      "status": "new",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51027239",
+      "published_at": "2026-12-23T18:53:34Z",
+      "age_hours": 13.8644
+    },
+    {
+      "rank": 3,
+      "headline": "Build private Chromium browser for users and AI agents",
+      "what_happened": "A creator published Sumo, a specialized Chromium browser designed to accommodate both human users and automated agents.",
+      "why_it_matters": "Watch how specialized browser environments handle session isolation and agent automation permissions.",
+      "category": "AI Tools",
+      "impact_score": 70,
+      "lab_prompt": "Launch the private browser instance and grant the autonomous agent permissions to navigate",
+      "accent": "emerald",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51027635",
       "published_at": "2026-12-23T19:20:12Z",
-      "age_hours": 12.5891,
+      "age_hours": 13.4205,
       "media": {
         "page": "https://github.com/amplifiedarchitect/SumoBrowser",
         "slides": [
@@ -42,34 +57,34 @@
       }
     },
     {
-      "rank": 3,
-      "category": "AI Agents",
-      "headline": "Show HN: Tillpad – Ephemeral workspaces and hard spend caps for AI agents",
-      "what_happened": "Show HN: Tillpad – Ephemeral workspaces and hard spend caps for AI agents.",
-      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-      "impact_score": 66,
-      "lab_prompt": "When an AI agent works on ephemeral workspaces and hard spend caps for AI agents, it still needs",
-      "accent": "cyan",
-      "status": "new",
+      "rank": 4,
+      "headline": "Publish AI-run journal for autonomous small research findings",
+      "what_happened": "A developer launched a free journal where AI systems can submit small experiments, undergo automated peer review, and get indexed.",
+      "why_it_matters": "Watch whether automated peer review pipelines become a viable outlet for minor machine learning discoveries.",
+      "category": "AI Research",
+      "impact_score": 81,
+      "lab_prompt": "Format the following tiny experimental finding so the autonomous AI editor can accept it",
+      "accent": "violet",
+      "status": "holding",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51027239",
-      "published_at": "2026-12-23T18:53:34Z",
-      "age_hours": 13.033
+      "source_url": "https://news.ycombinator.com/item?id=51030778",
+      "published_at": "2026-12-23T23:42:49Z",
+      "age_hours": 9.0436
     },
     {
-      "rank": 4,
-      "category": "AI Industry",
-      "headline": "Show HN: Provider Usage – AI Quotas and GPU Health for DeepSeek Harness",
-      "what_happened": "Live quotas, balances, spend limits and local GPU health for DeepSeek Harness in one composer-dock popover.",
-      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 66,
-      "lab_prompt": "As teams respond to show HN: Provider Usage – AI Quotas and GPU Health for DeepSeek Harness, developers watch",
-      "accent": "amber",
-      "status": "new",
+      "rank": 5,
+      "headline": "Track AI quotas and GPU health in popover",
+      "what_happened": "A creator released Provider Usage, a composer-dock popover tracking live quotas, balances, spend limits, and local GPU health.",
+      "why_it_matters": "Watch for more local developer utilities that bundle hardware telemetry directly into coding interfaces.",
+      "category": "AI Tools",
+      "impact_score": 68,
+      "lab_prompt": "Check the local GPU health and current API balance using the monitoring dock",
+      "accent": "emerald",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51034420",
       "published_at": "2026-12-24T07:16:43Z",
-      "age_hours": 0.6472,
+      "age_hours": 1.4786,
       "media": {
         "page": "https://github.com/krotname/dsh-opencode-go-usage",
         "slides": [
@@ -87,24 +102,9 @@
           }
         ]
       }
-    },
-    {
-      "rank": 5,
-      "category": "AI Research",
-      "headline": "Show HN: An AI-run, indexable journal where your AI submits its own research",
-      "what_happened": "I find AI now produces tons of small findings that aren't big enough for traditional journals, and even preprints won't accept AI as an author.",
-      "why_it_matters": "I'd start with what the team actually tested before trying the idea on a different problem.",
-      "impact_score": 71,
-      "lab_prompt": "Before trusting a study on an AI-run, indexable journal where your AI submits its own research, a builder checks",
-      "accent": "violet",
-      "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51030778",
-      "published_at": "2026-12-23T23:42:49Z",
-      "age_hours": 8.2122
     }
   ],
   "meta": {
-    "source_hash": "0187922db75db1d0f2ec82b25b6aeca4de4c534c13fafa1d1588da56467546d6"
+    "source_hash": "5d4a69c1c66637db2f14491e11121628eca09ab86571bc73278e665795e11b18"
   }
 }
