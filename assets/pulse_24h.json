@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-24T15:35:22Z",
-  "next_scan_at": "2026-12-24T16:00:00Z",
-  "edition_theme": "Today's developer showcases highlight new memory layers, chat interfaces, and tools for AI agents.",
+  "updated_at": "2026-12-24T16:02:32Z",
+  "next_scan_at": "2026-12-24T17:00:00Z",
+  "edition_theme": "today's scan covers new collaborative workspaces, persistent agent memory layers, and specialized AI tools.",
   "stories": [
     {
       "rank": 1,
@@ -16,9 +16,9 @@
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51035965",
       "published_at": "2026-12-24T11:02:34Z",
-      "age_hours": 4.5466,
-      "cover_image": "assets/pulse-thumbs/863c64487b1a-src.webp",
-      "cover_kind": "source"
+      "age_hours": 4.9994,
+      "cover_image": "assets/pulse-thumbs/863c64487b1a-ai.webp",
+      "cover_kind": "editorial"
     },
     {
       "rank": 2,
@@ -33,41 +33,24 @@
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51036833",
       "published_at": "2026-12-24T12:40:07Z",
-      "age_hours": 2.9208,
-      "cover_image": "assets/pulse-thumbs/d12bd44358f7-src.webp",
-      "cover_kind": "source"
-    },
-    {
-      "rank": 3,
-      "headline": "Build hands free voice and screen AI agents",
-      "what_happened": "A developer introduced Freefall for Windows, a hands-free voice and screen AI agent built using Rust and Tauri v2.",
-      "why_it_matters": "Watch for adoption of memory-safe desktop frameworks in building multimodal local AI agents.",
-      "category": "AI Tools",
-      "impact_score": 68,
-      "lab_prompt": "Configure a local desktop agent to process real-time voice and screen inputs using Rust by",
-      "accent": "emerald",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51037499",
-      "published_at": "2026-12-24T13:39:20Z",
-      "age_hours": 1.9338,
-      "cover_image": "assets/pulse-thumbs/e964a81bc64e-ai.webp",
+      "age_hours": 3.3736,
+      "cover_image": "assets/pulse-thumbs/d12bd44358f7-ai.webp",
       "cover_kind": "editorial"
     },
     {
-      "rank": 4,
-      "headline": "Conduct automated market research with open source agents",
-      "what_happened": "A developer published EdgeForager, a free and open-source AI agent designed specifically to assist with market research tasks.",
-      "why_it_matters": "Watch if domain-specific open-source agents reduce the effort required for routine data collection.",
-      "category": "AI Tools",
-      "impact_score": 65,
-      "lab_prompt": "Set up an open-source research agent to autonomously gather and summarize market data by",
-      "accent": "emerald",
-      "status": "new",
+      "rank": 3,
+      "category": "AI Agents",
+      "headline": "Show HN: EdgeForager is a free open-source AI agent for market research",
+      "what_happened": "Show HN: EdgeForager is a free open-source AI agent for market research.",
+      "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
+      "impact_score": 69,
+      "lab_prompt": "When an AI agent works on show HN: EdgeForager is a free open-source AI agent for market research, it still needs",
+      "accent": "cyan",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51038833",
       "published_at": "2026-12-24T15:29:18Z",
-      "age_hours": 0.1011,
+      "age_hours": 0.5538,
       "media": {
         "page": "https://github.com/weijianzhg/edgeforager",
         "slides": [
@@ -85,28 +68,45 @@
           }
         ]
       },
-      "cover_image": "assets/pulse-thumbs/b00e9ff1926c-src.webp",
-      "cover_kind": "source"
+      "cover_image": "assets/pulse-thumbs/b00e9ff1926c-ai.webp",
+      "cover_kind": "editorial"
     },
     {
-      "rank": 5,
-      "headline": "Search and transcribe podcasts inside Claude",
-      "what_happened": "A developer shared the Listen Notes Claude Plugin, which adds podcast search and transcription capabilities to the Claude environment.",
-      "why_it_matters": "Watch how specialized plugins expand LLM context with media search and transcription features.",
+      "rank": 4,
+      "headline": "Developer builds freefall for windows in rust and tauri",
+      "what_happened": "a developer released freefall for windows, built using rust and tauri v2. the software functions as a hands-free voice and screen ai agent.",
+      "why_it_matters": "desktop apps built with rust and tauri offer lightweight alternatives for managing voice and screen interactions.",
       "category": "AI Tools",
-      "impact_score": 64,
-      "lab_prompt": "Integrate external podcast search and audio transcription tools directly into a Claude assistant workflow by",
+      "impact_score": 68,
+      "lab_prompt": "build a desktop interface wrapper using tauri and rust that captures screen and voice input",
       "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51035703",
-      "published_at": "2026-12-24T10:26:21Z",
-      "age_hours": 5.1502,
-      "cover_image": "assets/pulse-thumbs/8cf93a46f022-ai.webp",
+      "source_url": "https://news.ycombinator.com/item?id=51037499",
+      "published_at": "2026-12-24T13:39:20Z",
+      "age_hours": 2.3866,
+      "cover_image": "assets/pulse-thumbs/e964a81bc64e-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 5,
+      "headline": "Pinin offers bulk photo repair and colorization tools",
+      "what_happened": "a creator launched pinin, a tool designed to repair, colorize, and restore old photos. users can upload batches of up to 500 photos and select specific restoration modes.",
+      "why_it_matters": "batch processing simplifies historical image archiving and digital restoration workflows for large photo collections.",
+      "category": "AI Tools",
+      "impact_score": 62,
+      "lab_prompt": "write a script that batches image uploads to an AI restoration endpoint and applies colorization",
+      "accent": "emerald",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51035577",
+      "published_at": "2026-12-24T10:10:03Z",
+      "age_hours": 5.8747,
+      "cover_image": "assets/pulse-thumbs/acac92fb15a3-ai.webp",
       "cover_kind": "editorial"
     }
   ],
   "meta": {
-    "source_hash": "0d4e598ca6fdcea960f30386a06bff0cf9628261c3869632f8caaf060cb642f0"
+    "source_hash": "27e0c6ffef9fdce3aba69c73fab9aeebbd72add6bd27beeb9913c666801cc64a"
   }
 }
