@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Wingman AI · Billy Loops 3D Arcade</title>
+    <meta
+      name="description"
+      content="Fly a 3D neon canyon drone, train a live neural AI wingman from your own moves, coach it through crosswinds, and race it head-to-head."
+    />
+    <meta name="theme-color" content="#070b18" />
+    <link rel="icon" type="image/svg+xml" href="../../assets/loop-icon.svg" />
+    <link rel="stylesheet" href="./wingman.css?v=1" />
+  </head>
+  <body>
+    <main class="wm-shell" id="wmShell">
+      <canvas id="wmCanvas" class="wm-canvas" aria-label="Wingman AI 3D neon canyon flight view"></canvas>
+
+      <!-- TOP HUD BAR -->
+      <header class="wm-topbar">
+        <div class="wm-top-left">
+          <a class="wm-back-btn" href="../../#labs" aria-label="Back to Billy Loops Arcade">
+            <span aria-hidden="true">←</span>
+            <span>Billy Loops</span>
+          </a>
+          <div class="wm-stage-pills" role="status" aria-live="polite">
+            <span class="wm-pill" data-step="teach">1 · Teach</span>
+            <span class="wm-pill" data-step="solo">2 · Solo AI</span>
+            <span class="wm-pill" data-step="race">3 · Race</span>
+          </div>
+        </div>
+
+        <div class="wm-top-right">
+          <div class="wm-stat-chip" aria-label="Gates cleared">
+            <span class="wm-stat-label">Gates</span>
+            <strong id="hudGates">0 / 8</strong>
+          </div>
+          <div class="wm-stat-chip" aria-label="Flight timer">
+            <span class="wm-stat-label">Time</span>
+            <strong id="hudTime">0.0s</strong>
+          </div>
+          <button
+            id="sfxBtn"
+            class="wm-icon-btn"
+            type="button"
+            aria-label="Toggle sound effects"
+            aria-pressed="true"
+          >
+            🔊
+          </button>
+        </div>
+      </header>
+
+      <!-- LIVE CROSSWIND WARNING BANNER -->
+      <div id="windAlert" class="wm-wind-alert" hidden role="status" aria-live="polite">
+        <span class="wm-wind-icon" aria-hidden="true">〰</span>
+        <span id="windAlertText">Crosswind Gust →</span>
+      </div>
+
+      <!-- LIVE NEURAL BRAIN MINI-HUD -->
+      <aside id="brainHud" class="wm-brain-hud" hidden aria-label="AI Wingman neural network monitor">
+        <div class="wm-brain-head">
+          <span class="wm-brain-title">Wingman Brain</span>
+          <span id="brainBadge" class="wm-brain-badge">Recording</span>
+        </div>
+        <canvas id="brainCanvas" width="220" height="84" aria-hidden="true"></canvas>
+        <div class="wm-brain-meter">
+          <span id="brainMeterLabel">Samples</span>
+          <strong id="brainMeterVal">0</strong>
+        </div>
+        <div class="wm-conf-track" aria-hidden="true">
+          <div id="brainConfFill" class="wm-conf-fill"></div>
+        </div>
+      </aside>
+
+      <!-- NEW BILLY RADIO COMMS HUD -->
+      <aside id="radioHud" class="wm-radio" hidden aria-live="polite">
+        <img
+          src="../../assets/character/avatar-256.png"
+          alt="Billy Loops"
+          width="44"
+          height="44"
+          class="wm-radio-avatar"
+        />
+        <div class="wm-radio-body">
+          <span class="wm-radio-name">Billy · Flight Comms</span>
+          <p id="radioText">Fly through the glowing rings—your Wingman is recording every move!</p>
+        </div>
+      </aside>
+
+      <!-- COUNTDOWN OVERLAY -->
+      <div id="countdown" class="wm-countdown" hidden aria-live="assertive">3</div>
+
+      <!-- DUAL TOUCH / FLIGHT CONTROLS (MOBILE + DESKTOP) -->
+      <div id="controlsLayer" class="wm-controls" hidden>
+        <div id="stickZone" class="wm-stick-zone" aria-label="Drag to steer drone">
+          <div class="wm-stick-ring">
+            <div id="stickKnob" class="wm-stick-knob"></div>
+          </div>
+          <span class="wm-control-hint">Steer</span>
+        </div>
+
+        <div class="wm-boost-wrap">
+          <div class="wm-boost-bar" aria-hidden="true">
+            <div id="boostFill" class="wm-boost-fill"></div>
+          </div>
+          <button id="boostBtn" type="button" class="wm-boost-btn" aria-label="Boost thruster">
+            <span>BOOST</span>
+          </button>
+          <span class="wm-control-hint">Space / Hold</span>
+        </div>
+      </div>
+
+      <!-- CENTER MODAL OVERLAY (TITLE / TRAINING / BRIEFING / FINAL VERDICT) -->
+      <section id="overlay" class="wm-overlay" aria-labelledby="overlayTitle">
+        <div class="wm-modal">
+          <div class="wm-modal-head">
+            <img
+              src="../../assets/character/avatar-256.png"
+              alt="Billy Loops"
+              width="52"
+              height="52"
+              class="wm-modal-avatar"
+            />
+            <div>
+              <span id="overlayEyebrow" class="wm-eyebrow">Billy Loops 3D Original · Imitation Learning</span>
+              <h1 id="overlayTitle" class="wm-title">Wingman AI</h1>
+            </div>
+          </div>
+
+          <p id="overlayDesc" class="wm-desc">
+            Fly a glowing neon canyon while a real neural network watches your moves, flies solo into a surprise crosswind, learns from your coaching, and races you head-to-head.
+          </p>
+
+          <!-- Dynamic Phase Content (Training Curve, Solo Report, or Race Verdict) -->
+          <div id="overlayStats" class="wm-stats" hidden></div>
+          <canvas id="lossCanvas" class="wm-loss-canvas" width="380" height="84" hidden aria-label="Neural training loss curve"></canvas>
+
+          <div id="overlayTips" class="wm-tips">
+            <span><strong>Desktop:</strong> WASD / Arrows or drag + Space to boost</span>
+            <span><strong>Phone:</strong> Drag thumbstick + Hold Boost</span>
+          </div>
+
+          <div id="overlayActions" class="wm-actions">
+            <button id="primaryBtn" type="button" class="wm-btn primary">Launch Stage 1 · Teach Wingman</button>
+            <button id="secondaryBtn" type="button" class="wm-btn" hidden>Skip to Race</button>
+            <button id="tertiaryBtn" type="button" class="wm-btn" hidden>Save Score Card</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="wm-toast" role="status" aria-live="polite"></div>
+    <script type="module" src="./main.js?v=1"></script>
+  </body>
+</html>
