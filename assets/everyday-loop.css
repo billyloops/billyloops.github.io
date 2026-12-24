@@ -233,6 +233,7 @@ header#top.el-nav {
 .el-nav-links a {
   padding: 6px 11px;
   border-radius: 9px;
+  white-space: nowrap;
   transition: background 0.15s ease, color 0.15s ease;
 }
 
@@ -2525,6 +2526,7 @@ dialog.el-dialog::backdrop {
   display: flex;
   flex-direction: column;
   gap: 18px;
+  scroll-margin-top: 80px;
 }
 
 @media (min-width: 768px) {
