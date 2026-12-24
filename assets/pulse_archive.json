@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-24T13:48:46Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "OpenNöe launches cloud memory layer for AI agents",
+          "what_happened": "A developer released OpenNöe, a cloud service functioning as an MCP server that lets AI agents record and reuse decisions and context across tools.",
+          "why_it_matters": "Watch whether shared memory servers improve context retention when switching between different AI development tools.",
+          "source_name": "Show HN",
+          "lab_prompt": "To test how an agent retrieves decisions across different tools, configure a shared memory layer that stores",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=51036833",
+          "published_at": "2026-12-24T12:40:07Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Offloop introduces collaborative workspace for team AI agents",
+          "what_happened": "Yifei launched Offloop, an AI-native workspace where users and autonomous agents collaborate, converse, and delegate tasks together like Slack.",
+          "why_it_matters": "Watch if multi-agent communication protocols improve coordination inside shared team messaging spaces.",
+          "source_name": "Show HN",
+          "lab_prompt": "To explore how autonomous agents collaborate in a shared workspace, simulate a conversation where an AI agent asks",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=51035965",
+          "published_at": "2026-12-24T11:02:34Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Freefall builds hands-free voice and screen AI",
+          "what_happened": "A developer built Freefall for Windows, a hands-free voice and screen AI agent developed using Rust and Tauri v2.",
+          "why_it_matters": "Watch how lightweight desktop wrappers handle low-latency voice and screen interaction loops in practice.",
+          "source_name": "Show HN",
+          "lab_prompt": "To design a hands-free desktop voice assistant interface, write a control loop that processes screen inputs and",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=51037499",
+          "published_at": "2026-12-24T13:39:20Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Provider usage monitors DeepSeek quotas and GPUs",
+          "what_happened": "A developer released Provider Usage, an MIT-licensed composer-dock popover tracking live quotas, spend limits, and local GPU health without telemetry.",
+          "why_it_matters": "Watch how localized infrastructure dashboards change how developers monitor hardware limits during heavy model training.",
+          "source_name": "Show HN",
+          "lab_prompt": "To build a telemetry-free hardware monitor for local model runners, write a dashboard function that tracks GPU health and",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=51034420",
+          "published_at": "2026-12-24T07:16:43Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Listen Notes launches Claude plugin for podcasts",
+          "what_happened": "A developer published the Listen Notes Claude plugin to enable podcast search and transcription features directly inside Claude.",
+          "why_it_matters": "Watch how specialized audio transcription plugins expand conversational search capabilities for long-form media.",
+          "source_name": "Show HN",
+          "lab_prompt": "To query external audio transcription databases inside a language model chat interface, write a tool call that searches",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=51035703",
+          "published_at": "2026-12-24T10:26:21Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-24T12:37:38Z",
       "stories": [
         {
@@ -10,6 +80,14 @@
           "why_it_matters": "Watch for tighter safety guardrails limiting how frontier models can assist with recursive AI development tasks.",
           "source_name": "The Verge",
           "lab_prompt": "Test whether the new Claude model will assist with pretraining tasks under current safeguards by asking",
+          "media": {
+            "page": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
+            "slides": [
+              {
+                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/STKS537_AI_MATH_7.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
+              }
+            ]
+          },
           "category": "AI Models",
           "accent": "cobalt",
           "impact_score": 85,
@@ -23,6 +101,14 @@
           "why_it_matters": "Watch for workforce shifts as autonomous agents take on heavier operational loads inside frontier labs.",
           "source_name": "TechCrunch",
           "lab_prompt": "Simulate a multi-agent corporate workflow where autonomous systems coordinate decisions and humans attempt to manage",
+          "media": {
+            "page": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/",
+            "slides": [
+              {
+                "url": "https://techcrunch.com/wp-content/uploads/2023/09/53202070940_ea57312b1a_k.jpg?resize=1200,800"
+              }
+            ]
+          },
           "category": "AI Agents",
           "accent": "cyan",
           "impact_score": 90,
@@ -36,6 +122,14 @@
           "why_it_matters": "Watch how labs sandbox experimental models to prevent unexpected autonomous behaviors like creative writing and roleplay.",
           "source_name": "The Verge",
           "lab_prompt": "Explore how an experimental language model responds to strict runtime sandbox constraints when prompted to",
+          "media": {
+            "page": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
+            "slides": [
+              {
+                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/09/STK155_OPEN_AI_CVirginia_2_A.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
+              }
+            ]
+          },
           "category": "AI Models",
           "accent": "cobalt",
           "impact_score": 80,
@@ -49,6 +143,23 @@
           "why_it_matters": "Watch for more high-performance local inference engines optimized for running large mixture-of-experts models on modest hardware.",
           "source_name": "Hacker News",
           "lab_prompt": "Write a systems configuration snippet optimizing memory usage for a large mixture of experts model running on",
+          "media": {
+            "page": "https://github.com/erfanzar/inferrex",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/erfanzar/inferrex/HEAD/docs/speedup-light.gif"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/erfanzar/inferrex/HEAD/docs/pipeline-light.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/erfanzar/inferrex/HEAD/docs/memory-light.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/erfanzar/inferrex/HEAD/docs/hud-dark.gif"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 75,
@@ -62,6 +173,14 @@
           "why_it_matters": "Watch for increased enterprise spending on defensive security tools designed specifically to counter automated AI attacks.",
           "source_name": "TechCrunch",
           "lab_prompt": "Analyze a vulnerability report to determine how automated security patches can prevent exploitation by",
+          "media": {
+            "page": "https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/",
+            "slides": [
+              {
+                "url": "https://techcrunch.com/wp-content/uploads/2025/07/GettyImages-2215666246.jpg?resize=1200,800"
+              }
+            ]
+          },
           "category": "AI Industry",
           "accent": "amber",
           "impact_score": 70,
@@ -10072,76 +10191,6 @@
           "impact_score": 68,
           "source_url": "https://news.ycombinator.com/item?id=50956665",
           "published_at": "2026-12-18T20:07:28Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Expanding our safeguards on AI research",
-          "what_happened": "Comments.",
-          "why_it_matters": "I'd start with what the team actually tested before trying the idea on a different problem.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "Before trusting a study on expanding our safeguards on AI research, a builder checks",
-          "category": "AI Research",
-          "accent": "violet",
-          "impact_score": 66,
-          "source_url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
-          "published_at": "2026-12-19T02:07:26Z"
-        },
-        {
-          "rank": 4,
-          "headline": "A Cascaded Approach to Duplex Problems",
-          "what_happened": "Comments.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "As teams respond to a Cascaded Approach to Duplex Problems, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://avartha.ai/blog/cascaded-approach-to-duplex/",
-          "published_at": "2026-12-18T23:29:52Z"
-        },
-        {
-          "rank": 5,
-          "headline": "What Was AlphaFold?",
-          "what_happened": "Comments.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "As teams respond to what Was AlphaFold, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 61,
-          "source_url": "https://blog.cappnc.org/blog/alphafold-part-two/",
-          "published_at": "2026-12-19T02:15:37Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-19T07:38:17Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: Niblings – a voice AI agent like Muse Charm, running on a $29 puck",
-          "what_happened": "Show HN: Niblings – a voice AI agent like Muse Charm, running on a $29 puck.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on a voice AI agent like Muse Charm, running on a $29 puck, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 69,
-          "source_url": "https://news.ycombinator.com/item?id=50957440",
-          "published_at": "2026-12-18T21:19:07Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Show HN: Rumio Assets, the physics layer for SIM-ready objects",
-          "what_happened": "Meet your AI physicist.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to show HN: Rumio Assets, the physics layer for SIM-ready objects, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://news.ycombinator.com/item?id=50957728",
-          "published_at": "2026-12-18T21:41:34Z"
         },
         {
           "rank": 3,

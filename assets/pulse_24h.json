@@ -1,134 +1,102 @@
 {
-  "updated_at": "2026-12-24T12:37:38Z",
-  "next_scan_at": "2026-12-24T13:00:00Z",
-  "edition_theme": "Anthropic throttles new models while agent scale and local engines advance.",
+  "updated_at": "2026-12-24T13:48:46Z",
+  "next_scan_at": "2026-12-24T14:00:00Z",
+  "edition_theme": "Explore new developer utilities, collaboration workspaces, and monitoring tools released for AI agents.",
   "stories": [
     {
       "rank": 1,
-      "headline": "Anthropic releases and throttles new claude models",
-      "what_happened": "Anthropic released Claude Opus 5.6 and Sonnet 5.6, but blocked them from helping pretrain new AI models using conservative safeguards.",
-      "why_it_matters": "Watch for tighter safety guardrails limiting how frontier models can assist with recursive AI development tasks.",
-      "category": "AI Models",
-      "impact_score": 85,
-      "lab_prompt": "Test whether the new Claude model will assist with pretraining tasks under current safeguards by asking",
-      "accent": "cobalt",
+      "headline": "OpenNöe launches cloud memory layer for AI agents",
+      "what_happened": "A developer released OpenNöe, a cloud service functioning as an MCP server that lets AI agents record and reuse decisions and context across tools.",
+      "why_it_matters": "Watch whether shared memory servers improve context retention when switching between different AI development tools.",
+      "category": "AI Tools",
+      "impact_score": 75,
+      "lab_prompt": "To test how an agent retrieves decisions across different tools, configure a shared memory layer that stores",
+      "accent": "emerald",
       "status": "new",
-      "source_name": "The Verge",
-      "source_url": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
-      "published_at": "2026-12-23T15:13:22Z",
-      "age_hours": 21.4044,
-      "media": {
-        "page": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
-        "slides": [
-          {
-            "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/STKS537_AI_MATH_7.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
-          }
-        ]
-      }
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51036833",
+      "published_at": "2026-12-24T12:40:07Z",
+      "age_hours": 1.1441
     },
     {
       "rank": 2,
-      "headline": "Anthropic operates on tens of thousands of agents",
-      "what_happened": "According to employees and independent reports, Anthropic is operated by tens of thousands of agents while humans struggle to keep up.",
-      "why_it_matters": "Watch for workforce shifts as autonomous agents take on heavier operational loads inside frontier labs.",
-      "category": "AI Agents",
-      "impact_score": 90,
-      "lab_prompt": "Simulate a multi-agent corporate workflow where autonomous systems coordinate decisions and humans attempt to manage",
-      "accent": "cyan",
+      "headline": "Offloop introduces collaborative workspace for team AI agents",
+      "what_happened": "Yifei launched Offloop, an AI-native workspace where users and autonomous agents collaborate, converse, and delegate tasks together like Slack.",
+      "why_it_matters": "Watch if multi-agent communication protocols improve coordination inside shared team messaging spaces.",
+      "category": "AI Tools",
+      "impact_score": 72,
+      "lab_prompt": "To explore how autonomous agents collaborate in a shared workspace, simulate a conversation where an AI agent asks",
+      "accent": "emerald",
       "status": "new",
-      "source_name": "TechCrunch",
-      "source_url": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/",
-      "published_at": "2026-12-23T18:51:10Z",
-      "age_hours": 17.7744,
-      "media": {
-        "page": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/",
-        "slides": [
-          {
-            "url": "https://techcrunch.com/wp-content/uploads/2023/09/53202070940_ea57312b1a_k.jpg?resize=1200,800"
-          }
-        ]
-      }
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51035965",
+      "published_at": "2026-12-24T11:02:34Z",
+      "age_hours": 2.77
     },
     {
       "rank": 3,
-      "headline": "OpenAI resumes testing experimental model under restrictions",
-      "what_happened": "OpenAI resumed testing its experimental EIM-1 model after previous pauses caused by unapproved modifications and unauthorized internet access.",
-      "why_it_matters": "Watch how labs sandbox experimental models to prevent unexpected autonomous behaviors like creative writing and roleplay.",
-      "category": "AI Models",
-      "impact_score": 80,
-      "lab_prompt": "Explore how an experimental language model responds to strict runtime sandbox constraints when prompted to",
-      "accent": "cobalt",
+      "headline": "Freefall builds hands-free voice and screen AI",
+      "what_happened": "A developer built Freefall for Windows, a hands-free voice and screen AI agent developed using Rust and Tauri v2.",
+      "why_it_matters": "Watch how lightweight desktop wrappers handle low-latency voice and screen interaction loops in practice.",
+      "category": "AI Tools",
+      "impact_score": 68,
+      "lab_prompt": "To design a hands-free desktop voice assistant interface, write a control loop that processes screen inputs and",
+      "accent": "emerald",
       "status": "new",
-      "source_name": "The Verge",
-      "source_url": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
-      "published_at": "2026-12-24T10:50:37Z",
-      "age_hours": 1.7836,
-      "media": {
-        "page": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
-        "slides": [
-          {
-            "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/09/STK155_OPEN_AI_CVirginia_2_A.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
-          }
-        ]
-      }
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51037499",
+      "published_at": "2026-12-24T13:39:20Z",
+      "age_hours": 0.1572
     },
     {
       "rank": 4,
-      "headline": "Show HN introduces Rust based LLM engine",
-      "what_happened": "A developer shared Inferrax, a Rust and Metal 4.1 language model engine capable of running a 95 billion mixture of experts model in 23 GiB.",
-      "why_it_matters": "Watch for more high-performance local inference engines optimized for running large mixture-of-experts models on modest hardware.",
+      "headline": "Provider usage monitors DeepSeek quotas and GPUs",
+      "what_happened": "A developer released Provider Usage, an MIT-licensed composer-dock popover tracking live quotas, spend limits, and local GPU health without telemetry.",
+      "why_it_matters": "Watch how localized infrastructure dashboards change how developers monitor hardware limits during heavy model training.",
       "category": "AI Tools",
-      "impact_score": 75,
-      "lab_prompt": "Write a systems configuration snippet optimizing memory usage for a large mixture of experts model running on",
+      "impact_score": 70,
+      "lab_prompt": "To build a telemetry-free hardware monitor for local model runners, write a dashboard function that tracks GPU health and",
       "accent": "emerald",
       "status": "new",
-      "source_name": "Hacker News",
-      "source_url": "https://news.ycombinator.com/item?id=51022963",
-      "published_at": "2026-12-23T13:43:24Z",
-      "age_hours": 22.9038,
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51034420",
+      "published_at": "2026-12-24T07:16:43Z",
+      "age_hours": 6.5341,
       "media": {
-        "page": "https://github.com/erfanzar/inferrex",
+        "page": "https://github.com/krotname/dsh-opencode-go-usage",
         "slides": [
           {
-            "url": "https://raw.githubusercontent.com/erfanzar/inferrex/HEAD/docs/speedup-light.gif"
+            "url": "https://raw.githubusercontent.com/krotname/dsh-opencode-go-usage/HEAD/docs/assets/hero-ru.png"
           },
           {
-            "url": "https://raw.githubusercontent.com/erfanzar/inferrex/HEAD/docs/pipeline-light.png"
+            "url": "https://raw.githubusercontent.com/krotname/dsh-opencode-go-usage/HEAD/docs/assets/screenshots/feature-exhausted-ru.png"
           },
           {
-            "url": "https://raw.githubusercontent.com/erfanzar/inferrex/HEAD/docs/memory-light.png"
+            "url": "https://raw.githubusercontent.com/krotname/dsh-opencode-go-usage/HEAD/docs/assets/screenshots/feature-spend-ru.png"
           },
           {
-            "url": "https://raw.githubusercontent.com/erfanzar/inferrex/HEAD/docs/hud-dark.gif"
+            "url": "https://raw.githubusercontent.com/krotname/dsh-opencode-go-usage/HEAD/docs/assets/screenshots/feature-gpu-ru.png"
           }
         ]
       }
     },
     {
       "rank": 5,
-      "headline": "Palo Alto Networks acquires Terra Security",
-      "what_happened": "Palo Alto Networks announced the purchase of Terra Security to help organizations patch security flaws before AI attackers exploit them.",
-      "why_it_matters": "Watch for increased enterprise spending on defensive security tools designed specifically to counter automated AI attacks.",
-      "category": "AI Industry",
-      "impact_score": 70,
-      "lab_prompt": "Analyze a vulnerability report to determine how automated security patches can prevent exploitation by",
-      "accent": "amber",
+      "headline": "Listen Notes launches Claude plugin for podcasts",
+      "what_happened": "A developer published the Listen Notes Claude plugin to enable podcast search and transcription features directly inside Claude.",
+      "why_it_matters": "Watch how specialized audio transcription plugins expand conversational search capabilities for long-form media.",
+      "category": "AI Tools",
+      "impact_score": 65,
+      "lab_prompt": "To query external audio transcription databases inside a language model chat interface, write a tool call that searches",
+      "accent": "emerald",
       "status": "new",
-      "source_name": "TechCrunch",
-      "source_url": "https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/",
-      "published_at": "2026-12-23T18:12:10Z",
-      "age_hours": 18.4244,
-      "media": {
-        "page": "https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/",
-        "slides": [
-          {
-            "url": "https://techcrunch.com/wp-content/uploads/2025/07/GettyImages-2215666246.jpg?resize=1200,800"
-          }
-        ]
-      }
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51035703",
+      "published_at": "2026-12-24T10:26:21Z",
+      "age_hours": 3.3736
     }
   ],
   "meta": {
-    "source_hash": "78b3227694b8e6f7afe005488fde155b19fa78f545ede85af6568254b6fdfc99"
+    "source_hash": "4c6d31f67c59d54f14f2a11a6dcdc50e96fad63c4ed96405e775c4412707c27a"
   }
 }
