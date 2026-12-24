@@ -5,7 +5,7 @@ import { readReplay } from './discovery-link.js?v=paired1';
 import { initLabShare, syncLabShareLinks } from './lab-share.js?v=paired1';
 import { initPalette } from './cmd-palette.js?v=wave2';
 import { initSignalArchive, publicSource } from './signal-archive.js';
-import { initPulse } from './ai-pulse.js?v=wave1b';
+import { initPulse } from './ai-pulse.js?v=covers1';
 
 import { initStudio } from './studio.js?v=animatedhero1';
 import { initEverydayLoop } from './everyday-loop.js?v=real1';

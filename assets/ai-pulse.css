@@ -60,9 +60,11 @@
   box-shadow:0 20px 46px #0003;
 }
 #pulseCover::after{content:'';position:absolute;inset:0;border:1px solid #ffffff26;border-radius:inherit;pointer-events:none}
-#pulseArtwork,.pulse-vignette{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;z-index:-2}
-#pulse[data-motion=on] #pulseArtwork{animation:float-cover 17s ease-in-out infinite alternate;transform-origin:57% 32%}
-#pulse[data-in-view=false] #pulseArtwork{animation-play-state:paused}
+#pulseArtwork,#pulseArtworkImg,.pulse-vignette{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;z-index:-2}
+#pulseArtworkImg{opacity:0;transition:opacity .28s ease-out;background:#081523}
+#pulseArtworkImg.loaded{opacity:1}
+#pulse[data-motion=on] #pulseArtwork,#pulse[data-motion=on] #pulseArtworkImg{animation:float-cover 17s ease-in-out infinite alternate;transform-origin:57% 32%}
+#pulse[data-in-view=false] #pulseArtwork,#pulse[data-in-view=false] #pulseArtworkImg{animation-play-state:paused}
 @keyframes float-cover{to{transform:scale(1.068) translate(-1%,.5%)}}
 .pulse-vignette{z-index:-1;background:linear-gradient(180deg,#03071250,transparent 21%,#02041410 34%,#050816b8 60%,#060a16fa 94%),linear-gradient(45deg,#03061188,transparent 65%)}
 .pulse-cover-heading{padding:22px 26px;gap:10px}
@@ -172,7 +174,7 @@
  #pulseMapToggle{font-size:0;gap:0;padding:0;width:40px;min-height:40px;background:#ffffff09;border-radius:50%}
  #pulseMapToggle svg{width:21px;height:21px}
  #pulseCover{aspect-ratio:auto;min-height:clamp(392px,106vw,505px);border-radius:18px}
- #pulseArtwork{object-position:59% 0%;height:80%}
+ #pulseArtwork,#pulseArtworkImg{object-position:50% 22%;height:80%}
  .pulse-vignette{background:linear-gradient(180deg,#03071238,transparent 23%,#06091733 36%,#060a16da 60%,#060a16 80%)}
  .pulse-cover-heading{padding:13px}
  #pulseMedia,.pulse-position{font-size:12px;min-height:38px;padding-inline:11px}

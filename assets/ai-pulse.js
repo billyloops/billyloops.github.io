@@ -128,6 +128,12 @@ function readStories(items, scanned) {
   return stories.sort((a, b) => a.rank - b.rank);
 }
 
+const LOCAL_COVER = /^assets\/pulse-thumbs\/[a-f0-9]{8,20}-(?:src|ai)\.webp$/i;
+function localCover(story) {
+  const path = typeof story?.cover_image === 'string' ? story.cover_image.trim() : '';
+  return LOCAL_COVER.test(path) ? path : '';
+}
+
 export function initPulse({openArchive, openLab, motionAllowed, isCovered, playSound, showToast, playEffect}) {
   const section = document.getElementById('pulse');
   // Only this fixed template is HTML. Feed text is always written as text.
@@ -158,6 +164,7 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
         <article id="pulseSpotlight" aria-labelledby="pulseHeadline">
           <div id="pulseCover">
             <canvas id="pulseArtwork" aria-hidden="true"></canvas>
+            <img id="pulseArtworkImg" alt="" decoding="async" hidden />
             <div class="pulse-vignette"></div>
             <div class="pulse-cover-heading">
               <span class="pulse-position" id="pulseRank"></span>
@@ -227,7 +234,7 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
   const cardBtn = byId('pulseCardBtn'), shareXLink = byId('pulseShareX');
   const refreshWave = oscilloscope(byId('pulseWave'), () => motionAllowed() && !isCovered() && !document.hidden);
   const viewer = mediaViewer(byId('pulseMedia'), stopBriefing);
-  const art = byId('pulseArtwork'), tracks = byId('pulseTracks'), map = byId('pulseMap');
+  const art = byId('pulseArtwork'), artImg = byId('pulseArtworkImg'), tracks = byId('pulseTracks'), map = byId('pulseMap');
   const mapToggle = byId('pulseMapToggle');
   mapToggle.onclick = () => {
     stopBriefing();
@@ -454,10 +461,33 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
   },{rootMargin:'580px'});
   proximity.observe(section);
   function paintFeature(story){
-    const key=story.source_url+' '+story.headline;
+    const coverSrc=localCover(story);
+    const key=story.source_url+' '+story.headline+' '+coverSrc;
     if (art.dataset.key===key)return;
     drawCover(art,story);
     art.dataset.key=key;
+    if (artImg) {
+      artImg.dataset.key=key;
+      if (coverSrc) {
+        artImg.hidden=false;
+        artImg.classList.remove('loaded');
+        artImg.onload=()=>{
+          if (artImg.dataset.key===key) artImg.classList.add('loaded');
+        };
+        artImg.onerror=()=>{
+          if (artImg.dataset.key===key) {
+            artImg.hidden=true;
+            artImg.classList.remove('loaded');
+          }
+        };
+        artImg.src=coverSrc;
+        if (artImg.complete && artImg.naturalWidth > 0) artImg.classList.add('loaded');
+      } else {
+        artImg.hidden=true;
+        artImg.classList.remove('loaded');
+        artImg.removeAttribute('src');
+      }
+    }
     if(motionAllowed())art.animate?.([{opacity:.55,scale:'1.05'},{opacity:1,scale:'1'}],{duration:460,easing:'ease-out'});
   }
   function applySpotlight(story) {
@@ -532,10 +562,11 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
     cardBtn.disabled=true;
     try {
       paintFeature(activeStory);
+      const exportArtwork = artImg && !artImg.hidden && artImg.complete && artImg.naturalWidth > 0 ? artImg : art;
       await downloadPulseCard({
         story: activeStory,
         scanLabel: scan.textContent !== '—' ? scan.textContent : '',
-        artwork: art
+        artwork: exportArtwork
       });
 
       showToast?.('Downloaded 1200×675 Pulse X card');
@@ -572,9 +603,28 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
       card.dataset.rank = String(story.rank);
       card.dataset.accent = story.accent;
       card.setAttribute('aria-controls', 'pulseSpotlight');
-      const thumb = el('canvas', 'pulse-thumb');
-      thumb.setAttribute('aria-hidden','true');
-      if (nearby) {drawCover(thumb,story,true);thumb.dataset.painted="true";}
+      const coverSrc = localCover(story);
+      let thumb;
+      if (coverSrc) {
+        thumb = el('img', 'pulse-thumb');
+        thumb.alt = '';
+        thumb.width = 288;
+        thumb.height = 208;
+        thumb.loading = 'lazy';
+        thumb.decoding = 'async';
+        thumb.src = coverSrc;
+        thumb.onerror = () => {
+          const fallback = el('canvas', 'pulse-thumb');
+          fallback.setAttribute('aria-hidden', 'true');
+          drawCover(fallback, story, true);
+          fallback.dataset.painted = 'true';
+          thumb.replaceWith(fallback);
+        };
+      } else {
+        thumb = el('canvas', 'pulse-thumb');
+        thumb.setAttribute('aria-hidden','true');
+        if (nearby) {drawCover(thumb,story,true);thumb.dataset.painted="true";}
+      }
       const body = el('span','pulse-row-text'), label = el('span','pulse-card-meta');
       label.append(el('span','',story.category.replace(/^AI /,'')),el('time'));
       label.lastChild.dateTime = story.published_at;
@@ -730,7 +780,7 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
     live = all.filter(story => story.published <= now && now - story.published < DAY);
     for (const story of live) story.age_hours = (now - story.published) / HOUR;
     // Age changes every minute. Do not rebuild the reader or stop playback for a clock tick.
-    const signature = JSON.stringify([scannedAt, loadFailed, live.map(s=>[s.rank,s.source_url,s.headline,s.media])]);
+    const signature = JSON.stringify([scannedAt, loadFailed, live.map(s=>[s.rank,s.source_url,s.headline,s.media,s.cover_image])]);
     if (signature !== fingerprint) {
       stopBriefing();
       fingerprint = signature;

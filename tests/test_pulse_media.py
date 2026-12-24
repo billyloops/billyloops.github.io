@@ -50,3 +50,155 @@ class PulseMediaTests(unittest.TestCase):
         self.assertEqual(enriched["stories"][1].pop("media")["slides"][0]["url"],
                          "https://openai.com/example.png")
         self.assertEqual(enriched, scan)
+
+    def test_hybrid_covers_source_cache_gemini_fallback_prune_and_ssrf(self):
+        import base64
+        import struct
+        import zlib
+
+        def make_png(w=640, h=420, color=(40, 180, 220)):
+            def chunk(kind, data):
+                return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data) & 0xFFFFFFFF)
+
+            r0, g0, b0 = color
+            rows = bytearray()
+            for y in range(h):
+                rows.append(0)
+                for x in range(w):
+                    rows.extend(((r0 + x * 3 + y) & 255, (g0 + (x ^ y) * 5) & 255, (b0 + y * 7) & 255))
+            raw = zlib.compress(bytes(rows), level=1)
+            ihdr = struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0)
+            return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", ihdr) + chunk(b"IDAT", raw) + chunk(b"IEND", b"")
+
+        good_png = make_png(640, 420)
+        tiny_png = make_png(64, 64)
+        gemini_png = make_png(1024, 680, (120, 80, 240))
+
+        # SSRF checks block localhost, private IPs, and non-https URLs.
+        self.assertFalse(media.is_safe_public_url("http://example.com/a.png"))
+        self.assertFalse(media.is_safe_public_url("https://127.0.0.1/a.png"))
+        self.assertFalse(media.is_safe_public_url("https://169.254.169.254/latest/meta-data/"))
+        self.assertFalse(media.is_safe_public_url("https://localhost/a.png"))
+        self.assertFalse(media.is_safe_public_url("https://10.0.0.1/a.png"))
+
+        # Verify Gemini image generation sends x-goog-api-key header only and 3:2 response_format.
+        captured = {}
+
+        class FakeResp:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+            def read(self):
+                return json.dumps({
+                    "steps": [{
+                        "type": "model_output",
+                        "content": [{
+                            "type": "image",
+                            "mime_type": "image/png",
+                            "data": base64.b64encode(gemini_png).decode("ascii"),
+                        }],
+                    }]
+                }).encode("utf-8")
+
+        class FakeOpener:
+            def open(self, req, timeout=0):
+                captured["url"] = req.full_url
+                captured["headers"] = {k.lower(): v for k, v in req.header_items()}
+                captured["body"] = json.loads(req.data.decode("utf-8"))
+                return FakeResp()
+
+        with patch.object(media, "build_opener", return_value=FakeOpener()):
+            gen = media.generate_story_illustration(
+                "AIzaFakeImageKey1234567890",
+                {"headline": "Local voice agent runs on Windows", "what_happened": "Built in Rust.", "accent": "emerald"},
+            )
+        self.assertIsNotNone(gen)
+        self.assertEqual(gen[0], gemini_png)
+        self.assertNotIn("AIzaFakeImageKey", captured["url"])
+        self.assertEqual(captured["headers"].get("x-goog-api-key"), "AIzaFakeImageKey1234567890")
+        self.assertEqual(captured["body"]["model"], "gemini-3.1-flash-lite-image")
+        self.assertEqual(captured["body"]["response_format"], {"type": "image", "aspect_ratio": "3:2", "image_size": "1K"})
+
+        # Verify hybrid enrich_covers: story 1 uses real source image, story 2 rejects tiny icon and uses Gemini fallback,
+        # stale thumbs are pruned, and second run reuses cached WebP without network/API calls.
+        scan = {
+            "updated_at": "2026-12-24T15:00:00Z",
+            "stories": [
+                {
+                    "rank": 1,
+                    "headline": "Forge Node ships smart home hub",
+                    "what_happened": "Local automation hub.",
+                    "source_url": "https://example.org/story-1",
+                    "accent": "emerald",
+                    "media": {"page": "https://github.com/a/b", "slides": [{"url": "https://example.org/banner.png"}]},
+                },
+                {
+                    "rank": 2,
+                    "headline": "Tiny icon story falls back to Gemini",
+                    "what_happened": "Only has a 64px icon.",
+                    "source_url": "https://example.org/story-2",
+                    "accent": "cyan",
+                    "media": {"page": "https://github.com/c/d", "slides": [{"url": "https://example.org/small.png"}]},
+                },
+            ],
+        }
+        fetch_calls = []
+        gen_calls = []
+
+        def fake_fetch(url):
+            fetch_calls.append(url)
+            if url.endswith("banner.png"):
+                return (good_png, "image/png")
+            return (tiny_png, "image/png")
+
+        def fake_gen(story):
+            gen_calls.append(story["source_url"])
+            return (gemini_png, "image/png")
+
+        with tempfile.TemporaryDirectory() as folder:
+            base = Path(folder)
+            feed = base / "pulse_24h.json"
+            thumbs = base / "pulse-thumbs"
+            thumbs.mkdir()
+            stale = thumbs / "deadbeef0000-src.webp"
+            stale.write_bytes(b"RIFF" + b"\x00" * 2048)
+            feed.write_text(json.dumps(scan), encoding="utf-8")
+
+            with patch.object(media, "_resolve_story_page", return_value=""):
+                wrote = media.enrich_covers(
+                    feed,
+                    thumbs_dir=thumbs,
+                    api_key="test-key",
+                    fetch_image=fake_fetch,
+                    generate_image=fake_gen,
+                )
+            self.assertTrue(wrote)
+            self.assertFalse(stale.exists())
+            updated = json.loads(feed.read_text(encoding="utf-8"))
+            self.assertTrue(updated["stories"][0]["cover_image"].endswith("-src.webp"))
+            self.assertEqual(updated["stories"][0]["cover_kind"], "source")
+            self.assertTrue(updated["stories"][1]["cover_image"].endswith("-ai.webp"))
+            self.assertEqual(updated["stories"][1]["cover_kind"], "editorial")
+            self.assertEqual(len(gen_calls), 1)
+
+            # Second run after pulse_curate rewrites pulse_24h.json reuses cached WebPs with 0 network/API calls.
+            feed.write_text(json.dumps(scan), encoding="utf-8")
+            fetch_calls.clear()
+            gen_calls.clear()
+            with patch.object(media, "_resolve_story_page", return_value=""):
+                media.enrich_covers(
+                    feed,
+                    thumbs_dir=thumbs,
+                    api_key="test-key",
+                    fetch_image=fake_fetch,
+                    generate_image=fake_gen,
+                )
+            self.assertEqual(fetch_calls, [])
+            self.assertEqual(gen_calls, [])
+            relinked = json.loads(feed.read_text(encoding="utf-8"))
+            self.assertEqual(relinked["stories"][0]["cover_image"], updated["stories"][0]["cover_image"])
+            self.assertEqual(relinked["stories"][1]["cover_image"], updated["stories"][1]["cover_image"])
+

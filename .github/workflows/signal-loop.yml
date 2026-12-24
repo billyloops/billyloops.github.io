@@ -29,6 +29,11 @@ on:
         required: false
         type: boolean
         default: false
+      media_only:
+        description: 'Only refresh AI Pulse story cover images (real source images + Gemini fallback)'
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -53,7 +58,7 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Ensure ffmpeg is available for Daily Loop MP3 encoding
+      - name: Ensure ffmpeg is available for audio & WebP encoding
         run: |
           if ! command -v ffmpeg >/dev/null 2>&1; then
             sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
@@ -64,6 +69,7 @@ jobs:
         run: python -B -m unittest discover -s tests -p 'test_*.py'
 
       - name: Curate Current Signal, 24h AI Pulse & Daily Audio Loop
+        if: ${{ github.event.inputs.media_only != true }}
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           SCOUT_JSON: ${{ github.event.inputs.scout_json || '' }}
@@ -86,15 +92,29 @@ jobs:
           fi
           python -B scripts/signal_loop.py "${args[@]}"
 
-      - name: Discover optional article images and videos for new editions
+      - name: Discover article images and generate fallback AI Pulse covers
         continue-on-error: true
-        timeout-minutes: 1
+        timeout-minutes: 3
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MEDIA_ONLY: ${{ github.event.inputs.media_only || 'false' }}
+          TTS_ONLY: ${{ github.event.inputs.tts_only || 'false' }}
         run: |
-          if ! git diff --quiet -- assets/pulse_24h.json; then
+          if [ "$TTS_ONLY" = "true" ]; then
+            exit 0
+          fi
+          needs_covers=$(python -B -c "
+          import json
+          from pathlib import Path
+          data = json.loads(Path('assets/pulse_24h.json').read_text(encoding='utf-8'))
+          missing = any(not s.get('cover_image') or not Path(s['cover_image']).is_file() for s in data.get('stories', [])[:5])
+          print('1' if missing else '0')
+          ")
+          if [ "$MEDIA_ONLY" = "true" ] || [ "$needs_covers" = "1" ] || ! git diff --quiet -- assets/pulse_24h.json; then
             python -B scripts/pulse_media.py
           fi
 
-      - name: Commit updated signal, daily audio & A2A beacon files
+      - name: Commit updated signal, daily audio, Pulse covers & A2A beacon files
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -104,11 +124,14 @@ jobs:
           if [ -f assets/daily_loop.mp3 ]; then
             git add assets/daily_loop.mp3
           fi
+          if [ -d assets/pulse-thumbs ]; then
+            git add -A assets/pulse-thumbs
+          fi
           if git diff --cached --quiet; then
             echo "No changes to commit."
             exit 0
           fi
-          git commit -m "chore(loop): refresh AI signal, 24h pulse and daily audio"
+          git commit -m "chore(loop): refresh AI signal, 24h pulse and media"
           git pull --rebase origin main
           git push origin main
           gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
