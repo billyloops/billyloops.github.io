@@ -1,137 +1,112 @@
 {
-  "updated_at": "2026-12-25T17:27:54Z",
-  "next_scan_at": "2026-12-25T18:00:00Z",
-  "edition_theme": "Explore new developer utilities for monitoring, routing tasks, and running Python safely across machines.",
+  "updated_at": "2026-12-25T18:31:12Z",
+  "next_scan_at": "2026-12-25T19:00:00Z",
+  "edition_theme": "Today's research explores scaling robot agents, benchmarking self-improving harnesses, and sandboxing code in Go.",
   "stories": [
     {
       "rank": 1,
-      "headline": "Monitor Windows AI activity with Rust and ETW",
-      "what_happened": "An open source project called Ephem offers a Windows AI agent monitor and panic switch built in Rust using ETW and WFP.",
-      "why_it_matters": "Watch for how developers securely oversee local Windows automation tasks without risking runaway system changes.",
-      "category": "AI Tools",
-      "impact_score": 65,
-      "lab_prompt": "Write a short Rust function that hooks into Windows event tracing to catch",
-      "accent": "emerald",
+      "category": "AI Agents",
+      "headline": "RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for…",
+      "what_happened": "Recent advances in robot-use agents (RUAs) show that vision-language models can learn manipulation via online reinforcement learning (RL) without costly teacher demonstrations.",
+      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+      "impact_score": 66,
+      "lab_prompt": "When an AI agent works on scaling Reinforcement Learning across Heterogeneous Simulators for, it still needs",
+      "accent": "cyan",
       "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51048426",
-      "published_at": "2026-12-25T11:30:14Z",
-      "age_hours": 5.9611,
-      "media": {
-        "page": "https://github.com/ZainYoussef/Ephem",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/ZainYoussef/Ephem/HEAD/assets/demo.gif"
-          }
-        ]
-      },
-      "cover_image": "assets/pulse-thumbs/751f4e85bdd3-ai.webp",
+      "source_name": "arXiv",
+      "source_url": "https://arxiv.org/abs/2612.41437v1",
+      "published_at": "2026-12-24T18:58:11Z",
+      "age_hours": 23.5502,
+      "cover_image": "assets/pulse-thumbs/98f16b913276-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 2,
-      "headline": "Manage coding agents remotely without setting up SSH",
-      "what_happened": "Mobaide is a free application designed to run AI coding agents across multiple local computers using a phone or browser.",
-      "why_it_matters": "Developers can trigger multi-computer workflows directly from mobile devices without maintaining public IP addresses.",
-      "category": "AI Tools",
-      "impact_score": 70,
-      "lab_prompt": "Explain how to route coding agent commands from a browser to a remote machine without",
-      "accent": "emerald",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51048820",
-      "published_at": "2026-12-25T12:30:32Z",
-      "age_hours": 4.9561,
+      "headline": "Benchmark recursive self-improvement for language model agent harnesses",
+      "what_happened": "A new paper introduced RSIBench to test if AI agents can improve their own open-source Pi harnesses using task trajectories across rounds.",
+      "why_it_matters": "Watch whether agent-driven harness updates yield generalizable performance gains on unseen tasks.",
+      "category": "AI Research",
+      "impact_score": 80,
+      "lab_prompt": "An AI agent revising its own harness using past task trajectories to improve performance on unseen benchmarks",
+      "accent": "violet",
+      "status": "new",
+      "source_name": "arXiv",
+      "source_url": "https://arxiv.org/abs/2612.41450v1",
+      "published_at": "2026-12-24T18:59:37Z",
+      "age_hours": 23.5263,
       "media": {
-        "page": "https://github.com/syrax90/mobaide",
+        "page": "https://arxiv.org/abs/2612.41450v1",
         "slides": [
           {
-            "url": "https://raw.githubusercontent.com/syrax90/mobaide/HEAD/central_server/static/site/img/og.png"
+            "url": "https://arxiv.org/html/2612.41450v1/asset01.png"
           },
           {
-            "url": "https://raw.githubusercontent.com/syrax90/mobaide/HEAD/central_server/static/site/img/google-play-badge.png"
+            "url": "https://arxiv.org/html/2612.41450v1/asset03.png"
           },
           {
-            "url": "https://raw.githubusercontent.com/syrax90/mobaide/HEAD/central_server/static/site/img/shot-android-chat.webp"
+            "url": "https://arxiv.org/html/2612.41450v1/asset04.png"
           },
           {
-            "url": "https://raw.githubusercontent.com/syrax90/mobaide/HEAD/central_server/static/site/img/shot-android-sessions.webp"
+            "url": "https://arxiv.org/html/2612.41450v1/asset05.png"
           }
         ]
       },
-      "cover_image": "assets/pulse-thumbs/29f10d7585b2-ai.webp",
+      "cover_image": "assets/pulse-thumbs/a766aacbb748-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 3,
-      "headline": "Transfer ongoing tasks between different coding assistants",
-      "what_happened": "Ravens is a free web tool that lets users pass active context between systems like Claude Code and Codex.",
-      "why_it_matters": "Practice shows fewer workflow interruptions when switching models mid-task by leveraging lightweight relay scripts.",
-      "category": "AI Tools",
-      "impact_score": 72,
-      "lab_prompt": "Draft a prompt that tells an AI assistant to export its current task state to",
-      "accent": "emerald",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51047293",
-      "published_at": "2026-12-25T08:06:54Z",
-      "age_hours": 9.35,
-      "cover_image": "assets/pulse-thumbs/8c424d9670de-ai.webp",
+      "headline": "Expose cross-carrier composition attacks in pluggable agent harnesses",
+      "what_happened": "A published paper revealed cross-carrier composition attacks where separate third-party components pass individual security reviews but violate security boundaries when combined.",
+      "why_it_matters": "Developers must watch for multi-component vulnerabilities when combining skills, memory, and model context protocol tools.",
+      "category": "AI Research",
+      "impact_score": 82,
+      "lab_prompt": "When two third-party agent components pass individual security reviews but violate safety boundaries when combined together in",
+      "accent": "violet",
+      "status": "new",
+      "source_name": "arXiv",
+      "source_url": "https://arxiv.org/abs/2612.41397v1",
+      "published_at": "2026-12-24T18:37:23Z",
+      "age_hours": 23.8969,
+      "cover_image": "assets/pulse-thumbs/e1315ca715a9-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 4,
-      "headline": "Inspect server metrics using a Model Context Protocol tool",
-      "what_happened": "Lightkeeper provides a Rust-based server monitoring and management interface equipped with built-in Model Context Protocol support.",
-      "why_it_matters": "Watch for how native Model Context Protocol integrations change how systems data is fed to assistants.",
-      "category": "AI Tools",
-      "impact_score": 68,
-      "lab_prompt": "Write a configuration snippet that connects an AI assistant to a server management tool via",
-      "accent": "emerald",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51048980",
-      "published_at": "2026-12-25T12:50:20Z",
-      "age_hours": 4.6261,
-      "media": {
-        "page": "https://github.com/kalaksi/lightkeeper/",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/kalaksi/lightkeeper/HEAD/doc/images/lightkeeper-overview.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/kalaksi/lightkeeper/HEAD/doc/images/lightkeeper-file-browser.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/kalaksi/lightkeeper/HEAD/doc/images/lightkeeper-charts.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/kalaksi/lightkeeper/HEAD/doc/images/lightkeeper-log-viewer.png"
-          }
-        ]
-      },
-      "cover_image": "assets/pulse-thumbs/b7b2839fdfbd-ai.webp",
+      "headline": "Manage sustained research workflows with multi-agent claim trees",
+      "what_happened": "Authors presented Ramulus, a multi-agent system that uses a program-maintained tree of claims to sustain long-term research across multiple agent sessions.",
+      "why_it_matters": "Watch how structured claim trees help multi-agent setups overcome session limits during complex tasks.",
+      "category": "AI Research",
+      "impact_score": 84,
+      "lab_prompt": "To maintain long-term research continuity across multiple agent sessions using a structured tree of claims,",
+      "accent": "violet",
+      "status": "new",
+      "source_name": "arXiv",
+      "source_url": "https://arxiv.org/abs/2612.41435v1",
+      "published_at": "2026-12-24T18:57:07Z",
+      "age_hours": 23.568,
+      "cover_image": "assets/pulse-thumbs/e290a2b72f7c-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 5,
-      "headline": "Run Python code safely inside pure Go applications",
-      "what_happened": "Orochi is a Python interpreter written entirely in Go that features an ahead-of-time compiler and sandbox.",
-      "why_it_matters": "This allows applications to safely execute untrusted AI-generated code without depending on a local CPython install.",
-      "category": "AI Research",
-      "impact_score": 75,
-      "lab_prompt": "Create a Go function that safely executes untrusted Python code inside a sandboxed",
-      "accent": "violet",
+      "headline": "Run Python in pure Go with Orochi interpreter",
+      "what_happened": "A developer shared Orochi, a Python 3.15 interpreter built in pure Go with a register-based bytecode virtual machine, sandbox, and ahead-of-time compiler.",
+      "why_it_matters": "Watch if pure Go Python interpreters simplify sandboxing for language model generated code without cgo.",
+      "category": "AI Tools",
+      "impact_score": 78,
+      "lab_prompt": "Sandboxing untrusted language model generated code inside a pure Go application using the Orochi interpreter",
+      "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51048380",
       "published_at": "2026-12-25T11:23:02Z",
-      "age_hours": 6.0811,
+      "age_hours": 7.1361,
       "cover_image": "assets/pulse-thumbs/04651a0b03e3-ai.webp",
       "cover_kind": "editorial"
     }
   ],
   "meta": {
-    "source_hash": "89ab3a3c7583e7576a69374b5c0729c41c16a598af733260c430d50b5f5298cd"
+    "source_hash": "c29d65f0342efe501349755a6039593d3d98e53cf292d33a2a04467debf56d82"
   }
 }

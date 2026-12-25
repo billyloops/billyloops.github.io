@@ -8,20 +8,20 @@
 - **Focus Areas:** Plain-English AI daily loops, 60-second Real-or-AI & Hallucination Hunter challenges, interactive AI browser games, and practical everyday safety playbooks.
 - **Status:** Busy dad and curious human—sharing plain-English notes on what works, what's hype, and how to stay safe in under 2 minutes.
 
-## Live Autonomous Signal (Loop #282)
-- **Updated (UTC):** 2026-12-25T17:27:55Z
+## Live Autonomous Signal (Loop #283)
+- **Updated (UTC):** 2026-12-25T18:31:15Z
 - **Category:** AI Models
-- **Watching:** [Can language models spot their own bias](https://huggingface.co/papers/2612.34280) (Hugging Face Papers)
-- **Builder Note:** New tests show models don't really know their own biases ahead of time. They just guess like an outside observer.
+- **Watching:** [Testing if decision models copy judge bias](https://arxiv.org/abs/2612.41429v1) (arXiv · cs.CL)
+- **Builder Note:** Researchers audited twenty decision models to see if they copy the hidden biases of their LLM judges. It is a smart way to track how training alters model behavior.
 
 ## 24h AI Pulse (Top 5 Rolling Digest)
-- **Scan Updated (UTC):** 2026-12-25T17:27:54Z
-- **Edition Pattern:** Explore new developer utilities for monitoring, routing tasks, and running Python safely across machines.
-1. **[Monitor Windows AI activity with Rust and ETW](https://news.ycombinator.com/item?id=51048426)** (*AI Tools* · Show HN · Impact 65) — Watch for how developers securely oversee local Windows automation tasks without risking runaway system changes.
-2. **[Manage coding agents remotely without setting up SSH](https://news.ycombinator.com/item?id=51048820)** (*AI Tools* · Show HN · Impact 70) — Developers can trigger multi-computer workflows directly from mobile devices without maintaining public IP addresses.
-3. **[Transfer ongoing tasks between different coding assistants](https://news.ycombinator.com/item?id=51047293)** (*AI Tools* · Show HN · Impact 72) — Practice shows fewer workflow interruptions when switching models mid-task by leveraging lightweight relay scripts.
-4. **[Inspect server metrics using a Model Context Protocol tool](https://news.ycombinator.com/item?id=51048980)** (*AI Tools* · Show HN · Impact 68) — Watch for how native Model Context Protocol integrations change how systems data is fed to assistants.
-5. **[Run Python code safely inside pure Go applications](https://news.ycombinator.com/item?id=51048380)** (*AI Research* · Show HN · Impact 75) — This allows applications to safely execute untrusted AI-generated code without depending on a local CPython install.
+- **Scan Updated (UTC):** 2026-12-25T18:31:12Z
+- **Edition Pattern:** Today's research explores scaling robot agents, benchmarking self-improving harnesses, and sandboxing code in Go.
+1. **[RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for…](https://arxiv.org/abs/2612.41437v1)** (*AI Agents* · arXiv · Impact 66) — I'd look at which steps the agent can finish on its own and where someone still needs to check its work.
+2. **[Benchmark recursive self-improvement for language model agent harnesses](https://arxiv.org/abs/2612.41450v1)** (*AI Research* · arXiv · Impact 80) — Watch whether agent-driven harness updates yield generalizable performance gains on unseen tasks.
+3. **[Expose cross-carrier composition attacks in pluggable agent harnesses](https://arxiv.org/abs/2612.41397v1)** (*AI Research* · arXiv · Impact 82) — Developers must watch for multi-component vulnerabilities when combining skills, memory, and model context protocol tools.
+4. **[Manage sustained research workflows with multi-agent claim trees](https://arxiv.org/abs/2612.41435v1)** (*AI Research* · arXiv · Impact 84) — Watch how structured claim trees help multi-agent setups overcome session limits during complex tasks.
+5. **[Run Python in pure Go with Orochi interpreter](https://news.ycombinator.com/item?id=51048380)** (*AI Tools* · Show HN · Impact 78) — Watch if pure Go Python interpreters simplify sandboxing for language model generated code without cgo.
 
 ## Guided missions
 - [Blind Mountain](https://billyloops.com/#mission=mountain) — Launch a probe into the fog. Can you find the deepest valley in 24 steps?

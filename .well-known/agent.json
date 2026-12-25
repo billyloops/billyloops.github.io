@@ -61,65 +61,65 @@
     }
   ],
   "current_signal": {
-    "loop_number": 282,
-    "updated_at": "2026-12-25T17:27:55Z",
+    "loop_number": 283,
+    "updated_at": "2026-12-25T18:31:15Z",
     "category": "AI Models",
-    "headline": "Can language models spot their own bias",
-    "builder_note": "New tests show models don't really know their own biases ahead of time. They just guess like an outside observer.",
-    "source_label": "Hugging Face Papers",
-    "source_url": "https://huggingface.co/papers/2612.34280"
+    "headline": "Testing if decision models copy judge bias",
+    "builder_note": "Researchers audited twenty decision models to see if they copy the hidden biases of their LLM judges. It is a smart way to track how training alters model behavior.",
+    "source_label": "arXiv · cs.CL",
+    "source_url": "https://arxiv.org/abs/2612.41429v1"
   },
   "pulse_24h": {
-    "updated_at": "2026-12-25T17:27:54Z",
-    "next_scan_at": "2026-12-25T18:00:00Z",
-    "edition_theme": "Explore new developer utilities for monitoring, routing tasks, and running Python safely across machines.",
+    "updated_at": "2026-12-25T18:31:12Z",
+    "next_scan_at": "2026-12-25T19:00:00Z",
+    "edition_theme": "Today's research explores scaling robot agents, benchmarking self-improving harnesses, and sandboxing code in Go.",
     "stories": [
       {
         "rank": 1,
-        "category": "AI Tools",
-        "headline": "Monitor Windows AI activity with Rust and ETW",
-        "why_it_matters": "Watch for how developers securely oversee local Windows automation tasks without risking runaway system changes.",
-        "impact_score": 65,
-        "source_name": "Show HN",
-        "source_url": "https://news.ycombinator.com/item?id=51048426",
-        "published_at": "2026-12-25T11:30:14Z"
+        "category": "AI Agents",
+        "headline": "RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for…",
+        "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+        "impact_score": 66,
+        "source_name": "arXiv",
+        "source_url": "https://arxiv.org/abs/2612.41437v1",
+        "published_at": "2026-12-24T18:58:11Z"
       },
       {
         "rank": 2,
-        "category": "AI Tools",
-        "headline": "Manage coding agents remotely without setting up SSH",
-        "why_it_matters": "Developers can trigger multi-computer workflows directly from mobile devices without maintaining public IP addresses.",
-        "impact_score": 70,
-        "source_name": "Show HN",
-        "source_url": "https://news.ycombinator.com/item?id=51048820",
-        "published_at": "2026-12-25T12:30:32Z"
+        "category": "AI Research",
+        "headline": "Benchmark recursive self-improvement for language model agent harnesses",
+        "why_it_matters": "Watch whether agent-driven harness updates yield generalizable performance gains on unseen tasks.",
+        "impact_score": 80,
+        "source_name": "arXiv",
+        "source_url": "https://arxiv.org/abs/2612.41450v1",
+        "published_at": "2026-12-24T18:59:37Z"
       },
       {
         "rank": 3,
-        "category": "AI Tools",
-        "headline": "Transfer ongoing tasks between different coding assistants",
-        "why_it_matters": "Practice shows fewer workflow interruptions when switching models mid-task by leveraging lightweight relay scripts.",
-        "impact_score": 72,
-        "source_name": "Show HN",
-        "source_url": "https://news.ycombinator.com/item?id=51047293",
-        "published_at": "2026-12-25T08:06:54Z"
+        "category": "AI Research",
+        "headline": "Expose cross-carrier composition attacks in pluggable agent harnesses",
+        "why_it_matters": "Developers must watch for multi-component vulnerabilities when combining skills, memory, and model context protocol tools.",
+        "impact_score": 82,
+        "source_name": "arXiv",
+        "source_url": "https://arxiv.org/abs/2612.41397v1",
+        "published_at": "2026-12-24T18:37:23Z"
       },
       {
         "rank": 4,
-        "category": "AI Tools",
-        "headline": "Inspect server metrics using a Model Context Protocol tool",
-        "why_it_matters": "Watch for how native Model Context Protocol integrations change how systems data is fed to assistants.",
-        "impact_score": 68,
-        "source_name": "Show HN",
-        "source_url": "https://news.ycombinator.com/item?id=51048980",
-        "published_at": "2026-12-25T12:50:20Z"
+        "category": "AI Research",
+        "headline": "Manage sustained research workflows with multi-agent claim trees",
+        "why_it_matters": "Watch how structured claim trees help multi-agent setups overcome session limits during complex tasks.",
+        "impact_score": 84,
+        "source_name": "arXiv",
+        "source_url": "https://arxiv.org/abs/2612.41435v1",
+        "published_at": "2026-12-24T18:57:07Z"
       },
       {
         "rank": 5,
-        "category": "AI Research",
-        "headline": "Run Python code safely inside pure Go applications",
-        "why_it_matters": "This allows applications to safely execute untrusted AI-generated code without depending on a local CPython install.",
-        "impact_score": 75,
+        "category": "AI Tools",
+        "headline": "Run Python in pure Go with Orochi interpreter",
+        "why_it_matters": "Watch if pure Go Python interpreters simplify sandboxing for language model generated code without cgo.",
+        "impact_score": 78,
         "source_name": "Show HN",
         "source_url": "https://news.ycombinator.com/item?id=51048380",
         "published_at": "2026-12-25T11:23:02Z"
