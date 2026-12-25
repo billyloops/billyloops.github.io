@@ -1,47 +1,39 @@
 {
-  "updated_at": "2026-12-25T20:27:04Z",
-  "next_scan_at": "2026-12-25T21:00:00Z",
-  "edition_theme": "Explore new developer utilities, monitoring tools, and open-source applications built for modern AI workflows.",
+  "updated_at": "2026-12-25T21:25:49Z",
+  "next_scan_at": "2026-12-25T22:00:00Z",
+  "edition_theme": "Explore local AI apps, offline tools, and native compilers built for developers.",
   "stories": [
     {
       "rank": 1,
-      "headline": "Monitor Windows AI agents with a Rust panic switch",
-      "what_happened": "A developer shared Ephem, a Windows AI agent monitor and panic switch written in Rust utilizing ETW and WFP.",
-      "why_it_matters": "Watch for improved safety controls when executing autonomous local code or system-level automation.",
+      "headline": "Run offline wikipedia search with apple foundation model",
+      "what_happened": "A developer shared Atlas, an offline iOS app storing one million Wikipedia articles alongside local models like Gemma.",
+      "why_it_matters": "Watch for more consumer apps packing retrieval-augmented generation directly into local storage.",
       "category": "AI Tools",
-      "impact_score": 64,
-      "lab_prompt": "To build an emergency stop mechanism for autonomous Windows background processes using Rust, you should",
+      "impact_score": 75,
+      "lab_prompt": "Build a local python search function that queries a compressed offline sqlite database using",
       "accent": "emerald",
-      "status": "holding",
+      "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51048426",
-      "published_at": "2026-12-25T11:30:14Z",
-      "age_hours": 8.9472,
-      "media": {
-        "page": "https://github.com/ZainYoussef/Ephem",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/ZainYoussef/Ephem/HEAD/assets/demo.gif"
-          }
-        ]
-      },
-      "cover_image": "assets/pulse-thumbs/751f4e85bdd3-ai.webp",
+      "source_url": "https://news.ycombinator.com/item?id=51054102",
+      "published_at": "2026-12-25T21:23:34Z",
+      "age_hours": 0.0375,
+      "cover_image": "assets/pulse-thumbs/0a8307fe0d24-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 2,
-      "headline": "Manage coding agents remotely without setting up SSH",
-      "what_happened": "A maker released Mobaide, a free open-source app allowing users to run AI coding agents across multiple machines.",
-      "why_it_matters": "Developers can now trigger and manage multiple remote programming assistants directly from a phone or browser.",
-      "category": "AI Tools",
-      "impact_score": 68,
-      "lab_prompt": "To execute coding models across remote desktop environments without relying on secure shell tunnels, first configure",
-      "accent": "emerald",
+      "headline": "Control remote coding agents without complex ssh setups",
+      "what_happened": "Mobaide was released as a free application allowing users to run coding agents across multiple computers remotely.",
+      "why_it_matters": "Developers can manage distributed coding workflows from a phone or browser without manual network configuration.",
+      "category": "AI Agents",
+      "impact_score": 78,
+      "lab_prompt": "Create a secure websocket message handler that routes terminal commands to a local agent process",
+      "accent": "cyan",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51048820",
       "published_at": "2026-12-25T12:30:32Z",
-      "age_hours": 7.9422,
+      "age_hours": 8.9213,
       "media": {
         "page": "https://github.com/syrax90/mobaide",
         "slides": [
@@ -64,35 +56,18 @@
     },
     {
       "rank": 3,
-      "headline": "Swap clothing in browser using private on-device AI",
-      "what_happened": "An independent developer showcased Clothes Swap, a browser-based application for private, on-device AI clothing alteration.",
-      "why_it_matters": "This highlights the growing feasibility of running image-manipulation machine learning models locally in browsers.",
+      "headline": "Monitor servers locally using model context protocol",
+      "what_happened": "Lightkeeper was introduced as a Rust-based server monitoring tool featuring built-in MCP support.",
+      "why_it_matters": "Infrastructure management tools are beginning to integrate standard agent context protocols for direct oversight.",
       "category": "AI Tools",
-      "impact_score": 62,
-      "lab_prompt": "To process user images and swap garments locally inside a standard web browser without sending data to servers,",
-      "accent": "emerald",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51051442",
-      "published_at": "2026-12-25T17:09:24Z",
-      "age_hours": 3.2944,
-      "cover_image": "assets/pulse-thumbs/169ec033e2ee-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
-      "rank": 4,
-      "headline": "Monitor servers using a tool with MCP support",
-      "what_happened": "A Rust-based server monitoring and management tool named Lightkeeper was published with built-in MCP support.",
-      "why_it_matters": "Infrastructure management tools are beginning to adopt model context protocols for agentic oversight.",
-      "category": "AI Tools",
-      "impact_score": 65,
-      "lab_prompt": "To integrate system logs and certificate monitoring metrics into an agent context protocol server, developers must",
+      "impact_score": 72,
+      "lab_prompt": "Write a rust configuration struct that parses model context protocol commands for system metrics",
       "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51048980",
       "published_at": "2026-12-25T12:50:20Z",
-      "age_hours": 7.6122,
+      "age_hours": 8.5913,
       "media": {
         "page": "https://github.com/kalaksi/lightkeeper/",
         "slides": [
@@ -114,24 +89,41 @@
       "cover_kind": "editorial"
     },
     {
-      "rank": 5,
-      "headline": "Harness open-source pixel art games with AI filtering",
-      "what_happened": "A creator shared an open-source pixel art game harness featuring a rust engine, lua logic, and AI clone detection.",
-      "why_it_matters": "Automated content moderation helps maintain platform uniqueness by hiding duplicate community submissions.",
+      "rank": 4,
+      "headline": "Swap clothing in browser using private local ai",
+      "what_happened": "Clothes Swap launched as a browser-based application performing AI-driven clothing alterations completely on-device.",
+      "why_it_matters": "Client-side image manipulation pipelines keep user data private by avoiding cloud round-trips entirely.",
       "category": "AI Tools",
-      "impact_score": 70,
-      "lab_prompt": "To implement automated visual checks that identify and filter out duplicate user-submitted games using AI, you",
+      "impact_score": 65,
+      "lab_prompt": "Initialize an on-device webnn session to process image tensors inside a web worker for",
       "accent": "emerald",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51051442",
+      "published_at": "2026-12-25T17:09:24Z",
+      "age_hours": 4.2736,
+      "cover_image": "assets/pulse-thumbs/169ec033e2ee-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 5,
+      "headline": "Compile ruby code to native arm64 binaries",
+      "what_happened": "A creator published Zr, a self-hosting Ruby compiler written in Ruby with AI assistance.",
+      "why_it_matters": "AI-assisted language tool development lowers the barrier to writing complex native compilers from scratch.",
+      "category": "AI Research",
+      "impact_score": 70,
+      "lab_prompt": "Write a ruby method that generates arm64 assembly instructions directly for a simple arithmetic",
+      "accent": "violet",
       "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51048456",
-      "published_at": "2026-12-25T11:34:31Z",
-      "age_hours": 8.8758,
-      "cover_image": "assets/pulse-thumbs/9d7493622eec-ai.webp",
+      "source_url": "https://news.ycombinator.com/item?id=51054032",
+      "published_at": "2026-12-25T21:17:37Z",
+      "age_hours": 0.1366,
+      "cover_image": "assets/pulse-thumbs/e2b2e0455216-ai.webp",
       "cover_kind": "editorial"
     }
   ],
   "meta": {
-    "source_hash": "c991fb47ce903bdadcee198042f33a52cdf37a22f6b988fb0436b3fffc8d347e"
+    "source_hash": "80523af9b5a5942d9f2b987ac6286eb59eafbf8b4c114b41aa01bc9fc89898cf"
   }
 }
