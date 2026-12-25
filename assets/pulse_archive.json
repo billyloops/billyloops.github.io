@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-25T20:27:04Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Monitor Windows AI agents with a Rust panic switch",
+          "what_happened": "A developer shared Ephem, a Windows AI agent monitor and panic switch written in Rust utilizing ETW and WFP.",
+          "why_it_matters": "Watch for improved safety controls when executing autonomous local code or system-level automation.",
+          "source_name": "Show HN",
+          "lab_prompt": "To build an emergency stop mechanism for autonomous Windows background processes using Rust, you should",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 64,
+          "source_url": "https://news.ycombinator.com/item?id=51048426",
+          "published_at": "2026-12-25T11:30:14Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Manage coding agents remotely without setting up SSH",
+          "what_happened": "A maker released Mobaide, a free open-source app allowing users to run AI coding agents across multiple machines.",
+          "why_it_matters": "Developers can now trigger and manage multiple remote programming assistants directly from a phone or browser.",
+          "source_name": "Show HN",
+          "lab_prompt": "To execute coding models across remote desktop environments without relying on secure shell tunnels, first configure",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=51048820",
+          "published_at": "2026-12-25T12:30:32Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Swap clothing in browser using private on-device AI",
+          "what_happened": "An independent developer showcased Clothes Swap, a browser-based application for private, on-device AI clothing alteration.",
+          "why_it_matters": "This highlights the growing feasibility of running image-manipulation machine learning models locally in browsers.",
+          "source_name": "Show HN",
+          "lab_prompt": "To process user images and swap garments locally inside a standard web browser without sending data to servers,",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 62,
+          "source_url": "https://news.ycombinator.com/item?id=51051442",
+          "published_at": "2026-12-25T17:09:24Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Monitor servers using a tool with MCP support",
+          "what_happened": "A Rust-based server monitoring and management tool named Lightkeeper was published with built-in MCP support.",
+          "why_it_matters": "Infrastructure management tools are beginning to adopt model context protocols for agentic oversight.",
+          "source_name": "Show HN",
+          "lab_prompt": "To integrate system logs and certificate monitoring metrics into an agent context protocol server, developers must",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=51048980",
+          "published_at": "2026-12-25T12:50:20Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Harness open-source pixel art games with AI filtering",
+          "what_happened": "A creator shared an open-source pixel art game harness featuring a rust engine, lua logic, and AI clone detection.",
+          "why_it_matters": "Automated content moderation helps maintain platform uniqueness by hiding duplicate community submissions.",
+          "source_name": "Show HN",
+          "lab_prompt": "To implement automated visual checks that identify and filter out duplicate user-submitted games using AI, you",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=51048456",
+          "published_at": "2026-12-25T11:34:31Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-25T19:34:51Z",
       "stories": [
         {
@@ -23,6 +93,23 @@
           "why_it_matters": "This removes the networking hurdle of configuring public IP addresses for remote work.",
           "source_name": "Show HN",
           "lab_prompt": "Running AI coding agents remotely without managing SSH connections requires a tool that",
+          "media": {
+            "page": "https://github.com/syrax90/mobaide",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/syrax90/mobaide/HEAD/central_server/static/site/img/og.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/syrax90/mobaide/HEAD/central_server/static/site/img/google-play-badge.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/syrax90/mobaide/HEAD/central_server/static/site/img/shot-android-chat.webp"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/syrax90/mobaide/HEAD/central_server/static/site/img/shot-android-sessions.webp"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 70,
@@ -10448,76 +10535,6 @@
     },
     {
       "updated_at": "2026-12-20T17:42:20Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: Xibe – a coding agent that starts in 47ms and uses just 21MB RAM",
-          "what_happened": "Hi HN!",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on a coding agent that starts in 47ms and uses just 21MB RAM, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50973935",
-          "published_at": "2026-12-20T06:11:45Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Show HN: Self-hosted alternative to Muse and Claude Cowork",
-          "what_happened": "Show HN: Self-hosted alternative to Muse and Claude Cowork.",
-          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
-          "source_name": "Show HN",
-          "lab_prompt": "When a language model handles show HN: Self-hosted alternative to Muse and Claude Cowork, the next token depends on",
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50977707",
-          "published_at": "2026-12-20T15:12:17Z"
-        },
-        {
-          "rank": 3,
-          "headline": "You can tell",
-          "what_happened": "Comments.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "As teams respond to you can tell, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://asciipr0n.com/bonnie/art.html",
-          "published_at": "2026-12-20T14:37:38Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Built it, own it",
-          "what_happened": "Comments.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "As teams respond to built it, own it, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://carette.xyz/posts/one_project_all_responsible/",
-          "published_at": "2026-12-20T14:33:42Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Is this a pigeon? (×300)",
-          "what_happened": "Comments.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "As teams respond to is this a pigeon? (×300), developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://johnlian.net/posts/wingdex/",
-          "published_at": "2026-12-20T02:30:47Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-20T16:43:42Z",
       "stories": [
         {
           "rank": 1,
