@@ -1,5 +1,15 @@
 [
   {
+    "loop_number": 268,
+    "updated_at": "2026-12-25T00:32:19Z",
+    "category": "AI Models",
+    "headline": "Splitting training and rollout nodes to cut GPU idle time",
+    "builder_note": "It balances training and rollout across separate GPU nodes to keep models learning without wasting compute. It is a neat way to make heavy training runs faster.",
+    "source_label": "Hugging Face Papers",
+    "source_url": "https://huggingface.co/papers/2612.39594",
+    "engine": "gemini-2-pass-loop"
+  },
+  {
     "loop_number": 267,
     "updated_at": "2026-12-24T23:28:40Z",
     "category": "AI Agents",
@@ -287,16 +297,6 @@
     "builder_note": "A new study tracks how AI tools influence the methods researchers pick for technical challenges over time. It is a fascinating look at how AI subtly shifts scientific workflows.",
     "source_label": "arXiv · cs.AI",
     "source_url": "https://arxiv.org/abs/2612.37726v1",
-    "engine": "gemini-2-pass-loop"
-  },
-  {
-    "loop_number": 238,
-    "updated_at": "2026-12-23T22:28:04Z",
-    "category": "AI Models",
-    "headline": "How scaling laws work for physics models",
-    "builder_note": "Researchers tested if language model scaling rules apply to physics simulations. It is a neat look at how neural networks learn fluid dynamics.",
-    "source_label": "Hugging Face Papers",
-    "source_url": "https://huggingface.co/papers/2612.25545",
     "engine": "gemini-2-pass-loop"
   }
 ]
