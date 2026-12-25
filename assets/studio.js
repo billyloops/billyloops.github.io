@@ -1,6 +1,6 @@
 import {advanceCatch, cancelCatch, startCatch} from './hand-gesture.js?v=palm1';
 import { createPocketBilly } from './pocket-billy.js?v=family2';
-import { initMixer } from './mixer.js?v=wave1';
+import { initMixer } from './mixer.js?v=ux1';
 import { bindSounds } from './ui-sounds.js?v=wave2';
 import { initQuickLabs } from './quick-labs.js?v=missions4';
 import { seedArt } from './palm-loop.js?v=palm1';

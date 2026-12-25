@@ -4,6 +4,7 @@ import { copyViewLink, downloadLabSnapshot, recordLabClip } from './lab-share.js
 export { copyText };
 
 const files = [
+  ['daily_loop.json','/assets/daily_loop.json'], ['frontier_models.json','/assets/frontier_models.json'],
   ['signal.json','/assets/signal.json'], ['signal_history.json','/assets/signal_history.json'],
   ['pulse_24h.json','/assets/pulse_24h.json'], ['feed.json','/feed.json'],
   ['llms.txt','/llms.txt'], ['agent.json','/.well-known/agent.json']
@@ -34,7 +35,7 @@ function highlight(text, json) {
   return fragment;
 }
 
-export function initPalette({playEffect,openStats,visibility,openLab,openArchive,jumpToPulse,jumpArchive,toggleBriefing,downloadPulseCard,toggleSound,toggleSfx,toggleMotion,soundOn,sfxOn,motionOn,openX,email,launchMission,launchQuick,launchBounce,launchBook}) {
+export function initPalette({playEffect,openStats,visibility,openLab,openArchive,jumpToPulse,jumpArchive,jumpSection,toggleBriefing,downloadPulseCard,toggleSound,toggleSfx,toggleMotion,soundOn,sfxOn,motionOn,openX,email,launchMission,launchQuick,launchBounce,launchBook}) {
   const id=name=>document.getElementById(name);
   const dialog=id('cmdPalette'), pill=id('cmdPill'), input=id('cmdSearch'), list=id('cmdList');
   const browse=id('cmdBrowse'), inspector=id('cmdInspector'), code=id('cmdCode'), copy=id('cmdCopy');
@@ -43,6 +44,15 @@ export function initPalette({playEffect,openStats,visibility,openLab,openArchive
   function labCommand(mode,label,options) {
     return {group:'Explore',label,mode,run:()=>explore(()=>openLab(mode,opener,options))};
   }
+  const sectionCommands = jumpSection
+    ? [
+        {group:'Explore',label:"Jump to Today's 60-Second Challenge",tone:'signal',mark:'⚡',run:()=>explore(()=>jumpSection('top-anchor'))},
+        {group:'Explore',label:"Jump to Today's Loop Dock · Daily News & Jargon",tone:'signal',mark:'◈',run:()=>explore(()=>jumpSection('selector-dock'))},
+        {group:'Explore',label:'Jump to Frontier Models Daily · Big 6 AI Labs',tone:'llm',mark:'◉',run:()=>explore(()=>jumpSection('frontier-models'))},
+        {group:'Explore',label:'Jump to Echo Tide · 3D Arctic Arcade',tone:'swarm',mark:'★',run:()=>explore(()=>jumpSection('cinematic-arcade'))},
+        {group:'Explore',label:'Jump to Visual Playbooks · Use It & Stay Safe',tone:'slam',mark:'▤',run:()=>explore(()=>jumpSection('playbooks'))},
+      ]
+    : [];
   const commands=[
     {group:'Missions',launch:"hand",label:'Play Fool the Hand · machine learning',tone:'swarm',mark:'▶',run:()=>explore(()=>launchMission('hand'))},
     {group:'Missions',launch:"racing",label:'Play Neural Racing · neural networks',tone:'evolve',mark:'▶',run:()=>explore(()=>launchMission('racing'))},
@@ -56,6 +66,7 @@ export function initPalette({playEffect,openStats,visibility,openLab,openArchive
     {group:'Missions',launch:'mountain',label:'Play Blind Mountain · Optimization',tone:'swarm',mark:'↗',run:()=>explore(()=>launchMission('mountain'))},
     {group:'Missions',launch:'compass',label:'Play Vector Compass · Embeddings',tone:'evolve',mark:'↗',run:()=>explore(()=>launchMission('compass'))},
     {group:'Missions',launch:'forger',label:'Play Forger vs. Detective · Generative AI',tone:'arm',mark:'↗',run:()=>explore(()=>launchMission('forger'))},
+    ...sectionCommands,
     {group:'Explore',label:'My play stats & privacy',mark:'↗',run:()=>explore(openStats)},
     labCommand('llm','Open How LLMs Think Lab'),
     labCommand('llm','Open LLM Lab · RGB Attention Prism',{head:3}),

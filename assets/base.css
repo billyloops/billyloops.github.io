@@ -123,7 +123,7 @@ button {
   font-style: italic;
   font-display: swap;
 }
-[hidden],
+[hidden]:not([hidden='until-found']),
 .hidden {
   display: none !important;
 }
@@ -151,12 +151,17 @@ button {
   white-space: nowrap;
 }
 .skip:focus {
-  position: absolute;
-  z-index: 12;
-  background: #151519;
-  top: 20px;
-  left: 20px;
-  padding: 12px;
+  position: fixed;
+  z-index: 60;
+  background: #101624;
+  color: #ffffff;
+  border: 1px solid var(--tone-signal);
+  border-radius: 10px;
+  top: 12px;
+  left: 12px;
+  padding: 10px 14px;
+  font-weight: 600;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
 }
 body:has(dialog[open]) {
   overflow: hidden;
