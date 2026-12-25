@@ -1,22 +1,47 @@
 {
-  "updated_at": "2026-12-25T16:31:18Z",
-  "next_scan_at": "2026-12-25T17:00:00Z",
-  "edition_theme": "Today's pulse covers developer tools designed to help AI coding assistants manage multiple machines, sandboxes, and workflows.",
+  "updated_at": "2026-12-25T17:27:54Z",
+  "next_scan_at": "2026-12-25T18:00:00Z",
+  "edition_theme": "Explore new developer utilities for monitoring, routing tasks, and running Python safely across machines.",
   "stories": [
     {
       "rank": 1,
-      "headline": "Manage coding agents remotely without setting up secure shell",
-      "what_happened": "Mobaide is a free, open source app allowing developers to run coding agents on multiple computers from a phone or browser without SSH.",
-      "why_it_matters": "Watch for simplified remote workflows when managing distributed AI coding tasks across separate machines.",
+      "headline": "Monitor Windows AI activity with Rust and ETW",
+      "what_happened": "An open source project called Ephem offers a Windows AI agent monitor and panic switch built in Rust using ETW and WFP.",
+      "why_it_matters": "Watch for how developers securely oversee local Windows automation tasks without risking runaway system changes.",
       "category": "AI Tools",
-      "impact_score": 75,
-      "lab_prompt": "write a python script that connects to a remote device and executes an AI coding agent without",
+      "impact_score": 65,
+      "lab_prompt": "Write a short Rust function that hooks into Windows event tracing to catch",
+      "accent": "emerald",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51048426",
+      "published_at": "2026-12-25T11:30:14Z",
+      "age_hours": 5.9611,
+      "media": {
+        "page": "https://github.com/ZainYoussef/Ephem",
+        "slides": [
+          {
+            "url": "https://raw.githubusercontent.com/ZainYoussef/Ephem/HEAD/assets/demo.gif"
+          }
+        ]
+      },
+      "cover_image": "assets/pulse-thumbs/751f4e85bdd3-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 2,
+      "headline": "Manage coding agents remotely without setting up SSH",
+      "what_happened": "Mobaide is a free application designed to run AI coding agents across multiple local computers using a phone or browser.",
+      "why_it_matters": "Developers can trigger multi-computer workflows directly from mobile devices without maintaining public IP addresses.",
+      "category": "AI Tools",
+      "impact_score": 70,
+      "lab_prompt": "Explain how to route coding agent commands from a browser to a remote machine without",
       "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51048820",
       "published_at": "2026-12-25T12:30:32Z",
-      "age_hours": 4.0127,
+      "age_hours": 4.9561,
       "media": {
         "page": "https://github.com/syrax90/mobaide",
         "slides": [
@@ -38,19 +63,36 @@
       "cover_kind": "editorial"
     },
     {
-      "rank": 2,
-      "headline": "Monitor servers using a rust tool with protocol support",
-      "what_happened": "Lightkeeper is a customizable server monitoring and management tool written in Rust with model context protocol support.",
-      "why_it_matters": "Developers can integrate dense system monitoring capabilities directly into custom server management workflows.",
+      "rank": 3,
+      "headline": "Transfer ongoing tasks between different coding assistants",
+      "what_happened": "Ravens is a free web tool that lets users pass active context between systems like Claude Code and Codex.",
+      "why_it_matters": "Practice shows fewer workflow interruptions when switching models mid-task by leveraging lightweight relay scripts.",
+      "category": "AI Tools",
+      "impact_score": 72,
+      "lab_prompt": "Draft a prompt that tells an AI assistant to export its current task state to",
+      "accent": "emerald",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51047293",
+      "published_at": "2026-12-25T08:06:54Z",
+      "age_hours": 9.35,
+      "cover_image": "assets/pulse-thumbs/8c424d9670de-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 4,
+      "headline": "Inspect server metrics using a Model Context Protocol tool",
+      "what_happened": "Lightkeeper provides a Rust-based server monitoring and management interface equipped with built-in Model Context Protocol support.",
+      "why_it_matters": "Watch for how native Model Context Protocol integrations change how systems data is fed to assistants.",
       "category": "AI Tools",
       "impact_score": 68,
-      "lab_prompt": "build a rust server monitoring dashboard that parses metrics and displays them in a single",
+      "lab_prompt": "Write a configuration snippet that connects an AI assistant to a server management tool via",
       "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51048980",
       "published_at": "2026-12-25T12:50:20Z",
-      "age_hours": 3.6827,
+      "age_hours": 4.6261,
       "media": {
         "page": "https://github.com/kalaksi/lightkeeper/",
         "slides": [
@@ -72,72 +114,24 @@
       "cover_kind": "editorial"
     },
     {
-      "rank": 3,
-      "headline": "Run python code inside go programs using an interpreter",
-      "what_happened": "Orochi is a Python 3.15 interpreter and compiler written in pure Go to sandbox LLM-written code without a separate install.",
-      "why_it_matters": "This approach changes how developers safely execute and embed AI-generated code within Go applications.",
-      "category": "AI Tools",
-      "impact_score": 82,
-      "lab_prompt": "create a go wrapper that executes untrusted python code inside a sandbox environment using",
-      "accent": "emerald",
+      "rank": 5,
+      "headline": "Run Python code safely inside pure Go applications",
+      "what_happened": "Orochi is a Python interpreter written entirely in Go that features an ahead-of-time compiler and sandbox.",
+      "why_it_matters": "This allows applications to safely execute untrusted AI-generated code without depending on a local CPython install.",
+      "category": "AI Research",
+      "impact_score": 75,
+      "lab_prompt": "Create a Go function that safely executes untrusted Python code inside a sandboxed",
+      "accent": "violet",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51048380",
       "published_at": "2026-12-25T11:23:02Z",
-      "age_hours": 5.1377,
+      "age_hours": 6.0811,
       "cover_image": "assets/pulse-thumbs/04651a0b03e3-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
-      "rank": 4,
-      "headline": "Pass tasks between different coding assistants using web service",
-      "what_happened": "Ravens is a free web service built on Cloudflare Workers that lets one AI send working context to be picked up by another.",
-      "why_it_matters": "Watch for smoother multi-assistant workflows when switching between different coding models during development.",
-      "category": "AI Tools",
-      "impact_score": 70,
-      "lab_prompt": "implement a task handoff protocol that allows one language model to transmit its current state",
-      "accent": "emerald",
-      "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51047293",
-      "published_at": "2026-12-25T08:06:54Z",
-      "age_hours": 8.4066,
-      "cover_image": "assets/pulse-thumbs/8c424d9670de-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
-      "rank": 5,
-      "headline": "Help multiple coding agents communicate without confusing user messages",
-      "what_happened": "Ohmywired is a tool designed to help coding assistants talk to each other while separating messages from users and other agents.",
-      "why_it_matters": "This prevents agents from wasting tokens doubting whether incoming instructions came from humans or peer models.",
-      "category": "AI Tools",
-      "impact_score": 72,
-      "lab_prompt": "design a message routing layer that tags agent-to-agent communications to prevent prompt confusion in",
-      "accent": "emerald",
-      "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51045916",
-      "published_at": "2026-12-25T03:48:09Z",
-      "age_hours": 12.7191,
-      "media": {
-        "page": "https://github.com/ohmywired/omw",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/ohmywired/omw/HEAD/docs/images/demo.webp"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/ohmywired/omw/HEAD/docs/images/typing.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/ohmywired/omw/HEAD/docs/images/hero.png"
-          }
-        ]
-      },
-      "cover_image": "assets/pulse-thumbs/9b71e946c1d4-ai.webp",
       "cover_kind": "editorial"
     }
   ],
   "meta": {
-    "source_hash": "49efca8937e5b913ee0ae14dd85014487c6b7314eded77c6ff5cdaca1197e550"
+    "source_hash": "89ab3a3c7583e7576a69374b5c0729c41c16a598af733260c430d50b5f5298cd"
   }
 }

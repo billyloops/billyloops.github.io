@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-25T17:27:54Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Monitor Windows AI activity with Rust and ETW",
+          "what_happened": "An open source project called Ephem offers a Windows AI agent monitor and panic switch built in Rust using ETW and WFP.",
+          "why_it_matters": "Watch for how developers securely oversee local Windows automation tasks without risking runaway system changes.",
+          "source_name": "Show HN",
+          "lab_prompt": "Write a short Rust function that hooks into Windows event tracing to catch",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=51048426",
+          "published_at": "2026-12-25T11:30:14Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Manage coding agents remotely without setting up SSH",
+          "what_happened": "Mobaide is a free application designed to run AI coding agents across multiple local computers using a phone or browser.",
+          "why_it_matters": "Developers can trigger multi-computer workflows directly from mobile devices without maintaining public IP addresses.",
+          "source_name": "Show HN",
+          "lab_prompt": "Explain how to route coding agent commands from a browser to a remote machine without",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=51048820",
+          "published_at": "2026-12-25T12:30:32Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Transfer ongoing tasks between different coding assistants",
+          "what_happened": "Ravens is a free web tool that lets users pass active context between systems like Claude Code and Codex.",
+          "why_it_matters": "Practice shows fewer workflow interruptions when switching models mid-task by leveraging lightweight relay scripts.",
+          "source_name": "Show HN",
+          "lab_prompt": "Draft a prompt that tells an AI assistant to export its current task state to",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=51047293",
+          "published_at": "2026-12-25T08:06:54Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Inspect server metrics using a Model Context Protocol tool",
+          "what_happened": "Lightkeeper provides a Rust-based server monitoring and management interface equipped with built-in Model Context Protocol support.",
+          "why_it_matters": "Watch for how native Model Context Protocol integrations change how systems data is fed to assistants.",
+          "source_name": "Show HN",
+          "lab_prompt": "Write a configuration snippet that connects an AI assistant to a server management tool via",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=51048980",
+          "published_at": "2026-12-25T12:50:20Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Run Python code safely inside pure Go applications",
+          "what_happened": "Orochi is a Python interpreter written entirely in Go that features an ahead-of-time compiler and sandbox.",
+          "why_it_matters": "This allows applications to safely execute untrusted AI-generated code without depending on a local CPython install.",
+          "source_name": "Show HN",
+          "lab_prompt": "Create a Go function that safely executes untrusted Python code inside a sandboxed",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=51048380",
+          "published_at": "2026-12-25T11:23:02Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-25T16:31:18Z",
       "stories": [
         {
@@ -10,6 +80,23 @@
           "why_it_matters": "Watch for simplified remote workflows when managing distributed AI coding tasks across separate machines.",
           "source_name": "Show HN",
           "lab_prompt": "write a python script that connects to a remote device and executes an AI coding agent without",
+          "media": {
+            "page": "https://github.com/syrax90/mobaide",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/syrax90/mobaide/HEAD/central_server/static/site/img/og.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/syrax90/mobaide/HEAD/central_server/static/site/img/google-play-badge.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/syrax90/mobaide/HEAD/central_server/static/site/img/shot-android-chat.webp"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/syrax90/mobaide/HEAD/central_server/static/site/img/shot-android-sessions.webp"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 75,
@@ -23,6 +110,23 @@
           "why_it_matters": "Developers can integrate dense system monitoring capabilities directly into custom server management workflows.",
           "source_name": "Show HN",
           "lab_prompt": "build a rust server monitoring dashboard that parses metrics and displays them in a single",
+          "media": {
+            "page": "https://github.com/kalaksi/lightkeeper/",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/kalaksi/lightkeeper/HEAD/doc/images/lightkeeper-overview.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/kalaksi/lightkeeper/HEAD/doc/images/lightkeeper-file-browser.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/kalaksi/lightkeeper/HEAD/doc/images/lightkeeper-charts.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/kalaksi/lightkeeper/HEAD/doc/images/lightkeeper-log-viewer.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 68,
@@ -62,6 +166,20 @@
           "why_it_matters": "This prevents agents from wasting tokens doubting whether incoming instructions came from humans or peer models.",
           "source_name": "Show HN",
           "lab_prompt": "design a message routing layer that tags agent-to-agent communications to prevent prompt confusion in",
+          "media": {
+            "page": "https://github.com/ohmywired/omw",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/ohmywired/omw/HEAD/docs/images/demo.webp"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/ohmywired/omw/HEAD/docs/images/typing.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/ohmywired/omw/HEAD/docs/images/hero.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 72,
@@ -10406,92 +10524,6 @@
           "impact_score": 66,
           "source_url": "https://vimeo.com/showcase/10072326",
           "published_at": "2026-12-19T16:34:31Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-20T13:41:27Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: Xibe – a coding agent that starts in 47ms and uses just 21MB RAM",
-          "what_happened": "Hi HN!",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on a coding agent that starts in 47ms and uses just 21MB RAM, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50973935",
-          "published_at": "2026-12-20T06:11:45Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Redact personal data using a new model",
-          "what_happened": "A developer released PII Detector, an MIT-licensed model built specifically for redacting personal data. The release was shared as a Show HN post for community feedback.",
-          "why_it_matters": "Watch for adoption of specialized open-source models for privacy compliance instead of relying solely on general-purpose LLMs.",
-          "source_name": "Show HN",
-          "lab_prompt": "Write a Python script to filter sensitive personal information from raw user inputs using",
-          "media": {
-            "page": "https://github.com/arsentev-ai/piiranha-alternative-detect-personal-information",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/arsentev-ai/piiranha-alternative-detect-personal-information/HEAD/assets/banner.png"
-              }
-            ]
-          },
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 68,
-          "source_url": "https://news.ycombinator.com/item?id=50970455",
-          "published_at": "2026-12-19T21:39:07Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Show HN: CapyRun – Turn plain-language tasks into local, sandboxed AI apps",
-          "what_happened": "Show HN: CapyRun – Turn plain-language tasks into local, sandboxed AI apps.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to turn plain-language tasks into local, sandboxed AI apps, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://news.ycombinator.com/item?id=50973385",
-          "published_at": "2026-12-20T04:15:15Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Show HN: Agent Harness for Mobile App Back Ends, Open Source",
-          "what_happened": "Hi HN!",
-          "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on show HN: Agent Harness for Mobile App Back Ends, Open Source, it still needs",
-          "media": {
-            "page": "https://github.com/odtboun/app-harness",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/odtboun/app-harness/HEAD/docs/assets/cover.png"
-              }
-            ]
-          },
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 66,
-          "source_url": "https://news.ycombinator.com/item?id=50971829",
-          "published_at": "2026-12-20T00:07:45Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Show HN: VeriLine – SoC Approval and LLM gateway attestation for AI code",
-          "what_happened": "Show HN: VeriLine – SoC Approval and LLM gateway attestation for AI code.",
-          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
-          "source_name": "Show HN",
-          "lab_prompt": "When a language model handles show HN: VeriLine – SoC Approval and LLM gateway attestation for AI code, the next token depends on",
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 76,
-          "source_url": "https://news.ycombinator.com/item?id=50969600",
-          "published_at": "2026-12-19T20:13:15Z"
         }
       ]
     }

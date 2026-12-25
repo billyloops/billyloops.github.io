@@ -61,68 +61,68 @@
     }
   ],
   "current_signal": {
-    "loop_number": 281,
-    "updated_at": "2026-12-25T16:31:21Z",
-    "category": "Reasoning",
-    "headline": "Testing if AI models can actually spot their own behavior shifts",
-    "builder_note": "Researchers tested if language models know when context changes their actions. They found models shift behavior without realizing it, which makes self-reporting tricky.",
+    "loop_number": 282,
+    "updated_at": "2026-12-25T17:27:55Z",
+    "category": "AI Models",
+    "headline": "Can language models spot their own bias",
+    "builder_note": "New tests show models don't really know their own biases ahead of time. They just guess like an outside observer.",
     "source_label": "Hugging Face Papers",
-    "source_url": "https://huggingface.co/papers/2612.34295"
+    "source_url": "https://huggingface.co/papers/2612.34280"
   },
   "pulse_24h": {
-    "updated_at": "2026-12-25T16:31:18Z",
-    "next_scan_at": "2026-12-25T17:00:00Z",
-    "edition_theme": "Today's pulse covers developer tools designed to help AI coding assistants manage multiple machines, sandboxes, and workflows.",
+    "updated_at": "2026-12-25T17:27:54Z",
+    "next_scan_at": "2026-12-25T18:00:00Z",
+    "edition_theme": "Explore new developer utilities for monitoring, routing tasks, and running Python safely across machines.",
     "stories": [
       {
         "rank": 1,
         "category": "AI Tools",
-        "headline": "Manage coding agents remotely without setting up secure shell",
-        "why_it_matters": "Watch for simplified remote workflows when managing distributed AI coding tasks across separate machines.",
-        "impact_score": 75,
+        "headline": "Monitor Windows AI activity with Rust and ETW",
+        "why_it_matters": "Watch for how developers securely oversee local Windows automation tasks without risking runaway system changes.",
+        "impact_score": 65,
+        "source_name": "Show HN",
+        "source_url": "https://news.ycombinator.com/item?id=51048426",
+        "published_at": "2026-12-25T11:30:14Z"
+      },
+      {
+        "rank": 2,
+        "category": "AI Tools",
+        "headline": "Manage coding agents remotely without setting up SSH",
+        "why_it_matters": "Developers can trigger multi-computer workflows directly from mobile devices without maintaining public IP addresses.",
+        "impact_score": 70,
         "source_name": "Show HN",
         "source_url": "https://news.ycombinator.com/item?id=51048820",
         "published_at": "2026-12-25T12:30:32Z"
       },
       {
-        "rank": 2,
+        "rank": 3,
         "category": "AI Tools",
-        "headline": "Monitor servers using a rust tool with protocol support",
-        "why_it_matters": "Developers can integrate dense system monitoring capabilities directly into custom server management workflows.",
+        "headline": "Transfer ongoing tasks between different coding assistants",
+        "why_it_matters": "Practice shows fewer workflow interruptions when switching models mid-task by leveraging lightweight relay scripts.",
+        "impact_score": 72,
+        "source_name": "Show HN",
+        "source_url": "https://news.ycombinator.com/item?id=51047293",
+        "published_at": "2026-12-25T08:06:54Z"
+      },
+      {
+        "rank": 4,
+        "category": "AI Tools",
+        "headline": "Inspect server metrics using a Model Context Protocol tool",
+        "why_it_matters": "Watch for how native Model Context Protocol integrations change how systems data is fed to assistants.",
         "impact_score": 68,
         "source_name": "Show HN",
         "source_url": "https://news.ycombinator.com/item?id=51048980",
         "published_at": "2026-12-25T12:50:20Z"
       },
       {
-        "rank": 3,
-        "category": "AI Tools",
-        "headline": "Run python code inside go programs using an interpreter",
-        "why_it_matters": "This approach changes how developers safely execute and embed AI-generated code within Go applications.",
-        "impact_score": 82,
+        "rank": 5,
+        "category": "AI Research",
+        "headline": "Run Python code safely inside pure Go applications",
+        "why_it_matters": "This allows applications to safely execute untrusted AI-generated code without depending on a local CPython install.",
+        "impact_score": 75,
         "source_name": "Show HN",
         "source_url": "https://news.ycombinator.com/item?id=51048380",
         "published_at": "2026-12-25T11:23:02Z"
-      },
-      {
-        "rank": 4,
-        "category": "AI Tools",
-        "headline": "Pass tasks between different coding assistants using web service",
-        "why_it_matters": "Watch for smoother multi-assistant workflows when switching between different coding models during development.",
-        "impact_score": 70,
-        "source_name": "Show HN",
-        "source_url": "https://news.ycombinator.com/item?id=51047293",
-        "published_at": "2026-12-25T08:06:54Z"
-      },
-      {
-        "rank": 5,
-        "category": "AI Tools",
-        "headline": "Help multiple coding agents communicate without confusing user messages",
-        "why_it_matters": "This prevents agents from wasting tokens doubting whether incoming instructions came from humans or peer models.",
-        "impact_score": 72,
-        "source_name": "Show HN",
-        "source_url": "https://news.ycombinator.com/item?id=51045916",
-        "published_at": "2026-12-25T03:48:09Z"
       }
     ]
   }
