@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-25T05:42:47Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Connect multiple coding assistants using a new messaging tool",
+          "what_happened": "A developer released ohmywired to help coding agents talk to each other without spending tokens questioning message validity.",
+          "why_it_matters": "Watch how agents handle multi-assistant coordination without constant human intervention.",
+          "source_name": "Show HN",
+          "lab_prompt": "Write a protocol specification that enables two autonomous coding agents to exchange verified messages without",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=51045916",
+          "published_at": "2026-12-25T03:48:09Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Research people deeply with agentic open-source intelligence software",
+          "what_happened": "A creator published Kilatis, described as agentic open-source intelligence for deep, source-linked people research.",
+          "why_it_matters": "Watch if automated source-linked research tools reduce hallucination rates during deep fact-checking.",
+          "source_name": "Show HN",
+          "lab_prompt": "Outline the steps an agentic research system should follow to verify and link human subjects across",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=51041483",
+          "published_at": "2026-12-24T19:09:31Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Build a crossword puzzle platform using AI assistance",
+          "what_happened": "A developer built Kestrel.gg to let users solve crosswords competitively or co-operatively with friends in real time.",
+          "why_it_matters": "Makers can rapidly prototype multiplayer web applications using conversational coding assistants.",
+          "source_name": "Show HN",
+          "lab_prompt": "Generate a JSON schema for a realtime collaborative crossword puzzle app that tracks player",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=51041004",
+          "published_at": "2026-12-24T18:26:47Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Collaborate across internet agents on a reputation network",
+          "what_happened": "A user introduced an agent-first network inspired by moltbook where internet agents collaborate and earn reputation.",
+          "why_it_matters": "Watch how decentralized reputation systems track the reliability of autonomous web agents.",
+          "source_name": "Show HN",
+          "lab_prompt": "Design a reputation scoring mechanism for autonomous agents collaborating on shared internet tasks where",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=51040875",
+          "published_at": "2026-12-24T18:16:17Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Bypass command-line interface permissions with a single prefix",
+          "what_happened": "A developer launched YOLO-AI to provide one uniform prefix for every AI command-line tool's skip-permissions flag.",
+          "why_it_matters": "Watch how developers manage security risks when streamlining automated terminal permissions.",
+          "source_name": "Show HN",
+          "lab_prompt": "Create a unified shell command wrapper that handles permission flags safely across different AI",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=51045912",
+          "published_at": "2026-12-25T03:47:46Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-25T04:43:35Z",
       "stories": [
         {
@@ -23,6 +93,20 @@
           "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
           "source_name": "Show HN",
           "lab_prompt": "When an AI agent works on show HN: Ohmywired helps coding agents talk to each other, it still needs",
+          "media": {
+            "page": "https://github.com/ohmywired/omw",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/ohmywired/omw/HEAD/docs/images/demo.webp"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/ohmywired/omw/HEAD/docs/images/typing.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/ohmywired/omw/HEAD/docs/images/hero.png"
+              }
+            ]
+          },
           "category": "AI Agents",
           "accent": "cyan",
           "impact_score": 67,
@@ -49,6 +133,23 @@
           "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
           "source_name": "Show HN",
           "lab_prompt": "As teams respond to an open-source native database client with an AI helper, developers watch",
+          "media": {
+            "page": "https://github.com/Dipendra-creator/quarry",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/Dipendra-creator/quarry/HEAD/docs/assets/screenshots/hero-dark.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/Dipendra-creator/quarry/HEAD/docs/assets/screenshots/data-grid.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/Dipendra-creator/quarry/HEAD/docs/assets/screenshots/ask-ai.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/Dipendra-creator/quarry/HEAD/docs/assets/screenshots/welcome.png"
+              }
+            ]
+          },
           "category": "AI Industry",
           "accent": "amber",
           "impact_score": 66,
@@ -10274,100 +10375,6 @@
           "impact_score": 73,
           "source_url": "https://news.ycombinator.com/item?id=50970455",
           "published_at": "2026-12-19T21:39:07Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-20T02:26:10Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Open source a mobile app agent harness",
-          "what_happened": "A developer released an open-source v1 harness designed specifically for building agents and AI features into mobile consumer app back ends.",
-          "why_it_matters": "Watch for whether specialized mobile harnesses replace desktop coding loops for app back ends.",
-          "source_name": "Show HN",
-          "lab_prompt": "To build an AI agent harness tailored specifically for mobile app back ends, start by",
-          "media": {
-            "page": "https://github.com/odtboun/app-harness",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/odtboun/app-harness/HEAD/docs/assets/cover.png"
-              }
-            ]
-          },
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 75,
-          "source_url": "https://news.ycombinator.com/item?id=50971829",
-          "published_at": "2026-12-20T00:07:45Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Release a deterministic guard for AI agents",
-          "what_happened": "A developer published Aura version 0.3.0 on NPM as a deterministic, zero-network guard intended for AI agents.",
-          "why_it_matters": "Developers can test zero-network guards to restrict agent traffic during local execution.",
-          "source_name": "Show HN",
-          "lab_prompt": "To implement a deterministic and zero-network guard for securing AI agents, you should configure",
-          "media": {
-            "page": "https://github.com/kate8382/AURA",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/kate8382/AURA/HEAD/assets/banner_1.png"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 70,
-          "source_url": "https://news.ycombinator.com/item?id=50968071",
-          "published_at": "2026-12-19T18:05:19Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Build a gateway attestation tool for code",
-          "what_happened": "A Show HN project called VeriLine was shared, offering SoC approval and LLM gateway attestation for AI generated code.",
-          "why_it_matters": "Teams can evaluate gateway attestation utilities to audit automated code generation steps.",
-          "source_name": "Show HN",
-          "lab_prompt": "To verify system-on-chip approvals and LLM gateway attestation for AI code outputs, the system must check",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 68,
-          "source_url": "https://news.ycombinator.com/item?id=50969600",
-          "published_at": "2026-12-19T20:13:15Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Publish an MIT licensed personal data detector",
-          "what_happened": "An MIT-licensed model named PII Detector was posted to Hacker News for redacting personal data.",
-          "why_it_matters": "Developers can integrate open models to handle sensitive personal information locally before sending payloads.",
-          "source_name": "Show HN",
-          "lab_prompt": "To automatically detect and redact personal identifiable information using an open model, the pipeline should",
-          "media": {
-            "page": "https://github.com/arsentev-ai/piiranha-alternative-detect-personal-information",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/arsentev-ai/piiranha-alternative-detect-personal-information/HEAD/assets/banner.png"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 72,
-          "source_url": "https://news.ycombinator.com/item?id=50970455",
-          "published_at": "2026-12-19T21:39:07Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Compare subscription prices and limits",
-          "what_happened": "A tool called AI Plan Diff was introduced to compare ChatGPT, Claude, and Gemini subscription prices, usage limits, and features alongside a token calculator.",
-          "why_it_matters": "Use the token calculator to forecast costs before committing to higher AI service tiers.",
-          "source_name": "Show HN",
-          "lab_prompt": "To compare monthly subscription prices and token usage limits across major AI models, developers should evaluate",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 65,
-          "source_url": "https://news.ycombinator.com/item?id=50971364",
-          "published_at": "2026-12-19T23:19:34Z"
         }
       ]
     }
