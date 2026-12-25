@@ -13,69 +13,69 @@
   "language": "en-US",
   "items": [
     {
-      "id": "https://billyloops.com/#signal-loop-283",
+      "id": "https://billyloops.com/#signal-loop-284",
       "url": "https://billyloops.com/#signal",
-      "external_url": "https://arxiv.org/abs/2612.41429v1",
-      "title": "[Signal #283] Testing if decision models copy judge bias",
-      "content_text": "Researchers audited twenty decision models to see if they copy the hidden biases of their LLM judges. It is a smart way to track how training alters model behavior. (arXiv · cs.CL)",
-      "date_published": "2026-12-25T18:31:15Z",
+      "external_url": "https://arxiv.org/abs/2612.41428v1",
+      "title": "[Signal #284] Automating prompt updates while balancing cost and accuracy",
+      "content_text": "It helps models refine their own prompts while weighing competing goals like accuracy and cost. Neat trick for prompt engineering. (arXiv · cs.AI)",
+      "date_published": "2026-12-25T19:34:52Z",
       "tags": [
         "AI Models"
       ]
     },
     {
-      "id": "https://billyloops.com/#pulse-2026-12-25T18:31:12Z-rank-1",
+      "id": "https://billyloops.com/#pulse-2026-12-25T19:34:51Z-rank-1",
       "url": "https://billyloops.com/#pulse",
-      "external_url": "https://arxiv.org/abs/2612.41437v1",
-      "title": "[24h Pulse #1] RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for…",
-      "content_text": "Recent advances in robot-use agents (RUAs) show that vision-language models can learn manipulation via online reinforcement learning (RL) without costly teacher demonstrations. Why it matters: I'd look at which steps the agent can finish on its own and where someone still needs to check its work. (Source: arXiv)",
-      "date_published": "2026-12-24T18:58:11Z",
-      "tags": [
-        "AI Agents"
-      ]
-    },
-    {
-      "id": "https://billyloops.com/#pulse-2026-12-25T18:31:12Z-rank-2",
-      "url": "https://billyloops.com/#pulse",
-      "external_url": "https://arxiv.org/abs/2612.41450v1",
-      "title": "[24h Pulse #2] Benchmark recursive self-improvement for language model agent harnesses",
-      "content_text": "A new paper introduced RSIBench to test if AI agents can improve their own open-source Pi harnesses using task trajectories across rounds. Why it matters: Watch whether agent-driven harness updates yield generalizable performance gains on unseen tasks. (Source: arXiv)",
-      "date_published": "2026-12-24T18:59:37Z",
-      "tags": [
-        "AI Research"
-      ]
-    },
-    {
-      "id": "https://billyloops.com/#pulse-2026-12-25T18:31:12Z-rank-3",
-      "url": "https://billyloops.com/#pulse",
-      "external_url": "https://arxiv.org/abs/2612.41397v1",
-      "title": "[24h Pulse #3] Expose cross-carrier composition attacks in pluggable agent harnesses",
-      "content_text": "A published paper revealed cross-carrier composition attacks where separate third-party components pass individual security reviews but violate security boundaries when combined. Why it matters: Developers must watch for multi-component vulnerabilities when combining skills, memory, and model context protocol tools. (Source: arXiv)",
-      "date_published": "2026-12-24T18:37:23Z",
-      "tags": [
-        "AI Research"
-      ]
-    },
-    {
-      "id": "https://billyloops.com/#pulse-2026-12-25T18:31:12Z-rank-4",
-      "url": "https://billyloops.com/#pulse",
-      "external_url": "https://arxiv.org/abs/2612.41435v1",
-      "title": "[24h Pulse #4] Manage sustained research workflows with multi-agent claim trees",
-      "content_text": "Authors presented Ramulus, a multi-agent system that uses a program-maintained tree of claims to sustain long-term research across multiple agent sessions. Why it matters: Watch how structured claim trees help multi-agent setups overcome session limits during complex tasks. (Source: arXiv)",
-      "date_published": "2026-12-24T18:57:07Z",
-      "tags": [
-        "AI Research"
-      ]
-    },
-    {
-      "id": "https://billyloops.com/#pulse-2026-12-25T18:31:12Z-rank-5",
-      "url": "https://billyloops.com/#pulse",
-      "external_url": "https://news.ycombinator.com/item?id=51048380",
-      "title": "[24h Pulse #5] Run Python in pure Go with Orochi interpreter",
-      "content_text": "A developer shared Orochi, a Python 3.15 interpreter built in pure Go with a register-based bytecode virtual machine, sandbox, and ahead-of-time compiler. Why it matters: Watch if pure Go Python interpreters simplify sandboxing for language model generated code without cgo. (Source: Show HN)",
-      "date_published": "2026-12-25T11:23:02Z",
+      "external_url": "https://news.ycombinator.com/item?id=51048426",
+      "title": "[24h Pulse #1] Monitor and control Windows AI agents securely",
+      "content_text": "A developer shared Ephem, a Rust-based tool offering an AI agent monitor and a panic switch for Windows using event tracing. Why it matters: Watch for better safety controls when running autonomous background systems. (Source: Show HN)",
+      "date_published": "2026-12-25T11:30:14Z",
       "tags": [
         "AI Tools"
+      ]
+    },
+    {
+      "id": "https://billyloops.com/#pulse-2026-12-25T19:34:51Z-rank-2",
+      "url": "https://billyloops.com/#pulse",
+      "external_url": "https://news.ycombinator.com/item?id=51048820",
+      "title": "[24h Pulse #2] Manage coding agents remotely without SSH setup",
+      "content_text": "A developer released Mobaide, a free and open source app that lets users run coding agents across multiple computers from a phone or browser. Why it matters: This removes the networking hurdle of configuring public IP addresses for remote work. (Source: Show HN)",
+      "date_published": "2026-12-25T12:30:32Z",
+      "tags": [
+        "AI Tools"
+      ]
+    },
+    {
+      "id": "https://billyloops.com/#pulse-2026-12-25T19:34:51Z-rank-3",
+      "url": "https://billyloops.com/#pulse",
+      "external_url": "https://news.ycombinator.com/item?id=51048980",
+      "title": "[24h Pulse #3] Track servers with a new monitoring tool",
+      "content_text": "A developer discussed Lightkeeper, a server monitoring and management tool written in Rust with built-in Model Context Protocol support. Why it matters: Server management interfaces can incorporate context protocols for richer diagnostics. (Source: Show HN)",
+      "date_published": "2026-12-25T12:50:20Z",
+      "tags": [
+        "AI Tools"
+      ]
+    },
+    {
+      "id": "https://billyloops.com/#pulse-2026-12-25T19:34:51Z-rank-4",
+      "url": "https://billyloops.com/#pulse",
+      "external_url": "https://news.ycombinator.com/item?id=51051442",
+      "title": "[24h Pulse #4] Swap clothes in browser using local AI",
+      "content_text": "A developer shared Clothes Swap, a browser-based application designed to perform AI clothes swapping privately and entirely on-device. Why it matters: Client-side execution keeps user media private without sending data to cloud servers. (Source: Show HN)",
+      "date_published": "2026-12-25T17:09:24Z",
+      "tags": [
+        "AI Tools"
+      ]
+    },
+    {
+      "id": "https://billyloops.com/#pulse-2026-12-25T19:34:51Z-rank-5",
+      "url": "https://billyloops.com/#pulse",
+      "external_url": "https://news.ycombinator.com/item?id=51048380",
+      "title": "[24h Pulse #5] Execute Python safely inside Go applications",
+      "content_text": "A developer built Orochi, a Python interpreter written in pure Go with a sandbox designed to safely run LLM-generated code. Why it matters: Watch for safer execution boundaries when embedding untrusted generated code. (Source: Show HN)",
+      "date_published": "2026-12-25T11:23:02Z",
+      "tags": [
+        "AI Research"
       ]
     }
   ]

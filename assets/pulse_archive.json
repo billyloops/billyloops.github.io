@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-25T19:34:51Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Monitor and control Windows AI agents securely",
+          "what_happened": "A developer shared Ephem, a Rust-based tool offering an AI agent monitor and a panic switch for Windows using event tracing.",
+          "why_it_matters": "Watch for better safety controls when running autonomous background systems.",
+          "source_name": "Show HN",
+          "lab_prompt": "To monitor and control AI agents running on Windows safely, developers use",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=51048426",
+          "published_at": "2026-12-25T11:30:14Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Manage coding agents remotely without SSH setup",
+          "what_happened": "A developer released Mobaide, a free and open source app that lets users run coding agents across multiple computers from a phone or browser.",
+          "why_it_matters": "This removes the networking hurdle of configuring public IP addresses for remote work.",
+          "source_name": "Show HN",
+          "lab_prompt": "Running AI coding agents remotely without managing SSH connections requires a tool that",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=51048820",
+          "published_at": "2026-12-25T12:30:32Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Track servers with a new monitoring tool",
+          "what_happened": "A developer discussed Lightkeeper, a server monitoring and management tool written in Rust with built-in Model Context Protocol support.",
+          "why_it_matters": "Server management interfaces can incorporate context protocols for richer diagnostics.",
+          "source_name": "Show HN",
+          "lab_prompt": "When building an information dense server monitoring dashboard with model context protocol support,",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 62,
+          "source_url": "https://news.ycombinator.com/item?id=51048980",
+          "published_at": "2026-12-25T12:50:20Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Swap clothes in browser using local AI",
+          "what_happened": "A developer shared Clothes Swap, a browser-based application designed to perform AI clothes swapping privately and entirely on-device.",
+          "why_it_matters": "Client-side execution keeps user media private without sending data to cloud servers.",
+          "source_name": "Show HN",
+          "lab_prompt": "Running private image transformation tasks locally in the browser relies on models that",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 60,
+          "source_url": "https://news.ycombinator.com/item?id=51051442",
+          "published_at": "2026-12-25T17:09:24Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Execute Python safely inside Go applications",
+          "what_happened": "A developer built Orochi, a Python interpreter written in pure Go with a sandbox designed to safely run LLM-generated code.",
+          "why_it_matters": "Watch for safer execution boundaries when embedding untrusted generated code.",
+          "source_name": "Show HN",
+          "lab_prompt": "To safely execute untrusted language model code inside a Go application without a separate installation,",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=51048380",
+          "published_at": "2026-12-25T11:23:02Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-25T18:31:12Z",
       "stories": [
         {
@@ -23,6 +93,23 @@
           "why_it_matters": "Watch whether agent-driven harness updates yield generalizable performance gains on unseen tasks.",
           "source_name": "arXiv",
           "lab_prompt": "An AI agent revising its own harness using past task trajectories to improve performance on unseen benchmarks",
+          "media": {
+            "page": "https://arxiv.org/abs/2612.41450v1",
+            "slides": [
+              {
+                "url": "https://arxiv.org/html/2612.41450v1/asset01.png"
+              },
+              {
+                "url": "https://arxiv.org/html/2612.41450v1/asset03.png"
+              },
+              {
+                "url": "https://arxiv.org/html/2612.41450v1/asset04.png"
+              },
+              {
+                "url": "https://arxiv.org/html/2612.41450v1/asset05.png"
+              }
+            ]
+          },
           "category": "AI Research",
           "accent": "violet",
           "impact_score": 80,
@@ -10455,76 +10542,6 @@
           "category": "AI Models",
           "accent": "cobalt",
           "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50977707",
-          "published_at": "2026-12-20T15:12:17Z"
-        },
-        {
-          "rank": 3,
-          "headline": "You can tell",
-          "what_happened": "Comments.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "As teams respond to you can tell, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://asciipr0n.com/bonnie/art.html",
-          "published_at": "2026-12-20T14:37:38Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Built it, own it",
-          "what_happened": "Comments.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "As teams respond to built it, own it, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://carette.xyz/posts/one_project_all_responsible/",
-          "published_at": "2026-12-20T14:33:42Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Is this a pigeon? (×300)",
-          "what_happened": "Comments.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "As teams respond to is this a pigeon? (×300), developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://johnlian.net/posts/wingdex/",
-          "published_at": "2026-12-20T02:30:47Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-20T15:27:17Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: Xibe – a coding agent that starts in 47ms and uses just 21MB RAM",
-          "what_happened": "Hi HN!",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on a coding agent that starts in 47ms and uses just 21MB RAM, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50973935",
-          "published_at": "2026-12-20T06:11:45Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Deploy self-hosted AI workspace with security controls",
-          "what_happened": "A developer released Lilt, a self-hostable AI workspace featuring an internal app builder and agents. It requires human approval for tool calls that violate security rules.",
-          "why_it_matters": "Teams can control data privacy and mitigate prompt injection risks in private infrastructure.",
-          "source_name": "Show HN",
-          "lab_prompt": "Design a security policy that requires human approval before an AI agent can execute",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 72,
           "source_url": "https://news.ycombinator.com/item?id=50977707",
           "published_at": "2026-12-20T15:12:17Z"
         },
