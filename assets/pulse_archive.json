@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-25T16:31:18Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Manage coding agents remotely without setting up secure shell",
+          "what_happened": "Mobaide is a free, open source app allowing developers to run coding agents on multiple computers from a phone or browser without SSH.",
+          "why_it_matters": "Watch for simplified remote workflows when managing distributed AI coding tasks across separate machines.",
+          "source_name": "Show HN",
+          "lab_prompt": "write a python script that connects to a remote device and executes an AI coding agent without",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=51048820",
+          "published_at": "2026-12-25T12:30:32Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Monitor servers using a rust tool with protocol support",
+          "what_happened": "Lightkeeper is a customizable server monitoring and management tool written in Rust with model context protocol support.",
+          "why_it_matters": "Developers can integrate dense system monitoring capabilities directly into custom server management workflows.",
+          "source_name": "Show HN",
+          "lab_prompt": "build a rust server monitoring dashboard that parses metrics and displays them in a single",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=51048980",
+          "published_at": "2026-12-25T12:50:20Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Run python code inside go programs using an interpreter",
+          "what_happened": "Orochi is a Python 3.15 interpreter and compiler written in pure Go to sandbox LLM-written code without a separate install.",
+          "why_it_matters": "This approach changes how developers safely execute and embed AI-generated code within Go applications.",
+          "source_name": "Show HN",
+          "lab_prompt": "create a go wrapper that executes untrusted python code inside a sandbox environment using",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 82,
+          "source_url": "https://news.ycombinator.com/item?id=51048380",
+          "published_at": "2026-12-25T11:23:02Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Pass tasks between different coding assistants using web service",
+          "what_happened": "Ravens is a free web service built on Cloudflare Workers that lets one AI send working context to be picked up by another.",
+          "why_it_matters": "Watch for smoother multi-assistant workflows when switching between different coding models during development.",
+          "source_name": "Show HN",
+          "lab_prompt": "implement a task handoff protocol that allows one language model to transmit its current state",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=51047293",
+          "published_at": "2026-12-25T08:06:54Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Help multiple coding agents communicate without confusing user messages",
+          "what_happened": "Ohmywired is a tool designed to help coding assistants talk to each other while separating messages from users and other agents.",
+          "why_it_matters": "This prevents agents from wasting tokens doubting whether incoming instructions came from humans or peer models.",
+          "source_name": "Show HN",
+          "lab_prompt": "design a message routing layer that tags agent-to-agent communications to prevent prompt confusion in",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=51045916",
+          "published_at": "2026-12-25T03:48:09Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-25T15:31:42Z",
       "stories": [
         {
@@ -23,6 +93,23 @@
           "why_it_matters": "The question for me is where this fits into a real project and how much setup it takes.",
           "source_name": "Show HN",
           "lab_prompt": "To put an AI tool to work on a server monitoring and management tool, with MCP support, a developer checks",
+          "media": {
+            "page": "https://github.com/kalaksi/lightkeeper/",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/kalaksi/lightkeeper/HEAD/doc/images/lightkeeper-overview.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/kalaksi/lightkeeper/HEAD/doc/images/lightkeeper-file-browser.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/kalaksi/lightkeeper/HEAD/doc/images/lightkeeper-charts.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/kalaksi/lightkeeper/HEAD/doc/images/lightkeeper-log-viewer.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 67,
@@ -49,6 +136,23 @@
           "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
           "source_name": "Show HN",
           "lab_prompt": "When an AI agent works on show HN: Mobaide – Use coding agents on all your computers without SSH, it still needs",
+          "media": {
+            "page": "https://github.com/syrax90/mobaide",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/syrax90/mobaide/HEAD/central_server/static/site/img/og.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/syrax90/mobaide/HEAD/central_server/static/site/img/google-play-badge.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/syrax90/mobaide/HEAD/central_server/static/site/img/shot-android-chat.webp"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/syrax90/mobaide/HEAD/central_server/static/site/img/shot-android-sessions.webp"
+              }
+            ]
+          },
           "category": "AI Agents",
           "accent": "cyan",
           "impact_score": 67,
@@ -62,6 +166,14 @@
           "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
           "source_name": "Show HN",
           "lab_prompt": "When an AI agent works on windows AI agent monitor and panic switch (Rust, ETW/WFP), it still needs",
+          "media": {
+            "page": "https://github.com/ZainYoussef/Ephem",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/ZainYoussef/Ephem/HEAD/assets/demo.gif"
+              }
+            ]
+          },
           "category": "AI Agents",
           "accent": "cyan",
           "impact_score": 70,
@@ -10380,84 +10492,6 @@
           "impact_score": 76,
           "source_url": "https://news.ycombinator.com/item?id=50969600",
           "published_at": "2026-12-19T20:13:15Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-20T12:29:24Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Discuss OpenAI math proof for elliptic curves",
-          "what_happened": "A Hacker News discussion focused on OpenAI's proof of the rank conjecture of Birch and Swinnerton-Dyer for elliptic curves over rational numbers.",
-          "why_it_matters": "Watch for how formal verification methods impact complex mathematical research.",
-          "source_name": "Hacker News",
-          "lab_prompt": "explore how language models approach advanced mathematical proofs by generating the next steps for",
-          "category": "AI Research",
-          "accent": "violet",
-          "impact_score": 65,
-          "source_url": "https://news.ycombinator.com/item?id=50972351",
-          "published_at": "2026-12-20T01:22:26Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Build apps with lightweight C++ coding agent",
-          "what_happened": "An open-source coding agent written in C++ was shared on Hacker News, boasting a 47 millisecond startup time and minimal RAM usage.",
-          "why_it_matters": "Watch whether developers adopt low-resource native runtimes for local AI workflows.",
-          "source_name": "Show HN",
-          "lab_prompt": "write a function that optimizes memory usage for a command line agent by parsing",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 75,
-          "source_url": "https://news.ycombinator.com/item?id=50973935",
-          "published_at": "2026-12-20T06:11:45Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Report FAA air traffic AI rollout issues",
-          "what_happened": "An FAA whistleblower reported that the hasty integration of an AI tool named SMART left air traffic controllers confused and frustrated.",
-          "why_it_matters": "Watch for usability breakdowns when deploying autonomous decision support systems in safety-critical sectors.",
-          "source_name": "TechCrunch",
-          "lab_prompt": "simulate a safety report addressing user frustration during the sudden rollout of an automated",
-          "media": {
-            "page": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
-            "slides": [
-              {
-                "url": "https://techcrunch.com/wp-content/uploads/2025/10/westjet-plane-2234258492.jpg?w=1024"
-              }
-            ]
-          },
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 80,
-          "source_url": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
-          "published_at": "2026-12-19T20:43:28Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Defend systems using open-source chicane tool",
-          "what_happened": "Hacker News users discussed Manifold open-sourcing Chicane to help defend digital infrastructure against AI-powered cyber attacks.",
-          "why_it_matters": "Watch for broader adoption of automated defensive layers against generative security threats.",
-          "source_name": "Hacker News",
-          "lab_prompt": "list three defensive strategies against automated attacks by completing the following security checklist for",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 70,
-          "source_url": "https://news.ycombinator.com/item?id=50967788",
-          "published_at": "2026-12-19T17:41:33Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Reduce coding agent token usage with tool",
-          "what_happened": "Discussions on Hacker News highlighted a Google open-source tool designed to reduce token usage in coding agents.",
-          "why_it_matters": "Watch for lower inference costs when building multi-step software engineering agent loops.",
-          "source_name": "Hacker News",
-          "lab_prompt": "explain how context compression reduces token overhead in software engineering assistants by detailing",
-          "category": "AI Research",
-          "accent": "violet",
-          "impact_score": 78,
-          "source_url": "https://news.ycombinator.com/item?id=50967147",
-          "published_at": "2026-12-19T16:58:16Z"
         }
       ]
     }
