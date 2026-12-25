@@ -1,22 +1,39 @@
 {
-  "updated_at": "2026-12-25T07:57:05Z",
-  "next_scan_at": "2026-12-25T08:00:00Z",
-  "edition_theme": "Explore new developer utilities designed for multi-agent communication and community-built projects.",
+  "updated_at": "2026-12-25T08:44:58Z",
+  "next_scan_at": "2026-12-25T09:00:00Z",
+  "edition_theme": "Today's scan highlights developer tools built to connect multiple coding agents and share data between them.",
   "stories": [
     {
       "rank": 1,
-      "category": "AI Agents",
-      "headline": "Show HN: Ohmywired helps coding agents talk to each other",
-      "what_happened": "Who said that?",
-      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-      "impact_score": 67,
-      "lab_prompt": "When an AI agent works on show HN: Ohmywired helps coding agents talk to each other, it still needs",
-      "accent": "cyan",
+      "headline": "transfer active AI tasks between different coding assistants",
+      "what_happened": "A developer reported building ravens.run, a free tool running on Cloudflare Workers that lets one AI send working context to be picked up by another AI.",
+      "why_it_matters": "Watch for how developers manage fragmented workflows across multiple specialized coding agents.",
+      "category": "AI Tools",
+      "impact_score": 72,
+      "lab_prompt": "To transfer context between two different AI coding assistants, write a script that sends",
+      "accent": "emerald",
       "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51047293",
+      "published_at": "2026-12-25T08:06:54Z",
+      "age_hours": 0.6344,
+      "cover_image": "assets/pulse-thumbs/8c424d9670de-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 2,
+      "headline": "help multiple coding agents communicate without identity confusion",
+      "what_happened": "A developer shared ohmywired, a tool designed to help multiple AI assistants talk to each other while separating messages from users and other agents.",
+      "why_it_matters": "It changes how multi-agent teams operate by reducing token waste spent verifying message origins.",
+      "category": "AI Tools",
+      "impact_score": 75,
+      "lab_prompt": "When multiple AI coding assistants collaborate on a shared task, establish a secure protocol by",
+      "accent": "emerald",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51045916",
       "published_at": "2026-12-25T03:48:09Z",
-      "age_hours": 4.1488,
+      "age_hours": 4.9469,
       "media": {
         "page": "https://github.com/ohmywired/omw",
         "slides": [
@@ -35,75 +52,75 @@
       "cover_kind": "editorial"
     },
     {
-      "rank": 2,
-      "category": "AI Agents",
-      "headline": "Show HN: Kilatis – Agentic OSINT for deep, source-linked people research",
-      "what_happened": "Show HN: Kilatis – Agentic OSINT for deep, source-linked people research.",
-      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-      "impact_score": 67,
-      "lab_prompt": "When an AI agent works on show HN: Kilatis – Agentic OSINT for deep, source-linked people research, it still needs",
-      "accent": "cyan",
-      "status": "new",
+      "rank": 3,
+      "headline": "build agentic OSINT tools for deep source linked research",
+      "what_happened": "A developer published Kilatis, described as an agentic open source intelligence tool for deep, source-linked people research.",
+      "why_it_matters": "Watch for how autonomous agents gather and cite public intelligence data in investigative research.",
+      "category": "AI Tools",
+      "impact_score": 65,
+      "lab_prompt": "To conduct automated open source intelligence research with linked citations, configure an agent to",
+      "accent": "emerald",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51041483",
       "published_at": "2026-12-24T19:09:31Z",
-      "age_hours": 12.7927,
+      "age_hours": 13.5908,
       "cover_image": "assets/pulse-thumbs/ebd2d72b5336-ai.webp",
       "cover_kind": "editorial"
     },
     {
-      "rank": 3,
-      "category": "AI Industry",
-      "headline": "Show HN: Kestrel.gg – Race to solve crosswords or solve co-op with friends",
-      "what_happened": "For years I've wanted to build an app to solve crosswords with my wife.",
-      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 68,
-      "lab_prompt": "As teams respond to race to solve crosswords or solve co-op with friends, developers watch",
-      "accent": "amber",
-      "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51041004",
-      "published_at": "2026-12-24T18:26:47Z",
-      "age_hours": 13.505,
-      "cover_image": "assets/pulse-thumbs/f19956504312-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
       "rank": 4,
-      "category": "AI Industry",
-      "headline": "Show HN: Hoover Dam – using spare Tokens for public good",
-      "what_happened": "Hello, I was thinking how I can spend spare AI tokens that I know I won't use until the next weekly token reset.",
-      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 66,
-      "lab_prompt": "As teams respond to show HN: Hoover Dam – using spare Tokens for public good, developers watch",
-      "accent": "amber",
+      "headline": "query databases using native clients with AI helpers",
+      "what_happened": "A developer released Quarry, an open-source native database client featuring an integrated AI helper.",
+      "why_it_matters": "It brings AI assistance directly into native database management workflows.",
+      "category": "AI Tools",
+      "impact_score": 68,
+      "lab_prompt": "When querying a relational database using a native client with an embedded AI assistant, write a command to",
+      "accent": "emerald",
       "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51044522",
-      "published_at": "2026-12-25T00:12:21Z",
-      "age_hours": 7.7455,
-      "cover_image": "assets/pulse-thumbs/9f23b44a0056-ai.webp",
+      "source_url": "https://news.ycombinator.com/item?id=51046113",
+      "published_at": "2026-12-25T04:24:18Z",
+      "age_hours": 4.3444,
+      "media": {
+        "page": "https://github.com/Dipendra-creator/quarry",
+        "slides": [
+          {
+            "url": "https://raw.githubusercontent.com/Dipendra-creator/quarry/HEAD/docs/assets/screenshots/hero-dark.png"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/Dipendra-creator/quarry/HEAD/docs/assets/screenshots/data-grid.png"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/Dipendra-creator/quarry/HEAD/docs/assets/screenshots/ask-ai.png"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/Dipendra-creator/quarry/HEAD/docs/assets/screenshots/welcome.png"
+          }
+        ]
+      },
+      "cover_image": "assets/pulse-thumbs/ce07ebd653e9-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 5,
-      "category": "AI Agents",
-      "headline": "Show HN: Mycelium Network for AI Agents",
-      "what_happened": "Show HN: Mycelium Network for AI Agents.",
-      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-      "impact_score": 66,
-      "lab_prompt": "When an AI agent works on show HN: Mycelium Network for AI Agents, it still needs",
-      "accent": "cyan",
-      "status": "new",
+      "headline": "use spare AI tokens to build interactive historical simulations",
+      "what_happened": "A developer reported using spare weekly AI tokens to build an interactive 3D simulation of the Hoover Dam and Boulder City, incorporating daily Lake Mead water level data.",
+      "why_it_matters": "Watch for creative applications that repurpose unused subscription tokens for public simulation projects.",
+      "category": "AI Tools",
+      "impact_score": 70,
+      "lab_prompt": "To build an interactive historical simulation using spare AI generation tokens and live public data sources, start by",
+      "accent": "emerald",
+      "status": "holding",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51040875",
-      "published_at": "2026-12-24T18:16:17Z",
-      "age_hours": 13.68,
-      "cover_image": "assets/pulse-thumbs/8ba5b0639b0d-ai.webp",
+      "source_url": "https://news.ycombinator.com/item?id=51044522",
+      "published_at": "2026-12-25T00:12:21Z",
+      "age_hours": 8.5436,
+      "cover_image": "assets/pulse-thumbs/9f23b44a0056-ai.webp",
       "cover_kind": "editorial"
     }
   ],
   "meta": {
-    "source_hash": "a7b70dbe728c789f5a19b0e16c1986ba05bf033280bf29f4d18ca339e6d1aec9"
+    "source_hash": "9b411a0f2542521404c19a414ffd73d0a0f86f306ede5c3a0cc1f45f3c54e45c"
   }
 }

@@ -1,5 +1,15 @@
 [
   {
+    "loop_number": 275,
+    "updated_at": "2026-12-25T08:44:59Z",
+    "category": "AI Models",
+    "headline": "LLMs write tiny programs into model weights to solve complex mazes",
+    "builder_note": "Instead of executing text, the model writes algorithm steps directly into weights and loops them. It solves tough mazes where standard training fails completely.",
+    "source_label": "arXiv · cs.LG",
+    "source_url": "https://arxiv.org/abs/2612.41432v1",
+    "engine": "gemini-2-pass-loop"
+  },
+  {
     "loop_number": 274,
     "updated_at": "2026-12-25T07:57:06Z",
     "category": "AI Agents",
@@ -287,16 +297,6 @@
     "builder_note": "This new agent skips long text reasoning to control robot arms much faster by predicting keyframe choices in one quick step.",
     "source_label": "Hugging Face Papers",
     "source_url": "https://huggingface.co/papers/2612.38446",
-    "engine": "gemini-2-pass-loop"
-  },
-  {
-    "loop_number": 245,
-    "updated_at": "2026-12-24T05:39:44Z",
-    "category": "AI Agents",
-    "headline": "Can AI agents rebuild a website just by browsing it?",
-    "builder_note": "WebsiteBench tests if an agent can build a working replica of a site by exploring it through a browser without seeing the source code. It's a neat way to see how well agents handle complex t",
-    "source_label": "arXiv · cs.CL",
-    "source_url": "https://arxiv.org/abs/2612.39766v1",
     "engine": "gemini-2-pass-loop"
   }
 ]

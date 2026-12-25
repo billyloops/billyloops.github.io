@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-25T08:44:58Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "transfer active AI tasks between different coding assistants",
+          "what_happened": "A developer reported building ravens.run, a free tool running on Cloudflare Workers that lets one AI send working context to be picked up by another AI.",
+          "why_it_matters": "Watch for how developers manage fragmented workflows across multiple specialized coding agents.",
+          "source_name": "Show HN",
+          "lab_prompt": "To transfer context between two different AI coding assistants, write a script that sends",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=51047293",
+          "published_at": "2026-12-25T08:06:54Z"
+        },
+        {
+          "rank": 2,
+          "headline": "help multiple coding agents communicate without identity confusion",
+          "what_happened": "A developer shared ohmywired, a tool designed to help multiple AI assistants talk to each other while separating messages from users and other agents.",
+          "why_it_matters": "It changes how multi-agent teams operate by reducing token waste spent verifying message origins.",
+          "source_name": "Show HN",
+          "lab_prompt": "When multiple AI coding assistants collaborate on a shared task, establish a secure protocol by",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=51045916",
+          "published_at": "2026-12-25T03:48:09Z"
+        },
+        {
+          "rank": 3,
+          "headline": "build agentic OSINT tools for deep source linked research",
+          "what_happened": "A developer published Kilatis, described as an agentic open source intelligence tool for deep, source-linked people research.",
+          "why_it_matters": "Watch for how autonomous agents gather and cite public intelligence data in investigative research.",
+          "source_name": "Show HN",
+          "lab_prompt": "To conduct automated open source intelligence research with linked citations, configure an agent to",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=51041483",
+          "published_at": "2026-12-24T19:09:31Z"
+        },
+        {
+          "rank": 4,
+          "headline": "query databases using native clients with AI helpers",
+          "what_happened": "A developer released Quarry, an open-source native database client featuring an integrated AI helper.",
+          "why_it_matters": "It brings AI assistance directly into native database management workflows.",
+          "source_name": "Show HN",
+          "lab_prompt": "When querying a relational database using a native client with an embedded AI assistant, write a command to",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=51046113",
+          "published_at": "2026-12-25T04:24:18Z"
+        },
+        {
+          "rank": 5,
+          "headline": "use spare AI tokens to build interactive historical simulations",
+          "what_happened": "A developer reported using spare weekly AI tokens to build an interactive 3D simulation of the Hoover Dam and Boulder City, incorporating daily Lake Mead water level data.",
+          "why_it_matters": "Watch for creative applications that repurpose unused subscription tokens for public simulation projects.",
+          "source_name": "Show HN",
+          "lab_prompt": "To build an interactive historical simulation using spare AI generation tokens and live public data sources, start by",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=51044522",
+          "published_at": "2026-12-25T00:12:21Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-25T07:57:05Z",
       "stories": [
         {
@@ -10,6 +80,20 @@
           "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
           "source_name": "Show HN",
           "lab_prompt": "When an AI agent works on show HN: Ohmywired helps coding agents talk to each other, it still needs",
+          "media": {
+            "page": "https://github.com/ohmywired/omw",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/ohmywired/omw/HEAD/docs/images/demo.webp"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/ohmywired/omw/HEAD/docs/images/typing.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/ohmywired/omw/HEAD/docs/images/hero.png"
+              }
+            ]
+          },
           "category": "AI Agents",
           "accent": "cyan",
           "impact_score": 67,
@@ -10279,84 +10363,6 @@
           "impact_score": 66,
           "source_url": "https://news.ycombinator.com/item?id=50971829",
           "published_at": "2026-12-20T00:07:45Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-20T06:31:41Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: Xibe – a coding agent that starts in 47ms and uses just 21MB RAM",
-          "what_happened": "Hi HN!",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on a coding agent that starts in 47ms and uses just 21MB RAM, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 66,
-          "source_url": "https://news.ycombinator.com/item?id=50973935",
-          "published_at": "2026-12-20T06:11:45Z"
-        },
-        {
-          "rank": 2,
-          "headline": "FAA whistleblower reports confusion over AI integration",
-          "what_happened": "An FAA air traffic controller reported that the hasty integration of the SMART AI system left colleagues confused and frustrated.",
-          "why_it_matters": "Watch for usability breakdowns when deploying rapid automation in critical infrastructure.",
-          "source_name": "TechCrunch",
-          "lab_prompt": "When integrating automated decision tools into safety-critical air traffic control systems, developers must",
-          "media": {
-            "page": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
-            "slides": [
-              {
-                "url": "https://techcrunch.com/wp-content/uploads/2025/10/westjet-plane-2234258492.jpg?w=1024"
-              }
-            ]
-          },
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 78,
-          "source_url": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
-          "published_at": "2026-12-19T20:43:28Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Researchers discuss Opus 5.5 biology code refusals",
-          "what_happened": "A Hacker News discussion highlighted that researchers using Claude for Science experienced Opus 5.5 refusing to work on biology-adjacent code.",
-          "why_it_matters": "Watch how safety guardrails impact scientific workflows when models incorrectly flag harmless code.",
-          "source_name": "Hacker News",
-          "lab_prompt": "An AI assistant might refuse to edit biomedical analysis code if its safety filters mistakenly",
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 82,
-          "source_url": "https://news.ycombinator.com/item?id=50968353",
-          "published_at": "2026-12-19T18:29:30Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Google releases open-source token reduction tool",
-          "what_happened": "A Hacker News discussion covered Google's release of an open-source tool designed to reduce token usage for coding agents.",
-          "why_it_matters": "Watch for adoption of token-reduction strategies to lower operational costs for automated workflows.",
-          "source_name": "Hacker News",
-          "lab_prompt": "To minimize expensive token consumption in large coding agent pipelines, developers can implement",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 80,
-          "source_url": "https://news.ycombinator.com/item?id=50967147",
-          "published_at": "2026-12-19T16:58:16Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Build VeriLine for SoC approval and LLM gateways",
-          "what_happened": "A developer shared VeriLine, a tool providing SoC approval and LLM gateway attestation specifically for AI-generated code.",
-          "why_it_matters": "Watch how gateway attestation tools help teams audit and verify machine-written codebases.",
-          "source_name": "Show HN",
-          "lab_prompt": "VeriLine provides hardware approval and gateway attestation for AI code by checking that",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 74,
-          "source_url": "https://news.ycombinator.com/item?id=50969600",
-          "published_at": "2026-12-19T20:13:15Z"
         }
       ]
     }
