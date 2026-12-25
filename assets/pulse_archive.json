@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-25T06:46:50Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Rabbit upgrades its hardware with new agentic operating system",
+          "what_happened": "Rabbit released OS3 for the R1, bringing its agentic software to the dedicated AI gadget after launching it on desktop platforms.",
+          "why_it_matters": "Watch whether operating system overhauls can revive interest in dedicated consumer AI hardware.",
+          "source_name": "The Verge",
+          "lab_prompt": "write a set of instructions for an AI operating system to manage daily device tasks by",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 62,
+          "source_url": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update",
+          "published_at": "2026-12-24T18:00:00Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Things app integrates with ChatGPT and Claude",
+          "what_happened": "Users can now ask ChatGPT and Claude to create to-dos, organize projects, and manage schedules inside the Things task application.",
+          "why_it_matters": "Expect tighter integration between conversational assistants and local productivity software.",
+          "source_name": "TechCrunch",
+          "lab_prompt": "write a tool definition that lets an AI assistant add tasks and projects to a",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 65,
+          "source_url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
+          "published_at": "2026-12-24T15:00:00Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Meta filing reveals employee concerns over publisher traffic",
+          "what_happened": "An unredacted copyright lawsuit filing quoted Meta employees discussing how AI answers might drive traffic away from publishers while benefiting from their content.",
+          "why_it_matters": "Watch how ongoing legal disclosures shape future training data sourcing practices.",
+          "source_name": "The Verge",
+          "lab_prompt": "summarize the ethical arguments surrounding AI models training on publisher content without sharing financial",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 70,
+          "source_url": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes",
+          "published_at": "2026-12-24T13:08:03Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Researchers propose scalable framework for drug safety signals",
+          "what_happened": "A new research paper combined deterministic signal detection and agentic investigation to process millions of adverse event reports using a Parquet-DuckDB architecture.",
+          "why_it_matters": "See how automated agents can streamline large-scale pharmacovigilance data analysis.",
+          "source_name": "arXiv",
+          "lab_prompt": "analyze a batch of adverse drug reaction reports using statistical methods and an investigative",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 68,
+          "source_url": "https://arxiv.org/abs/2612.41316v1",
+          "published_at": "2026-12-24T17:42:26Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Researchers train generalist robot agents across heterogeneous simulators",
+          "what_happened": "A new paper introduced RUA-R1, a generalist robot-use agent trained from Qwen3.8-27B via online reinforcement learning across thirteen thousand scenarios and seven simulators.",
+          "why_it_matters": "Training across multiple physics engines improves the generalizability of embodied AI models.",
+          "source_name": "arXiv",
+          "lab_prompt": "simulate a robot manipulation task across different physics engines to test whether the policy",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 72,
+          "source_url": "https://arxiv.org/abs/2612.41437v1",
+          "published_at": "2026-12-24T18:58:11Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-25T05:42:47Z",
       "stories": [
         {
@@ -10,6 +80,20 @@
           "why_it_matters": "Watch how agents handle multi-assistant coordination without constant human intervention.",
           "source_name": "Show HN",
           "lab_prompt": "Write a protocol specification that enables two autonomous coding agents to exchange verified messages without",
+          "media": {
+            "page": "https://github.com/ohmywired/omw",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/ohmywired/omw/HEAD/docs/images/demo.webp"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/ohmywired/omw/HEAD/docs/images/typing.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/ohmywired/omw/HEAD/docs/images/hero.png"
+              }
+            ]
+          },
           "category": "AI Agents",
           "accent": "cyan",
           "impact_score": 75,
@@ -10273,108 +10357,6 @@
           "impact_score": 71,
           "source_url": "https://news.ycombinator.com/item?id=50969600",
           "published_at": "2026-12-19T20:13:15Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-20T03:28:33Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Lock down agent traffic with deterministic network guards",
-          "what_happened": "A developer published Aura v0.3.0 on NPM as a deterministic, zero-network guard for AI agents. The release aims to control agent network access.",
-          "why_it_matters": "Watch whether deterministic network isolation becomes a standard security layer for autonomous agent runtimes.",
-          "source_name": "Show HN",
-          "lab_prompt": "write a security guard function that blocks all outbound network requests from an AI agent unless",
-          "media": {
-            "page": "https://github.com/kate8382/AURA",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/kate8382/AURA/HEAD/assets/banner_1.png"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 72,
-          "source_url": "https://news.ycombinator.com/item?id=50968071",
-          "published_at": "2026-12-19T18:05:19Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Show HN: Agent Harness for Mobile App Back Ends, Open Source",
-          "what_happened": "Hi HN!",
-          "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on show HN: Agent Harness for Mobile App Back Ends, Open Source, it still needs",
-          "media": {
-            "page": "https://github.com/odtboun/app-harness",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/odtboun/app-harness/HEAD/docs/assets/cover.png"
-              }
-            ]
-          },
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 66,
-          "source_url": "https://news.ycombinator.com/item?id=50971829",
-          "published_at": "2026-12-20T00:07:45Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Verify SoC approval and LLM gateways for code",
-          "what_happened": "A developer introduced VeriLine to handle SoC approval and LLM gateway attestation for AI-generated code. The project was shared on Hacker News.",
-          "why_it_matters": "Watch how automated gateway attestation changes compliance checks for AI-written software components.",
-          "source_name": "Show HN",
-          "lab_prompt": "implement an attestation gateway that checks system-on-chip approval constraints before accepting AI-generated code, by",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 70,
-          "source_url": "https://news.ycombinator.com/item?id=50969600",
-          "published_at": "2026-12-19T20:13:15Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Feed fake secrets to pentest agents using proxies",
-          "what_happened": "A developer published Chicane, a proxy tool that responds to AI penetration testing agents with fake secrets. The proxy intercepts agent probing to protect sensitive environments.",
-          "why_it_matters": "Developers can use deceptive proxies to evaluate how autonomous pentesting agents handle misleading reconnaissance data.",
-          "source_name": "Show HN",
-          "lab_prompt": "configure a proxy interceptor that detects AI penetration testing probes and responds dynamically with realistic fake",
-          "media": {
-            "page": "https://github.com/manifold-security/chicane",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/manifold-security/chicane/HEAD/docs/assets/demo.gif"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 74,
-          "source_url": "https://news.ycombinator.com/item?id=50967734",
-          "published_at": "2026-12-19T17:37:37Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Redact personal data using MIT-licensed PII detectors",
-          "what_happened": "A developer released an MIT-licensed model named PII Detector built for redacting personal data. The project offers an open-source option for data privacy tasks.",
-          "why_it_matters": "Teams can integrate open-source PII models locally to strip sensitive user information before processing.",
-          "source_name": "Show HN",
-          "lab_prompt": "build a preprocessing pipeline using a lightweight model to scan text and redact all personally identifiable",
-          "media": {
-            "page": "https://github.com/arsentev-ai/piiranha-alternative-detect-personal-information",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/arsentev-ai/piiranha-alternative-detect-personal-information/HEAD/assets/banner.png"
-              }
-            ]
-          },
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 73,
-          "source_url": "https://news.ycombinator.com/item?id=50970455",
-          "published_at": "2026-12-19T21:39:07Z"
         }
       ]
     }
