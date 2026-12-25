@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-25T11:29:26Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Show HN: Orochi – Python 3.15 in pure Go, with a sandbox and an AOT compiler",
+          "what_happened": "I wanted to run Python inside Go programs, to sandbox LLM-written code and to extend Go apps, without cgo or a separate Python install.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Show HN",
+          "lab_prompt": "As teams respond to python 3.15 in pure Go, with a sandbox and an AOT compiler, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 66,
+          "source_url": "https://news.ycombinator.com/item?id=51048380",
+          "published_at": "2026-12-25T11:23:02Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Show HN: Ravens - Start a task in one AI, pick it up in another",
+          "what_happened": "I built ravens.run because I kept switching between Claude Code, Codex, Antigravity, and sometimes Muse.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Show HN",
+          "lab_prompt": "As teams respond to show HN: Ravens - Start a task in one AI, pick it up in another, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 67,
+          "source_url": "https://news.ycombinator.com/item?id=51047293",
+          "published_at": "2026-12-25T08:06:54Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Show HN: Ohmywired helps coding agents talk to each other",
+          "what_happened": "Who said that?",
+          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+          "source_name": "Show HN",
+          "lab_prompt": "When an AI agent works on show HN: Ohmywired helps coding agents talk to each other, it still needs",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 67,
+          "source_url": "https://news.ycombinator.com/item?id=51045916",
+          "published_at": "2026-12-25T03:48:09Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Build agentic osint for deep people research",
+          "what_happened": "A builder posted kilatis, an osint project designed for deep, source-linked background research on individuals using agentic workflows.",
+          "why_it_matters": "Watch how source-linked agentic workflows improve factual grounding and traceability in automated investigation tools.",
+          "source_name": "Show HN",
+          "lab_prompt": "retrieve verified public background records and cite primary sources for a comprehensive profile on",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=51041483",
+          "published_at": "2026-12-24T19:09:31Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Show HN: Hoover Dam – using spare Tokens for public good",
+          "what_happened": "Hello, I was thinking how I can spend spare AI tokens that I know I won't use until the next weekly token reset.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Show HN",
+          "lab_prompt": "As teams respond to show HN: Hoover Dam – using spare Tokens for public good, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 66,
+          "source_url": "https://news.ycombinator.com/item?id=51044522",
+          "published_at": "2026-12-25T00:12:21Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-25T08:44:58Z",
       "stories": [
         {
@@ -23,6 +93,20 @@
           "why_it_matters": "It changes how multi-agent teams operate by reducing token waste spent verifying message origins.",
           "source_name": "Show HN",
           "lab_prompt": "When multiple AI coding assistants collaborate on a shared task, establish a secure protocol by",
+          "media": {
+            "page": "https://github.com/ohmywired/omw",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/ohmywired/omw/HEAD/docs/images/demo.webp"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/ohmywired/omw/HEAD/docs/images/typing.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/ohmywired/omw/HEAD/docs/images/hero.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 75,
@@ -49,6 +133,23 @@
           "why_it_matters": "It brings AI assistance directly into native database management workflows.",
           "source_name": "Show HN",
           "lab_prompt": "When querying a relational database using a native client with an embedded AI assistant, write a command to",
+          "media": {
+            "page": "https://github.com/Dipendra-creator/quarry",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/Dipendra-creator/quarry/HEAD/docs/assets/screenshots/hero-dark.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/Dipendra-creator/quarry/HEAD/docs/assets/screenshots/data-grid.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/Dipendra-creator/quarry/HEAD/docs/assets/screenshots/ask-ai.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/Dipendra-creator/quarry/HEAD/docs/assets/screenshots/welcome.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 68,
@@ -10277,92 +10378,6 @@
           "impact_score": 70,
           "source_url": "https://news.ycombinator.com/item?id=50973385",
           "published_at": "2026-12-20T04:15:15Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-20T07:40:38Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: Xibe – a coding agent that starts in 47ms and uses just 21MB RAM",
-          "what_happened": "Hi HN!",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on a coding agent that starts in 47ms and uses just 21MB RAM, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 66,
-          "source_url": "https://news.ycombinator.com/item?id=50973935",
-          "published_at": "2026-12-20T06:11:45Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Redact personal data using a new model",
-          "what_happened": "A developer published an MIT-licensed model designed specifically for redacting personal identifiable information. The release offers an open option for data privacy tasks.",
-          "why_it_matters": "Test this model on local datasets to see if it simplifies compliance workflows without heavy cloud dependencies.",
-          "source_name": "Show HN",
-          "lab_prompt": "write a python script using an mit licensed model to redact personal data from user inputs",
-          "media": {
-            "page": "https://github.com/arsentev-ai/piiranha-alternative-detect-personal-information",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/arsentev-ai/piiranha-alternative-detect-personal-information/HEAD/assets/banner.png"
-              }
-            ]
-          },
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 71,
-          "source_url": "https://news.ycombinator.com/item?id=50970455",
-          "published_at": "2026-12-19T21:39:07Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Show HN: VeriLine – SoC Approval and LLM gateway attestation for AI code",
-          "what_happened": "Show HN: VeriLine – SoC Approval and LLM gateway attestation for AI code.",
-          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
-          "source_name": "Show HN",
-          "lab_prompt": "When a language model handles show HN: VeriLine – SoC Approval and LLM gateway attestation for AI code, the next token depends on",
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 76,
-          "source_url": "https://news.ycombinator.com/item?id=50969600",
-          "published_at": "2026-12-19T20:13:15Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Show HN: AI Plan Diff – Compare AI subscription prices and usage limits",
-          "what_happened": "AI Plan Diff compares ChatGPT, Claude and Gemini plans by monthly price, usage limits and included features.",
-          "why_it_matters": "I'd compare the cost on the same task to see whose monthly bill actually changes.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to show HN: AI Plan Diff – Compare AI subscription prices and usage limits, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 81,
-          "source_url": "https://news.ycombinator.com/item?id=50971364",
-          "published_at": "2026-12-19T23:19:34Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Show HN: Agent Harness for Mobile App Back Ends, Open Source",
-          "what_happened": "Hi HN!",
-          "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on show HN: Agent Harness for Mobile App Back Ends, Open Source, it still needs",
-          "media": {
-            "page": "https://github.com/odtboun/app-harness",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/odtboun/app-harness/HEAD/docs/assets/cover.png"
-              }
-            ]
-          },
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 66,
-          "source_url": "https://news.ycombinator.com/item?id=50971829",
-          "published_at": "2026-12-20T00:07:45Z"
         }
       ]
     }

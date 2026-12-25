@@ -1,5 +1,15 @@
 [
   {
+    "loop_number": 276,
+    "updated_at": "2026-12-25T11:29:27Z",
+    "category": "AI Agents",
+    "headline": "Testing if AI agents can safely improve their own testing code",
+    "builder_note": "This benchmark tests whether an agent can upgrade its own harness to handle new tasks. It is a neat way to watch how self-improving loops might actually work.",
+    "source_label": "arXiv · cs.CL",
+    "source_url": "https://arxiv.org/abs/2612.41450v1",
+    "engine": "gemini-2-pass-loop"
+  },
+  {
     "loop_number": 275,
     "updated_at": "2026-12-25T08:44:59Z",
     "category": "AI Models",
@@ -287,16 +297,6 @@
     "builder_note": "This approach turns video editing into a coding problem instead of tweaking pixels. It makes complex edits much easier to inspect and fix.",
     "source_label": "Hugging Face Papers",
     "source_url": "https://huggingface.co/papers/2612.39604",
-    "engine": "gemini-2-pass-loop"
-  },
-  {
-    "loop_number": 246,
-    "updated_at": "2026-12-24T06:43:26Z",
-    "category": "AI Agents",
-    "headline": "A fast robot helper that skips heavy thinking to act instantly",
-    "builder_note": "This new agent skips long text reasoning to control robot arms much faster by predicting keyframe choices in one quick step.",
-    "source_label": "Hugging Face Papers",
-    "source_url": "https://huggingface.co/papers/2612.38446",
     "engine": "gemini-2-pass-loop"
   }
 ]
