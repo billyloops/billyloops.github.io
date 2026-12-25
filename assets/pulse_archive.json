@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-25T12:30:57Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Rabbit releases OS3 software overhaul for R1 device",
+          "what_happened": "Rabbit updated the R1 with OS3, an agentic operating system that previously launched on desktop platforms in September.",
+          "why_it_matters": "Watch for how users adopt this updated agentic software on dedicated hardware.",
+          "source_name": "The Verge",
+          "lab_prompt": "The new agentic operating system running on the handheld device includes features that",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 75,
+          "source_url": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update",
+          "published_at": "2026-12-24T18:00:00Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Things app integrates with ChatGPT and Claude assistants",
+          "what_happened": "The to-do app Things now integrates with ChatGPT and Claude, letting users manage schedules and create tasks via chat.",
+          "why_it_matters": "Productivity workflows change as users manage tasks directly inside preferred chat assistants.",
+          "source_name": "TechCrunch",
+          "lab_prompt": "To create a new task and organize project schedules using the assistant, you simply",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
+          "published_at": "2026-12-24T15:00:00Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Researchers scale reinforcement learning across heterogeneous simulators",
+          "what_happened": "A paper introduced RUA-R1, a generalist robot-use agent trained via online reinforcement learning across thirteen thousand scenarios.",
+          "why_it_matters": "Training across diverse simulators helps robot agents improve generalization without costly teacher demonstrations.",
+          "source_name": "arXiv",
+          "lab_prompt": "When training robot agents across multiple different simulators and physics engines, the model must handle",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 85,
+          "source_url": "https://arxiv.org/abs/2612.41437v1",
+          "published_at": "2026-12-24T18:58:11Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Ramulus multi-agent system supports sustained scientific research",
+          "what_happened": "Researchers introduced Ramulus, a multi-agent system that maintains claims in a tree structure to sustain long-term research.",
+          "why_it_matters": "This approach changes how multi-agent systems maintain continuity across multiple sessions and campaigns.",
+          "source_name": "arXiv",
+          "lab_prompt": "To keep long-term research active across multiple sessions and prevent agent degradation, the system uses",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 80,
+          "source_url": "https://arxiv.org/abs/2612.41435v1",
+          "published_at": "2026-12-24T18:57:07Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Framework combines deterministic and agentic safety signal detection",
+          "what_happened": "A paper presented a framework combining deterministic detection with agentic investigation to process millions of safety reports.",
+          "why_it_matters": "Watch for how automated frameworks handle large-scale pharmacovigilance safety signals.",
+          "source_name": "arXiv",
+          "lab_prompt": "By combining deterministic signal detection with agentic investigation of external scientific evidence, the framework processes",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 78,
+          "source_url": "https://arxiv.org/abs/2612.41316v1",
+          "published_at": "2026-12-24T17:42:26Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-25T11:29:26Z",
       "stories": [
         {
@@ -36,6 +106,20 @@
           "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
           "source_name": "Show HN",
           "lab_prompt": "When an AI agent works on show HN: Ohmywired helps coding agents talk to each other, it still needs",
+          "media": {
+            "page": "https://github.com/ohmywired/omw",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/ohmywired/omw/HEAD/docs/images/demo.webp"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/ohmywired/omw/HEAD/docs/images/typing.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/ohmywired/omw/HEAD/docs/images/hero.png"
+              }
+            ]
+          },
           "category": "AI Agents",
           "accent": "cyan",
           "impact_score": 67,
@@ -10300,84 +10384,6 @@
           "impact_score": 65,
           "source_url": "https://news.ycombinator.com/item?id=50971364",
           "published_at": "2026-12-19T23:19:34Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-20T08:31:38Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: Xibe – a coding agent that starts in 47ms and uses just 21MB RAM",
-          "what_happened": "Hi HN!",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on a coding agent that starts in 47ms and uses just 21MB RAM, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 66,
-          "source_url": "https://news.ycombinator.com/item?id=50973935",
-          "published_at": "2026-12-20T06:11:45Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Show HN: PII Detector – MIT-licensed model for redacting personal data",
-          "what_happened": "Show HN: PII Detector – MIT-licensed model for redacting personal data.",
-          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
-          "source_name": "Show HN",
-          "lab_prompt": "When a language model handles show HN: PII Detector – MIT-licensed model for redacting personal data, the next token depends on",
-          "media": {
-            "page": "https://github.com/arsentev-ai/piiranha-alternative-detect-personal-information",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/arsentev-ai/piiranha-alternative-detect-personal-information/HEAD/assets/banner.png"
-              }
-            ]
-          },
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50970455",
-          "published_at": "2026-12-19T21:39:07Z"
-        },
-        {
-          "rank": 3,
-          "headline": "verify soc approval and llm gateway attestation",
-          "what_happened": "builders introduced veriline, a new tool providing soc approval and llm gateway attestation for ai-generated code. the project aims to secure generated code workflows.",
-          "why_it_matters": "watch how automated attestation tools integrate into enterprise deployment pipelines.",
-          "source_name": "Show HN",
-          "lab_prompt": "verify the following generated code against safety policies and output an attestation report detailing",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 68,
-          "source_url": "https://news.ycombinator.com/item?id=50969600",
-          "published_at": "2026-12-19T20:13:15Z"
-        },
-        {
-          "rank": 4,
-          "headline": "compare subscription prices and usage limits",
-          "what_happened": "a new site called ai plan diff lets users compare monthly prices, usage limits, and features across chatgpt, claude, and gemini. it includes a built-in token calculator.",
-          "why_it_matters": "use the token calculator to estimate API and subscription expenses before scaling your app usage.",
-          "source_name": "Show HN",
-          "lab_prompt": "calculate the estimated monthly token cost and usage limits for a developer switching between",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 65,
-          "source_url": "https://news.ycombinator.com/item?id=50971364",
-          "published_at": "2026-12-19T23:19:34Z"
-        },
-        {
-          "rank": 5,
-          "headline": "turn plain-language tasks into local apps",
-          "what_happened": "developers released capyrun, a tool designed to turn plain-language tasks into local, sandboxed ai applications. the utility focuses on rapid local prototyping.",
-          "why_it_matters": "watch for faster prototyping cycles when converting natural language prompts directly into isolated local software.",
-          "source_name": "Show HN",
-          "lab_prompt": "convert this plain-language task description into a secure, sandboxed local application structure by writing",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 70,
-          "source_url": "https://news.ycombinator.com/item?id=50973385",
-          "published_at": "2026-12-20T04:15:15Z"
         }
       ]
     }

@@ -1,109 +1,111 @@
 {
-  "updated_at": "2026-12-25T11:29:26Z",
-  "next_scan_at": "2026-12-25T12:00:00Z",
-  "edition_theme": "Today's scan covers new developer tools and utilities built to sand-box code, link multiple AI agents, and utilize spare tokens.",
+  "updated_at": "2026-12-25T12:30:57Z",
+  "next_scan_at": "2026-12-25T13:00:00Z",
+  "edition_theme": "Today's scan covers multi-simulator robot learning, new agentic operating systems, and assistant integrations.",
   "stories": [
     {
       "rank": 1,
-      "category": "AI Industry",
-      "headline": "Show HN: Orochi – Python 3.15 in pure Go, with a sandbox and an AOT compiler",
-      "what_happened": "I wanted to run Python inside Go programs, to sandbox LLM-written code and to extend Go apps, without cgo or a separate Python install.",
-      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 66,
-      "lab_prompt": "As teams respond to python 3.15 in pure Go, with a sandbox and an AOT compiler, developers watch",
-      "accent": "amber",
+      "headline": "Rabbit releases OS3 software overhaul for R1 device",
+      "what_happened": "Rabbit updated the R1 with OS3, an agentic operating system that previously launched on desktop platforms in September.",
+      "why_it_matters": "Watch for how users adopt this updated agentic software on dedicated hardware.",
+      "category": "AI Tools",
+      "impact_score": 75,
+      "lab_prompt": "The new agentic operating system running on the handheld device includes features that",
+      "accent": "emerald",
       "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51048380",
-      "published_at": "2026-12-25T11:23:02Z",
-      "age_hours": 0.1066,
-      "cover_image": "assets/pulse-thumbs/04651a0b03e3-ai.webp",
+      "source_name": "The Verge",
+      "source_url": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update",
+      "published_at": "2026-12-24T18:00:00Z",
+      "age_hours": 18.5158,
+      "media": {
+        "page": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update",
+        "slides": [
+          {
+            "url": "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/25429570/Rabbit_R1_top.JPG?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
+          }
+        ]
+      },
+      "cover_image": "assets/pulse-thumbs/dd87d41dc2fa-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 2,
-      "category": "AI Industry",
-      "headline": "Show HN: Ravens - Start a task in one AI, pick it up in another",
-      "what_happened": "I built ravens.run because I kept switching between Claude Code, Codex, Antigravity, and sometimes Muse.",
-      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 67,
-      "lab_prompt": "As teams respond to show HN: Ravens - Start a task in one AI, pick it up in another, developers watch",
-      "accent": "amber",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51047293",
-      "published_at": "2026-12-25T08:06:54Z",
-      "age_hours": 3.3755,
-      "cover_image": "assets/pulse-thumbs/8c424d9670de-ai.webp",
+      "headline": "Things app integrates with ChatGPT and Claude assistants",
+      "what_happened": "The to-do app Things now integrates with ChatGPT and Claude, letting users manage schedules and create tasks via chat.",
+      "why_it_matters": "Productivity workflows change as users manage tasks directly inside preferred chat assistants.",
+      "category": "AI Tools",
+      "impact_score": 70,
+      "lab_prompt": "To create a new task and organize project schedules using the assistant, you simply",
+      "accent": "emerald",
+      "status": "new",
+      "source_name": "TechCrunch",
+      "source_url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
+      "published_at": "2026-12-24T15:00:00Z",
+      "age_hours": 21.5158,
+      "media": {
+        "page": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
+        "slides": [
+          {
+            "url": "https://techcrunch.com/wp-content/uploads/2026/12/mcp-hero-io80.jpg?resize=1200,749"
+          }
+        ]
+      },
+      "cover_image": "assets/pulse-thumbs/ff1d0d2ea57e-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 3,
-      "category": "AI Agents",
-      "headline": "Show HN: Ohmywired helps coding agents talk to each other",
-      "what_happened": "Who said that?",
-      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-      "impact_score": 67,
-      "lab_prompt": "When an AI agent works on show HN: Ohmywired helps coding agents talk to each other, it still needs",
-      "accent": "cyan",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51045916",
-      "published_at": "2026-12-25T03:48:09Z",
-      "age_hours": 7.688,
-      "media": {
-        "page": "https://github.com/ohmywired/omw",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/ohmywired/omw/HEAD/docs/images/demo.webp"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/ohmywired/omw/HEAD/docs/images/typing.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/ohmywired/omw/HEAD/docs/images/hero.png"
-          }
-        ]
-      },
-      "cover_image": "assets/pulse-thumbs/9b71e946c1d4-ai.webp",
+      "headline": "Researchers scale reinforcement learning across heterogeneous simulators",
+      "what_happened": "A paper introduced RUA-R1, a generalist robot-use agent trained via online reinforcement learning across thirteen thousand scenarios.",
+      "why_it_matters": "Training across diverse simulators helps robot agents improve generalization without costly teacher demonstrations.",
+      "category": "AI Research",
+      "impact_score": 85,
+      "lab_prompt": "When training robot agents across multiple different simulators and physics engines, the model must handle",
+      "accent": "violet",
+      "status": "new",
+      "source_name": "arXiv",
+      "source_url": "https://arxiv.org/abs/2612.41437v1",
+      "published_at": "2026-12-24T18:58:11Z",
+      "age_hours": 17.5461,
+      "cover_image": "assets/pulse-thumbs/98f16b913276-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 4,
-      "headline": "Build agentic osint for deep people research",
-      "what_happened": "A builder posted kilatis, an osint project designed for deep, source-linked background research on individuals using agentic workflows.",
-      "why_it_matters": "Watch how source-linked agentic workflows improve factual grounding and traceability in automated investigation tools.",
-      "category": "AI Agents",
-      "impact_score": 68,
-      "lab_prompt": "retrieve verified public background records and cite primary sources for a comprehensive profile on",
-      "accent": "cyan",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51041483",
-      "published_at": "2026-12-24T19:09:31Z",
-      "age_hours": 16.3319,
-      "cover_image": "assets/pulse-thumbs/ebd2d72b5336-ai.webp",
+      "headline": "Ramulus multi-agent system supports sustained scientific research",
+      "what_happened": "Researchers introduced Ramulus, a multi-agent system that maintains claims in a tree structure to sustain long-term research.",
+      "why_it_matters": "This approach changes how multi-agent systems maintain continuity across multiple sessions and campaigns.",
+      "category": "AI Research",
+      "impact_score": 80,
+      "lab_prompt": "To keep long-term research active across multiple sessions and prevent agent degradation, the system uses",
+      "accent": "violet",
+      "status": "new",
+      "source_name": "arXiv",
+      "source_url": "https://arxiv.org/abs/2612.41435v1",
+      "published_at": "2026-12-24T18:57:07Z",
+      "age_hours": 17.5638,
+      "cover_image": "assets/pulse-thumbs/e290a2b72f7c-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 5,
-      "category": "AI Industry",
-      "headline": "Show HN: Hoover Dam – using spare Tokens for public good",
-      "what_happened": "Hello, I was thinking how I can spend spare AI tokens that I know I won't use until the next weekly token reset.",
-      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 66,
-      "lab_prompt": "As teams respond to show HN: Hoover Dam – using spare Tokens for public good, developers watch",
-      "accent": "amber",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51044522",
-      "published_at": "2026-12-25T00:12:21Z",
-      "age_hours": 11.2847,
-      "cover_image": "assets/pulse-thumbs/9f23b44a0056-ai.webp",
+      "headline": "Framework combines deterministic and agentic safety signal detection",
+      "what_happened": "A paper presented a framework combining deterministic detection with agentic investigation to process millions of safety reports.",
+      "why_it_matters": "Watch for how automated frameworks handle large-scale pharmacovigilance safety signals.",
+      "category": "AI Research",
+      "impact_score": 78,
+      "lab_prompt": "By combining deterministic signal detection with agentic investigation of external scientific evidence, the framework processes",
+      "accent": "violet",
+      "status": "new",
+      "source_name": "arXiv",
+      "source_url": "https://arxiv.org/abs/2612.41316v1",
+      "published_at": "2026-12-24T17:42:26Z",
+      "age_hours": 18.8086,
+      "cover_image": "assets/pulse-thumbs/06f838fcc635-ai.webp",
       "cover_kind": "editorial"
     }
   ],
   "meta": {
-    "source_hash": "108dcd6a5666c413391b77a8e3e81f0f83067d5aa9003c43d0ff61d74ad19daf"
+    "source_hash": "b51e6db53325e691f6db986cf03b00a4dd7ce5f5b6244ea258389852ed4e1c54"
   }
 }
