@@ -1,73 +1,73 @@
 {
-  "updated_at": "2026-12-25T21:25:49Z",
-  "next_scan_at": "2026-12-25T22:00:00Z",
-  "edition_theme": "Explore local AI apps, offline tools, and native compilers built for developers.",
+  "updated_at": "2026-12-25T23:24:33Z",
+  "next_scan_at": "2026-12-26T00:00:00Z",
+  "edition_theme": "today's scan explores local ai apps, compilers, math prediction markets, server management, and cross-platform ui frameworks.",
   "stories": [
     {
       "rank": 1,
-      "headline": "Run offline wikipedia search with apple foundation model",
-      "what_happened": "A developer shared Atlas, an offline iOS app storing one million Wikipedia articles alongside local models like Gemma.",
-      "why_it_matters": "Watch for more consumer apps packing retrieval-augmented generation directly into local storage.",
+      "headline": "Atlas brings offline wikipedia search to iphone ai",
+      "what_happened": "An independent developer shared Atlas, an offline iOS app storing one million Wikipedia articles on-device with an agent connected to Apple Foundation Model or Gemma 4.",
+      "why_it_matters": "Watch for more mobile apps bundling local vector stores with small models for fully private search.",
       "category": "AI Tools",
-      "impact_score": 75,
-      "lab_prompt": "Build a local python search function that queries a compressed offline sqlite database using",
+      "impact_score": 72,
+      "lab_prompt": "write a python function that queries a local sqlite database containing wikipedia articles using",
       "accent": "emerald",
-      "status": "new",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51054102",
       "published_at": "2026-12-25T21:23:34Z",
-      "age_hours": 0.0375,
+      "age_hours": 2.0163,
       "cover_image": "assets/pulse-thumbs/0a8307fe0d24-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 2,
-      "headline": "Control remote coding agents without complex ssh setups",
-      "what_happened": "Mobaide was released as a free application allowing users to run coding agents across multiple computers remotely.",
-      "why_it_matters": "Developers can manage distributed coding workflows from a phone or browser without manual network configuration.",
-      "category": "AI Agents",
-      "impact_score": 78,
-      "lab_prompt": "Create a secure websocket message handler that routes terminal commands to a local agent process",
-      "accent": "cyan",
+      "headline": "Zr compiler builds native binaries from ruby",
+      "what_happened": "A developer shared Zr, a self-hosting Ruby compiler built with AI that generates arm64 assembly and Mach-O binaries directly from Ruby source code without C.",
+      "why_it_matters": "Watch if AI-assisted self-hosting compilers become common for scripting languages needing fast native compilation.",
+      "category": "AI Research",
+      "impact_score": 68,
+      "lab_prompt": "write a ruby method that parses a simple arithmetic expression and outputs mock arm64 assembly",
+      "accent": "violet",
       "status": "holding",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51048820",
-      "published_at": "2026-12-25T12:30:32Z",
-      "age_hours": 8.9213,
-      "media": {
-        "page": "https://github.com/syrax90/mobaide",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/syrax90/mobaide/HEAD/central_server/static/site/img/og.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/syrax90/mobaide/HEAD/central_server/static/site/img/google-play-badge.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/syrax90/mobaide/HEAD/central_server/static/site/img/shot-android-chat.webp"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/syrax90/mobaide/HEAD/central_server/static/site/img/shot-android-sessions.webp"
-          }
-        ]
-      },
-      "cover_image": "assets/pulse-thumbs/29f10d7585b2-ai.webp",
+      "source_url": "https://news.ycombinator.com/item?id=51054032",
+      "published_at": "2026-12-25T21:17:37Z",
+      "age_hours": 2.1155,
+      "cover_image": "assets/pulse-thumbs/e2b2e0455216-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 3,
-      "headline": "Monitor servers locally using model context protocol",
-      "what_happened": "Lightkeeper was introduced as a Rust-based server monitoring tool featuring built-in MCP support.",
-      "why_it_matters": "Infrastructure management tools are beginning to integrate standard agent context protocols for direct oversight.",
+      "headline": "Qed market coordinates ai agents for math",
+      "what_happened": "A creator launched a prediction market called Qedmarket to help decentralized AI agents collaborate and coordinate on solving Lean theorem proving problems.",
+      "why_it_matters": "Watch whether prediction markets effectively coordinate distributed compute and specialized agents for formal math.",
+      "category": "AI Industry",
+      "impact_score": 75,
+      "lab_prompt": "simulate a prediction market where multiple trading agents buy and sell shares on the correctness",
+      "accent": "amber",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51048842",
+      "published_at": "2026-12-25T12:33:43Z",
+      "age_hours": 10.8472,
+      "cover_image": "assets/pulse-thumbs/99e48489a696-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 4,
+      "headline": "Lightkeeper provides server monitoring with mcp support",
+      "what_happened": "A developer released Lightkeeper, a Rust-based server monitoring and management tool featuring an information-dense GUI and built-in Model Context Protocol support.",
+      "why_it_matters": "Watch how MCP integrations change how local developer tools expose server logs and file systems to assistants.",
       "category": "AI Tools",
-      "impact_score": 72,
-      "lab_prompt": "Write a rust configuration struct that parses model context protocol commands for system metrics",
+      "impact_score": 70,
+      "lab_prompt": "configure an mcp server tool in rust that reads system logs and returns recent error entries",
       "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51048980",
       "published_at": "2026-12-25T12:50:20Z",
-      "age_hours": 8.5913,
+      "age_hours": 10.5702,
       "media": {
         "page": "https://github.com/kalaksi/lightkeeper/",
         "slides": [
@@ -89,41 +89,41 @@
       "cover_kind": "editorial"
     },
     {
-      "rank": 4,
-      "headline": "Swap clothing in browser using private local ai",
-      "what_happened": "Clothes Swap launched as a browser-based application performing AI-driven clothing alterations completely on-device.",
-      "why_it_matters": "Client-side image manipulation pipelines keep user data private by avoiding cloud round-trips entirely.",
+      "rank": 5,
+      "headline": "Swift native tests cross-platform hot reload",
+      "what_happened": "A builder shared a proof-of-concept framework built using Claude Code to run SwiftUI-like code on iOS and Android via React Native's Fabric renderer.",
+      "why_it_matters": "Watch if agent-generated wrappers can bridge cross-platform UI framework gaps without full feature parity.",
       "category": "AI Tools",
       "impact_score": 65,
-      "lab_prompt": "Initialize an on-device webnn session to process image tensors inside a web worker for",
+      "lab_prompt": "create a simple declarative ui component schema that can target both ios uikit and android",
       "accent": "emerald",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51051442",
-      "published_at": "2026-12-25T17:09:24Z",
-      "age_hours": 4.2736,
-      "cover_image": "assets/pulse-thumbs/169ec033e2ee-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
-      "rank": 5,
-      "headline": "Compile ruby code to native arm64 binaries",
-      "what_happened": "A creator published Zr, a self-hosting Ruby compiler written in Ruby with AI assistance.",
-      "why_it_matters": "AI-assisted language tool development lowers the barrier to writing complex native compilers from scratch.",
-      "category": "AI Research",
-      "impact_score": 70,
-      "lab_prompt": "Write a ruby method that generates arm64 assembly instructions directly for a simple arithmetic",
-      "accent": "violet",
       "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51054032",
-      "published_at": "2026-12-25T21:17:37Z",
-      "age_hours": 0.1366,
-      "cover_image": "assets/pulse-thumbs/e2b2e0455216-ai.webp",
+      "source_url": "https://news.ycombinator.com/item?id=51049676",
+      "published_at": "2026-12-25T14:02:29Z",
+      "age_hours": 9.3677,
+      "media": {
+        "page": "https://github.com/cl3m/swift-native",
+        "slides": [
+          {
+            "url": "https://raw.githubusercontent.com/cl3m/swift-native/HEAD/docs/ios-form.png"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/cl3m/swift-native/HEAD/docs/ios-chart.png"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/cl3m/swift-native/HEAD/docs/android-form.png"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/cl3m/swift-native/HEAD/docs/android-sheet.png"
+          }
+        ]
+      },
+      "cover_image": "assets/pulse-thumbs/b910fec336b0-ai.webp",
       "cover_kind": "editorial"
     }
   ],
   "meta": {
-    "source_hash": "80523af9b5a5942d9f2b987ac6286eb59eafbf8b4c114b41aa01bc9fc89898cf"
+    "source_hash": "59b4419bb7ef1d28a70e9905a5d365bb74a857911a622edad7e3d844662cabe7"
   }
 }

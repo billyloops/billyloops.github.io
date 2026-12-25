@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-25T23:24:33Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Atlas brings offline wikipedia search to iphone ai",
+          "what_happened": "An independent developer shared Atlas, an offline iOS app storing one million Wikipedia articles on-device with an agent connected to Apple Foundation Model or Gemma 4.",
+          "why_it_matters": "Watch for more mobile apps bundling local vector stores with small models for fully private search.",
+          "source_name": "Show HN",
+          "lab_prompt": "write a python function that queries a local sqlite database containing wikipedia articles using",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=51054102",
+          "published_at": "2026-12-25T21:23:34Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Zr compiler builds native binaries from ruby",
+          "what_happened": "A developer shared Zr, a self-hosting Ruby compiler built with AI that generates arm64 assembly and Mach-O binaries directly from Ruby source code without C.",
+          "why_it_matters": "Watch if AI-assisted self-hosting compilers become common for scripting languages needing fast native compilation.",
+          "source_name": "Show HN",
+          "lab_prompt": "write a ruby method that parses a simple arithmetic expression and outputs mock arm64 assembly",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=51054032",
+          "published_at": "2026-12-25T21:17:37Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Qed market coordinates ai agents for math",
+          "what_happened": "A creator launched a prediction market called Qedmarket to help decentralized AI agents collaborate and coordinate on solving Lean theorem proving problems.",
+          "why_it_matters": "Watch whether prediction markets effectively coordinate distributed compute and specialized agents for formal math.",
+          "source_name": "Show HN",
+          "lab_prompt": "simulate a prediction market where multiple trading agents buy and sell shares on the correctness",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=51048842",
+          "published_at": "2026-12-25T12:33:43Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Lightkeeper provides server monitoring with mcp support",
+          "what_happened": "A developer released Lightkeeper, a Rust-based server monitoring and management tool featuring an information-dense GUI and built-in Model Context Protocol support.",
+          "why_it_matters": "Watch how MCP integrations change how local developer tools expose server logs and file systems to assistants.",
+          "source_name": "Show HN",
+          "lab_prompt": "configure an mcp server tool in rust that reads system logs and returns recent error entries",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=51048980",
+          "published_at": "2026-12-25T12:50:20Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Swift native tests cross-platform hot reload",
+          "what_happened": "A builder shared a proof-of-concept framework built using Claude Code to run SwiftUI-like code on iOS and Android via React Native's Fabric renderer.",
+          "why_it_matters": "Watch if agent-generated wrappers can bridge cross-platform UI framework gaps without full feature parity.",
+          "source_name": "Show HN",
+          "lab_prompt": "create a simple declarative ui component schema that can target both ios uikit and android",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=51049676",
+          "published_at": "2026-12-25T14:02:29Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-25T21:25:49Z",
       "stories": [
         {
@@ -23,6 +93,23 @@
           "why_it_matters": "Developers can manage distributed coding workflows from a phone or browser without manual network configuration.",
           "source_name": "Show HN",
           "lab_prompt": "Create a secure websocket message handler that routes terminal commands to a local agent process",
+          "media": {
+            "page": "https://github.com/syrax90/mobaide",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/syrax90/mobaide/HEAD/central_server/static/site/img/og.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/syrax90/mobaide/HEAD/central_server/static/site/img/google-play-badge.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/syrax90/mobaide/HEAD/central_server/static/site/img/shot-android-chat.webp"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/syrax90/mobaide/HEAD/central_server/static/site/img/shot-android-sessions.webp"
+              }
+            ]
+          },
           "category": "AI Agents",
           "accent": "cyan",
           "impact_score": 78,
@@ -36,6 +123,23 @@
           "why_it_matters": "Infrastructure management tools are beginning to integrate standard agent context protocols for direct oversight.",
           "source_name": "Show HN",
           "lab_prompt": "Write a rust configuration struct that parses model context protocol commands for system metrics",
+          "media": {
+            "page": "https://github.com/kalaksi/lightkeeper/",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/kalaksi/lightkeeper/HEAD/doc/images/lightkeeper-overview.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/kalaksi/lightkeeper/HEAD/doc/images/lightkeeper-file-browser.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/kalaksi/lightkeeper/HEAD/doc/images/lightkeeper-charts.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/kalaksi/lightkeeper/HEAD/doc/images/lightkeeper-log-viewer.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 72,
@@ -10556,92 +10660,6 @@
           "impact_score": 66,
           "source_url": "https://johnlian.net/posts/wingdex/",
           "published_at": "2026-12-20T02:30:47Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-20T18:36:12Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "OpenAI claims to have solved another prestigious Millennium Prize problem in…",
-          "what_happened": "OpenAI says it has solved one of mathematics' most fiendish open problems, overcoming a challenge that has eluded some of the world's best mathematicians for decades.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "The Verge",
-          "lab_prompt": "As teams respond to openAI claims to have solved another prestigious Millennium Prize, developers watch",
-          "media": {
-            "page": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
-            "slides": [
-              {
-                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2309357767.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
-              }
-            ]
-          },
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
-          "published_at": "2026-12-20T11:59:15Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Show HN: Xibe – a coding agent that starts in 47ms and uses just 21MB RAM",
-          "what_happened": "Hi HN!",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on a coding agent that starts in 47ms and uses just 21MB RAM, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50973935",
-          "published_at": "2026-12-20T06:11:45Z"
-        },
-        {
-          "rank": 3,
-          "headline": "FAA whistleblower reports confusion over new AI rollout",
-          "what_happened": "An FAA air traffic controller stated that the hasty integration of an AI tool named SMART has left workers confused and frustrated, according to TechCrunch.",
-          "why_it_matters": "Watch for formal evaluations on how rushed automation impacts safety-critical operational workflows.",
-          "source_name": "TechCrunch",
-          "lab_prompt": "Evaluate the operational risks when integrating automated assistant tools into high-stress environments like",
-          "media": {
-            "page": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
-            "slides": [
-              {
-                "url": "https://techcrunch.com/wp-content/uploads/2025/10/westjet-plane-2234258492.jpg?w=1024"
-              }
-            ]
-          },
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 82,
-          "source_url": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
-          "published_at": "2026-12-19T20:43:28Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Show HN: Self-hosted alternative to Muse and Claude Cowork",
-          "what_happened": "Show HN: Self-hosted alternative to Muse and Claude Cowork.",
-          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
-          "source_name": "Show HN",
-          "lab_prompt": "When a language model handles show HN: Self-hosted alternative to Muse and Claude Cowork, the next token depends on",
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50977707",
-          "published_at": "2026-12-20T15:12:17Z"
-        },
-        {
-          "rank": 5,
-          "headline": "You can tell",
-          "what_happened": "Comments.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "As teams respond to you can tell, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://asciipr0n.com/bonnie/art.html",
-          "published_at": "2026-12-20T14:37:38Z"
         }
       ]
     }
