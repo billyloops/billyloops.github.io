@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-26T09:25:52Z",
-  "next_scan_at": "2026-12-26T10:00:00Z",
-  "edition_theme": "Today's scan highlights local models, distributed agent swarms, and specialized utility apps.",
+  "updated_at": "2026-12-26T10:23:06Z",
+  "next_scan_at": "2026-12-26T11:00:00Z",
+  "edition_theme": "Today's scan highlights new local apps, community compute swarms, and AI developer utilities.",
   "stories": [
     {
       "rank": 1,
@@ -16,7 +16,7 @@
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51054102",
       "published_at": "2026-12-25T21:23:34Z",
-      "age_hours": 12.0383,
+      "age_hours": 12.9922,
       "cover_image": "assets/pulse-thumbs/0a8307fe0d24-ai.webp",
       "cover_kind": "editorial"
     },
@@ -29,29 +29,29 @@
       "impact_score": 78,
       "lab_prompt": "To coordinate a swarm of independent AI agents sharing unused compute and tokens, first define",
       "accent": "cyan",
-      "status": "new",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51058836",
       "published_at": "2026-12-26T08:33:42Z",
-      "age_hours": 0.8694,
+      "age_hours": 1.8233,
       "cover_image": "assets/pulse-thumbs/095dc6d7058e-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 3,
-      "headline": "Compile Ruby code directly into native binaries",
-      "what_happened": "A developer released Zr, a self-hosting Ruby compiler built with AI that generates arm64 assembly and Mach-O binaries directly from Ruby source without a C compiler.",
-      "why_it_matters": "Examine how AI-assisted compiler development can accelerate the creation of self-hosting native tooling.",
+      "headline": "Swap clothes in browser with private on-device ai",
+      "what_happened": "An engineer published Clothes Swap, a browser-based application performing AI clothes swapping entirely on-device and privately.",
+      "why_it_matters": "Watch for more client-side browser tools handling heavy image processing locally.",
       "category": "AI Tools",
-      "impact_score": 68,
-      "lab_prompt": "To write a self-hosting compiler that translates high-level code directly into native assembly binaries without external dependencies,",
+      "impact_score": 65,
+      "lab_prompt": "To swap clothes in a browser using private on-device ai, the application needs to",
       "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51054032",
-      "published_at": "2026-12-25T21:17:37Z",
-      "age_hours": 12.1375,
-      "cover_image": "assets/pulse-thumbs/e2b2e0455216-ai.webp",
+      "source_url": "https://news.ycombinator.com/item?id=51051442",
+      "published_at": "2026-12-25T17:09:24Z",
+      "age_hours": 17.2283,
+      "cover_image": "assets/pulse-thumbs/169ec033e2ee-ai.webp",
       "cover_kind": "editorial"
     },
     {
@@ -63,33 +63,50 @@
       "impact_score": 65,
       "lab_prompt": "To automatically index local media using vision models and cut them into music videos, write a script that",
       "accent": "emerald",
-      "status": "new",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51058393",
       "published_at": "2026-12-26T07:25:22Z",
-      "age_hours": 2.0083,
+      "age_hours": 2.9622,
+      "media": {
+        "page": "https://github.com/bishonen/klatka",
+        "slides": [
+          {
+            "url": "https://raw.githubusercontent.com/bishonen/klatka/HEAD/docs/editor.jpg"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/bishonen/klatka/HEAD/docs/film.jpg"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/bishonen/klatka/HEAD/docs/music.jpg"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/bishonen/klatka/HEAD/docs/library.jpg"
+          }
+        ]
+      },
       "cover_image": "assets/pulse-thumbs/b6358fcde3e8-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 5,
-      "headline": "Swap clothing in browser images completely on-device",
-      "what_happened": "A developer showcased Clothes Swap, a browser-based application performing private, on-device clothing transformations for images without sending data to servers.",
-      "why_it_matters": "Watch for more client-side web applications handling heavy image manipulation tasks entirely within local browser hardware.",
+      "headline": "Compile Ruby code directly into native binaries",
+      "what_happened": "A developer released Zr, a self-hosting Ruby compiler built with AI that generates arm64 assembly and Mach-O binaries directly from Ruby source without a C compiler.",
+      "why_it_matters": "Examine how AI-assisted compiler development can accelerate the creation of self-hosting native tooling.",
       "category": "AI Tools",
-      "impact_score": 62,
-      "lab_prompt": "To execute private image-to-image clothing transformations directly inside a web browser using on-device models, set up",
+      "impact_score": 68,
+      "lab_prompt": "To write a self-hosting compiler that translates high-level code directly into native assembly binaries without external dependencies,",
       "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51051442",
-      "published_at": "2026-12-25T17:09:24Z",
-      "age_hours": 16.2744,
-      "cover_image": "assets/pulse-thumbs/169ec033e2ee-ai.webp",
+      "source_url": "https://news.ycombinator.com/item?id=51054032",
+      "published_at": "2026-12-25T21:17:37Z",
+      "age_hours": 13.0913,
+      "cover_image": "assets/pulse-thumbs/e2b2e0455216-ai.webp",
       "cover_kind": "editorial"
     }
   ],
   "meta": {
-    "source_hash": "ef685e291cda9c82f94e59cf3422571179b9aef2529ce2f09b3e36d60a2122c7"
+    "source_hash": "3612e62a06345c14221bae15c921104af17a44dd5bafb1854d0c8d135aed110a"
   }
 }
