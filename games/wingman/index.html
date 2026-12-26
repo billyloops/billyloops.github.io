@@ -10,7 +10,7 @@
     />
     <meta name="theme-color" content="#070b18" />
     <link rel="icon" type="image/svg+xml" href="../../assets/loop-icon.svg" />
-    <link rel="stylesheet" href="./wingman.css?v=1" />
+    <link rel="stylesheet" href="./wingman.css?v=2" />
   </head>
   <body>
     <main class="wm-shell" id="wmShell">
@@ -23,6 +23,7 @@
             <span aria-hidden="true">←</span>
             <span>Billy Loops</span>
           </a>
+          <span id="mobileStageBadge" class="wm-mobile-stage" role="status">1 · Teach</span>
           <div class="wm-stage-pills" role="status" aria-live="polite">
             <span class="wm-pill" data-step="teach">1 · Teach</span>
             <span class="wm-pill" data-step="solo">2 · Solo AI</span>
@@ -91,7 +92,7 @@
       <!-- COUNTDOWN OVERLAY -->
       <div id="countdown" class="wm-countdown" hidden aria-live="assertive">3</div>
 
-      <!-- DUAL TOUCH / FLIGHT CONTROLS (MOBILE + DESKTOP) -->
+      <!-- DUAL TOUCH / DESKTOP FLIGHT CONTROLS -->
       <div id="controlsLayer" class="wm-controls" hidden>
         <div id="stickZone" class="wm-stick-zone" aria-label="Drag to steer drone">
           <div class="wm-stick-ring">
@@ -107,12 +108,13 @@
           <button id="boostBtn" type="button" class="wm-boost-btn" aria-label="Boost thruster">
             <span>BOOST</span>
           </button>
-          <span class="wm-control-hint">Space / Hold</span>
+          <span class="wm-control-hint wm-hint-desktop">SPACE · BOOST</span>
+          <span class="wm-control-hint wm-hint-touch">HOLD</span>
         </div>
       </div>
 
-      <!-- CENTER MODAL OVERLAY (TITLE / TRAINING / BRIEFING / FINAL VERDICT) -->
-      <section id="overlay" class="wm-overlay" aria-labelledby="overlayTitle">
+      <!-- CENTER / SPLIT MODAL OVERLAY (TITLE / TRAINING / BRIEFING / FINAL VERDICT) -->
+      <section id="overlay" class="wm-overlay title-mode" aria-labelledby="overlayTitle">
         <div class="wm-modal">
           <div class="wm-modal-head">
             <img
@@ -151,6 +153,13 @@
     </main>
 
     <div id="toast" class="wm-toast" role="status" aria-live="polite"></div>
-    <script type="module" src="./main.js?v=1"></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./vendor/three.module.js"
+        }
+      }
+    </script>
+    <script type="module" src="./main.js?v=2"></script>
   </body>
 </html>

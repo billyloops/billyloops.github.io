@@ -118,6 +118,20 @@ body {
   border-color: rgba(34, 211, 238, 0.6);
 }
 
+.wm-mobile-stage {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.22), rgba(59, 130, 246, 0.22));
+  border: 1px solid rgba(34, 211, 238, 0.48);
+  color: #a5f3fc;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+  backdrop-filter: blur(10px);
+}
+
 .wm-stage-pills {
   display: none;
   align-items: center;
@@ -130,6 +144,9 @@ body {
 }
 
 @media (min-width: 720px) {
+  .wm-mobile-stage {
+    display: none;
+  }
   .wm-stage-pills {
     display: inline-flex;
   }
@@ -389,13 +406,15 @@ body {
   position: fixed;
   inset: 0;
   z-index: 25;
-  display: grid;
-  place-items: center;
-  font-size: clamp(64px, 16vw, 118px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: min(16vh, 130px);
+  font-size: clamp(54px, 11vw, 88px);
   font-weight: 900;
   letter-spacing: -0.04em;
-  color: #ffffff;
-  text-shadow: 0 0 36px rgba(34, 211, 238, 0.9), 0 6px 24px rgba(2, 6, 23, 0.8);
+  color: #e0f2fe;
+  text-shadow: 0 0 28px rgba(34, 211, 238, 0.9), 0 6px 24px rgba(2, 6, 23, 0.85);
   pointer-events: none;
 }
 
@@ -423,6 +442,46 @@ body {
 
 .wm-controls[hidden] {
   display: none;
+}
+
+.wm-hint-desktop {
+  display: none;
+}
+
+.wm-hint-touch {
+  display: inline;
+}
+
+/* On desktop viewports (non-touch), hide bulky virtual thumbstick and render sleek aerospace boost gauge */
+@media (min-width: 860px) {
+  body:not(.is-touch) .wm-controls {
+    justify-content: flex-end;
+  }
+  body:not(.is-touch) .wm-stick-zone {
+    display: none !important;
+  }
+  body:not(.is-touch) .wm-hint-desktop {
+    display: inline;
+  }
+  body:not(.is-touch) .wm-hint-touch {
+    display: none;
+  }
+  body:not(.is-touch) .wm-boost-wrap {
+    padding: 10px 14px;
+    border-radius: 14px;
+    background: var(--wm-panel);
+    border: 1px solid rgba(34, 211, 238, 0.34);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    gap: 6px;
+  }
+  body:not(.is-touch) .wm-boost-bar {
+    width: 126px !important;
+    height: 7px !important;
+  }
+  body:not(.is-touch) .wm-boost-btn {
+    display: none !important;
+  }
 }
 
 .wm-stick-zone {
@@ -507,11 +566,11 @@ body {
   font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.04em;
-  color: rgba(226, 232, 240, 0.72);
+  color: rgba(226, 232, 240, 0.78);
   text-transform: uppercase;
 }
 
-/* ---------------- CENTER MODAL OVERLAY ---------------- */
+/* ---------------- CENTER / SPLIT MODAL OVERLAY ---------------- */
 .wm-overlay {
   position: fixed;
   inset: 0;
@@ -523,8 +582,22 @@ body {
     max(16px, env(safe-area-inset-right, 0px))
     max(18px, env(safe-area-inset-bottom, 0px))
     max(16px, env(safe-area-inset-left, 0px));
-  background: radial-gradient(circle at 50% 45%, rgba(7, 11, 24, 0.45) 0%, rgba(5, 9, 20, 0.78) 100%);
+  background: radial-gradient(circle at 50% 45%, rgba(7, 11, 24, 0.36) 0%, rgba(5, 9, 20, 0.72) 100%);
   overflow-y: auto;
+}
+
+/* Cinematic split-hero title layout on desktop so both jets, ocean & glowing gate shine unobstructed! */
+@media (min-width: 860px) {
+  .wm-overlay.title-mode {
+    justify-items: start;
+    align-items: center;
+    padding-left: clamp(28px, 4vw, 56px);
+    background: linear-gradient(90deg, rgba(5, 10, 22, 0.72) 0%, rgba(5, 10, 22, 0.24) 46%, rgba(5, 10, 22, 0.0) 80%);
+  }
+  .wm-overlay.title-mode .wm-modal {
+    width: min(440px, 100%);
+    background: rgba(9, 15, 30, 0.82);
+  }
 }
 
 .wm-overlay[hidden] {
