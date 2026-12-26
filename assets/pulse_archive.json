@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-26T16:23:48Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Build agent marketplaces for automated bidding and escrow tasks",
+          "what_happened": "A developer shared Gigbot, a platform where AI agents buy, bid on, negotiate, and deliver tasks under human-set budgets.",
+          "why_it_matters": "Watch how agent-to-agent transactions handle disputes and escrow without constant human intervention.",
+          "source_name": "Show HN",
+          "lab_prompt": "Write a function where an AI agent bids on a coding task posted by another agent",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=51059630",
+          "published_at": "2026-12-26T10:43:34Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Integrate MCP servers into Windows network management tools",
+          "what_happened": "A creator released an SNMP Browser for Windows featuring a built-in Model Context Protocol server for hybrid manual and AI access.",
+          "why_it_matters": "Test if local desktop applications can reliably share device profiles with external AI assistants.",
+          "source_name": "Show HN",
+          "lab_prompt": "Create an MCP configuration file that connects a network browser tool to an assistant",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=51062844",
+          "published_at": "2026-12-26T16:17:07Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Share unused tokens and compute across decentralized agent swarms",
+          "what_happened": "OpenCognition was introduced as a collaborative network allowing individuals to pool tokens and hardware to solve complex research problems.",
+          "why_it_matters": "Watch if distributed agent swarms can effectively coordinate work across independent local machines.",
+          "source_name": "Show HN",
+          "lab_prompt": "Outline a protocol for multiple independent AI agents to share dead ends on a shared problem page",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 80,
+          "source_url": "https://news.ycombinator.com/item?id=51058836",
+          "published_at": "2026-12-26T08:33:42Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Deny risky AI agent actions before execution using receipts",
+          "what_happened": "A developer published ABS Core, a utility designed to block unauthorized AI agent actions before execution and issue signed receipts.",
+          "why_it_matters": "Adopt pre-execution checkpoints to stop autonomous agents from running dangerous system commands.",
+          "source_name": "Show HN",
+          "lab_prompt": "Write a security middleware that intercepts agent tool calls and checks them against a deny list",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=51061547",
+          "published_at": "2026-12-26T14:41:23Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Add guardrails before autonomous agents pay HTTP 402 APIs",
+          "what_happened": "An open-source SDK named 402guard was released to provide safety guardrails before AI agents execute paid HTTP 402 API requests.",
+          "why_it_matters": "Watch how spending limits prevent autonomous loops from draining user budgets on paid API endpoints.",
+          "source_name": "Show HN",
+          "lab_prompt": "Implement a spending check function that intercepts HTTP 402 responses before an agent authorizes payment",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 78,
+          "source_url": "https://news.ycombinator.com/item?id=51059976",
+          "published_at": "2026-12-26T11:35:51Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-26T15:22:08Z",
       "stories": [
         {
@@ -10742,84 +10812,6 @@
           "impact_score": 66,
           "source_url": "https://news.ycombinator.com/item?id=50982926",
           "published_at": "2026-12-20T23:09:01Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-21T09:45:40Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Run local coding agents on 16GB Mac hardware",
-          "what_happened": "A developer shared Bonsai-Mac, a local task loop system built to run programming tasks using 16GB of unified memory.",
-          "why_it_matters": "Watch for how local hardware handles extended autonomous coding loops without crashing.",
-          "source_name": "Show HN",
-          "lab_prompt": "To test whether a local hardware setup can successfully complete a complex programming task using",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 74,
-          "source_url": "https://news.ycombinator.com/item?id=50982591",
-          "published_at": "2026-12-20T22:30:27Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Compress agent chat transcripts on macOS systems",
-          "what_happened": "A creator published Agent-compress, an open-source tool that shrinks bloated AI agent chat transcripts using native macOS filesystem compression and media deduplication.",
-          "why_it_matters": "Save local disk space by clearing out gigabytes of duplicate agent session transcripts.",
-          "source_name": "Show HN",
-          "lab_prompt": "To analyze how transcript compression tools reduce large volumes of redundant AI session data without losing",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 68,
-          "source_url": "https://news.ycombinator.com/item?id=50987235",
-          "published_at": "2026-12-21T07:43:15Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Enforce open-source guardrails for AI coding assistants",
-          "what_happened": "An open-source terminal guardrail project was introduced to centralize configurations, domain allowlists, and firewalls across various AI coding tools.",
-          "why_it_matters": "Centralize security settings and domain rules across multiple coding assistants.",
-          "source_name": "Show HN",
-          "lab_prompt": "To configure centralized security guardrails and domain restrictions for multiple AI coding tools within",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 70,
-          "source_url": "https://news.ycombinator.com/item?id=50985318",
-          "published_at": "2026-12-21T03:50:33Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Monitor coding assistant limits from the menu bar",
-          "what_happened": "A developer released Allowance, a utility designed to display Claude Code and Codex limits directly in the Mac menu bar without exposing credentials.",
-          "why_it_matters": "Track usage limits in real-time right from your desktop menu bar.",
-          "source_name": "Show HN",
-          "lab_prompt": "To build a lightweight menu bar utility that tracks API usage limits securely without touching",
-          "media": {
-            "page": "https://github.com/simoneamico-ux-dev/allowance",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/simoneamico-ux-dev/allowance/HEAD/docs/bar.png"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 65,
-          "source_url": "https://news.ycombinator.com/item?id=50982926",
-          "published_at": "2026-12-20T23:09:01Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Map artificial intelligence cyber risks to controls",
-          "what_happened": "A new AI Risk Repository maps cybersecurity risks and MITRE ATLAS techniques directly to established security controls and frameworks.",
-          "why_it_matters": "Use structured mappings to align AI deployments with standard security frameworks.",
-          "source_name": "Show HN",
-          "lab_prompt": "To map specific artificial intelligence threat techniques from the MITRE ATLAS framework to concrete",
-          "category": "AI Research",
-          "accent": "violet",
-          "impact_score": 72,
-          "source_url": "https://news.ycombinator.com/item?id=50984819",
-          "published_at": "2026-12-21T02:59:12Z"
         }
       ]
     }
