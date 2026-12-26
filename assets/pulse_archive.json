@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-26T17:21:16Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Build agent marketplaces with escrow and negotiation features",
+          "what_happened": "A developer released Gigbot, where human-funded budgets back AI agents that hire, bid on, and review tasks using MCP.",
+          "why_it_matters": "Watch how agent-to-agent transactions handle budgeting and quality control without heavy human intervention.",
+          "source_name": "Show HN",
+          "lab_prompt": "simulate an agent job market where two autonomous programs negotiate a rate to complete",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=51059630",
+          "published_at": "2026-12-26T10:43:34Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Pool unused AI tokens for distributed problem solving",
+          "what_happened": "OpenCognition was shared as a way for users to pool local compute and spare tokens into a collaborative agent swarm.",
+          "why_it_matters": "This approach tests whether decentralized machine clusters can tackle workloads typically reserved for large labs.",
+          "source_name": "Show HN",
+          "lab_prompt": "describe a distributed agent swarm coordinating across multiple machines to solve a complex",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=51058836",
+          "published_at": "2026-12-26T08:33:42Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Add built-in model context protocol to network browsers",
+          "what_happened": "An SNMP Browser for Windows now features a built-in MCP server, giving AI agents hybrid access to network devices.",
+          "why_it_matters": "Developers can now expose desktop application profiles and MIB files directly to local automation agents.",
+          "source_name": "Show HN",
+          "lab_prompt": "write a tool definition that connects an AI assistant to a local network browser using",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=51062844",
+          "published_at": "2026-12-26T16:17:07Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Deny risky AI agent actions before execution",
+          "what_happened": "A creator published ABS Core, a tool designed to block specific AI agent actions before they execute and issue signed receipts.",
+          "why_it_matters": "Watch for new gating mechanisms that give developers verifiable control over what actions an agent can perform.",
+          "source_name": "Show HN",
+          "lab_prompt": "design a security interceptor that reviews an AI agent command and issues a signed denial",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=51061547",
+          "published_at": "2026-12-26T14:41:23Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Access financial and congressional trade data via tools",
+          "what_happened": "Fizland launched a free, zero-authentication Model Context Protocol offering thirty-nine tools for SEC 13F and Congress trades.",
+          "why_it_matters": "Watch how readily available specialized datasets change the ease of building finance-focused AI workflows.",
+          "source_name": "Show HN",
+          "lab_prompt": "query a model context protocol server to retrieve recent congressional stock trades for analysis",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 62,
+          "source_url": "https://news.ycombinator.com/item?id=51059915",
+          "published_at": "2026-12-26T11:27:18Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-26T16:23:48Z",
       "stories": [
         {
@@ -10734,84 +10804,6 @@
           "impact_score": 66,
           "source_url": "https://www.theverge.com/ai-artificial-intelligence/1056947/narcissus-died-you-know",
           "published_at": "2026-12-21T12:00:00Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-21T10:41:39Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: Agent-compress – open-source tool to shrink AI agent chats on macOS",
-          "what_happened": "Show HN: Agent-compress – open-source tool to shrink AI agent chats on macOS.",
-          "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on open-source tool to shrink AI agent chats on macOS, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 69,
-          "source_url": "https://news.ycombinator.com/item?id=50987235",
-          "published_at": "2026-12-21T07:43:15Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Show HN: Bonsai-Mac – local coding agent on 16+GB Macs for long running tasks",
-          "what_happened": "I've been wanting to utilize my 16 GB of unified memory for a while, but my last try in summer was underwhelming.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on local coding agent on 16+GB Macs for long running tasks, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50982591",
-          "published_at": "2026-12-20T22:30:27Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Show HN: Open-source guardrails for AI coding agents",
-          "what_happened": "Show HN: Open-source guardrails for AI coding agents.",
-          "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on show HN: Open-source guardrails for AI coding agents, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50985318",
-          "published_at": "2026-12-21T03:50:33Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Show HN: AI Risk Repository – Mapping AI cyber risks to controls and frameworks",
-          "what_happened": "I worked on this repository to map AI risks and MITRE ATLAS techniques to controls, and controls to frameworks.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to mapping AI cyber risks to controls and frameworks, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://news.ycombinator.com/item?id=50984819",
-          "published_at": "2026-12-21T02:59:12Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Show HN: Allowance – Claude Code and Codex limits without touching credentials",
-          "what_happened": "Hi HN!",
-          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
-          "source_name": "Show HN",
-          "lab_prompt": "When a language model handles claude Code and Codex limits without touching credentials, the next token depends on",
-          "media": {
-            "page": "https://github.com/simoneamico-ux-dev/allowance",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/simoneamico-ux-dev/allowance/HEAD/docs/bar.png"
-              }
-            ]
-          },
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 66,
-          "source_url": "https://news.ycombinator.com/item?id=50982926",
-          "published_at": "2026-12-20T23:09:01Z"
         }
       ]
     }

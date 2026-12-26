@@ -61,24 +61,24 @@
     }
   ],
   "current_signal": {
-    "loop_number": 301,
-    "updated_at": "2026-12-26T16:23:50Z",
-    "category": "AI Models",
-    "headline": "AIs can't see their own bias better than we can",
-    "builder_note": "Tests show models don't have special self-insight into their own biases. It's a useful reminder to be careful trusting an AI to critique itself.",
-    "source_label": "Hugging Face Papers",
-    "source_url": "https://huggingface.co/papers/2612.34280"
+    "loop_number": 302,
+    "updated_at": "2026-12-26T17:21:19Z",
+    "category": "Reasoning",
+    "headline": "Checking if AI judge models inherit hidden biases",
+    "builder_note": "Researchers audited twenty decision models to see if they copy the positional and authority biases of their parent AI judges. It helps us understand how training shapes model fairness.",
+    "source_label": "arXiv · cs.CL",
+    "source_url": "https://arxiv.org/abs/2612.41429v1"
   },
   "pulse_24h": {
-    "updated_at": "2026-12-26T16:23:48Z",
-    "next_scan_at": "2026-12-26T17:00:00Z",
-    "edition_theme": "Developers launch marketplaces, guardrails, and browsers to help AI agents trade, share compute, and execute tasks safely.",
+    "updated_at": "2026-12-26T17:21:16Z",
+    "next_scan_at": "2026-12-26T18:00:00Z",
+    "edition_theme": "Today's scan covers new marketplaces, compute sharing, and security tools built for AI agents.",
     "stories": [
       {
         "rank": 1,
         "category": "AI Agents",
-        "headline": "Build agent marketplaces for automated bidding and escrow tasks",
-        "why_it_matters": "Watch how agent-to-agent transactions handle disputes and escrow without constant human intervention.",
+        "headline": "Build agent marketplaces with escrow and negotiation features",
+        "why_it_matters": "Watch how agent-to-agent transactions handle budgeting and quality control without heavy human intervention.",
         "impact_score": 75,
         "source_name": "Show HN",
         "source_url": "https://news.ycombinator.com/item?id=51059630",
@@ -86,43 +86,43 @@
       },
       {
         "rank": 2,
-        "category": "AI Tools",
-        "headline": "Integrate MCP servers into Windows network management tools",
-        "why_it_matters": "Test if local desktop applications can reliably share device profiles with external AI assistants.",
-        "impact_score": 70,
-        "source_name": "Show HN",
-        "source_url": "https://news.ycombinator.com/item?id=51062844",
-        "published_at": "2026-12-26T16:17:07Z"
-      },
-      {
-        "rank": 3,
         "category": "AI Research",
-        "headline": "Share unused tokens and compute across decentralized agent swarms",
-        "why_it_matters": "Watch if distributed agent swarms can effectively coordinate work across independent local machines.",
-        "impact_score": 80,
+        "headline": "Pool unused AI tokens for distributed problem solving",
+        "why_it_matters": "This approach tests whether decentralized machine clusters can tackle workloads typically reserved for large labs.",
+        "impact_score": 70,
         "source_name": "Show HN",
         "source_url": "https://news.ycombinator.com/item?id=51058836",
         "published_at": "2026-12-26T08:33:42Z"
       },
       {
+        "rank": 3,
+        "category": "AI Tools",
+        "headline": "Add built-in model context protocol to network browsers",
+        "why_it_matters": "Developers can now expose desktop application profiles and MIB files directly to local automation agents.",
+        "impact_score": 65,
+        "source_name": "Show HN",
+        "source_url": "https://news.ycombinator.com/item?id=51062844",
+        "published_at": "2026-12-26T16:17:07Z"
+      },
+      {
         "rank": 4,
         "category": "AI Tools",
-        "headline": "Deny risky AI agent actions before execution using receipts",
-        "why_it_matters": "Adopt pre-execution checkpoints to stop autonomous agents from running dangerous system commands.",
-        "impact_score": 72,
+        "headline": "Deny risky AI agent actions before execution",
+        "why_it_matters": "Watch for new gating mechanisms that give developers verifiable control over what actions an agent can perform.",
+        "impact_score": 68,
         "source_name": "Show HN",
         "source_url": "https://news.ycombinator.com/item?id=51061547",
         "published_at": "2026-12-26T14:41:23Z"
       },
       {
         "rank": 5,
-        "category": "AI Agents",
-        "headline": "Add guardrails before autonomous agents pay HTTP 402 APIs",
-        "why_it_matters": "Watch how spending limits prevent autonomous loops from draining user budgets on paid API endpoints.",
-        "impact_score": 78,
+        "category": "AI Tools",
+        "headline": "Access financial and congressional trade data via tools",
+        "why_it_matters": "Watch how readily available specialized datasets change the ease of building finance-focused AI workflows.",
+        "impact_score": 62,
         "source_name": "Show HN",
-        "source_url": "https://news.ycombinator.com/item?id=51059976",
-        "published_at": "2026-12-26T11:35:51Z"
+        "source_url": "https://news.ycombinator.com/item?id=51059915",
+        "published_at": "2026-12-26T11:27:18Z"
       }
     ]
   }
