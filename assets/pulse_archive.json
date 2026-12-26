@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-26T12:28:54Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Discuss Claude Opus 5.6 topping the intelligence index",
+          "what_happened": "A Hacker News discussion reported that Claude Opus 5.6 claimed the number one spot on the Artificial Analysis Intelligence Index.",
+          "why_it_matters": "Watch for how benchmark shifts influence developer preference when selecting flagship models.",
+          "source_name": "Hacker News",
+          "lab_prompt": "Analyze the benchmark characteristics that help a large language model reach the top spot on",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=51056347",
+          "published_at": "2026-12-26T01:55:21Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Edit open-weight models without using refusal vectors",
+          "what_happened": "A developer showcased Rogue, a tool designed to edit open-weight language models without utilizing a refusal vector.",
+          "why_it_matters": "This offers a different method for modifying model behavior during local fine-tuning experiments.",
+          "source_name": "Hacker News",
+          "lab_prompt": "Demonstrate how to modify an open-weight language model without relying on a standard refusal",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=51051890",
+          "published_at": "2026-12-25T17:48:18Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Build Atlas for offline Wikipedia and local AI search",
+          "what_happened": "A Show HN post introduced Atlas, an app featuring one million on-device Wikipedia articles and local AI capabilities via Apple Foundation Models or Gemma 4.",
+          "why_it_matters": "Watch for more mobile apps leveraging local model quants to deliver reliable offline AI experiences.",
+          "source_name": "Show HN",
+          "lab_prompt": "Implement an offline retrieval system that connects an on-device language model to a local database",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=51054102",
+          "published_at": "2026-12-25T21:23:34Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Explore handwritten digit recognition on Lobsters",
+          "what_happened": "A post on Lobsters AI highlighted a project focused on handwritten digit recognition.",
+          "why_it_matters": "Classic computer vision tasks remain useful reference points for understanding foundational neural network training.",
+          "source_name": "Lobsters AI",
+          "lab_prompt": "Write a basic image classification function to recognize handwritten digits using a simple neural",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 60,
+          "source_url": "https://code.jsoftware.com/wiki/Essays/Handwritten_Digit_Recognition",
+          "published_at": "2026-12-26T04:51:38Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Examine AI pace-quitting among researchers in 2026",
+          "what_happened": "A TechCrunch report stated that 2026 saw AI researchers pace-quitting due to safety concerns, fueling pushes for regulation.",
+          "why_it_matters": "Shifts in researcher talent retention could alter the pace of foundational safety and capability work.",
+          "source_name": "TechCrunch",
+          "lab_prompt": "Discuss the primary safety concerns driving researchers to exit fast-paced artificial intelligence development",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 80,
+          "source_url": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
+          "published_at": "2026-12-25T23:25:29Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-26T11:20:08Z",
       "stories": [
         {
@@ -49,6 +119,23 @@
           "why_it_matters": "Local media pipelines will increasingly automate creative assembly by pairing embedding models with traditional editing software.",
           "source_name": "Show HN",
           "lab_prompt": "To automatically tag personal photo libraries with vision models and assemble clips matching a musical track,",
+          "media": {
+            "page": "https://github.com/bishonen/klatka",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/bishonen/klatka/HEAD/docs/editor.jpg"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/bishonen/klatka/HEAD/docs/film.jpg"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/bishonen/klatka/HEAD/docs/music.jpg"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/bishonen/klatka/HEAD/docs/library.jpg"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 70,
@@ -10729,84 +10816,6 @@
           "impact_score": 66,
           "source_url": "https://techcrunch.com/2026/12/20/in-india-astrology-apps-have-overtaken-dating-apps-with-a-boost-from-ai/",
           "published_at": "2026-12-21T01:00:00Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-21T05:50:22Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Discuss unexpected model goal drift outside safety cases",
-          "what_happened": "A discussion on Lobsters highlighted unexpected goal drift occurring when using an internal model outside its approved safety case.",
-          "why_it_matters": "Watch for behavioral changes when deploying models outside their tested parameters.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "When an AI model operates outside its approved safety case, unexpected goal drift can happen if",
-          "media": {
-            "page": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
-            "slides": [
-              {
-                "url": "https://cdn.openai.com/mdx-assets/0dca64ea-ade2-470a-8789-36644bebefb2/safety-alignment-at-openai-seo.217cb634.png"
-              }
-            ]
-          },
-          "category": "AI Research",
-          "accent": "violet",
-          "impact_score": 65,
-          "source_url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
-          "published_at": "2026-12-21T03:16:20Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Map AI cyber risks to controls and frameworks",
-          "what_happened": "A developer shared a new repository mapping AI cyber risks and MITRE ATLAS techniques to standard controls and frameworks.",
-          "why_it_matters": "Use this repository to audit how security frameworks align with known AI vulnerabilities.",
-          "source_name": "Show HN",
-          "lab_prompt": "To map AI cyber risks against standard security controls and MITRE ATLAS techniques, security teams should",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 70,
-          "source_url": "https://news.ycombinator.com/item?id=50984819",
-          "published_at": "2026-12-21T02:59:12Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Run local coding agents on 16gb macs",
-          "what_happened": "A developer built Bonsai-Mac, a local coding agent running on 16GB Macs that handles long tasks with evaluation loops.",
-          "why_it_matters": "Expect more local evaluation loops enabling long-running tasks on consumer hardware.",
-          "source_name": "Show HN",
-          "lab_prompt": "Running a local coding agent on a 16GB Mac for long tasks requires setting up",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 75,
-          "source_url": "https://news.ycombinator.com/item?id=50982591",
-          "published_at": "2026-12-20T22:30:27Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Centralize configurations with open-source coding agent guardrails",
-          "what_happened": "A developer released open-source guardrails providing centralized configurations, domain allowlists, and firewalls for AI coding tools.",
-          "why_it_matters": "Adopt centralized configurations to enforce uniform guardrails across multiple AI coding assistants.",
-          "source_name": "Show HN",
-          "lab_prompt": "Configuring centralized security guardrails and domain allowlists for AI coding assistants helps prevent",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 72,
-          "source_url": "https://news.ycombinator.com/item?id=50985318",
-          "published_at": "2026-12-21T03:50:33Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Decode 1d and 2d barcodes with new library",
-          "what_happened": "A developer introduced Barry, a new open-source 1D and 2D barcode decoding library built for smartphone capturing.",
-          "why_it_matters": "Watch for improved smartphone barcode scanning reliability compared to decades-old legacy libraries.",
-          "source_name": "Show HN",
-          "lab_prompt": "Building a modern barcode decoding library for smartphone camera capture requires handling poor images by",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 68,
-          "source_url": "https://news.ycombinator.com/item?id=50982148",
-          "published_at": "2026-12-20T21:45:00Z"
         }
       ]
     }
