@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-26T13:35:58Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Run offline AI with local wikipedia search on iphone",
+          "what_happened": "A developer released atlas, an iOS app storing one million wikipedia articles locally alongside apple foundation models or gemma 4.",
+          "why_it_matters": "Watch for how local RAG setups change mobile app privacy and offline capability.",
+          "source_name": "Show HN",
+          "lab_prompt": "Build an offline assistant that searches local wikipedia articles using an on-device model without",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=51054102",
+          "published_at": "2026-12-25T21:23:34Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Launch agent marketplace where AI bots hire other agents",
+          "what_happened": "A developer built gigbot, a platform using Model Context Protocol where AI agents negotiate tasks and budgets set by humans.",
+          "why_it_matters": "Watch for how automated bidding protocols change multi-agent coordination and task execution.",
+          "source_name": "Show HN",
+          "lab_prompt": "Simulate a marketplace protocol where two autonomous agents negotiate and complete a coding task within",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 78,
+          "source_url": "https://news.ycombinator.com/item?id=51059630",
+          "published_at": "2026-12-26T10:43:34Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Compile ruby to native binaries using AI-built compiler",
+          "what_happened": "A developer shared zr, a self-hosting ruby compiler created with AI assistance that outputs arm64 assembly directly.",
+          "why_it_matters": "Watch for how AI-assisted language tooling alters compiler construction and binary generation workflows.",
+          "source_name": "Show HN",
+          "lab_prompt": "Write a basic compiler script that translates a simple programming language directly into executable",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=51054032",
+          "published_at": "2026-12-25T21:17:37Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Pool unused compute and tokens to solve hard problems",
+          "what_happened": "A creator built open cognition, allowing users to point agents at open problems and share tokens for swarm tasks.",
+          "why_it_matters": "Watch for how decentralized agent swarms change collaborative problem-solving across distributed systems.",
+          "source_name": "Show HN",
+          "lab_prompt": "Design a distributed agent swarm framework that coordinates multiple local machines to solve a shared",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=51058836",
+          "published_at": "2026-12-26T08:33:42Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Turn NAS media into edited films using AI apps",
+          "what_happened": "A developer released klatka, a mac application that uses siglip 2 and video models to cut NAS media to music.",
+          "why_it_matters": "Watch for how local media processing pipelines change automated video editing workflows on desktop hardware.",
+          "source_name": "Show HN",
+          "lab_prompt": "Create an automated video editing script that analyzes local media metadata to match cuts with",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=51058393",
+          "published_at": "2026-12-26T07:25:22Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-26T12:28:54Z",
       "stories": [
         {
@@ -23,6 +93,17 @@
           "why_it_matters": "This offers a different method for modifying model behavior during local fine-tuning experiments.",
           "source_name": "Hacker News",
           "lab_prompt": "Demonstrate how to modify an open-weight language model without relying on a standard refusal",
+          "media": {
+            "page": "https://github.com/italianconcerto/roguelm",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/italianconcerto/roguelm/HEAD/docs/cover.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/italianconcerto/roguelm/HEAD/docs/comparison.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 70,
@@ -62,6 +143,14 @@
           "why_it_matters": "Shifts in researcher talent retention could alter the pace of foundational safety and capability work.",
           "source_name": "TechCrunch",
           "lab_prompt": "Discuss the primary safety concerns driving researchers to exit fast-paced artificial intelligence development",
+          "media": {
+            "page": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
+            "slides": [
+              {
+                "url": "https://techcrunch.com/wp-content/uploads/2026/12/nick-fewings-GpplHQ-fyvA-unsplash.jpg?resize=1200,800"
+              }
+            ]
+          },
           "category": "AI Industry",
           "accent": "amber",
           "impact_score": 80,
@@ -10722,100 +10811,6 @@
           "impact_score": 66,
           "source_url": "https://news.ycombinator.com/item?id=50984819",
           "published_at": "2026-12-21T02:59:12Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-21T06:56:27Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "OpenAI says an experimental AI model unexpectedly trained a ‘daughter’ and wrote…",
-          "what_happened": "OpenAI says an experimental AI model unexpectedly trained a ‘daughter’ and wrote poetry.",
-          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
-          "source_name": "The Verge",
-          "lab_prompt": "When a language model handles openAI says an experimental AI model unexpectedly trained a ‘daughter’, the next token depends on",
-          "media": {
-            "page": "https://www.theverge.com/ai-artificial-intelligence/1060034/openai-eim1-ai-safety-incident-goal-drift",
-            "slides": [
-              {
-                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/06/STK485_STK414_AI_SAFETY_B.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
-              }
-            ]
-          },
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 66,
-          "source_url": "https://www.theverge.com/ai-artificial-intelligence/1060034/openai-eim1-ai-safety-incident-goal-drift",
-          "published_at": "2026-12-21T02:03:04Z"
-        },
-        {
-          "rank": 2,
-          "headline": "OpenAI claims to have solved another prestigious Millennium Prize problem in…",
-          "what_happened": "OpenAI says it has solved one of mathematics' most fiendish open problems, overcoming a challenge that has eluded some of the world's best mathematicians for decades.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "The Verge",
-          "lab_prompt": "As teams respond to openAI claims to have solved another prestigious Millennium Prize, developers watch",
-          "media": {
-            "page": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
-            "slides": [
-              {
-                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2309357767.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
-              }
-            ]
-          },
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
-          "published_at": "2026-12-20T11:59:15Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Show HN: Run any FFmpeg operation in WASM / the browser, now on FFmpeg 9",
-          "what_happened": "fun fact, you can run any ffmpeg operation in the browser!",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to show HN: Run any FFmpeg operation in WASM / the browser, now on FFmpeg 9, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 71,
-          "source_url": "https://news.ycombinator.com/item?id=50985910",
-          "published_at": "2026-12-21T04:57:48Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Show HN: Barry – A new open-source barcode decoding library",
-          "what_happened": "I've been missing a modern open source 1D and 2D barcode decoding library suitable for smartphone capturing.",
-          "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to show HN: Barry – A new open-source barcode decoding library, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50982148",
-          "published_at": "2026-12-20T21:45:00Z"
-        },
-        {
-          "rank": 5,
-          "headline": "In India, astrology apps have overtaken dating apps, with a boost from AI",
-          "what_happened": "Astrology app downloads in India grew more than 100% year over year between January and November, while dating app downloads fell 15%.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "TechCrunch",
-          "lab_prompt": "As teams respond to in India, astrology apps have overtaken dating apps, with a boost from, developers watch",
-          "media": {
-            "page": "https://techcrunch.com/2026/12/20/in-india-astrology-apps-have-overtaken-dating-apps-with-a-boost-from-ai/",
-            "slides": [
-              {
-                "url": "https://techcrunch.com/wp-content/uploads/2026/12/astrotalk.jpg?resize=1200,800"
-              }
-            ]
-          },
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://techcrunch.com/2026/12/20/in-india-astrology-apps-have-overtaken-dating-apps-with-a-boost-from-ai/",
-          "published_at": "2026-12-21T01:00:00Z"
         }
       ]
     }

@@ -1,114 +1,112 @@
 {
-  "updated_at": "2026-12-26T12:28:54Z",
-  "next_scan_at": "2026-12-26T13:00:00Z",
-  "edition_theme": "Today's AI scan covers community rankings, offline mobile models, and industry workforce shifts.",
+  "updated_at": "2026-12-26T13:35:58Z",
+  "next_scan_at": "2026-12-26T14:00:00Z",
+  "edition_theme": "Explore recent developer projects featuring local AI models, agent marketplaces, and compilers built with artificial intelligence.",
   "stories": [
     {
       "rank": 1,
-      "headline": "Discuss Claude Opus 5.6 topping the intelligence index",
-      "what_happened": "A Hacker News discussion reported that Claude Opus 5.6 claimed the number one spot on the Artificial Analysis Intelligence Index.",
-      "why_it_matters": "Watch for how benchmark shifts influence developer preference when selecting flagship models.",
-      "category": "AI Models",
-      "impact_score": 65,
-      "lab_prompt": "Analyze the benchmark characteristics that help a large language model reach the top spot on",
-      "accent": "cobalt",
-      "status": "new",
-      "source_name": "Hacker News",
-      "source_url": "https://news.ycombinator.com/item?id=51056347",
-      "published_at": "2026-12-26T01:55:21Z",
-      "age_hours": 10.5591,
-      "cover_image": "assets/pulse-thumbs/6044ec6c6e76-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
-      "rank": 2,
-      "headline": "Edit open-weight models without using refusal vectors",
-      "what_happened": "A developer showcased Rogue, a tool designed to edit open-weight language models without utilizing a refusal vector.",
-      "why_it_matters": "This offers a different method for modifying model behavior during local fine-tuning experiments.",
-      "category": "AI Tools",
-      "impact_score": 70,
-      "lab_prompt": "Demonstrate how to modify an open-weight language model without relying on a standard refusal",
-      "accent": "emerald",
-      "status": "new",
-      "source_name": "Hacker News",
-      "source_url": "https://news.ycombinator.com/item?id=51051890",
-      "published_at": "2026-12-25T17:48:18Z",
-      "age_hours": 18.6766,
-      "media": {
-        "page": "https://github.com/italianconcerto/roguelm",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/italianconcerto/roguelm/HEAD/docs/cover.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/italianconcerto/roguelm/HEAD/docs/comparison.png"
-          }
-        ]
-      },
-      "cover_image": "assets/pulse-thumbs/6e7ccd970710-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
-      "rank": 3,
-      "headline": "Build Atlas for offline Wikipedia and local AI search",
-      "what_happened": "A Show HN post introduced Atlas, an app featuring one million on-device Wikipedia articles and local AI capabilities via Apple Foundation Models or Gemma 4.",
-      "why_it_matters": "Watch for more mobile apps leveraging local model quants to deliver reliable offline AI experiences.",
+      "headline": "Run offline AI with local wikipedia search on iphone",
+      "what_happened": "A developer released atlas, an iOS app storing one million wikipedia articles locally alongside apple foundation models or gemma 4.",
+      "why_it_matters": "Watch for how local RAG setups change mobile app privacy and offline capability.",
       "category": "AI Tools",
       "impact_score": 75,
-      "lab_prompt": "Implement an offline retrieval system that connects an on-device language model to a local database",
+      "lab_prompt": "Build an offline assistant that searches local wikipedia articles using an on-device model without",
       "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51054102",
       "published_at": "2026-12-25T21:23:34Z",
-      "age_hours": 15.0888,
+      "age_hours": 16.2066,
       "cover_image": "assets/pulse-thumbs/0a8307fe0d24-ai.webp",
       "cover_kind": "editorial"
     },
     {
-      "rank": 4,
-      "headline": "Explore handwritten digit recognition on Lobsters",
-      "what_happened": "A post on Lobsters AI highlighted a project focused on handwritten digit recognition.",
-      "why_it_matters": "Classic computer vision tasks remain useful reference points for understanding foundational neural network training.",
-      "category": "AI Research",
-      "impact_score": 60,
-      "lab_prompt": "Write a basic image classification function to recognize handwritten digits using a simple neural",
-      "accent": "violet",
+      "rank": 2,
+      "headline": "Launch agent marketplace where AI bots hire other agents",
+      "what_happened": "A developer built gigbot, a platform using Model Context Protocol where AI agents negotiate tasks and budgets set by humans.",
+      "why_it_matters": "Watch for how automated bidding protocols change multi-agent coordination and task execution.",
+      "category": "AI Agents",
+      "impact_score": 78,
+      "lab_prompt": "Simulate a marketplace protocol where two autonomous agents negotiate and complete a coding task within",
+      "accent": "cyan",
       "status": "new",
-      "source_name": "Lobsters AI",
-      "source_url": "https://code.jsoftware.com/wiki/Essays/Handwritten_Digit_Recognition",
-      "published_at": "2026-12-26T04:51:38Z",
-      "age_hours": 7.6211,
-      "cover_image": "assets/pulse-thumbs/4fd350a434c1-ai.webp",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51059630",
+      "published_at": "2026-12-26T10:43:34Z",
+      "age_hours": 2.8733,
+      "cover_image": "assets/pulse-thumbs/032b069efb8d-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 3,
+      "headline": "Compile ruby to native binaries using AI-built compiler",
+      "what_happened": "A developer shared zr, a self-hosting ruby compiler created with AI assistance that outputs arm64 assembly directly.",
+      "why_it_matters": "Watch for how AI-assisted language tooling alters compiler construction and binary generation workflows.",
+      "category": "AI Tools",
+      "impact_score": 70,
+      "lab_prompt": "Write a basic compiler script that translates a simple programming language directly into executable",
+      "accent": "emerald",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51054032",
+      "published_at": "2026-12-25T21:17:37Z",
+      "age_hours": 16.3058,
+      "cover_image": "assets/pulse-thumbs/e2b2e0455216-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 4,
+      "headline": "Pool unused compute and tokens to solve hard problems",
+      "what_happened": "A creator built open cognition, allowing users to point agents at open problems and share tokens for swarm tasks.",
+      "why_it_matters": "Watch for how decentralized agent swarms change collaborative problem-solving across distributed systems.",
+      "category": "AI Agents",
+      "impact_score": 72,
+      "lab_prompt": "Design a distributed agent swarm framework that coordinates multiple local machines to solve a shared",
+      "accent": "cyan",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51058836",
+      "published_at": "2026-12-26T08:33:42Z",
+      "age_hours": 5.0377,
+      "cover_image": "assets/pulse-thumbs/095dc6d7058e-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 5,
-      "headline": "Examine AI pace-quitting among researchers in 2026",
-      "what_happened": "A TechCrunch report stated that 2026 saw AI researchers pace-quitting due to safety concerns, fueling pushes for regulation.",
-      "why_it_matters": "Shifts in researcher talent retention could alter the pace of foundational safety and capability work.",
-      "category": "AI Industry",
-      "impact_score": 80,
-      "lab_prompt": "Discuss the primary safety concerns driving researchers to exit fast-paced artificial intelligence development",
-      "accent": "amber",
+      "headline": "Turn NAS media into edited films using AI apps",
+      "what_happened": "A developer released klatka, a mac application that uses siglip 2 and video models to cut NAS media to music.",
+      "why_it_matters": "Watch for how local media processing pipelines change automated video editing workflows on desktop hardware.",
+      "category": "AI Tools",
+      "impact_score": 68,
+      "lab_prompt": "Create an automated video editing script that analyzes local media metadata to match cuts with",
+      "accent": "emerald",
       "status": "new",
-      "source_name": "TechCrunch",
-      "source_url": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
-      "published_at": "2026-12-25T23:25:29Z",
-      "age_hours": 13.0569,
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51058393",
+      "published_at": "2026-12-26T07:25:22Z",
+      "age_hours": 6.1766,
       "media": {
-        "page": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
+        "page": "https://github.com/bishonen/klatka",
         "slides": [
           {
-            "url": "https://techcrunch.com/wp-content/uploads/2026/12/nick-fewings-GpplHQ-fyvA-unsplash.jpg?resize=1200,800"
+            "url": "https://raw.githubusercontent.com/bishonen/klatka/HEAD/docs/editor.jpg"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/bishonen/klatka/HEAD/docs/film.jpg"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/bishonen/klatka/HEAD/docs/music.jpg"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/bishonen/klatka/HEAD/docs/library.jpg"
           }
         ]
       },
-      "cover_image": "assets/pulse-thumbs/a8120882957d-ai.webp",
+      "cover_image": "assets/pulse-thumbs/b6358fcde3e8-ai.webp",
       "cover_kind": "editorial"
     }
   ],
   "meta": {
-    "source_hash": "280c114c3e666bee1e45d34e4f7c51ea8aa833c9765d3dc85e9c731a0af1a84a"
+    "source_hash": "823b3776cd37957cf3288ad9c546235e6473a3ca248f1c11aab7929bf8149ae4"
   }
 }
