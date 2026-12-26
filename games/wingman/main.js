@@ -20,8 +20,8 @@ import {
   getNextGate,
   getNearestObstacle,
 } from './course.js';
-import { WingmanWorld3D } from './world3d.js?v=3';
-import { WingmanAudio } from './audio.js?v=3';
+import { WingmanWorld3D } from './world3d.js?v=5';
+import { WingmanAudio } from './audio.js?v=5';
 
 const $ = (id) => document.getElementById(id);
 
@@ -54,6 +54,7 @@ let lastTrainStats = null;
 let lastSoloSummary = null;
 let lastBrainSnap = { inputs: new Array(7).fill(0), hidden: new Array(14).fill(0), out: [0, 0], confidence: 0.95 };
 let coached = false;
+let soloWindCommsPlayed = false;
 
 // Input State (Keyboard + Touch Thumbstick + Canvas Pointer)
 const keys = new Set();
@@ -405,7 +406,9 @@ function startStage(stageId) {
     $('brainMeterLabel').textContent = 'Samples';
     updateStagePills('teach');
     setRadio('Fly through the glowing rings—your Wingman is recording every steering move!');
+    audio.playComms('teach_start');
   } else if (stageId === 'solo') {
+    soloWindCommsPlayed = false;
     player = null;
     ai = createDrone(0, 4.8, 0);
     $('controlsLayer').hidden = true;
@@ -424,6 +427,7 @@ function startStage(stageId) {
     $('brainMeterLabel').textContent = 'Coach Samples';
     updateStagePills('coach');
     setRadio('Steer INTO the orange crosswind gusts to teach your Wingman how to recover!');
+    audio.playComms('coach_start');
   } else if (stageId === 'race') {
     player = createDrone(-3.2, 4.8, 0);
     ai = createDrone(3.2, 4.8, 0);
@@ -433,6 +437,7 @@ function startStage(stageId) {
     $('brainMeterLabel').textContent = 'AI Confidence';
     updateStagePills('race');
     setRadio('3… 2… 1… Race your own AI Wingman through all 10 canyon gates!');
+    audio.playComms('race_start');
   }
 }
 
@@ -443,6 +448,7 @@ function finishTeachRun() {
   const dataset = teachSamples.length >= 60 ? teachSamples : [...teachSamples, ...buildBaselineSamples(32)];
   lastTrainStats = policy.train(dataset, { epochs: 105, lr: 0.028, warmStart: false });
   audio.playTrainComplete();
+  audio.playComms('train_done');
 
   openOverlay({
     eyebrow: 'Neural Policy Trained in Browser',
@@ -494,6 +500,7 @@ function finishCoachRun() {
   ];
   lastTrainStats = policy.train(combined, { epochs: 90, lr: 0.024, warmStart: true });
   audio.playTrainComplete();
+  audio.playComms('coach_done');
 
   openOverlay({
     eyebrow: 'DAgger Coaching Applied',
@@ -516,6 +523,7 @@ function finishRace() {
   const aScore = ai.gatesHit * 100 - ai.finishTime * 4;
   const playerWon = pScore >= aScore;
   audio.playVictory(playerWon);
+  audio.playComms(playerWon ? 'race_win' : 'race_lose');
 
   const verdict = playerWon
     ? `You beat your own AI Wingman! You cleared ${player.gatesHit}/${course.gates.length} gates in ${player.finishTime.toFixed(1)}s vs. Wingman's ${ai.gatesHit}/${course.gates.length} in ${ai.finishTime.toFixed(1)}s.`
@@ -729,7 +737,10 @@ function tick(ts) {
     $('brainConfFill').style.width = `${Math.min(100, (sampleCount / 220) * 100)}%`;
     $('brainConfFill').classList.remove('warn');
     $('boostFill').style.width = `${Math.round(player.boost * 100)}%`;
-    audio.updateFlight(true, player.vz / course.boostSpeed, player.boosting, windForce / 8, player.roll, 1.0);
+    audio.updateFlight(true, player.vz / course.boostSpeed, player.boosting, windForce / 8, player.roll, 1.0, {
+      altitude: player.y,
+      aiRel: { dx: ai.x - player.x, dz: ai.z - player.z, dvz: 0 },
+    });
 
     if (player.finished) {
       if (mode === 'coach') finishCoachRun();
@@ -774,8 +785,15 @@ function tick(ts) {
     $('brainBadge').classList.toggle('warn', isLow);
     if (isLow && Math.abs(windForce) > 3) {
       setRadio(`Confidence dropped to ${confPct}% in that crosswind—it never saw wind like this in Stage 1!`);
+      if (!soloWindCommsPlayed) {
+        soloWindCommsPlayed = true;
+        audio.playComms('solo_wind_dip');
+      }
     }
-    audio.updateFlight(true, ai.vz / course.boostSpeed, ai.boosting, windForce / 8, ai.roll, pred.confidence);
+    audio.updateFlight(true, ai.vz / course.boostSpeed, ai.boosting, windForce / 8, ai.roll, pred.confidence, {
+      altitude: ai.y,
+      aiRel: null,
+    });
 
     if (ai.finished) finishSoloRun();
   } else if (mode === 'race') {
@@ -817,7 +835,10 @@ function tick(ts) {
     $('brainConfFill').style.width = `${confPct}%`;
     $('brainConfFill').classList.toggle('warn', confPct < 65);
     $('boostFill').style.width = `${Math.round(player.boost * 100)}%`;
-    audio.updateFlight(true, player.vz / course.boostSpeed, player.boosting, windForce / 8, player.roll, pred.confidence);
+    audio.updateFlight(true, player.vz / course.boostSpeed, player.boosting, windForce / 8, player.roll, pred.confidence, {
+      altitude: player.y,
+      aiRel: { dx: ai.x - player.x, dz: ai.z - player.z, dvz: (ai.vz || 0) - (player.vz || 0) },
+    });
 
     // Finish once player crosses finish (compute remaining AI finish estimate if behind)
     if (player.finished) {
@@ -883,6 +904,13 @@ window.__wingmanDebug = {
     policyTrained: policy.trained,
     samples: teachSamples.length,
     coachSamples: coachSamples.length,
+    audio: {
+      unlocked: audio.unlocked,
+      lyriaActive: audio.lyriaActive,
+      lyriaCruiseReady: audio.lyriaCruiseReady,
+      lyriaRaceReady: audio.lyriaRaceReady,
+      commsPlaying: audio.commsPlaying,
+    },
   }),
   jumpToZ: (z, y = null) => {
     if (player) {
