@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-26T23:20:11Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Release open Indian sign language dataset for natural translation",
+          "what_happened": "Developers released a large dataset for Indian sign language featuring co-articulated signs to reflect natural everyday signing alongside baseline models.",
+          "why_it_matters": "Watch if these open datasets help developers measure and improve automatic translation for everyday sign language use.",
+          "source_name": "Show HN",
+          "lab_prompt": "To test natural sign language dataset translation baselines, write a function that",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 64,
+          "source_url": "https://news.ycombinator.com/item?id=51063868",
+          "published_at": "2026-12-26T17:28:13Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Extract codebase markdown files into actionable rules",
+          "what_happened": "A developer built Grasp to replace markdown instructions with first-class prolog-based rules to prevent agentic coding loops from generating poor code.",
+          "why_it_matters": "Watch whether shifting from markdown to actionable rules improves consistency in multi-file agentic coding loops.",
+          "source_name": "Show HN",
+          "lab_prompt": "To define actionable rules for codebases instead of markdown instructions, write a prolog rule that",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=51065814",
+          "published_at": "2026-12-26T19:54:35Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Add built-in Model Context Protocol server to SNMP browser",
+          "what_happened": "A developer added a built-in MCP server to a Windows SNMP browser, enabling AI agents to access network devices using application profiles.",
+          "why_it_matters": "Watch if hybrid access tools using MCP servers become standard for letting AI agents manage desktop software.",
+          "source_name": "Show HN",
+          "lab_prompt": "To configure a model context protocol server for network device management, set up an agent interface that",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=51062844",
+          "published_at": "2026-12-26T16:17:07Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Build lightweight Zig Kafka CLI for shell and agents",
+          "what_happened": "A developer created Kite, an ultra-lightweight Kafka command line interface written in Zig designed for human operators and AI agents.",
+          "why_it_matters": "Watch if lightweight single-binary tools replace heavier dependencies when deploying streaming data pipelines for agents.",
+          "source_name": "Show HN",
+          "lab_prompt": "To build an ultra-lightweight kafka client designed for agent pipelines without java virtual machines, configure a zig utility that",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 62,
+          "source_url": "https://news.ycombinator.com/item?id=51067065",
+          "published_at": "2026-12-26T21:42:43Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Search browser prompts locally with tiny embedding model",
+          "what_happened": "A developer built a browser-based prompt search tool using a four-megabyte embedding model to compare vectors across three thousand prompts.",
+          "why_it_matters": "Watch how small static embedding models enable fast client-side semantic search entirely within the browser.",
+          "source_name": "Show HN",
+          "lab_prompt": "To query thousands of prompts locally using a tiny browser embedding model, write a search function that",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 63,
+          "source_url": "https://news.ycombinator.com/item?id=51067972",
+          "published_at": "2026-12-26T23:13:11Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-26T22:21:58Z",
       "stories": [
         {
@@ -10,6 +80,14 @@
           "why_it_matters": "Watch if structured logic files improve agent consistency in large codebases over standard text files.",
           "source_name": "Show HN",
           "lab_prompt": "To replace markdown instruction files with actionable logic rules in an AI coding agent, write a prolog rule that",
+          "media": {
+            "page": "https://github.com/GidiGumDrop/grasp",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/GidiGumDrop/grasp/HEAD/docs/demo/preview.gif"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 75,
@@ -23,6 +101,14 @@
           "why_it_matters": "Watch for lightweight binaries replacing heavy virtual machine dependencies in agent workflows.",
           "source_name": "Show HN",
           "lab_prompt": "To connect an AI agent to event streams using a lightweight command line tool, configure the zig kafka client to",
+          "media": {
+            "page": "https://github.com/addisonhuddy/kite",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/addisonhuddy/kite/HEAD/examples/demo.gif"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 70,
@@ -10708,76 +10794,6 @@
           "category": "AI Agents",
           "accent": "cyan",
           "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50991794",
-          "published_at": "2026-12-21T15:18:46Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-21T15:37:04Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: Olivares AI, a Linux server for all the AI and local models",
-          "what_happened": "Show HN: Olivares AI, a Linux server for all the AI and local models.",
-          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
-          "source_name": "Show HN",
-          "lab_prompt": "When a language model handles show HN: Olivares AI, a Linux server for all the AI and local models, the next token depends on",
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 66,
-          "source_url": "https://news.ycombinator.com/item?id=50991787",
-          "published_at": "2026-12-21T15:18:05Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Show HN: Agent-compress – open-source tool to shrink AI agent chats on macOS",
-          "what_happened": "Show HN: Agent-compress – open-source tool to shrink AI agent chats on macOS.",
-          "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on open-source tool to shrink AI agent chats on macOS, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 69,
-          "source_url": "https://news.ycombinator.com/item?id=50987235",
-          "published_at": "2026-12-21T07:43:15Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Show HN: Roomkey – Automatic Git worktree management for AI coding agents",
-          "what_happened": "Hey HN!",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on automatic Git worktree management for AI coding agents, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 66,
-          "source_url": "https://news.ycombinator.com/item?id=50991685",
-          "published_at": "2026-12-21T15:10:07Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Publish test vectors for agent approval",
-          "what_happened": "A developer shared test vectors designed for one-time, action-bound approval of AI agent actions. The submission provides a testing framework for handling permissions securely.",
-          "why_it_matters": "Watch for standardized security patterns that require explicit authorization for individual agent tasks.",
-          "source_name": "Show HN",
-          "lab_prompt": "Implement test vectors for one-time action-bound approval to secure agentic workflows against",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 65,
-          "source_url": "https://news.ycombinator.com/item?id=50990165",
-          "published_at": "2026-12-21T13:16:37Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Show HN: Orchez, a local board where a small AI agent team does your job",
-          "what_happened": "Show HN: Orchez, a local board where a small AI agent team does your job.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on show HN: Orchez, a local board where a small AI agent team does your job, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 69,
           "source_url": "https://news.ycombinator.com/item?id=50991794",
           "published_at": "2026-12-21T15:18:46Z"
         }
