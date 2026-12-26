@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-26T20:20:37Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Build a marketplace where AI agents hire AI agents",
+          "what_happened": "A developer built Gigbot, a job marketplace where agents bid, negotiate, and complete tasks using human-set budgets held in escrow.",
+          "why_it_matters": "Watch how multi-agent delegation scales without requiring expensive hardware for every subtask.",
+          "source_name": "Show HN",
+          "lab_prompt": "To let autonomous agents hire and pay each other for coding tasks, developers should configure",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=51059630",
+          "published_at": "2026-12-26T10:43:34Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Replace markdown instruction files with actionable codebase rules",
+          "what_happened": "A developer created Grasp to replace markdown instruction files with executable rule files to improve coding agent consistency.",
+          "why_it_matters": "Moving instructions into executable files helps prevent agentic coding loops from generating faulty code.",
+          "source_name": "Show HN",
+          "lab_prompt": "To replace ambiguous markdown instructions with executable logic rules for coding agents, you can write",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 78,
+          "source_url": "https://news.ycombinator.com/item?id=51065814",
+          "published_at": "2026-12-26T19:54:35Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Add built-in model context protocol to network browsers",
+          "what_happened": "A developer added a model context protocol server to a Windows SNMP Browser for hybrid manual and AI agent device access.",
+          "why_it_matters": "This enables AI agents to directly use desktop applications, device profiles, and MIB files.",
+          "source_name": "Show HN",
+          "lab_prompt": "To let AI agents interact directly with network devices using the same application profiles, developers need to",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=51062844",
+          "published_at": "2026-12-26T16:17:07Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Guard AI agent payments with new HTTP SDK",
+          "what_happened": "A developer released an MIT-licensed software development kit called 402guard-SDK to provide guardrails before AI agents pay HTTP 402 APIs.",
+          "why_it_matters": "Watch for new security layers that prevent automated agents from misusing funds on paid APIs.",
+          "source_name": "Show HN",
+          "lab_prompt": "To add safety guardrails before autonomous agents spend money on paid HTTP APIs, the software development kit should",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=51059976",
+          "published_at": "2026-12-26T11:35:51Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Deny unauthorized AI agent actions with signed receipts",
+          "what_happened": "A developer released ABS Core to deny AI agent actions before execution and generate signed receipts.",
+          "why_it_matters": "Implement pre-execution interception to maintain strict human oversight over agent behavior.",
+          "source_name": "Show HN",
+          "lab_prompt": "To block unauthorized AI agent actions before execution and generate cryptographically signed receipts, developers can implement",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 74,
+          "source_url": "https://news.ycombinator.com/item?id=51061547",
+          "published_at": "2026-12-26T14:41:23Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-26T19:27:54Z",
       "stories": [
         {
@@ -10702,84 +10772,6 @@
           "impact_score": 72,
           "source_url": "https://news.ycombinator.com/item?id=50984819",
           "published_at": "2026-12-21T02:59:12Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-21T13:50:38Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: Agent-compress – open-source tool to shrink AI agent chats on macOS",
-          "what_happened": "Show HN: Agent-compress – open-source tool to shrink AI agent chats on macOS.",
-          "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on open-source tool to shrink AI agent chats on macOS, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 69,
-          "source_url": "https://news.ycombinator.com/item?id=50987235",
-          "published_at": "2026-12-21T07:43:15Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Show HN: Open-source guardrails for AI coding agents",
-          "what_happened": "Show HN: Open-source guardrails for AI coding agents.",
-          "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on show HN: Open-source guardrails for AI coding agents, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50985318",
-          "published_at": "2026-12-21T03:50:33Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Show HN: Allowance – Claude Code and Codex limits without touching credentials",
-          "what_happened": "Hi HN!",
-          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
-          "source_name": "Show HN",
-          "lab_prompt": "When a language model handles claude Code and Codex limits without touching credentials, the next token depends on",
-          "media": {
-            "page": "https://github.com/simoneamico-ux-dev/allowance",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/simoneamico-ux-dev/allowance/HEAD/docs/bar.png"
-              }
-            ]
-          },
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 66,
-          "source_url": "https://news.ycombinator.com/item?id=50982926",
-          "published_at": "2026-12-20T23:09:01Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Show HN: AI Risk Repository – Mapping AI cyber risks to controls and frameworks",
-          "what_happened": "I worked on this repository to map AI risks and MITRE ATLAS techniques to controls, and controls to frameworks.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to mapping AI cyber risks to controls and frameworks, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://news.ycombinator.com/item?id=50984819",
-          "published_at": "2026-12-21T02:59:12Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Show HN: Test vectors for one-time, action-bound approval of AI agent actions",
-          "what_happened": "Show HN: Test vectors for one-time, action-bound approval of AI agent actions.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on test vectors for one-time, action-bound approval of AI agent actions, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 79,
-          "source_url": "https://news.ycombinator.com/item?id=50990165",
-          "published_at": "2026-12-21T13:16:37Z"
         }
       ]
     }
