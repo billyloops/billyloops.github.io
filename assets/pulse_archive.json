@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-26T00:31:43Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Edit open-weight language models without using refusal vectors",
+          "what_happened": "A Show HN project called Rogue enables editing open-weight language models without relying on a refusal vector.",
+          "why_it_matters": "Watch whether this approach changes how developers fine-tune model safety boundaries.",
+          "source_name": "Hacker News",
+          "lab_prompt": "To modify an open-weight language model without triggering traditional safety refusal vectors, a developer can",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=51051890",
+          "published_at": "2026-12-25T17:48:18Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Run offline Wikipedia search with on-device AI models",
+          "what_happened": "A developer shared Atlas, an offline iOS app pairing one million Wikipedia articles with local models like Gemma 4.",
+          "why_it_matters": "Watch how local retrieval agents perform when running entirely without cloud access or tracking.",
+          "source_name": "Show HN",
+          "lab_prompt": "When building an offline assistant that queries one million local Wikipedia articles using an on-device",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=51054102",
+          "published_at": "2026-12-25T21:23:34Z"
+        },
+        {
+          "rank": 3,
+          "headline": "2026 was the year AI pace-quitting became a thing",
+          "what_happened": "2026 was the year AI pace-quitting became a thing.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "TechCrunch",
+          "lab_prompt": "As teams respond to 2026 was the year AI pace-quitting became a thing, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 66,
+          "source_url": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
+          "published_at": "2026-12-25T23:25:29Z"
+        },
+        {
+          "rank": 4,
+          "headline": "The Grug Brained AI-Developer: An LLM appendix",
+          "what_happened": "Comments.",
+          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
+          "source_name": "Lobsters AI",
+          "lab_prompt": "When a language model handles the Grug Brained AI-Developer: An LLM appendix, the next token depends on",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 66,
+          "source_url": "https://blog.remote-mcp.com/p/the-grug-brained-ai-developer-an-e3a",
+          "published_at": "2026-12-25T15:10:08Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Jensen Huang and the dark side of the founder myth",
+          "what_happened": "It was such a transparently bad idea to put Jensen Huang back in charge of Nvidia that I was amused that anyone would advocate for it, and surprised the board actually did it.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "The Verge",
+          "lab_prompt": "As teams respond to jensen Huang and the dark side of the founder myth, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 66,
+          "source_url": "https://www.theverge.com/ai-artificial-intelligence/1057707/jensen-huang-founder-myth",
+          "published_at": "2026-12-25T12:00:00Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-25T23:24:33Z",
       "stories": [
         {
@@ -49,6 +119,23 @@
           "why_it_matters": "Watch how MCP integrations change how local developer tools expose server logs and file systems to assistants.",
           "source_name": "Show HN",
           "lab_prompt": "configure an mcp server tool in rust that reads system logs and returns recent error entries",
+          "media": {
+            "page": "https://github.com/kalaksi/lightkeeper/",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/kalaksi/lightkeeper/HEAD/doc/images/lightkeeper-overview.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/kalaksi/lightkeeper/HEAD/doc/images/lightkeeper-file-browser.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/kalaksi/lightkeeper/HEAD/doc/images/lightkeeper-charts.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/kalaksi/lightkeeper/HEAD/doc/images/lightkeeper-log-viewer.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 70,
@@ -62,6 +149,23 @@
           "why_it_matters": "Watch if agent-generated wrappers can bridge cross-platform UI framework gaps without full feature parity.",
           "source_name": "Show HN",
           "lab_prompt": "create a simple declarative ui component schema that can target both ios uikit and android",
+          "media": {
+            "page": "https://github.com/cl3m/swift-native",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/cl3m/swift-native/HEAD/docs/ios-form.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/cl3m/swift-native/HEAD/docs/ios-chart.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/cl3m/swift-native/HEAD/docs/android-form.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/cl3m/swift-native/HEAD/docs/android-sheet.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 65,
@@ -10525,76 +10629,6 @@
     },
     {
       "updated_at": "2026-12-20T20:32:32Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: Xibe – a coding agent that starts in 47ms and uses just 21MB RAM",
-          "what_happened": "Hi HN!",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on a coding agent that starts in 47ms and uses just 21MB RAM, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50973935",
-          "published_at": "2026-12-20T06:11:45Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Show HN: Self-hosted alternative to Muse and Claude Cowork",
-          "what_happened": "Show HN: Self-hosted alternative to Muse and Claude Cowork.",
-          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
-          "source_name": "Show HN",
-          "lab_prompt": "When a language model handles show HN: Self-hosted alternative to Muse and Claude Cowork, the next token depends on",
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50977707",
-          "published_at": "2026-12-20T15:12:17Z"
-        },
-        {
-          "rank": 3,
-          "headline": "You can tell",
-          "what_happened": "Comments.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "As teams respond to you can tell, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://asciipr0n.com/bonnie/art.html",
-          "published_at": "2026-12-20T14:37:38Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Built it, own it",
-          "what_happened": "Comments.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "As teams respond to built it, own it, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://carette.xyz/posts/one_project_all_responsible/",
-          "published_at": "2026-12-20T14:33:42Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Is this a pigeon? (×300)",
-          "what_happened": "Comments.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "As teams respond to is this a pigeon? (×300), developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://johnlian.net/posts/wingdex/",
-          "published_at": "2026-12-20T02:30:47Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-20T19:31:49Z",
       "stories": [
         {
           "rank": 1,
