@@ -92,16 +92,135 @@ function escapeRegExp(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
-function localDateISO(now = new Date()) {
+export function localDateISO(now = new Date()) {
   const y = now.getFullYear();
   const m = String(now.getMonth() + 1).padStart(2, '0');
   const d = String(now.getDate()).padStart(2, '0');
   return `${y}-${m}-${d}`;
 }
 
-function dayOfYear(now = new Date()) {
+export function previousLocalDateISO(now = new Date()) {
+  return localDateISO(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1));
+}
+
+export function dayOfYear(now = new Date()) {
   const start = new Date(now.getFullYear(), 0, 0);
   return Math.floor((now - start) / 86400000);
+}
+
+export function effectiveStreakCount(state, now = new Date()) {
+  const count = Number.isInteger(state?.count) && state.count > 0 ? state.count : 0;
+  const lastDate = typeof state?.lastDate === 'string' ? state.lastDate : '';
+  if (!count || !lastDate) return 0;
+  const today = localDateISO(now);
+  const yesterday = previousLocalDateISO(now);
+  return lastDate === today || lastDate === yesterday ? count : 0;
+}
+
+export function computeNextStreak(state, now = new Date()) {
+  const today = localDateISO(now);
+  const yesterday = previousLocalDateISO(now);
+  const prevCount = Number.isInteger(state?.count) && state.count > 0 ? state.count : 0;
+  const lastDate = typeof state?.lastDate === 'string' ? state.lastDate : '';
+  if (lastDate === today) {
+    return { count: Math.max(1, prevCount), lastDate: today };
+  }
+  if (lastDate === yesterday && prevCount > 0) {
+    return { count: prevCount + 1, lastDate: today };
+  }
+  return { count: 1, lastDate: today };
+}
+
+export function annotateJargonHtml(text, map) {
+  const raw = String(text ?? '');
+  if (!map || !map.size) return escapeHtml(raw);
+  const entries = [...map.entries()]
+    .filter(([, item]) => typeof item?.term === 'string' && item.term.trim())
+    .sort((a, b) => b[1].term.length - a[1].term.length);
+  if (!entries.length) return escapeHtml(raw);
+
+  const byLower = new Map();
+  const patterns = [];
+  for (const [key, item] of entries) {
+    const term = item.term.trim();
+    const lower = term.toLowerCase();
+    if (byLower.has(lower)) continue;
+    byLower.set(lower, key);
+    patterns.push(escapeRegExp(term));
+  }
+  if (!patterns.length) return escapeHtml(raw);
+
+  const re = new RegExp(`\\b(${patterns.join('|')})\\b`, 'gi');
+  const usedKeys = new Set();
+  let out = '';
+  let lastIndex = 0;
+  for (const match of raw.matchAll(re)) {
+    const start = match.index;
+    const matched = match[0];
+    const key = byLower.get(matched.toLowerCase());
+    if (!key || usedKeys.has(key)) continue;
+    usedKeys.add(key);
+    out += escapeHtml(raw.slice(lastIndex, start));
+    out += `<button type="button" class="el-jargon-chip" data-jargon="${escapeHtml(key)}">${escapeHtml(matched)}</button>`;
+    lastIndex = start + matched.length;
+  }
+  out += escapeHtml(raw.slice(lastIndex));
+  return out;
+}
+
+const READY_REAL_IMAGES = new Set([
+  'assets/challenges/day1-cafe-real.webp',
+  'assets/challenges/day1-cafe-ai.webp',
+]);
+
+export function hasBothRealPhotos(ch, readySet = READY_REAL_IMAGES) {
+  const a = ch?.assets?.photo_a?.src;
+  const b = ch?.assets?.photo_b?.src;
+  return Boolean(a && b && readySet.has(a) && readySet.has(b));
+}
+
+export function pickDailyChallenges(list, { now = new Date(), challengeRef = null, readyImages = READY_REAL_IMAGES } = {}) {
+  if (!Array.isArray(list) || !list.length) {
+    return { realChallenge: null, hallChallenge: null, defaultMode: 'real_or_ai' };
+  }
+  const today = localDateISO(now);
+  const doy = dayOfYear(now);
+  const byRef =
+    challengeRef?.id && typeof challengeRef.id === 'string'
+      ? list.find((c) => c.id === challengeRef.id) || null
+      : null;
+  const todays = byRef || list.find((c) => c.id === today) || list[doy % list.length] || list[0];
+
+  const realPool = list.filter((c) => c.type === 'real_or_ai');
+  const hallPool = list.filter((c) => c.type === 'hallucination_hunter');
+
+  const readyReal = realPool.filter((c) => hasBothRealPhotos(c, readyImages));
+  const todayRealReady = todays.type === 'real_or_ai' && hasBothRealPhotos(todays, readyImages);
+  const realChallenge =
+    (todayRealReady ? todays : null) ||
+    (readyReal.length ? readyReal[doy % readyReal.length] : null) ||
+    realPool[0] ||
+    null;
+
+  const hallChallenge =
+    todays.type === 'hallucination_hunter'
+      ? todays
+      : hallPool.length
+        ? hallPool[doy % hallPool.length]
+        : null;
+
+  let defaultMode = 'real_or_ai';
+  if (todays.type === 'hallucination_hunter' && hallChallenge) {
+    defaultMode = 'hallucination_hunter';
+  } else if (todayRealReady) {
+    defaultMode = 'real_or_ai';
+  } else if (hallChallenge) {
+    defaultMode = 'hallucination_hunter';
+  } else if (!realChallenge) {
+    defaultMode = 'hallucination_hunter';
+  }
+
+  return { realChallenge, hallChallenge, defaultMode };
 }
 
 function launchConfetti(motionAllowed) {
@@ -456,7 +575,11 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
   }
   if (prefsEffects) {
     prefsEffects.addEventListener('change', () => setTimeout(syncSfxButton, 0));
+    prefsEffects.addEventListener('mixer-sync', syncSfxButton);
   }
+  by('volume')?.addEventListener('input', syncSfxButton);
+  by('soundToggle')?.addEventListener('click', () => setTimeout(syncSfxButton, 0));
+  syncSfxButton();
   setTimeout(syncSfxButton, 120);
 
   // --- BILLY LIVE PORTRAIT & CHALLENGE REACTION OVERLAY ---
@@ -853,6 +976,9 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
       wordAudioPlaying = false;
       stopAudio(false);
     }
+    if (frontierAudioPlaying) {
+      stopFrontierAudio(false);
+    }
   });
 
   syncScrubberUi(0, 90);
@@ -868,18 +994,13 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
   } catch {}
 
   function renderStreak() {
-    if (streakPill) streakPill.textContent = `🔥 Streak: ${streakState.count}`;
+    if (streakPill) streakPill.textContent = `🔥 Streak: ${effectiveStreakCount(streakState)}`;
   }
   function bumpStreak() {
-    const today = localDateISO();
-    if (streakState.lastDate !== today) {
-      streakState = { count: streakState.count + 1, lastDate: today };
-      try {
-        localStorage.setItem(STREAK_KEY, JSON.stringify(streakState));
-      } catch {}
-    } else if (streakState.count === 0) {
-      streakState = { count: 1, lastDate: today };
-    }
+    streakState = computeNextStreak(streakState);
+    try {
+      localStorage.setItem(STREAK_KEY, JSON.stringify(streakState));
+    } catch {}
     renderStreak();
   }
   renderStreak();
@@ -889,6 +1010,7 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
   const modeHallBtn = by('modeHallucinationBtn');
   const engineReal = by('engineRealOrAi');
   const engineHall = by('engineHallucination');
+  let userPickedMode = false;
 
   function setChallengeMode(mode, announce = false) {
     if (announce) ping?.(1);
@@ -901,8 +1023,14 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
     modeHallBtn?.setAttribute('aria-pressed', String(!isReal));
   }
 
-  modeRealBtn?.addEventListener('click', () => setChallengeMode('real_or_ai', true));
-  modeHallBtn?.addEventListener('click', () => setChallengeMode('hallucination_hunter', true));
+  modeRealBtn?.addEventListener('click', () => {
+    userPickedMode = true;
+    setChallengeMode('real_or_ai', true);
+  });
+  modeHallBtn?.addEventListener('click', () => {
+    userPickedMode = true;
+    setChallengeMode('hallucination_hunter', true);
+  });
 
   const realPromptEl = by('realOrAiPrompt');
   const pickPhotoA = by('pickPhotoA');
@@ -1122,15 +1250,23 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
     notify((await copyText(text)) ? 'Score copied to clipboard!' : text);
   });
 
-  const READY_REAL_IMAGES = new Set([
-    'assets/challenges/day1-cafe-real.webp',
-    'assets/challenges/day1-cafe-ai.webp',
-  ]);
+  let loadedChallengesList = [];
+  let dailyChallengeRef = null;
 
-  function hasBothRealPhotos(ch) {
-    const a = ch?.assets?.photo_a?.src;
-    const b = ch?.assets?.photo_b?.src;
-    return Boolean(a && b && READY_REAL_IMAGES.has(a) && READY_REAL_IMAGES.has(b));
+  function applyChallengeSelection() {
+    if (!loadedChallengesList.length) return;
+    const { realChallenge, hallChallenge, defaultMode } = pickDailyChallenges(loadedChallengesList, {
+      challengeRef: dailyChallengeRef,
+    });
+    if (realChallenge && (!realSolved || activeRealChallenge?.id !== realChallenge.id) && !realSolved) {
+      if (activeRealChallenge?.id !== realChallenge.id) renderRealChallenge(realChallenge);
+    }
+    if (hallChallenge && !hallSolved) {
+      if (activeHallChallenge?.id !== hallChallenge.id) renderHallChallenge(hallChallenge);
+    }
+    if (!userPickedMode && !realSolved && !hallSolved) {
+      setChallengeMode(defaultMode, false);
+    }
   }
 
   async function loadChallenges() {
@@ -1140,24 +1276,8 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
       const data = await res.json();
       const list = Array.isArray(data?.challenges) ? data.challenges : [];
       if (!list.length) return;
-
-      const today = localDateISO();
-      const todays = list.find((c) => c.id === today) || list[dayOfYear() % list.length] || list[0];
-
-      const realPool = list.filter((c) => c.type === 'real_or_ai');
-      const hallPool = list.filter((c) => c.type === 'hallucination_hunter');
-
-      // Prefer today's real_or_ai puzzle when both local images are staged; otherwise fall back cleanly to Day 1.
-      const chosenReal =
-        (todays.type === 'real_or_ai' && hasBothRealPhotos(todays) ? todays : null) ||
-        realPool.find(hasBothRealPhotos) ||
-        realPool[0];
-      const chosenHall = todays.type === 'hallucination_hunter' ? todays : hallPool[0];
-
-      if (chosenReal) renderRealChallenge(chosenReal);
-      if (chosenHall) renderHallChallenge(chosenHall);
-
-      setChallengeMode(chosenReal ? 'real_or_ai' : 'hallucination_hunter', false);
+      loadedChallengesList = list;
+      applyChallengeSelection();
     } catch {}
   }
 
@@ -1269,18 +1389,6 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
     if (jargonBar) jargonBar.hidden = true;
   });
 
-  function annotateJargonHtml(text) {
-    let html = escapeHtml(text);
-    for (const [key, item] of jargonMap.entries()) {
-      const re = new RegExp(`\\b(${escapeRegExp(escapeHtml(item.term))})\\b`, 'i');
-      html = html.replace(
-        re,
-        `<button type="button" class="el-jargon-chip" data-jargon="${escapeHtml(key)}">$1</button>`
-      );
-    }
-    return html;
-  }
-
   function wireJargonChips(root) {
     root?.querySelectorAll('.el-jargon-chip').forEach((chip) => {
       chip.addEventListener('click', () => showJargon(chip.dataset.jargon || chip.textContent || ''));
@@ -1303,6 +1411,11 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
       if (!data || typeof data !== 'object') {
         setAudioSource('assets/daily_loop.mp3', '');
         return;
+      }
+
+      if (data.challenge_ref && typeof data.challenge_ref === 'object') {
+        dailyChallengeRef = data.challenge_ref;
+        applyChallengeSelection();
       }
 
       const pillText = by('navLoopPillText');
@@ -1344,11 +1457,24 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
                 : 'el-pill emerald';
         }
         const hEl = by('dailyBigHeadline');
-        if (hEl) hEl.textContent = bs.headline || hEl.textContent;
+        if (hEl && bs.headline) {
+          hEl.textContent = String(bs.headline).replace(/^Show HN:\s*/i, '').trim() || bs.headline;
+        }
         const sEl = by('dailyBigSummary');
-        if (sEl && bs.summary) sEl.innerHTML = annotateJargonHtml(bs.summary);
+        if (sEl && bs.summary) sEl.innerHTML = annotateJargonHtml(bs.summary, jargonMap);
         const wEl = by('dailyBigWhy');
         if (wEl && bs.why_care) wEl.innerHTML = `<strong>Why care:</strong> ${escapeHtml(bs.why_care)}`;
+        const srcEl = by('dailyBigSource');
+        if (srcEl) {
+          const rawUrl = typeof bs.source_url === 'string' ? bs.source_url.trim() : '';
+          if (/^https:\/\//.test(rawUrl)) {
+            srcEl.href = rawUrl;
+            srcEl.hidden = false;
+          } else {
+            srcEl.removeAttribute('href');
+            srcEl.hidden = true;
+          }
+        }
       }
 
       if (cards.try_today) {
@@ -1369,7 +1495,7 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
         const tEl = by('dailySafetyTitle');
         if (tEl && sw.title) tEl.textContent = sw.title;
         const sEl = by('dailySafetySummary');
-        if (sEl && sw.summary) sEl.innerHTML = annotateJargonHtml(sw.summary);
+        if (sEl && sw.summary) sEl.innerHTML = annotateJargonHtml(sw.summary, jargonMap);
         const qEl = by('dailySafetyFix');
         if (qEl && sw.quick_fix) qEl.innerHTML = `<strong style="color:#fecdd3">Quick fix:</strong> ${escapeHtml(sw.quick_fix)}`;
       }
@@ -1654,10 +1780,10 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
         `<p class="el-fm-summary">${escapeHtml(item.summary || '')}</p>` +
         `<p class="el-fm-why">${escapeHtml(item.why_it_matters || '')}</p>` +
         `</div>` +
-        `<footer>` +
+        `<div class="el-fm-foot">` +
         `<span class="el-fm-meta">${escapeHtml(sourceLabel)} · ${escapeHtml(dateStr)}</span>` +
         `<span class="el-fm-cta" aria-hidden="true">Source ↗</span>` +
-        `</footer>`;
+        `</div>`;
 
       frontierGrid.append(card);
     });
@@ -1939,6 +2065,12 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
   frontierAudioScrubber?.addEventListener('input', () => applyFmScrub(false));
   frontierAudioScrubber?.addEventListener('change', () => applyFmScrub(true));
   frontierAudioScrubber?.addEventListener('pointerup', () => {
+    fmIsScrubbing = false;
+  });
+  frontierAudioScrubber?.addEventListener('pointercancel', () => {
+    fmIsScrubbing = false;
+  });
+  frontierAudioScrubber?.addEventListener('touchend', () => {
     fmIsScrubbing = false;
   });
 

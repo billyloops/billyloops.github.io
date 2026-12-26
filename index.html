@@ -63,7 +63,7 @@
     <link rel="modulepreload" href="assets/score.js?v=wave2" />
 
     <!-- Critical above-the-fold styles (3 blocking requests vs 32 previously) -->
-    <link rel="stylesheet" href="assets/base.css?v=prism-hoodie1" />
+    <link rel="stylesheet" href="assets/base.css?v=ux1" />
     <!-- Deferred non-blocking styles for below-the-fold sections & overlays; on-demand dialog CSS injects before panel-finish.css -->
     <link rel="stylesheet" href="assets/studio.css?v=pocket-gesture1" media="print" onload="this.media='all'" />
     <link rel="stylesheet" href="assets/ai-pulse.css?v=covers1" media="print" onload="this.media='all'" />
@@ -78,7 +78,7 @@
       <link rel="stylesheet" href="assets/panel-finish.css" />
     </noscript>
     <link rel="stylesheet" href="assets/everyday-loop.css?v=perf1" />
-    <link rel="stylesheet" href="assets/echo-tide.css?v=2" />
+    <link rel="stylesheet" href="assets/echo-tide.css?v=ux1" />
   </head>
   <body class="el-rebrand">
     <svg aria-hidden="true" width="0" height="0" style="position: absolute">
@@ -579,8 +579,19 @@
                       directly on your phone's chip. That lets it summarize long group texts and emails without sending personal messages to a cloud server.
                     </p>
                   </div>
-                  <div id="dailyBigWhy" class="el-news-foot">
-                    <strong>Why care:</strong> Faster everyday summaries with better privacy for normal people.
+                  <div class="el-news-foot-wrap">
+                    <div id="dailyBigWhy" class="el-news-foot">
+                      <strong>Why care:</strong> Faster everyday summaries with better privacy for normal people.
+                    </div>
+                    <a
+                      id="dailyBigSource"
+                      class="el-link-btn el-news-source"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      hidden
+                    >
+                      Read source <span aria-hidden="true">↗</span>
+                    </a>
                   </div>
                 </article>
 
@@ -967,20 +978,37 @@
               <h3 id="echoHeading">Echo Tide</h3>
               <p class="echo-intro">Fly through the ice, decide when to trust your AI copilot, and bring the crew home.</p>
               <div class="echo-actions">
-                <a class="el-btn echo-play" href="https://echo-tide-07-flight-m4nz.billy-cfpg.chatgpt.site/flight?play=arctic">
+                <a
+                  class="el-btn echo-play"
+                  href="https://echo-tide-07-flight-m4nz.billy-cfpg.chatgpt.site/flight?play=arctic"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   <svg width="12" height="12" aria-hidden="true" fill="currentColor"><use href="#play" /></svg>
                   <span>Play campaign</span>
+                  <span aria-hidden="true">↗</span>
                 </a>
-                <a class="el-btn echo-trailer" href="https://echo-tide-07-flight-m4nz.billy-cfpg.chatgpt.site/assets/preview/echo-tide.mp4">
+                <a
+                  class="el-btn echo-trailer"
+                  href="https://echo-tide-07-flight-m4nz.billy-cfpg.chatgpt.site/assets/preview/echo-tide.mp4"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   <span>Watch trailer</span>
                   <span class="echo-duration" aria-label="38 seconds">0:38</span>
+                  <span aria-hidden="true">↗</span>
                 </a>
               </div>
             </div>
           </div>
 
           <div class="el-arcade-grid echo-missions">
-            <a class="echo-mission" href="https://echo-tide-07-flight-m4nz.billy-cfpg.chatgpt.site/flight?play=whiteout">
+            <a
+              class="echo-mission"
+              href="https://echo-tide-07-flight-m4nz.billy-cfpg.chatgpt.site/flight?play=whiteout"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <div class="echo-mission-media">
                 <img src="assets/echo-tide/whiteout.webp" alt="" width="640" height="360" loading="lazy" decoding="async" />
                 <span class="echo-mission-chip">Mission 01 · Rescue</span>
@@ -989,11 +1017,16 @@
               <h4>Whiteout Rescue</h4>
               <p>Find a downed survey plane and guide the rescue helicopter to its flare.</p>
               <div class="echo-mission-foot" aria-hidden="true">
-                <span class="echo-mission-play">Play mission</span>
+                <span class="echo-mission-play">Play mission ↗</span>
                 <span class="echo-mission-launch"><svg><use href="#play" /></svg></span>
               </div>
             </a>
-            <a class="echo-mission" href="https://echo-tide-07-flight-m4nz.billy-cfpg.chatgpt.site/flight?play=mirror">
+            <a
+              class="echo-mission"
+              href="https://echo-tide-07-flight-m4nz.billy-cfpg.chatgpt.site/flight?play=mirror"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <div class="echo-mission-media">
                 <img src="assets/echo-tide/mirror.webp" alt="" width="640" height="360" loading="lazy" decoding="async" />
                 <span class="echo-mission-chip">Mission 02 · Recon</span>
@@ -1002,11 +1035,16 @@
               <h4>Mirror Watch</h4>
               <p>Read the reflections and guide a rescue boat through the ice to Kestrel’s captain.</p>
               <div class="echo-mission-foot" aria-hidden="true">
-                <span class="echo-mission-play">Play mission</span>
+                <span class="echo-mission-play">Play mission ↗</span>
                 <span class="echo-mission-launch"><svg><use href="#play" /></svg></span>
               </div>
             </a>
-            <a class="echo-mission" href="https://echo-tide-07-flight-m4nz.billy-cfpg.chatgpt.site/flight?play=ace">
+            <a
+              class="echo-mission"
+              href="https://echo-tide-07-flight-m4nz.billy-cfpg.chatgpt.site/flight?play=ace"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <div class="echo-mission-media">
                 <img src="assets/echo-tide/ace.webp" alt="" width="640" height="360" loading="lazy" decoding="async" />
                 <span class="echo-mission-chip">Mission 03 · Night</span>
@@ -1015,7 +1053,7 @@
               <h4>Polar Ace</h4>
               <p>Fly the north shelf at night and make five clean calls without radar.</p>
               <div class="echo-mission-foot" aria-hidden="true">
-                <span class="echo-mission-play">Play mission</span>
+                <span class="echo-mission-play">Play mission ↗</span>
                 <span class="echo-mission-launch"><svg><use href="#play" /></svg></span>
               </div>
             </a>
@@ -1475,7 +1513,7 @@
         <button class="x" aria-label="Close settings" data-dismiss>×</button>
       </div>
       <div class="navbox">
-        <a href="#top-anchor">Today</a><a href="#selector-dock">Daily Dock</a><a href="#labs">Arcade</a><a href="#playbooks">Playbooks</a><a href="#pulse">AI Pulse</a><button id="prefSignal">Current Signal</button><button id="prefBounce">Hidden bounce</button><button id="prefBook">My notebook</button><button id="prefStats">Play stats &amp; privacy</button><button id="prefSearch">Search commands</button>
+        <a href="#top-anchor">Today</a><a href="#selector-dock">Daily Dock</a><a href="#frontier-models">Models</a><a href="#labs">Arcade</a><a href="#playbooks">Playbooks</a><a href="#pulse">AI Pulse</a><button id="prefSignal">Current Signal</button><button id="prefBounce">Hidden bounce</button><button id="prefBook">My notebook</button><button id="prefStats">Play stats &amp; privacy</button><button id="prefSearch">Search commands</button>
       </div>
       <label class="menuLine">Music <small>Pocket Mix · 116 BPM</small><input type="checkbox" id="music" /></label>
       <label class="menuLine">Sound effects<input type="checkbox" id="effects" /></label>

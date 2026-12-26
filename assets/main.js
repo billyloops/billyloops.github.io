@@ -17,7 +17,7 @@ const LAB_STYLES = [
   'assets/slam-lab.css',
   'assets/lab-tools.css',
   'assets/lab-finish.css?v=cobalt1',
-  'assets/llm-lab.css?v=paired1',
+  'assets/llm-lab.css?v=ux1',
   'assets/lab-notebook.css',
   'assets/notebook-compare.css',
   'assets/notebook-backup.css',
@@ -172,6 +172,7 @@ function ensurePalette() {
           openLab,
           openArchive,
           jumpToPulse,
+          jumpSection,
           jumpArchive() {
             lab?.close(false);
             if (location.hash === '#pulse-archive') void ensurePulse().then((p) => p.jumpArchive());
@@ -339,6 +340,13 @@ function jumpToPulse() {
   lab?.close(false);
   if (location.hash !== '#pulse') location.hash = 'pulse';
   else void ensurePulse().then((p) => p.jump());
+}
+function jumpSection(sectionId) {
+  lab?.close(false);
+  const el = by(sectionId);
+  if (!el) return;
+  if (location.hash !== '#' + sectionId) location.hash = sectionId;
+  el.scrollIntoView({ block: 'start', behavior: motionAllowed() ? 'smooth' : 'instant' });
 }
 
 by('pulseBridge')?.addEventListener('click', () => {

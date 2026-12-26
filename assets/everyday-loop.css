@@ -245,32 +245,60 @@ header#top.el-nav {
 .el-nav-controls {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
   flex-shrink: 0;
 }
 
 .el-nav-controls .el-btn {
-  padding: 5px 7px;
-  font-size: 11px;
+  min-height: 38px;
+  padding: 6px 10px;
+  font-size: 12px;
 }
 
 .el-nav-controls .el-icon-btn {
-  width: 30px;
-  height: 30px;
+  min-width: 40px;
+  min-height: 40px;
+  width: 40px;
+  height: 40px;
   padding: 0;
+}
+
+/* On compact viewports, keep Motion & SFX inside Menu & settings so visible controls stay roomy */
+.el-nav-controls #motionToggleBtn,
+.el-nav-controls #sfxToggleBtn {
+  display: none;
 }
 
 @media (min-width: 640px) {
   .el-nav-controls {
     gap: 6px;
   }
+  .el-nav-controls #motionToggleBtn,
+  .el-nav-controls #sfxToggleBtn {
+    display: inline-flex;
+  }
   .el-nav-controls .el-btn {
+    min-height: 34px;
     padding: 7px 11px;
     font-size: 12px;
   }
   .el-nav-controls .el-icon-btn {
+    min-width: 34px;
+    min-height: 34px;
     width: 34px;
     height: 34px;
+  }
+}
+
+@media (pointer: coarse) {
+  .el-nav-controls .el-btn {
+    min-height: 42px;
+  }
+  .el-nav-controls .el-icon-btn {
+    min-width: 42px;
+    min-height: 42px;
+    width: 42px;
+    height: 42px;
   }
 }
 
@@ -462,6 +490,10 @@ header#top.el-nav {
   border-color: rgba(255, 255, 255, 0.15);
 }
 
+.el-hero-right {
+  justify-content: flex-start;
+}
+
 @media (min-width: 640px) {
   .el-hero-left,
   .el-hero-right {
@@ -631,6 +663,16 @@ header#top.el-nav {
   color: transparent;
 }
 
+@media (forced-colors: active) {
+  .el-gradient-text {
+    background: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    color: CanvasText;
+    -webkit-text-fill-color: CanvasText;
+  }
+}
+
 .el-hero-sub {
   margin: 0;
   font-size: 13.5px;
@@ -719,10 +761,12 @@ header#top.el-nav {
   margin: 2px 0 0;
   font-size: 14px;
   font-weight: 600;
+  line-height: 1.3;
   color: #ffffff;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .el-audio-right {
@@ -730,6 +774,11 @@ header#top.el-nav {
   align-items: center;
   gap: 8px;
   flex-shrink: 0;
+}
+
+.el-audio-right .el-btn {
+  min-width: 40px;
+  min-height: 36px;
 }
 
 .el-eq-bars {
@@ -879,6 +928,10 @@ header#top.el-nav {
 }
 
 .el-link-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 4px 6px;
   font-size: 12px;
   color: #67e8f9;
   text-decoration: underline;
@@ -956,9 +1009,10 @@ header#top.el-nav {
 }
 
 .el-mode-btn {
+  min-height: 36px;
   font-size: 12px;
   font-weight: 600;
-  padding: 5px 10px;
+  padding: 6px 11px;
   border-radius: 7px;
   color: var(--el-muted);
   border: 1px solid transparent;
@@ -978,8 +1032,8 @@ header#top.el-nav {
 .el-engine {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 13px;
+  justify-content: flex-start;
+  gap: 14px;
   flex: 1;
 }
 
@@ -1085,8 +1139,8 @@ header#top.el-nav {
 
 .el-tell-hotspot {
   position: absolute;
-  width: 30px;
-  height: 30px;
+  width: 34px;
+  height: 34px;
   border-radius: 9999px;
   border: 2px solid var(--el-rose);
   background: rgba(251, 113, 133, 0.28);
@@ -1100,6 +1154,23 @@ header#top.el-nav {
   pointer-events: auto;
   box-shadow: 0 0 18px rgba(251, 113, 133, 0.75);
   transition: transform 0.16s ease, background 0.16s ease;
+}
+
+@media (pointer: coarse) {
+  .el-mode-btn {
+    min-height: 40px;
+  }
+  .el-audio-right .el-btn {
+    min-width: 42px;
+    min-height: 40px;
+  }
+  .el-link-btn {
+    min-height: 40px;
+  }
+  .el-tell-hotspot {
+    width: 40px;
+    height: 40px;
+  }
 }
 
 .el-tell-hotspot:hover,
@@ -1444,6 +1515,12 @@ header#top.el-nav {
   color: #a5f3fc;
 }
 
+.el-news-foot-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
 .el-news-foot {
   padding-top: 10px;
   border-top: 1px solid rgba(255, 255, 255, 0.09);
@@ -1454,6 +1531,12 @@ header#top.el-nav {
 
 .el-news-foot strong {
   color: #ffffff;
+}
+
+.el-news-source {
+  align-self: flex-start;
+  padding-inline: 0;
+  font-weight: 600;
 }
 
 .el-jargon-chip {
@@ -2830,7 +2913,7 @@ dialog.el-dialog::backdrop {
   border-left: 2px solid var(--fm-accent);
 }
 
-.el-fm-card > footer {
+.el-fm-card > .el-fm-foot {
   display: flex;
   align-items: center;
   justify-content: space-between;

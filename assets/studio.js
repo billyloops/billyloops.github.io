@@ -1,4 +1,4 @@
-import { initMixer } from './mixer.js?v=wave1';
+import { initMixer } from './mixer.js?v=ux1';
 import { bindSounds } from './ui-sounds.js?v=wave2';
 import { loopAudio as audio } from './score.js?v=wave2';
 import { copyText } from './clipboard.js';

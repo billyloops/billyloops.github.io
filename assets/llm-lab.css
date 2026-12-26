@@ -299,6 +299,24 @@
   .llm-pills { flex-wrap: nowrap; overflow-x: auto; padding-block: 2px; }
   #llmPanel .llm-pills button { flex: none; }
 }
+@media (max-height: 760px) and (min-width: 801px) {
+  #llmPanel { padding-bottom: 10px; }
+  .llm-board { grid-template-rows: auto minmax(126px, 1fr) auto; gap: 6px; }
+  .llm-card { padding: 9px 12px; gap: 5px; }
+  .llm-plot { flex: 1 0 116px; min-height: 116px; }
+  #llmTokens { min-height: 40px; }
+  #llmTokens button { min-height: 36px; padding: 3px 8px; }
+  .llm-telemetry div { padding: 5px 10px; }
+}
+@media (forced-colors: active) {
+  #llmPanel #llmHeads button.llm-prism-btn small {
+    background: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    color: ButtonText;
+    -webkit-text-fill-color: ButtonText;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   #llmTokens .llm-sampled { animation: none; }
   .llm-track i { transition: none; }

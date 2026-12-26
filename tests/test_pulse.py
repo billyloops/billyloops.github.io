@@ -494,3 +494,193 @@ class PulseTests(unittest.TestCase):
                 updated = json.loads(loop_json.read_text(encoding="utf-8"))
                 self.assertEqual(updated["audio_updated_at"], "2026-12-11T21:30:00Z")
 
+    def test_gemini_edit_pads_short_pass1_and_caps_show_hn_sources(self):
+        candidates = [
+            {**article("Show HN: Tool Alpha for local coding", "alpha", 10), "source_name": "Show HN"},
+            {**article("Tool Beta offline wiki assistant", "beta", 15), "source_name": "Show HN"},
+            {**article("Show HN: Tool Gamma prompt runner", "gamma", 20), "source_name": "Show HN"},
+            {**article("Anthropic ships new coding assistant", "claude", 25), "source_name": "Anthropic"},
+            {**article("OpenAI launches speech API update", "openai", 30), "source_name": "OpenAI"},
+            {**article("Google releases Gemma edge model", "google", 35), "source_name": "Google AI"},
+        ]
+        seen_pass2_ids = []
+
+        def fake_ask(prompt):
+            if '"ranked_ids"' in prompt:
+                # Pass 1 tries to pick 3 Show HN items and leaves slots unfilled.
+                return {"ranked_ids": [0, 1, 2], "duplicate_ids": []}
+            # Pass 2 should receive 5 padded IDs with Show HN capped at <= 2.
+            raw_json = prompt.split("Include each supplied ID once.\n", 1)[1]
+            rows = json.loads(raw_json)
+            seen_pass2_ids.extend(r["id"] for r in rows)
+            return {
+                "edition_theme": "New releases across edge models, speech APIs, and local tools.",
+                "stories": [
+                    {
+                        "id": r["id"],
+                        "headline": f"Story {r['id']} ships concrete update",
+                        "what_happened": f"{r['publisher']} published a concrete update for developers today.",
+                        "why_it_matters": f"Watch how story {r['id']} performs on real everyday workflows.",
+                        "lab_prompt": f"When developers test story {r['id']} on local machines, they check",
+                        "category": "AI Tools",
+                        "impact_score": 82,
+                    }
+                    for r in rows
+                ],
+            }
+
+        scan = pulse_curate.curate_pulse(candidates, NOW, ask=fake_ask)
+        self.assertEqual(len(seen_pass2_ids), 5)
+        self.assertEqual(len(scan["stories"]), 5)
+        show_hn_count = sum(s["source_name"] == "Show HN" for s in scan["stories"])
+        self.assertLessEqual(show_hn_count, 2)
+        self.assertEqual(pulse_curate.repeated_generic_fallback_ratio(scan["stories"]), 0.0)
+
+    def test_fallback_rejects_stub_summaries_and_preserves_proper_nouns(self):
+        lobsters_rss = b"""<rss><channel><item>
+          <title>The Grug Brained AI-Developer: An LLM appendix</title>
+          <description>&lt;p&gt;&lt;a href="https://lobste.rs/s/abc"&gt;Comments&lt;/a&gt;&lt;/p&gt;</description>
+          <link>https://blog.example.org/grug-ai</link>
+          <pubDate>Fri, 11 Dec 2026 19:00:00 +0000</pubDate>
+        </item></channel></rss>"""
+        parsed = pulse_sources.parse_feed(lobsters_rss, "Lobsters AI", now=NOW)
+        self.assertEqual(len(parsed), 1)
+        self.assertEqual(parsed[0]["summary"], "")
+
+        fb = pulse_curate.fallback(parsed[0])
+        self.assertNotEqual(fb["what_happened"].lower(), "comments.")
+        self.assertIn("Lobsters AI", fb["what_happened"])
+
+        # Proper nouns stay capitalized; common starter words lowercase smoothly.
+        self.assertIn(
+            "Jensen Huang",
+            pulse_curate.default_lab_prompt("Jensen Huang and the dark side of the founder myth", "AI Industry"),
+        )
+        self.assertIn(
+            "OpenAI ships",
+            pulse_curate.default_lab_prompt("OpenAI ships new audio tool", "AI Tools"),
+        )
+        self.assertIn(
+            "the Grug Brained",
+            pulse_curate.default_lab_prompt("The Grug Brained AI-Developer", "AI Models"),
+        )
+        # trusted_copy rejects stub what_happened too.
+        self.assertIsNone(pulse_curate.trusted_copy({
+            "category": "AI Models",
+            "impact_score": 70,
+            "headline": "Grug Brained AI Developer",
+            "what_happened": "Comments.",
+            "why_it_matters": "Concrete note about how developers organize prompts.",
+        }))
+
+    def test_repeated_generic_fallback_gate_retains_verified_edition(self):
+        verified_edition = {
+            "updated_at": pulse_curate.iso(NOW - dt.timedelta(hours=1)),
+            "next_scan_at": pulse_curate.iso(NOW),
+            "edition_theme": "Verified prior edition.",
+            "stories": [
+                {
+                    "rank": 1,
+                    "category": "AI Models",
+                    "headline": "Verified story stays preserved",
+                    "what_happened": "Delta shipped a verified model release with clear benchmarks.",
+                    "why_it_matters": "Compare latency on a 16GB laptop before upgrading.",
+                    "impact_score": 85,
+                    "lab_prompt": "When running a verified model locally on a laptop, developers measure",
+                    "accent": "cobalt",
+                    "status": "new",
+                    "source_name": "Example News",
+                    "source_url": "https://example.com/verified-1",
+                    "published_at": pulse_curate.iso(NOW - dt.timedelta(hours=2)),
+                    "age_hours": 1.0,
+                }
+            ],
+            "meta": {"source_hash": "old-hash"},
+        }
+        # Four distinct AI Industry stories with no Gemini copy trigger repeated generic fallback (>25%).
+        distinct_titles = [
+            "Chipmaker expands Arizona factory capacity for cloud racks",
+            "Startup raises fresh capital for enterprise inference clusters",
+            "Regulators review public procurement rules for vendor software",
+            "Broadcaster negotiates content archive licensing terms",
+        ]
+        low_quality_candidates = [
+            {**article(title, f"biz-{i}", 10 + i), "source_name": f"Outlet {i}"}
+            for i, title in enumerate(distinct_titles)
+        ]
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder) / "pulse_24h.json"
+            pulse_curate.write_json(target, verified_edition)
+            before = target.read_bytes()
+            wrote = pulse_curate.refresh_pulse(
+                target,
+                ask=lambda _: None,
+                candidates=low_quality_candidates,
+                source_hash="new-hash",
+                now=NOW,
+            )
+            self.assertFalse(wrote)
+            self.assertEqual(target.read_bytes(), before)
+
+            # Matching link retains its verified non-generic copy when Gemini fails on that slot.
+            curated = pulse_curate.curate_pulse(
+                [article("Delta ships a verified model release", "verified-1", 120)],
+                NOW,
+                ask=None,
+                previous_urls=["https://example.com/verified-1"],
+                previous_stories=verified_edition["stories"],
+            )
+            self.assertEqual(curated["stories"][0]["why_it_matters"], "Compare latency on a 16GB laptop before upgrading.")
+            self.assertEqual(curated["stories"][0]["status"], "holding")
+
+    def test_daily_loop_sentence_trimming_and_forum_prefix_stripping(self):
+        stories = [{
+            "rank": 1,
+            "category": "AI Tools",
+            "headline": "Show HN: Ravens - Move a chat across AI apps",
+            "what_happened": "Ravens lets users move an active workflow from one AI assistant to another.",
+            "why_it_matters": "Switching tools without starting over saves busy people time.",
+            "source_name": "Show HN",
+            "source_url": "https://news.ycombinator.com/item?id=51047293",
+        }]
+        long_why = (
+            "As we try different AI helpers for different jobs, being locked into one app wastes time. "
+            "This makes it much easier to use the right tool for the specific task without starting from scratch every single morning."
+        )
+
+        def fake_ask(_prompt, _schema):
+            return {
+                "story_id": 0,
+                "audio_script_90s": " ".join(["word"] * 60),
+                "news_cards": {
+                    "big_story": {
+                        "headline": "Show HN: Ravens - Start a task in one AI, pick it up in another",
+                        "reality_rating": "Real & Useful",
+                        "summary": "A new tool called Ravens lets you move a task from one AI assistant to another.",
+                        "why_care": long_why,
+                    },
+                    "try_today": {
+                        "title": "Clean Chat Hand-Off",
+                        "how_to": "Ask your chat for a 3-bullet handoff brief before switching apps.",
+                        "starter_prompt": "Summarize our decisions and the exact next step in 3 bullets.",
+                    },
+                    "safety_watch": {
+                        "title": "Scrub Secrets Before Switching",
+                        "summary": "Moving notes between tools can spread private info across more accounts.",
+                        "quick_fix": "Remove passwords and account numbers before pasting into another AI.",
+                    },
+                },
+                "jargon_terms": [{"term": "Workflow", "plain_english": "The steps from start to finish."}],
+            }
+
+        payload = pulse_curate.curate_daily_loop(stories, NOW, loop_number=277, ask=fake_ask)
+        big = payload["news_cards"]["big_story"]
+        self.assertFalse(big["headline"].lower().startswith("show hn:"))
+        self.assertTrue(big["headline"].startswith("Ravens"))
+        self.assertEqual(
+            big["why_care"],
+            "As we try different AI helpers for different jobs, being locked into one app wastes time.",
+        )
+        self.assertFalse(big["why_care"].endswith("…"))
+
+
