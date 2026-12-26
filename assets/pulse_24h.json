@@ -1,22 +1,22 @@
 {
-  "updated_at": "2026-12-26T01:46:26Z",
-  "next_scan_at": "2026-12-26T02:00:00Z",
-  "edition_theme": "Today's scan covers on-device AI apps, offline tools, and AI-built compilers.",
+  "updated_at": "2026-12-26T02:34:49Z",
+  "next_scan_at": "2026-12-26T03:00:00Z",
+  "edition_theme": "Tracking ai tools, ai industry, ai agents across 1 verified source.",
   "stories": [
     {
       "rank": 1,
-      "headline": "Run offline wikipedia search with apple and gemma models",
-      "what_happened": "A developer released Atlas, an on-device iOS app storing one million Wikipedia articles locally. It runs fully offline using Apple Foundation Models or Gemma without tracking.",
-      "why_it_matters": "Watch for more mobile apps bundling local vector databases directly with on-device LLMs for complete offline privacy.",
+      "headline": "Run local AI and offline Wikipedia on iPhone",
+      "what_happened": "Atlas stores one million Wikipedia articles directly on device alongside Apple Foundation Models or Gemma 4. The offline agent searches local data without accounts or tracking.",
+      "why_it_matters": "Watch for more local apps using embedded vector databases for private mobile search.",
       "category": "AI Tools",
       "impact_score": 75,
-      "lab_prompt": "Write a swift function that queries a local sqlite database containing one million wikipedia articles",
+      "lab_prompt": "Build an offline iOS application that queries local Wikipedia articles using an on-device language model by",
       "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51054102",
       "published_at": "2026-12-25T21:23:34Z",
-      "age_hours": 4.3811,
+      "age_hours": 5.1875,
       "cover_image": "assets/pulse-thumbs/0a8307fe0d24-ai.webp",
       "cover_kind": "editorial"
     },
@@ -29,62 +29,62 @@
       "impact_score": 70,
       "lab_prompt": "Create a simple ruby method that parses a syntax tree and outputs valid arm64 assembly",
       "accent": "emerald",
-      "status": "new",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51054032",
       "published_at": "2026-12-25T21:17:37Z",
-      "age_hours": 4.4802,
+      "age_hours": 5.2866,
       "cover_image": "assets/pulse-thumbs/e2b2e0455216-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 3,
-      "headline": "Monitor servers locally with a rust tool",
-      "what_happened": "A creator published Lightkeeper, an information-dense server monitoring tool written in Rust with built-in MCP support and a Qt QML graphical interface.",
-      "why_it_matters": "Watch for how Model Context Protocol integrations change how custom desktop management tools query and display logs.",
-      "category": "AI Tools",
-      "impact_score": 65,
-      "lab_prompt": "Configure a rust server monitoring daemon to expose system metrics via model context protocol",
-      "accent": "emerald",
+      "category": "AI Industry",
+      "headline": "Codeverify.dev detected 6 H, 23 Med and 16L priority bugs in Bun for $7",
+      "what_happened": "Reminder, this repository was built by the smartest AI models on the planet Get codeverify.dev today to completely change how you code.",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "impact_score": 67,
+      "lab_prompt": "As teams respond to Codeverify.dev detected 6 H, 23 Med and 16L priority bugs in Bun for $7, developers watch",
+      "accent": "amber",
       "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51048980",
-      "published_at": "2026-12-25T12:50:20Z",
-      "age_hours": 12.935,
-      "media": {
-        "page": "https://github.com/kalaksi/lightkeeper/",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/kalaksi/lightkeeper/HEAD/doc/images/lightkeeper-overview.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/kalaksi/lightkeeper/HEAD/doc/images/lightkeeper-file-browser.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/kalaksi/lightkeeper/HEAD/doc/images/lightkeeper-charts.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/kalaksi/lightkeeper/HEAD/doc/images/lightkeeper-log-viewer.png"
-          }
-        ]
-      },
-      "cover_image": "assets/pulse-thumbs/b7b2839fdfbd-ai.webp",
+      "source_url": "https://news.ycombinator.com/item?id=51052289",
+      "published_at": "2026-12-25T18:25:21Z",
+      "age_hours": 8.1577,
+      "cover_image": "assets/pulse-thumbs/9601a49293e5-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 4,
-      "category": "AI Industry",
-      "headline": "Swift Native – iOS and Android apps in Swift with hot reload",
-      "what_happened": "Small PoC of SwiftUI-like framework running on iOS and Android using Fabric, React Native's renderer, with Hot reload.",
-      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 69,
-      "lab_prompt": "As teams respond to Swift Native – iOS and Android apps in Swift with hot reload, developers watch",
-      "accent": "amber",
-      "status": "new",
+      "headline": "Swap clothes in browser using local AI",
+      "what_happened": "A developer introduced Clothes Swap, a browser-based application that performs AI-powered clothing changes entirely on-device to maintain user privacy.",
+      "why_it_matters": "Watch for more client-side image manipulation tools running fully inside web browsers.",
+      "category": "AI Tools",
+      "impact_score": 60,
+      "lab_prompt": "Implement a client-side browser function that modifies image pixels using private local models by",
+      "accent": "emerald",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51051442",
+      "published_at": "2026-12-25T17:09:24Z",
+      "age_hours": 9.4236,
+      "cover_image": "assets/pulse-thumbs/169ec033e2ee-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 5,
+      "headline": "Build cross-platform SwiftUI apps with Claude Code",
+      "what_happened": "A proof-of-concept framework runs SwiftUI-like iOS and Android apps using React Native's Fabric renderer with hot reload. The project was built by Claude Code as an experiment.",
+      "why_it_matters": "Developers can test if AI-generated cross-platform frameworks rival native feature parity.",
+      "category": "AI Agents",
+      "impact_score": 70,
+      "lab_prompt": "Create a SwiftUI-style component renderer that targets both iOS and Android via React Native by",
+      "accent": "cyan",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51049676",
       "published_at": "2026-12-25T14:02:29Z",
-      "age_hours": 11.7325,
+      "age_hours": 12.5388,
       "media": {
         "page": "https://github.com/cl3m/swift-native",
         "slides": [
@@ -104,26 +104,9 @@
       },
       "cover_image": "assets/pulse-thumbs/b910fec336b0-ai.webp",
       "cover_kind": "editorial"
-    },
-    {
-      "rank": 5,
-      "headline": "Swap clothes in browser using private ai models",
-      "what_happened": "A developer shared Clothes Swap, a browser-based application designed for private, on-device AI clothing substitution.",
-      "why_it_matters": "Developers can test how client-side execution models handle resource-intensive image manipulation entirely inside web browsers.",
-      "category": "AI Tools",
-      "impact_score": 60,
-      "lab_prompt": "Write a javascript snippet using webassembly to execute an on-device image manipulation model for",
-      "accent": "emerald",
-      "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51051442",
-      "published_at": "2026-12-25T17:09:24Z",
-      "age_hours": 8.6172,
-      "cover_image": "assets/pulse-thumbs/169ec033e2ee-ai.webp",
-      "cover_kind": "editorial"
     }
   ],
   "meta": {
-    "source_hash": "5719d9ae7d6cd14a70638c2cacd46623c69c668a9edd127cb15943e130916028"
+    "source_hash": "e1a076ad70ace14e3c3844041458be487ef837e2b4e6fa50481c51cf41149c7d"
   }
 }
