@@ -206,15 +206,16 @@ boostBtn.addEventListener('pointercancel', releaseBoost);
 boostBtn.addEventListener('pointerleave', releaseBoost);
 
 function readPlayerInput() {
+  // Camera looks along +Z (+Y up): +X is screen-left, -X is screen-right
   let sx = 0;
   let sy = 0;
-  if (keys.has('arrowleft') || keys.has('a')) sx -= 1;
-  if (keys.has('arrowright') || keys.has('d')) sx += 1;
+  if (keys.has('arrowleft') || keys.has('a')) sx += 1;
+  if (keys.has('arrowright') || keys.has('d')) sx -= 1;
   if (keys.has('arrowup') || keys.has('w')) sy += 1;
   if (keys.has('arrowdown') || keys.has('s')) sy -= 1;
   if (stick.active) {
-    sx = clamp(sx + stick.dx, -1, 1);
-    sy = clamp(sy - stick.dy, -1, 1); // Drag up -> climb
+    sx = clamp(sx - stick.dx, -1, 1); // Drag right (+dx) -> screen-right (-X)
+    sy = clamp(sy - stick.dy, -1, 1); // Drag up (-dy) -> climb (+Y)
   }
   const boost = touchBoost || keys.has('space') || keys.has('shift');
   return { steerX: sx, steerY: sy, boost };
@@ -829,11 +830,11 @@ function tick(ts) {
     }
   }
 
-  // Update crosswind warning pill
+  // Update crosswind warning pill (+X is screen-left, -X is screen-right)
   const windEl = $('windAlert');
   if (Math.abs(windForce) > 2.4 && (mode === 'teach' || mode === 'solo' || mode === 'coach' || mode === 'race')) {
     windEl.hidden = false;
-    $('windAlertText').textContent = windForce > 0 ? 'Crosswind Gust →→' : '←← Crosswind Gust';
+    $('windAlertText').textContent = windForce > 0 ? '←← Crosswind Gust' : 'Crosswind Gust →→';
   } else {
     windEl.hidden = true;
   }
