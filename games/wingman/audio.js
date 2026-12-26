@@ -1,17 +1,19 @@
 /**
- * Wingman AI — AAA Adaptive Synthwave Soundtrack & Layered Cinematic Jet SFX Engine
+ * Wingman AI — AAA Google Lyria 4 Adaptive Soundtrack, Voiced Billy Comms & 3D Spatial Jet Audio
  *
- * 100% self-contained procedural Web Audio studio engine (zero external MP3 downloads):
- * - Master bus DynamicsCompressor + procedural Stereo Convolution Reverb + Stereo Delay send
- * - Sample-accurate lookahead 128 BPM interactive synthwave sequencer (Dm -> Bb -> F -> C)
- *   adapting live across Title, Teach, Solo/Crosswind, Coach, Race, and Boost Overdrive!
- * - Multi-layered Twin-Turbine Jet Engine (sub rumble + turbine whine + pink-noise wash),
- *   Afterburner Ignition Boom, Stereo Doppler Gate Flyby + Combo Chords, Crosswind Howl,
- *   Low-Confidence Cockpit Telemetry Chirp, Metallic Impact Sparks, and Race Fanfare.
+ * - Dual-track Google Lyria 4 studio instrumental soundtrack (`wingman_cruise.mp3` & `wingman_race.mp3`)
+ *   with smooth 1s crossfading between Teach/Solo/Coach and Head-to-Head Race, dynamic boost filter sweep,
+ *   automatic comms ducking, and a 128 BPM procedural synthwave sequencer fallback if offline.
+ * - Voiced Billy (`Puck` Gemini TTS) Flight Comms callouts (`assets/comms/*.mp3`) with cockpit radio
+ *   mic-squelch clicks and subtle tactical vocal EQ.
+ * - Multi-layered Twin-Turbine Jet Engine, 3D Spatialized AI Wingman Doppler Flyby, Low-Altitude
+ *   Ocean-Skim Water Spray Swoosh, Afterburner Ignition Boom, Stereo Doppler Gate Chords,
+ *   Screen-Matched Crosswind Howl, and Telemetry Caution Chirps.
  */
 
 const SFX_STORAGE_KEY = 'billyloops.wingman.sfx.v2';
 const MUSIC_STORAGE_KEY = 'billyloops.wingman.music.v2';
+const AUDIO_ASSET_VER = 'v=5';
 
 // Musical helpers (D Minor / Dorian Synthwave scale)
 const MIDI_HZ = (m) => 440 * Math.pow(2, (m - 69) / 12);
@@ -24,7 +26,7 @@ const CHORDS = [
   { root: 36, pad: [48, 55, 60, 62], arp: [60, 64, 67, 72, 74, 72, 67, 64] }, // Cadd9
 ];
 
-// Soaring 16-step heroic lead motif played during Stage 3 Head-to-Head Race
+// Soaring 16-step heroic lead motif played during Stage 3 Head-to-Head Race (fallback sequencer)
 const RACE_LEAD = [
   74, 0, 77, 0, 76, 0, 74, 72,  74, 0, 0, 72, 69, 0, 72, 0,
   70, 0, 74, 0, 72, 0, 70, 69,  70, 0, 0, 69, 65, 0, 69, 0,
@@ -99,7 +101,18 @@ export class WingmanAudio {
     this.lowConfidence = false;
     this.lastOodChirpTime = 0;
 
-    // Lookahead sequencer state (128 BPM -> 16th note = 0.1171875s)
+    // Google Lyria 4 dual-track state
+    this.lyriaCruiseReady = false;
+    this.lyriaRaceReady = false;
+    this.cruiseAudio = null;
+    this.raceAudio = null;
+
+    // Voiced Billy (Puck) Flight Comms state
+    this.commsAudio = null;
+    this.commsPlaying = false;
+    this._commsFallbackTimer = null;
+
+    // Lookahead procedural fallback sequencer state (128 BPM -> 16th note = 0.1171875s)
     this.bpm = 128;
     this.stepDur = 60 / this.bpm / 4;
     this.nextStepTime = 0;
@@ -107,9 +120,14 @@ export class WingmanAudio {
     this.schedTimer = null;
   }
 
+  get lyriaActive() {
+    return this.lyriaCruiseReady || this.lyriaRaceReady;
+  }
+
   unlock() {
     if (this.unlocked) {
       if (this.ctx?.state === 'suspended') this.ctx.resume().catch(() => {});
+      this._ensureLyriaPlaying();
       return;
     }
     const AC = window.AudioContext || window.webkitAudioContext;
@@ -132,16 +150,23 @@ export class WingmanAudio {
       this.compressor.connect(this.masterGain);
       this.masterGain.connect(ctx.destination);
 
-      // Dedicated Music & SFX sub-mix buses
+      // Dedicated Music sub-mix bus with automatic comms ducking & boost filter sweep
+      this.musicDuckGain = ctx.createGain();
+      this.musicDuckGain.gain.value = 1.0;
+
       this.musicBus = ctx.createGain();
-      this.musicBus.gain.value = this.musicMuted ? 0 : 0.44;
+      this.musicBus.gain.value = this.musicMuted ? 0 : 0.48;
+
       this.musicFilter = ctx.createBiquadFilter();
       this.musicFilter.type = 'lowpass';
-      this.musicFilter.frequency.value = 4200;
-      this.musicFilter.Q.value = 0.9;
+      this.musicFilter.frequency.value = 12000;
+      this.musicFilter.Q.value = 0.75;
+
+      this.musicDuckGain.connect(this.musicBus);
       this.musicBus.connect(this.musicFilter);
       this.musicFilter.connect(this.compressor);
 
+      // SFX sub-mix bus
       this.sfxBus = ctx.createGain();
       this.sfxBus.gain.value = this.sfxMuted ? 0 : 0.78;
       this.sfxBus.connect(this.compressor);
@@ -154,10 +179,10 @@ export class WingmanAudio {
       this.reverbSend.connect(this.reverbNode);
       this.reverbNode.connect(this.compressor);
 
-      // Stereo Dotted-8th Synthwave Delay Send Bus
+      // Stereo Dotted-8th Synthwave Delay Send Bus (used by procedural fallback)
       this.delayL = ctx.createDelay(1.0);
       this.delayR = ctx.createDelay(1.0);
-      this.delayL.delayTime.value = this.stepDur * 3; // Dotted 8th
+      this.delayL.delayTime.value = this.stepDur * 3;
       this.delayR.delayTime.value = this.stepDur * 4;
       this.delayFb = ctx.createGain();
       this.delayFb.gain.value = 0.28;
@@ -170,14 +195,58 @@ export class WingmanAudio {
       this.delayR.connect(delayMerge, 0, 1);
       this.delayR.connect(this.delayFb);
       this.delayFb.connect(this.delayL);
-      delayMerge.connect(this.musicBus);
+      delayMerge.connect(this.musicDuckGain);
+
+      // ---- DUAL-TRACK GOOGLE LYRIA 4 STUDIO SOUNDTRACK ----
+      this.cruiseGain = ctx.createGain();
+      this.cruiseGain.gain.value = 0.0;
+      this.cruiseGain.connect(this.musicDuckGain);
+
+      this.raceGain = ctx.createGain();
+      this.raceGain.gain.value = 0.0;
+      this.raceGain.connect(this.musicDuckGain);
+
+      this._initLyriaTrack('cruise', `./assets/wingman_cruise.mp3?${AUDIO_ASSET_VER}`, this.cruiseGain);
+      this._initLyriaTrack('race', `./assets/wingman_race.mp3?${AUDIO_ASSET_VER}`, this.raceGain);
+
+      // ---- VOICED BILLY (PUCK) COCKPIT FLIGHT COMMS CHANNEL ----
+      this.commsAudio = new Audio();
+      this.commsAudio.crossOrigin = 'anonymous';
+      this.commsAudio.preload = 'none';
+      const commsSrc = ctx.createMediaElementSource(this.commsAudio);
+      // Clean tactical headset EQ (cuts sub-rumble, adds crisp vocal presence)
+      const commsHP = ctx.createBiquadFilter();
+      commsHP.type = 'highpass';
+      commsHP.frequency.value = 185;
+      const commsPresence = ctx.createBiquadFilter();
+      commsPresence.type = 'peaking';
+      commsPresence.frequency.value = 2600;
+      commsPresence.Q.value = 1.1;
+      commsPresence.gain.value = 2.6;
+      this.commsGain = ctx.createGain();
+      this.commsGain.gain.value = 1.18;
+      commsSrc.connect(commsHP);
+      commsHP.connect(commsPresence);
+      commsPresence.connect(this.commsGain);
+      this.commsGain.connect(this.sfxBus);
+
+      const finishComms = (playClick) => {
+        if (!this.commsPlaying) return;
+        this.commsPlaying = false;
+        clearTimeout(this._commsFallbackTimer);
+        if (playClick && !this.sfxMuted) this.playRadioClick(false);
+        if (this.ctx && this.musicDuckGain) {
+          this.musicDuckGain.gain.setTargetAtTime(1.0, this.ctx.currentTime, 0.14);
+        }
+      };
+      this.commsAudio.addEventListener('ended', () => finishComms(true));
+      this.commsAudio.addEventListener('error', () => finishComms(false));
 
       // Shared Noise Buffers
       this.whiteBuf = createNoiseBuffer(ctx, 2.0, false);
       this.pinkBuf = createNoiseBuffer(ctx, 2.5, true);
 
       // ---- CONTINUOUS 3-LAYER TWIN-TURBINE JET ENGINE ----
-      // Layer 1: Deep resonant sawtooth sub-rumble
       this.jetSubOsc = ctx.createOscillator();
       this.jetSubOsc.type = 'sawtooth';
       this.jetSubOsc.frequency.value = 64;
@@ -192,7 +261,6 @@ export class WingmanAudio {
       this.jetSubGain.connect(this.sfxBus);
       this.jetSubOsc.start();
 
-      // Layer 2: High-pitched aerospace jet turbine whine
       this.jetWhineOsc = ctx.createOscillator();
       this.jetWhineOsc.type = 'triangle';
       this.jetWhineOsc.frequency.value = 420;
@@ -202,7 +270,6 @@ export class WingmanAudio {
       this.jetWhineGain.connect(this.sfxBus);
       this.jetWhineOsc.start();
 
-      // Layer 3: Filtered pink-noise jet exhaust air wash
       this.jetWashSrc = ctx.createBufferSource();
       this.jetWashSrc.buffer = this.pinkBuf;
       this.jetWashSrc.loop = true;
@@ -216,6 +283,51 @@ export class WingmanAudio {
       this.jetWashFilter.connect(this.jetWashGain);
       this.jetWashGain.connect(this.sfxBus);
       this.jetWashSrc.start();
+
+      // ---- 3D SPATIALIZED AI WINGMAN DOPPLER FLYBY LAYER ----
+      this.aiJetOsc = ctx.createOscillator();
+      this.aiJetOsc.type = 'sawtooth';
+      this.aiJetOsc.frequency.value = 108;
+      this.aiJetFilter = ctx.createBiquadFilter();
+      this.aiJetFilter.type = 'bandpass';
+      this.aiJetFilter.frequency.value = 340;
+      this.aiJetFilter.Q.value = 1.6;
+      this.aiJetWhine = ctx.createOscillator();
+      this.aiJetWhine.type = 'triangle';
+      this.aiJetWhine.frequency.value = 540;
+      this.aiJetWhineGain = ctx.createGain();
+      this.aiJetWhineGain.gain.value = 0.22;
+      this.aiPanner = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+      this.aiJetGain = ctx.createGain();
+      this.aiJetGain.gain.value = 0;
+      this.aiJetOsc.connect(this.aiJetFilter);
+      this.aiJetWhine.connect(this.aiJetWhineGain);
+      if (this.aiPanner) {
+        this.aiJetFilter.connect(this.aiPanner);
+        this.aiJetWhineGain.connect(this.aiPanner);
+        this.aiPanner.connect(this.aiJetGain);
+      } else {
+        this.aiJetFilter.connect(this.aiJetGain);
+        this.aiJetWhineGain.connect(this.aiJetGain);
+      }
+      this.aiJetGain.connect(this.sfxBus);
+      this.aiJetOsc.start();
+      this.aiJetWhine.start();
+
+      // ---- LOW-ALTITUDE OCEAN-SKIM WATER SPRAY SWOOSH ----
+      this.skimSrc = ctx.createBufferSource();
+      this.skimSrc.buffer = this.pinkBuf;
+      this.skimSrc.loop = true;
+      this.skimFilter = ctx.createBiquadFilter();
+      this.skimFilter.type = 'bandpass';
+      this.skimFilter.frequency.value = 1350;
+      this.skimFilter.Q.value = 1.15;
+      this.skimGain = ctx.createGain();
+      this.skimGain.gain.value = 0;
+      this.skimSrc.connect(this.skimFilter);
+      this.skimFilter.connect(this.skimGain);
+      this.skimGain.connect(this.sfxBus);
+      this.skimSrc.start();
 
       // ---- CONTINUOUS SWIRLING STEREO CROSSWIND HOWL ----
       this.windSrc = ctx.createBufferSource();
@@ -238,13 +350,54 @@ export class WingmanAudio {
       this.windGain.connect(this.sfxBus);
       this.windSrc.start();
 
-      // Start Adaptive Synthwave Lookahead Sequencer
+      // Start Adaptive Procedural Synthwave Sequencer (automatically silent while Lyria 4 plays!)
       this.nextStepTime = ctx.currentTime + 0.08;
       this.stepIndex = 0;
       this.schedTimer = window.setInterval(() => this._scheduleMusic(), 40);
 
       this.unlocked = true;
+      this._ensureLyriaPlaying();
     } catch {}
+  }
+
+  _initLyriaTrack(kind, url, destGain) {
+    try {
+      const el = new Audio(url);
+      el.crossOrigin = 'anonymous';
+      el.loop = true;
+      el.preload = 'auto';
+      const src = this.ctx.createMediaElementSource(el);
+      src.connect(destGain);
+
+      el.addEventListener('error', () => {
+        if (kind === 'cruise') this.lyriaCruiseReady = false;
+        else this.lyriaRaceReady = false;
+      });
+
+      if (kind === 'cruise') this.cruiseAudio = el;
+      else this.raceAudio = el;
+    } catch {}
+  }
+
+  _ensureLyriaPlaying() {
+    if (!this.ctx || this.musicMuted) return;
+    const tryStart = (el, kind) => {
+      if (!el || el.error) return;
+      if (!el.paused) {
+        if (kind === 'cruise') this.lyriaCruiseReady = true;
+        else this.lyriaRaceReady = true;
+        return;
+      }
+      const p = el.play();
+      if (p && typeof p.then === 'function') {
+        p.then(() => {
+          if (kind === 'cruise') this.lyriaCruiseReady = true;
+          else this.lyriaRaceReady = true;
+        }).catch(() => {});
+      }
+    };
+    tryStart(this.cruiseAudio, 'cruise');
+    tryStart(this.raceAudio, 'race');
   }
 
   setStageMode(mode) {
@@ -260,6 +413,14 @@ export class WingmanAudio {
     if (this.ctx && this.sfxBus) {
       this.sfxBus.gain.setTargetAtTime(this.sfxMuted ? 0 : 0.78, this.ctx.currentTime, 0.04);
     }
+    if (this.sfxMuted && this.commsAudio && !this.commsAudio.paused) {
+      this.commsAudio.pause();
+      this.commsPlaying = false;
+      clearTimeout(this._commsFallbackTimer);
+      if (this.ctx && this.musicDuckGain) {
+        this.musicDuckGain.gain.setTargetAtTime(1.0, this.ctx.currentTime, 0.08);
+      }
+    }
   }
 
   setMusicMuted(muted) {
@@ -268,7 +429,10 @@ export class WingmanAudio {
       localStorage.setItem(MUSIC_STORAGE_KEY, this.musicMuted ? 'off' : 'on');
     } catch {}
     if (this.ctx && this.musicBus) {
-      this.musicBus.gain.setTargetAtTime(this.musicMuted ? 0 : 0.44, this.ctx.currentTime, 0.06);
+      this.musicBus.gain.setTargetAtTime(this.musicMuted ? 0 : 0.48, this.ctx.currentTime, 0.06);
+    }
+    if (!this.musicMuted) {
+      this._ensureLyriaPlaying();
     }
   }
 
@@ -288,9 +452,67 @@ export class WingmanAudio {
   }
 
   /**
-   * Called every frame with live flight telemetry so engines, wind, music filter & OOD radar adapt seamlessly!
+   * Plays a voiced Billy (Puck) Flight Comms MP3 with cockpit radio mic-squelch & smooth music ducking!
    */
-  updateFlight(active, speedRatio, boosting, windNorm, bankG = 0, aiConfidence = 1.0) {
+  playComms(key) {
+    if (!key || this.sfxMuted || !this.unlocked || !this.ctx || !this.commsAudio) return;
+    try {
+      clearTimeout(this._commsFallbackTimer);
+      this.commsAudio.pause();
+      this.commsAudio.currentTime = 0;
+      this.commsAudio.src = `./assets/comms/${key}.mp3?${AUDIO_ASSET_VER}`;
+      this.commsPlaying = true;
+      this.playRadioClick(true);
+
+      // Duck music smoothly while Billy speaks over the radio
+      this.musicDuckGain?.gain.setTargetAtTime(0.34, this.ctx.currentTime, 0.06);
+
+      // Safety fallback restore in case 'ended' event is skipped on tab switch
+      this._commsFallbackTimer = window.setTimeout(() => {
+        if (this.commsPlaying) {
+          this.commsPlaying = false;
+          this.musicDuckGain?.gain.setTargetAtTime(1.0, this.ctx.currentTime, 0.14);
+        }
+      }, 9500);
+
+      const p = this.commsAudio.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => {
+          this.commsPlaying = false;
+          clearTimeout(this._commsFallbackTimer);
+          this.musicDuckGain?.gain.setTargetAtTime(1.0, this.ctx.currentTime, 0.1);
+        });
+      }
+    } catch {}
+  }
+
+  playRadioClick(opening = true) {
+    if (this.sfxMuted || !this.unlocked || !this.ctx) return;
+    const t = this.ctx.currentTime;
+    // Crisp short static squelch burst
+    const src = this.ctx.createBufferSource();
+    src.buffer = this.whiteBuf;
+    const bp = this.ctx.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.frequency.value = opening ? 2400 : 1850;
+    bp.Q.value = 2.4;
+    const g = this.ctx.createGain();
+    g.gain.setValueAtTime(0.085, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.045);
+    src.connect(bp);
+    bp.connect(g);
+    g.connect(this.sfxBus);
+    src.start(t, Math.random() * 0.4, 0.05);
+
+    // Subtle cockpit comm chirp
+    this._tone(opening ? 1480 : 1120, 0.036, 'sine', 0.032, 0, opening ? 1820 : 880);
+  }
+
+  /**
+   * Called every frame with live flight telemetry so Lyria 4 crossfade, jet engines,
+   * 3D spatial AI Doppler, ocean-skim water spray, crosswind & OOD radar adapt seamlessly!
+   */
+  updateFlight(active, speedRatio, boosting, windNorm, bankG = 0, aiConfidence = 1.0, telemetry = null) {
     if (!this.unlocked || !this.ctx) return;
     const t = this.ctx.currentTime;
     this.boosting = Boolean(boosting && active);
@@ -303,19 +525,33 @@ export class WingmanAudio {
     }
     this.wasBoosting = this.boosting;
 
-    // Adaptive Music Filter Sweep (opens wide on Race & Boost, dims atmospherically on Title/Paused)
-    let targetCut = 1800;
-    if (this.stageMode === 'title' || this.stageMode === 'paused') targetCut = 1050;
-    else if (this.stageMode === 'teach') targetCut = 2900;
-    else if (this.stageMode === 'solo' || this.stageMode === 'coach') targetCut = 3400;
-    else if (this.stageMode === 'race') targetCut = 5200;
-    if (this.boosting) targetCut += 2800;
+    // Crossfade Google Lyria 4 Cruise <-> Race studio stems smoothly (~1s)
+    const wantRace = this.stageMode === 'race' && this.lyriaRaceReady;
+    const isCalm = this.stageMode === 'title' || this.stageMode === 'paused';
+    const cruiseTarget = this.lyriaCruiseReady ? (wantRace ? 0.0 : isCalm ? 0.66 : 0.90) : 0.0;
+    const raceTarget = wantRace ? 0.94 : 0.0;
+    this.cruiseGain?.gain.setTargetAtTime(cruiseTarget, t, 0.36);
+    this.raceGain?.gain.setTargetAtTime(raceTarget, t, 0.36);
+
+    // Adaptive Music Filter Sweep (crystal clear for Lyria 4 studio tracks, warmer for procedural fallback)
+    let targetCut;
+    if (this.lyriaActive) {
+      if (isCalm) targetCut = 3800;
+      else if (this.stageMode === 'race') targetCut = 18500;
+      else targetCut = 12800;
+      if (this.boosting) targetCut = 20000;
+    } else {
+      targetCut = isCalm ? 1050 : this.stageMode === 'race' ? 5200 : 3200;
+      if (this.boosting) targetCut += 2800;
+    }
     this.musicFilter?.frequency.setTargetAtTime(targetCut, t, 0.14);
 
     if (this.sfxMuted || !active) {
       this.jetSubGain?.gain.setTargetAtTime(0, t, 0.07);
       this.jetWhineGain?.gain.setTargetAtTime(0, t, 0.07);
       this.jetWashGain?.gain.setTargetAtTime(0, t, 0.07);
+      this.aiJetGain?.gain.setTargetAtTime(0, t, 0.07);
+      this.skimGain?.gain.setTargetAtTime(0, t, 0.07);
       this.windGain?.gain.setTargetAtTime(0, t, 0.07);
       return;
     }
@@ -323,23 +559,51 @@ export class WingmanAudio {
     const spd = Math.max(0.2, Math.min(1.5, speedRatio || 0.6));
     const gMag = Math.min(1, Math.abs(bankG || 0));
 
-    // Twin-turbine jet pitch & wash
+    // Twin-turbine player jet pitch & wash
     this.jetSubOsc.frequency.setTargetAtTime(56 + spd * 40 + (this.boosting ? 26 : 0), t, 0.06);
     this.jetSubFilter.frequency.setTargetAtTime(160 + spd * 180 + (this.boosting ? 240 : 0), t, 0.07);
-    this.jetSubGain.gain.setTargetAtTime(this.boosting ? 0.14 : 0.085, t, 0.08);
+    this.jetSubGain.gain.setTargetAtTime(this.boosting ? 0.13 : 0.08, t, 0.08);
 
     this.jetWhineOsc.frequency.setTargetAtTime(380 + spd * 290 + gMag * 65 + (this.boosting ? 180 : 0), t, 0.07);
-    this.jetWhineGain.gain.setTargetAtTime(this.boosting ? 0.026 : 0.014, t, 0.08);
+    this.jetWhineGain.gain.setTargetAtTime(this.boosting ? 0.024 : 0.013, t, 0.08);
 
     this.jetWashFilter.frequency.setTargetAtTime(500 + spd * 620 + gMag * 280 + (this.boosting ? 650 : 0), t, 0.06);
-    this.jetWashGain.gain.setTargetAtTime((this.boosting ? 0.24 : 0.10) + gMag * 0.05, t, 0.07);
+    this.jetWashGain.gain.setTargetAtTime((this.boosting ? 0.22 : 0.095) + gMag * 0.045, t, 0.07);
 
-    // Swirling stereo crosswind howl
+    // 3D Spatialized AI Wingman Doppler Flyby (screen-left = +X -> -pan, screen-right = -X -> +pan)
+    const aiRel = telemetry?.aiRel;
+    if (aiRel && this.aiJetGain) {
+      const dist = Math.hypot(aiRel.dx, aiRel.dz);
+      const prox = Math.max(0, Math.min(1, 1 / (1 + dist * 0.14)));
+      const pan = Math.max(-0.92, Math.min(0.92, -aiRel.dx / 8.0));
+      const doppler = 1 + Math.max(-0.18, Math.min(0.22, -(aiRel.dvz || 0) * Math.sign(aiRel.dz || 1) * 0.005));
+      if (this.aiPanner) this.aiPanner.pan.setTargetAtTime(pan, t, 0.06);
+      this.aiJetOsc.frequency.setTargetAtTime(106 * doppler, t, 0.06);
+      this.aiJetWhine.frequency.setTargetAtTime(540 * doppler, t, 0.06);
+      this.aiJetFilter.frequency.setTargetAtTime(280 + prox * 520, t, 0.07);
+      // Audible warm twin-jet hum when flying wingtip-to-wingtip or screaming past in Race
+      const aiVol = (this.stageMode === 'race' ? 0.11 : 0.055) * prox;
+      this.aiJetGain.gain.setTargetAtTime(aiVol, t, 0.08);
+    } else if (this.aiJetGain) {
+      this.aiJetGain.gain.setTargetAtTime(0, t, 0.08);
+    }
+
+    // Low-Altitude Ocean-Skim Water Spray Swoosh (swells when skimming < 3.6m above ocean!)
+    const alt = telemetry?.altitude;
+    if (typeof alt === 'number' && alt < 3.6 && this.skimGain) {
+      const skimNorm = Math.pow(Math.max(0, Math.min(1, (3.6 - alt) / 2.2)), 1.35);
+      this.skimFilter.frequency.setTargetAtTime(980 + skimNorm * 1150 + spd * 240, t, 0.06);
+      this.skimGain.gain.setTargetAtTime(skimNorm * (0.17 + (this.boosting ? 0.07 : 0)), t, 0.06);
+    } else if (this.skimGain) {
+      this.skimGain.gain.setTargetAtTime(0, t, 0.08);
+    }
+
+    // Swirling stereo crosswind howl (+X is screen-left -> -pan, -X is screen-right -> +pan)
     const wAbs = Math.min(1, Math.abs(this.windNorm));
     this.windFilter.frequency.setTargetAtTime(340 + wAbs * 560 + Math.sin(t * 4.2) * 85, t, 0.08);
-    this.windGain.gain.setTargetAtTime(wAbs > 0.2 ? wAbs * 0.22 : 0, t, 0.09);
+    this.windGain.gain.setTargetAtTime(wAbs > 0.2 ? wAbs * 0.21 : 0, t, 0.09);
     if (this.windPanner) {
-      this.windPanner.pan.setTargetAtTime(Math.max(-0.85, Math.min(0.85, this.windNorm * 0.85)), t, 0.1);
+      this.windPanner.pan.setTargetAtTime(Math.max(-0.85, Math.min(0.85, -this.windNorm * 0.85)), t, 0.1);
     }
 
     // Subtle cockpit radar caution chirp when AI confidence dips in unseen crosswinds
@@ -349,9 +613,14 @@ export class WingmanAudio {
     }
   }
 
-  /* ---------------- Adaptive 128 BPM Synthwave Lookahead Sequencer ---------------- */
+  /* ---------------- Adaptive 128 BPM Procedural Synthwave Fallback Sequencer ---------------- */
   _scheduleMusic() {
     if (!this.ctx || this.ctx.state !== 'running') return;
+    // When real Google Lyria 4 MP3 soundtrack is playing, keep procedural synthwave silent!
+    if (this.lyriaActive) {
+      this.nextStepTime = this.ctx.currentTime + 0.1;
+      return;
+    }
     const lookahead = 0.14;
     while (this.nextStepTime < this.ctx.currentTime + lookahead) {
       this._triggerStep(this.stepIndex, this.nextStepTime);
@@ -361,7 +630,7 @@ export class WingmanAudio {
   }
 
   _triggerStep(step, t) {
-    if (this.musicMuted) return;
+    if (this.musicMuted || this.lyriaActive) return;
     const bar = Math.floor(step / 16); // 0..3
     const beatStep = step % 16;
     const chord = CHORDS[bar];
@@ -429,7 +698,7 @@ export class WingmanAudio {
     g.gain.setValueAtTime(vol, t);
     g.gain.exponentialRampToValueAtTime(0.0001, t + 0.24);
     osc.connect(g);
-    g.connect(this.musicBus);
+    g.connect(this.musicDuckGain);
     osc.start(t);
     osc.stop(t + 0.25);
   }
@@ -447,7 +716,7 @@ export class WingmanAudio {
     g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
     src.connect(bp);
     bp.connect(g);
-    g.connect(this.musicBus);
+    g.connect(this.musicDuckGain);
     g.connect(this.reverbSend);
     src.start(t, Math.random() * 0.5, 0.2);
 
@@ -459,7 +728,7 @@ export class WingmanAudio {
     bg.gain.setValueAtTime(vol * 0.55, t);
     bg.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
     body.connect(bg);
-    bg.connect(this.musicBus);
+    bg.connect(this.musicDuckGain);
     body.start(t);
     body.stop(t + 0.10);
   }
@@ -475,7 +744,7 @@ export class WingmanAudio {
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     src.connect(hp);
     hp.connect(g);
-    g.connect(this.musicBus);
+    g.connect(this.musicDuckGain);
     src.start(t, Math.random() * 0.8, dur + 0.01);
   }
 
@@ -494,7 +763,7 @@ export class WingmanAudio {
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     osc.connect(lpf);
     lpf.connect(g);
-    g.connect(this.musicBus);
+    g.connect(this.musicDuckGain);
     osc.start(t);
     osc.stop(t + dur + 0.02);
   }
@@ -509,7 +778,7 @@ export class WingmanAudio {
     g.gain.setValueAtTime(vol * 0.85, t + dur - 0.45);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     lpf.connect(g);
-    g.connect(this.musicBus);
+    g.connect(this.musicDuckGain);
     g.connect(this.reverbSend);
 
     for (const m of midis) {
@@ -534,7 +803,7 @@ export class WingmanAudio {
     g.gain.linearRampToValueAtTime(vol, t + 0.01);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     osc.connect(g);
-    g.connect(this.musicBus);
+    g.connect(this.musicDuckGain);
     g.connect(this.delaySend);
     osc.start(t);
     osc.stop(t + dur + 0.02);
@@ -550,7 +819,7 @@ export class WingmanAudio {
     g.gain.linearRampToValueAtTime(vol, t + 0.015);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     lpf.connect(g);
-    g.connect(this.musicBus);
+    g.connect(this.musicDuckGain);
     g.connect(this.delaySend);
     g.connect(this.reverbSend);
 

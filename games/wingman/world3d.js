@@ -1,14 +1,15 @@
 /**
- * Wingman AI — AAA v3 Three.js PBR + Real-Time Planar Reflections + Bloom + Boost VFX Engine
+ * Wingman AI — AAA v4 Three.js PBR Engine
  *
- * v3 AAA Visual Upgrades:
- * - Real-time Planar Mirror Ocean Reflection pass (half-res linear WebGLRenderTarget +
- *   exact projective uReflectMatrix + clipping plane y >= -0.15) reflecting actual skyscrapers,
- *   octagonal gates, sky-bridges, sea-cave arches, holo-billboards, traffic & BOTH craft across waves!
- * - Sculpted faceted Basalt Sea-Cave Rock Arches alternating with Double-Deck Trussed Sky-Bridges
- * - Living City Motion: 56 flying cyber-traffic light streams + animated holographic tower billboards
- * - Custom Post-Processing BoostVfxPass (cinematic vignette + radial Boost speed-lines + RGB edge split)
- * - 3D Expanding Plasma Shockwave Rings on every gate pass-through + dynamic high-G vortex trails
+ * v4 Leap Upgrades:
+ * - True Infinite Sweeping 3D S-Bend Curved Canyon (periodic 240m S-curve seamlessly aligning
+ *   basalt cliffs, ocean shoreline, real-time mirror reflections, gates, pylons, bridges,
+ *   sea-cave arches, cyber-traffic, both jets, and banking chase camera!)
+ * - 4 Iconic Varied Cyberpunk Skyscraper Archetypes (Tapered Blade-Runner Pyramid Spires,
+ *   Curved Cylindrical Glass Atrium Towers, Cantilevered Arcologies, Twin-Blade Monoliths)
+ * - Sweeping Volumetric Canyon Searchlights + Drifting High-Altitude Twilight Clouds
+ * - Real-Time Soft Directional Shadows (PCFSoftShadowMap tracking player frustum)
+ * - Real-Time Planar Mirror Ocean Reflections + Boost Speed-Lines + Gate Shockwaves
  */
 import * as THREE from 'three';
 import { EffectComposer } from './vendor/postprocessing/EffectComposer.js';
@@ -30,7 +31,20 @@ import {
 import { buildInterceptorCraft, RibbonTrail } from './craft.js';
 
 const TILE_LEN = 120;
-const TILE_COUNT = 4;
+const TILE_COUNT = 4; // 2 even + 2 odd tiles = 480m seamless S-curve span
+const CURVE_PERIOD = TILE_LEN * 2; // 240.0m exact periodic S-curve cycle!
+const CURVE_K = (Math.PI * 2) / CURVE_PERIOD; // 0.02617993878
+const CURVE_AMP = 14.5;
+
+/** Exact periodic S-bend canyon centerline X offset at world Z. */
+export function bendX(z) {
+  return Math.sin(z * CURVE_K) * CURVE_AMP;
+}
+
+/** Exact tangent heading angle (radians around +Y) of the canyon centerline at world Z. */
+export function bendYaw(z) {
+  return Math.atan(Math.cos(z * CURVE_K) * CURVE_AMP * CURVE_K);
+}
 
 /* ---------------- Post-Processing Boost Speed-Lines + Chromatic Aberration + Vignette ---------------- */
 const BOOST_VFX_SHADER = {
@@ -67,14 +81,12 @@ const BOOST_VFX_SHADER = {
       float dist = length(centered);
       vec2 dir = centered / max(dist, 0.0001);
 
-      // Subtle radial RGB chromatic aberration on Boost Overdrive & Gate Shockwave impact
-      float caStrength = (uBoost * 0.0042 + uImpact * 0.0055) * smoothstep(0.18, 0.72, dist);
+      float caStrength = (uBoost * 0.0042 + uImpact * 0.0052) * smoothstep(0.18, 0.72, dist);
       float r = texture2D(tDiffuse, clamp(vUv + dir * caStrength, 0.001, 0.999)).r;
       float g = texture2D(tDiffuse, vUv).g;
       float b = texture2D(tDiffuse, clamp(vUv - dir * caStrength, 0.001, 0.999)).b;
       vec3 col = vec3(r, g, b);
 
-      // Crisp radial arcade speed-lines around outer screen edges when boosting!
       if (uBoost > 0.02) {
         float ang = atan(centered.y, centered.x);
         float sector = floor(ang * 28.0);
@@ -84,12 +96,10 @@ const BOOST_VFX_SHADER = {
         col += vec3(0.28, 0.85, 1.0) * streak * pulse * uBoost * 0.34;
       }
 
-      // Subtle gate-clear cyan-white edge pulse
       if (uImpact > 0.02) {
-        col += vec3(0.18, 0.82, 0.96) * smoothstep(0.28, 0.78, dist) * uImpact * 0.22;
+        col += vec3(0.18, 0.82, 0.96) * smoothstep(0.28, 0.78, dist) * uImpact * 0.20;
       }
 
-      // Clean studio film vignette (frames canyon center without crushing corners)
       float vig = 1.0 - smoothstep(0.48, 0.96, dist) * 0.24;
       col *= vig;
 
@@ -162,7 +172,6 @@ void main() {
   col += vec3(0.32, 0.20, 0.26) * pow(sunDot, 16.0) * 0.45;
   col += vec3(0.14, 0.36, 0.48) * pow(sunDot, 9.0) * 0.35;
 
-  // Vivid flowing Aurora Borealis curtains down the canyon corridor
   if (h > 0.04) {
     float az = atan(d.x, d.z);
     float waveA = sin(az * 5.5 + uTime * 0.22 + fbm(vec2(az * 2.5, uTime * 0.05)) * 3.8);
@@ -191,7 +200,6 @@ void main() {
     col = mix(col, cloudCol, clMask * 0.44);
   }
 
-  // Crisp pinpoint twinkling stars
   if (h > 0.14) {
     vec2 starUv = vec2(atan(d.x, d.z) * 82.0, asin(clamp(d.y, -1.0, 1.0)) * 82.0);
     vec2 starCell = floor(starUv);
@@ -209,7 +217,7 @@ void main() {
 }
 `;
 
-/* ---------------- Real-Time Planar-Mirror + Normal-Mapped Gerstner Ocean ---------------- */
+/* ---------------- Curved-Channel Real-Time Planar-Mirror + Gerstner Ocean ---------------- */
 const WATER_VERT = /* glsl */ `
 precision highp float;
 uniform float uTime;
@@ -250,13 +258,15 @@ void main() {
   vec2 grad;
   evalWaves(wp.xz, uTime, h, grad);
 
-  float channelMask = 0.78 + 0.38 * (1.0 - smoothstep(4.0, 15.0, abs(wp.x)));
+  // Follow exact S-bend canyon centerline!
+  float centerX = sin(wp.z * 0.026179939) * 14.5;
+  float localX = wp.x - centerX;
+  float channelMask = 0.78 + 0.38 * (1.0 - smoothstep(4.0, 15.0, abs(localX)));
   wp.y += h * channelMask;
 
   vWorldPos = wp.xyz;
   vNormal = normalize(vec3(-grad.x * channelMask * 1.7, 1.0, -grad.y * channelMask * 1.7));
   vWaveCrest = h * channelMask;
-  // Project flat ocean reference plane (y=0) through mirror camera for exact planar reflection UV!
   vReflectCoord = uReflectMatrix * vec4(wp.x, 0.0, wp.z, 1.0);
 
   gl_Position = projectionMatrix * viewMatrix * wp;
@@ -301,7 +311,6 @@ float noise(vec2 p) {
 void main() {
   vec3 V = normalize(uCamPos - vWorldPos);
 
-  // Dual rotated scrolling high-resolution seamless wave normal maps
   mat2 rot1 = mat2(0.80, -0.60, 0.60, 0.80);
   mat2 rot2 = mat2(0.62, 0.78, -0.78, 0.62);
   vec2 uv1 = vWorldPos.xz * 0.068 + vec2(uTime * 0.026, uTime * 0.044);
@@ -322,35 +331,27 @@ void main() {
   );
   vec3 N = normalize(vNormal + detailN);
 
-  // Physically based Schlick Fresnel
   float NdotV = max(dot(N, V), 0.0);
   float fresnel = 0.06 + 0.90 * pow(1.0 - NdotV, 3.6);
 
-  // Deep abyssal sapphire wave troughs + jewel turquoise subsurface scattering on backlit crests
   vec3 deepTrough = vec3(0.003, 0.014, 0.048);
   vec3 crestTeal  = vec3(0.010, 0.125, 0.235);
   float sss = smoothstep(-0.14, 0.48, vWaveCrest + n1.x * 0.16);
   vec3 waterBody = mix(deepTrough, crestTeal, sss);
 
-  // REAL-TIME PLANAR MIRROR REFLECTION of actual skyscrapers, gates, bridges, arches & BOTH jets!
+  // REAL-TIME PLANAR MIRROR REFLECTION
   vec2 projUv = vReflectCoord.xy / max(vReflectCoord.w, 0.0001);
-  // Distort reflection UVs organically along wave facets!
   vec2 waveDistort = vec2(detailN.x * 0.048 + vNormal.x * 0.032, detailN.z * 0.064 + vNormal.z * 0.042);
   vec2 reflUv = clamp(projUv + waveDistort, vec2(0.005), vec2(0.995));
-  vec3 liveRefl = texture2D(uReflectMap, reflUv).rgb;
-  // Slightly cool-tint & preserve luminous highlights from the live planar reflection
-  liveRefl = liveRefl * vec3(0.82, 0.96, 1.08) * 1.15;
+  vec3 liveRefl = texture2D(uReflectMap, reflUv).rgb * vec3(0.82, 0.96, 1.08) * 1.15;
 
-  // Blend deep ocean body with live mirror reflection via Fresnel!
   vec3 col = mix(waterBody, liveRefl, clamp(fresnel * 0.84, 0.0, 0.88));
 
-  // Crisp glinting twilight horizon specular path
   vec3 sunDir = normalize(vec3(0.02, 0.18, 0.98));
   vec3 H = normalize(sunDir + V);
   col += vec3(0.08, 0.22, 0.36) * pow(max(dot(N, H), 0.0), 72.0) * 0.45;
   col += vec3(0.68, 0.84, 0.96) * pow(max(dot(N, H), 0.0), 420.0) * 1.05;
 
-  // Real-time specular light columns reflected directly from the nearest 2 Energy Gates
   for (int g = 0; g < 2; g++) {
     vec4 gate = (g == 0) ? uGate1 : uGate2;
     if (gate.w > 0.5) {
@@ -366,7 +367,9 @@ void main() {
     }
   }
 
-  // Crisp lacy white seafoam strictly on sharp wave crests & basalt shoreline collar
+  // Curved-shoreline lacy seafoam aligned precisely with S-bend canyon walls!
+  float centerX = sin(vWorldPos.z * 0.026179939) * 14.5;
+  float localX = vWorldPos.x - centerX;
   float fineNoise = noise(vWorldPos.xz * 4.8 + n2.xy * 2.2 + vec2(uTime * 0.4, -uTime * 0.7));
   float microNoise = noise(vWorldPos.xz * 12.5 + n3.xy * 1.5 - uTime * 1.1);
   float frothLace = smoothstep(0.48, 0.85, fineNoise * 0.65 + microNoise * 0.45);
@@ -374,7 +377,7 @@ void main() {
   float crestMask = smoothstep(0.30, 0.64, vWaveCrest + n1.x * 0.18);
   float crestFoam = crestMask * frothLace;
 
-  float shoreDist = smoothstep(11.8, 13.9, abs(vWorldPos.x) + n1.x * 1.2);
+  float shoreDist = smoothstep(11.8, 13.9, abs(localX) + n1.x * 1.2);
   float shoreWave = sin(vWorldPos.z * 0.55 + uTime * 2.6) * 0.16;
   float shoreFoam = shoreDist * smoothstep(0.26, 0.72, fineNoise + microNoise * 0.30 + shoreWave);
 
@@ -412,7 +415,7 @@ void main() {
 }
 `;
 
-/* ---------------- Gossamer Multi-Strand Crosswind Filament Shader ---------------- */
+/* ---------------- Gossamer Crosswind Filament & AI Sensor Scan Shaders ---------------- */
 const WIND_VERT = /* glsl */ `
 precision highp float;
 uniform float uTime;
@@ -443,7 +446,6 @@ void main() {
 }
 `;
 
-/* ---------------- Holographic Scrolling AI Sensor Scan Cone Shader ---------------- */
 const SCAN_VERT = /* glsl */ `
 precision highp float;
 varying vec2 vUv;
@@ -468,9 +470,9 @@ void main() {
 }
 `;
 
-/* ---------------- Wider Safe Faceted Basalt Canyon Cliff Geometry ---------------- */
-function buildSeamlessCliffGeometry(side, cliffLen = TILE_LEN) {
-  const segZ = 40;
+/* ---------------- Curved S-Bend Seamless Faceted Basalt Canyon Cliff Geometry ---------------- */
+function buildCurvedCliffGeometry(side, zBaseOffset = 0, cliffLen = TILE_LEN) {
+  const segZ = 42;
   const segH = 12;
   const positions = [];
   const uvs = [];
@@ -481,6 +483,8 @@ function buildSeamlessCliffGeometry(side, cliffLen = TILE_LEN) {
   for (let iz = 0; iz <= segZ; iz++) {
     const vz = iz / segZ;
     const z = vz * cliffLen;
+    const cx = bendX(z + zBaseOffset);
+
     const ridge1 = Math.sin(z * k * 2.0 + phase) * 1.45;
     const ridge2 = Math.cos(z * k * 5.0 - phase * 1.4) * 0.85;
     const ridge3 = Math.sin(z * k * 9.0 + phase * 2.3) * 0.42;
@@ -501,7 +505,7 @@ function buildSeamlessCliffGeometry(side, cliffLen = TILE_LEN) {
         xOff = 20.0 + ridge1 + ridge2 * 0.45 + t * 28.0;
       }
 
-      positions.push(side * xOff, y, z);
+      positions.push(cx + side * xOff, y, z);
       uvs.push(vz * 4.0, 1.0 - vh);
     }
   }
@@ -528,13 +532,92 @@ function buildSeamlessCliffGeometry(side, cliffLen = TILE_LEN) {
   return faceted;
 }
 
-/* ---------------- Dramatic Sculpted Faceted Basalt Sea-Cave Rock Arch (Echo Tide Style!) ---------------- */
+/* ---------------- Iconic Varied Neo-Tokyo / Blade Runner Skyscraper Builder ---------------- */
+function buildIconicTower(archetype, w, d, topY, side, bMat, darkSteelMat, cyanGlowMat, pinkGlowMat, rnd) {
+  const g = new THREE.Group();
+  const bottomY = -2.5;
+  const h = topY - bottomY;
+  const cy = bottomY + h * 0.5;
+
+  if (archetype === 0) {
+    // Archetype 1: Tapered Blade-Runner Pyramid Mega-Spire!
+    const pyr = new THREE.Mesh(new THREE.CylinderGeometry(w * 0.34, w * 0.74, h, 4), bMat);
+    pyr.position.y = cy;
+    pyr.rotation.y = Math.PI / 4;
+    g.add(pyr);
+
+    // Twin glowing summit antennas
+    for (const sx of [-w * 0.16, w * 0.16]) {
+      const sp = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.18, 9.0, 6), darkSteelMat);
+      sp.position.set(sx, topY + 4.5, 0);
+      g.add(sp);
+    }
+    const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.32, 8, 8), pinkGlowMat);
+    beacon.position.set(0, topY + 9.2, 0);
+    g.add(beacon);
+  } else if (archetype === 1) {
+    // Archetype 2: Sleek Curved Cylindrical Glass Atrium Tower with Glowing Halo Rings!
+    const rad = Math.min(w, d) * 0.52;
+    const cyl = new THREE.Mesh(new THREE.CylinderGeometry(rad * 0.88, rad, h, 14), bMat);
+    cyl.position.y = cy;
+    g.add(cyl);
+
+    for (const ry of [topY * 0.62, topY - 1.2]) {
+      const halo = new THREE.Mesh(new THREE.TorusGeometry(rad * 0.94, 0.16, 8, 22), cyanGlowMat);
+      halo.rotation.x = Math.PI / 2;
+      halo.position.y = ry;
+      g.add(halo);
+    }
+    const crown = new THREE.Mesh(new THREE.CylinderGeometry(rad * 0.45, rad * 0.78, 5.5, 12), darkSteelMat);
+    crown.position.y = topY + 2.7;
+    g.add(crown);
+  } else if (archetype === 2) {
+    // Archetype 3: Twin-Blade Split Monolith bridged at summit by a glowing skyway!
+    const bladeW = w * 0.38;
+    const gap = w * 0.28;
+    for (const bz of [-gap, gap]) {
+      const blade = new THREE.Mesh(new THREE.BoxGeometry(w * 0.85, h, bladeW), bMat);
+      blade.position.set(0, cy, bz);
+      g.add(blade);
+    }
+    const bridgeDeck = new THREE.Mesh(new THREE.BoxGeometry(w * 0.72, 2.2, gap * 2.2), darkSteelMat);
+    bridgeDeck.position.y = topY - 4.5;
+    g.add(bridgeDeck);
+    const skyLight = new THREE.Mesh(new THREE.BoxGeometry(w * 0.78, 0.28, gap * 1.9), cyanGlowMat);
+    skyLight.position.y = topY - 5.6;
+    g.add(skyLight);
+  } else {
+    // Archetype 4: Cantilevered Stepped Cyberpunk Arcology with overhanging upper deck!
+    const lowerH = h * 0.58;
+    const upperH = h * 0.42;
+    const lower = new THREE.Mesh(new THREE.BoxGeometry(w, lowerH, d), bMat);
+    lower.position.y = bottomY + lowerH * 0.5;
+    g.add(lower);
+
+    const upper = new THREE.Mesh(new THREE.BoxGeometry(w * 0.86, upperH, d * 0.92), bMat);
+    upper.position.set(-side * 1.4, bottomY + lowerH + upperH * 0.5, 0);
+    g.add(upper);
+
+    // Glowing cantilever underside ledge strip facing the canyon!
+    const underGlow = new THREE.Mesh(new THREE.BoxGeometry(w * 0.88, 0.22, d * 0.86), rnd() > 0.5 ? cyanGlowMat : pinkGlowMat);
+    underGlow.position.set(-side * 1.4, bottomY + lowerH + 0.1, 0);
+    g.add(underGlow);
+
+    const spire = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.22, 8.5, 6), darkSteelMat);
+    spire.position.set(-side * 1.4, topY + 4.2, 0);
+    g.add(spire);
+  }
+
+  return g;
+}
+
+/* ---------------- Dramatic Seamless Basalt Sea-Cave Rock Arch ---------------- */
 function buildBasaltSeaArch(cliffMat, cyanGlowMat) {
   const g = new THREE.Group();
   const segs = 14;
   const colGeo = new THREE.CylinderGeometry(1.6, 2.2, 1.0, 6);
   for (let i = 0; i <= segs; i++) {
-    const t = i / segs; // 0 = left cliff, 1 = right cliff
+    const t = i / segs;
     const ang = t * Math.PI;
     const x = -Math.cos(ang) * 16.5;
     const y = 7.5 + Math.sin(ang) * 13.8;
@@ -546,9 +629,10 @@ function buildBasaltSeaArch(cliffMat, cyanGlowMat) {
     block.scale.set(thickness * 0.85, 5.6, thickness * 1.35);
     block.rotation.z = ang - Math.PI / 2;
     block.rotation.y = (i % 3) * 0.35;
+    block.castShadow = true;
+    block.receiveShadow = true;
     g.add(block);
 
-    // Underside glacial-cyan crystal stalactite crags framing the arch silhouette
     if (i >= 3 && i <= segs - 3 && i % 2 === 0) {
       const spike = new THREE.Mesh(new THREE.ConeGeometry(0.95, 3.2, 5), cliffMat);
       spike.position.set(x, y - 2.3, jitterZ + 0.5);
@@ -556,7 +640,6 @@ function buildBasaltSeaArch(cliffMat, cyanGlowMat) {
       g.add(spike);
     }
   }
-  // Subtle underside cyan navigation clearance beacons on arch keystone
   for (const sx of [-4.2, 4.2]) {
     const lamp = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.16, 0.24), cyanGlowMat);
     lamp.position.set(sx, 19.3, -1.6);
@@ -574,7 +657,48 @@ function addStrut(group, a, b, radius, mat) {
   group.add(mesh);
 }
 
-/* ---------------- Monumental Double-Deck Trussed Sky-Bridge + Velvety Volumetric Spotlights ---------------- */
+/* ---------------- Velvety Volumetric Spotlight Cone Material Helper ---------------- */
+function makeVolumetricBeamMat(colorHex = 0x38bdf8, opacity = 0.11) {
+  const col = new THREE.Color(colorHex);
+  return new THREE.ShaderMaterial({
+    uniforms: {
+      uCol: { value: col },
+      uOp: { value: opacity },
+    },
+    vertexShader: /* glsl */ `
+      precision highp float;
+      varying vec2 vUv;
+      varying vec3 vNormal;
+      varying vec3 vViewPos;
+      void main() {
+        vUv = uv;
+        vNormal = normalize(normalMatrix * normal);
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        vViewPos = -mv.xyz;
+        gl_Position = projectionMatrix * mv;
+      }
+    `,
+    fragmentShader: /* glsl */ `
+      precision highp float;
+      uniform vec3 uCol;
+      uniform float uOp;
+      varying vec2 vUv;
+      varying vec3 vNormal;
+      varying vec3 vViewPos;
+      void main() {
+        float edge = pow(abs(dot(normalize(vNormal), normalize(vViewPos))), 2.2);
+        float vFade = smoothstep(0.0, 0.65, vUv.y) * smoothstep(1.0, 0.85, vUv.y);
+        gl_FragColor = vec4(uCol, edge * vFade * uOp);
+      }
+    `,
+    transparent: true,
+    side: THREE.DoubleSide,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+  });
+}
+
+/* ---------------- Monumental Double-Deck Trussed Sky-Bridge ---------------- */
 function buildSkyBridge(darkSteelMat, cyanGlowMat, pinkGlowMat) {
   const g = new THREE.Group();
   const upperY = 18.6;
@@ -582,6 +706,7 @@ function buildSkyBridge(darkSteelMat, cyanGlowMat, pinkGlowMat) {
 
   const upperDeck = new THREE.Mesh(new THREE.BoxGeometry(42, 0.72, 4.2), darkSteelMat);
   upperDeck.position.set(0, upperY, 0);
+  upperDeck.castShadow = true;
   const lowerDeck = new THREE.Mesh(new THREE.BoxGeometry(42, 0.65, 3.6), darkSteelMat);
   lowerDeck.position.set(0, lowerY, 0);
   g.add(upperDeck, lowerDeck);
@@ -607,36 +732,7 @@ function buildSkyBridge(darkSteelMat, cyanGlowMat, pinkGlowMat) {
   g.add(underStrip);
 
   const beamGeo = new THREE.ConeGeometry(4.4, 16.5, 20, 1, true);
-  const beamMat = new THREE.ShaderMaterial({
-    vertexShader: /* glsl */ `
-      precision highp float;
-      varying vec2 vUv;
-      varying vec3 vNormal;
-      varying vec3 vViewPos;
-      void main() {
-        vUv = uv;
-        vNormal = normalize(normalMatrix * normal);
-        vec4 mv = modelViewMatrix * vec4(position, 1.0);
-        vViewPos = -mv.xyz;
-        gl_Position = projectionMatrix * mv;
-      }
-    `,
-    fragmentShader: /* glsl */ `
-      precision highp float;
-      varying vec2 vUv;
-      varying vec3 vNormal;
-      varying vec3 vViewPos;
-      void main() {
-        float edge = pow(abs(dot(normalize(vNormal), normalize(vViewPos))), 2.2);
-        float vFade = smoothstep(0.0, 0.65, vUv.y) * smoothstep(1.0, 0.85, vUv.y);
-        gl_FragColor = vec4(vec3(0.22, 0.78, 0.98), edge * vFade * 0.11);
-      }
-    `,
-    transparent: true,
-    side: THREE.DoubleSide,
-    blending: THREE.AdditiveBlending,
-    depthWrite: false,
-  });
+  const beamMat = makeVolumetricBeamMat(0x38bdf8, 0.10);
   for (const sx of [-6.0, 6.0]) {
     const cone = new THREE.Mesh(beamGeo, beamMat);
     cone.position.set(sx, lowerY - 8.5, 0);
@@ -648,13 +744,7 @@ function buildSkyBridge(darkSteelMat, cyanGlowMat, pinkGlowMat) {
     pier.position.set(side * 16.8, 8.6, 0);
     g.add(pier);
 
-    addStrut(
-      g,
-      new THREE.Vector3(side * 15.8, 10.6, 0),
-      new THREE.Vector3(side * 9.2, lowerY - 0.3, 0),
-      0.46,
-      darkSteelMat
-    );
+    addStrut(g, new THREE.Vector3(side * 15.8, 10.6, 0), new THREE.Vector3(side * 9.2, lowerY - 0.3, 0), 0.46, darkSteelMat);
 
     const pylonTopY = upperY + 12.0;
     const pylon = new THREE.Mesh(new THREE.BoxGeometry(1.7, 12.0, 2.6), darkSteelMat);
@@ -683,7 +773,8 @@ function buildSkyBridge(darkSteelMat, cyanGlowMat, pinkGlowMat) {
 /* ---------------- Chunky Armored Octagonal Energy Gate Builder ---------------- */
 function buildEnergyGate(gate, darkSteelMat, glowTex) {
   const group = new THREE.Group();
-  group.position.set(gate.x, gate.y, gate.z);
+  group.position.set(gate.x + bendX(gate.z), gate.y, gate.z);
+  group.rotation.y = bendYaw(gate.z);
 
   const r = gate.radius;
 
@@ -797,13 +888,10 @@ function buildEnergyGate(gate, darkSteelMat, glowTex) {
 /* ---------------- Wave-Breaker Grounded Ocean Hazard Pylon ---------------- */
 function buildHazardPylon(obs, darkSteelMat) {
   const group = new THREE.Group();
-  group.position.set(obs.x, 0, obs.z);
+  group.position.set(obs.x + bendX(obs.z), 0, obs.z);
 
   const h = obs.height;
-  const caisson = new THREE.Mesh(
-    new THREE.CylinderGeometry(obs.width * 1.15, obs.width * 1.65, 2.8, 8),
-    darkSteelMat
-  );
+  const caisson = new THREE.Mesh(new THREE.CylinderGeometry(obs.width * 1.15, obs.width * 1.65, 2.8, 8), darkSteelMat);
   caisson.position.y = 0.2;
   group.add(caisson);
 
@@ -868,7 +956,7 @@ export class WingmanWorld3D {
     this.camFov = 62;
     this.aspect = 16 / 9;
 
-    // 1. WebGLRenderer with ACES Filmic Tone Mapping & Clipping Plane Support
+    // 1. WebGLRenderer with ACES Filmic Tone Mapping + Soft Directional Shadows
     this.renderer = new THREE.WebGLRenderer({
       canvas,
       antialias: true,
@@ -879,12 +967,13 @@ export class WingmanWorld3D {
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.08;
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
-    this.renderer.localClippingEnabled = false;
+    this.renderer.shadowMap.enabled = true;
+    this.renderer.shadowMap.type = THREE.PCFShadowMap;
 
     // 2. Scene, Layered Twilight Atmospheric Haze Fog & PMREM Reflections
     this.scene = new THREE.Scene();
     this.fogColor = new THREE.Color(0x0e1d3a);
-    this.fogDensity = 0.0054;
+    this.fogDensity = 0.0052;
     this.scene.background = this.fogColor;
     this.scene.fog = new THREE.FogExp2(this.fogColor.getHex(), this.fogDensity);
     this.scene.environment = createTwilightEnvMap(this.renderer);
@@ -906,7 +995,7 @@ export class WingmanWorld3D {
     );
     this.reflectMatrix = new THREE.Matrix4();
 
-    // 4. AAA Post-Processing Composer: RenderPass -> UnrealBloomPass -> BoostVfxPass -> OutputPass
+    // 4. AAA Post-Processing Composer
     this.composer = new EffectComposer(this.renderer);
     this.renderPass = new RenderPass(this.scene, this.camera);
     this.bloomPass = new UnrealBloomPass(new THREE.Vector2(1280, 720), 0.42, 0.36, 0.90);
@@ -917,13 +1006,23 @@ export class WingmanWorld3D {
     this.composer.addPass(this.boostVfxPass);
     this.composer.addPass(this.outputPass);
 
-    // 5. Cinematic 3-Point Twilight Rim & Key Lighting
+    // 5. Cinematic 3-Point Twilight Lighting + Tracking Directional Shadow Light
     const hemi = new THREE.HemisphereLight(0x6ecbff, 0x0a152b, 0.95);
     this.scene.add(hemi);
 
-    const keyLight = new THREE.DirectionalLight(0xbbe4ff, 2.25);
-    keyLight.position.set(18, 42, 34);
-    this.scene.add(keyLight);
+    this.keyLight = new THREE.DirectionalLight(0xbbe4ff, 2.3);
+    this.keyLight.position.set(18, 42, 34);
+    this.keyLight.castShadow = true;
+    this.keyLight.shadow.mapSize.set(1024, 1024);
+    this.keyLight.shadow.camera.near = 5;
+    this.keyLight.shadow.camera.far = 140;
+    this.keyLight.shadow.camera.left = -28;
+    this.keyLight.shadow.camera.right = 28;
+    this.keyLight.shadow.camera.top = 28;
+    this.keyLight.shadow.camera.bottom = -28;
+    this.keyLight.shadow.bias = -0.001;
+    this.scene.add(this.keyLight);
+    this.scene.add(this.keyLight.target);
 
     const rimLight = new THREE.DirectionalLight(0xc084fc, 1.35);
     rimLight.position.set(-28, 22, -16);
@@ -933,7 +1032,7 @@ export class WingmanWorld3D {
     bounceLight.position.set(0, -14, 14);
     this.scene.add(bounceLight);
 
-    // 6. Procedural PBR Textures, Ocean Normal Map & Holographic Billboard Textures
+    // 6. Procedural PBR Textures, Ocean Normal Map & Holo Billboards
     this.glowTex = createGlowSpriteTexture('#ffffff', '#38bdf8');
     this.amberGlowTex = createGlowSpriteTexture('#fffbeb', '#fbbf24');
     this.trailTex = createRibbonTrailTexture();
@@ -987,7 +1086,7 @@ export class WingmanWorld3D {
     );
     this.scene.add(this.skyDome);
 
-    // 8. Real-Time Mirror-Reflective Gerstner Ocean Plane
+    // 8. Wider Real-Time Mirror-Reflective Gerstner Ocean Plane (follows S-bend width!)
     this.waterUniforms = {
       uTime: { value: 0 },
       uCamPos: { value: new THREE.Vector3() },
@@ -1001,8 +1100,9 @@ export class WingmanWorld3D {
       uGate1: { value: new THREE.Vector4(0, 5, 100, 0) },
       uGate2: { value: new THREE.Vector4(0, 5, 150, 0) },
     };
+    this.waterStepX = 240 / 108;
     this.waterStepZ = 320 / 160;
-    const waterGeo = new THREE.PlaneGeometry(180, 320, 96, 160);
+    const waterGeo = new THREE.PlaneGeometry(240, 320, 108, 160);
     waterGeo.rotateX(-Math.PI / 2);
     this.waterMesh = new THREE.Mesh(
       waterGeo,
@@ -1015,14 +1115,19 @@ export class WingmanWorld3D {
     this.waterMesh.position.y = 0;
     this.scene.add(this.waterMesh);
 
-    // 9. Seamless Repeating Canyon Tiles (Basalt Cliffs + Sea-Cave Arches + Trussed Bridges + Holo Billboards)
+    // 9. Seamless Curved S-Bend Canyon Tiles (Even + Odd pairs = infinite periodic S-curve!)
     this.tiles = [];
     this.holoMats = [];
+    this.searchlights = [];
     this._buildCanyonTiles(cliffTex, bldgTex);
 
-    // 10. Sculpted Lofted-Airfoil Interceptors + Slender Feathered Contrails
+    // 10. Sculpted Lofted-Airfoil Interceptors + Shadow Casting + Feathered Contrails
     this.heroCraft = buildInterceptorCraft({ variant: 'hero', hullTex: heroHullTex, glowTex: this.glowTex });
     this.aiCraft = buildInterceptorCraft({ variant: 'ai', hullTex: aiHullTex, glowTex: this.amberGlowTex });
+    this.heroCraft.root.rotation.order = 'YXZ';
+    this.aiCraft.root.rotation.order = 'YXZ';
+    this.heroCraft.root.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+    this.aiCraft.root.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
     this.scene.add(this.heroCraft.root, this.aiCraft.root);
 
     this.heroTrails = [
@@ -1068,7 +1173,8 @@ export class WingmanWorld3D {
     this.gateObjects = [];
     this.obstacleObjects = [];
 
-    // 13. Living City Cyber-Traffic + High-Speed Rain Streaks + Crosswind Filaments + Shockwaves & Spray
+    // 13. Drifting Twilight Sky Clouds + Cyber-Traffic + Rain Streaks + Crosswind + Shockwaves + Spray
+    this._initSkyClouds();
     this._initCyberTraffic();
     this._initWeatherStreaks();
     this._initWindRibbons();
@@ -1121,10 +1227,17 @@ export class WingmanWorld3D {
       return m;
     });
 
-    const leftCliffGeo = buildSeamlessCliffGeometry(-1, TILE_LEN);
-    const rightCliffGeo = buildSeamlessCliffGeometry(1, TILE_LEN);
+    // Build exact periodic Even (zBase=0) & Odd (zBase=120) curved cliff meshes!
+    const evenLeftCliff = buildCurvedCliffGeometry(-1, 0, TILE_LEN);
+    const evenRightCliff = buildCurvedCliffGeometry(1, 0, TILE_LEN);
+    const oddLeftCliff = buildCurvedCliffGeometry(-1, TILE_LEN, TILE_LEN);
+    const oddRightCliff = buildCurvedCliffGeometry(1, TILE_LEN, TILE_LEN);
     const basaltColGeo = new THREE.CylinderGeometry(0.95, 1.12, 1.0, 6);
     basaltColGeo.translate(0, 0.5, 0);
+
+    const searchlightGeo = new THREE.ConeGeometry(4.2, 56, 16, 1, true);
+    searchlightGeo.translate(0, 28, 0);
+    const searchlightMat = makeVolumetricBeamMat(0x67e8f9, 0.065);
 
     let seed = 20261225;
     const rnd = () => {
@@ -1133,28 +1246,45 @@ export class WingmanWorld3D {
     };
 
     for (let t = 0; t < TILE_COUNT; t++) {
+      const isEven = t % 2 === 0;
+      const zBase = isEven ? 0 : TILE_LEN;
       const tile = new THREE.Group();
-      tile.position.z = (t - 1) * TILE_LEN;
+      tile.position.z = t * TILE_LEN;
 
-      tile.add(new THREE.Mesh(leftCliffGeo, cliffMat));
-      tile.add(new THREE.Mesh(rightCliffGeo, cliffMat));
+      const leftMesh = new THREE.Mesh(isEven ? evenLeftCliff : oddLeftCliff, cliffMat);
+      const rightMesh = new THREE.Mesh(isEven ? evenRightCliff : oddRightCliff, cliffMat);
+      leftMesh.receiveShadow = true;
+      rightMesh.receiveShadow = true;
+      tile.add(leftMesh, rightMesh);
 
-      // Alternate Monumental Trussed Sky-Bridges & Dramatic Sculpted Basalt Sea-Cave Rock Arches!
-      if (t % 2 === 0) {
+      // Center landmark aligned precisely on the curved canyon apex (z = 60 -> +14.5 or -14.5)!
+      if (isEven) {
         const bridge = buildSkyBridge(this.darkSteelMat, this.cyanGlowMat, this.pinkGlowMat);
-        bridge.position.z = TILE_LEN * 0.52;
+        bridge.position.set(bendX(60 + zBase), 0, 60);
+        bridge.rotation.y = bendYaw(60 + zBase);
         tile.add(bridge);
       } else {
         const arch = buildBasaltSeaArch(cliffMat, this.cyanGlowMat);
-        arch.position.z = TILE_LEN * 0.48;
+        arch.position.set(bendX(60 + zBase), 0, 60);
+        arch.rotation.y = bendYaw(60 + zBase);
         tile.add(arch);
       }
 
-      // Clustered Hexagonal Columnar Basalt Formations along wet shoreline
+      // Sweeping Volumetric Canyon Searchlight anchored on cliff promontory!
+      const slSide = isEven ? -1 : 1;
+      const slZ = 34;
+      const slPivot = new THREE.Group();
+      slPivot.position.set(bendX(slZ + zBase) + slSide * 15.6, 12.0, slZ);
+      const slCone = new THREE.Mesh(searchlightGeo, searchlightMat);
+      slPivot.add(slCone);
+      tile.add(slPivot);
+      this.searchlights.push({ pivot: slPivot, side: slSide, phase: t * 1.7 });
+
+      // Clustered Hexagonal Columnar Basalt Formations aligned along the S-bend shoreline
       for (let c = 0; c < 14; c++) {
         const side = c % 2 === 0 ? -1 : 1;
         const baseZ = (c / 14) * TILE_LEN + rnd() * 5.0;
-        const baseX = side * (13.6 + rnd() * 1.6);
+        const baseX = bendX(baseZ + zBase) + side * (13.6 + rnd() * 1.6);
 
         const colCount = 3 + (c % 2);
         for (let k = 0; k < colCount; k++) {
@@ -1173,58 +1303,35 @@ export class WingmanWorld3D {
 
         if (c % 4 === 0) {
           const lamp = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.18, 0.95), this.cyanGlowMat);
-          lamp.position.set(side * 13.3, 1.35, baseZ);
+          lamp.position.set(bendX(baseZ + zBase) + side * 13.3, 1.35, baseZ);
           tile.add(lamp);
         }
       }
 
-      // Grounded Disciplined Cyberpunk Megacity Skyscrapers + Translucent Holo Billboards
+      // Varied Iconic Neo-Tokyo Skyscrapers perched organically along the curving fjord rim!
       for (const side of [-1, 1]) {
         for (let i = 0; i < 11; i++) {
           const z = (i + 0.5) * (TILE_LEN / 11) + (rnd() - 0.5) * 3.8;
+          const cx = bendX(z + zBase);
           const tier = i % 3 === 0 ? 1 : 0;
-          const w = 5.8 + rnd() * 6.4;
-          const d = 6.2 + rnd() * 7.2;
-          const topY = (tier === 0 ? 35 : 54) + rnd() * 28;
-          const bottomY = -2.5;
-          const h = topY - bottomY;
-          const bx = side * ((tier === 0 ? 23.5 : 33.5) + rnd() * 4.8);
-          const by = bottomY + h * 0.5;
+          const w = 6.2 + rnd() * 6.0;
+          const d = 6.4 + rnd() * 6.8;
+          const topY = (tier === 0 ? 36 : 56) + rnd() * 28;
+          const bx = cx + side * ((tier === 0 ? 23.8 : 34.0) + rnd() * 4.6);
 
           const bMat = bldgMats[(i + t + (side > 0 ? 1 : 0)) % bldgMats.length];
-          const tower = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), bMat);
-          tower.position.set(bx, by, z);
+          const archetype = (i + t + (side > 0 ? 2 : 0)) % 4;
+          const tower = buildIconicTower(
+            archetype, w, d, topY, side, bMat, this.darkSteelMat, this.cyanGlowMat, this.pinkGlowMat, rnd
+          );
+          tower.position.set(bx, 0, z);
           tile.add(tower);
 
-          if (topY > 42) {
-            const crownH = 5.0 + rnd() * 6.0;
-            const crown = new THREE.Mesh(new THREE.BoxGeometry(w * 0.66, crownH, d * 0.66), this.darkSteelMat);
-            crown.position.set(bx, topY + crownH * 0.5, z);
-            tile.add(crown);
-
-            const spire = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.22, 8.5, 6), this.darkSteelMat);
-            spire.position.set(bx, topY + crownH + 4.2, z);
-            tile.add(spire);
-
-            const beaconMat = (i + t) % 3 === 0 ? this.pinkGlowMat : this.cyanGlowMat;
-            const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.28, 8, 8), beaconMat);
-            beacon.position.set(bx, topY + crownH + 8.6, z);
-            tile.add(beacon);
-          }
-
-          if (i % 3 === 0) {
-            const trimMat = (i + t) % 6 === 0 ? this.pinkGlowMat : this.cyanGlowMat;
-            const stripH = (topY - 14) * 0.84;
-            const strip = new THREE.Mesh(new THREE.BoxGeometry(0.20, stripH, 0.20), trimMat);
-            strip.position.set(bx - side * (w * 0.5 + 0.08), 14 + stripH * 0.5, z - d * 0.42);
-            tile.add(strip);
-          }
-
-          // Sleek translucent holographic skyscraper billboard on select hero front towers!
+          // Holographic skyscraper banner on select canyon-facing front towers
           if (tier === 0 && (i === 2 || i === 7)) {
             const hm = holoMats[(i + t + (side > 0 ? 1 : 0)) % holoMats.length];
             const banner = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 9.2), hm);
-            banner.position.set(bx - side * (w * 0.5 + 0.85), 22.5 + rnd() * 6.0, z);
+            banner.position.set(bx - side * (w * 0.55 + 0.9), 22.5 + rnd() * 6.0, z);
             banner.rotation.y = side > 0 ? -Math.PI * 0.38 : Math.PI * 0.38;
             tile.add(banner);
           }
@@ -1236,8 +1343,34 @@ export class WingmanWorld3D {
     }
   }
 
+  _initSkyClouds() {
+    // Layered drifting translucent twilight storm clouds high between the skyscraper spires!
+    this.cloudGroup = new THREE.Group();
+    this.clouds = [];
+    for (let i = 0; i < 24; i++) {
+      const mat = new THREE.SpriteMaterial({
+        map: this.sprayTex,
+        color: i % 2 === 0 ? 0x2c4b78 : 0x452b63,
+        transparent: true,
+        opacity: 0.22 + Math.random() * 0.14,
+        depthWrite: false,
+      });
+      const sp = new THREE.Sprite(mat);
+      const sx = 22 + Math.random() * 26;
+      sp.scale.set(sx, sx * 0.38, 1);
+      this.cloudGroup.add(sp);
+      this.clouds.push({
+        sprite: sp,
+        xOff: (Math.random() - 0.5) * 44,
+        y: 30 + Math.random() * 18,
+        zOff: 20 + Math.random() * 180,
+        drift: (Math.random() - 0.5) * 1.8,
+      });
+    }
+    this.scene.add(this.cloudGroup);
+  }
+
   _initCyberTraffic() {
-    // 56 glowing elevated hover-traffic light streams cruising through the megacity skyline!
     this.trafficGroup = new THREE.Group();
     this.trafficItems = [];
     const streakGeo = new THREE.BoxGeometry(0.24, 0.14, 3.8);
@@ -1252,14 +1385,12 @@ export class WingmanWorld3D {
       const mat = isCrossBridge ? amberCarMat : dir > 0 ? cyanCarMat : redCarMat;
       const mesh = new THREE.Mesh(streakGeo, mat);
 
-      if (isCrossBridge) {
-        mesh.rotation.y = Math.PI / 2;
-      }
+      if (isCrossBridge) mesh.rotation.y = Math.PI / 2;
 
       const item = {
         mesh,
         isCrossBridge,
-        x: isCrossBridge ? (Math.random() - 0.5) * 32 : side * (16.5 + Math.random() * 5.2),
+        xLocal: isCrossBridge ? (Math.random() - 0.5) * 32 : side * (16.2 + Math.random() * 5.2),
         y: isCrossBridge ? 19.25 + (i % 2) * 0.35 : 15.0 + Math.random() * 20.0,
         zOff: 12 + Math.random() * 145,
         speed: isCrossBridge ? (16 + Math.random() * 14) * side : (22 + Math.random() * 28) * dir,
@@ -1278,7 +1409,7 @@ export class WingmanWorld3D {
     const col = new Float32Array(count * 2 * 3);
 
     for (let i = 0; i < count; i++) {
-      this.streakBase[i * 3] = (Math.random() - 0.5) * 34;
+      this.streakBase[i * 3] = (Math.random() - 0.5) * 36;
       this.streakBase[i * 3 + 1] = 0.8 + Math.random() * 16;
       this.streakBase[i * 3 + 2] = Math.random() * 110;
 
@@ -1324,7 +1455,7 @@ export class WingmanWorld3D {
       const m = new THREE.Mesh(ribbonGeo, ribbonMat);
       const data = {
         mesh: m,
-        x: (Math.random() - 0.5) * 26,
+        xLocal: (Math.random() - 0.5) * 26,
         y: 1.6 + Math.random() * 8.6,
         zOff: 7 + Math.random() * 68,
         speed: 22 + Math.random() * 14,
@@ -1337,7 +1468,7 @@ export class WingmanWorld3D {
   }
 
   _initSprayPool() {
-    for (let i = 0; i < 110; i++) {
+    for (let i = 0; i < 120; i++) {
       const mat = new THREE.SpriteMaterial({
         map: this.sprayTex,
         color: 0xd0f0ff,
@@ -1361,18 +1492,18 @@ export class WingmanWorld3D {
     }
   }
 
-  _spawnSpray(x, y, z, vx, boost) {
+  _spawnSpray(wx, y, z, vx, boost) {
     const item = this.sprayPool.find((p) => p.life <= 0);
     if (!item) return;
     const altRatio = Math.max(0, 1.0 - (y - 1.4) / 4.4);
     item.life = 0.50 + Math.random() * 0.36;
     item.maxLife = item.life;
-    item.size = (boost ? 2.4 : 1.7) * (0.7 + altRatio * 0.6) + Math.random() * 0.8;
+    item.size = (boost ? 2.5 : 1.75) * (0.7 + altRatio * 0.65) + Math.random() * 0.8;
     const side = Math.random() > 0.5 ? 1 : -1;
     item.vx = vx * 0.20 + side * (1.8 + Math.random() * 3.4);
     item.vy = 1.4 + altRatio * 2.2 + Math.random() * 1.4;
     item.vz = -5.5 - Math.random() * 4.5;
-    item.sprite.position.set(x + side * (0.5 + Math.random() * 1.1), 0.35 + Math.random() * 0.35, z - 1.1);
+    item.sprite.position.set(wx + side * (0.5 + Math.random() * 1.1), 0.35 + Math.random() * 0.35, z - 1.1);
     item.sprite.visible = true;
   }
 
@@ -1417,7 +1548,6 @@ export class WingmanWorld3D {
     this.renderer.setSize(w, h, false);
     this.composer.setSize(w, h);
     this.bloomPass.setSize(w, h);
-    // Keep planar mirror reflection target crisp & blazing fast at half-resolution
     this.mirrorRT.setSize(Math.max(256, Math.floor(w * 0.5)), Math.max(144, Math.floor(h * 0.5)));
   }
 
@@ -1427,9 +1557,9 @@ export class WingmanWorld3D {
 
   burstGate(x, y, z, colorRgb = [0.18, 0.92, 0.96]) {
     const col = new THREE.Color(colorRgb[0], colorRgb[1], colorRgb[2]);
+    const wx = x + bendX(z);
     this.impactPulse = 1.0;
 
-    // Spawn sleek 3D Expanding Plasma Shockwave Ring rippling outward from cleared gate!
     const shockMat = new THREE.MeshBasicMaterial({
       color: col,
       transparent: true,
@@ -1439,11 +1569,11 @@ export class WingmanWorld3D {
       side: THREE.DoubleSide,
     });
     const shockRing = new THREE.Mesh(new THREE.TorusGeometry(3.25, 0.085, 10, 36), shockMat);
-    shockRing.position.set(x, y, z);
+    shockRing.position.set(wx, y, z);
+    shockRing.rotation.y = bendYaw(z);
     this.sparkGroup.add(shockRing);
     this.shockwaves.push({ mesh: shockRing, mat: shockMat, life: 0.48, maxLife: 0.48 });
 
-    // Volumetric HDR radial spark explosion
     for (let i = 0; i < 42; i++) {
       const ang = (i / 42) * Math.PI * 2 + Math.random() * 0.15;
       const spd = 7 + Math.random() * 14;
@@ -1456,7 +1586,7 @@ export class WingmanWorld3D {
         depthWrite: false,
       });
       const sp = new THREE.Sprite(mat);
-      sp.position.set(x + Math.cos(ang) * 2.2, y + Math.sin(ang) * 2.2, z);
+      sp.position.set(wx + Math.cos(ang) * 2.2, y + Math.sin(ang) * 2.2, z);
       const scale = 0.55 + Math.random() * 0.72;
       sp.scale.set(scale, scale, 1);
       this.sparkGroup.add(sp);
@@ -1482,7 +1612,6 @@ export class WingmanWorld3D {
     this.shake = Math.max(0, this.shake - dt * 2.6);
     this.impactPulse = Math.max(0, this.impactPulse - dt * 3.4);
 
-    // Step 3D expanding gate plasma shockwaves
     for (let i = this.shockwaves.length - 1; i >= 0; i--) {
       const sw = this.shockwaves[i];
       sw.life -= dt;
@@ -1538,28 +1667,32 @@ export class WingmanWorld3D {
     }
   }
 
-  _updateWingtipTrails(trails, drone) {
+  _updateWingtipTrails(trails, drone, worldX, yaw) {
     const cosR = Math.cos(drone.roll);
     const sinR = Math.sin(drone.roll);
+    const cosY = Math.cos(yaw);
+    const sinY = Math.sin(yaw);
     const highG = drone.boosting || Math.abs(drone.roll) > 0.28;
     const tipOffsets = [-2.78, 2.78];
     for (let i = 0; i < 2; i++) {
       const lx = tipOffsets[i];
       const ly = 0.04;
-      const wx = drone.x + lx * cosR - ly * sinR;
-      const wy = drone.y + lx * sinR + ly * cosR;
-      const wz = drone.z - 1.12;
-      trails[i].push(wx, wy, wz, drone.roll, highG);
+      const lz = -1.12;
+      const rx = lx * cosR - ly * sinR;
+      const ry = lx * sinR + ly * cosR;
+      const wx = worldX + rx * cosY + lz * sinY;
+      const wz = drone.z - rx * sinY + lz * cosY;
+      trails[i].push(wx, drone.y + ry, wz, drone.roll, highG);
     }
   }
 
-  _updateSensorFan(ai, nextGate, showSensorRays, time) {
+  _updateSensorFan(ai, aiWorldX, nextGate, showSensorRays, time) {
     if (!showSensorRays || !ai || !nextGate || nextGate.z < ai.z + 2.5) {
       this.sensorCone.visible = false;
       return;
     }
-    const origin = new THREE.Vector3(ai.x, ai.y + 0.05, ai.z + 2.2);
-    const target = new THREE.Vector3(nextGate.x, nextGate.y, nextGate.z);
+    const origin = new THREE.Vector3(aiWorldX, ai.y + 0.05, ai.z + 2.2);
+    const target = new THREE.Vector3(nextGate.x + bendX(nextGate.z), nextGate.y, nextGate.z);
     const dist = origin.distanceTo(target);
     if (dist < 3.0 || dist > 90) {
       this.sensorCone.visible = false;
@@ -1571,16 +1704,15 @@ export class WingmanWorld3D {
     this.scanUniforms.uTime.value = time;
     this.scanUniforms.uColor.value.setHex(isLow ? 0xf59e0b : 0x22d3ee);
     const pulse = isLow ? 0.55 + 0.45 * Math.sin(time * 16) : 0.90;
-    this.scanUniforms.uOpacity.value = 0.22 * pulse;
+    this.scanUniforms.uOpacity.value = 0.13 * pulse;
 
     this.sensorCone.visible = true;
     this.sensorCone.position.copy(origin);
     this.sensorCone.lookAt(target);
-    this.sensorCone.scale.set(1.0, 1.0, dist);
+    this.sensorCone.scale.set(0.55, 0.55, Math.min(dist, 20.0));
   }
 
   _renderMirrorReflection() {
-    // Mirror main camera across ocean surface plane y = 0
     this.mirrorCam.fov = this.camera.fov;
     this.mirrorCam.aspect = this.camera.aspect;
     this.mirrorCam.near = this.camera.near;
@@ -1591,13 +1723,11 @@ export class WingmanWorld3D {
     this.mirrorCam.updateProjectionMatrix();
     this.mirrorCam.updateMatrixWorld();
 
-    // Compute exact projective reflection matrix: Bias * MirrorProj * MirrorView
     this.reflectMatrix
       .copy(this.reflectBiasMatrix)
       .multiply(this.mirrorCam.projectionMatrix)
       .multiply(this.mirrorCam.matrixWorldInverse);
 
-    // Hide ocean & camera-space particles during mirror render, clip below y = -0.15!
     this.waterMesh.visible = false;
     this.weatherStreaks.visible = false;
     this.sprayGroup.visible = false;
@@ -1635,25 +1765,35 @@ export class WingmanWorld3D {
     this._syncCourse(course);
 
     const focus = focusDrone || player || ai || { x: 0, y: 4.8, z: 0, roll: 0, pitch: 0, boosting: false };
+    const focusWx = focus.x + bendX(focus.z);
     const hideOtherInCloseup = this.debugCamera === 'craft-closeup';
     const isPortrait = this.aspect < 0.92;
 
-    // 1. Update Hero & AI Craft + Wingtip Trails + Dynamic Rooster-Tail Ocean Wake Spray
+    // 1. Update Hero & AI Craft along exact S-Bend Canyon Centerline!
     if (player) {
+      const pWx = player.x + bendX(player.z);
+      const pYaw = bendYaw(player.z);
       this.heroCraft.root.visible = true;
       this.heroCraft.update(player, time);
-      this._updateWingtipTrails(this.heroTrails, player);
-      this.waterUniforms.uCraft1.value.set(player.x, player.y, player.z, player.boosting ? 1.0 : 0.0);
+      this.heroCraft.root.position.set(pWx, player.y, player.z);
+      this.heroCraft.root.rotation.set(player.pitch, pYaw, player.roll);
+      this._updateWingtipTrails(this.heroTrails, player, pWx, pYaw);
+      this.waterUniforms.uCraft1.value.set(pWx, player.y, player.z, player.boosting ? 1.0 : 0.0);
     } else {
       this.heroCraft.root.visible = false;
       this.waterUniforms.uCraft1.value.set(0, 99, 0, 0);
     }
 
+    let aiWx = 0;
     if (ai && !(hideOtherInCloseup && player)) {
+      aiWx = ai.x + bendX(ai.z);
+      const aYaw = bendYaw(ai.z);
       this.aiCraft.root.visible = true;
       this.aiCraft.update(ai, time);
-      this._updateWingtipTrails(this.aiTrails, ai);
-      this.waterUniforms.uCraft2.value.set(ai.x, ai.y, ai.z, ai.boosting ? 1.0 : 0.0);
+      this.aiCraft.root.position.set(aiWx, ai.y, ai.z);
+      this.aiCraft.root.rotation.set(ai.pitch, aYaw, ai.roll);
+      this._updateWingtipTrails(this.aiTrails, ai, aiWx, aYaw);
+      this.waterUniforms.uCraft2.value.set(aiWx, ai.y, ai.z, ai.boosting ? 1.0 : 0.0);
     } else {
       this.aiCraft.root.visible = false;
       this.waterUniforms.uCraft2.value.set(0, 99, 0, 0);
@@ -1662,19 +1802,19 @@ export class WingmanWorld3D {
     this.spraySpawnAcc += dt;
     if (this.spraySpawnAcc >= 0.020) {
       this.spraySpawnAcc = 0;
-      if (player && player.y < 5.8) this._spawnSpray(player.x, player.y, player.z, player.vx || 0, player.boosting);
-      if (ai && ai.y < 5.8) this._spawnSpray(ai.x, ai.y, ai.z, ai.vx || 0, ai.boosting);
+      if (player && player.y < 5.8) this._spawnSpray(player.x + bendX(player.z), player.y, player.z, player.vx || 0, player.boosting);
+      if (ai && ai.y < 5.8) this._spawnSpray(ai.x + bendX(ai.z), ai.y, ai.z, ai.vx || 0, ai.boosting);
     }
 
     if (course && course.gates.length) {
       const upcoming = course.gates.filter((g) => g.z >= focus.z - 6).slice(0, 2);
-      if (upcoming[0]) this.waterUniforms.uGate1.value.set(upcoming[0].x, upcoming[0].y, upcoming[0].z, 1.0);
+      if (upcoming[0]) this.waterUniforms.uGate1.value.set(upcoming[0].x + bendX(upcoming[0].z), upcoming[0].y, upcoming[0].z, 1.0);
       else this.waterUniforms.uGate1.value.w = 0.0;
-      if (upcoming[1]) this.waterUniforms.uGate2.value.set(upcoming[1].x, upcoming[1].y, upcoming[1].z, 1.0);
+      if (upcoming[1]) this.waterUniforms.uGate2.value.set(upcoming[1].x + bendX(upcoming[1].z), upcoming[1].y, upcoming[1].z, 1.0);
       else this.waterUniforms.uGate2.value.w = 0.0;
     }
 
-    // 2. Responsive Chase, Portrait-Adapted, Title-Hero & Debug Camera Framing
+    // 2. Curved-Canyon Banking Chase Camera!
     const shakeX = reducedMotion ? 0 : (Math.random() - 0.5) * this.shake * 0.65;
     const shakeY = reducedMotion ? 0 : (Math.random() - 0.5) * this.shake * 0.65;
 
@@ -1685,30 +1825,35 @@ export class WingmanWorld3D {
     let targetRoll = reducedMotion ? 0 : -focus.roll * 0.16;
 
     if (this.debugCamera === 'craft-closeup') {
-      targetCamPos = new THREE.Vector3(focus.x + 3.5, focus.y + 1.45, focus.z - 4.0);
-      targetLook = new THREE.Vector3(focus.x, focus.y + 0.12, focus.z + 0.35);
+      targetCamPos = new THREE.Vector3(focusWx + 3.5, focus.y + 1.45, focus.z - 4.0);
+      targetLook = new THREE.Vector3(focusWx, focus.y + 0.12, focus.z + 0.35);
       targetFov = 46;
       targetRoll = 0;
     } else if (this.debugCamera === 'water-closeup') {
-      targetCamPos = new THREE.Vector3(focus.x - 4.4, 2.35, focus.z - 9.2);
-      targetLook = new THREE.Vector3(focus.x + 2.6, 2.1, focus.z + 24);
+      targetCamPos = new THREE.Vector3(focusWx - 4.4, 2.35, focus.z - 9.2);
+      targetLook = new THREE.Vector3(bendX(focus.z + 24) + focus.x + 2.4, 2.1, focus.z + 24);
       targetFov = 58;
       targetRoll = 0;
     } else if (mode === 'title') {
       const swayX = Math.sin(time * 0.38) * 1.4;
-      targetCamPos = new THREE.Vector3(focus.x - 1.8 + swayX, focus.y + 2.15, focus.z - (isPortrait ? 13.5 : 10.6));
-      targetLook = new THREE.Vector3(focus.x + 2.0, focus.y - 0.15, focus.z + 24);
+      const pullZ = isPortrait ? 13.5 : 10.6;
+      targetCamPos = new THREE.Vector3(bendX(focus.z - pullZ) + focus.x - 1.8 + swayX, focus.y + 2.15, focus.z - pullZ);
+      targetLook = new THREE.Vector3(bendX(focus.z + 24) + focus.x + 2.0, focus.y - 0.15, focus.z + 24);
       targetFov = isPortrait ? 74 : 58;
       targetRoll = -swayX * 0.012;
     } else {
       const pullZ = isPortrait ? 12.2 : 8.6;
       const liftY = isPortrait ? 2.55 : 1.95;
       targetCamPos = new THREE.Vector3(
-        focus.x * (isPortrait ? 0.68 : 0.56) + shakeX,
+        bendX(focus.z - pullZ) + focus.x * (isPortrait ? 0.68 : 0.56) + shakeX,
         Math.max(2.4, focus.y + liftY) + shakeY,
         focus.z - pullZ
       );
-      targetLook = new THREE.Vector3(focus.x * 0.86, focus.y + 0.30, focus.z + 28);
+      targetLook = new THREE.Vector3(
+        bendX(focus.z + 28) + focus.x * 0.86,
+        focus.y + 0.30,
+        focus.z + 28
+      );
     }
 
     const lerpRate = this.debugCamera !== 'chase' ? 1.0 : Math.min(1, dt * 11.0);
@@ -1732,41 +1877,63 @@ export class WingmanWorld3D {
     this.camera.rotateZ(this.camRoll);
     this.camera.updateMatrixWorld();
 
-    // 3. Pin Sky Dome & Snap Ocean Plane cleanly to World Grid
+    // Update tracking directional shadow frustum cleanly around the player!
+    this.keyLight.position.set(focusWx + 18, 42, focus.z + 26);
+    this.keyLight.target.position.set(focusWx, 2, focus.z + 10);
+    this.keyLight.target.updateMatrixWorld();
+
+    // 3. Pin Sky Dome & Snap Ocean Grid cleanly along curved X & Z!
     this.skyDome.position.copy(this.camera.position);
     this.skyUniforms.uTime.value = time;
 
     this.waterUniforms.uTime.value = time;
     this.waterUniforms.uCamPos.value.copy(this.camera.position);
-    const snappedZ = Math.floor((this.camera.position.z + 125) / this.waterStepZ) * this.waterStepZ;
-    this.waterMesh.position.z = snappedZ;
+    this.waterMesh.position.x = Math.floor(this.camera.position.x / this.waterStepX) * this.waterStepX;
+    this.waterMesh.position.z = Math.floor((this.camera.position.z + 125) / this.waterStepZ) * this.waterStepZ;
 
-    // 4. Seamlessly Recycle Canyon Tiles Ahead of Camera & Gently Pulse Holo Billboards
-    const baseTileIdx = Math.floor((this.camera.position.z - 40) / TILE_LEN);
+    // 4. Recycle Curved S-Bend Canyon Tiles in Exact Even/Odd Pairs (Zero Seams!)
+    const basePairIdx = Math.floor((this.camera.position.z - 40) / CURVE_PERIOD) * 2;
     for (let i = 0; i < this.tiles.length; i++) {
-      this.tiles[i].position.z = (baseTileIdx + i) * TILE_LEN;
+      this.tiles[i].position.z = (basePairIdx + i) * TILE_LEN;
     }
     for (let i = 0; i < this.holoMats.length; i++) {
       this.holoMats[i].opacity = 0.62 + 0.14 * Math.sin(time * 2.8 + i * 2.1);
     }
 
-    // 5. Animate Elevated Cyber-Traffic Light Streams!
+    // Animate sweeping canyon searchlight beams across the twilight sky!
+    for (let i = 0; i < this.searchlights.length; i++) {
+      const sl = this.searchlights[i];
+      sl.pivot.rotation.z = sl.side * (0.20 + Math.sin(time * 0.55 + sl.phase) * 0.24);
+      sl.pivot.rotation.x = Math.cos(time * 0.42 + sl.phase) * 0.18;
+    }
+
+    // 5. Animate Drifting High-Altitude Twilight Clouds & Elevated Cyber-Traffic along S-Curve!
     const camZ = this.camera.position.z;
+    for (let i = 0; i < this.clouds.length; i++) {
+      const cl = this.clouds[i];
+      const cz = camZ + cl.zOff;
+      cl.xOff += cl.drift * dt;
+      if (cl.xOff > 36) cl.xOff = -36;
+      if (cl.xOff < -36) cl.xOff = 36;
+      cl.sprite.position.set(bendX(cz) + cl.xOff, cl.y, cz);
+    }
+
     for (let i = 0; i < this.trafficItems.length; i++) {
       const tr = this.trafficItems[i];
       if (tr.isCrossBridge) {
-        tr.x += tr.speed * dt;
-        if (tr.x > 18) tr.x = -18;
-        if (tr.x < -18) tr.x = 18;
-        // Snap onto nearest even-tile sky-bridge Z!
-        const bridgeTile = Math.floor((camZ + 20) / (TILE_LEN * 2)) * (TILE_LEN * 2) + TILE_LEN * 0.52;
-        const zTarget = bridgeTile + (i % 2) * (TILE_LEN * 2);
-        tr.mesh.position.set(tr.x, tr.y, zTarget);
+        tr.xLocal += tr.speed * dt;
+        if (tr.xLocal > 18) tr.xLocal = -18;
+        if (tr.xLocal < -18) tr.xLocal = 18;
+        const bridgeTile = Math.floor((camZ + 20) / CURVE_PERIOD) * CURVE_PERIOD + 60;
+        const zTarget = bridgeTile + (i % 2) * CURVE_PERIOD;
+        tr.mesh.position.set(bendX(zTarget) + tr.xLocal, tr.y, zTarget);
       } else {
         tr.zOff += tr.speed * dt;
         if (tr.zOff < -10) tr.zOff = 155;
         if (tr.zOff > 160) tr.zOff = 4;
-        tr.mesh.position.set(tr.x, tr.y, camZ + tr.zOff);
+        const tz = camZ + tr.zOff;
+        tr.mesh.position.set(bendX(tz) + tr.xLocal, tr.y, tz);
+        tr.mesh.rotation.y = bendYaw(tz);
       }
     }
 
@@ -1815,6 +1982,8 @@ export class WingmanWorld3D {
 
     for (let i = 0; i < this.obstacleObjects.length; i++) {
       const o = this.obstacleObjects[i];
+      o.group.visible = mode !== 'title';
+      if (!o.group.visible) continue;
       o.strobe.rotation.y = time * 3.0;
       o.warnMat.emissiveIntensity = 1.75 + Math.sin(time * 8 + i) * 0.55;
       for (let r = 0; r < o.rings.length; r++) {
@@ -1823,9 +1992,9 @@ export class WingmanWorld3D {
     }
 
     // 7. Update Holographic AI Sensor Scan Fan
-    this._updateSensorFan(ai, nextGate, showSensorRays && !hideOtherInCloseup, time);
+    this._updateSensorFan(ai, aiWx, nextGate, showSensorRays && !hideOtherInCloseup, time);
 
-    // 8. Update High-Speed 3D Rain/Mist Streaks
+    // 8. Update High-Speed 3D Rain/Mist Streaks centered along S-bend canyon
     const posArr = this.weatherStreaks.geometry.attributes.position.array;
     const streakLen = focus.boosting ? 2.65 : 1.35;
     const windTiltX = windForce * 0.16;
@@ -1836,18 +2005,18 @@ export class WingmanWorld3D {
 
       if (this.streakBase[bi + 2] < camZ - 4) {
         this.streakBase[bi + 2] = camZ + 85 + Math.random() * 25;
-        this.streakBase[bi] = (Math.random() - 0.5) * 34;
+        this.streakBase[bi] = (Math.random() - 0.5) * 36;
         this.streakBase[bi + 1] = 1.0 + Math.random() * 15;
       } else if (this.streakBase[bi + 2] > camZ + 115) {
         this.streakBase[bi + 2] = camZ + Math.random() * 105;
       }
-      if (this.streakBase[bi] < -17) this.streakBase[bi] += 34;
-      if (this.streakBase[bi] > 17) this.streakBase[bi] -= 34;
+      if (this.streakBase[bi] < -18) this.streakBase[bi] += 36;
+      if (this.streakBase[bi] > 18) this.streakBase[bi] -= 36;
       if (this.streakBase[bi + 1] < 0.6) this.streakBase[bi + 1] = 16.0;
 
-      const sx = this.streakBase[bi];
-      const sy = this.streakBase[bi + 1];
       const sz = this.streakBase[bi + 2];
+      const sx = bendX(sz) + this.streakBase[bi];
+      const sy = this.streakBase[bi + 1];
       const pi = i * 6;
       posArr[pi]     = sx;
       posArr[pi + 1] = sy;
@@ -1858,7 +2027,7 @@ export class WingmanWorld3D {
     }
     this.weatherStreaks.geometry.attributes.position.needsUpdate = true;
 
-    // 9. Animate Gossamer 3D Golden Crosswind Filaments
+    // 9. Animate Gossamer 3D Golden Crosswind Filaments along S-bend canyon
     const windMag = Math.abs(windForce);
     if (windMag > 1.2) {
       const dir = Math.sign(windForce);
@@ -1866,13 +2035,14 @@ export class WingmanWorld3D {
       this.windUniforms.uDir.value = dir;
       this.windUniforms.uOpacity.value = Math.min(0.62, (windMag / 7.5) * 0.62);
       for (const r of this.windRibbons) {
-        r.x += dir * r.speed * (windMag / 6.0) * dt;
-        if (r.x > 14) r.x = -14;
-        if (r.x < -14) r.x = 14;
+        r.xLocal += dir * r.speed * (windMag / 6.0) * dt;
+        if (r.xLocal > 14) r.xLocal = -14;
+        if (r.xLocal < -14) r.xLocal = 14;
+        const wz = camZ + r.zOff;
         r.mesh.position.set(
-          r.x,
+          bendX(wz) + r.xLocal,
           r.y + Math.sin(time * 4.0 + r.phase) * 0.40,
-          camZ + r.zOff
+          wz
         );
       }
       this.windGroup.visible = true;
@@ -1883,7 +2053,7 @@ export class WingmanWorld3D {
     // 10. Render Real-Time Planar Mirror Ocean Reflection Pass!
     this._renderMirrorReflection();
 
-    // 11. Update Boost Speed-Lines + Chromatic Aberration Post-FX Uniforms & Render Main Composer!
+    // 11. Update Boost Speed-Lines + Chromatic Aberration Post-FX Uniforms & Render!
     const targetBoostMix = !reducedMotion && focus.boosting && mode !== 'title' ? 1.0 : 0.0;
     this.boostVfxMix += (targetBoostMix - this.boostVfxMix) * Math.min(1, dt * 8.0);
     this.boostVfxPass.uniforms.uTime.value = time;
