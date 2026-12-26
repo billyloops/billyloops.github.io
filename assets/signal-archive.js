@@ -1,4 +1,4 @@
-const SIX_HOURS = 6 * 60 * 60 * 1000;
+const ONE_HOUR = 60 * 60 * 1000;
 
 export function publicSource(value) {
   try {
@@ -26,7 +26,7 @@ export function initSignalArchive() {
 
   function tick() {
     clearTimeout(timer);
-    const due = Date.parse(current?.updated_at) + SIX_HOURS;
+    const due = Date.parse(current?.updated_at) + ONE_HOUR;
     if (!Number.isFinite(due)) {
       countdown.textContent = '';
       return;

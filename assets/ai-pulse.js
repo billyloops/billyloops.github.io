@@ -839,7 +839,7 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
         scan.textContent = scanFormat.format(scanned) + ' UTC';
         byId('pulseDate').textContent = new Intl.DateTimeFormat('en-US',{weekday:'short',month:'short',day:'numeric'}).format(scanned);
         nextScan = Date.parse(data.next_scan_at);
-        if (!Number.isFinite(nextScan) || nextScan <= scanned) nextScan = scanned + 6 * HOUR;
+        if (!Number.isFinite(nextScan) || nextScan <= scanned) nextScan = scanned + HOUR;
       }
       loadFailed = false;
     } catch {

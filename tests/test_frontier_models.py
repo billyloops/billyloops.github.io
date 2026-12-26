@@ -162,6 +162,7 @@ class FrontierModelsTests(unittest.TestCase):
 
     def test_frontier_audio_script_and_tts_mp3(self):
         import struct
+        from unittest.mock import patch
 
         now = dt.datetime(2026, 12, 24, 18, 30, tzinfo=dt.timezone.utc)
         models = [
@@ -179,13 +180,25 @@ class FrontierModelsTests(unittest.TestCase):
         self.assertIn("OpenAI", script)
         self.assertIn("open-weights frontier", script)
 
-        # Build a tiny valid 0.4s 24kHz 16-bit mono PCM buffer for ffmpeg MP3 conversion.
+        # Build a tiny valid 0.4s 24kHz 16-bit mono PCM buffer for MP3 conversion.
         pcm = struct.pack("<" + "h" * 9600, *([0] * 9600))
         calls = []
 
         def fake_synth(text):
             calls.append(text)
             return (pcm, "audio/l16;rate=24000")
+
+        def fake_ffmpeg(cmd, capture_output=True, text=True, check=False):
+            self.assertIn("s16le", cmd)
+            self.assertIn("24000", cmd)
+            self.assertIn("libmp3lame", cmd)
+            Path(cmd[-1]).write_bytes(b"ID3" + b"\x00" * 1200)
+
+            class Done:
+                returncode = 0
+                stderr = ""
+
+            return Done()
 
         with tempfile.TemporaryDirectory() as folder:
             base = Path(folder)
@@ -195,32 +208,87 @@ class FrontierModelsTests(unittest.TestCase):
                 json.dumps({"edition_date": "2026-12-24", "models": models}),
                 encoding="utf-8",
             )
-            wrote = fm.refresh_frontier_audio(
-                feed,
-                mp3,
-                api_key="test-key",
-                now=now,
-                synthesize=fake_synth,
-            )
-            self.assertTrue(wrote)
-            self.assertTrue(mp3.exists())
-            self.assertGreater(mp3.stat().st_size, 500)
-            updated = json.loads(feed.read_text(encoding="utf-8"))
-            self.assertEqual(updated["audio_url"], "assets/frontier_models.mp3")
-            self.assertEqual(updated["audio_updated_at"], "2026-12-24T18:30:00Z")
-            self.assertTrue(updated["audio_script"].startswith("Hey, I'm Billy"))
-            self.assertEqual(len(calls), 1)
+            with patch.object(fm.signal_loop.shutil, "which", return_value="/usr/bin/ffmpeg"), \
+                 patch.object(fm.signal_loop.subprocess, "run", side_effect=fake_ffmpeg):
+                wrote = fm.refresh_frontier_audio(
+                    feed,
+                    mp3,
+                    api_key="test-key",
+                    now=now,
+                    synthesize=fake_synth,
+                )
+                self.assertTrue(wrote)
+                self.assertTrue(mp3.exists())
+                self.assertGreater(mp3.stat().st_size, 500)
+                updated = json.loads(feed.read_text(encoding="utf-8"))
+                self.assertEqual(updated["audio_url"], "assets/frontier_models.mp3")
+                self.assertEqual(updated["audio_updated_at"], "2026-12-24T18:30:00Z")
+                self.assertTrue(updated["audio_script"].startswith("Hey, I'm Billy"))
+                self.assertEqual(len(calls), 1)
 
-            # Second run without force skips redundant TTS call.
-            wrote_again = fm.refresh_frontier_audio(
-                feed,
-                mp3,
-                api_key="test-key",
-                now=now,
-                synthesize=fake_synth,
-            )
-            self.assertFalse(wrote_again)
-            self.assertEqual(len(calls), 1)
+                # Second run without force skips redundant TTS call.
+                wrote_again = fm.refresh_frontier_audio(
+                    feed,
+                    mp3,
+                    api_key="test-key",
+                    now=now,
+                    synthesize=fake_synth,
+                )
+                self.assertFalse(wrote_again)
+                self.assertEqual(len(calls), 1)
+
+    def test_gather_rss_context_parses_feeds_and_matches_2026_models(self):
+        from unittest.mock import patch
+
+        now = dt.datetime(2026, 12, 25, 18, 0, tzinfo=dt.timezone.utc)
+        rss_xml = b"""<rss><channel>
+          <item>
+            <title>GPT-6.3 Astra adds stereo sound generation</title>
+            <description>OpenAI ships layered sound tools for paid users.</description>
+            <link>https://openai.com/news/gpt-6-3-sound</link>
+            <pubDate>Wed, 23 Dec 2026 12:00:00 +0000</pubDate>
+          </item>
+          <item>
+            <title>Meta ships Muse Glimmer 1.5 open model for local laptops</title>
+            <description>30B Apache 2.0 release runs offline on a Mac.</description>
+            <link>https://ai.meta.com/blog/muse-glimmer-1-5</link>
+            <pubDate>Fri, 18 Dec 2026 12:00:00 +0000</pubDate>
+          </item>
+          <item>
+            <title>Grok Bot adds Slack thread replies</title>
+            <description>xAI rolls out Point and Chat plus app integrations.</description>
+            <link>https://x.ai/news/grok-bot-slack</link>
+            <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+          </item>
+          <item>
+            <title>Mistral 5 open-weight preview launches with Nvidia</title>
+            <description>Mistral previews Nano and Flash open models.</description>
+            <link>https://mistral.ai/news/mistral-5</link>
+            <pubDate>Thu, 17 Dec 2026 12:00:00 +0000</pubDate>
+          </item>
+        </channel></rss>"""
+
+        with patch.object(fm.pulse_sources, "NEWS_FEEDS", {"TechCrunch": "https://example.org/feed.xml"}), \
+             patch.object(fm.pulse_sources, "_get", return_value=rss_xml):
+            grouped = fm._gather_rss_context(limit_per_lab=2, now=now)
+
+        self.assertEqual(grouped["openai"][0]["url"], "https://openai.com/news/gpt-6-3-sound")
+        self.assertEqual(grouped["openai"][0]["outlet"], "TechCrunch")
+        self.assertEqual(grouped["meta"][0]["url"], "https://ai.meta.com/blog/muse-glimmer-1-5")
+        self.assertEqual(grouped["xai"][0]["url"], "https://x.ai/news/grok-bot-slack")
+        self.assertEqual(grouped["open_frontier"][0]["url"], "https://mistral.ai/news/mistral-5")
+
+    def test_clean_trims_at_sentence_and_word_boundaries(self):
+        two_sentences = (
+            "First sentence stays completely intact. "
+            "Second sentence pushes the total length over the limit by several words."
+        )
+        self.assertEqual(fm._clean(two_sentences, 60), "First sentence stays completely intact.")
+        one_long = "Word boundary trimming avoids slicing supercalifragilistic words in half"
+        trimmed = fm._clean(one_long, 42)
+        self.assertTrue(len(trimmed) <= 42)
+        self.assertTrue(trimmed.endswith("…"))
+        self.assertNotIn("supercalif", trimmed)
 
 
 if __name__ == "__main__":
