@@ -1,5 +1,15 @@
 [
   {
+    "loop_number": 304,
+    "updated_at": "2026-12-26T19:27:55Z",
+    "category": "AI Models",
+    "headline": "Testing if AI models know why their behavior changes",
+    "builder_note": "It checks if language models can accurately explain their own behavior shifts. This is worth watching as we rely more on AI self-reporting.",
+    "source_label": "Hugging Face Papers",
+    "source_url": "https://huggingface.co/papers/2612.34295",
+    "engine": "gemini-2-pass-loop"
+  },
+  {
     "loop_number": 303,
     "updated_at": "2026-12-26T18:24:39Z",
     "category": "Reasoning",
@@ -287,16 +297,6 @@
     "builder_note": "Instead of executing text, the model writes algorithm steps directly into weights and loops them. It solves tough mazes where standard training fails completely.",
     "source_label": "arXiv · cs.LG",
     "source_url": "https://arxiv.org/abs/2612.41432v1",
-    "engine": "gemini-2-pass-loop"
-  },
-  {
-    "loop_number": 274,
-    "updated_at": "2026-12-25T07:57:06Z",
-    "category": "AI Agents",
-    "headline": "An AI framework that helps agents improve their own setups",
-    "builder_note": "It lets agents tweak their own prompts and tools to get better over time. It is a neat way to study how systems learn to run themselves.",
-    "source_label": "Hugging Face Papers",
-    "source_url": "https://huggingface.co/papers/2612.41368",
     "engine": "gemini-2-pass-loop"
   }
 ]
