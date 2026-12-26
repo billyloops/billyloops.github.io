@@ -61,68 +61,68 @@
     }
   ],
   "current_signal": {
-    "loop_number": 293,
-    "updated_at": "2026-12-26T07:43:58Z",
+    "loop_number": 294,
+    "updated_at": "2026-12-26T08:31:35Z",
     "category": "AI Models",
-    "headline": "Aligning 3D shapes without explicit point matching",
-    "builder_note": "It predicts a shared geometric space for point clouds in one shot. Neat way to handle partial 3D views.",
-    "source_label": "Hugging Face Papers",
-    "source_url": "https://huggingface.co/papers/2612.37025"
+    "headline": "LLMs writing custom mini-transformers to solve tricky mazes",
+    "builder_note": "Instead of executing text steps, the model writes code into block weights that loop until the maze is solved. It's a neat way to handle long logic tasks.",
+    "source_label": "arXiv · cs.LG",
+    "source_url": "https://arxiv.org/abs/2612.41432v1"
   },
   "pulse_24h": {
-    "updated_at": "2026-12-26T06:30:49Z",
-    "next_scan_at": "2026-12-26T07:00:00Z",
-    "edition_theme": "Today's scan covers open-weight model editing, on-device AI apps, guardrail friction, and researcher pace-quitting.",
+    "updated_at": "2026-12-26T08:31:34Z",
+    "next_scan_at": "2026-12-26T09:00:00Z",
+    "edition_theme": "a daily scan of local applications, compilers, and multi-model tools built with artificial intelligence",
     "stories": [
       {
         "rank": 1,
         "category": "AI Tools",
-        "headline": "Edit open-weight language models without refusal vectors",
-        "why_it_matters": "Watch for new approaches to bypassing built-in safety refusals in local models.",
-        "impact_score": 68,
-        "source_name": "Hacker News",
-        "source_url": "https://news.ycombinator.com/item?id=51051890",
-        "published_at": "2026-12-25T17:48:18Z"
-      },
-      {
-        "rank": 2,
-        "category": "AI Tools",
-        "headline": "Run offline wikipedia search with on-device ai",
-        "why_it_matters": "Watch for more mobile apps bundling local vector stores with compact on-device models.",
-        "impact_score": 72,
+        "headline": "Build offline apps using local wikipedia and small models",
+        "why_it_matters": "Watch for more mobile apps leveraging local foundation models for private, offline data retrieval without cloud dependencies.",
+        "impact_score": 75,
         "source_name": "Show HN",
         "source_url": "https://news.ycombinator.com/item?id=51054102",
         "published_at": "2026-12-25T21:23:34Z"
       },
       {
+        "rank": 2,
+        "category": "AI Agents",
+        "headline": "Run untrusted agent code safely outside your machine",
+        "why_it_matters": "This approach changes how developers handle security risks when deploying autonomous agents that execute arbitrary code.",
+        "impact_score": 70,
+        "source_name": "Show HN",
+        "source_url": "https://news.ycombinator.com/item?id=51058025",
+        "published_at": "2026-12-26T06:20:39Z"
+      },
+      {
         "rank": 3,
-        "category": "AI Models",
-        "headline": "Navigate over-compliance issues in advanced language models",
-        "why_it_matters": "Practice prompt hygiene by regularly clearing out self-imposed model rules to prevent over-complying.",
-        "impact_score": 81,
-        "source_name": "Simon Willison",
-        "source_url": "https://simonwillison.net/2026/Dec/26/sholto-douglas/",
-        "published_at": "2026-12-26T05:10:47Z"
+        "category": "AI Tools",
+        "headline": "Swap clothing privately inside browser-based ai tools",
+        "why_it_matters": "It demonstrates how client-side privacy demands are shaping the design of consumer-facing visual media generation tools.",
+        "impact_score": 65,
+        "source_name": "Show HN",
+        "source_url": "https://news.ycombinator.com/item?id=51051442",
+        "published_at": "2026-12-25T17:09:24Z"
       },
       {
         "rank": 4,
-        "category": "AI Research",
-        "headline": "Explore handwritten digit recognition projects on lobsters",
-        "why_it_matters": "Watch for classic computer vision tasks reappearing in community-led learning discussions.",
-        "impact_score": 60,
-        "source_name": "Lobsters AI",
-        "source_url": "https://code.jsoftware.com/wiki/Essays/Handwritten_Digit_Recognition",
-        "published_at": "2026-12-26T04:51:38Z"
+        "category": "AI Tools",
+        "headline": "Compare disagreements among multiple models in one room",
+        "why_it_matters": "This pattern helps developers quickly identify hallucinations and variance by cross-examining outputs from different models side by side.",
+        "impact_score": 68,
+        "source_name": "Show HN",
+        "source_url": "https://news.ycombinator.com/item?id=51056418",
+        "published_at": "2026-12-26T02:06:00Z"
       },
       {
         "rank": 5,
-        "category": "AI Industry",
-        "headline": "Track researcher pace-quitting over safety concerns",
-        "why_it_matters": "Watch for regulatory pushes driven by internal safety concerns among leading developers.",
-        "impact_score": 75,
-        "source_name": "TechCrunch",
-        "source_url": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
-        "published_at": "2026-12-25T23:25:29Z"
+        "category": "AI Research",
+        "headline": "Compile ruby code directly to native arm64 binaries",
+        "why_it_matters": "Watch for more developers using AI assistants to build specialized compilers and low-level developer tooling from scratch.",
+        "impact_score": 72,
+        "source_name": "Show HN",
+        "source_url": "https://news.ycombinator.com/item?id=51054032",
+        "published_at": "2026-12-25T21:17:37Z"
       }
     ]
   }
