@@ -54,7 +54,7 @@ LABS: list[dict[str, str]] = [
         "tier": "closed",
         "accent": "emerald",
         "official_url": "https://openai.com/news/",
-        "keywords": r"\b(?:openai|chatgpt|gpt[- ]?[45o]\w*|codex|sora|o[34]-?\w*)\b",
+        "keywords": r"\b(?:openai|chatgpt|gpt[- ]?[4-9o]\w*|codex|sora|o[3-9]-?\w*)\b",
     },
     {
         "id": "anthropic",
@@ -74,7 +74,7 @@ LABS: list[dict[str, str]] = [
         "tier": "closed",
         "accent": "cyan",
         "official_url": "https://blog.google/technology/ai/",
-        "keywords": r"\b(?:deepmind|gemini(?:\s+\d|\s+flash|\s+pro|\s+helium|\s+live|\s+omni)?|gemma|veo|lyria|genie)\b",
+        "keywords": r"\b(?:deepmind|gemini(?:\s+\d|\s+flash|\s+pro|\s+helium|\s+hydrogen|\s+live|\s+omni)?|gemma|veo|lyria|genie)\b",
     },
     {
         "id": "xai",
@@ -84,7 +84,7 @@ LABS: list[dict[str, str]] = [
         "tier": "closed",
         "accent": "violet",
         "official_url": "https://x.ai/news",
-        "keywords": r"\b(?:xai|x\.ai|grok(?:\s*\d|\s+code)?)\b",
+        "keywords": r"\b(?:xai|x\.ai|grok(?:\s*\d|\s+bot|\s+code)?)\b",
     },
     {
         "id": "meta",
@@ -94,7 +94,7 @@ LABS: list[dict[str, str]] = [
         "tier": "open",
         "accent": "cobalt",
         "official_url": "https://ai.meta.com/blog/",
-        "keywords": r"\b(?:meta\s+ai|llama(?:\s*[345]\w*|\s+scout|\s+maverick)?)\b",
+        "keywords": r"\b(?:meta\s+ai|llama(?:\s*[3-9]\w*|\s+scout|\s+maverick)?|muse\s+glimmer)\b",
     },
     {
         "id": "open_frontier",
@@ -154,7 +154,24 @@ FRONTIER_SCHEMA = {
 
 def _clean(text: str, max_len: int = 240) -> str:
     cleaned = re.sub(r"\s+", " ", str(text or "")).strip()
-    return cleaned[:max_len].rstrip()
+    if len(cleaned) <= max_len:
+        return cleaned
+    # Prefer keeping complete sentences that fit before falling back to word-boundary trim.
+    sentences = re.split(r"(?<=[.!?])\s+(?=[A-Z0-9\"“'])", cleaned)
+    if len(sentences) > 1:
+        kept: list[str] = []
+        for sentence in sentences:
+            candidate = " ".join((*kept, sentence))
+            if len(candidate) <= max_len:
+                kept.append(sentence)
+            else:
+                break
+        if kept:
+            return " ".join(kept)
+    if max_len <= 1:
+        return cleaned[:max_len]
+    cut = cleaned[: max_len - 1].rsplit(" ", 1)[0].rstrip("\t ,:;.-")
+    return (cut + "…") if cut else cleaned[:max_len].rstrip()
 
 
 def _scrub(text: str, api_key: str = "") -> str:
@@ -207,21 +224,29 @@ def _load_existing(path: Path) -> dict:
         return {}
 
 
-def _gather_rss_context(limit_per_lab: int = 3) -> dict[str, list[dict]]:
+def _gather_rss_context(limit_per_lab: int = 3, *, now: dt.datetime | None = None) -> dict[str, list[dict]]:
     """Pull recent headlines from official blogs & AI press grouped by frontier lab."""
     grouped: dict[str, list[dict]] = {lab["id"]: [] for lab in LABS}
+    scan_now = (now or dt.datetime.now(dt.timezone.utc)).astimezone(dt.timezone.utc)
     try:
         raw_items: list[dict] = []
         for outlet, url in pulse_sources.NEWS_FEEDS.items():
             try:
-                raw_items.extend(pulse_sources.parse_feed(pulse_sources._get(url), outlet))
+                raw_items.extend(
+                    pulse_sources.parse_feed(
+                        pulse_sources._get(url),
+                        outlet,
+                        now=scan_now,
+                        max_age_hours=24 * 14,
+                    )
+                )
             except Exception:
                 continue
         raw_items.sort(key=lambda item: item.get("published_at") or "", reverse=True)
         for item in raw_items:
             title = _clean(item.get("title", ""), 180)
             summary = _clean(item.get("summary", ""), 260)
-            link = str(item.get("source_url") or "").strip()
+            link = str(item.get("url") or item.get("source_url") or "").strip()
             if not title or not _is_valid_public_https(link):
                 continue
             blob = f"{title} {summary}"
@@ -232,7 +257,7 @@ def _gather_rss_context(limit_per_lab: int = 3) -> dict[str, list[dict]]:
                     grouped[lab["id"]].append({
                         "title": title,
                         "summary": summary,
-                        "outlet": _clean(item.get("outlet", ""), 40) or lab["lab"],
+                        "outlet": _clean(item.get("source_name") or item.get("outlet") or "", 40) or lab["lab"],
                         "published_at": str(item.get("published_at") or "")[:10],
                         "url": link,
                     })
@@ -464,7 +489,7 @@ def refresh_frontier_models(
         return False
 
     key = os.environ.get("GEMINI_API_KEY", "").strip() if api_key is None else api_key.strip()
-    rss = _gather_rss_context() if rss_context is None else rss_context
+    rss = _gather_rss_context(now=now) if rss_context is None else rss_context
 
     raw_rows: list[dict] | None = None
     engine = "rss-curated"

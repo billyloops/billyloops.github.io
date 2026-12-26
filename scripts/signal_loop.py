@@ -776,7 +776,7 @@ def build_json_feed(signal: dict, pulse: dict | None = None) -> dict:
         "title": "Billy Loops — Live AI Signal & 24h Pulse",
         "home_page_url": "https://billyloops.com/",
         "feed_url": "https://billyloops.com/feed.json",
-        "description": "Autonomous 6-hour AI development signal and 24-hour news scan with plain-English builder notes.",
+        "description": "Autonomous hourly AI development signal and 24-hour news scan with plain-English builder notes.",
         "authors": [{"name": "Billy Loops", "url": "https://x.com/billyloopsdev"}],
         "language": "en-US",
         "items": items,

@@ -184,17 +184,23 @@ def should_run_slow_lane(now: dt.datetime, force_slow: bool = False) -> bool:
     return bool(force_slow) or now.astimezone(UTC).hour % 6 == 0
 
 
-def _candidate(name, title, summary, url, stamp, now, allow_github_release: bool = False):
+STUB_SUMMARY = re.compile(r"^(?:comments?|read more|continue reading|discussion|link|article|click here)\.?$", re.I)
+
+
+def _candidate(name, title, summary, url, stamp, now, allow_github_release: bool = False, max_age_hours: float = 24):
     allowed = public_url(url) or (allow_github_release and _is_github_release_url(url))
     if stamp is None or not allowed:
         return None
     age = now - stamp
-    if not dt.timedelta() <= age < dt.timedelta(hours=24):
+    if not dt.timedelta() <= age < dt.timedelta(hours=max_age_hours):
         return None
     title = _clean(title)
     if not title:
         return None
-    return {"title": title[:360], "summary": _clean(summary)[:780], "url": url, "source_name": name,
+    cleaned_summary = _clean(summary)
+    if STUB_SUMMARY.match(cleaned_summary):
+        cleaned_summary = ""
+    return {"title": title[:360], "summary": cleaned_summary[:780], "url": url, "source_name": name,
             "published_at": stamp.isoformat().replace("+00:00", "Z"), "age_hours": age.total_seconds() / 3600}
 
 
@@ -203,8 +209,18 @@ def _field(element, path):
     return "".join(child.itertext()).strip() if child is not None else ""
 
 
-def _feed(name, url, now, allow_github_release: bool = False, filter_prereleases: bool = False):
-    root = ET.fromstring(_get(url))
+def parse_feed(
+    raw,
+    name: str,
+    now: dt.datetime | None = None,
+    *,
+    allow_github_release: bool = False,
+    filter_prereleases: bool = False,
+    max_age_hours: float = 24,
+) -> list[dict]:
+    """Parse an RSS or Atom XML payload into normalized publication-dated candidates."""
+    root = raw if isinstance(raw, ET.Element) else ET.fromstring(raw)
+    scan_now = (now or dt.datetime.now(UTC)).astimezone(UTC)
     items = []
     if root.tag == ATOM + "feed":
         for entry in root.findall(ATOM + "entry"):
@@ -224,14 +240,26 @@ def _feed(name, url, now, allow_github_release: bool = False, filter_prereleases
                 published_raw = _field(entry, ATOM + "updated")
             items.append(_candidate(name, title,
                                     _field(entry, ATOM + "summary") or _field(entry, ATOM + "content"),
-                                    link, _published(published_raw), now,
-                                    allow_github_release=allow_github_release))
+                                    link, _published(published_raw), scan_now,
+                                    allow_github_release=allow_github_release,
+                                    max_age_hours=max_age_hours))
     else:
         for entry in root.findall("./channel/item"):
             items.append(_candidate(name, _field(entry, "title"), _field(entry, "description"),
-                                    _field(entry, "link"), _published(_field(entry, "pubDate")), now,
-                                    allow_github_release=allow_github_release))
+                                    _field(entry, "link"), _published(_field(entry, "pubDate")), scan_now,
+                                    allow_github_release=allow_github_release,
+                                    max_age_hours=max_age_hours))
     return [item for item in items if item]
+
+
+def _feed(name, url, now, allow_github_release: bool = False, filter_prereleases: bool = False):
+    return parse_feed(
+        _get(url),
+        name,
+        now=now,
+        allow_github_release=allow_github_release,
+        filter_prereleases=filter_prereleases,
+    )
 
 
 def _hf_trending(kind: str, url: str, now: dt.datetime) -> list[dict]:
