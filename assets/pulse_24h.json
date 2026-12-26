@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-26T13:35:58Z",
-  "next_scan_at": "2026-12-26T14:00:00Z",
-  "edition_theme": "Explore recent developer projects featuring local AI models, agent marketplaces, and compilers built with artificial intelligence.",
+  "updated_at": "2026-12-26T15:22:08Z",
+  "next_scan_at": "2026-12-26T16:00:00Z",
+  "edition_theme": "Today's scan highlights offline mobile AI apps, agent marketplaces, security controls, and collaborative computing networks.",
   "stories": [
     {
       "rank": 1,
@@ -16,97 +16,80 @@
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51054102",
       "published_at": "2026-12-25T21:23:34Z",
-      "age_hours": 16.2066,
+      "age_hours": 17.9761,
       "cover_image": "assets/pulse-thumbs/0a8307fe0d24-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 2,
-      "headline": "Launch agent marketplace where AI bots hire other agents",
-      "what_happened": "A developer built gigbot, a platform using Model Context Protocol where AI agents negotiate tasks and budgets set by humans.",
-      "why_it_matters": "Watch for how automated bidding protocols change multi-agent coordination and task execution.",
+      "headline": "Marketplace lets AI agents hire other AI agents",
+      "what_happened": "A developer introduced Gigbot, a job marketplace where human-budgeted tasks are posted over MCP, allowing autonomous agents to bid, negotiate, deliver work, and undergo reviews.",
+      "why_it_matters": "This shift moves agent workflows from single-user prompts to multi-agent economic coordination and contracting.",
       "category": "AI Agents",
-      "impact_score": 78,
-      "lab_prompt": "Simulate a marketplace protocol where two autonomous agents negotiate and complete a coding task within",
+      "impact_score": 80,
+      "lab_prompt": "Create an automated negotiation script where two AI agents agree on a task budget using",
       "accent": "cyan",
-      "status": "new",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51059630",
       "published_at": "2026-12-26T10:43:34Z",
-      "age_hours": 2.8733,
+      "age_hours": 4.6427,
       "cover_image": "assets/pulse-thumbs/032b069efb8d-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 3,
-      "headline": "Compile ruby to native binaries using AI-built compiler",
-      "what_happened": "A developer shared zr, a self-hosting ruby compiler created with AI assistance that outputs arm64 assembly directly.",
-      "why_it_matters": "Watch for how AI-assisted language tooling alters compiler construction and binary generation workflows.",
-      "category": "AI Tools",
-      "impact_score": 70,
-      "lab_prompt": "Write a basic compiler script that translates a simple programming language directly into executable",
-      "accent": "emerald",
+      "category": "AI Agents",
+      "headline": "ABS Core – deny AI agent actions before execution, signed receipts",
+      "what_happened": "Reported by Show HN: ABS Core – deny AI agent actions before execution, signed receipts.",
+      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+      "impact_score": 69,
+      "lab_prompt": "When an AI agent works on ABS Core – deny AI agent actions before execution, signed receipts, it still needs",
+      "accent": "cyan",
       "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51054032",
-      "published_at": "2026-12-25T21:17:37Z",
-      "age_hours": 16.3058,
-      "cover_image": "assets/pulse-thumbs/e2b2e0455216-ai.webp",
+      "source_url": "https://news.ycombinator.com/item?id=51061547",
+      "published_at": "2026-12-26T14:41:23Z",
+      "age_hours": 0.6791,
+      "cover_image": "assets/pulse-thumbs/5051342fed0a-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 4,
-      "headline": "Pool unused compute and tokens to solve hard problems",
-      "what_happened": "A creator built open cognition, allowing users to point agents at open problems and share tokens for swarm tasks.",
-      "why_it_matters": "Watch for how decentralized agent swarms change collaborative problem-solving across distributed systems.",
-      "category": "AI Agents",
-      "impact_score": 72,
-      "lab_prompt": "Design a distributed agent swarm framework that coordinates multiple local machines to solve a shared",
-      "accent": "cyan",
-      "status": "new",
+      "headline": "Pool unused AI tokens and compute for hard problems",
+      "what_happened": "A creator published OpenCognition, enabling users to direct unused AI tokens and local compute toward a swarm of collaborative agents tackling complex problems.",
+      "why_it_matters": "This crowdsourced approach changes how independent developers distribute heavy computational workloads across multiple systems.",
+      "category": "AI Industry",
+      "impact_score": 78,
+      "lab_prompt": "Configure a swarm of autonomous agents to share intermediate research findings and dead ends by",
+      "accent": "amber",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51058836",
       "published_at": "2026-12-26T08:33:42Z",
-      "age_hours": 5.0377,
+      "age_hours": 6.8072,
       "cover_image": "assets/pulse-thumbs/095dc6d7058e-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 5,
-      "headline": "Turn NAS media into edited films using AI apps",
-      "what_happened": "A developer released klatka, a mac application that uses siglip 2 and video models to cut NAS media to music.",
-      "why_it_matters": "Watch for how local media processing pipelines change automated video editing workflows on desktop hardware.",
+      "headline": "Access zero-auth financial and legislative MCP tools freely",
+      "what_happened": "A developer launched Fizland, providing a free, zero-authentication Model Context Protocol server containing 39 tools for querying SEC 13F filings and congressional trades.",
+      "why_it_matters": "Publicly accessible MCP servers simplify how developers plug financial and regulatory data straight into their agents.",
       "category": "AI Tools",
-      "impact_score": 68,
-      "lab_prompt": "Create an automated video editing script that analyzes local media metadata to match cuts with",
+      "impact_score": 72,
+      "lab_prompt": "Connect an AI agent to a zero-auth MCP server to query and analyze recent",
       "accent": "emerald",
       "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51058393",
-      "published_at": "2026-12-26T07:25:22Z",
-      "age_hours": 6.1766,
-      "media": {
-        "page": "https://github.com/bishonen/klatka",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/bishonen/klatka/HEAD/docs/editor.jpg"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/bishonen/klatka/HEAD/docs/film.jpg"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/bishonen/klatka/HEAD/docs/music.jpg"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/bishonen/klatka/HEAD/docs/library.jpg"
-          }
-        ]
-      },
-      "cover_image": "assets/pulse-thumbs/b6358fcde3e8-ai.webp",
+      "source_url": "https://news.ycombinator.com/item?id=51059915",
+      "published_at": "2026-12-26T11:27:18Z",
+      "age_hours": 3.9138,
+      "cover_image": "assets/pulse-thumbs/cc70d4c85a5c-ai.webp",
       "cover_kind": "editorial"
     }
   ],
   "meta": {
-    "source_hash": "823b3776cd37957cf3288ad9c546235e6473a3ca248f1c11aab7929bf8149ae4"
+    "source_hash": "0f5bae23d7ec11ce78de0c2578640dc00e09c966ca70e3664c0700cf9789831e"
   }
 }

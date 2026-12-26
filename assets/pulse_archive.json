@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-26T15:22:08Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Run offline AI with local wikipedia search on iphone",
+          "what_happened": "A developer released atlas, an iOS app storing one million wikipedia articles locally alongside apple foundation models or gemma 4.",
+          "why_it_matters": "Watch for how local RAG setups change mobile app privacy and offline capability.",
+          "source_name": "Show HN",
+          "lab_prompt": "Build an offline assistant that searches local wikipedia articles using an on-device model without",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=51054102",
+          "published_at": "2026-12-25T21:23:34Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Marketplace lets AI agents hire other AI agents",
+          "what_happened": "A developer introduced Gigbot, a job marketplace where human-budgeted tasks are posted over MCP, allowing autonomous agents to bid, negotiate, deliver work, and undergo reviews.",
+          "why_it_matters": "This shift moves agent workflows from single-user prompts to multi-agent economic coordination and contracting.",
+          "source_name": "Show HN",
+          "lab_prompt": "Create an automated negotiation script where two AI agents agree on a task budget using",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 80,
+          "source_url": "https://news.ycombinator.com/item?id=51059630",
+          "published_at": "2026-12-26T10:43:34Z"
+        },
+        {
+          "rank": 3,
+          "headline": "ABS Core – deny AI agent actions before execution, signed receipts",
+          "what_happened": "Reported by Show HN: ABS Core – deny AI agent actions before execution, signed receipts.",
+          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+          "source_name": "Show HN",
+          "lab_prompt": "When an AI agent works on ABS Core – deny AI agent actions before execution, signed receipts, it still needs",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 69,
+          "source_url": "https://news.ycombinator.com/item?id=51061547",
+          "published_at": "2026-12-26T14:41:23Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Pool unused AI tokens and compute for hard problems",
+          "what_happened": "A creator published OpenCognition, enabling users to direct unused AI tokens and local compute toward a swarm of collaborative agents tackling complex problems.",
+          "why_it_matters": "This crowdsourced approach changes how independent developers distribute heavy computational workloads across multiple systems.",
+          "source_name": "Show HN",
+          "lab_prompt": "Configure a swarm of autonomous agents to share intermediate research findings and dead ends by",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 78,
+          "source_url": "https://news.ycombinator.com/item?id=51058836",
+          "published_at": "2026-12-26T08:33:42Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Access zero-auth financial and legislative MCP tools freely",
+          "what_happened": "A developer launched Fizland, providing a free, zero-authentication Model Context Protocol server containing 39 tools for querying SEC 13F filings and congressional trades.",
+          "why_it_matters": "Publicly accessible MCP servers simplify how developers plug financial and regulatory data straight into their agents.",
+          "source_name": "Show HN",
+          "lab_prompt": "Connect an AI agent to a zero-auth MCP server to query and analyze recent",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=51059915",
+          "published_at": "2026-12-26T11:27:18Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-26T13:35:58Z",
       "stories": [
         {
@@ -62,6 +132,23 @@
           "why_it_matters": "Watch for how local media processing pipelines change automated video editing workflows on desktop hardware.",
           "source_name": "Show HN",
           "lab_prompt": "Create an automated video editing script that analyzes local media metadata to match cuts with",
+          "media": {
+            "page": "https://github.com/bishonen/klatka",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/bishonen/klatka/HEAD/docs/editor.jpg"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/bishonen/klatka/HEAD/docs/film.jpg"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/bishonen/klatka/HEAD/docs/music.jpg"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/bishonen/klatka/HEAD/docs/library.jpg"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 68,
@@ -10731,84 +10818,6 @@
           "category": "AI Research",
           "accent": "violet",
           "impact_score": 72,
-          "source_url": "https://news.ycombinator.com/item?id=50984819",
-          "published_at": "2026-12-21T02:59:12Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-21T08:17:05Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: Bonsai-Mac – local coding agent on 16+GB Macs for long running tasks",
-          "what_happened": "I've been wanting to utilize my 16 GB of unified memory for a while, but my last try in summer was underwhelming.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on local coding agent on 16+GB Macs for long running tasks, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50982591",
-          "published_at": "2026-12-20T22:30:27Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Show HN: Agent-compress – open-source tool to shrink AI agent chats on macOS",
-          "what_happened": "Show HN: Agent-compress – open-source tool to shrink AI agent chats on macOS.",
-          "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on open-source tool to shrink AI agent chats on macOS, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 69,
-          "source_url": "https://news.ycombinator.com/item?id=50987235",
-          "published_at": "2026-12-21T07:43:15Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Show HN: Open-source guardrails for AI coding agents",
-          "what_happened": "Show HN: Open-source guardrails for AI coding agents.",
-          "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on show HN: Open-source guardrails for AI coding agents, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50985318",
-          "published_at": "2026-12-21T03:50:33Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Unexpected goal drift during use of an internal model outside its approved…",
-          "what_happened": "Comments.",
-          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "When a language model handles unexpected goal drift during use of an internal model outside its, the next token depends on",
-          "media": {
-            "page": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
-            "slides": [
-              {
-                "url": "https://cdn.openai.com/mdx-assets/0dca64ea-ade2-470a-8789-36644bebefb2/safety-alignment-at-openai-seo.217cb634.png"
-              }
-            ]
-          },
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 76,
-          "source_url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
-          "published_at": "2026-12-21T03:16:20Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Show HN: AI Risk Repository – Mapping AI cyber risks to controls and frameworks",
-          "what_happened": "I worked on this repository to map AI risks and MITRE ATLAS techniques to controls, and controls to frameworks.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to mapping AI cyber risks to controls and frameworks, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
           "source_url": "https://news.ycombinator.com/item?id=50984819",
           "published_at": "2026-12-21T02:59:12Z"
         }
