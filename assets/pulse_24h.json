@@ -1,112 +1,114 @@
 {
-  "updated_at": "2026-12-26T05:30:12Z",
-  "next_scan_at": "2026-12-26T06:00:00Z",
-  "edition_theme": "A look at new local iOS tools, native compilers, and bug scanners built with AI models.",
+  "updated_at": "2026-12-26T06:30:49Z",
+  "next_scan_at": "2026-12-26T07:00:00Z",
+  "edition_theme": "Today's scan covers open-weight model editing, on-device AI apps, guardrail friction, and researcher pace-quitting.",
   "stories": [
     {
       "rank": 1,
-      "headline": "Build offline iPhone apps using local Wikipedia and models",
-      "what_happened": "A developer shared Atlas, an offline iOS app storing one million Wikipedia articles alongside on-device Apple Foundation Models or Gemma 4.",
-      "why_it_matters": "Watch for how local RAG architectures handle offline retrieval on mobile hardware.",
+      "headline": "Edit open-weight language models without refusal vectors",
+      "what_happened": "A developer shared Rogue on Hacker News, a tool enabling users to edit open-weight language models without relying on a refusal vector.",
+      "why_it_matters": "Watch for new approaches to bypassing built-in safety refusals in local models.",
       "category": "AI Tools",
-      "impact_score": 75,
-      "lab_prompt": "Build an offline iOS app that queries local Wikipedia articles using an on-device language model",
+      "impact_score": 68,
+      "lab_prompt": "To modify an open-weight language model without triggering safety refusals, first",
+      "accent": "emerald",
+      "status": "new",
+      "source_name": "Hacker News",
+      "source_url": "https://news.ycombinator.com/item?id=51051890",
+      "published_at": "2026-12-25T17:48:18Z",
+      "age_hours": 12.7086,
+      "media": {
+        "page": "https://github.com/italianconcerto/roguelm",
+        "slides": [
+          {
+            "url": "https://raw.githubusercontent.com/italianconcerto/roguelm/HEAD/docs/cover.png"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/italianconcerto/roguelm/HEAD/docs/comparison.png"
+          }
+        ]
+      },
+      "cover_image": "assets/pulse-thumbs/6e7ccd970710-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 2,
+      "headline": "Run offline wikipedia search with on-device ai",
+      "what_happened": "Atlas launched as an iOS app combining local small models with one million offline Wikipedia articles for private on-device search.",
+      "why_it_matters": "Watch for more mobile apps bundling local vector stores with compact on-device models.",
+      "category": "AI Tools",
+      "impact_score": 72,
+      "lab_prompt": "An offline assistant equipped with local search and an on-device model can answer questions by",
       "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51054102",
       "published_at": "2026-12-25T21:23:34Z",
-      "age_hours": 8.1105,
+      "age_hours": 9.1208,
       "cover_image": "assets/pulse-thumbs/0a8307fe0d24-ai.webp",
       "cover_kind": "editorial"
     },
     {
-      "rank": 2,
-      "headline": "Run private clothes swapping locally in the browser",
-      "what_happened": "A Show HN post introduced a browser-based tool for AI clothes swapping that operates entirely on-device for privacy.",
-      "why_it_matters": "Expect more client-side media manipulation tools running directly in web browsers without cloud calls.",
-      "category": "AI Tools",
-      "impact_score": 68,
-      "lab_prompt": "Create a browser-based image processing tool that performs private clothes swapping locally using",
-      "accent": "emerald",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51051442",
-      "published_at": "2026-12-25T17:09:24Z",
-      "age_hours": 12.3466,
-      "cover_image": "assets/pulse-thumbs/169ec033e2ee-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
       "rank": 3,
-      "headline": "Test cross-platform Swift native apps with hot reload",
-      "what_happened": "A developer shared a proof-of-concept Swift-native framework for iOS and Android built using Claude Code and React Native's renderer.",
-      "why_it_matters": "Watch whether AI-generated cross-platform frameworks can achieve true feature parity with native tools.",
-      "category": "AI Tools",
-      "impact_score": 70,
-      "lab_prompt": "Develop a cross-platform mobile app framework supporting hot reload and written entirely in",
-      "accent": "emerald",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51049676",
-      "published_at": "2026-12-25T14:02:29Z",
-      "age_hours": 15.4619,
-      "media": {
-        "page": "https://github.com/cl3m/swift-native",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/cl3m/swift-native/HEAD/docs/ios-form.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/cl3m/swift-native/HEAD/docs/ios-chart.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/cl3m/swift-native/HEAD/docs/android-form.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/cl3m/swift-native/HEAD/docs/android-sheet.png"
-          }
-        ]
-      },
-      "cover_image": "assets/pulse-thumbs/b910fec336b0-ai.webp",
+      "headline": "Navigate over-compliance issues in advanced language models",
+      "what_happened": "Anthropic's Sholto Douglas reported that model 5.6 is exceptionally smart but hindered by extreme paranoia regarding rules and guardrails.",
+      "why_it_matters": "Practice prompt hygiene by regularly clearing out self-imposed model rules to prevent over-complying.",
+      "category": "AI Models",
+      "impact_score": 81,
+      "lab_prompt": "When a capable language model becomes overly paranoid about rules and guardrails, developers should",
+      "accent": "cobalt",
+      "status": "new",
+      "source_name": "Simon Willison",
+      "source_url": "https://simonwillison.net/2026/Dec/26/sholto-douglas/",
+      "published_at": "2026-12-26T05:10:47Z",
+      "age_hours": 1.3338,
+      "cover_image": "assets/pulse-thumbs/12f54352f771-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 4,
-      "headline": "Compile Ruby to native binaries using a Ruby compiler",
-      "what_happened": "A developer shared Zr, a self-hosting Ruby compiler built with AI that compiles Ruby code directly to native arm64 binaries.",
-      "why_it_matters": "Watch how developers use AI to build niche, self-hosting compilers without relying on C toolchains.",
-      "category": "AI Tools",
-      "impact_score": 72,
-      "lab_prompt": "Write a self-hosting compiler in Ruby that translates source code directly into native arm64",
-      "accent": "emerald",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51054032",
-      "published_at": "2026-12-25T21:17:37Z",
-      "age_hours": 8.2097,
-      "cover_image": "assets/pulse-thumbs/e2b2e0455216-ai.webp",
+      "headline": "Explore handwritten digit recognition projects on lobsters",
+      "what_happened": "A discussion on Lobsters highlighted a project focused on handwritten digit recognition.",
+      "why_it_matters": "Watch for classic computer vision tasks reappearing in community-led learning discussions.",
+      "category": "AI Research",
+      "impact_score": 60,
+      "lab_prompt": "To build a simple neural network that correctly classifies handwritten digits from pixel data,",
+      "accent": "violet",
+      "status": "new",
+      "source_name": "Lobsters AI",
+      "source_url": "https://code.jsoftware.com/wiki/Essays/Handwritten_Digit_Recognition",
+      "published_at": "2026-12-26T04:51:38Z",
+      "age_hours": 1.653,
+      "cover_image": "assets/pulse-thumbs/4fd350a434c1-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 5,
-      "headline": "Scan Bun codebase for priority bugs using codeverify.dev",
-      "what_happened": "A developer reported that codeverify.dev detected multiple priority bugs in Bun after an AI-built code audit costing seven dollars.",
-      "why_it_matters": "Watch how automated verification tools scale down the cost of finding critical software bugs.",
-      "category": "AI Tools",
-      "impact_score": 65,
-      "lab_prompt": "Analyze a software repository for high priority bugs using an automated code verification tool that",
-      "accent": "emerald",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51052289",
-      "published_at": "2026-12-25T18:25:21Z",
-      "age_hours": 11.0808,
-      "cover_image": "assets/pulse-thumbs/9601a49293e5-ai.webp",
+      "headline": "Track researcher pace-quitting over safety concerns",
+      "what_happened": "TechCrunch reported that AI researchers are increasingly pace-quitting due to fears that development speed outstrips safety measures.",
+      "why_it_matters": "Watch for regulatory pushes driven by internal safety concerns among leading developers.",
+      "category": "AI Industry",
+      "impact_score": 75,
+      "lab_prompt": "As artificial intelligence development pace-quits over safety fears, future regulation will likely",
+      "accent": "amber",
+      "status": "new",
+      "source_name": "TechCrunch",
+      "source_url": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
+      "published_at": "2026-12-25T23:25:29Z",
+      "age_hours": 7.0888,
+      "media": {
+        "page": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
+        "slides": [
+          {
+            "url": "https://techcrunch.com/wp-content/uploads/2026/12/nick-fewings-GpplHQ-fyvA-unsplash.jpg?resize=1200,800"
+          }
+        ]
+      },
+      "cover_image": "assets/pulse-thumbs/a8120882957d-ai.webp",
       "cover_kind": "editorial"
     }
   ],
   "meta": {
-    "source_hash": "915290db5816c49b4167197942b18ef41fff515a6f6b07529290757e7997a345"
+    "source_hash": "0618bf7358ee730c73e2479d20430dce0d81e6432a2423c1d9dec9e353319100"
   }
 }

@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-26T06:30:49Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Edit open-weight language models without refusal vectors",
+          "what_happened": "A developer shared Rogue on Hacker News, a tool enabling users to edit open-weight language models without relying on a refusal vector.",
+          "why_it_matters": "Watch for new approaches to bypassing built-in safety refusals in local models.",
+          "source_name": "Hacker News",
+          "lab_prompt": "To modify an open-weight language model without triggering safety refusals, first",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=51051890",
+          "published_at": "2026-12-25T17:48:18Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Run offline wikipedia search with on-device ai",
+          "what_happened": "Atlas launched as an iOS app combining local small models with one million offline Wikipedia articles for private on-device search.",
+          "why_it_matters": "Watch for more mobile apps bundling local vector stores with compact on-device models.",
+          "source_name": "Show HN",
+          "lab_prompt": "An offline assistant equipped with local search and an on-device model can answer questions by",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=51054102",
+          "published_at": "2026-12-25T21:23:34Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Navigate over-compliance issues in advanced language models",
+          "what_happened": "Anthropic's Sholto Douglas reported that model 5.6 is exceptionally smart but hindered by extreme paranoia regarding rules and guardrails.",
+          "why_it_matters": "Practice prompt hygiene by regularly clearing out self-imposed model rules to prevent over-complying.",
+          "source_name": "Simon Willison",
+          "lab_prompt": "When a capable language model becomes overly paranoid about rules and guardrails, developers should",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 81,
+          "source_url": "https://simonwillison.net/2026/Dec/26/sholto-douglas/",
+          "published_at": "2026-12-26T05:10:47Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Explore handwritten digit recognition projects on lobsters",
+          "what_happened": "A discussion on Lobsters highlighted a project focused on handwritten digit recognition.",
+          "why_it_matters": "Watch for classic computer vision tasks reappearing in community-led learning discussions.",
+          "source_name": "Lobsters AI",
+          "lab_prompt": "To build a simple neural network that correctly classifies handwritten digits from pixel data,",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 60,
+          "source_url": "https://code.jsoftware.com/wiki/Essays/Handwritten_Digit_Recognition",
+          "published_at": "2026-12-26T04:51:38Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Track researcher pace-quitting over safety concerns",
+          "what_happened": "TechCrunch reported that AI researchers are increasingly pace-quitting due to fears that development speed outstrips safety measures.",
+          "why_it_matters": "Watch for regulatory pushes driven by internal safety concerns among leading developers.",
+          "source_name": "TechCrunch",
+          "lab_prompt": "As artificial intelligence development pace-quits over safety fears, future regulation will likely",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 75,
+          "source_url": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
+          "published_at": "2026-12-25T23:25:29Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-26T05:30:12Z",
       "stories": [
         {
@@ -36,6 +106,23 @@
           "why_it_matters": "Watch whether AI-generated cross-platform frameworks can achieve true feature parity with native tools.",
           "source_name": "Show HN",
           "lab_prompt": "Develop a cross-platform mobile app framework supporting hot reload and written entirely in",
+          "media": {
+            "page": "https://github.com/cl3m/swift-native",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/cl3m/swift-native/HEAD/docs/ios-form.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/cl3m/swift-native/HEAD/docs/ios-chart.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/cl3m/swift-native/HEAD/docs/android-form.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/cl3m/swift-native/HEAD/docs/android-sheet.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 70,
@@ -10691,76 +10778,6 @@
           "impact_score": 66,
           "source_url": "https://asciipr0n.com/bonnie/art.html",
           "published_at": "2026-12-20T14:37:38Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-20T23:28:12Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: Bonsai-Mac – local coding agent on 16+GB Macs for long running tasks",
-          "what_happened": "I've been wanting to utilize my 16 GB of unified memory for a while, but my last try in summer was underwhelming.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on local coding agent on 16+GB Macs for long running tasks, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50982591",
-          "published_at": "2026-12-20T22:30:27Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Show HN: Motionscript – open-source motion graphics for humans and AI agents",
-          "what_happened": "Motionscript is an open source engine for building powerful 2D and 3D motion graphics while providing a visual editor for humans and agents alike to work on it.",
-          "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on open-source motion graphics for humans and AI agents, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50980645",
-          "published_at": "2026-12-20T19:30:58Z"
-        },
-        {
-          "rank": 3,
-          "headline": "You can tell",
-          "what_happened": "Comments.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "As teams respond to you can tell, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://asciipr0n.com/bonnie/art.html",
-          "published_at": "2026-12-20T14:37:38Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Built it, own it",
-          "what_happened": "Comments.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "As teams respond to built it, own it, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://carette.xyz/posts/one_project_all_responsible/",
-          "published_at": "2026-12-20T14:33:42Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Is this a pigeon? (×300)",
-          "what_happened": "Comments.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "As teams respond to is this a pigeon? (×300), developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://johnlian.net/posts/wingdex/",
-          "published_at": "2026-12-20T02:30:47Z"
         }
       ]
     }
