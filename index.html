@@ -33,7 +33,7 @@
       property="og:description"
       content="Learn AI by playing. Understand the news. Know what's real. Play a 60-second daily AI challenge, hear the 90-second plain-English loop, and explore free interactive AI games."
     />
-    <meta property="og:image" content="https://billyloops.com/assets/character/homepage-hero.png" />
+    <meta property="og:image" content="https://billyloops.com/assets/character/homepage-hero-og.jpg" />
     <meta property="og:image:width" content="1672" />
     <meta property="og:image:height" content="941" />
     <meta
@@ -47,7 +47,7 @@
       name="twitter:description"
       content="Learn AI by playing. Understand the news. Know what's real. Play a 60-second daily AI challenge, hear the 90-second plain-English loop, and explore free interactive AI games."
     />
-    <meta name="twitter:image" content="https://billyloops.com/assets/character/homepage-hero.png" />
+    <meta name="twitter:image" content="https://billyloops.com/assets/character/homepage-hero-og.jpg" />
     <meta
       name="twitter:image:alt"
       content="Billy Loops — Learn AI by playing. Understand the news. Know what's real."
@@ -56,46 +56,28 @@
     <link rel="icon" type="image/svg+xml" href="assets/loop-icon.svg" />
     <meta name="theme-color" content="#0b0d12" />
     <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="assets/fonts/fraunces-italic-subset.ttf?v=play1" as="font" type="font/ttf" crossorigin />
-    <link rel="modulepreload" href="assets/main.js?v=ux1" />
-    <link rel="modulepreload" href="assets/studio.js?v=ux1" />
-    <link rel="modulepreload" href="assets/everyday-loop.js?v=ux1" />
-    <link rel="modulepreload" href="assets/loop-art.js?v=cobalt1" />
-    <link rel="modulepreload" href="assets/palm-loop.js?v=palm1" />
-    <link rel="modulepreload" href="assets/quick-labs.js?v=missions4" />
+    <link rel="modulepreload" href="assets/main.js?v=perf1" />
+    <link rel="modulepreload" href="assets/studio.js?v=perf1" />
+    <link rel="modulepreload" href="assets/everyday-loop.js?v=perf1" />
+    <link rel="modulepreload" href="assets/missions.js?v=perf1" />
     <link rel="modulepreload" href="assets/score.js?v=wave2" />
 
+    <!-- Critical above-the-fold styles (3 blocking requests vs 32 previously) -->
     <link rel="stylesheet" href="assets/base.css?v=ux1" />
-    <link rel="stylesheet" href="assets/studio.css?v=pocket-gesture1" />
-    <link rel="stylesheet" href="assets/signal-archive.css" />
-    <link rel="stylesheet" href="assets/cmd-palette.css" />
-    <link rel="stylesheet" href="assets/ai-pulse.css?v=covers1" />
-    <link rel="stylesheet" href="assets/pulse-archive.css?v=edition1" />
-    <link rel="stylesheet" href="assets/quick-labs.css?v=cobalt1" />
-    <link rel="stylesheet" href="assets/ik-lab.css" />
-    <link rel="stylesheet" href="assets/swarm-lab.css" />
-    <link rel="stylesheet" href="assets/evolve-lab.css" />
-    <link rel="stylesheet" href="assets/slam-lab.css" />
-    <link rel="stylesheet" href="assets/lab-tools.css" />
-    <link rel="stylesheet" href="assets/lab-finish.css?v=cobalt1" />
-    <link rel="stylesheet" href="assets/panel-finish.css" />
-    <link rel="stylesheet" href="assets/llm-lab.css?v=ux1" />
-    <link rel="stylesheet" href="assets/lab-notebook.css" />
-    <link rel="stylesheet" href="assets/notebook-compare.css" />
-    <link rel="stylesheet" href="assets/notebook-backup.css" />
-    <link rel="stylesheet" href="assets/discovery.css" />
-    <link rel="stylesheet" href="assets/workbench.css?v=cobalt1" />
-    <link rel="stylesheet" href="assets/missions.css?v=3" />
-    <link rel="stylesheet" href="assets/sorter.css?v=1" />
-    <link rel="stylesheet" href="assets/racing.css?v=1" />
-    <link rel="stylesheet" href="assets/sketch.css?v=1" />
-    <link rel="stylesheet" href="assets/walk.css?v=1" />
-    <link rel="stylesheet" href="assets/playground.css?v=1" />
-    <link rel="stylesheet" href="assets/duel.css?v=1" />
-    <link rel="stylesheet" href="assets/wave.css?v=2" />
-    <link rel="stylesheet" href="assets/wave-two.css?v=1" />
-    <link rel="stylesheet" href="assets/mission-cards.css?v=1" />
-    <link rel="stylesheet" href="assets/everyday-loop.css?v=ux1" />
+    <!-- Deferred non-blocking styles for below-the-fold sections & overlays; on-demand dialog CSS injects before panel-finish.css -->
+    <link rel="stylesheet" href="assets/studio.css?v=pocket-gesture1" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="assets/ai-pulse.css?v=covers1" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="assets/pulse-archive.css?v=edition1" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="assets/missions.css?v=3" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="assets/panel-finish.css" media="print" onload="this.media='all'" data-css-anchor />
+    <noscript>
+      <link rel="stylesheet" href="assets/studio.css?v=pocket-gesture1" />
+      <link rel="stylesheet" href="assets/ai-pulse.css?v=covers1" />
+      <link rel="stylesheet" href="assets/pulse-archive.css?v=edition1" />
+      <link rel="stylesheet" href="assets/missions.css?v=3" />
+      <link rel="stylesheet" href="assets/panel-finish.css" />
+    </noscript>
+    <link rel="stylesheet" href="assets/everyday-loop.css?v=perf1" />
     <link rel="stylesheet" href="assets/echo-tide.css?v=ux1" />
   </head>
   <body class="el-rebrand">
@@ -131,7 +113,7 @@
       <div class="el-wrap el-nav-inner">
         <a href="#top" class="el-brand" id="brandHome">
           <img
-            src="assets/character/avatar-256.png"
+            src="assets/character/avatar-256.webp"
             alt="Pocket Billy avatar"
             width="36"
             height="36"
@@ -233,14 +215,16 @@
           <video
             id="heroAmbientVideo"
             class="el-hero-video"
-            src="assets/hero-infinity-loop.mp4"
-            poster="assets/character/homepage-hero.png"
+            data-src="assets/hero-infinity-loop.mp4"
+            poster="assets/character/homepage-hero.webp"
+            width="1672"
+            height="941"
             muted
             playsinline
             loop
             disablepictureinpicture
             disableremoteplayback
-            preload="auto"
+            preload="none"
             aria-hidden="true"
             tabindex="-1"
           ></video>
@@ -275,18 +259,20 @@
                   <video
                     id="heroBillyVideo"
                     class="el-billy-video-src"
-                    src="assets/character/billy-live-alpha.mp4?v=3d2"
+                    data-src="assets/character/billy-live-alpha.mp4?v=3d2"
+                    width="512"
+                    height="960"
                     loop
                     muted
                     playsinline
                     disablepictureinpicture
                     disableremoteplayback
-                    preload="auto"
+                    preload="none"
                     aria-hidden="true"
                   ></video>
                   <img
                     id="heroBillyImg"
-                    src="assets/character/friendly-wave.png"
+                    data-src="assets/character/friendly-wave.webp"
                     alt=""
                     width="220"
                     height="201"
@@ -319,7 +305,7 @@
 
             <!-- 90-SECOND AUDIO LOOP PLAYER -->
             <div id="audioCard" class="el-audio-card">
-              <audio id="dailyLoopAudio" preload="metadata" aria-hidden="true"></audio>
+              <audio id="dailyLoopAudio" preload="none" aria-hidden="true"></audio>
               <div class="el-audio-top">
                 <div class="el-audio-id">
                   <button
@@ -429,10 +415,11 @@
                     <div class="el-photo-frame">
                       <img
                         id="imgPhotoA"
-                        src="assets/challenges/day1-cafe-real.jpg"
+                        src="assets/challenges/day1-cafe-real.webp"
                         alt="The Morning Café Table — Photo A"
                         width="576"
                         height="432"
+                        decoding="async"
                       />
                       <span class="el-photo-tag">Photo A</span>
                       <span id="badgePhotoA" class="el-photo-verdict" hidden></span>
@@ -446,10 +433,11 @@
                     <div class="el-photo-frame">
                       <img
                         id="imgPhotoB"
-                        src="assets/challenges/day1-cafe-ai.jpg"
+                        src="assets/challenges/day1-cafe-ai.webp"
                         alt="The Morning Café Table — Photo B"
                         width="576"
                         height="432"
+                        decoding="async"
                       />
                       <span class="el-photo-tag">Photo B</span>
                       <span id="badgePhotoB" class="el-photo-verdict" hidden></span>
@@ -648,10 +636,11 @@
               <!-- CURIOUS BILLY JARGON BUSTER BAR -->
               <div id="jargonBar" class="el-jargon-bar" hidden>
                 <img
-                  data-src="assets/character/curious.png"
+                  data-src="assets/character/curious.webp"
                   alt="Curious Billy explaining jargon"
                   width="64"
                   height="64"
+                  decoding="async"
                   class="el-jargon-avatar"
                 />
                 <div class="el-jargon-copy">
@@ -668,14 +657,20 @@
             <div class="el-panel-inner el-slider-grid">
               <div class="el-ba-stage">
                 <img
-                  data-src="assets/before-after/before-living-room.jpg"
+                  data-src="assets/before-after/before-living-room.webp"
                   alt="Before: Basic 4-word prompt living room"
+                  width="1152"
+                  height="864"
+                  decoding="async"
                   class="el-ba-img"
                 />
                 <div id="baAfterWrap" class="el-ba-after-wrap">
                   <img
-                    data-src="assets/before-after/after-living-room.jpg"
+                    data-src="assets/before-after/after-living-room.webp"
                     alt="After: Upgraded specific prompt living room"
+                    width="1152"
+                    height="864"
+                    decoding="async"
                     class="el-ba-img"
                   />
                 </div>
@@ -752,10 +747,11 @@
                   </div>
                   <div class="el-analogy-box">
                     <img
-                      data-src="assets/character/curious.png"
+                      data-src="assets/character/curious.webp"
                       alt="Curious Billy analogy"
                       width="64"
                       height="64"
+                      decoding="async"
                       class="el-jargon-avatar"
                     />
                     <div>
@@ -866,7 +862,7 @@
 
         <!-- FRONTIER MODELS AUDIO LOOP PLAYER -->
         <div id="frontierAudioCard" class="el-audio-card el-fm-audio-card">
-          <audio id="frontierLoopAudio" preload="metadata" aria-hidden="true"></audio>
+          <audio id="frontierLoopAudio" preload="none" aria-hidden="true"></audio>
           <div class="el-audio-top">
             <div class="el-audio-id">
               <button
@@ -973,7 +969,7 @@
 
         <section id="cinematic-arcade" class="echo-arcade" aria-labelledby="echoHeading">
           <div class="echo-feature">
-            <img class="echo-cover" src="assets/echo-tide/hero.webp" alt="" width="1440" height="810" decoding="async" />
+            <img class="echo-cover" src="assets/echo-tide/hero.webp" alt="" width="1440" height="810" loading="lazy" decoding="async" />
             <div class="echo-feature-copy">
               <div class="echo-campaign-row">
                 <p class="echo-campaign">★ New · The Arctic Campaign</p>
@@ -1427,7 +1423,7 @@
       <div class="el-card el-neon-ring el-dialog-card">
         <div class="el-dialog-head">
           <div class="el-dialog-brand">
-            <img src="assets/character/avatar-256.png" alt="Pocket Billy avatar" width="44" height="44" />
+            <img src="assets/character/avatar-256.webp" alt="Pocket Billy avatar" width="44" height="44" loading="lazy" decoding="async" />
             <div>
               <h2 id="supportTitle">Keep BillyLoops Ad-Free</h2>
               <p>No pop-ups, no hype courses—just daily games &amp; plain English.</p>
@@ -2209,6 +2205,6 @@
     </dialog>
 
     <div id="toast" role="status" aria-live="polite" class="toast"></div>
-    <script type="module" src="assets/main.js?v=ux1"></script>
+    <script type="module" src="assets/main.js?v=perf1"></script>
   </body>
 </html>

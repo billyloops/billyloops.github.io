@@ -1,19 +1,19 @@
 import { copyText } from './clipboard.js';
-import { previewCards } from './mission-art.js?v=stride1';
+import { ensureStyles } from './lazy-css.js?v=perf1';
 
 const catalog = {
-  loophole: { title: 'Loophole Bot', tone: 4, next: 'sculptor', load: () => import('./loophole.js?v=character2') },
-  sculptor: { title: 'Static Sculptor', tone: 3, next: 'pixel', load: () => import('./sculptor.js?v=1') },
-  pixel: { title: 'Pixel Sabotage', tone: 1, next: 'mountain', load: () => import('./pixel.js?v=2') },
-  mountain: { title: 'Blind Mountain', tone: 1, next: 'compass', load: () => import('./mountain.js?v=1') },
-  compass: { title: 'Vector Compass', tone: 3, next: 'forger', load: () => import('./compass.js?v=1') },
-  forger: { title: 'Forger vs. Detective', tone: 2, next: 'hand', load: () => import('./forger.js?v=1') },
-  hand: { title: 'Fool the Hand', tone: 1, next: 'racing', load: () => import('./sorter.js?v=character2') },
-  racing: { title: 'Neural Racing', tone: 2, next: 'sketch', load: () => import('./racing.js?v=3') },
-  sketch: { title: 'Sketch Sense', tone: 3, next: 'walk', load: () => import('./sketch.js?v=character2') },
-  walk: { title: 'Teach Billy to Walk', tone: 4, next: 'playground', load: () => import('./walk.js?v=character2') },
-  playground: { title: 'AI Playground', tone: 1, next: 'duel', load: () => import('./playground.js?v=1') },
-  duel: { title: 'Human vs. AI', tone: 2, next: 'loophole', load: () => import('./duel.js?v=1') },
+  loophole: { title: 'Loophole Bot', tone: 4, next: 'sculptor', styles: ['assets/wave.css?v=2'], load: () => import('./loophole.js?v=character2') },
+  sculptor: { title: 'Static Sculptor', tone: 3, next: 'pixel', styles: ['assets/wave.css?v=2'], load: () => import('./sculptor.js?v=1') },
+  pixel: { title: 'Pixel Sabotage', tone: 1, next: 'mountain', styles: ['assets/wave.css?v=2'], load: () => import('./pixel.js?v=2') },
+  mountain: { title: 'Blind Mountain', tone: 1, next: 'compass', styles: ['assets/wave.css?v=2', 'assets/wave-two.css?v=1'], load: () => import('./mountain.js?v=1') },
+  compass: { title: 'Vector Compass', tone: 3, next: 'forger', styles: ['assets/wave.css?v=2', 'assets/wave-two.css?v=1'], load: () => import('./compass.js?v=1') },
+  forger: { title: 'Forger vs. Detective', tone: 2, next: 'hand', styles: ['assets/wave.css?v=2', 'assets/wave-two.css?v=1'], load: () => import('./forger.js?v=1') },
+  hand: { title: 'Fool the Hand', tone: 1, next: 'racing', styles: ['assets/sorter.css?v=1'], load: () => import('./sorter.js?v=character2') },
+  racing: { title: 'Neural Racing', tone: 2, next: 'sketch', styles: ['assets/racing.css?v=1'], load: () => import('./racing.js?v=3') },
+  sketch: { title: 'Sketch Sense', tone: 3, next: 'walk', styles: ['assets/sketch.css?v=1'], load: () => import('./sketch.js?v=character2') },
+  walk: { title: 'Teach Billy to Walk', tone: 4, next: 'playground', styles: ['assets/walk.css?v=1'], load: () => import('./walk.js?v=character2') },
+  playground: { title: 'AI Playground', tone: 1, next: 'duel', styles: ['assets/playground.css?v=1'], load: () => import('./playground.js?v=1') },
+  duel: { title: 'Human vs. AI', tone: 2, next: 'loophole', styles: ['assets/duel.css?v=1'], load: () => import('./duel.js?v=1') },
 };
 const storageKey = 'billyloops.missions.v1';
 export function readMission(hash) {
@@ -33,7 +33,29 @@ export function initMissions({motion, sound, effect = () => {}, toggleSound, onC
   const dialog = by('mission'), root = by('missionBody'), journal = by('journal');
   const tabs = [...dialog.querySelectorAll('[data-view]')];
   const cards = [...document.querySelectorAll('.mission-card')];
-  previewCards(cards, motion);
+  let previewsStarted = false;
+  function loadPreviews() {
+    if (previewsStarted || !cards.length) return;
+    previewsStarted = true;
+    import('./mission-art.js?v=stride1')
+      .then(({ previewCards }) => previewCards(cards, motion))
+      .catch(() => { previewsStarted = false; });
+  }
+  const labsSection = by('labs');
+  if ('IntersectionObserver' in window && labsSection && cards.length) {
+    const previewObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          previewObserver.disconnect();
+          loadPreviews();
+        }
+      },
+      { rootMargin: '500px 0px' }
+    );
+    previewObserver.observe(labsSection);
+  } else {
+    loadPreviews();
+  }
   let id, source, mission, timer, generation = 0, view = 'play', saved = [], sessionOnly = false;
   try { saved = recentMissions(JSON.parse(localStorage.getItem(storageKey))); }
   catch { sessionOnly = true; }
@@ -54,7 +76,10 @@ export function initMissions({motion, sound, effect = () => {}, toggleSound, onC
   async function share(entry,trigger) {
     trigger.setAttribute('aria-busy','true');
     try {
-      const {openResultCard} = await import('./mission-cards.js?v=stride1');
+      const [, {openResultCard}] = await Promise.all([
+        ensureStyles(['assets/missions.css?v=3', 'assets/mission-cards.css?v=1']),
+        import('./mission-cards.js?v=stride1'),
+      ]);
       if (!trigger.closest('dialog[open]') || trigger.closest('[hidden]')) return;
       openResultCard({...entry,title:catalog[entry.id].title,
         onShare: action => track('share',entry.id,action)});
@@ -170,7 +195,7 @@ export function initMissions({motion, sound, effect = () => {}, toggleSound, onC
     else by('missionClose').focus({preventScroll:true});
     sound(details.tone);
     onChange();
-    details.load().then(module => {
+    Promise.all([ensureStyles(['assets/missions.css?v=3', ...(details.styles || [])]), details.load()]).then(([, module]) => {
       if (ticket !== generation || !dialog.open) return;
       root.replaceChildren();
       mission = module.mount(root, {
