@@ -1,0 +1,61 @@
+name: Generate Wingman AI Audio (Lyria 4 + Billy Radio Comms)
+
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Regenerate existing MP3 assets'
+        required: false
+        type: boolean
+        default: false
+      target_branch:
+        description: 'Branch to commit generated audio assets to'
+        required: false
+        default: 'main'
+
+permissions:
+  contents: write
+
+jobs:
+  generate-audio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.target_branch || 'main' }}
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Ensure ffmpeg is installed
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+
+      - name: Generate Google Lyria 4 music + Billy Puck radio callouts
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FORCE_GEN: ${{ github.event.inputs.force || 'false' }}
+        run: |
+          args=()
+          if [ "$FORCE_GEN" = "true" ]; then
+            args+=("--force")
+          fi
+          python -B scripts/generate_wingman_audio.py "${args[@]}"
+
+      - name: Commit and push generated Wingman audio assets
+        run: |
+          git config user.name "billyloops"
+          git config user.email "billy@billyloops.com"
+          git add games/wingman/assets/
+          if git diff --cached --quiet; then
+            echo "No new Wingman audio assets to commit."
+            exit 0
+          fi
+          git commit -m "Add Google Lyria 4 music tracks and Billy Puck radio comms for Wingman AI"
+          git push origin HEAD:${{ github.event.inputs.target_branch || 'main' }}
