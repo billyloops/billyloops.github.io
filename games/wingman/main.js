@@ -20,8 +20,8 @@ import {
   getNextGate,
   getNearestObstacle,
 } from './course.js';
-import { WingmanWorld3D } from './world3d.js?v=2';
-import { WingmanAudio } from './audio.js';
+import { WingmanWorld3D } from './world3d.js?v=3';
+import { WingmanAudio } from './audio.js?v=3';
 
 const $ = (id) => document.getElementById(id);
 
@@ -61,16 +61,39 @@ const stick = { active: false, pointerId: null, originX: 0, originY: 0, dx: 0, d
 let touchBoost = false;
 
 const sfxBtn = $('sfxBtn');
-function syncSfxBtn() {
-  sfxBtn.textContent = audio.muted ? '🔇' : '🔊';
-  sfxBtn.setAttribute('aria-pressed', String(!audio.muted));
+const musicBtn = $('musicBtn');
+
+function syncAudioBtns() {
+  sfxBtn.textContent = audio.sfxMuted ? '🔇' : '🔊';
+  sfxBtn.classList.toggle('muted', audio.sfxMuted);
+  sfxBtn.setAttribute('aria-pressed', String(!audio.sfxMuted));
+  if (musicBtn) {
+    musicBtn.classList.toggle('muted', audio.musicMuted);
+    musicBtn.setAttribute('aria-pressed', String(!audio.musicMuted));
+  }
 }
-syncSfxBtn();
+syncAudioBtns();
+
 sfxBtn.addEventListener('click', () => {
   audio.unlock();
-  audio.toggleMute();
-  syncSfxBtn();
+  audio.toggleSfx();
+  syncAudioBtns();
 });
+
+musicBtn?.addEventListener('click', () => {
+  audio.unlock();
+  audio.toggleMusic();
+  syncAudioBtns();
+});
+
+// Ensure first pointer or keyboard gesture smoothly unlocks Web Audio synthwave & jet SFX
+const unlockOnce = () => {
+  audio.unlock();
+  window.removeEventListener('pointerdown', unlockOnce);
+  window.removeEventListener('keydown', unlockOnce);
+};
+window.addEventListener('pointerdown', unlockOnce, { passive: true });
+window.addEventListener('keydown', unlockOnce, { passive: true });
 
 function showToast(msg) {
   const el = $('toast');
@@ -609,6 +632,8 @@ function tick(ts) {
   let focusDrone = player || ai;
   let showSensorRays = false;
 
+  audio.setStageMode(mode);
+
   if (mode === 'title') {
     // Live 3D attract-mode heroic wingman formation framed cleanly across open twilight canyon!
     const prevZ = player.z;
@@ -630,6 +655,7 @@ function tick(ts) {
     ai.boosting = player.boosting;
     focusDrone = player;
     showSensorRays = true;
+    audio.updateFlight(false, 0, false, 0, 0, 1.0);
   } else if (countdownTimer > 0) {
     countdownTimer -= dt;
     const cdEl = $('countdown');
@@ -702,7 +728,7 @@ function tick(ts) {
     $('brainConfFill').style.width = `${Math.min(100, (sampleCount / 220) * 100)}%`;
     $('brainConfFill').classList.remove('warn');
     $('boostFill').style.width = `${Math.round(player.boost * 100)}%`;
-    audio.updateFlight(true, player.vz / course.boostSpeed, player.boosting, windForce / 8);
+    audio.updateFlight(true, player.vz / course.boostSpeed, player.boosting, windForce / 8, player.roll, 1.0);
 
     if (player.finished) {
       if (mode === 'coach') finishCoachRun();
@@ -748,7 +774,7 @@ function tick(ts) {
     if (isLow && Math.abs(windForce) > 3) {
       setRadio(`Confidence dropped to ${confPct}% in that crosswind—it never saw wind like this in Stage 1!`);
     }
-    audio.updateFlight(true, ai.vz / course.boostSpeed, ai.boosting, windForce / 8);
+    audio.updateFlight(true, ai.vz / course.boostSpeed, ai.boosting, windForce / 8, ai.roll, pred.confidence);
 
     if (ai.finished) finishSoloRun();
   } else if (mode === 'race') {
@@ -790,7 +816,7 @@ function tick(ts) {
     $('brainConfFill').style.width = `${confPct}%`;
     $('brainConfFill').classList.toggle('warn', confPct < 65);
     $('boostFill').style.width = `${Math.round(player.boost * 100)}%`;
-    audio.updateFlight(true, player.vz / course.boostSpeed, player.boosting, windForce / 8);
+    audio.updateFlight(true, player.vz / course.boostSpeed, player.boosting, windForce / 8, player.roll, pred.confidence);
 
     // Finish once player crosses finish (compute remaining AI finish estimate if behind)
     if (player.finished) {

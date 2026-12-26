@@ -10,7 +10,7 @@
     />
     <meta name="theme-color" content="#070b18" />
     <link rel="icon" type="image/svg+xml" href="../../assets/loop-icon.svg" />
-    <link rel="stylesheet" href="./wingman.css?v=2" />
+    <link rel="stylesheet" href="./wingman.css?v=3" />
   </head>
   <body>
     <main class="wm-shell" id="wmShell">
@@ -41,11 +41,22 @@
             <strong id="hudTime">0.0s</strong>
           </div>
           <button
+            id="musicBtn"
+            class="wm-icon-btn"
+            type="button"
+            aria-label="Toggle synthwave music"
+            aria-pressed="true"
+            title="Toggle music"
+          >
+            🎵
+          </button>
+          <button
             id="sfxBtn"
             class="wm-icon-btn"
             type="button"
             aria-label="Toggle sound effects"
             aria-pressed="true"
+            title="Toggle sound effects"
           >
             🔊
           </button>
@@ -160,6 +171,6 @@
         }
       }
     </script>
-    <script type="module" src="./main.js?v=2"></script>
+    <script type="module" src="./main.js?v=3"></script>
   </body>
 </html>

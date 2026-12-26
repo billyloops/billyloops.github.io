@@ -1,20 +1,20 @@
 /**
- * Wingman AI — Pass 2 Studio-Grade Three.js PBR + Selective Bloom 3D Engine
+ * Wingman AI — AAA v3 Three.js PBR + Real-Time Planar Reflections + Bloom + Boost VFX Engine
  *
- * Pass 2 Upgrades driven by Senior 3D Graphics Critic review:
- * - Normal-mapped multi-octave Gerstner ocean with real-time gate specular light columns,
- *   clean skyline reflections, lacy shoreline surf, and rooster-tail craft wakes
- * - Luminous flowing emerald/cyan/violet Aurora Borealis sky dome + layered horizon haze
- * - Wider safe fjord canyon (±14.2) with clustered hexagonal columnar basalt formations (zero potato rocks, zero gate clipping!)
- * - Disciplined cyberpunk megacity skyline catching twilight rim light & atmospheric depth fog
- * - Double-deck trussed sky-bridges with volumetric canyon spotlights & wave-breaker grounded hazard pylons
- * - Chunky armored octagonal gates, holographic scrolling AI scan fan, gossamer crosswind filaments,
- *   high-speed 3D rain/mist streaks, and automatic portrait-aspect camera framing!
+ * v3 AAA Visual Upgrades:
+ * - Real-time Planar Mirror Ocean Reflection pass (half-res linear WebGLRenderTarget +
+ *   exact projective uReflectMatrix + clipping plane y >= -0.15) reflecting actual skyscrapers,
+ *   octagonal gates, sky-bridges, sea-cave arches, holo-billboards, traffic & BOTH craft across waves!
+ * - Sculpted faceted Basalt Sea-Cave Rock Arches alternating with Double-Deck Trussed Sky-Bridges
+ * - Living City Motion: 56 flying cyber-traffic light streams + animated holographic tower billboards
+ * - Custom Post-Processing BoostVfxPass (cinematic vignette + radial Boost speed-lines + RGB edge split)
+ * - 3D Expanding Plasma Shockwave Rings on every gate pass-through + dynamic high-G vortex trails
  */
 import * as THREE from 'three';
 import { EffectComposer } from './vendor/postprocessing/EffectComposer.js';
 import { RenderPass } from './vendor/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from './vendor/postprocessing/UnrealBloomPass.js';
+import { ShaderPass } from './vendor/postprocessing/ShaderPass.js';
 import { OutputPass } from './vendor/postprocessing/OutputPass.js';
 import {
   createTwilightEnvMap,
@@ -25,11 +25,78 @@ import {
   createGlowSpriteTexture,
   createRibbonTrailTexture,
   createSpraySpriteTexture,
+  createHoloBillboardTexture,
 } from './textures.js';
 import { buildInterceptorCraft, RibbonTrail } from './craft.js';
 
 const TILE_LEN = 120;
 const TILE_COUNT = 4;
+
+/* ---------------- Post-Processing Boost Speed-Lines + Chromatic Aberration + Vignette ---------------- */
+const BOOST_VFX_SHADER = {
+  uniforms: {
+    tDiffuse: { value: null },
+    uTime: { value: 0 },
+    uBoost: { value: 0 },
+    uImpact: { value: 0 },
+  },
+  vertexShader: /* glsl */ `
+    precision highp float;
+    varying vec2 vUv;
+    void main() {
+      vUv = uv;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    }
+  `,
+  fragmentShader: /* glsl */ `
+    precision highp float;
+    uniform sampler2D tDiffuse;
+    uniform float uTime;
+    uniform float uBoost;
+    uniform float uImpact;
+    varying vec2 vUv;
+
+    float hash11(float p) {
+      p = fract(p * 0.1031);
+      p *= p + 33.33;
+      return fract(p * (p + p));
+    }
+
+    void main() {
+      vec2 centered = vUv - 0.5;
+      float dist = length(centered);
+      vec2 dir = centered / max(dist, 0.0001);
+
+      // Subtle radial RGB chromatic aberration on Boost Overdrive & Gate Shockwave impact
+      float caStrength = (uBoost * 0.0042 + uImpact * 0.0055) * smoothstep(0.18, 0.72, dist);
+      float r = texture2D(tDiffuse, clamp(vUv + dir * caStrength, 0.001, 0.999)).r;
+      float g = texture2D(tDiffuse, vUv).g;
+      float b = texture2D(tDiffuse, clamp(vUv - dir * caStrength, 0.001, 0.999)).b;
+      vec3 col = vec3(r, g, b);
+
+      // Crisp radial arcade speed-lines around outer screen edges when boosting!
+      if (uBoost > 0.02) {
+        float ang = atan(centered.y, centered.x);
+        float sector = floor(ang * 28.0);
+        float rnd = hash11(sector + floor(uTime * 18.0) * 0.17);
+        float streak = smoothstep(0.76, 0.98, rnd) * smoothstep(0.32, 0.68, dist);
+        float pulse = 0.5 + 0.5 * sin(dist * 26.0 - uTime * 34.0 + rnd * 12.0);
+        col += vec3(0.28, 0.85, 1.0) * streak * pulse * uBoost * 0.34;
+      }
+
+      // Subtle gate-clear cyan-white edge pulse
+      if (uImpact > 0.02) {
+        col += vec3(0.18, 0.82, 0.96) * smoothstep(0.28, 0.78, dist) * uImpact * 0.22;
+      }
+
+      // Clean studio film vignette (frames canyon center without crushing corners)
+      float vig = 1.0 - smoothstep(0.48, 0.96, dist) * 0.24;
+      col *= vig;
+
+      gl_FragColor = vec4(col, 1.0);
+    }
+  `,
+};
 
 /* ---------------- Luminous Aurora & Twilight Horizon Sky Dome ---------------- */
 const SKY_VERT = /* glsl */ `
@@ -78,7 +145,6 @@ void main() {
   vec3 d = normalize(vDir);
   float h = clamp(d.y, -0.25, 1.0);
 
-  // Linear deep twilight gradient
   vec3 zenith  = vec3(0.004, 0.009, 0.032);
   vec3 midSky  = vec3(0.016, 0.042, 0.118);
   vec3 horizon = vec3(0.068, 0.145, 0.245);
@@ -90,17 +156,15 @@ void main() {
     col = mix(horizon * 0.55, below, smoothstep(0.0, -0.18, h));
   }
 
-  // Soft warm-rose & cyan twilight mist at canyon vanishing point (matching cover.webp!)
   vec3 sunDir = normalize(vec3(0.02, 0.065, 0.997));
   float sunDot = max(dot(d, sunDir), 0.0);
   col += vec3(0.24, 0.095, 0.22) * pow(sunDot, 4.0) * 0.65;
   col += vec3(0.32, 0.20, 0.26) * pow(sunDot, 16.0) * 0.45;
   col += vec3(0.14, 0.36, 0.48) * pow(sunDot, 9.0) * 0.35;
 
-  // Vivid flowing Aurora Borealis curtains visible directly down the canyon corridor!
+  // Vivid flowing Aurora Borealis curtains down the canyon corridor
   if (h > 0.04) {
     float az = atan(d.x, d.z);
-    // Vertical drapery rays modulated by rippling fbm waves
     float waveA = sin(az * 5.5 + uTime * 0.22 + fbm(vec2(az * 2.5, uTime * 0.05)) * 3.8);
     float bandA = exp(-pow((h - 0.21 - waveA * 0.048) * 11.5, 2.0));
     float raysA = smoothstep(0.22, 0.88, fbm(vec2(az * 14.0 + uTime * 0.14, h * 3.2 - uTime * 0.08)));
@@ -109,7 +173,6 @@ void main() {
     float bandB = exp(-pow((h - 0.32 - waveB * 0.055) * 10.0, 2.0));
     float raysB = smoothstep(0.28, 0.90, fbm(vec2(az * 11.0 - uTime * 0.11, h * 2.8)));
 
-    // Lower curtain emerald-turquoise transitioning upward into glowing violet-magenta
     vec3 emerald = vec3(0.035, 0.48, 0.42);
     vec3 cyanAu  = vec3(0.055, 0.38, 0.62);
     vec3 violet  = vec3(0.34, 0.085, 0.52);
@@ -121,7 +184,6 @@ void main() {
     col += colA * bandA * (0.35 + raysA * 0.85) * 0.95 * corrBoost;
     col += colB * bandB * (0.30 + raysB * 0.85) * 0.78 * corrBoost;
 
-    // Subtle twilight cloud wisps catching violet/cyan glow
     vec2 cloudUv = vec2(d.x / (h + 0.25) * 1.1, d.z / (h + 0.25) * 0.62 - uTime * 0.018);
     float cl = fbm(cloudUv * 1.8);
     float clMask = smoothstep(0.50, 0.82, cl) * smoothstep(0.02, 0.12, h) * (1.0 - smoothstep(0.20, 0.44, h));
@@ -147,13 +209,15 @@ void main() {
 }
 `;
 
-/* ---------------- Razor-Sharp Normal-Mapped 5-Wave Gerstner Ocean ---------------- */
+/* ---------------- Real-Time Planar-Mirror + Normal-Mapped Gerstner Ocean ---------------- */
 const WATER_VERT = /* glsl */ `
 precision highp float;
 uniform float uTime;
+uniform mat4 uReflectMatrix;
 varying vec3 vWorldPos;
 varying vec3 vNormal;
 varying float vWaveCrest;
+varying vec4 vReflectCoord;
 
 void evalWaves(vec2 xz, float t, out float h, out vec2 grad) {
   h = 0.0;
@@ -192,6 +256,8 @@ void main() {
   vWorldPos = wp.xyz;
   vNormal = normalize(vec3(-grad.x * channelMask * 1.7, 1.0, -grad.y * channelMask * 1.7));
   vWaveCrest = h * channelMask;
+  // Project flat ocean reference plane (y=0) through mirror camera for exact planar reflection UV!
+  vReflectCoord = uReflectMatrix * vec4(wp.x, 0.0, wp.z, 1.0);
 
   gl_Position = projectionMatrix * viewMatrix * wp;
 }
@@ -204,14 +270,16 @@ uniform vec3 uCamPos;
 uniform vec3 uFogColor;
 uniform float uFogDensity;
 uniform sampler2D uWaterNorm;
-uniform vec4 uCraft1; // (x, y, z, boost)
-uniform vec4 uCraft2; // (x, y, z, boost)
-uniform vec4 uGate1;  // (x, y, z, active)
-uniform vec4 uGate2;  // (x, y, z, active)
+uniform sampler2D uReflectMap;
+uniform vec4 uCraft1;
+uniform vec4 uCraft2;
+uniform vec4 uGate1;
+uniform vec4 uGate2;
 
 varying vec3 vWorldPos;
 varying vec3 vNormal;
 varying float vWaveCrest;
+varying vec4 vReflectCoord;
 
 float hash21(vec2 p) {
   p = fract(p * vec2(127.1, 311.7));
@@ -233,7 +301,7 @@ float noise(vec2 p) {
 void main() {
   vec3 V = normalize(uCamPos - vWorldPos);
 
-  // Dual rotated scrolling high-resolution seamless wave normal maps -> zero repeating glint patterns!
+  // Dual rotated scrolling high-resolution seamless wave normal maps
   mat2 rot1 = mat2(0.80, -0.60, 0.60, 0.80);
   mat2 rot2 = mat2(0.62, 0.78, -0.78, 0.62);
   vec2 uv1 = vWorldPos.xz * 0.068 + vec2(uTime * 0.026, uTime * 0.044);
@@ -244,7 +312,6 @@ void main() {
   vec3 n2 = texture2D(uWaterNorm, uv2).rgb * 2.0 - 1.0;
   vec3 n3 = texture2D(uWaterNorm, uv3).rgb * 2.0 - 1.0;
 
-  // Un-rotate tangent-space xy components back into world XZ (WebGL1/WebGL2 compatible)
   vec2 g2 = mat2(0.80, 0.60, -0.60, 0.80) * n2.xy;
   vec2 g3 = mat2(0.62, -0.78, 0.78, 0.62) * n3.xy;
 
@@ -257,7 +324,7 @@ void main() {
 
   // Physically based Schlick Fresnel
   float NdotV = max(dot(N, V), 0.0);
-  float fresnel = 0.03 + 0.94 * pow(1.0 - NdotV, 4.2);
+  float fresnel = 0.06 + 0.90 * pow(1.0 - NdotV, 3.6);
 
   // Deep abyssal sapphire wave troughs + jewel turquoise subsurface scattering on backlit crests
   vec3 deepTrough = vec3(0.003, 0.014, 0.048);
@@ -265,30 +332,25 @@ void main() {
   float sss = smoothstep(-0.14, 0.48, vWaveCrest + n1.x * 0.16);
   vec3 waterBody = mix(deepTrough, crestTeal, sss);
 
-  // Reflected twilight + aurora sky gradient
-  vec3 R = reflect(-V, N);
-  vec3 reflSky = mix(vec3(0.045, 0.125, 0.225), vec3(0.008, 0.020, 0.060), clamp(R.y * 2.2, 0.0, 1.0));
-  // Subtle emerald/violet aurora sheen reflected across water
-  float auBand = smoothstep(0.25, 0.85, sin(vWorldPos.x * 0.18 + R.x * 3.5 + uTime * 0.35) * 0.5 + 0.5);
-  reflSky += mix(vec3(0.015, 0.15, 0.14), vec3(0.08, 0.03, 0.16), smoothstep(0.0, 12.0, abs(vWorldPos.x))) * auBand * 0.48;
+  // REAL-TIME PLANAR MIRROR REFLECTION of actual skyscrapers, gates, bridges, arches & BOTH jets!
+  vec2 projUv = vReflectCoord.xy / max(vReflectCoord.w, 0.0001);
+  // Distort reflection UVs organically along wave facets!
+  vec2 waveDistort = vec2(detailN.x * 0.048 + vNormal.x * 0.032, detailN.z * 0.064 + vNormal.z * 0.042);
+  vec2 reflUv = clamp(projUv + waveDistort, vec2(0.005), vec2(0.995));
+  vec3 liveRefl = texture2D(uReflectMap, reflUv).rgb;
+  // Slightly cool-tint & preserve luminous highlights from the live planar reflection
+  liveRefl = liveRefl * vec3(0.82, 0.96, 1.08) * 1.15;
 
-  // Disciplined vertical skyscraper light columns reflected along the dark canyon banks (zero random magenta stains!)
-  float bankProx = smoothstep(6.2, 13.8, abs(vWorldPos.x));
-  float towerCol = smoothstep(0.45, 0.86, sin(vWorldPos.z * 0.28 + n1.x * 1.4) * 0.5 + 0.5);
-  float winSpark = smoothstep(0.55, 0.92, noise(vec2(vWorldPos.x * 1.8 + n2.x * 2.2, vWorldPos.z * 0.55 + n2.y * 1.8)));
-  vec3 cityCool = vec3(0.045, 0.26, 0.44);
-  vec3 cityWarm = vec3(0.32, 0.18, 0.06);
-  reflSky += mix(cityCool, cityWarm, smoothstep(0.75, 0.95, n1.y * 0.5 + 0.5)) * bankProx * towerCol * (0.35 + winSpark * 0.85) * 0.55;
-
-  vec3 col = mix(waterBody, reflSky, clamp(fresnel * 0.78, 0.0, 0.84));
+  // Blend deep ocean body with live mirror reflection via Fresnel!
+  vec3 col = mix(waterBody, liveRefl, clamp(fresnel * 0.84, 0.0, 0.88));
 
   // Crisp glinting twilight horizon specular path
   vec3 sunDir = normalize(vec3(0.02, 0.18, 0.98));
   vec3 H = normalize(sunDir + V);
-  col += vec3(0.09, 0.24, 0.38) * pow(max(dot(N, H), 0.0), 72.0) * 0.52;
-  col += vec3(0.68, 0.84, 0.96) * pow(max(dot(N, H), 0.0), 420.0) * 1.15;
+  col += vec3(0.08, 0.22, 0.36) * pow(max(dot(N, H), 0.0), 72.0) * 0.45;
+  col += vec3(0.68, 0.84, 0.96) * pow(max(dot(N, H), 0.0), 420.0) * 1.05;
 
-  // Real-time specular light columns reflected directly from the nearest 2 Energy Gates!
+  // Real-time specular light columns reflected directly from the nearest 2 Energy Gates
   for (int g = 0; g < 2; g++) {
     vec4 gate = (g == 0) ? uGate1 : uGate2;
     if (gate.w > 0.5) {
@@ -297,29 +359,26 @@ void main() {
       if (gDist < 65.0) {
         vec3 L = toGate / max(gDist, 0.001);
         vec3 Hg = normalize(L + V);
-        float gSpec = pow(max(dot(N, Hg), 0.0), 48.0);
-        float atten = 1.0 / (1.0 + gDist * gDist * 0.0028);
-        // Shimmering cyan core + subtle magenta rim bounce on water ripples!
-        col += vec3(0.06, 0.52, 0.68) * gSpec * atten * 0.95;
-        col += vec3(0.02, 0.18, 0.26) * atten * 0.32;
+        float gSpec = pow(max(dot(N, Hg), 0.0), 56.0);
+        float atten = 1.0 / (1.0 + gDist * gDist * 0.003);
+        col += vec3(0.05, 0.45, 0.62) * gSpec * atten * 0.78;
       }
     }
   }
 
-  // Crisp lacy white seafoam strictly on sharp wave crests & basalt shoreline collar!
+  // Crisp lacy white seafoam strictly on sharp wave crests & basalt shoreline collar
   float fineNoise = noise(vWorldPos.xz * 4.8 + n2.xy * 2.2 + vec2(uTime * 0.4, -uTime * 0.7));
   float microNoise = noise(vWorldPos.xz * 12.5 + n3.xy * 1.5 - uTime * 1.1);
-  float frothLace = smoothstep(0.46, 0.84, fineNoise * 0.65 + microNoise * 0.45);
+  float frothLace = smoothstep(0.48, 0.85, fineNoise * 0.65 + microNoise * 0.45);
 
-  float crestMask = smoothstep(0.28, 0.62, vWaveCrest + n1.x * 0.18);
+  float crestMask = smoothstep(0.30, 0.64, vWaveCrest + n1.x * 0.18);
   float crestFoam = crestMask * frothLace;
 
-  // Animated lacy shoreline breaker foam collar right where basalt cliffs meet the ocean (|x| ~ 12.5..14.4)
-  float shoreDist = smoothstep(11.6, 13.8, abs(vWorldPos.x) + n1.x * 1.2);
+  float shoreDist = smoothstep(11.8, 13.9, abs(vWorldPos.x) + n1.x * 1.2);
   float shoreWave = sin(vWorldPos.z * 0.55 + uTime * 2.6) * 0.16;
-  float shoreFoam = shoreDist * smoothstep(0.24, 0.70, fineNoise + microNoise * 0.30 + shoreWave);
+  float shoreFoam = shoreDist * smoothstep(0.26, 0.72, fineNoise + microNoise * 0.30 + shoreWave);
 
-  float totalFoam = clamp(crestFoam * 0.58 + shoreFoam * 0.82, 0.0, 0.88);
+  float totalFoam = clamp(crestFoam * 0.52 + shoreFoam * 0.78, 0.0, 0.86);
   col = mix(col, vec3(0.55, 0.76, 0.88), totalFoam);
 
   // Dynamic Hero & AI Wingman glowing engine bounce + crisp frothy aerodynamic V-wake!
@@ -333,7 +392,6 @@ void main() {
       float vArms = exp(-pow(abs(rel.x) - spread * 0.56, 2.0) / (0.28 + behind * 0.075))
                   * smoothstep(0.0, 0.9, behind)
                   * (1.0 - smoothstep(5.0, 22.0, behind));
-      // Darkened turbulent wash trough right inside the V-wake + frothy outer spray crest!
       float troughWash = exp(-pow(rel.x / max(0.5, spread * 0.48), 2.0))
                        * smoothstep(0.2, 1.4, behind)
                        * (1.0 - smoothstep(4.0, 16.0, behind));
@@ -342,11 +400,10 @@ void main() {
       float downwash = exp(-dot(rel, rel) / 5.5);
       vec3 glowTint = (i == 0) ? vec3(0.05, 0.42, 0.62) : vec3(0.54, 0.30, 0.05);
       col += glowTint * downwash * altFactor * (0.42 + cr.w * 0.42);
-      col = mix(col, vec3(0.62, 0.84, 0.96), clamp((vArms * 0.82 + downwash * 0.20) * altFactor * (0.35 + frothLace * 0.85), 0.0, 0.78));
+      col = mix(col, vec3(0.62, 0.84, 0.96), clamp((vArms * 0.82 + downwash * 0.20) * altFactor * (0.35 + frothLace * 0.85), 0.0, 0.76));
     }
   }
 
-  // Smooth atmospheric depth fog matching Three.js FogExp2
   float dist = length(uCamPos - vWorldPos);
   float fogF = 1.0 - exp(-pow(dist * uFogDensity, 2.0));
   col = mix(col, uFogColor, clamp(fogF, 0.0, 1.0));
@@ -378,7 +435,6 @@ uniform float uOpacity;
 varying vec2 vUv;
 void main() {
   float along = sin(vUv.x * 3.14159265);
-  // Crisp thin gossamer core + animated scrolling energy streaks
   float across = pow(sin(vUv.y * 3.14159265), 2.8);
   float streak = 0.45 + 0.55 * sin(vUv.x * 26.0 - uTime * 22.0 * uDir);
   float alpha = pow(along, 1.5) * across * streak * uOpacity;
@@ -404,7 +460,6 @@ uniform vec3 uColor;
 uniform float uOpacity;
 varying vec2 vUv;
 void main() {
-  // vUv.y runs 0 at AI nose -> 1 at target gate
   float fadeEnds = smoothstep(0.0, 0.12, vUv.y) * (1.0 - smoothstep(0.55, 1.0, vUv.y));
   float scanLines = 0.55 + 0.45 * sin(vUv.y * 42.0 - uTime * 16.0);
   float edgeSoft = pow(sin(vUv.x * 3.14159265), 1.6);
@@ -413,7 +468,7 @@ void main() {
 }
 `;
 
-/* ---------------- Wider Safe Faceted Basalt Canyon Cliff Geometry (Inner base ±14.2) ---------------- */
+/* ---------------- Wider Safe Faceted Basalt Canyon Cliff Geometry ---------------- */
 function buildSeamlessCliffGeometry(side, cliffLen = TILE_LEN) {
   const segZ = 40;
   const segH = 12;
@@ -426,7 +481,6 @@ function buildSeamlessCliffGeometry(side, cliffLen = TILE_LEN) {
   for (let iz = 0; iz <= segZ; iz++) {
     const vz = iz / segZ;
     const z = vz * cliffLen;
-    // Controlled organic ridge undulation (never encroaches inside |x| < 12.6 -> ZERO gate clipping!)
     const ridge1 = Math.sin(z * k * 2.0 + phase) * 1.45;
     const ridge2 = Math.cos(z * k * 5.0 - phase * 1.4) * 0.85;
     const ridge3 = Math.sin(z * k * 9.0 + phase * 2.3) * 0.42;
@@ -474,6 +528,43 @@ function buildSeamlessCliffGeometry(side, cliffLen = TILE_LEN) {
   return faceted;
 }
 
+/* ---------------- Dramatic Sculpted Faceted Basalt Sea-Cave Rock Arch (Echo Tide Style!) ---------------- */
+function buildBasaltSeaArch(cliffMat, cyanGlowMat) {
+  const g = new THREE.Group();
+  const segs = 14;
+  const colGeo = new THREE.CylinderGeometry(1.6, 2.2, 1.0, 6);
+  for (let i = 0; i <= segs; i++) {
+    const t = i / segs; // 0 = left cliff, 1 = right cliff
+    const ang = t * Math.PI;
+    const x = -Math.cos(ang) * 16.5;
+    const y = 7.5 + Math.sin(ang) * 13.8;
+    const jitterZ = Math.sin(i * 2.1) * 1.4;
+    const thickness = 3.2 - Math.sin(ang) * 0.9;
+
+    const block = new THREE.Mesh(colGeo, cliffMat);
+    block.position.set(x, y, jitterZ);
+    block.scale.set(thickness * 0.85, 5.6, thickness * 1.35);
+    block.rotation.z = ang - Math.PI / 2;
+    block.rotation.y = (i % 3) * 0.35;
+    g.add(block);
+
+    // Underside glacial-cyan crystal stalactite crags framing the arch silhouette
+    if (i >= 3 && i <= segs - 3 && i % 2 === 0) {
+      const spike = new THREE.Mesh(new THREE.ConeGeometry(0.95, 3.2, 5), cliffMat);
+      spike.position.set(x, y - 2.3, jitterZ + 0.5);
+      spike.rotation.z = Math.PI;
+      g.add(spike);
+    }
+  }
+  // Subtle underside cyan navigation clearance beacons on arch keystone
+  for (const sx of [-4.2, 4.2]) {
+    const lamp = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.16, 0.24), cyanGlowMat);
+    lamp.position.set(sx, 19.3, -1.6);
+    g.add(lamp);
+  }
+  return g;
+}
+
 function addStrut(group, a, b, radius, mat) {
   const dir = new THREE.Vector3().subVectors(b, a);
   const len = dir.length();
@@ -483,20 +574,18 @@ function addStrut(group, a, b, radius, mat) {
   group.add(mesh);
 }
 
-/* ---------------- Monumental Double-Deck Trussed Sky-Bridge + Volumetric Spotlights ---------------- */
+/* ---------------- Monumental Double-Deck Trussed Sky-Bridge + Velvety Volumetric Spotlights ---------------- */
 function buildSkyBridge(darkSteelMat, cyanGlowMat, pinkGlowMat) {
   const g = new THREE.Group();
   const upperY = 18.6;
   const lowerY = 16.4;
 
-  // Double-deck box girder steel bridge
   const upperDeck = new THREE.Mesh(new THREE.BoxGeometry(42, 0.72, 4.2), darkSteelMat);
   upperDeck.position.set(0, upperY, 0);
   const lowerDeck = new THREE.Mesh(new THREE.BoxGeometry(42, 0.65, 3.6), darkSteelMat);
   lowerDeck.position.set(0, lowerY, 0);
   g.add(upperDeck, lowerDeck);
 
-  // Diagonal Warren truss web between upper & lower decks!
   const bayCount = 8;
   for (let i = -bayCount; i < bayCount; i++) {
     const x1 = i * 2.1;
@@ -507,7 +596,6 @@ function buildSkyBridge(darkSteelMat, cyanGlowMat, pinkGlowMat) {
     addStrut(g, new THREE.Vector3(x1, yA, 1.75), new THREE.Vector3(x2, yB, 1.75), 0.14, darkSteelMat);
   }
 
-  // Luminous cyan transit guide rails & subtle magenta underside beacon strip
   const railFront = new THREE.Mesh(new THREE.BoxGeometry(36, 0.16, 0.14), cyanGlowMat);
   railFront.position.set(0, upperY - 0.10, -2.14);
   const railBack = railFront.clone();
@@ -518,7 +606,6 @@ function buildSkyBridge(darkSteelMat, cyanGlowMat, pinkGlowMat) {
   underStrip.position.set(0, lowerY - 0.38, 0);
   g.add(underStrip);
 
-  // Twin velvety Fresnel-softened volumetric searchlight shafts cutting downward into canyon mist!
   const beamGeo = new THREE.ConeGeometry(4.4, 16.5, 20, 1, true);
   const beamMat = new THREE.ShaderMaterial({
     vertexShader: /* glsl */ `
@@ -542,7 +629,7 @@ function buildSkyBridge(darkSteelMat, cyanGlowMat, pinkGlowMat) {
       void main() {
         float edge = pow(abs(dot(normalize(vNormal), normalize(vViewPos))), 2.2);
         float vFade = smoothstep(0.0, 0.65, vUv.y) * smoothstep(1.0, 0.85, vUv.y);
-        gl_FragColor = vec4(vec3(0.22, 0.78, 0.98), edge * vFade * 0.12);
+        gl_FragColor = vec4(vec3(0.22, 0.78, 0.98), edge * vFade * 0.11);
       }
     `,
     transparent: true,
@@ -557,12 +644,10 @@ function buildSkyBridge(darkSteelMat, cyanGlowMat, pinkGlowMat) {
   }
 
   for (const side of [-1, 1]) {
-    // Heavy steel-concrete piers rooted cleanly into the basalt cliffs
     const pier = new THREE.Mesh(new THREE.BoxGeometry(2.8, 22.0, 4.4), darkSteelMat);
     pier.position.set(side * 16.8, 8.6, 0);
     g.add(pier);
 
-    // Exact diagonal arch strut from pier up to lower deck
     addStrut(
       g,
       new THREE.Vector3(side * 15.8, 10.6, 0),
@@ -571,7 +656,6 @@ function buildSkyBridge(darkSteelMat, cyanGlowMat, pinkGlowMat) {
       darkSteelMat
     );
 
-    // Tall suspension tower rising cleanly from pier
     const pylonTopY = upperY + 12.0;
     const pylon = new THREE.Mesh(new THREE.BoxGeometry(1.7, 12.0, 2.6), darkSteelMat);
     pylon.position.set(side * 15.2, upperY + 6.0, 0);
@@ -581,7 +665,6 @@ function buildSkyBridge(darkSteelMat, cyanGlowMat, pinkGlowMat) {
     beacon.position.set(side * 15.2, pylonTopY + 0.35, 0);
     g.add(beacon);
 
-    // Exact point-to-point cable stays
     const deckAnchors = [10.6, 6.8, 3.0];
     for (let c = 0; c < deckAnchors.length; c++) {
       addStrut(
@@ -604,12 +687,10 @@ function buildEnergyGate(gate, darkSteelMat, glowTex) {
 
   const r = gate.radius;
 
-  // Heavy beveled dark-gunmetal armored octagonal outer chassis (gives architectural weight!)
   const armorGeo = new THREE.TorusGeometry(r + 0.44, 0.34, 8, 8);
   armorGeo.rotateZ(Math.PI / 8);
   group.add(new THREE.Mesh(armorGeo, darkSteelMat));
 
-  // Secondary inner recessed metallic housing ring
   const midGeo = new THREE.TorusGeometry(r + 0.16, 0.14, 8, 8);
   midGeo.rotateZ(Math.PI / 8);
   const midMat = new THREE.MeshStandardMaterial({
@@ -621,7 +702,6 @@ function buildEnergyGate(gate, darkSteelMat, glowTex) {
   });
   group.add(new THREE.Mesh(midGeo, midMat));
 
-  // Crisp controlled-HDR inner octagonal cyan plasma rail (never washes out armor!)
   const innerGeo = new THREE.TorusGeometry(r - 0.04, 0.085, 10, 8);
   innerGeo.rotateZ(Math.PI / 8);
   const coreMat = new THREE.MeshStandardMaterial({
@@ -633,7 +713,6 @@ function buildEnergyGate(gate, darkSteelMat, glowTex) {
   });
   group.add(new THREE.Mesh(innerGeo, coreMat));
 
-  // 8 Armored structural clamp blocks with recessed magenta accent bars (matching cover.webp!)
   const accentMat = new THREE.MeshStandardMaterial({
     color: 0xec4899,
     emissive: new THREE.Color(0xdb2777),
@@ -656,7 +735,6 @@ function buildEnergyGate(gate, darkSteelMat, glowTex) {
     group.add(bar);
   }
 
-  // Translucent holographic rotating inner chevron reticle
   const chevGroup = new THREE.Group();
   const chevMat = new THREE.MeshBasicMaterial({
     color: 0x38bdf8,
@@ -673,7 +751,6 @@ function buildEnergyGate(gate, darkSteelMat, glowTex) {
     ch.rotation.z = ang + Math.PI / 2;
     chevGroup.add(ch);
   }
-  // Thin inner concentric holographic target ring
   const holoRing = new THREE.Mesh(new THREE.RingGeometry(r * 0.42, r * 0.46, 24), chevMat);
   chevGroup.add(holoRing);
   group.add(chevGroup);
@@ -723,8 +800,6 @@ function buildHazardPylon(obs, darkSteelMat) {
   group.position.set(obs.x, 0, obs.z);
 
   const h = obs.height;
-
-  // Wide armored octagonal concrete/steel wave-breaker caisson rooted below waterline!
   const caisson = new THREE.Mesh(
     new THREE.CylinderGeometry(obs.width * 1.15, obs.width * 1.65, 2.8, 8),
     darkSteelMat
@@ -732,7 +807,6 @@ function buildHazardPylon(obs, darkSteelMat) {
   caisson.position.y = 0.2;
   group.add(caisson);
 
-  // Subtle translucent foam ring swirling around wave-breaker waterline
   const foamRing = new THREE.Mesh(
     new THREE.RingGeometry(obs.width * 1.4, obs.width * 2.1, 16),
     new THREE.MeshBasicMaterial({
@@ -747,7 +821,6 @@ function buildHazardPylon(obs, darkSteelMat) {
   foamRing.position.y = 0.28;
   group.add(foamRing);
 
-  // Tapered armored steel tower shaft
   const col = new THREE.Mesh(new THREE.CylinderGeometry(obs.width * 0.44, obs.width * 0.72, h, 8), darkSteelMat);
   col.position.y = h * 0.5;
   group.add(col);
@@ -785,6 +858,8 @@ export class WingmanWorld3D {
   constructor(canvas) {
     this.canvas = canvas;
     this.shake = 0;
+    this.boostVfxMix = 0;
+    this.impactPulse = 0;
     this.debugCamera = 'chase';
     this.lastCourseRef = null;
     this.camPos = new THREE.Vector3(0, 6.8, -8.5);
@@ -793,7 +868,7 @@ export class WingmanWorld3D {
     this.camFov = 62;
     this.aspect = 16 / 9;
 
-    // 1. WebGLRenderer with ACES Filmic Tone Mapping
+    // 1. WebGLRenderer with ACES Filmic Tone Mapping & Clipping Plane Support
     this.renderer = new THREE.WebGLRenderer({
       canvas,
       antialias: true,
@@ -804,28 +879,45 @@ export class WingmanWorld3D {
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.08;
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
+    this.renderer.localClippingEnabled = false;
 
     // 2. Scene, Layered Twilight Atmospheric Haze Fog & PMREM Reflections
     this.scene = new THREE.Scene();
     this.fogColor = new THREE.Color(0x0e1d3a);
-    this.fogDensity = 0.0056; // Separates foreground, midground & far megacity skyline cleanly!
+    this.fogDensity = 0.0054;
     this.scene.background = this.fogColor;
     this.scene.fog = new THREE.FogExp2(this.fogColor.getHex(), this.fogDensity);
     this.scene.environment = createTwilightEnvMap(this.renderer);
 
-    // 3. Camera
+    // 3. Main Camera + Planar Mirror Reflection Camera & Half-Res Linear RenderTarget
     this.camera = new THREE.PerspectiveCamera(62, this.aspect, 0.25, 420);
+    this.mirrorCam = new THREE.PerspectiveCamera(62, this.aspect, 0.25, 420);
+    this.mirrorRT = new THREE.WebGLRenderTarget(640, 360, {
+      minFilter: THREE.LinearFilter,
+      magFilter: THREE.LinearFilter,
+      depthBuffer: true,
+    });
+    this.reflectClipPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0.15);
+    this.reflectBiasMatrix = new THREE.Matrix4().set(
+      0.5, 0.0, 0.0, 0.5,
+      0.0, 0.5, 0.0, 0.5,
+      0.0, 0.0, 0.5, 0.5,
+      0.0, 0.0, 0.0, 1.0
+    );
+    this.reflectMatrix = new THREE.Matrix4();
 
-    // 4. Calibrated Selective HDR Bloom Pipeline
+    // 4. AAA Post-Processing Composer: RenderPass -> UnrealBloomPass -> BoostVfxPass -> OutputPass
     this.composer = new EffectComposer(this.renderer);
     this.renderPass = new RenderPass(this.scene, this.camera);
     this.bloomPass = new UnrealBloomPass(new THREE.Vector2(1280, 720), 0.42, 0.36, 0.90);
+    this.boostVfxPass = new ShaderPass(BOOST_VFX_SHADER);
     this.outputPass = new OutputPass();
     this.composer.addPass(this.renderPass);
     this.composer.addPass(this.bloomPass);
+    this.composer.addPass(this.boostVfxPass);
     this.composer.addPass(this.outputPass);
 
-    // 5. Cinematic 3-Point Twilight Rim & Key Lighting (gives towers & basalt crisp specular edges!)
+    // 5. Cinematic 3-Point Twilight Rim & Key Lighting
     const hemi = new THREE.HemisphereLight(0x6ecbff, 0x0a152b, 0.95);
     this.scene.add(hemi);
 
@@ -841,7 +933,7 @@ export class WingmanWorld3D {
     bounceLight.position.set(0, -14, 14);
     this.scene.add(bounceLight);
 
-    // 6. Procedural PBR Textures & High-Res Ocean Normal Map
+    // 6. Procedural PBR Textures, Ocean Normal Map & Holographic Billboard Textures
     this.glowTex = createGlowSpriteTexture('#ffffff', '#38bdf8');
     this.amberGlowTex = createGlowSpriteTexture('#fffbeb', '#fbbf24');
     this.trailTex = createRibbonTrailTexture();
@@ -854,6 +946,11 @@ export class WingmanWorld3D {
       createBuildingTextures(0),
       createBuildingTextures(1),
       createBuildingTextures(2),
+    ];
+    this.holoTex = [
+      createHoloBillboardTexture(0),
+      createHoloBillboardTexture(1),
+      createHoloBillboardTexture(2),
     ];
 
     this.darkSteelMat = new THREE.MeshStandardMaterial({
@@ -890,13 +987,15 @@ export class WingmanWorld3D {
     );
     this.scene.add(this.skyDome);
 
-    // 8. Normal-Mapped World-Space Gerstner Ocean Plane
+    // 8. Real-Time Mirror-Reflective Gerstner Ocean Plane
     this.waterUniforms = {
       uTime: { value: 0 },
       uCamPos: { value: new THREE.Vector3() },
       uFogColor: { value: this.fogColor.clone() },
       uFogDensity: { value: this.fogDensity },
       uWaterNorm: { value: this.waterNormalTex },
+      uReflectMap: { value: this.mirrorRT.texture },
+      uReflectMatrix: { value: this.reflectMatrix },
       uCraft1: { value: new THREE.Vector4(0, 99, 0, 0) },
       uCraft2: { value: new THREE.Vector4(0, 99, 0, 0) },
       uGate1: { value: new THREE.Vector4(0, 5, 100, 0) },
@@ -916,8 +1015,9 @@ export class WingmanWorld3D {
     this.waterMesh.position.y = 0;
     this.scene.add(this.waterMesh);
 
-    // 9. Seamless Repeating Canyon Tiles (Columnar Basalt + Disciplined Megacity + Trussed Sky-Bridges)
+    // 9. Seamless Repeating Canyon Tiles (Basalt Cliffs + Sea-Cave Arches + Trussed Bridges + Holo Billboards)
     this.tiles = [];
+    this.holoMats = [];
     this._buildCanyonTiles(cliffTex, bldgTex);
 
     // 10. Sculpted Lofted-Airfoil Interceptors + Slender Feathered Contrails
@@ -926,12 +1026,12 @@ export class WingmanWorld3D {
     this.scene.add(this.heroCraft.root, this.aiCraft.root);
 
     this.heroTrails = [
-      new RibbonTrail(30, 0.13, 0x38bdf8, this.trailTex),
-      new RibbonTrail(30, 0.13, 0x38bdf8, this.trailTex),
+      new RibbonTrail(32, 0.13, 0x38bdf8, this.trailTex),
+      new RibbonTrail(32, 0.13, 0x38bdf8, this.trailTex),
     ];
     this.aiTrails = [
-      new RibbonTrail(30, 0.13, 0xfbbf24, this.trailTex),
-      new RibbonTrail(30, 0.13, 0xfbbf24, this.trailTex),
+      new RibbonTrail(32, 0.13, 0xfbbf24, this.trailTex),
+      new RibbonTrail(32, 0.13, 0xfbbf24, this.trailTex),
     ];
     this.scene.add(
       this.heroTrails[0].mesh,
@@ -940,7 +1040,7 @@ export class WingmanWorld3D {
       this.aiTrails[1].mesh
     );
 
-    // 11. Holographic Scrolling AI Sensor Scan Fan (replaces solid cylinder stick!)
+    // 11. Holographic Scrolling AI Sensor Scan Cone
     this.scanUniforms = {
       uTime: { value: 0 },
       uColor: { value: new THREE.Color(0x22d3ee) },
@@ -968,13 +1068,17 @@ export class WingmanWorld3D {
     this.gateObjects = [];
     this.obstacleObjects = [];
 
-    // 13. High-Speed 3D Rain/Mist Streaks + Gossamer Crosswind Filaments + Spray/Sparks
+    // 13. Living City Cyber-Traffic + High-Speed Rain Streaks + Crosswind Filaments + Shockwaves & Spray
+    this._initCyberTraffic();
     this._initWeatherStreaks();
     this._initWindRibbons();
     this.sparks = [];
+    this.shockwaves = [];
     this.sparkGroup = new THREE.Group();
     this.scene.add(this.sparkGroup);
     this.sprayPool = [];
+    this.sprayGroup = new THREE.Group();
+    this.scene.add(this.sprayGroup);
     this._initSprayPool();
     this.spraySpawnAcc = 0;
   }
@@ -999,14 +1103,26 @@ export class WingmanWorld3D {
           emissiveIntensity: 0.95,
           roughnessMap: bt.roughnessMap,
           roughness: 0.46,
-          metalness: 0.58, // Catches twilight rim light cleanly (never pitch-black boxes!)
+          metalness: 0.58,
           envMapIntensity: 1.25,
         })
     );
 
+    const holoMats = this.holoTex.map((tex) => {
+      const m = new THREE.MeshBasicMaterial({
+        map: tex,
+        transparent: true,
+        opacity: 0.72,
+        blending: THREE.AdditiveBlending,
+        side: THREE.DoubleSide,
+        depthWrite: false,
+      });
+      this.holoMats.push(m);
+      return m;
+    });
+
     const leftCliffGeo = buildSeamlessCliffGeometry(-1, TILE_LEN);
     const rightCliffGeo = buildSeamlessCliffGeometry(1, TILE_LEN);
-    // Crisp hexagonal columnar basalt pillar geometry (replaces potato dodecahedron boulders!)
     const basaltColGeo = new THREE.CylinderGeometry(0.95, 1.12, 1.0, 6);
     basaltColGeo.translate(0, 0.5, 0);
 
@@ -1020,22 +1136,26 @@ export class WingmanWorld3D {
       const tile = new THREE.Group();
       tile.position.z = (t - 1) * TILE_LEN;
 
-      // Solid Inward-Facing Sculpted Coastal Basalt Canyon Cliffs
       tile.add(new THREE.Mesh(leftCliffGeo, cliffMat));
       tile.add(new THREE.Mesh(rightCliffGeo, cliffMat));
 
-      // Monumental Double-Deck Trussed Sky-Bridge with Volumetric Spotlights
-      const bridge = buildSkyBridge(this.darkSteelMat, this.cyanGlowMat, this.pinkGlowMat);
-      bridge.position.z = TILE_LEN * 0.52;
-      tile.add(bridge);
+      // Alternate Monumental Trussed Sky-Bridges & Dramatic Sculpted Basalt Sea-Cave Rock Arches!
+      if (t % 2 === 0) {
+        const bridge = buildSkyBridge(this.darkSteelMat, this.cyanGlowMat, this.pinkGlowMat);
+        bridge.position.z = TILE_LEN * 0.52;
+        tile.add(bridge);
+      } else {
+        const arch = buildBasaltSeaArch(cliffMat, this.cyanGlowMat);
+        arch.position.z = TILE_LEN * 0.48;
+        tile.add(arch);
+      }
 
-      // Clustered Hexagonal Columnar Basalt Formations rising naturally along the wet shoreline!
+      // Clustered Hexagonal Columnar Basalt Formations along wet shoreline
       for (let c = 0; c < 14; c++) {
         const side = c % 2 === 0 ? -1 : 1;
         const baseZ = (c / 14) * TILE_LEN + rnd() * 5.0;
         const baseX = side * (13.6 + rnd() * 1.6);
 
-        // Cluster of 3-4 stepped hexagonal volcanic/glacial columns per outcrop
         const colCount = 3 + (c % 2);
         for (let k = 0; k < colCount; k++) {
           const col = new THREE.Mesh(basaltColGeo, cliffMat);
@@ -1051,7 +1171,6 @@ export class WingmanWorld3D {
           tile.add(col);
         }
 
-        // Restrained architectural seawall channel marker light
         if (c % 4 === 0) {
           const lamp = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.18, 0.95), this.cyanGlowMat);
           lamp.position.set(side * 13.3, 1.35, baseZ);
@@ -1059,7 +1178,7 @@ export class WingmanWorld3D {
         }
       }
 
-      // Grounded Disciplined Cyberpunk Megacity Skyscrapers (stepped setbacks, spires & clean edge trim)
+      // Grounded Disciplined Cyberpunk Megacity Skyscrapers + Translucent Holo Billboards
       for (const side of [-1, 1]) {
         for (let i = 0; i < 11; i++) {
           const z = (i + 0.5) * (TILE_LEN / 11) + (rnd() - 0.5) * 3.8;
@@ -1077,7 +1196,6 @@ export class WingmanWorld3D {
           tower.position.set(bx, by, z);
           tile.add(tower);
 
-          // Stepped setback crown & structural spire
           if (topY > 42) {
             const crownH = 5.0 + rnd() * 6.0;
             const crown = new THREE.Mesh(new THREE.BoxGeometry(w * 0.66, crownH, d * 0.66), this.darkSteelMat);
@@ -1094,13 +1212,21 @@ export class WingmanWorld3D {
             tile.add(beacon);
           }
 
-          // Clean vertical neon architectural edge tube on select front towers (matching cover.webp!)
           if (i % 3 === 0) {
             const trimMat = (i + t) % 6 === 0 ? this.pinkGlowMat : this.cyanGlowMat;
             const stripH = (topY - 14) * 0.84;
             const strip = new THREE.Mesh(new THREE.BoxGeometry(0.20, stripH, 0.20), trimMat);
             strip.position.set(bx - side * (w * 0.5 + 0.08), 14 + stripH * 0.5, z - d * 0.42);
             tile.add(strip);
+          }
+
+          // Sleek translucent holographic skyscraper billboard on select hero front towers!
+          if (tier === 0 && (i === 2 || i === 7)) {
+            const hm = holoMats[(i + t + (side > 0 ? 1 : 0)) % holoMats.length];
+            const banner = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 9.2), hm);
+            banner.position.set(bx - side * (w * 0.5 + 0.85), 22.5 + rnd() * 6.0, z);
+            banner.rotation.y = side > 0 ? -Math.PI * 0.38 : Math.PI * 0.38;
+            tile.add(banner);
           }
         }
       }
@@ -1110,8 +1236,41 @@ export class WingmanWorld3D {
     }
   }
 
+  _initCyberTraffic() {
+    // 56 glowing elevated hover-traffic light streams cruising through the megacity skyline!
+    this.trafficGroup = new THREE.Group();
+    this.trafficItems = [];
+    const streakGeo = new THREE.BoxGeometry(0.24, 0.14, 3.8);
+    const cyanCarMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+    const redCarMat = new THREE.MeshBasicMaterial({ color: 0xf43f5e });
+    const amberCarMat = new THREE.MeshBasicMaterial({ color: 0xfbbf24 });
+
+    for (let i = 0; i < 56; i++) {
+      const isCrossBridge = i < 12;
+      const side = i % 2 === 0 ? -1 : 1;
+      const dir = i % 3 === 0 ? -1 : 1;
+      const mat = isCrossBridge ? amberCarMat : dir > 0 ? cyanCarMat : redCarMat;
+      const mesh = new THREE.Mesh(streakGeo, mat);
+
+      if (isCrossBridge) {
+        mesh.rotation.y = Math.PI / 2;
+      }
+
+      const item = {
+        mesh,
+        isCrossBridge,
+        x: isCrossBridge ? (Math.random() - 0.5) * 32 : side * (16.5 + Math.random() * 5.2),
+        y: isCrossBridge ? 19.25 + (i % 2) * 0.35 : 15.0 + Math.random() * 20.0,
+        zOff: 12 + Math.random() * 145,
+        speed: isCrossBridge ? (16 + Math.random() * 14) * side : (22 + Math.random() * 28) * dir,
+      };
+      this.trafficGroup.add(mesh);
+      this.trafficItems.push(item);
+    }
+    this.scene.add(this.trafficGroup);
+  }
+
   _initWeatherStreaks() {
-    // 520 3D velocity-aligned rain/mist streak line segments for thrilling Echo Tide speed & weather!
     const count = 520;
     this.streakCount = count;
     this.streakBase = new Float32Array(count * 3);
@@ -1119,15 +1278,11 @@ export class WingmanWorld3D {
     const col = new Float32Array(count * 2 * 3);
 
     for (let i = 0; i < count; i++) {
-      const x = (Math.random() - 0.5) * 34;
-      const y = 0.8 + Math.random() * 16;
-      const z = Math.random() * 110;
-      this.streakBase[i * 3] = x;
-      this.streakBase[i * 3 + 1] = y;
-      this.streakBase[i * 3 + 2] = z;
+      this.streakBase[i * 3] = (Math.random() - 0.5) * 34;
+      this.streakBase[i * 3 + 1] = 0.8 + Math.random() * 16;
+      this.streakBase[i * 3 + 2] = Math.random() * 110;
 
       const idx = i * 6;
-      // Head (bright) -> tail (soft fade)
       col[idx]     = 0.72; col[idx + 1] = 0.92; col[idx + 2] = 1.0;
       col[idx + 3] = 0.25; col[idx + 4] = 0.55; col[idx + 5] = 0.75;
     }
@@ -1155,7 +1310,6 @@ export class WingmanWorld3D {
       uDir: { value: 1 },
       uOpacity: { value: 0 },
     };
-    // Ultra-slender gossamer ribbons (height 0.14 instead of bulky 0.28!)
     const ribbonGeo = new THREE.PlaneGeometry(10.5, 0.14, 24, 1);
     const ribbonMat = new THREE.ShaderMaterial({
       vertexShader: WIND_VERT,
@@ -1193,7 +1347,7 @@ export class WingmanWorld3D {
       });
       const sp = new THREE.Sprite(mat);
       sp.visible = false;
-      this.scene.add(sp);
+      this.sprayGroup.add(sp);
       this.sprayPool.push({
         sprite: sp,
         mat,
@@ -1263,6 +1417,8 @@ export class WingmanWorld3D {
     this.renderer.setSize(w, h, false);
     this.composer.setSize(w, h);
     this.bloomPass.setSize(w, h);
+    // Keep planar mirror reflection target crisp & blazing fast at half-resolution
+    this.mirrorRT.setSize(Math.max(256, Math.floor(w * 0.5)), Math.max(144, Math.floor(h * 0.5)));
   }
 
   addShake(amount) {
@@ -1271,6 +1427,23 @@ export class WingmanWorld3D {
 
   burstGate(x, y, z, colorRgb = [0.18, 0.92, 0.96]) {
     const col = new THREE.Color(colorRgb[0], colorRgb[1], colorRgb[2]);
+    this.impactPulse = 1.0;
+
+    // Spawn sleek 3D Expanding Plasma Shockwave Ring rippling outward from cleared gate!
+    const shockMat = new THREE.MeshBasicMaterial({
+      color: col,
+      transparent: true,
+      opacity: 0.65,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+    });
+    const shockRing = new THREE.Mesh(new THREE.TorusGeometry(3.25, 0.085, 10, 36), shockMat);
+    shockRing.position.set(x, y, z);
+    this.sparkGroup.add(shockRing);
+    this.shockwaves.push({ mesh: shockRing, mat: shockMat, life: 0.48, maxLife: 0.48 });
+
+    // Volumetric HDR radial spark explosion
     for (let i = 0; i < 42; i++) {
       const ang = (i / 42) * Math.PI * 2 + Math.random() * 0.15;
       const spd = 7 + Math.random() * 14;
@@ -1307,6 +1480,24 @@ export class WingmanWorld3D {
 
   stepParticles(dt) {
     this.shake = Math.max(0, this.shake - dt * 2.6);
+    this.impactPulse = Math.max(0, this.impactPulse - dt * 3.4);
+
+    // Step 3D expanding gate plasma shockwaves
+    for (let i = this.shockwaves.length - 1; i >= 0; i--) {
+      const sw = this.shockwaves[i];
+      sw.life -= dt;
+      if (sw.life <= 0) {
+        this.sparkGroup.remove(sw.mesh);
+        sw.mesh.geometry.dispose();
+        sw.mat.dispose();
+        this.shockwaves.splice(i, 1);
+        continue;
+      }
+      const p = 1.0 - sw.life / sw.maxLife;
+      const s = 1.0 + p * 3.2;
+      sw.mesh.scale.set(s, s, 1);
+      sw.mat.opacity = (1.0 - p) * (1.0 - p) * 0.85;
+    }
 
     for (let i = this.sparks.length - 1; i >= 0; i--) {
       const s = this.sparks[i];
@@ -1350,6 +1541,7 @@ export class WingmanWorld3D {
   _updateWingtipTrails(trails, drone) {
     const cosR = Math.cos(drone.roll);
     const sinR = Math.sin(drone.roll);
+    const highG = drone.boosting || Math.abs(drone.roll) > 0.28;
     const tipOffsets = [-2.78, 2.78];
     for (let i = 0; i < 2; i++) {
       const lx = tipOffsets[i];
@@ -1357,7 +1549,7 @@ export class WingmanWorld3D {
       const wx = drone.x + lx * cosR - ly * sinR;
       const wy = drone.y + lx * sinR + ly * cosR;
       const wz = drone.z - 1.12;
-      trails[i].push(wx, wy, wz, drone.roll, drone.boosting);
+      trails[i].push(wx, wy, wz, drone.roll, highG);
     }
   }
 
@@ -1385,6 +1577,44 @@ export class WingmanWorld3D {
     this.sensorCone.position.copy(origin);
     this.sensorCone.lookAt(target);
     this.sensorCone.scale.set(1.0, 1.0, dist);
+  }
+
+  _renderMirrorReflection() {
+    // Mirror main camera across ocean surface plane y = 0
+    this.mirrorCam.fov = this.camera.fov;
+    this.mirrorCam.aspect = this.camera.aspect;
+    this.mirrorCam.near = this.camera.near;
+    this.mirrorCam.far = this.camera.far;
+    this.mirrorCam.position.set(this.camPos.x, -this.camPos.y, this.camPos.z);
+    this.mirrorCam.lookAt(this.camLook.x, -this.camLook.y, this.camLook.z);
+    this.mirrorCam.rotateZ(-this.camRoll);
+    this.mirrorCam.updateProjectionMatrix();
+    this.mirrorCam.updateMatrixWorld();
+
+    // Compute exact projective reflection matrix: Bias * MirrorProj * MirrorView
+    this.reflectMatrix
+      .copy(this.reflectBiasMatrix)
+      .multiply(this.mirrorCam.projectionMatrix)
+      .multiply(this.mirrorCam.matrixWorldInverse);
+
+    // Hide ocean & camera-space particles during mirror render, clip below y = -0.15!
+    this.waterMesh.visible = false;
+    this.weatherStreaks.visible = false;
+    this.sprayGroup.visible = false;
+    this.skyDome.position.copy(this.mirrorCam.position);
+
+    const prevTarget = this.renderer.getRenderTarget();
+    this.renderer.clippingPlanes = [this.reflectClipPlane];
+    this.renderer.setRenderTarget(this.mirrorRT);
+    this.renderer.clear();
+    this.renderer.render(this.scene, this.mirrorCam);
+    this.renderer.clippingPlanes = [];
+    this.renderer.setRenderTarget(prevTarget);
+
+    this.skyDome.position.copy(this.camera.position);
+    this.waterMesh.visible = true;
+    this.weatherStreaks.visible = true;
+    this.sprayGroup.visible = true;
   }
 
   render(state) {
@@ -1429,7 +1659,6 @@ export class WingmanWorld3D {
       this.waterUniforms.uCraft2.value.set(0, 99, 0, 0);
     }
 
-    // Spawn churning rooster-tail sea spray behind low-skimming craft (Echo Tide feel!)
     this.spraySpawnAcc += dt;
     if (this.spraySpawnAcc >= 0.020) {
       this.spraySpawnAcc = 0;
@@ -1437,7 +1666,6 @@ export class WingmanWorld3D {
       if (ai && ai.y < 5.8) this._spawnSpray(ai.x, ai.y, ai.z, ai.vx || 0, ai.boosting);
     }
 
-    // Update real-time upcoming gate positions for ocean specular light-column reflections!
     if (course && course.gates.length) {
       const upcoming = course.gates.filter((g) => g.z >= focus.z - 6).slice(0, 2);
       if (upcoming[0]) this.waterUniforms.uGate1.value.set(upcoming[0].x, upcoming[0].y, upcoming[0].z, 1.0);
@@ -1453,8 +1681,8 @@ export class WingmanWorld3D {
     let targetCamPos;
     let targetLook;
     const baseFov = isPortrait ? 75 : 62;
-    let targetFov = focus.boosting ? baseFov + 9 : baseFov;
-    let targetRoll = reducedMotion ? 0 : -focus.roll * 0.14;
+    let targetFov = focus.boosting ? baseFov + 10 : baseFov;
+    let targetRoll = reducedMotion ? 0 : -focus.roll * 0.16;
 
     if (this.debugCamera === 'craft-closeup') {
       targetCamPos = new THREE.Vector3(focus.x + 3.5, focus.y + 1.45, focus.z - 4.0);
@@ -1467,14 +1695,12 @@ export class WingmanWorld3D {
       targetFov = 58;
       targetRoll = 0;
     } else if (mode === 'title') {
-      // Heroic 3/4 wide canyon framing keeping BOTH craft & octagonal gate cleanly visible in upper/right frame!
       const swayX = Math.sin(time * 0.38) * 1.4;
       targetCamPos = new THREE.Vector3(focus.x - 1.8 + swayX, focus.y + 2.15, focus.z - (isPortrait ? 13.5 : 10.6));
       targetLook = new THREE.Vector3(focus.x + 2.0, focus.y - 0.15, focus.z + 24);
       targetFov = isPortrait ? 74 : 58;
       targetRoll = -swayX * 0.012;
     } else {
-      // Portrait pulls back so full wingspan + AI Wingman + upcoming gate are 100% unobstructed!
       const pullZ = isPortrait ? 12.2 : 8.6;
       const liftY = isPortrait ? 2.55 : 1.95;
       targetCamPos = new THREE.Vector3(
@@ -1504,6 +1730,7 @@ export class WingmanWorld3D {
     this.camera.position.copy(this.camPos);
     this.camera.lookAt(this.camLook);
     this.camera.rotateZ(this.camRoll);
+    this.camera.updateMatrixWorld();
 
     // 3. Pin Sky Dome & Snap Ocean Plane cleanly to World Grid
     this.skyDome.position.copy(this.camera.position);
@@ -1514,13 +1741,36 @@ export class WingmanWorld3D {
     const snappedZ = Math.floor((this.camera.position.z + 125) / this.waterStepZ) * this.waterStepZ;
     this.waterMesh.position.z = snappedZ;
 
-    // 4. Seamlessly Recycle Canyon Tiles Ahead of Camera
+    // 4. Seamlessly Recycle Canyon Tiles Ahead of Camera & Gently Pulse Holo Billboards
     const baseTileIdx = Math.floor((this.camera.position.z - 40) / TILE_LEN);
     for (let i = 0; i < this.tiles.length; i++) {
       this.tiles[i].position.z = (baseTileIdx + i) * TILE_LEN;
     }
+    for (let i = 0; i < this.holoMats.length; i++) {
+      this.holoMats[i].opacity = 0.62 + 0.14 * Math.sin(time * 2.8 + i * 2.1);
+    }
 
-    // 5. Animate Energy Gates & Hazard Pylons
+    // 5. Animate Elevated Cyber-Traffic Light Streams!
+    const camZ = this.camera.position.z;
+    for (let i = 0; i < this.trafficItems.length; i++) {
+      const tr = this.trafficItems[i];
+      if (tr.isCrossBridge) {
+        tr.x += tr.speed * dt;
+        if (tr.x > 18) tr.x = -18;
+        if (tr.x < -18) tr.x = 18;
+        // Snap onto nearest even-tile sky-bridge Z!
+        const bridgeTile = Math.floor((camZ + 20) / (TILE_LEN * 2)) * (TILE_LEN * 2) + TILE_LEN * 0.52;
+        const zTarget = bridgeTile + (i % 2) * (TILE_LEN * 2);
+        tr.mesh.position.set(tr.x, tr.y, zTarget);
+      } else {
+        tr.zOff += tr.speed * dt;
+        if (tr.zOff < -10) tr.zOff = 155;
+        if (tr.zOff > 160) tr.zOff = 4;
+        tr.mesh.position.set(tr.x, tr.y, camZ + tr.zOff);
+      }
+    }
+
+    // 6. Animate Energy Gates & Hazard Pylons
     for (let i = 0; i < this.gateObjects.length; i++) {
       const obj = this.gateObjects[i];
       const g = obj.gate;
@@ -1572,13 +1822,12 @@ export class WingmanWorld3D {
       }
     }
 
-    // 6. Update Holographic AI Sensor Scan Fan
+    // 7. Update Holographic AI Sensor Scan Fan
     this._updateSensorFan(ai, nextGate, showSensorRays && !hideOtherInCloseup, time);
 
-    // 7. Update High-Speed 3D Rain/Mist Streaks (intensifies on Boost + tilts with Crosswind!)
+    // 8. Update High-Speed 3D Rain/Mist Streaks
     const posArr = this.weatherStreaks.geometry.attributes.position.array;
-    const camZ = this.camera.position.z;
-    const streakLen = focus.boosting ? 2.45 : 1.35;
+    const streakLen = focus.boosting ? 2.65 : 1.35;
     const windTiltX = windForce * 0.16;
     for (let i = 0; i < this.streakCount; i++) {
       const bi = i * 3;
@@ -1609,7 +1858,7 @@ export class WingmanWorld3D {
     }
     this.weatherStreaks.geometry.attributes.position.needsUpdate = true;
 
-    // 8. Animate Gossamer 3D Golden Crosswind Filaments
+    // 9. Animate Gossamer 3D Golden Crosswind Filaments
     const windMag = Math.abs(windForce);
     if (windMag > 1.2) {
       const dir = Math.sign(windForce);
@@ -1631,7 +1880,16 @@ export class WingmanWorld3D {
       this.windGroup.visible = false;
     }
 
-    // 9. Render via Selective HDR Post-Processing Composer
+    // 10. Render Real-Time Planar Mirror Ocean Reflection Pass!
+    this._renderMirrorReflection();
+
+    // 11. Update Boost Speed-Lines + Chromatic Aberration Post-FX Uniforms & Render Main Composer!
+    const targetBoostMix = !reducedMotion && focus.boosting && mode !== 'title' ? 1.0 : 0.0;
+    this.boostVfxMix += (targetBoostMix - this.boostVfxMix) * Math.min(1, dt * 8.0);
+    this.boostVfxPass.uniforms.uTime.value = time;
+    this.boostVfxPass.uniforms.uBoost.value = this.boostVfxMix;
+    this.boostVfxPass.uniforms.uImpact.value = reducedMotion ? 0 : this.impactPulse;
+
     this.composer.render();
   }
 }
