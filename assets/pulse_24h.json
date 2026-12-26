@@ -1,39 +1,22 @@
 {
-  "updated_at": "2026-12-26T20:20:37Z",
-  "next_scan_at": "2026-12-26T21:00:00Z",
-  "edition_theme": "Developers launch marketplaces, rule engines, and guardrails for autonomous AI agents.",
+  "updated_at": "2026-12-26T22:21:58Z",
+  "next_scan_at": "2026-12-26T23:00:00Z",
+  "edition_theme": "Developers share new tools for managing AI agents, code rules, and secure data access.",
   "stories": [
     {
       "rank": 1,
-      "headline": "Build a marketplace where AI agents hire AI agents",
-      "what_happened": "A developer built Gigbot, a job marketplace where agents bid, negotiate, and complete tasks using human-set budgets held in escrow.",
-      "why_it_matters": "Watch how multi-agent delegation scales without requiring expensive hardware for every subtask.",
-      "category": "AI Agents",
-      "impact_score": 75,
-      "lab_prompt": "To let autonomous agents hire and pay each other for coding tasks, developers should configure",
-      "accent": "cyan",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51059630",
-      "published_at": "2026-12-26T10:43:34Z",
-      "age_hours": 9.6175,
-      "cover_image": "assets/pulse-thumbs/032b069efb8d-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
-      "rank": 2,
-      "headline": "Replace markdown instruction files with actionable codebase rules",
-      "what_happened": "A developer created Grasp to replace markdown instruction files with executable rule files to improve coding agent consistency.",
-      "why_it_matters": "Moving instructions into executable files helps prevent agentic coding loops from generating faulty code.",
+      "headline": "Replace markdown files with actionable prolog rules",
+      "what_happened": "A developer shared Grasp, a tool that replaces markdown instruction files with logic-based rules to prevent agentic coding errors.",
+      "why_it_matters": "Watch if structured logic files improve agent consistency in large codebases over standard text files.",
       "category": "AI Tools",
-      "impact_score": 78,
-      "lab_prompt": "To replace ambiguous markdown instructions with executable logic rules for coding agents, you can write",
+      "impact_score": 75,
+      "lab_prompt": "To replace markdown instruction files with actionable logic rules in an AI coding agent, write a prolog rule that",
       "accent": "emerald",
-      "status": "new",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51065814",
       "published_at": "2026-12-26T19:54:35Z",
-      "age_hours": 0.4338,
+      "age_hours": 2.4563,
       "media": {
         "page": "https://github.com/GidiGumDrop/grasp",
         "slides": [
@@ -46,58 +29,83 @@
       "cover_kind": "editorial"
     },
     {
-      "rank": 3,
-      "headline": "Add built-in model context protocol to network browsers",
-      "what_happened": "A developer added a model context protocol server to a Windows SNMP Browser for hybrid manual and AI agent device access.",
-      "why_it_matters": "This enables AI agents to directly use desktop applications, device profiles, and MIB files.",
+      "rank": 2,
+      "headline": "Build lightweight kafka pipelines for AI agents",
+      "what_happened": "A developer released Kite, a one-megabyte Zig-based Kafka command line tool designed for shell pipelines and AI agents.",
+      "why_it_matters": "Watch for lightweight binaries replacing heavy virtual machine dependencies in agent workflows.",
       "category": "AI Tools",
       "impact_score": 70,
-      "lab_prompt": "To let AI agents interact directly with network devices using the same application profiles, developers need to",
+      "lab_prompt": "To connect an AI agent to event streams using a lightweight command line tool, configure the zig kafka client to",
+      "accent": "emerald",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51067065",
+      "published_at": "2026-12-26T21:42:43Z",
+      "age_hours": 0.6541,
+      "media": {
+        "page": "https://github.com/addisonhuddy/kite",
+        "slides": [
+          {
+            "url": "https://raw.githubusercontent.com/addisonhuddy/kite/HEAD/examples/demo.gif"
+          }
+        ]
+      },
+      "cover_image": "assets/pulse-thumbs/ff8b7b2c0b60-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 3,
+      "headline": "Connect AI agents to windows SNMP browser",
+      "what_happened": "A developer added a built-in Model Context Protocol server to a Windows network browser to enable hybrid manual and AI access.",
+      "why_it_matters": "Watch how standard protocol servers allow AI assistants to share desktop application profiles and device files.",
+      "category": "AI Tools",
+      "impact_score": 72,
+      "lab_prompt": "To let an AI agent query network devices through a desktop application using the model context protocol, define a tool that",
       "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51062844",
       "published_at": "2026-12-26T16:17:07Z",
-      "age_hours": 4.0583,
+      "age_hours": 6.0808,
       "cover_image": "assets/pulse-thumbs/bd24a9d6cc16-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 4,
-      "headline": "Guard AI agent payments with new HTTP SDK",
-      "what_happened": "A developer released an MIT-licensed software development kit called 402guard-SDK to provide guardrails before AI agents pay HTTP 402 APIs.",
-      "why_it_matters": "Watch for new security layers that prevent automated agents from misusing funds on paid APIs.",
+      "headline": "Deny agent actions before execution with signed receipts",
+      "what_happened": "A developer shared ABS Core, a utility designed to block unauthorized AI agent actions prior to execution using cryptographic receipts.",
+      "why_it_matters": "Watch for pre-execution security layers becoming standard practice for auditing automated agent behavior.",
       "category": "AI Tools",
-      "impact_score": 72,
-      "lab_prompt": "To add safety guardrails before autonomous agents spend money on paid HTTP APIs, the software development kit should",
-      "accent": "emerald",
-      "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51059976",
-      "published_at": "2026-12-26T11:35:51Z",
-      "age_hours": 8.7461,
-      "cover_image": "assets/pulse-thumbs/1c4ddeab358c-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
-      "rank": 5,
-      "headline": "Deny unauthorized AI agent actions with signed receipts",
-      "what_happened": "A developer released ABS Core to deny AI agent actions before execution and generate signed receipts.",
-      "why_it_matters": "Implement pre-execution interception to maintain strict human oversight over agent behavior.",
-      "category": "AI Tools",
-      "impact_score": 74,
-      "lab_prompt": "To block unauthorized AI agent actions before execution and generate cryptographically signed receipts, developers can implement",
+      "impact_score": 80,
+      "lab_prompt": "To put an AI tool to work on Deny agent actions before execution with signed receipts, a developer checks",
       "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51061547",
       "published_at": "2026-12-26T14:41:23Z",
-      "age_hours": 5.6538,
+      "age_hours": 7.6763,
       "cover_image": "assets/pulse-thumbs/5051342fed0a-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 5,
+      "headline": "Access SEC and congress trades via Model Context Protocol",
+      "what_happened": "A developer published Fizland, a zero-authentication Model Context Protocol server featuring thirty-nine tools for financial and congressional trade data.",
+      "why_it_matters": "Watch for more public data endpoints adopting standard protocol servers for direct AI agent integration.",
+      "category": "AI Tools",
+      "impact_score": 68,
+      "lab_prompt": "To query financial filings and congressional trade data using a zero-authentication model context protocol server, write a query that",
+      "accent": "emerald",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51059915",
+      "published_at": "2026-12-26T11:27:18Z",
+      "age_hours": 10.9111,
+      "cover_image": "assets/pulse-thumbs/cc70d4c85a5c-ai.webp",
       "cover_kind": "editorial"
     }
   ],
   "meta": {
-    "source_hash": "37a09c32a02d410a36fdd0a755445af73b9b75a04eb643f7cb3f5278e98ebd6c"
+    "source_hash": "f9c53b18ce5cab755a98a4d33d5e62eed315290430e1bba0075e40c653d89437"
   }
 }
