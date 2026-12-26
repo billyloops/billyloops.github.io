@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-26T01:46:26Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Run offline wikipedia search with apple and gemma models",
+          "what_happened": "A developer released Atlas, an on-device iOS app storing one million Wikipedia articles locally. It runs fully offline using Apple Foundation Models or Gemma without tracking.",
+          "why_it_matters": "Watch for more mobile apps bundling local vector databases directly with on-device LLMs for complete offline privacy.",
+          "source_name": "Show HN",
+          "lab_prompt": "Write a swift function that queries a local sqlite database containing one million wikipedia articles",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=51054102",
+          "published_at": "2026-12-25T21:23:34Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Compile ruby code to native binaries using ai",
+          "what_happened": "A developer shared Zr, a self-hosting Ruby compiler written in Ruby with AI assistance. It generates arm64 assembly and Mach-O binaries directly from Ruby source code.",
+          "why_it_matters": "Developers can now explore AI-generated systems software that compiles code independently without relying on external C toolchains.",
+          "source_name": "Show HN",
+          "lab_prompt": "Create a simple ruby method that parses a syntax tree and outputs valid arm64 assembly",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=51054032",
+          "published_at": "2026-12-25T21:17:37Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Monitor servers locally with a rust tool",
+          "what_happened": "A creator published Lightkeeper, an information-dense server monitoring tool written in Rust with built-in MCP support and a Qt QML graphical interface.",
+          "why_it_matters": "Watch for how Model Context Protocol integrations change how custom desktop management tools query and display logs.",
+          "source_name": "Show HN",
+          "lab_prompt": "Configure a rust server monitoring daemon to expose system metrics via model context protocol",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=51048980",
+          "published_at": "2026-12-25T12:50:20Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Swift Native – iOS and Android apps in Swift with hot reload",
+          "what_happened": "Small PoC of SwiftUI-like framework running on iOS and Android using Fabric, React Native's renderer, with Hot reload.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Show HN",
+          "lab_prompt": "As teams respond to Swift Native – iOS and Android apps in Swift with hot reload, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 69,
+          "source_url": "https://news.ycombinator.com/item?id=51049676",
+          "published_at": "2026-12-25T14:02:29Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Swap clothes in browser using private ai models",
+          "what_happened": "A developer shared Clothes Swap, a browser-based application designed for private, on-device AI clothing substitution.",
+          "why_it_matters": "Developers can test how client-side execution models handle resource-intensive image manipulation entirely inside web browsers.",
+          "source_name": "Show HN",
+          "lab_prompt": "Write a javascript snippet using webassembly to execute an on-device image manipulation model for",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 60,
+          "source_url": "https://news.ycombinator.com/item?id=51051442",
+          "published_at": "2026-12-25T17:09:24Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-26T00:31:43Z",
       "stories": [
         {
@@ -36,6 +106,14 @@
           "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
           "source_name": "TechCrunch",
           "lab_prompt": "As teams respond to 2026 was the year AI pace-quitting became a thing, developers watch",
+          "media": {
+            "page": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
+            "slides": [
+              {
+                "url": "https://techcrunch.com/wp-content/uploads/2026/12/nick-fewings-GpplHQ-fyvA-unsplash.jpg?resize=1200,800"
+              }
+            ]
+          },
           "category": "AI Industry",
           "accent": "amber",
           "impact_score": 66,
@@ -62,6 +140,14 @@
           "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
           "source_name": "The Verge",
           "lab_prompt": "As teams respond to jensen Huang and the dark side of the founder myth, developers watch",
+          "media": {
+            "page": "https://www.theverge.com/ai-artificial-intelligence/1057707/jensen-huang-founder-myth",
+            "slides": [
+              {
+                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/JENSEN.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
+              }
+            ]
+          },
           "category": "AI Industry",
           "accent": "amber",
           "impact_score": 66,
@@ -10585,76 +10671,6 @@
           "impact_score": 70,
           "source_url": "https://news.ycombinator.com/item?id=50980645",
           "published_at": "2026-12-20T19:30:58Z"
-        },
-        {
-          "rank": 3,
-          "headline": "You can tell",
-          "what_happened": "Comments.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "As teams respond to you can tell, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://asciipr0n.com/bonnie/art.html",
-          "published_at": "2026-12-20T14:37:38Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Built it, own it",
-          "what_happened": "Comments.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "As teams respond to built it, own it, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://carette.xyz/posts/one_project_all_responsible/",
-          "published_at": "2026-12-20T14:33:42Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Is this a pigeon? (×300)",
-          "what_happened": "Comments.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "As teams respond to is this a pigeon? (×300), developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://johnlian.net/posts/wingdex/",
-          "published_at": "2026-12-20T02:30:47Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-20T20:32:32Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: Xibe – a coding agent that starts in 47ms and uses just 21MB RAM",
-          "what_happened": "Hi HN!",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on a coding agent that starts in 47ms and uses just 21MB RAM, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50973935",
-          "published_at": "2026-12-20T06:11:45Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Show HN: Self-hosted alternative to Muse and Claude Cowork",
-          "what_happened": "Show HN: Self-hosted alternative to Muse and Claude Cowork.",
-          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
-          "source_name": "Show HN",
-          "lab_prompt": "When a language model handles show HN: Self-hosted alternative to Muse and Claude Cowork, the next token depends on",
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50977707",
-          "published_at": "2026-12-20T15:12:17Z"
         },
         {
           "rank": 3,

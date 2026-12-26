@@ -1,111 +1,129 @@
 {
-  "updated_at": "2026-12-26T00:31:43Z",
-  "next_scan_at": "2026-12-26T01:00:00Z",
-  "edition_theme": "Today's scan covers local open-weight AI models and offline iPhone tools built for on-device search.",
+  "updated_at": "2026-12-26T01:46:26Z",
+  "next_scan_at": "2026-12-26T02:00:00Z",
+  "edition_theme": "Today's scan covers on-device AI apps, offline tools, and AI-built compilers.",
   "stories": [
     {
       "rank": 1,
-      "headline": "Edit open-weight language models without using refusal vectors",
-      "what_happened": "A Show HN project called Rogue enables editing open-weight language models without relying on a refusal vector.",
-      "why_it_matters": "Watch whether this approach changes how developers fine-tune model safety boundaries.",
-      "category": "AI Tools",
-      "impact_score": 72,
-      "lab_prompt": "To modify an open-weight language model without triggering traditional safety refusal vectors, a developer can",
-      "accent": "emerald",
-      "status": "new",
-      "source_name": "Hacker News",
-      "source_url": "https://news.ycombinator.com/item?id=51051890",
-      "published_at": "2026-12-25T17:48:18Z",
-      "age_hours": 6.7236,
-      "cover_image": "assets/pulse-thumbs/6e7ccd970710-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
-      "rank": 2,
-      "headline": "Run offline Wikipedia search with on-device AI models",
-      "what_happened": "A developer shared Atlas, an offline iOS app pairing one million Wikipedia articles with local models like Gemma 4.",
-      "why_it_matters": "Watch how local retrieval agents perform when running entirely without cloud access or tracking.",
+      "headline": "Run offline wikipedia search with apple and gemma models",
+      "what_happened": "A developer released Atlas, an on-device iOS app storing one million Wikipedia articles locally. It runs fully offline using Apple Foundation Models or Gemma without tracking.",
+      "why_it_matters": "Watch for more mobile apps bundling local vector databases directly with on-device LLMs for complete offline privacy.",
       "category": "AI Tools",
       "impact_score": 75,
-      "lab_prompt": "When building an offline assistant that queries one million local Wikipedia articles using an on-device",
+      "lab_prompt": "Write a swift function that queries a local sqlite database containing one million wikipedia articles",
       "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51054102",
       "published_at": "2026-12-25T21:23:34Z",
-      "age_hours": 3.1358,
+      "age_hours": 4.3811,
       "cover_image": "assets/pulse-thumbs/0a8307fe0d24-ai.webp",
       "cover_kind": "editorial"
     },
     {
-      "rank": 3,
-      "category": "AI Industry",
-      "headline": "2026 was the year AI pace-quitting became a thing",
-      "what_happened": "2026 was the year AI pace-quitting became a thing.",
-      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 66,
-      "lab_prompt": "As teams respond to 2026 was the year AI pace-quitting became a thing, developers watch",
-      "accent": "amber",
+      "rank": 2,
+      "headline": "Compile ruby code to native binaries using ai",
+      "what_happened": "A developer shared Zr, a self-hosting Ruby compiler written in Ruby with AI assistance. It generates arm64 assembly and Mach-O binaries directly from Ruby source code.",
+      "why_it_matters": "Developers can now explore AI-generated systems software that compiles code independently without relying on external C toolchains.",
+      "category": "AI Tools",
+      "impact_score": 70,
+      "lab_prompt": "Create a simple ruby method that parses a syntax tree and outputs valid arm64 assembly",
+      "accent": "emerald",
       "status": "new",
-      "source_name": "TechCrunch",
-      "source_url": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
-      "published_at": "2026-12-25T23:25:29Z",
-      "age_hours": 1.1038,
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51054032",
+      "published_at": "2026-12-25T21:17:37Z",
+      "age_hours": 4.4802,
+      "cover_image": "assets/pulse-thumbs/e2b2e0455216-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 3,
+      "headline": "Monitor servers locally with a rust tool",
+      "what_happened": "A creator published Lightkeeper, an information-dense server monitoring tool written in Rust with built-in MCP support and a Qt QML graphical interface.",
+      "why_it_matters": "Watch for how Model Context Protocol integrations change how custom desktop management tools query and display logs.",
+      "category": "AI Tools",
+      "impact_score": 65,
+      "lab_prompt": "Configure a rust server monitoring daemon to expose system metrics via model context protocol",
+      "accent": "emerald",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51048980",
+      "published_at": "2026-12-25T12:50:20Z",
+      "age_hours": 12.935,
       "media": {
-        "page": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
+        "page": "https://github.com/kalaksi/lightkeeper/",
         "slides": [
           {
-            "url": "https://techcrunch.com/wp-content/uploads/2026/12/nick-fewings-GpplHQ-fyvA-unsplash.jpg?resize=1200,800"
+            "url": "https://raw.githubusercontent.com/kalaksi/lightkeeper/HEAD/doc/images/lightkeeper-overview.png"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/kalaksi/lightkeeper/HEAD/doc/images/lightkeeper-file-browser.png"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/kalaksi/lightkeeper/HEAD/doc/images/lightkeeper-charts.png"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/kalaksi/lightkeeper/HEAD/doc/images/lightkeeper-log-viewer.png"
           }
         ]
       },
-      "cover_image": "assets/pulse-thumbs/a8120882957d-ai.webp",
+      "cover_image": "assets/pulse-thumbs/b7b2839fdfbd-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 4,
-      "category": "AI Models",
-      "headline": "The Grug Brained AI-Developer: An LLM appendix",
-      "what_happened": "Comments.",
-      "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
-      "impact_score": 66,
-      "lab_prompt": "When a language model handles the Grug Brained AI-Developer: An LLM appendix, the next token depends on",
-      "accent": "cobalt",
+      "category": "AI Industry",
+      "headline": "Swift Native – iOS and Android apps in Swift with hot reload",
+      "what_happened": "Small PoC of SwiftUI-like framework running on iOS and Android using Fabric, React Native's renderer, with Hot reload.",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "impact_score": 69,
+      "lab_prompt": "As teams respond to Swift Native – iOS and Android apps in Swift with hot reload, developers watch",
+      "accent": "amber",
       "status": "new",
-      "source_name": "Lobsters AI",
-      "source_url": "https://blog.remote-mcp.com/p/the-grug-brained-ai-developer-an-e3a",
-      "published_at": "2026-12-25T15:10:08Z",
-      "age_hours": 9.3597,
-      "cover_image": "assets/pulse-thumbs/2f7888b38015-ai.webp",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51049676",
+      "published_at": "2026-12-25T14:02:29Z",
+      "age_hours": 11.7325,
+      "media": {
+        "page": "https://github.com/cl3m/swift-native",
+        "slides": [
+          {
+            "url": "https://raw.githubusercontent.com/cl3m/swift-native/HEAD/docs/ios-form.png"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/cl3m/swift-native/HEAD/docs/ios-chart.png"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/cl3m/swift-native/HEAD/docs/android-form.png"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/cl3m/swift-native/HEAD/docs/android-sheet.png"
+          }
+        ]
+      },
+      "cover_image": "assets/pulse-thumbs/b910fec336b0-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 5,
-      "category": "AI Industry",
-      "headline": "Jensen Huang and the dark side of the founder myth",
-      "what_happened": "It was such a transparently bad idea to put Jensen Huang back in charge of Nvidia that I was amused that anyone would advocate for it, and surprised the board actually did it.",
-      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 66,
-      "lab_prompt": "As teams respond to jensen Huang and the dark side of the founder myth, developers watch",
-      "accent": "amber",
+      "headline": "Swap clothes in browser using private ai models",
+      "what_happened": "A developer shared Clothes Swap, a browser-based application designed for private, on-device AI clothing substitution.",
+      "why_it_matters": "Developers can test how client-side execution models handle resource-intensive image manipulation entirely inside web browsers.",
+      "category": "AI Tools",
+      "impact_score": 60,
+      "lab_prompt": "Write a javascript snippet using webassembly to execute an on-device image manipulation model for",
+      "accent": "emerald",
       "status": "new",
-      "source_name": "The Verge",
-      "source_url": "https://www.theverge.com/ai-artificial-intelligence/1057707/jensen-huang-founder-myth",
-      "published_at": "2026-12-25T12:00:00Z",
-      "age_hours": 12.5286,
-      "media": {
-        "page": "https://www.theverge.com/ai-artificial-intelligence/1057707/jensen-huang-founder-myth",
-        "slides": [
-          {
-            "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/JENSEN.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
-          }
-        ]
-      },
-      "cover_image": "assets/pulse-thumbs/c1091c55604d-ai.webp",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51051442",
+      "published_at": "2026-12-25T17:09:24Z",
+      "age_hours": 8.6172,
+      "cover_image": "assets/pulse-thumbs/169ec033e2ee-ai.webp",
       "cover_kind": "editorial"
     }
   ],
   "meta": {
-    "source_hash": "0a870755145caa598a5b229bba1f418de1c533b6c612e6b0ac289b7800e1330c"
+    "source_hash": "5719d9ae7d6cd14a70638c2cacd46623c69c668a9edd127cb15943e130916028"
   }
 }
