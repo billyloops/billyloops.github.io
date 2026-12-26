@@ -14,12 +14,18 @@ export function initMixer({ by, read, write, audio, notify }) {
   vol.value = lastLevel;
   music.checked = fx.checked = false;
 
+  function notifySync() {
+    if (typeof CustomEvent === 'function' && typeof fx?.dispatchEvent === 'function') {
+      fx.dispatchEvent(new CustomEvent('mixer-sync'));
+    }
+  }
   function display(label, message, active = false) {
     playing = active;
     sound.setAttribute('aria-pressed', String(active));
     sound.lastElementChild.textContent = label;
     sound.title = message;
     info.textContent = message;
+    notifySync();
   }
   function blocked() {
     revision++;
