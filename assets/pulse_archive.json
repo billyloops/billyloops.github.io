@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-26T05:30:12Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Build offline iPhone apps using local Wikipedia and models",
+          "what_happened": "A developer shared Atlas, an offline iOS app storing one million Wikipedia articles alongside on-device Apple Foundation Models or Gemma 4.",
+          "why_it_matters": "Watch for how local RAG architectures handle offline retrieval on mobile hardware.",
+          "source_name": "Show HN",
+          "lab_prompt": "Build an offline iOS app that queries local Wikipedia articles using an on-device language model",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=51054102",
+          "published_at": "2026-12-25T21:23:34Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Run private clothes swapping locally in the browser",
+          "what_happened": "A Show HN post introduced a browser-based tool for AI clothes swapping that operates entirely on-device for privacy.",
+          "why_it_matters": "Expect more client-side media manipulation tools running directly in web browsers without cloud calls.",
+          "source_name": "Show HN",
+          "lab_prompt": "Create a browser-based image processing tool that performs private clothes swapping locally using",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=51051442",
+          "published_at": "2026-12-25T17:09:24Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Test cross-platform Swift native apps with hot reload",
+          "what_happened": "A developer shared a proof-of-concept Swift-native framework for iOS and Android built using Claude Code and React Native's renderer.",
+          "why_it_matters": "Watch whether AI-generated cross-platform frameworks can achieve true feature parity with native tools.",
+          "source_name": "Show HN",
+          "lab_prompt": "Develop a cross-platform mobile app framework supporting hot reload and written entirely in",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=51049676",
+          "published_at": "2026-12-25T14:02:29Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Compile Ruby to native binaries using a Ruby compiler",
+          "what_happened": "A developer shared Zr, a self-hosting Ruby compiler built with AI that compiles Ruby code directly to native arm64 binaries.",
+          "why_it_matters": "Watch how developers use AI to build niche, self-hosting compilers without relying on C toolchains.",
+          "source_name": "Show HN",
+          "lab_prompt": "Write a self-hosting compiler in Ruby that translates source code directly into native arm64",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=51054032",
+          "published_at": "2026-12-25T21:17:37Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Scan Bun codebase for priority bugs using codeverify.dev",
+          "what_happened": "A developer reported that codeverify.dev detected multiple priority bugs in Bun after an AI-built code audit costing seven dollars.",
+          "why_it_matters": "Watch how automated verification tools scale down the cost of finding critical software bugs.",
+          "source_name": "Show HN",
+          "lab_prompt": "Analyze a software repository for high priority bugs using an automated code verification tool that",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=51052289",
+          "published_at": "2026-12-25T18:25:21Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-26T02:34:49Z",
       "stories": [
         {
@@ -62,6 +132,23 @@
           "why_it_matters": "Developers can test if AI-generated cross-platform frameworks rival native feature parity.",
           "source_name": "Show HN",
           "lab_prompt": "Create a SwiftUI-style component renderer that targets both iOS and Android via React Native by",
+          "media": {
+            "page": "https://github.com/cl3m/swift-native",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/cl3m/swift-native/HEAD/docs/ios-form.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/cl3m/swift-native/HEAD/docs/ios-chart.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/cl3m/swift-native/HEAD/docs/android-form.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/cl3m/swift-native/HEAD/docs/android-sheet.png"
+              }
+            ]
+          },
           "category": "AI Agents",
           "accent": "cyan",
           "impact_score": 70,
@@ -10622,76 +10709,6 @@
           "impact_score": 67,
           "source_url": "https://news.ycombinator.com/item?id=50982591",
           "published_at": "2026-12-20T22:30:27Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Show HN: Motionscript – open-source motion graphics for humans and AI agents",
-          "what_happened": "Motionscript is an open source engine for building powerful 2D and 3D motion graphics while providing a visual editor for humans and agents alike to work on it.",
-          "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on open-source motion graphics for humans and AI agents, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50980645",
-          "published_at": "2026-12-20T19:30:58Z"
-        },
-        {
-          "rank": 3,
-          "headline": "You can tell",
-          "what_happened": "Comments.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "As teams respond to you can tell, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://asciipr0n.com/bonnie/art.html",
-          "published_at": "2026-12-20T14:37:38Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Built it, own it",
-          "what_happened": "Comments.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "As teams respond to built it, own it, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://carette.xyz/posts/one_project_all_responsible/",
-          "published_at": "2026-12-20T14:33:42Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Is this a pigeon? (×300)",
-          "what_happened": "Comments.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "As teams respond to is this a pigeon? (×300), developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://johnlian.net/posts/wingdex/",
-          "published_at": "2026-12-20T02:30:47Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-20T22:31:27Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: Self-hosted alternative to Muse and Claude Cowork",
-          "what_happened": "Show HN: Self-hosted alternative to Muse and Claude Cowork.",
-          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
-          "source_name": "Show HN",
-          "lab_prompt": "When a language model handles show HN: Self-hosted alternative to Muse and Claude Cowork, the next token depends on",
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50977707",
-          "published_at": "2026-12-20T15:12:17Z"
         },
         {
           "rank": 2,
