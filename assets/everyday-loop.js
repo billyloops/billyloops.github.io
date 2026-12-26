@@ -92,20 +92,33 @@ function escapeRegExp(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
-export function localDateISO(now = new Date()) {
-  const y = now.getFullYear();
-  const m = String(now.getMonth() + 1).padStart(2, '0');
-  const d = String(now.getDate()).padStart(2, '0');
-  return `${y}-${m}-${d}`;
+export function localDateISO(now) {
+  if (!now && typeof globalThis.Temporal?.Now?.plainDateISO === 'function') {
+    return globalThis.Temporal.Now.plainDateISO().toString();
+  }
+  const d = now ?? new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
 }
 
-export function previousLocalDateISO(now = new Date()) {
-  return localDateISO(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1));
+export function previousLocalDateISO(now) {
+  if (!now && typeof globalThis.Temporal?.Now?.plainDateISO === 'function') {
+    return globalThis.Temporal.Now.plainDateISO().subtract({ days: 1 }).toString();
+  }
+  const d = now ?? new Date();
+  return localDateISO(new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1));
 }
 
-export function dayOfYear(now = new Date()) {
-  const start = new Date(now.getFullYear(), 0, 0);
-  return Math.floor((now - start) / 86400000);
+export function dayOfYear(now) {
+  if (!now && typeof globalThis.Temporal?.Now?.plainDateISO === 'function') {
+    return globalThis.Temporal.Now.plainDateISO().dayOfYear;
+  }
+  const d = now ?? new Date();
+  const utcDay = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+  const utcStart = Date.UTC(d.getFullYear(), 0, 0);
+  return Math.floor((utcDay - utcStart) / 86400000);
 }
 
 export function effectiveStreakCount(state, now = new Date()) {
@@ -171,6 +184,14 @@ export function annotateJargonHtml(text, map) {
 const READY_REAL_IMAGES = new Set([
   'assets/challenges/day1-cafe-real.webp',
   'assets/challenges/day1-cafe-ai.webp',
+  'assets/challenges/day4-bookstore-real.webp',
+  'assets/challenges/day4-bookstore-ai.webp',
+  'assets/challenges/day6-bbq-real.webp',
+  'assets/challenges/day6-bbq-ai.webp',
+  'assets/challenges/day8-bakery-real.webp',
+  'assets/challenges/day8-bakery-ai.webp',
+  'assets/challenges/day9-market-real.webp',
+  'assets/challenges/day9-market-ai.webp',
 ]);
 
 export function hasBothRealPhotos(ch, readySet = READY_REAL_IMAGES) {
@@ -179,35 +200,66 @@ export function hasBothRealPhotos(ch, readySet = READY_REAL_IMAGES) {
   return Boolean(a && b && readySet.has(a) && readySet.has(b));
 }
 
-export function pickDailyChallenges(list, { now = new Date(), challengeRef = null, readyImages = READY_REAL_IMAGES } = {}) {
-  if (!Array.isArray(list) || !list.length) {
-    return { realChallenge: null, hallChallenge: null, defaultMode: 'real_or_ai' };
-  }
+export function isValidHallucinationChallenge(ch) {
+  if (!ch || typeof ch !== 'object') return false;
+  if (ch.type && ch.type !== 'hallucination_hunter') return false;
+  if (typeof ch.title !== 'string' || !ch.title.trim()) return false;
+  if (!Array.isArray(ch.statements) || ch.statements.length !== 4) return false;
+  if (ch.statements.some((s) => typeof s !== 'string' || !s.trim())) return false;
+  const idx = Number(ch.hallucination_index);
+  return Number.isInteger(idx) && idx >= 0 && idx < 4;
+}
+
+export function pickDailyChallenges(
+  list,
+  { now = new Date(), challengeRef = null, dailyLoopDate = null, dailyChallenge = null, readyImages = READY_REAL_IMAGES } = {}
+) {
+  const safeList = Array.isArray(list) ? list : [];
   const today = localDateISO(now);
   const doy = dayOfYear(now);
-  const byRef =
-    challengeRef?.id && typeof challengeRef.id === 'string'
-      ? list.find((c) => c.id === challengeRef.id) || null
-      : null;
-  const todays = byRef || list.find((c) => c.id === today) || list[doy % list.length] || list[0];
+  const dailyIsForToday = !dailyLoopDate || dailyLoopDate === today;
+  const freshDailyHall = dailyIsForToday && isValidHallucinationChallenge(dailyChallenge) ? dailyChallenge : null;
 
-  const realPool = list.filter((c) => c.type === 'real_or_ai');
-  const hallPool = list.filter((c) => c.type === 'hallucination_hunter');
+  if (!safeList.length) {
+    return {
+      realChallenge: null,
+      hallChallenge: freshDailyHall,
+      defaultMode: freshDailyHall ? 'hallucination_hunter' : 'real_or_ai',
+    };
+  }
 
+  const realPool = safeList.filter((c) => c.type === 'real_or_ai');
+  const hallPool = safeList.filter((c) => c.type === 'hallucination_hunter');
   const readyReal = realPool.filter((c) => hasBothRealPhotos(c, readyImages));
+  const readyPool = safeList.filter((c) => c.type !== 'real_or_ai' || hasBothRealPhotos(c, readyImages));
+  const activePool = readyPool.length ? readyPool : safeList;
+
+  const activeRef = dailyIsForToday ? challengeRef : null;
+  let byRef = null;
+  if (activeRef?.id && typeof activeRef.id === 'string') {
+    if (freshDailyHall && (activeRef.id === freshDailyHall.id || activeRef.id === today)) {
+      byRef = freshDailyHall;
+    } else {
+      byRef = safeList.find((c) => c.id === activeRef.id) || null;
+    }
+  }
+
+  const exactToday = safeList.find((c) => c.id === today) || null;
+  const fallbackReal = readyReal.length ? readyReal[doy % readyReal.length] : realPool[0] || null;
+  const fallbackHall = hallPool.length ? hallPool[doy % hallPool.length] : null;
+  const rotatedToday =
+    doy % 2 === 0
+      ? (readyReal.length ? fallbackReal : fallbackHall) || activePool[doy % activePool.length] || safeList[0]
+      : fallbackHall || fallbackReal || activePool[doy % activePool.length] || safeList[0];
+
+  const todays = byRef || exactToday || rotatedToday;
+
   const todayRealReady = todays.type === 'real_or_ai' && hasBothRealPhotos(todays, readyImages);
-  const realChallenge =
-    (todayRealReady ? todays : null) ||
-    (readyReal.length ? readyReal[doy % readyReal.length] : null) ||
-    realPool[0] ||
-    null;
+  const realChallenge = (todayRealReady ? todays : null) || fallbackReal;
 
   const hallChallenge =
-    todays.type === 'hallucination_hunter'
-      ? todays
-      : hallPool.length
-        ? hallPool[doy % hallPool.length]
-        : null;
+    freshDailyHall ||
+    (todays.type === 'hallucination_hunter' ? todays : fallbackHall);
 
   let defaultMode = 'real_or_ai';
   if (todays.type === 'hallucination_hunter' && hallChallenge) {
@@ -1252,17 +1304,26 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
 
   let loadedChallengesList = [];
   let dailyChallengeRef = null;
+  let dailyLoopDate = null;
+  let dailyGeneratedChallenge = null;
 
   function applyChallengeSelection() {
-    if (!loadedChallengesList.length) return;
+    if (!loadedChallengesList.length && !dailyGeneratedChallenge) return;
     const { realChallenge, hallChallenge, defaultMode } = pickDailyChallenges(loadedChallengesList, {
       challengeRef: dailyChallengeRef,
+      dailyLoopDate,
+      dailyChallenge: dailyGeneratedChallenge,
     });
-    if (realChallenge && (!realSolved || activeRealChallenge?.id !== realChallenge.id) && !realSolved) {
-      if (activeRealChallenge?.id !== realChallenge.id) renderRealChallenge(realChallenge);
+    if (realChallenge && !realSolved && activeRealChallenge?.id !== realChallenge.id) {
+      renderRealChallenge(realChallenge);
     }
     if (hallChallenge && !hallSolved) {
-      if (activeHallChallenge?.id !== hallChallenge.id) renderHallChallenge(hallChallenge);
+      if (
+        activeHallChallenge?.id !== hallChallenge.id ||
+        activeHallChallenge?.title !== hallChallenge.title
+      ) {
+        renderHallChallenge(hallChallenge);
+      }
     }
     if (!userPickedMode && !realSolved && !hallSolved) {
       setChallengeMode(defaultMode, false);
@@ -1413,8 +1474,20 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
         return;
       }
 
+      let hasChallengeUpdate = false;
+      if (typeof data.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(data.date.trim())) {
+        dailyLoopDate = data.date.trim();
+        hasChallengeUpdate = true;
+      }
       if (data.challenge_ref && typeof data.challenge_ref === 'object') {
         dailyChallengeRef = data.challenge_ref;
+        hasChallengeUpdate = true;
+      }
+      if (data.daily_challenge && typeof data.daily_challenge === 'object') {
+        dailyGeneratedChallenge = data.daily_challenge;
+        hasChallengeUpdate = true;
+      }
+      if (hasChallengeUpdate) {
         applyChallengeSelection();
       }
 

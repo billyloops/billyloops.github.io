@@ -1,7 +1,7 @@
 import { initEngagement } from './engagement.js?v=wave2';
 import { initMissions, readMission } from './missions.js?v=perf1';
 import { initStudio } from './studio.js?v=perf1';
-import { initEverydayLoop } from './everyday-loop.js?v=perf1';
+import { initEverydayLoop } from './everyday-loop.js?v=daily2';
 import { ensureStyles } from './lazy-css.js?v=perf1';
 
 const by = (name) => document.getElementById(name);
