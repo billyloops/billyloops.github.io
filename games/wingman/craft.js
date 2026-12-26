@@ -358,10 +358,17 @@ export function buildInterceptorCraft({ variant = 'hero', hullTex, glowTex }) {
     root.add(aiCoreOrb);
   }
 
-  // 3. Lofted Tapered Airfoil Delta Wings + Forward Canards + Flush Aerodynamic Wingtip Fences
+  // 3. Lofted Tapered Airfoil Delta Wings + Animated Banking Elevons + Forward Canards + Wingtip Fences
+  const elevons = [];
   for (const side of [-1, 1]) {
     root.add(new THREE.Mesh(buildLoftedWing(side), hullMat));
     root.add(new THREE.Mesh(buildLoftedCanard(side), gunmetalMat));
+
+    // Animated trailing-edge control surface (deflects realistically with pitch & roll!)
+    const elevon = new THREE.Mesh(new THREE.BoxGeometry(1.12, 0.042, 0.24), gunmetalMat);
+    elevon.position.set(side * 1.66, -0.01, -1.16);
+    root.add(elevon);
+    elevons.push({ mesh: elevon, side });
 
     // Sleek canted aerodynamic wingtip fence (tapered, seated flush at wingtip)
     const tipFence = new THREE.Mesh(new THREE.BoxGeometry(0.036, 0.34, 0.56), gunmetalMat);
@@ -521,6 +528,11 @@ export function buildInterceptorCraft({ variant = 'hero', hullTex, glowTex }) {
     update(drone, time) {
       root.position.set(drone.x, drone.y, drone.z);
       root.rotation.set(drone.pitch, 0, drone.roll);
+
+      // Deflect wing elevons realistically with banking roll & climb pitch
+      for (const el of elevons) {
+        el.mesh.rotation.x = drone.pitch * 0.9 + el.side * drone.roll * 0.65;
+      }
 
       for (let i = 0; i < rotors.length; i++) {
         rotors[i].rotation.z = time * (drone.boosting ? 28 : 14) * (i % 2 ? 1 : -1);

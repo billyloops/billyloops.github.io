@@ -496,3 +496,81 @@ export function createSpraySpriteTexture() {
   tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
 }
+
+/**
+ * Sleek translucent cyberpunk holographic skyscraper banner texture (disciplined cyan/magenta/amber).
+ */
+export function createHoloBillboardTexture(variant = 0) {
+  const { canvas, ctx } = makeCanvas(256, 512);
+  ctx.clearRect(0, 0, 256, 512);
+
+  const primary = variant === 0 ? '#22d3ee' : variant === 1 ? '#f472b6' : '#fbbf24';
+  const secondary = variant === 0 ? '#38bdf8' : variant === 1 ? '#38bdf8' : '#22d3ee';
+
+  const bg = ctx.createLinearGradient(0, 0, 0, 512);
+  bg.addColorStop(0, 'rgba(8, 20, 42, 0.14)');
+  bg.addColorStop(0.5, 'rgba(12, 32, 62, 0.50)');
+  bg.addColorStop(1, 'rgba(8, 20, 42, 0.14)');
+  ctx.fillStyle = bg;
+  ctx.fillRect(10, 10, 236, 492);
+
+  ctx.strokeStyle = primary;
+  ctx.lineWidth = 4;
+  ctx.strokeRect(14, 14, 228, 484);
+
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.06)';
+  for (let y = 18; y < 494; y += 8) {
+    ctx.fillRect(16, y, 224, 2);
+  }
+
+  ctx.save();
+  ctx.translate(128, 150);
+  ctx.strokeStyle = primary;
+  ctx.lineWidth = 5;
+  ctx.beginPath();
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * Math.PI * 2 - Math.PI / 2;
+    const x = Math.cos(a) * 62;
+    const y = Math.sin(a) * 62;
+    if (i === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  }
+  ctx.closePath();
+  ctx.stroke();
+
+  ctx.strokeStyle = secondary;
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.arc(0, 0, 36, 0, Math.PI * 2);
+  ctx.stroke();
+
+  ctx.fillStyle = primary;
+  ctx.beginPath();
+  ctx.moveTo(0, -24);
+  ctx.lineTo(22, 16);
+  ctx.lineTo(0, 8);
+  ctx.lineTo(-22, 16);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+
+  const labels = ['AERO // 07', 'NEURAL BAY', 'ECHO FJORD'];
+  ctx.fillStyle = '#e0f2fe';
+  ctx.font = '800 28px Inter, system-ui, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(labels[variant % labels.length], 128, 282);
+
+  ctx.fillStyle = secondary;
+  for (let i = 0; i < 12; i++) {
+    const bh = 18 + Math.abs(Math.sin(i * 1.1 + variant)) * 78;
+    ctx.fillRect(36 + i * 16, 410 - bh, 10, bh);
+  }
+
+  ctx.fillStyle = primary;
+  ctx.fillRect(32, 434, 192, 6);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.needsUpdate = true;
+  return tex;
+}
