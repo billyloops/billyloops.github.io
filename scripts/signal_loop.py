@@ -942,10 +942,22 @@ def main(argv: list[str] | None = None) -> int:
         return 0 if ok else 1
 
     if __package__:
-        from .pulse_curate import compute_source_hash, previous_source_hash, refresh_daily_loop, refresh_pulse
+        from .pulse_curate import (
+            compute_source_hash,
+            previous_source_hash,
+            refresh_daily_loop,
+            refresh_pulse,
+            should_refresh_daily_loop,
+        )
         from .pulse_sources import fetch_candidates
     else:
-        from pulse_curate import compute_source_hash, previous_source_hash, refresh_daily_loop, refresh_pulse
+        from pulse_curate import (
+            compute_source_hash,
+            previous_source_hash,
+            refresh_daily_loop,
+            refresh_pulse,
+            should_refresh_daily_loop,
+        )
         from pulse_sources import fetch_candidates
 
     scout_raw = os.environ.get("SCOUT_JSON", "").strip()
@@ -957,20 +969,46 @@ def main(argv: list[str] | None = None) -> int:
         prev_pulse = load_json_file(PULSE_PATH)
         prev_hash = previous_source_hash(prev_pulse)
         if not scout_raw and not args.force and prev_hash and source_hash == prev_hash:
+            daily_loop_written = False
+            if should_refresh_daily_loop(DAILY_LOOP_PATH, now_utc, force=False) and prev_pulse:
+                try:
+                    latest_signal = load_json_file(SIGNAL_PATH) or {}
+                    daily_loop_written = bool(
+                        refresh_daily_loop(
+                            DAILY_LOOP_PATH,
+                            prev_pulse,
+                            now_utc,
+                            loop_number=int(latest_signal.get("loop_number", 1) or 1),
+                            ask=(lambda prompt, schema: call_gemini_json(key, prompt, schema)) if key else None,
+                            challenges_path=CHALLENGES_PATH,
+                            force=False,
+                        )
+                    )
+                except Exception as exc:
+                    print(f"[warn] Daily Loop generation unavailable; keeping existing file: {exc}", file=sys.stderr)
             daily_meta = load_json_file(DAILY_LOOP_PATH) or {}
             needs_daily_audio = bool(
                 key
                 and daily_meta.get("audio_script_90s")
-                and (not DAILY_LOOP_AUDIO_PATH.exists() or not daily_meta.get("audio_updated_at"))
+                and (daily_loop_written or not DAILY_LOOP_AUDIO_PATH.exists() or not daily_meta.get("audio_updated_at"))
             )
             if needs_daily_audio:
                 try:
-                    refresh_daily_loop_audio(DAILY_LOOP_PATH, DAILY_LOOP_AUDIO_PATH, key, now_utc, force=False)
+                    refresh_daily_loop_audio(
+                        DAILY_LOOP_PATH,
+                        DAILY_LOOP_AUDIO_PATH,
+                        key,
+                        now_utc,
+                        force=daily_loop_written,
+                    )
                 except Exception as exc:
                     print(
                         f"[warn] Daily Loop TTS audio unavailable; keeping existing MP3: {_scrub_secret(str(exc), key)}",
                         file=sys.stderr,
                     )
+            if daily_loop_written or needs_daily_audio:
+                if daily_loop_written:
+                    sync_agent_beacons()
                 return 0
             print("No new signals -- skipping Gemini & commit")
             return 0

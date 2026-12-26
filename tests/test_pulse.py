@@ -242,7 +242,17 @@ class PulseTests(unittest.TestCase):
             self.assertTrue(called)
 
             # signal_loop.main also short-circuits before update_signal / Gemini when unchanged.
+            today_daily = Path(folder) / "daily_loop.json"
+            today_daily.write_text(
+                json.dumps({
+                    "date": dt.datetime.now(dt.timezone.utc).date().isoformat(),
+                    "audio_script_90s": "Test.",
+                    "audio_updated_at": "2026-12-26T00:00:00Z",
+                }),
+                encoding="utf-8",
+            )
             with patch.object(signal_loop, "PULSE_PATH", target), \
+                 patch.object(signal_loop, "DAILY_LOOP_PATH", today_daily), \
                  patch.object(pulse_sources, "fetch_candidates", return_value=candidates), \
                  patch.object(signal_loop, "update_signal") as mock_update, \
                  patch.object(signal_loop, "sync_agent_beacons") as mock_sync:
@@ -682,5 +692,220 @@ class PulseTests(unittest.TestCase):
             "As we try different AI helpers for different jobs, being locked into one app wastes time.",
         )
         self.assertFalse(big["why_care"].endswith("…"))
+
+    def test_daily_challenge_generation_dedup_and_asset_readiness(self):
+        stories = [{
+            "rank": 1,
+            "category": "AI Tools",
+            "headline": "Voice Notes Add Instant Action Lists",
+            "what_happened": "A simple update turns quick voice notes into clean checklists.",
+            "why_it_matters": "Busy parents can capture errands hands-free in seconds.",
+            "source_name": "TechCrunch",
+            "source_url": "https://example.com/voice-notes",
+        }]
+
+        def make_response(title, *, bad_idx=None, dup_stmt=False):
+            stmts = [
+                "A microwave oven heats food primarily by making water molecules vibrate faster.",
+                "Modern microwave doors use a metal mesh screen with holes smaller than microwave wavelengths.",
+                "Microwave ovens were originally mandated in 1954 by the US Postal Service to thaw winter mailbags.",
+                "Stirring leftovers halfway through reheating helps eliminate cold spots in dense food.",
+            ]
+            if dup_stmt:
+                stmts[3] = stmts[0]
+            return {
+                "story_id": 0,
+                "audio_script_90s": " ".join(["word"] * 60),
+                "news_cards": {
+                    "big_story": {
+                        "headline": "Voice Notes Add Instant Action Lists",
+                        "reality_rating": "Real & Useful",
+                        "summary": "A simple update turns quick voice notes into clean checklists.",
+                        "why_care": "Busy parents can capture errands hands-free in seconds.",
+                    },
+                    "try_today": {
+                        "title": "60-Second Grocery List",
+                        "how_to": "Speak what is missing from your kitchen and let AI sort it by aisle.",
+                        "starter_prompt": "Sort these groceries into produce, dairy, and pantry.",
+                    },
+                    "safety_watch": {
+                        "title": "Check Mic Permissions",
+                        "summary": "Always-on recording apps can capture private family conversations.",
+                        "quick_fix": "Set voice note apps to record only while the app is open.",
+                    },
+                },
+                "jargon_terms": [{"term": "Voice Note", "plain_english": "A short audio clip turned into text."}],
+                "daily_challenge": {
+                    "title": title,
+                    "prompt_question": "An AI wrote 4 kitchen appliance facts. Tap the 1 hallucination!",
+                    "difficulty": "Medium",
+                    "statements": stmts,
+                    "hallucination_index": 2 if bad_idx is None else bad_idx,
+                    "explanation": "The US Postal Service never mandated microwaves in 1954; Percy Spencer discovered microwave heating at Raytheon in 1945.",
+                    "billy_takeaway": "Watch out for invented government mandates tied to specific historical years.",
+                },
+            }
+
+        # Real repo challenges.json must have every real_or_ai pair backed by actual files on disk.
+        repo_challenges = Path(__file__).resolve().parents[1] / "assets" / "challenges.json"
+        pack = json.loads(repo_challenges.read_text(encoding="utf-8"))["challenges"]
+        for row in pack:
+            self.assertTrue(pulse_curate._challenge_assets_ready(row, repo_challenges), f"Unstaged challenge {row['id']}")
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            assets_dir = root / "assets"
+            ch_dir = assets_dir / "challenges"
+            ch_dir.mkdir(parents=True)
+            (ch_dir / "ok-a.webp").write_bytes(b"RIFF")
+            (ch_dir / "ok-b.webp").write_bytes(b"RIFF")
+
+            challenges_file = assets_dir / "challenges.json"
+            challenges_file.write_text(
+                json.dumps({
+                    "challenges": [
+                        {
+                            "id": "2026-12-29",
+                            "type": "real_or_ai",
+                            "title": "Missing Real Photo",
+                            "assets": {
+                                "photo_a": {"src": "assets/challenges/missing-real.webp"},
+                                "photo_b": {"src": "assets/challenges/ok-b.webp"},
+                            },
+                        },
+                        {
+                            "id": "2026-12-30",
+                            "type": "hallucination_hunter",
+                            "title": "Everyday Kitchen Science",
+                        },
+                        {
+                            "id": "2026-12-31",
+                            "type": "real_or_ai",
+                            "title": "Staged Photo Pair",
+                            "assets": {
+                                "photo_a": {"src": "assets/challenges/ok-a.webp"},
+                                "photo_b": {"src": "assets/challenges/ok-b.webp"},
+                            },
+                        },
+                    ]
+                }),
+                encoding="utf-8",
+            )
+
+            # Incomplete real_or_ai entry on 2026-12-29 is skipped instead of emitting a broken ref.
+            ref_missing = pulse_curate.select_challenge_ref(challenges_file, "2026-12-29")
+            self.assertNotEqual(ref_missing["id"], "2026-12-29")
+            # Complete real_or_ai entry on 2026-12-31 is honored.
+            ref_ready = pulse_curate.select_challenge_ref(challenges_file, "2026-12-31")
+            self.assertEqual(ref_ready, {"type": "real_or_ai", "id": "2026-12-31"})
+
+            # Fresh daily Hallucination Hunter is saved and tracked in recent_challenge_titles.
+            daily_path = assets_dir / "daily_loop.json"
+            seen_prompts = []
+
+            def fake_ask_day1(prompt, _schema):
+                seen_prompts.append(prompt)
+                return make_response("How Microwave Ovens Work")
+
+            day1 = dt.datetime(2026, 12, 30, 10, 15, tzinfo=dt.timezone.utc)
+            wrote1 = pulse_curate.refresh_daily_loop(
+                daily_path, {"stories": stories}, day1, loop_number=280, ask=fake_ask_day1, challenges_path=challenges_file
+            )
+            self.assertTrue(wrote1)
+            saved1 = json.loads(daily_path.read_text(encoding="utf-8"))
+            self.assertEqual(saved1["challenge_ref"], {"type": "hallucination_hunter", "id": "2026-12-30"})
+            self.assertEqual(saved1["daily_challenge"]["title"], "How Microwave Ovens Work")
+            self.assertEqual(saved1["daily_challenge"]["hallucination_index"], 2)
+            self.assertIn("How Microwave Ovens Work", saved1["recent_challenge_titles"])
+
+            # Next morning: prior title is injected into prompt avoid list and duplicates are rejected.
+            day2 = dt.datetime(2026, 12, 31, 10, 15, tzinfo=dt.timezone.utc)
+
+            def fake_ask_dup(prompt, _schema):
+                seen_prompts.append(prompt)
+                return make_response("How Microwave Ovens Work")
+
+            wrote2 = pulse_curate.refresh_daily_loop(
+                daily_path, {"stories": stories}, day2, loop_number=281, ask=fake_ask_dup, challenges_path=challenges_file
+            )
+            self.assertTrue(wrote2)
+            self.assertIn("How Microwave Ovens Work", seen_prompts[-1])
+            saved2 = json.loads(daily_path.read_text(encoding="utf-8"))
+            self.assertNotIn("daily_challenge", saved2)
+            self.assertIn("How Microwave Ovens Work", saved2["recent_challenge_titles"])
+            self.assertEqual(saved2["challenge_ref"], {"type": "real_or_ai", "id": "2026-12-31"})
+
+            # Malformed hallucination_index or duplicate statements are rejected cleanly.
+            bad_idx_payload = pulse_curate.curate_daily_loop(
+                stories, day1, ask=lambda _p, _s: make_response("Ocean Currents", bad_idx=9)
+            )
+            self.assertNotIn("daily_challenge", bad_idx_payload)
+            dup_stmt_payload = pulse_curate.curate_daily_loop(
+                stories, day1, ask=lambda _p, _s: make_response("Ocean Currents", dup_stmt=True)
+            )
+            self.assertNotIn("daily_challenge", dup_stmt_payload)
+
+    def test_unchanged_source_hash_still_rolls_over_daily_loop_at_morning_utc(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            pulse_path = root / "pulse_24h.json"
+            daily_path = root / "daily_loop.json"
+            daily_mp3 = root / "daily_loop.mp3"
+            signal_path = root / "signal.json"
+            challenges_path = root / "challenges.json"
+
+            candidates = [article("Quiet Morning Release", "quiet", 30)]
+            source_hash = pulse_curate.compute_source_hash(candidates)
+            pulse_path.write_text(
+                json.dumps({
+                    "meta": {"source_hash": source_hash},
+                    "stories": [
+                        {
+                            "rank": 1,
+                            "headline": "Quiet Morning Release",
+                            "what_happened": "A calm update improves voice summaries for everyday devices.",
+                            "why_it_matters": "Everyday users get faster summaries.",
+                            "source_url": "https://example.com/quiet",
+                        }
+                    ],
+                }),
+                encoding="utf-8",
+            )
+            daily_path.write_text(
+                json.dumps({"date": "2026-12-25", "loop_number": 276, "audio_script_90s": "Old script."}),
+                encoding="utf-8",
+            )
+            signal_path.write_text(json.dumps({"loop_number": 280}), encoding="utf-8")
+            challenges_path.write_text(
+                json.dumps({"challenges": [{"id": "2026-12-26", "type": "hallucination_hunter", "title": "Seed"}]}),
+                encoding="utf-8",
+            )
+            morning_next_day = dt.datetime(2026, 12, 26, 10, 5, tzinfo=dt.timezone.utc)
+
+            class FakeDateTime(dt.datetime):
+                @classmethod
+                def now(cls, tz=None):
+                    return morning_next_day if tz else morning_next_day.replace(tzinfo=None)
+
+            beacons_synced = []
+            with patch.object(signal_loop, "PULSE_PATH", pulse_path), \
+                 patch.object(signal_loop, "DAILY_LOOP_PATH", daily_path), \
+                 patch.object(signal_loop, "DAILY_LOOP_AUDIO_PATH", daily_mp3), \
+                 patch.object(signal_loop, "SIGNAL_PATH", signal_path), \
+                 patch.object(signal_loop, "CHALLENGES_PATH", challenges_path), \
+                 patch.object(signal_loop.dt, "datetime", FakeDateTime), \
+                 patch.object(signal_loop, "update_signal") as mock_update, \
+                 patch.object(signal_loop, "sync_agent_beacons", side_effect=lambda *_: beacons_synced.append(True)), \
+                 patch.dict("os.environ", {"GEMINI_API_KEY": "", "SCOUT_JSON": ""}, clear=False), \
+                 patch.object(pulse_sources, "fetch_candidates", return_value=candidates):
+                code = signal_loop.main([])
+
+            self.assertEqual(code, 0)
+            mock_update.assert_not_called()
+            updated = json.loads(daily_path.read_text(encoding="utf-8"))
+            self.assertEqual(updated["date"], "2026-12-26")
+            self.assertEqual(updated["loop_number"], 280)
+            self.assertTrue(beacons_synced)
+
 
 

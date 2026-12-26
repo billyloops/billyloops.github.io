@@ -1,10 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import {
   annotateJargonHtml,
   computeNextStreak,
   effectiveStreakCount,
+  isValidHallucinationChallenge,
   localDateISO,
   pickDailyChallenges,
   previousLocalDateISO,
@@ -12,6 +13,7 @@ import {
 import { initMixer } from '../assets/mixer.js';
 
 const read = (path) => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
+const assetExists = (path) => existsSync(new URL('../' + path, import.meta.url));
 
 test('streak counter requires consecutive local calendar days and resets after gaps', () => {
   const dec25 = new Date(2026, 11, 25, 11, 0, 0);
@@ -60,32 +62,79 @@ test('annotateJargonHtml replaces terms in a single safe pass without corrupting
   assert.match(html, /data-jargon="ai">AI<\/button>/);
 });
 
-test('pickDailyChallenges honors challenge_ref and rotates daily puzzles when real photos are unstaged', () => {
+test('pickDailyChallenges rotates all 5 staged Real-or-AI pairs, uses fresh daily_challenge, and syncs on local midnight', () => {
   const pack = JSON.parse(read('assets/challenges.json')).challenges;
+  const realItems = pack.filter((c) => c.type === 'real_or_ai');
+  assert.ok(realItems.length >= 5, 'Expected at least 5 real_or_ai challenges');
+  for (const item of realItems) {
+    assert.ok(assetExists(item.assets.photo_a.src), `Missing ${item.assets.photo_a.src}`);
+    assert.ok(assetExists(item.assets.photo_b.src), `Missing ${item.assets.photo_b.src}`);
+  }
 
-  // Hallucination Hunter day via challenge_ref defaults to hallucination_hunter.
-  const refPick = pickDailyChallenges(pack, {
-    now: new Date(2026, 11, 25, 12, 0, 0),
-    challengeRef: { type: 'hallucination_hunter', id: '2026-12-30' },
-  });
-  assert.equal(refPick.defaultMode, 'hallucination_hunter');
-  assert.equal(refPick.hallChallenge.id, '2026-12-30');
-  assert.equal(refPick.realChallenge.id, '2026-12-28');
+  // Consecutive days rotate to distinct Real-or-AI puzzles instead of repeating Day 1 Cafe.
+  const seenReal = new Set();
+  for (let offset = 0; offset < 5; offset += 1) {
+    const pick = pickDailyChallenges(pack, {
+      now: new Date(2026, 11, 20 + offset, 12, 0, 0),
+    });
+    seenReal.add(pick.realChallenge.id);
+  }
+  assert.equal(seenReal.size, 5);
 
-  // Staged Real or AI day (Day 1) defaults to real_or_ai.
-  const day1Pick = pickDailyChallenges(pack, {
-    now: new Date(2026, 11, 28, 12, 0, 0),
+  // Hallucination Hunter day via same-day challenge_ref + auto-generated daily_challenge.
+  const generated = {
+    id: '2026-12-25',
+    type: 'hallucination_hunter',
+    title: 'Everyday Batteries & Charging',
+    prompt_question: 'An AI wrote 4 battery facts. Tap the 1 hallucination!',
+    statements: [
+      'Cold temperatures temporarily slow the chemical reactions inside phone batteries.',
+      'Leaving a modern phone plugged in overnight permanently doubles its voltage by morning.',
+      'Fast chargers slow down near 80 percent to protect lithium-ion battery health.',
+      'Keeping a battery out of hot parked cars helps it hold capacity longer.',
+    ],
+    hallucination_index: 1,
+    explanation: 'Chargers stop pushing current once full and never double phone voltage.',
+    billy_takeaway: 'Watch out for scary-sounding battery myths phrased like technical rules.',
+  };
+  assert.equal(isValidHallucinationChallenge(generated), true);
+
+  const sameDayPick = pickDailyChallenges(pack, {
+    now: new Date(2026, 11, 25, 18, 0, 0),
+    dailyLoopDate: '2026-12-25',
+    challengeRef: { type: 'hallucination_hunter', id: '2026-12-25' },
+    dailyChallenge: generated,
   });
+  assert.equal(sameDayPick.defaultMode, 'hallucination_hunter');
+  assert.equal(sameDayPick.hallChallenge.title, 'Everyday Batteries & Charging');
+
+  // After local midnight (Dec 26 before 10:00 UTC morning refresh), yesterday's daily_loop.json is ignored so puzzle rotates immediately.
+  const afterMidnightPick = pickDailyChallenges(pack, {
+    now: new Date(2026, 11, 26, 0, 15, 0),
+    dailyLoopDate: '2026-12-25',
+    challengeRef: { type: 'hallucination_hunter', id: '2026-12-25' },
+    dailyChallenge: generated,
+  });
+  assert.notEqual(afterMidnightPick.hallChallenge.title, 'Everyday Batteries & Charging');
+  assert.equal(afterMidnightPick.defaultMode, 'real_or_ai');
+
+  // Staged Real or AI days (Day 1 Cafe and Day 4 Bookstore) default to real_or_ai.
+  const day1Pick = pickDailyChallenges(pack, { now: new Date(2026, 11, 28, 12, 0, 0) });
   assert.equal(day1Pick.defaultMode, 'real_or_ai');
   assert.equal(day1Pick.realChallenge.id, '2026-12-28');
 
-  // Unstaged Real or AI day (Day 4 missing real photo) defaults to rotating Hallucination Hunter.
-  const day4Pick = pickDailyChallenges(pack, {
+  const day4Pick = pickDailyChallenges(pack, { now: new Date(2026, 11, 31, 12, 0, 0) });
+  assert.equal(day4Pick.defaultMode, 'real_or_ai');
+  assert.equal(day4Pick.realChallenge.id, '2026-12-31');
+
+  // Unstaged real_or_ai entry gracefully falls back to rotating Hallucination Hunter.
+  const unstagedPick = pickDailyChallenges(pack, {
     now: new Date(2026, 11, 31, 12, 0, 0),
+    readyImages: new Set(['assets/challenges/day1-cafe-real.webp', 'assets/challenges/day1-cafe-ai.webp']),
   });
-  assert.equal(day4Pick.defaultMode, 'hallucination_hunter');
-  assert.equal(day4Pick.realChallenge.id, '2026-12-28');
-  assert.ok(day4Pick.hallChallenge);
+  assert.equal(unstagedPick.defaultMode, 'hallucination_hunter');
+  assert.equal(unstagedPick.realChallenge.id, '2026-12-28');
+  assert.ok(unstagedPick.hallChallenge);
 });
 
 test('mixer dispatches mixer-sync on effects control when playEffect auto-arms SFX', async (t) => {
