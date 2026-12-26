@@ -1,21 +1,44 @@
 import { initEngagement } from './engagement.js?v=wave2';
-import { initMissions, readMission } from './missions.js?v=character2';
-import { initLab } from './lab.js?v=paired1';
-import { readReplay } from './discovery-link.js?v=paired1';
-import { initLabShare, syncLabShareLinks } from './lab-share.js?v=paired1';
-import { initPalette } from './cmd-palette.js?v=wave2';
-import { initSignalArchive, publicSource } from './signal-archive.js';
-import { initPulse } from './ai-pulse.js?v=covers1';
+import { initMissions, readMission } from './missions.js?v=perf1';
+import { initStudio } from './studio.js?v=perf1';
+import { initEverydayLoop } from './everyday-loop.js?v=perf1';
+import { ensureStyles } from './lazy-css.js?v=perf1';
 
-import { initStudio } from './studio.js?v=animatedhero1';
-import { initEverydayLoop } from './everyday-loop.js?v=3d2';
 const by = (name) => document.getElementById(name);
 const signal = by('statusPopover'),
   statusToggle = by('statusToggle');
-const archive = initSignalArchive();
 const isCovered = () => Boolean(document.querySelector('dialog[open]'));
 const motionAllowed = () => studio.motion();
-let lab, pulse, everyday, toastTime;
+
+const LAB_STYLES = [
+  'assets/ik-lab.css',
+  'assets/swarm-lab.css',
+  'assets/evolve-lab.css',
+  'assets/slam-lab.css',
+  'assets/lab-tools.css',
+  'assets/lab-finish.css?v=cobalt1',
+  'assets/llm-lab.css?v=paired1',
+  'assets/lab-notebook.css',
+  'assets/notebook-compare.css',
+  'assets/notebook-backup.css',
+  'assets/discovery.css',
+  'assets/workbench.css?v=cobalt1',
+];
+
+let lab = null,
+  labPromise = null,
+  readReplayFn = null,
+  pulse = null,
+  pulsePromise = null,
+  palette = null,
+  palettePromise = null,
+  archive = null,
+  archivePromise = null,
+  publicSourceFn = null,
+  everyday = null,
+  toastTime,
+  lastLab;
+
 function showToast(text) {
   const toast = by('toast');
   toast.textContent = text;
@@ -23,27 +46,202 @@ function showToast(text) {
   clearTimeout(toastTime);
   toastTime = setTimeout(() => toast.classList.remove('visible'), 3000);
 }
+
 function updateMotionUI() {
   lab?.updateMotion();
   pulse?.updateMotion();
   everyday?.updateMotion();
 }
+
 const stats = initEngagement();
 function openStats() {
   by('prefs').close();
-  lab.close(false);
+  lab?.close(false);
   stats.open();
 }
 by('prefStats').onclick = openStats;
-let lastLab;
+
+function ensureLab() {
+  if (lab) return Promise.resolve(lab);
+  if (!labPromise) {
+    labPromise = Promise.all([
+      ensureStyles(LAB_STYLES),
+      import('./lab.js?v=paired1'),
+      import('./lab-share.js?v=paired1'),
+      import('./discovery-link.js?v=paired1'),
+    ])
+      .then(([, { initLab }, { initLabShare, syncLabShareLinks }, { readReplay }]) => {
+        readReplayFn = readReplay;
+        lab = initLab({
+          motionAllowed,
+          onVisibilityChange: updateMotionUI,
+          onViewChange(mode) {
+            if (mode && mode !== lastLab) stats.track('lab', mode);
+            lastLab = mode;
+            if (mode && signal.open) signal.close();
+            syncLabShareLinks();
+            syncViewUrl();
+          },
+          playSound,
+        });
+        initLabShare(lab);
+        lab.updateMotion();
+        return lab;
+      })
+      .catch((err) => {
+        labPromise = null;
+        throw err;
+      });
+  }
+  return labPromise;
+}
+
+function ensurePulse() {
+  if (pulse) return Promise.resolve(pulse);
+  if (!pulsePromise) {
+    pulsePromise = Promise.all([
+      ensureStyles(['assets/ai-pulse.css?v=covers1', 'assets/pulse-archive.css?v=edition1']),
+      import('./ai-pulse.js?v=covers1'),
+    ])
+      .then(([, { initPulse }]) => {
+        pulse = initPulse({
+          openArchive,
+          openLab,
+          motionAllowed,
+          isCovered,
+          playSound,
+          showToast,
+          playEffect: studio.playEffect,
+        });
+        pulse.updateMotion();
+        return pulse;
+      })
+      .catch((err) => {
+        pulsePromise = null;
+        throw err;
+      });
+  }
+  return pulsePromise;
+}
+
+function ensureSignalArchive() {
+  if (archive) return Promise.resolve(archive);
+  if (!archivePromise) {
+    archivePromise = Promise.all([
+      ensureStyles(['assets/studio.css?v=pocket-gesture1', 'assets/signal-archive.css', 'assets/panel-finish.css']),
+      import('./signal-archive.js'),
+    ])
+      .then(([, { initSignalArchive, publicSource }]) => {
+        publicSourceFn = publicSource;
+        archive = initSignalArchive();
+        if (latestSignalData) renderSignal(latestSignalData);
+        return archive;
+      })
+      .catch((err) => {
+        archivePromise = null;
+        throw err;
+      });
+  }
+  return archivePromise;
+}
+
+function paletteShortcutKey(e) {
+  if (e.isComposing || e.altKey) return false;
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') return true;
+  const editing =
+    e.target instanceof Element &&
+    (e.target.closest('input,textarea,select,[role=textbox]') || e.target.isContentEditable);
+  return e.key === '/' && !e.metaKey && !e.ctrlKey && !editing;
+}
+
+function ensurePalette() {
+  if (palette) return Promise.resolve(palette);
+  if (!palettePromise) {
+    palettePromise = Promise.all([
+      ensureStyles(['assets/cmd-palette.css', 'assets/panel-finish.css']),
+      import('./cmd-palette.js?v=perf1'),
+    ])
+      .then(([, { initPalette }]) => {
+        palette = initPalette({
+          playEffect: studio.playEffect,
+          openStats,
+          visibility(open) {
+            lab?.setCovered(open);
+            pulse?.updateMotion();
+          },
+          openLab,
+          openArchive,
+          jumpToPulse,
+          jumpArchive() {
+            lab?.close(false);
+            if (location.hash === '#pulse-archive') void ensurePulse().then((p) => p.jumpArchive());
+            else location.hash = 'pulse-archive';
+          },
+          toggleBriefing: () => {
+            void ensurePulse().then((p) => p.toggleBriefing());
+          },
+          downloadPulseCard: () => {
+            void ensurePulse().then((p) => p.downloadCard());
+          },
+          downloadSnapshot: async () => {
+            await ensureLab();
+            const { downloadLabSnapshot } = await import('./lab-share.js?v=paired1');
+            return downloadLabSnapshot();
+          },
+          recordClip: async (ms) => {
+            await ensureLab();
+            const { recordLabClip } = await import('./lab-share.js?v=paired1');
+            return recordLabClip(ms);
+          },
+          toggleSound: studio.toggleMusic,
+          toggleSfx: studio.toggleSfx,
+          toggleMotion: () => by('motionToggle').click(),
+          soundOn: () => by('music').checked && Number(by('volume').value) > 0,
+          sfxOn: () => by('effects').checked && Number(by('volume').value) > 0,
+          motionOn: motionAllowed,
+          openX: () => by('xDockLink').click(),
+          email: 'billy@billyloops.com',
+          launchMission(id) {
+            lab?.close(false);
+            missions.start(id, by('cmdPill'));
+          },
+          launchQuick() {
+            lab?.close(false);
+            void studio.quick.start(0);
+          },
+          launchBounce() {
+            lab?.close(false);
+            window.BL.openRally();
+          },
+          launchBook() {
+            lab?.close(false);
+            studio.openBook();
+          },
+        });
+        return palette;
+      })
+      .catch((err) => {
+        palettePromise = null;
+        throw err;
+      });
+  }
+  return palettePromise;
+}
+
 const studio = initStudio({
-  onQuick: mode => stats.track('quick',mode),
+  onQuick: (mode) => stats.track('quick', mode),
+  onQuickClose() {
+    if (location.hash.startsWith('#challenge=')) syncViewUrl();
+  },
   openFull: openLab,
-  openFullBook: (trigger) => lab.openNotebook(trigger),
+  openFullBook: (trigger) => {
+    void ensureLab().then((l) => l.openNotebook(trigger));
+  },
   openSignal,
   notify: showToast,
   onMotion: updateMotionUI,
 });
+
 const missions = initMissions({
   track: stats.track,
   motion: motionAllowed,
@@ -53,7 +251,21 @@ const missions = initMissions({
   onChange: syncViewUrl,
   openFull: openLab,
 });
-window.BL = { openBook: studio.openBook, duck: studio.duck, motion: motionAllowed };
+
+const lazyOpenRally = () => {
+  void ensurePulse().then(() => {
+    if (window.BL.openRally && window.BL.openRally !== lazyOpenRally) {
+      window.BL.openRally();
+    }
+  });
+};
+window.BL = {
+  openBook: studio.openBook,
+  duck: studio.duck,
+  motion: motionAllowed,
+  openRally: lazyOpenRally,
+};
+
 everyday = initEverydayLoop({
   motionAllowed,
   toggleSfx: studio.toggleSfx,
@@ -62,96 +274,97 @@ everyday = initEverydayLoop({
   duck: studio.duck,
   notify: showToast,
 });
+
 const playSound = (type) => studio.ping({ focus: 1, radar: 3, tick: 2, chime: 4 }[type] ?? 0, type === 'chime');
-function openLab(mode, trigger = document.activeElement, options) {
-  return lab.open(mode, trigger, options);
+
+function openLab(mode = 'llm', trigger = document.activeElement, options) {
+  if (lab) return lab.open(mode, trigger, options);
+  return ensureLab()
+    .then((l) => l.open(mode, trigger, options))
+    .catch(() => false);
 }
+
+by('labToggle')?.addEventListener('click', () => {
+  if (!lab) void openLab('llm', by('labToggle'));
+});
+
+by('cmdPill')?.addEventListener('click', () => {
+  if (!palette) void ensurePalette().then((p) => p.open());
+});
+
+document.addEventListener(
+  'keydown',
+  (e) => {
+    if (palette || !paletteShortcutKey(e) || document.querySelector('dialog[open]:not(#cmdPalette):not(#ikLab)')) {
+      return;
+    }
+    e.preventDefault();
+    e.stopPropagation();
+    if (!e.repeat) {
+      studio.playEffect?.('open');
+      void ensurePalette().then((p) => p.open());
+    }
+  },
+  true
+);
+
 function openSignal(expand = false) {
-  lab.close(false);
-  if (!signal.open) signal.showModal();
-  statusToggle.setAttribute('aria-expanded', 'true');
-  loadLiveSignal();
-  if (latestSignalData) renderSignal(latestSignalData);
-  if (expand) {
-    archive.open();
-    by('archiveToggle').focus({ preventScroll: true });
-  }
-  syncViewUrl();
+  lab?.close(false);
+  void ensureSignalArchive().then((arch) => {
+    if (!signal.open) signal.showModal();
+    statusToggle.setAttribute('aria-expanded', 'true');
+    loadLiveSignal();
+    if (latestSignalData) renderSignal(latestSignalData);
+    if (expand) {
+      arch.open();
+      by('archiveToggle').focus({ preventScroll: true });
+    }
+    syncViewUrl();
+  });
 }
+
 function openArchive() {
   openSignal(true);
 }
+
 statusToggle.addEventListener('click', () => openSignal());
 signal.addEventListener('close', () => {
   if (signal.open) return;
-  archive.close();
+  archive?.close();
   statusToggle.setAttribute('aria-expanded', 'false');
   syncViewUrl();
 });
+
 function jumpToPulse() {
-  lab.close(false);
+  lab?.close(false);
   if (location.hash !== '#pulse') location.hash = 'pulse';
-  else pulse.jump();
+  else void ensurePulse().then((p) => p.jump());
 }
-lab = initLab({
-  motionAllowed,
-  onVisibilityChange: updateMotionUI,
-  onViewChange(mode) {
-    if (mode && mode !== lastLab) stats.track('lab',mode);
-    lastLab = mode;
-    if (mode && signal.open) signal.close();
-    syncLabShareLinks();
-    syncViewUrl();
-  },
-  playSound,
+
+by('pulseBridge')?.addEventListener('click', () => {
+  void ensurePulse();
 });
-initLabShare(lab);
-pulse = initPulse({ openArchive, openLab, motionAllowed, isCovered, playSound, showToast, playEffect: studio.playEffect });
-const palette = initPalette({
-  playEffect: studio.playEffect,
-  openStats,
-  visibility(open) {
-    lab.setCovered(open);
-    pulse.updateMotion();
-  },
-  openLab,
-  openArchive,
-  jumpToPulse,
-  jumpArchive() {
-    lab.close(false);
-    if (location.hash === '#pulse-archive') pulse.jumpArchive();
-    else location.hash = 'pulse-archive';
-  },
-  toggleBriefing: () => pulse.toggleBriefing(),
-  downloadPulseCard: () => pulse.downloadCard(),
-  toggleSound: studio.toggleMusic,
-  toggleSfx: studio.toggleSfx,
-  toggleMotion: () => by('motionToggle').click(),
-  soundOn: () => by('music').checked && Number(by('volume').value) > 0,
-  sfxOn: () => by('effects').checked && Number(by('volume').value) > 0,
-  motionOn: motionAllowed,
-  openX: () => by('xDockLink').click(),
-  email: 'billy@billyloops.com',
-  launchMission(id) {
-    lab.close(false);
-    missions.start(id, by('cmdPill'));
-  },
-  launchQuick() {
-    lab.close(false);
-    studio.quick.start(0);
-  },
-  launchBounce() {
-    lab.close(false);
-    window.BL.openRally();
-  },
-  launchBook() {
-    lab.close(false);
-    studio.openBook();
-  },
-});
+
+const pulseContainer = document.querySelector('.el-pulse-details') || by('pulse');
+if ('IntersectionObserver' in window && pulseContainer) {
+  const pulseObserver = new IntersectionObserver(
+    (entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        pulseObserver.disconnect();
+        void ensurePulse();
+      }
+    },
+    { rootMargin: '600px 0px' }
+  );
+  pulseObserver.observe(pulseContainer);
+} else if (pulseContainer) {
+  void ensurePulse();
+}
+
 new MutationObserver((changes) => {
-  if (changes.some((c) => c.target.tagName === 'DIALOG')) pulse.updateMotion();
+  if (pulse && changes.some((c) => c.target.tagName === 'DIALOG')) pulse.updateMotion();
 }).observe(document.body, { attributes: true, subtree: true, attributeFilter: ['open'] });
+
 document.addEventListener('keydown', (e) => {
   if (
     e.defaultPrevented ||
@@ -165,7 +378,7 @@ document.addEventListener('keydown', (e) => {
   )
     return;
   if (document.querySelector('dialog[open]:not(#ikLab)')) return;
-  if (lab.isOpen) {
+  if (lab?.isOpen) {
     if (e.key === '?' && by('labNotebook').hidden) {
       e.preventDefault();
       by('labNotesToggle').click();
@@ -179,10 +392,11 @@ document.addEventListener('keydown', (e) => {
   }
   if (key === 'l') {
     e.preventDefault();
-    openLab('llm', by('labToggle'));
+    void openLab('llm', by('labToggle'));
   }
 });
-// Live Autonomous Signal Loader (assets/signal.json)
+
+// Live Autonomous Signal Loader (assets/signal.json) — fetched when Current Signal opens
 const signalMeta = document.getElementById('signalMeta');
 const signalCategory = document.getElementById('signalCategory');
 const signalSource = document.getElementById('signalSource');
@@ -212,7 +426,7 @@ function formatRelativeTime(isoString) {
 function renderSignal(data) {
   if (!data || typeof data !== 'object') return;
   latestSignalData = data;
-  archive.setCurrent(data);
+  archive?.setCurrent(data);
   const num = Number(data.loop_number) || 1;
   const padded = String(num).padStart(3, '0');
   const rel = formatRelativeTime(data.updated_at);
@@ -221,8 +435,8 @@ function renderSignal(data) {
   if (data.source_label && signalSource) signalSource.textContent = String(data.source_label);
   if (data.headline && signalHeadline) signalHeadline.textContent = String(data.headline);
   if (data.builder_note && signalNote) signalNote.textContent = String(data.builder_note);
-  if (signalLink) {
-    const href = publicSource(data.source_url);
+  if (signalLink && publicSourceFn) {
+    const href = publicSourceFn(data.source_url);
     if (href) signalLink.href = href;
     else signalLink.removeAttribute('href');
   }
@@ -252,8 +466,7 @@ function parseLabHash(hash) {
   const mode = amp === -1 ? raw : raw.slice(0, amp);
   const params = amp === -1 ? new URLSearchParams('') : new URLSearchParams(raw.slice(amp + 1));
   if (mode === 'llm' && params.has('replay')) {
-    const replay = readReplay(params);
-    if (replay) return { mode, options: { replay } };
+    return { mode, replayParams: params };
   }
   const prompt = params.get('prompt');
   const tok = params.has('tok') ? Number(params.get('tok')) : null;
@@ -290,7 +503,7 @@ function syncViewUrl() {
   queueMicrotask(() => {
     queued = false;
     if (returning) return;
-    const hash = missions.hash || (lab.isOpen ? lab.hash : signal.open ? '#signal' : '');
+    const hash = missions.hash || (lab?.isOpen ? lab.hash : signal.open ? '#signal' : '');
     if (hash === location.hash) return;
     if (hash) {
       if (!linked(location.hash)) history.pushState({ ...history.state, billyViewEntry: true }, '', hash);
@@ -303,6 +516,7 @@ function syncViewUrl() {
     }
   });
 }
+
 function openLinkedView() {
   const hash = location.hash;
   if (returning) {
@@ -312,13 +526,13 @@ function openLinkedView() {
   }
   applyingLocation = true;
   try {
-    if (by('cmdPalette').open) palette.close(false);
+    if (by('cmdPalette')?.open) palette?.close(false);
     const mission = readMission(hash);
     if (!mission) missions.close();
     const parsed = parseLabHash(hash);
     if (hash !== '#signal' && signal.open) signal.close();
-    if (!parsed) lab.close(false);
-    if (by('blQuick').open) studio.quick.close();
+    if (!parsed) lab?.close(false);
+    if (by('blQuick')?.open) studio.quick.close();
     if (mission) {
       missions.start(mission, document.querySelector('.mission-card[data-mission="' + mission + '"]'));
       return;
@@ -327,22 +541,42 @@ function openLinkedView() {
       openArchive();
       return;
     }
-    if (parsed && lab.open(parsed.mode, by('labToggle'), parsed.options)) return;
-    if (hash.startsWith('#challenge=') && studio.quick.openChallenge(hash)) return;
-    if (hash === '#pulse') pulse.jump();
-    else if (hash === '#pulse-archive') pulse.jumpArchive();
-    else if (linked(hash)) {
-      lab.close(false);
+    if (parsed) {
+      void ensureLab().then((l) => {
+        if (location.hash !== hash) return;
+        let opts = parsed.options;
+        if (parsed.replayParams && readReplayFn) {
+          const replay = readReplayFn(parsed.replayParams);
+          if (replay) opts = { replay };
+        }
+        if (!l.open(parsed.mode, by('labToggle'), opts)) {
+          l.close(false);
+          history.replaceState(history.state, '', location.pathname + location.search);
+        }
+      });
+      return;
+    }
+    if (hash.startsWith('#challenge=')) {
+      void studio.quick.openChallenge(hash).then((opened) => {
+        if (!opened && location.hash === hash) {
+          history.replaceState(history.state, '', location.pathname + location.search);
+        }
+      });
+      return;
+    }
+    if (hash === '#pulse') {
+      void ensurePulse().then((p) => p.jump());
+    } else if (hash === '#pulse-archive') {
+      void ensurePulse().then((p) => p.jumpArchive());
+    } else if (linked(hash)) {
+      lab?.close(false);
       history.replaceState(history.state, '', location.pathname + location.search);
     }
   } finally {
     applyingLocation = false;
   }
 }
-by('blQuick').addEventListener('close', () => {
-  if (!by('blQuick').open && location.hash.startsWith('#challenge=')) syncViewUrl();
-});
+
 window.addEventListener('hashchange', openLinkedView);
 if (location.hash) openLinkedView();
-loadLiveSignal();
 updateMotionUI();

@@ -278,6 +278,26 @@ header#top.el-nav {
   display: none;
 }
 
+#top.el-nav #cmdPill {
+  position: static;
+  right: auto;
+  bottom: auto;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: none;
+  color: #cbd5e1;
+}
+
+#top.el-nav #cmdPill:hover {
+  background: rgba(255, 255, 255, 0.11);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
 @media (min-width: 520px) {
   .el-nav-controls #cmdPill {
     display: inline-flex;
@@ -2853,4 +2873,28 @@ dialog.el-dialog::backdrop {
   overflow: hidden;
   clip-path: inset(50%);
   pointer-events: none;
+}
+
+/* Defer off-screen layout and paint work for strictly below-the-fold sections */
+#frontier-models,
+#labs,
+#playbooks,
+.el-pulse-details {
+  content-visibility: auto;
+}
+
+#frontier-models {
+  contain-intrinsic-size: auto 920px;
+}
+
+#labs {
+  contain-intrinsic-size: auto 1500px;
+}
+
+#playbooks {
+  contain-intrinsic-size: auto 820px;
+}
+
+.el-pulse-details {
+  contain-intrinsic-size: auto 760px;
 }

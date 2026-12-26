@@ -1,12 +1,8 @@
-import {advanceCatch, cancelCatch, startCatch} from './hand-gesture.js?v=palm1';
-import { createPocketBilly } from './pocket-billy.js?v=family2';
 import { initMixer } from './mixer.js?v=wave1';
 import { bindSounds } from './ui-sounds.js?v=wave2';
-import { initQuickLabs } from './quick-labs.js?v=missions4';
-import { seedArt } from './palm-loop.js?v=palm1';
-import { colors, thumb } from './loop-art.js?v=cobalt1';
 import { loopAudio as audio } from './score.js?v=wave2';
 import { copyText } from './clipboard.js';
+import { ensureStyles } from './lazy-css.js?v=perf1';
 
 const $ = (s) => document.querySelector(s),
   all = (s) => [...document.querySelectorAll(s)],
@@ -60,7 +56,7 @@ function write(key, value) {
     return false;
   }
 }
-export function initStudio({ onQuick, openFull, openFullBook, openSignal, notify, onMotion }) {
+export function initStudio({ onQuick, onQuickClose, openFull, openFullBook, openSignal, notify, onMotion }) {
   const menu = by('prefs'),
     journal = by('journal'),
     system = matchMedia('(prefers-reduced-motion: reduce)');
@@ -89,25 +85,61 @@ export function initStudio({ onQuick, openFull, openFullBook, openSignal, notify
   } catch {
     storage = false;
   }
-  const quick = initQuickLabs({
-    onQuick,
-    openFull,
-    notify,
-    observations: labs.map((l) => l[2]),
-    motion: () => motion,
-    ping: mixer.ping,
-    save(row) {
-      saved.unshift(row);
-      saved.splice(100);
-      storage = write(quickKey, saved);
-      return storage;
+  let quickInst = null;
+  let quickPromise = null;
+  function ensureQuick() {
+    if (quickInst) return Promise.resolve(quickInst);
+    if (!quickPromise) {
+      quickPromise = Promise.all([
+        ensureStyles(['assets/studio.css?v=pocket-gesture1', 'assets/quick-labs.css?v=cobalt1']),
+        import('./quick-labs.js?v=missions4'),
+      ])
+        .then(([, { initQuickLabs }]) => {
+          quickInst = initQuickLabs({
+            onQuick,
+            openFull,
+            notify,
+            observations: labs.map((l) => l[2]),
+            motion: () => motion,
+            ping: mixer.ping,
+            save(row) {
+              saved.unshift(row);
+              saved.splice(100);
+              storage = write(quickKey, saved);
+              return storage;
+            },
+          });
+          const quickDialog = by('blQuick');
+          if (quickDialog && onQuickClose) {
+            quickDialog.addEventListener('close', () => {
+              if (!quickDialog.open) onQuickClose();
+            });
+          }
+          return quickInst;
+        })
+        .catch((err) => {
+          quickPromise = null;
+          throw err;
+        });
+    }
+    return quickPromise;
+  }
+  const quick = {
+    start(id, initial, layout) {
+      return ensureQuick().then((q) => q.start(id, initial, layout)).catch(() => false);
     },
-  });
+    openChallenge(hash) {
+      return ensureQuick().then((q) => q.openChallenge(hash)).catch(() => false);
+    },
+    close() {
+      quickInst?.close();
+    },
+  };
   all('[data-lab]').forEach((node) =>
     node.addEventListener('click', (e) => {
       if (node.tagName === 'A' && (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || e.button)) return;
       e.preventDefault();
-      quick.start(Number(node.dataset.lab));
+      void quick.start(Number(node.dataset.lab));
     })
   );
   const closeMenu = () => menu.close();
@@ -138,9 +170,49 @@ export function initStudio({ onQuick, openFull, openFullBook, openSignal, notify
     loop = by('loop'),
     loopCtx = loop?.getContext('2d'),
     cards = all('.tile canvas');
+  let palmMod = null,
+    gestureMod = null,
+    palmPromise = null,
+    loopArtMod = null,
+    loopArtPromise = null;
+  function ensurePalm() {
+    if (!art || art.hidden) return null;
+    if (palmMod && gestureMod) return Promise.resolve();
+    if (!palmPromise) {
+      palmPromise = Promise.all([
+        import('./palm-loop.js?v=palm1'),
+        import('./hand-gesture.js?v=palm1'),
+      ])
+        .then(([palm, gesture]) => {
+          palmMod = palm;
+          gestureMod = gesture;
+          paintHero();
+          wake();
+        })
+        .catch(() => {
+          palmPromise = null;
+        });
+    }
+    return palmPromise;
+  }
+  function ensureLoopArt() {
+    if (loopArtMod) return Promise.resolve(loopArtMod);
+    if (!loopArtPromise) {
+      loopArtPromise = import('./loop-art.js?v=cobalt1')
+        .then((mod) => {
+          loopArtMod = mod;
+          return mod;
+        })
+        .catch((err) => {
+          loopArtPromise = null;
+          throw err;
+        });
+    }
+    return loopArtPromise;
+  }
   // Bound the drawing surface on smaller screens, including when rotating a phone.
   function sizeLoop() {
-    if (!art || !loop || !loopCtx) return;
+    if (!art || art.hidden || !loop || !loopCtx) return;
     const width = Math.min(
       1350,
       Math.max(600, Math.ceil((art.clientWidth * Math.min(2, window.devicePixelRatio || 1)) / 3) * 3)
@@ -164,7 +236,7 @@ export function initStudio({ onQuick, openFull, openFullBook, openSignal, notify
   const catchButton = by("catchPalm");
   let hand, requested = false;
   function loadHand() {
-    if (!art || !loop || requested || !motion || !inHero || document.hidden) return;
+    if (!art || art.hidden || !loop || requested || !motion || !inHero || document.hidden) return;
     requested = true;
     import('./hand.js?v=palm1')
       .then(({ createHand }) => createHand(art, loop, wake))
@@ -172,22 +244,39 @@ export function initStudio({ onQuick, openFull, openFullBook, openSignal, notify
       .catch(() => { /* The original still and moving loop work independently. */ });
   }
   function paintHero() {
-    if (!loop || !loopCtx) return;
+    if (!art || art.hidden || !loop || !loopCtx) return;
+    if (!palmMod) {
+      ensurePalm();
+      return;
+    }
     let c = loopCtx;
     c.setTransform(loop.width / 900, 0, 0, loop.height / 600, 0, 0);
     c.clearRect(0, 0, 900, 600);
     const palm = motion ? hand?.frame(t, drift, pulse, reach) : undefined;
-    seedArt(c, t, drift, pulse, reach, palm);
+    palmMod.seedArt(c, t, drift, pulse, reach, palm);
     if (motion && inHero && !document.hidden && !$('dialog[open]')) hand?.paint(t, drift, pulse, reach);
   }
   function paintTile(i, v) {
+    if (!loopArtMod || !cards[i]) return;
     let c = cards[i].getContext('2d');
     c.setTransform(1.5, 0, 0, 1.5, 0, 0);
-    thumb(c, i, v);
+    loopArtMod.thumb(c, i, v);
+  }
+  let tilesPainted = false;
+  function loadAndPaintTiles() {
+    if (tilesPainted || !cards.length) return;
+    tilesPainted = true;
+    ensureLoopArt()
+      .then(() => {
+        cards.forEach((_, i) => paintTile(i, 0.55));
+      })
+      .catch(() => {
+        tilesPainted = false;
+      });
   }
   cards.forEach((can, i) => {
-    paintTile(i, 0.55);
     can.parentNode.onpointerenter = (e) => {
+      loadAndPaintTiles();
       if (e.pointerType !== 'touch') {
         hover = i;
         wake();
@@ -198,6 +287,21 @@ export function initStudio({ onQuick, openFull, openFullBook, openSignal, notify
       paintTile(i, 0.55);
     };
   });
+  const gallery = by('gallery');
+  if ('IntersectionObserver' in window && gallery && cards.length) {
+    const tileObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          tileObserver.disconnect();
+          loadAndPaintTiles();
+        }
+      },
+      { rootMargin: '450px 0px' }
+    );
+    tileObserver.observe(gallery);
+  } else if (cards.length) {
+    loadAndPaintTiles();
+  }
   if (art) {
     art.onpointermove = (e) => {
       if (!motion || e.pointerType === 'touch') return;
@@ -217,7 +321,7 @@ export function initStudio({ onQuick, openFull, openFullBook, openSignal, notify
         const y = (event.clientY - b.top) * 1024 / b.height;
         if (!hand.hitsHand(x, y, min(40, 8 * 1536 / b.width), t, drift, reach)) return;
       }
-      if (startCatch()) {
+      if (gestureMod?.startCatch()) {
         if (event.isTrusted && !event.target.closest('button')) mixer.playEffect('catch');
         wake();
       }
@@ -244,7 +348,7 @@ export function initStudio({ onQuick, openFull, openFullBook, openSignal, notify
       pulse = pulse * 0.78 + audio.level() * 0.22;
       if (inHero) {
         loadHand();
-        advanceCatch(min(66,d)/1000);
+        gestureMod?.advanceCatch(min(66, d) / 1000);
         reach += ((t < tapUntil ? 1.55 : target) - reach) * 0.13;
         paintHero();
       }
@@ -257,7 +361,15 @@ export function initStudio({ onQuick, openFull, openFullBook, openSignal, notify
   }
   const billy = by('titleBilly');
   const billyMotion = by('billyMotion');
-  const playBilly = billy && billyMotion ? createPocketBilly(billy, billyMotion) : () => {};
+  let playBilly = () => {};
+  if (billy && billyMotion) {
+    import('./pocket-billy.js?v=family2')
+      .then(({ createPocketBilly }) => {
+        playBilly = createPocketBilly(billy, billyMotion);
+        syncBilly();
+      })
+      .catch(() => {});
+  }
   const playGameNight = () => {}; // Retain the updated still until a matching animation is available.
   const scenes = all('.scenes button');
   for (const choice of scenes) {
@@ -269,7 +381,10 @@ export function initStudio({ onQuick, openFull, openFullBook, openSignal, notify
       }
       inHero = Boolean(art && !art.hidden);
       if (!art || art.hidden) hand?.pause?.();
-      else sizeLoop();
+      else {
+        ensurePalm();
+        sizeLoop();
+      }
       syncBilly();
       wake();
     };
@@ -298,7 +413,7 @@ export function initStudio({ onQuick, openFull, openFullBook, openSignal, notify
     document.documentElement.classList.toggle('still', !on);
     document.body.classList.toggle('motion-paused', !on);
     if (!on) {
-      cancelCatch();
+      gestureMod?.cancelCatch();
       hand?.hide();
       target = reach = tapUntil = 0;
       aim = drift = [0, 0];
@@ -314,7 +429,7 @@ export function initStudio({ onQuick, openFull, openFullBook, openSignal, notify
       if (!inHero) hand?.pause?.();
       wake();
     }).observe(art);
-  paintHero();
+  if (art && !art.hidden) paintHero();
   if (window.ResizeObserver && art) new ResizeObserver(sizeLoop).observe(art);
   document.body.classList.add('art-ready');
   toggleAnimation(motion);
@@ -334,38 +449,42 @@ export function initStudio({ onQuick, openFull, openFullBook, openSignal, notify
   document.addEventListener('close', wake, true);
   const noteTabs = by('noteTabs');
   if (noteTabs && by('note')) {
-    noteTabs.innerHTML = labs
-      .map((l, i) => '<button style="--tint:' + colors[i] + '">' + l[0] + '</button>')
-      .join('');
-    function noteAt(i) {
-      all('#noteTabs button').forEach((b, k) => b.setAttribute('aria-pressed', k === i));
-      by('note').style.setProperty('--tint', colors[i]);
-      by('note').innerHTML =
-        '<span class="tag">' +
-        labs[i][0] +
-        ' lab</span><h3>' +
-        labs[i][2] +
-        '</h3><p>' +
-        labs[i][3] +
-        '</p><a class="pill ghost small" href="' +
-        base +
-        labs[i][1] +
-        '">Open full lab</a>';
-    }
-    by('note').addEventListener('click', (event) => {
-      const link = event.target.closest('a');
-      if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      openFull(link.hash.slice(5), link);
-    });
-    all('#noteTabs button').forEach(
-      (b, i) =>
-        (b.onclick = () => {
-          noteAt(i);
-          mixer.ping(i);
-        })
-    );
-    noteAt(0);
+    ensureLoopArt()
+      .then(({ colors }) => {
+        noteTabs.innerHTML = labs
+          .map((l, i) => '<button style="--tint:' + colors[i] + '">' + l[0] + '</button>')
+          .join('');
+        function noteAt(i) {
+          all('#noteTabs button').forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+          by('note').style.setProperty('--tint', colors[i]);
+          by('note').innerHTML =
+            '<span class="tag">' +
+            labs[i][0] +
+            ' lab</span><h3>' +
+            labs[i][2] +
+            '</h3><p>' +
+            labs[i][3] +
+            '</p><a class="pill ghost small" href="' +
+            base +
+            labs[i][1] +
+            '">Open full lab</a>';
+        }
+        by('note').addEventListener('click', (event) => {
+          const link = event.target.closest('a');
+          if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          openFull(link.hash.slice(5), link);
+        });
+        all('#noteTabs button').forEach(
+          (b, i) =>
+            (b.onclick = () => {
+              noteAt(i);
+              mixer.ping(i);
+            })
+        );
+        noteAt(0);
+      })
+      .catch(() => {});
   }
   function showBook() {
     closeMenu();
@@ -380,7 +499,7 @@ export function initStudio({ onQuick, openFull, openFullBook, openSignal, notify
         '<p>Save your first run here, then try a different setting.</p><button class="pill primary small">Try the swarm</button>';
       rows.querySelector('button').onclick = () => {
         journal.close();
-        quick.start(0);
+        void quick.start(0);
       };
     }
     for (const row of saved) {
@@ -391,7 +510,7 @@ export function initStudio({ onQuick, openFull, openFullBook, openSignal, notify
       div.children[1].textContent = row.result;
       div.children[2].onclick = () => {
         journal.close();
-        quick.start(row.id, row.v, row.layout);
+        void quick.start(row.id, row.v, row.layout);
       };
       rows.append(div);
     }

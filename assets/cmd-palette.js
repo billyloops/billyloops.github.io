@@ -34,7 +34,7 @@ function highlight(text, json) {
   return fragment;
 }
 
-export function initPalette({playEffect,openStats,visibility,openLab,openArchive,jumpToPulse,jumpArchive,toggleBriefing,downloadPulseCard,toggleSound,toggleSfx,toggleMotion,soundOn,sfxOn,motionOn,openX,email,launchMission,launchQuick,launchBounce,launchBook}) {
+export function initPalette({playEffect,openStats,visibility,openLab,openArchive,jumpToPulse,jumpArchive,toggleBriefing,downloadPulseCard,downloadSnapshot=downloadLabSnapshot,recordClip=recordLabClip,toggleSound,toggleSfx,toggleMotion,soundOn,sfxOn,motionOn,openX,email,launchMission,launchQuick,launchBounce,launchBook}) {
   const id=name=>document.getElementById(name);
   const dialog=id('cmdPalette'), pill=id('cmdPill'), input=id('cmdSearch'), list=id('cmdList');
   const browse=id('cmdBrowse'), inspector=id('cmdInspector'), code=id('cmdCode'), copy=id('cmdCopy');
@@ -77,11 +77,11 @@ export function initPalette({playEffect,openStats,visibility,openLab,openArchive
     }},
     {group:'Share',label:'Download Lab image (PNG)',mark:'↓',run:()=>{
       close();
-      void downloadLabSnapshot();
+      void downloadSnapshot();
     }},
     {group:'Share',label:'Record 5s Lab clip',mark:'●',run:()=>{
       close();
-      void recordLabClip(5000);
+      void recordClip(5000);
     }},
     ...(downloadPulseCard ? [{group:'Share',label:'Download 24h Pulse X Card',tone:'signal',mark:'↓',run:()=>{
       close();
@@ -211,5 +211,5 @@ export function initPalette({playEffect,openStats,visibility,openLab,openArchive
     e.preventDefault();e.stopPropagation();
     if (!e.repeat) { playEffect?.(dialog.open?'close':'open'); if (dialog.open) close(); else open(); }
   },true);
-  return {close};
+  return {open, close};
 }

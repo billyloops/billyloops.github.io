@@ -88,9 +88,9 @@ export function buildLabXIntent() {
 
 export async function copyViewLink() {
   const url = currentShareUrl();
-  const container = id('cmdPalette')?.open ? id('cmdPalette') : lab.isOpen ? id('ikLab') : document.body;
+  const container = id('cmdPalette')?.open ? id('cmdPalette') : lab?.isOpen ? id('ikLab') : document.body;
   const ok = await copyText(url, container);
-  if (lab.isOpen && !id('cmdPalette')?.open) announce(ok ? 'Link copied' : 'Copy unavailable. Use the address bar.');
+  if (lab?.isOpen && !id('cmdPalette')?.open) announce(ok ? 'Link copied' : 'Copy unavailable. Use the address bar.');
   return ok;
 }
 

@@ -2,9 +2,9 @@ import { copyText } from './clipboard.js';
 import { requestPlayback, releasePlayback } from './playback.js';
 
 const POSES = {
-  wave: 'assets/character/friendly-wave.png',
-  excited: 'assets/character/excited.png',
-  curious: 'assets/character/curious.png',
+  wave: 'assets/character/friendly-wave.webp',
+  excited: 'assets/character/excited.webp',
+  curious: 'assets/character/curious.webp',
 };
 
 const STREAK_KEY = 'billyloops.daily_streak.v1';
@@ -311,7 +311,15 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
     };
   })();
 
-  function syncLoopingVideo(videoEl, active) {
+  const heroSection = by('top-anchor');
+  let heroInView = true;
+  let billyUnlocked = false;
+  let ambientUnlocked = false;
+
+  const isConstrainedNetwork = () =>
+    Boolean(navigator.connection?.saveData || /^(?:slow-)?2g$/.test(navigator.connection?.effectiveType || ''));
+
+  function syncLoopingVideo(videoEl, active, allowLoad) {
     if (!videoEl) return;
     if (!active || navigator.connection?.saveData) {
       videoEl.pause();
@@ -322,7 +330,8 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
     videoEl.muted = true;
     videoEl.playsInline = true;
     videoEl.loop = true;
-    if (!videoEl.getAttribute('src') && videoEl.dataset.src) {
+    if (!videoEl.getAttribute('src')) {
+      if (!allowLoad || !videoEl.dataset.src) return;
       videoEl.src = videoEl.dataset.src;
     }
     if (videoEl.paused) {
@@ -335,26 +344,32 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
   }
 
   function syncHeroVideo() {
-    const active = motionAllowed() && !document.hidden;
+    const canRun = motionAllowed() && !document.hidden && heroInView;
     if (motionIcon) motionIcon.textContent = motionAllowed() ? '✨' : '⏸';
     if (motionToggleBtn) {
       motionToggleBtn.setAttribute('aria-pressed', String(!motionAllowed()));
       motionToggleBtn.title = motionAllowed() ? 'Pause ambient hero motion' : 'Resume ambient hero motion';
     }
-    syncLoopingVideo(heroVideo, active);
-    syncLoopingVideo(heroBillyVideo, active);
+    syncLoopingVideo(heroBillyVideo, canRun && !navigator.connection?.saveData, billyUnlocked);
+    syncLoopingVideo(heroVideo, canRun && !isConstrainedNetwork(), ambientUnlocked);
   }
 
   [heroVideo, heroBillyVideo].forEach((videoEl) => {
+    const canPlayEl = () =>
+      motionAllowed() &&
+      !document.hidden &&
+      heroInView &&
+      !navigator.connection?.saveData &&
+      (videoEl !== heroVideo || !isConstrainedNetwork());
     videoEl?.addEventListener('loadeddata', () => {
-      if (motionAllowed() && !document.hidden && !navigator.connection?.saveData && videoEl.paused) {
+      if (canPlayEl() && videoEl.paused) {
         videoEl.play().then(() => {
           if (videoEl === heroBillyVideo) billyCompositor?.start();
         }).catch(() => {});
       }
     });
     videoEl?.addEventListener('canplay', () => {
-      if (motionAllowed() && !document.hidden && !navigator.connection?.saveData && videoEl.paused) {
+      if (canPlayEl() && videoEl.paused) {
         videoEl.play().then(() => {
           if (videoEl === heroBillyVideo) billyCompositor?.start();
         }).catch(() => {});
@@ -368,16 +383,58 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
     });
   });
 
+  if ('IntersectionObserver' in window && heroSection) {
+    new IntersectionObserver(
+      (entries) => {
+        const entry = entries[entries.length - 1];
+        heroInView = Boolean(entry?.isIntersecting);
+        syncHeroVideo();
+      },
+      { rootMargin: '200px 0px' }
+    ).observe(heroSection);
+  }
+
   if (motionToggleBtn && prefsMotion) {
     motionToggleBtn.addEventListener('click', () => {
       prefsMotion.click();
+      if (motionAllowed()) {
+        billyUnlocked = true;
+        ambientUnlocked = true;
+      }
       syncHeroVideo();
       notify(motionAllowed() ? 'Ambient hero motion active' : 'Ambient hero motion paused');
     });
-    prefsMotion.addEventListener('change', syncHeroVideo);
+    prefsMotion.addEventListener('change', () => {
+      if (motionAllowed()) {
+        billyUnlocked = true;
+        ambientUnlocked = true;
+      }
+      syncHeroVideo();
+    });
   }
   document.addEventListener('visibilitychange', syncHeroVideo);
   syncHeroVideo();
+
+  // Let the WebP hero posters paint first, then hydrate Billy's 401 KB live portrait on the next frame,
+  // and defer the 4.4 MB ambient background video until window load + idle.
+  requestAnimationFrame(() => {
+    billyUnlocked = true;
+    syncHeroVideo();
+  });
+
+  const scheduleAmbientVideo = () => {
+    const unlock = () => {
+      ambientUnlocked = true;
+      syncHeroVideo();
+    };
+    if (typeof window.requestIdleCallback === 'function') {
+      window.requestIdleCallback(unlock, { timeout: 1500 });
+    } else {
+      setTimeout(unlock, 900);
+    }
+  };
+  if (document.readyState === 'complete') scheduleAmbientVideo();
+  else window.addEventListener('load', scheduleAmbientVideo, { once: true });
 
   // --- NAV SFX TOGGLE ---
   const sfxToggleBtn = by('sfxToggleBtn');
@@ -546,7 +603,7 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
     if (loadedAudioSrc !== targetAudioSrc) {
       loadedAudioSrc = targetAudioSrc;
       mp3Failed = false;
-      dailyLoopAudio.preload = 'metadata';
+      dailyLoopAudio.preload = shouldLoad ? 'auto' : 'metadata';
       dailyLoopAudio.src = targetAudioSrc;
       dailyLoopAudio.playbackRate = speeds[speedIdx];
       if (shouldLoad) dailyLoopAudio.load();
@@ -555,11 +612,12 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
 
   function setAudioSource(url, updatedAt) {
     const nextSrc = buildAudioUrl(url, updatedAt);
-    if (nextSrc === targetAudioSrc && loadedAudioSrc === nextSrc) return;
+    if (nextSrc === targetAudioSrc) return;
     targetAudioSrc = nextSrc;
     mp3Failed = false;
-    if (!audioPlaying) {
-      ensureAudioAttached(true);
+    if (loadedAudioSrc && loadedAudioSrc !== nextSrc) {
+      loadedAudioSrc = '';
+      if (audioPlaying) ensureAudioAttached(true);
     }
   }
 
@@ -1065,8 +1123,8 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
   });
 
   const READY_REAL_IMAGES = new Set([
-    'assets/challenges/day1-cafe-real.jpg',
-    'assets/challenges/day1-cafe-ai.jpg',
+    'assets/challenges/day1-cafe-real.webp',
+    'assets/challenges/day1-cafe-ai.webp',
   ]);
 
   function hasBothRealPhotos(ch) {
@@ -1681,7 +1739,7 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
     if (fmLoadedSrc !== fmTargetSrc) {
       fmLoadedSrc = fmTargetSrc;
       fmMp3Failed = false;
-      frontierLoopAudio.preload = 'metadata';
+      frontierLoopAudio.preload = shouldLoad ? 'auto' : 'metadata';
       frontierLoopAudio.src = fmTargetSrc;
       frontierLoopAudio.playbackRate = speeds[fmSpeedIdx];
       if (shouldLoad) frontierLoopAudio.load();
@@ -1690,11 +1748,12 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
 
   function setFmAudioSource(url, updatedAt) {
     const nextSrc = buildAudioUrl(url || 'assets/frontier_models.mp3', updatedAt);
-    if (nextSrc === fmTargetSrc && fmLoadedSrc === nextSrc) return;
+    if (nextSrc === fmTargetSrc) return;
     fmTargetSrc = nextSrc;
     fmMp3Failed = false;
-    if (!frontierAudioPlaying) {
-      ensureFmAudioAttached(true);
+    if (fmLoadedSrc && fmLoadedSrc !== nextSrc) {
+      fmLoadedSrc = '';
+      if (frontierAudioPlaying) ensureFmAudioAttached(true);
     }
   }
 
