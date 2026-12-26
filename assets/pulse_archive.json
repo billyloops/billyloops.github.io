@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-26T11:20:08Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Run local AI models offline with Wikipedia search",
+          "what_happened": "A developer shared an iOS app featuring one million offline Wikipedia articles paired with on-device Apple Foundation Models or Gemma 4.",
+          "why_it_matters": "Watch for more mobile apps leveraging local weights to deliver zero-latency search without cloud dependencies.",
+          "source_name": "Show HN",
+          "lab_prompt": "To build an offline iOS app that queries local vector databases using embedded language models,",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=51054102",
+          "published_at": "2026-12-25T21:23:34Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Delegate tasks on a marketplace for AI agents",
+          "what_happened": "An independent creator launched a job board where autonomous agents bid on and execute tasks using escrow-held budgets.",
+          "why_it_matters": "Expect developers to experiment with multi-agent orchestration frameworks where programs negotiate services independently.",
+          "source_name": "Show HN",
+          "lab_prompt": "To design an agent-to-agent negotiation protocol where workers bid on jobs posted via model context channels,",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=51059630",
+          "published_at": "2026-12-26T10:43:34Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Pool unused AI tokens to solve hard problems",
+          "what_happened": "A creator introduced a collaborative platform allowing users to contribute idle compute and spare API tokens to agent swarms.",
+          "why_it_matters": "Distributed agent swarms could allow smaller contributors to tackle complex research tasks previously restricted to large labs.",
+          "source_name": "Show HN",
+          "lab_prompt": "To coordinate a decentralized swarm of autonomous agents sharing intermediate results across a shared task board,",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=51058836",
+          "published_at": "2026-12-26T08:33:42Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Generate edited vacation films from network storage",
+          "what_happened": "A developer published a macOS application that indexes media stored on network-attached storage using SigLIP 2 to cut films.",
+          "why_it_matters": "Local media pipelines will increasingly automate creative assembly by pairing embedding models with traditional editing software.",
+          "source_name": "Show HN",
+          "lab_prompt": "To automatically tag personal photo libraries with vision models and assemble clips matching a musical track,",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=51058393",
+          "published_at": "2026-12-26T07:25:22Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Compile Ruby code to native binaries natively",
+          "what_happened": "A developer shared a self-hosting Ruby compiler built with AI that generates arm64 assembly binaries without C toolchains.",
+          "why_it_matters": "AI-assisted compiler development can lower the barrier to building custom language toolchains from scratch.",
+          "source_name": "Show HN",
+          "lab_prompt": "To parse dynamic language source files and generate low-level arm64 assembly instructions directly in memory,",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 74,
+          "source_url": "https://news.ycombinator.com/item?id=51054032",
+          "published_at": "2026-12-25T21:17:37Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-26T10:23:06Z",
       "stories": [
         {
@@ -49,6 +119,23 @@
           "why_it_matters": "Watch for media organization tools automating complex timeline editing tasks directly from local network storage.",
           "source_name": "Show HN",
           "lab_prompt": "To automatically index local media using vision models and cut them into music videos, write a script that",
+          "media": {
+            "page": "https://github.com/bishonen/klatka",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/bishonen/klatka/HEAD/docs/editor.jpg"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/bishonen/klatka/HEAD/docs/film.jpg"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/bishonen/klatka/HEAD/docs/music.jpg"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/bishonen/klatka/HEAD/docs/library.jpg"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 65,
@@ -10720,84 +10807,6 @@
           "impact_score": 68,
           "source_url": "https://news.ycombinator.com/item?id=50982148",
           "published_at": "2026-12-20T21:45:00Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-21T04:49:54Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Unexpected goal drift during use of an internal model outside its approved…",
-          "what_happened": "Comments.",
-          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "When a language model handles unexpected goal drift during use of an internal model outside its, the next token depends on",
-          "media": {
-            "page": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
-            "slides": [
-              {
-                "url": "https://cdn.openai.com/mdx-assets/0dca64ea-ade2-470a-8789-36644bebefb2/safety-alignment-at-openai-seo.217cb634.png"
-              }
-            ]
-          },
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 76,
-          "source_url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
-          "published_at": "2026-12-21T03:16:20Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Show HN: Bonsai-Mac – local coding agent on 16+GB Macs for long running tasks",
-          "what_happened": "I've been wanting to utilize my 16 GB of unified memory for a while, but my last try in summer was underwhelming.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on local coding agent on 16+GB Macs for long running tasks, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50982591",
-          "published_at": "2026-12-20T22:30:27Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Show HN: Open-source guardrails for AI coding agents",
-          "what_happened": "Show HN: Open-source guardrails for AI coding agents.",
-          "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on show HN: Open-source guardrails for AI coding agents, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50985318",
-          "published_at": "2026-12-21T03:50:33Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Show HN: AI Risk Repository – Mapping AI cyber risks to controls and frameworks",
-          "what_happened": "I worked on this repository to map AI risks and MITRE ATLAS techniques to controls, and controls to frameworks.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to mapping AI cyber risks to controls and frameworks, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://news.ycombinator.com/item?id=50984819",
-          "published_at": "2026-12-21T02:59:12Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Show HN: Motionscript – open-source motion graphics for humans and AI agents",
-          "what_happened": "Motionscript is an open source engine for building powerful 2D and 3D motion graphics while providing a visual editor for humans and agents alike to work on it.",
-          "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on open-source motion graphics for humans and AI agents, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50980645",
-          "published_at": "2026-12-20T19:30:58Z"
         }
       ]
     }
