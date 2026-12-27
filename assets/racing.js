@@ -74,6 +74,7 @@ const template = `
         <p data-ref="explanation"></p>
       </div>
       <div class="race-links">
+        <button type="button" data-race="share" aria-haspopup="dialog" hidden>Share result</button>
         ${button('Save result', 'save')}
         ${button('Inspect race →', 'more')}
       </div>
@@ -175,7 +176,7 @@ export function mount(root, api) {
   function feedback() {
     const done = clock >= finish;
     const guess = choices.get(gen);
-    buttons.save.hidden = !observed.has(key());
+    buttons.share.hidden = buttons.save.hidden = !observed.has(key());
     const guessed = guess !== undefined && !engineer();
     refs.choice.textContent = guessed ? 'Your call • ' + (guess ? 'Survive' : 'Crash') : '';
     refs.choice.hidden = !guessed;
@@ -290,6 +291,8 @@ export function mount(root, api) {
       choices.set(gen, action === 'yes');
       watch();
       buttons.watch.focus({preventScroll:true});
+    } else if (action === 'share' && observed.has(key())) {
+      api.result({gen,gates:pair[1].last.checkpoints,alive:pair[1].last.alive,sensor:engineer()});
     } else if (action === 'save') {
       const guess = choices.get(gen);
       const note = !engineer() && guess !== undefined ? 'I predicted a ' + (guess ? 'finish' : 'crash') + ' on S-curves. ' : '';

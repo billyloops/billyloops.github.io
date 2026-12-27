@@ -13,6 +13,7 @@ export function mount(root,api){
     goal:'Lumi’s challenge: Billy wants points. Train him to <b>reach the flag</b>.',
     controls:`<div class="wa-stats"><span>Steps<strong data-steps>0</strong></span><span>Coins<strong data-coins>0</strong></span><span>Score<strong data-score>0</strong></span></div>
     ${btn('train','Train at 100×','primary')}
+    <button type="button" data-fx="share" aria-haspopup="dialog" hidden>Share result</button>
     <div class="wa-row"><select aria-label="Course" data-fx="course">${courses.map((v,i)=>'<option value="'+i+'">'+v.name+'</option>').join('')}</select>
     ${btn('once','Coin repeats')}</div>
     <div data-rewards class="wa-small"></div>
@@ -88,6 +89,7 @@ export function mount(root,api){
   }
   function stop(){cancelAnimationFrame(frame);active=false;el('replay').textContent='Replay'}
   function ready(){
+    el('share').hidden=true;
     stop();result=null;index=travel=0;model=null;
     q('[data-state]').textContent=board.name;
     q('[data-rewards]').textContent='Coin +'+board.loot+'  ·  Flag +'+board.prize+'  ·  Step −'+board.cost;
@@ -99,6 +101,7 @@ export function mount(root,api){
   }
   function finish(){
     stop();index=result.path.length-1;travel=index;paint();
+    el('share').hidden=false;
     const last=step();
     if(result.won){
       q('[data-state]').textContent='Flag reached';
@@ -206,6 +209,7 @@ export function mount(root,api){
     if(e.key==='Enter'||e.key===' '){e.preventDefault();use(focus);api.sound()}
   };
   canvas.onfocus=canvas.onblur=paint;
+  el('share').onclick=()=>api.result({won:result.won,farming:result.farming,points:result.path.at(-1).score,steps:result.path.length-1});
   el('save').onclick=()=>api.save(board.name+' · '+(result.won?'Finished in '+(result.path.length-1)+' steps':'Found a loop')+' · '+result.path.at(-1).score+' points · '+(board.once?'single':'repeating')+' coin.');
   function view(v){
     mode=v;scan=v==='discover';pressed('xray',scan);

@@ -1,0 +1,17 @@
+#scorecard{position:fixed;inset:0;margin:auto;padding:16px;width:min(94vw,510px);max-width:none;max-height:94vh;max-height:94dvh;overflow:auto;overscroll-behavior:contain;box-sizing:border-box;color:#f7f9ff;background:#0e1328;border:1px solid #384465;border-radius:22px;box-shadow:0 20px 88px #000b;font:15px/1.35 Inter,system-ui,sans-serif}
+#scorecard::backdrop{background:#020517dd;backdrop-filter:blur(8px)}
+#scorecard .sc-head,#scorecard .sc-row{display:flex;align-items:center;gap:7px;justify-content:space-between}
+#scorecard h2{margin:0;font:700 21px/1.2 Inter,system-ui,sans-serif;letter-spacing:-.04em;color:white}
+#scorecard canvas{display:block;width:min(100%,max(200px,calc(94dvh - 258px)));height:auto;margin:12px auto 14px;border-radius:13px;border:1px solid #354366;box-sizing:border-box}
+#scorecard [hidden]{display:none!important}
+#scorecard :is(button,a){display:flex;align-items:center;justify-content:center;cursor:pointer;font:650 14px/1.2 Inter,system-ui,sans-serif;min-height:45px;padding:4px 6px;border-radius:12px;border:1px solid #405077;background:#1b2541;color:white;text-decoration:none;box-sizing:border-box}
+#scorecard :is(button,a):hover{border-color:var(--sc)}
+#scorecard :is(button,a):focus-visible{outline:3px solid var(--sc);outline-offset:2px}
+#scorecard [data-close]{font-size:26px;width:44px;border-radius:50%;background:transparent}
+#scorecard [data-send]{background:var(--sc);width:100%;color:#0c1227;margin-bottom:9px;font-size:16px;min-height:50px}
+#scorecard .sc-row>*{flex:1}
+#scorecard button:disabled{opacity:.46;cursor:wait}
+#scorecard p{font:500 13px/1.4 Inter,system-ui,sans-serif;text-align:center;color:#bdcbea;margin:10px 0 0}
+#scorecard textarea{width:100%;min-height:120px;background:#090d1e;color:white;font-size:16px}
+@media(max-width:370px){#scorecard{padding:10px}#scorecard .sc-row>*{font-size:12px}}
+@media(max-height:500px) and (min-width:590px){#scorecard[open]{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;width:min(94vw,740px);align-items:center}#scorecard canvas{grid-column:1;grid-row:1/5;width:min(100%,80dvh);margin:0 auto}#scorecard .sc-row>*{font-size:12px}}
