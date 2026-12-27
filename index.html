@@ -60,7 +60,7 @@
     <link rel="modulepreload" href="assets/studio.js?v=perf1" />
     <link rel="modulepreload" href="assets/everyday-loop.js?v=daily2" />
     <link rel="modulepreload" href="assets/rounds.js" />
-    <link rel="modulepreload" href="assets/missions.js?v=guide1" />
+    <link rel="modulepreload" href="assets/missions.js?v=trial1" />
     <link rel="modulepreload" href="assets/score.js?v=wave2" />
 
     <!-- Critical above-the-fold styles (3 blocking requests vs 32 previously) -->
@@ -1131,7 +1131,7 @@
             <span class="mission-launch" aria-hidden="true"><svg><use href="#play" /></svg></span>
           </a>
 
-          <a class="mission-card" href="#mission=loophole" data-mission="loophole" aria-haspopup="dialog">
+          <a class="mission-card" href="games/loophole-bot/" data-mission="loophole">
             <canvas width="960" height="420" aria-hidden="true"></canvas>
             <span class="mission-chip">Reward hacking</span>
             <span class="el-time-badge">3 min</span>
@@ -1316,10 +1316,10 @@
         </div>
 
         <div class="el-arcade-actions">
-          <button type="button" class="pill primary" data-mission="loophole" aria-haspopup="dialog">
+          <a class="pill primary" href="games/loophole-bot/">
             <svg width="14" height="14" aria-hidden="true"><use href="#play" /></svg>Play Loophole Bot
-          </button>
-          <a class="el-btn" href="games/loophole-bot/">Guided round →</a>
+          </a>
+          <a class="el-btn" href="#mission=loophole" data-mission="loophole" aria-haspopup="dialog">Open the sandbox</a>
           <button id="activate" type="button" data-lab="0" class="el-btn el-btn-cyan">
             ▶ Release the swarm
           </button>
