@@ -1,4 +1,4 @@
-import { encode, validCode } from './engagement-schema.js?v=lesson2';
+import { encode, validCode } from './engagement-schema.js?v=bundle1';
 
 // Keep blank for a local-only build. Only the operator can configure a collector.
 const COLLECTOR = globalThis.location?.origin === 'https://billyloops.com'
@@ -117,15 +117,16 @@ export function initEngagement() {
   const counts = counter(window);
   function noteLink(event) {
     if (event.defaultPrevented || event.button !== (event.type === 'click' ? 0 : 1)) return;
-    const link = event.target.closest?.('a[data-loophole]');
-    if (link) counts.track('lesson','loophole',link.dataset.loophole);
+    const link = event.target.closest?.('a[data-loophole],a[data-bundle]');
+    if (link?.dataset.bundle) counts.track('bundle',link.dataset.bundle);
+    else if (link) counts.track('lesson','loophole',link.dataset.loophole);
   }
   document.addEventListener('click',noteLink);
   document.addEventListener('auxclick',noteLink);
   return {
     track: counts.track,
     async open() {
-      const { openStats } = await import('./engagement-view.js?v=lesson2');
+      const { openStats } = await import('./engagement-view.js?v=bundle1');
       openStats(counts);
     },
   };

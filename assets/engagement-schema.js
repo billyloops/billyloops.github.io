@@ -23,10 +23,14 @@ export function loopholeTotals(count) {
     classfulClicks:sources.home+sources.game+sources.lesson, sources,
   };
 }
+export function bundleTotals(count) {
+  const loophole = count('bundle/loophole'), racing = count('bundle/racing');
+  return {loophole, racing, total:loophole+racing};
+}
 const allowed = new Set();
 for (const layout of layouts) {
   for (const action of lessonActions) allowed.add([layout,"lesson","loophole",action].join("/"));
-  for (const action of ['page/home','page/night','lesson/hero','classful/home','classful/game']) {
+  for (const action of ['bundle/loophole','bundle/racing','page/home','page/night','lesson/hero','classful/home','classful/game']) {
     allowed.add(layout + '/' + action);
   }
   for (const kind of ['first', 'return']) allowed.add([layout, 'visit', kind].join('/'));

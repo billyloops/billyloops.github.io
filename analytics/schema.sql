@@ -75,3 +75,10 @@ SELECT calendar.day AS day,
   sum(CASE WHEN action IN ('classful/home','classful/game','lesson/loophole/home','lesson/loophole/game','lesson/loophole/lesson') THEN n ELSE 0 END) AS classful_clicks
 FROM (SELECT day FROM owner_daily) calendar LEFT JOIN actions USING(day)
 GROUP BY calendar.day ORDER BY calendar.day DESC;
+
+CREATE VIEW IF NOT EXISTS bundle_daily AS
+SELECT calendar.day AS day,
+  coalesce(sum(CASE WHEN code IN ('compact/bundle/loophole','wide/bundle/loophole') THEN n ELSE 0 END),0) AS from_loophole,
+  coalesce(sum(CASE WHEN code IN ('compact/bundle/racing','wide/bundle/racing') THEN n ELSE 0 END),0) AS from_racing
+FROM (SELECT day FROM owner_daily) calendar LEFT JOIN daily USING(day)
+GROUP BY calendar.day ORDER BY calendar.day DESC;

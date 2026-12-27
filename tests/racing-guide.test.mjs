@@ -19,7 +19,7 @@ test('racing offers the free worksheet and game alongside the paid lab',()=>{
   assert.match(html,/href="..\/..\/#mission=racing"/);
   assert.ok(html.includes('href="https://classful.com/product/neural-racing-ai-lab-sensor-experiment-graphing-data-analysis-grades-6-9/"'));
   assert.ok(html.includes('Buy on Classful · $5.99'));
-  assert.equal(html.split('classful.com/product/').length,2);
+  assert.equal(html.split('classful.com/product/').length,3);
   assert.match(html,/href="Neural-Racing-Preview.pdf" download/);
   assert.equal(read('Neural-Racing-Preview.pdf').toString('ascii',0,5),'%PDF-');
   for(const f of ['sheet.webp','hero.webp'])assert.equal(read(f).toString('ascii',8,12),'WEBP');

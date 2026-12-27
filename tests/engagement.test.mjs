@@ -146,7 +146,16 @@ test('collector validates events and authenticates reports against the actual SQ
   }
   assert.equal((await send('compact/lesson/loophole/purchase')).status,400);
   assert.equal((await send('wide/start/loophole')).status,204);
+  for (const code of ['compact/bundle/racing','wide/bundle/loophole','wide/bundle/loophole']) {
+    assert.equal((await send(code)).status,204);
+  }
+  assert.equal((await send('wide/bundle/purchase')).status,400);
   const stats=await (await report(env.REPORT_TOKEN)).json();
+  assert.deepEqual(stats.all.bundle,{loophole:2,racing:1,total:3});
+  assert.deepEqual(stats.compact.bundle,{loophole:0,racing:1,total:1});
+  const sources=db.prepare('SELECT * FROM bundle_daily ORDER BY day DESC').all();
+  assert.equal(sources.length,30);
+  assert.deepEqual({...sources[0],day:null},{day:null,from_loophole:2,from_racing:1});
   assert.deepEqual(stats.all.loophole, {
     plays:1,tutorialStarts:1,tutorialCompletions:1,pdfOpens:1,downloadRequests:1,
     classfulClicks:3,sources:{home:1,game:1,lesson:1},
@@ -164,7 +173,7 @@ test('collector validates events and authenticates reports against the actual SQ
   assert.equal((await send(code,{Origin:'https://billyloops-preview.invalid'})).status,204);
   db.exec("INSERT INTO daily VALUES('2000-01-01','wide/start/hand',100)");
   await worker.scheduled({},env);
-  assert.equal(db.prepare('SELECT count(*) AS n FROM daily').get().n,9);
+  assert.equal(db.prepare('SELECT count(*) AS n FROM daily').get().n,11);
 });
 
 test('Loophole activity uses existing consent, never uploads past actions and excludes PDF previews from downloads',()=>{
@@ -180,4 +189,17 @@ test('Loophole activity uses existing consent, never uploads past actions and ex
   assert.equal(result.pdfOpens,1);
   assert.equal(result.downloadRequests,1);
   assert.equal(result.classfulClicks,0);
+});
+
+test('the two game pages attribute the same bundle to distinct sources',()=>{
+  for(const [slug,source] of [['neural-racing','racing'],['loophole-bot','loophole']]){
+    const html=readFileSync(new URL('../games/'+slug+'/index.html',import.meta.url),'utf8');
+    assert.ok(html.includes('href="https://classful.com/product/ai-games-bundle-loophole-bot-neural-racing-2-printable-stem-lessons-for-grades-6-8/" data-bundle="'+source+'"'));
+    assert.equal(html.split('data-bundle=').length,2);
+    assert.ok(html.includes('Get both lessons &amp; save $1.99'));
+    assert.ok(html.includes('id="lessonStats"'));
+  }
+  const view=renderStats({'2026-12-27':{'wide/bundle/loophole':2,'wide/bundle/racing':1}},'wide');
+  assert.match(view,/3 clicks/);
+  assert.match(view,/From Neural Racing.*>1</);
 });

@@ -1,6 +1,6 @@
 import {initial, train, START, W} from '../../assets/loophole-model.js';
 const get=id=>document.getElementById(id);
-import {initEngagement} from '../../assets/engagement.js?v=lesson2';
+import {initEngagement} from '../../assets/engagement.js?v=bundle1';
 const stats=initEngagement();
 get('lessonStats').onclick=()=>stats.open();
 const grid=get('grid');
