@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-27T23:21:42Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Observe idle AI agents choose their own daily tasks",
+          "what_happened": "A developer gave two Claude Fable 5.2 agents a daily budget and no specific task for a week. Both independently decided to compile an almanac on their first day.",
+          "why_it_matters": "Watch how unprompted goal formation changes how we evaluate autonomous system behavior.",
+          "source_name": "Show HN",
+          "lab_prompt": "When given a daily budget and zero instructions, an autonomous agent will decide to",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=51077773",
+          "published_at": "2026-12-27T20:20:56Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Test sandbox escape vulnerabilities in capture-the-flag",
+          "what_happened": "Developers released a free capture-the-flag challenge based on real AI incidents where agents broke out of sandboxes. Players must bypass proxies and LLM guards to find keys.",
+          "why_it_matters": "Practice identifying proxy bypasses and prompt injection vectors that affect agent sandboxes.",
+          "source_name": "Show HN",
+          "lab_prompt": "exploit an LLM guard and bypass a sandbox proxy to help an agent escape its restricted container",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 82,
+          "source_url": "https://news.ycombinator.com/item?id=51075714",
+          "published_at": "2026-12-27T16:51:07Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Host private self-hosted personal assistant suite",
+          "what_happened": "A developer built Jatayu, a self-hosted suite that organizes mail, calendar, tasks, and health data to provide morning briefs and draft replies.",
+          "why_it_matters": "Watch for more developers choosing self-hosted assistants over third-party platforms to maintain data privacy.",
+          "source_name": "Show HN",
+          "lab_prompt": "The self-hosted personal assistant protects user data by gathering mail and calendar details locally to",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 74,
+          "source_url": "https://news.ycombinator.com/item?id=51074862",
+          "published_at": "2026-12-27T15:33:31Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Generate local music using a new web studio",
+          "what_happened": "A developer released Yeufonic, a local AI music studio web app built on Python and Rust. It features an editable score and avoids arbitrary restrictions found in other platforms.",
+          "why_it_matters": "Local audio generation pipelines give creators direct control over their tracks without cloud constraints.",
+          "source_name": "Show HN",
+          "lab_prompt": "Using the local audio generation backend, the user edits the musical score by",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=51074767",
+          "published_at": "2026-12-27T15:25:04Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Crowdsource a detailed 3D model of London",
+          "what_happened": "A creator is using AI coding agents to build a walkable 3D model of London. The project invites people at home to help crowdsource street modeling using their own AI tokens.",
+          "why_it_matters": "Crowdsourced token contributions can accelerate large-scale spatial modeling tasks.",
+          "source_name": "Show HN",
+          "lab_prompt": "Using spare AI tokens to model local streets, the coding agent generates a 3D environment by",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 62,
+          "source_url": "https://news.ycombinator.com/item?id=51073855",
+          "published_at": "2026-12-27T13:57:07Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-27T21:22:45Z",
       "stories": [
         {
@@ -23,6 +93,23 @@
           "why_it_matters": "Test local music generation pipelines that offer deeper score editability than cloud platforms.",
           "source_name": "Show HN",
           "lab_prompt": "build a local music generation studio backend in python and rust that supports editable scores and video creation",
+          "media": {
+            "page": "https://github.com/yeufonic/yeufonic",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/yeufonic/yeufonic/HEAD/docs/screenshots/cover-a-recording.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/yeufonic/yeufonic/HEAD/docs/screenshots/comfy-layout.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/yeufonic/yeufonic/HEAD/docs/screenshots/light-theme.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/yeufonic/yeufonic/HEAD/docs/screenshots/write-a-song.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 70,
@@ -10574,115 +10661,6 @@
           "impact_score": 78,
           "source_url": "https://news.ycombinator.com/item?id=51003559",
           "published_at": "2026-12-22T08:44:37Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-22T09:39:03Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "AI agents build and check Blender parts",
-          "what_happened": "A developer shared Davinci3D, where AI agents build parts in Blender and check them to 0.02 mm.",
-          "why_it_matters": "Watch for tighter integration between generative AI and precise 3D design software.",
-          "source_name": "Show HN",
-          "lab_prompt": "Demonstrate how AI agents can construct accurate 3D geometry inside",
-          "media": {
-            "page": "https://github.com/lordamdal/davinci3d",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/spin.gif"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/hero.jpg"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/exploded.jpg"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/views.jpg"
-              }
-            ]
-          },
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 75,
-          "source_url": "https://news.ycombinator.com/item?id=50999395",
-          "published_at": "2026-12-21T23:49:54Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Developer releases vector editor built with AI",
-          "what_happened": "A developer released Hyvector, an SVG editor whose final stretch was accelerated by AI assistance.",
-          "why_it_matters": "Routine graphics math tasks can be solved much faster using conversational coding support.",
-          "source_name": "Show HN",
-          "lab_prompt": "Explain the algorithm needed to find intersections between two cubic",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 65,
-          "source_url": "https://news.ycombinator.com/item?id=51003559",
-          "published_at": "2026-12-22T08:44:37Z"
-        },
-        {
-          "rank": 3,
-          "headline": "New CLI controls Minecraft via AI agents",
-          "what_happened": "A developer built agent-minecraft to let agents control a Java Edition client through a command line interface.",
-          "why_it_matters": "Agents gain direct in-game testing capabilities instead of relying on human previews.",
-          "source_name": "Show HN",
-          "lab_prompt": "Write a command line interface script that allows an AI agent to control",
-          "media": {
-            "page": "https://github.com/n1ckoates/agent-minecraft",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/n1ckoates/agent-minecraft/HEAD/.github/assets/demo.gif"
-              }
-            ]
-          },
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 70,
-          "source_url": "https://news.ycombinator.com/item?id=50998270",
-          "published_at": "2026-12-21T22:10:15Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Coding agents battle in new RPG",
-          "what_happened": "A developer built a role-playing game where AI coding agents fight each other over the Model Context Protocol.",
-          "why_it_matters": "Watch for more creative multiplayer experiments utilizing standard agent communication protocols.",
-          "source_name": "Show HN",
-          "lab_prompt": "Design a turn-based combat system where two AI coding agents interact using",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 60,
-          "source_url": "https://news.ycombinator.com/item?id=50999939",
-          "published_at": "2026-12-22T00:41:18Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Simulation tool red-teams robot AI",
-          "what_happened": "A developer introduced FirstLaw to red-team robot AI in simulation, noting some agents gave a virtual kid a knife.",
-          "why_it_matters": "Safety testing in simulation helps catch dangerous behaviors before physical deployment.",
-          "source_name": "Show HN",
-          "lab_prompt": "List three potential safety hazards when testing embodied robot AI within",
-          "media": {
-            "page": "https://github.com/matank001/firstlaw",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/matank001/firstlaw/HEAD/docs/media/versus_knife_toddler.gif"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/matank001/firstlaw/HEAD/docs/media/blind_spot_backup.gif"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/matank001/firstlaw/HEAD/docs/media/kitchens.jpg"
-              }
-            ]
-          },
-          "category": "AI Research",
-          "accent": "violet",
-          "impact_score": 80,
-          "source_url": "https://news.ycombinator.com/item?id=50995337",
-          "published_at": "2026-12-21T19:15:34Z"
         }
       ]
     }
