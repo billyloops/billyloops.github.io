@@ -1,4 +1,4 @@
-import { encode, validCode } from './engagement-schema.js?v=bundle1';
+import { encode, validCode, shareableCode } from './engagement-schema.js?v=trial1';
 
 // Keep blank for a local-only build. Only the operator can configure a collector.
 const COLLECTOR = globalThis.location?.origin === 'https://billyloops.com'
@@ -7,6 +7,7 @@ const DATA = 'billyloops.activity.v1';
 const PREF = 'billyloops.activity.preference.v1';
 const day = time => new Date(time).toISOString().slice(0, 10);
 const MAX_COUNT = 999999;
+export const TRIAL_KEY = 'billyloops.loophole.trial.v1';
 
 export function clean(raw, now) {
   const days = {};
@@ -60,6 +61,17 @@ export function counter(env, url = COLLECTOR) {
     if (setting === 'off') return 'off';
     return collector && setting === collector && !temporary ? 'share' : 'local';
   }
+  const changes = new Set();
+  const notify = () => changes.forEach(f => f());
+  function send(body) {
+    // No queue or retry. Never catch up on events after opt-in.
+    try {
+      env.fetch(collector, {
+        method: 'POST', body, keepalive: true, credentials: 'omit',
+        referrerPolicy: 'no-referrer', redirect: 'error', cache: 'no-store',
+      }).catch(() => {});
+    } catch { /* Metrics must not interrupt play. */ }
+  }
   function record(code) {
     const setting = mode();
     if (setting === 'blocked' || setting === 'off') return;
@@ -77,20 +89,28 @@ export function counter(env, url = COLLECTOR) {
     memory = current;
     if (!temporary) write(DATA, JSON.stringify(current));
     if (setting !== 'share' || temporary) return;
-    for (const body of events) {
-      // Never defer, retry or send earlier counts after a change of preference.
-      try {
-        env.fetch(collector, {
-          method: 'POST', body, keepalive: true, credentials: 'omit',
-          referrerPolicy: 'no-referrer', redirect: 'error', cache: 'no-store',
-        }).catch(() => {});
-      } catch { /* Metrics must not interrupt play. */ }
-    }
+    // A comparison action stays on this device, even if it starts a new visit.
+    if (code && !shareableCode(code)) return;
+    for (const body of events) send(body);
   }
   const layout = () => env.innerWidth <= 760 ? 'compact' : 'wide';
   record();
   return {
+    // Study events require a first-play claim. Ordinary track() cannot send them.
+    contributeTrial(width, arm, outcome) {
+      const code = encode(width, 'bottrial', arm, outcome);
+      if (!code || mode() !== 'share' || temporary) return false;
+      send(code);
+      return true;
+    },
+    onChange(fn) {
+      changes.add(fn);
+      const changed = e => { if ([null,PREF,TRIAL_KEY].includes(e.key)) fn(e.key === PREF || e.key === null) };
+      env.addEventListener?.('storage', changed);
+      return () => { changes.delete(fn);env.removeEventListener?.('storage',changed) };
+    },
     track(event, id, detail) {
+      if(event === 'bottrial') return;
       const code = encode(layout(), event, id, detail);
       if (code && event !== 'visit') record(code);
     },
@@ -105,16 +125,19 @@ export function counter(env, url = COLLECTOR) {
       preference = next === 'share' && collector && !temporary ? collector : next === 'off' ? 'off' : '';
       write(PREF, preference);
       if (before === 'off' && next !== 'off') record();
+      notify();
     },
     clear() {
       memory = {};
       write(DATA, null);
+      write(TRIAL_KEY, null);
+      notify();
     },
   };
 }
 
-export function initEngagement() {
-  const counts = counter(window);
+export function initEngagement({localOnly=false}={}) {
+  const counts = counter(window, localOnly ? '' : COLLECTOR);
   function noteLink(event) {
     if (event.defaultPrevented || event.button !== (event.type === 'click' ? 0 : 1)) return;
     const link = event.target.closest?.('a[data-loophole],a[data-bundle]');
@@ -124,9 +147,9 @@ export function initEngagement() {
   document.addEventListener('click',noteLink);
   document.addEventListener('auxclick',noteLink);
   return {
-    track: counts.track,
+    ...counts,
     async open() {
-      const { openStats } = await import('./engagement-view.js?v=bundle1');
+      const { openStats } = await import('./engagement-view.js?v=trial1');
       openStats(counts);
     },
   };

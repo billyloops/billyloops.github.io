@@ -82,3 +82,44 @@ SELECT calendar.day AS day,
   coalesce(sum(CASE WHEN code IN ('compact/bundle/racing','wide/bundle/racing') THEN n ELSE 0 END),0) AS from_racing
 FROM (SELECT day FROM owner_daily) calendar LEFT JOIN daily USING(day)
 GROUP BY calendar.day ORDER BY calendar.day DESC;
+
+-- Loophole Bot study v1. Match only its 24 fixed event codes. Preserve an
+-- explicit zero row for each day, layout and variant with no observations.
+CREATE VIEW IF NOT EXISTS loophole_trial_daily AS
+WITH layouts(layout) AS (VALUES ('compact'), ('wide')),
+     variants(variant) AS (VALUES ('guided'), ('choice')),
+     actions(action) AS (VALUES ('start'), ('flag'), ('correct'), ('miss'), ('solve'), ('replay')),
+     counts AS (
+       SELECT calendar.day, layout, variant, action, coalesce(daily.n, 0) AS n
+       FROM (SELECT day FROM owner_daily) AS calendar
+       CROSS JOIN layouts CROSS JOIN variants CROSS JOIN actions
+       LEFT JOIN daily ON daily.day = calendar.day
+         AND code = layout || '/bottrial/' || variant || '/' || action
+         AND daily.n > 0
+     )
+SELECT day, layout, variant,
+  sum(CASE WHEN action='start' THEN n ELSE 0 END) AS starts,
+  sum(CASE WHEN action='flag' THEN n ELSE 0 END) AS flags,
+  sum(CASE WHEN action='correct' THEN n ELSE 0 END) AS correct,
+  sum(CASE WHEN action='miss' THEN n ELSE 0 END) AS misses,
+  sum(CASE WHEN action IN ('correct','miss') THEN n ELSE 0 END) AS answers,
+  sum(CASE WHEN action='solve' THEN n ELSE 0 END) AS solves,
+  sum(CASE WHEN action='replay' THEN n ELSE 0 END) AS replays
+FROM counts GROUP BY day, layout, variant ORDER BY day DESC, layout, variant;
+
+-- Pool counts over the rolling window before computing rates. UTC event
+-- dates are not matched cohorts. Null means no base or an impossible ratio.
+CREATE VIEW IF NOT EXISTS loophole_trial_summary AS
+WITH totals AS (
+  SELECT variant, sum(starts) AS starts, sum(flags) AS flags, sum(correct) AS correct,
+    sum(misses) AS misses, sum(answers) AS answers, sum(solves) AS solves, sum(replays) AS replays
+  FROM loophole_trial_daily GROUP BY variant
+)
+SELECT variant, starts, correct,
+  CASE WHEN starts > 0 AND correct <= starts THEN round(100.0 * correct / starts, 1) END AS learning_pct,
+  misses, answers,
+  CASE WHEN answers > 0 AND correct <= answers THEN round(100.0 * correct / answers, 1) END AS accuracy_pct,
+  flags, CASE WHEN starts > 0 AND flags <= starts THEN round(100.0 * flags / starts, 1) END AS flag_pct,
+  solves, CASE WHEN starts > 0 AND solves <= starts THEN round(100.0 * solves / starts, 1) END AS solve_pct,
+  replays, CASE WHEN starts > 0 AND replays <= starts THEN round(100.0 * replays / starts, 1) END AS replay_pct
+FROM totals ORDER BY variant DESC;

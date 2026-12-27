@@ -57,7 +57,7 @@
     <link rel="icon" type="image/svg+xml" href="assets/loop-icon.svg" />
     <meta name="theme-color" content="#070910" />
     <link rel="preload" href="assets/fonts/fraunces-italic-subset.ttf?v=play1" as="font" type="font/ttf" crossorigin />
-    <link rel="modulepreload" href="assets/main.js?v=studio3" />
+    <link rel="modulepreload" href="assets/main.js?v=trial1" />
     <link rel="modulepreload" href="assets/studio.js?v=studio3" />
     <link rel="modulepreload" href="assets/loop-art.js?v=cobalt1" />
     <link rel="modulepreload" href="assets/palm-loop.js?v=palm1" />
@@ -172,8 +172,8 @@
             <h1 id="title"><span class="first-line">Learn AI</span> <em>by playing.</em></h1>
             <p class="deck">Can Billy score more points and still lose? Join Lumi in Loophole Bot and see how one small rule changes what AI learns.</p>
             <div class="actions">
-              <button class="pill primary" data-mission="loophole" aria-haspopup="dialog">
-                <svg aria-hidden="true"><use href="#play" /></svg>Play for free</button>
+              <a class="pill primary" href="games/loophole-bot/">
+                <svg aria-hidden="true"><use href="#play" /></svg>Play for free</a>
               <a class="pill bare" href="#teach">For teachers <span aria-hidden="true">↓</span></a>
             </div>
           </div>
@@ -300,7 +300,7 @@
               </span>
               <span class="mission-launch" aria-hidden="true"><svg><use href="#play" /></svg></span>
             </a>
-            <a class="mission-card" href="#mission=loophole" data-mission="loophole" aria-haspopup="dialog">
+            <a class="mission-card" href="games/loophole-bot/" data-mission="loophole">
               <canvas width="960" height="420" aria-hidden="true"></canvas>
               <span class="mission-chip">07 &nbsp; Reward hacking</span>
               <span class="mission-check" hidden>✓ Saved</span>
@@ -1158,6 +1158,6 @@
     </dialog>
 
     <div id="toast" role="status" aria-live="polite" class="toast"></div>
-    <script type="module" src="assets/main.js?v=studio3"></script>
+    <script type="module" src="assets/main.js?v=trial1"></script>
   </body>
 </html>

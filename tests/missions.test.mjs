@@ -24,10 +24,15 @@ test('notebook rejects corrupt values, preserves order and bounds local storage'
   assert.deepEqual(result, logs.slice(0,30));
 });
 
-test('start action, all cards and keyboard views have in-page destinations',()=>{
+test('Loophole Bot enters the game page while sandbox and keyboard destinations remain available',()=>{
   const html = readFileSync(new URL('../index.html', import.meta.url),'utf8');
   const palette = readFileSync(new URL('../assets/cmd-palette.js',import.meta.url),'utf8');
-  assert.match(html, /class="pill primary" data-mission="loophole"/);
+  for (const page of [html,readFileSync(new URL('../game-night/index.html',import.meta.url),'utf8')]) {
+    assert.ok(page.includes('class="pill primary" href="games/loophole-bot/"'));
+    assert.ok(page.includes('class="mission-card" href="games/loophole-bot/" data-mission="loophole"'));
+  }
+  assert.ok(html.includes('href="#mission=loophole" data-mission="loophole" aria-haspopup="dialog">Open the sandbox'));
+
   for (const id of ['hand','racing','sketch','walk','playground','duel','loophole','sculptor','pixel','mountain','compass','forger']) {
     assert.ok(palette.includes("launchMission('" + id + "')"));
     assert.ok(html.includes('href="#mission='+id+'" data-mission="'+id+'"'));

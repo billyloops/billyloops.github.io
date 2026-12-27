@@ -1,4 +1,4 @@
-import { missions, labs, stages, channels, bundleTotals, loopholeTotals, summarize } from './engagement-schema.js?v=bundle1';
+import { missions, labs, stages, channels, bundleTotals, loopholeTotals, comparisonTotals, summarize } from './engagement-schema.js?v=trial1';
 
 const style = `
 #playStats {color:#f0f5ff;background:radial-gradient(ellipse at 85% 0%,#162857,transparent 42%),#0a101e;
@@ -25,8 +25,40 @@ const style = `
 #playStats label {display:flex;gap:7px;align-items:center;min-height:44px;cursor:pointer}
 #playStats input {width:19px;height:19px;accent-color:#3567f5}
 #playStats .bottom {display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+#playStats .compare {margin:16px 0 22px;border-block:1px solid #39517d;padding:12px 0}
+#playStats .compare h3 {font:680 18px/1.3 Inter,sans-serif;margin:0;color:#fff}
+#playStats .compare table {width:100%;table-layout:fixed;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px;line-height:1.35}
+#playStats .compare :is(th,td) {padding:7px 4px;text-align:center;overflow-wrap:anywhere}
+#playStats .compare tr>:first-child {width:45%;text-align:left;padding-left:0}
+#playStats .compare tbody th {font-weight:500}
+#playStats .compare tbody tr {border-top:1px solid #29385b}
+#playStats .compare thead {color:#98eaff}
+#playStats .compare .key-result {background:#17334b;color:#93f6dd}
+#playStats .compare .key-result th {padding-left:4px}
 @media(max-width:530px){#playStats .tiles{grid-template-columns:1fr 1fr}}
 `;
+
+function renderComparison(count) {
+  const versions = ['guided','choice'].map(variant => comparisonTotals(count, variant));
+  const labels = {
+    start: 'Rounds started', finish: 'Flag reached', answer: 'Challenge tried',
+    correct: 'First try correct', solve: 'Challenge solved', replay: 'Replay starts',
+  };
+  const cell = (n, starts) => n > starts ? n+' recorded' : starts ? n+' / '+starts : '—';
+  const rows = Object.entries(labels).map(([key,label]) =>
+    `<tr${key==='correct'?' class="key-result"':''}><th scope="row">${label}</th>${versions.map(v =>
+      `<td>${key==='start'?v.start:cell(v[key],v.start)}</td>`).join('')}</tr>`
+  ).join('');
+  return `<section class="compare" aria-labelledby="compare-title">
+    <h3 id="compare-title">Loophole Bot comparison</h3>
+    <p>Guided gives you the fix. Choice lets you pick a rule. Each fraction shows rounds out of all starts, including replays.</p>
+    <table aria-labelledby="compare-title">
+      <thead><tr><th scope="col">Outcome</th><th scope="col">Guided</th><th scope="col">Choice</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+    <p>These are your local rounds, including practice. The site comparison uses the first participating round only. First try refers to the final challenge. A replay starts after a solve. Changing screen width can split a round across filters.</p>
+  </section>`;
+}
 
 export function renderStats(days, layout) {
   const total = summarize(days, layout);
@@ -43,7 +75,7 @@ export function renderStats(days, layout) {
   };
   const bot = loopholeTotals(total);
   const bundle = bundleTotals(total);
-  return `<section aria-label="AI Games Bundle">
+  return `${renderComparison(total)}<section aria-label="AI Games Bundle">
     <div class="line"><b>AI Games Bundle</b><span class="right">${quantity(bundle.total,'click')}</span></div>
     ${row('From Loophole Bot',bundle.loophole)}
     ${row('From Neural Racing',bundle.racing)}
@@ -78,8 +110,8 @@ export function openStats(counter) {
     <p>A visit starts after 30 minutes away. Return visits count this browser coming back within 30 days.</p>
     <div class="line"><span>Screen width</span><select aria-label="Screen width"><option value="all">All sizes</option>
     <option value="compact">Up to 760 px</option><option value="wide">Above 760 px</option></select></div>
-    <div data-body></div>
     <div data-controls></div>
+    <div data-body></div>
     <div class="bottom"><button data-export>Export JSON</button><button data-clear>Clear stats</button></div>
     <p role="status"></p>`;
   const get = selector => el.querySelector(selector);
@@ -91,11 +123,11 @@ export function openStats(counter) {
     const controls = get('[data-controls]');
     controls.innerHTML = setting==='blocked' ? '<p>Stats paused by your browser privacy settings.</p>' :
       `<label><input type="checkbox" data-local ${opt?'checked':''}>Count my plays and lesson actions here</label>
-      <p>${temporary?'Session only. Browser storage is unavailable.':'Only totals and the last active minute are stored here.'}
-      No drawings, prompts, scores or player IDs.</p>` +
+      <p>${temporary?'Session only. Browser storage is unavailable.':'This browser saves totals and the last active minute. Loophole Bot also remembers a version and start day for up to 30 days.'}
+      No drawings, prompts, point scores or player IDs.</p>` +
       (collector && opt && !temporary ?
         `<label><input type="checkbox" data-out ${setting==='share'?'checked':''}>Contribute future actions to site totals</label>
-        <p>Each action sends its category, activity, stage, lesson action or share type and width group to <span></span>. Cloudflare receives your IP address as part of the request. Billy Loops keeps daily totals for 30 days. Earlier actions stay here. Turning this off stops future contributions.</p>` :
+        <p>Sharing applies across Billy Loops. It sends the activity, action and screen width group to <span></span>. In Loophole Bot we compare two coaching styles. Your first round can also send its version, start, flag, first try right or wrong, eventual solve and replay. No answer text is sent. Cloudflare receives your IP address as part of the request. Billy Loops keeps daily totals for 30 days. Earlier actions stay here. Turning this off stops future contributions.</p>` :
         '<p>These stats stay on this device.</p>');
     if (get('[data-out]')) controls.querySelector('span').textContent = new URL(collector).hostname;
     get('[data-export]').disabled = !Object.keys(days).length;
