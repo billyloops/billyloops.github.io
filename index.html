@@ -56,9 +56,9 @@
     <link rel="icon" type="image/svg+xml" href="assets/loop-icon.svg" />
     <meta name="theme-color" content="#0b0d12" />
     <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="modulepreload" href="assets/main.js?v=perf1" />
+    <link rel="modulepreload" href="assets/main.js?v=photos1" />
     <link rel="modulepreload" href="assets/studio.js?v=perf1" />
-    <link rel="modulepreload" href="assets/everyday-loop.js?v=perf1" />
+    <link rel="modulepreload" href="assets/everyday-loop.js?v=photos1" />
     <link rel="modulepreload" href="assets/missions.js?v=perf1" />
     <link rel="modulepreload" href="assets/score.js?v=wave2" />
 
@@ -77,8 +77,9 @@
       <link rel="stylesheet" href="assets/missions.css?v=3" />
       <link rel="stylesheet" href="assets/panel-finish.css" />
     </noscript>
-    <link rel="stylesheet" href="assets/everyday-loop.css?v=perf1" />
+    <link rel="stylesheet" href="assets/everyday-loop.css?v=photos1" />
     <link rel="stylesheet" href="assets/echo-tide.css?v=ux1" />
+    <link rel="stylesheet" href="assets/trust-trail.css?v=1" media="print" onload="this.media='all'" />
   </head>
   <body class="el-rebrand">
     <svg aria-hidden="true" width="0" height="0" style="position: absolute">
@@ -128,9 +129,10 @@
 
         <nav class="el-nav-links" aria-label="Primary sections">
           <a href="#top-anchor">Today</a>
+          <a href="#trust-trail">AI Trail</a>
           <a href="#selector-dock">Daily Dock</a>
           <a href="#frontier-models">Models</a>
-          <a href="#labs">Arcade &amp; Playbooks</a>
+          <a href="#labs">Arcade</a>
         </nav>
 
         <div class="el-nav-controls">
@@ -164,7 +166,7 @@
             <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
             <span class="el-nav-label">Play music</span>
           </button>
-          <button id="openSupportBtn" type="button" class="el-btn el-btn-cyan">
+          <button id="openSupportBtn" aria-label="Support Billy Loops" type="button" class="el-btn el-btn-cyan">
             <span aria-hidden="true">☕</span>
             <span>Support</span>
           </button>
@@ -294,7 +296,7 @@
                 <span class="el-hero-line">Know what's real.</span>
               </h1>
               <p class="el-hero-sub">
-                Play today's 60-second challenge, listen to the 90-second briefing, or tap through today's visual dock below.
+                Play today's <a href="#daily-challenge">60-second challenge</a>, listen to the 90-second briefing, or tap through today's visual dock below.
               </p>
               <a class="echo-hero-link" href="#cinematic-arcade">
                 <span class="echo-hero-badge">New</span>
@@ -312,14 +314,14 @@
                     id="audioPlayBtn"
                     type="button"
                     class="el-audio-play"
-                    aria-label="Play 90-second daily AI audio briefing"
+                    aria-label="Play daily AI audio briefing"
                     aria-pressed="false"
                   >
                     <span id="audioPlayIcon" aria-hidden="true">▶</span>
                   </button>
                   <div class="el-audio-meta">
                     <div class="el-audio-eyebrow">
-                      <span class="el-audio-label">90-Second Audio Loop</span>
+                      <span class="el-audio-label">Daily briefing</span>
                       <span id="audioStatusBadge" class="el-audio-status">Ready</span>
                     </div>
                     <p class="el-audio-heading">Today's AI News in Plain English</p>
@@ -359,7 +361,7 @@
                   value="0"
                   class="el-scrubber"
                   aria-label="Audio briefing progress"
-                  aria-valuetext="0:00 of 1:30"
+                  aria-valuetext="0:00"
                 />
                 <div class="el-audio-times font-mono-tech">
                   <span id="audioCurrentTime">0:00</span>
@@ -372,27 +374,27 @@
                   >
                     Show transcript
                   </button>
-                  <span id="audioTotalTime">1:30</span>
+                  <span id="audioTotalTime">–:––</span>
                 </div>
               </div>
 
               <div id="audioTranscript" class="el-transcript" hidden>
                 <p>
-                  <strong style="color: #67e8f9">Today's 90-Second Script:</strong> Hey, I'm Billy, and here's your 90-second AI loop. First, the big story: new phone updates are running smaller local AI models right on your device, meaning your phone can summarize long group texts without sending your messages to a cloud server. Second, try this today: snap a photo of your open fridge and ask AI for three easy 20-minute dinner ideas using only what you see. Finally, watch out for 3-second voice-clone scams. Agree on a simple family safe-word so nobody can fake an urgent emergency call.
+                  <strong style="color: #67e8f9">Daily transcript</strong> Hey, I'm Billy, and here's your 90-second AI loop. First, the big story: new phone updates are running smaller local AI models right on your device, meaning your phone can summarize long group texts without sending your messages to a cloud server. Second, try this today: snap a photo of your open fridge and ask AI for three easy 20-minute dinner ideas using only what you see. Finally, watch out for 3-second voice-clone scams. Agree on a simple family safe-word so nobody can fake an urgent emergency call.
                 </p>
               </div>
             </div>
           </div>
 
           <!-- RIGHT: TODAY'S 60-SECOND CHALLENGE -->
-          <div class="el-card el-neon-ring el-hero-right">
-            <div class="el-challenge-head">
+          <div id="daily-challenge" class="el-card el-neon-ring el-hero-right">
+            <div class="el-challenge-head" id="real-or-ai">
               <div>
                 <div class="el-challenge-eyebrow">
-                  <span class="el-challenge-kicker">⚡ Today's 60-Second Challenge</span>
+                  <span class="el-challenge-kicker">Today’s 60-second challenge</span>
                   <span id="streakPill" class="el-streak-pill">🔥 Streak: 0</span>
                 </div>
-                <p class="el-challenge-sub">Play today's puzzle or switch engines anytime:</p>
+                <p class="el-challenge-sub">New photo pair daily. Play the ★ game for your streak.</p>
               </div>
 
               <div class="el-mode-switch" role="group" aria-label="Daily challenge game mode">
@@ -407,43 +409,44 @@
 
             <!-- ENGINE 1: REAL OR AI? -->
             <div id="engineRealOrAi" class="el-engine">
-              <p id="realOrAiPrompt" class="el-prompt-q">One of these café photos is AI-generated. Tap the fake!</p>
+              <p id="realOrAiPrompt" class="el-prompt-q">Loading today’s photos…</p>
 
-              <div class="el-photo-grid">
+              <button type="button" id="comparePhotos" class="el-link-btn" aria-controls="challengePhotos" aria-expanded="false">Enlarge photos</button>
+              <div id="challengePhotos" class="el-photo-grid">
                 <div class="el-photo-slot">
-                  <button id="pickPhotoA" type="button" class="el-photo-btn">
+                  <button id="pickPhotoA" aria-describedby="badgePhotoA" disabled type="button" class="el-photo-btn">
                     <div class="el-photo-frame">
                       <img
                         id="imgPhotoA"
-                        src="assets/challenges/day1-cafe-real.webp"
-                        alt="The Morning Café Table — Photo A"
+                        data-src="assets/challenges/rounds/bridge-245b4ac295.webp"
+                        alt="Photo A"
                         width="576"
                         height="432"
                         decoding="async"
                       />
                       <span class="el-photo-tag">Photo A</span>
-                      <span id="badgePhotoA" class="el-photo-verdict" hidden></span>
                     </div>
                   </button>
                   <div id="tellsOverlayA" class="el-tells-overlay" hidden></div>
+                  <span id="badgePhotoA" class="el-photo-verdict" hidden></span>
                 </div>
 
                 <div class="el-photo-slot">
-                  <button id="pickPhotoB" type="button" class="el-photo-btn">
+                  <button id="pickPhotoB" aria-describedby="badgePhotoB" disabled type="button" class="el-photo-btn">
                     <div class="el-photo-frame">
                       <img
                         id="imgPhotoB"
-                        src="assets/challenges/day1-cafe-ai.webp"
-                        alt="The Morning Café Table — Photo B"
+                        data-src="assets/challenges/rounds/bridge-28014bf8e9.webp"
+                        alt="Photo B"
                         width="576"
                         height="432"
                         decoding="async"
                       />
                       <span class="el-photo-tag">Photo B</span>
-                      <span id="badgePhotoB" class="el-photo-verdict" hidden></span>
                     </div>
                   </button>
                   <div id="tellsOverlayB" class="el-tells-overlay" hidden></div>
+                  <span id="badgePhotoB" class="el-photo-verdict" hidden></span>
                 </div>
               </div>
 
@@ -451,9 +454,11 @@
                 👀 Look closely at the lighting, reflections, and small objects before you tap.
               </div>
 
+              <p id="photoSource" class="el-photo-source" hidden></p>
               <div id="realOrAiActions" class="el-action-row" hidden>
                 <button id="shareRealOrAiBtn" type="button" class="el-btn el-btn-emerald">📋 Share Result</button>
                 <button id="resetRealOrAiBtn" type="button" class="el-btn">↻ Try Again</button>
+                <a class="el-btn el-btn-cyan" href="#trust-trail">Try the 2-minute trail</a>
               </div>
             </div>
 
@@ -463,7 +468,7 @@
                 <p id="hallucinationPrompt" class="el-prompt-q">
                   Everyday Kitchen Science: An AI wrote 4 kitchen facts. Tap the 1 confident hallucination!
                 </p>
-                <p class="el-challenge-sub">AI sounds equally confident whether it's right or inventing details.</p>
+                <p class="el-challenge-sub">Confidence alone can’t tell you which claim is true.</p>
               </div>
 
               <div id="hallucinationList" class="el-hall-list"></div>
@@ -475,11 +480,14 @@
               <div id="hallucinationActions" class="el-action-row" hidden>
                 <button id="shareHallucinationBtn" type="button" class="el-btn el-btn-emerald">📋 Share Result</button>
                 <button id="resetHallucinationBtn" type="button" class="el-btn">↻ Reset Puzzle</button>
+                <a class="el-btn el-btn-cyan" href="#trust-trail">Try the 2-minute trail</a>
               </div>
             </div>
           </div>
         </div>
       </section>
+
+      <section id="trust-trail" aria-label="AI Challenge Trail"></section>
 
       <!-- TODAY'S LOOP 4-TAB SELECTOR DOCK -->
       <section id="selector-dock" class="el-card el-dock" aria-labelledby="dockHeading">
@@ -969,7 +977,7 @@
 
         <section id="cinematic-arcade" class="echo-arcade" aria-labelledby="wingmanHeading">
           <div class="echo-feature wingman-feature">
-            <img class="echo-cover" src="assets/wingman/cover.webp" alt="" width="1280" height="720" decoding="async" />
+            <img class="echo-cover" src="assets/wingman/cover.webp" loading="lazy" alt="" width="1280" height="720" decoding="async" />
             <div class="echo-feature-copy">
               <div class="echo-campaign-row">
                 <p class="echo-campaign">★ New · Billy Loops 3D Original</p>
@@ -1267,7 +1275,7 @@
             <a href="#lab=llm" data-lab="1" class="tile" style="--tint: var(--tone-llm)">
               <canvas width="540" height="300" aria-hidden="true"></canvas>
               <strong>Next word</strong>
-              <small>Make "walk" less likely</small>
+              <small>Compare two temperatures</small>
             </a>
             <a href="#lab=evolve" data-lab="2" class="tile" style="--tint: var(--tone-evolve)">
               <canvas width="540" height="300" aria-hidden="true"></canvas>
@@ -1433,6 +1441,7 @@
           <a id="xDockLink" href="https://x.com/billyloopsdev" target="_blank" rel="noopener">@billyloopsdev</a>
           <a id="openMailLink" href="mailto:billy@billyloops.com">billy@billyloops.com</a>
           <button id="copyEmailBtn" type="button" class="el-btn">Copy email</button>
+          <a href="#teach">For teachers</a>
           <button id="command" type="button" class="el-btn">Search commands</button>
         </div>
       </div>
@@ -1456,6 +1465,7 @@
         </div>
 
         <div class="el-support-actions">
+          <a href="#teach" id="supportLesson" class="el-btn">For teachers · Loophole Bot lesson</a>
           <button id="supportShareBtn" type="button" class="el-btn el-btn-primary">
             📋 Share BillyLoops with a Friend
           </button>
@@ -1536,7 +1546,8 @@
         <button class="x" aria-label="Close settings" data-dismiss>×</button>
       </div>
       <div class="navbox">
-        <a href="#top-anchor">Today</a><a href="#selector-dock">Daily Dock</a><a href="#frontier-models">Models</a><a href="#labs">Arcade</a><a href="#playbooks">Playbooks</a><a href="#pulse">AI Pulse</a><button id="prefSignal">Current Signal</button><button id="prefBounce">Hidden bounce</button><button id="prefBook">My notebook</button><button id="prefStats">Play stats &amp; privacy</button><button id="prefSearch">Search commands</button>
+        <a href="#top-anchor">Today</a><a href="#trust-trail">AI Trail</a>
+          <a href="#selector-dock">Daily Dock</a><a href="#frontier-models">Models</a><a href="#labs">Arcade</a><a href="#playbooks">Playbooks</a><a href="#pulse">AI Pulse</a><button id="prefSignal">Current Signal</button><button id="prefBounce">Hidden bounce</button><button id="prefBook">My notebook</button><button id="prefStats">Play stats &amp; privacy</button><button id="prefSearch">Search commands</button>
       </div>
       <label class="menuLine">Music <small>Pocket Mix · 116 BPM</small><input type="checkbox" id="music" /></label>
       <label class="menuLine">Sound effects<input type="checkbox" id="effects" /></label>
@@ -2228,6 +2239,6 @@
     </dialog>
 
     <div id="toast" role="status" aria-live="polite" class="toast"></div>
-    <script type="module" src="assets/main.js?v=perf1"></script>
+    <script type="module" src="assets/main.js?v=photos1"></script>
   </body>
 </html>

@@ -1,212 +1,2898 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "site": "billyloops.com",
   "pack_name": "Everyday AI Daily Challenges",
-  "rotation_note": "Date-keyed array. Front-end selects today's entry by matching YYYY-MM-DD (or falls back to modulo day-of-year).",
+  "rotation_note": "The starred challenge repeats weekly. Real or AI advances through 60 pairs at local midnight, starting with the first photo in challenges followed by additional_photos. Sides swap on the next pass. Only the starred game counts toward the streak.",
   "challenges": [
     {
       "id": "2026-12-28",
       "day_label": "Day 1 · Mon",
       "type": "real_or_ai",
-      "title": "The Morning Café Table",
-      "prompt_question": "One of these café photos is AI-generated. Tap the fake!",
-      "difficulty": "Easy",
+      "title": "Golden Gate Bridge",
+      "prompt_question": "Which image did AI make?",
       "assets": {
         "photo_a": {
           "label": "Photo A",
           "is_ai": false,
-          "src": "assets/challenges/day1-cafe-real.webp",
-          "generation_prompt_or_source": "Use a real candid smartphone photo of an iced coffee and pastry on an outdoor wooden table in natural dappled sunlight."
+          "src": "assets/challenges/rounds/bridge-245b4ac295.webp"
         },
         "photo_b": {
           "label": "Photo B",
           "is_ai": true,
-          "src": "assets/challenges/day1-cafe-ai.webp",
-          "generation_prompt_or_source": "Overly glossy hyper-saturated image of an iced coffee and croissant on a café table, unnaturally smooth plastic-like reflections, oddly curved spoon handle resting on the plate rim, studio-like outdoor lighting, clean composition, text-free, no watermarks"
+          "src": "assets/challenges/rounds/bridge-28014bf8e9.webp"
         }
+      },
+      "source": {
+        "title": "Golden Gate Bridge, San Francisco",
+        "author": "Kirk Tegtmeier (18tegtki)",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_123.jpg",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "tells": [
         {
-          "x_pct": 72,
-          "y_pct": 56,
-          "label": "Plastic-Like Sheen",
-          "detail": "The pastry glaze and table surface have an unnaturally glossy, airbrushed look that real sunlight rarely produces."
+          "x_pct": 29,
+          "y_pct": 27,
+          "label": "Tower",
+          "detail": "Look through each opening in the tower. Do the edges line up?"
         },
         {
-          "x_pct": 48,
-          "y_pct": 78,
-          "label": "Weird Object Physics",
-          "detail": "Look closely at the spoon—it bends slightly and sits awkwardly against the saucer edge."
+          "x_pct": 52,
+          "y_pct": 52,
+          "label": "Cables",
+          "detail": "Follow a thin vertical cable from the curve down to the deck. Does it connect?"
         },
         {
-          "x_pct": 30,
-          "y_pct": 44,
-          "label": "Too-Perfect Lighting",
-          "detail": "Hyper-saturated swirls and glowing rim light make an outdoor table look like a studio commercial."
+          "x_pct": 76,
+          "y_pct": 71,
+          "label": "Distance",
+          "detail": "Compare the far tower with the near one. How much detail survives the haze?"
         }
       ],
-      "billy_takeaway": "When a casual photo looks slightly too glossy or cinematic, zoom in on utensils, reflections, and shadows first.",
-      "share_template": "BillyLoops Daily #1 (Real or AI?) {badge} Spotted the fake café photo! — billyloops.com"
+      "billy_takeaway": "Details can fool you. Check the original photo below."
     },
     {
       "id": "2026-12-29",
       "day_label": "Day 2 · Tue",
       "type": "hallucination_hunter",
       "title": "Everyday Kitchen Science",
-      "prompt_question": "An AI wrote 4 kitchen facts. Tap the 1 confident hallucination!",
+      "prompt_question": "Which claim is false?",
       "difficulty": "Easy",
       "statements": [
-        "Honey stored in a sealed jar can stay edible for thousands of years because its low moisture and natural acidity prevent bacteria from growing.",
-        "Bananas are technically classified as berries in botany, while strawberries are not.",
-        "Adding a pinch of salt to cold tap water lowers its boiling point by nearly 15 degrees Fahrenheit so pasta cooks faster.",
-        "Onions make your eyes water because cutting them releases a gas that reacts with the moisture on your eye to form a mild acid."
+        "Water can evaporate at room temperature.",
+        "Water boils at a lower temperature high in the mountains than at sea level.",
+        "A pinch of salt lowers the boiling point of pasta water by 15 °F.",
+        "Water vapor can form droplets on the outside of a cold glass."
       ],
       "hallucination_index": 2,
-      "explanation": "Adding salt actually raises water's boiling point slightly (and a cooking pinch barely changes it at all)—we salt pasta water for flavor, not to boil it 15 degrees cooler.",
-      "billy_takeaway": "AI loves repeating common kitchen myths with exact-sounding numbers like '15 degrees.' Specific numbers are always worth a 5-second sanity check.",
-      "share_template": "BillyLoops Daily #2 (Hallucination Hunter) {badge} Caught the kitchen science lie! — billyloops.com"
+      "explanation": "Salt raises the boiling point slightly. A pinch makes very little difference.",
+      "billy_takeaway": "Ask where a precise number came from.",
+      "sources": [
+        "https://hyperphysics.phy-astr.gsu.edu/hbase/Chemical/boilpt.html",
+        "https://www.open.edu/openlearn/science-maths-technology/minerals-and-the-crystalline-state/content-section-3.1/?printable=1",
+        "https://www.usgs.gov/water-science-school/science/condensation-and-water-cycle"
+      ],
+      "share_template": "Billy Loops · Everyday Kitchen Science {badge} · billyloops.com"
     },
     {
       "id": "2026-12-30",
       "day_label": "Day 3 · Wed",
       "type": "hallucination_hunter",
       "title": "How Your Smartphone Works",
-      "prompt_question": "One of these phone facts is completely made up by AI. Tap the lie!",
+      "prompt_question": "Which claim is false?",
       "difficulty": "Medium",
       "statements": [
-        "Your phone's GPS receiver calculates your location by measuring tiny time differences in radio signals from multiple satellites orbiting Earth.",
-        "Airplane Mode was originally required by the 1978 Federal Aviation Act after early Nokia flip phones disrupted commercial radar displays.",
-        "Most modern smartphone touchscreens detect your finger using a tiny electrical field rather than physical pressure.",
-        "Lithium-ion phone batteries degrade faster when frequently kept at 100% charge in high heat."
+        "GPS satellites broadcast timing signals.",
+        "Your phone has to report its location back to GPS satellites to get a fix.",
+        "A capacitive touchscreen detects electrical changes when you touch it.",
+        "Your phone can use signals from several satellites to find your location."
       ],
       "hallucination_index": 1,
-      "explanation": "Classic AI timeline mashup! The first commercial handheld mobile phone wasn't sold until 1983, and Nokia flip phones came decades later.",
-      "billy_takeaway": "AI often blends real brand names, real agencies, and real-sounding years into fake history. Always double-check dates and laws.",
-      "share_template": "BillyLoops Daily #3 (Hallucination Hunter) {badge} Caught the fake phone history! — billyloops.com"
+      "explanation": "GPS satellites send signals one way. Your phone uses them to calculate its position.",
+      "billy_takeaway": "Ask which device sends the data and which one receives it.",
+      "sources": [
+        "https://www.gps.gov/gps",
+        "https://engineering.mit.edu/ask-an-engineer/how-do-touch-sensitive-screens-work"
+      ],
+      "share_template": "Billy Loops · How Your Smartphone Works {badge} · billyloops.com"
     },
     {
       "id": "2026-12-31",
       "day_label": "Day 4 · Thu",
-      "type": "real_or_ai",
-      "title": "The Rainy-Day Bookstore",
-      "prompt_question": "Spot the AI-generated bookstore window!",
+      "type": "hallucination_hunter",
+      "title": "Double Discount",
+      "prompt_question": "A shop takes 25% off an $80 jacket, then 25% off the sale price. Which claim is false?",
       "difficulty": "Medium",
-      "assets": {
-        "photo_a": {
-          "label": "Photo A",
-          "is_ai": true,
-          "src": "assets/challenges/day4-bookstore-ai.webp",
-          "generation_prompt_or_source": "Cozy rainy evening independent bookstore window display with stacked vintage books and warm amber string lights, slightly garbled unreadable faux-letters on book spines, subtly mismatched window frame grid lines, overly glowing reflections on wet sidewalk, clean composition, no watermarks"
-        },
-        "photo_b": {
-          "label": "Photo B",
-          "is_ai": false,
-          "src": "assets/challenges/day4-bookstore-real.jpg",
-          "generation_prompt_or_source": "Use a real smartphone photo of a local bookstore window or shelf where book titles and window frames are crisp and consistent."
-        }
-      },
-      "tells": [
-        {
-          "x_pct": 38,
-          "y_pct": 62,
-          "label": "Garbled Small Text",
-          "detail": "Zoom in on background book spines—AI still often turns small printed letters into squiggly pseudo-words."
-        },
-        {
-          "x_pct": 64,
-          "y_pct": 28,
-          "label": "Broken Straight Lines",
-          "detail": "Follow the window frame bars across the glass—one line shifts slightly out of alignment."
-        },
-        {
-          "x_pct": 52,
-          "y_pct": 85,
-          "label": "Dreamy Glow Reflections",
-          "detail": "The wet sidewalk reflection doesn't quite match the color and placement of the lights above it."
-        }
+      "statements": [
+        "The final price is $40 before tax.",
+        "The first discount saves $20.",
+        "The second discount saves $15.",
+        "You save $35 in total."
       ],
-      "billy_takeaway": "Small background text (book spines, street signs, store menus) is still one of the fastest ways to spot an AI image.",
-      "share_template": "BillyLoops Daily #4 (Real or AI?) {badge} Spotted the AI bookstore! — billyloops.com"
+      "hallucination_index": 0,
+      "explanation": "The first discount brings the price to $60. Taking another quarter off leaves $45.",
+      "billy_takeaway": "Check which price each percentage uses.",
+      "share_template": "Billy Loops · Double Discount {badge} · billyloops.com"
     },
     {
       "id": "2027-01-01",
       "day_label": "Day 5 · Fri",
       "type": "hallucination_hunter",
       "title": "Wild Animal Trivia",
-      "prompt_question": "Three of these animal facts are real. Tap the 1 AI hallucination!",
+      "prompt_question": "Which octopus claim is false?",
       "difficulty": "Medium",
       "statements": [
-        "Octopuses have three hearts—two pump blood to the gills and one pumps blood to the rest of the body.",
-        "A group of flamingos is commonly called a flamboyance.",
-        "Sea otters sometimes hold hands while sleeping on their backs so they don't drift apart in the water.",
-        "Dolphins were officially granted dual maritime citizenship by New Zealand's Parliament in 2014 to protect their coastal migration routes."
+        "Octopuses have three hearts.",
+        "Octopuses have eight arms.",
+        "Some octopuses can change color.",
+        "Iron gives octopus blood its blue color."
       ],
       "hallucination_index": 3,
-      "explanation": "New Zealand never granted dolphins 'dual maritime citizenship' in 2014. AI loves inventing official-sounding policies using real countries and plausible conservation goals.",
-      "billy_takeaway": "Formal language like 'officially granted by Parliament in 2014' creates an illusion of authority—don't let tone fool you.",
-      "share_template": "BillyLoops Daily #5 (Hallucination Hunter) {badge} Caught the fake dolphin law! — billyloops.com"
+      "explanation": "The blue color comes from oxygen binding to a copper-containing protein called hemocyanin.",
+      "billy_takeaway": "An AI can pair a true observation with the wrong explanation.",
+      "sources": [
+        "https://ocean.si.edu/ocean-life/invertebrates/octopuses-squids-and-relatives",
+        "https://www.si.edu/object/8-mind-boggling-facts-about-octopus%3Ayt_qeP2uWZt3fg"
+      ],
+      "share_template": "Billy Loops · Wild Animal Trivia {badge} · billyloops.com"
     },
     {
       "id": "2027-01-02",
       "day_label": "Day 6 · Sat",
-      "type": "real_or_ai",
-      "title": "Backyard Evening BBQ",
-      "prompt_question": "Which backyard BBQ shot was made by AI?",
+      "type": "hallucination_hunter",
+      "title": "The Last Train",
+      "prompt_question": "The last train leaves at 8:10 PM and arrives at 8:45 PM. Which line did the AI get wrong?",
       "difficulty": "Medium",
-      "assets": {
-        "photo_a": {
-          "label": "Photo A",
-          "is_ai": false,
-          "src": "assets/challenges/day6-bbq-real.jpg",
-          "generation_prompt_or_source": "Use a real candid backyard grill photo at dusk with natural uneven shadows and normal clutter."
-        },
-        "photo_b": {
-          "label": "Photo B",
-          "is_ai": true,
-          "src": "assets/challenges/day6-bbq-ai.webp",
-          "generation_prompt_or_source": "Warm candid backyard BBQ grill at dusk with glowing string lights, hands holding metal tongs with slightly awkward extra-long finger alignment, patio chair legs in the background subtly merging into the fence posts, hyper-smooth cinematic bokeh, clean composition, text-free, no watermarks"
-        }
-      },
-      "tells": [
-        {
-          "x_pct": 55,
-          "y_pct": 50,
-          "label": "Awkward Tool Grip",
-          "detail": "Check how fingers wrap around handles or tongs—AI still slips on complex hand-plus-object physics."
-        },
-        {
-          "x_pct": 22,
-          "y_pct": 70,
-          "label": "Melting Background Lines",
-          "detail": "Look behind the main subject: patio chair legs and fence slats blur into each other unnaturally."
-        },
-        {
-          "x_pct": 78,
-          "y_pct": 25,
-          "label": "Movie-Set Bokeh",
-          "detail": "Every single string light forms an identical, ultra-clean glowing orb—rare on a casual phone shot."
-        }
+      "statements": [
+        "Boarding at 8:15 PM would be too late.",
+        "The trip takes 35 minutes.",
+        "A 10-minute delay to both times moves arrival to 8:50 PM.",
+        "The scheduled arrival is 15 minutes before 9 PM."
       ],
-      "billy_takeaway": "Don't just look at the center of a photo—the background edges (chairs, fences, hands holding tools) give AI away fast.",
-      "share_template": "BillyLoops Daily #6 (Real or AI?) {badge} Caught the AI backyard BBQ! — billyloops.com"
+      "hallucination_index": 2,
+      "explanation": "Ten minutes after 8:45 PM is 8:55 PM. The AI added only five minutes.",
+      "billy_takeaway": "Compare each time in a summary with the original schedule.",
+      "share_template": "Billy Loops · The Last Train {badge} · billyloops.com"
     },
     {
       "id": "2027-01-03",
       "day_label": "Day 7 · Sun",
       "type": "hallucination_hunter",
       "title": "Everyday Tech History",
-      "prompt_question": "One of these tech history facts is an AI hallucination. Tap it!",
+      "prompt_question": "Which claim is false?",
       "difficulty": "Hard",
       "statements": [
-        "The computer mouse was publicly demonstrated by Douglas Engelbart in 1968—more than a decade before home PCs became common.",
-        "The very first email ever sent in 1971 was the phrase 'HELLO WORLD' transmitted between Harvard and Stanford.",
-        "The term 'artificial intelligence' was coined in the mid-1950s for a summer research workshop at Dartmouth College.",
-        "CAPTCHA puzzles were originally designed not only to block bots, but also to help digitize scanned books and street signs."
+        "Douglas Engelbart demonstrated a computer mouse in 1968.",
+        "Ray Tomlinson sent his first network email from Harvard to Stanford in 1971.",
+        "Dartmouth hosted an artificial intelligence research workshop in 1956.",
+        "Early reCAPTCHA puzzles helped digitize books while checking for bots."
       ],
       "hallucination_index": 1,
-      "explanation": "Ray Tomlinson sent the first network email in 1971 between two computers sitting side-by-side in Cambridge, MA—and said the test text was forgettable gibberish like 'QWERTYUIOP,' not 'HELLO WORLD.'",
-      "billy_takeaway": "AI often replaces messy real-world history with a neat, poetic cliché like 'HELLO WORLD.' Real history is usually messier!",
-      "share_template": "BillyLoops Daily #7 (Hallucination Hunter) {badge} Caught the fake first-email trivia! — billyloops.com"
+      "explanation": "Ray Tomlinson sent that test message between two computers sitting side by side.",
+      "billy_takeaway": "A real date can make an invented detail sound convincing.",
+      "sources": [
+        "https://www.darpa.mil/about/innovation-timeline/mother-of-all-demos",
+        "https://archive.computerhistory.org/resources/access/text/2016/03/102702118-05-01-acc.pdf#page=10",
+        "https://ai.dartmouth.edu/our-story",
+        "https://www.cs.cmu.edu/news/2020/von-ahn-named-national-academy-inventors-fellow"
+      ],
+      "share_template": "Billy Loops · Everyday Tech History {badge} · billyloops.com"
+    }
+  ],
+  "additional_photos": [
+    {
+      "id": "fox",
+      "type": "real_or_ai",
+      "title": "Red fox",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/fox-d62bcc0949.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/fox-78fee545bf.webp"
+        }
+      },
+      "source": {
+        "title": "Red fox",
+        "author": "Lisa Hupp / USFWS",
+        "source_page": "https://www.fws.gov/media/red-fox-16",
+        "license": "Public domain",
+        "license_url": "https://www.fws.gov/media/red-fox-16"
+      },
+      "tells": [
+        {
+          "x_pct": 27,
+          "y_pct": 29,
+          "label": "Eyes",
+          "detail": "Look for the glint in each eye. Would the same light reach both sides of the face?"
+        },
+        {
+          "x_pct": 35,
+          "y_pct": 73,
+          "label": "Paws",
+          "detail": "Trace each dark leg into the frosty grass. Which paw is farthest forward?"
+        },
+        {
+          "x_pct": 75,
+          "y_pct": 61,
+          "label": "Tail",
+          "detail": "Follow the outline from the back to the tail tip. Where do individual hairs disappear?"
+        }
+      ],
+      "billy_takeaway": "A strange detail can turn up in a real photo, too. Check the original below."
+    },
+    {
+      "id": "pizza",
+      "type": "real_or_ai",
+      "title": "Pizza",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/pizza-ee749bff1f.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/pizza-2b66051762.webp"
+        }
+      },
+      "source": {
+        "title": "PizzaMargherita",
+        "author": "SIG SG 510",
+        "source_page": "https://commons.wikimedia.org/wiki/File:PizzaMargherita.jpg",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "tells": [
+        {
+          "x_pct": 21,
+          "y_pct": 44,
+          "label": "Crust",
+          "detail": "Compare the charred bubbles around the rim. Are any spots identical in shape and size?"
+        },
+        {
+          "x_pct": 51,
+          "y_pct": 28,
+          "label": "Basil",
+          "detail": "Look at the veins on the leaves. Can you follow them from the stem to the edges?"
+        },
+        {
+          "x_pct": 65,
+          "y_pct": 65,
+          "label": "Cheese",
+          "detail": "Trace the edge of a melted patch. Which leaves cast shadows on it?"
+        }
+      ],
+      "billy_takeaway": "What convinced you? Open the source and see who took the photo."
+    },
+    {
+      "id": "canyon",
+      "type": "real_or_ai",
+      "title": "Grand Canyon",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/canyon-d52adb39ee.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/canyon-67fed9a58c.webp"
+        }
+      },
+      "source": {
+        "title": "Grand Canyon from the South Rim, Arizona",
+        "author": "Don McCulley",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Grand_Canyon%2C_South_Rim_IMG_4531.jpg",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "tells": [
+        {
+          "x_pct": 30,
+          "y_pct": 28,
+          "label": "Rim",
+          "detail": "Compare the layers on the far rim. How much detail can you make out at that distance?"
+        },
+        {
+          "x_pct": 68,
+          "y_pct": 46,
+          "label": "Shadow",
+          "detail": "Trace a dark patch across the valley. Can you find a ridge that might block the light?"
+        },
+        {
+          "x_pct": 39,
+          "y_pct": 72,
+          "label": "Red rock",
+          "detail": "Look at the transition from red rock to green shrubs. How does the texture change?"
+        }
+      ],
+      "billy_takeaway": "Compare the original with the crop. What did the frame leave out?"
+    },
+    {
+      "id": "duck",
+      "type": "real_or_ai",
+      "title": "Mallard",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/duck-42286f4c54.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/duck-527ddd9b57.webp"
+        }
+      },
+      "source": {
+        "title": "Mallard Drake",
+        "author": "Ken Block / USFWS",
+        "source_page": "https://www.fws.gov/media/mallard-drake",
+        "license": "Public domain",
+        "license_url": "https://www.fws.gov/media/mallard-drake"
+      },
+      "tells": [
+        {
+          "x_pct": 75,
+          "y_pct": 39,
+          "label": "Bill",
+          "detail": "Compare the edge of the bill with the water behind it. Can you see a sharp outline all the way around?"
+        },
+        {
+          "x_pct": 25,
+          "y_pct": 46,
+          "label": "Curl",
+          "detail": "Look for the curled feathers near the tail. Real feathers can form unusual loops."
+        },
+        {
+          "x_pct": 59,
+          "y_pct": 73,
+          "label": "Reflection",
+          "detail": "Follow the dark reflection below the duck. Which water ripples break its shape?"
+        }
+      ],
+      "billy_takeaway": "A convincing picture can still be invented. Check the photo record below."
+    },
+    {
+      "id": "volcano",
+      "type": "real_or_ai",
+      "title": "Volcanic eruption",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/volcano-86d192827a.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/volcano-30f1eb606a.webp"
+        }
+      },
+      "source": {
+        "title": "Lava fountain at Kīlauea, Hawaiʻi",
+        "author": "U.S. Geological Survey",
+        "source_page": "https://commons.wikimedia.org/wiki/File:USGS_K%C4%ABlauea_multimediaFile-2081.jpg",
+        "license": "Public domain in the United States",
+        "license_url": "https://commons.wikimedia.org/wiki/Template:PD-USGov-USGS"
+      },
+      "tells": [
+        {
+          "x_pct": 49,
+          "y_pct": 22,
+          "label": "Plume",
+          "detail": "Look at the underside of the cloud. Where does the orange glow fade into gray?"
+        },
+        {
+          "x_pct": 36,
+          "y_pct": 48,
+          "label": "Crater",
+          "detail": "Trace the silhouette across the summit. Which glowing patches sit above the rim?"
+        },
+        {
+          "x_pct": 69,
+          "y_pct": 71,
+          "label": "Lava",
+          "detail": "Follow a bright channel downhill. Can you find where a smaller branch splits away?"
+        }
+      ],
+      "billy_takeaway": "Before sharing a picture, look for its first appearance and the photographer."
+    },
+    {
+      "id": "rose",
+      "type": "real_or_ai",
+      "title": "Red rose",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/rose-4130981411.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/rose-565f85d879.webp"
+        }
+      },
+      "source": {
+        "title": "Red Rose in Sunlight",
+        "author": "Image Catalog",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Red_Rose_in_Sunlight.jpg",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "tells": [
+        {
+          "x_pct": 51,
+          "y_pct": 39,
+          "label": "Spiral",
+          "detail": "Start at the center and follow a rolled petal. Where does its edge first disappear?"
+        },
+        {
+          "x_pct": 28,
+          "y_pct": 57,
+          "label": "Texture",
+          "detail": "Compare bright and shaded folds. Do the tiny lines follow the curve of each petal?"
+        },
+        {
+          "x_pct": 68,
+          "y_pct": 71,
+          "label": "Outer edge",
+          "detail": "Look where the red petals meet the leaves. Which edges are in focus?"
+        }
+      ],
+      "billy_takeaway": "The strongest evidence here is the source. Follow the link to see it."
+    },
+    {
+      "id": "turtle",
+      "type": "real_or_ai",
+      "title": "Sea turtle",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/turtle-2a4ecfa426.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/turtle-2884969e32.webp"
+        }
+      },
+      "source": {
+        "title": "Sea turtle",
+        "author": "Ed Lyman / NOAA",
+        "source_page": "https://www.fws.gov/media/sea-turtle",
+        "license": "Public domain",
+        "license_url": "https://www.fws.gov/media/sea-turtle"
+      },
+      "tells": [
+        {
+          "x_pct": 72,
+          "y_pct": 24,
+          "label": "Eye",
+          "detail": "Look for the dark outlines on the face. Do they continue into the eye or stop around it?"
+        },
+        {
+          "x_pct": 40,
+          "y_pct": 32,
+          "label": "Shell",
+          "detail": "Follow one pale seam along the curved shell. Where does it meet the rim?"
+        },
+        {
+          "x_pct": 43,
+          "y_pct": 61,
+          "label": "Flipper",
+          "detail": "Follow the rows of scales out to the flipper tip. How do the shapes change?"
+        }
+      ],
+      "billy_takeaway": "A strange detail can turn up in a real photo, too. Check the original below."
+    },
+    {
+      "id": "castle",
+      "type": "real_or_ai",
+      "title": "Hilltop castle",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/castle-e6f3747adb.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/castle-e35d37dca8.webp"
+        }
+      },
+      "source": {
+        "title": "Neuschwanstein Castle in Bavaria, Germany",
+        "author": "cameralends",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Neuschwanstein_Castle_%28532850%29.jpg",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "tells": [
+        {
+          "x_pct": 28,
+          "y_pct": 39,
+          "label": "Rooftops",
+          "detail": "Trace the roof edge across two towers. Which parts are hidden by the closer one?"
+        },
+        {
+          "x_pct": 52,
+          "y_pct": 30,
+          "label": "Turret",
+          "detail": "Look at the cone above the round tower. Does its tip sit over the center of the walls?"
+        },
+        {
+          "x_pct": 70,
+          "y_pct": 56,
+          "label": "Windows",
+          "detail": "Compare the rows of windows on the stepped facade. Do the gaps follow the slope of the roof?"
+        }
+      ],
+      "billy_takeaway": "What convinced you? Open the source and see who took the photo."
+    },
+    {
+      "id": "train",
+      "type": "real_or_ai",
+      "title": "Steam train",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/train-3746a3d89d.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/train-ed03731469.webp"
+        }
+      },
+      "source": {
+        "title": "C61 2 hauling preserved train 201800203",
+        "author": "Hahifuheho",
+        "source_page": "https://commons.wikimedia.org/wiki/File:C61_2_hauling_preserved_train_201800203.jpg",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "tells": [
+        {
+          "x_pct": 34,
+          "y_pct": 38,
+          "label": "Headlamp",
+          "detail": "Compare the circles around the lamp. Does their angle agree with the front of the engine?"
+        },
+        {
+          "x_pct": 60,
+          "y_pct": 68,
+          "label": "Wheels",
+          "detail": "Trace the parts connecting the red wheels. What would move if one wheel turned?"
+        },
+        {
+          "x_pct": 79,
+          "y_pct": 46,
+          "label": "Carriages",
+          "detail": "Follow the roofline toward the distance. Do the windows get smaller at the same rate?"
+        }
+      ],
+      "billy_takeaway": "Compare the original with the crop. What did the frame leave out?"
+    },
+    {
+      "id": "owl",
+      "type": "real_or_ai",
+      "title": "Snowy owl",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/owl-572dfcc441.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/owl-304c6d11fd.webp"
+        }
+      },
+      "source": {
+        "title": "Snowy owl",
+        "author": "Alex Galt / USFWS",
+        "source_page": "https://www.fws.gov/media/snowy-owl",
+        "license": "Public domain",
+        "license_url": "https://www.fws.gov/media/snowy-owl"
+      },
+      "tells": [
+        {
+          "x_pct": 62,
+          "y_pct": 22,
+          "label": "Gaze",
+          "detail": "Compare the catchlights in the yellow eyes. Do they point toward the same patch of sky?"
+        },
+        {
+          "x_pct": 40,
+          "y_pct": 49,
+          "label": "Feather markings",
+          "detail": "Choose a dark spot and look for a twin. Natural patterns can be surprisingly regular."
+        },
+        {
+          "x_pct": 62,
+          "y_pct": 73,
+          "label": "Talons",
+          "detail": "Look at the snowy post. How much of each foot can you actually see beneath the feathers?"
+        }
+      ],
+      "billy_takeaway": "A convincing picture can still be invented. Check the photo record below."
+    },
+    {
+      "id": "oranges",
+      "type": "real_or_ai",
+      "title": "Oranges",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/oranges-860e5861d2.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/oranges-76e99f4543.webp"
+        }
+      },
+      "source": {
+        "title": "Sliced orange citrus fruits-943632",
+        "author": "rawpixel.com",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Sliced_orange_citrus_fruits-943632.jpg",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "tells": [
+        {
+          "x_pct": 23,
+          "y_pct": 28,
+          "label": "Leaves",
+          "detail": "Follow the leaves to the fruit. Can you identify the stem they attach to?"
+        },
+        {
+          "x_pct": 56,
+          "y_pct": 50,
+          "label": "Segments",
+          "detail": "Trace the fine lines out from the center. How many reach the white pith at the edge?"
+        },
+        {
+          "x_pct": 77,
+          "y_pct": 72,
+          "label": "Peel",
+          "detail": "Compare the tiny dimples on two patches of peel. Is the texture equally sharp?"
+        }
+      ],
+      "billy_takeaway": "Before sharing a picture, look for its first appearance and the photographer."
+    },
+    {
+      "id": "beach",
+      "type": "real_or_ai",
+      "title": "Palm beach",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/beach-4a089a3123.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/beach-1706f9cc68.webp"
+        }
+      },
+      "source": {
+        "title": "Palm trees on a white beach in the Maldives",
+        "author": "Love Maldives",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Palm_trees_on_a_white_beach_%28Unsplash%29.jpg",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "tells": [
+        {
+          "x_pct": 39,
+          "y_pct": 30,
+          "label": "Fronds",
+          "detail": "Follow a palm leaf from the crown to its tip. Which strands cross in front of each other?"
+        },
+        {
+          "x_pct": 76,
+          "y_pct": 47,
+          "label": "Trunk",
+          "detail": "Trace the bend of the trunk. Which side is facing the sun?"
+        },
+        {
+          "x_pct": 55,
+          "y_pct": 74,
+          "label": "Sand",
+          "detail": "Compare the shadow on the sand with the leaves above it. Can you match a branch to its outline?"
+        }
+      ],
+      "billy_takeaway": "The strongest evidence here is the source. Follow the link to see it."
+    },
+    {
+      "id": "bison",
+      "type": "real_or_ai",
+      "title": "American bison",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/bison-69b23cffbf.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/bison-7ec31db46d.webp"
+        }
+      },
+      "source": {
+        "title": "American bison",
+        "author": "Ryan Moehring / USFWS",
+        "source_page": "https://www.fws.gov/media/american-bison-3",
+        "license": "Public domain",
+        "license_url": "https://www.fws.gov/media/american-bison-3"
+      },
+      "tells": [
+        {
+          "x_pct": 72,
+          "y_pct": 31,
+          "label": "Horn",
+          "detail": "Follow the curved horn back toward the forehead. What parts are hidden in the fur?"
+        },
+        {
+          "x_pct": 45,
+          "y_pct": 38,
+          "label": "Shaggy coat",
+          "detail": "Notice the change from shorter hair to woolly clumps. Can you trace individual tufts?"
+        },
+        {
+          "x_pct": 29,
+          "y_pct": 72,
+          "label": "Hooves",
+          "detail": "Compare the legs on the far side with the nearer ones. How much is hidden by grass?"
+        }
+      ],
+      "billy_takeaway": "A strange detail can turn up in a real photo, too. Check the original below."
+    },
+    {
+      "id": "bicycle",
+      "type": "real_or_ai",
+      "title": "Bicycle",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/bicycle-23d0d0d3ec.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/bicycle-52b656520b.webp"
+        }
+      },
+      "source": {
+        "title": "Bicycle parked on a sidewalk, Quebec City",
+        "author": "Wilfredo Rodríguez (Wilfredor)",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Bicycle_parked_on_a_sidewalk,_Quebec_City.jpg",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "tells": [
+        {
+          "x_pct": 34,
+          "y_pct": 30,
+          "label": "Saddle",
+          "detail": "Follow the seat post through the frame. Can you see where the tubes join?"
+        },
+        {
+          "x_pct": 48,
+          "y_pct": 66,
+          "label": "Chain",
+          "detail": "Track the chain from the pedal to the back wheel. Which parts vanish into shadow?"
+        },
+        {
+          "x_pct": 76,
+          "y_pct": 52,
+          "label": "Spokes",
+          "detail": "Pick a line near the hub and trace it toward the rim. What else crosses it?"
+        }
+      ],
+      "billy_takeaway": "What convinced you? Open the source and see who took the photo."
+    },
+    {
+      "id": "aurora",
+      "type": "real_or_ai",
+      "title": "Northern lights",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/aurora-d320ef6dce.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/aurora-91e523ed27.webp"
+        }
+      },
+      "source": {
+        "title": "Green northern lights over Tromsø, Norway",
+        "author": "Adithya Ananth",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Green_Northern_Lights_Troms%C3%B8_%28Unsplash%29.jpg",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "tells": [
+        {
+          "x_pct": 47,
+          "y_pct": 24,
+          "label": "Light curtains",
+          "detail": "Follow one green band through the sky. Does its brightness change abruptly or gradually?"
+        },
+        {
+          "x_pct": 68,
+          "y_pct": 49,
+          "label": "Ridgeline",
+          "detail": "Trace the peaks against the glow. Where do the dark trees become visible?"
+        },
+        {
+          "x_pct": 31,
+          "y_pct": 74,
+          "label": "Reflection",
+          "detail": "Compare the brightest green patches above and below the horizon. How much detail is lost in the water?"
+        }
+      ],
+      "billy_takeaway": "Compare the original with the crop. What did the frame leave out?"
+    },
+    {
+      "id": "frog",
+      "type": "real_or_ai",
+      "title": "Green frog",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/frog-4bcf103885.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/frog-afd8fa3cbd.webp"
+        }
+      },
+      "source": {
+        "title": "Green Tree Frog",
+        "author": "Jane M. Rohling",
+        "source_page": "https://www.fws.gov/media/green-tree-frog-1",
+        "license": "Public domain",
+        "license_url": "https://www.fws.gov/media/green-tree-frog-1"
+      },
+      "tells": [
+        {
+          "x_pct": 62,
+          "y_pct": 33,
+          "label": "Pupil",
+          "detail": "Examine the bright curve in the eye. What shape of light could create it?"
+        },
+        {
+          "x_pct": 30,
+          "y_pct": 59,
+          "label": "Hind leg",
+          "detail": "Trace the folded leg from hip to foot. Which part disappears behind the body?"
+        },
+        {
+          "x_pct": 55,
+          "y_pct": 73,
+          "label": "Toe pads",
+          "detail": "See how many toes you can follow to their rounded ends. Where do two toes cross?"
+        }
+      ],
+      "billy_takeaway": "A convincing picture can still be invented. Check the photo record below."
+    },
+    {
+      "id": "coffee",
+      "type": "real_or_ai",
+      "title": "Coffee break",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/coffee-047dedb04f.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/coffee-b90a178b77.webp"
+        }
+      },
+      "source": {
+        "title": "Caffe Latte at Pulse Cafe",
+        "author": "B adger1",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Caffe_Latte_at_Pulse_Cafe.jpg",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "tells": [
+        {
+          "x_pct": 50,
+          "y_pct": 31,
+          "label": "Milk foam",
+          "detail": "Compare the two sides of the foam pattern. Does each white stroke taper the same way?"
+        },
+        {
+          "x_pct": 79,
+          "y_pct": 51,
+          "label": "Handle",
+          "detail": "Follow the inside edge of the handle. What should be visible through the opening?"
+        },
+        {
+          "x_pct": 39,
+          "y_pct": 73,
+          "label": "Rim",
+          "detail": "Trace the curve of the near rim. Does it follow the surface of the drink?"
+        }
+      ],
+      "billy_takeaway": "Before sharing a picture, look for its first appearance and the photographer."
+    },
+    {
+      "id": "colosseum",
+      "type": "real_or_ai",
+      "title": "Colosseum",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/colosseum-01f7655b7f.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/colosseum-8be43bb0b6.webp"
+        }
+      },
+      "source": {
+        "title": "The Colosseum in Rome, Italy",
+        "author": "maiterozas",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Colosseum_romanum.jpg",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "tells": [
+        {
+          "x_pct": 25,
+          "y_pct": 31,
+          "label": "Openings",
+          "detail": "Look through two neighboring arches. Can you tell why one shows sky and another looks dark?"
+        },
+        {
+          "x_pct": 60,
+          "y_pct": 53,
+          "label": "Upper wall",
+          "detail": "Follow the broken edge of the outer wall. Which row of arches is behind it?"
+        },
+        {
+          "x_pct": 45,
+          "y_pct": 77,
+          "label": "Columns",
+          "detail": "Compare the columns at street level. How do their widths change around the curve?"
+        }
+      ],
+      "billy_takeaway": "The strongest evidence here is the source. Follow the link to see it."
+    },
+    {
+      "id": "giraffe",
+      "type": "real_or_ai",
+      "title": "Giraffe",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/giraffe-cb888936de.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/giraffe-c7a1fdaf62.webp"
+        }
+      },
+      "source": {
+        "title": "Africa Giraffe",
+        "author": "safaritravelplus",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Africa_Giraffe.jpg",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "tells": [
+        {
+          "x_pct": 49,
+          "y_pct": 23,
+          "label": "Ears",
+          "detail": "Compare the dark markings inside the ears. Are they mirror images or subtly different?"
+        },
+        {
+          "x_pct": 58,
+          "y_pct": 46,
+          "label": "Muzzle",
+          "detail": "Trace the curve around the nostrils. Does the light agree with the bridge of the nose?"
+        },
+        {
+          "x_pct": 40,
+          "y_pct": 73,
+          "label": "Coat",
+          "detail": "Pick a patch and follow it toward the edge of the neck. What happens to its shape?"
+        }
+      ],
+      "billy_takeaway": "A strange detail can turn up in a real photo, too. Check the original below."
+    },
+    {
+      "id": "grapes",
+      "type": "real_or_ai",
+      "title": "Grapes",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/grapes-0af0b49b48.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/grapes-b91a904a05.webp"
+        }
+      },
+      "source": {
+        "title": "Purple Grapes",
+        "author": "Miansari66",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Purple_Grapes.JPG",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "tells": [
+        {
+          "x_pct": 27,
+          "y_pct": 40,
+          "label": "Leaf veins",
+          "detail": "Trace a vein from the stalk toward a jagged edge. Does it branch along the way?"
+        },
+        {
+          "x_pct": 56,
+          "y_pct": 29,
+          "label": "Highlights",
+          "detail": "Compare the bright spots on the upper grapes. Which fruit is partly shaded?"
+        },
+        {
+          "x_pct": 58,
+          "y_pct": 71,
+          "label": "Cluster",
+          "detail": "Pick two grapes near the tip. Which one overlaps the other and which edge gives it away?"
+        }
+      ],
+      "billy_takeaway": "What convinced you? Open the source and see who took the photo."
+    },
+    {
+      "id": "geyser",
+      "type": "real_or_ai",
+      "title": "Erupting geyser",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/geyser-a16f3da3ac.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/geyser-8de91b1636.webp"
+        }
+      },
+      "source": {
+        "title": "Old Faithful erupting in Yellowstone National Park",
+        "author": "Z3lvs",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Old_Faithful_Geyser_erupting%2C_Yellowstone_National_Park%2C_July_2018.jpg",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "tells": [
+        {
+          "x_pct": 64,
+          "y_pct": 24,
+          "label": "Drifting mist",
+          "detail": "Compare the top and the base of the plume. Which way would the wind be blowing?"
+        },
+        {
+          "x_pct": 47,
+          "y_pct": 51,
+          "label": "Water jets",
+          "detail": "Look for individual streaks rising through the spray. How far can you follow one?"
+        },
+        {
+          "x_pct": 60,
+          "y_pct": 77,
+          "label": "Steam",
+          "detail": "Trace the line where the trees vanish behind the steam. Can you see any branches through it?"
+        }
+      ],
+      "billy_takeaway": "Compare the original with the crop. What did the frame leave out?"
+    },
+    {
+      "id": "bee",
+      "type": "real_or_ai",
+      "title": "Honeybee",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/bee-283b8ac254.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/bee-3c55a96725.webp"
+        }
+      },
+      "source": {
+        "title": "Honey bee on flower",
+        "author": "Holly Keepers / USFWS",
+        "source_page": "https://www.fws.gov/media/honey-bee-flower-0",
+        "license": "Public domain",
+        "license_url": "https://www.fws.gov/media/honey-bee-flower-0"
+      },
+      "tells": [
+        {
+          "x_pct": 36,
+          "y_pct": 26,
+          "label": "Wings",
+          "detail": "Trace a vein to the edge of a wing. Can you see the flower through it?"
+        },
+        {
+          "x_pct": 61,
+          "y_pct": 40,
+          "label": "Antennae",
+          "detail": "Follow the thin dark lines back toward the head. Which ones are legs?"
+        },
+        {
+          "x_pct": 43,
+          "y_pct": 67,
+          "label": "Pollen",
+          "detail": "Compare the yellow patch on the leg with the center of the flower. How sharply defined is each?"
+        }
+      ],
+      "billy_takeaway": "A convincing picture can still be invented. Check the photo record below."
+    },
+    {
+      "id": "windmill",
+      "type": "real_or_ai",
+      "title": "Windmill",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/windmill-5e9690720e.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/windmill-411621ebb3.webp"
+        }
+      },
+      "source": {
+        "title": "Dutch windmill at Kinderdijk pic42",
+        "author": "Alf van Beem",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Dutch_windmill_at_Kinderdijk_pic42.JPG",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "tells": [
+        {
+          "x_pct": 33,
+          "y_pct": 27,
+          "label": "Sails",
+          "detail": "Follow the wooden lattice toward the center. How many bars can you trace from edge to edge?"
+        },
+        {
+          "x_pct": 57,
+          "y_pct": 39,
+          "label": "Hub",
+          "detail": "Follow opposite sails through the hub. Do they form a straight line?"
+        },
+        {
+          "x_pct": 48,
+          "y_pct": 73,
+          "label": "Canal",
+          "detail": "Compare the dark shape in the water with the mill above it. Which details disappear?"
+        }
+      ],
+      "billy_takeaway": "Before sharing a picture, look for its first appearance and the photographer."
+    },
+    {
+      "id": "city",
+      "type": "real_or_ai",
+      "title": "Manhattan skyline",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/city-8ccf9d03d4.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/city-b50f56b9cb.webp"
+        }
+      },
+      "source": {
+        "title": "Midtown Manhattan from One World Trade Center",
+        "author": "CommunistSquared",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Midtown-Manhattan-2019.jpg",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "tells": [
+        {
+          "x_pct": 47,
+          "y_pct": 32,
+          "label": "Spire",
+          "detail": "Follow the tallest tower down from its antenna. Where does a nearer roof hide it?"
+        },
+        {
+          "x_pct": 68,
+          "y_pct": 54,
+          "label": "Windows",
+          "detail": "Compare adjacent facades. Do the brightest windows face the same way?"
+        },
+        {
+          "x_pct": 33,
+          "y_pct": 71,
+          "label": "Waterfront",
+          "detail": "Compare the bottom edge of the buildings with the waterline. What sits between them?"
+        }
+      ],
+      "billy_takeaway": "The strongest evidence here is the source. Follow the link to see it."
+    },
+    {
+      "id": "bear",
+      "type": "real_or_ai",
+      "title": "Brown bear",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/bear-bd3ec4125b.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/bear-a25995a2b3.webp"
+        }
+      },
+      "source": {
+        "title": "Grizzly Bear in Field at Yellowstone National Park",
+        "author": "USFWS",
+        "source_page": "https://www.fws.gov/media/grizzly-bear-field-yellowstone-national-park",
+        "license": "Public domain",
+        "license_url": "https://www.fws.gov/media/grizzly-bear-field-yellowstone-national-park"
+      },
+      "tells": [
+        {
+          "x_pct": 74,
+          "y_pct": 37,
+          "label": "Snout",
+          "detail": "Compare the direction of the light on the nose and the forehead."
+        },
+        {
+          "x_pct": 40,
+          "y_pct": 35,
+          "label": "Fur",
+          "detail": "Trace the changes in the fur from the high shoulder down to the belly. Where might it be wet?"
+        },
+        {
+          "x_pct": 49,
+          "y_pct": 73,
+          "label": "Splash",
+          "detail": "Look for the source of each splash. Can you match the spray with a moving paw?"
+        }
+      ],
+      "billy_takeaway": "A strange detail can turn up in a real photo, too. Check the original below."
+    },
+    {
+      "id": "tulips",
+      "type": "real_or_ai",
+      "title": "Spring tulips",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/tulips-6b995da997.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/tulips-f46b228846.webp"
+        }
+      },
+      "source": {
+        "title": "Pink tulips (Unsplash)",
+        "author": "Ludovic Gauthier (ludogauthier)",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Pink_tulips_(Unsplash).jpg",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "tells": [
+        {
+          "x_pct": 26,
+          "y_pct": 32,
+          "label": "Distance",
+          "detail": "Compare the flower heads in the back row with the ones at the front. Where does the focus change?"
+        },
+        {
+          "x_pct": 53,
+          "y_pct": 54,
+          "label": "Petals",
+          "detail": "Find the edge of an outer petal. Can you trace it around the cup of the flower?"
+        },
+        {
+          "x_pct": 74,
+          "y_pct": 74,
+          "label": "Stems",
+          "detail": "Start at a flower and follow its stem downward. Do any leaves cross in front?"
+        }
+      ],
+      "billy_takeaway": "What convinced you? Open the source and see who took the photo."
+    },
+    {
+      "id": "pyramids",
+      "type": "real_or_ai",
+      "title": "Giza pyramids",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/pyramids-98fd244945.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/pyramids-16682fac47.webp"
+        }
+      },
+      "source": {
+        "title": "Pyramids in Giza, Egypt",
+        "author": "Walkerssk",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Pyramids_in_Giza_-_Egypt.jpg",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "tells": [
+        {
+          "x_pct": 28,
+          "y_pct": 35,
+          "label": "Apex",
+          "detail": "Follow each edge of the near pyramid up to its point. Which face is in shadow?"
+        },
+        {
+          "x_pct": 53,
+          "y_pct": 59,
+          "label": "Depth",
+          "detail": "Trace the line where one pyramid hides the next. Which one is closest?"
+        },
+        {
+          "x_pct": 77,
+          "y_pct": 70,
+          "label": "Horizon",
+          "detail": "Compare the contrast of the smallest pyramid with the nearest stones. How might haze affect both?"
+        }
+      ],
+      "billy_takeaway": "Compare the original with the crop. What did the frame leave out?"
+    },
+    {
+      "id": "peacock",
+      "type": "real_or_ai",
+      "title": "Peacock",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/peacock-b51ed85b77.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/peacock-1f117c47b9.webp"
+        }
+      },
+      "source": {
+        "title": "Pavo cristatus male",
+        "author": "Bautsch",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Pavo_cristatus_male.jpg",
+        "license": "Public domain",
+        "license_url": "https://commons.wikimedia.org/wiki/File:Pavo_cristatus_male.jpg"
+      },
+      "tells": [
+        {
+          "x_pct": 27,
+          "y_pct": 35,
+          "label": "Feather eyes",
+          "detail": "Compare the shape and angle of two neighboring spots. How closely do they match?"
+        },
+        {
+          "x_pct": 51,
+          "y_pct": 50,
+          "label": "Crest",
+          "detail": "Follow the thin feathers above the head. Do they belong to the crest or the fan behind it?"
+        },
+        {
+          "x_pct": 75,
+          "y_pct": 68,
+          "label": "Fan",
+          "detail": "Trace one long pale shaft toward the bird. Can you keep track of it among the crossing lines?"
+        }
+      ],
+      "billy_takeaway": "A convincing picture can still be invented. Check the photo record below."
+    },
+    {
+      "id": "plane",
+      "type": "real_or_ai",
+      "title": "Passenger jet",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/plane-f03d0b16ca.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/plane-6d184ee42b.webp"
+        }
+      },
+      "source": {
+        "title": "YV3285 Aeropostal McDonnell Douglas MD-82 Airplane",
+        "author": "Wilfredo Rodríguez (Wilfredor)",
+        "source_page": "https://commons.wikimedia.org/wiki/File:YV3285_Aeropostal_McDonnell_Douglas_MD-82_Airplane.jpg",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "tells": [
+        {
+          "x_pct": 24,
+          "y_pct": 46,
+          "label": "Tail",
+          "detail": "Follow the rear wing toward the tail. Can you separate the near and far sides?"
+        },
+        {
+          "x_pct": 57,
+          "y_pct": 62,
+          "label": "Landing gear",
+          "detail": "Look at where the wheels hang below the plane. Which parts are hidden by the engines?"
+        },
+        {
+          "x_pct": 78,
+          "y_pct": 41,
+          "label": "Windows",
+          "detail": "Compare the tiny windows near the front. What happens to the spacing as the body curves?"
+        }
+      ],
+      "billy_takeaway": "Before sharing a picture, look for its first appearance and the photographer."
+    },
+    {
+      "id": "glacier",
+      "type": "real_or_ai",
+      "title": "Glacier ice",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/glacier-249e5707de.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/glacier-c95ed765b9.webp"
+        }
+      },
+      "source": {
+        "title": "Hubbard Glacier calving in Alaska",
+        "author": "Bernard Spragg. NZ",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Hubbard_Glacier_calving_Alaska._%2812027161386%29.jpg",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "tells": [
+        {
+          "x_pct": 26,
+          "y_pct": 30,
+          "label": "Snow line",
+          "detail": "Compare the ice in front with the snowy mountain behind it. Where do their outlines meet?"
+        },
+        {
+          "x_pct": 49,
+          "y_pct": 58,
+          "label": "Blue ice",
+          "detail": "Follow a deep blue crack down the glacier. Does the color change as the crack widens?"
+        },
+        {
+          "x_pct": 74,
+          "y_pct": 76,
+          "label": "Waterline",
+          "detail": "Compare the ice wall with the reflection below it. Which features survive the ripples?"
+        }
+      ],
+      "billy_takeaway": "The strongest evidence here is the source. Follow the link to see it."
+    },
+    {
+      "id": "elephant",
+      "type": "real_or_ai",
+      "title": "Elephant",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/elephant-c499f4b1b1.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/elephant-57144f91d5.webp"
+        }
+      },
+      "source": {
+        "title": "African elephant",
+        "author": "Michelle Gadd / USFWS",
+        "source_page": "https://www.fws.gov/media/african-elephant",
+        "license": "Public domain",
+        "license_url": "https://www.fws.gov/media/african-elephant"
+      },
+      "tells": [
+        {
+          "x_pct": 33,
+          "y_pct": 29,
+          "label": "Ear folds",
+          "detail": "Look at the creases. Which way does the light strike the two ears?"
+        },
+        {
+          "x_pct": 57,
+          "y_pct": 52,
+          "label": "Tusks",
+          "detail": "Follow the tusks toward the head. Can you see where each one passes behind the trunk?"
+        },
+        {
+          "x_pct": 38,
+          "y_pct": 75,
+          "label": "Footprints",
+          "detail": "Look where the feet meet the trail. Which foot appears to be carrying the weight?"
+        }
+      ],
+      "billy_takeaway": "A strange detail can turn up in a real photo, too. Check the original below."
+    },
+    {
+      "id": "mushrooms",
+      "type": "real_or_ai",
+      "title": "Forest mushrooms",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/mushrooms-62a299748c.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/mushrooms-9425d261d1.webp"
+        }
+      },
+      "source": {
+        "title": "Mushrooms on tree stump in forest",
+        "author": "Sicarius63",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Mushrooms_on_tree_stump_in_forest.jpg",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "tells": [
+        {
+          "x_pct": 56,
+          "y_pct": 28,
+          "label": "Cap",
+          "detail": "Look at how the light changes across the rounded cap. Do the small highlights follow its curve?"
+        },
+        {
+          "x_pct": 33,
+          "y_pct": 55,
+          "label": "Overlap",
+          "detail": "Trace the edge of the smaller cap. Which mushroom is standing in front?"
+        },
+        {
+          "x_pct": 64,
+          "y_pct": 69,
+          "label": "Stems",
+          "detail": "Follow the stems into the moss. Where do you see a patch of soil or a shadow?"
+        }
+      ],
+      "billy_takeaway": "What convinced you? Open the source and see who took the photo."
+    },
+    {
+      "id": "tower",
+      "type": "real_or_ai",
+      "title": "Eiffel Tower",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/tower-43b440445f.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/tower-3cd5219d31.webp"
+        }
+      },
+      "source": {
+        "title": "Eiffel Tower from Pont de Grenelle, Paris",
+        "author": "Chabe01",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Tour_Eiffel_vue_depuis_Pont_Grenelle_Paris_5.jpg",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "tells": [
+        {
+          "x_pct": 51,
+          "y_pct": 29,
+          "label": "Ironwork",
+          "detail": "Try following one diagonal line across the tower. How soon does it disappear into the pattern?"
+        },
+        {
+          "x_pct": 37,
+          "y_pct": 67,
+          "label": "Arch",
+          "detail": "Trace the arch from one leg to the other. Where does the curve pass behind a tree?"
+        },
+        {
+          "x_pct": 72,
+          "y_pct": 76,
+          "label": "Scale",
+          "detail": "Compare the nearest people with those by the tower. How does their height change?"
+        }
+      ],
+      "billy_takeaway": "Compare the original with the crop. What did the frame leave out?"
+    },
+    {
+      "id": "squirrel",
+      "type": "real_or_ai",
+      "title": "Squirrel",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/squirrel-eb81d6905c.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/squirrel-198930af64.webp"
+        }
+      },
+      "source": {
+        "title": "Red Squirrel",
+        "author": "Donna A. Dewhurst / USFWS",
+        "source_page": "https://www.fws.gov/media/red-squirrel",
+        "license": "Public domain",
+        "license_url": "https://www.fws.gov/media/red-squirrel"
+      },
+      "tells": [
+        {
+          "x_pct": 29,
+          "y_pct": 36,
+          "label": "Tail",
+          "detail": "Compare the hairs against the bright and dark parts of the background. Which edge looks sharper?"
+        },
+        {
+          "x_pct": 67,
+          "y_pct": 57,
+          "label": "Grip",
+          "detail": "Count the visible toes around the nut. Which ones disappear behind it?"
+        },
+        {
+          "x_pct": 49,
+          "y_pct": 78,
+          "label": "Perch",
+          "detail": "Look under the back feet. Can you see the toes wrap around the rough surface?"
+        }
+      ],
+      "billy_takeaway": "A convincing picture can still be invented. Check the photo record below."
+    },
+    {
+      "id": "guitar",
+      "type": "real_or_ai",
+      "title": "Acoustic guitar",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/guitar-7bfbd500f1.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/guitar-6e95216ca2.webp"
+        }
+      },
+      "source": {
+        "title": "Acoustic guitar",
+        "author": "Massimo Giuliani",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Acoustic_guitar.jpg",
+        "license": "Public domain",
+        "license_url": "https://commons.wikimedia.org/wiki/File:Acoustic_guitar.jpg#Licensing"
+      },
+      "tells": [
+        {
+          "x_pct": 35,
+          "y_pct": 59,
+          "label": "Bridge",
+          "detail": "Start at the pins on the bridge. How many strings can you follow toward the sound hole?"
+        },
+        {
+          "x_pct": 56,
+          "y_pct": 41,
+          "label": "Frets",
+          "detail": "Compare the spaces between the metal bars along the neck. How does that spacing change?"
+        },
+        {
+          "x_pct": 76,
+          "y_pct": 23,
+          "label": "Tuning pegs",
+          "detail": "Follow the strings toward the end of the neck. Can you match each one to a peg?"
+        }
+      ],
+      "billy_takeaway": "Before sharing a picture, look for its first appearance and the photographer."
+    },
+    {
+      "id": "reef",
+      "type": "real_or_ai",
+      "title": "Coral reef",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/reef-480840f713.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/reef-12d9e18d89.webp"
+        }
+      },
+      "source": {
+        "title": "Coral and fish in National Marine Sanctuary of American Samoa",
+        "author": "Greg McFall, NOAA",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Coral_And_Fish_%2839506096061%29.jpg",
+        "license": "Public domain in the United States",
+        "license_url": "https://commons.wikimedia.org/wiki/Template:PD-USGov-NOAA"
+      },
+      "tells": [
+        {
+          "x_pct": 30,
+          "y_pct": 32,
+          "label": "Fish",
+          "detail": "Look for fins on two of the orange fish. Are you seeing the same side of each fish?"
+        },
+        {
+          "x_pct": 69,
+          "y_pct": 28,
+          "label": "Surface",
+          "detail": "Follow the light down from the water surface. Which coral tips catch it?"
+        },
+        {
+          "x_pct": 49,
+          "y_pct": 66,
+          "label": "Branches",
+          "detail": "Pick a branch near the bottom. Can you follow it through the tangle to a tip?"
+        }
+      ],
+      "billy_takeaway": "The strongest evidence here is the source. Follow the link to see it."
+    },
+    {
+      "id": "flamingo",
+      "type": "real_or_ai",
+      "title": "Flamingo",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/flamingo-c9ee6efe1a.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/flamingo-6d5d0fe321.webp"
+        }
+      },
+      "source": {
+        "title": "Pink Flamingo",
+        "author": "George Hodan",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Pink_Flamingo.jpg",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "tells": [
+        {
+          "x_pct": 76,
+          "y_pct": 23,
+          "label": "Bill",
+          "detail": "Trace the black curve of the bill. Can you see a gap between the upper and lower halves?"
+        },
+        {
+          "x_pct": 38,
+          "y_pct": 37,
+          "label": "Wing",
+          "detail": "Look for the edges of overlapping pink feathers. Which ones are catching the most light?"
+        },
+        {
+          "x_pct": 32,
+          "y_pct": 72,
+          "label": "Legs",
+          "detail": "Follow each leg down toward the water. Where do the reflections begin?"
+        }
+      ],
+      "billy_takeaway": "A strange detail can turn up in a real photo, too. Check the original below."
+    },
+    {
+      "id": "pumpkins",
+      "type": "real_or_ai",
+      "title": "Pumpkin patch",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/pumpkins-5a0fa1ab7c.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/pumpkins-2d6c3ecab0.webp"
+        }
+      },
+      "source": {
+        "title": "Orange pumpkins",
+        "author": "Igor Sivolob",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Orange_pumpkins.jpg",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "tells": [
+        {
+          "x_pct": 55,
+          "y_pct": 25,
+          "label": "Stem",
+          "detail": "Follow the ridges in the stem to where it joins the pumpkin. Can you see a shadow?"
+        },
+        {
+          "x_pct": 34,
+          "y_pct": 56,
+          "label": "Ribs",
+          "detail": "Trace a single groove over the curved surface. How does its width change?"
+        },
+        {
+          "x_pct": 66,
+          "y_pct": 77,
+          "label": "Straw",
+          "detail": "Follow one straw toward the fruit. Does it pass underneath or bend around it?"
+        }
+      ],
+      "billy_takeaway": "What convinced you? Open the source and see who took the photo."
+    },
+    {
+      "id": "liberty",
+      "type": "real_or_ai",
+      "title": "Statue of Liberty",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/liberty-6cd5ad56a0.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/liberty-693de013cb.webp"
+        }
+      },
+      "source": {
+        "title": "Statue of Liberty in New York Harbor",
+        "author": "Kendel2018",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Statue_of_Liberty_8-5-19.jpg",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "tells": [
+        {
+          "x_pct": 48,
+          "y_pct": 21,
+          "label": "Torch",
+          "detail": "Trace the raised arm from the torch down to the shoulder. Which side is brighter?"
+        },
+        {
+          "x_pct": 60,
+          "y_pct": 49,
+          "label": "Robe",
+          "detail": "Look at how the folds of the robe meet the base. Which ones disappear in shadow?"
+        },
+        {
+          "x_pct": 37,
+          "y_pct": 75,
+          "label": "Pedestal",
+          "detail": "Follow the courses of stone around the pedestal. Do their edges line up across the steps?"
+        }
+      ],
+      "billy_takeaway": "Compare the original with the crop. What did the frame leave out?"
+    },
+    {
+      "id": "horse",
+      "type": "real_or_ai",
+      "title": "Horse",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/horse-4be10ce9c5.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/horse-14b0ddc119.webp"
+        }
+      },
+      "source": {
+        "title": "Wild horse on Cumberland Island beach",
+        "author": "George Gentry / USFWS",
+        "source_page": "https://www.fws.gov/media/wild-horse-cumberland-island-beach",
+        "license": "Public domain",
+        "license_url": "https://www.fws.gov/media/wild-horse-cumberland-island-beach"
+      },
+      "tells": [
+        {
+          "x_pct": 23,
+          "y_pct": 25,
+          "label": "Muzzle",
+          "detail": "Follow the outline from the ear to the muzzle. Does the far side of the face peek through?"
+        },
+        {
+          "x_pct": 43,
+          "y_pct": 68,
+          "label": "Front legs",
+          "detail": "Count the visible joints on the front legs. Which leg stands behind the other?"
+        },
+        {
+          "x_pct": 79,
+          "y_pct": 52,
+          "label": "Fence",
+          "detail": "Imagine the rails continuing behind the horse. Would the two ends line up?"
+        }
+      ],
+      "billy_takeaway": "A convincing picture can still be invented. Check the photo record below."
+    },
+    {
+      "id": "berries",
+      "type": "real_or_ai",
+      "title": "Strawberries",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/berries-bf84053700.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/berries-8d160bd889.webp"
+        }
+      },
+      "source": {
+        "title": "Fresh strawberries",
+        "author": "Nutrition, Food Safety & Health",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Fresh_strawberries.jpg",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "tells": [
+        {
+          "x_pct": 26,
+          "y_pct": 45,
+          "label": "Seeds",
+          "detail": "Follow one row of seeds around the curve. Notice how the spacing changes near the edge."
+        },
+        {
+          "x_pct": 60,
+          "y_pct": 32,
+          "label": "Shine",
+          "detail": "Compare the tiny reflections on neighboring berries. Could they come from one light source?"
+        },
+        {
+          "x_pct": 58,
+          "y_pct": 73,
+          "label": "Green tops",
+          "detail": "Pick a leaf and trace it back to the berry it belongs to. Is that berry in front or behind?"
+        }
+      ],
+      "billy_takeaway": "Before sharing a picture, look for its first appearance and the photographer."
+    },
+    {
+      "id": "redwoods",
+      "type": "real_or_ai",
+      "title": "Redwood grove",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/redwoods-0438570d64.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/redwoods-1b96669e8e.webp"
+        }
+      },
+      "source": {
+        "title": "Grove in Portola Redwoods State Park, California",
+        "author": "Tomwsulcer",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Redwood_trees_in_Portola_Redwoods_State_Park_2.JPG",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "tells": [
+        {
+          "x_pct": 23,
+          "y_pct": 33,
+          "label": "Bark",
+          "detail": "Follow a long furrow down the trunk. Does its texture change in shadow?"
+        },
+        {
+          "x_pct": 54,
+          "y_pct": 46,
+          "label": "Tree spacing",
+          "detail": "Pick two distant trunks. Can you tell which one stands in front from the branches?"
+        },
+        {
+          "x_pct": 71,
+          "y_pct": 73,
+          "label": "Forest floor",
+          "detail": "Look at the patches of light near the ground. Where might sunlight get through the canopy?"
+        }
+      ],
+      "billy_takeaway": "The strongest evidence here is the source. Follow the link to see it."
+    },
+    {
+      "id": "monarch",
+      "type": "real_or_ai",
+      "title": "Monarch butterfly",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/monarch-3f7aa6fe57.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/monarch-10ee9b6998.webp"
+        }
+      },
+      "source": {
+        "title": "Monarch butterfly on purple coneflower",
+        "author": "Jim Hudgins / USFWS",
+        "source_page": "https://www.fws.gov/media/monarch-butterfly-purple-coneflower",
+        "license": "Public domain",
+        "license_url": "https://www.fws.gov/media/monarch-butterfly-purple-coneflower"
+      },
+      "tells": [
+        {
+          "x_pct": 34,
+          "y_pct": 39,
+          "label": "Wing spots",
+          "detail": "Compare the spacing of the white spots along the black border."
+        },
+        {
+          "x_pct": 58,
+          "y_pct": 60,
+          "label": "Feet",
+          "detail": "Follow the legs to where they touch the flowers. Which are hidden by petals?"
+        },
+        {
+          "x_pct": 77,
+          "y_pct": 42,
+          "label": "Antennae",
+          "detail": "Trace both antennae back to the head. A fine line can vanish against a busy background."
+        }
+      ],
+      "billy_takeaway": "Details can fool you. Check the original photo below."
+    },
+    {
+      "id": "sailboat",
+      "type": "real_or_ai",
+      "title": "Under sail",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/sailboat-893ff7ecc6.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/sailboat-881bf0e254.webp"
+        }
+      },
+      "source": {
+        "title": "Nice schooner",
+        "author": "Andrew Malone",
+        "source_page": "https://commons.wikimedia.org/wiki/File:White_Sailing_Boat.jpg",
+        "license": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0/"
+      },
+      "tells": [
+        {
+          "x_pct": 53,
+          "y_pct": 32,
+          "label": "Mast",
+          "detail": "Follow the mast from its tip down to the deck. Does it stay straight?"
+        },
+        {
+          "x_pct": 34,
+          "y_pct": 69,
+          "label": "Wake",
+          "detail": "Compare the patch of water behind the boat with the ripples in front."
+        },
+        {
+          "x_pct": 67,
+          "y_pct": 63,
+          "label": "Sails",
+          "detail": "Trace the edge of the small sail. Can you work out how it connects to the boat?"
+        }
+      ],
+      "billy_takeaway": "Details can fool you. Check the original photo below."
+    },
+    {
+      "id": "apples",
+      "type": "real_or_ai",
+      "title": "Apple harvest",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/apples-ffb6f9c5f0.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/apples-dbfefb2c7a.webp"
+        }
+      },
+      "source": {
+        "title": "Nice Red Apples",
+        "author": "ProjectManhattan",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Nice_Red_Apples.jpg",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "tells": [
+        {
+          "x_pct": 27,
+          "y_pct": 55,
+          "label": "Speckles",
+          "detail": "Compare the speckles on two apples. Are any clusters identical?"
+        },
+        {
+          "x_pct": 64,
+          "y_pct": 26,
+          "label": "Stems",
+          "detail": "See how the stems emerge from the dimples at the top of the apples."
+        },
+        {
+          "x_pct": 75,
+          "y_pct": 69,
+          "label": "Highlights",
+          "detail": "Compare the highlights on neighboring apples. Could the same light make both?"
+        }
+      ],
+      "billy_takeaway": "Details can fool you. Check the original photo below."
+    },
+    {
+      "id": "waterfall",
+      "type": "real_or_ai",
+      "title": "Woodland waterfall",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/waterfall-be2b3e20f4.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/waterfall-9a041eb833.webp"
+        }
+      },
+      "source": {
+        "title": "Small Waterfall on Upper Santiam River",
+        "author": "U.S. Forest Service, Pacific Northwest Region",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Small_Waterfall_on_Upper_Santiam_River,_Willamette_National_Forest_(23852194171).jpg",
+        "license": "Public domain",
+        "license_url": "https://commons.wikimedia.org/wiki/File:Small_Waterfall_on_Upper_Santiam_River,_Willamette_National_Forest_(23852194171).jpg"
+      },
+      "tells": [
+        {
+          "x_pct": 33,
+          "y_pct": 33,
+          "label": "Ledge",
+          "detail": "Watch how the water separates as it flows over the lip of the ledge."
+        },
+        {
+          "x_pct": 55,
+          "y_pct": 65,
+          "label": "Spray",
+          "detail": "Follow the brightest streaks down to the spray. Where does the falling water meet the pool?"
+        },
+        {
+          "x_pct": 76,
+          "y_pct": 39,
+          "label": "Moss",
+          "detail": "Compare the green patches on different rocks. Do you see the same shape twice?"
+        }
+      ],
+      "billy_takeaway": "Details can fool you. Check the original photo below."
+    },
+    {
+      "id": "balloons",
+      "type": "real_or_ai",
+      "title": "Balloon flight",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/balloons-0ac011f687.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/balloons-9ca7deb90f.webp"
+        }
+      },
+      "source": {
+        "title": "Early morning hot air balloons over Göreme, Cappadocia",
+        "author": "Feridun F. Alkaya",
+        "source_page": "https://commons.wikimedia.org/wiki/File:CAPPADOCIA_G%C3%B6reme_National_Park_and_the_Rock_Sites._World_Heritage_List._Turkey._Hot_Air_Ballooning_Cappadocia.jpg",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "tells": [
+        {
+          "x_pct": 53,
+          "y_pct": 30,
+          "label": "Panels",
+          "detail": "Follow one colored stripe around the balloon. Do the seams follow its curve?"
+        },
+        {
+          "x_pct": 67,
+          "y_pct": 60,
+          "label": "Basket",
+          "detail": "Look between the balloon and the basket. How much detail can you actually resolve?"
+        },
+        {
+          "x_pct": 24,
+          "y_pct": 52,
+          "label": "Scale",
+          "detail": "Compare the smaller balloons. Which parts disappear as they recede?"
+        }
+      ],
+      "billy_takeaway": "Details can fool you. Check the original photo below."
+    },
+    {
+      "id": "eagle",
+      "type": "real_or_ai",
+      "title": "Bald eagle",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/eagle-d9d1cf8407.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/eagle-ef60ae6f6c.webp"
+        }
+      },
+      "source": {
+        "title": "Bald eagle",
+        "author": "Mike Lockhart / U.S. Fish and Wildlife Service",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Bald_eagle.jpg",
+        "license": "Public domain",
+        "license_url": "https://commons.wikimedia.org/wiki/File:Bald_eagle.jpg"
+      },
+      "tells": [
+        {
+          "x_pct": 53,
+          "y_pct": 29,
+          "label": "Eye",
+          "detail": "Look at the shape of the reflection in the pupil. Where might the light be coming from?"
+        },
+        {
+          "x_pct": 77,
+          "y_pct": 50,
+          "label": "Beak",
+          "detail": "Trace the line between the upper and lower beak all the way to the hooked tip."
+        },
+        {
+          "x_pct": 34,
+          "y_pct": 68,
+          "label": "Feathers",
+          "detail": "Compare the edges of the white and brown feathers. Do the layers overlap naturally?"
+        }
+      ],
+      "billy_takeaway": "Details can fool you. Check the original photo below."
+    },
+    {
+      "id": "barn",
+      "type": "real_or_ai",
+      "title": "Red barn",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/barn-11ce043fbd.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/barn-aa7283db6e.webp"
+        }
+      },
+      "source": {
+        "title": "Red Barn at the Isaac Miles Farmstead",
+        "author": "National Park Service",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Barn_at_the_Isaac_Miles_Farmstead_next_to_the_tallgrass_prairie_(98d1b919-9160-4c96-9209-75e6dc7f9bc9).jpg",
+        "license": "Public domain",
+        "license_url": "https://commons.wikimedia.org/wiki/File:Barn_at_the_Isaac_Miles_Farmstead_next_to_the_tallgrass_prairie_(98d1b919-9160-4c96-9209-75e6dc7f9bc9).jpg"
+      },
+      "tells": [
+        {
+          "x_pct": 34,
+          "y_pct": 43,
+          "label": "Roof",
+          "detail": "Follow the seams down the metal roof. Do they agree with the angle of the eaves?"
+        },
+        {
+          "x_pct": 65,
+          "y_pct": 30,
+          "label": "Window",
+          "detail": "Compare the small upper window with the boards beside it. Are their edges parallel?"
+        },
+        {
+          "x_pct": 63,
+          "y_pct": 63,
+          "label": "Door",
+          "detail": "Look for a hinge or a latch. Could you tell how this door opens from the image?"
+        }
+      ],
+      "billy_takeaway": "Details can fool you. Check the original photo below."
+    },
+    {
+      "id": "moon",
+      "type": "real_or_ai",
+      "title": "Full moon",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/moon-4930518427.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/moon-80cd1bda52.webp"
+        }
+      },
+      "source": {
+        "title": "Full moon on the dark night",
+        "author": "Pedro Lastra",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Full_moon_on_the_dark_night.jpg",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "tells": [
+        {
+          "x_pct": 32,
+          "y_pct": 35,
+          "label": "Dark patches",
+          "detail": "Match the large dark shapes between the two moons. Try rotating one in your mind."
+        },
+        {
+          "x_pct": 67,
+          "y_pct": 44,
+          "label": "Edge",
+          "detail": "Follow the bright rim against the sky. How much surface texture remains near the edge?"
+        },
+        {
+          "x_pct": 42,
+          "y_pct": 68,
+          "label": "Craters",
+          "detail": "Look for fine streaks around the craters. Compression can obscure small details."
+        }
+      ],
+      "billy_takeaway": "Details can fool you. Check the original photo below."
+    },
+    {
+      "id": "zebra",
+      "type": "real_or_ai",
+      "title": "Zebra herd",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/zebra-9efd227f76.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/zebra-90e1cc4dad.webp"
+        }
+      },
+      "source": {
+        "title": "Zebra Savannah",
+        "author": "safaritravelplus",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Zebra_Savannah.jpg",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "tells": [
+        {
+          "x_pct": 24,
+          "y_pct": 53,
+          "label": "Stripes",
+          "detail": "Follow a stripe around the first zebra. See how it bends with the animal’s body."
+        },
+        {
+          "x_pct": 49,
+          "y_pct": 43,
+          "label": "Ears",
+          "detail": "Compare the ears in the center. Can you match each one to a head?"
+        },
+        {
+          "x_pct": 69,
+          "y_pct": 71,
+          "label": "Legs",
+          "detail": "Trace the legs from the body into the grass. Which ones are hidden?"
+        }
+      ],
+      "billy_takeaway": "Details can fool you. Check the original photo below."
+    },
+    {
+      "id": "lighthouse",
+      "type": "real_or_ai",
+      "title": "Coastal light",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/lighthouse-52f0e3e6b1.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/lighthouse-ad0f0e37f4.webp"
+        }
+      },
+      "source": {
+        "title": "Portland Head Light from the Cliff Walk, Maine",
+        "author": "JaqNotJill",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Portland_Head_Lighthouse_in_October.jpeg",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "tells": [
+        {
+          "x_pct": 52,
+          "y_pct": 29,
+          "label": "Railing",
+          "detail": "Follow the ring of railing around the lantern. Are the gaps consistent with the curve?"
+        },
+        {
+          "x_pct": 40,
+          "y_pct": 56,
+          "label": "Roofline",
+          "detail": "Trace where the house meets the tower. Which part is closer to you?"
+        },
+        {
+          "x_pct": 73,
+          "y_pct": 69,
+          "label": "Shoreline",
+          "detail": "Look at the narrow strip where water meets rock. What direction is the light coming from?"
+        }
+      ],
+      "billy_takeaway": "Details can fool you. Check the original photo below."
+    },
+    {
+      "id": "bananas",
+      "type": "real_or_ai",
+      "title": "Banana bunches",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/bananas-8030987bcd.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/bananas-e9f5df4673.webp"
+        }
+      },
+      "source": {
+        "title": "Bunch of bananas",
+        "author": "pdpics.com",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Bunch_of_bananas.JPG",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "tells": [
+        {
+          "x_pct": 30,
+          "y_pct": 29,
+          "label": "Stems",
+          "detail": "Try to group the individual bananas by the stem they grow from."
+        },
+        {
+          "x_pct": 49,
+          "y_pct": 68,
+          "label": "Spots",
+          "detail": "Compare the brown marks across several peels. Do any shapes repeat exactly?"
+        },
+        {
+          "x_pct": 76,
+          "y_pct": 43,
+          "label": "Overlap",
+          "detail": "Trace the outline of one banana behind another. Does it come out where you expect?"
+        }
+      ],
+      "billy_takeaway": "Details can fool you. Check the original photo below."
+    },
+    {
+      "id": "mountain",
+      "type": "real_or_ai",
+      "title": "Snowy summit",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/mountain-eacad3e731.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/mountain-844c4e9549.webp"
+        }
+      },
+      "source": {
+        "title": "Mt. Rainier from Inspiration Point",
+        "author": "Loren Lane / National Park Service",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Mt._Rainier_(64249e8299544d18a9f8b87e2a3a4ce7).jpg",
+        "license": "Public domain",
+        "license_url": "https://commons.wikimedia.org/wiki/File:Mt._Rainier_(64249e8299544d18a9f8b87e2a3a4ce7).jpg"
+      },
+      "tells": [
+        {
+          "x_pct": 49,
+          "y_pct": 26,
+          "label": "Summit",
+          "detail": "Compare the light and dark faces near the peak. Which side faces the sun?"
+        },
+        {
+          "x_pct": 72,
+          "y_pct": 49,
+          "label": "Snow line",
+          "detail": "Look at the boundary between snow and rock. Does the snow follow the slope?"
+        },
+        {
+          "x_pct": 30,
+          "y_pct": 69,
+          "label": "Trees",
+          "detail": "Compare the silhouettes of the near trees with the more distant ridges."
+        }
+      ],
+      "billy_takeaway": "Details can fool you. Check the original photo below."
+    },
+    {
+      "id": "penguins",
+      "type": "real_or_ai",
+      "title": "Penguin colony",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/penguins-5dcaaf6040.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/penguins-78d3cf10f4.webp"
+        }
+      },
+      "source": {
+        "title": "Emperor penguins, U.S. Antarctic Program Photo Library",
+        "author": "Josh Landis, National Science Foundation",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Emperor_penguins.jpg",
+        "license": "Public domain",
+        "license_url": "https://commons.wikimedia.org/wiki/Template:PD-USGov-NSF"
+      },
+      "tells": [
+        {
+          "x_pct": 32,
+          "y_pct": 29,
+          "label": "Beaks",
+          "detail": "Compare where the two beaks nearly meet. Can you see the space between them?"
+        },
+        {
+          "x_pct": 55,
+          "y_pct": 56,
+          "label": "Flippers",
+          "detail": "Trace a dark flipper against a white belly. Which bird does it belong to?"
+        },
+        {
+          "x_pct": 77,
+          "y_pct": 69,
+          "label": "Feet",
+          "detail": "Look for contact shadows where the birds stand on the stones."
+        }
+      ],
+      "billy_takeaway": "Details can fool you. Check the original photo below."
+    },
+    {
+      "id": "bus",
+      "type": "real_or_ai",
+      "title": "London bus",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/bus-aaf47d202a.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/bus-6eddd11a99.webp"
+        }
+      },
+      "source": {
+        "title": "Double Decker",
+        "author": "bitboy",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Red_double_decker_bus_in_London.jpg",
+        "license": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0/"
+      },
+      "tells": [
+        {
+          "x_pct": 39,
+          "y_pct": 32,
+          "label": "Windows",
+          "detail": "Follow the upper row of windows. Where do the frames stop and reflections start?"
+        },
+        {
+          "x_pct": 64,
+          "y_pct": 53,
+          "label": "Doors",
+          "detail": "Trace the door frames from the roof to the curb. Is the step in a usable spot?"
+        },
+        {
+          "x_pct": 33,
+          "y_pct": 71,
+          "label": "Headlights",
+          "detail": "Compare the headlights and the front panel. Can you read any of the signs?"
+        }
+      ],
+      "billy_takeaway": "Details can fool you. Check the original photo below."
+    },
+    {
+      "id": "sunflower",
+      "type": "real_or_ai",
+      "title": "Sunflower",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/sunflower-ee9be0bfb6.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/sunflower-14cd8fa354.webp"
+        }
+      },
+      "source": {
+        "title": "Sunflower and bee, closeup",
+        "author": "Poliphilo",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Sunflower_and_bee,_closeup.jpg",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "tells": [
+        {
+          "x_pct": 27,
+          "y_pct": 36,
+          "label": "Petals",
+          "detail": "Pick one yellow petal and trace it behind the one in front."
+        },
+        {
+          "x_pct": 52,
+          "y_pct": 47,
+          "label": "Seed head",
+          "detail": "Try to follow one spiral of seeds. At what point does the texture blur?"
+        },
+        {
+          "x_pct": 71,
+          "y_pct": 67,
+          "label": "Leaf edges",
+          "detail": "Look behind the lower petals. Can you tell which leaves attach to this stem?"
+        }
+      ],
+      "billy_takeaway": "Details can fool you. Check the original photo below."
+    },
+    {
+      "id": "dunes",
+      "type": "real_or_ai",
+      "title": "Desert dunes",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/dunes-d3253f7ce5.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/dunes-39b658537d.webp"
+        }
+      },
+      "source": {
+        "title": "The Merzouga dunes of Morocco",
+        "author": "Mustang Joe",
+        "source_page": "https://commons.wikimedia.org/wiki/File:The_Merzouga_dunes_of_Morocco.jpg",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "tells": [
+        {
+          "x_pct": 24,
+          "y_pct": 33,
+          "label": "Crests",
+          "detail": "Trace the sharp ridge where bright sand meets a shaded slope."
+        },
+        {
+          "x_pct": 63,
+          "y_pct": 45,
+          "label": "Shadows",
+          "detail": "Compare the shaded sides of several dunes. Could one sun cast all the shadows?"
+        },
+        {
+          "x_pct": 42,
+          "y_pct": 69,
+          "label": "Ripples",
+          "detail": "Compare the spacing of the ripples as they recede. Does any pattern repeat exactly?"
+        }
+      ],
+      "billy_takeaway": "Details can fool you. Check the original photo below."
+    },
+    {
+      "id": "cat",
+      "type": "real_or_ai",
+      "title": "Orange tabby",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/cat-7017fee9f7.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/cat-59810c2b81.webp"
+        }
+      },
+      "source": {
+        "title": "Orange Tabby",
+        "author": "Miscellaneous contributor",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Orange_Tabby.jpg",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "tells": [
+        {
+          "x_pct": 34,
+          "y_pct": 45,
+          "label": "Whiskers",
+          "detail": "Follow a fine whisker from the muzzle into the background. Does it stay distinct?"
+        },
+        {
+          "x_pct": 56,
+          "y_pct": 66,
+          "label": "Branch",
+          "detail": "Follow the branch through the leaves. Which twigs connect to it?"
+        },
+        {
+          "x_pct": 77,
+          "y_pct": 36,
+          "label": "Bird",
+          "detail": "Find the bird’s feet. Can you tell how it is balancing on the branch?"
+        }
+      ],
+      "billy_takeaway": "Details can fool you. Check the original photo below."
     }
   ]
 }

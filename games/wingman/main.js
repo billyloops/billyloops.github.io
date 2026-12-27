@@ -19,7 +19,8 @@ import {
   getWindAt,
   getNextGate,
   getNearestObstacle,
-} from './course.js';
+  getRaceResult,
+} from './course.js?v=6';
 import { WingmanWorld3D } from './world3d.js?v=5';
 import { WingmanAudio } from './audio.js?v=5';
 
@@ -414,7 +415,7 @@ function startStage(stageId) {
     $('controlsLayer').hidden = true;
     $('brainBadge').textContent = 'AI Flying';
     $('brainBadge').classList.remove('warn');
-    $('brainMeterLabel').textContent = 'AI Confidence';
+    $('brainMeterLabel').textContent = 'AI Familiarity';
     updateStagePills('solo');
     setRadio('Hands off! Watching your Wingman fly solo—uh oh, strong crosswinds ahead…');
   } else if (stageId === 'coach') {
@@ -434,9 +435,11 @@ function startStage(stageId) {
     $('controlsLayer').hidden = false;
     $('brainBadge').textContent = coached ? 'Coached AI' : 'Uncoached AI';
     $('brainBadge').classList.remove('warn');
-    $('brainMeterLabel').textContent = 'AI Confidence';
+    $('brainMeterLabel').textContent = 'AI Familiarity';
+    $('hudGates').textContent = `0 / ${course.gates.length}`;
+    $('hudTime').textContent = '0.0s';
     updateStagePills('race');
-    setRadio('3… 2… 1… Race your own AI Wingman through all 10 canyon gates!');
+    setRadio('Race Wingman! Each gate earns 100 points. Each second costs 4.');
     audio.playComms('race_start');
   }
 }
@@ -472,16 +475,14 @@ function finishSoloRun() {
   lastSoloSummary = { gatesHit: ai.gatesHit, total: course.gates.length, minConfPct };
   audio.playVictory(ai.gatesHit >= 6);
 
-  const dipped = minConfPct < 68 || ai.gatesMissed > 0;
+  const dipped = minConfPct < 68;
   openOverlay({
-    eyebrow: 'Stage 2 Complete · Distribution Shift Spotted',
-    title: dipped ? 'Crosswind Confused Your AI!' : 'Your Wingman Held Its Own!',
-    desc: dipped
-      ? `In the surprise crosswind gusts, your Wingman's confidence dipped to ${minConfPct}% because it had never seen wind that strong during training. Fly a quick 12-second Coach Drill to teach it recovery—then race it!`
-      : `Your Wingman cleared ${ai.gatesHit}/${course.gates.length} gates solo (lowest confidence: ${minConfPct}%). Give it a quick 12-second crosswind Coach Drill to make it even faster, or race it right now!`,
+    eyebrow: 'Stage 2 Complete · Solo Flight',
+    title: dipped ? 'Wingman Saw Unfamiliar Conditions' : 'Wingman Finished the Solo Run',
+    desc: 'Familiarity estimates how closely the flight matched training examples. Even a high reading can lead to a missed gate. Show Wingman how to handle gusts or race it now.',
     stats: [
       { label: 'AI Solo Gates', value: `${ai.gatesHit} / ${course.gates.length}`, highlight: true },
-      { label: 'Lowest Confidence', value: `${minConfPct}%` },
+      { label: 'Lowest Familiarity', value: `${minConfPct}%` },
     ],
     curve: lastTrainStats?.curve,
     showTips: false,
@@ -516,38 +517,46 @@ function finishCoachRun() {
   });
 }
 
-function finishRace() {
+function finishRace({ human, wingman, winner }) {
   mode = 'paused';
   audio.updateFlight(false, 0, false, 0);
-  const pScore = player.gatesHit * 100 - player.finishTime * 4;
-  const aScore = ai.gatesHit * 100 - ai.finishTime * 4;
-  const playerWon = pScore >= aScore;
-  audio.playVictory(playerWon);
-  audio.playComms(playerWon ? 'race_win' : 'race_lose');
-
-  const verdict = playerWon
-    ? `You beat your own AI Wingman! You cleared ${player.gatesHit}/${course.gates.length} gates in ${player.finishTime.toFixed(1)}s vs. Wingman's ${ai.gatesHit}/${course.gates.length} in ${ai.finishTime.toFixed(1)}s.`
-    : `Your student beat the teacher! Your trained Wingman cleared ${ai.gatesHit}/${course.gates.length} gates in ${ai.finishTime.toFixed(1)}s vs. your ${player.gatesHit}/${course.gates.length} in ${player.finishTime.toFixed(1)}s.`;
+  const playerWon = winner === 'human';
+  const tied = winner === 'tie';
+  if (!tied) {
+    audio.playVictory(playerWon);
+    audio.playComms(playerWon ? 'race_win' : 'race_lose');
+  }
+  // Capture the same result for the overlay and PNG, independent of live flight state.
+  const line = (pilot) => `${pilot.gatesHit}/${course.gates.length} · ${pilot.finishTime.toFixed(2)}s`;
+  const card = {
+    headline: tied ? 'I Tied My AI Wingman!' : playerWon ? 'I Outflew My Own AI Wingman!' : 'My Trained AI Wingman Beat Me!',
+    human: line(human),
+    wingman: line(wingman),
+    samples: policy.sampleCount,
+    coached,
+    loss: lastTrainStats ? lastTrainStats.lossEnd.toFixed(3) : '—',
+  };
+  $('radioHud').hidden = true;
 
   openOverlay({
-    eyebrow: playerWon ? 'Human Victory · Stage 3 Complete' : 'AI Wingman Victory · Stage 3 Complete',
-    title: playerWon ? 'You Outflew Your AI!' : 'Your AI Wingman Beat You!',
-    desc: verdict,
+    eyebrow: 'Stage 3 Complete · Gates and Time',
+    title: tied ? 'You Tied Your AI!' : playerWon ? 'You Outflew Your AI!' : 'Your AI Wingman Beat You!',
+    desc: `You scored ${human.score.toFixed(2)} points. Wingman scored ${wingman.score.toFixed(2)}. Each gate earns 100 points and each second costs 4.`,
     stats: [
-      { label: 'You (Gates · Time)', value: `${player.gatesHit}/${course.gates.length} · ${player.finishTime.toFixed(1)}s`, highlight: playerWon },
-      { label: 'AI Wingman', value: `${ai.gatesHit}/${course.gates.length} · ${ai.finishTime.toFixed(1)}s`, highlight: !playerWon },
-      { label: 'Training Samples', value: `${policy.sampleCount}` },
-      { label: 'Neural Loss', value: lastTrainStats ? lastTrainStats.lossEnd.toFixed(3) : '0.024' },
+      { label: 'You (Gates · Time)', value: card.human, highlight: playerWon },
+      { label: 'AI Wingman', value: card.wingman, highlight: winner === 'wingman' },
+      { label: 'Training Samples', value: card.samples },
+      { label: 'Neural Loss', value: card.loss },
     ],
     curve: lastTrainStats?.curve,
     showTips: false,
     primary: { label: 'Race Again', onClick: () => startStage('race') },
     secondary: { label: 'Train Fresh Wingman', onClick: () => startStage('teach') },
-    tertiary: { label: 'Save Score Card PNG', onClick: () => exportScoreCard(playerWon) },
+    tertiary: { label: 'Save Score Card PNG', onClick: () => exportScoreCard(card) },
   });
 }
 
-function exportScoreCard(playerWon) {
+function exportScoreCard(card) {
   const c = document.createElement('canvas');
   c.width = 1200;
   c.height = 630;
@@ -573,21 +582,22 @@ function exportScoreCard(playerWon) {
 
   ctx.fillStyle = '#ffffff';
   ctx.font = '900 58px Inter, system-ui, sans-serif';
-  ctx.fillText(playerWon ? 'I Outflew My Own AI Wingman!' : 'My Trained AI Wingman Beat Me!', 64, 174);
+  ctx.fillText(card.headline, 64, 174);
 
   ctx.fillStyle = '#cbd5e1';
   ctx.font = '500 26px Inter, system-ui, sans-serif';
   ctx.fillText(
-    `Trained a real 7→14→2 neural network live on ${policy.sampleCount} flight samples${coached ? ' + DAgger crosswind coaching' : ''}.`,
+    `Trained on ${card.samples} flight samples${card.coached ? ' with crosswind coaching' : ''}. Each gate earns 100 points and each second costs 4.`,
     64,
-    228
+    228,
+    1072
   );
 
   // Stat boxes
   const boxes = [
-    ['HUMAN PILOT', `${player.gatesHit}/${course.gates.length} gates · ${player.finishTime.toFixed(1)}s`, '#22d3ee'],
-    ['AI WINGMAN', `${ai.gatesHit}/${course.gates.length} gates · ${ai.finishTime.toFixed(1)}s`, '#fbbf24'],
-    ['NEURAL LOSS', lastTrainStats ? lastTrainStats.lossEnd.toFixed(3) : '0.024', '#ec4899'],
+    ['HUMAN · GATES / TIME', card.human, '#22d3ee'],
+    ['AI · GATES / TIME', card.wingman, '#fbbf24'],
+    ['NEURAL LOSS', card.loss, '#ec4899'],
   ];
   boxes.forEach(([label, val, col], i) => {
     const bx = 64 + i * 366;
@@ -781,11 +791,11 @@ function tick(ts) {
     $('brainMeterVal').textContent = `${confPct}%`;
     $('brainConfFill').style.width = `${confPct}%`;
     $('brainConfFill').classList.toggle('warn', isLow);
-    $('brainBadge').textContent = isLow ? 'Uncertain!' : 'AI Confident';
+    $('brainBadge').textContent = isLow ? 'Unfamiliar' : 'Familiar';
     $('brainBadge').classList.toggle('warn', isLow);
     if (isLow && Math.abs(windForce) > 3) {
-      setRadio(`Confidence dropped to ${confPct}% in that crosswind—it never saw wind like this in Stage 1!`);
       if (!soloWindCommsPlayed) {
+        setRadio('Wingman saw weaker winds in training. Watch its familiarity meter and gate count.');
         soloWindCommsPlayed = true;
         audio.playComms('solo_wind_dip');
       }
@@ -798,21 +808,34 @@ function tick(ts) {
     if (ai.finished) finishSoloRun();
   } else if (mode === 'race') {
     elapsed += dt;
-    // Step Human
+    // stepDrone keeps each finisher's time and gates fixed while the other pilot flies.
     const input = readPlayerInput();
     const pEv = stepDrone(player, course, input, dt, elapsed, false);
     windForce = pEv.windForce;
 
-    // Step Trained AI Wingman simultaneously!
-    const aGate = getNextGate(course, ai.z);
-    const aHaz = getNearestObstacle(course, ai.z);
-    const aWind = getWindAt(course, ai.z);
-    const aFeat = extractFeatures(ai, aGate, aHaz, aWind);
-    const pred = policy.predict(aFeat);
-    ai.lastConfidence = pred.confidence;
-    const aEv = stepDrone(ai, course, { steerX: pred.steerX, steerY: pred.steerY, boost: pred.confidence > 0.76 }, dt, elapsed, true);
-    showSensorRays = true;
-    lastBrainSnap = { inputs: aFeat, hidden: pred.hidden, out: [pred.steerX, pred.steerY], confidence: pred.confidence };
+    if (!ai.finished) {
+      const aGate = getNextGate(course, ai.z);
+      const aHaz = getNearestObstacle(course, ai.z);
+      const aWind = getWindAt(course, ai.z);
+      const aFeat = extractFeatures(ai, aGate, aHaz, aWind);
+      const pred = policy.predict(aFeat);
+      ai.lastConfidence = pred.confidence;
+      const aEv = stepDrone(ai, course, { steerX: pred.steerX, steerY: pred.steerY, boost: pred.confidence > 0.76 }, dt, elapsed, true);
+      showSensorRays = true;
+      lastBrainSnap = { inputs: aFeat, hidden: pred.hidden, out: [pred.steerX, pred.steerY], confidence: pred.confidence };
+      if (aEv.gateHit) {
+        renderer.burstGate(aEv.gateHit.x, aEv.gateHit.y, aEv.gateHit.z, [0.98, 0.72, 0.22]);
+      }
+      if (player.finished) {
+        focusDrone = ai;
+        windForce = aEv.windForce;
+        if (!$('controlsLayer').hidden) {
+          $('controlsLayer').hidden = true;
+          releaseBoost();
+          setRadio('You finished! Watching Wingman finish its run.');
+        }
+      }
+    }
 
     if (pEv.gateHit) {
       audio.playGate(player.streak);
@@ -820,35 +843,26 @@ function tick(ts) {
     } else if (pEv.gateMissed) {
       audio.playMiss();
     }
-    if (aEv.gateHit) {
-      renderer.burstGate(aEv.gateHit.x, aEv.gateHit.y, aEv.gateHit.z, [0.98, 0.72, 0.22]);
-    }
     if (pEv.obstacleHit) {
       audio.playHit();
       renderer.addShake(0.45);
     }
 
-    const confPct = Math.round(pred.confidence * 100);
+    const confPct = Math.round(ai.lastConfidence * 100);
     $('hudGates').textContent = `${player.gatesHit} / ${course.gates.length}`;
-    $('hudTime').textContent = `${elapsed.toFixed(1)}s`;
+    $('hudTime').textContent = `${(player.finished ? player.finishTime : elapsed).toFixed(1)}s`;
+    $('brainBadge').textContent = `${ai.gatesHit}/${course.gates.length} gates`;
     $('brainMeterVal').textContent = `${confPct}%`;
     $('brainConfFill').style.width = `${confPct}%`;
     $('brainConfFill').classList.toggle('warn', confPct < 65);
     $('boostFill').style.width = `${Math.round(player.boost * 100)}%`;
-    audio.updateFlight(true, player.vz / course.boostSpeed, player.boosting, windForce / 8, player.roll, pred.confidence, {
-      altitude: player.y,
-      aiRel: { dx: ai.x - player.x, dz: ai.z - player.z, dvz: (ai.vz || 0) - (player.vz || 0) },
+    audio.updateFlight(true, focusDrone.vz / course.boostSpeed, focusDrone.boosting, windForce / 8, focusDrone.roll, ai.lastConfidence, {
+      altitude: focusDrone.y,
+      aiRel: player.finished || ai.finished ? null : { dx: ai.x - player.x, dz: ai.z - player.z, dvz: ai.vz - player.vz },
     });
 
-    // Finish once player crosses finish (compute remaining AI finish estimate if behind)
-    if (player.finished) {
-      if (!ai.finished) {
-        const remDist = Math.max(0, course.finishZ - ai.z);
-        ai.finishTime = elapsed + remDist / Math.max(20, ai.vz);
-        ai.finished = true;
-      }
-      finishRace();
-    }
+    const result = getRaceResult(player, ai);
+    if (result) finishRace(result);
   }
 
   // Update crosswind warning pill (+X is screen-left, -X is screen-right)

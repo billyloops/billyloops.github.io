@@ -216,6 +216,18 @@ export function getNearestObstacle(course, z) {
   return best;
 }
 
+// A late gate can outweigh a faster finish. Never project a pilot's remaining run.
+export function getRaceResult(player, ai) {
+  if (!player.finished || !ai.finished) return null;
+  const result = ({ gatesHit, finishTime }) => ({
+    gatesHit, finishTime, score: gatesHit * 100 - finishTime * 4,
+  });
+  const human = result(player);
+  const wingman = result(ai);
+  const winner = human.score === wingman.score ? 'tie' : human.score > wingman.score ? 'human' : 'wingman';
+  return { human, wingman, winner };
+}
+
 /**
  * Step a drone forward by `dt` seconds with steerX, steerY in [-1, 1] and optional boost.
  * Returns events: { gateHit, gateMissed, obstacleHit, windForce, features }

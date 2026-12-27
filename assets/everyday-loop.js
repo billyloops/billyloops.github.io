@@ -104,8 +104,7 @@ export function previousLocalDateISO(now = new Date()) {
 }
 
 export function dayOfYear(now = new Date()) {
-  const start = new Date(now.getFullYear(), 0, 0);
-  return Math.floor((now - start) / 86400000);
+  return (Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(now.getFullYear(), 0, 0)) / 86400000;
 }
 
 export function effectiveStreakCount(state, now = new Date()) {
@@ -168,59 +167,58 @@ export function annotateJargonHtml(text, map) {
   return out;
 }
 
-const READY_REAL_IMAGES = new Set([
-  'assets/challenges/day1-cafe-real.webp',
-  'assets/challenges/day1-cafe-ai.webp',
-]);
-
-export function hasBothRealPhotos(ch, readySet = READY_REAL_IMAGES) {
-  const a = ch?.assets?.photo_a?.src;
-  const b = ch?.assets?.photo_b?.src;
-  return Boolean(a && b && readySet.has(a) && readySet.has(b));
+export function hasBothRealPhotos(ch, readySet) {
+  const a = ch?.assets?.photo_a;
+  const b = ch?.assets?.photo_b;
+  const local = (path) => /^assets\/challenges\/rounds\/[a-z0-9-]+\.webp$/.test(path) && (!readySet || readySet.has(path));
+  const credit = ch?.source;
+  return Boolean(a && b && a.src !== b.src && local(a.src) && local(b.src)
+    && credit?.title && credit.author && credit.license
+    && /^https:\/\//.test(credit.source_page) && /^https:\/\//.test(credit.license_url)
+    && Array.isArray(ch.tells) && ch.tells.length === 3
+    && typeof a.is_ai === 'boolean' && b.is_ai === !a.is_ai);
 }
 
-export function pickDailyChallenges(list, { now = new Date(), challengeRef = null, readyImages = READY_REAL_IMAGES } = {}) {
+function isPlayableQuiz(ch) {
+  return ch?.type === 'hallucination_hunter' && Array.isArray(ch.statements) && ch.statements.length === 4
+    && ch.statements.every((s) => typeof s === 'string' && s.trim()) && new Set(ch.statements).size === 4
+    && Number.isInteger(ch.hallucination_index) && ch.hallucination_index >= 0 && ch.hallucination_index < 4;
+}
+
+export function pickDailyChallenges(list, { now = new Date(), challengeRef = null, readyImages, additionalPhotos = [] } = {}) {
   if (!Array.isArray(list) || !list.length) {
     return { realChallenge: null, hallChallenge: null, defaultMode: 'real_or_ai' };
   }
   const today = localDateISO(now);
-  const doy = dayOfYear(now);
-  const byRef =
-    challengeRef?.id && typeof challengeRef.id === 'string'
-      ? list.find((c) => c.id === challengeRef.id) || null
-      : null;
-  const todays = byRef || list.find((c) => c.id === today) || list[doy % list.length] || list[0];
-
-  const realPool = list.filter((c) => c.type === 'real_or_ai');
-  const hallPool = list.filter((c) => c.type === 'hallucination_hunter');
-
-  const readyReal = realPool.filter((c) => hasBothRealPhotos(c, readyImages));
-  const todayRealReady = todays.type === 'real_or_ai' && hasBothRealPhotos(todays, readyImages);
-  const realChallenge =
-    (todayRealReady ? todays : null) ||
-    (readyReal.length ? readyReal[doy % readyReal.length] : null) ||
-    realPool[0] ||
-    null;
-
-  const hallChallenge =
-    todays.type === 'hallucination_hunter'
-      ? todays
-      : hallPool.length
-        ? hallPool[doy % hallPool.length]
-        : null;
-
-  let defaultMode = 'real_or_ai';
-  if (todays.type === 'hallucination_hunter' && hallChallenge) {
-    defaultMode = 'hallucination_hunter';
-  } else if (todayRealReady) {
-    defaultMode = 'real_or_ai';
-  } else if (hallChallenge) {
-    defaultMode = 'hallucination_hunter';
-  } else if (!realChallenge) {
-    defaultMode = 'hallucination_hunter';
+  // Subtract date-only labels in UTC so local midnight, DST and New Year never skip a slot.
+  const start = Date.parse(list[0]?.id);
+  const day = (Date.parse(today) - (Number.isFinite(start) ? start : 0)) / 86400000;
+  const rotate = (pool) => pool.length ? pool[((day % pool.length) + pool.length) % pool.length] : null;
+  const byRef = challengeRef?.id && list.find((c) =>
+    c?.id === challengeRef.id && (!challengeRef.type || c.type === challengeRef.type));
+  const todays = byRef || list.find((c) => c?.id === today) || rotate(list);
+  // The star follows the weekly calendar. The photo advances every day, even on quiz days.
+  const photos = list.concat(Array.isArray(additionalPhotos) ? additionalPhotos : [])
+    .filter((c) => c?.type === 'real_or_ai' && hasBothRealPhotos(c, readyImages));
+  const quizzes = list.filter(isPlayableQuiz);
+  let realChallenge = rotate(photos);
+  if (realChallenge && photos.length > 1 && Math.floor(day / photos.length) % 2 !== 0) {
+    // Swap sides on the next pass, without changing the answer on reload or retry.
+    const { photo_a, photo_b } = realChallenge.assets;
+    realChallenge = { ...realChallenge, assets: {
+      photo_a: { ...photo_b, label: 'Photo A' }, photo_b: { ...photo_a, label: 'Photo B' },
+    } };
   }
+  const hallChallenge = quizzes.includes(todays) ? todays : rotate(quizzes);
+  const defaultMode = realChallenge && (todays?.type === 'real_or_ai' || !hallChallenge)
+    ? 'real_or_ai' : 'hallucination_hunter';
 
   return { realChallenge, hallChallenge, defaultMode };
+}
+
+export function challengeShareText(challenge, won, daily = true) {
+  const outcome = won ? '🟢 Got it right!' : '🔴 Missed this one.';
+  return `Billy Loops ${daily ? 'Daily' : 'Practice'} · ${challenge.title} · ${outcome} billyloops.com`;
 }
 
 function launchConfetti(motionAllowed) {
@@ -330,6 +328,7 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
       gl.attachShader(prog, compile(gl.VERTEX_SHADER, vsSrc));
       gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fsSrc));
       gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
       gl.useProgram(prog);
       const buf = gl.createBuffer();
       gl.bindBuffer(gl.ARRAY_BUFFER, buf);
@@ -377,13 +376,26 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
       }
     }
 
+    function restorePoster() {
+      stop();
+      drawFrame = null;
+      heroBillyCanvas.hidden = true;
+      if (heroBillyPoster) heroBillyPoster.hidden = false;
+    }
+    heroBillyCanvas.addEventListener('webglcontextlost', restorePoster);
+    heroBillyVideo.addEventListener('error', restorePoster);
+
     function paintOnce() {
       if (!drawFrame) return;
-      if (drawFrame() && !painted) {
-        painted = true;
-        heroBillyCanvas.hidden = false;
-        if (heroBillyPoster) heroBillyPoster.hidden = true;
+      try {
+        if (!drawFrame() || painted) return;
+      } catch {
+        restorePoster();
+        return;
       }
+      painted = true;
+      heroBillyCanvas.hidden = false;
+      if (heroBillyPoster) heroBillyPoster.hidden = true;
     }
 
     function stop() {
@@ -400,7 +412,7 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
     }
 
     function schedule() {
-      if (heroBillyVideo.paused || document.hidden || !motionAllowed()) return;
+      if (!drawFrame || heroBillyVideo.paused || document.hidden || !motionAllowed()) return;
       if (typeof heroBillyVideo.requestVideoFrameCallback === 'function') {
         vfcId = heroBillyVideo.requestVideoFrameCallback(() => {
           vfcId = 0;
@@ -695,6 +707,8 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
   function syncScrubberUi(current, total = getTotalDuration()) {
     const safeTotal = Number.isFinite(total) && total > 0 ? total : 90;
     const clamped = Math.max(0, Math.min(safeTotal, Number.isFinite(current) ? current : 0));
+    const known = Number.isFinite(dailyLoopAudio.duration) && dailyLoopAudio.duration > 0 && !usingFallbackTts;
+    const durationText = known ? formatTime(safeTotal) : usingFallbackTts ? '~' + formatTime(safeTotal) : '–:––';
     if (audioScrubber) {
       audioScrubber.min = '0';
       audioScrubber.max = String(safeTotal);
@@ -702,10 +716,10 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
       audioScrubber.style.setProperty('--attr-min', '0');
       audioScrubber.style.setProperty('--attr-max', String(safeTotal));
       audioScrubber.style.setProperty('--control-value', String(clamped));
-      audioScrubber.setAttribute('aria-valuetext', `${formatTime(clamped)} of ${formatTime(safeTotal)}`);
+      audioScrubber.setAttribute('aria-valuetext', known ? `${formatTime(clamped)} of ${durationText}` : formatTime(clamped));
     }
     if (audioCurrentTime) audioCurrentTime.textContent = formatTime(clamped);
-    if (audioTotalTime) audioTotalTime.textContent = formatTime(safeTotal);
+    if (audioTotalTime) audioTotalTime.textContent = durationText;
   }
 
   function setPlayUi(playing, badgeText) {
@@ -714,7 +728,7 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
       audioPlayBtn.setAttribute('aria-pressed', String(playing));
       audioPlayBtn.setAttribute(
         'aria-label',
-        playing ? 'Pause 90-second daily AI audio briefing' : 'Play 90-second daily AI audio briefing'
+        playing ? 'Pause daily AI audio briefing' : 'Play daily AI audio briefing'
       );
     }
     eqBars?.classList.toggle('playing', playing);
@@ -786,7 +800,7 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
         utter.onend = () => {
           if (audioPlaying && usingFallbackTts && elapsedSec >= 3) {
             stopAudio(true);
-            notify("Finished today's 90-second AI Loop!");
+            notify("Daily briefing complete.");
           }
         };
         utter.onerror = () => {};
@@ -800,7 +814,7 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
       elapsedSec += 0.25 * speeds[speedIdx];
       if (elapsedSec >= total) {
         stopAudio(true);
-        notify("Finished today's 90-second AI Loop!");
+        notify("Daily briefing complete.");
         return;
       }
       if (!isScrubbing) syncScrubberUi(elapsedSec, total);
@@ -902,7 +916,7 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
   dailyLoopAudio.addEventListener('ended', () => {
     if (!usingFallbackTts) {
       stopAudio(true);
-      notify("Finished today's 90-second AI Loop!");
+      notify("Daily briefing complete.");
     }
   });
 
@@ -1010,13 +1024,19 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
   const modeHallBtn = by('modeHallucinationBtn');
   const engineReal = by('engineRealOrAi');
   const engineHall = by('engineHallucination');
-  let userPickedMode = false;
+  let dailyMode = null;
+  let challengePack = null;
+  let renderedDay = '';
+  let midnightTimer;
+  if (modeRealBtn) modeRealBtn.disabled = true;
+  if (modeHallBtn) modeHallBtn.disabled = true;
 
   function setChallengeMode(mode, announce = false) {
     if (announce) ping?.(1);
     const isReal = mode === 'real_or_ai';
     engineReal.hidden = !isReal;
     engineHall.hidden = isReal;
+    if (isReal) hydrateLazyMedia(engineReal);
     modeRealBtn?.classList.toggle('active', isReal);
     modeHallBtn?.classList.toggle('active', !isReal);
     modeRealBtn?.setAttribute('aria-pressed', String(isReal));
@@ -1024,11 +1044,11 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
   }
 
   modeRealBtn?.addEventListener('click', () => {
-    userPickedMode = true;
+    refreshCalendar();
     setChallengeMode('real_or_ai', true);
   });
   modeHallBtn?.addEventListener('click', () => {
-    userPickedMode = true;
+    refreshCalendar();
     setChallengeMode('hallucination_hunter', true);
   });
 
@@ -1042,6 +1062,7 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
   const tellsOverlayA = by('tellsOverlayA');
   const tellsOverlayB = by('tellsOverlayB');
   const realOrAiResult = by('realOrAiResult');
+  const photoSource = by('photoSource');
   const realOrAiActions = by('realOrAiActions');
   const shareRealBtn = by('shareRealOrAiBtn');
   const resetRealBtn = by('resetRealOrAiBtn');
@@ -1050,28 +1071,47 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
   let realSolved = false;
   let realWon = false;
 
-  function renderRealChallenge(ch) {
+  function enablePhotoPicks() {
+    const ready = [imgPhotoA, imgPhotoB].every((img) =>
+      img?.complete && img.naturalWidth > 0 && img.getAttribute('src') === img.dataset.src);
+    for (const btn of [pickPhotoA, pickPhotoB]) {
+      if (btn) btn.disabled = realSolved || !ready;
+    }
+  }
+
+  for (const img of [imgPhotoA, imgPhotoB]) {
+    img?.addEventListener('load', enablePhotoPicks);
+    img?.addEventListener('error', () => {
+      enablePhotoPicks();
+      if (realOrAiResult) realOrAiResult.textContent =
+        'A photo didn’t load. Reload the page or switch to Hallucination Hunter.';
+    });
+  }
+
+  function renderRealChallenge(ch, now = new Date()) {
     activeRealChallenge = ch;
     realSolved = false;
     realWon = false;
-    if (realPromptEl) realPromptEl.textContent = ch.prompt_question;
-    if (imgPhotoA) {
-      imgPhotoA.src = ch.assets.photo_a.src;
-      imgPhotoA.alt = `${ch.title} — ${ch.assets.photo_a.label}`;
+    const date = now.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    if (realPromptEl) realPromptEl.textContent = `${date} · ${ch.title} — ${ch.prompt_question}`;
+    if (photoSource) {
+      photoSource.hidden = true;
+      photoSource.replaceChildren();
     }
-    if (imgPhotoB) {
-      imgPhotoB.src = ch.assets.photo_b.src;
-      imgPhotoB.alt = `${ch.title} — ${ch.assets.photo_b.label}`;
+    for (const [img, photo] of [[imgPhotoA, ch.assets.photo_a], [imgPhotoB, ch.assets.photo_b]]) {
+      if (!img) continue;
+      if (img.dataset.src !== photo.src) img.removeAttribute('src');
+      img.dataset.src = photo.src;
+      img.alt = `${ch.title} — ${photo.label}`;
     }
     [badgePhotoA, badgePhotoB].forEach((b) => {
       if (!b) return;
       b.hidden = true;
       b.className = 'el-photo-verdict';
+      b.textContent = '';
     });
-    [pickPhotoA, pickPhotoB].forEach((btn) => {
-      btn?.classList.remove('is-real', 'is-ai');
-      if (btn) btn.disabled = false;
-    });
+    [pickPhotoA, pickPhotoB].forEach((btn) => btn?.classList.remove('is-real', 'is-ai'));
+    enablePhotoPicks();
     [tellsOverlayA, tellsOverlayB].forEach((ov) => {
       if (!ov) return;
       ov.hidden = true;
@@ -1085,7 +1125,7 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
       btn.style.left = `${tell.x_pct}%`;
       btn.style.top = `${tell.y_pct}%`;
       btn.textContent = String(idx + 1);
-      btn.setAttribute('aria-label', `Inspect AI tell ${idx + 1}: ${tell.label}`);
+      btn.setAttribute('aria-label', `Inspect detail ${idx + 1}: ${tell.label}`);
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         ping?.(2);
@@ -1093,7 +1133,7 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
         btn.classList.add('active');
         realOrAiResult.innerHTML = renderInlineReaction(
           realWon,
-          `<strong style="color:#fda4af">Tell #${idx + 1} (${escapeHtml(tell.label)}):</strong> ${escapeHtml(tell.detail)}`
+          `<strong style="color:#fda4af">${idx + 1}. ${escapeHtml(tell.label)}</strong> ${escapeHtml(tell.detail)}`
         );
       });
       targetOverlay?.append(btn);
@@ -1105,17 +1145,17 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
   }
 
   function resolveRealOrAi(choiceKey) {
-    if (!activeRealChallenge || realSolved) return;
+    if (refreshCalendar() || !activeRealChallenge || realSolved) return;
     realSolved = true;
     const ch = activeRealChallenge;
     const aiSide = ch.assets.photo_a.is_ai ? 'A' : 'B';
     realWon = choiceKey === aiSide;
 
     const aIsAi = ch.assets.photo_a.is_ai;
-    badgePhotoA.textContent = aIsAi ? 'AI GENERATED' : 'REAL PHOTO';
+    badgePhotoA.textContent = aIsAi ? 'A · AI GENERATED' : 'A · REAL PHOTO';
     badgePhotoA.className = `el-photo-verdict ${aIsAi ? 'ai' : 'real'}`;
     badgePhotoA.hidden = false;
-    badgePhotoB.textContent = aIsAi ? 'REAL PHOTO' : 'AI GENERATED';
+    badgePhotoB.textContent = aIsAi ? 'B · REAL PHOTO' : 'B · AI GENERATED';
     badgePhotoB.className = `el-photo-verdict ${aIsAi ? 'real' : 'ai'}`;
     badgePhotoB.hidden = false;
 
@@ -1127,16 +1167,32 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
     const aiOverlay = aIsAi ? tellsOverlayA : tellsOverlayB;
     if (aiOverlay) aiOverlay.hidden = false;
     if (realOrAiActions) realOrAiActions.hidden = false;
+    if (photoSource) {
+      const src = ch.source;
+      const link = (text, href) => {
+        const a = document.createElement('a');
+        a.textContent = text;
+        a.href = href;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        return a;
+      };
+      photoSource.replaceChildren(
+        link(src.title, src.source_page), ` by ${src.author} · `,
+        link(src.license, src.license_url), ' · Cropped and resized. AI image made with ChatGPT.'
+      );
+      photoSource.hidden = false;
+    }
 
     if (realWon) {
-      bumpStreak();
+      if (dailyMode === ch.type) bumpStreak();
       setBillyPose('excited');
       ping?.(4, true);
       launchConfetti(motionAllowed);
       realOrAiResult.innerHTML = renderInlineReaction(
         true,
         `<strong style="color:#6ee7b7">🎯 Nice eye! Photo ${aiSide} is AI.</strong> ` +
-          `Tap numbers <strong>1, 2, or 3</strong> on Photo ${aiSide} to inspect the tells. ` +
+          `Tap the numbers on Photo ${aiSide} to inspect the details. ` +
           `<span style="color:#94a3b8">${escapeHtml(ch.billy_takeaway)}</span>`
       );
     } else {
@@ -1145,7 +1201,7 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
       realOrAiResult.innerHTML = renderInlineReaction(
         false,
         `<strong style="color:#fda4af">Tricky one! Photo ${aiSide} was the AI image.</strong> ` +
-          `Tap numbers <strong>1, 2, or 3</strong> on Photo ${aiSide} to see the giveaways. ` +
+          `Tap numbers <strong>1, 2, or 3</strong> on Photo ${aiSide} to explore the clues. ` +
           `<span style="color:#94a3b8">${escapeHtml(ch.billy_takeaway)}</span>`
       );
     }
@@ -1154,16 +1210,13 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
   pickPhotoA?.addEventListener('click', () => resolveRealOrAi('A'));
   pickPhotoB?.addEventListener('click', () => resolveRealOrAi('B'));
   resetRealBtn?.addEventListener('click', () => {
+    if (refreshCalendar()) return;
     setBillyPose('wave');
     if (activeRealChallenge) renderRealChallenge(activeRealChallenge);
   });
   shareRealBtn?.addEventListener('click', async () => {
-    if (!activeRealChallenge) return;
-    const badge = realWon ? '🟢' : '🔴';
-    const text = (activeRealChallenge.share_template || 'BillyLoops Daily (Real or AI?) {badge} — billyloops.com').replace(
-      '{badge}',
-      badge
-    );
+    if (!activeRealChallenge || !realSolved) return;
+    const text = challengeShareText(activeRealChallenge, realWon, dailyMode === activeRealChallenge.type);
     notify((await copyText(text)) ? 'Score copied to clipboard!' : text);
   });
 
@@ -1183,7 +1236,8 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
     activeHallChallenge = ch;
     hallSolved = false;
     hallWon = false;
-    if (hallPromptEl) hallPromptEl.textContent = `${ch.title}: ${ch.prompt_question}`;
+    if (hallPromptEl) hallPromptEl.textContent =
+      `${dailyMode === ch.type ? '' : 'Practice · '}${ch.title} · ${ch.prompt_question}`;
     if (hallListEl) {
       hallListEl.replaceChildren();
       (ch.statements || []).forEach((stmt, idx) => {
@@ -1196,11 +1250,13 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
       });
     }
     if (hallActionsEl) hallActionsEl.hidden = true;
-    if (hallResultEl) hallResultEl.textContent = 'Tap the 1 sentence that sounds confident—but was invented by AI.';
+    if (hallResultEl) hallResultEl.textContent = dailyMode
+      ? 'Choose the one false statement to reveal the explanation.'
+      : 'The daily puzzle didn’t load. Try this practice round or reload to try again.';
   }
 
   function resolveHallucination(pickedIdx) {
-    if (!activeHallChallenge || hallSolved) return;
+    if (refreshCalendar() || !activeHallChallenge || hallSolved) return;
     hallSolved = true;
     const ch = activeHallChallenge;
     const lieIdx = Number(ch.hallucination_index);
@@ -1216,7 +1272,7 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
     if (hallActionsEl) hallActionsEl.hidden = false;
 
     if (hallWon) {
-      bumpStreak();
+      if (dailyMode === ch.type) bumpStreak();
       setBillyPose('excited');
       ping?.(4, true);
       launchConfetti(motionAllowed);
@@ -1237,48 +1293,76 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
   }
 
   resetHallBtn?.addEventListener('click', () => {
+    if (refreshCalendar()) return;
     setBillyPose('wave');
     if (activeHallChallenge) renderHallChallenge(activeHallChallenge);
   });
   shareHallBtn?.addEventListener('click', async () => {
-    if (!activeHallChallenge) return;
-    const badge = hallWon ? '🟢' : '🔴';
-    const text = (activeHallChallenge.share_template || 'BillyLoops Daily (Hallucination Hunter) {badge} — billyloops.com').replace(
-      '{badge}',
-      badge
-    );
+    if (!activeHallChallenge || !hallSolved) return;
+    const text = challengeShareText(activeHallChallenge, hallWon, dailyMode === activeHallChallenge.type);
     notify((await copyText(text)) ? 'Score copied to clipboard!' : text);
   });
 
-  let loadedChallengesList = [];
-  let dailyChallengeRef = null;
-
-  function applyChallengeSelection() {
-    if (!loadedChallengesList.length) return;
-    const { realChallenge, hallChallenge, defaultMode } = pickDailyChallenges(loadedChallengesList, {
-      challengeRef: dailyChallengeRef,
-    });
-    if (realChallenge && (!realSolved || activeRealChallenge?.id !== realChallenge.id) && !realSolved) {
-      if (activeRealChallenge?.id !== realChallenge.id) renderRealChallenge(realChallenge);
-    }
-    if (hallChallenge && !hallSolved) {
-      if (activeHallChallenge?.id !== hallChallenge.id) renderHallChallenge(hallChallenge);
-    }
-    if (!userPickedMode && !realSolved && !hallSolved) {
-      setChallengeMode(defaultMode, false);
-    }
+  function labelMode(btn, challenge) {
+    if (!btn) return;
+    btn.disabled = !challenge;
+    if (!challenge) return;
+    const isDaily = challenge.type === dailyMode;
+    const label = btn.textContent.trim().replace(/^★\s*/, '');
+    btn.textContent = isDaily ? `★ ${label}` : label;
+    btn.title = isDaily ? 'Today’s puzzle · Counts toward your streak' : 'Practice · No streak change';
+    btn.setAttribute('aria-label', `${label} · ${btn.title}`);
   }
 
   async function loadChallenges() {
     try {
       const res = await fetch('assets/challenges.json', { cache: 'no-cache' });
-      if (!res.ok) return;
-      const data = await res.json();
-      const list = Array.isArray(data?.challenges) ? data.challenges : [];
-      if (!list.length) return;
-      loadedChallengesList = list;
-      applyChallengeSelection();
+      if (res.ok) challengePack = await res.json();
     } catch {}
+    challengePack ||= {};
+    refreshCalendar();
+    window.addEventListener('pageshow', refreshCalendar);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) refreshCalendar();
+    });
+    window.addEventListener('hashchange', () => {
+      if (location.hash === '#real-or-ai' && activeRealChallenge) setChallengeMode('real_or_ai');
+    });
+  }
+
+  function refreshCalendar() {
+    if (!challengePack) return false;
+    const now = new Date();
+    const today = localDateISO(now);
+    const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    clearTimeout(midnightTimer);
+    midnightTimer = setTimeout(refreshCalendar, midnight.getTime() - now.getTime() + 50);
+    if (renderedDay === today) return false;
+    const keepPhotos = renderedDay ? !engineReal.hidden : location.hash === '#real-or-ai';
+    const keepQuiz = renderedDay && !engineHall.hidden;
+    renderedDay = today;
+    renderStreak();
+    const { realChallenge, hallChallenge, defaultMode } = pickDailyChallenges(challengePack.challenges, {
+      now, additionalPhotos: challengePack.additional_photos,
+    });
+    dailyMode = realChallenge || hallChallenge ? defaultMode : null;
+    const quiz = dailyMode ? hallChallenge : {
+      type: 'hallucination_hunter',
+      title: 'Quick Check',
+      prompt_question: 'A café sells three $4 drinks. Which claim is false?',
+      statements: ['Two cost $8.', 'One costs $4.', 'Three cost $14.', 'Buying one fewer saves $4.'],
+      hallucination_index: 2,
+      explanation: 'Three drinks at $4 each cost $12.',
+      billy_takeaway: 'Recalculate the total before trusting a summary.',
+    };
+    labelMode(modeRealBtn, realChallenge);
+    labelMode(modeHallBtn, quiz);
+    if (realChallenge) renderRealChallenge(realChallenge, now);
+    if (quiz) renderHallChallenge(quiz);
+    if (keepPhotos && realChallenge) setChallengeMode('real_or_ai');
+    else if (keepQuiz && quiz) setChallengeMode('hallucination_hunter');
+    else setChallengeMode(dailyMode || 'hallucination_hunter');
+    return true;
   }
 
   // --- BAND 3: 4-TAB SELECTOR DOCK (LAZY-LOADS INACTIVE TAB MEDIA) ---
@@ -1413,11 +1497,6 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
         return;
       }
 
-      if (data.challenge_ref && typeof data.challenge_ref === 'object') {
-        dailyChallengeRef = data.challenge_ref;
-        applyChallengeSelection();
-      }
-
       const pillText = by('navLoopPillText');
       if (pillText && data.loop_number) {
         const shortDate = data.date ? ` · ${data.date}` : '';
@@ -1427,7 +1506,7 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
       if (typeof data.audio_script_90s === 'string' && data.audio_script_90s.trim()) {
         briefingScript = data.audio_script_90s.trim();
         if (audioTranscript) {
-          audioTranscript.innerHTML = `<p><strong style="color:#67e8f9">Today's 90-Second Script:</strong> ${escapeHtml(briefingScript)}</p>`;
+          audioTranscript.innerHTML = `<p><strong style="color:#67e8f9">Daily transcript</strong> ${escapeHtml(briefingScript)}</p>`;
         }
       }
 
