@@ -25,6 +25,7 @@ const template = `
         <p data-ref="prompt"></p>
       </div>
       <div class="race-pick" data-ref="pick">
+        <a href="games/neural-racing/#tutorial" style="color:#84ecff;font-weight:650;text-decoration:underline;padding:12px 4px">Guide me</a>
         ${button('It survives', 'yes')}
         ${button('It crashes', 'no')}
       </div>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neural Racing | Can an AI driver handle a new track? · Billy Loops</title>
+<meta name="description" content="Predict whether a neural network trained on an oval can survive the S-curves. Race two generations and try a free printable lesson.">
+<link rel="canonical" href="https://billyloops.com/games/neural-racing/">
+<meta property="og:title" content="Neural Racing · Same driver, new track">
+<meta property="og:image" content="https://billyloops.com/games/neural-racing/hero.webp">
+<meta property="og:url" content="https://billyloops.com/games/neural-racing/">
+<meta name="theme-color" content="#0b0c1a">
+<link rel="icon" href="../../assets/loop-icon.svg">
+<link rel="stylesheet" href="../loophole-bot/game.css?v=family2">
+<link rel="stylesheet" href="race.css">
+<link rel="stylesheet" href="../../assets/scorecard.css?v=1">
+<script type="module" src="guide.js"></script>
+</head>
+<body>
+<header><nav class="wrap"><a href="../../" aria-label="Billy Loops home"><img width="161" src="../../assets/billy-loops.svg" alt="Billy Loops"></a><div><a href="#tutorial">Guided round</a><a href="#lesson">For teachers</a></div></nav></header>
+<main>
+<section class="hero">
+<img class="scene" width="1672" height="941" src="hero.webp" fetchpriority="high" alt="Billy cheers as a blue sensor-equipped rover races around a neon bend.">
+<div class="wrap"><div class="intro">
+<div class="label"><span class="flag"></span> AI Arcade <b>/</b> Neural networks</div>
+<h1>Neural <em>Racing</em></h1>
+<p>Your AI driver mastered the oval. Can it survive 19 seconds on a track it’s never seen?</p>
+<div class="actions"><a class="btn primary" href="#tutorial"><span aria-hidden="true">▶</span> Guide me</a><a class="btn" href="../../#mission=racing">Play free ↗</a></div>
+<small>3 steps <b>·</b> 2 minutes <b>·</b> No sign-up</small>
+</div></div></section>
+<section class="wrap" id="tutorial">
+<div class="heading"><h2>Try a guided race</h2><button id="reset" disabled>↻ Restart</button></div>
+<div class="panel">
+<div class="arena">
+<div class="bar"><strong id="track">Training oval</strong><span id="clock">19 s limit</span></div>
+<canvas id="race" width="1280" height="720" role="img" aria-label="AI driver on the training oval"></canvas>
+<div class="strip"><span id="driver">Generation 3</span><button class="text" id="replay" disabled>Replay</button></div>
+</div>
+<div class="coach">
+<div class="by"><img src="../../assets/character/curious.webp" alt="" width="58"><div><strong>Billy’s walkthrough</strong><div class="label" id="progress">Preparing the race</div></div></div>
+<div class="steps" aria-hidden="true"><span></span><span></span><span></span></div>
+<div aria-live="polite" aria-atomic="true"><h3 id="ask" tabindex="-1">Training your drivers…</h3><p id="explain">Four generations of AI drivers are learning on the oval.</p></div>
+<div id="choices"></div>
+<noscript>Enable JavaScript for the race or try the printable below.</noscript>
+</div></div>
+<div id="table" hidden><h3>Race results</h3><div id="rows"></div></div>
+<details><summary>How does the car learn?</summary>
+<p>Five sensors measure the distance to the track edges. A neural network turns those readings into steering and throttle. The best drivers pass variations of their networks to the next generation. Training happens on the oval. The S-curves test how well those driving skills transfer.</p></details>
+</section>
+<section class="wrap lesson" id="lesson">
+<div class="paper"><a href="Neural-Racing-Preview.pdf" aria-label="Open the two-page Neural Racing worksheet"><img src="sheet.webp" width="612" height="792" alt="Student sheet with two track diagrams and a race results table" loading="lazy"></a><img class="lumi" src="../../assets/character/excited.webp" loading="lazy" alt=""></div>
+<div><div class="label">Free lesson preview <b>/</b> Grades 6–8</div><h2>Can the AI handle a new track?</h2>
+<p>Predict the crash, record the gate counts, then use the results to design a tougher test. The second page includes the answer key and an offline option.</p>
+<div class="actions"><a class="btn primary" href="Neural-Racing-Preview.pdf">Open free PDF ↗</a><a class="text" href="Neural-Racing-Preview.pdf" download>Download ↓</a></div>
+<small>10 minutes · 2 pages · US Letter</small></div></section>
+<section class="wrap more"><h2>Keep exploring</h2><div>
+<a href="../../#mission=racing">Full race ↗<small>Switch off a sensor and try again</small></a>
+<a href="../loophole-bot/">Loophole Bot ↗<small>Fix a reward rule</small></a>
+<a href="../../#real-or-ai">Real or AI? ↗<small>Spot the generated image</small></a>
+</div></section>
+</main>
+<footer class="wrap"><a href="../../">← Billy Loops</a><a href="#tutorial">Back to the race ↑</a></footer>
+</body></html>
