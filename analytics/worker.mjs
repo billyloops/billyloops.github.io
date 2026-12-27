@@ -1,4 +1,4 @@
-import {loopholeTotals, validCode, summarize, lessonTotals, missions, stages, labs, channels} from '../assets/engagement-schema.js';
+import {bundleTotals, loopholeTotals, validCode, summarize, lessonTotals, missions, stages, labs, channels} from '../assets/engagement-schema.js';
 
 const headers = {
   'Cache-Control':'no-store', 'X-Content-Type-Options':'nosniff',
@@ -18,7 +18,7 @@ function totals(days, width) {
   const count = summarize(days, width);
   const map = (keys, f) => Object.fromEntries(keys.map(k=>[k,f(k)]));
   return {
-    lesson:lessonTotals(count), loophole:loopholeTotals(count),
+    bundle:bundleTotals(count), lesson:lessonTotals(count), loophole:loopholeTotals(count),
     visits:count('visit'), returns:count('visit/return'),
     missions:map(Object.keys(missions), id => ({
       launches:count('launch/'+id), starts:count('start/'+id), finishes:count('complete/'+id),

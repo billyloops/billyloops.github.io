@@ -10,7 +10,7 @@ test('Loophole landing keeps direct play, a free printable and a separate paid l
   assert.match(html, /href="..\/..\/#mission=loophole"/);
   assert.match(html, /href="Loophole-Bot-Lumi-Sample.pdf" download/);
   assert.equal(asset('Loophole-Bot-Lumi-Sample.pdf').toString('ascii',0,5),'%PDF-');
-  assert.equal(html.match(/href="https:\/\/classful.com\//g).length,1);
+  assert.equal(html.match(/href="https:\/\/classful.com\//g).length,2);
   for (const name of ['game-night.webp','warmup.webp']) assert.equal(asset(name).toString('ascii',8,12),'WEBP');
 });
 test('the tutorial predictions and worked example track the actual training model',()=>{

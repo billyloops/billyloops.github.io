@@ -1,5 +1,8 @@
 import {drive,train,LENGTH} from '../../assets/racing-engine.js';
 import {trackPainter} from '../../assets/racing-view.js';
+import {initEngagement} from '../../assets/engagement.js?v=bundle1';
+const stats=initEngagement();
+document.getElementById('lessonStats').onclick=()=>stats.open();
 const el=id=>document.getElementById(id);
 const painters=[0,1].map(i=>trackPainter(el('race'),i));
 const motion=matchMedia('(prefers-reduced-motion: reduce)');

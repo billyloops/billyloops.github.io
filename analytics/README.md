@@ -38,3 +38,7 @@ Open Play stats & privacy in the game page footer or homepage menu. The browser 
 - Opening the PDF or selecting its thumbnail is separate from selecting Download. Saves inside a PDF viewer and completed downloads are unobservable.
 - Classful clicks are grouped by homepage, game panel and lesson preview. Repeated clicks count again. No cross-site identifiers or customer data are collected.
 - Only opted-in events appear in the site report. For a new release, compare days after activation only. Browser totals can include earlier game starts.
+
+## AI Games Bundle
+
+Deploy the updated collector with its shared schema and apply the additive SQL view before releasing the game pages. Compare the two page sources with `SELECT day, from_loophole, from_racing FROM bundle_daily ORDER BY day DESC`. The report returns bundle totals by layout as well. Counts cover opted-in clicks, including repeated clicks. Compare separately with Classful orders. The single-lesson Loophole Bot counts exclude bundle clicks.

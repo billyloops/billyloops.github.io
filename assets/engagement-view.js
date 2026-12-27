@@ -1,4 +1,4 @@
-import { missions, labs, stages, channels, loopholeTotals, summarize } from './engagement-schema.js?v=lesson2';
+import { missions, labs, stages, channels, bundleTotals, loopholeTotals, summarize } from './engagement-schema.js?v=bundle1';
 
 const style = `
 #playStats {color:#f0f5ff;background:radial-gradient(ellipse at 85% 0%,#162857,transparent 42%),#0a101e;
@@ -42,7 +42,14 @@ export function renderStats(days, layout) {
       <p>${channels.map((c,i)=>['Links','Copied challenges','Downloads','Share actions'][i]+' '+total('share/'+id+'/'+c)).join(' · ')}</p></details>`;
   };
   const bot = loopholeTotals(total);
-  return `<section aria-label="Loophole Bot activity">
+  const bundle = bundleTotals(total);
+  return `<section aria-label="AI Games Bundle">
+    <div class="line"><b>AI Games Bundle</b><span class="right">${quantity(bundle.total,'click')}</span></div>
+    ${row('From Loophole Bot',bundle.loophole)}
+    ${row('From Neural Racing',bundle.racing)}
+    <p>Bundle clicks in this browser only. Purchases are recorded by Classful.</p>
+    </section>
+    <section aria-label="Loophole Bot activity">
     <div class="line"><b>Loophole Bot</b><span class="caps">Game &amp; lesson</span></div>
     <div class="tiles">${figure(bot.plays,'Full game starts')}${figure(bot.tutorialCompletions,'Tutorial finishes')}${figure(bot.downloadRequests,'Download clicks')}${figure(bot.classfulClicks,'Classful clicks')}</div>
     ${row('Tutorial starts',bot.tutorialStarts)}${row('PDF open clicks',bot.pdfOpens)}
