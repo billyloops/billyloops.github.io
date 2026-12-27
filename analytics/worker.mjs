@@ -1,4 +1,5 @@
-import {bundleTotals, loopholeTotals, shareableCode, summarize, lessonTotals, missions, stages, labs, channels} from '../assets/engagement-schema.js';
+import {bundleTotals, loopholeTotals, dailyTotals, returnOffsets, reportableCode, shareableCode,
+  summarize, lessonTotals, missions, stages, labs, channels} from '../assets/engagement-schema.js';
 
 const headers = {
   'Cache-Control':'no-store', 'X-Content-Type-Options':'nosniff',
@@ -31,10 +32,11 @@ function trialTotals(count) {
   return {guided:variant('guided'), choice:variant('choice')};
 }
 
-function totals(days, width) {
+function totals(days, width, returnStats) {
   const count = summarize(days, width);
   const map = (keys, f) => Object.fromEntries(keys.map(k=>[k,f(k)]));
   return {
+    dailyChallenge:{...dailyTotals(count), ...returnStats[width]},
     loopholeTrial:trialTotals(count),
     bundle:bundleTotals(count), lesson:lessonTotals(count), loophole:loopholeTotals(count),
     visits:count('visit'), returns:count('visit/return'),
@@ -89,10 +91,19 @@ async function handle(request, env) {
     ).all();
     const days = Object.create(null);
     for (const {day, code, n} of daily.results) {
-      if (shareableCode(code)) (days[day] ??= {})[code] = n;
+      if (reportableCode(code)) (days[day] ??= {})[code] = n;
     }
+    const cohorts = await db.prepare(
+      'SELECT audience, eligible_first_finishes, seven_day_returns, seven_day_return_pct, pending_first_finishes FROM daily_challenge_summary'
+    ).all();
+    const returnStats = Object.fromEntries(cohorts.results.map(row => [row.audience, {
+      eligibleFirstFinishes:row.eligible_first_finishes, sevenDayReturns:row.seven_day_returns,
+      sevenDayReturnPct:row.seven_day_return_pct, pendingFirstFinishes:row.pending_first_finishes,
+    }]));
     return Response.json({
       scope:env.STAGING_DB?'Synthetic test actions only':'Opted-in actions during the last 30 UTC days',
+      dailyChallengeByDayUTC:Object.fromEntries(Object.entries(days).map(([day,counts]) =>
+        [day,dailyTotals(summarize({counts}))])),
       loopholeTrialByDayUTC:Object.fromEntries(Object.entries(days).map(([day,counts])=>[day,{
         all:trialTotals(summarize({counts})),
         compact:trialTotals(summarize({counts},'compact')),
@@ -100,7 +111,7 @@ async function handle(request, env) {
       }])),
       loopholeByDayUTC:Object.fromEntries(Object.entries(days).map(([day,counts])=>[day,loopholeTotals(summarize({counts}))])),
       daily:Object.entries(days).map(([day,counts])=>({day,...lessonTotals(summarize({counts}))})),
-      all:totals(days,'all'), compact:totals(days,'compact'), wide:totals(days,'wide'),
+      all:totals(days,'all',returnStats), compact:totals(days,'compact',returnStats), wide:totals(days,'wide',returnStats),
     }, {headers});
   }
   if (pathname !== '/event' || request.method !== 'POST') return empty(404);
@@ -113,7 +124,16 @@ async function handle(request, env) {
   if (!/^[1-9]\d?$/.test(h.get('Content-Length')) || h.has('Content-Encoding')) return empty(413);
   const code = await request.text();
   if (!shareableCode(code) || code.length !== Number(h.get('Content-Length'))) return empty(400);
-  await db.prepare("INSERT INTO daily(day,code,n) VALUES(date('now'),?,1) ON CONFLICT(day,code) DO UPDATE SET n=n+1")
-    .bind(code).run();
+  // Only the nine fixed delay codes can increment an earlier date. Store
+  // just the original day's total, without a link between individual visits.
+  const [width, category, group, delay] = code.split('/');
+  const offset = category === 'daily' && group === 'cohort' ? returnOffsets.indexOf(delay) : -1;
+  if (offset >= 0) {
+    await db.prepare("INSERT INTO daily(day,code,n) VALUES(date('now',?),?,1) ON CONFLICT(day,code) DO UPDATE SET n=n+1")
+      .bind('-'+offset+' days', width+'/daily/cohort/returned').run();
+  } else {
+    await db.prepare("INSERT INTO daily(day,code,n) VALUES(date('now'),?,1) ON CONFLICT(day,code) DO UPDATE SET n=n+1")
+      .bind(code).run();
+  }
   return new Response(null,{status:204, headers:{...headers, 'Access-Control-Allow-Origin':origin}});
 }

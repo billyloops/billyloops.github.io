@@ -1,5 +1,6 @@
-import { initChallenge, initScam, pickDailyChallenges, localDateISO } from './everyday-loop.js?v=daily2';
-import { roundPath } from './rounds.js';
+import { initEngagement } from './engagement.js?v=thirty1';
+import { initChallenge, initScam, pickDailyChallenges } from './everyday-loop.js?v=thirty1';
+import { roundPath } from './rounds.js?v=thirty1';
 
 const by = id => document.getElementById(id);
 const notify = text => { by('notice').textContent = text; };
@@ -24,13 +25,14 @@ async function practice() {
       seen.add(item.id);
       const a = document.createElement('a');
       const label = document.createElement('span');
-      label.textContent = (item === realChallenge ? 'Photo' : 'Claim') + ' · ' + localDateISO(day);
+      label.textContent = item === realChallenge ? 'Real or AI?' : 'Hallucination Hunter';
       a.href = roundPath(item) + '&practice=1';
       a.append(label, item.title);
       items.append(a);
     }
   }
   by('archive').replaceChildren(items);
+  by('practiceCount').textContent = seen.size + ' practice rounds';
 }
 
 async function briefing() {
@@ -58,7 +60,7 @@ async function briefing() {
   by('story').hidden = false;
 }
 if (document.body.dataset.game) {
-  initChallenge({ notify, motionAllowed: () => !matchMedia('(prefers-reduced-motion: reduce)').matches });
+  initChallenge({ stats: initEngagement({ autoVisit: false }), notify, motionAllowed: () => !matchMedia('(prefers-reduced-motion: reduce)').matches });
 }
 if (by('parcelCheck')) initScam();
 if (by('archive')) practice().catch(() => { by('archive').textContent = 'Practice is unavailable. Try the daily challenge instead.'; });

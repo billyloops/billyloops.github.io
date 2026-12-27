@@ -27,7 +27,7 @@ test('links reopen both photo orders and all claims independently of calendar or
       }
     }
   }
-  assert.equal(links.size, 126);
+  assert.equal(links.size, 60 * 2 + 30);
 });
 
 test('unknown keys cannot select arbitrary images or change the share host', () => {
