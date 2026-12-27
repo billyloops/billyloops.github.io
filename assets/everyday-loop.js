@@ -1301,7 +1301,7 @@ export function initEverydayLoop({ stats, motionAllowed, toggleSfx, sfxOn, ping,
   });
   renderWord('hallucination');
 
-  initScam({ ping, setBillyPose, notify });
+  if (by('parcelCheck')) initScam({ ping, setBillyPose, notify });
 
   // --- BAND 4: SHOW ALL 12 MISSIONS TOGGLE ---
   const toggleMoreMissionsBtn = by('toggleMoreMissions');
