@@ -56,7 +56,10 @@ test('Loophole Bot has one priced Classful link per surface and keeps the game o
   assert.equal(attr(links[0], 'rel'), 'noopener noreferrer');
   const homeCard = html.match(/<aside class="teach wrap"[\s\S]*?<\/aside>/)?.[0];
   assert.ok(homeCard);
-  const homeLinks = tags(homeCard, 'a');
+  const homeActions = tags(homeCard, 'a');
+  assert.equal(homeActions.length, 2);
+  assert.equal(homeActions.filter(a => attr(a, 'href') === 'games/loophole-bot/#lesson').length, 1);
+  const homeLinks = homeActions.filter(a => attr(a, 'href') === lessonUrl);
   assert.equal(homeLinks.length, 1);
   assert.equal(attr(homeLinks[0], 'href'), lessonUrl);
   assert.equal(attr(homeLinks[0], 'target'), '_blank');
