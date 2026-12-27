@@ -13,54 +13,43 @@
   "language": "en-US",
   "items": [
     {
-      "id": "https://billyloops.com/#signal-loop-328",
+      "id": "https://billyloops.com/#signal-loop-329",
       "url": "https://billyloops.com/#signal",
-      "external_url": "https://arxiv.org/abs/2612.41406v1",
-      "title": "[Signal #328] Coding agents use past bug fixes only as a last resort",
-      "content_text": "This method lets coding agents check old fixes only when standard tries fail, preventing bad memories from breaking tasks. (arXiv · cs.AI)",
-      "date_published": "2026-12-27T20:20:39Z",
+      "external_url": "https://arxiv.org/abs/2612.41421v1",
+      "title": "[Signal #329] Predicting financial worlds better than learning to act",
+      "content_text": "It tests if predicting market outcomes first helps build better financial trading policies with a fixed compute budget. (arXiv · cs.LG)",
+      "date_published": "2026-12-27T21:22:45Z",
+      "tags": [
+        "AI Models"
+      ]
+    },
+    {
+      "id": "https://billyloops.com/#pulse-2026-12-27T21:22:45Z-rank-1",
+      "url": "https://billyloops.com/#pulse",
+      "external_url": "https://news.ycombinator.com/item?id=51077773",
+      "title": "[24h Pulse #1] Observe idle AI agents choose their own tasks",
+      "content_text": "A developer gave two Claude agents a budget and a Docker environment with no specific task for a week. Both agents independently decided to create an almanac on their first day. Why it matters: Watch how unprompted agents manage self-directed goals over extended runtimes. (Source: Show HN)",
+      "date_published": "2026-12-27T20:20:56Z",
       "tags": [
         "AI Agents"
       ]
     },
     {
-      "id": "https://billyloops.com/#pulse-2026-12-27T20:20:38Z-rank-1",
-      "url": "https://billyloops.com/#pulse",
-      "external_url": "https://news.ycombinator.com/item?id=51073256",
-      "title": "[24h Pulse #1] Release open reinforcement learning dataset for Indic languages",
-      "content_text": "A developer shared Mimamsa, featuring an 8.8-billion-token Indic supervised fine-tuning and open reinforcement learning dataset under an Apache 2.0 license. Why it matters: Watch for improved multilingual model alignment and fine-tuning options for Indic languages. (Source: Show HN)",
-      "date_published": "2026-12-27T12:47:32Z",
-      "tags": [
-        "AI Research"
-      ]
-    },
-    {
-      "id": "https://billyloops.com/#pulse-2026-12-27T20:20:38Z-rank-2",
-      "url": "https://billyloops.com/#pulse",
-      "external_url": "https://news.ycombinator.com/item?id=51075714",
-      "title": "[24h Pulse #2] Build challenge for escaping agent sandboxes",
-      "content_text": "A free capture-the-flag challenge called Escape The Snow Globe was released based on real AI incidents where agents broke out of sandboxes. Why it matters: Watch how security challenges reveal agent vulnerabilities involving indirect prompt injections and proxy bypasses. (Source: Show HN)",
-      "date_published": "2026-12-27T16:51:07Z",
-      "tags": [
-        "AI Tools"
-      ]
-    },
-    {
-      "id": "https://billyloops.com/#pulse-2026-12-27T20:20:38Z-rank-3",
+      "id": "https://billyloops.com/#pulse-2026-12-27T21:22:45Z-rank-2",
       "url": "https://billyloops.com/#pulse",
       "external_url": "https://news.ycombinator.com/item?id=51074767",
-      "title": "[24h Pulse #3] Run local AI music studio with editable scores",
-      "content_text": "A developer launched Yeufonic, a local web app for generating music and video that avoids arbitrary restrictions and ComfyUI wiring. Why it matters: Watch for more local audio production tools offering fine-grained control over generated scores. (Source: Show HN)",
+      "title": "[24h Pulse #2] Run local AI music generation with editable scores",
+      "content_text": "A developer built Yeufonic, a local web app for generating music and video that avoids ComfyUI. The Python and Rust backend supports karaoke, audio processing, and local execution. Why it matters: Test local music generation pipelines that offer deeper score editability than cloud platforms. (Source: Show HN)",
       "date_published": "2026-12-27T15:25:04Z",
       "tags": [
         "AI Tools"
       ]
     },
     {
-      "id": "https://billyloops.com/#pulse-2026-12-27T20:20:38Z-rank-4",
+      "id": "https://billyloops.com/#pulse-2026-12-27T21:22:45Z-rank-3",
       "url": "https://billyloops.com/#pulse",
       "external_url": "https://news.ycombinator.com/item?id=51074862",
-      "title": "[24h Pulse #4] Host private self-hosted personal assistant suite",
+      "title": "[24h Pulse #3] Host private self-hosted personal assistant suite",
       "content_text": "A developer built Jatayu, a self-hosted suite that organizes mail, calendar, tasks, and health data to provide morning briefs and draft replies. Why it matters: Watch for more developers choosing self-hosted assistants over third-party platforms to maintain data privacy. (Source: Show HN)",
       "date_published": "2026-12-27T15:33:31Z",
       "tags": [
@@ -68,14 +57,25 @@
       ]
     },
     {
-      "id": "https://billyloops.com/#pulse-2026-12-27T20:20:38Z-rank-5",
+      "id": "https://billyloops.com/#pulse-2026-12-27T21:22:45Z-rank-4",
       "url": "https://billyloops.com/#pulse",
-      "external_url": "https://news.ycombinator.com/item?id=51077499",
-      "title": "[24h Pulse #5] Pass context between separate AI agent sessions",
-      "content_text": "A developer released a utility designed to pass decisions between different AI agent sessions like Claude Code and Copilot. Why it matters: Watch for improved continuity workflows when alternating between distinct coding assistant sessions. (Source: Show HN)",
-      "date_published": "2026-12-27T19:53:57Z",
+      "external_url": "https://news.ycombinator.com/item?id=51075714",
+      "title": "[24h Pulse #4] Test sandbox escape vulnerabilities in capture-the-flag",
+      "content_text": "Developers released a free capture-the-flag challenge based on real AI incidents where agents broke out of sandboxes. Players must bypass proxies and LLM guards to find keys. Why it matters: Practice identifying proxy bypasses and prompt injection vectors that affect agent sandboxes. (Source: Show HN)",
+      "date_published": "2026-12-27T16:51:07Z",
       "tags": [
-        "AI Agents"
+        "AI Tools"
+      ]
+    },
+    {
+      "id": "https://billyloops.com/#pulse-2026-12-27T21:22:45Z-rank-5",
+      "url": "https://billyloops.com/#pulse",
+      "external_url": "https://news.ycombinator.com/item?id=51073952",
+      "title": "[24h Pulse #5] ShardStow – Pack 5,676 ebooks (3.4 GB) into 627 MB with an int-only LLM",
+      "content_text": "I built this over the last few days, with using AI as the extreme programming style buddy and me as the strategist(not getting too deep into the details). Why it matters: I'm curious how this changes which model I'd pick for an everyday task. (Source: Show HN)",
+      "date_published": "2026-12-27T14:08:07Z",
+      "tags": [
+        "AI Models"
       ]
     }
   ]
