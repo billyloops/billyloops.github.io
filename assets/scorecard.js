@@ -25,7 +25,9 @@ export function cardData(r) {
     detail=r.won?'AI image spotted':'The AI fooled me';
     lesson=['Visual clues can be misleading.','Check where the image came from.'];
     question='Can you spot the AI image?';
-    path='#real-or-ai';pose=r.won?'excited':'curious';
+    path=typeof r.round==='string' && /^[a-z0-9-]{1,90}$/.test(r.round)
+      ? 'real-or-ai/?round='+r.round : '#real-or-ai';
+    pose=r.won?'excited':'curious';
   }else if(id==='racing'&&count(r.gates)&&count(r.gen)&&typeof r.alive==='boolean'){
     title='Neural Racing';accent='#d4b1ff';tint='#7342e3';
     score=String(r.gates);unit=r.gates===1?'GATE':'GATES';

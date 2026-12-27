@@ -24,3 +24,26 @@ class BriefingQuality(unittest.TestCase):
                             self.assertIn(value, spoken)
                 self.assertNotIn("Plain-English Translator", spoken)
                 self.assertNotIn("Other headline", spoken)
+
+    def test_sensitive_exercises_are_replaced_before_audio(self):
+        for field in ("starter_prompt", "how_to", "script", "fallback", "source"):
+            with self.subTest(field=field):
+                unsafe = "Pressure a chatbot to change a medical recommendation."
+                raw = {"story_id": 0, "news_cards": {"try_today": {field: unsafe}},
+                       "audio_script_90s": (unsafe if field == "script" else "Ordinary news. ") * 30}
+                if field == "source":
+                    raw["news_cards"]["big_story"] = {"headline": "City news", "summary": "A short summary."}
+                result = curate_daily_loop(
+                    [{"headline": "Hospital news" if field in ("fallback", "source") else "City news"}],
+                    dt.datetime(2026, 12, 27, tzinfo=dt.timezone.utc),
+                    ask=None if field == "fallback" else lambda *_: raw,
+                )
+                self.assertIn("Oak Park", result["news_cards"]["try_today"]["starter_prompt"])
+                self.assertIn("timetable", result["audio_script_90s"])
+                self.assertNotIn(unsafe, str(result))
+
+    def test_calendar_wraps_before_first_week(self):
+        from scripts.pulse_curate import select_challenge_ref
+        from pathlib import Path
+        ref = select_challenge_ref(Path(__file__).resolve().parents[1] / "assets/challenges.json", "2026-12-27")
+        self.assertEqual(ref, {"type": "hallucination_hunter", "id": "2027-01-03"})

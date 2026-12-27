@@ -17,6 +17,16 @@ node --test tests/*.test.mjs
 python -B -m unittest discover -s tests -p 'test_*.py'
 ```
 
+## Daily challenge and briefing
+
+The homepage, `/real-or-ai/` and `/hallucination-hunter/` use the same controller in `assets/everyday-loop.js`. Keep the game control IDs in sync across the three HTML files. A daily attempt counts once per local calendar day when the explanation appears, regardless of the answer. Every seven consecutive days earns a medal for that streak. Practice never advances it.
+
+- Keep quiz IDs and photo filenames stable when extending `assets/challenges.json`. Links use the first photo’s filename stem to recover the same left/right order after a calendar change. A retired key falls back to the current game with a notice.
+- The `/practice/` library derives dates from the rotation and shows each puzzle once. Select a past round, try a wrong answer, then replay it. Verify the streak stays unchanged. Test the same link in a second browser.
+- Use `/teachers/caption-student.pdf` for projection. The separate teacher key is for preparation. The two older game previews contain both student and teacher pages.
+- Review the source, transcript, safety guidance and copied starter together before approving a sensitive edition. The keyword check in `scripts/pulse_curate.py` substitutes a fictional example for recognized medical topics. It cannot judge every claim. Keep the active recording paired with its transcript. The briefing page accepts optional verified `coverage_url` and `limits` fields on the big story.
+- When merging after the scheduled feed advances, retain the newer edition and review its actual content. Avoid replacing a new briefing with an older JSON file.
+
 ## Missions, result cards and play stats
 
 Start at `#labs`. Each of the six missions has a direct link and three views. The Engineer view can hand off to the next mission. Save a result to make a 1200 × 1200 PNG, copy a challenge or use the device share sheet when supported. My notebook can reopen a result card later. Challenge text and images include the displayed result. The link opens a fresh mission without any drawing, training data or saved score.

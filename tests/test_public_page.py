@@ -49,9 +49,37 @@ class PublicPageTests(unittest.TestCase):
         game.feed((ROOT / "games/wingman/index.html").read_text(encoding="utf-8"))
         wingman = HOME + "games/wingman/"
         self.assertEqual([a["href"] for t, a in game.tags if t == "link" and a.get("rel") == "canonical"], [wingman])
-        self.assertEqual([n.text for n in sitemap.findall(".//{*}loc")], [HOME, wingman, HOME + "games/loophole-bot/", HOME + "games/neural-racing/"])
+        paths = ["real-or-ai", "hallucination-hunter", "practice", "spot-the-scam", "briefing", "teachers"]
+        urls = [HOME + path + "/" for path in paths]
+        self.assertEqual([n.text for n in sitemap.findall(".//{*}loc")],
+                         [HOME, wingman, HOME + "games/loophole-bot/", HOME + "games/neural-racing/", *urls])
+        for path, url in zip(paths, urls):
+            page = Page()
+            page.feed((ROOT / path / "index.html").read_text(encoding="utf-8"))
+            self.assertEqual([a["href"] for t, a in page.tags if t == "link" and a.get("rel") == "canonical"], [url])
+            self.assertEqual(sum(t == "h1" for t, _ in page.tags), 1)
+            self.assertTrue(any(t == "a" and a.get("href") == "/" + path + "/" for t, a in self.page.tags))
+            for tag, attrs in page.tags:
+                value = attrs.get("src") or attrs.get("href") or ""
+                if not value or value.startswith("https://"):
+                    continue
+                local = ROOT / urlsplit(urljoin(HOME, value)).path.lstrip("/")
+                self.assertTrue((local / "index.html" if local.is_dir() else local).is_file(), value)
+            if path in ("real-or-ai", "hallucination-hunter"):
+                self.assertEqual(self.challenge_ids(page), self.challenge_ids(self.page))
         self.assertIn("Sitemap: " + HOME + "sitemap.xml", (ROOT / "robots.txt").read_text())
         self.assertEqual(self.meta["og:url"], HOME)
+
+    @staticmethod
+    def challenge_ids(page):
+        ids = [a["id"] for _, a in page.tags if "id" in a]
+        return ids[ids.index("daily-challenge"):ids.index("resetHallucinationBtn") + 1]
+
+    def test_game_is_first_in_document_order(self):
+        ids = [a["id"] for _, a in self.page.tags if "id" in a]
+        self.assertLess(ids.index("daily-challenge"), ids.index("heroBillyStage"))
+        self.assertLess(ids.index("hallucinationList"), ids.index("audioCard"))
+        self.assertLess(ids.index("audioCard"), ids.index("cinematic-arcade"))
 
     def test_search_and_social_previews_match(self):
         schema = json.loads(self.page.content["script"])

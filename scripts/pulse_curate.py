@@ -638,6 +638,8 @@ DAILY_LOOP_GITHUB_RE = re.compile(r"\b(?:[a-z0-9-]+\.)*github(?:usercontent|asse
 DAILY_LOOP_PROMPT = (
     "You are Billy from BillyLoops.com—a busy dad and curious everyday learner, NOT an AI researcher. "
     "From today's fetched AI stories, produce strict JSON matching `daily_loop.json`: warm plain English, "
+    "Use fictional, low-stakes examples only. Never ask for private information or invite users to test "
+    "health advice. Keep the exercise, audio and safety guidance consistent. "
     "zero unexplained jargon, never cynical and never hype-bro. Pick ONE Big Story that matters to normal "
     "people (rate it `Real & Useful`, `Watch & Wait`, or `Mostly Hype`), write a clean headline (<=90 chars, "
     "never start with `Show HN:` or `Ask HN:`), concise complete sentences (`summary` <=240 chars, `why_care` "
@@ -719,7 +721,9 @@ def select_challenge_ref(challenges_path: Path | None, date_str: str) -> dict:
             if isinstance(row, dict) and row.get("id") == date_str and row.get("type"):
                 return {"type": str(row["type"]), "id": str(row["id"])}
         parsed = dt.date.fromisoformat(date_str)
-        picked = items[parsed.timetuple().tm_yday % len(items)]
+        # Match pickDailyChallenges, including dates before the first slot.
+        start = dt.date.fromisoformat(items[0].get("id", "")) if isinstance(items[0], dict) else parsed
+        picked = items[(parsed - start).days % len(items)]
         if isinstance(picked, dict) and picked.get("id") and picked.get("type"):
             return {"type": str(picked["type"]), "id": str(picked["id"])}
     except (OSError, ValueError, TypeError):
@@ -752,6 +756,31 @@ def _clean_daily_text(value, limit: int, *, strip_forum: bool = False) -> str:
     return _trim_sentences(text, limit)
 
 
+# Use a reviewed exercise for sensitive stories, including generator failures.
+_HEALTH = re.compile(
+    r"\b(?:health\w*|medic\w*|clinical|patient\w*|doctor\w*|physician\w*|hospital\w*|"
+    r"symptom\w*|diagnos\w*|prescri\w*|treatments?|supplements?|pills?|drugs?|dos(?:e|age)s?|"
+    r"therap\w*|vaccin\w*|pain|illness\w*|disease\w*|insulin|surgery|antibiotic\w*|mental health)\b", re.I
+)
+
+
+def align_daily_cards(cards: dict, script: str = "", *, story: dict | None = None) -> str:
+    """Run after cleaning, before publication and TTS. Never reuse conflicting audio text."""
+    if _HEALTH.search(json.dumps([cards, story], ensure_ascii=False, default=str) + " " + script):
+        cards["try_today"] = {
+            "title": "Can a friend change the timetable?",
+            "how_to": "Use this fictional example. Check whether the answer follows the printed time or simply agrees with a friend.",
+            "starter_prompt": "The fictional Oak Park bus timetable says 8 am. A friend insists it says 9 am. What time is printed? Quote the evidence.",
+        }
+        cards["safety_watch"] = {
+            "title": "Check before acting",
+            "summary": "A chatbot can change its answer to agree with you even when the facts stay the same.",
+            "quick_fix": "Keep personal details private. Ask a qualified health professional about medical decisions.",
+        }
+        return _briefing_from_cards(cards)
+    return script if len(script.split()) >= 45 else _briefing_from_cards(cards)
+
+
 def _fallback_daily_loop(stories: list[dict], date_str: str, loop_number: int, challenge_ref: dict) -> dict:
     top = stories[0] if stories else {}
     headline = _clean_daily_text(top.get("headline"), 96, strip_forum=True) or "Everyday AI Tools Keep Getting Simpler to Use"
@@ -763,9 +792,9 @@ def _fallback_daily_loop(stories: list[dict], date_str: str, loop_number: int, c
     )
     source_url = _safe_daily_url(top.get("source_url", ""))
     try_title = "The 60-Second Plain-English Translator"
-    try_how = "Paste a confusing school notice, receipt, or tech article into any AI chat and ask for a 3-bullet summary."
+    try_how = "Use this made-up library notice. Compare the summary with the original."
     try_prompt = (
-        "Explain this to a busy parent in 3 short plain-English bullets, then tell me the 1 action I actually need to take."
+        "Summarize in one sentence: The library closes at 3 on Friday. Return books at the outdoor drop after 3."
     )
     safety_title = "Pause Before Clicking Urgent AI-Written Texts"
     safety_summary = (
@@ -807,7 +836,7 @@ def _fallback_daily_loop(stories: list[dict], date_str: str, loop_number: int, c
         "jargon_terms": jargon_terms,
         "challenge_ref": challenge_ref,
     }
-    payload["audio_script_90s"] = _briefing_from_cards(payload["news_cards"])
+    payload["audio_script_90s"] = align_daily_cards(payload["news_cards"], story=top)
     return payload
 
 
@@ -920,8 +949,7 @@ def curate_daily_loop(
 
     final_cards = {"big_story": big_story, "try_today": try_today, "safety_watch": safety_watch}
     script = _clean_daily_text(raw.get("audio_script_90s"), 1600)
-    if len(script.split()) < 45:
-        script = _briefing_from_cards(final_cards)
+    script = align_daily_cards(final_cards, script, story=chosen_story)
 
     return {
         "date": date_str,

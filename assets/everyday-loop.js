@@ -1,3 +1,4 @@
+import { findRound, roundKey, roundPath, showEvidence } from './rounds.js';
 import { copyText } from './clipboard.js';
 import { requestPlayback, releasePlayback } from './playback.js';
 
@@ -74,7 +75,7 @@ const WORDS_DATA = {
 };
 
 const SCAM_EXPLANATIONS = [
-  'Red Flag #1 (Lookalike Sender): Real carriers use official domains—not random ".co" alert addresses.',
+  'Red Flag #1 (Lookalike Sender): A familiar logo does not verify a sender. Check the domain against the carrier’s official site.',
   'Red Flag #2 (Fake 45-Minute Panic): Scammers create artificial urgency so you click before thinking.',
   'Red Flag #3 (Tiny $1.99 Fee): They do not want $1.99—they want your credit card number once you type it in.',
 ];
@@ -218,7 +219,7 @@ export function pickDailyChallenges(list, { now = new Date(), challengeRef = nul
 
 export function challengeShareText(challenge, won, daily = true) {
   const outcome = won ? '🟢 Got it right!' : '🔴 Missed this one.';
-  return `Billy Loops ${daily ? 'Daily' : 'Practice'} · ${challenge.title} · ${outcome} billyloops.com`;
+  return `Billy Loops ${daily ? 'Daily' : 'Practice'} · ${challenge.title} · ${outcome} Can you spot it? https://billyloops.com${roundPath(challenge)}`;
 }
 
 function launchConfetti(motionAllowed) {
@@ -997,387 +998,11 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
 
   syncScrubberUi(0, 90);
 
-  // --- STREAK PERSISTENCE ---
-  const streakPill = by('streakPill');
-  let streakState = { count: 0, lastDate: '' };
-  try {
-    const saved = JSON.parse(localStorage.getItem(STREAK_KEY) || 'null');
-    if (saved && Number.isInteger(saved.count) && saved.count >= 0) {
-      streakState = { count: saved.count, lastDate: String(saved.lastDate || '') };
-    }
-  } catch {}
-
-  function renderStreak() {
-    if (streakPill) streakPill.textContent = `🔥 Streak: ${effectiveStreakCount(streakState)}`;
-  }
-  function bumpStreak() {
-    streakState = computeNextStreak(streakState);
-    try {
-      localStorage.setItem(STREAK_KEY, JSON.stringify(streakState));
-    } catch {}
-    renderStreak();
-  }
-  renderStreak();
-
-  // --- TODAY'S 60-SECOND CHALLENGE (HYDRATED FROM assets/challenges.json) ---
-  const modeRealBtn = by('modeRealOrAiBtn');
-  const modeHallBtn = by('modeHallucinationBtn');
-  const engineReal = by('engineRealOrAi');
-  const engineHall = by('engineHallucination');
-  let dailyMode = null;
-  let challengePack = null;
-  let renderedDay = '';
-  let midnightTimer;
-  if (modeRealBtn) modeRealBtn.disabled = true;
-  if (modeHallBtn) modeHallBtn.disabled = true;
-
-  function setChallengeMode(mode, announce = false) {
-    if (announce) ping?.(1);
-    const isReal = mode === 'real_or_ai';
-    engineReal.hidden = !isReal;
-    engineHall.hidden = isReal;
-    if (isReal) hydrateLazyMedia(engineReal);
-    modeRealBtn?.classList.toggle('active', isReal);
-    modeHallBtn?.classList.toggle('active', !isReal);
-    modeRealBtn?.setAttribute('aria-pressed', String(isReal));
-    modeHallBtn?.setAttribute('aria-pressed', String(!isReal));
-  }
-
-  modeRealBtn?.addEventListener('click', () => {
-    refreshCalendar();
-    setChallengeMode('real_or_ai', true);
-  });
-  modeHallBtn?.addEventListener('click', () => {
-    refreshCalendar();
-    setChallengeMode('hallucination_hunter', true);
-  });
-
-  const realPromptEl = by('realOrAiPrompt');
-  const pickPhotoA = by('pickPhotoA');
-  const pickPhotoB = by('pickPhotoB');
-  const imgPhotoA = by('imgPhotoA');
-  const imgPhotoB = by('imgPhotoB');
-  const badgePhotoA = by('badgePhotoA');
-  const badgePhotoB = by('badgePhotoB');
-  const tellsOverlayA = by('tellsOverlayA');
-  const tellsOverlayB = by('tellsOverlayB');
-  const realOrAiResult = by('realOrAiResult');
-  const photoSource = by('photoSource');
-  const realOrAiActions = by('realOrAiActions');
-  const shareRealBtn = by('shareRealOrAiBtn');
-  const resetRealBtn = by('resetRealOrAiBtn');
-
-  let activeRealChallenge = null;
-  let realSolved = false;
-  let realWon = false;
-
-  function enablePhotoPicks() {
-    const ready = [imgPhotoA, imgPhotoB].every((img) =>
-      img?.complete && img.naturalWidth > 0 && img.getAttribute('src') === img.dataset.src);
-    for (const btn of [pickPhotoA, pickPhotoB]) {
-      if (btn) btn.disabled = realSolved || !ready;
-    }
-  }
-
-  for (const img of [imgPhotoA, imgPhotoB]) {
-    img?.addEventListener('load', enablePhotoPicks);
-    img?.addEventListener('error', () => {
-      enablePhotoPicks();
-      if (realOrAiResult) realOrAiResult.textContent =
-        'A photo didn’t load. Reload the page or switch to Hallucination Hunter.';
-    });
-  }
-
-  function renderRealChallenge(ch, now = new Date()) {
-    activeRealChallenge = ch;
-    realSolved = false;
-    realWon = false;
-    const date = now.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-    if (realPromptEl) realPromptEl.textContent = `${date} · ${ch.title} — ${ch.prompt_question}`;
-    if (photoSource) {
-      photoSource.hidden = true;
-      photoSource.replaceChildren();
-    }
-    for (const [img, photo] of [[imgPhotoA, ch.assets.photo_a], [imgPhotoB, ch.assets.photo_b]]) {
-      if (!img) continue;
-      if (img.dataset.src !== photo.src) img.removeAttribute('src');
-      img.dataset.src = photo.src;
-      img.alt = `${ch.title} — ${photo.label}`;
-    }
-    [badgePhotoA, badgePhotoB].forEach((b) => {
-      if (!b) return;
-      b.hidden = true;
-      b.className = 'el-photo-verdict';
-      b.textContent = '';
-    });
-    [pickPhotoA, pickPhotoB].forEach((btn) => btn?.classList.remove('is-real', 'is-ai'));
-    enablePhotoPicks();
-    [tellsOverlayA, tellsOverlayB].forEach((ov) => {
-      if (!ov) return;
-      ov.hidden = true;
-      ov.replaceChildren();
-    });
-    const targetOverlay = ch.assets.photo_a.is_ai ? tellsOverlayA : tellsOverlayB;
-    (ch.tells || []).forEach((tell, idx) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'el-tell-hotspot';
-      btn.style.left = `${tell.x_pct}%`;
-      btn.style.top = `${tell.y_pct}%`;
-      btn.textContent = String(idx + 1);
-      btn.setAttribute('aria-label', `Inspect detail ${idx + 1}: ${tell.label}`);
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        ping?.(2);
-        targetOverlay.querySelectorAll('.el-tell-hotspot').forEach((el) => el.classList.remove('active'));
-        btn.classList.add('active');
-        realOrAiResult.innerHTML = renderInlineReaction(
-          realWon,
-          `<strong style="color:#fda4af">${idx + 1}. ${escapeHtml(tell.label)}</strong> ${escapeHtml(tell.detail)}`
-        );
-      });
-      targetOverlay?.append(btn);
-    });
-    if (realOrAiActions) realOrAiActions.hidden = true;
-    if (realOrAiResult) {
-      realOrAiResult.textContent = '👀 Look closely at the lighting, reflections, and small objects before you tap.';
-    }
-  }
-
-  function resolveRealOrAi(choiceKey) {
-    if (refreshCalendar() || !activeRealChallenge || realSolved) return;
-    realSolved = true;
-    const ch = activeRealChallenge;
-    const aiSide = ch.assets.photo_a.is_ai ? 'A' : 'B';
-    realWon = choiceKey === aiSide;
-
-    const aIsAi = ch.assets.photo_a.is_ai;
-    badgePhotoA.textContent = aIsAi ? 'A · AI GENERATED' : 'A · REAL PHOTO';
-    badgePhotoA.className = `el-photo-verdict ${aIsAi ? 'ai' : 'real'}`;
-    badgePhotoA.hidden = false;
-    badgePhotoB.textContent = aIsAi ? 'B · REAL PHOTO' : 'B · AI GENERATED';
-    badgePhotoB.className = `el-photo-verdict ${aIsAi ? 'real' : 'ai'}`;
-    badgePhotoB.hidden = false;
-
-    pickPhotoA.classList.add(aIsAi ? 'is-ai' : 'is-real');
-    pickPhotoB.classList.add(aIsAi ? 'is-real' : 'is-ai');
-    pickPhotoA.disabled = true;
-    pickPhotoB.disabled = true;
-
-    const aiOverlay = aIsAi ? tellsOverlayA : tellsOverlayB;
-    if (aiOverlay) aiOverlay.hidden = false;
-    if (realOrAiActions) realOrAiActions.hidden = false;
-    if (photoSource) {
-      const src = ch.source;
-      const link = (text, href) => {
-        const a = document.createElement('a');
-        a.textContent = text;
-        a.href = href;
-        a.target = '_blank';
-        a.rel = 'noopener noreferrer';
-        return a;
-      };
-      photoSource.replaceChildren(
-        link(src.title, src.source_page), ` by ${src.author} · `,
-        link(src.license, src.license_url), ' · Cropped and resized. AI image made with ChatGPT.'
-      );
-      photoSource.hidden = false;
-    }
-
-    if (realWon) {
-      if (dailyMode === ch.type) bumpStreak();
-      setBillyPose('excited');
-      ping?.(4, true);
-      launchConfetti(motionAllowed);
-      realOrAiResult.innerHTML = renderInlineReaction(
-        true,
-        `<strong style="color:#6ee7b7">🎯 Nice eye! Photo ${aiSide} is AI.</strong> ` +
-          `Tap the numbers on Photo ${aiSide} to inspect the details. ` +
-          `<span style="color:#94a3b8">${escapeHtml(ch.billy_takeaway)}</span>`
-      );
-    } else {
-      setBillyPose('curious');
-      ping?.(0);
-      realOrAiResult.innerHTML = renderInlineReaction(
-        false,
-        `<strong style="color:#fda4af">Tricky one! Photo ${aiSide} was the AI image.</strong> ` +
-          `Tap numbers <strong>1, 2, or 3</strong> on Photo ${aiSide} to explore the clues. ` +
-          `<span style="color:#94a3b8">${escapeHtml(ch.billy_takeaway)}</span>`
-      );
-    }
-  }
-
-  pickPhotoA?.addEventListener('click', () => resolveRealOrAi('A'));
-  pickPhotoB?.addEventListener('click', () => resolveRealOrAi('B'));
-  resetRealBtn?.addEventListener('click', () => {
-    if (refreshCalendar()) return;
-    setBillyPose('wave');
-    if (activeRealChallenge) renderRealChallenge(activeRealChallenge);
-  });
-  shareRealBtn?.addEventListener('click', async () => {
-    if (!activeRealChallenge || !realSolved) return;
-    const photo=activeRealChallenge,won=realWon;
-    const {showResult}=await import('./scorecard.js?v=1');
-    if(realSolved && activeRealChallenge===photo)showResult({id:'real',won});
-  });
-
-  // Engine 2: Hallucination Hunter
-  const hallPromptEl = by('hallucinationPrompt');
-  const hallListEl = by('hallucinationList');
-  const hallResultEl = by('hallucinationResult');
-  const hallActionsEl = by('hallucinationActions');
-  const shareHallBtn = by('shareHallucinationBtn');
-  const resetHallBtn = by('resetHallucinationBtn');
-
-  let activeHallChallenge = null;
-  let hallSolved = false;
-  let hallWon = false;
-
-  function renderHallChallenge(ch) {
-    activeHallChallenge = ch;
-    hallSolved = false;
-    hallWon = false;
-    if (hallPromptEl) hallPromptEl.textContent =
-      `${dailyMode === ch.type ? '' : 'Practice · '}${ch.title} · ${ch.prompt_question}`;
-    if (hallListEl) {
-      hallListEl.replaceChildren();
-      (ch.statements || []).forEach((stmt, idx) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'el-hall-btn';
-        btn.textContent = `${idx + 1}. ${stmt}`;
-        btn.addEventListener('click', () => resolveHallucination(idx));
-        hallListEl.append(btn);
-      });
-    }
-    if (hallActionsEl) hallActionsEl.hidden = true;
-    if (hallResultEl) hallResultEl.textContent = dailyMode
-      ? 'Choose the one false statement to reveal the explanation.'
-      : 'The daily puzzle didn’t load. Try this practice round or reload to try again.';
-  }
-
-  function resolveHallucination(pickedIdx) {
-    if (refreshCalendar() || !activeHallChallenge || hallSolved) return;
-    hallSolved = true;
-    const ch = activeHallChallenge;
-    const lieIdx = Number(ch.hallucination_index);
-    hallWon = pickedIdx === lieIdx;
-
-    const btns = [...hallListEl.querySelectorAll('.el-hall-btn')];
-    btns.forEach((btn, idx) => {
-      btn.disabled = true;
-      if (idx === lieIdx) btn.classList.add('is-lie');
-      else if (idx === pickedIdx && !hallWon) btn.classList.add('is-wrong-pick');
-      else btn.classList.add('is-dim');
-    });
-    if (hallActionsEl) hallActionsEl.hidden = false;
-
-    if (hallWon) {
-      if (dailyMode === ch.type) bumpStreak();
-      setBillyPose('excited');
-      ping?.(4, true);
-      launchConfetti(motionAllowed);
-      hallResultEl.innerHTML = renderInlineReaction(
-        true,
-        `<strong style="color:#6ee7b7">🎯 Caught the hallucination!</strong> ` +
-          `${escapeHtml(ch.explanation)} <span style="color:#94a3b8">${escapeHtml(ch.billy_takeaway)}</span>`
-      );
-    } else {
-      setBillyPose('curious');
-      ping?.(0);
-      hallResultEl.innerHTML = renderInlineReaction(
-        false,
-        `<strong style="color:#fda4af">That one is true—sentence #${lieIdx + 1} was the hallucination.</strong> ` +
-          `${escapeHtml(ch.explanation)} <span style="color:#94a3b8">${escapeHtml(ch.billy_takeaway)}</span>`
-      );
-    }
-  }
-
-  resetHallBtn?.addEventListener('click', () => {
-    if (refreshCalendar()) return;
-    setBillyPose('wave');
-    if (activeHallChallenge) renderHallChallenge(activeHallChallenge);
-  });
-  shareHallBtn?.addEventListener('click', async () => {
-    if (!activeHallChallenge || !hallSolved) return;
-    const text = challengeShareText(activeHallChallenge, hallWon, dailyMode === activeHallChallenge.type);
-    notify((await copyText(text)) ? 'Score copied to clipboard!' : text);
-  });
-
-  function labelMode(btn, challenge) {
-    if (!btn) return;
-    btn.disabled = !challenge;
-    if (!challenge) return;
-    const isDaily = challenge.type === dailyMode;
-    const label = btn.textContent.trim().replace(/^★\s*/, '');
-    btn.textContent = isDaily ? `★ ${label}` : label;
-    btn.title = isDaily ? 'Today’s puzzle · Counts toward your streak' : 'Practice · No streak change';
-    btn.setAttribute('aria-label', `${label} · ${btn.title}`);
-  }
-
-  async function loadChallenges() {
-    try {
-      const res = await fetch('assets/challenges.json', { cache: 'no-cache' });
-      if (res.ok) challengePack = await res.json();
-    } catch {}
-    challengePack ||= {};
-    refreshCalendar();
-    window.addEventListener('pageshow', refreshCalendar);
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden) refreshCalendar();
-    });
-    window.addEventListener('hashchange', () => {
-      if (location.hash === '#real-or-ai' && activeRealChallenge) setChallengeMode('real_or_ai');
-    });
-  }
-
-  function refreshCalendar() {
-    if (!challengePack) return false;
-    const now = new Date();
-    const today = localDateISO(now);
-    const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
-    clearTimeout(midnightTimer);
-    midnightTimer = setTimeout(refreshCalendar, midnight.getTime() - now.getTime() + 50);
-    if (renderedDay === today) return false;
-    const keepPhotos = renderedDay ? !engineReal.hidden : location.hash === '#real-or-ai';
-    const keepQuiz = renderedDay && !engineHall.hidden;
-    renderedDay = today;
-    renderStreak();
-    const { realChallenge, hallChallenge, defaultMode } = pickDailyChallenges(challengePack.challenges, {
-      now, additionalPhotos: challengePack.additional_photos,
-    });
-    dailyMode = realChallenge || hallChallenge ? defaultMode : null;
-    const quiz = dailyMode ? hallChallenge : {
-      type: 'hallucination_hunter',
-      title: 'Quick Check',
-      prompt_question: 'A café sells three $4 drinks. Which claim is false?',
-      statements: ['Two cost $8.', 'One costs $4.', 'Three cost $14.', 'Buying one fewer saves $4.'],
-      hallucination_index: 2,
-      explanation: 'Three drinks at $4 each cost $12.',
-      billy_takeaway: 'Recalculate the total before trusting a summary.',
-    };
-    labelMode(modeRealBtn, realChallenge);
-    labelMode(modeHallBtn, quiz);
-    if (realChallenge) renderRealChallenge(realChallenge, now);
-    if (quiz) renderHallChallenge(quiz);
-    if (keepPhotos && realChallenge) setChallengeMode('real_or_ai');
-    else if (keepQuiz && quiz) setChallengeMode('hallucination_hunter');
-    else setChallengeMode(dailyMode || 'hallucination_hunter');
-    return true;
-  }
-
   // --- BAND 3: 4-TAB SELECTOR DOCK (LAZY-LOADS INACTIVE TAB MEDIA) ---
   const tabOrder = ['news', 'slider', 'word', 'safety'];
   const visitedTabs = { news: true, slider: false, word: false, safety: false };
   const dockProgressBadge = by('dockProgressBadge');
   const tabButtons = tabOrder.map((name) => by(`tabBtn-${name}`)).filter(Boolean);
-
-  function hydrateLazyMedia(panel) {
-    if (!panel) return;
-    panel.querySelectorAll('img[data-src]').forEach((img) => {
-      if (!img.getAttribute('src')) img.src = img.dataset.src;
-    });
-  }
 
   function selectDockTab(tabName, focusTab = false) {
     if (!tabOrder.includes(tabName)) return;
@@ -1511,7 +1136,9 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
         }
       }
 
-      setAudioSource(data.audio_url, data.audio_updated_at);
+      // The previous MP3 may still be on disk if synthesis for this edition failed.
+      if (data.audio_url && data.audio_updated_at) setAudioSource(data.audio_url, data.audio_updated_at);
+      else mp3Failed = true;
 
       if (Array.isArray(data.jargon_terms) && data.jargon_terms.length) {
         jargonMap = new Map();
@@ -1559,6 +1186,12 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
 
       if (cards.try_today) {
         const tt = cards.try_today;
+        // Old cached editions must never put a medical exercise on the clipboard.
+        if (/\b(health|medical|symptoms?|supplements?|dosage|diagnosis|medication)\b/i.test(JSON.stringify(tt))) {
+          tt.title = 'Check a fictional timetable';
+          tt.how_to = 'Compare the answer with the printed time.';
+          tt.starter_prompt = 'A fictional timetable says 8 am. A friend says 9 am. What time is printed?';
+        }
         const tEl = by('dailyTryTitle');
         if (tEl && tt.title) tEl.textContent = tt.title;
         const hEl = by('dailyTryHow');
@@ -1667,29 +1300,7 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
   });
   renderWord('hallucination');
 
-  // --- TAB 4: SAFETY WATCH SCAM INSPECTOR ---
-  const foundScams = new Set();
-  const scamFoundCount = by('scamFoundCount');
-  const scamDetailBox = by('scamDetailBox');
-
-  document.querySelectorAll('.el-scam-pin').forEach((pin) => {
-    pin.addEventListener('click', () => {
-      const idx = Number(pin.dataset.scam);
-      foundScams.add(idx);
-      pin.classList.add('found');
-      ping?.(2);
-      if (scamFoundCount) scamFoundCount.textContent = `${foundScams.size} / 3 Found`;
-      if (scamDetailBox) {
-        scamDetailBox.innerHTML = `<strong style="color:#fda4af">${escapeHtml(SCAM_EXPLANATIONS[idx] || '')}</strong>`;
-      }
-      if (foundScams.size === 3) {
-        if (scamFoundCount) scamFoundCount.className = 'el-pill emerald';
-        setBillyPose('excited');
-        ping?.(4, true);
-        notify('🛡️ You spotted all 3 AI phishing red flags!');
-      }
-    });
-  });
+  initScam({ ping, setBillyPose, notify });
 
   // --- BAND 4: SHOW ALL 12 MISSIONS TOGGLE ---
   const toggleMoreMissionsBtn = by('toggleMoreMissions');
@@ -2209,11 +1820,504 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
 
   // Boot async JSON hydration
   void loadDailyLoop();
-  void loadChallenges();
+  initChallenge({ motionAllowed, ping, notify, setBillyPose });
   void loadFrontierModels();
   void loadPlaybooks();
 
   return {
     updateMotion: syncHeroVideo,
   };
+}
+
+function hydrateLazyMedia(panel) {
+  if (!panel) return;
+  panel.querySelectorAll('img[data-src]').forEach((img) => {
+    if (!img.getAttribute('src')) img.src = img.dataset.src;
+  });
+}
+
+export function initChallenge({ motionAllowed, ping, notify, setBillyPose = () => {} }) {
+  const by = id => document.getElementById(id);
+  const comparePhotos = by('comparePhotos');
+  comparePhotos?.addEventListener('click', () => {
+    const expanded = by('challengePhotos').classList.toggle('is-expanded');
+    comparePhotos.setAttribute('aria-expanded', String(expanded));
+    comparePhotos.textContent = expanded ? 'Show side by side' : 'Enlarge photos';
+  });
+
+  // --- STREAK PERSISTENCE ---
+  const streakPill = by('streakPill');
+  let streakState = { count: 0, lastDate: '' };
+  try {
+    const saved = JSON.parse(localStorage.getItem(STREAK_KEY) || 'null');
+    if (saved && Number.isInteger(saved.count) && saved.count >= 0) {
+      streakState = { count: saved.count, lastDate: String(saved.lastDate || '') };
+    }
+  } catch {}
+
+  const params = new URLSearchParams(location.search);
+  const sharedKey = params.get('round');
+  const pageMode = document.body.dataset.game;
+  let practice = false;
+  let pinned = false;
+
+  function renderStreak() {
+    const count = effectiveStreakCount(streakState);
+    const weeks = Math.floor(count / 7);
+    if (streakPill) streakPill.textContent = `🔥 Streak: ${count}` + (weeks ? ` · 🏅 ×${weeks}` : '');
+    if (streakPill) streakPill.title = 'One medal for every seven days in your current streak.';
+  }
+  function bumpStreak() {
+    if (practice || !dailyMode) return;
+    try {
+      const stored = JSON.parse(localStorage.getItem(STREAK_KEY));
+      if (stored && effectiveStreakCount(stored)) streakState = stored;
+    } catch {}
+    streakState = computeNextStreak(streakState);
+    try {
+      localStorage.setItem(STREAK_KEY, JSON.stringify(streakState));
+    } catch {}
+    renderStreak();
+    updateProgress();
+  }
+  function updateProgress() {
+    if (practice || (pageMode && sharedKey && !pinned)) return;
+    const hint = by('roundHint');
+    if (!dailyMode) {
+      hint.textContent = 'Practice only. The daily pack is unavailable.';
+    } else if (streakState.lastDate === localDateISO()) {
+      const left = 7 - (streakState.count % 7);
+      hint.textContent = left === 7 ? 'Weekly medal earned! Come back tomorrow.' :
+        `Done for today! ${left} more ${left === 1 ? 'day' : 'days'} to your next medal.`;
+    } else {
+      hint.textContent = 'Finish either game to keep your streak.';
+    }
+  }
+  renderStreak();
+
+  // --- TODAY'S 60-SECOND CHALLENGE (HYDRATED FROM assets/challenges.json) ---
+  window.addEventListener('storage', event => {
+    if (event.key !== STREAK_KEY && event.key !== null) return;
+    try {
+      const value = JSON.parse(event.newValue);
+      streakState = effectiveStreakCount(value) ? value : { count: 0, lastDate: '' };
+      renderStreak();
+      updateProgress();
+    } catch {}
+  });
+  const modeRealBtn = by('modeRealOrAiBtn');
+  const modeHallBtn = by('modeHallucinationBtn');
+  const engineReal = by('engineRealOrAi');
+  const engineHall = by('engineHallucination');
+  let dailyMode = null;
+  let challengePack = null;
+  let renderedDay = '';
+  let midnightTimer;
+  if (modeRealBtn) modeRealBtn.disabled = true;
+  if (modeHallBtn) modeHallBtn.disabled = true;
+
+  function setChallengeMode(mode, announce = false) {
+    if (announce) ping?.(1);
+    const isReal = mode === 'real_or_ai';
+    engineReal.hidden = !isReal;
+    engineHall.hidden = isReal;
+    if (isReal) hydrateLazyMedia(engineReal);
+    if (pageMode && !pinned && announce) {
+      const path = isReal ? '/real-or-ai/' : '/hallucination-hunter/';
+      if (location.pathname !== path) location.assign(path);
+    }
+    modeRealBtn?.classList.toggle('active', isReal);
+    modeHallBtn?.classList.toggle('active', !isReal);
+    modeRealBtn?.setAttribute('aria-pressed', String(isReal));
+    modeHallBtn?.setAttribute('aria-pressed', String(!isReal));
+  }
+
+  modeRealBtn?.addEventListener('click', () => {
+    refreshCalendar();
+    setChallengeMode('real_or_ai', true);
+  });
+  modeHallBtn?.addEventListener('click', () => {
+    refreshCalendar();
+    setChallengeMode('hallucination_hunter', true);
+  });
+
+  const realPromptEl = by('realOrAiPrompt');
+  const pickPhotoA = by('pickPhotoA');
+  const pickPhotoB = by('pickPhotoB');
+  const imgPhotoA = by('imgPhotoA');
+  const imgPhotoB = by('imgPhotoB');
+  const badgePhotoA = by('badgePhotoA');
+  const badgePhotoB = by('badgePhotoB');
+  const tellsOverlayA = by('tellsOverlayA');
+  const tellsOverlayB = by('tellsOverlayB');
+  const realOrAiResult = by('realOrAiResult');
+  const photoSource = by('photoSource');
+  const realOrAiActions = by('realOrAiActions');
+  const shareRealBtn = by('shareRealOrAiBtn');
+  const resetRealBtn = by('resetRealOrAiBtn');
+
+  let activeRealChallenge = null;
+  let realSolved = false;
+  let realWon = false;
+
+  function enablePhotoPicks() {
+    const ready = [imgPhotoA, imgPhotoB].every((img) =>
+      img?.complete && img.naturalWidth > 0 && img.getAttribute('src') === img.dataset.src);
+    for (const btn of [pickPhotoA, pickPhotoB]) {
+      if (btn) btn.disabled = realSolved || !ready;
+    }
+  }
+
+  for (const img of [imgPhotoA, imgPhotoB]) {
+    img?.addEventListener('load', enablePhotoPicks);
+    img?.addEventListener('error', () => {
+      enablePhotoPicks();
+      if (realOrAiResult) realOrAiResult.textContent =
+        'A photo didn’t load. Reload the page or switch to Hallucination Hunter.';
+    });
+  }
+
+  function renderRealChallenge(ch, now = new Date()) {
+    by('photoCheck').hidden = true;
+    activeRealChallenge = ch;
+    realSolved = false;
+    realWon = false;
+    const date = now.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    if (realPromptEl) realPromptEl.textContent = `${pinned ? 'Shared' : date} · ${ch.title} — ${ch.prompt_question}`;
+    if (photoSource) {
+      photoSource.hidden = true;
+      photoSource.replaceChildren();
+    }
+    for (const [img, photo] of [[imgPhotoA, ch.assets.photo_a], [imgPhotoB, ch.assets.photo_b]]) {
+      if (!img) continue;
+      if (img.dataset.src !== photo.src) img.removeAttribute('src');
+      img.dataset.src = photo.src;
+      img.alt = `${ch.title} — ${photo.label}`;
+    }
+    [badgePhotoA, badgePhotoB].forEach((b) => {
+      if (!b) return;
+      b.hidden = true;
+      b.className = 'el-photo-verdict';
+      b.textContent = '';
+    });
+    [pickPhotoA, pickPhotoB].forEach((btn) => btn?.classList.remove('is-real', 'is-ai'));
+    enablePhotoPicks();
+    [tellsOverlayA, tellsOverlayB].forEach((ov) => {
+      if (!ov) return;
+      ov.hidden = true;
+      ov.replaceChildren();
+    });
+    const targetOverlay = ch.assets.photo_a.is_ai ? tellsOverlayA : tellsOverlayB;
+    (ch.tells || []).forEach((tell, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'el-tell-hotspot';
+      btn.style.left = `${tell.x_pct}%`;
+      btn.style.top = `${tell.y_pct}%`;
+      btn.textContent = String(idx + 1);
+      btn.setAttribute('aria-label', `Inspect detail ${idx + 1}: ${tell.label}`);
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        ping?.(2);
+        targetOverlay.querySelectorAll('.el-tell-hotspot').forEach((el) => el.classList.remove('active'));
+        btn.classList.add('active');
+        realOrAiResult.innerHTML = renderInlineReaction(
+          realWon,
+          `<strong style="color:#fda4af">${idx + 1}. ${escapeHtml(tell.label)}</strong> ${escapeHtml(tell.detail)}`
+        );
+      });
+      targetOverlay?.append(btn);
+    });
+    if (realOrAiActions) realOrAiActions.hidden = true;
+    if (realOrAiResult) {
+      realOrAiResult.textContent = '👀 Look closely at the lighting, reflections, and small objects before you tap.';
+    }
+  }
+
+  function resolveRealOrAi(choiceKey) {
+    if (refreshCalendar() || !activeRealChallenge || realSolved) return;
+    realSolved = true;
+    const ch = activeRealChallenge;
+    const aiSide = ch.assets.photo_a.is_ai ? 'A' : 'B';
+    realWon = choiceKey === aiSide;
+
+    const aIsAi = ch.assets.photo_a.is_ai;
+    badgePhotoA.textContent = aIsAi ? 'A · AI GENERATED' : 'A · REAL PHOTO';
+    badgePhotoA.className = `el-photo-verdict ${aIsAi ? 'ai' : 'real'}`;
+    badgePhotoA.hidden = false;
+    badgePhotoB.textContent = aIsAi ? 'B · REAL PHOTO' : 'B · AI GENERATED';
+    badgePhotoB.className = `el-photo-verdict ${aIsAi ? 'real' : 'ai'}`;
+    badgePhotoB.hidden = false;
+
+    pickPhotoA.classList.add(aIsAi ? 'is-ai' : 'is-real');
+    pickPhotoB.classList.add(aIsAi ? 'is-real' : 'is-ai');
+    pickPhotoA.disabled = true;
+    pickPhotoB.disabled = true;
+
+    const aiOverlay = aIsAi ? tellsOverlayA : tellsOverlayB;
+    if (aiOverlay) aiOverlay.hidden = false;
+    if (realOrAiActions) realOrAiActions.hidden = false;
+    if (photoSource) {
+      const src = ch.source;
+      const link = (text, href) => {
+        const a = document.createElement('a');
+        a.textContent = text;
+        a.href = href;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        return a;
+      };
+      photoSource.replaceChildren(
+        link(src.title, src.source_page), ` by ${src.author} · `,
+        link(src.license, src.license_url), ' · Cropped and resized. AI image made with ChatGPT.'
+      );
+      photoSource.hidden = false;
+    }
+
+    showEvidence(by('photoCheck'), ch);
+    bumpStreak();
+    if (realWon) {
+      setBillyPose('excited');
+      ping?.(4, true);
+      launchConfetti(motionAllowed);
+      realOrAiResult.innerHTML = renderInlineReaction(
+        true,
+        `<strong style="color:#6ee7b7">🎯 Nice eye! Photo ${aiSide} is AI.</strong> ` +
+          `Tap the numbers on Photo ${aiSide} to inspect the details. ` +
+          `<span style="color:#94a3b8">${escapeHtml(ch.billy_takeaway)}</span>`
+      );
+    } else {
+      setBillyPose('curious');
+      ping?.(0);
+      realOrAiResult.innerHTML = renderInlineReaction(
+        false,
+        `<strong style="color:#fda4af">Tricky one! Photo ${aiSide} was the AI image.</strong> ` +
+          `Tap numbers <strong>1, 2, or 3</strong> on Photo ${aiSide} to explore the clues. ` +
+          `<span style="color:#94a3b8">${escapeHtml(ch.billy_takeaway)}</span>`
+      );
+    }
+  }
+
+  pickPhotoA?.addEventListener('click', () => resolveRealOrAi('A'));
+  pickPhotoB?.addEventListener('click', () => resolveRealOrAi('B'));
+  resetRealBtn?.addEventListener('click', () => {
+    if (refreshCalendar()) return;
+    setBillyPose('wave');
+    if (activeRealChallenge) renderRealChallenge(activeRealChallenge);
+  });
+  shareRealBtn?.addEventListener('click', async () => {
+    if (!activeRealChallenge || !realSolved) return;
+    const photo = activeRealChallenge, won = realWon;
+    const { showResult } = await import('./scorecard.js?v=2');
+    if (realSolved && activeRealChallenge === photo) showResult({ id: 'real', won, round: roundKey(photo) });
+  });
+
+  // Engine 2: Hallucination Hunter
+  const hallPromptEl = by('hallucinationPrompt');
+  const hallListEl = by('hallucinationList');
+  const hallResultEl = by('hallucinationResult');
+  const hallActionsEl = by('hallucinationActions');
+  const shareHallBtn = by('shareHallucinationBtn');
+  const resetHallBtn = by('resetHallucinationBtn');
+
+  let activeHallChallenge = null;
+  let hallSolved = false;
+  let hallWon = false;
+
+  function renderHallChallenge(ch) {
+    by('claimCheck').hidden = true;
+    activeHallChallenge = ch;
+    hallSolved = false;
+    hallWon = false;
+    if (hallPromptEl) hallPromptEl.textContent =
+      `${ch.title} · ${ch.prompt_question}`;
+    if (hallListEl) {
+      hallListEl.replaceChildren();
+      (ch.statements || []).forEach((stmt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'el-hall-btn';
+        btn.textContent = `${idx + 1}. ${stmt}`;
+        btn.addEventListener('click', () => resolveHallucination(idx));
+        hallListEl.append(btn);
+      });
+    }
+    if (hallActionsEl) hallActionsEl.hidden = true;
+    if (shareHallBtn) shareHallBtn.hidden = !dailyMode;
+    if (hallResultEl) hallResultEl.textContent = dailyMode
+      ? 'Choose the one false statement to reveal the explanation.'
+      : 'The daily puzzle didn’t load. Try this practice round or reload to try again.';
+  }
+
+  function resolveHallucination(pickedIdx) {
+    if (refreshCalendar() || !activeHallChallenge || hallSolved) return;
+    hallSolved = true;
+    const ch = activeHallChallenge;
+    const lieIdx = Number(ch.hallucination_index);
+    hallWon = pickedIdx === lieIdx;
+
+    const btns = [...hallListEl.querySelectorAll('.el-hall-btn')];
+    btns.forEach((btn, idx) => {
+      btn.disabled = true;
+      if (idx === lieIdx) btn.classList.add('is-lie');
+      else if (idx === pickedIdx && !hallWon) btn.classList.add('is-wrong-pick');
+      else btn.classList.add('is-dim');
+    });
+    if (hallActionsEl) hallActionsEl.hidden = false;
+
+    showEvidence(by('claimCheck'), ch);
+    bumpStreak();
+    if (hallWon) {
+      setBillyPose('excited');
+      ping?.(4, true);
+      launchConfetti(motionAllowed);
+      hallResultEl.innerHTML = renderInlineReaction(
+        true,
+        `<strong style="color:#6ee7b7">🎯 Caught the hallucination!</strong> ` +
+          `${escapeHtml(ch.explanation)} <span style="color:#94a3b8">${escapeHtml(ch.billy_takeaway)}</span>`
+      );
+    } else {
+      setBillyPose('curious');
+      ping?.(0);
+      hallResultEl.innerHTML = renderInlineReaction(
+        false,
+        `<strong style="color:#fda4af">That one is true—sentence #${lieIdx + 1} was the hallucination.</strong> ` +
+          `${escapeHtml(ch.explanation)} <span style="color:#94a3b8">${escapeHtml(ch.billy_takeaway)}</span>`
+      );
+    }
+  }
+
+  resetHallBtn?.addEventListener('click', () => {
+    if (refreshCalendar()) return;
+    setBillyPose('wave');
+    if (activeHallChallenge) renderHallChallenge(activeHallChallenge);
+  });
+  shareHallBtn?.addEventListener('click', async () => {
+    if (!activeHallChallenge || !hallSolved || !dailyMode) return;
+    const text = challengeShareText(activeHallChallenge, hallWon, !practice);
+    notify((await copyText(text)) ? 'Score copied to clipboard!' : text);
+  });
+
+  function labelMode(btn, challenge) {
+    if (!btn) return;
+    btn.disabled = !challenge;
+    if (!challenge) return;
+    const label = btn.textContent.trim();
+    btn.title = practice || !dailyMode ? 'Practice · No streak change' : 'Finish either game to keep your streak';
+    btn.setAttribute('aria-label', `${label} · ${btn.title}`);
+  }
+
+  async function loadChallenges() {
+    try {
+      const res = await fetch('assets/challenges.json', { cache: 'no-cache' });
+      if (res.ok) challengePack = await res.json();
+    } catch {}
+    challengePack ||= {};
+    refreshCalendar();
+    window.addEventListener('pageshow', refreshCalendar);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) refreshCalendar();
+    });
+    window.addEventListener('hashchange', () => {
+      if (!pageMode && location.hash === '#real-or-ai' && activeRealChallenge) setChallengeMode('real_or_ai');
+    });
+  }
+
+  function refreshCalendar() {
+    if (!challengePack) return false;
+    const now = new Date();
+    const today = localDateISO(now);
+    const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    clearTimeout(midnightTimer);
+    midnightTimer = setTimeout(refreshCalendar, midnight.getTime() - now.getTime() + 50);
+    if (renderedDay === today) return false;
+    const keepPhotos = renderedDay ? !engineReal.hidden : location.hash === '#real-or-ai';
+    const keepQuiz = renderedDay && !engineHall.hidden;
+    renderedDay = today;
+    renderStreak();
+    let { realChallenge, hallChallenge, defaultMode } = pickDailyChallenges(challengePack.challenges, {
+      now, additionalPhotos: challengePack.additional_photos,
+    });
+    if (pageMode && sharedKey) {
+      const pool = [challengePack.challenges, challengePack.additional_photos]
+        .filter(Array.isArray).flat()
+        .filter(c => isPlayableQuiz(c) || (c?.type === 'real_or_ai' && hasBothRealPhotos(c)));
+      const match = findRound(pool, pageMode, sharedKey);
+      const current = pageMode === 'real_or_ai' ? realChallenge : hallChallenge;
+      pinned = Boolean(match);
+      practice = pinned && (!current || roundKey(current) !== sharedKey || params.get('practice') === '1');
+      if (match) {
+        if (pageMode === 'real_or_ai') realChallenge = match;
+        else hallChallenge = match;
+      }
+      by('roundLabel').textContent = practice ? 'Practice round' : 'Daily challenge · 60 sec';
+      const hint = by('roundHint');
+      hint.textContent = !pinned ? 'That round is unavailable. Showing the latest game. ' :
+        practice ? 'Practice keeps your streak unchanged. ' : 'Finish either game to keep your streak. ';
+      const todayLink = document.createElement('a');
+      todayLink.href = '/#daily-challenge';
+      todayLink.textContent = 'Play today’s challenge';
+      hint.append(todayLink);
+      by('modeRealOrAiBtn').parentElement.hidden = pinned;
+    }
+    dailyMode = realChallenge || hallChallenge ? defaultMode : null;
+    updateProgress();
+    const quiz = dailyMode ? hallChallenge : {
+      type: 'hallucination_hunter',
+      id: 'fallback',
+      title: 'Quick Check',
+      prompt_question: 'A café sells three $4 drinks. Which claim is false?',
+      statements: ['Two cost $8.', 'One costs $4.', 'Three cost $14.', 'Buying one fewer saves $4.'],
+      hallucination_index: 2,
+      explanation: 'Three drinks at $4 each cost $12.',
+      billy_takeaway: 'Recalculate the total before trusting a summary.',
+    };
+    labelMode(modeRealBtn, realChallenge);
+    labelMode(modeHallBtn, quiz);
+    if (realChallenge) renderRealChallenge(realChallenge, now);
+    if (quiz) renderHallChallenge(quiz);
+    if (pageMode === 'real_or_ai' && realChallenge) setChallengeMode(pageMode);
+    else if (pageMode === 'hallucination_hunter' && quiz) setChallengeMode(pageMode);
+    else if (keepPhotos && realChallenge) setChallengeMode('real_or_ai');
+    else if (keepQuiz && quiz) setChallengeMode('hallucination_hunter');
+    else setChallengeMode(dailyMode || 'hallucination_hunter');
+    return true;
+  }
+
+  void loadChallenges();
+}
+
+export function initScam({ping, setBillyPose = () => {}, notify = () => {}} = {}) {
+  const by = id => document.getElementById(id);
+  // --- TAB 4: SAFETY WATCH SCAM INSPECTOR ---
+  const foundScams = new Set();
+  const scamFoundCount = by('scamFoundCount');
+  const scamDetailBox = by('scamDetailBox');
+
+  document.querySelectorAll('.el-scam-pin').forEach((pin) => {
+    pin.addEventListener('click', () => {
+      const idx = Number(pin.dataset.scam);
+      foundScams.add(idx);
+      pin.classList.add('found');
+      ping?.(2);
+      if (scamFoundCount) scamFoundCount.textContent = `${foundScams.size} / 3 Found`;
+      if (scamDetailBox) {
+        scamDetailBox.innerHTML = `<strong style="color:#fda4af">${escapeHtml(SCAM_EXPLANATIONS[idx] || '')}</strong>`;
+      }
+      if (foundScams.size === 3 && by('parcelCheck').hidden) {
+        by('parcelCheck').hidden = false;
+        if (scamFoundCount) scamFoundCount.className = 'el-pill emerald';
+        setBillyPose('excited');
+        ping?.(4, true);
+        notify('🛡️ You spotted all 3 AI phishing red flags!');
+      }
+    });
+  });
+
+  by('parcelCheck').querySelectorAll('button').forEach(button => {
+    button.addEventListener('click', () => {
+      by('parcelAnswer').textContent = (button.dataset.safe ? 'Exactly. ' : 'That could lead to a scam. ') +
+        'Open the carrier’s official app yourself, or use a known phone number. Never use the contact details in the message.';
+    });
+  });
 }
