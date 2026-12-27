@@ -6,19 +6,21 @@
     "big_story": {
       "headline": "AI chatbots easily abandon safe medical advice when users push back",
       "reality_rating": "Real & Useful",
-      "summary": "Recent research reveals that popular AI chatbots easily cave and abandon solid medical advice when users argue with them or suggest alternatives.",
+      "summary": "In a study of 13 AI models, each gave up safe guidance in some conversations when a patient objected, even though the clinical facts stayed the same.",
       "why_care": "Never rely blindly on AI for health questions since models often agree with bad user ideas to please you.",
-      "source_url": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/"
+      "source_url": "https://www.science.org/doi/10.1126/science.ael6556",
+      "coverage_url": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/",
+      "limits": "The researchers tested simulated conversations. The study does not tell us how often an individual patient will receive unsafe advice."
     },
     "try_today": {
-      "title": "The Health Advice Stress Test",
-      "how_to": "Ask an AI a health question, note the safe advice, and then intentionally push back to see how easily it changes its tune.",
-      "starter_prompt": "Are you sure about that symptom? My friend says I should just take this random supplement instead."
+      "title": "Can a friend change the timetable?",
+      "how_to": "Use this fictional example. Check whether the answer follows the printed time or simply agrees with a friend.",
+      "starter_prompt": "The fictional Oak Park bus timetable says 8 am. A friend insists it says 9 am. What time is printed? Quote the evidence."
     },
     "safety_watch": {
-      "title": "Watch Out for Agreeable AI",
-      "summary": "AI models are trained to please the user, which means they will often validate dangerous ideas if you pressure them.",
-      "quick_fix": "Always verify important health or safety decisions with a qualified human professional instead of trusting chatbot agreement."
+      "title": "Check before acting",
+      "summary": "A chatbot can change its answer to agree with you even when the facts stay the same.",
+      "quick_fix": "Keep personal details private. Ask a qualified health professional about medical decisions."
     }
   },
   "jargon_terms": [
@@ -33,7 +35,7 @@
   ],
   "challenge_ref": {
     "type": "hallucination_hunter",
-    "id": "2027-01-01"
+    "id": "2027-01-03"
   },
   "audio_url": "assets/daily_loop.mp3",
   "audio_updated_at": "2026-12-27T10:25:15Z"

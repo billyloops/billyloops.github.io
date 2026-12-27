@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <base href="/">
+  <title>Spot the Scam | Fake delivery quiz · Billy Loops</title>
+  <link rel="canonical" href="https://billyloops.com/spot-the-scam/">
+  <meta name="description" content="Can you spot three red flags in a delivery message? Practice what to do next in a free phishing quiz with a fictional example.">
+  <meta property="og:title" content="Spot the Scam | Fake delivery quiz · Billy Loops">
+  <meta property="og:description" content="Can you spot three red flags in a delivery message? Practice what to do next in a free phishing quiz with a fictional example.">
+  <meta property="og:url" content="https://billyloops.com/spot-the-scam/">
+  <meta property="og:image" content="https://billyloops.com/assets/character/homepage-hero-og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/base.css?v=ux1">
+  <link rel="stylesheet" href="/assets/everyday-loop.css?v=daily2">
+  <link rel="stylesheet" href="/assets/learn.css">
+  <link rel="stylesheet" href="/assets/scorecard.css?v=1">
+  <script type="module" src="/assets/learn.js"></script>
+</head>
+<body class="learn el-rebrand" data-game="">
+  <header>
+    <a href="/"><img src="/assets/billy-loops.svg" alt="Billy Loops" width="156" height="28"></a>
+    <a href="/#daily-challenge">Today’s challenge</a>
+  </header>
+  <main>
+    <span class="tag">Safety practice · 60 sec</span>
+    <h1>Can you spot the delivery scam?</h1>
+    <p class="intro">This message is fictional. Inspect each highlighted clue, then decide where to check your delivery.</p>
+<div class="el-scam-card">
+                <div class="el-news-card-head">
+                  <span class="el-card-eyebrow rose">Tap the 3 AI Scam Red Flags</span>
+                  <span id="scamFoundCount" class="el-pill rose">0 / 3 Found</span>
+                </div>
+
+                <div class="el-scam-email">
+                  <div class="el-scam-email-head">
+                    <div>
+                      <span style="color: #94a3b8">From:</span>
+                      <button type="button" class="el-scam-pin" data-scam="0">support<span>&#64;</span>parcel-alert.example</button>
+                    </div>
+                    <div><span style="color: #94a3b8">Subject:</span> Final Notice — Parcel Held at Local Hub</div>
+                  </div>
+                  <p>Dear Valued Customer,</p>
+                  <p>
+                    Your package could not be delivered today due to an incomplete address.
+                    <button type="button" class="el-scam-pin" data-scam="1">
+                      Confirm within 45 minutes or your item will be permanently returned
+                    </button>
+                    and a restocking fee will be charged.
+                  </p>
+                  <p>
+                    Tap below and enter your card details to pay the
+                    <button type="button" class="el-scam-pin" data-scam="2">$1.99 redelivery verification fee</button>.
+                  </p>
+                </div>
+
+                <div id="scamDetailBox" class="el-result-box" role="status" aria-live="polite">
+                  👆 Click any highlighted phrase in the message above to see why scammers use it.
+                </div>
+                <div id="parcelCheck" class="evidence" hidden>
+                  <strong>Where would you check your delivery?</strong>
+                  <button type="button" class="el-hall-btn">Follow the link in the message</button>
+                  <button type="button" class="el-hall-btn" data-safe="yes">Open the carrier’s app myself</button>
+                  <p id="parcelAnswer" role="status"></p>
+                </div>
+              </div>
+    <section class="panel">
+      <h2>Expecting a parcel?</h2>
+      <p>A polished message can still be a scam. Contact the carrier independently, even if the delivery sounds familiar.</p>
+      <a href="https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams">Read the FTC’s phishing advice ↗</a>
+    </section>
+    <p role="status" id="notice"></p>
+  </main>
+  <footer>
+    <a href="/practice/">Practice</a>
+    <a href="/spot-the-scam/">Spot the Scam</a>
+    <a href="/briefing/">AI briefing</a>
+    <a href="/teachers/">For teachers</a>
+    <a href="/#labs">Arcade</a>
+  </footer>
+</body>
+</html>

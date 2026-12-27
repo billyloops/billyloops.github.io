@@ -476,8 +476,8 @@ header#top.el-nav {
   }
 }
 
-.el-hero-left,
-.el-hero-right {
+.el-briefing,
+.el-game {
   min-width: 0;
   padding: 16px;
   display: flex;
@@ -490,11 +490,11 @@ header#top.el-nav {
   border-color: rgba(255, 255, 255, 0.15);
 }
 
-.el-hero-right {
+.el-game {
   justify-content: flex-start;
 }
 
-/* Keep Billy first in reading order when the hero columns stack. */
+/* Game precedes the briefing in both reading and visual order. */
 .el-hero-sub a {
   color: #a5f3fc;
   text-underline-offset: 3px;
@@ -510,7 +510,7 @@ header#top.el-nav {
   .el-hero { padding: 0; border: 0; border-radius: 18px; }
   .el-hero .el-billy-stage { width: clamp(94px, 30vw, 148px); }
   .el-hero .el-bio-text { font-size: .9rem; line-height: 1.4; }
-  .el-hero .el-hero-right { gap: 14px; padding: 16px 14px; }
+  .el-hero .el-game { gap: 14px; padding: 16px 14px; }
   .el-hero .el-challenge-head > div:first-child, .el-hero .el-mode-switch { width: 100%; }
   .el-hero .el-challenge-eyebrow { justify-content: space-between; gap: 5px; }
   .el-hero .el-challenge-kicker { font-size: .75rem; letter-spacing: .035em; }
@@ -552,18 +552,16 @@ header#top.el-nav {
 .loophole-lesson { display: none; }
 
 @media (min-width: 640px) {
-  .el-hero-left,
-  .el-hero-right {
+  .el-briefing,
+  .el-game {
     padding: 24px;
     gap: 18px;
   }
 }
 
 @media (min-width: 1024px) {
-  .el-hero-left,
-  .el-hero-right {
-    grid-column: span 6;
-  }
+  .el-game { grid-column: span 7; }
+  .el-briefing { grid-column: span 5; align-self: start; }
 }
 
 .el-bio-row {
@@ -3064,3 +3062,49 @@ dialog.el-dialog::backdrop {
 .el-pulse-details {
   contain-intrinsic-size: auto 760px;
 }
+
+/* Daily play, shared by the front page and the two game pages. */
+.daily-title {
+  margin: 10px 0 5px;
+  font-size: clamp(1.5rem, 3.2vw, 2.65rem);
+  letter-spacing: -.045em;
+  line-height: 1.12;
+  color: #fff;
+}
+.el-game .el-challenge-head > div:first-child { width: 100%; }
+.el-game .el-challenge-eyebrow { justify-content: space-between; }
+.el-game .el-mode-switch { width: 100%; }
+.el-game .el-mode-btn { flex: 1; min-height: 44px; }
+.el-game .el-mode-btn:last-child { flex: 1.5; }
+.el-game .el-engine { flex: 0 1 auto; }
+.el-game .el-hall-btn { min-height: 46px; }
+.el-briefing .el-hero-title { font-size: clamp(1.4rem, 2vw, 2rem); margin: 12px 0 0; }
+.el-briefing .el-billy-stage { width: clamp(92px, 10vw, 145px); }
+.el-briefing .echo-hero-link { margin-top: 0; }
+.el-game, #audioCard { scroll-margin-top: 82px; }
+.round-links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 10px;
+  border-top: 1px solid #ffffff24;
+}
+.round-links a, .evidence a, #roundHint a { color: #87ecfa; text-underline-offset: 4px; }
+.round-links a { font-size: .875rem; font-weight: 600; padding-block: 13px; }
+.evidence { background: #0a232d; border: 1px solid #2c6368; padding: 15px; border-radius: 14px; }
+.evidence p { margin: 6px 0; line-height: 1.5; }
+.evidence strong { color: #79eccb; }
+.evidence button { display: block; width: 100%; text-align: left; margin-top: 8px; }
+.evidence [aria-pressed=true] { border-color: #79eccb; }
+.evidence [aria-disabled=true] { cursor: default; }
+@media(max-width: 480px) {
+  .el-game .round-links a { font-size: .78rem; }
+  .el-game .el-mode-btn { line-height: 1.25; }
+  .el-game .el-engine { gap: 10px; }
+  .el-game .el-hall-btn { font-size: .9rem; }
+}
+.el-hero-backdrop video { filter: blur(9px); }
+.topic-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 26px; }
+.topic-links a { color: #a5f3fc; font-size: .92rem; padding: 12px 0; text-underline-offset: 4px; }
+.el-game .el-mode-switch[hidden], .evidence[hidden] { display: none; }

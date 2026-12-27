@@ -1,7 +1,7 @@
-import { initEngagement } from './engagement.js?v=trial1';
-import { initMissions, readMission } from './missions.js?v=trial1';
+import { initEngagement } from './engagement.js?v=bundle1';
+import { initMissions, readMission } from './missions.js?v=guide1';
 import { initStudio } from './studio.js?v=perf1';
-import { initEverydayLoop } from './everyday-loop.js?v=cards1';
+import { initEverydayLoop } from './everyday-loop.js?v=daily2';
 import { initTrustTrail } from './trust-trail.js?v=1';
 import { ensureStyles } from './lazy-css.js?v=perf1';
 
@@ -280,13 +280,6 @@ everyday = initEverydayLoop({
 initTrustTrail();
 
 by('supportLesson')?.addEventListener('click', () => by('supportModal').close());
-const comparePhotos = by('comparePhotos');
-comparePhotos?.addEventListener('click', () => {
-  const expanded = by('challengePhotos').classList.toggle('is-expanded');
-  comparePhotos.setAttribute('aria-expanded', String(expanded));
-  comparePhotos.textContent = expanded ? 'Show side by side' : 'Enlarge photos';
-});
-
 const playSound = (type) => studio.ping({ focus: 1, radar: 3, tick: 2, chime: 4 }[type] ?? 0, type === 'chime');
 
 function openLab(mode = 'llm', trigger = document.activeElement, options) {

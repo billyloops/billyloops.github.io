@@ -1,0 +1,43 @@
+body.learn {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 10% 5%, #123344, transparent 56rem), #090f1d;
+  color: #eef7ff;
+  font: 16px/1.55 Inter, system-ui, sans-serif;
+}
+.learn main, .learn header, .learn footer { width: min(92%, 800px); margin: auto; }
+.learn header, .learn footer, .learn .choices { display:flex; align-items:center; flex-wrap:wrap; gap: 8px 18px; }
+.learn header { justify-content: space-between; padding: 24px 0; }
+.learn header img { width: 156px; max-width: 45vw; display:block; }
+.learn footer { padding: 26px 0 54px; }
+.learn a:not(.el-btn) { color: #86ecfc; text-underline-offset: 4px; }
+.learn a:hover { text-decoration: underline; }
+.learn .panel { border: 1px solid #ffffff25; padding: clamp(16px, 4vw, 32px); background:#0d1525e8; border-radius:20px; margin-bottom:16px; }
+.learn h1, .learn h2 { margin: 8px 0 12px; letter-spacing: -.038em; line-height:1.13; }
+.learn h1 { font-size:clamp(1.8rem,5vw,2.65rem); }
+.learn h2 { font-size:1.4rem; }
+.learn .intro { margin: 0 0 24px; }
+.learn .panel p { color:#c7d7e8; margin: 8px 0 16px; }
+.learn .tag { color:#72f2cd; font-size:.8rem; letter-spacing:.075em; text-transform:uppercase; font-weight:700; }
+.learn audio { width:100%; margin-block:10px; }
+.learn summary { cursor:pointer; padding-block:10px; font-weight:600; }
+.learn .archive { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr)); gap:10px; }
+.learn .archive a { display:block; font-weight:600; background:#152339; padding:12px; border-radius:10px; }
+.learn .archive a:hover { background:#223453; }
+.learn .archive span { display:block; color:#c3d5e6; font-size:.8rem; }
+.learn .activity { display:grid; grid-template-columns:1fr 125px; align-items:center; gap:14px; }
+.learn .activity img { width:100%; border-radius:14px; }
+.learn .activity .choices { grid-column:1/-1; }
+.learn #daily-challenge { background:#0d1525; }
+.learn #daily-challenge, .learn .el-scam-card { margin-bottom:18px; }
+.learn .el-btn { min-height:44px; }
+.learn .el-scam-pin { padding-block: 5px; }
+.learn :focus-visible { outline:3px solid #67e8f9; outline-offset:4px; }
+.learn .el-scam-email { overflow-wrap:anywhere; }
+.learn .el-scam-pin { white-space:normal; overflow-wrap:anywhere; }
+@media(max-width:520px) {
+  .learn .activity { grid-template-columns:1fr; }
+  .learn .activity img { display:none; }
+  .learn .el-scam-card { padding:12px; }
+  .learn header { padding:16px 0; font-size:.84rem; }
+  .learn #daily-challenge { padding:14px; }
+}
