@@ -61,21 +61,31 @@
     }
   ],
   "current_signal": {
-    "loop_number": 310,
-    "updated_at": "2026-12-27T02:36:54Z",
-    "category": "AI Models",
-    "headline": "Teaching smaller AI models to learn better from larger ones",
-    "builder_note": "It reframes how smaller AI models learn from larger teachers by modeling conditional distributions. It is a neat way to improve efficiency.",
+    "loop_number": 311,
+    "updated_at": "2026-12-27T03:39:08Z",
+    "category": "AI Research",
+    "headline": "Do AI reviewers favor papers rewritten by AI?",
+    "builder_note": "A new benchmark checks if AI reviewers prefer AI-rewritten papers over human ones. It is worth watching for how AI changes scientific publishing.",
     "source_label": "Hugging Face Papers",
-    "source_url": "https://huggingface.co/papers/2507.14503"
+    "source_url": "https://huggingface.co/papers/2612.41229"
   },
   "pulse_24h": {
-    "updated_at": "2026-12-27T02:36:53Z",
-    "next_scan_at": "2026-12-27T03:00:00Z",
-    "edition_theme": "today's scan covers new developer tools, local routing setups, and utilities for coding agents.",
+    "updated_at": "2026-12-27T03:39:07Z",
+    "next_scan_at": "2026-12-27T04:00:00Z",
+    "edition_theme": "Today's scan highlights new open resources, routing tools, and agent safety layers for builders.",
     "stories": [
       {
         "rank": 1,
+        "category": "AI Industry",
+        "headline": "Every Sign Counts: Teaching AI to Recognize Indian Sign Language",
+        "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+        "impact_score": 66,
+        "source_name": "Show HN",
+        "source_url": "https://news.ycombinator.com/item?id=51063868",
+        "published_at": "2026-12-26T17:28:13Z"
+      },
+      {
+        "rank": 2,
         "category": "AI Tools",
         "headline": "Share self-hosted servers with a new AI router",
         "why_it_matters": "This allows teams to pool mixed hardware resources and run multi-agent workflows locally without relying on external cloud APIs.",
@@ -85,24 +95,14 @@
         "published_at": "2026-12-26T23:33:23Z"
       },
       {
-        "rank": 2,
+        "rank": 3,
         "category": "AI Agents",
-        "headline": "Extract codebase markdown into actionable rules for agents",
-        "why_it_matters": "Rules become first-class citizens in a codebase, helping prevent coding loops from generating repetitive errors as codebases grow.",
+        "headline": "Deny agent actions with signed receipts",
+        "why_it_matters": "Watch for how pre-execution blocking mechanisms change how developers audit and secure autonomous agent loops.",
         "impact_score": 78,
         "source_name": "Show HN",
-        "source_url": "https://news.ycombinator.com/item?id=51065814",
-        "published_at": "2026-12-26T19:54:35Z"
-      },
-      {
-        "rank": 3,
-        "category": "AI Tools",
-        "headline": "Use single-binary Zig Kafka CLI for AI agents",
-        "why_it_matters": "Developers can integrate lightweight stream processing into shell pipelines and agent loops without managing heavy Java runtimes.",
-        "impact_score": 68,
-        "source_name": "Show HN",
-        "source_url": "https://news.ycombinator.com/item?id=51067065",
-        "published_at": "2026-12-26T21:42:43Z"
+        "source_url": "https://news.ycombinator.com/item?id=51061547",
+        "published_at": "2026-12-26T14:41:23Z"
       },
       {
         "rank": 4,
@@ -116,13 +116,13 @@
       },
       {
         "rank": 5,
-        "category": "AI Models",
-        "headline": "Prompt search in the browser with a 4 MB embedding model",
-        "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
-        "impact_score": 70,
+        "category": "AI Agents",
+        "headline": "Extract codebase markdown into actionable rules for agents",
+        "why_it_matters": "Rules become first-class citizens in a codebase, helping prevent coding loops from generating repetitive errors as codebases grow.",
+        "impact_score": 78,
         "source_name": "Show HN",
-        "source_url": "https://news.ycombinator.com/item?id=51067972",
-        "published_at": "2026-12-26T23:13:11Z"
+        "source_url": "https://news.ycombinator.com/item?id=51065814",
+        "published_at": "2026-12-26T19:54:35Z"
       }
     ]
   }
