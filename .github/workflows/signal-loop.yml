@@ -25,7 +25,7 @@ on:
         type: boolean
         default: false
       tts_only:
-        description: 'Only synthesize assets/daily_loop.mp3 from the current daily_loop.json'
+        description: 'Only synthesize assets/daily_loop.mp3 and assets/frontier_models.mp3 from current JSON'
         required: false
         type: boolean
         default: false
@@ -77,6 +77,8 @@ jobs:
         if: ${{ github.event.inputs.media_only != true && github.event.inputs.frontier_only != true }}
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_TTS_VOICE: ${{ secrets.GEMINI_TTS_VOICE || vars.GEMINI_TTS_VOICE || '' }}
+          GEMINI_TTS_STYLE: ${{ vars.GEMINI_TTS_STYLE || secrets.GEMINI_TTS_STYLE || '' }}
           SCOUT_JSON: ${{ github.event.inputs.scout_json || '' }}
           PIN_HOURS: ${{ github.event.inputs.pin_hours || '12' }}
           FORCE_SLOW: ${{ github.event.inputs.force_slow || 'false' }}
@@ -98,16 +100,21 @@ jobs:
           python -B scripts/signal_loop.py "${args[@]}"
 
       - name: Curate daily Frontier Models news (Big 6 AI labs)
-        if: ${{ github.event.inputs.media_only != true && github.event.inputs.tts_only != true }}
+        if: ${{ github.event.inputs.media_only != true }}
         continue-on-error: true
         timeout-minutes: 3
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_TTS_VOICE: ${{ secrets.GEMINI_TTS_VOICE || vars.GEMINI_TTS_VOICE || '' }}
+          GEMINI_TTS_STYLE: ${{ vars.GEMINI_TTS_STYLE || secrets.GEMINI_TTS_STYLE || '' }}
           FRONTIER_ONLY: ${{ github.event.inputs.frontier_only || 'false' }}
           FORCE_REFRESH: ${{ github.event.inputs.force_refresh || 'false' }}
+          TTS_ONLY: ${{ github.event.inputs.tts_only || 'false' }}
         run: |
           args=()
-          if [ "$FRONTIER_ONLY" = "true" ] || [ "$FORCE_REFRESH" = "true" ]; then
+          if [ "$TTS_ONLY" = "true" ]; then
+            args+=("--tts-only")
+          elif [ "$FRONTIER_ONLY" = "true" ] || [ "$FORCE_REFRESH" = "true" ]; then
             args+=("--force")
           fi
           python -B scripts/frontier_models.py "${args[@]}"

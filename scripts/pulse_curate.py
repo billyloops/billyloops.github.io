@@ -642,7 +642,11 @@ DAILY_LOOP_PROMPT = (
     "people (rate it `Real & Useful`, `Watch & Wait`, or `Mostly Hype`), write a clean headline (<=90 chars, "
     "never start with `Show HN:` or `Ask HN:`), concise complete sentences (`summary` <=240 chars, `why_care` "
     "<=170 chars), ONE 60-second `try_today` prompt, ONE practical `safety_watch` habit, 1–2 plain-English "
-    "`jargon_terms`, and a conversational 190–220 word `audio_script_90s` (~90s spoken)."
+    "`jargon_terms`, and a natural 190–220 word `audio_script_90s` (~90s spoken). "
+    "For `audio_script_90s`, write the way one real person talks to a friend over coffee: use everyday "
+    "contractions (`I'm`, `here's`, `it's`, `let's`—never stiff phrasing like `Let us`), mix short and "
+    "medium sentences with natural pauses, and skip radio-host or AI clichés (`Hey friends`, `Let us dive in`, "
+    "`game-changer`, `revolutionary`, `buckle up`, `without further ado`)."
 )
 
 DAILY_LOOP_SCHEMA = {

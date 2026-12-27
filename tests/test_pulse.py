@@ -494,6 +494,61 @@ class PulseTests(unittest.TestCase):
                 updated = json.loads(loop_json.read_text(encoding="utf-8"))
                 self.assertEqual(updated["audio_updated_at"], "2026-12-11T21:30:00Z")
 
+    def test_custom_tts_voice_and_style_env_overrides(self):
+        import base64
+        import os
+
+        captured = {}
+        fake_wav = b"RIFF\x24\x00\x00\x00WAVEfmt " + b"\x00" * 32
+
+        class FakeResp:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+            def read(self):
+                return json.dumps({
+                    "steps": [{
+                        "type": "model_output",
+                        "content": [{
+                            "type": "audio",
+                            "mime_type": "audio/wav",
+                            "data": base64.b64encode(fake_wav).decode("ascii"),
+                        }],
+                    }]
+                }).encode("utf-8")
+
+        def fake_urlopen(req, timeout=0):
+            captured["body"] = json.loads(req.data.decode("utf-8"))
+            return FakeResp()
+
+        custom_env = {
+            "GEMINI_TTS_VOICE": "voice_billy_custom_123",
+            "GEMINI_TTS_STYLE": "Laid-back, dry, natural pace like talking to one friend.",
+        }
+        with patch.dict(os.environ, custom_env, clear=False), \
+             patch.object(signal_loop.urllib.request, "urlopen", side_effect=fake_urlopen):
+            result = signal_loop.call_gemini_tts("AIzaFakeSecretKey1234567890", "Quick test.")
+
+        self.assertIsNotNone(result)
+        self.assertEqual(
+            captured["body"]["generation_config"]["speech_config"],
+            [{"voice": "voice_billy_custom_123"}],
+        )
+        self.assertEqual(
+            captured["body"]["input"][0]["content"][0]["annotations"][0]["style"],
+            "Laid-back, dry, natural pace like talking to one friend.",
+        )
+        self.assertEqual(signal_loop.tts_voice_label("voice_billy_custom_123"), "custom-replicated-voice")
+        self.assertEqual(signal_loop.tts_voice_label("voicekey_secret_abc"), "custom-replicated-voice")
+        self.assertEqual(signal_loop.tts_voice_label("Puck"), "Puck")
+        self.assertNotIn(
+            "voicekey_secret_abc",
+            signal_loop._scrub_secret("err voicekey_secret_abc failed", "AIzaFakeSecretKey1234567890"),
+        )
+
     def test_gemini_edit_pads_short_pass1_and_caps_show_hn_sources(self):
         candidates = [
             {**article("Show HN: Tool Alpha for local coding", "alpha", 10), "source_name": "Show HN"},

@@ -54,11 +54,40 @@ GEMINI_TTS_MODELS = [
     os.environ.get("GEMINI_TTS_MODEL", "").strip() or "gemini-3.8-flash-tts",
     "gemini-3.8-flash-lite-tts",
 ]
-GEMINI_TTS_VOICE = "Puck"
-GEMINI_TTS_STYLE = (
-    "Read in a warm, friendly, upbeat everyday podcast host tone at a natural "
-    "conversational pace, like a curious friend chatting over morning coffee."
+DEFAULT_GEMINI_TTS_VOICE = "Puck"
+DEFAULT_GEMINI_TTS_STYLE = (
+    "Read in a relaxed, natural, everyday conversational voice—like a curious "
+    "friend explaining something useful over morning coffee at an unhurried pace, "
+    "with natural contractions and brief pauses, never sounding like a radio "
+    "announcer or forced hype."
 )
+GEMINI_TTS_VOICE = os.environ.get("GEMINI_TTS_VOICE", "").strip() or DEFAULT_GEMINI_TTS_VOICE
+GEMINI_TTS_STYLE = os.environ.get("GEMINI_TTS_STYLE", "").strip() or DEFAULT_GEMINI_TTS_STYLE
+
+
+def resolve_tts_voice(voice: str | None = None) -> str:
+    return (
+        (voice or "").strip()
+        or os.environ.get("GEMINI_TTS_VOICE", "").strip()
+        or GEMINI_TTS_VOICE
+        or DEFAULT_GEMINI_TTS_VOICE
+    )
+
+
+def resolve_tts_style(style: str | None = None) -> str:
+    return (
+        (style or "").strip()
+        or os.environ.get("GEMINI_TTS_STYLE", "").strip()
+        or GEMINI_TTS_STYLE
+        or DEFAULT_GEMINI_TTS_STYLE
+    )
+
+
+def tts_voice_label(voice: str) -> str:
+    cleaned = (voice or "").strip()
+    if cleaned.startswith(("voice_", "voicekey_")):
+        return "custom-replicated-voice"
+    return cleaned or DEFAULT_GEMINI_TTS_VOICE
 
 INTERACTIVE_LABS = [
     {
@@ -248,7 +277,8 @@ def _scrub_secret(msg: str, api_key: str) -> str:
     text = str(msg or "")
     if api_key:
         text = text.replace(api_key, "[REDACTED_KEY]")
-    return re.sub(r"AIza[0-9A-Za-z\-_]{16,}", "[REDACTED_GCP_KEY]", text)
+    text = re.sub(r"AIza[0-9A-Za-z\-_]{16,}", "[REDACTED_GCP_KEY]", text)
+    return re.sub(r"voicekey_[0-9A-Za-z\-_=]+", "[REDACTED_VOICE_KEY]", text)
 
 
 def call_gemini_json(api_key: str, prompt: str, schema: dict | None = None) -> dict | None:
@@ -332,12 +362,14 @@ def call_gemini_tts(
     api_key: str,
     script: str,
     *,
-    voice: str = GEMINI_TTS_VOICE,
-    style: str = GEMINI_TTS_STYLE,
+    voice: str | None = None,
+    style: str | None = None,
 ) -> tuple[bytes, str] | None:
     clean_script = clean_ws(script)
     if not api_key or not clean_script:
         return None
+    chosen_voice = resolve_tts_voice(voice)
+    chosen_style = resolve_tts_style(style)
 
     url = "https://generativelanguage.googleapis.com/v1beta/interactions"
     seen: set[str] = set()
@@ -357,7 +389,7 @@ def call_gemini_tts(
                             "annotations": [
                                 {
                                     "type": "speech_metadata",
-                                    "style": style,
+                                    "style": chosen_style,
                                 }
                             ],
                         }
@@ -366,7 +398,7 @@ def call_gemini_tts(
             ],
             "response_format": {"type": "audio"},
             "generation_config": {
-                "speech_config": [{"voice": voice}],
+                "speech_config": [{"voice": chosen_voice}],
             },
         }
         req = urllib.request.Request(
@@ -473,7 +505,8 @@ def refresh_daily_loop_audio(
     data["audio_updated_at"] = stamp
     atomic_write_text(daily_loop_path, json.dumps(data, indent=2, ensure_ascii=False) + "\n")
     size_kb = audio_path.stat().st_size / 1024.0
-    print(f"[ok] Daily Loop audio ({GEMINI_TTS_VOICE}): {DAILY_LOOP_AUDIO_URL} ({size_kb:.1f} KB, updated {stamp})")
+    voice_label = tts_voice_label(resolve_tts_voice())
+    print(f"[ok] Daily Loop audio ({voice_label}): {DAILY_LOOP_AUDIO_URL} ({size_kb:.1f} KB, updated {stamp})")
     return True
 
 

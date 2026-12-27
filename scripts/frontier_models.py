@@ -561,22 +561,22 @@ def build_frontier_audio_script(models: list[dict], edition_date: str = "") -> s
         return ""
     date_phrase = _friendly_date(edition_date)
     lead_ins_with_lab = [
-        "First up from",
-        "Over at",
+        "Starting with",
         "Next from",
-        "Meanwhile at",
         "Over at",
+        "Meanwhile from",
+        "Checking in on",
         "And on the open-weights side",
     ]
     lead_ins_plain = [
         "First up",
         "Next up",
         "Also today",
-        "Meanwhile",
+        "On top of that",
         "Next",
         "And finally on the open-weights frontier",
     ]
-    parts = [f"Hey, I'm Billy, and here is your Frontier Models Loop for {date_phrase}."]
+    parts = [f"Hey, I'm Billy — here's your Frontier Models Loop for {date_phrase}."]
     for i, item in enumerate(models[:6]):
         lab = _clean(item.get("lab", ""), 40)
         headline = _clean(item.get("headline", ""), 120).rstrip(".")
@@ -597,7 +597,7 @@ def build_frontier_audio_script(models: list[dict], edition_date: str = "") -> s
         if why:
             sentence += f" {why}."
         parts.append(sentence)
-    parts.append("That's your Frontier Models roundup—tap any card below to check out the full source.")
+    parts.append("That's your Frontier Models roundup — tap any card below if you want the full source.")
     return " ".join(parts)
 
 
@@ -610,7 +610,7 @@ def refresh_frontier_audio(
     now: dt.datetime | None = None,
     synthesize=None,
 ) -> bool:
-    """Synthesize assets/frontier_models.mp3 via Gemini TTS (Puck voice) and update metadata."""
+    """Synthesize assets/frontier_models.mp3 via Gemini TTS (configured voice) and update metadata."""
     path = Path(path)
     audio_path = Path(audio_path)
     now = now or dt.datetime.now(dt.timezone.utc)
@@ -653,7 +653,8 @@ def refresh_frontier_audio(
     data["audio_updated_at"] = stamp
     _atomic_write_json(path, data)
     size_kb = audio_path.stat().st_size / 1024.0
-    print(f"[ok] Frontier Models audio ({signal_loop.GEMINI_TTS_VOICE}): {FRONTIER_AUDIO_URL} ({size_kb:.1f} KB, updated {stamp})")
+    voice_label = signal_loop.tts_voice_label(signal_loop.resolve_tts_voice())
+    print(f"[ok] Frontier Models audio ({voice_label}): {FRONTIER_AUDIO_URL} ({size_kb:.1f} KB, updated {stamp})")
     return True
 
 
