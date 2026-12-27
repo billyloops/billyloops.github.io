@@ -4,6 +4,7 @@ import { initStudio } from './studio.js?v=perf1';
 import { initEverydayLoop } from './everyday-loop.js?v=cards1';
 import { initTrustTrail } from './trust-trail.js?v=1';
 import { ensureStyles } from './lazy-css.js?v=perf1';
+import { parseClassroomParams } from './telemetry-share.js';
 
 const by = (name) => document.getElementById(name);
 const signal = by('statusPopover'),
@@ -28,6 +29,7 @@ const LAB_STYLES = [
 
 let lab = null,
   labPromise = null,
+  labClassroom = null,
   readReplayFn = null,
   pulse = null,
   pulsePromise = null,
@@ -70,8 +72,9 @@ function ensureLab() {
       import('./lab.js?v=paired1'),
       import('./lab-share.js?v=paired1'),
       import('./discovery-link.js?v=paired1'),
+      import('./classroom-mode.js'),
     ])
-      .then(([, { initLab }, { initLabShare, syncLabShareLinks }, { readReplay }]) => {
+      .then(([, { initLab }, { initLabShare, syncLabShareLinks }, { readReplay }, { initLabClassroom }]) => {
         readReplayFn = readReplay;
         lab = initLab({
           motionAllowed,
@@ -80,12 +83,14 @@ function ensureLab() {
             if (mode && mode !== lastLab) stats.track('lab', mode);
             lastLab = mode;
             if (mode && signal.open) signal.close();
+            labClassroom?.syncMode();
             syncLabShareLinks();
             syncViewUrl();
           },
           playSound,
         });
         initLabShare(lab);
+        labClassroom = initLabClassroom(lab);
         lab.updateMotion();
         return lab;
       })
@@ -484,8 +489,9 @@ function parseLabHash(hash) {
   const amp = raw.indexOf('&');
   const mode = amp === -1 ? raw : raw.slice(0, amp);
   const params = amp === -1 ? new URLSearchParams('') : new URLSearchParams(raw.slice(amp + 1));
+  const classroom = parseClassroomParams(params);
   if (mode === 'llm' && params.has('replay')) {
-    return { mode, replayParams: params };
+    return { mode, replayParams: params, classroom };
   }
   const prompt = params.get('prompt');
   const tok = params.has('tok') ? Number(params.get('tok')) : null;
@@ -496,6 +502,7 @@ function parseLabHash(hash) {
   const hasOpts = Boolean(prompt) || tok !== null || head !== null || t !== null || p !== null || fork !== null;
   return {
     mode,
+    classroom,
     options: hasOpts
       ? {
           prompt: prompt ? prompt.slice(0, 180) : null,
@@ -571,6 +578,8 @@ function openLinkedView() {
         if (!l.open(parsed.mode, by('labToggle'), opts)) {
           l.close(false);
           history.replaceState(history.state, '', location.pathname + location.search);
+        } else if (parsed.classroom) {
+          labClassroom?.applyPreset(parsed.classroom);
         }
       });
       return;

@@ -1,4 +1,5 @@
 import { copyText } from './clipboard.js';
+import { formatLabTelemetryText } from './telemetry-share.js';
 
 const id = name => document.getElementById(name);
 const CARD_W = 1200;
@@ -91,6 +92,17 @@ export async function copyViewLink() {
   const container = id('cmdPalette')?.open ? id('cmdPalette') : lab?.isOpen ? id('ikLab') : document.body;
   const ok = await copyText(url, container);
   if (lab?.isOpen && !id('cmdPalette')?.open) announce(ok ? 'Link copied' : 'Copy unavailable. Use the address bar.');
+  return ok;
+}
+
+export async function copyLabTelemetry() {
+  const mode = lab?.mode || 'llm';
+  const spec = modes[mode] || modes.llm;
+  const pairs = spec.stats().map(([label, elId]) => [label.trim(), (id(elId)?.textContent || '').trim()]);
+  const text = formatLabTelemetryText({ mode, title: spec.title, pairs, url: currentShareUrl() });
+  const container = lab?.isOpen ? id('ikLab') : document.body;
+  const ok = await copyText(text, container);
+  if (lab?.isOpen) announce(ok ? 'Telemetry grid copied' : 'Copy unavailable. Use Copy link instead.');
   return ok;
 }
 
@@ -571,6 +583,7 @@ export function initLabShare(controller) {
     <p id="labExportHint"></p>
     <div class="lab-export-options">
       <button type="button" id="labCopy">Copy link <span>↗</span></button>
+      <button type="button" id="labCopyTelemetry">Copy telemetry grid <span>📋</span></button>
       <button type="button" id="labPortrait">Portrait clip <span>5s · 9:16</span></button>
     </div>
     <p id="labExportFormat"></p>`;
@@ -616,6 +629,7 @@ export function initLabShare(controller) {
   });
   id('labExportClose').addEventListener('click', () => menu.close());
   choose(id('labCopy'), copyViewLink);
+  choose(id('labCopyTelemetry'), copyLabTelemetry);
   choose(image, downloadLabSnapshot);
   choose(clip, () => recordLabClip());
   choose(id('labPortrait'), () => recordLabClip(5000, true));
