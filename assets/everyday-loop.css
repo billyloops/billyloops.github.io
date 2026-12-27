@@ -95,6 +95,20 @@ body.el-rebrand {
   color: #ecfeff;
 }
 
+.el-btn.el-news-link {
+  gap: 10px;
+  padding: 11px 16px;
+  min-height: 46px;
+  font-size: 1rem;
+  text-decoration: none;
+  flex-wrap: wrap;
+}
+.el-news-link span {
+  font-size: .875rem;
+  color: #8ef1d5;
+  font-weight: 500;
+}
+
 .el-btn-emerald {
   background: rgba(52, 211, 153, 0.17);
   border-color: rgba(52, 211, 153, 0.42);

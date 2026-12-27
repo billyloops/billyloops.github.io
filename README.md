@@ -29,6 +29,14 @@ The homepage, `/real-or-ai/` and `/hallucination-hunter/` use the same controlle
 - Review the source, transcript, safety guidance and copied starter together before approving a sensitive edition. The keyword check in `scripts/pulse_curate.py` substitutes a fictional example for recognized medical topics. It cannot judge every claim. Keep the active recording paired with its transcript. The briefing page accepts optional verified `coverage_url` and `limits` fields on the big story.
 - When merging after the scheduled feed advances, retain the newer edition and review its actual content. Avoid replacing a new briefing with an older JSON file.
 
+### Play the News
+
+The homepage and [briefing](/briefing/) link to [Play the News](/play-the-news/). The morning publisher requests two rounds in the same model call as the briefing. It checks the first answer against the final summary and pairs the question with a fictional decision. Both travel inside `assets/daily_loop.json` under `play_the_news`. The page reads that file once per visit, so a player keeps the same questions until they finish. The next published briefing changes the game. If publication skips a day, the page still shows the last edition with its original date.
+
+When the questions are missing, rejected or out of date, `assets/news-rounds.js` makes two missing-word puzzles from that edition. The Oak Park exercise uses a fictional timetable and a service update. The 60-second clock pauses during explanations and players can keep going after zero. Scores stay separate from the photo and claim streaks. Sharing includes the score, edition date and link, with a notice if the link opens a newer edition.
+
+To check a release, open the game from each entry point, answer both rounds, inspect the source and replay. Run `node --test tests/play-the-news.test.mjs` and `python -B -m unittest discover -s tests -p 'test_play_the_news.py'` to test daily rotation and rejected questions without publishing or calling a model.
+
 ## Missions, result cards and play stats
 
 Start at `#labs`. Each of the six missions has a direct link and three views. The Engineer view can hand off to the next mission. Save a result to make a 1200 × 1200 PNG, copy a challenge or use the device share sheet when supported. My notebook can reopen a result card later. Challenge text and images include the displayed result. The link opens a fresh mission without any drawing, training data or saved score.

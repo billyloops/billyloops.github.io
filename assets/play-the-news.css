@@ -1,0 +1,122 @@
+body.news-game {
+  padding: 0 max(20px, (100% - 46rem) / 2) 24px;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 13% 5%, #112f4166, transparent 44rem),
+              radial-gradient(ellipse at 90% 10%, #31256366, transparent 34rem), #090f1d;
+  color: #f4f8ff;
+  font: 1rem/1.5 Inter, system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+.news-game [hidden], .news-game p:empty { display: none; }
+h1, h2, p { margin: 0; }
+h1, h2 { letter-spacing: -.035em; line-height: 1.18; text-wrap: balance; }
+h1 { font-size: clamp(1.75rem, 5vw, 2.75rem); }
+h1 span { color: #6ee7ff; }
+h2 { font-size: clamp(1.15rem, 3vw, 1.45rem); }
+header, footer, .masthead, .listen, .story, .progress, .track, .actions, .links, .result, #response {
+  display: flex; align-items: center; gap: 14px;
+}
+header, .masthead, #response { justify-content: space-between; }
+header { border-bottom: 1px solid #ffffff24; padding: 18px 0; }
+header img { display: block; width: min(42vw, 162px); height: auto; }
+a, #restart { color: #98e8ff; text-decoration: none; font-weight: 600; }
+a:hover, #restart:hover { text-decoration: underline; text-underline-offset: 4px; }
+.listen { font-size: .938rem; gap: 7px; }
+button { cursor: pointer; background: none; border: 0; padding: 0; color: inherit; font: inherit; }
+button:disabled { cursor: default; opacity: 1; -webkit-text-fill-color: currentColor; }
+:focus-visible { outline: 3px solid #7ceaff; outline-offset: 4px; }
+[tabindex="-1"]:focus { outline: none; }
+.masthead { flex-wrap: wrap; gap: 6px 15px; margin: 24px 0 12px; }
+.length, time, #round, .kicker, #label { font-size: .875rem; font-weight: 700; }
+.length, .kicker { color: #7cf2d5; }
+.length, #timer { display: flex; align-items: center; min-height: 44px; }
+#timer {
+  gap: 6px; font-variant-numeric: tabular-nums; padding-inline: 9px;
+  border-radius: 12px; background: #64f4db0e; border: 1px solid #64f4db45;
+}
+#timer:not(.paused) #resume, #timer.paused #pause { display: none; }
+.story { align-items: baseline; gap: 5px 12px; color: #d0def3; line-height: 1.45; }
+time { color: #9eb4d1; flex-shrink: 0; }
+#notice, #message { margin: 12px 0; color: #fce0a9; }
+.progress { margin: 13px 0 9px; gap: 12px; }
+#round { color: #97ecff; }
+.track { gap: 5px; }
+.track i { width: 42px; height: 5px; border-radius: 8px; background: #3a4c6b; }
+.track i:first-child, .second i { background: #58dff8; }
+#restart { margin-left: auto; min-height: 44px; font-size: .875rem; color: #c4d3ec; }
+.evidence, .result {
+  background: linear-gradient(115deg, #122f47, #171f3d);
+  border: 1px solid #38617a; border-radius: 18px; overflow: hidden;
+}
+.evidence { display: grid; grid-template-columns: 31% 1fr; align-items: stretch; }
+.illustration {
+  position: relative; min-height: 142px;
+  background: radial-gradient(ellipse at 50% 80%, #39caeb66, transparent 75%);
+}
+.illustration img { position: absolute; bottom: 0; width: 100%; height: 95%; object-fit: contain; object-position: bottom; }
+.illustration .bus { height: 100%; object-fit: cover; object-position: 49% 78%; }
+.clue { align-self: center; padding: 22px; }
+#label { font-weight: 700; text-transform: uppercase; letter-spacing: .055em; color: #7ce7fa; line-height: 1.35; }
+#evidence { font-size: 1.07rem; margin-top: 8px; font-weight: 500; }
+#question { margin: 22px 0 16px; }
+#choices { display: grid; gap: 12px; }
+#choices button, .secondary {
+  border: 1.5px solid #435675; border-radius: 14px; padding: 15px 17px;
+  background: #141f33; font-weight: 500; text-align: left;
+}
+#choices button { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; }
+.badge {
+  display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px;
+  background: #273953; color: #ccedff; font-weight: 700;
+}
+#choices button.hit { border-color: #58e9bd; background: #103935; }
+#choices button.miss { border-color: #ff9d9b; background: #39232c; }
+.hit .badge { color: #073b2d; background: #74f2c6; }
+.miss .badge { color: #4e1625; background: #ffb8ad; }
+#response { margin-top: 22px; gap: 24px; scroll-margin-bottom: 16px; }
+#response strong { color: #92efdc; font-size: 1.125rem; }
+#response p, .recap p, #takeaway { color: #d0def3; margin-top: 6px; }
+.action, .secondary {
+  border-radius: 12px; padding: 12px 20px; min-height: 48px;
+  font-weight: 700; text-align: center;
+}
+.action { background: #75eaff; color: #062131; flex-shrink: 0; }
+@media (hover:hover) {
+  #choices button:enabled:hover, .secondary:hover { border-color: #61dff7; background: #1b324e; }
+  .action:hover { background: #aff3ff; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  #response, #finish { animation: news-pop .23s ease-out; }
+  @keyframes news-pop { from { opacity: .4; transform: translateY(4px); } }
+}
+.result { margin-block: 24px 18px; padding: 18px 26px 0; }
+.result img { align-self: end; width: 26%; max-width: 150px; height: auto; }
+.result div { padding-bottom: 22px; }
+#score { font-size: clamp(1.5rem, 4.6vw, 2.25rem); margin-top: 5px; }
+.actions, .links, footer { flex-wrap: wrap; gap: 10px 18px; }
+.recap { margin-top: 24px; }
+.links { margin-top: 15px; }
+textarea { background: #17233b; width: 100%; padding: 12px; color: inherit; font: inherit; }
+footer { margin-top: 30px; border-top: 1px solid #ffffff22; padding-top: 18px; font-size: .9rem; }
+@media (max-width: 580px) {
+  body.news-game { padding-inline: 16px; }
+  header { padding-block: 15px; }
+  .masthead { margin: 12px 0 6px; }
+  .story { flex-direction: column; }
+  .progress { margin-block: 6px; }
+  .evidence { grid-template-columns: 1fr; position: relative; }
+  .illustration { min-height: 0; }
+  .illustration img { right: 5px; top: 3px; bottom: auto; width: 63px; height: 64px; }
+  .illustration .bus { top: 9px; right: 12px; width: 75px; height: 46px; border-radius: 8px; }
+  .clue { padding: 10px 15px 16px; }
+  #label { display: flex; align-items: center; padding-right: 78px; min-height: 46px; }
+  #evidence { font-size: 1rem; margin-top: 11px; }
+  #question { margin: 19px 0 13px; }
+  #choices button { padding: 13px; gap: 11px; }
+  .badge { width: 30px; height: 30px; }
+  #response { align-items: stretch; flex-direction: column; gap: 14px; margin-top: 16px; }
+  .result { padding: 16px 14px 0 4px; gap: 10px; }
+  .result div { padding-bottom: 14px; }
+  .actions { gap: 10px; }
+  .actions button { flex: 1; padding-inline: 6px; }
+}
