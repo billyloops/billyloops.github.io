@@ -1,5 +1,8 @@
 import {initial, train, START, W} from '../../assets/loophole-model.js';
 const get=id=>document.getElementById(id);
+import {initEngagement} from '../../assets/engagement.js?v=lesson2';
+const stats=initEngagement();
+get('lessonStats').onclick=()=>stats.open();
 const grid=get('grid');
 const course=initial();
 const squares=Array.from({length:40},(_,i)=>{
@@ -43,6 +46,7 @@ function resetBoard(){
 }
 function play(once,guess){
   resetBoard();
+  if(!once)stats.track("lesson","loophole","begin");
   const model=train({...course,once});
   model.learn(1400);
   const {path,won,loop}=model.replay();
@@ -54,10 +58,14 @@ function play(once,guess){
     path.push(...lap.map(s=>({...s,score:s.score+gain})));
   }
   let index=0;
+  let finished=false;
   function finish(){
+    if(finished)return;
+    finished=true;
     clearTimeout(timer);
     for(;index<path.length;index++)draw();
     if(won){
+      if(once)stats.track("lesson","loophole","finish");
       prompt('03 / 03 · Compare','Flag reached!', 'I collected one coin and reached the flag in '+(path.length-1)+' steps for '+last.score+' points. A return trip now costs 2 points. You fixed the incentive without moving the flag.',[['Play the full game ↗','../../#mission=loophole']]);
     }else{
       prompt('02 / 03 · Fix the rule',guess==='coin'?'You called it!':'I skipped the flag!', 'Each round trip earns 10 points and costs 2. I can gain 8 points over and over. Make the coin pay just once and train me again.',[['Pay once & retrain',()=>play(true)]]);

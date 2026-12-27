@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {counter, clean} from '../assets/engagement.js';
-import {encode, summarize} from '../assets/engagement-schema.js';
+import {encode, summarize, loopholeTotals} from '../assets/engagement-schema.js';
 import {renderStats} from '../assets/engagement-view.js';
 import worker from '../analytics/worker.mjs';
 
@@ -129,6 +129,8 @@ test('collector validates events and authenticates reports against the actual SQ
     headers:{Authorization:'Bearer '+token},
   }),env);
   const code='wide/start/playground';
+  assert.equal((await send(code)).status,503);
+  env.COLLECTION='enabled';
   assert.equal((await send(code,{Origin:'https://elsewhere.example'})).status,403);
   assert.equal((await send(code,{'Sec-GPC':'1'})).status,403);
   assert.equal((await send(code+'/private')).status,400);
@@ -139,7 +141,43 @@ test('collector validates events and authenticates reports against the actual SQ
   assert.equal(result.all.missions.playground.starts,2);
   assert.equal(result.compact.missions.playground.starts,0);
   assert.equal(result.wide.missions.playground.views.play,2);
+  for (const key of ['begin','finish','download','open','home','game','lesson']) {
+    assert.equal((await send('compact/lesson/loophole/'+key)).status,204);
+  }
+  assert.equal((await send('compact/lesson/loophole/purchase')).status,400);
+  assert.equal((await send('wide/start/loophole')).status,204);
+  const stats=await (await report(env.REPORT_TOKEN)).json();
+  assert.deepEqual(stats.all.loophole, {
+    plays:1,tutorialStarts:1,tutorialCompletions:1,pdfOpens:1,downloadRequests:1,
+    classfulClicks:3,sources:{home:1,game:1,lesson:1},
+  });
+  assert.equal(stats.wide.loophole.classfulClicks,0);
+  assert.equal(stats.compact.loophole.plays,0);
+  assert.deepEqual(Object.values(stats.loopholeByDayUTC),[stats.all.loophole]);
+  const rows=db.prepare('SELECT * FROM loophole_daily ORDER BY day DESC').all();
+  assert.equal(rows.length,30);
+  assert.deepEqual({...rows[0],day:null},{day:null,game_starts:1,tutorial_starts:1,tutorial_finishes:1,pdf_opens:1,download_clicks:1,from_home:1,from_game:1,from_lesson:1,classful_clicks:3});
+  env.STAGING_DB=env.DB;
+  assert.equal((await send(code)).status,503);
+  delete env.DB;
+  assert.equal((await send(code)).status,403);
+  assert.equal((await send(code,{Origin:'https://billyloops-preview.invalid'})).status,204);
   db.exec("INSERT INTO daily VALUES('2000-01-01','wide/start/hand',100)");
   await worker.scheduled({},env);
-  assert.equal(db.prepare('SELECT count(*) AS n FROM daily').get().n,1);
+  assert.equal(db.prepare('SELECT count(*) AS n FROM daily').get().n,9);
+});
+
+test('Loophole activity uses existing consent, never uploads past actions and excludes PDF previews from downloads',()=>{
+  const env=browser(), stats=counter(env,endpoint);
+  stats.track('lesson','loophole','open');
+  assert.equal(env.sent.length,0);
+  stats.setMode('share');
+  stats.track('lesson','loophole','download');
+  assert.deepEqual(env.sent.map(([,req])=>req.body),['compact/lesson/loophole/download']);
+  stats.setMode('off');
+  stats.track('lesson','loophole','game');
+  const result=loopholeTotals(summarize(stats.snapshot().days));
+  assert.equal(result.pdfOpens,1);
+  assert.equal(result.downloadRequests,1);
+  assert.equal(result.classfulClicks,0);
 });

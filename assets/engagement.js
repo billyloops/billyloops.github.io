@@ -1,7 +1,8 @@
-import { encode, validCode } from './engagement-schema.js?v=wave2';
+import { encode, validCode } from './engagement-schema.js?v=lesson2';
 
 // Keep blank for a local-only build. Only the operator can configure a collector.
-const COLLECTOR = '';
+const COLLECTOR = globalThis.location?.origin === 'https://billyloops.com'
+  ? 'https://billyloops-counts.billy-loops.workers.dev/event' : '';
 const DATA = 'billyloops.activity.v1';
 const PREF = 'billyloops.activity.preference.v1';
 const day = time => new Date(time).toISOString().slice(0, 10);
@@ -114,10 +115,17 @@ export function counter(env, url = COLLECTOR) {
 
 export function initEngagement() {
   const counts = counter(window);
+  function noteLink(event) {
+    if (event.defaultPrevented || event.button !== (event.type === 'click' ? 0 : 1)) return;
+    const link = event.target.closest?.('a[data-loophole]');
+    if (link) counts.track('lesson','loophole',link.dataset.loophole);
+  }
+  document.addEventListener('click',noteLink);
+  document.addEventListener('auxclick',noteLink);
   return {
     track: counts.track,
     async open() {
-      const { openStats } = await import('./engagement-view.js?v=wave2');
+      const { openStats } = await import('./engagement-view.js?v=lesson2');
       openStats(counts);
     },
   };
