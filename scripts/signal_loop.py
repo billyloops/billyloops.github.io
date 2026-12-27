@@ -65,30 +65,35 @@ INTERACTIVE_LABS = [
         "id": "llm",
         "name": "How LLMs Think",
         "url": "https://billyloops.com/#lab=llm",
+        "guide_url": "https://billyloops.com/labs/how-llms-think/",
         "focus": "Tokenization, 3-head + RGB Prism self-attention, Temp 0.20 vs 1.40 dual-decode fork, Top-P/entropy sampling, and PNG cards and 5-second landscape or portrait clips in supported browsers.",
     },
     {
         "id": "evolve",
         "name": "LiDAR Neuroevolution Lab",
         "url": "https://billyloops.com/#lab=evolve",
+        "guide_url": "https://billyloops.com/labs/neuroevolution/",
         "focus": "28 rovers evolving a 5->6->2 neural network from scratch using five LiDAR distance rays.",
     },
     {
         "id": "swarm",
         "name": "Decentralized Swarm Playground",
         "url": "https://billyloops.com/#lab=swarm",
+        "guide_url": "https://billyloops.com/labs/swarm/",
         "focus": "52 autonomous bots navigate user-drawn walls using local separation, alignment and goal pull. Try the weekly spacing challenge on the homepage.",
     },
     {
         "id": "slam",
         "name": "LiDAR Room Mapping & A* Lab",
         "url": "https://billyloops.com/#lab=slam",
+        "guide_url": "https://billyloops.com/labs/lidar-slam/",
         "focus": "56-ray occupancy grid mapping, frontier detection, and real-time A* path planning.",
     },
     {
         "id": "arm",
         "name": "Inverse Kinematics Arm Lab",
         "url": "https://billyloops.com/#lab=arm",
+        "guide_url": "https://billyloops.com/labs/robot-arm-ik/",
         "focus": "4-joint real-time inverse kinematics solver with obstacle avoidance and cube stacking.",
     },
 ]
@@ -663,6 +668,12 @@ def build_llms_txt(signal: dict, pulse: dict | None = None) -> str:
 
 ## Interactive AI Labs (Zero-Dependency Browser Experiments)
 {labs_lines}
+
+## Discovery Directories & Teacher Guides
+- **AI Games Arcade (13 Free Missions):** https://billyloops.com/games/
+- **Interactive AI & Robotics Lab Guides:** https://billyloops.com/labs/
+- **Teachers & Homeschool Sub Plans (0 Logins):** https://billyloops.com/teachers/
+- **24h AI Pulse Web Briefing:** https://billyloops.com/pulse/
 
 ## Machine Feeds & Connect
 - **X (Twitter):** https://x.com/billyloopsdev (@billyloopsdev)

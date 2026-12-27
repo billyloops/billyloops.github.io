@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LiDAR Room Mapping &amp; A* Pathfinding Lab — Interactive Browser SLAM | Billy Loops</title>
+  <meta name="description" content="See through a robot&#x27;s 56-ray LiDAR scanner as it builds an occupancy grid map from scratch, detects unexplored frontiers, and plans shortest A* routes." />
+  <link rel="canonical" href="https://billyloops.com/labs/lidar-slam/" />
+  <link rel="describedby" href="/llms.txt" type="text/plain" title="LLM Context" />
+  <link rel="alternate" href="/feed.json" type="application/feed+json" title="Billy Loops Live AI Feed" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://billyloops.com/labs/lidar-slam/" />
+  <meta property="og:title" content="LiDAR Room Mapping &amp; A* Pathfinding Lab — Interactive Browser SLAM | Billy Loops" />
+  <meta property="og:description" content="See through a robot&#x27;s 56-ray LiDAR scanner as it builds an occupancy grid map from scratch, detects unexplored frontiers, and plans shortest A* routes." />
+  <meta property="og:image" content="https://billyloops.com/assets/billy-loops-card.jpg" />
+  <meta property="og:image:alt" content="Billy Loops LiDAR Room Mapping and A-star pathfinding occupancy grid simulation." />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@billyloopsdev" />
+  <meta name="twitter:title" content="LiDAR Room Mapping &amp; A* Pathfinding Lab — Interactive Browser SLAM | Billy Loops" />
+  <meta name="twitter:description" content="See through a robot&#x27;s 56-ray LiDAR scanner as it builds an occupancy grid map from scratch, detects unexplored frontiers, and plans shortest A* routes." />
+  <meta name="twitter:image" content="https://billyloops.com/assets/billy-loops-card.jpg" />
+  <meta name="twitter:image:alt" content="Billy Loops LiDAR Room Mapping and A-star pathfinding occupancy grid simulation." />
+
+  <meta name="theme-color" content="#090b17" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/loop-icon.svg" />
+  <link rel="stylesheet" href="../../assets/guide-pages.css?v=tracka1" />
+  <style>:root { --accent: #54eabb; }</style>
+  <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "LearningResource",
+    "name": "LiDAR Room Mapping & A* Lab",
+    "url": "https://billyloops.com/labs/lidar-slam/",
+    "description": "See through a robot's 56-ray LiDAR scanner as it builds an occupancy grid map from scratch, detects unexplored frontiers, and plans shortest A* routes.",
+    "inLanguage": "en",
+    "learningResourceType": "Interactive Simulation",
+    "educationalUse": [
+      "Interactive Lab",
+      "Classroom Demonstration",
+      "Self-Directed Study"
+    ],
+    "isAccessibleForFree": true,
+    "author": {
+      "@type": "Person",
+      "name": "Billy Loops",
+      "url": "https://billyloops.com/"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Billy Loops",
+        "item": "https://billyloops.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Interactive AI Labs",
+        "item": "https://billyloops.com/labs/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "LiDAR Room Mapping & A* Lab",
+        "item": "https://billyloops.com/labs/lidar-slam/"
+      }
+    ]
+  }
+]
+  </script>
+  <script type="module" src="../../assets/guide-page.js?v=tracka1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap nav-bar">
+      <a class="brand-link" href="../../" aria-label="Billy Loops home">
+        <img src="../../assets/billy-loops.svg" alt="Billy Loops" width="148" height="26" />
+      </a>
+      <nav class="nav-links" aria-label="Guide directories">
+        <a href="../../games/">AI Games</a><a href="../../labs/" aria-current="page">Sim Labs</a><a href="../../teachers/">For Teachers</a><a href="../../pulse/">24h AI Pulse</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap crumbs" aria-label="Breadcrumb">
+      <a href="../../">Billy Loops</a>
+      <span aria-hidden="true">/</span>
+      <a href="../">Sim Labs</a>
+      <span aria-hidden="true">/</span>
+      <span>LiDAR Room Mapping &amp; A* Lab</span>
+    </div>
+
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">Robotics Mapping · Occupancy Grids &amp; A*</span>
+          <h1>LiDAR Mapping <em>&amp; A* Planner</em></h1>
+          <p class="lead">See through a robot&#x27;s 56-ray LiDAR scanner as it builds an occupancy grid map from scratch, detects unexplored frontiers, and plans shortest A* routes.</p>
+          <div class="meta-pills">
+            <span class="pill-tag">4 min experiment</span>
+            <span class="pill-tag">0 logins · 0 installs</span>
+            <span class="pill-tag">Runs 100% in browser</span>
+          </div>
+          <div class="actions">
+            <a class="btn primary" href="../../#lab=slam">▶ Open LiDAR &amp; A* Lab</a>
+            
+            <button type="button" class="btn" data-copy-url="https://billyloops.com/labs/lidar-slam/" data-status-id="copyStatus">Copy Share Link</button>
+          </div>
+          <div id="copyStatus" class="copy-status" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="stage-card">
+          <div class="stage-top">
+            <span><i class="stage-dot" aria-hidden="true"></i>Interactive Lab Preview</span>
+            <span>60 FPS Canvas · Zero Tracking</span>
+          </div>
+          <canvas
+            class="stage-canvas"
+            width="720"
+            height="400"
+            data-art-kind="lab"
+            data-art-id="3"
+            role="img"
+            aria-label="Billy Loops LiDAR Room Mapping and A-star pathfinding occupancy grid simulation."
+          ></canvas>
+          <p class="stage-caption">Live study: 56-ray LiDAR sweep updating free cells, walls, and real-time A* paths.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="tryHeading">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 id="tryHeading">Three Quick Experiments to Try</h2>
+            <p class="section-sub">Each mini-test takes under a minute inside the live browser sandbox—and saves locally in your Lab Notebook if you want to compare runs.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+        <article class="card">
+          <div>
+            <div class="card-kicker">01 · Fog of War to Map</div>
+            <h3>Sweep 56 Laser Rays Through Doorways</h3>
+            <p>Start in an unknown dark room and watch laser returns carve white free-space corridors and crisp wall cells into the occupancy grid.</p>
+          </div>
+          <div class="card-foot">
+            <a href="../../#lab=slam">Run in browser →</a>
+          </div>
+        </article>
+        <article class="card">
+          <div>
+            <div class="card-kicker">02 · Chase Frontiers</div>
+            <h3>Watch Autonomous Exploration Pick Targets</h3>
+            <p>Frontier cells sit on the border between known free floor and unknown darkness—giving the robot smart places to check next.</p>
+          </div>
+          <div class="card-foot">
+            <a href="../../#lab=slam">Run in browser →</a>
+          </div>
+        </article>
+        <article class="card">
+          <div>
+            <div class="card-kicker">03 · Block a Hallway Live</div>
+            <h3>Force Real-Time A* Re-Planning</h3>
+            <p>Drop a new wall across the planned path and watch A* immediately compute the next shortest collision-free route around it.</p>
+          </div>
+          <div class="card-foot">
+            <a href="../../#lab=slam">Run in browser →</a>
+          </div>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="howHeading">
+      <div class="wrap explainer-grid">
+        <div class="prose-box">
+          <h2 id="howHeading" style="font-size:clamp(22px,2.5vw,30px);margin-bottom:14px">How Robots Navigate Rooms They Have Never Seen</h2>
+          <p>Autonomous robots cannot use GPS indoors. Instead, they divide the floor into a grid of tiny squares: unknown, free, or occupied wall—updating each cell as 56 laser rays bounce back.</p>
+          <p>To move efficiently, the A* (A-star) algorithm combines distance traveled so far with an estimated straight-line distance to the goal, finding optimal detours in milliseconds.</p>
+          <ul>
+            <li><strong>Raycasting &amp; Occlusion:</strong> Why sensors cannot see around corners until the robot physically peeks past a doorway.</li>
+            <li><strong>Frontier Exploration:</strong> How a robot systematically clears a building without wandering in circles.</li>
+            <li><strong>A* Heuristic Search:</strong> Why A* explores far fewer dead-end tiles than blind breadth-first search.</li>
+          </ul>
+          <p style="margin-top:16px"><strong>Where you see this in real life:</strong> Powers robot vacuums mapping your living room, hospital delivery carts, planetary rovers, and self-driving vehicle obstacle grids.</p>
+        </div>
+
+        <aside class="teach-box" aria-labelledby="classHeading">
+          <div class="card-kicker">Classroom &amp; Homeschool Ready</div>
+          <h3 id="classHeading">45-Minute Discussion Prompt</h3>
+          <p>Compare human vision in a dark house with a flashlight to the robot&#x27;s 56-ray LiDAR grid. Why must the robot leave a safety buffer around wall cells when planning A* turns?</p>
+          <p style="font-size:13px;color:var(--muted)"><strong>Alignment:</strong> CSTA 3A-AP-15 / 3B-AP-10 (Graph Search &amp; Heuristics) · AI4K12 Big Idea 1 (Perception)</p>
+          <div class="actions">
+            <a class="btn primary" href="../../teachers/">Teacher Guides &amp; Free PDFs →</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" style="border-bottom:0" aria-labelledby="moreHeading">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="moreHeading">Keep Exploring</h2>
+        </div>
+        <div class="grid-3">
+          <a class="card" href="../neuroevolution/">
+            <div>
+              <div class="card-kicker">Evolutionary AI · Neural Controllers</div>
+              <h3>LiDAR Neuroevolution Lab</h3>
+              <p>Watch 28 autonomous rovers evolve a 5-to-6-to-2 neural network from random noise using five LiDAR distance rays, fitness selection, and mutation.</p>
+            </div>
+            <div class="card-foot"><span>Explore lab guide →</span></div>
+          </a>
+          <a class="card" href="../robot-arm-ik/">
+            <div>
+              <div class="card-kicker">Robotics Control · Inverse Kinematics</div>
+              <h3>Inverse Kinematics Arm Lab</h3>
+              <p>Control a 4-joint robotic arm in real time. Explore how inverse kinematics solves joint angles to reach targets, avoid obstacles, and stack cubes.</p>
+            </div>
+            <div class="card-foot"><span>Explore lab guide →</span></div>
+          </a>
+          <a class="card" href="../../games/">
+            <div>
+              <div class="card-kicker">15 Playable AI Games</div>
+              <h3>Billy Loops AI Arcade</h3>
+              <p>Try 3-minute guided missions on reward hacking, neural racing, diffusion art, and adversarial vision.</p>
+            </div>
+            <div class="card-foot"><span>Browse all games →</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-foot">
+    <div class="wrap foot-row">
+      <div>Billy Loops · Independent, ad-free interactive AI literacy &amp; browser experiments.</div>
+      <div class="foot-links">
+        <a href="../../">Daily Loop Home</a>
+        <a href="../../games/">All Games</a>
+        <a href="../../labs/">All Labs</a>
+        <a href="../../teachers/">Teachers &amp; Printables</a>
+        <a href="../../pulse/">24h AI Pulse</a>
+        <a href="https://x.com/billyloopsdev" target="_blank" rel="noopener noreferrer">@billyloopsdev ↗</a>
+        <a href="mailto:billy@billyloops.com">billy@billyloops.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

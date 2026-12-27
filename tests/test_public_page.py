@@ -45,11 +45,40 @@ class PublicPageTests(unittest.TestCase):
         links = [a["href"] for tag, a in self.page.tags if tag == "link" and a.get("rel") == "canonical"]
         self.assertEqual(links, [HOME])
         sitemap = ET.parse(ROOT / "sitemap.xml")
-        game = Page()
-        game.feed((ROOT / "games/wingman/index.html").read_text(encoding="utf-8"))
-        wingman = HOME + "games/wingman/"
-        self.assertEqual([a["href"] for t, a in game.tags if t == "link" and a.get("rel") == "canonical"], [wingman])
-        self.assertEqual([n.text for n in sitemap.findall(".//{*}loc")], [HOME, wingman, HOME + "games/loophole-bot/", HOME + "games/neural-racing/"])
+        locs = [n.text for n in sitemap.findall(".//{*}loc")]
+        self.assertEqual(locs[0], HOME)
+        self.assertEqual(len(locs), len(set(locs)))
+        for required in (
+            HOME,
+            HOME + "games/",
+            HOME + "games/wingman/",
+            HOME + "games/loophole-bot/",
+            HOME + "games/neural-racing/",
+            HOME + "labs/",
+            HOME + "labs/how-llms-think/",
+            HOME + "labs/swarm/",
+            HOME + "labs/neuroevolution/",
+            HOME + "labs/lidar-slam/",
+            HOME + "labs/robot-arm-ik/",
+            HOME + "teachers/",
+            HOME + "pulse/",
+        ):
+            self.assertIn(required, locs)
+        for loc in locs:
+            self.assertTrue(loc.startswith(HOME) and loc.endswith("/"), loc)
+            rel = loc[len(HOME):]
+            html_file = ROOT / rel / "index.html" if rel else ROOT / "index.html"
+            self.assertTrue(html_file.is_file(), f"Missing page for sitemap URL: {loc}")
+            sub = Page()
+            sub.feed(html_file.read_text(encoding="utf-8"))
+            canon = [a["href"] for t, a in sub.tags if t == "link" and a.get("rel") == "canonical"]
+            self.assertEqual(canon, [loc], f"Canonical mismatch in {html_file}")
+            sub_meta = {a.get("property", a.get("name")): a.get("content") for t, a in sub.tags if t == "meta"}
+            self.assertEqual(sub_meta.get("og:url"), loc, f"og:url mismatch in {html_file}")
+            self.assertTrue(sub_meta.get("description"), f"Missing meta description in {html_file}")
+            self.assertTrue(sub_meta.get("og:title"), f"Missing og:title in {html_file}")
+            self.assertTrue(sub_meta.get("og:image"), f"Missing og:image in {html_file}")
+            self.assert_local_file(sub_meta["og:image"])
         self.assertIn("Sitemap: " + HOME + "sitemap.xml", (ROOT / "robots.txt").read_text())
         self.assertEqual(self.meta["og:url"], HOME)
 

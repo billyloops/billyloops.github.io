@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fool the Hand — Free Shortcut Learning &amp; AI Bias Game | Billy Loops</title>
+  <meta name="description" content="Trick a robot sorter into making a mistake, see why its one-question decision tree took a lazy shortcut, and fix its training set with one counterexample." />
+  <link rel="canonical" href="https://billyloops.com/games/fool-the-hand/" />
+  <link rel="describedby" href="/llms.txt" type="text/plain" title="LLM Context" />
+  <link rel="alternate" href="/feed.json" type="application/feed+json" title="Billy Loops Live AI Feed" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://billyloops.com/games/fool-the-hand/" />
+  <meta property="og:title" content="Fool the Hand — Free Shortcut Learning &amp; AI Bias Game | Billy Loops" />
+  <meta property="og:description" content="Trick a robot sorter into making a mistake, see why its one-question decision tree took a lazy shortcut, and fix its training set with one counterexample." />
+  <meta property="og:image" content="https://billyloops.com/assets/hand-rest.webp" />
+  <meta property="og:image:alt" content="Fool the Hand — interactive AI literacy game on Billy Loops." />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@billyloopsdev" />
+  <meta name="twitter:title" content="Fool the Hand — Free Shortcut Learning &amp; AI Bias Game | Billy Loops" />
+  <meta name="twitter:description" content="Trick a robot sorter into making a mistake, see why its one-question decision tree took a lazy shortcut, and fix its training set with one counterexample." />
+  <meta name="twitter:image" content="https://billyloops.com/assets/hand-rest.webp" />
+  <meta name="twitter:image:alt" content="Fool the Hand — interactive AI literacy game on Billy Loops." />
+
+  <meta name="theme-color" content="#090b17" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/loop-icon.svg" />
+  <link rel="stylesheet" href="../../assets/guide-pages.css?v=tracka1" />
+  <style>:root { --accent: #78dfff; }</style>
+  <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "LearningResource",
+    "name": "Fool the Hand",
+    "url": "https://billyloops.com/games/fool-the-hand/",
+    "description": "Trick a robot sorter into making a mistake, see why its one-question decision tree took a lazy shortcut, and fix its training set with one counterexample.",
+    "inLanguage": "en",
+    "learningResourceType": "Educational Game",
+    "isAccessibleForFree": true,
+    "author": {
+      "@type": "Person",
+      "name": "Billy Loops",
+      "url": "https://billyloops.com/"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Billy Loops",
+        "item": "https://billyloops.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "AI Games Arcade",
+        "item": "https://billyloops.com/games/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Fool the Hand",
+        "item": "https://billyloops.com/games/fool-the-hand/"
+      }
+    ]
+  }
+]
+  </script>
+  <script type="module" src="../../assets/guide-page.js?v=tracka1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap nav-bar">
+      <a class="brand-link" href="../../" aria-label="Billy Loops home">
+        <img src="../../assets/billy-loops.svg" alt="Billy Loops" width="148" height="26" />
+      </a>
+      <nav class="nav-links" aria-label="Guide directories">
+        <a href="../../games/" aria-current="page">AI Games</a><a href="../../labs/">Sim Labs</a><a href="../../teachers/">For Teachers</a><a href="../../pulse/">24h AI Pulse</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap crumbs" aria-label="Breadcrumb">
+      <a href="../../">Billy Loops</a>
+      <span aria-hidden="true">/</span>
+      <a href="../">AI Games</a>
+      <span aria-hidden="true">/</span>
+      <span>Fool the Hand</span>
+    </div>
+
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">Mission #01 · Shortcut Learning · Decision Trees</span>
+          <h1>Fool the <em>Hand</em></h1>
+          <p class="lead">Trick a robot sorter into picking a lazy shortcut rule—then repair its decision tree with a single counterexample.</p>
+          <div class="meta-pills">
+            <span class="pill-tag">3 min · Play / Discover / Engineer</span>
+            <span class="pill-tag">0 sign-ups · Chromebook &amp; mobile ready</span>
+          </div>
+          <div class="actions">
+            <a class="btn primary" href="../../#mission=hand">▶ Play Free in Browser</a>
+            <button type="button" class="btn" data-copy-url="https://billyloops.com/games/fool-the-hand/" data-status-id="copyStatus">Copy Share Link</button>
+          </div>
+          <div id="copyStatus" class="copy-status" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="stage-card">
+          <div class="stage-top">
+            <span><i class="stage-dot" aria-hidden="true"></i>Mission #01 Live Preview</span>
+            <span>Play · Discover · Engineer</span>
+          </div>
+          <canvas
+            class="stage-canvas"
+            width="960"
+            height="420"
+            data-art-kind="mission"
+            data-art-id="hand"
+            role="img"
+            aria-label="Fool the Hand interactive preview illustration"
+          ></canvas>
+          <p class="stage-caption">Save your run inside the game to generate a custom 1200×1200 result card in your browser.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="modesHeading">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 id="modesHeading">How the 3-Stage Mission Works</h2>
+            <p class="section-sub">Every Billy Loops mission moves from hands-on play to peeking inside the model, then engineering a fix yourself.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+        <article class="card">
+          <div>
+            <div class="card-kicker">01 · Play</div>
+            <h3>Spot the Robot&#x27;s Lazy Rule</h3>
+            <p>Test parts on the conveyor and catch the exact combination where the robot confidently makes the wrong call.</p>
+          </div>
+          <div class="card-foot">
+            <a href="../../#mission=hand">Play Mission #01 →</a>
+          </div>
+        </article>
+        <article class="card">
+          <div>
+            <div class="card-kicker">02 · Discover</div>
+            <h3>Inspect the Tied Training Examples</h3>
+            <p>See why two sensor features tied on the small starter dataset—causing the classifier to latch onto color instead of damage.</p>
+          </div>
+          <div class="card-foot">
+            <a href="../../#mission=hand">Play Mission #01 →</a>
+          </div>
+        </article>
+        <article class="card">
+          <div>
+            <div class="card-kicker">03 · Engineer</div>
+            <h3>Fix the Model With One Counterexample</h3>
+            <p>Add the single missing training example that breaks the tie and teaches the sorter the real rule.</p>
+          </div>
+          <div class="card-foot">
+            <a href="../../#mission=hand">Play Mission #01 →</a>
+          </div>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="conceptHeading">
+      <div class="wrap explainer-grid">
+        <div class="prose-box">
+          <h2 id="conceptHeading" style="font-size:clamp(22px,2.5vw,30px);margin-bottom:14px">Shortcut Learning (Clever Hans Effect in AI)</h2>
+          <p>Machine learning models always look for the easiest pattern that separates their training examples. If every broken item in training happens to be red, a simple model will just reject red items—failing the moment a broken blue item arrives.</p>
+          <p><strong>Where this shows up in everyday life:</strong> Medical X-ray models have famously cheated by reading hospital ruler marks in the corner of scans instead of actual illness—until researchers balanced the training data.</p>
+        </div>
+
+        <aside class="teach-box" aria-labelledby="promptHeading">
+          <div class="card-kicker">Family &amp; Classroom Spark</div>
+          <h3 id="promptHeading">Ask After Playing</h3>
+          <p>Why wasn&#x27;t adding ten more examples of what the robot ALREADY knew as helpful as adding one counterexample that broke its shortcut?</p>
+          <div class="actions">
+            <a class="btn primary" href="../../teachers/">Free Printable Warm-Ups &amp; Sub Plans →</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" style="border-bottom:0" aria-labelledby="nextHeading">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="nextHeading">Next Missions to Play</h2>
+        </div>
+        <div class="grid-3">
+          <a class="card" href="../sketch-sense/">
+            <div>
+              <div class="card-kicker">Mission #03 · Computer Vision · Neural Layers</div>
+              <h3>Sketch Sense</h3>
+              <p>Draw shapes live while a 16×16 ReLU neural network scores six guesses—then switch off individual hidden neurons to flip its answer.</p>
+            </div>
+            <div class="card-foot"><span>Open mission guide →</span></div>
+          </a>
+          <a class="card" href="../loophole-bot/">
+            <div>
+              <div class="card-kicker">Mission #07 · Free PDF Warm-Up</div>
+              <h3>Loophole Bot with Lumi</h3>
+              <p>Play the guided reward-hacking puzzle and download Lumi's free 2-page printable sheet.</p>
+            </div>
+            <div class="card-foot"><span>Play &amp; get free PDF →</span></div>
+          </a>
+          <a class="card" href="../neural-racing/">
+            <div>
+              <div class="card-kicker">Mission #02 · Free Worksheet</div>
+              <h3>Neural Racing</h3>
+              <p>Test an oval-trained AI driver on unseen S-curves and grab the 2-page track worksheet.</p>
+            </div>
+            <div class="card-foot"><span>Race &amp; get free PDF →</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-foot">
+    <div class="wrap foot-row">
+      <div>Billy Loops · Independent, ad-free interactive AI literacy &amp; browser experiments.</div>
+      <div class="foot-links">
+        <a href="../../">Daily Loop Home</a>
+        <a href="../../games/">All Games</a>
+        <a href="../../labs/">All Labs</a>
+        <a href="../../teachers/">Teachers &amp; Printables</a>
+        <a href="../../pulse/">24h AI Pulse</a>
+        <a href="https://x.com/billyloopsdev" target="_blank" rel="noopener noreferrer">@billyloopsdev ↗</a>
+        <a href="mailto:billy@billyloops.com">billy@billyloops.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

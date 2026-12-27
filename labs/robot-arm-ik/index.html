@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Inverse Kinematics Robot Arm Lab — Interactive 4-Joint IK Simulator | Billy Loops</title>
+  <meta name="description" content="Control a 4-joint robotic arm in real time. Explore how inverse kinematics solves joint angles to reach targets, avoid obstacles, and stack cubes." />
+  <link rel="canonical" href="https://billyloops.com/labs/robot-arm-ik/" />
+  <link rel="describedby" href="/llms.txt" type="text/plain" title="LLM Context" />
+  <link rel="alternate" href="/feed.json" type="application/feed+json" title="Billy Loops Live AI Feed" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://billyloops.com/labs/robot-arm-ik/" />
+  <meta property="og:title" content="Inverse Kinematics Robot Arm Lab — Interactive 4-Joint IK Simulator | Billy Loops" />
+  <meta property="og:description" content="Control a 4-joint robotic arm in real time. Explore how inverse kinematics solves joint angles to reach targets, avoid obstacles, and stack cubes." />
+  <meta property="og:image" content="https://billyloops.com/assets/hero-poster.jpg" />
+  <meta property="og:image:alt" content="Billy Loops 4-joint Inverse Kinematics Robot Arm simulation reaching for a target cube." />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@billyloopsdev" />
+  <meta name="twitter:title" content="Inverse Kinematics Robot Arm Lab — Interactive 4-Joint IK Simulator | Billy Loops" />
+  <meta name="twitter:description" content="Control a 4-joint robotic arm in real time. Explore how inverse kinematics solves joint angles to reach targets, avoid obstacles, and stack cubes." />
+  <meta name="twitter:image" content="https://billyloops.com/assets/hero-poster.jpg" />
+  <meta name="twitter:image:alt" content="Billy Loops 4-joint Inverse Kinematics Robot Arm simulation reaching for a target cube." />
+
+  <meta name="theme-color" content="#090b17" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/loop-icon.svg" />
+  <link rel="stylesheet" href="../../assets/guide-pages.css?v=tracka1" />
+  <style>:root { --accent: #ff9465; }</style>
+  <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "LearningResource",
+    "name": "Inverse Kinematics Arm Lab",
+    "url": "https://billyloops.com/labs/robot-arm-ik/",
+    "description": "Control a 4-joint robotic arm in real time. Explore how inverse kinematics solves joint angles to reach targets, avoid obstacles, and stack cubes.",
+    "inLanguage": "en",
+    "learningResourceType": "Interactive Simulation",
+    "educationalUse": [
+      "Interactive Lab",
+      "Classroom Demonstration",
+      "Self-Directed Study"
+    ],
+    "isAccessibleForFree": true,
+    "author": {
+      "@type": "Person",
+      "name": "Billy Loops",
+      "url": "https://billyloops.com/"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Billy Loops",
+        "item": "https://billyloops.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Interactive AI Labs",
+        "item": "https://billyloops.com/labs/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Inverse Kinematics Arm Lab",
+        "item": "https://billyloops.com/labs/robot-arm-ik/"
+      }
+    ]
+  }
+]
+  </script>
+  <script type="module" src="../../assets/guide-page.js?v=tracka1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap nav-bar">
+      <a class="brand-link" href="../../" aria-label="Billy Loops home">
+        <img src="../../assets/billy-loops.svg" alt="Billy Loops" width="148" height="26" />
+      </a>
+      <nav class="nav-links" aria-label="Guide directories">
+        <a href="../../games/">AI Games</a><a href="../../labs/" aria-current="page">Sim Labs</a><a href="../../teachers/">For Teachers</a><a href="../../pulse/">24h AI Pulse</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap crumbs" aria-label="Breadcrumb">
+      <a href="../../">Billy Loops</a>
+      <span aria-hidden="true">/</span>
+      <a href="../">Sim Labs</a>
+      <span aria-hidden="true">/</span>
+      <span>Inverse Kinematics Arm Lab</span>
+    </div>
+
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">Robotics Control · Inverse Kinematics</span>
+          <h1>Robot Arm <em>Inverse Kinematics</em></h1>
+          <p class="lead">Control a 4-joint robotic arm in real time. Explore how inverse kinematics solves joint angles to reach targets, avoid obstacles, and stack cubes.</p>
+          <div class="meta-pills">
+            <span class="pill-tag">4 min experiment</span>
+            <span class="pill-tag">0 logins · 0 installs</span>
+            <span class="pill-tag">Runs 100% in browser</span>
+          </div>
+          <div class="actions">
+            <a class="btn primary" href="../../#lab=arm">▶ Open 4-Joint Robot Arm Lab</a>
+            
+            <button type="button" class="btn" data-copy-url="https://billyloops.com/labs/robot-arm-ik/" data-status-id="copyStatus">Copy Share Link</button>
+          </div>
+          <div id="copyStatus" class="copy-status" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="stage-card">
+          <div class="stage-top">
+            <span><i class="stage-dot" aria-hidden="true"></i>Interactive Lab Preview</span>
+            <span>60 FPS Canvas · Zero Tracking</span>
+          </div>
+          <canvas
+            class="stage-canvas"
+            width="720"
+            height="400"
+            data-art-kind="lab"
+            data-art-id="4"
+            role="img"
+            aria-label="Billy Loops 4-joint Inverse Kinematics Robot Arm simulation reaching for a target cube."
+          ></canvas>
+          <p class="stage-caption">Live study: 4-hinge kinematic chain solving joint angles for a target grip pose.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="tryHeading">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 id="tryHeading">Three Quick Experiments to Try</h2>
+            <p class="section-sub">Each mini-test takes under a minute inside the live browser sandbox—and saves locally in your Lab Notebook if you want to compare runs.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+        <article class="card">
+          <div>
+            <div class="card-kicker">01 · Drag the Target</div>
+            <h3>Watch Four Hinges Solve Together</h3>
+            <p>Move the target point anywhere in the workspace and see shoulder, elbow, forearm, and wrist angles update smoothly at 60 FPS.</p>
+          </div>
+          <div class="card-foot">
+            <a href="../../#lab=arm">Run in browser →</a>
+          </div>
+        </article>
+        <article class="card">
+          <div>
+            <div class="card-kicker">02 · Find the Reach Limit</div>
+            <h3>Test Workspace Boundaries &amp; Singularities</h3>
+            <p>Pull the target beyond the arm&#x27;s total link length or tucked tight against its base to spot mechanical dead zones.</p>
+          </div>
+          <div class="card-foot">
+            <a href="../../#lab=arm">Run in browser →</a>
+          </div>
+        </article>
+        <article class="card">
+          <div>
+            <div class="card-kicker">03 · Stack Around Obstacles</div>
+            <h3>Pick, Clear Barriers &amp; Place Cubes</h3>
+            <p>Coordinate reach trajectory and wrist posture so the gripper picks up cubes cleanly without elbow collisions.</p>
+          </div>
+          <div class="card-foot">
+            <a href="../../#lab=arm">Run in browser →</a>
+          </div>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="howHeading">
+      <div class="wrap explainer-grid">
+        <div class="prose-box">
+          <h2 id="howHeading" style="font-size:clamp(22px,2.5vw,30px);margin-bottom:14px">Forward vs. Inverse Kinematics in Plain English</h2>
+          <p>Forward kinematics is easy math: if you know all four motor angles, simple trigonometry tells you where the claw ends up. Real robots face the opposite problem—you know where the cube sits, and need the motor angles that put the claw there.</p>
+          <p>Because four joints offer multiple ways to touch the same point (elbow-up vs. elbow-down), an inverse kinematics (IK) solver iteratively nudges every hinge toward the goal while respecting joint limits and obstacles.</p>
+          <ul>
+            <li><strong>Degrees of Freedom (4-DOF):</strong> Why extra joints let an arm reach around an obstacle instead of getting blocked.</li>
+            <li><strong>Kinematic Workspace:</strong> The exact dome of reachable points defined by link lengths and hinge stops.</li>
+            <li><strong>Smooth Convergence:</strong> How iterative solvers prevent violent jerky motor swings.</li>
+          </ul>
+          <p style="margin-top:16px"><strong>Where you see this in real life:</strong> Used every millisecond inside surgical robots, factory assembly arms, prosthetic limbs, and 3D character animation rigs.</p>
+        </div>
+
+        <aside class="teach-box" aria-labelledby="classHeading">
+          <div class="card-kicker">Classroom &amp; Homeschool Ready</div>
+          <h3 id="classHeading">45-Minute Discussion Prompt</h3>
+          <p>Hold your own shoulder still and touch the same spot on your desk with your elbow high versus elbow low. How does a robot arm choose which posture is safer near an obstacle?</p>
+          <p style="font-size:13px;color:var(--muted)"><strong>Alignment:</strong> NGSS HS-ETS1-2 (Engineering Constraints) · CSTA 3A-CS-02 · Robotics &amp; Physical Computing</p>
+          <div class="actions">
+            <a class="btn primary" href="../../teachers/">Teacher Guides &amp; Free PDFs →</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" style="border-bottom:0" aria-labelledby="moreHeading">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="moreHeading">Keep Exploring</h2>
+        </div>
+        <div class="grid-3">
+          <a class="card" href="../lidar-slam/">
+            <div>
+              <div class="card-kicker">Robotics Mapping · Occupancy Grids &amp; A*</div>
+              <h3>LiDAR Room Mapping &amp; A* Lab</h3>
+              <p>See through a robot&#x27;s 56-ray LiDAR scanner as it builds an occupancy grid map from scratch, detects unexplored frontiers, and plans shortest A* routes.</p>
+            </div>
+            <div class="card-foot"><span>Explore lab guide →</span></div>
+          </a>
+          <a class="card" href="../how-llms-think/">
+            <div>
+              <div class="card-kicker">Language Models · Attention &amp; Sampling</div>
+              <h3>How LLMs Think</h3>
+              <p>Explore how large language models tokenize text, connect words across 3 self-attention heads, and pick the next token using Temperature, Top-P, and Shannon entropy.</p>
+            </div>
+            <div class="card-foot"><span>Explore lab guide →</span></div>
+          </a>
+          <a class="card" href="../../games/">
+            <div>
+              <div class="card-kicker">15 Playable AI Games</div>
+              <h3>Billy Loops AI Arcade</h3>
+              <p>Try 3-minute guided missions on reward hacking, neural racing, diffusion art, and adversarial vision.</p>
+            </div>
+            <div class="card-foot"><span>Browse all games →</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-foot">
+    <div class="wrap foot-row">
+      <div>Billy Loops · Independent, ad-free interactive AI literacy &amp; browser experiments.</div>
+      <div class="foot-links">
+        <a href="../../">Daily Loop Home</a>
+        <a href="../../games/">All Games</a>
+        <a href="../../labs/">All Labs</a>
+        <a href="../../teachers/">Teachers &amp; Printables</a>
+        <a href="../../pulse/">24h AI Pulse</a>
+        <a href="https://x.com/billyloopsdev" target="_blank" rel="noopener noreferrer">@billyloopsdev ↗</a>
+        <a href="mailto:billy@billyloops.com">billy@billyloops.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
