@@ -1,5 +1,5 @@
 import { initEngagement } from './engagement.js?v=lesson2';
-import { initMissions, readMission } from './missions.js?v=cards1';
+import { initMissions, readMission } from './missions.js?v=guide1';
 import { initStudio } from './studio.js?v=perf1';
 import { initEverydayLoop } from './everyday-loop.js?v=cards1';
 import { initTrustTrail } from './trust-trail.js?v=1';
