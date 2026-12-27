@@ -1216,8 +1216,9 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
   });
   shareRealBtn?.addEventListener('click', async () => {
     if (!activeRealChallenge || !realSolved) return;
-    const text = challengeShareText(activeRealChallenge, realWon, dailyMode === activeRealChallenge.type);
-    notify((await copyText(text)) ? 'Score copied to clipboard!' : text);
+    const photo=activeRealChallenge,won=realWon;
+    const {showResult}=await import('./scorecard.js?v=1');
+    if(realSolved && activeRealChallenge===photo)showResult({id:'real',won});
   });
 
   // Engine 2: Hallucination Hunter

@@ -2,14 +2,14 @@ import { copyText } from './clipboard.js';
 import { ensureStyles } from './lazy-css.js?v=perf1';
 
 const catalog = {
-  loophole: { title: 'Loophole Bot', tone: 4, next: 'sculptor', styles: ['assets/wave.css?v=2'], load: () => import('./loophole.js?v=character2') },
+  loophole: { title: 'Loophole Bot', tone: 4, next: 'sculptor', styles: ['assets/wave.css?v=2'], load: () => import('./loophole.js?v=cards1') },
   sculptor: { title: 'Static Sculptor', tone: 3, next: 'pixel', styles: ['assets/wave.css?v=2'], load: () => import('./sculptor.js?v=1') },
   pixel: { title: 'Pixel Sabotage', tone: 1, next: 'mountain', styles: ['assets/wave.css?v=2'], load: () => import('./pixel.js?v=2') },
   mountain: { title: 'Blind Mountain', tone: 1, next: 'compass', styles: ['assets/wave.css?v=2', 'assets/wave-two.css?v=1'], load: () => import('./mountain.js?v=1') },
   compass: { title: 'Vector Compass', tone: 3, next: 'forger', styles: ['assets/wave.css?v=2', 'assets/wave-two.css?v=1'], load: () => import('./compass.js?v=1') },
   forger: { title: 'Forger vs. Detective', tone: 2, next: 'hand', styles: ['assets/wave.css?v=2', 'assets/wave-two.css?v=1'], load: () => import('./forger.js?v=1') },
   hand: { title: 'Fool the Hand', tone: 1, next: 'racing', styles: ['assets/sorter.css?v=1'], load: () => import('./sorter.js?v=character2') },
-  racing: { title: 'Neural Racing', tone: 2, next: 'sketch', styles: ['assets/racing.css?v=1'], load: () => import('./racing.js?v=3') },
+  racing: { title: 'Neural Racing', tone: 2, next: 'sketch', styles: ['assets/racing.css?v=1'], load: () => import('./racing.js?v=cards1') },
   sketch: { title: 'Sketch Sense', tone: 3, next: 'walk', styles: ['assets/sketch.css?v=1'], load: () => import('./sketch.js?v=character2') },
   walk: { title: 'Teach Billy to Walk', tone: 4, next: 'playground', styles: ['assets/walk.css?v=1'], load: () => import('./walk.js?v=character2') },
   playground: { title: 'AI Playground', tone: 1, next: 'duel', styles: ['assets/playground.css?v=1'], load: () => import('./playground.js?v=1') },
@@ -199,7 +199,11 @@ export function initMissions({motion, sound, effect = () => {}, toggleSound, onC
       if (ticket !== generation || !dialog.open) return;
       root.replaceChildren();
       mission = module.mount(root, {
-        motion, save, complete, effect, sound: () => sound(details.tone),
+        motion, save, complete, effect,
+        result: async data => {
+          const {showResult}=await import('./scorecard.js?v=1');
+          if(ticket===generation && dialog.open)showResult({...data,id:name},action=>track('share',name,action));
+        }, sound: () => sound(details.tone),
         go: mode => select(mode, true),
         next: () => start(details.next, source),
         full() {

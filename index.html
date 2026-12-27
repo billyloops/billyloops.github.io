@@ -56,10 +56,10 @@
     <link rel="icon" type="image/svg+xml" href="assets/loop-icon.svg" />
     <meta name="theme-color" content="#0b0d12" />
     <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="modulepreload" href="assets/main.js?v=lesson2" />
+    <link rel="modulepreload" href="assets/main.js?v=cards1" />
     <link rel="modulepreload" href="assets/studio.js?v=perf1" />
-    <link rel="modulepreload" href="assets/everyday-loop.js?v=photos1" />
-    <link rel="modulepreload" href="assets/missions.js?v=perf1" />
+    <link rel="modulepreload" href="assets/everyday-loop.js?v=cards1" />
+    <link rel="modulepreload" href="assets/missions.js?v=cards1" />
     <link rel="modulepreload" href="assets/score.js?v=wave2" />
 
     <!-- Critical above-the-fold styles (3 blocking requests vs 32 previously) -->
@@ -80,6 +80,7 @@
     <link rel="stylesheet" href="assets/everyday-loop.css?v=photos1" />
     <link rel="stylesheet" href="assets/echo-tide.css?v=ux1" />
     <link rel="stylesheet" href="assets/trust-trail.css?v=1" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="assets/scorecard.css?v=1" media="print" onload="this.media='all'" />
   </head>
   <body class="el-rebrand">
     <svg aria-hidden="true" width="0" height="0" style="position: absolute">
@@ -456,7 +457,7 @@
 
               <p id="photoSource" class="el-photo-source" hidden></p>
               <div id="realOrAiActions" class="el-action-row" hidden>
-                <button id="shareRealOrAiBtn" type="button" class="el-btn el-btn-emerald">📋 Share Result</button>
+                <button id="shareRealOrAiBtn" type="button" class="el-btn el-btn-emerald">Share result</button>
                 <button id="resetRealOrAiBtn" type="button" class="el-btn">↻ Try Again</button>
                 <a class="el-btn el-btn-cyan" href="#trust-trail">Try the 2-minute trail</a>
               </div>
@@ -2241,6 +2242,6 @@
     </dialog>
 
     <div id="toast" role="status" aria-live="polite" class="toast"></div>
-    <script type="module" src="assets/main.js?v=lesson2"></script>
+    <script type="module" src="assets/main.js?v=cards1"></script>
   </body>
 </html>

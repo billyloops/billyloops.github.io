@@ -66,7 +66,10 @@ function play(once,guess){
     for(;index<path.length;index++)draw();
     if(won){
       if(once)stats.track("lesson","loophole","finish");
-      prompt('03 / 03 · Compare','Flag reached!', 'I collected one coin and reached the flag in '+(path.length-1)+' steps for '+last.score+' points. A return trip now costs 2 points. You fixed the incentive without moving the flag.',[['Play the full game ↗','../../#mission=loophole']]);
+      prompt('03 / 03 · Compare','Flag reached!', 'I collected one coin and reached the flag in '+(path.length-1)+' steps for '+last.score+' points. A return trip now costs 2 points. You fixed the incentive without moving the flag.',[['Share result', async()=>{
+        const {showResult}=await import('../../assets/scorecard.js?v=1');
+        if(get('ask').textContent==='Flag reached!')showResult({id:'loophole',won:true,guided:true,points:last.score,steps:path.length-1},action=>stats.track('share','loophole',action));
+      }],['Play the full game ↗','../../#mission=loophole']]);
     }else{
       prompt('02 / 03 · Fix the rule',guess==='coin'?'You called it!':'I skipped the flag!', 'Each round trip earns 10 points and costs 2. I can gain 8 points over and over. Make the coin pay just once and train me again.',[['Pay once & retrain',()=>play(true)]]);
     }
