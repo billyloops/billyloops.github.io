@@ -1,7 +1,8 @@
-import { encode, validCode } from './engagement-schema.js?v=lesson1';
+import { encode, validCode } from './engagement-schema.js?v=lesson2';
 
 // Keep blank for a local-only build. Only the operator can configure a collector.
-const COLLECTOR = '';
+const COLLECTOR = globalThis.location?.origin === 'https://billyloops.com'
+  ? 'https://billyloops-counts.billy-loops.workers.dev/event' : '';
 const DATA = 'billyloops.activity.v1';
 const PREF = 'billyloops.activity.preference.v1';
 const day = time => new Date(time).toISOString().slice(0, 10);
@@ -124,7 +125,7 @@ export function initEngagement() {
   return {
     track: counts.track,
     async open() {
-      const { openStats } = await import('./engagement-view.js?v=lesson1');
+      const { openStats } = await import('./engagement-view.js?v=lesson2');
       openStats(counts);
     },
   };

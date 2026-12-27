@@ -1,6 +1,6 @@
 # Billy Loops play stats
 
-**Default build** — Open **Menu & settings → Play stats & privacy** or search for “stats” in the command palette. The dashboard and JSON export cover the current browser only. No requests leave the page for analytics. No account or external service is required.
+**By default** — Open **Menu & settings → Play stats & privacy** or search for “stats” in the command palette. The dashboard and JSON export cover the current browser only. Analytics requests require a separate opt-in on billyloops.com. No account or external service is required.
 
 ## Using the numbers
 
@@ -17,7 +17,7 @@ The local store keeps a minute for visit boundaries and fixed counters for up to
 
 ## Optional site report
 
-The Worker and D1 schema are staged only. The static site works without them. Keep the endpoint blank until deployment, privacy disclosure and service limits have been reviewed and approved. A browser must separately opt in before the first event is sent. Existing local counts are never uploaded. Participation is voluntary and an opt-in can occur midway through a visit, so the report describes participating actions only. The report uses a rolling 30-day UTC window and has no visitor-level records.
+Only the production origin offers site contributions. The example configuration defaults to disabled. A browser must separately opt in before the first event is sent. Existing local counts are never uploaded. Participation is voluntary and an opt-in can occur midway through a visit, so the report describes participating actions only. The report uses a rolling 30-day UTC window and has no visitor-level records.
 
 1. Use the existing Billy Loops databases. Keep the two Wrangler environment bindings separate and any actual IDs outside Git. Leave the site endpoint blank until launch. Use a dry run before deploying an environment.
 2. Test only with synthetic actions from https://billyloops-preview.invalid against staging. Production ingestion defaults to disabled. Never bind both databases to the same Worker.

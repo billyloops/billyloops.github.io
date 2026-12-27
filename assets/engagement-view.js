@@ -1,4 +1,4 @@
-import { missions, labs, stages, channels, loopholeTotals, summarize } from './engagement-schema.js?v=lesson1';
+import { missions, labs, stages, channels, loopholeTotals, summarize } from './engagement-schema.js?v=lesson2';
 
 const style = `
 #playStats {color:#f0f5ff;background:radial-gradient(ellipse at 85% 0%,#162857,transparent 42%),#0a101e;
@@ -88,7 +88,7 @@ export function openStats(counter) {
       No drawings, prompts, scores or player IDs.</p>` +
       (collector && opt && !temporary ?
         `<label><input type="checkbox" data-out ${setting==='share'?'checked':''}>Contribute future actions to site totals</label>
-        <p>Each action sends its category, activity, stage, lesson action or share type and width group to <span></span>. The host receives standard network information including your IP address. Turning this off stops future contributions.</p>` :
+        <p>Each action sends its category, activity, stage, lesson action or share type and width group to <span></span>. Cloudflare receives your IP address as part of the request. Billy Loops keeps daily totals for 30 days. Earlier actions stay here. Turning this off stops future contributions.</p>` :
         '<p>These stats stay on this device.</p>');
     if (get('[data-out]')) controls.querySelector('span').textContent = new URL(collector).hostname;
     get('[data-export]').disabled = !Object.keys(days).length;
