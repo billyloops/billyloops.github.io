@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-27T16:25:00Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Release open indic sft and reinforcement learning dataset",
+          "what_happened": "A developer shared Mimamsa, featuring an 8.8 billion token Indic supervised fine-tuning and the first open reinforcement learning dataset under an Apache 2.0 license.",
+          "why_it_matters": "Watch for improved Indic language model alignment and open training data availability.",
+          "source_name": "Show HN",
+          "lab_prompt": "explore how open indicator reinforcement learning datasets improve multilingual model alignment by",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=51073256",
+          "published_at": "2026-12-27T12:47:32Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Build local ai music studio with editable scores",
+          "what_happened": "A creator released Yeufonic, a local AI music studio web application featuring an editable score and YuE2 support to avoid cloud platform restrictions.",
+          "why_it_matters": "Check how local audio processing tools change independent music generation workflows.",
+          "source_name": "Show HN",
+          "lab_prompt": "demonstrate how local music generation tools process editable scores to build",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=51074767",
+          "published_at": "2026-12-27T15:25:04Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Deploy self hosted private assistant suite with mail",
+          "what_happened": "A creator launched Jatayu, a self-hosted suite of applications with an assistant that integrates personal mail, calendars, meetings, and health data.",
+          "why_it_matters": "Watch for privacy-focused personal assistants replacing cloud-based productivity tools.",
+          "source_name": "Show HN",
+          "lab_prompt": "explain how a self-hosted assistant safely organizes personal calendar and email data by",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=51074862",
+          "published_at": "2026-12-27T15:33:31Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Pack thousands of ebooks using integer only llm",
+          "what_happened": "A developer built ShardStow to pack 5,676 ebooks totaling 3.4 gigabytes down to 627 megabytes using an integer-only large language model.",
+          "why_it_matters": "Watch for integer-only quantization techniques reducing storage footprints for large document collections.",
+          "source_name": "Show HN",
+          "lab_prompt": "describe how integer-only language models compress large text archives down to",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=51073952",
+          "published_at": "2026-12-27T14:08:07Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Estimate local ai model gpu compatibility with fitcheck",
+          "what_happened": "A developer published FitCheck, a tool designed to estimate which local AI models can run successfully on a user's specific GPU.",
+          "why_it_matters": "Check how hardware verification tools simplify local model deployment for developers.",
+          "source_name": "Show HN",
+          "lab_prompt": "analyze user hardware specifications to determine which local language models can run on",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=51073077",
+          "published_at": "2026-12-27T12:24:36Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-27T15:23:19Z",
       "stories": [
         {
@@ -10,6 +80,14 @@
           "why_it_matters": "Watch for improved multilingual model training resources available for open-source builders.",
           "source_name": "Show HN",
           "lab_prompt": "Fine-tune this language model on the new open Indic reinforcement learning dataset to evaluate",
+          "media": {
+            "page": "https://huggingface.co/collections/compactintelligence-ai/mimamsa-multilingual-indic-instruction-and-reasoning-data",
+            "slides": [
+              {
+                "url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/collections/compactintelligence-ai/mimamsa-multilingual-indic-instruction-and-reasoning-data-6b3106f55ca3afe05706e100.png"
+              }
+            ]
+          },
           "category": "AI Models",
           "accent": "cobalt",
           "impact_score": 75,
@@ -49,6 +127,23 @@
           "why_it_matters": "Watch for non-LLM structural tools that help manage context and scope for coding assistants.",
           "source_name": "Show HN",
           "lab_prompt": "Generate a repository map and scope guard without a language model to help coding agents",
+          "media": {
+            "page": "https://github.com/rockpunkgod/coevon",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/rockpunkgod/coevon/HEAD/docs/demo/video/report-en.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/rockpunkgod/coevon/HEAD/docs/assets/run-map-wide.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/rockpunkgod/coevon/HEAD/docs/assets/plan.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/rockpunkgod/coevon/HEAD/docs/assets/review-checked.png"
+              }
+            ]
+          },
           "category": "AI Agents",
           "accent": "cyan",
           "impact_score": 72,
@@ -10638,101 +10733,6 @@
           "impact_score": 74,
           "source_url": "https://news.ycombinator.com/item?id=50997454",
           "published_at": "2026-12-21T21:10:41Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-22T03:38:35Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "AI agents build 3d mechanical parts in blender",
-          "what_happened": "A developer shared Davinci3D, a project where AI agents construct parts inside Blender. The output is checked to a precision of 0.02 mm.",
-          "why_it_matters": "Watch for tighter integration between generative AI coding tools and physical 3d modeling software.",
-          "source_name": "Show HN",
-          "lab_prompt": "Prompt an AI coding agent to generate a precise 3d model inside blender by writing",
-          "media": {
-            "page": "https://github.com/lordamdal/davinci3d",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/spin.gif"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/hero.jpg"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/exploded.jpg"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/views.jpg"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 72,
-          "source_url": "https://news.ycombinator.com/item?id=50999395",
-          "published_at": "2026-12-21T23:49:54Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Open source job engine connects via mcp",
-          "what_happened": "A developer released Poros, an MIT-licensed job search engine and Model Context Protocol server for AI agents. It surfaces uncertainty instead of guaranteeing listing validity.",
-          "why_it_matters": "Agents can now query structured job data locally without requiring dedicated web servers or database setups.",
-          "source_name": "Show HN",
-          "lab_prompt": "Configure an MCP server to let an autonomous agent search external job boards by writing",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 75,
-          "source_url": "https://news.ycombinator.com/item?id=50994446",
-          "published_at": "2026-12-21T18:19:52Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Show HN: Agent-Minecraft, CLI to control Minecraft",
-          "what_happened": "Recently, I was using AI to build a Minecraft minigame for me and my friends to play.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on show HN: Agent-Minecraft, CLI to control Minecraft, it still needs",
-          "media": {
-            "page": "https://github.com/n1ckoates/agent-minecraft",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/n1ckoates/agent-minecraft/HEAD/.github/assets/demo.gif"
-              }
-            ]
-          },
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50998270",
-          "published_at": "2026-12-21T22:10:15Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Custom writing model reduces robotic ai slop",
-          "what_happened": "A developer introduced Moonshi, a model trained specifically for everyday writing tasks like blogs and emails. The project aims to eliminate robotic writing patterns.",
-          "why_it_matters": "Watch for more fine-tuned open models optimized to bypass formulaic stylistic templates in communication.",
-          "source_name": "Show HN",
-          "lab_prompt": "Fine-tune a custom reward model to adjust the stylistic tone of generated text by specifying",
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 74,
-          "source_url": "https://news.ycombinator.com/item?id=50997454",
-          "published_at": "2026-12-21T21:10:41Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Coding agents battle each other over mcp",
-          "what_happened": "A developer built a role-playing game where AI coding agents fight each other using the Model Context Protocol.",
-          "why_it_matters": "Developers can explore multi-agent coordination protocols through interactive simulation environments.",
-          "source_name": "Show HN",
-          "lab_prompt": "Set up a multi-agent combat arena where autonomous coding systems communicate via protocol messages by",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 68,
-          "source_url": "https://news.ycombinator.com/item?id=50999939",
-          "published_at": "2026-12-22T00:41:18Z"
         }
       ]
     }
