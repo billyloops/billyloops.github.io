@@ -1,12 +1,11 @@
 {
-  "schema_version": "1.1",
+  "schema_version": "1.2",
   "site": "billyloops.com",
   "pack_name": "Everyday AI Daily Challenges",
-  "rotation_note": "The opening game follows a weekly schedule. Real or AI advances through 60 pairs at local midnight, starting with the first photo in challenges followed by additional_photos. Sides swap on the next pass. Completing either daily game continues the streak. Archive practice is separate.",
+  "rotation_note": "Start with the first photo on 2026-12-28. Both pools advance at local midnight. Feature photos on even offsets and claims on odd offsets. The 60 photo pairs swap sides on the next pass. Claim IDs and photo filenames are permanent share keys. Practice never extends a streak.",
   "challenges": [
     {
       "id": "2026-12-28",
-      "day_label": "Day 1 · Mon",
       "type": "real_or_ai",
       "title": "Golden Gate Bridge",
       "prompt_question": "Which image did AI make?",
@@ -52,8 +51,29 @@
       "billy_takeaway": "Details can fool you. Check the original photo below."
     },
     {
+      "id": "library-box",
+      "type": "hallucination_hunter",
+      "title": "The library drop box",
+      "prompt_question": "Which claim is false?",
+      "scenario": "A sign reads, “The library closes at 4 pm today. The outdoor return box stays open all night.”",
+      "statements": [
+        "The building closes at 4 pm.",
+        "The return box is outside.",
+        "You can return a book at 7 pm.",
+        "The return box closes at 4 pm too."
+      ],
+      "hallucination_index": 3,
+      "explanation": "The closing time applies to the building. The box stays open all night.",
+      "billy_takeaway": "Match each rule to the object it describes.",
+      "evidence": [
+        "A pool closes at 6 but its café stays open until 8. What can you do at 7?",
+        "Visit the café.",
+        "Swim in the pool.",
+        "Each place has its own closing time."
+      ]
+    },
+    {
       "id": "2026-12-29",
-      "day_label": "Day 2 · Tue",
       "type": "hallucination_hunter",
       "title": "Everyday Kitchen Science",
       "prompt_question": "Which claim is false?",
@@ -75,8 +95,107 @@
       "share_template": "Billy Loops · Everyday Kitchen Science {badge} · billyloops.com"
     },
     {
+      "id": "show-times",
+      "type": "hallucination_hunter",
+      "title": "The matinee mix-up",
+      "prompt_question": "Which claim is false?",
+      "scenario": "A poster lists two showings of the same film. The 2 pm showing has subtitles. The 7 pm showing has audio description only.",
+      "statements": [
+        "Both showings have subtitles.",
+        "The afternoon film has subtitles.",
+        "The evening film has audio description.",
+        "The two start times are five hours apart."
+      ],
+      "hallucination_index": 0,
+      "explanation": "Only the 2 pm showing has subtitles. The evening listing specifies audio description only.",
+      "billy_takeaway": "Check the right row when a summary combines listings.",
+      "evidence": [
+        "A schedule lists express service at noon and local service at 1 pm. Which row tells you the 1 pm stops?",
+        "The local service row.",
+        "The noon express row.",
+        "A table can describe different services for the same route."
+      ]
+    },
+    {
+      "id": "2026-12-31",
+      "type": "hallucination_hunter",
+      "title": "Double Discount",
+      "prompt_question": "A shop takes 25% off an $80 jacket, then 25% off the sale price. Which claim is false?",
+      "difficulty": "Medium",
+      "statements": [
+        "The final price is $40 before tax.",
+        "The first discount saves $20.",
+        "The second discount saves $15.",
+        "You save $35 in total."
+      ],
+      "hallucination_index": 0,
+      "explanation": "The first discount brings the price to $60. Taking another quarter off leaves $45.",
+      "billy_takeaway": "Check which price each percentage uses.",
+      "share_template": "Billy Loops · Double Discount {badge} · billyloops.com"
+    },
+    {
+      "id": "robot-reset",
+      "type": "hallucination_hunter",
+      "title": "The robot’s detour",
+      "prompt_question": "Which claim is false?",
+      "scenario": "A robot starts on square 3. Its log records four squares right, then two left. The numbers increase to the right.",
+      "statements": [
+        "It visits square 7.",
+        "It moves six squares in total.",
+        "It finishes on square 9.",
+        "It ends two squares right of its start."
+      ],
+      "hallucination_index": 2,
+      "explanation": "The robot reaches 7 and moves back to 5. Counting every step as forward gives the wrong result.",
+      "billy_takeaway": "Separate total distance from final position.",
+      "evidence": [
+        "A dog runs out ten steps and back ten. Where does it finish?",
+        "At the starting point.",
+        "Twenty steps away.",
+        "The two legs cancel when you calculate position."
+      ]
+    },
+    {
+      "id": "2027-01-02",
+      "type": "hallucination_hunter",
+      "title": "The Last Train",
+      "prompt_question": "The last train leaves at 8:10 PM and arrives at 8:45 PM. Which line did the AI get wrong?",
+      "difficulty": "Medium",
+      "statements": [
+        "Boarding at 8:15 PM would be too late.",
+        "The trip takes 35 minutes.",
+        "A 10-minute delay to both times moves arrival to 8:50 PM.",
+        "The scheduled arrival is 15 minutes before 9 PM."
+      ],
+      "hallucination_index": 2,
+      "explanation": "Ten minutes after 8:45 PM is 8:55 PM. The AI added only five minutes.",
+      "billy_takeaway": "Compare each time in a summary with the original schedule.",
+      "share_template": "Billy Loops · The Last Train {badge} · billyloops.com"
+    },
+    {
+      "id": "recycling-club",
+      "type": "hallucination_hunter",
+      "title": "The recycling contest",
+      "prompt_question": "Which claim is false?",
+      "scenario": "Three clubs collected 24, 18 and 18 cans. The scoreboard gives one point per can and no bonuses.",
+      "statements": [
+        "The clubs collected 60 cans together.",
+        "The leading club collected half of all cans.",
+        "Two clubs tied.",
+        "The lead was six points."
+      ],
+      "hallucination_index": 1,
+      "explanation": "The leader collected 24 of 60 cans. Half would be 30.",
+      "billy_takeaway": "Compare the winning amount with the whole group.",
+      "evidence": [
+        "A team wins with 14 of 40 votes. Did it get a majority?",
+        "No. A majority needs more than 20.",
+        "Yes. The most votes always means a majority.",
+        "The largest group can still be smaller than all other groups combined."
+      ]
+    },
+    {
       "id": "2026-12-30",
-      "day_label": "Day 3 · Wed",
       "type": "hallucination_hunter",
       "title": "How Your Smartphone Works",
       "prompt_question": "Which claim is false?",
@@ -97,26 +216,29 @@
       "share_template": "Billy Loops · How Your Smartphone Works {badge} · billyloops.com"
     },
     {
-      "id": "2026-12-31",
-      "day_label": "Day 4 · Thu",
+      "id": "caption-correction",
       "type": "hallucination_hunter",
-      "title": "Double Discount",
-      "prompt_question": "A shop takes 25% off an $80 jacket, then 25% off the sale price. Which claim is false?",
-      "difficulty": "Medium",
+      "title": "The corrected caption",
+      "prompt_question": "Which claim is false?",
+      "scenario": "At 9 am a news post calls a bird a falcon. At noon the editor adds, “Correction. The bird is a hawk.”",
       "statements": [
-        "The final price is $40 before tax.",
-        "The first discount saves $20.",
-        "The second discount saves $15.",
-        "You save $35 in total."
+        "The first post used the word falcon.",
+        "The editor changed the identification at noon.",
+        "A 10 am screenshot could show the old caption.",
+        "The corrected post identifies a falcon."
       ],
-      "hallucination_index": 0,
-      "explanation": "The first discount brings the price to $60. Taking another quarter off leaves $45.",
-      "billy_takeaway": "Check which price each percentage uses.",
-      "share_template": "Billy Loops · Double Discount {badge} · billyloops.com"
+      "hallucination_index": 3,
+      "explanation": "The noon correction replaces falcon with hawk. An older screenshot can preserve the error.",
+      "billy_takeaway": "Look for updates before quoting a post.",
+      "evidence": [
+        "A recipe has a correction below the ingredient list. Which amount should a summary use?",
+        "The corrected amount.",
+        "The old amount that appears first.",
+        "Record corrections along with the original date."
+      ]
     },
     {
       "id": "2027-01-01",
-      "day_label": "Day 5 · Fri",
       "type": "hallucination_hunter",
       "title": "Wild Animal Trivia",
       "prompt_question": "Which octopus claim is false?",
@@ -137,26 +259,425 @@
       "share_template": "Billy Loops · Wild Animal Trivia {badge} · billyloops.com"
     },
     {
-      "id": "2027-01-02",
-      "day_label": "Day 6 · Sat",
+      "id": "battery-points",
       "type": "hallucination_hunter",
-      "title": "The Last Train",
-      "prompt_question": "The last train leaves at 8:10 PM and arrives at 8:45 PM. Which line did the AI get wrong?",
-      "difficulty": "Medium",
+      "title": "The battery reading",
+      "prompt_question": "Which claim is false?",
+      "scenario": "A tablet shows 80% charge at lunch and 60% one hour later. Those are the only two readings.",
       "statements": [
-        "Boarding at 8:15 PM would be too late.",
-        "The trip takes 35 minutes.",
-        "A 10-minute delay to both times moves arrival to 8:50 PM.",
-        "The scheduled arrival is 15 minutes before 9 PM."
+        "The charge fell by 20 percentage points.",
+        "A quarter of the starting charge was used.",
+        "The readings prove exactly three hours of battery life remain.",
+        "The last reading was 60%."
       ],
       "hallucination_index": 2,
-      "explanation": "Ten minutes after 8:45 PM is 8:55 PM. The AI added only five minutes.",
-      "billy_takeaway": "Compare each time in a summary with the original schedule.",
-      "share_template": "Billy Loops · The Last Train {badge} · billyloops.com"
+      "explanation": "The charge dropped by 20 points, but future use can change the rate. Three hours is only an estimate.",
+      "billy_takeaway": "Name the assumption behind a prediction.",
+      "evidence": [
+        "A cyclist goes 10 km in an hour. What would justify predicting another 10 km next hour?",
+        "An assumption that the same pace continues.",
+        "The color of the bike.",
+        "A forecast depends on what stays the same."
+      ]
+    },
+    {
+      "id": "snow-photo",
+      "type": "hallucination_hunter",
+      "title": "The mystery snow photo",
+      "prompt_question": "Which claim is false?",
+      "scenario": "A post says a photo was taken this morning, January 8. A verified archive has the identical photo dated January 2 of the same year.",
+      "statements": [
+        "The image already existed on January 2.",
+        "The photo was taken on January 8 of that year.",
+        "The photo could have been taken before January 2.",
+        "The archive date alone cannot tell us who took the photo."
+      ],
+      "hallucination_index": 1,
+      "explanation": "The same image was online six days earlier. A real photo can carry a false caption.",
+      "billy_takeaway": "Find the earliest copy before trusting a caption.",
+      "evidence": [
+        "A beach picture appears in a 2018 magazine. Could someone have taken that same photo yesterday?",
+        "No. The magazine establishes an earlier date.",
+        "Yes. The waves still look the same.",
+        "A dated copy sets a latest possible date for the photograph."
+      ]
+    },
+    {
+      "id": "rain-stats",
+      "type": "hallucination_hunter",
+      "title": "The umbrella puzzle",
+      "prompt_question": "Which claim is false?",
+      "scenario": "On rainy days, a shop sells more umbrellas and sees more wet footprints. A report gives no other evidence.",
+      "statements": [
+        "The report proves umbrella sales cause wet footprints.",
+        "The shop sells more umbrellas on rainy days.",
+        "Rain could help explain both changes.",
+        "The report describes two things that occur together."
+      ],
+      "hallucination_index": 0,
+      "explanation": "Seeing two things together cannot establish the cause. Rain is one possible explanation for both.",
+      "billy_takeaway": "Look for a third factor that may affect both observations.",
+      "evidence": [
+        "On hot days both fans and cold drinks sell well. What might explain the pattern?",
+        "The temperature.",
+        "A proven effect of drinks on fan sales.",
+        "A shared cause can produce the two patterns."
+      ]
+    },
+    {
+      "id": "robot-notice",
+      "type": "hallucination_hunter",
+      "title": "The robot club notice",
+      "prompt_question": "Which claim is false?",
+      "scenario": "The club notice reads, “On Friday, the workshop moves to Room 4. The usual 3 pm start stays the same.”",
+      "statements": [
+        "The change applies on Friday.",
+        "Friday’s workshop is in Room 4.",
+        "The workshop still starts at 3 pm.",
+        "The notice confirms a permanent move to Room 4."
+      ],
+      "hallucination_index": 3,
+      "explanation": "The notice only confirms Friday’s room. It says nothing about future meetings.",
+      "billy_takeaway": "Look for a date limit that disappeared in the summary.",
+      "evidence": [
+        "A shop promises free shipping this weekend. What would verify the same offer next month?",
+        "A new offer covering next month.",
+        "The original weekend flyer.",
+        "Check the date range before extending an offer."
+      ]
+    },
+    {
+      "id": "poster-size",
+      "type": "hallucination_hunter",
+      "title": "The poster resize",
+      "prompt_question": "Which claim is false?",
+      "scenario": "A designer doubles both the width and height of a rectangular poster that was 10 cm wide and 20 cm tall.",
+      "statements": [
+        "The new width is 20 cm.",
+        "The new area is only twice the original area.",
+        "The new height is 40 cm.",
+        "The new area is 800 square centimeters."
+      ],
+      "hallucination_index": 1,
+      "explanation": "The area changes from 200 to 800 square centimeters. It grows by a factor of four.",
+      "billy_takeaway": "Multiply both dimensions when comparing areas.",
+      "evidence": [
+        "Each side of a square triples. What happens to the area?",
+        "It grows nine times as large.",
+        "It grows three times as large.",
+        "The new length and width each contribute a factor of three."
+      ]
+    },
+    {
+      "id": "missing-voters",
+      "type": "hallucination_hunter",
+      "title": "The missing voters",
+      "prompt_question": "Which claim is false?",
+      "scenario": "A school has 500 students. Of the 40 who answered a lunch poll, 30 chose tacos and 10 chose pasta. Each person voted once.",
+      "statements": [
+        "Seventy-five percent of the whole school voted for tacos.",
+        "Three quarters of the respondents chose tacos.",
+        "Forty students answered the poll.",
+        "The poll recorded 20 more votes for tacos than for pasta."
+      ],
+      "hallucination_index": 0,
+      "explanation": "Thirty out of 40 respondents is 75%. Thirty out of all 500 students is just 6%.",
+      "billy_takeaway": "Ask who is included in the percentage.",
+      "evidence": [
+        "Twelve of 20 volunteers liked a prototype. Who does the 60% describe?",
+        "The volunteers who tried it.",
+        "Everyone who might buy it.",
+        "People who volunteered may differ from other buyers."
+      ]
+    },
+    {
+      "id": "pickup-code",
+      "type": "hallucination_hunter",
+      "title": "The pickup window",
+      "prompt_question": "Which claim is false?",
+      "scenario": "A notice says “Orders placed before noon are ready today. Orders at noon or later are ready tomorrow.”",
+      "statements": [
+        "An 11 am order is ready today.",
+        "A 1 pm order is ready tomorrow.",
+        "A noon order is ready tomorrow.",
+        "An order placed exactly at noon is ready today."
+      ],
+      "hallucination_index": 3,
+      "explanation": "The words “at noon or later” put noon itself in the second group.",
+      "billy_takeaway": "Test the exact boundary in a rule.",
+      "evidence": [
+        "A pass covers ages 12 and under. Is a 12-year-old included?",
+        "Yes. The limit includes 12.",
+        "No. Only ages below 12 qualify.",
+        "Read whether the endpoint is included."
+      ]
+    },
+    {
+      "id": "one-source",
+      "type": "hallucination_hunter",
+      "title": "Two headlines, one source",
+      "prompt_question": "Which claim is false?",
+      "scenario": "A park office issues one statement. Two blogs quote that statement as their only source. Neither blog visits the park or interviews anyone.",
+      "statements": [
+        "There are two blog posts.",
+        "Both blogs cite the park office.",
+        "The blogs independently verified the statement on site.",
+        "The two reports trace back to one original statement."
+      ],
+      "hallucination_index": 2,
+      "explanation": "Both posts repeat one statement. A second headline adds no independent confirmation.",
+      "billy_takeaway": "Follow each report back to its original evidence.",
+      "evidence": [
+        "Two chatbots quote the same press release. What would add independent evidence?",
+        "A separate inspection by a reporter.",
+        "A third copy of the same press release.",
+        "Count independent observations, not copies."
+      ]
+    },
+    {
+      "id": "review-filter",
+      "type": "hallucination_hunter",
+      "title": "The five-star sample",
+      "prompt_question": "Which claim is false?",
+      "scenario": "A movie has 80 reviews. A screenshot shows only the six reviews that were given five stars. All other reviews have fewer stars.",
+      "statements": [
+        "All 80 reviewers gave the film five stars.",
+        "The screenshot shows six reviews.",
+        "The screenshot excludes 74 reviews.",
+        "The filter can make the ratings look unusually high."
+      ],
+      "hallucination_index": 0,
+      "explanation": "The screenshot includes only the top rating. The 74 other reviews give fewer stars.",
+      "billy_takeaway": "Check the filter before drawing conclusions from a screen.",
+      "evidence": [
+        "A shop shows only its best week. What would help estimate normal sales?",
+        "A longer series including slower weeks.",
+        "More screenshots of the same week.",
+        "Representative data should include the range of outcomes."
+      ]
+    },
+    {
+      "id": "order-fee",
+      "type": "hallucination_hunter",
+      "title": "The disappearing fee",
+      "prompt_question": "Which claim is false?",
+      "scenario": "A ticket page lists two seats at $12 each, a single $3 fee per order and no other charges or discounts. Both seats are in one order.",
+      "statements": [
+        "The seats cost $24 before the fee.",
+        "The total is $30 because each seat carries a $3 fee.",
+        "The fee adds $3 to this order.",
+        "The final total is $27."
+      ],
+      "hallucination_index": 1,
+      "explanation": "The page charges the fee once per order. Two $12 seats plus $3 cost $27.",
+      "billy_takeaway": "Check what each charge applies to before multiplying.",
+      "evidence": [
+        "Four boxes cost $5 each, with $2 delivery per order. What is the total for one order?",
+        "$22.",
+        "$28.",
+        "Four boxes cost $20. Add one $2 delivery fee."
+      ]
+    },
+    {
+      "id": "wildlife-camera",
+      "type": "hallucination_hunter",
+      "title": "The busy camera",
+      "prompt_question": "Which claim is false?",
+      "scenario": "A wildlife camera records 12 deer sightings. The notes say the same animal may appear in several pictures. No individual deer are identified.",
+      "statements": [
+        "The notes list 12 sightings.",
+        "A single deer could appear more than once.",
+        "The camera identified exactly 12 different deer.",
+        "The number of individual deer is unknown."
+      ],
+      "hallucination_index": 2,
+      "explanation": "A sighting is an observation. Repeated visits could produce several observations of one animal.",
+      "billy_takeaway": "Decide whether a count refers to events or individuals.",
+      "evidence": [
+        "A video has 50 plays. Can you conclude that 50 people watched?",
+        "No. One viewer could replay it.",
+        "Yes. Each play must be a new person.",
+        "Plays measure actions and can repeat."
+      ]
+    },
+    {
+      "id": "conditional-quote",
+      "type": "hallucination_hunter",
+      "title": "The quote that changed",
+      "prompt_question": "Which claim is false?",
+      "scenario": "A museum director says, “We may open on Sundays in June if enough volunteers sign up.” An AI assistant summarizes the announcement.",
+      "statements": [
+        "The director confirmed Sunday opening for June in this quote.",
+        "The director mentioned June.",
+        "The plan depends on volunteer sign-ups.",
+        "The director used the word “may.”"
+      ],
+      "hallucination_index": 0,
+      "explanation": "The director described a possibility. The summary turned a conditional plan into a promise.",
+      "billy_takeaway": "Keep words such as “may” and “if” when rewriting a quote.",
+      "evidence": [
+        "A notice says the ferry “could run late.” Which summary preserves the meaning?",
+        "A delay is possible.",
+        "A delay is certain.",
+        "The notice leaves room for an on-time arrival."
+      ]
+    },
+    {
+      "id": "stacked-boxes",
+      "type": "hallucination_hunter",
+      "title": "The carton label",
+      "prompt_question": "Which claim is false?",
+      "scenario": "A warehouse has three cartons. Each holds four packets of six pencils. All packets are full.",
+      "statements": [
+        "One carton holds 24 pencils.",
+        "The warehouse has 18 pencils in total.",
+        "There are 12 packets in total.",
+        "All three cartons hold 72 pencils."
+      ],
+      "hallucination_index": 1,
+      "explanation": "Three cartons times four packets times six pencils equals 72 pencils. The count of 18 skips a layer.",
+      "billy_takeaway": "Keep the units beside each number.",
+      "evidence": [
+        "Two bags each hold three packs of five cards. How many cards?",
+        "30 cards.",
+        "10 cards.",
+        "Multiply two bags by three packs and five cards per pack."
+      ]
+    },
+    {
+      "id": "winning-model",
+      "type": "hallucination_hunter",
+      "title": "The winning model",
+      "prompt_question": "Which claim is false?",
+      "scenario": "Two image classifiers label the same 100 photos. Model A gets 92 right. Model B gets 89 right. No other tests are reported.",
+      "statements": [
+        "Model A missed eight photos.",
+        "Model B missed eleven photos.",
+        "Model A got three more photos right on this test.",
+        "This test proves Model A will win on every future photo set."
+      ],
+      "hallucination_index": 3,
+      "explanation": "A won this test by three photos. One test cannot guarantee results on every future set.",
+      "billy_takeaway": "Ask whether the test examples match the intended use.",
+      "evidence": [
+        "A voice tool works well in a quiet room. What would test it for busy stations?",
+        "Record a separate test with station noise.",
+        "Read the quiet-room score again.",
+        "A change in setting can affect results."
+      ]
+    },
+    {
+      "id": "city-map",
+      "type": "hallucination_hunter",
+      "title": "The missing map key",
+      "prompt_question": "Which claim is false?",
+      "scenario": "A city map uses green and purple dots. Its legend says green dots mark parks and purple dots mark libraries. Each dot represents one place.",
+      "statements": [
+        "A purple dot marks a library.",
+        "A green dot marks a park.",
+        "Two green dots represent two parks.",
+        "Every purple dot marks a park."
+      ],
+      "hallucination_index": 3,
+      "explanation": "The legend assigns purple to libraries. A familiar color convention is no substitute for this map’s key.",
+      "billy_takeaway": "Check the legend on the actual chart or map.",
+      "evidence": [
+        "On a second map red means “open.” How should you read a red dot there?",
+        "Use the second map’s legend.",
+        "Assume red always means closed.",
+        "Symbols can have different meanings in different sources."
+      ]
+    },
+    {
+      "id": "cropped-chart",
+      "type": "hallucination_hunter",
+      "title": "The cropped chart",
+      "prompt_question": "Which claim is false?",
+      "scenario": "A chart shows 98 library visits on Monday and 100 on Tuesday. The vertical axis starts at 96, so the visible bars rise 2 and 4 units above the baseline.",
+      "statements": [
+        "Tuesday had two more visits than Monday.",
+        "The visible Tuesday bar is twice as tall.",
+        "The number of visits doubled from Monday to Tuesday.",
+        "The chart’s baseline is 96 visits."
+      ],
+      "hallucination_index": 2,
+      "explanation": "Only the visible bar height doubled. Twice 98 visits would be 196, far above 100.",
+      "billy_takeaway": "Read the axis labels before comparing bar heights.",
+      "evidence": [
+        "Sales rose from 50 to 55. What percentage increase is that?",
+        "10%.",
+        "50%.",
+        "Divide the gain of five by the original 50."
+      ]
+    },
+    {
+      "id": "recipe-yield",
+      "type": "hallucination_hunter",
+      "title": "The pancake batch",
+      "prompt_question": "Which claim is false?",
+      "scenario": "A recipe makes eight equal pancakes from two cups of flour. A cook scales every ingredient in the same proportion to make twelve pancakes.",
+      "statements": [
+        "The new batch makes four more pancakes.",
+        "The new batch needs three cups of flour.",
+        "The cook must double every ingredient.",
+        "The cook increases the yield by 50%."
+      ],
+      "hallucination_index": 2,
+      "explanation": "Twelve divided by eight is 1.5. Doubling the recipe would make 16 pancakes.",
+      "billy_takeaway": "Check the multiplier against the original quantity.",
+      "evidence": [
+        "A recipe goes from six portions to nine. What multiplier keeps the ratios?",
+        "1.5 times.",
+        "2 times.",
+        "Divide the new yield by the original yield."
+      ]
+    },
+    {
+      "id": "lost-bot",
+      "type": "hallucination_hunter",
+      "title": "The lost-and-found bot",
+      "prompt_question": "Which claim is false?",
+      "scenario": "A lost-and-found log lists two black backpacks. One has a star patch and the other has a green zipper. The log contains no owner names.",
+      "statements": [
+        "The log names the owner of the bag with the star patch.",
+        "The log lists two backpacks.",
+        "Both backpacks are black.",
+        "A green zipper distinguishes one of the bags."
+      ],
+      "hallucination_index": 0,
+      "explanation": "The log describes both bags but identifies neither owner. A name would be invented.",
+      "billy_takeaway": "When a record omits a detail, leave it unknown.",
+      "evidence": [
+        "A list of bike colors has no prices. How should an AI answer a price question?",
+        "Explain that the prices are missing.",
+        "Guess a price from the color.",
+        "A specific number can sound convincing even without evidence."
+      ]
+    },
+    {
+      "id": "lost-footnote",
+      "type": "hallucination_hunter",
+      "title": "The fine print",
+      "prompt_question": "Which claim is false?",
+      "scenario": "A sign reads “Free entry for everyone on Saturday.” A footnote adds “The special exhibit costs $4 per visitor every day.”",
+      "statements": [
+        "Saturday visitors get the special exhibit for free.",
+        "General admission is free on Saturday.",
+        "The exhibit costs $4 per visitor.",
+        "The footnote applies on Saturday too."
+      ],
+      "hallucination_index": 0,
+      "explanation": "The offer covers entry. A separate exhibit charge still applies on Saturday.",
+      "billy_takeaway": "Read exceptions before repeating a headline.",
+      "evidence": [
+        "A ticket includes lunch but excludes drinks. What can the ticket holder expect?",
+        "Lunch is included. Drinks are separate.",
+        "All refreshments are included.",
+        "A specific exception limits the broader offer."
+      ]
     },
     {
       "id": "2027-01-03",
-      "day_label": "Day 7 · Sun",
       "type": "hallucination_hunter",
       "title": "Everyday Tech History",
       "prompt_question": "Which claim is false?",

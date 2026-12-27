@@ -1,4 +1,5 @@
-import { encode, validCode, shareableCode } from './engagement-schema.js?v=trial1';
+import { dailyTracker } from './daily-stats.js?v=thirty1';
+import { encode, validCode, shareableCode } from './engagement-schema.js?v=thirty1';
 
 // Keep blank for a local-only build. Only the operator can configure a collector.
 const COLLECTOR = globalThis.location?.origin === 'https://billyloops.com'
@@ -34,7 +35,7 @@ function endpoint(url) {
   return '';
 }
 
-export function counter(env, url = COLLECTOR) {
+export function counter(env, url = COLLECTOR, { autoVisit = true } = {}) {
   const collector = endpoint(url);
   const blocked = () => env.navigator.globalPrivacyControl === true ||
     ['1', 'yes'].includes(env.navigator.doNotTrack) || env.doNotTrack === '1';
@@ -72,7 +73,7 @@ export function counter(env, url = COLLECTOR) {
       }).catch(() => {});
     } catch { /* Metrics must not interrupt play. */ }
   }
-  function record(code) {
+  function record(code, contribute = true) {
     const setting = mode();
     if (setting === 'blocked' || setting === 'off') return;
     const now = Date.now();
@@ -88,14 +89,18 @@ export function counter(env, url = COLLECTOR) {
     for (const key of events) counts[key] = Math.min(MAX_COUNT, (counts[key] || 0) + 1);
     memory = current;
     if (!temporary) write(DATA, JSON.stringify(current));
-    if (setting !== 'share' || temporary) return;
+    if (setting !== 'share' || temporary || !contribute) return;
     // A comparison action stays on this device, even if it starts a new visit.
     if (code && !shareableCode(code)) return;
     for (const body of events) send(body);
   }
   const layout = () => env.innerWidth <= 760 ? 'compact' : 'wide';
-  record();
+  const daily = dailyTracker(env, {read, write, mode, record, send, layout,
+    canShare: () => mode() === 'share' && !temporary,
+  });
+  if (autoVisit) record();
   return {
+    noteDaily: daily.note,
     // Study events require a first-play claim. Ordinary track() cannot send them.
     contributeTrial(width, arm, outcome) {
       const code = encode(width, 'bottrial', arm, outcome);
@@ -110,7 +115,7 @@ export function counter(env, url = COLLECTOR) {
       return () => { changes.delete(fn);env.removeEventListener?.('storage',changed) };
     },
     track(event, id, detail) {
-      if(event === 'bottrial') return;
+      if(event === 'bottrial' || event === 'daily') return;
       const code = encode(layout(), event, id, detail);
       if (code && event !== 'visit') record(code);
     },
@@ -122,6 +127,7 @@ export function counter(env, url = COLLECTOR) {
     setMode(next) {
       if (blocked() || !['off', 'local', 'share'].includes(next)) return;
       const before = mode();
+      if (before === 'share' && next !== 'share') daily.reset(false);
       preference = next === 'share' && collector && !temporary ? collector : next === 'off' ? 'off' : '';
       write(PREF, preference);
       if (before === 'off' && next !== 'off') record();
@@ -131,13 +137,14 @@ export function counter(env, url = COLLECTOR) {
       memory = {};
       write(DATA, null);
       write(TRIAL_KEY, null);
+      daily.reset(true);
       notify();
     },
   };
 }
 
-export function initEngagement({localOnly=false}={}) {
-  const counts = counter(window, localOnly ? '' : COLLECTOR);
+export function initEngagement({localOnly=false, autoVisit=true}={}) {
+  const counts = counter(window, localOnly ? '' : COLLECTOR, {autoVisit});
   function noteLink(event) {
     if (event.defaultPrevented || event.button !== (event.type === 'click' ? 0 : 1)) return;
     const link = event.target.closest?.('a[data-loophole],a[data-bundle]');
@@ -148,9 +155,9 @@ export function initEngagement({localOnly=false}={}) {
   document.addEventListener('auxclick',noteLink);
   return {
     ...counts,
-    async open() {
-      const { openStats } = await import('./engagement-view.js?v=trial1');
-      openStats(counts);
+    async open(section) {
+      const { openStats } = await import('./engagement-view.js?v=thirty1');
+      openStats(counts, section);
     },
   };
 }

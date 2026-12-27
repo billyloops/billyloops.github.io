@@ -44,8 +44,27 @@ export function bundleTotals(count) {
 // The one-round visitor trial is separate from the all-round device stats.
 export const trialArms = ['choice','guided'];
 export const trialOutcomes = ['start','flag','correct','miss','solve','replay'];
+// Public requests have a small fixed vocabulary. In D1 the UTC offset is
+// immediately collapsed into the first day's bucket. No device key crosses the wire.
+export const dailyGames = ['photo', 'claim'];
+export const dailySteps = ['view', 'finish', 'check'];
+export const returnOffsets = ['zero','one','two','three','four','five','six','seven','eight'];
+export function dailyTotals(count) {
+  const percent = (n, d) => d > 0 && n <= d ? Math.round(1000 * n / d) / 10 : null;
+  const group = games => {
+    const [views, finishes, checks] = dailySteps.map(step =>
+      games.reduce((sum, game) => sum + count('daily/' + game + '/' + step), 0));
+    return { views, finishes, checks, completionPct: percent(finishes, views), checkPct: percent(checks, finishes) };
+  };
+  return {...group(dailyGames), photo:group(['photo']), claim:group(['claim']), daysPlayed:count('daily/day/played')};
+}
 const allowed = new Set();
 for (const layout of layouts) {
+  for (const game of dailyGames) for (const action of dailySteps) {
+    allowed.add([layout,'daily',game,action].join('/'));
+  }
+  allowed.add(layout+'/daily/day/played');
+  for (const key of ['first', ...returnOffsets]) allowed.add(layout+'/daily/cohort/'+key);
   for (const arm of trialArms) for (const outcome of trialOutcomes) {
     allowed.add([layout,'bottrial',arm,outcome].join('/'));
   }
@@ -68,7 +87,10 @@ for (const layout of layouts) {
   }
 }
 export const shareableCode = code => allowed.has(code);
-export const validCode = code => shareableCode(code) || comparisonCodes.has(code);
+// Only the collector can create a returned count in a past cohort.
+const returnCodes = new Set(layouts.map(layout => layout+'/daily/cohort/returned'));
+export const reportableCode = code => shareableCode(code) || returnCodes.has(code);
+export const validCode = code => reportableCode(code) || comparisonCodes.has(code);
 export function encode(layout, event, id, detail) {
   const parts = [layout, event, id];
   if (detail !== undefined) parts.push(detail);

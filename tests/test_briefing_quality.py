@@ -47,3 +47,19 @@ class BriefingQuality(unittest.TestCase):
         from pathlib import Path
         ref = select_challenge_ref(Path(__file__).resolve().parents[1] / "assets/challenges.json", "2026-12-27")
         self.assertEqual(ref, {"type": "hallucination_hunter", "id": "2027-01-03"})
+
+    def test_month_picks_the_same_date_as_the_two_games(self):
+        import json
+        from pathlib import Path
+        from scripts.pulse_curate import select_challenge_ref
+        path = Path(__file__).resolve().parents[1] / "assets/challenges.json"
+        pack = json.loads(path.read_text(encoding="utf-8"))
+        first = dt.date(2026, 12, 28)
+        photos = [pack["challenges"][0], *pack["additional_photos"]]
+        claims = pack["challenges"][1:]
+        for i in range(-30, 122):
+            day = (first + dt.timedelta(days=i)).isoformat()
+            item = photos[i % 60] if i % 2 == 0 else claims[i % 30]
+            self.assertEqual(select_challenge_ref(path, day), {"type": item["type"], "id": item["id"]})
+        self.assertEqual(select_challenge_ref(path, "2026-12-30")["id"], "pizza")
+        self.assertEqual(select_challenge_ref(path, "2027-01-08")["id"], "snow-photo")

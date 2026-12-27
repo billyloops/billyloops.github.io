@@ -1,7 +1,7 @@
-import {initEngagement} from '../../assets/engagement.js?v=trial1';
+import {initEngagement} from '../../assets/engagement.js?v=thirty1';
 import {run,rounds,x,y,coord} from './round.js';
 import {icon,compare,scenarioArt} from './art.js';
-import {visitorTrial} from './trial.js';
+import {visitorTrial} from './trial.js?v=thirty1';
 
 const get=id=>document.getElementById(id);
 const forced=new URLSearchParams(location.search).has('mode');

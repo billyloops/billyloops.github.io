@@ -1,4 +1,4 @@
-import { findRound, roundKey, roundPath, showEvidence } from './rounds.js';
+import { findRound, roundKey, roundPath, showEvidence } from './rounds.js?v=thirty1';
 import { copyText } from './clipboard.js';
 import { requestPlayback, releasePlayback } from './playback.js';
 
@@ -197,8 +197,8 @@ export function pickDailyChallenges(list, { now = new Date(), challengeRef = nul
   const rotate = (pool) => pool.length ? pool[((day % pool.length) + pool.length) % pool.length] : null;
   const byRef = challengeRef?.id && list.find((c) =>
     c?.id === challengeRef.id && (!challengeRef.type || c.type === challengeRef.type));
-  const todays = byRef || list.find((c) => c?.id === today) || rotate(list);
-  // The star follows the weekly calendar. The photo advances every day, even on quiz days.
+  // IDs identify shared puzzles, including six legacy IDs that resemble dates.
+  // Advance both games daily. A full rotation has 60 photo pairs and 30 claims.
   const photos = list.concat(Array.isArray(additionalPhotos) ? additionalPhotos : [])
     .filter((c) => c?.type === 'real_or_ai' && hasBothRealPhotos(c, readyImages));
   const quizzes = list.filter(isPlayableQuiz);
@@ -210,8 +210,9 @@ export function pickDailyChallenges(list, { now = new Date(), challengeRef = nul
       photo_a: { ...photo_b, label: 'Photo A' }, photo_b: { ...photo_a, label: 'Photo B' },
     } };
   }
-  const hallChallenge = quizzes.includes(todays) ? todays : rotate(quizzes);
-  const defaultMode = realChallenge && (todays?.type === 'real_or_ai' || !hallChallenge)
+  const hallChallenge = quizzes.includes(byRef) ? byRef : rotate(quizzes);
+  const photoDay = byRef ? byRef.type === 'real_or_ai' : day % 2 === 0;
+  const defaultMode = realChallenge && (photoDay || !hallChallenge)
     ? 'real_or_ai' : 'hallucination_hunter';
 
   return { realChallenge, hallChallenge, defaultMode };
@@ -285,7 +286,7 @@ function renderInlineReaction(won, innerHtml) {
   );
 }
 
-export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, notify }) {
+export function initEverydayLoop({ stats, motionAllowed, toggleSfx, sfxOn, ping, duck, notify }) {
   const by = (id) => document.getElementById(id);
 
   // --- VEO HERO AMBIENT VIDEO & BILLY 3D POP-OUT LIVE PORTRAIT ---
@@ -1820,7 +1821,7 @@ export function initEverydayLoop({ motionAllowed, toggleSfx, sfxOn, ping, duck, 
 
   // Boot async JSON hydration
   void loadDailyLoop();
-  initChallenge({ motionAllowed, ping, notify, setBillyPose });
+  initChallenge({ stats, motionAllowed, ping, notify, setBillyPose });
   void loadFrontierModels();
   void loadPlaybooks();
 
@@ -1836,8 +1837,10 @@ function hydrateLazyMedia(panel) {
   });
 }
 
-export function initChallenge({ motionAllowed, ping, notify, setBillyPose = () => {} }) {
+export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose = () => {} }) {
   const by = id => document.getElementById(id);
+  if (!by('daily-challenge')) return;
+  by('dailyStats')?.addEventListener('click', () => stats?.open('daily'));
   const comparePhotos = by('comparePhotos');
   comparePhotos?.addEventListener('click', () => {
     const expanded = by('challengePhotos').classList.toggle('is-expanded');
@@ -1916,6 +1919,20 @@ export function initChallenge({ motionAllowed, ping, notify, setBillyPose = () =
   if (modeRealBtn) modeRealBtn.disabled = true;
   if (modeHallBtn) modeHallBtn.disabled = true;
 
+  function note(game, step) {
+    if (dailyMode && !practice && !document.hidden) stats?.noteDaily(game, step, renderedDay);
+  }
+  // A loaded pack contains both games. Count only playable choices that actually
+  // enter the viewport. The answer handler also covers keyboard and fast taps.
+  function noteVisible() {
+    if (!dailyMode || practice || document.hidden || !stats) return;
+    const photo = !engineReal.hidden;
+    if (photo ? !activeRealChallenge || pickPhotoA.disabled : engineHall.hidden || !activeHallChallenge || hallSolved) return;
+    const choices = photo ? by('challengePhotos') : hallListEl;
+    const rect = choices.getBoundingClientRect();
+    if (rect.width && rect.height && rect.top < innerHeight && rect.bottom > 0 &&
+        rect.left < innerWidth && rect.right > 0) note(photo ? 'photo' : 'claim', 'view');
+  }
   function setChallengeMode(mode, announce = false) {
     if (announce) ping?.(1);
     const isReal = mode === 'real_or_ai';
@@ -1924,12 +1941,16 @@ export function initChallenge({ motionAllowed, ping, notify, setBillyPose = () =
     if (isReal) hydrateLazyMedia(engineReal);
     if (pageMode && !pinned && announce) {
       const path = isReal ? '/real-or-ai/' : '/hallucination-hunter/';
-      if (location.pathname !== path) location.assign(path);
+      if (location.pathname !== path) {
+        location.assign(path + (practice ? '?practice=1' : ''));
+        return;
+      }
     }
     modeRealBtn?.classList.toggle('active', isReal);
     modeHallBtn?.classList.toggle('active', !isReal);
     modeRealBtn?.setAttribute('aria-pressed', String(isReal));
     modeHallBtn?.setAttribute('aria-pressed', String(!isReal));
+    noteVisible();
   }
 
   modeRealBtn?.addEventListener('click', () => {
@@ -1969,7 +1990,10 @@ export function initChallenge({ motionAllowed, ping, notify, setBillyPose = () =
   }
 
   for (const img of [imgPhotoA, imgPhotoB]) {
-    img?.addEventListener('load', enablePhotoPicks);
+    img?.addEventListener('load', () => {
+      enablePhotoPicks();
+      noteVisible();
+    });
     img?.addEventListener('error', () => {
       enablePhotoPicks();
       if (realOrAiResult) realOrAiResult.textContent =
@@ -2036,6 +2060,7 @@ export function initChallenge({ motionAllowed, ping, notify, setBillyPose = () =
 
   function resolveRealOrAi(choiceKey) {
     if (refreshCalendar() || !activeRealChallenge || realSolved) return;
+    note('photo', 'view');
     realSolved = true;
     const ch = activeRealChallenge;
     const aiSide = ch.assets.photo_a.is_ai ? 'A' : 'B';
@@ -2074,7 +2099,7 @@ export function initChallenge({ motionAllowed, ping, notify, setBillyPose = () =
       photoSource.hidden = false;
     }
 
-    showEvidence(by('photoCheck'), ch);
+    showEvidence(by('photoCheck'), ch, () => note('photo', 'check'));
     bumpStreak();
     if (realWon) {
       setBillyPose('excited');
@@ -2096,6 +2121,7 @@ export function initChallenge({ motionAllowed, ping, notify, setBillyPose = () =
           `<span style="color:#94a3b8">${escapeHtml(ch.billy_takeaway)}</span>`
       );
     }
+    note('photo', 'finish');
   }
 
   pickPhotoA?.addEventListener('click', () => resolveRealOrAi('A'));
@@ -2115,6 +2141,7 @@ export function initChallenge({ motionAllowed, ping, notify, setBillyPose = () =
   // Engine 2: Hallucination Hunter
   const hallPromptEl = by('hallucinationPrompt');
   const hallListEl = by('hallucinationList');
+  const scenario = by('claimScenario');
   const hallResultEl = by('hallucinationResult');
   const hallActionsEl = by('hallucinationActions');
   const shareHallBtn = by('shareHallucinationBtn');
@@ -2131,6 +2158,14 @@ export function initChallenge({ motionAllowed, ping, notify, setBillyPose = () =
     hallWon = false;
     if (hallPromptEl) hallPromptEl.textContent =
       `${ch.title} · ${ch.prompt_question}`;
+    const context = scenario || by('claimHint');
+    if (context) {
+      context.hidden = !ch.scenario;
+      const label = document.createElement('strong');
+      label.textContent = 'Fictional example';
+      context.replaceChildren(label, ch.scenario || '');
+    }
+    if (scenario && by('claimHint')) by('claimHint').hidden = Boolean(ch.scenario);
     if (hallListEl) {
       hallListEl.replaceChildren();
       (ch.statements || []).forEach((stmt, idx) => {
@@ -2151,6 +2186,7 @@ export function initChallenge({ motionAllowed, ping, notify, setBillyPose = () =
 
   function resolveHallucination(pickedIdx) {
     if (refreshCalendar() || !activeHallChallenge || hallSolved) return;
+    note('claim', 'view');
     hallSolved = true;
     const ch = activeHallChallenge;
     const lieIdx = Number(ch.hallucination_index);
@@ -2165,7 +2201,7 @@ export function initChallenge({ motionAllowed, ping, notify, setBillyPose = () =
     });
     if (hallActionsEl) hallActionsEl.hidden = false;
 
-    showEvidence(by('claimCheck'), ch);
+    showEvidence(by('claimCheck'), ch, () => note('claim', 'check'));
     bumpStreak();
     if (hallWon) {
       setBillyPose('excited');
@@ -2185,6 +2221,7 @@ export function initChallenge({ motionAllowed, ping, notify, setBillyPose = () =
           `${escapeHtml(ch.explanation)} <span style="color:#94a3b8">${escapeHtml(ch.billy_takeaway)}</span>`
       );
     }
+    note('claim', 'finish');
   }
 
   resetHallBtn?.addEventListener('click', () => {
@@ -2214,10 +2251,19 @@ export function initChallenge({ motionAllowed, ping, notify, setBillyPose = () =
     } catch {}
     challengePack ||= {};
     refreshCalendar();
-    window.addEventListener('pageshow', refreshCalendar);
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden) refreshCalendar();
-    });
+    if (stats && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(noteVisible);
+      observer.observe(by('challengePhotos'));
+      observer.observe(hallListEl);
+    } else {
+      window.addEventListener('scroll', noteVisible, { passive:true });
+      window.addEventListener('resize', noteVisible);
+    }
+    function resume() {
+      if (!document.hidden && !refreshCalendar()) noteVisible();
+    }
+    window.addEventListener('pageshow', resume);
+    document.addEventListener('visibilitychange', resume);
     window.addEventListener('hashchange', () => {
       if (!pageMode && location.hash === '#real-or-ai' && activeRealChallenge) setChallengeMode('real_or_ai');
     });
@@ -2231,13 +2277,17 @@ export function initChallenge({ motionAllowed, ping, notify, setBillyPose = () =
     clearTimeout(midnightTimer);
     midnightTimer = setTimeout(refreshCalendar, midnight.getTime() - now.getTime() + 50);
     if (renderedDay === today) return false;
-    const keepPhotos = renderedDay ? !engineReal.hidden : location.hash === '#real-or-ai';
-    const keepQuiz = renderedDay && !engineHall.hidden;
+    const keepPhotos = location.hash === '#real-or-ai';
     renderedDay = today;
     renderStreak();
     let { realChallenge, hallChallenge, defaultMode } = pickDailyChallenges(challengePack.challenges, {
       now, additionalPhotos: challengePack.additional_photos,
     });
+    practice = params.get('practice') === '1';
+    if (practice && !sharedKey) {
+      by('roundLabel').textContent = 'Practice round';
+      by('roundHint').textContent = 'Practice keeps your streak unchanged.';
+    }
     if (pageMode && sharedKey) {
       const pool = [challengePack.challenges, challengePack.additional_photos]
         .filter(Array.isArray).flat()
@@ -2245,14 +2295,14 @@ export function initChallenge({ motionAllowed, ping, notify, setBillyPose = () =
       const match = findRound(pool, pageMode, sharedKey);
       const current = pageMode === 'real_or_ai' ? realChallenge : hallChallenge;
       pinned = Boolean(match);
-      practice = pinned && (!current || roundKey(current) !== sharedKey || params.get('practice') === '1');
+      practice = practice || !pinned || !current || roundKey(current) !== sharedKey;
       if (match) {
         if (pageMode === 'real_or_ai') realChallenge = match;
         else hallChallenge = match;
       }
       by('roundLabel').textContent = practice ? 'Practice round' : 'Daily challenge · 60 sec';
       const hint = by('roundHint');
-      hint.textContent = !pinned ? 'That round is unavailable. Showing the latest game. ' :
+      hint.textContent = !pinned ? 'That round is unavailable. Try the latest as practice. ' :
         practice ? 'Practice keeps your streak unchanged. ' : 'Finish either game to keep your streak. ';
       const todayLink = document.createElement('a');
       todayLink.href = '/#daily-challenge';
@@ -2279,7 +2329,6 @@ export function initChallenge({ motionAllowed, ping, notify, setBillyPose = () =
     if (pageMode === 'real_or_ai' && realChallenge) setChallengeMode(pageMode);
     else if (pageMode === 'hallucination_hunter' && quiz) setChallengeMode(pageMode);
     else if (keepPhotos && realChallenge) setChallengeMode('real_or_ai');
-    else if (keepQuiz && quiz) setChallengeMode('hallucination_hunter');
     else setChallengeMode(dailyMode || 'hallucination_hunter');
     return true;
   }

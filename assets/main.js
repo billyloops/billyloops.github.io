@@ -1,7 +1,7 @@
-import { initEngagement } from './engagement.js?v=trial1';
+import { initEngagement } from './engagement.js?v=thirty1';
 import { initMissions, readMission } from './missions.js?v=trial1';
 import { initStudio } from './studio.js?v=perf1';
-import { initEverydayLoop } from './everyday-loop.js?v=daily2';
+import { initEverydayLoop } from './everyday-loop.js?v=thirty1';
 import { initTrustTrail } from './trust-trail.js?v=1';
 import { ensureStyles } from './lazy-css.js?v=perf1';
 
@@ -58,7 +58,7 @@ const stats = initEngagement();
 function openStats() {
   by('prefs').close();
   lab?.close(false);
-  stats.open();
+  stats.open(by('daily-challenge') ? 'daily' : undefined);
 }
 by('prefStats').onclick = openStats;
 
@@ -269,7 +269,7 @@ window.BL = {
 };
 
 everyday = initEverydayLoop({
-  motionAllowed,
+  stats, motionAllowed,
   toggleSfx: studio.toggleSfx,
   sfxOn: () => by('effects').checked && Number(by('volume').value) > 0,
   ping: studio.ping,

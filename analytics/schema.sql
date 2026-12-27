@@ -123,3 +123,55 @@ SELECT variant, starts, correct,
   solves, CASE WHEN starts > 0 AND solves <= starts THEN round(100.0 * solves / starts, 1) END AS solve_pct,
   replays, CASE WHEN starts > 0 AND replays <= starts THEN round(100.0 * replays / starts, 1) END AS replay_pct
 FROM totals ORDER BY variant DESC;
+
+-- Daily challenges v1. A first answer reveals the explanation. A return is
+-- credited to the UTC date and width of the browser's first shared finish.
+CREATE VIEW IF NOT EXISTS daily_challenge_days AS
+WITH layouts(layout) AS (VALUES ('compact'), ('wide')),
+counts AS (
+  SELECT calendar.day, layout,
+    sum(CASE WHEN code = layout || '/daily/photo/view' THEN n ELSE 0 END) AS photo_views,
+    sum(CASE WHEN code = layout || '/daily/photo/finish' THEN n ELSE 0 END) AS photo_answers,
+    sum(CASE WHEN code = layout || '/daily/photo/check' THEN n ELSE 0 END) AS photo_checks,
+    sum(CASE WHEN code = layout || '/daily/claim/view' THEN n ELSE 0 END) AS claim_views,
+    sum(CASE WHEN code = layout || '/daily/claim/finish' THEN n ELSE 0 END) AS claim_answers,
+    sum(CASE WHEN code = layout || '/daily/claim/check' THEN n ELSE 0 END) AS claim_checks,
+    sum(CASE WHEN code = layout || '/daily/day/played' THEN n ELSE 0 END) AS browser_days,
+    sum(CASE WHEN code = layout || '/daily/cohort/first' THEN n ELSE 0 END) AS first_finishes,
+    sum(CASE WHEN code = layout || '/daily/cohort/returned' THEN n ELSE 0 END) AS returned_in_week
+  FROM (SELECT day FROM owner_daily) AS calendar CROSS JOIN layouts
+  LEFT JOIN daily ON daily.day = calendar.day AND daily.n > 0
+    AND daily.code GLOB layout || '/daily/*'
+  GROUP BY calendar.day, layout
+)
+SELECT day, layout, photo_views + claim_views AS views, photo_answers + claim_answers AS first_answers,
+  photo_checks + claim_checks AS evidence_checks, browser_days,
+  photo_views, photo_answers, photo_checks, claim_views, claim_answers, claim_checks,
+  first_finishes, returned_in_week, day < date('now','-8 days') AS fully_observed
+FROM counts ORDER BY day DESC, layout;
+
+-- Daily play follows the browser's calendar. Allow an extra date for UTC
+-- boundaries before including a group in either side of the return rate.
+CREATE VIEW IF NOT EXISTS daily_challenge_summary AS
+WITH filters(audience) AS (VALUES ('all'), ('compact'), ('wide')),
+totals AS (
+  SELECT audience, sum(views) AS views, sum(first_answers) AS first_answers,
+    sum(evidence_checks) AS evidence_checks, sum(browser_days) AS browser_days,
+    sum(photo_views) AS photo_views, sum(photo_answers) AS photo_answers, sum(photo_checks) AS photo_checks,
+    sum(claim_views) AS claim_views, sum(claim_answers) AS claim_answers, sum(claim_checks) AS claim_checks,
+    sum(CASE WHEN fully_observed THEN first_finishes ELSE 0 END) AS eligible_first_finishes,
+    sum(CASE WHEN fully_observed THEN returned_in_week ELSE 0 END) AS seven_day_returns,
+    sum(CASE WHEN NOT fully_observed THEN first_finishes ELSE 0 END) AS pending_first_finishes
+  FROM daily_challenge_days JOIN filters ON audience = 'all' OR audience = layout
+  GROUP BY audience
+)
+SELECT audience, views, first_answers,
+  CASE WHEN views > 0 AND first_answers <= views THEN round(100.0 * first_answers / views, 1) END AS completion_pct,
+  evidence_checks,
+  CASE WHEN first_answers > 0 AND evidence_checks <= first_answers THEN round(100.0 * evidence_checks / first_answers, 1) END AS evidence_check_pct,
+  eligible_first_finishes, seven_day_returns,
+  CASE WHEN eligible_first_finishes > 0 AND seven_day_returns <= eligible_first_finishes
+    THEN round(100.0 * seven_day_returns / eligible_first_finishes, 1) END AS seven_day_return_pct,
+  pending_first_finishes, browser_days,
+  photo_views, photo_answers, photo_checks, claim_views, claim_answers, claim_checks
+FROM totals ORDER BY audience;

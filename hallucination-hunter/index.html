@@ -13,10 +13,10 @@
   <meta property="og:image" content="https://billyloops.com/assets/character/homepage-hero-og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/assets/base.css?v=ux1">
-  <link rel="stylesheet" href="/assets/everyday-loop.css?v=daily2">
+  <link rel="stylesheet" href="/assets/everyday-loop.css?v=thirty1">
   <link rel="stylesheet" href="/assets/learn.css">
   <link rel="stylesheet" href="/assets/scorecard.css?v=1">
-  <script type="module" src="/assets/learn.js"></script>
+  <script type="module" src="/assets/learn.js?v=thirty1"></script>
 </head>
 <body class="learn el-rebrand" data-game="hallucination_hunter">
   <header>
@@ -29,7 +29,10 @@
               <div>
                 <div class="el-challenge-eyebrow">
                   <span class="el-challenge-kicker" id="roundLabel">Daily challenge · 60 sec</span>
-                  <span id="streakPill" class="el-streak-pill">🔥 Streak: 0</span>
+                  <button id="dailyStats" class="el-streak-pill" type="button" aria-haspopup="dialog" title="Open play stats and privacy">
+                    <span id="streakPill">🔥 Streak: 0</span>
+                    <span class="el-stats-label">Stats</span>
+                  </button>
                 </div>
                 <h1 id="heroTitle" class="daily-title">Hallucination Hunter</h1>
                 <p class="el-challenge-sub" id="roundHint">Finish either game to keep your streak.</p>
@@ -105,15 +108,16 @@
             <div id="engineHallucination" class="el-engine" hidden>
               <div>
                 <p id="hallucinationPrompt" class="el-prompt-q">
-                  Everyday Kitchen Science: An AI wrote 4 kitchen facts. Tap the 1 confident hallucination!
+                  Loading today’s claims…
                 </p>
-                <p class="el-challenge-sub">Confidence alone can’t tell you which claim is true.</p>
+                <p id="claimScenario" class="claim-scenario" hidden></p>
+                <p id="claimHint" class="el-challenge-sub">Confidence alone can’t tell you which claim is true.</p>
               </div>
 
               <div id="hallucinationList" class="el-hall-list"></div>
 
               <div id="hallucinationResult" class="el-result-box" role="status" aria-live="polite">
-                Tap the 1 sentence that sounds confident—but was invented by AI.
+                Choose the one false statement to reveal the explanation.
               </div>
 
               <div id="claimCheck" class="evidence" hidden></div>

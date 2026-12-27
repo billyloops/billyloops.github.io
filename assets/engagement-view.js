@@ -1,4 +1,4 @@
-import { missions, labs, stages, channels, bundleTotals, loopholeTotals, comparisonTotals, summarize } from './engagement-schema.js?v=trial1';
+import { missions, labs, stages, channels, bundleTotals, loopholeTotals, comparisonTotals, dailyTotals, summarize } from './engagement-schema.js?v=thirty1';
 
 const style = `
 #playStats {color:#f0f5ff;background:radial-gradient(ellipse at 85% 0%,#162857,transparent 42%),#0a101e;
@@ -35,8 +35,39 @@ const style = `
 #playStats .compare thead {color:#98eaff}
 #playStats .compare .key-result {background:#17334b;color:#93f6dd}
 #playStats .compare .key-result th {padding-left:4px}
+#playStats .daily-table tr>:first-child {width:37%}
+#playStats .daily-table td {color:#e0eaff}
+#playStats .daily-table .key-result td {color:#94fadd;font-weight:700}
+#playStats .daily-table .right {font-weight:600}
+#playStats .daily-table th {font-size:13px}
+#playStats .daily-table h3 {margin-right:4px}
+#playStats .daily-table :is(th,td) {padding-block:9px}
+#playStats .daily-table p {margin-block:8px 0}
 @media(max-width:530px){#playStats .tiles{grid-template-columns:1fr 1fr}}
 `;
+
+function renderDaily(count) {
+  const daily = dailyTotals(count);
+  const values = [daily.photo, daily.claim, daily];
+  const row = (label, key, highlight = false) =>
+    `<tr${highlight ? ' class="key-result"' : ''}><th scope="row">${label}</th>${values.map(v =>
+      `<td>${v[key] == null ? '—' : v[key] + (key.endsWith('Pct') ? '%' : '')}</td>`).join('')}</tr>`;
+  return `<section class="compare daily-table" aria-labelledby="daily-title">
+    <div class="line"><h3 id="daily-title">Daily challenges</h3>
+    <span class="right">${daily.daysPlayed} ${daily.daysPlayed === 1 ? 'day' : 'days'} played</span></div>
+    <table aria-labelledby="daily-title">
+      <thead><tr><th scope="col">Activity</th><th scope="col">Photos</th><th scope="col">Claims</th><th scope="col">Total</th></tr></thead>
+      <tbody>
+        ${row('Viewed','views')}
+        ${row('Answered','finishes',true)}
+        ${row('Finish rate','completionPct')}
+        ${row('Evidence checks','checks')}
+      </tbody>
+    </table>
+    <p>Each game counts once a day when the choices appear. Your first answer reveals the explanation. Try “Before you share” for an evidence check. Practice and retries don’t add to your totals.</p>
+    <p>Answer either game to earn a day played. The first finish sets the screen size for that day.</p>
+  </section>`;
+}
 
 function renderComparison(count) {
   const versions = ['guided','choice'].map(variant => comparisonTotals(count, variant));
@@ -60,7 +91,7 @@ function renderComparison(count) {
   </section>`;
 }
 
-export function renderStats(days, layout) {
+export function renderStats(days, layout, section) {
   const total = summarize(days, layout);
   const quantity = (n, label) => n+' '+label+(n===1?'':'s');
   const figure = (n,label) => `<div><strong>${n}</strong>${label}</div>`;
@@ -75,7 +106,9 @@ export function renderStats(days, layout) {
   };
   const bot = loopholeTotals(total);
   const bundle = bundleTotals(total);
-  return `${renderComparison(total)}<section aria-label="AI Games Bundle">
+  const first = section === 'daily' ? renderDaily(total) + renderComparison(total)
+    : renderComparison(total) + renderDaily(total);
+  return `${first}<section aria-label="AI Games Bundle">
     <div class="line"><b>AI Games Bundle</b><span class="right">${quantity(bundle.total,'click')}</span></div>
     ${row('From Loophole Bot',bundle.loophole)}
     ${row('From Neural Racing',bundle.racing)}
@@ -99,7 +132,7 @@ export function renderStats(days, layout) {
     ${Object.entries(labs).map(([id,name])=>row(name,total('quick/'+id)+' quick · '+total('lab/'+id)+' full')).join('')}</details>`;
 }
 
-export function openStats(counter) {
+export function openStats(counter, section) {
   if (document.getElementById('playStats')) return;
   const el = document.createElement('dialog');
   el.id = 'playStats';
@@ -110,6 +143,7 @@ export function openStats(counter) {
     <p>A visit starts after 30 minutes away. Return visits count this browser coming back within 30 days.</p>
     <div class="line"><span>Screen width</span><select aria-label="Screen width"><option value="all">All sizes</option>
     <option value="compact">Up to 760 px</option><option value="wide">Above 760 px</option></select></div>
+    <div data-featured></div>
     <div data-controls></div>
     <div data-body></div>
     <div class="bottom"><button data-export>Export JSON</button><button data-clear>Clear stats</button></div>
@@ -118,16 +152,18 @@ export function openStats(counter) {
   const status = text => {get('[role=status]').textContent = text;};
   function refresh() {
     const {days, setting, collector, temporary} = counter.snapshot();
-    get('[data-body]').innerHTML = renderStats(days, get('select').value);
+    get('[data-body]').innerHTML = renderStats(days, get('select').value, section);
+    if (section === 'daily') get('[data-featured]').replaceChildren(get('[data-body] .daily-table'));
     const opt = setting==='local' || setting==='share';
     const controls = get('[data-controls]');
     controls.innerHTML = setting==='blocked' ? '<p>Stats paused by your browser privacy settings.</p>' :
       `<label><input type="checkbox" data-local ${opt?'checked':''}>Count my plays and lesson actions here</label>
-      <p>${temporary?'Session only. Browser storage is unavailable.':'This browser saves totals and the last active minute. Loophole Bot also remembers a version and start day for up to 30 days.'}
+      <p>${temporary?'Session only. Browser storage is unavailable.':'This browser saves totals, the last active minute, daily progress and your Loophole Bot version and start day for up to 30 days.'}
       No drawings, prompts, point scores or player IDs.</p>` +
       (collector && opt && !temporary ?
         `<label><input type="checkbox" data-out ${setting==='share'?'checked':''}>Contribute future actions to site totals</label>
-        <p>Sharing applies across Billy Loops. It sends the activity, action and screen width group to <span></span>. In Loophole Bot we compare two coaching styles. Your first round can also send its version, start, flag, first try right or wrong, eventual solve and replay. No answer text is sent. Cloudflare receives your IP address as part of the request. Billy Loops keeps daily totals for 30 days. Earlier actions stay here. Turning this off stops future contributions.</p>` :
+        <p>Sharing applies across Billy Loops. It sends the activity, action and screen width group to <span></span>. We count when you see a challenge, answer it or try an evidence check. Your choices stay here. This browser remembers the first finish date to report a return on another day within a week. Earlier actions stay here.</p>
+        <details><summary>How site totals work</summary><p>A return sends the number of UTC days since that first finish. Loophole Bot sends the coaching version, start, flag, first try right or wrong, eventual solve and replay for your first round. No answer text is sent. Cloudflare receives your IP address as part of the request. Billy Loops keeps daily totals for 30 days. Turning sharing off stops future contributions.</p></details>` :
         '<p>These stats stay on this device.</p>');
     if (get('[data-out]')) controls.querySelector('span').textContent = new URL(collector).hostname;
     get('[data-export]').disabled = !Object.keys(days).length;
@@ -145,7 +181,7 @@ export function openStats(counter) {
   get('[data-clear]').onclick = e => {
     if (e.currentTarget.textContent==='Clear stats') {
       e.currentTarget.textContent = 'Confirm clear';
-      status('Clear local counts only? Your saved results will stay in My notebook.');
+      status('Clear local counts only? Your streak and notebook saves will stay.');
       return;
     }
     counter.clear();

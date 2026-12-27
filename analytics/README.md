@@ -1,6 +1,34 @@
 # Billy Loops play stats
 
-**By default** — Open **Menu & settings → Play stats & privacy** or search for “stats” in the command palette. The dashboard and JSON export cover the current browser only. Analytics requests require a separate opt-in on billyloops.com. No account or external service is required.
+**By default** — Open **Stats** next to the challenge streak, use **Menu & settings → Play stats & privacy** or search for “stats” in the command palette. The dashboard and JSON export cover the current browser only. Analytics requests require a separate opt-in on billyloops.com. No account or external service is required.
+
+## Daily challenges
+
+Open **Cloudflare → D1 → billyloops-counts → Studio** with the Billy Loops account. Run the first query for the rolling 30-day report. The second shows daily numbers for the photo and claim games.
+
+```sql
+SELECT * FROM daily_challenge_summary;
+```
+
+```sql
+SELECT day, sum(photo_views) AS photos_seen, sum(photo_answers) AS photos_answered,
+       sum(photo_checks) AS photo_checks, sum(claim_views) AS claims_seen,
+       sum(claim_answers) AS claims_answered, sum(claim_checks) AS claim_checks,
+       sum(browser_days) AS browser_days
+FROM daily_challenge_days
+GROUP BY day ORDER BY day DESC;
+```
+
+- Start with the **all** row. Compact and wide use the width at the game's first view. Each browser counts at most one view, first answer and follow-up choice per game per local day. Opening the homepage or a direct game link can count a view when the choices are playable and on screen. A hidden game, broken photo pair, practice round, retired link or retry cannot add another daily result.
+- **completion_pct** divides first answers by views. Any answer that reveals the explanation qualifies. **evidence_check_pct** measures how often players try “Before you share” after that. Neither metric measures accuracy. If many players answer but few try the check, inspect where the check appears after the answer on a small phone.
+- **browser_days** credits one finished day to the first game completed on that device that day. A player may finish both games. Multiple devices, storage resets and shared devices make this unsuitable for counting unique people.
+- **seven_day_return_pct** is the percentage of eligible first finishes followed by another daily finish on one of the next seven local dates. The first qualifying finish starts a 30-day observation period in the opted-in browser. A second game that same day does not qualify. After a reset, withdrawal or expiry, the next finish with consent starts a fresh observation.
+- **pending_first_finishes** are still being observed. The numerator and denominator exclude the current UTC date and the preceding eight dates to allow a full seven local dates plus UTC boundary differences. A first finish on December 28 UTC is eligible on January 6 UTC. A blank rate means there is no denominator or the counts are inconsistent. Check the sample size before interpreting a change.
+- Dates are UTC at the collector. A first view and a finish can fall on different UTC dates. Aggregates can lose events during navigation or if individual requests fail. The browser uses Web Locks where available to deduplicate simultaneous tabs. Compare trends over multiple dates.
+
+The daily game and date, last step and width group stay on the device. The streak is independent of stats. A new opt-in does not upload earlier counts or the rest of a round already viewed locally. When sharing, a first finish saves its local and UTC dates, original width and a returned flag in the browser. The next qualifying finish sends a fixed delay code (zero through eight UTC dates). The collector immediately increments a total for the first date and width. No round key, URL, selected option, correctness, player ID, exact timestamp or per-browser history is stored in D1. Clearing stats and revoking participation remove the local return marker. Existing site totals are anonymous counts and cannot be unwound per browser.
+
+Deploy the two additive `daily_challenge_*` views in `analytics/schema.sql` before the matching Worker, then publish the site. Check staging only with synthetic events, using the staging binding. The optional private JSON report includes `all.dailyChallenge`, `compact.dailyChallenge`, `wide.dailyChallenge` and `dailyChallengeByDayUTC`. Run `node --test tests/daily-stats.test.mjs` to verify browser consent and the Worker against in-memory SQLite. Reverting the site stops new client contributions from updated pages. The previous Worker can run with both views in place.
 
 ## Using the numbers
 
@@ -8,7 +36,7 @@
 - Finishes are the first completion signal per attempt. Exits count the last tab on an unfinished close, restart or noncached page departure. Browser termination can lose the final event.
 - Sharing measures actions. A download, copied link or share sheet handoff does not establish that someone published a post or visited a URL.
 - Visits begin after 30 inactive minutes. Return visits reflect a prior active minute in this browser within 30 days. These are approximate visits. They cannot be used to count unique people.
-- Compact means a viewport up to 760 CSS pixels. Width is classified per event, so rotation and window resizing can change groups. A finish can land in a different group or day from its start.
+- Compact means a viewport up to 760 CSS pixels. Except for daily challenges, width is classified per event, so rotation and window resizing can change groups. A finish can land in a different group or day from its start.
 - For an initial review, compare starts, finishes and exits by mission across all widths. Inspect the most common unfinished tab before changing an experiment. A player may intentionally stop after a single tab.
 
 ## Privacy and retention
@@ -24,7 +52,7 @@ Only the production origin offers site contributions. The example configuration 
 3. The additive schema leaves existing views intact. In Cloudflare D1 Studio use SELECT * FROM loophole_daily ORDER BY day DESC for game starts, guide starts and finishes, PDF opens, download requests and all three Classful placements. Prior views omit the new lesson events. Use the account login for private Studio access. Leave the optional HTTP report disabled without a secret.
 4. For an approved release, verify the production binding, privacy disclosure, daily cleanup and plan limits. Only after explicit approval, enable collection, set the site endpoint and refresh module versions. Verify consent and revocation. Set COLLECTION to disabled to stop new contributions.
 
-The collector accepts simple plain-text POSTs from the site origin, checks privacy signals again and increments one database counter per day and code. The hosting service processes ordinary request metadata including network addresses. Review its access logging and retention separately. The public ingest route cannot establish that events came from a real player. Treat totals as directional, review service limits and use provider rate controls if needed. Failed requests are dropped without retries.
+The collector accepts simple plain-text POSTs from the site origin, checks privacy signals again and increments a single aggregate counter per request. The hosting service processes ordinary request metadata including network addresses. Review its access logging and retention separately. The public ingest route cannot establish that events came from a real player. Treat totals as directional, review service limits and use provider rate controls if needed. Failed requests are dropped without retries.
 
 ## Local verification
 

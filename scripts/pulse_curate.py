@@ -717,13 +717,21 @@ def select_challenge_ref(challenges_path: Path | None, date_str: str) -> dict:
         items = data.get("challenges") if isinstance(data, dict) else None
         if not isinstance(items, list) or not items:
             return fallback_ref
-        for row in items:
-            if isinstance(row, dict) and row.get("id") == date_str and row.get("type"):
-                return {"type": str(row["type"]), "id": str(row["id"])}
         parsed = dt.date.fromisoformat(date_str)
-        # Match pickDailyChallenges, including dates before the first slot.
         start = dt.date.fromisoformat(items[0].get("id", "")) if isinstance(items[0], dict) else parsed
-        picked = items[(parsed - start).days % len(items)]
+        offset = (parsed - start).days
+        if data.get("schema_version") == "1.2":
+            # Mirror the playable calendar. Old date-shaped IDs are stable links, not appointments.
+            extras = data.get("additional_photos", [])
+            photos = [r for r in items + extras if isinstance(r, dict) and r.get("type") == "real_or_ai"]
+            claims = [r for r in items if isinstance(r, dict) and r.get("type") == "hallucination_hunter"]
+            pool = photos if photos and (offset % 2 == 0 or not claims) else claims
+            if not pool:
+                return fallback_ref
+            picked = pool[offset % len(pool)]
+        else:
+            picked = next((r for r in items if isinstance(r, dict) and r.get("id") == date_str),
+                          items[offset % len(items)])
         if isinstance(picked, dict) and picked.get("id") and picked.get("type"):
             return {"type": str(picked["type"]), "id": str(picked["id"])}
     except (OSError, ValueError, TypeError):

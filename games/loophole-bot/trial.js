@@ -1,4 +1,4 @@
-import {TRIAL_KEY} from '../../assets/engagement.js?v=trial1';
+import {TRIAL_KEY} from '../../assets/engagement.js?v=thirty1';
 
 const LIVE='https://billyloops.com';
 const DAY=86400000;

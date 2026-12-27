@@ -88,10 +88,12 @@ const claim = [
   'Two chatbots can repeat the same error. Check names, dates and numbers against a source you can inspect.',
 ];
 
-export function showEvidence(root, round) {
+export function showEvidence(root, round, onCheck) {
   const photo = round.type === 'real_or_ai';
   const seed = [...round.id].reduce((n, char) => n + char.charCodeAt(0), 0);
-  const [question, correct, distractor, reason] = checks[round.id] ||
+  const custom = Array.isArray(round.evidence) && round.evidence.length === 4 &&
+    round.evidence.every(s => typeof s === 'string' && s.trim()) ? round.evidence : null;
+  const [question, correct, distractor, reason] = custom || checks[round.id] ||
     (photo ? (seed % 3 ? caption : locationCheck) : claim);
   const title = document.createElement('strong');
   title.textContent = 'Before you share';
@@ -113,6 +115,7 @@ export function showEvidence(root, round) {
         b.setAttribute('aria-pressed', String(b === button));
       });
       feedback.textContent = (text === correct ? 'Exactly. ' : correct + ' ') + reason;
+      onCheck?.();
     });
     return button;
   });

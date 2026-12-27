@@ -61,7 +61,7 @@ test('full photo cycle advances on every local day including quiz days, DST, New
   for (let i = -80; i < 550; i++) {
     const day = new Date(2026, 11, 28 + i);
     const { realChallenge: photo, defaultMode } = select(day);
-    assert.equal(defaultMode === 'real_or_ai', day.getDay() === 1);
+    assert.equal(defaultMode === 'real_or_ai', i % 2 === 0);
     assert.deepEqual(select(new Date(2026, 11, 28 + i, 23, 59, 59)).realChallenge, photo);
     assert.ok(!recent.includes(photo.id));
     recent.push(photo.id);
