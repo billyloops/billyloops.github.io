@@ -1,52 +1,10 @@
 {
-  "updated_at": "2026-12-27T04:38:33Z",
-  "next_scan_at": "2026-12-27T05:00:00Z",
-  "edition_theme": "today's scan highlights new developer tools for self-hosted routing, agentic coding rules, and hardware control.",
+  "updated_at": "2026-12-27T05:32:33Z",
+  "next_scan_at": "2026-12-27T06:00:00Z",
+  "edition_theme": "Tracking ai tools, ai agents across 1 verified source.",
   "stories": [
     {
       "rank": 1,
-      "headline": "Share local servers with an AI inference router",
-      "what_happened": "A developer released Buncha.ai, a router built for self-hosted AI that lets users pool hardware, share models, and assign task priorities.",
-      "why_it_matters": "Watch for whether mixed-hardware pooling improves multi-agent workflow speeds on single-concurrency servers.",
-      "category": "AI Tools",
-      "impact_score": 72,
-      "lab_prompt": "write a configuration snippet that assigns task priorities across a shared pool of local inference",
-      "accent": "emerald",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51068182",
-      "published_at": "2026-12-26T23:33:23Z",
-      "age_hours": 5.0861,
-      "cover_image": "assets/pulse-thumbs/2d85e5b0c565-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
-      "rank": 2,
-      "headline": "Replace markdown instruction files with actionable rules",
-      "what_happened": "A developer shared Grasp, a tool that replaces repository markdown files with .lp rule files to make instructions first-class citizens in codebases.",
-      "why_it_matters": "Test if treating coding guidelines as executable logic reduces the accumulation of low-quality code loops.",
-      "category": "AI Tools",
-      "impact_score": 75,
-      "lab_prompt": "write a prolog rule that flags direct redis imports outside of the designated",
-      "accent": "emerald",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51065814",
-      "published_at": "2026-12-26T19:54:35Z",
-      "age_hours": 8.7327,
-      "media": {
-        "page": "https://github.com/GidiGumDrop/grasp",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/GidiGumDrop/grasp/HEAD/docs/demo/preview.gif"
-          }
-        ]
-      },
-      "cover_image": "assets/pulse-thumbs/c24769b42e96-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
-      "rank": 3,
       "headline": "Control motorized webcams using python or agents",
       "what_happened": "A creator published a Python library to programmatically control the motorized gimbal of an OBSBOT Tiny 2 Lite webcam for AI agent projects.",
       "why_it_matters": "This allows external programs to direct camera hardware streams without seizing exclusive access to the video feed.",
@@ -54,16 +12,16 @@
       "impact_score": 65,
       "lab_prompt": "write a python function that commands a motorized gimbal camera to point at",
       "accent": "emerald",
-      "status": "new",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51065374",
       "published_at": "2026-12-26T19:19:30Z",
-      "age_hours": 9.3175,
+      "age_hours": 10.2175,
       "cover_image": "assets/pulse-thumbs/213fc0786025-ai.webp",
       "cover_kind": "editorial"
     },
     {
-      "rank": 4,
+      "rank": 2,
       "headline": "Browse network devices using an integrated model context protocol",
       "what_happened": "An SNMP browser for Windows was introduced with a built-in MCP server, enabling hybrid manual and AI agent access to network profiles.",
       "why_it_matters": "Watch for how native model context protocol integration simplifies desktop app automation and network device management.",
@@ -75,29 +33,79 @@
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51062844",
       "published_at": "2026-12-26T16:17:07Z",
-      "age_hours": 12.3572,
+      "age_hours": 13.2572,
       "cover_image": "assets/pulse-thumbs/bd24a9d6cc16-ai.webp",
       "cover_kind": "editorial"
     },
     {
-      "rank": 5,
-      "headline": "Run autonomous coding assistants from local mac minis",
-      "what_happened": "A developer built Hench, a local server setup that runs Claude Code on a Mac Mini, manages background tasks, and restricts risky actions.",
-      "why_it_matters": "This setup changes how developers run remote coding loops by reducing the need for constant manual permission checks.",
+      "rank": 3,
       "category": "AI Agents",
-      "impact_score": 70,
-      "lab_prompt": "configure an assistant workflow that requests manual approval only before executing permanent file",
+      "headline": "Kite – Single-binary Zig Kafka CLI for shell pipelines and AI agents",
+      "what_happened": "Kite is an ultra-lightweight Kafka CLI inspired by kcat.",
+      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+      "impact_score": 67,
+      "lab_prompt": "When an AI agent works on Kite – Single-binary Zig Kafka CLI for shell pipelines and AI agents, it still needs",
       "accent": "cyan",
       "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51063163",
-      "published_at": "2026-12-26T16:38:12Z",
-      "age_hours": 12.0058,
-      "cover_image": "assets/pulse-thumbs/07ed950d06be-ai.webp",
+      "source_url": "https://news.ycombinator.com/item?id=51067065",
+      "published_at": "2026-12-26T21:42:43Z",
+      "age_hours": 7.8305,
+      "media": {
+        "page": "https://github.com/addisonhuddy/kite",
+        "slides": [
+          {
+            "url": "https://raw.githubusercontent.com/addisonhuddy/kite/HEAD/examples/demo.gif"
+          }
+        ]
+      },
+      "cover_image": "assets/pulse-thumbs/ff8b7b2c0b60-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 4,
+      "headline": "Share local servers with an AI inference router",
+      "what_happened": "A developer released Buncha.ai, a router built for self-hosted AI that lets users pool hardware, share models, and assign task priorities.",
+      "why_it_matters": "Watch for whether mixed-hardware pooling improves multi-agent workflow speeds on single-concurrency servers.",
+      "category": "AI Tools",
+      "impact_score": 72,
+      "lab_prompt": "write a configuration snippet that assigns task priorities across a shared pool of local inference",
+      "accent": "emerald",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51068182",
+      "published_at": "2026-12-26T23:33:23Z",
+      "age_hours": 5.9861,
+      "cover_image": "assets/pulse-thumbs/2d85e5b0c565-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 5,
+      "headline": "Replace markdown instruction files with actionable rules",
+      "what_happened": "A developer shared Grasp, a tool that replaces repository markdown files with .lp rule files to make instructions first-class citizens in codebases.",
+      "why_it_matters": "Test if treating coding guidelines as executable logic reduces the accumulation of low-quality code loops.",
+      "category": "AI Tools",
+      "impact_score": 75,
+      "lab_prompt": "write a prolog rule that flags direct redis imports outside of the designated",
+      "accent": "emerald",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51065814",
+      "published_at": "2026-12-26T19:54:35Z",
+      "age_hours": 9.6327,
+      "media": {
+        "page": "https://github.com/GidiGumDrop/grasp",
+        "slides": [
+          {
+            "url": "https://raw.githubusercontent.com/GidiGumDrop/grasp/HEAD/docs/demo/preview.gif"
+          }
+        ]
+      },
+      "cover_image": "assets/pulse-thumbs/c24769b42e96-ai.webp",
       "cover_kind": "editorial"
     }
   ],
   "meta": {
-    "source_hash": "f5e72dda6d378cf9ec59f41100138bba1a97a6b436cec946202909e3a8298e0e"
+    "source_hash": "077c02059f8f8124886150edb55d04e272427d9fbdac864e7aea23b9f42efe2f"
   }
 }
