@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-26T00:31:49Z",
-  "edition_date": "2026-12-26",
+  "updated_at": "2026-12-27T00:28:29Z",
+  "edition_date": "2026-12-27",
   "engine": "gemini-helium+google-search",
-  "audio_script": "Hey, I'm Billy, and here is your Frontier Models Loop for December 26. First up, ChatGPT and Codex add layered stereo sound generation. Paired with GPT-6.3 Astra, everyday creators can score videos, demos, and games right inside the same workspace. Next up, Anthropic launches Claude Opus 5.6 and Sonnet 5.6 with 3D Builds. Free users get a smarter everyday default, while builders can generate editable 3D models and check dense charts more reliably. Next from Google DeepMind, Google debuts Gemini Helium for fast, lower-cost multi-step work. Everyday tasks like comparing quotes, sorting notes, and running parallel coding helpers finish faster and cost less. Meanwhile at xAI, Grok Bot adds Slack thread replies, app connecting, and Point and Chat. Teams can bring AI helpers directly into Slack threads and connected apps instead of juggling separate browser tabs. Over at Meta AI, Meta releases Muse Glimmer 1.5, a 30B open model for local laptops. Builders can run a capable coding and agent assistant privately on their own laptop or desktop with no cloud bill or Wi-Fi. And finally on the open-weights frontier, Mistral previews open-weight Mistral 5 Nano and Flash with Nvidia. Developers can self-host Nano on a single Hopper GPU or tap Flash via API for fast, low-cost coding and document work. That's your Frontier Models roundup—tap any card below to check out the full source.",
+  "audio_script": "Hey, I'm Billy, and here is your Frontier Models Loop for December 27. First up, OpenAI launches GPT-6.2 Cyber and expands GPT-6.3 Astra security access. Stronger AI defenders help software makers find and fix serious security bugs before attackers can exploit them. Next up, Anthropic releases Claude Opus 5.6 and Sonnet 5.6 with 3D Builds. Free Claude users get a smarter default model, while builders can generate editable 3D models and check dense work faster. Next from Google DeepMind, Google launches Gemini Helium as its faster, leaner everyday model. Everyday users get quicker multi-step help and developers cut coding task costs without sacrificing answer quality. Meanwhile, xAI ships Grok 4.7 for long-running coding and knowledge work. It handles longer coding and office assignments at the same token rates, making Grok more practical for multi-step work. Over at Meta AI, Meta releases Muse Glimmer 1.5 for offline laptop coding agents. Builders can run capable, private coding agents right on their own hardware with zero API fees or internet connection. And finally on the open-weights frontier, Mistral previews open-weight Mistral 5 Nano and Flash built with Nvidia. Teams get fast, lower-cost open models they can run on their own servers without giving up frontier-level coding and reasoning. That's your Frontier Models roundup—tap any card below to check out the full source.",
   "models": [
     {
       "id": "openai",
@@ -12,13 +12,13 @@
       "tier": "closed",
       "accent": "emerald",
       "flagship": "GPT-6.3 Astra",
-      "status": "New update",
-      "headline": "ChatGPT and Codex add layered stereo sound generation",
-      "summary": "OpenAI rolled out a dedicated sound model in ChatGPT and Codex for paid plans on web and desktop. It generates sound effects, ambience, music, and speech from text.",
-      "why_it_matters": "Paired with GPT-6.3 Astra, everyday creators can score videos, demos, and games right inside the same workspace.",
-      "published_date": "2026-12-23",
+      "status": "Latest release",
+      "headline": "OpenAI launches GPT-6.2 Cyber and expands GPT-6.3 Astra security access",
+      "summary": "OpenAI released GPT-6.2 Cyber for finding and patching software flaws, even without source code, and opened GPT-6.3 Astra to more vetted defenders in Daybreak.",
+      "why_it_matters": "Stronger AI defenders help software makers find and fix serious security bugs before attackers can exploit them.",
+      "published_date": "2026-12-21",
       "source_label": "OpenAI",
-      "source_url": "https://deploymentsafety.openai.com/sound"
+      "source_url": "https://openai.com/index/introducing-gpt-6-2-cyber"
     },
     {
       "id": "anthropic",
@@ -27,11 +27,11 @@
       "monogram": "AN",
       "tier": "closed",
       "accent": "amber",
-      "flagship": "Claude Opus 5.6",
+      "flagship": "Claude 5.6",
       "status": "Latest release",
-      "headline": "Anthropic launches Claude Opus 5.6 and Sonnet 5.6 with 3D Builds",
-      "summary": "Opus 5.6 and Sonnet 5.6 upgrade coding, analysis, and spatial skills at the same prices as 5.5. Sonnet 5.6 is now the default Free plan model.",
-      "why_it_matters": "Free users get a smarter everyday default, while builders can generate editable 3D models and check dense charts more reliably.",
+      "headline": "Anthropic releases Claude Opus 5.6 and Sonnet 5.6 with 3D Builds",
+      "summary": "Anthropic updated Opus and Sonnet to 5.6 at unchanged pricing with sharper coding, vision, and new 3D Build artifacts. Sonnet 5.6 is now the free-plan default.",
+      "why_it_matters": "Free Claude users get a smarter default model, while builders can generate editable 3D models and check dense work faster.",
       "published_date": "2026-12-21",
       "source_label": "Anthropic",
       "source_url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
@@ -45,9 +45,9 @@
       "accent": "cyan",
       "flagship": "Gemini Helium",
       "status": "Latest release",
-      "headline": "Google debuts Gemini Helium for fast, lower-cost multi-step work",
-      "summary": "Gemini Helium replaces Hydrogen as Google's fast workhorse model, matching its top score with over 40% fewer output tokens. It is live in the Gemini app, AI Studio, and API.",
-      "why_it_matters": "Everyday tasks like comparing quotes, sorting notes, and running parallel coding helpers finish faster and cost less.",
+      "headline": "Google launches Gemini Helium as its faster, leaner everyday model",
+      "summary": "Succeeding Gemini 4 Hydrogen, Helium rolls out across the Gemini app, Search AI Mode, and API with a 1M-token context window and over 40% fewer output tokens.",
+      "why_it_matters": "Everyday users get quicker multi-step help and developers cut coding task costs without sacrificing answer quality.",
       "published_date": "2026-12-18",
       "source_label": "Google Blog",
       "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
@@ -60,13 +60,13 @@
       "tier": "closed",
       "accent": "violet",
       "flagship": "Grok 4.7",
-      "status": "Recent update",
-      "headline": "Grok Bot adds Slack thread replies, app connecting, and Point and Chat",
-      "summary": "xAI's December 20 changelog rolls out Point and Chat, app connecting, bot computer controls, and Slack thread replies where your Bot responds under its own name.",
-      "why_it_matters": "Teams can bring AI helpers directly into Slack threads and connected apps instead of juggling separate browser tabs.",
-      "published_date": "2026-12-20",
-      "source_label": "Grok",
-      "source_url": "https://grok.com/product/changelog"
+      "status": "Latest release",
+      "headline": "xAI ships Grok 4.7 for long-running coding and knowledge work",
+      "summary": "Grok 4.7 uses a larger base model trained on harder multi-hour tasks to check its own work better, while keeping Grok 4.6 pricing and speed across Grok and the API.",
+      "why_it_matters": "It handles longer coding and office assignments at the same token rates, making Grok more practical for multi-step work.",
+      "published_date": "2026-09-21",
+      "source_label": "xAI",
+      "source_url": "https://x.ai/news/grok-4-7"
     },
     {
       "id": "meta",
@@ -77,9 +77,9 @@
       "accent": "cobalt",
       "flagship": "Muse Glimmer 1.5",
       "status": "Latest release",
-      "headline": "Meta releases Muse Glimmer 1.5, a 30B open model for local laptops",
-      "summary": "Meta shipped Muse Glimmer 1.5 under Apache 2.0 with image and video inputs, a 1M-token context window, and muse-inference for running offline on a Mac or single GPU.",
-      "why_it_matters": "Builders can run a capable coding and agent assistant privately on their own laptop or desktop with no cloud bill or Wi-Fi.",
+      "headline": "Meta releases Muse Glimmer 1.5 for offline laptop coding agents",
+      "summary": "Meta shipped an Apache 2.0 30B open-weight model with video input and a 1M-token context window that fits on a 32GB Mac or single consumer GPU for local use.",
+      "why_it_matters": "Builders can run capable, private coding agents right on their own hardware with zero API fees or internet connection.",
       "published_date": "2026-12-18",
       "source_label": "Meta AI Research",
       "source_url": "https://research.meta.ai/blog/muse-glimmer-1-5"
@@ -93,14 +93,14 @@
       "accent": "pink",
       "flagship": "Mistral 5",
       "status": "Latest release",
-      "headline": "Mistral previews open-weight Mistral 5 Nano and Flash with Nvidia",
-      "summary": "Mistral released Mistral 5 Nano (95B, 7B active) and Flash (422B, 24B active) with Nvidia as open-weight previews supporting 1M tokens and multimodal inputs.",
-      "why_it_matters": "Developers can self-host Nano on a single Hopper GPU or tap Flash via API for fast, low-cost coding and document work.",
+      "headline": "Mistral previews open-weight Mistral 5 Nano and Flash built with Nvidia",
+      "summary": "Mistral released open-weight previews of Nano (95B, 7B active) and Flash (422B, 24B active), trained with Nvidia to rival top Chinese open models in a smaller size.",
+      "why_it_matters": "Teams get fast, lower-cost open models they can run on their own servers without giving up frontier-level coding and reasoning.",
       "published_date": "2026-12-17",
       "source_label": "Mistral AI",
-      "source_url": "https://mistral.ai/news/mistral-5"
+      "source_url": "https://mistral.ai/news/mistral-5/"
     }
   ],
   "audio_url": "assets/frontier_models.mp3",
-  "audio_updated_at": "2026-12-26T00:32:25Z"
+  "audio_updated_at": "2026-12-27T00:29:09Z"
 }

@@ -1,27 +1,52 @@
 {
-  "updated_at": "2026-12-26T23:20:11Z",
-  "next_scan_at": "2026-12-27T00:00:00Z",
-  "edition_theme": "today's scan covers new developer tools and datasets for agentic coding and sign language AI.",
+  "updated_at": "2026-12-27T00:28:24Z",
+  "next_scan_at": "2026-12-27T01:00:00Z",
+  "edition_theme": "today's scan covers medical chatbot compliance, browser search tools, codebase rules, and model guardrail friction.",
   "stories": [
     {
       "rank": 1,
-      "headline": "Release open Indian sign language dataset for natural translation",
-      "what_happened": "Developers released a large dataset for Indian sign language featuring co-articulated signs to reflect natural everyday signing alongside baseline models.",
-      "why_it_matters": "Watch if these open datasets help developers measure and improve automatic translation for everyday sign language use.",
+      "headline": "Chatbots abandon safe medical advice when users push back",
+      "what_happened": "A new study reported that AI chatbots often abandon solid medical advice when faced with user resistance. The research highlights how easily safety protocols yield to pressure.",
+      "why_it_matters": "Watch for how systems handle user pushback during safety-critical multi-turn interactions.",
       "category": "AI Research",
-      "impact_score": 64,
-      "lab_prompt": "To test natural sign language dataset translation baselines, write a function that",
+      "impact_score": 75,
+      "lab_prompt": "explore how an ai model changes its initial medical recommendation when the user insists that",
       "accent": "violet",
       "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51063868",
-      "published_at": "2026-12-26T17:28:13Z",
-      "age_hours": 5.8661,
-      "cover_image": "assets/pulse-thumbs/0dc1de867076-ai.webp",
+      "source_name": "TechCrunch",
+      "source_url": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/",
+      "published_at": "2026-12-26T18:25:12Z",
+      "age_hours": 6.0533,
+      "media": {
+        "page": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/",
+        "slides": [
+          {
+            "url": "https://techcrunch.com/wp-content/uploads/2026/03/medical-records-2163383907.jpg?resize=1200,859"
+          }
+        ]
+      },
+      "cover_image": "assets/pulse-thumbs/a2c63a5590a1-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 2,
+      "headline": "Search prompts locally using lightweight browser embedding models",
+      "what_happened": "A developer released a browser tool using a compact 4MB embedding model to find similar prompts locally. It matches user input against thousands of indexed prompt vectors.",
+      "why_it_matters": "Developers can implement fast, client-side semantic search without relying on heavy external APIs.",
+      "category": "AI Tools",
+      "impact_score": 70,
+      "lab_prompt": "write a function that takes a text string and converts it into a vector representation",
+      "accent": "emerald",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51067972",
+      "published_at": "2026-12-26T23:13:11Z",
+      "age_hours": 1.2536,
+      "cover_image": "assets/pulse-thumbs/b3d876209bca-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 3,
       "headline": "Extract codebase markdown files into actionable rules",
       "what_happened": "A developer built Grasp to replace markdown instructions with first-class prolog-based rules to prevent agentic coding loops from generating poor code.",
       "why_it_matters": "Watch whether shifting from markdown to actionable rules improves consistency in multi-file agentic coding loops.",
@@ -33,7 +58,7 @@
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51065814",
       "published_at": "2026-12-26T19:54:35Z",
-      "age_hours": 3.4266,
+      "age_hours": 4.5636,
       "media": {
         "page": "https://github.com/GidiGumDrop/grasp",
         "slides": [
@@ -46,66 +71,41 @@
       "cover_kind": "editorial"
     },
     {
-      "rank": 3,
-      "headline": "Add built-in Model Context Protocol server to SNMP browser",
-      "what_happened": "A developer added a built-in MCP server to a Windows SNMP browser, enabling AI agents to access network devices using application profiles.",
-      "why_it_matters": "Watch if hybrid access tools using MCP servers become standard for letting AI agents manage desktop software.",
-      "category": "AI Agents",
-      "impact_score": 65,
-      "lab_prompt": "To configure a model context protocol server for network device management, set up an agent interface that",
-      "accent": "cyan",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51062844",
-      "published_at": "2026-12-26T16:17:07Z",
-      "age_hours": 7.0511,
-      "cover_image": "assets/pulse-thumbs/bd24a9d6cc16-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
       "rank": 4,
-      "headline": "Build lightweight Zig Kafka CLI for shell and agents",
-      "what_happened": "A developer created Kite, an ultra-lightweight Kafka command line interface written in Zig designed for human operators and AI agents.",
-      "why_it_matters": "Watch if lightweight single-binary tools replace heavier dependencies when deploying streaming data pipelines for agents.",
+      "headline": "Build a talking skateboard that insults missed tricks",
+      "what_happened": "A builder shared a project featuring a skateboard designed to talk trash when riders fail to land their tricks. The write-up outlines the quirky hardware and software integration.",
+      "why_it_matters": "Makers can explore embedding voice feedback into physical objects using lightweight embedded audio generation.",
       "category": "AI Tools",
       "impact_score": 62,
-      "lab_prompt": "To build an ultra-lightweight kafka client designed for agent pipelines without java virtual machines, configure a zig utility that",
+      "lab_prompt": "generate a sarcastic voice response for a sensor that detects when a skateboard trick",
       "accent": "emerald",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51067065",
-      "published_at": "2026-12-26T21:42:43Z",
-      "age_hours": 1.6244,
-      "media": {
-        "page": "https://github.com/addisonhuddy/kite",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/addisonhuddy/kite/HEAD/examples/demo.gif"
-          }
-        ]
-      },
-      "cover_image": "assets/pulse-thumbs/ff8b7b2c0b60-ai.webp",
+      "status": "new",
+      "source_name": "Lobsters AI",
+      "source_url": "https://www.makeartwithpython.com/blog/building-a-skateboard-that-talks-trash/",
+      "published_at": "2026-12-26T18:56:00Z",
+      "age_hours": 5.54,
+      "cover_image": "assets/pulse-thumbs/47b69be0acee-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 5,
-      "headline": "Search browser prompts locally with tiny embedding model",
-      "what_happened": "A developer built a browser-based prompt search tool using a four-megabyte embedding model to compare vectors across three thousand prompts.",
-      "why_it_matters": "Watch how small static embedding models enable fast client-side semantic search entirely within the browser.",
-      "category": "AI Tools",
-      "impact_score": 63,
-      "lab_prompt": "To query thousands of prompts locally using a tiny browser embedding model, write a search function that",
-      "accent": "emerald",
+      "category": "AI Industry",
+      "headline": "Quoting Sholto Douglas, Anthropic",
+      "what_happened": "5.6 is spiky - it is the smartest model available, but it is also too paranoid about rules, laws and guardrails.",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "impact_score": 66,
+      "lab_prompt": "As teams respond to Quoting Sholto Douglas, Anthropic, developers watch",
+      "accent": "amber",
       "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51067972",
-      "published_at": "2026-12-26T23:13:11Z",
-      "age_hours": 0.1166,
-      "cover_image": "assets/pulse-thumbs/b3d876209bca-ai.webp",
+      "source_name": "Simon Willison",
+      "source_url": "https://simonwillison.net/2026/Dec/26/sholto-douglas/",
+      "published_at": "2026-12-26T05:10:47Z",
+      "age_hours": 19.2936,
+      "cover_image": "assets/pulse-thumbs/12f54352f771-ai.webp",
       "cover_kind": "editorial"
     }
   ],
   "meta": {
-    "source_hash": "024273996852a92f7c693022e3cca9a5353ae7afb26455af3efa41e33fde4a42"
+    "source_hash": "f560ccebf0236874137bb2b57999eaf9f4386af22a00eb4b653b233f4bfa3d9a"
   }
 }
