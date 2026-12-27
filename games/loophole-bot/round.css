@@ -194,6 +194,7 @@ footer{flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .option:hover,.option:active,.btn:hover{transform:none}
 }
 @media(max-width:880px){
  #tutorial{padding-top:12px}
