@@ -1,4 +1,4 @@
-import { missions, labs, stages, channels, summarize } from './engagement-schema.js?v=wave2';
+import { missions, labs, stages, channels, loopholeTotals, summarize } from './engagement-schema.js?v=lesson1';
 
 const style = `
 #playStats {color:#f0f5ff;background:radial-gradient(ellipse at 85% 0%,#162857,transparent 42%),#0a101e;
@@ -41,7 +41,18 @@ export function renderStats(days, layout) {
       ${stages.map(s=>row(s[0].toUpperCase()+s.slice(1),quantity(total('step/'+id+'/'+s),'view')+' · '+quantity(total('exit/'+id+'/'+s),'exit'))).join('')}
       <p>${channels.map((c,i)=>['Links','Copied challenges','Downloads','Share actions'][i]+' '+total('share/'+id+'/'+c)).join(' · ')}</p></details>`;
   };
-  return `<div class="tiles">${figure(total('visit'),'Visits')}${figure(total('visit/return'),'Return visits')}${figure(total('start'),'Starts')}${figure(total('complete'),'Finishes')}</div>
+  const bot = loopholeTotals(total);
+  return `<section aria-label="Loophole Bot activity">
+    <div class="line"><b>Loophole Bot</b><span class="caps">Game &amp; lesson</span></div>
+    <div class="tiles">${figure(bot.plays,'Full game starts')}${figure(bot.tutorialCompletions,'Tutorial finishes')}${figure(bot.downloadRequests,'Download clicks')}${figure(bot.classfulClicks,'Classful clicks')}</div>
+    ${row('Tutorial starts',bot.tutorialStarts)}${row('PDF open clicks',bot.pdfOpens)}
+    <details><summary>Where Classful clicks came from</summary>
+      ${row('Homepage',bot.sources.home)}${row('Inside the game',bot.sources.game)}${row('Lesson preview',bot.sources.lesson)}
+    </details>
+    <p>Starts include replays. Clicks don’t confirm a saved file or a purchase.</p>
+    </section>
+    <b>All activities</b>
+    <div class="tiles">${figure(total('visit'),'Visits')}${figure(total('visit/return'),'Return visits')}${figure(total('start'),'Starts')}${figure(total('complete'),'Finishes')}</div>
     <div class="line"><b>Missions</b><span class="caps">Finished / started</span></div>
     <p>Open a mission to see tab views, unfinished exits and sharing.</p>
     ${Object.entries(missions).sort(([a],[b])=>total('start/'+b)-total('start/'+a)).map(([id,name])=>metrics(id,name)).join('')}
@@ -72,12 +83,12 @@ export function openStats(counter) {
     const opt = setting==='local' || setting==='share';
     const controls = get('[data-controls]');
     controls.innerHTML = setting==='blocked' ? '<p>Stats paused by your browser privacy settings.</p>' :
-      `<label><input type="checkbox" data-local ${opt?'checked':''}>Count my plays here</label>
+      `<label><input type="checkbox" data-local ${opt?'checked':''}>Count my plays and lesson actions here</label>
       <p>${temporary?'Session only. Browser storage is unavailable.':'Only totals and the last active minute are stored here.'}
       No drawings, prompts, scores or player IDs.</p>` +
       (collector && opt && !temporary ?
         `<label><input type="checkbox" data-out ${setting==='share'?'checked':''}>Contribute future actions to site totals</label>
-        <p>Each action sends its category, activity, stage or share type and width group to <span></span>. The host receives standard network information including your IP address. Turning this off stops future contributions.</p>` :
+        <p>Each action sends its category, activity, stage, lesson action or share type and width group to <span></span>. The host receives standard network information including your IP address. Turning this off stops future contributions.</p>` :
         '<p>These stats stay on this device.</p>');
     if (get('[data-out]')) controls.querySelector('span').textContent = new URL(collector).hostname;
     get('[data-export]').disabled = !Object.keys(days).length;

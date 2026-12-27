@@ -13,14 +13,28 @@ export const labs = {
 export const stages = ['play', 'discover', 'engineer'];
 export const channels = ['link', 'copy', 'download', 'share'];
 export const layouts = ['compact', 'wide'];
+const lessonActions = ['begin','finish','open','download','home','game','lesson'];
+export function loopholeTotals(count) {
+  const n = key => count('lesson/loophole/'+key);
+  const sources = {home:n('home')+count('classful/home'), game:n('game')+count('classful/game'), lesson:n('lesson')};
+  return {
+    plays:count('start/loophole'), tutorialStarts:n('begin'), tutorialCompletions:n('finish'),
+    pdfOpens:n('open'), downloadRequests:n('download'),
+    classfulClicks:sources.home+sources.game+sources.lesson, sources,
+  };
+}
 const allowed = new Set();
 for (const layout of layouts) {
+  for (const action of lessonActions) allowed.add([layout,"lesson","loophole",action].join("/"));
+  for (const action of ['page/home','page/night','lesson/hero','classful/home','classful/game']) {
+    allowed.add(layout + '/' + action);
+  }
   for (const kind of ['first', 'return']) allowed.add([layout, 'visit', kind].join('/'));
   for (const id of Object.keys(labs)) {
     for (const kind of ['lab', 'quick']) allowed.add([layout, kind, id].join('/'));
   }
   for (const id of Object.keys(missions)) {
-    for (const kind of ['start', 'complete']) allowed.add([layout, kind, id].join('/'));
+    for (const kind of ['start', 'complete', 'launch']) allowed.add([layout, kind, id].join('/'));
     for (const kind of ['step', 'exit']) {
       for (const stage of stages) allowed.add([layout, kind, id, stage].join('/'));
     }
@@ -55,4 +69,14 @@ export function summarize(days, filter = 'all') {
     }
   }
   return k => counts[k] || 0;
+}
+
+export function lessonTotals(count) {
+  return {
+    visits: count('visit'), homepageViews: count('page/home'), gameNightViews: count('page/night'),
+    launches: count('launch'), completions: count('complete'),
+    loopholeLaunches: count('launch/loophole'), loopholeCompletions: count('complete/loophole'),
+    lessonJumps: count('lesson/hero'), classfulClicks: loopholeTotals(count).classfulClicks,
+    fromHomepage: loopholeTotals(count).sources.home, fromGame: loopholeTotals(count).sources.game, fromLesson: loopholeTotals(count).sources.lesson,
+  };
 }

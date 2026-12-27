@@ -19,15 +19,22 @@ The local store keeps a minute for visit boundaries and fixed counters for up to
 
 The Worker and D1 schema are staged only. The static site works without them. Keep the endpoint blank until deployment, privacy disclosure and service limits have been reviewed and approved. A browser must separately opt in before the first event is sent. Existing local counts are never uploaded. Participation is voluntary and an opt-in can occur midway through a visit, so the report describes participating actions only. The report uses a rolling 30-day UTC window and has no visitor-level records.
 
-1. In the dedicated Billy Loops Cloudflare account, check Workers and D1 limits and verify no paid features are being enabled. Use a trusted local checkout and the Wrangler CLI from the [D1 setup guide](https://developers.cloudflare.com/d1/get-started/). Keep deployment credentials and report keys outside the public repository and GitHub Pages directory.
-2. From this directory, run `wrangler d1 create billyloops-counts`. Copy `wrangler.example.toml` to `wrangler.toml` locally and fill in the returned database ID. Set `origin` in `worker.mjs` only if the production hostname changed.
-3. Apply the schema with `wrangler d1 execute billyloops-counts --remote --file=./schema.sql`. Deploy via `wrangler deploy`. Set a password-manager-generated random token of at least 32 characters with `wrangler secret put REPORT_TOKEN`. Report access fails closed until this secret is set. Verify the daily [cleanup trigger](https://developers.cloudflare.com/workers/configuration/cron-triggers/) runs.
-4. Verify an unauthenticated GET to `/report` returns 401. For the authenticated report, use a private HTTP client with the `Authorization` header set to `Bearer <token>`. Never put this token in the browser app, query string or report file. The response includes starts, finishes, views, exits, shares, lab opens and visit counts grouped by width and overall.
-5. To enable the optional checkbox, set `COLLECTOR` in `assets/engagement.js` at the repository root to the HTTPS Worker origin plus `/event`. Update the module cache version in the main import as part of a reviewed site release. Verify zero analytics requests before consent. After opting in, one new mission start should send one fixed code such as `compact/start/walk`. Check the report and repeat after turning off contributions to confirm counts stop.
-6. To retire collection, disable the endpoint and clear the collector constant on the next site release. Keep the database cleanup schedule active until the retention period ends.
+1. Use the existing Billy Loops databases. Keep the two Wrangler environment bindings separate and any actual IDs outside Git. Leave the site endpoint blank until launch. Use a dry run before deploying an environment.
+2. Test only with synthetic actions from https://billyloops-preview.invalid against staging. Production ingestion defaults to disabled. Never bind both databases to the same Worker.
+3. The additive schema leaves existing views intact. In Cloudflare D1 Studio use SELECT * FROM loophole_daily ORDER BY day DESC for game starts, guide starts and finishes, PDF opens, download requests and all three Classful placements. Prior views omit the new lesson events. Use the account login for private Studio access. Leave the optional HTTP report disabled without a secret.
+4. For an approved release, verify the production binding, privacy disclosure, daily cleanup and plan limits. Only after explicit approval, enable collection, set the site endpoint and refresh module versions. Verify consent and revocation. Set COLLECTION to disabled to stop new contributions.
 
 The collector accepts simple plain-text POSTs from the site origin, checks privacy signals again and increments one database counter per day and code. The hosting service processes ordinary request metadata including network addresses. Review its access logging and retention separately. The public ingest route cannot establish that events came from a real player. Treat totals as directional, review service limits and use provider rate controls if needed. Failed requests are dropped without retries.
 
 ## Local verification
 
 Run `node --test tests/engagement.test.mjs` from the repository root with Node 22.23 or newer. The tests exercise the real schema against in-memory SQLite through a D1-compatible adapter. They require no account or network. Hosted routing, access controls and scheduled execution still require deployment verification.
+
+## Loophole Bot
+
+Open Play stats & privacy in the game page footer or homepage menu. The browser view covers 30 UTC days. The optional authenticated report exposes all.loophole, compact.loophole, wide.loophole and loopholeByDayUTC. Dates without recorded actions are omitted. Match daily totals against verified Classful seller orders using the same date boundaries. Do not label clicks as sales or assume an order came from a particular click.
+
+- Full-game starts reuse start/loophole, including restarts. Guided starts require a prediction. A finish is recorded once when the corrected round reaches the flag, including skipped animations.
+- Opening the PDF or selecting its thumbnail is separate from selecting Download. Saves inside a PDF viewer and completed downloads are unobservable.
+- Classful clicks are grouped by homepage, game panel and lesson preview. Repeated clicks count again. No cross-site identifiers or customer data are collected.
+- Only opted-in events appear in the site report. For a new release, compare days after activation only. Browser totals can include earlier game starts.
