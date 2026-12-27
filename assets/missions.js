@@ -241,6 +241,8 @@ export function initMissions({motion, sound, effect = () => {}, toggleSound, onC
   dialog.addEventListener('close', () => { if (!dialog.open) release(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) mission?.pause(); });
   for (const node of document.querySelectorAll('a[data-mission],button[data-mission]')) {
+    // A page link keeps its mission ID for the animated preview and notebook.
+    if (node.tagName === 'A' && !node.getAttribute('href')?.startsWith('#mission=')) continue;
     node.addEventListener('click', e => {
       if (node.tagName === 'A' && (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button)) return;
       e.preventDefault();

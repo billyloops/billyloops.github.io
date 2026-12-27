@@ -1,4 +1,4 @@
-// Browser and collector accept exactly the same finite vocabulary.
+// The browser also stores a small set of local-only lesson counters.
 export const missions = {
   hand: 'Fool the Hand', racing: 'Neural Racing', sketch: 'Sketch Sense',
   walk: 'Teach Billy to Walk', playground: 'AI Playground', duel: 'Human vs. AI',
@@ -14,6 +14,20 @@ export const stages = ['play', 'discover', 'engineer'];
 export const channels = ['link', 'copy', 'download', 'share'];
 export const layouts = ['compact', 'wide'];
 const lessonActions = ['begin','finish','open','download','home','game','lesson'];
+const comparisonActions = ['start','finish','answer','correct','solve','replay'];
+const comparisonCodes = new Set();
+for (const layout of layouts) {
+  for (const variant of ['guided', 'choice']) {
+    for (const action of comparisonActions) {
+      comparisonCodes.add(layout + '/lesson/loophole/' + variant + action);
+    }
+  }
+}
+export function comparisonTotals(count, variant) {
+  return Object.fromEntries(comparisonActions.map(action => [
+    action, count('lesson/loophole/' + variant + action),
+  ]));
+}
 export function loopholeTotals(count) {
   const n = key => count('lesson/loophole/'+key);
   const sources = {home:n('home')+count('classful/home'), game:n('game')+count('classful/game'), lesson:n('lesson')};
@@ -27,7 +41,15 @@ export function bundleTotals(count) {
   const loophole = count('bundle/loophole'), racing = count('bundle/racing');
   return {loophole, racing, total:loophole+racing};
 }
+// The one-round visitor trial is separate from the all-round device stats.
+export const trialArms = ['choice','guided'];
+export const trialOutcomes = ['start','flag','correct','miss','solve','replay'];
 const allowed = new Set();
+for (const layout of layouts) {
+  for (const arm of trialArms) for (const outcome of trialOutcomes) {
+    allowed.add([layout,'bottrial',arm,outcome].join('/'));
+  }
+}
 for (const layout of layouts) {
   for (const action of lessonActions) allowed.add([layout,"lesson","loophole",action].join("/"));
   for (const action of ['bundle/loophole','bundle/racing','page/home','page/night','lesson/hero','classful/home','classful/game']) {
@@ -45,7 +67,8 @@ for (const layout of layouts) {
     for (const channel of channels) allowed.add([layout, 'share', id, channel].join('/'));
   }
 }
-export const validCode = code => allowed.has(code);
+export const shareableCode = code => allowed.has(code);
+export const validCode = code => shareableCode(code) || comparisonCodes.has(code);
 export function encode(layout, event, id, detail) {
   const parts = [layout, event, id];
   if (detail !== undefined) parts.push(detail);

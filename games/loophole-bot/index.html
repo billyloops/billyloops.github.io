@@ -11,45 +11,82 @@
 <meta property="og:url" content="https://billyloops.com/games/loophole-bot/">
 <meta name="theme-color" content="#0b0c1a">
 <link rel="icon" href="../../assets/loop-icon.svg">
-<link rel="stylesheet" href="game.css?v=family2">
+<link rel="stylesheet" href="round.css?v=trial1">
 <link rel="stylesheet" href="../../assets/bundle.css">
-<script type="module" src="guide.js?v=bundle1"></script>
+<script type="module" src="guide.js?v=trial1"></script>
 <link rel="stylesheet" href="../../assets/scorecard.css?v=1">
 </head>
 <body>
-<header><nav class="wrap"><a href="../../" aria-label="Billy Loops home"><img width="161" src="../../assets/billy-loops.svg" alt="Billy Loops"></a><div><a href="#tutorial">Guided round</a><a href="#lesson">For teachers</a></div></nav></header>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+<defs>
+  <linearGradient id="gold" x1="0" x2=".4" y2="1"><stop stop-color="#fffbc0"/><stop offset=".28" stop-color="#ffdd48"/><stop offset=".67" stop-color="#ffab0c"/><stop offset="1" stop-color="#da6302"/></linearGradient>
+  <linearGradient id="mint" x2=".6" y2="1"><stop stop-color="#efffff"/><stop offset=".4" stop-color="#68ffdd"/><stop offset="1" stop-color="#00cf8c"/></linearGradient>
+  <symbol id="coin" viewBox="0 0 64 64">
+    <circle cx="32" cy="34" r="27" fill="#b85405"/><circle cx="32" cy="30" r="26" fill="url(#gold)" stroke="#fff099" stroke-width="2"/>
+    <circle cx="32" cy="30" r="20" fill="#eb8607" stroke="#ffec68" stroke-width="2"/>
+    <circle cx="32" cy="31" r="18" fill="url(#gold)"/>
+    <path fill="#c36800" d="M32 16l4.9 9.7 10.6 1.6-7.8 7.6 1.9 10.4L32 40.4l-9.6 5 1.9-10.5-7.8-7.6 10.6-1.6z"/>
+    <path fill="#fff397" d="M32 14l4.9 9.7 10.6 1.6-7.8 7.6 1.9 10.4L32 38.4l-9.6 5 1.9-10.5-7.8-7.6 10.6-1.6z"/>
+    <path fill="#ffffe9" d="M14 1l2 9 8 2-8 2-2 9-2-9-8-2 8-2z"/>
+  </symbol>
+  <symbol id="flag" viewBox="0 0 64 64">
+    <ellipse cx="23" cy="55" rx="16" ry="5" fill="#06be92"/><ellipse cx="23" cy="53" rx="15" ry="4" fill="url(#mint)"/>
+    <path stroke="#316f8d" stroke-width="6" stroke-linecap="round" d="M24 52L16 9"/><path stroke="#deffff" stroke-width="4" stroke-linecap="round" d="M22 52L14 9"/>
+    <path fill="url(#mint)" d="M16 10C31 0 41 17 56 5l4 27C45 44 35 27 21 37Z"/>
+    <path fill="#096063" d="M17 11q5-4 10-3l1.6 9.1-10 2zm12 6q5 0 10 2l1.6 8.5-10-1.6zm9-7q5 1.5 9 1l1.4 8.7-9-.8zm11 10q4.5 0 8-3.8l1.5 9-8 3zM20 28l10.6-2 1.4 8.5-10.6 2zm21-1l9 .7 1 8.5-9-1z"/>
+    <circle cx="14" cy="7" r="4.5" fill="#f2ffff"/>
+  </symbol>
+  <symbol id="steps" viewBox="0 0 24 24"><path d="M5 16V9C5 5 7 2 9 2s3 4 3 7l-1 6zm.4 2 5.2-1v2a2.5 2.5 0 0 1-5 .7zM15 17l-1-5c-.4-2 0-6 2-6s4 3 4 6v4zm.5 2 4.6-1v2a2.4 2.4 0 0 1-4.7.5z" fill="currentColor"/></symbol>
+</defs></svg>
+<header><nav class="wrap">
+<a href="../../" aria-label="Billy Loops home"><img width="166" src="../../assets/billy-loops.svg" alt="Billy Loops"></a>
+<div><a class="teacher" href="#lesson">For teachers</a>
+<button id="lessonStats" type="button" aria-haspopup="dialog" aria-label="Play stats and privacy" title="Play stats and privacy"><svg viewBox="0 0 24 24"><path d="M5 20v-7m7 7V4m7 16V9"/></svg></button>
+<button id="sound" aria-label="Sound effects" aria-pressed="false" title="Sound effects"><svg viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5z"/><path class="off" d="m16 10 5 5m-5 0 5-5"/><path class="on" d="M15 9q3 3 0 6m3-10q7 7 0 14"/></svg></button>
+<button id="reset" title="Restart round" aria-label="Restart round"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg><span>Restart</span></button></div>
+</nav></header>
 <main>
-<section class="hero"><img class="scene" src="game-night.webp?v=family2" fetchpriority="high" alt="Lumi guides a little robot around a glowing coin trail while Billy and the family play together.">
-<div class="wrap"><div class="intro">
-<div class="label"><i></i> AI Arcade <b>/</b> Reward hacking</div>
-<h1>Loophole <em>Bot</em></h1>
-<p>Billy found a way to score points forever. Can you change one rule to get him to the flag?</p>
-<div class="actions"><a class="btn primary" href="../../#mission=loophole"><span aria-hidden="true">▶</span> Play free</a><a class="btn" href="#tutorial">Guide me ↓</a></div>
-<small>3 min game <b>·</b> No sign-up needed</small>
-</div></div></section>
-<section class="wrap" id="tutorial">
-<div class="heading"><h2>Try a guided round</h2><button id="reset">↻ Restart</button></div>
+<section id="tutorial" aria-label="Loophole Bot game">
+<div class="wrap">
+<div class="heading">
+<div><div class="label"><svg viewBox="0 0 24 24"><path d="M8 6h8q4 0 5 6l1 5a2.6 2.6 0 0 1-4.6 1L15 15H9l-2.4 3A2.6 2.6 0 0 1 2 17l1-5q1-6 5-6Z"/><path d="M6 11h4M8 9v4m7-2h.1m2.5-2h.1"/></svg> AI Arcade <b>/</b> Reward hacking</div>
+<h1>Loophole <em>Bot</em></h1></div>
+<ul id="progress" aria-label="Round progress"><li aria-current="step">Predict</li><li>Fix</li><li>Compare</li><li>Challenge</li></ul>
+</div>
 <div class="panel">
 <div class="arena">
-<div class="bar"><strong>Gold rush</strong><span id="score">0 steps · 0 points</span></div>
-<div id="grid" role="img" aria-label="Gold rush course. Billy starts at A3, the coin is on C3, and a wall blocks the direct path to the flag at H3."></div>
-<div class="legend"><span><i></i> Coin +10</span><span><u></u> Flag +40</span><span>Step −1</span></div>
+<div class="bar"><strong id="map">Gold rush</strong><div class="score"><span><b id="stepCount">0</b> steps</span><span><b id="points">0</b> pts</span></div></div>
+<div id="stage">
+<div id="grid" role="img" aria-label="Gold rush. Billy starts at A3. The coin is on C3. A wall blocks the straight path to the flag at H3."></div>
+<div id="feature" hidden></div>
+</div>
+<div class="legend" id="legend"><span><svg><use href="#coin"/></svg> Coin <strong id="loot">+10</strong></span><span><svg><use href="#flag"/></svg> Flag <strong id="prize">+40</strong></span><span><svg><use href="#steps"/></svg> Step <strong>−1</strong></span></div>
 </div>
 <div class="coach">
-<div class="by"><img src="../../assets/character/friendly-wave.webp" alt="" width="65"><div><strong>Billy’s walkthrough</strong><div class="label" id="progress">01 / 03 · Predict</div></div></div>
-<div aria-live="polite" aria-atomic="true"><h3 id="ask">Where will the bot go?</h3><p id="explain">I earn 10 points every time I land on the coin. The flag pays 40 but ends the game. Pick a prediction to train me.</p></div>
+<div class="by"><div class="portrait"><img id="face" src="../../assets/character/curious.webp" alt="" fetchpriority="high"></div>
+<div class="speaker"><strong id="speaker">Billy</strong><span id="role">Your AI bot</span></div></div>
+<div class="task">
+<div aria-live="polite" aria-atomic="true"><h2 id="ask" tabindex="-1">What will I do?</h2><p id="explain">I chase points. The coin pays 10 every visit. The flag pays 40 and ends the game.</p></div>
 <div id="choices"></div>
-<noscript>Turn on JavaScript to train Billy. The printable puzzle works offline.</noscript>
-</div></div>
-<details><summary>What does this teach?</summary><p>This is called <strong>reward hacking</strong>. We want Billy to reach the flag, but we trained him to earn points. Each trip away from the coin and back earns 10 points and costs 2 steps. That’s 8 more points every lap. When the coin pays once, the same lap costs 2 points. Now finishing pays better.</p></details>
+<div id="contribute" hidden>
+  <label><input type="checkbox" id="contributeCheck">Share future play stats</label>
+  <button id="privacy" aria-haspopup="dialog">Details</button>
+</div>
+<noscript>Turn on JavaScript to play. The free printable puzzle works offline.</noscript>
+</div></div></div>
+<div class="below"><details id="learn"><summary>How does Billy learn?</summary>
+<p>Billy practices for 1,400 rounds on the board. He learns how many points to expect from each move, including what comes next. He values points now a little more than points later. This method is called <strong>Q-learning</strong>.</p>
+<p>When the points encourage a shortcut that misses the real goal, that’s <strong>reward hacking</strong>. Fix the rule and train Billy again to see what changes.</p></details>
+<a href="../../#mission=loophole" class="sandbox">Open the full game</a></div>
+</div>
 </section>
 <section id="lesson" class="wrap lesson">
 <div class="paper"><a data-loophole="open" href="Loophole-Bot-Lumi-Sample.pdf" aria-label="Open the free two-page PDF"><img src="warmup.webp" alt="Student sheet with the coin puzzle and space to work out both answers" loading="lazy"></a><img class="lumi" src="../../assets/lumi-guide.webp" alt="Lumi" loading="lazy"></div>
 <div><div class="label">For teachers <b>/</b> Grades 6–8</div><h2>Lumi’s two-move puzzle</h2>
 <p>What does one trip away from the coin and back earn? Try this five-minute warm-up on paper. Print page one for students and keep page two for the answers.</p>
-<div class="actions"><a class="btn primary" data-loophole="open" href="Loophole-Bot-Lumi-Sample.pdf">Open free PDF ↗</a><a class="text" data-loophole="download" href="Loophole-Bot-Lumi-Sample.pdf" download>Download ↓</a></div>
+<div class="actions"><a class="btn primary" data-loophole="open" href="Loophole-Bot-Lumi-Sample.pdf">Open free PDF</a><a class="text" data-loophole="download" href="Loophole-Bot-Lumi-Sample.pdf" download>Download</a></div>
 <hr><strong>Want the full lesson?</strong><p>Choose a 25- or 40-minute plan with student sheets, a substitute script, worked answers and an exit check.</p>
-<a data-loophole="lesson" class="text" href="https://classful.com/product/ai-literacy-game-sub-plan-loophole-bot-with-lumi-grades-6-8/" target="_blank" rel="noopener noreferrer">Full lesson on Classful · $5.99 ↗</a></div>
+<a data-loophole="lesson" class="text" href="https://classful.com/product/ai-literacy-game-sub-plan-loophole-bot-with-lumi-grades-6-8/" target="_blank" rel="noopener noreferrer">Full lesson on Classful · $5.99</a></div>
 </section>
 <section class="wrap bundle-offer" id="bundle" aria-labelledby="bundle-title">
   <img src="../../assets/ai-games-bundle.webp" width="600" height="600" loading="lazy" alt="">
@@ -57,11 +94,11 @@
     <div class="label">Grades 6–8 <b>/</b> 20 printable pages</div>
     <h2 id="bundle-title">AI Games Bundle · $9.99</h2>
     <p>Find the reward loophole in <strong>Loophole Bot</strong>, then test faulty sensors in <strong>Neural Racing</strong>. Teach both lessons on paper or pair them with the free games.</p>
-    <a class="btn primary" href="https://classful.com/product/ai-games-bundle-loophole-bot-neural-racing-2-printable-stem-lessons-for-grades-6-8/" data-bundle="loophole" target="_blank" rel="noopener noreferrer">Get both lessons &amp; save $1.99 ↗</a>
+    <a class="btn primary" href="https://classful.com/product/ai-games-bundle-loophole-bot-neural-racing-2-printable-stem-lessons-for-grades-6-8/" data-bundle="loophole" target="_blank" rel="noopener noreferrer">Get both lessons &amp; save $1.99</a>
     <small>$11.98 separately on Classful. Already own one? Buy just the other lesson.</small>
   </div>
 </section>
-<section class="wrap more"><h2>Keep exploring</h2><div><a href="../../#real-or-ai">Real or AI? ↗<small>Spot the generated image</small></a><a href="../neural-racing/">Neural Racing ↗<small>Train a driver on the track</small></a><a href="../../#trust-trail">Trust Trail ↗<small>Check what an AI tells you</small></a></div></section>
+<section class="wrap more"><h2>Keep exploring</h2><div><a href="../../#real-or-ai">Real or AI?<small>Spot the generated image</small></a><a href="../neural-racing/">Neural Racing<small>Train a driver on the track</small></a><a href="../../#trust-trail">Trust Trail<small>Check what an AI tells you</small></a></div></section>
 </main>
-<footer class="wrap" style="flex-wrap:wrap"><button id="lessonStats" type="button" aria-haspopup="dialog">Play stats &amp; privacy</button><a href="../../">← Billy Loops</a><a href="#tutorial">Back to the board ↑</a></footer>
+<footer class="wrap"><a href="../../">Billy Loops</a><a hidden id="variant" href="?mode=guided#tutorial">Try the guided version</a><a href="#tutorial">Back to the board</a></footer>
 </body></html>

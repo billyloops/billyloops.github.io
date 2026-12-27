@@ -1,4 +1,4 @@
-import {bundleTotals, loopholeTotals, validCode, summarize, lessonTotals, missions, stages, labs, channels} from '../assets/engagement-schema.js';
+import {bundleTotals, loopholeTotals, shareableCode, summarize, lessonTotals, missions, stages, labs, channels} from '../assets/engagement-schema.js';
 
 const headers = {
   'Cache-Control':'no-store', 'X-Content-Type-Options':'nosniff',
@@ -14,10 +14,28 @@ function database(env) {
   return env.STAGING_DB || env.DB;
 }
 
+// These are counts of events received, not linked visitor records. Missing
+// events or a UTC boundary can put a numerator above its denominator.
+function trialTotals(count) {
+  const pct = (n, d) => d > 0 && n <= d ? Math.round(1000 * n / d) / 10 : null;
+  function variant(arm) {
+    const n = action => count('bottrial/' + arm + '/' + action);
+    const starts = n('start'), flags = n('flag'), correct = n('correct'), misses = n('miss');
+    const answers = correct + misses, solves = n('solve'), replays = n('replay');
+    return {
+      starts, flags, correct, misses, answers, solves, replays,
+      learningPct:pct(correct, starts), accuracyPct:pct(correct, answers),
+      flagPct:pct(flags, starts), solvePct:pct(solves, starts), replayPct:pct(replays, starts),
+    };
+  }
+  return {guided:variant('guided'), choice:variant('choice')};
+}
+
 function totals(days, width) {
   const count = summarize(days, width);
   const map = (keys, f) => Object.fromEntries(keys.map(k=>[k,f(k)]));
   return {
+    loopholeTrial:trialTotals(count),
     bundle:bundleTotals(count), lesson:lessonTotals(count), loophole:loopholeTotals(count),
     visits:count('visit'), returns:count('visit/return'),
     missions:map(Object.keys(missions), id => ({
@@ -71,10 +89,15 @@ async function handle(request, env) {
     ).all();
     const days = Object.create(null);
     for (const {day, code, n} of daily.results) {
-      if (validCode(code)) (days[day] ??= {})[code] = n;
+      if (shareableCode(code)) (days[day] ??= {})[code] = n;
     }
     return Response.json({
       scope:env.STAGING_DB?'Synthetic test actions only':'Opted-in actions during the last 30 UTC days',
+      loopholeTrialByDayUTC:Object.fromEntries(Object.entries(days).map(([day,counts])=>[day,{
+        all:trialTotals(summarize({counts})),
+        compact:trialTotals(summarize({counts},'compact')),
+        wide:trialTotals(summarize({counts},'wide')),
+      }])),
       loopholeByDayUTC:Object.fromEntries(Object.entries(days).map(([day,counts])=>[day,loopholeTotals(summarize({counts}))])),
       daily:Object.entries(days).map(([day,counts])=>({day,...lessonTotals(summarize({counts}))})),
       all:totals(days,'all'), compact:totals(days,'compact'), wide:totals(days,'wide'),
@@ -89,7 +112,7 @@ async function handle(request, env) {
   if (h.get('Content-Type')?.split(';')[0].trim().toLowerCase() !== 'text/plain') return empty(415);
   if (!/^[1-9]\d?$/.test(h.get('Content-Length')) || h.has('Content-Encoding')) return empty(413);
   const code = await request.text();
-  if (!validCode(code) || code.length !== Number(h.get('Content-Length'))) return empty(400);
+  if (!shareableCode(code) || code.length !== Number(h.get('Content-Length'))) return empty(400);
   await db.prepare("INSERT INTO daily(day,code,n) VALUES(date('now'),?,1) ON CONFLICT(day,code) DO UPDATE SET n=n+1")
     .bind(code).run();
   return new Response(null,{status:204, headers:{...headers, 'Access-Control-Allow-Origin':origin}});
