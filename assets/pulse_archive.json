@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-27T14:24:58Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Release open Indic SFT and reinforcement learning dataset",
+          "what_happened": "An engineer shared Mimamsa, featuring an 8.8 billion token Indic supervised fine-tuning and the first open reinforcement learning dataset under an Apache 2.0 license.",
+          "why_it_matters": "Expands training data availability for Indic language models.",
+          "source_name": "Show HN",
+          "lab_prompt": "Using the new Mimamsa dataset for Indic language models requires careful handling of",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=51073256",
+          "published_at": "2026-12-27T12:47:32Z"
+        },
+        {
+          "rank": 2,
+          "headline": "record daily desktop activity with local privacy controls",
+          "what_happened": "A developer released Nery as an alternative to Windows Recall, capturing screen and audio activity while automatically excluding password managers and private windows.",
+          "why_it_matters": "Watch for alternative desktop activity tracking tools that rely on local authentication and manual pause controls.",
+          "source_name": "Show HN",
+          "lab_prompt": "build a local activity summarization loop that automatically filters out sensitive application windows and",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=51070250",
+          "published_at": "2026-12-27T04:15:46Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Launch open source framework for experimental AI research",
+          "what_happened": "A creator published DeepTrainer, an open source framework designed specifically to support experimental artificial intelligence research workflows.",
+          "why_it_matters": "Provides a modular foundation for testing custom AI training routines.",
+          "source_name": "Show HN",
+          "lab_prompt": "Configuring the DeepTrainer framework for experimental research involves setting up custom loops for",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=51071341",
+          "published_at": "2026-12-27T07:16:46Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Deploy zero-LLM repo map for AI coding agents",
+          "what_happened": "A developer released Coevon, a tool providing a zero-LLM repository map and scope guard to assist AI coding agents without relying on language model overhead.",
+          "why_it_matters": "Improves deterministic context management for autonomous coding workflows.",
+          "source_name": "Show HN",
+          "lab_prompt": "A zero-LLM repository mapping tool helps coding agents stay within scope by parsing",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=51070732",
+          "published_at": "2026-12-27T05:34:50Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Estimate local AI model compatibility with hardware",
+          "what_happened": "A builder shared FitCheck, a utility designed to estimate which local artificial intelligence models are compatible with a user's specific graphics processing unit.",
+          "why_it_matters": "Simplifies hardware requirement checks before downloading large local model weights.",
+          "source_name": "Show HN",
+          "lab_prompt": "When estimating if a local GPU can run a specific AI model, key factors include",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=51073077",
+          "published_at": "2026-12-27T12:24:36Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-27T13:38:09Z",
       "stories": [
         {
@@ -10,6 +80,14 @@
           "why_it_matters": "Watch for improved multilingual model tuning outcomes using openly shared regional training data.",
           "source_name": "Show HN",
           "lab_prompt": "analyze the composition and training objectives of the open indic reinforcement learning dataset to",
+          "media": {
+            "page": "https://huggingface.co/collections/compactintelligence-ai/mimamsa-multilingual-indic-instruction-and-reasoning-data",
+            "slides": [
+              {
+                "url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/collections/compactintelligence-ai/mimamsa-multilingual-indic-instruction-and-reasoning-data-6b3106f55ca3afe05706e100.png"
+              }
+            ]
+          },
           "category": "AI Research",
           "accent": "violet",
           "impact_score": 75,
@@ -36,6 +114,23 @@
           "why_it_matters": "Watch for faster, deterministic repository navigation that reduces unnecessary large language model token overhead.",
           "source_name": "Show HN",
           "lab_prompt": "generate a zero-llm repository map structure that enforces strict scope boundaries for coding agents by",
+          "media": {
+            "page": "https://github.com/rockpunkgod/coevon",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/rockpunkgod/coevon/HEAD/docs/demo/video/report-en.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/rockpunkgod/coevon/HEAD/docs/assets/run-map-wide.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/rockpunkgod/coevon/HEAD/docs/assets/plan.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/rockpunkgod/coevon/HEAD/docs/assets/review-checked.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 70,
@@ -10652,101 +10747,6 @@
           "impact_score": 65,
           "source_url": "https://news.ycombinator.com/item?id=50999939",
           "published_at": "2026-12-22T00:41:18Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-22T01:52:48Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: Davinci3D – AI agents build parts in Blender, checked to 0.02 mm",
-          "what_happened": "Show HN: Davinci3D – AI agents build parts in Blender, checked to 0.02 mm.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on AI agents build parts in Blender, checked to 0.02 mm, it still needs",
-          "media": {
-            "page": "https://github.com/lordamdal/davinci3d",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/spin.gif"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/hero.jpg"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/exploded.jpg"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/views.jpg"
-              }
-            ]
-          },
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50999395",
-          "published_at": "2026-12-21T23:49:54Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Show HN: Poros – Open-source job search engine for AI agents via MCP",
-          "what_happened": "Poros is an MIT-licensed, open-source job search engine and MCP server for AI agents.",
-          "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on show HN: Poros – Open-source job search engine for AI agents via MCP, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 66,
-          "source_url": "https://news.ycombinator.com/item?id=50994446",
-          "published_at": "2026-12-21T18:19:52Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Show HN: Agent-Minecraft, CLI to control Minecraft",
-          "what_happened": "Recently, I was using AI to build a Minecraft minigame for me and my friends to play.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on show HN: Agent-Minecraft, CLI to control Minecraft, it still needs",
-          "media": {
-            "page": "https://github.com/n1ckoates/agent-minecraft",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/n1ckoates/agent-minecraft/HEAD/.github/assets/demo.gif"
-              }
-            ]
-          },
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50998270",
-          "published_at": "2026-12-21T22:10:15Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Show HN: I built an RPG where AI coding agents fight each other over MCP",
-          "what_happened": "Show HN: I built an RPG where AI coding agents fight each other over MCP.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on show HN: I built an RPG where AI coding agents fight each other over MCP, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=50999939",
-          "published_at": "2026-12-22T00:41:18Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Show HN: Gladiator Bench, race two AI models on the same workflow test",
-          "what_happened": "Show HN: Gladiator Bench, race two AI models on the same workflow test.",
-          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
-          "source_name": "Show HN",
-          "lab_prompt": "When a language model handles show HN: Gladiator Bench, race two AI models on the same workflow test, the next token depends on",
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 66,
-          "source_url": "https://news.ycombinator.com/item?id=50995389",
-          "published_at": "2026-12-21T19:17:59Z"
         }
       ]
     }
