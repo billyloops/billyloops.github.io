@@ -1,5 +1,15 @@
 [
   {
+    "loop_number": 323,
+    "updated_at": "2026-12-27T15:23:21Z",
+    "category": "Reasoning",
+    "headline": "Testing if AI models really know why they change their behavior",
+    "builder_note": "New tests show models shift behavior based on context but cannot reliably explain why. It is a neat look at the limits of AI self-awareness.",
+    "source_label": "Hugging Face Papers",
+    "source_url": "https://huggingface.co/papers/2612.34295",
+    "engine": "gemini-2-pass-loop"
+  },
+  {
     "loop_number": 322,
     "updated_at": "2026-12-27T14:24:59Z",
     "category": "AI Models",
@@ -287,16 +297,6 @@
     "builder_note": "Instead of executing text steps, the model writes code into block weights that loop until the maze is solved. It's a neat way to handle long logic tasks.",
     "source_label": "arXiv · cs.LG",
     "source_url": "https://arxiv.org/abs/2612.41432v1",
-    "engine": "gemini-2-pass-loop"
-  },
-  {
-    "loop_number": 293,
-    "updated_at": "2026-12-26T07:43:58Z",
-    "category": "AI Models",
-    "headline": "Aligning 3D shapes without explicit point matching",
-    "builder_note": "It predicts a shared geometric space for point clouds in one shot. Neat way to handle partial 3D views.",
-    "source_label": "Hugging Face Papers",
-    "source_url": "https://huggingface.co/papers/2612.37025",
     "engine": "gemini-2-pass-loop"
   }
 ]

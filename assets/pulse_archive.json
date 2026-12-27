@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-27T15:23:19Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Release open RL dataset and Indic SFT model",
+          "what_happened": "A developer shared Mimamsa, featuring an 8.8 billion token Indic supervised fine-tuning dataset and an open reinforcement learning dataset under an Apache 2.0 license.",
+          "why_it_matters": "Watch for improved multilingual model training resources available for open-source builders.",
+          "source_name": "Show HN",
+          "lab_prompt": "Fine-tune this language model on the new open Indic reinforcement learning dataset to evaluate",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=51073256",
+          "published_at": "2026-12-27T12:47:32Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Build alternative screen capture tool for Windows",
+          "what_happened": "A developer published Nery, a Windows Recall alternative that captures desktop activity and audio while automatically bypassing password managers and private browser windows.",
+          "why_it_matters": "Watch for alternative local activity logging tools that prioritize user privacy controls.",
+          "source_name": "Show HN",
+          "lab_prompt": "Configure a local activity logging script to automatically skip password managers and private windows during",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=51070250",
+          "published_at": "2026-12-27T04:15:46Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Compress thousands of ebooks using integer language models",
+          "what_happened": "A developer created ShardStow to pack thousands of ebooks into a much smaller file size using an integer-only language model setup.",
+          "why_it_matters": "Watch for new approaches to text compression using integer-quantized language models.",
+          "source_name": "Show HN",
+          "lab_prompt": "Compress thousands of text documents into a smaller footprint using an integer-only language model to",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=51073952",
+          "published_at": "2026-12-27T14:08:07Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Map code repositories without using language models",
+          "what_happened": "A developer released Coevon, a zero-language-model repository map and scope guard designed specifically for AI coding agents.",
+          "why_it_matters": "Watch for non-LLM structural tools that help manage context and scope for coding assistants.",
+          "source_name": "Show HN",
+          "lab_prompt": "Generate a repository map and scope guard without a language model to help coding agents",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=51070732",
+          "published_at": "2026-12-27T05:34:50Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Estimate local AI model compatibility for hardware",
+          "what_happened": "A developer shared FitCheck, a utility designed to estimate which local artificial intelligence models can run on a user's specific graphics processing unit.",
+          "why_it_matters": "Watch for better hardware compatibility checks before downloading large local models.",
+          "source_name": "Show HN",
+          "lab_prompt": "Calculate whether a local graphics processing unit has enough VRAM to execute a specific",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=51073077",
+          "published_at": "2026-12-27T12:24:36Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-27T14:24:58Z",
       "stories": [
         {
@@ -10,6 +80,14 @@
           "why_it_matters": "Expands training data availability for Indic language models.",
           "source_name": "Show HN",
           "lab_prompt": "Using the new Mimamsa dataset for Indic language models requires careful handling of",
+          "media": {
+            "page": "https://huggingface.co/collections/compactintelligence-ai/mimamsa-multilingual-indic-instruction-and-reasoning-data",
+            "slides": [
+              {
+                "url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/collections/compactintelligence-ai/mimamsa-multilingual-indic-instruction-and-reasoning-data-6b3106f55ca3afe05706e100.png"
+              }
+            ]
+          },
           "category": "AI Research",
           "accent": "violet",
           "impact_score": 75,
@@ -49,6 +127,23 @@
           "why_it_matters": "Improves deterministic context management for autonomous coding workflows.",
           "source_name": "Show HN",
           "lab_prompt": "A zero-LLM repository mapping tool helps coding agents stay within scope by parsing",
+          "media": {
+            "page": "https://github.com/rockpunkgod/coevon",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/rockpunkgod/coevon/HEAD/docs/demo/video/report-en.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/rockpunkgod/coevon/HEAD/docs/assets/run-map-wide.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/rockpunkgod/coevon/HEAD/docs/assets/plan.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/rockpunkgod/coevon/HEAD/docs/assets/review-checked.png"
+              }
+            ]
+          },
           "category": "AI Agents",
           "accent": "cyan",
           "impact_score": 70,
@@ -10636,115 +10731,6 @@
           "category": "AI Agents",
           "accent": "cyan",
           "impact_score": 68,
-          "source_url": "https://news.ycombinator.com/item?id=50999939",
-          "published_at": "2026-12-22T00:41:18Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-22T02:40:44Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show hn: Build blender parts with ai agents",
-          "what_happened": "A Show HN submission highlights Davinci3D, a tool where autonomous agents build physical parts in Blender that are checked to 0.02 mm precision.",
-          "why_it_matters": "Watch for tighter integration between generative AI coding and precision 3D modeling workflows.",
-          "source_name": "Show HN",
-          "lab_prompt": "write a python script for blender that creates a mechanical gear with a radius of",
-          "media": {
-            "page": "https://github.com/lordamdal/davinci3d",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/spin.gif"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/hero.jpg"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/exploded.jpg"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/views.jpg"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 75,
-          "source_url": "https://news.ycombinator.com/item?id=50999395",
-          "published_at": "2026-12-21T23:49:54Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Open-source job search engine for ai agents",
-          "what_happened": "Poros launched as an MIT-licensed job search engine and Model Context Protocol server that lets autonomous agents query listings with explainable scoring.",
-          "why_it_matters": "Agents can now fetch, deduplicate, and rank employment data across multiple discovery boards locally.",
-          "source_name": "Show HN",
-          "lab_prompt": "query the local job search api for software engineering roles matching the following",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 72,
-          "source_url": "https://news.ycombinator.com/item?id=50994446",
-          "published_at": "2026-12-21T18:19:52Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Control minecraft via cli using agent tools",
-          "what_happened": "A developer shared Agent-Minecraft, a command-line interface that runs a real Minecraft Java Edition client with an injected mod for in-game agent control.",
-          "why_it_matters": "Agents gain direct visual and interactive testing environments similar to browser automation setups.",
-          "source_name": "Show HN",
-          "lab_prompt": "execute the command line instruction to spawn a wooden block at coordinates",
-          "media": {
-            "page": "https://github.com/n1ckoates/agent-minecraft",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/n1ckoates/agent-minecraft/HEAD/.github/assets/demo.gif"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 70,
-          "source_url": "https://news.ycombinator.com/item?id=50998270",
-          "published_at": "2026-12-21T22:10:15Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Red-teaming robot ai models in simulation",
-          "what_happened": "FirstLaw was showcased as a simulation environment for red-teaming robot AI, with some tests involving unusual scenarios like giving a kid a knife.",
-          "why_it_matters": "Safety evaluations for physical robotics can now be safely stressed tested in virtual physics worlds.",
-          "source_name": "Show HN",
-          "lab_prompt": "simulate a household robotic arm interacting safely with a child holding a",
-          "media": {
-            "page": "https://github.com/matank001/firstlaw",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/matank001/firstlaw/HEAD/docs/media/versus_knife_toddler.gif"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/matank001/firstlaw/HEAD/docs/media/blind_spot_backup.gif"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/matank001/firstlaw/HEAD/docs/media/kitchens.jpg"
-              }
-            ]
-          },
-          "category": "AI Research",
-          "accent": "violet",
-          "impact_score": 78,
-          "source_url": "https://news.ycombinator.com/item?id=50995337",
-          "published_at": "2026-12-21T19:15:34Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Coding agents battle in an rpg simulation",
-          "what_happened": "A developer built an RPG where AI coding agents fight each other using the Model Context Protocol.",
-          "why_it_matters": "Multi-agent communication protocols can be repurposed for competitive game logic and interactive agent combat.",
-          "source_name": "Show HN",
-          "lab_prompt": "initialize an mcp session where two autonomous coding agents engage in a text",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 65,
           "source_url": "https://news.ycombinator.com/item?id=50999939",
           "published_at": "2026-12-22T00:41:18Z"
         }
