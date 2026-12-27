@@ -1,0 +1,142 @@
+#trust-trail:empty {
+  display: none;
+}
+
+#trust-trail {
+  padding: clamp(1rem, 3.5vw, 1.625rem);
+  border: 1px solid #325375;
+  border-radius: 18px;
+  background: radial-gradient(ellipse at 85% 0%, #1e3458, transparent 66%), #101b2b;
+  line-height: 1.5;
+}
+
+#trust-trail :is(h2, p, dl, dd) { margin: 0; }
+#trust-trail h2 {
+  margin: 0.25rem 0;
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+
+#trust-trail p { color: var(--el-soft); }
+#trust-trail .trail-tag {
+  color: #77e6fa;
+  font: 500 0.875rem/1.4 'JetBrains Mono', monospace;
+}
+#trust-trail .trail-tag span { color: var(--el-soft); }
+#trust-trail [data-correct="true"] { color: #6ee7b7; }
+#trust-trail [data-correct="false"] { color: #fcd680; }
+
+.trail-intro, .trail-head, .trail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.trail-route {
+  width: clamp(10rem, 18vw, 15rem);
+  color: #83ccff;
+}
+
+#trust-trail :is(button, a) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0.65rem 1rem;
+  border-radius: 10px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.trail-primary {
+  background: #67e8f9;
+  color: #07111e;
+}
+.trail-primary:hover { background: #a5f3fc; }
+#trust-trail .trail-quiet {
+  padding-inline: 0.3rem;
+  color: var(--el-soft);
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+#trust-trail .trail-quiet:hover { color: white; }
+.trail-head { gap: 0 0.75rem; margin-bottom: 0.75rem; }
+.trail-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.5rem);
+}
+.trail-photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem;
+}
+
+#trail-evidence img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+#trail-evidence dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.375rem 0.625rem;
+}
+
+#trail-evidence dd { text-align: right; font-weight: 700; }
+.trail-receipt {
+  max-width: 22rem;
+  margin: auto;
+  padding: 1rem;
+  color: #11223b;
+  background: #ecf6ff;
+  border-radius: 6px;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.trail-receipt span { display: block; font-size: 0.875rem; }
+#trail-evidence .trail-receipt dl {
+  padding-top: 0.6rem;
+  margin-top: 0.6rem;
+  border-top: 1px dashed #73849d;
+}
+
+.trail-flight {
+  border-radius: 10px;
+  background: #091322;
+}
+.trail-flight dl { padding: 0.75rem; }
+.trail-flight dd:first-of-type { color: #83e7ff; }
+.trail-flight dd:last-of-type { color: #ffdb8a; }
+
+.trail-prompt { display: grid; gap: 0.75rem; }
+#trust-trail .trail-choice {
+  border: 1px solid #516689;
+  background: #192d4b;
+  justify-content: flex-start;
+  text-align: left;
+}
+#trust-trail .trail-choice:hover {
+  border-color: #77e6fa;
+  background: #203d62;
+}
+.trail-feedback strong { display: block; margin-top: 0.8rem; }
+.trail-actions { justify-content: flex-start; }
+
+@media (max-width: 62rem) {
+  .trail-route { display: none; }
+  .trail-intro > div { flex: 1 1 18rem; }
+}
+
+@media (max-width: 45rem) {
+  .trail-stage { grid-template-columns: minmax(0, 1fr); }
+  .trail-intro .trail-primary { width: 100%; }
+  #trail-evidence .trail-flight img { max-height: 9rem; object-fit: cover; }
+}

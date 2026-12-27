@@ -60,8 +60,14 @@ test('images use optimized WebP assets, compressed OG JPEG, and remove unused fo
 
   for (const id of ['imgPhotoA', 'imgPhotoB']) {
     const img = tags(html, 'img').find((t) => attr(t, 'id') === id);
-    assert.match(attr(img, 'src') || '', /\.webp$/);
+    assert.equal(attr(img, 'src'), undefined, 'Do not download practice photos on text days');
+    const path = attr(img, 'data-src');
+    assert.match(path || '', /\.webp$/);
+    assert.ok(statSync(resolve(root, path)).size < 300_000);
   }
+
+  const wingman = tags(html, 'img').find((t) => attr(t, 'src') === 'assets/wingman/cover.webp');
+  assert.equal(attr(wingman, 'loading'), 'lazy');
 
   const echoHero = tags(html, 'img').find((t) => attr(t, 'src') === 'assets/echo-tide/hero.webp');
   assert.equal(attr(echoHero, 'loading'), 'lazy');

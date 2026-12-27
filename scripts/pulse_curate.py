@@ -782,20 +782,9 @@ def _fallback_daily_loop(stories: list[dict], date_str: str, loop_number: int, c
             "plain_english": "The plain-English instruction you type or speak to tell an AI what you want it to help with.",
         },
     ]
-    audio_script = (
-        f"Hey, I'm Billy, and welcome to your 90-second AI loop for {date_str}. "
-        f"First, the big story worth knowing today: {headline}. {summary} "
-        f"Why should normal people care? {why_care} "
-        f"Second, here is a 60-second trick you can try today called {try_title}. {try_how} "
-        f"Just copy today's starter prompt from the Daily News tab below to test it right away. "
-        f"Finally, one quick safety habit to keep in your pocket: {safety_title}. {safety_summary} "
-        f"Your quick fix: {safety_fix} "
-        "That is your loop—play today's 60-second challenge on the right and see if you can keep your streak alive!"
-    )
-    return {
+    payload = {
         "date": date_str,
         "loop_number": max(1, int(loop_number or 1)),
-        "audio_script_90s": audio_script,
         "news_cards": {
             "big_story": {
                 "headline": headline,
@@ -818,6 +807,22 @@ def _fallback_daily_loop(stories: list[dict], date_str: str, loop_number: int, c
         "jargon_terms": jargon_terms,
         "challenge_ref": challenge_ref,
     }
+    payload["audio_script_90s"] = _briefing_from_cards(payload["news_cards"])
+    return payload
+
+
+def _briefing_from_cards(cards: dict) -> str:
+    """Keep the spoken fallback aligned with the final, cleaned cards."""
+    news, tip, safety = cards["big_story"], cards["try_today"], cards["safety_watch"]
+    return (
+        f"Hi, I’m Billy. Here’s your daily AI briefing. {news['headline'].rstrip('.!?')}. "
+        f"{news['summary']} {news['why_care']} "
+        f"Here’s something you can try. {tip['title'].rstrip('.!?')}. {tip['how_to']} "
+        "You can copy the starter prompt in the Daily News tab. "
+        f"One thing to watch for. {safety['title'].rstrip('.!?')}. {safety['summary']} "
+        f"{safety['quick_fix']} "
+        "Ready to play? Try the daily challenge and see how you do."
+    )
 
 
 def curate_daily_loop(
@@ -913,19 +918,16 @@ def curate_daily_loop(
     if not jargon_terms:
         jargon_terms = fallback_payload["jargon_terms"]
 
+    final_cards = {"big_story": big_story, "try_today": try_today, "safety_watch": safety_watch}
     script = _clean_daily_text(raw.get("audio_script_90s"), 1600)
     if len(script.split()) < 45:
-        script = fallback_payload["audio_script_90s"]
+        script = _briefing_from_cards(final_cards)
 
     return {
         "date": date_str,
         "loop_number": max(1, int(loop_number or 1)),
         "audio_script_90s": script,
-        "news_cards": {
-            "big_story": big_story,
-            "try_today": try_today,
-            "safety_watch": safety_watch,
-        },
+        "news_cards": final_cards,
         "jargon_terms": jargon_terms,
         "challenge_ref": challenge_ref,
     }

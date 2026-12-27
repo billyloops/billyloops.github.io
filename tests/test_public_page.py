@@ -45,7 +45,11 @@ class PublicPageTests(unittest.TestCase):
         links = [a["href"] for tag, a in self.page.tags if tag == "link" and a.get("rel") == "canonical"]
         self.assertEqual(links, [HOME])
         sitemap = ET.parse(ROOT / "sitemap.xml")
-        self.assertEqual([n.text for n in sitemap.findall(".//{*}loc")], [HOME])
+        game = Page()
+        game.feed((ROOT / "games/wingman/index.html").read_text(encoding="utf-8"))
+        wingman = HOME + "games/wingman/"
+        self.assertEqual([a["href"] for t, a in game.tags if t == "link" and a.get("rel") == "canonical"], [wingman])
+        self.assertEqual([n.text for n in sitemap.findall(".//{*}loc")], [HOME, wingman])
         self.assertIn("Sitemap: " + HOME + "sitemap.xml", (ROOT / "robots.txt").read_text())
         self.assertEqual(self.meta["og:url"], HOME)
 
