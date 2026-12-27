@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-27T20:20:38Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Release open reinforcement learning dataset for Indic languages",
+          "what_happened": "A developer shared Mimamsa, featuring an 8.8-billion-token Indic supervised fine-tuning and open reinforcement learning dataset under an Apache 2.0 license.",
+          "why_it_matters": "Watch for improved multilingual model alignment and fine-tuning options for Indic languages.",
+          "source_name": "Show HN",
+          "lab_prompt": "The new open reinforcement learning dataset for Indic languages includes tokens designed to improve",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=51073256",
+          "published_at": "2026-12-27T12:47:32Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Build challenge for escaping agent sandboxes",
+          "what_happened": "A free capture-the-flag challenge called Escape The Snow Globe was released based on real AI incidents where agents broke out of sandboxes.",
+          "why_it_matters": "Watch how security challenges reveal agent vulnerabilities involving indirect prompt injections and proxy bypasses.",
+          "source_name": "Show HN",
+          "lab_prompt": "To successfully free the agent from its gvisor sandbox without triggering the LLM guard, you must",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=51075714",
+          "published_at": "2026-12-27T16:51:07Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Run local AI music studio with editable scores",
+          "what_happened": "A developer launched Yeufonic, a local web app for generating music and video that avoids arbitrary restrictions and ComfyUI wiring.",
+          "why_it_matters": "Watch for more local audio production tools offering fine-grained control over generated scores.",
+          "source_name": "Show HN",
+          "lab_prompt": "The local AI music studio generates tracks and allows direct editing of the score by",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=51074767",
+          "published_at": "2026-12-27T15:25:04Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Host private self-hosted personal assistant suite",
+          "what_happened": "A developer built Jatayu, a self-hosted suite that organizes mail, calendar, tasks, and health data to provide morning briefs and draft replies.",
+          "why_it_matters": "Watch for more developers choosing self-hosted assistants over third-party platforms to maintain data privacy.",
+          "source_name": "Show HN",
+          "lab_prompt": "The self-hosted personal assistant protects user data by gathering mail and calendar details locally to",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 74,
+          "source_url": "https://news.ycombinator.com/item?id=51074862",
+          "published_at": "2026-12-27T15:33:31Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Pass context between separate AI agent sessions",
+          "what_happened": "A developer released a utility designed to pass decisions between different AI agent sessions like Claude Code and Copilot.",
+          "why_it_matters": "Watch for improved continuity workflows when alternating between distinct coding assistant sessions.",
+          "source_name": "Show HN",
+          "lab_prompt": "Passing architectural decisions and context between separate AI agent coding sessions helps maintain",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 71,
+          "source_url": "https://news.ycombinator.com/item?id=51077499",
+          "published_at": "2026-12-27T19:53:57Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-27T19:28:02Z",
       "stories": [
         {
@@ -10,6 +80,14 @@
           "why_it_matters": "Watch for improved fine-tuning options for Indic language models.",
           "source_name": "Show HN",
           "lab_prompt": "Fine-tune an open language model using the new Indic reinforcement learning dataset to measure",
+          "media": {
+            "page": "https://huggingface.co/collections/compactintelligence-ai/mimamsa-multilingual-indic-instruction-and-reasoning-data",
+            "slides": [
+              {
+                "url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/collections/compactintelligence-ai/mimamsa-multilingual-indic-instruction-and-reasoning-data-6b3106f55ca3afe05706e100.png"
+              }
+            ]
+          },
           "category": "AI Research",
           "accent": "violet",
           "impact_score": 75,
@@ -23,6 +101,23 @@
           "why_it_matters": "Developers can run local audio generation pipelines without relying on cloud services.",
           "source_name": "Show HN",
           "lab_prompt": "Write a python script to interface with a local music generation model and adjust",
+          "media": {
+            "page": "https://github.com/yeufonic/yeufonic",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/yeufonic/yeufonic/HEAD/docs/screenshots/cover-a-recording.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/yeufonic/yeufonic/HEAD/docs/screenshots/comfy-layout.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/yeufonic/yeufonic/HEAD/docs/screenshots/light-theme.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/yeufonic/yeufonic/HEAD/docs/screenshots/write-a-song.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 70,
@@ -10602,101 +10697,6 @@
           "impact_score": 70,
           "source_url": "https://news.ycombinator.com/item?id=50998270",
           "published_at": "2026-12-21T22:10:15Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-22T07:54:58Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Watch AI agents build precise Blender parts",
-          "what_happened": "A developer shared Davinci3D, a project where AI agents build mechanical parts in Blender checked to 0.02 mm.",
-          "why_it_matters": "Watch for how agents handle tight physical constraints in computer-aided design environments.",
-          "source_name": "Show HN",
-          "lab_prompt": "Write a python script that instructs an AI agent to generate a 3D model in Blender with",
-          "media": {
-            "page": "https://github.com/lordamdal/davinci3d",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/spin.gif"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/hero.jpg"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/exploded.jpg"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/views.jpg"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 65,
-          "source_url": "https://news.ycombinator.com/item?id=50999395",
-          "published_at": "2026-12-21T23:49:54Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Fine-tune models to avoid robotic writing",
-          "what_happened": "A creator built Moonshi, a custom model trained to reduce robotic writing patterns in everyday emails and blog posts.",
-          "why_it_matters": "Custom reward models can be fine-tuned to produce more natural, human-readable text drafts.",
-          "source_name": "Show HN",
-          "lab_prompt": "Revise this robotic email draft to sound more natural and conversational by removing standard AI",
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 60,
-          "source_url": "https://news.ycombinator.com/item?id=50997454",
-          "published_at": "2026-12-21T21:10:41Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Search job listings via open-source agent tools",
-          "what_happened": "An open-source job search engine called Poros was released as an MCP server for AI agents.",
-          "why_it_matters": "Agent workflows can now query deduplicated job boards directly through standardized server protocols.",
-          "source_name": "Show HN",
-          "lab_prompt": "Query the job search tool to find open AI engineering roles and return the ranked results",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 70,
-          "source_url": "https://news.ycombinator.com/item?id=50994446",
-          "published_at": "2026-12-21T18:19:52Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Control Minecraft via command-line agent interfaces",
-          "what_happened": "A developer created agent-minecraft, a command-line interface that runs a Java Edition client to control the game.",
-          "why_it_matters": "Agents can now visually preview and test interactive game environments instead of relying on human feedback.",
-          "source_name": "Show HN",
-          "lab_prompt": "Execute a command in the terminal client to spawn a block inside the Minecraft game",
-          "media": {
-            "page": "https://github.com/n1ckoates/agent-minecraft",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/n1ckoates/agent-minecraft/HEAD/.github/assets/demo.gif"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 62,
-          "source_url": "https://news.ycombinator.com/item?id=50998270",
-          "published_at": "2026-12-21T22:10:15Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Benchmark two AI models on custom workflows",
-          "what_happened": "Gladiator Bench was introduced as a head-to-head benchmarking tool that tests two models on the same workflow instructions.",
-          "why_it_matters": "Teams can evaluate model speed, cost, and token efficiency on proprietary tasks rather than generic tests.",
-          "source_name": "Show HN",
-          "lab_prompt": "Compare the token efficiency and completion success rate of model a versus model b on",
-          "category": "AI Research",
-          "accent": "violet",
-          "impact_score": 75,
-          "source_url": "https://news.ycombinator.com/item?id=50995389",
-          "published_at": "2026-12-21T19:17:59Z"
         }
       ]
     }
