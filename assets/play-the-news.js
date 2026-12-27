@@ -1,0 +1,176 @@
+import { newsEdition, shareNews } from './news-rounds.js?v=1';
+
+const by = id => document.getElementById(id);
+const say = (id, value) => { by(id).textContent = value; };
+let edition, step, score, answered;
+
+// Only count time spent deciding. Slow readers can always finish both rounds.
+let remaining, since, ticker, paused = false;
+function updateClock() {
+  const now = performance.now();
+  if (since != null) remaining = Math.max(0, remaining - (now - since));
+  const choosing = !answered && remaining > 0;
+  const running = choosing && !paused && !document.hidden;
+  since = running ? now : null;
+  if (running && ticker == null) ticker = setInterval(updateClock, 250);
+  if (!running && ticker != null) {
+    clearInterval(ticker);
+    ticker = null;
+  }
+  const seconds = Math.ceil(remaining / 1000);
+  const time = seconds === 60 ? '1:00' : '0:' + String(seconds).padStart(2, '0');
+  by('timer').hidden = !choosing;
+  by('timer').classList.toggle('paused', paused);
+  by('timer').setAttribute('aria-label', (paused ? 'Resume' : 'Pause') + ' the 60-second timer');
+  if (by('seconds').textContent !== time) say('seconds', time);
+  by('duration').hidden = choosing;
+  if (!choosing) say('duration', seconds ? time + ' left' : 'Keep going');
+}
+
+function showRound(focus) {
+  const row = edition.rounds[step];
+  answered = false;
+  by('play').hidden = false;
+  by('finish').hidden = true;
+  by('response').hidden = true;
+  say('round', 'Round ' + (step + 1) + ' of 2');
+  by('play').classList.toggle('second', step === 1);
+  by('art').src = edition.bus ? '/assets/news-bus.svg' : '/assets/character/curious.webp';
+  by('art').classList.toggle('bus', edition.bus);
+  say('label', row.label);
+  say('evidence', row.evidence);
+  say('question', row.question);
+  const buttons = row.choices.map((choice, i) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    const badge = document.createElement('span');
+    badge.className = 'badge';
+    badge.textContent = i ? 'B' : 'A';
+    const copy = document.createElement('span');
+    copy.textContent = choice;
+    button.append(badge, copy);
+    button.addEventListener('click', () => answer(i), { once: true });
+    return button;
+  });
+  by('choices').replaceChildren(...buttons);
+  updateClock();
+  if (focus) {
+    by('question').focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
+}
+
+function start(focus = true) {
+  step = score = 0;
+  remaining = 60_000;
+  since = null;
+  say('message', '');
+  by('manual').hidden = true;
+  showRound(focus);
+}
+
+function answer(index) {
+  if (answered) return;
+  answered = true;
+  updateClock();
+  const row = edition.rounds[step];
+  const correct = index === row.correct;
+  if (correct) score++;
+  Array.from(by('choices').children).forEach((button, i) => {
+    button.disabled = true;
+    if (i === index || i === row.correct) {
+      const hit = i === row.correct;
+      button.className = hit ? 'hit' : 'miss';
+      button.setAttribute('aria-label', (i === index ? 'Your choice. ' : '') +
+        (hit ? 'Correct. ' : 'Incorrect. ') + row.choices[i]);
+      button.firstChild.textContent = hit ? '✓' : '×';
+    }
+  });
+  say('verdict', correct ? 'That’s right!' : 'The better answer is ' + (row.correct ? 'B.' : 'A.'));
+  say('why', row.why);
+  say('next', step ? 'See results' : 'Next round');
+  by('response').hidden = false;
+  by('response').focus({ preventScroll: true });
+  by('response').scrollIntoView({ block: 'nearest' });
+}
+
+function finish() {
+  by('play').hidden = true;
+  by('finish').hidden = false;
+  say('duration', '60 seconds');
+  say('score', score + ' of 2 correct');
+  say('takeaway', edition.bus ? 'Look for new evidence when an AI changes its answer.' :
+    ['Try again with the original story in mind.', 'One clue down. Check the story and try again.', 'You caught both clues.'][score]);
+  say('summary', edition.summary);
+  say('limits', edition.limits);
+  if (edition.source) {
+    by('source').href = edition.source;
+    by('source').hidden = false;
+  }
+  by('score').focus({ preventScroll: true });
+  window.scrollTo(0, 0);
+}
+
+async function share() {
+  const text = shareNews(edition, score);
+  try {
+    if (navigator.share) return await navigator.share({ text });
+    await navigator.clipboard.writeText(text);
+    say('message', 'Result and challenge link copied.');
+  } catch (error) {
+    if (error.name === 'AbortError') return;
+    say('message', 'Copy your result below.');
+    by('manual').value = text;
+    by('manual').hidden = false;
+    by('manual').select();
+  }
+}
+
+async function load() {
+  by('retry').hidden = true;
+  say('notice', 'Loading the latest briefing…');
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 12000);
+  try {
+    const res = await fetch('/assets/daily_loop.json', { cache: 'no-cache', signal: controller.signal });
+    if (!res.ok) throw Error('No briefing');
+    edition = newsEdition(await res.json());
+    if (!edition) throw Error('Incomplete briefing');
+  } catch {
+    say('notice', 'The briefing couldn’t load. Try again or play a daily game below.');
+    by('retry').hidden = false;
+    return;
+  } finally {
+    clearTimeout(timeout);
+  }
+  const requested = new URLSearchParams(location.search).get('edition');
+  say('notice', requested && requested !== edition.date ?
+    'That edition has changed. You’re playing the latest available briefing.' : '');
+  by('date').dateTime = edition.date;
+  say('date', new Date(edition.date + 'T00:00:00Z').toLocaleDateString('en-US', {
+    day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
+  }));
+  say('headline', edition.headline);
+  by('edition').hidden = false;
+  start(false);
+}
+
+by('retry').addEventListener('click', load);
+by('timer').addEventListener('click', () => {
+  paused = !paused;
+  updateClock();
+});
+document.addEventListener('visibilitychange', () => {
+  if (edition && !answered) updateClock();
+});
+by('next').addEventListener('click', () => {
+  if (!answered) return;
+  if (step === 0) {
+    step = 1;
+    showRound(true);
+  } else finish();
+});
+by('restart').addEventListener('click', () => start());
+by('again').addEventListener('click', () => start());
+by('share').addEventListener('click', share);
+load();

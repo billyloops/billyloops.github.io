@@ -644,8 +644,28 @@ DAILY_LOOP_PROMPT = (
     "people (rate it `Real & Useful`, `Watch & Wait`, or `Mostly Hype`), write a clean headline (<=90 chars, "
     "never start with `Show HN:` or `Ask HN:`), concise complete sentences (`summary` <=240 chars, `why_care` "
     "<=170 chars), ONE 60-second `try_today` prompt, ONE practical `safety_watch` habit, 1–2 plain-English "
-    "`jargon_terms`, and a conversational 190–220 word `audio_script_90s` (~90s spoken)."
+    "`jargon_terms`, and a conversational 190–220 word `audio_script_90s` (~90s spoken). "
+    "Also write play_the_news, a 60-second, two-round reading game about that SAME Big Story. "
+    "For the fact round, ask about a detail or limitation of big_story.summary. The player sees the "
+    "summary. Copy a short, contiguous phrase from it verbatim into answer, without extra quotes. "
+    "For other, give a plausible alternative that the summary rules out. For the apply round, "
+    "invent a low-stakes fictional scene (max 140 characters) to practice the "
+    "same lesson at home or school. Ask for a decision based on the scene. Use no real names in "
+    "the scene. Both rounds need a concise question (max 100 characters), two similarly short choices "
+    "(max 85 characters each), and why (max 140 characters) explaining the decisive evidence. "
+    "Only answer can be right. No A/B labels, advice about high-stakes decisions, requests for data, "
+    "or instructions to use external tools. Keep the game under 120 words. Do not narrate it."
 )
+
+
+def _news_round_schema(*fields):
+    names = ("question", "answer", "other", "why", *fields)
+    return {
+        "type": "OBJECT",
+        "properties": {key: {"type": "STRING"} for key in names},
+        "required": list(names),
+    }
+
 
 DAILY_LOOP_SCHEMA = {
     "type": "OBJECT",
@@ -697,8 +717,13 @@ DAILY_LOOP_SCHEMA = {
                 "required": ["term", "plain_english"],
             },
         },
+        "play_the_news": {
+            "type": "OBJECT",
+            "properties": {"fact": _news_round_schema(), "apply": _news_round_schema("scene")},
+            "required": ["fact", "apply"],
+        },
     },
-    "required": ["audio_script_90s", "news_cards", "jargon_terms"],
+    "required": ["audio_script_90s", "news_cards", "jargon_terms", "play_the_news"],
 }
 
 
@@ -862,6 +887,48 @@ def _briefing_from_cards(cards: dict) -> str:
     )
 
 
+_UNSUITABLE_CHOICE = re.compile(
+    r"[<>]|\b(?:passwords?|passcodes?|banking|investments?|weapons?|suicide|credit cards?|"
+    r"social security)\b", re.I
+)
+
+
+def _news_game(raw: object, cards: dict, date_str: str) -> dict | None:
+    """Publish only complete pairs. Older or rejected editions play from the cards in the browser."""
+    if not isinstance(raw, dict) or _HEALTH.search(json.dumps(cards, ensure_ascii=False)):
+        return None
+    story = cards["big_story"]
+    game = {"date": date_str, "headline": story["headline"]}
+    word_count = 0
+    for name in ("fact", "apply"):
+        row = raw.get(name)
+        if not isinstance(row, dict):
+            return None
+        limits = {"question": 110, "answer": 90, "other": 90, "why": 150}
+        if name == "apply":
+            limits["scene"] = 155
+        clean = {}
+        for field, limit in limits.items():
+            value = words(row.get(field))
+            # Dropping even one word could reverse the meaning of a choice. Never truncate.
+            if (not re.search(r"\w", value) or len(value) > limit or not _clean_daily_text(value, limit)
+                    or _HEALTH.search(value) or _UNSUITABLE_CHOICE.search(value)):
+                return None
+            clean[field] = value
+            word_count += len(value.split())
+        if (word_count > 125 or
+                re.findall(r"\w+", clean["answer"].casefold()) == re.findall(r"\w+", clean["other"].casefold())):
+            return None
+        game[name] = clean
+    fact = game["fact"]
+    summary = story["summary"].casefold()
+    if (not re.search(r"(?<!\w)" + re.escape(fact["answer"].casefold()) + r"(?!\w)", summary)
+            or fact["other"].casefold().strip(".!?") in summary
+            or fact["question"].casefold() == game["apply"]["question"].casefold()):
+        return None
+    return game
+
+
 def curate_daily_loop(
     stories: list[dict],
     now: dt.datetime,
@@ -959,7 +1026,7 @@ def curate_daily_loop(
     script = _clean_daily_text(raw.get("audio_script_90s"), 1600)
     script = align_daily_cards(final_cards, script, story=chosen_story)
 
-    return {
+    payload = {
         "date": date_str,
         "loop_number": max(1, int(loop_number or 1)),
         "audio_script_90s": script,
@@ -967,6 +1034,10 @@ def curate_daily_loop(
         "jargon_terms": jargon_terms,
         "challenge_ref": challenge_ref,
     }
+    game = _news_game(raw.get("play_the_news"), final_cards, date_str)
+    if game:
+        payload["play_the_news"] = game
+    return payload
 
 
 def should_refresh_daily_loop(

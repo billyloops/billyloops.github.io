@@ -49,7 +49,7 @@ class PublicPageTests(unittest.TestCase):
         game.feed((ROOT / "games/wingman/index.html").read_text(encoding="utf-8"))
         wingman = HOME + "games/wingman/"
         self.assertEqual([a["href"] for t, a in game.tags if t == "link" and a.get("rel") == "canonical"], [wingman])
-        paths = ["real-or-ai", "hallucination-hunter", "practice", "spot-the-scam", "briefing", "teachers"]
+        paths = ["real-or-ai", "hallucination-hunter", "practice", "spot-the-scam", "briefing", "play-the-news", "teachers"]
         urls = [HOME + path + "/" for path in paths]
         self.assertEqual([n.text for n in sitemap.findall(".//{*}loc")],
                          [HOME, wingman, HOME + "games/loophole-bot/", HOME + "games/neural-racing/", *urls])
@@ -67,6 +67,8 @@ class PublicPageTests(unittest.TestCase):
                 self.assertTrue((local / "index.html" if local.is_dir() else local).is_file(), value)
             if path in ("real-or-ai", "hallucination-hunter"):
                 self.assertEqual(self.challenge_ids(page), self.challenge_ids(self.page))
+            if path == "briefing":
+                self.assertTrue(any(t == "a" and a.get("href") == "/play-the-news/" for t, a in page.tags))
         self.assertIn("Sitemap: " + HOME + "sitemap.xml", (ROOT / "robots.txt").read_text())
         self.assertEqual(self.meta["og:url"], HOME)
 
