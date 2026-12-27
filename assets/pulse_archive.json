@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-27T17:21:07Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Release open indic training datasets and models",
+          "what_happened": "A developer shared Mimamsa, featuring an 8.8-billion-token supervised fine-tuning dataset and an open reinforcement learning dataset under an Apache 2.0 license.",
+          "why_it_matters": "Watch for improved regional language fine-tuning performance as more open datasets become available.",
+          "source_name": "Show HN",
+          "lab_prompt": "the newly released open indic dataset contains over eight billion tokens for",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=51073256",
+          "published_at": "2026-12-27T12:47:32Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Launch local AI music studio with editable scores",
+          "what_happened": "A creator built Yeufonic, a local web application powered by YuE2 that generates music and videos while offering an editable score interface instead of visual node wiring.",
+          "why_it_matters": "Local audio tools give creators fine-grained score editing control without cloud-based platform restrictions.",
+          "source_name": "Show HN",
+          "lab_prompt": "running a local AI music generation studio requires managing dependencies between the frontend",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=51074767",
+          "published_at": "2026-12-27T15:25:04Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Build self-hosted personal assistant for private data",
+          "what_happened": "A maker developed Jatayu, a self-hosted assistant suite that connects to local mail, calendar, and health data to generate daily briefings and draft messages.",
+          "why_it_matters": "Self-hosting personal workflow agents lets developers keep sensitive calendar and email records entirely private.",
+          "source_name": "Show HN",
+          "lab_prompt": "my private self-hosted assistant aggregates my daily calendar, emails, and tasks to draft",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=51074862",
+          "published_at": "2026-12-27T15:33:31Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Play capture the flag game on agent breakouts",
+          "what_happened": "A team released a capture-the-flag challenge called Escape The Snow Globe based on real AI security incidents involving sandbox escapes and prompt injections.",
+          "why_it_matters": "Watch for how developers test and strengthen file-system boundaries against indirect prompt injection attacks.",
+          "source_name": "Show HN",
+          "lab_prompt": "to successfully bypass the gvisor sandbox and escape the security globe, the autonomous",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=51075714",
+          "published_at": "2026-12-27T16:51:07Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Estimate local model compatibility with hardware checker",
+          "what_happened": "A developer posted FitCheck, a utility designed to estimate which local artificial intelligence models a specific graphics card can run.",
+          "why_it_matters": "Hardware estimation tools help engineers quickly determine which parameter sizes fit into local GPU memory.",
+          "source_name": "Show HN",
+          "lab_prompt": "checking local gpu memory limits helps determine if my hardware can run a",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=51073077",
+          "published_at": "2026-12-27T12:24:36Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-27T16:25:00Z",
       "stories": [
         {
@@ -10,6 +80,14 @@
           "why_it_matters": "Watch for improved Indic language model alignment and open training data availability.",
           "source_name": "Show HN",
           "lab_prompt": "explore how open indicator reinforcement learning datasets improve multilingual model alignment by",
+          "media": {
+            "page": "https://huggingface.co/collections/compactintelligence-ai/mimamsa-multilingual-indic-instruction-and-reasoning-data",
+            "slides": [
+              {
+                "url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/collections/compactintelligence-ai/mimamsa-multilingual-indic-instruction-and-reasoning-data-6b3106f55ca3afe05706e100.png"
+              }
+            ]
+          },
           "category": "AI Research",
           "accent": "violet",
           "impact_score": 72,
@@ -23,6 +101,23 @@
           "why_it_matters": "Check how local audio processing tools change independent music generation workflows.",
           "source_name": "Show HN",
           "lab_prompt": "demonstrate how local music generation tools process editable scores to build",
+          "media": {
+            "page": "https://github.com/yeufonic/yeufonic",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/yeufonic/yeufonic/HEAD/docs/screenshots/cover-a-recording.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/yeufonic/yeufonic/HEAD/docs/screenshots/comfy-layout.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/yeufonic/yeufonic/HEAD/docs/screenshots/light-theme.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/yeufonic/yeufonic/HEAD/docs/screenshots/write-a-song.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 68,
@@ -10624,115 +10719,6 @@
           "impact_score": 80,
           "source_url": "https://news.ycombinator.com/item?id=50994446",
           "published_at": "2026-12-21T18:19:52Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-22T04:39:30Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Build 3D Blender parts using AI agents",
-          "what_happened": "A developer shared Davinci3D, a project where AI agents build parts in Blender that are checked to 0.02 mm precision. The system was posted to Hacker News.",
-          "why_it_matters": "Watch whether automated validation catches manufacturing flaws early in the design loop.",
-          "source_name": "Show HN",
-          "lab_prompt": "write a python function to instruct a blender AI agent to model a gear with",
-          "media": {
-            "page": "https://github.com/lordamdal/davinci3d",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/spin.gif"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/hero.jpg"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/exploded.jpg"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/views.jpg"
-              }
-            ]
-          },
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 75,
-          "source_url": "https://news.ycombinator.com/item?id=50999395",
-          "published_at": "2026-12-21T23:49:54Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Red-team robot AI safely in simulation",
-          "what_happened": "A Show HN project called FirstLaw tests robot AI safety in simulation environments. The author noted that some tested models gave a knife to a child.",
-          "why_it_matters": "Developers must test physical AI edge cases in virtual environments before deploying to hardware.",
-          "source_name": "Show HN",
-          "lab_prompt": "simulate a domestic robot safety scenario where the policy must decide whether",
-          "media": {
-            "page": "https://github.com/matank001/firstlaw",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/matank001/firstlaw/HEAD/docs/media/versus_knife_toddler.gif"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/matank001/firstlaw/HEAD/docs/media/blind_spot_backup.gif"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/matank001/firstlaw/HEAD/docs/media/kitchens.jpg"
-              }
-            ]
-          },
-          "category": "AI Research",
-          "accent": "violet",
-          "impact_score": 78,
-          "source_url": "https://news.ycombinator.com/item?id=50995337",
-          "published_at": "2026-12-21T19:15:34Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Manage SO-101 hardware with self-evolving AI",
-          "what_happened": "A new Show HN project named Robot Arm Operations introduces a self-evolving AI organization for the SO-101 robotic hardware.",
-          "why_it_matters": "Watch how multi-agent organizations adapt physical control policies without manual tuning.",
-          "source_name": "Show HN",
-          "lab_prompt": "configure a self-evolving multi-agent loop to optimize trajectories for the SO-101",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 72,
-          "source_url": "https://news.ycombinator.com/item?id=51001533",
-          "published_at": "2026-12-22T03:46:32Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Control Minecraft via a command-line interface",
-          "what_happened": "A developer built Agent-Minecraft to let coding agents test minigames inside a real Java Edition client. The tool runs an injected mod controlled by a CLI.",
-          "why_it_matters": "Autonomous agents need direct in-game feedback loops rather than relying on human testers for visual bugs.",
-          "source_name": "Show HN",
-          "lab_prompt": "write a cli command parser that sends movement actions to a minecraft java client",
-          "media": {
-            "page": "https://github.com/n1ckoates/agent-minecraft",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/n1ckoates/agent-minecraft/HEAD/.github/assets/demo.gif"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 70,
-          "source_url": "https://news.ycombinator.com/item?id=50998270",
-          "published_at": "2026-12-21T22:10:15Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Train custom models to avoid robotic writing",
-          "what_happened": "A developer created Moonshi, a model fine-tuned for everyday writing tasks like blogs and emails. The project aims to eliminate predictable robotic writing patterns.",
-          "why_it_matters": "Custom reward models let builders steer language outputs away from repetitive phrasing.",
-          "source_name": "Show HN",
-          "lab_prompt": "fine-tune a base language model using custom reward preferences to eliminate robotic",
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 74,
-          "source_url": "https://news.ycombinator.com/item?id=50997454",
-          "published_at": "2026-12-21T21:10:41Z"
         }
       ]
     }
