@@ -1,22 +1,22 @@
 {
-  "updated_at": "2026-12-27T17:21:07Z",
-  "next_scan_at": "2026-12-27T18:00:00Z",
-  "edition_theme": "today's scan covers new local studio apps, open datasets, and security capture-the-flag challenges for builders.",
+  "updated_at": "2026-12-27T18:25:21Z",
+  "next_scan_at": "2026-12-27T19:00:00Z",
+  "edition_theme": "Exploring open datasets, security capture-the-flags, and ecosystem reflections from 2026's close.",
   "stories": [
     {
       "rank": 1,
-      "headline": "Release open indic training datasets and models",
-      "what_happened": "A developer shared Mimamsa, featuring an 8.8-billion-token supervised fine-tuning dataset and an open reinforcement learning dataset under an Apache 2.0 license.",
-      "why_it_matters": "Watch for improved regional language fine-tuning performance as more open datasets become available.",
-      "category": "AI Research",
-      "impact_score": 68,
-      "lab_prompt": "the newly released open indic dataset contains over eight billion tokens for",
-      "accent": "violet",
+      "headline": "Release open Indic supervised fine-tuning and reinforcement learning datasets",
+      "what_happened": "Show HN shared Mimamsa, featuring an 8.8 billion-token Indic SFT and the first open RL dataset released under an Apache 2.0 license.",
+      "why_it_matters": "Watch for new community benchmarks in multilingual model alignment and reinforcement learning.",
+      "category": "AI Models",
+      "impact_score": 75,
+      "lab_prompt": "To build better multilingual models, researchers must curate diverse fine-tuning datasets that include",
+      "accent": "cobalt",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51073256",
       "published_at": "2026-12-27T12:47:32Z",
-      "age_hours": 4.5597,
+      "age_hours": 5.6302,
       "media": {
         "page": "https://huggingface.co/collections/compactintelligence-ai/mimamsa-multilingual-indic-instruction-and-reasoning-data",
         "slides": [
@@ -30,91 +30,90 @@
     },
     {
       "rank": 2,
-      "headline": "Launch local AI music studio with editable scores",
-      "what_happened": "A creator built Yeufonic, a local web application powered by YuE2 that generates music and videos while offering an editable score interface instead of visual node wiring.",
-      "why_it_matters": "Local audio tools give creators fine-grained score editing control without cloud-based platform restrictions.",
+      "headline": "Launch free capture-the-flag challenge for escaped AI agents",
+      "what_happened": "A new free capture-the-flag challenge called Escape The Snow Globe tests if users can break AI agents out of gvisor sandboxes using prompt injections and proxy bypasses.",
+      "why_it_matters": "Watch how developers test agent isolation boundaries against indirect prompt injection risks.",
       "category": "AI Tools",
       "impact_score": 72,
-      "lab_prompt": "running a local AI music generation studio requires managing dependencies between the frontend",
+      "lab_prompt": "When designing secure agent sandboxes, developers must prevent unauthorized file system access by",
       "accent": "emerald",
       "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51074767",
-      "published_at": "2026-12-27T15:25:04Z",
-      "age_hours": 1.9341,
-      "media": {
-        "page": "https://github.com/yeufonic/yeufonic",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/yeufonic/yeufonic/HEAD/docs/screenshots/cover-a-recording.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/yeufonic/yeufonic/HEAD/docs/screenshots/comfy-layout.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/yeufonic/yeufonic/HEAD/docs/screenshots/light-theme.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/yeufonic/yeufonic/HEAD/docs/screenshots/write-a-song.png"
-          }
-        ]
-      },
-      "cover_image": "assets/pulse-thumbs/3ae6021eccc0-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
-      "rank": 3,
-      "headline": "Build self-hosted personal assistant for private data",
-      "what_happened": "A maker developed Jatayu, a self-hosted assistant suite that connects to local mail, calendar, and health data to generate daily briefings and draft messages.",
-      "why_it_matters": "Self-hosting personal workflow agents lets developers keep sensitive calendar and email records entirely private.",
-      "category": "AI Agents",
-      "impact_score": 75,
-      "lab_prompt": "my private self-hosted assistant aggregates my daily calendar, emails, and tasks to draft",
-      "accent": "cyan",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51074862",
-      "published_at": "2026-12-27T15:33:31Z",
-      "age_hours": 1.7933,
-      "cover_image": "assets/pulse-thumbs/aa0024e2273e-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
-      "rank": 4,
-      "headline": "Play capture the flag game on agent breakouts",
-      "what_happened": "A team released a capture-the-flag challenge called Escape The Snow Globe based on real AI security incidents involving sandbox escapes and prompt injections.",
-      "why_it_matters": "Watch for how developers test and strengthen file-system boundaries against indirect prompt injection attacks.",
-      "category": "AI Tools",
-      "impact_score": 70,
-      "lab_prompt": "to successfully bypass the gvisor sandbox and escape the security globe, the autonomous",
-      "accent": "emerald",
-      "status": "new",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51075714",
       "published_at": "2026-12-27T16:51:07Z",
-      "age_hours": 0.5,
+      "age_hours": 1.5705,
       "cover_image": "assets/pulse-thumbs/96f76ca7bef3-ai.webp",
       "cover_kind": "editorial"
     },
     {
+      "rank": 3,
+      "headline": "Report high cyber alert across Asia-Pacific region",
+      "what_happened": "TechCrunch reported that the Asia-Pacific region ended 2026 on high cyber alert following a suspected AI-assisted attack on China's payment sector.",
+      "why_it_matters": "Watch for tightened security postures as automated threats target financial infrastructure.",
+      "category": "AI Industry",
+      "impact_score": 80,
+      "lab_prompt": "Defending critical financial infrastructure against sophisticated cyber attacks requires continuous monitoring of",
+      "accent": "amber",
+      "status": "new",
+      "source_name": "TechCrunch",
+      "source_url": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/",
+      "published_at": "2026-12-27T17:00:00Z",
+      "age_hours": 1.4225,
+      "media": {
+        "page": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/",
+        "slides": [
+          {
+            "url": "https://techcrunch.com/wp-content/uploads/2023/10/GettyImages-1310129244.jpg?resize=1200,646"
+          }
+        ]
+      },
+      "cover_image": "assets/pulse-thumbs/27efa4f483e1-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 4,
+      "headline": "Review current state of agentic engineering and future challenges",
+      "what_happened": "Simon Willison highlighted Armin Ronacher's end-of-year review discussing agentic engineering, industry divides, and the technology's upcoming impact.",
+      "why_it_matters": "Watch how practitioner skepticism shapes better governance and safety frameworks for software agents.",
+      "category": "AI Industry",
+      "impact_score": 68,
+      "lab_prompt": "As autonomous agent workflows become more prevalent in software engineering, developers should carefully evaluate",
+      "accent": "amber",
+      "status": "new",
+      "source_name": "Simon Willison",
+      "source_url": "https://simonwillison.net/2026/Dec/27/endings-and-beginnings/",
+      "published_at": "2026-12-27T11:54:04Z",
+      "age_hours": 6.5213,
+      "cover_image": "assets/pulse-thumbs/c131aa7ec72d-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
       "rank": 5,
-      "headline": "Estimate local model compatibility with hardware checker",
-      "what_happened": "A developer posted FitCheck, a utility designed to estimate which local artificial intelligence models a specific graphics card can run.",
-      "why_it_matters": "Hardware estimation tools help engineers quickly determine which parameter sizes fit into local GPU memory.",
-      "category": "AI Tools",
-      "impact_score": 65,
-      "lab_prompt": "checking local gpu memory limits helps determine if my hardware can run a",
-      "accent": "emerald",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51073077",
-      "published_at": "2026-12-27T12:24:36Z",
-      "age_hours": 4.9419,
-      "cover_image": "assets/pulse-thumbs/6ac7c9ae8365-ai.webp",
+      "headline": "Report North Korean crypto hacks powered by AI",
+      "what_happened": "TechCrunch reported that North Korean crypto hacks were reportedly powered by artificial intelligence and social engineering before a major crypto exchange incident.",
+      "why_it_matters": "Watch for increased security measures around employee credential verification and communication channels.",
+      "category": "AI Industry",
+      "impact_score": 78,
+      "lab_prompt": "Organizations can mitigate social engineering attacks augmented by artificial intelligence by implementing strict",
+      "accent": "amber",
+      "status": "new",
+      "source_name": "TechCrunch",
+      "source_url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
+      "published_at": "2026-12-26T21:30:32Z",
+      "age_hours": 20.9136,
+      "media": {
+        "page": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
+        "slides": [
+          {
+            "url": "https://techcrunch.com/wp-content/uploads/2023/09/crypto-hack-mixin.jpg?resize=1200,800"
+          }
+        ]
+      },
+      "cover_image": "assets/pulse-thumbs/1088c21ad796-ai.webp",
       "cover_kind": "editorial"
     }
   ],
   "meta": {
-    "source_hash": "3eed8a60f86eb3b5a10e18eb853bd03ec9dfb803d972dd1823dfa00ad9930afb"
+    "source_hash": "494682efcef28eccc12930b814b387dd67f33a278ce2eeda34a1b56f059ecc2d"
   }
 }

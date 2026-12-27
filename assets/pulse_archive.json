@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-27T18:25:21Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Release open Indic supervised fine-tuning and reinforcement learning datasets",
+          "what_happened": "Show HN shared Mimamsa, featuring an 8.8 billion-token Indic SFT and the first open RL dataset released under an Apache 2.0 license.",
+          "why_it_matters": "Watch for new community benchmarks in multilingual model alignment and reinforcement learning.",
+          "source_name": "Show HN",
+          "lab_prompt": "To build better multilingual models, researchers must curate diverse fine-tuning datasets that include",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=51073256",
+          "published_at": "2026-12-27T12:47:32Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Launch free capture-the-flag challenge for escaped AI agents",
+          "what_happened": "A new free capture-the-flag challenge called Escape The Snow Globe tests if users can break AI agents out of gvisor sandboxes using prompt injections and proxy bypasses.",
+          "why_it_matters": "Watch how developers test agent isolation boundaries against indirect prompt injection risks.",
+          "source_name": "Show HN",
+          "lab_prompt": "When designing secure agent sandboxes, developers must prevent unauthorized file system access by",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=51075714",
+          "published_at": "2026-12-27T16:51:07Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Report high cyber alert across Asia-Pacific region",
+          "what_happened": "TechCrunch reported that the Asia-Pacific region ended 2026 on high cyber alert following a suspected AI-assisted attack on China's payment sector.",
+          "why_it_matters": "Watch for tightened security postures as automated threats target financial infrastructure.",
+          "source_name": "TechCrunch",
+          "lab_prompt": "Defending critical financial infrastructure against sophisticated cyber attacks requires continuous monitoring of",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 80,
+          "source_url": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/",
+          "published_at": "2026-12-27T17:00:00Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Review current state of agentic engineering and future challenges",
+          "what_happened": "Simon Willison highlighted Armin Ronacher's end-of-year review discussing agentic engineering, industry divides, and the technology's upcoming impact.",
+          "why_it_matters": "Watch how practitioner skepticism shapes better governance and safety frameworks for software agents.",
+          "source_name": "Simon Willison",
+          "lab_prompt": "As autonomous agent workflows become more prevalent in software engineering, developers should carefully evaluate",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 68,
+          "source_url": "https://simonwillison.net/2026/Dec/27/endings-and-beginnings/",
+          "published_at": "2026-12-27T11:54:04Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Report North Korean crypto hacks powered by AI",
+          "what_happened": "TechCrunch reported that North Korean crypto hacks were reportedly powered by artificial intelligence and social engineering before a major crypto exchange incident.",
+          "why_it_matters": "Watch for increased security measures around employee credential verification and communication channels.",
+          "source_name": "TechCrunch",
+          "lab_prompt": "Organizations can mitigate social engineering attacks augmented by artificial intelligence by implementing strict",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 78,
+          "source_url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
+          "published_at": "2026-12-26T21:30:32Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-27T17:21:07Z",
       "stories": [
         {
@@ -10,6 +80,14 @@
           "why_it_matters": "Watch for improved regional language fine-tuning performance as more open datasets become available.",
           "source_name": "Show HN",
           "lab_prompt": "the newly released open indic dataset contains over eight billion tokens for",
+          "media": {
+            "page": "https://huggingface.co/collections/compactintelligence-ai/mimamsa-multilingual-indic-instruction-and-reasoning-data",
+            "slides": [
+              {
+                "url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/collections/compactintelligence-ai/mimamsa-multilingual-indic-instruction-and-reasoning-data-6b3106f55ca3afe05706e100.png"
+              }
+            ]
+          },
           "category": "AI Research",
           "accent": "violet",
           "impact_score": 68,
@@ -23,6 +101,23 @@
           "why_it_matters": "Local audio tools give creators fine-grained score editing control without cloud-based platform restrictions.",
           "source_name": "Show HN",
           "lab_prompt": "running a local AI music generation studio requires managing dependencies between the frontend",
+          "media": {
+            "page": "https://github.com/yeufonic/yeufonic",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/yeufonic/yeufonic/HEAD/docs/screenshots/cover-a-recording.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/yeufonic/yeufonic/HEAD/docs/screenshots/comfy-layout.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/yeufonic/yeufonic/HEAD/docs/screenshots/light-theme.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/yeufonic/yeufonic/HEAD/docs/screenshots/write-a-song.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 72,
@@ -10610,115 +10705,6 @@
           "impact_score": 78,
           "source_url": "https://techcrunch.com/2026/12/21/proton-takes-on-google-translate-with-a-privacy-focused-translation-service/",
           "published_at": "2026-12-21T17:42:29Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-22T05:38:17Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Davinci3D AI Agents Build Blender Parts Checked To 0.02mm",
-          "what_happened": "A developer shared Davinci3D, a project where artificial intelligence agents construct parts inside Blender and verify them to within 0.02 millimeters.",
-          "why_it_matters": "Watch for how tightly agents can integrate with precision design software without manual error checks.",
-          "source_name": "Show HN",
-          "lab_prompt": "to test how a 3d modeling agent builds parts accurately in blender, write a python script that",
-          "media": {
-            "page": "https://github.com/lordamdal/davinci3d",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/spin.gif"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/hero.jpg"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/exploded.jpg"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/lordamdal/davinci3d/HEAD/docs/demo/fidget-spinner/views.jpg"
-              }
-            ]
-          },
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 82,
-          "source_url": "https://news.ycombinator.com/item?id=50999395",
-          "published_at": "2026-12-21T23:49:54Z"
-        },
-        {
-          "rank": 2,
-          "headline": "FirstLaw Red-Teams Robot AI In Simulation With Extreme Cases",
-          "what_happened": "A creator published FirstLaw, a tool for red-teaming robot artificial intelligence in simulation environments, which in some tests gave a kid a knife.",
-          "why_it_matters": "Watch for safety failure modes when testing physical embodiment logic in virtual sandboxes.",
-          "source_name": "Show HN",
-          "lab_prompt": "when simulating robot safety edges during red teaming, an autonomous system might decide to",
-          "media": {
-            "page": "https://github.com/matank001/firstlaw",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/matank001/firstlaw/HEAD/docs/media/versus_knife_toddler.gif"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/matank001/firstlaw/HEAD/docs/media/blind_spot_backup.gif"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/matank001/firstlaw/HEAD/docs/media/kitchens.jpg"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 78,
-          "source_url": "https://news.ycombinator.com/item?id=50995337",
-          "published_at": "2026-12-21T19:15:34Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Agent-Minecraft CLI Controls Java Edition Client Via Injected Mod",
-          "what_happened": "A developer released Agent-Minecraft, a command-line interface that runs a real Minecraft Java Edition client with an injected mod to let agents test gameplay.",
-          "why_it_matters": "Agents can now close the feedback loop in interactive environments instead of relying on human previews.",
-          "source_name": "Show HN",
-          "lab_prompt": "to control a game client programmatically, a minecraft command line interface agent executes the following",
-          "media": {
-            "page": "https://github.com/n1ckoates/agent-minecraft",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/n1ckoates/agent-minecraft/HEAD/.github/assets/demo.gif"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 75,
-          "source_url": "https://news.ycombinator.com/item?id=50998270",
-          "published_at": "2026-12-21T22:10:15Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Moonshi Model Fights Robotic Slop For Natural Everyday Writing",
-          "what_happened": "A builder launched Moonshi, a custom-trained model designed to avoid robotic writing patterns and help draft engaging emails, posts, and blog entries.",
-          "why_it_matters": "Check if fine-tuning specifically against generic formatting markers successfully improves human readability.",
-          "source_name": "Show HN",
-          "lab_prompt": "to rewrite an artificial sounding email so that it reads like natural human prose, start by",
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 70,
-          "source_url": "https://news.ycombinator.com/item?id=50997454",
-          "published_at": "2026-12-21T21:10:41Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Poros Open-Source Job Search Engine Provides MCP For Agents",
-          "what_happened": "A creator launched Poros, an open-source MIT-licensed job search engine and Model Context Protocol server that deduplicates and ranks listings.",
-          "why_it_matters": "Developers can expose structured external search tools securely to local agents without requiring an LLM key.",
-          "source_name": "Show HN",
-          "lab_prompt": "to query job boards through an open source model context protocol server, an agent will request",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 80,
-          "source_url": "https://news.ycombinator.com/item?id=50994446",
-          "published_at": "2026-12-21T18:19:52Z"
         }
       ]
     }
