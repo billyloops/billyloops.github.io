@@ -61,31 +61,21 @@
     }
   ],
   "current_signal": {
-    "loop_number": 309,
-    "updated_at": "2026-12-27T01:45:48Z",
-    "category": "AI Agents",
-    "headline": "Coding agents use past memory only as a last resort",
-    "builder_note": "It gives coding agents a backup memory rule that only kicks in after normal attempts fail. It is a neat way to prevent bad history from breaking tasks.",
-    "source_label": "arXiv · cs.AI",
-    "source_url": "https://arxiv.org/abs/2612.41406v1"
+    "loop_number": 310,
+    "updated_at": "2026-12-27T02:36:54Z",
+    "category": "AI Models",
+    "headline": "Teaching smaller AI models to learn better from larger ones",
+    "builder_note": "It reframes how smaller AI models learn from larger teachers by modeling conditional distributions. It is a neat way to improve efficiency.",
+    "source_label": "Hugging Face Papers",
+    "source_url": "https://huggingface.co/papers/2507.14503"
   },
   "pulse_24h": {
-    "updated_at": "2026-12-27T01:45:47Z",
-    "next_scan_at": "2026-12-27T02:00:00Z",
-    "edition_theme": "Tracking ai research, ai tools, ai agents across 1 verified source.",
+    "updated_at": "2026-12-27T02:36:53Z",
+    "next_scan_at": "2026-12-27T03:00:00Z",
+    "edition_theme": "today's scan covers new developer tools, local routing setups, and utilities for coding agents.",
     "stories": [
       {
         "rank": 1,
-        "category": "AI Research",
-        "headline": "Collect natural Indian sign language datasets and baseline models",
-        "why_it_matters": "Watch for whether these open datasets enable sign language translation models that work reliably in everyday practice.",
-        "impact_score": 72,
-        "source_name": "Show HN",
-        "source_url": "https://news.ycombinator.com/item?id=51063868",
-        "published_at": "2026-12-26T17:28:13Z"
-      },
-      {
-        "rank": 2,
         "category": "AI Tools",
         "headline": "Share self-hosted servers with a new AI router",
         "why_it_matters": "This allows teams to pool mixed hardware resources and run multi-agent workflows locally without relying on external cloud APIs.",
@@ -93,6 +83,16 @@
         "source_name": "Show HN",
         "source_url": "https://news.ycombinator.com/item?id=51068182",
         "published_at": "2026-12-26T23:33:23Z"
+      },
+      {
+        "rank": 2,
+        "category": "AI Agents",
+        "headline": "Extract codebase markdown into actionable rules for agents",
+        "why_it_matters": "Rules become first-class citizens in a codebase, helping prevent coding loops from generating repetitive errors as codebases grow.",
+        "impact_score": 78,
+        "source_name": "Show HN",
+        "source_url": "https://news.ycombinator.com/item?id=51065814",
+        "published_at": "2026-12-26T19:54:35Z"
       },
       {
         "rank": 3,
@@ -116,13 +116,13 @@
       },
       {
         "rank": 5,
-        "category": "AI Agents",
-        "headline": "Extract codebase markdown into actionable rules for agents",
-        "why_it_matters": "Rules become first-class citizens in a codebase, helping prevent coding loops from generating repetitive errors as codebases grow.",
-        "impact_score": 78,
+        "category": "AI Models",
+        "headline": "Prompt search in the browser with a 4 MB embedding model",
+        "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
+        "impact_score": 70,
         "source_name": "Show HN",
-        "source_url": "https://news.ycombinator.com/item?id=51065814",
-        "published_at": "2026-12-26T19:54:35Z"
+        "source_url": "https://news.ycombinator.com/item?id=51067972",
+        "published_at": "2026-12-26T23:13:11Z"
       }
     ]
   }

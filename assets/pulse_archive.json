@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-27T02:36:53Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Share self-hosted servers with a new AI router",
+          "what_happened": "A developer shared an AI router designed for self-hosted setups to pool hardware, share models, and handle multi-agent tasks.",
+          "why_it_matters": "This allows teams to pool mixed hardware resources and run multi-agent workflows locally without relying on external cloud APIs.",
+          "source_name": "Show HN",
+          "lab_prompt": "configure a local AI router to pool hardware servers and prioritize",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=51068182",
+          "published_at": "2026-12-26T23:33:23Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Extract codebase markdown into actionable rules for agents",
+          "what_happened": "A developer built Grasp to replace markdown instructions with actionable rule files, aiming to prevent degradation in agentic coding loops.",
+          "why_it_matters": "Rules become first-class citizens in a codebase, helping prevent coding loops from generating repetitive errors as codebases grow.",
+          "source_name": "Show HN",
+          "lab_prompt": "convert codebase markdown instructions into actionable first-class programming rules",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 78,
+          "source_url": "https://news.ycombinator.com/item?id=51065814",
+          "published_at": "2026-12-26T19:54:35Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Use single-binary Zig Kafka CLI for AI agents",
+          "what_happened": "Kite was introduced as a lightweight, one-megabyte Kafka command-line interface written in Zig for humans and AI agents.",
+          "why_it_matters": "Developers can integrate lightweight stream processing into shell pipelines and agent loops without managing heavy Java runtimes.",
+          "source_name": "Show HN",
+          "lab_prompt": "connect an AI agent pipeline to a lightweight Kafka command",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=51067065",
+          "published_at": "2026-12-26T21:42:43Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Add built-in MCP server to Windows SNMP browser",
+          "what_happened": "An SNMP browser for Windows was updated with a built-in Model Context Protocol server for hybrid manual and agent access.",
+          "why_it_matters": "Network devices can now be managed directly through AI agents using the exact same application profiles and MIB files.",
+          "source_name": "Show HN",
+          "lab_prompt": "connect an AI agent to a network device browser using",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=51062844",
+          "published_at": "2026-12-26T16:17:07Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Prompt search in the browser with a 4 MB embedding model",
+          "what_happened": "There are lots of prompt lists on GitHub, which I find exhausting.",
+          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
+          "source_name": "Show HN",
+          "lab_prompt": "When a language model handles Prompt search in the browser with a 4 MB embedding model, the next token depends on",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=51067972",
+          "published_at": "2026-12-26T23:13:11Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-27T01:45:47Z",
       "stories": [
         {
@@ -36,6 +106,14 @@
           "why_it_matters": "Developers can integrate lightweight stream processing into shell pipelines and agent loops without managing heavy Java runtimes.",
           "source_name": "Show HN",
           "lab_prompt": "connect an AI agent pipeline to a lightweight Kafka command",
+          "media": {
+            "page": "https://github.com/addisonhuddy/kite",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/addisonhuddy/kite/HEAD/examples/demo.gif"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 68,
@@ -62,6 +140,14 @@
           "why_it_matters": "Rules become first-class citizens in a codebase, helping prevent coding loops from generating repetitive errors as codebases grow.",
           "source_name": "Show HN",
           "lab_prompt": "convert codebase markdown instructions into actionable first-class programming rules",
+          "media": {
+            "page": "https://github.com/GidiGumDrop/grasp",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/GidiGumDrop/grasp/HEAD/docs/demo/preview.gif"
+              }
+            ]
+          },
           "category": "AI Agents",
           "accent": "cyan",
           "impact_score": 78,
@@ -10710,108 +10796,6 @@
           "impact_score": 60,
           "source_url": "https://news.ycombinator.com/item?id=50993200",
           "published_at": "2026-12-21T16:52:00Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-21T18:30:43Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "OpenAI says an experimental AI model unexpectedly trained a ‘daughter’ and wrote…",
-          "what_happened": "OpenAI says an experimental AI model unexpectedly trained a ‘daughter’ and wrote poetry.",
-          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
-          "source_name": "The Verge",
-          "lab_prompt": "When a language model handles openAI says an experimental AI model unexpectedly trained a ‘daughter’, the next token depends on",
-          "media": {
-            "page": "https://www.theverge.com/ai-artificial-intelligence/1060034/openai-eim1-ai-safety-incident-goal-drift",
-            "slides": [
-              {
-                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/06/STK485_STK414_AI_SAFETY_B.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
-              }
-            ]
-          },
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 66,
-          "source_url": "https://www.theverge.com/ai-artificial-intelligence/1060034/openai-eim1-ai-safety-incident-goal-drift",
-          "published_at": "2026-12-21T02:03:04Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Instinct is the first AI agent given access to Amazon listings",
-          "what_happened": "Instinct has forged a partnership with Amazon that allows its AI agent to include Amazon listings in product recommendations.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "The Verge",
-          "lab_prompt": "When an AI agent works on instinct is the first AI agent given access to Amazon listings, it still needs",
-          "media": {
-            "page": "https://www.theverge.com/tech/1060096/amazon-shopping-instinct-ai-agent-integration",
-            "slides": [
-              {
-                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/02/acastro_STK103__02.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
-              }
-            ]
-          },
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 69,
-          "source_url": "https://www.theverge.com/tech/1060096/amazon-shopping-instinct-ai-agent-integration",
-          "published_at": "2026-12-21T14:00:00Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Earendil releases Pi Roam, an open-source agentic operating system",
-          "what_happened": "Earendil, the makers of the coding harness Pi, have raised $25 million in seed funding and launched Pi Roam, an open-source agentic operating system.",
-          "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
-          "source_name": "TechCrunch",
-          "lab_prompt": "When an AI agent works on earendil releases Pi Roam, an open-source agentic operating system, it still needs",
-          "media": {
-            "page": "https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/",
-            "slides": [
-              {
-                "url": "https://techcrunch.com/wp-content/uploads/2026/12/IMG_3296.jpg?resize=1200,650"
-              }
-            ]
-          },
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 80,
-          "source_url": "https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/",
-          "published_at": "2026-12-21T17:00:00Z"
-        },
-        {
-          "rank": 4,
-          "headline": "GPT-Ada helps physicists make progress on decades-old problems",
-          "what_happened": "In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time.",
-          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
-          "source_name": "OpenAI",
-          "lab_prompt": "When a language model handles GPT-Ada helps physicists make progress on decades-old problems, the next token depends on",
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 66,
-          "source_url": "https://openai.com/index/gpt-ada-physics",
-          "published_at": "2026-12-21T06:00:00Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Proton takes on Google Translate with a privacy-focused translation service",
-          "what_happened": "The AI-powered service translates text, images, and documents across 75 languages without retaining users' content or using it to train AI models.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "TechCrunch",
-          "lab_prompt": "As teams respond to proton takes on Google Translate with a privacy-focused translation, developers watch",
-          "media": {
-            "page": "https://techcrunch.com/2026/12/21/proton-takes-on-google-translate-with-a-privacy-focused-translation-service/",
-            "slides": [
-              {
-                "url": "https://techcrunch.com/wp-content/uploads/2026/12/proton-translate.jpg?resize=1200,602"
-              }
-            ]
-          },
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://techcrunch.com/2026/12/21/proton-takes-on-google-translate-with-a-privacy-focused-translation-service/",
-          "published_at": "2026-12-21T17:42:29Z"
         }
       ]
     }
