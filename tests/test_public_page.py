@@ -49,7 +49,7 @@ class PublicPageTests(unittest.TestCase):
         game.feed((ROOT / "games/wingman/index.html").read_text(encoding="utf-8"))
         wingman = HOME + "games/wingman/"
         self.assertEqual([a["href"] for t, a in game.tags if t == "link" and a.get("rel") == "canonical"], [wingman])
-        self.assertEqual([n.text for n in sitemap.findall(".//{*}loc")], [HOME, wingman])
+        self.assertEqual([n.text for n in sitemap.findall(".//{*}loc")], [HOME, wingman, HOME + "games/loophole-bot/"])
         self.assertIn("Sitemap: " + HOME + "sitemap.xml", (ROOT / "robots.txt").read_text())
         self.assertEqual(self.meta["og:url"], HOME)
 
