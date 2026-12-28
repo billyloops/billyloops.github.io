@@ -1,6 +1,7 @@
 /**
  * X-Ray My Prompt & 3D RAG Laser Lab — Interactive Controller
  */
+import {counter} from '../assets/engagement.js?v=games29';
 import {
   PROMPT_PRESETS,
   RAG_PRESETS,
@@ -12,6 +13,7 @@ import { RagVector3DViewer } from './rag3d.js';
 
 const DEPTH_KEY = 'billyloops.depth.v1';
 const $ = (id) => document.getElementById(id);
+const stats = counter(window, undefined, {autoVisit:false});
 
 const params = new URLSearchParams(window.location.search);
 let currentMode = params.get('mode') === 'rag' ? 'rag' : 'prompt';
@@ -202,6 +204,14 @@ function ensureRagViewer() {
   ragViewer.resize();
 }
 
+// Both modes share one game. Only fixed activity codes leave this page.
+stats.watchGame('xray', $('promptInput'));
+stats.watchGame('xray', $('ragQuestionInput'));
+function noteExperiment(finished = false) {
+  stats.noteGame('xray', 'start');
+  if (finished) stats.noteGame('xray', 'finish');
+}
+
 function updateRagLab() {
   const ragEnabled = $('ragEnabledSwitch').checked;
   const chunkSize = Number($('chunkSizeSlider').value);
@@ -250,6 +260,14 @@ function updateRagLab() {
   if (ragViewer) {
     ragViewer.updateRetrievalState(result);
   }
+  return result.hits.length > 0;
+}
+
+function playRetrieval() {
+  const matched = updateRagLab();
+  if ($('ragQuestionInput').value.trim() && $('ragNotesInput').value.trim()) {
+    noteExperiment(matched);
+  }
 }
 
 function switchMode(mode) {
@@ -288,6 +306,7 @@ for (const p of PROMPT_PRESETS) {
       b.setAttribute('aria-pressed', String(b.dataset.id === p.id));
     });
     updatePromptXray();
+    noteExperiment();
   });
   promptPresetBox.appendChild(btn);
 }
@@ -308,14 +327,17 @@ for (const p of RAG_PRESETS) {
     ragPresetBox.querySelectorAll('.px-preset-btn').forEach((b) => {
       b.setAttribute('aria-pressed', String(b.dataset.id === p.id));
     });
-    updateRagLab();
+    playRetrieval();
   });
   ragPresetBox.appendChild(btn);
 }
 $('ragQuestionInput').value = RAG_PRESETS[0].question;
 $('ragNotesInput').value = RAG_PRESETS[0].notes;
 
-$('promptInput').addEventListener('input', updatePromptXray);
+$('promptInput').addEventListener('input', () => {
+  updatePromptXray();
+  if ($('promptInput').value.trim()) noteExperiment();
+});
 $('clearPromptBtn').addEventListener('click', () => {
   $('promptInput').value = '';
   $('promptInput').focus();
@@ -323,9 +345,11 @@ $('clearPromptBtn').addEventListener('click', () => {
 });
 
 $('copyUpgradedBtn').addEventListener('click', async () => {
+  const hasPrompt = Boolean($('promptInput').value.trim());
   const txt = $('upgradedPromptOut').textContent;
   try {
     await navigator.clipboard.writeText(txt);
+    if (hasPrompt) noteExperiment(true);
     showToast('Copied 1-Click Upgraded Prompt!');
   } catch {
     showToast('Select and copy the upgraded prompt text.');
@@ -381,6 +405,7 @@ $('exportXrayCardBtn').addEventListener('click', () => {
   a.href = c.toDataURL('image/png');
   a.download = 'billyloops-prompt-xray-card.png';
   a.click();
+  if ($('promptInput').value.trim()) noteExperiment(true);
   showToast('Saved Prompt X-Ray Card (.png)!');
 });
 
@@ -395,15 +420,15 @@ for (const [id, outId, fmt] of [
     const txt = fmt(sl.value);
     $(outId).textContent = txt;
     syncSliderVars(sl, txt);
-    updateRagLab();
+    playRetrieval();
   };
   syncSliderVars(sl, fmt(sl.value));
   sl.addEventListener('input', update);
 }
 
-$('ragEnabledSwitch').addEventListener('change', updateRagLab);
-$('ragQuestionInput').addEventListener('input', updateRagLab);
-$('ragNotesInput').addEventListener('input', updateRagLab);
+$('ragEnabledSwitch').addEventListener('change', playRetrieval);
+$('ragQuestionInput').addEventListener('input', playRetrieval);
+$('ragNotesInput').addEventListener('input', playRetrieval);
 
 // Mode Tablist keyboard + click
 document.querySelectorAll('.px-mode-tab').forEach((tab, idx, all) => {

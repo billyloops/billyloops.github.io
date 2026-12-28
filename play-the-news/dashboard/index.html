@@ -9,7 +9,7 @@
   <title>Games · Owner dashboard · Billy Loops</title>
   <link rel="icon" href="/assets/loop-icon.svg">
   <link rel="stylesheet" href="dashboard.css?v=views1">
-  <script type="module" src="dashboard.js?v=roof21"></script>
+  <script type="module" src="dashboard.js?v=games29"></script>
 </head>
 <body>
 <header>
@@ -79,6 +79,11 @@
         <option value="retention">Return rate</option>
       </select>
     </div>
+    <details>
+      <summary>How do Alignment Protocol and Prompt X-Ray count a finish?</summary>
+      <p>Alignment Protocol starts when someone changes a reward or guard, trains Kip or uses Auto-Align. A finish means their training produced an aligned policy, including with Auto-Align.</p>
+      <p>Prompt X-Ray starts with a nonempty edit, a sample selection or a retrieval experiment. Copying an upgrade, exporting a card or getting a match in the retrieval lab counts as a finish. A direct copy or export also starts a play. Both modes count as one game. Prompts, questions and notes stay in the browser.</p>
+    </details>
     <p>Choose a game for daily results. Compare rates alongside the number of eligible player-days. Small samples can swing sharply.</p>
     <p class="hint">Scroll sideways for more stats →</p>
     <div class="scroll" role="region" aria-label="Game comparison" tabindex="0">
