@@ -5,7 +5,7 @@ import {
   buildReusableTemplate,
   getMissionById,
 } from './agent-engine.js';
-import { counter } from '../assets/engagement.js?v=games1';
+import { counter } from '../assets/engagement.js?v=games32';
 
 const $ = (id) => document.getElementById(id);
 const DEPTH_STORAGE_KEY = 'billyloops.depth_lens.v1';
@@ -92,7 +92,6 @@ let depthTier = 'curious';
 let activeMissionId = 'trip';
 let selectedNodeIdx = 2; // Default focus on Tool Router / Firewall action node
 let traceTimer = null;
-let startedStatSent = false;
 
 const switchStates = {
   trip: { role: false, grounding: false, firewall: false, context: false, verifier: false },
@@ -131,11 +130,8 @@ function showToast(msg) {
   showToast._t = setTimeout(() => el.classList.remove('show'), 2300);
 }
 
-function noteStartOnce() {
-  if (startedStatSent) return;
-  startedStatSent = true;
-  stats.noteGame('agentLab', 'start');
-}
+stats.watchGame('agentLab', $('switchList'));
+stats.watchGame('agentLab', $('traceRunBtn'));
 
 function syncSfxBtn() {
   const btn = $('sfxToggle');
@@ -212,7 +208,7 @@ for (const id of tabIds) {
 
 /* ---------------- Prompt Surgery Switches & Presets ---------------- */
 function toggleSwitch(swId) {
-  noteStartOnce();
+  stats.noteGame('agentLab', 'start');
   const map = switchStates[activeMissionId];
   map[swId] = !map[swId];
   sfx.playTick(map[swId]);
@@ -246,7 +242,7 @@ $('resetBrokenBtn')?.addEventListener('click', () => {
 });
 
 $('autoFixBtn')?.addEventListener('click', () => {
-  noteStartOnce();
+  stats.noteGame('agentLab', 'start');
   clearInterval(traceTimer);
   const m = getMissionById(activeMissionId);
   const next = { role: false, grounding: false, firewall: false, context: false, verifier: false };
@@ -261,7 +257,7 @@ $('autoFixBtn')?.addEventListener('click', () => {
 
 /* ---------------- Animated Step-by-Step Circuit Trace ---------------- */
 $('traceRunBtn')?.addEventListener('click', () => {
-  noteStartOnce();
+  stats.noteGame('agentLab', 'start');
   clearInterval(traceTimer);
   const res = simulateAgentRun(activeMissionId, switchStates[activeMissionId], depthTier);
   let step = 0;

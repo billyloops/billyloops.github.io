@@ -1,6 +1,6 @@
 import { newsTracker } from './news-stats.js?v=views1';
 import { dailyTracker } from './daily-stats.js?v=insights1';
-import { games, missions, encode, validCode, shareableCode } from './engagement-schema.js?v=games29';
+import { games, missions, encode, validCode, shareableCode } from './engagement-schema.js?v=games32';
 
 // Keep blank for a local-only build. Only the operator can configure a collector.
 const COLLECTOR = globalThis.location?.origin === 'https://billyloops.com'
@@ -258,7 +258,7 @@ export function initEngagement({localOnly=false, autoVisit=true}={}) {
       }
     },
     async open(section, dailyContext) {
-      const { openStats } = await import('./engagement-view.js?v=views1');
+      const { openStats } = await import('./engagement-view.js?v=games32');
       openStats(counts, section, dailyContext);
     },
   };

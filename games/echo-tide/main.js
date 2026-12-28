@@ -8,6 +8,7 @@ import {
 } from './swarm-sim.js';
 import { EchoOceanRenderer3D } from './ocean3d.js';
 import { EchoAudioEngine } from './audio.js';
+import { counter } from '../../assets/engagement.js?v=games32';
 import { awardPassportBadge } from '../../assets/passport-store.js';
 
 const DEPTH_KEY = 'billyloops.depth.v1';
@@ -83,7 +84,20 @@ function syncControls() {
   });
 }
 
+const stats = counter(window, undefined, { autoVisit: false });
+stats.watchGame('echoTide', $('sonarPingBtn'));
+
+// The swarm can finish an entire mission on its own. Require player input
+// in this run, even if a previous run already started on the same UTC day.
+let activeRescue = false;
+function startRescue() {
+  if (activeRescue || world.finished) return;
+  activeRescue = true;
+  stats.noteGame('echoTide', 'start');
+}
+
 function loadMission(id) {
+  activeRescue = false;
   world.setMission(id);
   renderer3d.loadMissionScene(world);
   document.querySelectorAll('.et-tab').forEach((t) => {
@@ -128,21 +142,25 @@ for (const [id, outId, key] of [
     const txt = `${v}%`;
     $(outId).textContent = txt;
     syncRangeVars(sl, txt);
+    startRescue();
     world.setRules({ [key]: v });
   });
 }
 
 $('blackoutSwitch').addEventListener('change', (e) => {
+  startRescue();
   world.setRules({ radioBlackout: e.target.checked });
   $('commsBadge').textContent = e.target.checked ? '📡 Local Mesh Only' : '🛰️ Global Satellite ON';
 });
 
 $('autopilotSwitch').addEventListener('change', (e) => {
+  startRescue();
   world.setRules({ autopilot: e.target.checked });
 });
 
 $('sonarPingBtn').addEventListener('click', () => {
   audio.ensureContext();
+  startRescue();
   awardPassportBadge('abyssal-commander');
   const p = world.triggerSonarPing();
   audio.handleEvent({ type: 'sonar_ping', x: p.x, y: 0.5, z: p.z });
@@ -156,6 +174,7 @@ $('camToggleBtn').addEventListener('click', (e) => {
 
 $('restartBtn').addEventListener('click', () => {
   audio.playUiClick(620);
+  activeRescue = false;
   world.reset();
   world.triggerSonarPing();
 });
@@ -192,6 +211,10 @@ document.querySelectorAll('.et-depth-btn').forEach((btn) => {
 // Keyboard steering + Space Sonar + Tab X-Ray
 window.addEventListener('keydown', (e) => {
   if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'KeyW', 'KeyA', 'KeyS', 'KeyD'].includes(e.code)) {
+    // Arrow keys on tabs and sliders also change controls.
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey ||
+        (e.code.startsWith('Arrow') && e.target?.matches?.('input, [role="tab"]'))) return;
+    if (!e.repeat) startRescue();
     keys.add(e.code);
   }
   if (e.code === 'Space' && (!document.activeElement || document.activeElement === document.body || document.activeElement === $('etCanvas'))) {
@@ -291,6 +314,8 @@ function tick(now) {
   for (const ev of events) {
     audio.handleEvent(ev);
     if (ev.type === 'mission_complete') {
+      if (activeRescue) stats.noteGame('echoTide', 'finish');
+      activeRescue = false;
       showToast(`All ${world.survivors.length} survivors safely aboard the Icebreaker!`);
     }
   }
