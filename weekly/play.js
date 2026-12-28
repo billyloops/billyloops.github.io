@@ -120,7 +120,7 @@ function makePaper(key) {
 
 by('date').textContent = stamp;
 by('title').textContent = title;
-by('intro').textContent = '2 questions · Fictional examples · Your daily streak stays the same.';
+by('intro').textContent = 'I’ve got two fictional cases for you. Find a clue in each before you pick. Your daily streak stays the same.';
 if (week.invalid) {
   by('notice').textContent = 'That edition isn’t available. Here’s this week’s challenge.';
   by('notice').hidden = false;

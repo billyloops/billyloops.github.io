@@ -1,5 +1,5 @@
 import {initEngagement} from '../../assets/engagement.js?v=views1';
-import { rounds, prompts, checkRemix, order } from './rounds.js';
+import { rounds, prompts, checkRemix, order } from './rounds.js?v=intro1';
 
 const $=id=>document.getElementById(id);
 const stats=initEngagement();
@@ -110,9 +110,12 @@ $('info').onclick=()=>$('instructions').showModal();
 $('restart').onclick=()=>{ $('instructions').close();reset(); };
 
 function guide(words,pose='curious',kind=''){
+  const opening=step===0&&!kind;
+  $('vega').hidden=!opening;
+  $('billy').hidden=opening;
   $('billy').src='../../assets/character/'+pose+'.webp';
   $('speech').textContent=words;
-  $('speaker').textContent=kind==='hint'?'Billy’s hint':kind==='retry'?'Try again':'Billy';
+  $('speaker').textContent=opening?'Vega':kind==='hint'?'Billy’s hint':kind==='retry'?'Try again':'Billy';
   $('play').dataset.kind=kind;
 }
 function progress(){
