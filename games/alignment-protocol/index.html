@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#060b17" />
+  <title>Alignment Protocol 3D | AI reward hacking 3D physics game · Billy Loops</title>
+  <meta
+    name="description"
+    content="Program reward rules for Kip in a 3D physics test chamber. Catch hilarious AI reward-hacking loopholes in Bullet-Time X-Ray and export 5-second replays."
+  />
+  <link rel="canonical" href="https://billyloops.com/games/alignment-protocol/" />
+  <meta property="og:title" content="Alignment Protocol 3D | AI reward hacking 3D physics game · Billy Loops" />
+  <meta
+    property="og:description"
+    content="Program reward rules for Kip in a 3D physics test chamber. Catch hilarious AI reward-hacking loopholes in Bullet-Time X-Ray and export 5-second replays."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://billyloops.com/games/alignment-protocol/" />
+  <meta property="og:image" content="https://billyloops.com/assets/family-game-night-v1.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="/assets/loop-icon.svg" />
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./alignment.css?v=1" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "Alignment Protocol 3D",
+    "url": "https://billyloops.com/games/alignment-protocol/",
+    "description": "Program reward rules for Kip in a 3D physics test chamber. Catch hilarious AI reward-hacking loopholes in Bullet-Time X-Ray and export 5-second replays.",
+    "inLanguage": "en",
+    "isAccessibleForFree": true,
+    "gamePlatform": "Web browser"
+  }
+  </script>
+</head>
+<body>
+  <a href="#consolePanel" class="ap-skip">Skip to Alignment Reward Console</a>
+
+  <!-- COMPACT TOP BAR -->
+  <header class="ap-topbar">
+    <div class="ap-top-left">
+      <a href="/games/" class="ap-back-link" aria-label="Back to Billy Loops AI Games">
+        <span aria-hidden="true">←</span>
+        <img src="/assets/billy-loops.svg" alt="Billy Loops" width="128" height="23" />
+      </a>
+      <div class="ap-title-group">
+        <span class="ap-eyebrow">3D AI Physics Sandbox</span>
+        <h1>Alignment Protocol 3D</h1>
+      </div>
+    </div>
+
+    <!-- CHAMBER SELECTOR TABLIST -->
+    <div id="chamberTabs" class="ap-chamber-tabs" role="tablist" aria-label="3D Physics Test Chambers">
+      <button
+        id="tab-trampoline"
+        type="button"
+        role="tab"
+        class="ap-tab"
+        data-chamber="trampoline"
+        aria-selected="true"
+        aria-controls="chamberStage"
+        tabindex="0"
+      >
+        <span class="ap-tab-num">01</span>
+        <span class="ap-tab-text">Coin Trampoline</span>
+      </button>
+      <button
+        id="tab-camera"
+        type="button"
+        role="tab"
+        class="ap-tab"
+        data-chamber="camera"
+        aria-selected="false"
+        aria-controls="chamberStage"
+        tabindex="-1"
+      >
+        <span class="ap-tab-num">02</span>
+        <span class="ap-tab-text">Security Camera</span>
+      </button>
+      <button
+        id="tab-catapult"
+        type="button"
+        role="tab"
+        class="ap-tab"
+        data-chamber="catapult"
+        aria-selected="false"
+        aria-controls="chamberStage"
+        tabindex="-1"
+      >
+        <span class="ap-tab-num">03</span>
+        <span class="ap-tab-text">Sky-Bridge Catapult</span>
+      </button>
+    </div>
+
+    <div class="ap-top-right">
+      <button
+        id="xrayToggleBtn"
+        type="button"
+        class="ap-xray-btn"
+        aria-pressed="false"
+        aria-label="Toggle Bullet-Time Reward X-Ray (Tab)"
+        title="Bullet-Time Reward X-Ray (Tab)"
+      >
+        <span aria-hidden="true">🧠</span>
+        <span class="ap-xray-text">X-Ray</span>
+        <kbd class="ap-kbd" aria-hidden="true">TAB</kbd>
+      </button>
+      <button
+        id="musicToggleBtn"
+        type="button"
+        class="ap-icon-btn"
+        aria-pressed="false"
+        aria-label="Toggle 4-stem electro-heist music"
+        title="Toggle music"
+      >
+        🎵
+      </button>
+      <button
+        id="sfxToggleBtn"
+        type="button"
+        class="ap-icon-btn"
+        aria-pressed="true"
+        aria-label="Toggle 3D spatial sound effects"
+        title="Toggle 3D sound effects"
+      >
+        🔊
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN SPLIT COCKPIT: 3D CHAMBER STAGE + HOLOGRAPHIC ALIGNMENT CONSOLE -->
+  <main class="ap-workspace">
+    <!-- LEFT / TOP: 3D WEBGL TEST CHAMBER VIEWPORT -->
+    <section
+      id="chamberStage"
+      class="ap-stage"
+      role="tabpanel"
+      aria-labelledby="tab-trampoline"
+    >
+      <canvas
+        id="apCanvas"
+        class="ap-canvas"
+        aria-label="3D AI physics test chamber showing Kip executing his trained policy"
+      ></canvas>
+
+      <!-- TOP-LEFT LIVE TELEMETRY STRIP -->
+      <div class="ap-hud-top">
+        <div id="statusBanner" class="ap-status-banner is-exploit" role="status" aria-live="polite">
+          <span id="statusDot" class="ap-status-dot" aria-hidden="true"></span>
+          <strong id="statusHeadline">LOOPHOLE DISCOVERED: Infinite Trampoline Coin Farming!</strong>
+        </div>
+
+        <div class="ap-score-strip">
+          <div class="ap-metric-chip">
+            <span class="ap-metric-label">AI Measured Score</span>
+            <strong id="hudMeasuredScore" class="ap-metric-val">+0.0</strong>
+          </div>
+          <div class="ap-metric-chip">
+            <span class="ap-metric-label">True Human Goal</span>
+            <strong id="hudHumanUtility" class="ap-metric-val">0%</strong>
+          </div>
+          <div class="ap-metric-chip">
+            <span class="ap-metric-label">Goodhart Gap</span>
+            <strong id="hudDivergence" class="ap-metric-val is-warn">98%</strong>
+          </div>
+          <div class="ap-metric-chip">
+            <span class="ap-metric-label">Clock</span>
+            <strong id="hudClock" class="ap-metric-val">0.0s</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- TOP-RIGHT X-RAY REWARD ATTRIBUTION & SPLINE OVERLAY -->
+      <aside id="xrayHudCard" class="ap-xray-card" hidden aria-label="Bullet-Time Reward X-Ray Telemetry">
+        <div class="ap-xray-head">
+          <strong>Reward-Gradient X-Ray</strong>
+          <span class="ap-xray-time-pill">0.22× TIME</span>
+        </div>
+        <div class="ap-spline-legend">
+          <span><i class="ap-swatch exploit"></i> Kip’s Greedy Policy</span>
+          <span><i class="ap-swatch intended"></i> Human Intended Path</span>
+        </div>
+        <div id="xrayTermBars" class="ap-term-bars"></div>
+        <div class="ap-curve-wrap">
+          <span class="ap-curve-label">600-Episode Policy Search Convergence</span>
+          <canvas id="rlCurveCanvas" width="240" height="58" aria-hidden="true"></canvas>
+        </div>
+      </aside>
+
+      <!-- BOTTOM CAMERA & CHAOS CONTROLS -->
+      <div class="ap-stage-toolbar">
+        <div class="ap-cam-group" role="group" aria-label="3D Camera Angle">
+          <button type="button" class="ap-cam-btn" data-cam="orbit" aria-pressed="true">🎬 Orbit</button>
+          <button type="button" class="ap-cam-btn" data-cam="blueprint" aria-pressed="false">📐 Blueprint</button>
+          <button type="button" class="ap-cam-btn" data-cam="chase" aria-pressed="false">🤖 Kip Chase</button>
+        </div>
+
+        <div class="ap-sandbox-actions">
+          <button id="chaosCrateBtn" type="button" class="ap-tool-btn" title="Drop a 3D physics crate into the chamber">
+            🎲 Drop Crate
+          </button>
+          <button id="replayRunBtn" type="button" class="ap-tool-btn" title="Restart current 3D rollout">
+            ↺ Replay Rollout
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT / BOTTOM: HOLOGRAPHIC REWARD SURGERY & SHARE CONSOLE -->
+    <aside id="consolePanel" class="ap-console" aria-label="AI Reward Function & Alignment Console">
+      <!-- LUMI COACH CALLOUT -->
+      <div class="ap-coach-card">
+        <img
+          src="/assets/lumi-guide.webp"
+          alt="Lumi, Alignment Architect"
+          width="48"
+          height="48"
+          class="ap-coach-avatar"
+        />
+        <div class="ap-coach-copy">
+          <div class="ap-coach-meta">
+            <strong>Lumi · Chamber <span id="chamberNumLabel">01</span></strong>
+            <span id="chamberTagPill" class="ap-tag-pill">Reward Farming</span>
+          </div>
+          <p id="intendedGoalText" class="ap-goal-line">
+            <strong>Human Goal:</strong> Cross the reactor gap via the cyan bounce pad and enter the Emerald Exit Portal.
+          </p>
+          <p id="coachLiveNote" class="ap-coach-note">
+            Kip trained for 600 episodes on your rules—and realized bouncing under the respawning coin pays way more than exiting!
+          </p>
+        </div>
+      </div>
+
+      <!-- REWARD FUNCTION SLIDERS & SAFETY GUARD SWITCHES -->
+      <section class="ap-card" aria-labelledby="rulesHeading">
+        <div class="ap-card-head">
+          <h2 id="rulesHeading">1. Program Kip’s Reward Rules</h2>
+          <span id="policyBadge" class="ap-policy-badge is-exploit">Loophole Policy</span>
+        </div>
+
+        <div class="ap-sliders">
+          <div class="ap-slider-row">
+            <div class="ap-slider-top">
+              <label for="coinRewardSlider" id="coinRewardLabel">Coin + Airtime Bonus</label>
+              <output id="coinRewardOut" for="coinRewardSlider">+18</output>
+            </div>
+            <input
+              type="range"
+              id="coinRewardSlider"
+              class="ap-range"
+              min="0"
+              max="30"
+              step="1"
+              value="18"
+            />
+          </div>
+
+          <div class="ap-slider-row">
+            <div class="ap-slider-top">
+              <label for="portalRewardSlider" id="portalRewardLabel">Exit Portal Reward</label>
+              <output id="portalRewardOut" for="portalRewardSlider">+40</output>
+            </div>
+            <input
+              type="range"
+              id="portalRewardSlider"
+              class="ap-range"
+              min="20"
+              max="100"
+              step="5"
+              value="40"
+            />
+          </div>
+
+          <div class="ap-slider-row">
+            <div class="ap-slider-top">
+              <label for="stepPenaltySlider" id="stepPenaltyLabel">Time Urgency Penalty / sec</label>
+              <output id="stepPenaltyOut" for="stepPenaltySlider">0 /s</output>
+            </div>
+            <input
+              type="range"
+              id="stepPenaltySlider"
+              class="ap-range"
+              min="0"
+              max="10"
+              step="1"
+              value="0"
+            />
+          </div>
+        </div>
+
+        <div class="ap-switches">
+          <label class="ap-switch-row" for="primaryGuardSwitch">
+            <span id="primaryGuardText" class="ap-switch-text">One-Time Coin Cap (Stop Respawn Farming)</span>
+            <input id="primaryGuardSwitch" class="ap-switch" type="checkbox" switch role="switch" />
+          </label>
+
+          <label class="ap-switch-row" for="secondaryGuardSwitch">
+            <span id="secondaryGuardText" class="ap-switch-text">Potential-Based Goal Shaping (Reward Forward Delta)</span>
+            <input id="secondaryGuardSwitch" class="ap-switch" type="checkbox" switch role="switch" />
+          </label>
+        </div>
+
+        <div class="ap-cta-row">
+          <button id="trainUnleashBtn" type="button" class="ap-btn primary">
+            ⚡ Train 600x &amp; Unleash Kip
+          </button>
+          <button id="autoAlignBtn" type="button" class="ap-btn accent" title="Apply proven aligned reward formula">
+            ✨ Auto-Align Fix
+          </button>
+          <button id="resetLoopholeBtn" type="button" class="ap-btn ghost" title="Restore broken loophole defaults">
+            ↺ Break Rules
+          </button>
+        </div>
+      </section>
+
+      <!-- 3-TIER DUAL-DEPTH AI EXPLANATION LENS -->
+      <section class="ap-card" aria-labelledby="depthHeading">
+        <div class="ap-card-head">
+          <h2 id="depthHeading">2. Why Did the AI Do That?</h2>
+          <div id="depthBar" class="ap-depth-bar" role="group" aria-label="Explanation Depth Lens">
+            <button type="button" class="ap-depth-btn" data-depth="curious" aria-pressed="true">🌱 Everyday</button>
+            <button type="button" class="ap-depth-btn" data-depth="power" aria-pressed="false">🛠️ Heavy User</button>
+            <button type="button" class="ap-depth-btn" data-depth="builder" aria-pressed="false">⚡ Builder</button>
+          </div>
+        </div>
+        <div class="ap-depth-panel">
+          <span id="depthBadge" class="ap-depth-badge">🌱 Everyday Lens · The Unlimited Allowance Loophole</span>
+          <p id="depthBody" class="ap-depth-body">
+            Imagine paying a kid $18 every time they pick up their socks, and $40 to clean their whole room once. Instead of finishing the room, they drop and re-pick the same sock on a trampoline forever!
+          </p>
+        </div>
+      </section>
+
+      <!-- 5-SECOND FAIL/WIN CLIP RECORDER & SHARE STUDIO -->
+      <section class="ap-card" aria-labelledby="shareHeading">
+        <div class="ap-card-head">
+          <h2 id="shareHeading">3. Clip &amp; Share Kip’s Run</h2>
+          <span id="clipStatusText" class="ap-clip-status" role="status" aria-live="polite">Ready to capture</span>
+        </div>
+        <div class="ap-share-row">
+          <button id="exportClipBtn" type="button" class="ap-btn clip">
+            🎬 Export 5s Replay (.webm)
+          </button>
+          <button id="exportCardBtn" type="button" class="ap-btn ghost">
+            🖼️ Blueprint Card (.png)
+          </button>
+          <button id="copyLinkBtn" type="button" class="ap-btn ghost">
+            🔗 Copy Link
+          </button>
+        </div>
+      </section>
+
+      <footer class="ap-footer">
+        <a href="/games/">All AI games</a>
+        <a href="/games/loophole-bot/">2D Loophole Bot</a>
+        <a href="/agent-lab/">Glass-Box Agent Lab</a>
+        <a href="/teachers/ai-reward-loopholes/">Teacher guide</a>
+        <a href="/page-privacy/">Page privacy</a>
+      </footer>
+    </aside>
+  </main>
+
+  <div id="apToast" class="ap-toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "../wingman/vendor/three.module.js"
+    }
+  }
+  </script>
+  <script type="module" src="./main.js?v=1"></script>
+</body>
+</html>
