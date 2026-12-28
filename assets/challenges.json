@@ -2,7 +2,7 @@
   "schema_version": "1.2",
   "site": "billyloops.com",
   "pack_name": "Everyday AI Daily Challenges",
-  "rotation_note": "Start with the first photo on 2026-12-28. Both pools advance at local midnight. Reverse the featured game order after 30 days and every 60 days thereafter. Over 120 days every photo leads once and each claim leads twice. The 60 photo pairs swap sides on the next pass. Claim IDs and photo filenames are permanent share keys. Practice never extends a streak.",
+  "rotation_note": "From 2026-12-28 advance both games at local midnight. Each pool has 90 rounds. Switch which game leads on even offsets after 30 days and every 90 days thereafter. Every 180 days all 180 rounds lead once. Photo sides swap after 90 days. Keep claim IDs and photo filenames stable for shared links.",
   "challenges": [
     {
       "id": "2026-12-28",
@@ -804,6 +804,1506 @@
       ],
       "evidence_hint": "Imagine drawing an arrow between the two machines. What would you need to label each end?",
       "evidence_distractor": "A photo of the sender at a keyboard."
+    },
+    {
+      "id": "the-delayed-ferry",
+      "type": "hallucination_hunter",
+      "title": "The delayed ferry",
+      "prompt_question": "Which claim is false?",
+      "scenario": "The 9:45 ferry leaves 25 minutes late. The crossing still takes 40 minutes.",
+      "statements": [
+        "The crossing takes under an hour.",
+        "It arrives at 10:25.",
+        "It arrives before 11.",
+        "It leaves at 10:10."
+      ],
+      "hallucination_index": 1,
+      "explanation": "10:25 was the original arrival. The delay moves it to 10:50.",
+      "billy_takeaway": "Put the start, delay and finish on a timeline.",
+      "skill": "times",
+      "evidence": [
+        "What if the crossing takes five extra minutes too?",
+        "10:55",
+        "10:30",
+        "Add five minutes to the new arrival time."
+      ],
+      "evidence_hint": "Which delay affects the crossing itself?",
+      "evidence_distractor": "11:05"
+    },
+    {
+      "id": "a-robot-on-trial",
+      "type": "hallucination_hunter",
+      "title": "A robot on trial",
+      "prompt_question": "Which claim is false?",
+      "scenario": "The principal writes, “We might test a delivery robot in May. No decision has been made.”",
+      "statements": [
+        "The robot would make deliveries.",
+        "The test is undecided.",
+        "May is a possible test month.",
+        "A May test has been approved."
+      ],
+      "hallucination_index": 3,
+      "explanation": "The principal is still considering the test.",
+      "billy_takeaway": "Keep the speaker’s level of certainty.",
+      "skill": "wording",
+      "evidence": [
+        "Which new line would turn the plan into a commitment?",
+        "We will run the test.",
+        "We could try it.",
+        "“Will” commits the school to action."
+      ],
+      "evidence_hint": "Which verb makes a promise?",
+      "evidence_distractor": "We hope to try it."
+    },
+    {
+      "id": "the-sticker-printer",
+      "type": "hallucination_hunter",
+      "title": "The sticker printer",
+      "prompt_question": "Which claim is false?",
+      "scenario": "A printer makes seven sheets with eight stickers each. One full sheet tears and is discarded.",
+      "statements": [
+        "There are 55 good stickers.",
+        "It made 56 stickers.",
+        "Eight stickers are lost.",
+        "Six sheets remain."
+      ],
+      "hallucination_index": 0,
+      "explanation": "A whole sheet costs eight stickers. Six good sheets hold 48.",
+      "billy_takeaway": "Count the groups and the items in each.",
+      "skill": "groups",
+      "evidence": [
+        "How many packs of four can the good sheets fill?",
+        "12",
+        "14",
+        "Each of six sheets makes two packs."
+      ],
+      "evidence_hint": "How many packs fit on one sheet?",
+      "evidence_distractor": "6"
+    },
+    {
+      "id": "two-concert-posters",
+      "type": "hallucination_hunter",
+      "title": "Two concert posters",
+      "prompt_question": "Which claim is false?",
+      "scenario": "An old poster lists Friday at the gym. A correction says the concert moves to Saturday at the same time and place.",
+      "statements": [
+        "Friday was the original day.",
+        "The concert stays at the gym.",
+        "The start time stays the same.",
+        "There are now two concerts."
+      ],
+      "hallucination_index": 3,
+      "explanation": "The correction moves one event. It adds no second performance.",
+      "billy_takeaway": "Check the most recent version before sharing an update.",
+      "skill": "context",
+      "evidence": [
+        "What should a calendar editor change?",
+        "The day only",
+        "The building only",
+        "The update keeps the original time and location."
+      ],
+      "evidence_hint": "Which detail does the update replace?",
+      "evidence_distractor": "Both day and time"
+    },
+    {
+      "id": "the-offline-translator",
+      "type": "hallucination_hunter",
+      "title": "The offline translator",
+      "prompt_question": "Which claim is false?",
+      "scenario": "A tablet translates typed words using a downloaded dictionary. It is offline and has no microphone access.",
+      "statements": [
+        "It can hear the speaker through its microphone.",
+        "It can use the dictionary.",
+        "It can read typed text.",
+        "It has no live internet connection."
+      ],
+      "hallucination_index": 0,
+      "explanation": "The tablet lacks permission to use that input.",
+      "billy_takeaway": "Trace which inputs the tool can actually use.",
+      "skill": "access",
+      "evidence": [
+        "Which change would let it receive speech through its own microphone?",
+        "Grant microphone access.",
+        "Download more words.",
+        "The microphone supplies audio. A larger dictionary only adds words."
+      ],
+      "evidence_hint": "Which part captures sound?",
+      "evidence_distractor": "Raise the speaker volume."
+    },
+    {
+      "id": "half-a-battery",
+      "type": "hallucination_hunter",
+      "title": "Half a battery",
+      "prompt_question": "Which claim is false?",
+      "scenario": "A drone starts with 80% charge and lands at 60%.",
+      "statements": [
+        "It used a quarter of its starting charge.",
+        "It used half of its starting charge.",
+        "The reading fell 20 percentage points.",
+        "It has more than half a charge left."
+      ],
+      "hallucination_index": 1,
+      "explanation": "The 20 points used are one quarter of 80.",
+      "billy_takeaway": "Name the starting amount before calculating a percentage.",
+      "skill": "percentages",
+      "evidence": [
+        "What fraction of the starting charge remains?",
+        "Three quarters",
+        "Three fifths",
+        "60 divided by 80 is 0.75."
+      ],
+      "evidence_hint": "Compare 60 with the starting 80.",
+      "evidence_distractor": "One quarter"
+    },
+    {
+      "id": "yesterdays-parade",
+      "type": "hallucination_hunter",
+      "title": "Yesterday’s parade",
+      "prompt_question": "Which claim is false?",
+      "scenario": "A blog labels a parade photo “Taken this morning.” The identical image appeared in a verified newspaper two years ago.",
+      "statements": [
+        "The picture predates today.",
+        "The blog could have posted it today.",
+        "This picture was taken this morning.",
+        "The older copy challenges the caption."
+      ],
+      "hallucination_index": 2,
+      "explanation": "The newspaper already had the picture two years ago.",
+      "billy_takeaway": "Look for the capture date and the posting date.",
+      "skill": "dates",
+      "evidence": [
+        "What can the earlier copy tell you about today’s parade?",
+        "It cannot establish whether one happened.",
+        "It proves the parade was canceled.",
+        "A real event today could still be illustrated with an old image."
+      ],
+      "evidence_hint": "Separate the photo from the event.",
+      "evidence_distractor": "It proves the route changed."
+    },
+    {
+      "id": "two-trail-maps",
+      "type": "hallucination_hunter",
+      "title": "Two trail maps",
+      "prompt_question": "Which claim is false?",
+      "scenario": "The summer map uses a circle for water and a star for shelter. On the winter map a circle means shelter.",
+      "statements": [
+        "A circle means water on both maps.",
+        "A summer circle marks water.",
+        "A summer star marks shelter.",
+        "A winter circle marks shelter."
+      ],
+      "hallucination_index": 0,
+      "explanation": "The symbol changes meaning in winter.",
+      "billy_takeaway": "Read the key attached to this exact graphic.",
+      "skill": "legends",
+      "evidence": [
+        "You find a star on the winter map. What should you consult?",
+        "The winter legend",
+        "The summer water symbol",
+        "Only the winter key can confirm that star’s meaning."
+      ],
+      "evidence_hint": "Which edition are you holding?",
+      "evidence_distractor": "The distance scale"
+    },
+    {
+      "id": "booking-the-rink",
+      "type": "hallucination_hunter",
+      "title": "Booking the rink",
+      "prompt_question": "Which claim is false?",
+      "scenario": "Three friends each buy a $6 skating ticket. One $2 fee applies to their entire booking.",
+      "statements": [
+        "The friends pay one fee.",
+        "The tickets cost $18 together.",
+        "The total is $20.",
+        "The booking costs $24."
+      ],
+      "hallucination_index": 3,
+      "explanation": "Charging the fee three times would add $6. It applies only once.",
+      "billy_takeaway": "Separate charges from money returned and check how often each applies.",
+      "skill": "totals",
+      "evidence": [
+        "What happens if a fourth friend joins the same booking?",
+        "The total becomes $26.",
+        "The total becomes $28.",
+        "Four $6 tickets plus one $2 fee cost $26."
+      ],
+      "evidence_hint": "Does another ticket trigger another booking fee?",
+      "evidence_distractor": "The total stays $20."
+    },
+    {
+      "id": "the-winning-clips",
+      "type": "hallucination_hunter",
+      "title": "The winning clips",
+      "prompt_question": "Which claim is false?",
+      "scenario": "An AI coach studies only goals scored by a soccer team. The team also missed shots.",
+      "statements": [
+        "The clips include every shot attempted.",
+        "The clips show successful shots.",
+        "The sample excludes misses.",
+        "The team took more shots than it scored."
+      ],
+      "hallucination_index": 0,
+      "explanation": "The selection rule removed all unsuccessful attempts.",
+      "billy_takeaway": "Ask how the examples were chosen.",
+      "skill": "selection",
+      "evidence": [
+        "Which extra footage would allow a scoring rate?",
+        "All missed shots from those games",
+        "Only the best goals again",
+        "Total attempts include both goals and misses."
+      ],
+      "evidence_hint": "What belongs in the total attempts?",
+      "evidence_distractor": "Celebrations after each goal"
+    },
+    {
+      "id": "the-entry-deadline",
+      "type": "hallucination_hunter",
+      "title": "The entry deadline",
+      "prompt_question": "Which claim is false?",
+      "scenario": "Contest rules accept uploads through 5:00 pm exactly. Later entries go on a waiting list.",
+      "statements": [
+        "4:59 qualifies.",
+        "5:01 goes on the waiting list.",
+        "5:00 qualifies.",
+        "The waiting list starts at exactly 5:00."
+      ],
+      "hallucination_index": 3,
+      "explanation": "“Through” includes the stated endpoint.",
+      "billy_takeaway": "Test the exact boundary before choosing a side.",
+      "skill": "endpoints",
+      "evidence": [
+        "What if the rules instead say “before 5:00”?",
+        "5:00 is too late.",
+        "5:00 still qualifies.",
+        "An entry exactly at five is no longer before five."
+      ],
+      "evidence_hint": "Does “before” include the instant named?",
+      "evidence_distractor": "5:01 qualifies."
+    },
+    {
+      "id": "the-crowded-library",
+      "type": "hallucination_hunter",
+      "title": "The crowded library",
+      "prompt_question": "Which claim is false?",
+      "scenario": "During exam week, library visits and tea sales both rose. No experiment tested a connection.",
+      "statements": [
+        "Both changes happened in exam week.",
+        "More tea was sold.",
+        "Visits increased.",
+        "The data prove tea caused extra visits."
+      ],
+      "hallucination_index": 3,
+      "explanation": "Exam week could have influenced both numbers.",
+      "billy_takeaway": "Ask what else might explain both changes.",
+      "skill": "cause",
+      "evidence": [
+        "What other explanation fits the data?",
+        "Students studied longer and bought drinks.",
+        "Tea must improve grades.",
+        "Longer study sessions could lead to more visits and more drinks."
+      ],
+      "evidence_hint": "Look for a reason both numbers could move together.",
+      "evidence_distractor": "Libraries always sell tea."
+    },
+    {
+      "id": "sorting-the-inbox",
+      "type": "hallucination_hunter",
+      "title": "Sorting the inbox",
+      "prompt_question": "Which claim is false?",
+      "scenario": "An inbox starts with 16 unread messages. A filter marks five as read, then three new unread messages arrive.",
+      "statements": [
+        "The filter leaves 11 unread.",
+        "Three messages arrive.",
+        "The final count is eight.",
+        "The final count is 14."
+      ],
+      "hallucination_index": 2,
+      "explanation": "New unread messages increase the count after the filter runs.",
+      "billy_takeaway": "Write the new total after each change.",
+      "skill": "steps",
+      "evidence": [
+        "How many more must be read to reach ten unread?",
+        "4",
+        "6",
+        "Reading four of the 14 leaves ten."
+      ],
+      "evidence_hint": "Start at the final count.",
+      "evidence_distractor": "3"
+    },
+    {
+      "id": "the-mystery-quote",
+      "type": "hallucination_hunter",
+      "title": "The mystery quote",
+      "prompt_question": "Which claim is false?",
+      "scenario": "A chatbot quotes a mayor. The full recording says “We are studying the plan.” The bot wrote “We approved the plan.”",
+      "statements": [
+        "The two versions differ.",
+        "The bot repeats the mayor’s exact words.",
+        "The bot claims approval.",
+        "The recording mentions a study."
+      ],
+      "hallucination_index": 1,
+      "explanation": "The bot changed a review into a decision.",
+      "billy_takeaway": "Trace a quotation back to the original.",
+      "skill": "sources",
+      "evidence": [
+        "Which link best lets readers check the quote?",
+        "The recording at the relevant minute",
+        "A repost of the chatbot output",
+        "A timestamp lets readers listen to the original statement in context."
+      ],
+      "evidence_hint": "Where can readers hear the actual words?",
+      "evidence_distractor": "A photo of the mayor"
+    },
+    {
+      "id": "purple-paint",
+      "type": "hallucination_hunter",
+      "title": "Purple paint",
+      "prompt_question": "Which claim is false?",
+      "scenario": "A class mixes two cups of red with three cups of blue. It wants twice as much of the same mix.",
+      "statements": [
+        "The new mix needs six cups of blue.",
+        "The new mix needs four cups of red.",
+        "The first batch uses five cups.",
+        "Adding only five cups of blue keeps the ratio."
+      ],
+      "hallucination_index": 3,
+      "explanation": "Doubling the batch requires doubling both colors.",
+      "billy_takeaway": "Scale every ingredient by the same factor.",
+      "skill": "ratios",
+      "evidence": [
+        "How much blue goes with six cups of red?",
+        "9 cups",
+        "7 cups",
+        "Three sets each need three blue cups."
+      ],
+      "evidence_hint": "How many sets of two red cups fit into six?",
+      "evidence_distractor": "12 cups"
+    },
+    {
+      "id": "the-spelling-bot",
+      "type": "hallucination_hunter",
+      "title": "The spelling bot",
+      "prompt_question": "Which claim is false?",
+      "scenario": "A bot fixes nine of ten misspelled words. The test includes no correctly spelled words.",
+      "statements": [
+        "Only misspellings were tested.",
+        "Nine errors were fixed.",
+        "The test proves the bot leaves correct words alone.",
+        "One error remains."
+      ],
+      "hallucination_index": 2,
+      "explanation": "The test never gave the bot a correct word.",
+      "billy_takeaway": "Look for a test that could expose a mistake.",
+      "skill": "tests",
+      "evidence": [
+        "How could you detect unnecessary changes?",
+        "Include correctly spelled words.",
+        "Use a bigger font.",
+        "Known correct examples reveal false corrections."
+      ],
+      "evidence_hint": "What input was missing?",
+      "evidence_distractor": "Repeat only the hardest typo."
+    },
+    {
+      "id": "the-new-mascot",
+      "type": "hallucination_hunter",
+      "title": "The new mascot",
+      "prompt_question": "Which claim is false?",
+      "scenario": "Of 200 students, 50 reply to a poll. Of those, 35 choose the otter.",
+      "statements": [
+        "35 students chose the otter.",
+        "150 students did not reply.",
+        "70% of all students voted for the otter.",
+        "Most replies favor the otter."
+      ],
+      "hallucination_index": 2,
+      "explanation": "35 is 70% of the 50 replies, but only 17.5% of the school.",
+      "billy_takeaway": "Check whose answers made it into the count.",
+      "skill": "respondents",
+      "evidence": [
+        "Which headline fits?",
+        "Otter leads among respondents",
+        "Otter wins every grade",
+        "Only the respondents supplied preferences."
+      ],
+      "evidence_hint": "Whose choices were recorded?",
+      "evidence_distractor": "Most students rejected otter"
+    },
+    {
+      "id": "the-growing-vine",
+      "type": "hallucination_hunter",
+      "title": "The growing vine",
+      "prompt_question": "Which claim is false?",
+      "scenario": "A vine grew 3 cm each week for two weeks. A model predicts another 3 cm next week.",
+      "statements": [
+        "Week three is still ahead.",
+        "A third 3 cm gain has already been measured.",
+        "It grew 6 cm in two weeks.",
+        "The prediction uses the recent pace."
+      ],
+      "hallucination_index": 1,
+      "explanation": "A forecast describes a future measurement.",
+      "billy_takeaway": "Look for the assumption behind a forecast.",
+      "skill": "projection",
+      "evidence": [
+        "What could test the forecast?",
+        "Measure again after week three.",
+        "Copy the forecast twice.",
+        "A new reading allows a comparison with the prediction."
+      ],
+      "evidence_hint": "When does the predicted period end?",
+      "evidence_distractor": "Average the first two weeks."
+    },
+    {
+      "id": "free-museum-day",
+      "type": "hallucination_hunter",
+      "title": "Free museum day",
+      "prompt_question": "Which claim is false?",
+      "scenario": "The museum offers free gallery entry on Sunday. The planetarium still costs $4 per person.",
+      "statements": [
+        "One planetarium ticket costs $4.",
+        "Gallery entry is free on Sunday.",
+        "Two planetarium tickets cost $8.",
+        "Sunday includes free planetarium shows."
+      ],
+      "hallucination_index": 3,
+      "explanation": "The offer covers galleries only.",
+      "billy_takeaway": "Read the exception together with the main rule.",
+      "skill": "exceptions",
+      "evidence": [
+        "What would one Sunday visitor pay for both areas?",
+        "$4",
+        "$0",
+        "Free gallery admission plus one show costs $4."
+      ],
+      "evidence_hint": "Which attraction keeps its fee?",
+      "evidence_distractor": "$8"
+    },
+    {
+      "id": "a-silent-screen",
+      "type": "hallucination_hunter",
+      "title": "A silent screen",
+      "prompt_question": "Which claim is false?",
+      "scenario": "A screenshot shows a music player at 2:15 with the pause symbol visible. There is no audio recording.",
+      "statements": [
+        "The pause symbol is visible.",
+        "The display reads 2:15.",
+        "The evidence is a still image.",
+        "The screenshot proves the speakers were loud."
+      ],
+      "hallucination_index": 3,
+      "explanation": "A playback screen cannot establish sound in the room.",
+      "billy_takeaway": "Separate what you see from what you infer.",
+      "skill": "visuals",
+      "evidence": [
+        "What could check the loudness at the back row?",
+        "A sound meter there during playback",
+        "A sharper screenshot",
+        "A local measurement captures the sound reaching that seat."
+      ],
+      "evidence_hint": "Where does the listener sit?",
+      "evidence_distractor": "A longer song title"
+    },
+    {
+      "id": "three-science-blogs",
+      "type": "hallucination_hunter",
+      "title": "Three science blogs",
+      "prompt_question": "Which claim is false?",
+      "scenario": "Three blogs summarize the same single experiment. None ran its own test.",
+      "statements": [
+        "Three separate experiments produced the result.",
+        "One experiment is described.",
+        "Three summaries exist.",
+        "They share a source."
+      ],
+      "hallucination_index": 0,
+      "explanation": "Counting articles overstates the number of tests.",
+      "billy_takeaway": "Count separate observations behind the reports.",
+      "skill": "independent",
+      "evidence": [
+        "Which item adds independent evidence?",
+        "A new trial by another lab",
+        "A translation of the study",
+        "A separate trial adds new observations."
+      ],
+      "evidence_hint": "Who collected fresh data?",
+      "evidence_distractor": "An interview quoting its abstract"
+    },
+    {
+      "id": "the-hallway-robot",
+      "type": "hallucination_hunter",
+      "title": "The hallway robot",
+      "prompt_question": "Which claim is false?",
+      "scenario": "A delivery robot completes all 20 trials on an empty level floor. It never encounters stairs.",
+      "statements": [
+        "All trials succeeded.",
+        "The trials prove it climbs stairs.",
+        "The floor was level.",
+        "No stairs were tested."
+      ],
+      "hallucination_index": 1,
+      "explanation": "The route never tested climbing.",
+      "billy_takeaway": "Check how closely the test matches real use.",
+      "skill": "conditions",
+      "evidence": [
+        "Which test best checks use in busy corridors?",
+        "A supervised route with moving obstacles",
+        "A longer empty floor",
+        "Moving obstacles test the problem of navigating around traffic."
+      ],
+      "evidence_hint": "What changes when the hallway fills up?",
+      "evidence_distractor": "A fresh coat of paint"
+    },
+    {
+      "id": "the-split-jury",
+      "type": "hallucination_hunter",
+      "title": "The split jury",
+      "prompt_question": "Which claim is false?",
+      "scenario": "A panel of 12 gives five votes to jazz, four to pop and three to folk.",
+      "statements": [
+        "Seven votes went elsewhere.",
+        "Jazz has the most votes.",
+        "Pop has one more vote than folk.",
+        "Jazz earned a majority."
+      ],
+      "hallucination_index": 3,
+      "explanation": "A majority requires more than six votes. Five is only the largest share.",
+      "billy_takeaway": "A majority needs more than half of all votes.",
+      "skill": "samples",
+      "evidence": [
+        "With 12 votes, what is the smallest majority?",
+        "7",
+        "6",
+        "Seven is the first whole number above half of 12."
+      ],
+      "evidence_hint": "Would half be enough?",
+      "evidence_distractor": "5"
+    },
+    {
+      "id": "two-price-cuts",
+      "type": "hallucination_hunter",
+      "title": "Two price cuts",
+      "prompt_question": "Which claim is false?",
+      "scenario": "A $100 telescope gets 20% off, then 10% off the reduced price.",
+      "statements": [
+        "The first discount saves $20.",
+        "The second saves $8.",
+        "The two discounts save $30.",
+        "The final price is $72."
+      ],
+      "hallucination_index": 2,
+      "explanation": "The second discount applies to $80, bringing total savings to $28.",
+      "billy_takeaway": "Apply each discount to the price at that step.",
+      "skill": "discounts",
+      "evidence": [
+        "What would a second discount of 25% save instead?",
+        "$20",
+        "$25",
+        "One quarter of $80 is $20."
+      ],
+      "evidence_hint": "Use the price after the first cut.",
+      "evidence_distractor": "$5"
+    },
+    {
+      "id": "the-busy-website",
+      "type": "hallucination_hunter",
+      "title": "The busy website",
+      "prompt_question": "Which claim is false?",
+      "scenario": "A school site records 40 page loads. One browser generated exactly 12 of those loads.",
+      "statements": [
+        "Exactly 40 different browsers were counted.",
+        "At least one browser loaded pages repeatedly.",
+        "There were 40 loads.",
+        "Other browsers generated 28 loads."
+      ],
+      "hallucination_index": 0,
+      "explanation": "Twelve loads came from just one browser.",
+      "billy_takeaway": "Ask what one entry in the log represents.",
+      "skill": "units",
+      "evidence": [
+        "What is the largest possible number of browsers here?",
+        "29",
+        "40",
+        "The known browser plus 28 others makes at most 29."
+      ],
+      "evidence_hint": "Let every remaining load come from a different browser.",
+      "evidence_distractor": "28"
+    },
+    {
+      "id": "the-blank-column",
+      "type": "hallucination_hunter",
+      "title": "The blank column",
+      "prompt_question": "Which claim is false?",
+      "scenario": "A lunch menu lists soup and salad. Its price column is empty.",
+      "statements": [
+        "Salad is listed.",
+        "Soup is listed.",
+        "The menu states both dishes cost $0.",
+        "No price is printed."
+      ],
+      "hallucination_index": 2,
+      "explanation": "A blank field supplies no price.",
+      "billy_takeaway": "An empty space can mean the answer is unknown.",
+      "skill": "missing",
+      "evidence": [
+        "Which evidence would settle today’s soup price?",
+        "Today’s register listing",
+        "The size of the menu",
+        "A register listing gives the amount charged today."
+      ],
+      "evidence_hint": "Where is the current charge recorded?",
+      "evidence_distractor": "Yesterday’s weather"
+    },
+    {
+      "id": "the-park-map",
+      "type": "hallucination_hunter",
+      "title": "The park map",
+      "prompt_question": "Which claim is false?",
+      "scenario": "On a map, 1 cm represents 50 meters. A trail measures 6 cm along its path.",
+      "statements": [
+        "The actual path is 300 meters.",
+        "The mapped trail is 6 cm long.",
+        "The actual path is 56 meters.",
+        "Two centimeters represent 100 meters."
+      ],
+      "hallucination_index": 2,
+      "explanation": "Six units of 50 meters give 300 meters.",
+      "billy_takeaway": "Keep measurement units beside each number.",
+      "skill": "scale",
+      "evidence": [
+        "What map length represents 200 meters?",
+        "4 cm",
+        "2 cm",
+        "Four units of 50 meters require four centimeters."
+      ],
+      "evidence_hint": "How many groups of 50 fit in 200?",
+      "evidence_distractor": "10 cm"
+    },
+    {
+      "id": "the-free-trial",
+      "type": "hallucination_hunter",
+      "title": "The free trial",
+      "prompt_question": "Which claim is false?",
+      "scenario": "A drawing app allows three free exports per account each day. Noor already used two today.",
+      "statements": [
+        "Noor has three more free exports today.",
+        "Noor used two exports.",
+        "One free export remains today.",
+        "The limit is daily."
+      ],
+      "hallucination_index": 0,
+      "explanation": "The allowance includes the two exports already used.",
+      "billy_takeaway": "Check every condition attached to an offer.",
+      "skill": "limits",
+      "evidence": [
+        "Does changing devices reset the account’s limit?",
+        "No, the limit follows the account.",
+        "Yes, each screen gets three.",
+        "The allowance belongs to an account across its devices."
+      ],
+      "evidence_hint": "What does the rule count against?",
+      "evidence_distractor": "Only on a larger screen."
+    },
+    {
+      "id": "two-springfields",
+      "type": "hallucination_hunter",
+      "title": "Two Springfields",
+      "prompt_question": "Which claim is false?",
+      "scenario": "An event poster says Springfield, Illinois. A bot links to a venue in Springfield, Missouri.",
+      "statements": [
+        "The link points to the state on the poster.",
+        "The states differ.",
+        "The poster specifies Illinois.",
+        "The city names match."
+      ],
+      "hallucination_index": 0,
+      "explanation": "The same city name occurs in two different states.",
+      "billy_takeaway": "Match a place name to a second detail on a map.",
+      "skill": "places",
+      "evidence": [
+        "What would best verify the destination?",
+        "Match the full street address and state.",
+        "Match the first word alone.",
+        "A full address narrows the match beyond the shared name."
+      ],
+      "evidence_hint": "Which details distinguish the towns?",
+      "evidence_distractor": "Compare the weather icons."
+    },
+    {
+      "id": "the-quiet-hour",
+      "type": "hallucination_hunter",
+      "title": "The quiet hour",
+      "prompt_question": "Which claim is false?",
+      "scenario": "The pool opens at 8 am. From 8 until 9 only swim classes may enter. Public swimming starts at 9.",
+      "statements": [
+        "The pool opens before public swimming.",
+        "The public can swim at 9.",
+        "Classes can begin at 8.",
+        "Anyone can swim at 8:30."
+      ],
+      "hallucination_index": 3,
+      "explanation": "The first hour is reserved for classes.",
+      "billy_takeaway": "Check which service is available at each time.",
+      "skill": "schedules",
+      "evidence": [
+        "When can a visitor without a class first swim?",
+        "9 am",
+        "8 am",
+        "General admission begins when the reserved hour ends."
+      ],
+      "evidence_hint": "Which line applies to that visitor?",
+      "evidence_distractor": "8:45 am"
+    },
+    {
+      "id": "the-calendar-assistant",
+      "type": "hallucination_hunter",
+      "title": "The calendar assistant",
+      "prompt_question": "Which claim is false?",
+      "scenario": "A planner can read a public holiday list but has no access to Sam’s private calendar.",
+      "statements": [
+        "The planner can see public holidays.",
+        "The planner read Sam’s private meetings.",
+        "Sam’s calendar is private.",
+        "The planner lacks Sam’s appointments."
+      ],
+      "hallucination_index": 1,
+      "explanation": "The holiday list contains no private meeting data.",
+      "billy_takeaway": "Trace which inputs the tool can actually use.",
+      "skill": "access",
+      "evidence": [
+        "What would let Sam check for conflicts without sharing a calendar?",
+        "Compare the suggested time locally.",
+        "Ask the planner to guess.",
+        "Sam can check the time on the device and keep the appointments private."
+      ],
+      "evidence_hint": "Who already has the private schedule?",
+      "evidence_distractor": "Refresh the holiday list."
+    },
+    {
+      "id": "the-elevator-puzzle",
+      "type": "hallucination_hunter",
+      "title": "The elevator puzzle",
+      "prompt_question": "Which claim is false?",
+      "scenario": "A lift starts on floor 4, rises six floors, drops three, then goes up one.",
+      "statements": [
+        "It ends on floor 8.",
+        "It ends on floor 6.",
+        "It reaches floor 10 first.",
+        "It drops to floor 7."
+      ],
+      "hallucination_index": 1,
+      "explanation": "The final step adds one to seven.",
+      "billy_takeaway": "Write the new total after each change.",
+      "skill": "steps",
+      "evidence": [
+        "How far above the start does it finish?",
+        "4 floors",
+        "8 floors",
+        "Eight minus four gives four floors of net movement."
+      ],
+      "evidence_hint": "Compare the first and last floor numbers.",
+      "evidence_distractor": "10 floors"
+    },
+    {
+      "id": "a-frozen-race",
+      "type": "hallucination_hunter",
+      "title": "A frozen race",
+      "prompt_question": "Which claim is false?",
+      "scenario": "A still photo shows the red runner ahead midway through a race. The finish is outside the frame.",
+      "statements": [
+        "This image proves red finished first.",
+        "The finish is out of view.",
+        "Red is ahead in this frame.",
+        "The image shows a midway lead."
+      ],
+      "hallucination_index": 0,
+      "explanation": "A runner can lose a lead before the finish.",
+      "billy_takeaway": "Separate what you see from what you infer.",
+      "skill": "visuals",
+      "evidence": [
+        "Which record could settle a close finish?",
+        "The official finish camera",
+        "A sharper midway image",
+        "A finish camera records the order at the line."
+      ],
+      "evidence_hint": "When is the winner decided?",
+      "evidence_distractor": "The starting order"
+    },
+    {
+      "id": "the-seed-trays",
+      "type": "hallucination_hunter",
+      "title": "The seed trays",
+      "prompt_question": "Which claim is false?",
+      "scenario": "Five trays have 12 cells each. Two cells per tray stay empty. Every other cell gets one seed.",
+      "statements": [
+        "Ten cells stay empty.",
+        "The gardeners plant 58 seeds.",
+        "Each tray gets ten seeds.",
+        "There are 60 cells."
+      ],
+      "hallucination_index": 1,
+      "explanation": "Two gaps on each of five trays leave ten gaps in total.",
+      "billy_takeaway": "Count the groups and the items in each.",
+      "skill": "groups",
+      "evidence": [
+        "How many extra seeds would fill every gap?",
+        "10",
+        "2",
+        "Five pairs of empty cells need ten seeds."
+      ],
+      "evidence_hint": "Repeat the two gaps for every tray.",
+      "evidence_distractor": "12"
+    },
+    {
+      "id": "the-duplicate-review",
+      "type": "hallucination_hunter",
+      "title": "The duplicate review",
+      "prompt_question": "Which claim is false?",
+      "scenario": "One shopper posts the same review on four sites. A bot counts four reviewers.",
+      "statements": [
+        "The words are identical.",
+        "Four copies appear.",
+        "One shopper wrote them.",
+        "Four people wrote these reviews."
+      ],
+      "hallucination_index": 3,
+      "explanation": "Posting in four places does not create four authors.",
+      "billy_takeaway": "Count separate observations behind the reports.",
+      "skill": "independent",
+      "evidence": [
+        "Which addition brings a second viewpoint?",
+        "A different buyer’s own experience",
+        "A screenshot of one copy",
+        "A new buyer can report a separate experience."
+      ],
+      "evidence_hint": "Look for someone else who used the item.",
+      "evidence_distractor": "An automatic summary of all four"
+    },
+    {
+      "id": "campus-delivery",
+      "type": "hallucination_hunter",
+      "title": "Campus delivery",
+      "prompt_question": "Which claim is false?",
+      "scenario": "A shop offers free delivery for orders of at least $15 within two miles. A $19 order is three miles away.",
+      "statements": [
+        "The order misses one condition.",
+        "The offer guarantees this order free delivery.",
+        "The address exceeds the distance limit.",
+        "The order clears the price minimum."
+      ],
+      "hallucination_index": 1,
+      "explanation": "The address is a mile beyond the delivery area.",
+      "billy_takeaway": "Check every condition attached to an offer.",
+      "skill": "limits",
+      "evidence": [
+        "Which order meets both rules?",
+        "$15 at two miles",
+        "$14 at one mile",
+        "Exactly $15 and exactly two miles meet both inclusive limits."
+      ],
+      "evidence_hint": "Check price and distance separately.",
+      "evidence_distractor": "$22 at three miles"
+    },
+    {
+      "id": "the-returned-books",
+      "type": "hallucination_hunter",
+      "title": "The returned books",
+      "prompt_question": "Which claim is false?",
+      "scenario": "A sign says returns are collected at noon and 5 pm every day. A book goes into the empty box at 12:15 pm.",
+      "statements": [
+        "The next collection is at 5 pm.",
+        "The noon collection has passed.",
+        "The book was collected at noon that day.",
+        "There are two scheduled pickups daily."
+      ],
+      "hallucination_index": 2,
+      "explanation": "The book arrived 15 minutes after noon.",
+      "billy_takeaway": "Check which service is available at each time.",
+      "skill": "schedules",
+      "evidence": [
+        "How long until the next pickup?",
+        "4 hours 45 minutes",
+        "5 hours 15 minutes",
+        "Add 45 minutes to reach 1 pm and four hours to reach 5."
+      ],
+      "evidence_hint": "How long from 12:15 until 1 pm?",
+      "evidence_distractor": "45 minutes"
+    },
+    {
+      "id": "the-fastest-chatbot",
+      "type": "hallucination_hunter",
+      "title": "The fastest chatbot",
+      "prompt_question": "Which claim is false?",
+      "scenario": "A team tests a chatbot 20 times and publishes only its fastest response of one second.",
+      "statements": [
+        "The report lists all 20 response times.",
+        "There were 20 trials.",
+        "Most times were omitted.",
+        "The fastest run took one second."
+      ],
+      "hallucination_index": 0,
+      "explanation": "Publishing the minimum hides the remaining 19 times.",
+      "billy_takeaway": "Ask how the examples were chosen.",
+      "skill": "selection",
+      "evidence": [
+        "Which statistic gives the middle of the ordered times?",
+        "The median",
+        "The minimum",
+        "For 20 times the median averages positions ten and eleven."
+      ],
+      "evidence_hint": "Where are the two central runs in a sorted list?",
+      "evidence_distractor": "The maximum"
+    },
+    {
+      "id": "the-weather-alert",
+      "type": "hallucination_hunter",
+      "title": "The weather alert",
+      "prompt_question": "Which claim is false?",
+      "scenario": "A forecast says “Showers are possible after 3 pm.” A bot says “Rain will begin at exactly 3 pm.”",
+      "statements": [
+        "The bot names an exact time.",
+        "The bot sounds more certain.",
+        "Both messages promise rain at three.",
+        "The forecast allows showers."
+      ],
+      "hallucination_index": 2,
+      "explanation": "The forecast gives a possibility and a time range.",
+      "billy_takeaway": "Keep the speaker’s level of certainty.",
+      "skill": "wording",
+      "evidence": [
+        "Which word best keeps the uncertainty?",
+        "Might",
+        "Definitely",
+        "“Might” allows either outcome."
+      ],
+      "evidence_hint": "Would dry weather contradict the original?",
+      "evidence_distractor": "Always"
+    },
+    {
+      "id": "the-shelter-mix",
+      "type": "hallucination_hunter",
+      "title": "The shelter mix",
+      "prompt_question": "Which claim is false?",
+      "scenario": "Pet food packs contain one bag of dry food for every four cans. The shelter makes seven complete packs.",
+      "statements": [
+        "The packs need 28 cans.",
+        "Seven packs use 11 cans.",
+        "Each pack includes four cans.",
+        "Seven bags are needed."
+      ],
+      "hallucination_index": 1,
+      "explanation": "Four cans per pack times seven packs gives 28.",
+      "billy_takeaway": "Scale every ingredient by the same factor.",
+      "skill": "ratios",
+      "evidence": [
+        "How many complete packs can 20 cans and nine bags make?",
+        "5",
+        "9",
+        "Twenty cans fill five packs, leaving four bags."
+      ],
+      "evidence_hint": "Which item runs out first?",
+      "evidence_distractor": "4"
+    },
+    {
+      "id": "the-lunch-survey",
+      "type": "hallucination_hunter",
+      "title": "The lunch survey",
+      "prompt_question": "Which claim is false?",
+      "scenario": "A school with four grades asks only grade seven about lunches. Every seventh grader answers.",
+      "statements": [
+        "Every grade supplied answers.",
+        "Three grades were left out.",
+        "One grade was surveyed.",
+        "Grade seven has a full response."
+      ],
+      "hallucination_index": 0,
+      "explanation": "A full response from one grade still leaves three unheard.",
+      "billy_takeaway": "Check whose answers made it into the count.",
+      "skill": "respondents",
+      "evidence": [
+        "How could the survey cover more of the school?",
+        "Invite pupils from all four grades.",
+        "Ask seventh graders again.",
+        "Inviting each grade gives the missing groups a voice."
+      ],
+      "evidence_hint": "Who never got a question?",
+      "evidence_distractor": "Count every answer twice."
+    },
+    {
+      "id": "the-model-rocket",
+      "type": "hallucination_hunter",
+      "title": "The model rocket",
+      "prompt_question": "Which claim is false?",
+      "scenario": "A model is built at one tenth of full length. The model rocket measures 35 cm.",
+      "statements": [
+        "Full length is 350 cm.",
+        "The model is shorter than the full rocket.",
+        "Full length is 3.5 meters.",
+        "Full length is 35 meters."
+      ],
+      "hallucination_index": 3,
+      "explanation": "Multiplying by ten gives 350 cm. A meter contains 100 cm.",
+      "billy_takeaway": "Keep measurement units beside each number.",
+      "skill": "scale",
+      "evidence": [
+        "What length would a half-size model have?",
+        "175 cm",
+        "70 cm",
+        "Half of 350 cm is 175 cm."
+      ],
+      "evidence_hint": "Start with the full length in centimeters.",
+      "evidence_distractor": "17.5 cm"
+    },
+    {
+      "id": "a-restored-photograph",
+      "type": "hallucination_hunter",
+      "title": "A restored photograph",
+      "prompt_question": "Which claim is false?",
+      "scenario": "An archive labels a street scene “Photographed 1948, restored 2020, published online 2024.”",
+      "statements": [
+        "Online publication came last.",
+        "The scene was photographed in 1948.",
+        "The camera captured the street in 2024.",
+        "Restoration took place in 2020."
+      ],
+      "hallucination_index": 2,
+      "explanation": "The upload date is 76 years after the camera date.",
+      "billy_takeaway": "Look for the capture date and the posting date.",
+      "skill": "dates",
+      "evidence": [
+        "Which year matters for a study of cars visible on the street?",
+        "1948",
+        "2020",
+        "The scene records the street at the time of capture."
+      ],
+      "evidence_hint": "When were the cars in front of the lens?",
+      "evidence_distractor": "2024"
+    },
+    {
+      "id": "the-device-policy",
+      "type": "hallucination_hunter",
+      "title": "The device policy",
+      "prompt_question": "Which claim is false?",
+      "scenario": "A classroom rule says phones stay in bags except during teacher-approved camera activities.",
+      "statements": [
+        "The default rule keeps phones away.",
+        "The rule allows phones for any activity.",
+        "The exception concerns camera use.",
+        "Approval is required for the exception."
+      ],
+      "hallucination_index": 1,
+      "explanation": "A specific exception leaves the general rule in place.",
+      "billy_takeaway": "Read the exception together with the main rule.",
+      "skill": "exceptions",
+      "evidence": [
+        "Which situation fits that exception?",
+        "A teacher requests a photo of a model.",
+        "A friend suggests a game.",
+        "The teacher’s request uses the camera for an approved task."
+      ],
+      "evidence_hint": "Who approved the activity and what is its purpose?",
+      "evidence_distractor": "Someone wants to check messages."
+    },
+    {
+      "id": "the-ice-cream-chart",
+      "type": "hallucination_hunter",
+      "title": "The ice cream chart",
+      "prompt_question": "Which claim is false?",
+      "scenario": "On warmer days the pool recorded more swimmers and the snack stand sold more cones. Nothing else was tested.",
+      "statements": [
+        "Both counts rose on warmer days.",
+        "Warm days had more swimmers.",
+        "The observations prove swimming caused cone sales.",
+        "Cone sales were higher too."
+      ],
+      "hallucination_index": 2,
+      "explanation": "Heat could raise both counts independently.",
+      "billy_takeaway": "Ask what else might explain both changes.",
+      "skill": "cause",
+      "evidence": [
+        "Which comparison helps check the role of temperature?",
+        "Compare days with similar weather.",
+        "Count only the hottest day.",
+        "Matching weather reduces one possible explanation for the link."
+      ],
+      "evidence_hint": "What shared factor could affect both groups?",
+      "evidence_distractor": "Remove the dates from the chart."
+    },
+    {
+      "id": "speech-in-the-cafeteria",
+      "type": "hallucination_hunter",
+      "title": "Speech in the cafeteria",
+      "prompt_question": "Which claim is false?",
+      "scenario": "A caption system correctly transcribed 48 of 50 sentences in a quiet booth. The team tested it only in that booth.",
+      "statements": [
+        "The booth score was 96%.",
+        "The trial measured cafeteria accuracy.",
+        "Only one setting was tested.",
+        "Two sentences had errors."
+      ],
+      "hallucination_index": 1,
+      "explanation": "A quiet booth leaves out lunchroom noise.",
+      "billy_takeaway": "Check how closely the test matches real use.",
+      "skill": "conditions",
+      "evidence": [
+        "How could you isolate the effect of noise?",
+        "Replay the same clips with and without background chatter.",
+        "Change both speaker and language.",
+        "Using identical speech keeps the words and voice constant."
+      ],
+      "evidence_hint": "Which condition should vary on its own?",
+      "evidence_distractor": "Use shorter sentences in the booth."
+    },
+    {
+      "id": "the-tournament-bracket",
+      "type": "hallucination_hunter",
+      "title": "The tournament bracket",
+      "prompt_question": "Which claim is false?",
+      "scenario": "The original bracket pairs Gold with Blue. A revised bracket replaces Blue with Green. Gold stays in the match.",
+      "statements": [
+        "Green enters the pairing.",
+        "Blue and Gold remain paired in the revision.",
+        "Gold still plays.",
+        "Blue was originally listed."
+      ],
+      "hallucination_index": 1,
+      "explanation": "Green takes Blue’s place in the newest bracket.",
+      "billy_takeaway": "Check the most recent version before sharing an update.",
+      "skill": "context",
+      "evidence": [
+        "What should an AI assistant cite for the current match?",
+        "The revised bracket",
+        "The opening draft",
+        "The revision reflects the latest pairing."
+      ],
+      "evidence_hint": "Which version includes the replacement?",
+      "evidence_distractor": "Last year’s final"
+    },
+    {
+      "id": "the-coupon-order",
+      "type": "hallucination_hunter",
+      "title": "The coupon order",
+      "prompt_question": "Which claim is false?",
+      "scenario": "A $50 backpack gets a $10 coupon first, then 20% off the balance.",
+      "statements": [
+        "The second discount saves $10.",
+        "The percentage saves $8.",
+        "The coupon leaves $40.",
+        "The customer pays $32."
+      ],
+      "hallucination_index": 0,
+      "explanation": "The percentage applies to the $40 balance.",
+      "billy_takeaway": "Apply each discount to the price at that step.",
+      "skill": "discounts",
+      "evidence": [
+        "What price would reversing the two discounts give?",
+        "$30",
+        "$32",
+        "20% of $50 saves $10. The coupon then takes another $10."
+      ],
+      "evidence_hint": "Take one fifth off the original price first.",
+      "evidence_distractor": "$28"
+    },
+    {
+      "id": "the-height-chart",
+      "type": "hallucination_hunter",
+      "title": "The height chart",
+      "prompt_question": "Which claim is false?",
+      "scenario": "A ride accepts heights from 120 through 150 cm, including both ends.",
+      "statements": [
+        "151 cm is too tall.",
+        "A rider at 119 cm qualifies.",
+        "150 cm qualifies.",
+        "120 cm qualifies."
+      ],
+      "hallucination_index": 1,
+      "explanation": "The minimum includes 120 but stops there.",
+      "billy_takeaway": "Test the exact boundary before choosing a side.",
+      "skill": "endpoints",
+      "evidence": [
+        "Which pair both meet the rule?",
+        "120 and 150",
+        "119 and 149",
+        "The two endpoints are explicitly included."
+      ],
+      "evidence_hint": "Check both ends for each pair.",
+      "evidence_distractor": "121 and 151"
+    },
+    {
+      "id": "the-rainfall-key",
+      "type": "hallucination_hunter",
+      "title": "The rainfall key",
+      "prompt_question": "Which claim is false?",
+      "scenario": "A chart uses blue bars for rainfall in millimeters and a gold line for temperature in degrees. Tuesday’s bar reaches 12 and the line reads 19.",
+      "statements": [
+        "Tuesday had 12 mm of rain.",
+        "Tuesday’s temperature was 19 degrees.",
+        "The chart reports 19 mm of rain.",
+        "The line gives temperature."
+      ],
+      "hallucination_index": 2,
+      "explanation": "The value 19 belongs to the temperature line.",
+      "billy_takeaway": "Read the key attached to this exact graphic.",
+      "skill": "legends",
+      "evidence": [
+        "Which feature should you compare to find the wettest day?",
+        "The tallest blue bar",
+        "The highest gold point",
+        "The blue bars use millimeters, so the tallest one shows the most rain."
+      ],
+      "evidence_hint": "What unit measures the rain?",
+      "evidence_distractor": "The longest day name"
+    },
+    {
+      "id": "the-final-score",
+      "type": "hallucination_hunter",
+      "title": "The final score",
+      "prompt_question": "Which claim is false?",
+      "scenario": "A scoreboard shows Home 3, Away 2. The part showing the clock and game status is covered.",
+      "statements": [
+        "The clock is hidden.",
+        "Home is shown ahead.",
+        "Five points are displayed in total.",
+        "The display confirms a final score."
+      ],
+      "hallucination_index": 3,
+      "explanation": "The game could still be underway.",
+      "billy_takeaway": "An empty space can mean the answer is unknown.",
+      "skill": "missing",
+      "evidence": [
+        "Which detail would settle whether play ended?",
+        "A final whistle in the match report",
+        "A larger photo of the numbers",
+        "A report confirming the end of play establishes that the score can be treated as final."
+      ],
+      "evidence_hint": "Which information is covered?",
+      "evidence_distractor": "The team colors"
+    },
+    {
+      "id": "the-repair-desk",
+      "type": "hallucination_hunter",
+      "title": "The repair desk",
+      "prompt_question": "Which claim is false?",
+      "scenario": "A repair desk fixed 18 of 24 tablets on Monday. Six still needed work.",
+      "statements": [
+        "Three quarters were fixed.",
+        "The desk fixed 18%.",
+        "A quarter still needed work.",
+        "The desk fixed 75%."
+      ],
+      "hallucination_index": 1,
+      "explanation": "18 is a count. Divide it by all 24 tablets to find the percentage.",
+      "billy_takeaway": "Name the starting amount before calculating a percentage.",
+      "skill": "percentages",
+      "evidence": [
+        "If three more are fixed, what fraction remains unfinished?",
+        "One eighth",
+        "One fourth",
+        "Three of the original 24 remain, which reduces to one eighth."
+      ],
+      "evidence_hint": "Subtract the three repairs from the six waiting.",
+      "evidence_distractor": "One half"
+    },
+    {
+      "id": "the-wrong-campus",
+      "type": "hallucination_hunter",
+      "title": "The wrong campus",
+      "prompt_question": "Which claim is false?",
+      "scenario": "An invitation says North Campus, Room 12. A map pin points to Room 12 on South Campus.",
+      "statements": [
+        "The pin matches the full invitation.",
+        "The campus names differ.",
+        "The invitation specifies North.",
+        "The room numbers match."
+      ],
+      "hallucination_index": 0,
+      "explanation": "Room numbers can repeat across campuses.",
+      "billy_takeaway": "Match a place name to a second detail on a map.",
+      "skill": "places",
+      "evidence": [
+        "Which check would help a visitor most?",
+        "Compare the campus street addresses.",
+        "Check only the room number.",
+        "The street address distinguishes buildings that reuse room numbers."
+      ],
+      "evidence_hint": "Which part of the destination is disputed?",
+      "evidence_distractor": "Choose the closer building."
+    },
+    {
+      "id": "tickets-by-noon",
+      "type": "hallucination_hunter",
+      "title": "Tickets by noon",
+      "prompt_question": "Which claim is false?",
+      "scenario": "At 10 am, 60 tickets remain. A bot predicts a noon sellout if sales continue at 30 per hour.",
+      "statements": [
+        "Two hours remain until noon.",
+        "The forecast depends on future sales.",
+        "The prediction proves the event is already sold out.",
+        "At that rate 60 more tickets would sell."
+      ],
+      "hallucination_index": 2,
+      "explanation": "Sixty tickets are still available at the observation time.",
+      "billy_takeaway": "Look for the assumption behind a forecast.",
+      "skill": "projection",
+      "evidence": [
+        "If sales slow to 20 per hour, how many remain at noon?",
+        "20",
+        "0",
+        "Selling 40 of the 60 leaves 20."
+      ],
+      "evidence_hint": "Find two hours of sales, then subtract.",
+      "evidence_distractor": "40"
+    },
+    {
+      "id": "the-tie-vote",
+      "type": "hallucination_hunter",
+      "title": "The tie vote",
+      "prompt_question": "Which claim is false?",
+      "scenario": "Ten committee members vote. Five choose the garden, three choose a mural and two choose benches.",
+      "statements": [
+        "Five voted for other options combined.",
+        "The garden leads.",
+        "More than half chose the garden.",
+        "Half chose the garden."
+      ],
+      "hallucination_index": 2,
+      "explanation": "Five of ten is exactly half.",
+      "billy_takeaway": "A majority needs more than half of all votes.",
+      "skill": "samples",
+      "evidence": [
+        "One mural voter switches to the garden. What changes?",
+        "The garden now has a majority.",
+        "The garden stays at half.",
+        "Six out of the same ten voters now support the garden."
+      ],
+      "evidence_hint": "A switch moves a vote without adding a voter.",
+      "evidence_distractor": "There are now eleven voters."
+    },
+    {
+      "id": "the-library-citation",
+      "type": "hallucination_hunter",
+      "title": "The library citation",
+      "prompt_question": "Which claim is false?",
+      "scenario": "A chatbot cites page 42 for a quote. The named edition ends at page 36.",
+      "statements": [
+        "The reference needs checking.",
+        "The cited page exceeds the book’s length.",
+        "The edition ends at 36.",
+        "Page 42 exists in this edition."
+      ],
+      "hallucination_index": 3,
+      "explanation": "The page number is outside the cited edition.",
+      "billy_takeaway": "Trace a quotation back to the original.",
+      "skill": "sources",
+      "evidence": [
+        "What should you do before repeating the quote?",
+        "Find the passage in a verifiable edition.",
+        "Invent a smaller page number.",
+        "A matching passage and edition let readers verify the quote."
+      ],
+      "evidence_hint": "What would let a reader locate the wording?",
+      "evidence_distractor": "Trust the quotation marks."
+    },
+    {
+      "id": "which-battery-lasts",
+      "type": "hallucination_hunter",
+      "title": "Which battery lasts",
+      "prompt_question": "Which claim is false?",
+      "scenario": "Two identical flashlights use different battery brands. One is on low and one on high. The low setting lasts longer.",
+      "statements": [
+        "Only the battery brand changed.",
+        "The light on low ran longer.",
+        "The brands differ.",
+        "The brightness settings differ."
+      ],
+      "hallucination_index": 0,
+      "explanation": "The power setting changed along with the battery.",
+      "billy_takeaway": "Look for a test that could expose a mistake.",
+      "skill": "tests",
+      "evidence": [
+        "Which test makes the comparison fairer?",
+        "Set both lights to the same brightness.",
+        "Give one light a head start.",
+        "Matching brightness removes one competing explanation."
+      ],
+      "evidence_hint": "What else could drain a battery faster?",
+      "evidence_distractor": "Use different flashlight models."
+    },
+    {
+      "id": "a-cross-city-stream",
+      "type": "hallucination_hunter",
+      "title": "A cross-city stream",
+      "prompt_question": "Which claim is false?",
+      "scenario": "Harbor time is two hours ahead of Hill time. A show starts at 8 pm in Harbor and lasts 90 minutes.",
+      "statements": [
+        "Hill viewers start at 6 pm.",
+        "Hill viewers finish at 7:30 pm.",
+        "Hill viewers start at 10 pm.",
+        "The show ends at 9:30 pm in Harbor."
+      ],
+      "hallucination_index": 2,
+      "explanation": "Hill is behind Harbor. Subtract two hours from the Harbor start.",
+      "billy_takeaway": "Put the start, delay and finish on a timeline.",
+      "skill": "times",
+      "evidence": [
+        "A replay begins at 9 pm in Hill. What time is that in Harbor?",
+        "11 pm",
+        "7 pm",
+        "Add two hours to the Hill clock."
+      ],
+      "evidence_hint": "This time you are converting toward the city ahead.",
+      "evidence_distractor": "9 pm"
+    },
+    {
+      "id": "the-club-budget",
+      "type": "hallucination_hunter",
+      "title": "The club budget",
+      "prompt_question": "Which claim is false?",
+      "scenario": "A club starts with $80, spends $24 on supplies and receives a $10 refund on that purchase.",
+      "statements": [
+        "The refund leaves $46.",
+        "The refund brings the balance to $66.",
+        "The balance after spending is $56.",
+        "The net cost is $14."
+      ],
+      "hallucination_index": 0,
+      "explanation": "A refund returns money to the club. Add $10 to $56.",
+      "billy_takeaway": "Separate charges from money returned and check how often each applies.",
+      "skill": "totals",
+      "evidence": [
+        "How much can the club spend now while keeping $20 in reserve?",
+        "$46",
+        "$56",
+        "Subtracting $20 from $66 leaves $46 available."
+      ],
+      "evidence_hint": "Set the reserve aside from the current balance.",
+      "evidence_distractor": "$66"
+    },
+    {
+      "id": "one-trip-or-two",
+      "type": "hallucination_hunter",
+      "title": "One trip or two",
+      "prompt_question": "Which claim is false?",
+      "scenario": "A shuttle makes four round trips. Each round trip has one outward leg and one return leg.",
+      "statements": [
+        "The shuttle traveled eight legs.",
+        "There were four return legs.",
+        "Four outward legs took place.",
+        "Eight full round trips took place."
+      ],
+      "hallucination_index": 3,
+      "explanation": "A pair of legs makes one round trip.",
+      "billy_takeaway": "Ask what one entry in the log represents.",
+      "skill": "units",
+      "evidence": [
+        "A log lists ten legs in complete pairs. How many round trips is that?",
+        "5",
+        "10",
+        "Dividing ten legs into pairs gives five trips."
+      ],
+      "evidence_hint": "How many legs belong together?",
+      "evidence_distractor": "20"
     }
   ],
   "additional_photos": [
@@ -4109,6 +5609,1686 @@
       "evidence_hint": "Which date would make the caption impossible?",
       "evidence_distractor": "The post has no location tag.",
       "skill": "dates",
+      "evidence_level": "Easy"
+    },
+    {
+      "id": "blossoms",
+      "type": "real_or_ai",
+      "title": "Cherry blossoms",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/blossoms-f04c34a119.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/blossoms-dfadd34467.webp"
+        }
+      },
+      "source": {
+        "title": "Three pink cherry blossoms in Tuntorp",
+        "author": "W.carter",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Three_pink_cherry_blossoms_in_Tuntorp.jpg",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0"
+      },
+      "tells": [
+        {
+          "x_pct": 22,
+          "y_pct": 48,
+          "label": "Petals",
+          "detail": "Follow the edges where two petals meet."
+        },
+        {
+          "x_pct": 48,
+          "y_pct": 42,
+          "label": "Centers",
+          "detail": "Compare the tiny filaments in each bloom."
+        },
+        {
+          "x_pct": 70,
+          "y_pct": 26,
+          "label": "Leaves",
+          "detail": "Trace a leaf stem back to the twig."
+        }
+      ],
+      "billy_takeaway": "Use the original credit to check the photo. Match a place name to a second detail on a map.",
+      "skill": "places",
+      "evidence": [
+        "A post labels the blossoms “Tokyo.” Which clue gives you a location to verify?",
+        "Tuntorp in the original title",
+        "The pink petals",
+        "The source names Tuntorp in Sweden. A cherry tree can grow in many countries."
+      ],
+      "evidence_hint": "Which detail could you look up on a map?",
+      "evidence_distractor": "The number of open buds",
+      "evidence_level": "Easy"
+    },
+    {
+      "id": "cake",
+      "type": "real_or_ai",
+      "title": "Chocolate cake",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/cake-de726b92e5.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/cake-5caee4cfb4.webp"
+        }
+      },
+      "source": {
+        "title": "Chocolate cake in Tokyo",
+        "author": "Syced",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Chocolate_cake_in_Tokyo.jpg",
+        "license": "CC0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      },
+      "tells": [
+        {
+          "x_pct": 50,
+          "y_pct": 25,
+          "label": "Fruit",
+          "detail": "Check the outline of each berry against the icing."
+        },
+        {
+          "x_pct": 71,
+          "y_pct": 46,
+          "label": "Frosting",
+          "detail": "Follow a swirl around the rim."
+        },
+        {
+          "x_pct": 34,
+          "y_pct": 83,
+          "label": "Board",
+          "detail": "Look at the shadow where the cake meets the board."
+        }
+      ],
+      "billy_takeaway": "Use the original credit to check the photo. Separate what you see from what you infer.",
+      "skill": "visuals",
+      "evidence": [
+        "The bakery calls this cake nut-free. What would you need before relying on that claim?",
+        "Ingredient and allergy information from the bakery",
+        "A clearer view of the chocolate",
+        "A photo cannot establish ingredients or cross-contact. Ask the bakery directly."
+      ],
+      "evidence_hint": "What might be inside or have touched the cake?",
+      "evidence_distractor": "A count of the berries",
+      "evidence_level": "Intermediate"
+    },
+    {
+      "id": "kangaroo",
+      "type": "real_or_ai",
+      "title": "Kangaroo on the beach",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/kangaroo-f18f3597b4.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/kangaroo-3a845c0a3b.webp"
+        }
+      },
+      "source": {
+        "title": "Kangaroo on the beach Cape Hillsborough, 2017",
+        "author": "Ian Cochrane",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Kangaroo_on_the_beach_Cape_Hillsborough,_2017.jpg",
+        "license": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0"
+      },
+      "tells": [
+        {
+          "x_pct": 28,
+          "y_pct": 81,
+          "label": "Tail",
+          "detail": "Find where the tail touches the sand."
+        },
+        {
+          "x_pct": 65,
+          "y_pct": 43,
+          "label": "Ears",
+          "detail": "Compare light through the two ears."
+        },
+        {
+          "x_pct": 59,
+          "y_pct": 83,
+          "label": "Feet",
+          "detail": "Look for footprints and shadows below the toes."
+        }
+      ],
+      "billy_takeaway": "Use the original credit to check the photo. Look for the capture date and the posting date.",
+      "skill": "dates",
+      "evidence": [
+        "A news account calls this beach photo a live sighting. The original credit names 2017. What does that establish?",
+        "The picture predates the current report.",
+        "Kangaroos have left that beach.",
+        "The credit dates this picture to 2017. A fresh sighting needs separate evidence."
+      ],
+      "evidence_hint": "Can a later post give an older photograph a new capture date?",
+      "evidence_distractor": "The account filmed a live video.",
+      "evidence_level": "Easy"
+    },
+    {
+      "id": "koala",
+      "type": "real_or_ai",
+      "title": "Koala in a tree",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/koala-0ae9323fbb.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/koala-0312dd335b.webp"
+        }
+      },
+      "source": {
+        "title": "Koala in Zoo Duisburg",
+        "author": "Till Niermann",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Koala_in_Zoo_Duisburg.jpg",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0"
+      },
+      "tells": [
+        {
+          "x_pct": 66,
+          "y_pct": 35,
+          "label": "Ears",
+          "detail": "Compare the fine hairs on the ear edges."
+        },
+        {
+          "x_pct": 54,
+          "y_pct": 84,
+          "label": "Claws",
+          "detail": "Trace the toes against the bark."
+        },
+        {
+          "x_pct": 26,
+          "y_pct": 56,
+          "label": "Fur",
+          "detail": "Check how the light breaks across the coat."
+        }
+      ],
+      "billy_takeaway": "Use the original credit to check the photo. Match a place name to a second detail on a map.",
+      "skill": "places",
+      "evidence": [
+        "An AI says the photo proves a wild koala lives in a German forest. What does the credit actually say?",
+        "Zoo Duisburg",
+        "A forest reserve",
+        "The source names a zoo in Germany. A tree can be inside an enclosure."
+      ],
+      "evidence_hint": "Look for the type of place named by the photographer.",
+      "evidence_distractor": "An Australian park",
+      "evidence_level": "Easy"
+    },
+    {
+      "id": "macaw",
+      "type": "real_or_ai",
+      "title": "Macaw in flight",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/macaw-30afab3be7.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/macaw-407a5659a0.webp"
+        }
+      },
+      "source": {
+        "title": "Ara ararauna Luc Viatour",
+        "author": "Luc Viatour",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Ara_ararauna_Luc_Viatour.jpg",
+        "license": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0"
+      },
+      "tells": [
+        {
+          "x_pct": 23,
+          "y_pct": 35,
+          "label": "Wing",
+          "detail": "Trace the outer flight feathers."
+        },
+        {
+          "x_pct": 60,
+          "y_pct": 40,
+          "label": "Beak",
+          "detail": "Inspect where the lower beak joins the face."
+        },
+        {
+          "x_pct": 33,
+          "y_pct": 67,
+          "label": "Tail",
+          "detail": "Follow one long feather to its tip."
+        }
+      ],
+      "billy_takeaway": "Use the original credit to check the photo. Look for the assumption behind a forecast.",
+      "skill": "projection",
+      "evidence": [
+        "A caption estimates this macaw’s speed from one picture. What could give a speed estimate?",
+        "A measured distance and elapsed time",
+        "A count of blue feathers",
+        "Tracking movement over a known distance and time lets you calculate average speed."
+      ],
+      "evidence_hint": "What two units would you need for meters per second?",
+      "evidence_distractor": "The beak’s color in daylight",
+      "evidence_level": "Intermediate"
+    },
+    {
+      "id": "panda",
+      "type": "real_or_ai",
+      "title": "Giant panda",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/panda-f477984718.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/panda-25610e29b5.webp"
+        }
+      },
+      "source": {
+        "title": "Giant Panda 2004-03-2",
+        "author": "Jeff Kubina",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Giant_Panda_2004-03-2.jpg",
+        "license": "Public domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      "tells": [
+        {
+          "x_pct": 42,
+          "y_pct": 27,
+          "label": "Ears",
+          "detail": "Compare how the black fur meets the white crown."
+        },
+        {
+          "x_pct": 46,
+          "y_pct": 54,
+          "label": "Nose",
+          "detail": "Check where the snout overlaps the chest."
+        },
+        {
+          "x_pct": 34,
+          "y_pct": 78,
+          "label": "Paws",
+          "detail": "Inspect the claws on the rock."
+        }
+      ],
+      "billy_takeaway": "Use the original credit to check the photo. Trace a quotation back to the original.",
+      "skill": "sources",
+      "evidence": [
+        "A zoo page identifies the panda by name. Which record best checks that identification?",
+        "A matching zoo photo record from the same date",
+        "A list of common panda names",
+        "A dated record from the zoo can link an individual animal to the photograph."
+      ],
+      "evidence_hint": "Who kept records about animals in the enclosure?",
+      "evidence_distractor": "A picture of another bear in the exhibit",
+      "evidence_level": "Easy"
+    },
+    {
+      "id": "redpanda",
+      "type": "real_or_ai",
+      "title": "Red panda",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/redpanda-7e79218b2f.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/redpanda-b9c12d9914.webp"
+        }
+      },
+      "source": {
+        "title": "Red Panda (24986761703)",
+        "author": "Mathias Appel",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Red_Panda_(24986761703).jpg",
+        "license": "CC0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      },
+      "tells": [
+        {
+          "x_pct": 20,
+          "y_pct": 55,
+          "label": "Tail",
+          "detail": "Compare bands along the tail."
+        },
+        {
+          "x_pct": 68,
+          "y_pct": 71,
+          "label": "Paws",
+          "detail": "Check which paws rest on the branch."
+        },
+        {
+          "x_pct": 81,
+          "y_pct": 38,
+          "label": "Mask",
+          "detail": "Trace the white markings around the eyes."
+        }
+      ],
+      "billy_takeaway": "Use the original credit to check the photo. Ask how the examples were chosen.",
+      "skill": "selection",
+      "evidence": [
+        "A keeper shares only photos of a red panda climbing. Can you estimate how often it climbs from those photos?",
+        "No, other activities were filtered out.",
+        "Yes, it always climbs.",
+        "To estimate time spent climbing, sample at regular intervals across all activities."
+      ],
+      "evidence_hint": "Which moments did the keeper leave out?",
+      "evidence_distractor": "Yes, use the photo count as minutes.",
+      "evidence_level": "Intermediate"
+    },
+    {
+      "id": "rainbow",
+      "type": "real_or_ai",
+      "title": "Roadside rainbow",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/rainbow-b1f5af97e6.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/rainbow-ab9f8b30b6.webp"
+        }
+      },
+      "source": {
+        "title": "Rainbow in the field by the road 1600x1200 px",
+        "author": "Cliff Seares",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Rainbow_in_the_field_by_the_road_1600x1200_px.jpg",
+        "license": "CC0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      },
+      "tells": [
+        {
+          "x_pct": 48,
+          "y_pct": 35,
+          "label": "Arc",
+          "detail": "Compare how the colors fade across the sky."
+        },
+        {
+          "x_pct": 76,
+          "y_pct": 67,
+          "label": "Fields",
+          "detail": "Follow the distant field boundaries."
+        },
+        {
+          "x_pct": 80,
+          "y_pct": 90,
+          "label": "Road",
+          "detail": "Check the angle of the white line."
+        }
+      ],
+      "billy_takeaway": "Use the original credit to check the photo. Count separate observations behind the reports.",
+      "skill": "independent",
+      "evidence": [
+        "Five accounts repost this rainbow from one driver. What would independently confirm a rainbow nearby?",
+        "Another observer’s original photo at the same time",
+        "A mirrored copy of the driver’s shot",
+        "An unrelated witness can corroborate the sighting. Copies still trace back to one driver."
+      ],
+      "evidence_hint": "Which option adds an observation?",
+      "evidence_distractor": "A weather page embedding the same file",
+      "evidence_level": "Difficult"
+    },
+    {
+      "id": "hedgehog",
+      "type": "real_or_ai",
+      "title": "Hedgehog in the grass",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/hedgehog-c1b46143a5.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/hedgehog-b201d68b8c.webp"
+        }
+      },
+      "source": {
+        "title": "Erinaceus roumanicus 2020 G2",
+        "author": "George Chernilevsky",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Erinaceus_roumanicus_2020_G2.jpg",
+        "license": "Public domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      "tells": [
+        {
+          "x_pct": 27,
+          "y_pct": 36,
+          "label": "Spines",
+          "detail": "Look for differences in the tips of the spines."
+        },
+        {
+          "x_pct": 78,
+          "y_pct": 66,
+          "label": "Nose",
+          "detail": "Trace the snout down to the grass."
+        },
+        {
+          "x_pct": 46,
+          "y_pct": 75,
+          "label": "Grass",
+          "detail": "Which blades cross in front of the animal?"
+        }
+      ],
+      "billy_takeaway": "Use the original credit to check the photo. Ask what one entry in the log represents.",
+      "skill": "units",
+      "evidence": [
+        "One hedgehog triggers a garden camera six times. What do the six records count?",
+        "Camera triggers",
+        "Six individual animals",
+        "One animal can activate the same sensor repeatedly."
+      ],
+      "evidence_hint": "What action creates a record?",
+      "evidence_distractor": "Six separate gardens",
+      "evidence_level": "Intermediate"
+    },
+    {
+      "id": "tiger",
+      "type": "real_or_ai",
+      "title": "Eye of the tiger",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/tiger-fd7ec578c1.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/tiger-747e9f8cbb.webp"
+        }
+      },
+      "source": {
+        "title": "Amur Tiger Panthera tigris altaica Eye 2112px edit",
+        "author": "Photo (c)2007 Derek and Julie Ramsey (Ram-Man) edit by Chris_huh.",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Amur_Tiger_Panthera_tigris_altaica_Eye_2112px_edit.jpg",
+        "license": "Public domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      "tells": [
+        {
+          "x_pct": 56,
+          "y_pct": 44,
+          "label": "Reflection",
+          "detail": "Look for shapes reflected in the eye."
+        },
+        {
+          "x_pct": 36,
+          "y_pct": 35,
+          "label": "Eyelid",
+          "detail": "Follow the dark outline along the fur."
+        },
+        {
+          "x_pct": 72,
+          "y_pct": 73,
+          "label": "Stripes",
+          "detail": "Compare the direction of hairs across a stripe."
+        }
+      ],
+      "billy_takeaway": "Use the original credit to check the photo. Separate what you see from what you infer.",
+      "skill": "visuals",
+      "evidence": [
+        "A post says the tiger is about to hunt. What can this close crop establish?",
+        "The visible pattern around the eye",
+        "What the tiger is watching",
+        "The crop shows fur and an eye. It leaves the scene and the next action unknown."
+      ],
+      "evidence_hint": "What information lies outside the frame?",
+      "evidence_distractor": "What it will do next",
+      "evidence_level": "Difficult"
+    },
+    {
+      "id": "torii",
+      "type": "real_or_ai",
+      "title": "Island shrine gate",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/torii-8235f3a4d8.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/torii-9247f6391f.webp"
+        }
+      },
+      "source": {
+        "title": "20181111 Itsukushima Shrine torii-2",
+        "author": "Balon Greyjoy",
+        "source_page": "https://commons.wikimedia.org/wiki/File:20181111_Itsukushima_Shrine_torii-2.jpg",
+        "license": "CC0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      },
+      "tells": [
+        {
+          "x_pct": 56,
+          "y_pct": 24,
+          "label": "Roof",
+          "detail": "Check whether the top beams curve together."
+        },
+        {
+          "x_pct": 32,
+          "y_pct": 63,
+          "label": "Supports",
+          "detail": "Trace the crosspieces between the posts."
+        },
+        {
+          "x_pct": 71,
+          "y_pct": 84,
+          "label": "Water",
+          "detail": "Match the posts with their reflections."
+        }
+      ],
+      "billy_takeaway": "Use the original credit to check the photo. Check how closely the test matches real use.",
+      "skill": "conditions",
+      "evidence": [
+        "A visitor sees water under this gate and says the tide is always this high. What comparison would help?",
+        "Photos from the same viewpoint at high and low tide",
+        "More shots in the same minute",
+        "Changing the tide while holding the viewpoint steady reveals how water level affects the scene."
+      ],
+      "evidence_hint": "Which condition needs to change between observations?",
+      "evidence_distractor": "Pictures of other gates at midday",
+      "evidence_level": "Easy"
+    },
+    {
+      "id": "shell",
+      "type": "real_or_ai",
+      "title": "Scallop shell",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/shell-630273994b.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/shell-9ed43a6d91.webp"
+        }
+      },
+      "source": {
+        "title": "Flexopecten ponticus 2008 G1",
+        "author": "George Chernilevsky",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Flexopecten_ponticus_2008_G1.jpg",
+        "license": "Public domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      "tells": [
+        {
+          "x_pct": 49,
+          "y_pct": 20,
+          "label": "Hinge",
+          "detail": "Look where the raised ribs converge."
+        },
+        {
+          "x_pct": 32,
+          "y_pct": 65,
+          "label": "Ridges",
+          "detail": "Trace one ridge through the color bands."
+        },
+        {
+          "x_pct": 82,
+          "y_pct": 74,
+          "label": "Sand",
+          "detail": "Follow the shadow around the shell."
+        }
+      ],
+      "billy_takeaway": "Use the original credit to check the photo. Keep measurement units beside each number.",
+      "skill": "scale",
+      "evidence": [
+        "A listing calls this shell 12 cm wide. Which photo would help check that measurement?",
+        "A ruler lying level with the shell",
+        "A hand held near the camera",
+        "A scale at the shell’s depth avoids the size distortion of a nearby reference."
+      ],
+      "evidence_hint": "Where should the measuring marks sit?",
+      "evidence_distractor": "The same file displayed larger",
+      "evidence_level": "Easy"
+    },
+    {
+      "id": "raccoon",
+      "type": "real_or_ai",
+      "title": "Woodland raccoon",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/raccoon-d8fbb762b2.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/raccoon-4edc19d4a2.webp"
+        }
+      },
+      "source": {
+        "title": "Raccoon i Hugh Taylor Birch State Park 2",
+        "author": "Korall",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Raccoon_i_Hugh_Taylor_Birch_State_Park_2.JPG",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0"
+      },
+      "tells": [
+        {
+          "x_pct": 21,
+          "y_pct": 64,
+          "label": "Tail",
+          "detail": "Count visible rings toward the tip."
+        },
+        {
+          "x_pct": 74,
+          "y_pct": 40,
+          "label": "Face",
+          "detail": "Follow the line around the eye."
+        },
+        {
+          "x_pct": 55,
+          "y_pct": 79,
+          "label": "Ground",
+          "detail": "Look for shadows under the feet."
+        }
+      ],
+      "billy_takeaway": "Use the original credit to check the photo. Ask what else might explain both changes.",
+      "skill": "cause",
+      "evidence": [
+        "A headline blames this raccoon for a tipped bin. What would be the strongest evidence?",
+        "A continuous recording of the bin tipping",
+        "Tracks nearby the next morning",
+        "Proximity leaves other explanations open. A recording can show what made contact with the bin."
+      ],
+      "evidence_hint": "Which record shows the event itself?",
+      "evidence_distractor": "A photo of the raccoon in the park",
+      "evidence_level": "Difficult"
+    },
+    {
+      "id": "stones",
+      "type": "real_or_ai",
+      "title": "Stonehenge",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/stones-18fc003cd1.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/stones-a7396527c3.webp"
+        }
+      },
+      "source": {
+        "title": "Stonehenge2007 07 30",
+        "author": "garethwiscombe",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Stonehenge2007_07_30.jpg",
+        "license": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0"
+      },
+      "tells": [
+        {
+          "x_pct": 40,
+          "y_pct": 48,
+          "label": "Lintel",
+          "detail": "Follow the top stone to both supports."
+        },
+        {
+          "x_pct": 69,
+          "y_pct": 60,
+          "label": "Gaps",
+          "detail": "Look through the openings to the stones behind."
+        },
+        {
+          "x_pct": 26,
+          "y_pct": 76,
+          "label": "Grass",
+          "detail": "Compare contact shadows at the bases."
+        }
+      ],
+      "billy_takeaway": "Use the original credit to check the photo. Look for the capture date and the posting date.",
+      "skill": "dates",
+      "evidence": [
+        "A tour ad uses a Stonehenge image dated 2007. Which claim needs a newer source?",
+        "The site is open this afternoon.",
+        "A photograph existed in 2007.",
+        "Visitor hours can change. Check the site’s latest opening notice."
+      ],
+      "evidence_hint": "Which detail could change from day to day?",
+      "evidence_distractor": "The image depicts large stones.",
+      "evidence_level": "Easy"
+    },
+    {
+      "id": "violin",
+      "type": "real_or_ai",
+      "title": "Violin and bow",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/violin-75a555a894.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/violin-f1de7d3061.webp"
+        }
+      },
+      "source": {
+        "title": "Čelo and Violin with bow on the small table",
+        "author": "Marko Milivojevic (milim84)",
+        "source_page": "https://commons.wikimedia.org/wiki/File:%C4%8Celo_and_Violin_with_bow_on_the_small_table_(2019-06-30_13.00.34_by_Marko_Milivojevic_@PIXNIO_2590929).jpg",
+        "license": "CC0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      },
+      "tells": [
+        {
+          "x_pct": 23,
+          "y_pct": 31,
+          "label": "Pegs",
+          "detail": "Inspect the shapes around the scroll."
+        },
+        {
+          "x_pct": 60,
+          "y_pct": 57,
+          "label": "Strings",
+          "detail": "Follow each string over the bridge."
+        },
+        {
+          "x_pct": 36,
+          "y_pct": 75,
+          "label": "Lace",
+          "detail": "Look for repeated loops under the instrument."
+        }
+      ],
+      "billy_takeaway": "Use the original credit to check the photo. Look for a test that could expose a mistake.",
+      "skill": "tests",
+      "evidence": [
+        "A video claims the violin stays in tune for an hour. Which check tests that claim directly?",
+        "Compare string pitches before and after an hour of playing.",
+        "Measure the wooden body.",
+        "A tuner can measure pitch changes while the same violin is played."
+      ],
+      "evidence_hint": "Which property would change if the instrument drifted out of tune?",
+      "evidence_distractor": "Count the pegs in a close-up.",
+      "evidence_level": "Intermediate"
+    },
+    {
+      "id": "chameleon",
+      "type": "real_or_ai",
+      "title": "Green chameleon",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/chameleon-2adea4ffd7.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/chameleon-7f89f91503.webp"
+        }
+      },
+      "source": {
+        "title": "Parson's Chameleon 02",
+        "author": "Maubreville",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Parson%27s_Chameleon_02.jpg",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0"
+      },
+      "tells": [
+        {
+          "x_pct": 68,
+          "y_pct": 29,
+          "label": "Eye",
+          "detail": "Inspect the scales around the pupil."
+        },
+        {
+          "x_pct": 29,
+          "y_pct": 41,
+          "label": "Crest",
+          "detail": "Follow the pointed row along the back."
+        },
+        {
+          "x_pct": 47,
+          "y_pct": 87,
+          "label": "Foot",
+          "detail": "Find the grip around the branch."
+        }
+      ],
+      "billy_takeaway": "Use the original credit to check the photo. Ask what else might explain both changes.",
+      "skill": "cause",
+      "evidence": [
+        "A post says a green leaf made this chameleon turn green. What is missing from the picture?",
+        "A record of color before and after the leaf appeared",
+        "The number of leaves nearby",
+        "The animal may already have been green. Even a change would need a test to establish its cause."
+      ],
+      "evidence_hint": "Can you see the earlier color?",
+      "evidence_distractor": "A sharper view of the green scales",
+      "evidence_level": "Intermediate"
+    },
+    {
+      "id": "bamboo",
+      "type": "real_or_ai",
+      "title": "Bamboo forest",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/bamboo-c8bae678b7.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/bamboo-2fcb0127d3.webp"
+        }
+      },
+      "source": {
+        "title": "Bamboo Forest, Arashiyama, Kyoto, Japan (six camera exposures combined for focus)",
+        "author": "Basile Morin",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Bamboo_Forest,_Arashiyama,_Kyoto,_Japan.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "tells": [
+        {
+          "x_pct": 22,
+          "y_pct": 48,
+          "label": "Joints",
+          "detail": "Compare rings along one bamboo stem."
+        },
+        {
+          "x_pct": 60,
+          "y_pct": 23,
+          "label": "Distance",
+          "detail": "Trace a thin stem into the canopy."
+        },
+        {
+          "x_pct": 39,
+          "y_pct": 79,
+          "label": "Floor",
+          "detail": "Look for the base of a distant stalk."
+        }
+      ],
+      "billy_takeaway": "Use the original credit to check the photo. Trace a quotation back to the original.",
+      "skill": "sources",
+      "evidence": [
+        "The photographer says six camera exposures were combined for focus. Does that alone show that AI invented this bamboo forest?",
+        "No, it describes combining camera shots.",
+        "Yes, any combination proves AI generation.",
+        "Focus stacking combines photographs to keep more of a scene sharp. The photographer documents the technique in the source."
+      ],
+      "evidence_hint": "Where did the six starting pictures come from?",
+      "evidence_distractor": "Yes, every sharp background is synthetic.",
+      "evidence_level": "Difficult"
+    },
+    {
+      "id": "barnowl",
+      "type": "real_or_ai",
+      "title": "Barn owl",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/barnowl-bd4485dca3.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/barnowl-e4b7e2647c.webp"
+        }
+      },
+      "source": {
+        "title": "Asian Barn Owl in Joka June 2024 by Tisha Mukherjee 02",
+        "author": "Tisha Mukherjee",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Asian_Barn_Owl_in_Joka_June_2024_by_Tisha_Mukherjee_02.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "tells": [
+        {
+          "x_pct": 39,
+          "y_pct": 50,
+          "label": "Eyes",
+          "detail": "Compare the light in both eyes."
+        },
+        {
+          "x_pct": 34,
+          "y_pct": 74,
+          "label": "Feathers",
+          "detail": "Inspect the spots on the folded wing."
+        },
+        {
+          "x_pct": 65,
+          "y_pct": 25,
+          "label": "Window",
+          "detail": "Trace the upper edge of the opening."
+        }
+      ],
+      "billy_takeaway": "Use the original credit to check the photo. Keep the speaker’s level of certainty.",
+      "skill": "wording",
+      "evidence": [
+        "An observer writes “An owl was seen here in June.” Which caption keeps that meaning?",
+        "An owl was observed here in June.",
+        "The owl lives here all year.",
+        "One observation establishes a sighting. More dates would be needed for a pattern."
+      ],
+      "evidence_hint": "Does the note describe a pattern or a sighting?",
+      "evidence_distractor": "This owl returns every June.",
+      "evidence_level": "Intermediate"
+    },
+    {
+      "id": "footbridge",
+      "type": "real_or_ai",
+      "title": "Forest footbridge",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/footbridge-538685ddd8.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/footbridge-c5071bb57f.webp"
+        }
+      },
+      "source": {
+        "title": "Suspension footbridge in Yakusugi Land",
+        "author": "Grendelkhan",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Suspension_footbridge_in_Yakusugi_Land.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "tells": [
+        {
+          "x_pct": 53,
+          "y_pct": 74,
+          "label": "Planks",
+          "detail": "Compare the spacing as the path recedes."
+        },
+        {
+          "x_pct": 29,
+          "y_pct": 63,
+          "label": "Cables",
+          "detail": "Trace one vertical support to the rail."
+        },
+        {
+          "x_pct": 54,
+          "y_pct": 47,
+          "label": "Far",
+          "detail": "end Find where the walkway reaches the trees."
+        }
+      ],
+      "billy_takeaway": "Use the original credit to check the photo. Check every condition attached to an offer.",
+      "skill": "limits",
+      "evidence": [
+        "A hiking blog calls this bridge safe for groups of 20. What should a guide verify before crossing?",
+        "Current restrictions from the trail operator",
+        "The number of planks in the picture",
+        "Current signs and operator guidance can give capacity and closure information a photo cannot supply."
+      ],
+      "evidence_hint": "Who can set the crossing limit or close the path?",
+      "evidence_distractor": "The popularity of the route",
+      "evidence_level": "Easy"
+    },
+    {
+      "id": "igloo",
+      "type": "real_or_ai",
+      "title": "Polar night",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/igloo-e8f1b92db7.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/igloo-a288d63be3.webp"
+        }
+      },
+      "source": {
+        "title": "Aurora australis dancing over an LED illuminated igloo",
+        "author": "Ross Burgener, NOAA",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Aurora_australis_dancing_over_an_LED_illuminated_igloo.jpg",
+        "license": "Public domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      "tells": [
+        {
+          "x_pct": 44,
+          "y_pct": 46,
+          "label": "Sky",
+          "detail": "Follow the edge of the green glow."
+        },
+        {
+          "x_pct": 51,
+          "y_pct": 78,
+          "label": "Doorway",
+          "detail": "Inspect the snow lit by the entrance."
+        },
+        {
+          "x_pct": 71,
+          "y_pct": 89,
+          "label": "Snow",
+          "detail": "Look for a change in color away from the doorway."
+        }
+      ],
+      "billy_takeaway": "Use the original credit to check the photo. Trace a quotation back to the original.",
+      "skill": "sources",
+      "evidence": [
+        "A caption says the aurora made the igloo glow blue. What light source does the original title identify?",
+        "LED lighting",
+        "A sunrise",
+        "The photographer credits artificial lighting inside the igloo. The sky and the shelter have different light sources."
+      ],
+      "evidence_hint": "Read the words describing the igloo itself.",
+      "evidence_distractor": "A wood fire",
+      "evidence_level": "Easy"
+    },
+    {
+      "id": "alpaca",
+      "type": "real_or_ai",
+      "title": "Alpaca on the farm",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/alpaca-afbd2e905c.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/alpaca-e4c9bac07a.webp"
+        }
+      },
+      "source": {
+        "title": "Dülmen, Börnste, Alpakas -- 2020 -- 5462",
+        "author": "Dietmar Rabich",
+        "source_page": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_B%C3%B6rnste,_Alpakas_--_2020_--_5462.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "tells": [
+        {
+          "x_pct": 76,
+          "y_pct": 19,
+          "label": "Ears",
+          "detail": "Find both ear outlines against the trees."
+        },
+        {
+          "x_pct": 54,
+          "y_pct": 70,
+          "label": "Legs",
+          "detail": "Trace the legs from body to ground."
+        },
+        {
+          "x_pct": 63,
+          "y_pct": 30,
+          "label": "Fence",
+          "detail": "Check whether the rails line up behind the neck."
+        }
+      ],
+      "billy_takeaway": "Use the original credit to check the photo. An empty space can mean the answer is unknown.",
+      "skill": "missing",
+      "evidence": [
+        "A seller says this alpaca weighs 60 kg. What information would verify the number?",
+        "A dated weight record for this animal",
+        "A list of its favorite foods",
+        "A scale reading linked to this alpaca gives a weight. Its coat and posture can alter its apparent size."
+      ],
+      "evidence_hint": "Which record uses kilograms?",
+      "evidence_distractor": "The number of animals in the field",
+      "evidence_level": "Intermediate"
+    },
+    {
+      "id": "lake",
+      "type": "real_or_ai",
+      "title": "Lakeside docks",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/lake-07d51cb060.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/lake-14fb634a2b.webp"
+        }
+      },
+      "source": {
+        "title": "CanoeLake",
+        "author": "Markabq",
+        "source_page": "https://commons.wikimedia.org/wiki/File:CanoeLake.JPG",
+        "license": "Public domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      "tells": [
+        {
+          "x_pct": 34,
+          "y_pct": 71,
+          "label": "Seats",
+          "detail": "Follow a canoe seat across the hull."
+        },
+        {
+          "x_pct": 13,
+          "y_pct": 85,
+          "label": "Dock",
+          "detail": "Look at the gaps between boards."
+        },
+        {
+          "x_pct": 65,
+          "y_pct": 36,
+          "label": "Shore",
+          "detail": "Inspect the line where trees meet water."
+        }
+      ],
+      "billy_takeaway": "Use the original credit to check the photo. Match a place name to a second detail on a map.",
+      "skill": "places",
+      "evidence": [
+        "Two parks have a Canoe Lake. What could confirm which lake a vacation post shows?",
+        "The photographer’s park name and a matching shoreline map",
+        "The word “lake” in both names",
+        "The source names Algonquin Park. Comparing its shore and dock location gives another check."
+      ],
+      "evidence_hint": "Which detail distinguishes two places with the same name?",
+      "evidence_distractor": "The number of clouds over the dock",
+      "evidence_level": "Easy"
+    },
+    {
+      "id": "snowman",
+      "type": "real_or_ai",
+      "title": "Snowman in the mist",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/snowman-e255c66cfc.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/snowman-9bcebb2461.webp"
+        }
+      },
+      "source": {
+        "title": "Snowman on a foggy day",
+        "author": "Terry.grignon",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Snowman_on_a_foggy_day.jpg",
+        "license": "CC0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      },
+      "tells": [
+        {
+          "x_pct": 39,
+          "y_pct": 69,
+          "label": "Face",
+          "detail": "Compare the carrot with its shadow."
+        },
+        {
+          "x_pct": 29,
+          "y_pct": 78,
+          "label": "Arms",
+          "detail": "Trace where each twig enters the snow."
+        },
+        {
+          "x_pct": 77,
+          "y_pct": 40,
+          "label": "Branches",
+          "detail": "Follow a branch out into the mist."
+        }
+      ],
+      "billy_takeaway": "Use the original credit to check the photo. Look for the capture date and the posting date.",
+      "skill": "dates",
+      "evidence": [
+        "The snowman photo is dated January 2024. A post says it proves snow fell today. What is a better check?",
+        "Today’s local weather observations",
+        "A brighter version of the old photo",
+        "The original photograph captures a past winter. Local observations can verify today’s snowfall."
+      ],
+      "evidence_hint": "Which source covers the day in question?",
+      "evidence_distractor": "A count of buttons on the snowman",
+      "evidence_level": "Intermediate"
+    },
+    {
+      "id": "lavender",
+      "type": "real_or_ai",
+      "title": "Lavender rows",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/lavender-d0f89c723d.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/lavender-04ba9c049a.webp"
+        }
+      },
+      "source": {
+        "title": "Purple lavender field (Unsplash)",
+        "author": "Francis Cheung riceball",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Purple_lavender_field_(Unsplash).jpg",
+        "license": "CC0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      },
+      "tells": [
+        {
+          "x_pct": 50,
+          "y_pct": 32,
+          "label": "Rows",
+          "detail": "Follow a gap toward the far edge."
+        },
+        {
+          "x_pct": 21,
+          "y_pct": 73,
+          "label": "Stems",
+          "detail": "Compare nearby flower spikes."
+        },
+        {
+          "x_pct": 57,
+          "y_pct": 87,
+          "label": "Soil",
+          "detail": "Find where a plant meets the ground."
+        }
+      ],
+      "billy_takeaway": "Use the original credit to check the photo. Ask how the examples were chosen.",
+      "skill": "selection",
+      "evidence": [
+        "A farm shows only its fullest lavender rows. What survey could estimate how much of the field is flowering?",
+        "Sample plots across the field, including bare patches.",
+        "Count only the most purple row.",
+        "A sample covering the entire field includes both flowering and bare areas."
+      ],
+      "evidence_hint": "Could a patch with no flowers be picked?",
+      "evidence_distractor": "Ask which photo gets more likes.",
+      "evidence_level": "Intermediate"
+    },
+    {
+      "id": "puffin",
+      "type": "real_or_ai",
+      "title": "Atlantic puffin",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/puffin-656bd8440a.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/puffin-2b54d559de.webp"
+        }
+      },
+      "source": {
+        "title": "Puffin Latrabjarg Iceland",
+        "author": "Boaworm",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Puffin_Latrabjarg_Iceland.jpg",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0"
+      },
+      "tells": [
+        {
+          "x_pct": 22,
+          "y_pct": 25,
+          "label": "Wings",
+          "detail": "Compare the tips of the flight feathers."
+        },
+        {
+          "x_pct": 60,
+          "y_pct": 32,
+          "label": "Bill",
+          "detail": "Trace the orange edge of the beak."
+        },
+        {
+          "x_pct": 54,
+          "y_pct": 83,
+          "label": "Feet",
+          "detail": "Look for contact with the rock."
+        }
+      ],
+      "billy_takeaway": "Use the original credit to check the photo. Separate what you see from what you infer.",
+      "skill": "visuals",
+      "evidence": [
+        "The puffin has open wings. Which detail would show whether it actually took off?",
+        "A sequence showing its feet leave the rock",
+        "A count of its feathers",
+        "Birds can spread their wings while standing. Successive frames show the motion."
+      ],
+      "evidence_hint": "What changes between standing and flying?",
+      "evidence_distractor": "A wider view of its beak",
+      "evidence_level": "Difficult"
+    },
+    {
+      "id": "jay",
+      "type": "real_or_ai",
+      "title": "Blue jay",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/jay-cd9ce5d38f.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/jay-8d312fa8dd.webp"
+        }
+      },
+      "source": {
+        "title": "Blue Jay (68793841)",
+        "author": "Manjith Kainickara",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Blue_Jay_(68793841).jpeg",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0"
+      },
+      "tells": [
+        {
+          "x_pct": 48,
+          "y_pct": 15,
+          "label": "Crest",
+          "detail": "Look at the outline against the leaves."
+        },
+        {
+          "x_pct": 62,
+          "y_pct": 45,
+          "label": "Wing",
+          "detail": "Trace the blue and black bands."
+        },
+        {
+          "x_pct": 57,
+          "y_pct": 81,
+          "label": "Tail",
+          "detail": "Compare the spacing of the bars."
+        }
+      ],
+      "billy_takeaway": "Use the original credit to check the photo. Count separate observations behind the reports.",
+      "skill": "independent",
+      "evidence": [
+        "A bird app and a blog both use the same blue jay photo. The blog quotes the app’s identification. Who could provide a fresh check?",
+        "A birder examining the original without seeing the label",
+        "A second site copying the blog",
+        "A separate identification based on the bird’s features can challenge the original result."
+      ],
+      "evidence_hint": "Which opinion is independent of the first label?",
+      "evidence_distractor": "A reader repeating the app result",
+      "evidence_level": "Intermediate"
+    },
+    {
+      "id": "turbines",
+      "type": "real_or_ai",
+      "title": "Sunset wind farm",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/turbines-7acd78ba4b.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/turbines-1a2868d559.webp"
+        }
+      },
+      "source": {
+        "title": "Sunset and wind turbines at Akhisar Train Station",
+        "author": "Pragdon",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Sunset_and_wind_turbines_at_Akhisar_Train_Station.jpg",
+        "license": "CC0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      },
+      "tells": [
+        {
+          "x_pct": 72,
+          "y_pct": 54,
+          "label": "Blades",
+          "detail": "Count the blades on a distant turbine."
+        },
+        {
+          "x_pct": 35,
+          "y_pct": 41,
+          "label": "Wire",
+          "detail": "Follow the line across the pole."
+        },
+        {
+          "x_pct": 17,
+          "y_pct": 79,
+          "label": "Fence",
+          "detail": "Compare the sharpness of nearby and distant objects."
+        }
+      ],
+      "billy_takeaway": "Use the original credit to check the photo. Look for the assumption behind a forecast.",
+      "skill": "projection",
+      "evidence": [
+        "A post predicts tomorrow’s electricity output from this sunset. Which missing input would improve the forecast?",
+        "Expected wind speeds at the turbines",
+        "The number of orange pixels",
+        "Wind forecasts and turbine performance data help estimate production. Sunset colors do not measure the wind."
+      ],
+      "evidence_hint": "What powers the blades?",
+      "evidence_distractor": "The length of the evening shadows",
+      "evidence_level": "Difficult"
+    },
+    {
+      "id": "polarbear",
+      "type": "real_or_ai",
+      "title": "Polar bear",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/polarbear-fc141e0724.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/polarbear-a4872bcde8.webp"
+        }
+      },
+      "source": {
+        "title": "Polar bear in Arctic Alaska",
+        "author": "Terry Debruyne, U.S. Fish and Wildlife Service",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Polar_bear_in_Arctic_Alaska.jpg",
+        "license": "Public domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      "tells": [
+        {
+          "x_pct": 26,
+          "y_pct": 40,
+          "label": "Coat",
+          "detail": "Compare the direction of the fur in the light."
+        },
+        {
+          "x_pct": 72,
+          "y_pct": 26,
+          "label": "Ears",
+          "detail": "Trace both ears against the sky."
+        },
+        {
+          "x_pct": 56,
+          "y_pct": 82,
+          "label": "Paws",
+          "detail": "Look where each leg reaches the snow."
+        }
+      ],
+      "billy_takeaway": "Use the original credit to check the photo. Keep measurement units beside each number.",
+      "skill": "scale",
+      "evidence": [
+        "A caption estimates this polar bear’s height using a distant hill. Why is that unreliable?",
+        "The hill and bear are different distances from the camera.",
+        "Snow always doubles the size of objects.",
+        "A background landmark is a poor ruler for a foreground subject unless the geometry is known."
+      ],
+      "evidence_hint": "How does distance change apparent size?",
+      "evidence_distractor": "A bear has no measurable height.",
+      "evidence_level": "Intermediate"
+    },
+    {
+      "id": "peppers",
+      "type": "real_or_ai",
+      "title": "Market peppers",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/peppers-70c9869246.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/peppers-a22435398e.webp"
+        }
+      },
+      "source": {
+        "title": "Chili peppers at Vila Rubim Market, Vitória, Brazil",
+        "author": "Vitor Jubini / MTur Destinos",
+        "source_page": "https://commons.wikimedia.org/wiki/File:VitorJubini_MercadoDaVilaRubim_Vitoria_ES_(39182859020)_(square_crop).jpg",
+        "license": "Public domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      "tells": [
+        {
+          "x_pct": 64,
+          "y_pct": 67,
+          "label": "Bowl",
+          "detail": "Follow the blue rim behind the peppers."
+        },
+        {
+          "x_pct": 37,
+          "y_pct": 45,
+          "label": "Stems",
+          "detail": "Connect a green stem to a single pepper."
+        },
+        {
+          "x_pct": 78,
+          "y_pct": 37,
+          "label": "Overlap",
+          "detail": "Check which peppers lie on top of others."
+        }
+      ],
+      "billy_takeaway": "Use the original credit to check the photo. Name the starting amount before calculating a percentage.",
+      "skill": "percentages",
+      "evidence": [
+        "A vendor says 80% of the peppers in a basket are red. What should you count to verify it?",
+        "Red peppers and all peppers in that basket",
+        "Red peppers in the top layer only",
+        "Divide the number of red peppers by the total number of peppers. Large peppers cover more pixels than small ones."
+      ],
+      "evidence_hint": "Which items belong in the denominator?",
+      "evidence_distractor": "Red pixels across the picture",
+      "evidence_level": "Difficult"
+    },
+    {
+      "id": "venice",
+      "type": "real_or_ai",
+      "title": "Venice by boat",
+      "prompt_question": "Which image did AI make?",
+      "assets": {
+        "photo_a": {
+          "label": "Photo A",
+          "is_ai": true,
+          "src": "assets/challenges/rounds/venice-a85ccbbed4.webp"
+        },
+        "photo_b": {
+          "label": "Photo B",
+          "is_ai": false,
+          "src": "assets/challenges/rounds/venice-ceea9ce01e.webp"
+        }
+      },
+      "source": {
+        "title": "Grand Canal, Santa Maria della Salute, vaporetto and gondola, Venice",
+        "author": "Julian Herzog",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Grand_Canal_Santa_Maria_della_Salute_Vaporetto_Gondola_Venice_01.jpg",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0"
+      },
+      "tells": [
+        {
+          "x_pct": 70,
+          "y_pct": 26,
+          "label": "Dome",
+          "detail": "Compare the outlines of the distant roofs."
+        },
+        {
+          "x_pct": 24,
+          "y_pct": 57,
+          "label": "Posts",
+          "detail": "Follow the poles into the water."
+        },
+        {
+          "x_pct": 63,
+          "y_pct": 81,
+          "label": "Gondola",
+          "detail": "Trace the boat’s edge against its reflection."
+        }
+      ],
+      "billy_takeaway": "Use the original credit to check the photo. Match a place name to a second detail on a map.",
+      "skill": "places",
+      "evidence": [
+        "A travel post claims a canal photo is from Venice. What can you match against a map to check it?",
+        "The church dome and the bend of the canal",
+        "The direction a boat is moving",
+        "The original names the Grand Canal and Santa Maria della Salute. Their relative positions help verify the view."
+      ],
+      "evidence_hint": "Which features will still be there next week?",
+      "evidence_distractor": "The blue tint of the water",
       "evidence_level": "Easy"
     }
   ]

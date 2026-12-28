@@ -14,9 +14,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/assets/base.css?v=ux1">
   <link rel="stylesheet" href="/assets/everyday-loop.css?v=thirty1">
-  <link rel="stylesheet" href="/assets/learn.css">
+  <link rel="stylesheet" href="/assets/learn.css?v=ninety1">
   <link rel="stylesheet" href="/assets/scorecard.css?v=1">
-  <script type="module" src="/assets/learn.js?v=calendar1"></script>
+  <script type="module" src="/assets/learn.js?v=ninety1"></script>
   <meta property="og:type" content="website">
   <script type="application/ld+json">
   {
@@ -42,6 +42,19 @@
       <a class="el-btn el-btn-cyan" href="/real-or-ai/">Today’s photo pair</a>
       <a class="el-btn" href="/hallucination-hunter/">Today’s false claim</a>
     </nav>
+    <div id="practiceFilters" hidden>
+      <label>Find a round
+        <input type="search" id="practiceSearch" placeholder="Search titles" autocomplete="off" aria-controls="archive">
+      </label>
+      <label>Game
+        <select id="practiceGame" aria-controls="archive">
+          <option value="">All games</option>
+          <option value="real_or_ai">Real or AI?</option>
+          <option value="hallucination_hunter">Hallucination Hunter</option>
+        </select>
+      </label>
+    </div>
+    <p id="matches" role="status"></p>
     <div id="archive" class="archive">Loading puzzles…</div>
     <p role="status" id="notice"></p>
   </main>

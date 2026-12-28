@@ -24,7 +24,7 @@ test('every rolling 30 local dates have 30 distinct openers and 30 distinct quiz
     assert.ok(!recent.some(q => q.id === game.id || q.title === game.title));
     assert.ok(!quizIds.includes(hallChallenge.id));
     // At a phase change two different puzzles from the same game lead in a row.
-    if (game.type === recent.at(-1)?.type) assert.equal((i % 60 + 60) % 60,30);
+    if (game.type === recent.at(-1)?.type) assert.equal((i % 90 + 90) % 90,30);
     recent.push(game);
     quizIds.push(hallChallenge.id);
     if (recent.length === 30) {
@@ -36,20 +36,21 @@ test('every rolling 30 local dates have 30 distinct openers and 30 distinct quiz
   }
 });
 
-test('each 60-day block features every claim and every rolling 120 days feature all photos once', () => {
-  const days = Array.from({length:480}, (_,i) => daily(new Date(2026,11,28+i-120)));
-  const photos = days => days.filter(d => d.type === 'real_or_ai').map(d => d.id);
-  const claims = days => days.filter(d => d.type === 'hallucination_hunter').map(d => d.id);
-  const pool = [...challenges, ...additionalPhotos];
-  for (let i=0; i<days.length; i+=60) {
-    const block = days.slice(i,i+60);
-    assert.deepEqual(claims(block).sort(),claims(pool).sort());
-    assert.equal(photos(block).length,30);
-  }
-  for (let i=0; i<=days.length-120; ++i) {
-    const block = days.slice(i,i+120);
-    assert.deepEqual(photos(block).sort(),photos(pool).sort());
-    assert.deepEqual(claims(block).sort(),[...claims(pool),...claims(pool)].sort());
+test('both games run for 90 distinct days and all 180 puzzles lead once per cycle', () => {
+  const days = Array.from({length:540}, (_,i) => pickDailyChallenges(challenges, {
+    now:new Date(2026,11,28+i-180), additionalPhotos,
+  }));
+  const openers = days.map(d=>(d.defaultMode === 'real_or_ai' ? d.realChallenge : d.hallChallenge).id);
+  const library = [...challenges, ...additionalPhotos];
+  const ids = new Set(library.map(d=>d.id));
+  assert.equal(ids.size,180);
+  assert.equal(new Set(library.map(d=>d.title)).size,180);
+  assert.equal(new Set(library.map(d=>d.evidence[0])).size,180);
+  for (let i=0; i<=days.length-90; ++i) {
+    const window = days.slice(i,i+90);
+    assert.equal(new Set(window.map(d=>d.realChallenge.id)).size,90);
+    assert.equal(new Set(window.map(d=>d.hallChallenge.id)).size,90);
+    if (i+180<=days.length) assert.deepEqual(new Set(openers.slice(i,i+180)),ids);
   }
 });
 
@@ -65,7 +66,7 @@ test('the reviewed month leads with exactly the planned 15 photos and 15 claims'
     'Peacock', 'Everyday Tech History',
   ];
   expected.forEach((title,i) => assert.equal(daily(new Date(2026,11,28+i)).title, title));
-  assert.equal(daily(new Date(2026,11,27)).title, 'Everyday Tech History');
+  assert.equal(daily(new Date(2026,11,27)).title, 'One trip or two');
 });
 
 test('each quiz points to its reviewed false claim and retains four distinct choices', () => {
@@ -78,7 +79,7 @@ test('each quiz points to its reviewed false claim and retains four distinct cho
     ['Everyday Tech History', /Harvard to Stanford/],
   ]);
   const quizzes = challenges.filter((q) => q.type === 'hallucination_hunter');
-  assert.equal(quizzes.length, 30);
+  assert.equal(quizzes.length, 90);
   const scenarios = new Map([
     ['library-box', /closes at 4 pm too/], ['show-times', /Both showings/],
     ['robot-reset', /square 9/], ['recycling-club', /half of all cans/],
@@ -93,12 +94,23 @@ test('each quiz points to its reviewed false claim and retains four distinct cho
     ['cropped-chart', /visits doubled/], ['recipe-yield', /double every/],
     ['lost-bot', /names the owner/], ['lost-footnote', /exhibit for free/],
   ]);
-  assert.equal(quizzes.length, falseClaims.size + scenarios.size);
+  assert.equal(falseClaims.size + scenarios.size, 30);
+  const newQuestions = quizzes.filter(q=>!falseClaims.has(q.title) && !scenarios.has(q.id));
+  assert.equal(newQuestions.length,60);
+  const skills = new Set(newQuestions.map(q=>q.skill));
+  assert.equal(skills.size,30);
+  for (const skill of skills) assert.equal(newQuestions.filter(q=>q.skill===skill).length,2);
   const answerSlots = [0,0,0,0];
   for (const q of quizzes) {
     assert.equal(q.statements.length, 4);
     assert.equal(new Set(q.statements).size, 4);
-    assert.match(q.statements[q.hallucination_index], falseClaims.get(q.title) || scenarios.get(q.id));
+    const expected = falseClaims.get(q.title) || scenarios.get(q.id);
+    if (expected) assert.match(q.statements[q.hallucination_index], expected);
+    else {
+      assert.ok(q.skill && q.scenario && q.evidence_hint && q.evidence_distractor);
+      assert.ok(q.statements.every(s=>s.trim()));
+      assert.ok(Number.isInteger(q.hallucination_index) && q.hallucination_index >= 0 && q.hallucination_index < 4);
+    }
     answerSlots[q.hallucination_index]++;
     if (scenarios.has(q.id)) {
       assert.ok(q.scenario && q.evidence.length === 4 && q.evidence.every(s => s.trim()));
@@ -107,7 +119,7 @@ test('each quiz points to its reviewed false claim and retains four distinct cho
     assert.ok(q.explanation && q.billy_takeaway);
   }
   // Early reCAPTCHA digitized books. The original CAPTCHA claim used to be a second false choice.
-  assert.ok(answerSlots.every(n => n === 7 || n === 8));
+  assert.ok(answerSlots.every(n => n === 22 || n === 23));
   const history = quizzes.find((q) => q.title === 'Everyday Tech History');
   assert.match(history.statements[3], /Early reCAPTCHA .*digitize books/);
   assert.match(history.explanation, /side by side/);
@@ -139,4 +151,27 @@ test('both modes share the actual result and distinguish daily from practice', (
     assert.match(won, /Practice .*🟢 Got it right/);
     assert.ok(won.includes(q.title) && missed.includes(q.title));
   }
+});
+
+test('the 60 added scenarios flag the reviewed false statement regardless of choice order', () => {
+  const scenarios = challenges.filter(q=>q.type === 'hallucination_hunter').slice(30);
+  const keys = [
+    '10:25', 'approved', '55 good', 'two concerts', 'hear the speaker',
+    'half of its starting', 'taken this morning', 'water on both', '$24', 'every shot',
+    'starts at exactly', 'tea caused', 'count is eight', 'exact words', 'only five cups',
+    'leaves correct', '70% of all', 'already been measured', 'free planetarium', 'speakers were loud',
+    'Three separate experiments', 'it climbs stairs', 'earned a majority', '$30', '40 different browsers',
+    'both dishes cost $0', '56 meters', 'three more free', 'state on the poster', 'Anyone can swim',
+    'private meetings', 'floor 6', 'red finished first', '58 seeds', 'Four people',
+    'guarantees this order', 'collected at noon', 'all 20 response times', 'promise rain', '11 cans',
+    'Every grade', '35 meters', 'street in 2024', 'any activity', 'swimming caused',
+    'measured cafeteria', 'remain paired', 'saves $10', '119 cm', '19 mm of rain',
+    'confirms a final score', 'fixed 18%', 'matches the full', 'already sold out', 'More than half',
+    'Page 42 exists', 'Only the battery', 'start at 10 pm', 'leaves $46', 'Eight full round trips',
+  ];
+  assert.equal(keys.length,scenarios.length);
+  scenarios.forEach((q,i)=>{
+    const matches = q.statements.filter(s=>s.includes(keys[i]));
+    assert.deepEqual(matches,[q.statements[q.hallucination_index]], q.id);
+  });
 });

@@ -20,6 +20,16 @@ body.learn {
 .learn .tag { color:#72f2cd; font-size:.8rem; letter-spacing:.075em; text-transform:uppercase; font-weight:700; }
 .learn audio { width:100%; margin-block:10px; }
 .learn summary { cursor:pointer; padding-block:10px; font-weight:600; }
+.learn #practiceFilters:not([hidden]) { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr)); gap:12px; }
+.learn #practiceFilters label { color:#c3d5e6; font-size:.9rem; font-weight:600; min-width:0; }
+.learn #practiceFilters :is(input,select) {
+  display:block; width:100%; box-sizing:border-box; min-height:46px; margin-top:5px;
+  padding:9px 12px; border:1px solid #536a85; border-radius:10px;
+  color:#eef7ff; background:#101d30; color-scheme:dark; font:400 1rem/1.4 Inter,system-ui,sans-serif;
+}
+.learn #practiceSearch::placeholder { color:#a8bdd5; }
+.learn #matches { color:#79eccb; margin:12px 0; font-size:.9rem; }
+.learn .archive a[hidden] { display:none; }
 .learn .archive { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr)); gap:10px; }
 .learn .archive a { display:block; font-weight:600; background:#152339; padding:12px; border-radius:10px; }
 .learn .archive a:hover { background:#223453; }
