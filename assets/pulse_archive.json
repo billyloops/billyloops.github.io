@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-28T16:39:20Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Review PCB schematics using open-source AI tools",
+          "what_happened": "A developer released DiodeBug, an open-source AI reviewer that analyzes circuit schematics using component datasheets and netlists.",
+          "why_it_matters": "Watch for false positives and duplicate findings when testing automated schematic reviews on your own hardware designs.",
+          "source_name": "Show HN",
+          "lab_prompt": "write a python function that parses schematic netlists and queries component datasheets to detect",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=51085231",
+          "published_at": "2026-12-28T10:36:51Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Build versioned AI agents with human approval workflows",
+          "what_happened": "An open-source platform named Charter was introduced to let developers build, version, and test AI agents using git.",
+          "why_it_matters": "Practice setting strict budgets and human-in-the-loop approvals for sensitive agent actions before deployment.",
+          "source_name": "Show HN",
+          "lab_prompt": "define a shadow mode configuration for an autonomous agent that requires human approval when",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=51086381",
+          "published_at": "2026-12-28T12:20:41Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Run deterministic vector search using embedded python databases",
+          "what_happened": "A creator built Ultrafine, a deterministic embedded vector database for Rust and Python that uses int8 pruning for speed.",
+          "why_it_matters": "Watch how int8 pruning affects memory consumption and retrieval accuracy in local generative AI applications.",
+          "source_name": "Show HN",
+          "lab_prompt": "implement a vector pruning algorithm that optimizes f32 embeddings using lower precision representations while",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=51086647",
+          "published_at": "2026-12-28T12:38:42Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Find fresh job listings using custom MCP tools",
+          "what_happened": "A developer shared a custom Model Context Protocol tool designed to surface newly posted job listings quickly.",
+          "why_it_matters": "Focus your automated job hunting workflows on listings published within the first 72 hours to improve response rates.",
+          "source_name": "Show HN",
+          "lab_prompt": "query job board apis using a model context protocol server to filter listings published under",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=51089748",
+          "published_at": "2026-12-28T16:13:32Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Turn phone photos into films using on-device processing",
+          "what_happened": "A creator released Rewind, an iPhone app that analyzes local camera rolls by location and time to generate recap films.",
+          "why_it_matters": "Notice how on-device photo analysis maintains user privacy while grouping media into meaningful temporal moments.",
+          "source_name": "Show HN",
+          "lab_prompt": "analyze device photo metadata by time and location clusters to select the most significant",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=51086939",
+          "published_at": "2026-12-28T13:02:33Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-28T15:38:10Z",
       "stories": [
         {
@@ -10587,76 +10657,6 @@
           "impact_score": 80,
           "source_url": "https://news.ycombinator.com/item?id=51014124",
           "published_at": "2026-12-22T21:40:07Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Investigating Pangram's false positives and building my own AI detector",
-          "what_happened": "Comments.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "As teams respond to investigating Pangram's false positives and building my own AI detector, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 76,
-          "source_url": "https://www.xda-developers.com/spent-three-months-investigating-pangram-building-own-ai-detector/",
-          "published_at": "2026-12-22T10:13:44Z"
-        },
-        {
-          "rank": 4,
-          "headline": "tufazip: Learning to Compress a Billion Bytes of Wikipedia",
-          "what_happened": "Comments.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "As teams respond to tufazip: Learning to Compress a Billion Bytes of Wikipedia, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://tufalabs.ai/research/tufazip/",
-          "published_at": "2026-12-22T22:25:31Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Proofs and Prompts",
-          "what_happened": "Comments.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "As teams respond to proofs and Prompts, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://proofsandprompts.com/",
-          "published_at": "2026-12-22T16:44:21Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-22T22:28:04Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Process office files quickly with open source rust sdks",
-          "what_happened": "show hn featured office kit, a suite of mit-licensed rust sdks designed to read, render, and edit word, excel, and powerpoint files for applications and agents.",
-          "why_it_matters": "developers can now give autonomous agents high-performance local capabilities to edit spreadsheets and documents in real time.",
-          "source_name": "Show HN",
-          "lab_prompt": "parse ten thousand excel cells in under ten milliseconds using an open source rust parser to",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 70,
-          "source_url": "https://news.ycombinator.com/item?id=51009979",
-          "published_at": "2026-12-22T17:23:17Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Build local scam shields using chrome built-in gemini nano",
-          "what_happened": "a developer launched scam shield, a chrome extension that warns users about social engineering by running entirely on local hardware using chrome's built-in gemini nano.",
-          "why_it_matters": "watch for how local browser models enable private, client-side security tools without server dependencies.",
-          "source_name": "Show HN",
-          "lab_prompt": "write a browser extension script that triggers a local gemini nano warning when detecting social engineering",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 75,
-          "source_url": "https://news.ycombinator.com/item?id=51014305",
-          "published_at": "2026-12-22T21:50:47Z"
         },
         {
           "rank": 3,
