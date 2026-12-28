@@ -154,12 +154,8 @@ test('accessibility and navigation invariants stay intact in index.html and base
   assert.match(html, /<div class="navbox">[\s\S]*href="#frontier-models"/);
   assert.match(html, /id="dailyBigSource"/);
 
-  const echoLinks = [...html.matchAll(/<a\b[^>]*href="https:\/\/echo-tide-07-flight-m4nz\.billy-cfpg\.chatgpt\.site[^"]*"[^>]*>/g)];
+  const echoLinks = [...html.matchAll(/<a\b[^>]*href="games\/echo-tide\/[^"]*"[^>]*>/g)];
   assert.equal(echoLinks.length, 5);
-  for (const [tag] of echoLinks) {
-    assert.match(tag, /target="_blank"/);
-    assert.match(tag, /rel="noopener noreferrer"/);
-  }
 });
 
 test('the host changes once per local date through New Year, leap day and clock changes', () => {
