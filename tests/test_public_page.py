@@ -49,7 +49,7 @@ class PublicPageTests(unittest.TestCase):
         game.feed((ROOT / "games/wingman/index.html").read_text(encoding="utf-8"))
         wingman = HOME + "games/wingman/"
         self.assertEqual([a["href"] for t, a in game.tags if t == "link" and a.get("rel") == "canonical"], [wingman])
-        paths = ["real-or-ai", "hallucination-hunter", "practice", "spot-the-scam", "briefing", "play-the-news", "teachers"]
+        paths = ["real-or-ai", "hallucination-hunter", "practice", "spot-the-scam", "briefing", "play-the-news", "teachers", "hour-of-ai-sub-plan"]
         urls = [HOME + path + "/" for path in paths]
         self.assertEqual([n.text for n in sitemap.findall(".//{*}loc")],
                          [HOME, wingman, HOME + "games/loophole-bot/", HOME + "games/neural-racing/", *urls])
@@ -62,6 +62,9 @@ class PublicPageTests(unittest.TestCase):
             for tag, attrs in page.tags:
                 value = attrs.get("src") or attrs.get("href") or ""
                 if not value or value.startswith("https://"):
+                    continue
+                if value.startswith("mailto:"):
+                    self.assertTrue(value.startswith("mailto:billy@billyloops.com"), value)
                     continue
                 local = ROOT / urlsplit(urljoin(HOME, value)).path.lstrip("/")
                 self.assertTrue((local / "index.html" if local.is_dir() else local).is_file(), value)

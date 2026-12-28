@@ -1,0 +1,240 @@
+/* Track C: Educator & Institutional Revenue Funnel + Clean School P.O. Print Sheet */
+
+.it-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 22px;
+}
+
+.it-badge {
+  font-size: 0.78rem;
+  font-weight: 650;
+  color: #a7f3d0;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.32);
+  padding: 5px 11px;
+  border-radius: 999px;
+}
+
+.tier-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.tier-card {
+  background: #101b30;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.tier-card.featured {
+  border-color: #72f2cd;
+  box-shadow: 0 0 0 1px rgba(114, 242, 205, 0.25);
+}
+
+.tier-price {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.03em;
+  margin: 6px 0 2px;
+}
+
+.tier-note {
+  font-size: 0.8rem;
+  color: #9fb4cc;
+}
+
+.tier-list {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  color: #cfe0f2;
+  font-size: 0.9rem;
+}
+
+.tier-list li {
+  margin-bottom: 6px;
+}
+
+.pacing-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 14px;
+}
+
+.pacing-tab {
+  background: #132036;
+  color: #d6e6f7;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+  padding: 8px 14px;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.pacing-tab.is-active,
+.pacing-tab[aria-pressed="true"] {
+  background: #67e8f9;
+  color: #061320;
+  border-color: transparent;
+}
+
+.pacing-steps {
+  list-style: none;
+  margin: 14px 0 18px;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.pacing-steps li {
+  background: #111d31;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.pacing-steps strong {
+  display: block;
+  color: #72f2cd;
+  font-size: 0.86rem;
+  letter-spacing: 0.02em;
+}
+
+.pacing-steps li p {
+  margin: 5px 0 0;
+  font-size: 0.94rem;
+}
+
+.quote-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 14px 0 16px;
+}
+
+.quote-field label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 650;
+  color: #a8bdd4;
+  margin-bottom: 5px;
+}
+
+.quote-field input,
+.quote-field select {
+  width: 100%;
+  min-height: 42px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: #0b1322;
+  color: #f4f9ff;
+  padding: 8px 12px;
+  font: inherit;
+}
+
+.quote-sheet {
+  background: #0f192b;
+  border: 1px dashed rgba(134, 236, 252, 0.42);
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin-bottom: 16px;
+}
+
+.quote-sheet-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+}
+
+.quote-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 18px;
+  font-size: 0.9rem;
+}
+
+.quote-grid dt {
+  color: #93abc5;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.quote-grid dd {
+  margin: 2px 0 0;
+  font-weight: 650;
+  color: #f2f8ff;
+}
+
+.it-verify-box {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.84rem;
+  color: #bfd2e6;
+}
+
+.status-note {
+  min-height: 20px;
+  font-size: 0.85rem;
+  color: #72f2cd;
+  margin: 8px 0 0;
+}
+
+@media (max-width: 720px) {
+  .tier-grid,
+  .quote-controls,
+  .quote-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  body.learn {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  .learn header,
+  .learn footer,
+  .no-print {
+    display: none !important;
+  }
+  .learn main {
+    width: 100% !important;
+    max-width: none !important;
+  }
+  .learn .panel,
+  .quote-sheet {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid #94a3b8 !important;
+    break-inside: avoid;
+  }
+  .learn .panel p,
+  .quote-grid dt,
+  .quote-grid dd,
+  .it-verify-box,
+  .pacing-steps li p {
+    color: #0f172a !important;
+  }
+  .learn .tag,
+  .pacing-steps strong {
+    color: #0369a1 !important;
+  }
+}
