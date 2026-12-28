@@ -1,6 +1,7 @@
 import {summary} from './metrics.js';
-import {games, labs, series, compare, validGames, gamesCSV, gameFlow} from './games.js?v=games29';
-import {validInsights,widths,formats,unfinished,screenComparison,clicks,materials,recentReturns,funnel,rankGuides} from './insights.js?v=games29';
+import {checkPublishedGames} from '../../assets/game-coverage.js?v=games32';
+import {games, labs, series, compare, validGames, gamesCSV, gameFlow} from './games.js?v=games32';
+import {validInsights,widths,formats,unfinished,screenComparison,clicks,materials,recentReturns,funnel,rankGuides} from './insights.js?v=games32';
 
 const endpoint = 'https://billyloops-counts.billy-loops.workers.dev/games-report';
 const by = id => document.getElementById(id);
@@ -60,7 +61,10 @@ function comparison(days, all) {
     }
     by('ranking').append(row);
   }
-  by('external').textContent = 'Echo Tide · '+sum('echo')+' launch clicks. Gameplay takes place on another site.';
+  if (days.some(d=>d.events.echo > 0)) {
+    by('external').textContent = 'Earlier Echo Tide version · '+sum('echo')+
+      ' external launch clicks. These are excluded from rescue game totals.';
+  }
   for (const [id,name] of Object.entries(labs)) {
     const row = node('tr','');
     row.append(node('td',name),node('td',sum(id)),node('td',sum(id+'Quick')));
@@ -294,10 +298,31 @@ function render() {
     days.length+(days.length===1?' day':' days')+' available in this period';
 }
 
+// Run separately from the authenticated request. Public pages get no
+// dashboard credentials, and a late result cannot reopen a locked report.
+async function showCoverage(data) {
+  const box = by('coverage');
+  box.hidden = true;
+  box.replaceChildren();
+  const ids = Object.keys(data.days[0].games);
+  const {review, unavailable} = await checkPublishedGames(ids);
+  if (report !== data) return;
+  if (review.length) {
+    box.append(node('strong','Check game tracking'),
+      node('p','These pages need a tracking review. '+review.join(', ')));
+  }
+  if (unavailable.length) {
+    box.append(node('p','The tracking check could not read every listing. Refresh to try again.'));
+  }
+  box.hidden = !box.childElementCount;
+}
+
 function lock(message='') {
   clearTimeout(timer);
   request?.abort();
   request = key = report = null;
+  by('coverage').hidden = true;
+  by('coverage').replaceChildren();
   by('key').value = '';
   by('report').hidden = by('lock').hidden = true;
   by('gate').hidden = false;
@@ -330,6 +355,10 @@ async function load(candidate) {
     if (!res.ok) throw Error();
     const data = await res.json();
     if (request !== controller) return;
+    const missing = Object.keys(games).filter(id=>!Object.hasOwn(data?.days?.[0]?.games ?? {}, id));
+    if (missing.length && data?.days?.[0]?.games) {
+      return lock('The counter is missing '+missing.map(id=>games[id]).join(', ')+'. Check the analytics deployment.');
+    }
     if (!validGames(data)) throw Error();
     by('width').disabled = !validInsights(data.days,validGames,data.updated);
     if (by('width').disabled) by('width').value = 'all';
@@ -340,6 +369,7 @@ async function load(candidate) {
     by('gate').hidden = true;
     by('report').hidden = by('lock').hidden = false;
     render();
+    void showCoverage(data);
     by('heading').focus();
   } catch {
     if (request === controller) lock('Could not load the report. Check your connection and sign in again.');

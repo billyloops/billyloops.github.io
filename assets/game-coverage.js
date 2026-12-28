@@ -1,0 +1,80 @@
+// The public listings and the reporting service are independent. Compare routes,
+// never play totals: a game with zero opt-ins can be fully instrumented.
+import { ORIGIN, MISSION_PATHS, LAB_PATHS } from './routes.js';
+
+export const gamePaths = {
+  ...MISSION_PATHS,
+  guide: MISSION_PATHS.racing, bot: MISSION_PATHS.loophole,
+  agentLab: '/agent-lab/', arena: '/arena/', echoTide: '/games/echo-tide/',
+  alignment: '/games/alignment-protocol/', xray: '/prompt-xray/',
+  wingman: '/games/wingman/', prompt: '/games/fix-the-prompt/',
+  news: '/play-the-news/', photo: '/real-or-ai/', claim: '/hallucination-hunter/',
+  scam: '/spot-the-scam/', weekly: '/weekly/', trail: '/', bounce: '/',
+  rooftop: '/creator-studio/run/', studioPizza: '/creator-studio/pizza/',
+  studioStar: '/creator-studio/', studioReef: '/creator-studio/',
+};
+
+// Reviewed exceptions. Family voting is deliberately tracker-free. Passport
+// badges, practice and open-ended lab visits are not separate game starts.
+const otherPages = new Set([
+  '/reasoning-tree/', // Interactive visualizer with no scored play or finish.
+  '/game-night/weekly/', '/passport/', '/practice/', '/labs/', ...Object.values(LAB_PATHS),
+  '/games/', '/missions/', '/game-night/', '/family/', '/parents/', '/page-privacy/',
+  '/creator-studio/trailer.html', '/creator-studio/studio.html', '/play-the-news/dashboard/',
+]);
+
+export function reviewPaths(paths, ids) {
+  const registered = new Set(ids);
+  const known = new Set(Object.values(gamePaths));
+  const review = new Set();
+  for (const [id, path] of Object.entries(gamePaths)) {
+    if (!registered.has(id)) review.add(path);
+  }
+  for (const path of paths) {
+    if (known.has(path) || otherPages.has(path)) continue;
+    if (/^\/(briefing|teachers|pulse|assets)\//.test(path)) continue;
+    review.add(path);
+  }
+  return [...review].sort();
+}
+
+// Accept only local page paths. Never fetch a URL extracted from page content
+// or include query parameters, fragments or arbitrary HTML in a warning.
+export function listedPaths(source, page) {
+  const paths = new Set();
+  const links = page === '/sitemap.xml'
+    ? /<loc>\s*([^<\s]+)\s*<\/loc>/gi
+    : /<a\b[^>]*?\bhref\s*=\s*["']([^"']+)["']/gi;
+  for (const [, href] of source.matchAll(links)) {
+    let url;
+    try { url = new URL(href, ORIGIN + page); } catch { continue; }
+    if (url.origin !== ORIGIN) continue;
+    const path = url.pathname.replace(/\/index\.html$/, '/');
+    if (!/^\/(?:[\w-]+\/)*(?:[\w-]+(?:\.html)?)?$/.test(path)) continue;
+    paths.add(path.endsWith('/') || path.endsWith('.html') ? path : path + '/');
+  }
+  return paths;
+}
+
+export const listings = ['/', '/games/', '/sitemap.xml'];
+
+export async function checkPublishedGames(ids, request = fetch) {
+  const paths = new Set();
+  const unavailable = [];
+  await Promise.all(listings.map(async page => {
+    try {
+      const response = await request(ORIGIN + page, {
+        credentials:'omit', redirect:'error', referrerPolicy:'no-referrer', cache:'no-store',
+        signal:AbortSignal.timeout(3000),
+      });
+      if (!response.ok) throw Error();
+      const found = listedPaths(await response.text(), page);
+      if (!found.size) throw Error();
+      for (const path of found) paths.add(path);
+    } catch {
+      // A temporary site outage must not suppress an otherwise valid report.
+      unavailable.push(page);
+    }
+  }));
+  return {review:reviewPaths(paths, ids), unavailable:unavailable.sort()};
+}

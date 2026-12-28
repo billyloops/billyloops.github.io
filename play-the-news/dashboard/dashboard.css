@@ -21,6 +21,9 @@ button:hover,select:hover{border-color:var(--blue)}
 button:disabled{opacity:.6;cursor:wait}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 #heading:focus{outline:none}
+#coverage{border-left:3px solid #ffd479;background:#30291e;padding:12px 16px;margin:0 0 18px;overflow-wrap:anywhere}
+#coverage strong{color:#ffd479}
+#coverage p{color:#fbebcf}
 .panel,article{border:1px solid var(--line);border-radius:18px;background:#101b2e;padding:24px}
 #gate{max-width:440px;margin:clamp(35px,12vh,130px) auto 0;padding:clamp(24px,5vw,40px);background:linear-gradient(135deg,#142940,#10182c 80%);box-shadow:0 22px 60px #0003}
 #gate h1{font-size:2.18rem}
