@@ -13,6 +13,18 @@ const read = (p) => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 
 test('matchStoryLab maps diverse AI stories to relevant Billy Loops interactive experiences', () => {
   assert.equal(
+    matchStoryLab({ headline: 'Test-time compute and tree search verifier boost reasoning models' }).href,
+    '/reasoning-tree/'
+  );
+  assert.equal(
+    matchStoryLab({ headline: 'RAG retrieval chunking and lost-in-the-middle attention fix' }).href,
+    '/prompt-xray/'
+  );
+  assert.equal(
+    matchStoryLab({ headline: 'Goodhart specification gaming in RL reward hacking benchmarks' }).href,
+    '/games/alignment-protocol/'
+  );
+  assert.equal(
     matchStoryLab({ headline: 'MCP tool call trace and prompt injection guardrails' }).href,
     '/agent-lab/'
   );

@@ -78,11 +78,32 @@ export function matchStoryLab(story = {}) {
       href: '/games/neural-racing/',
     };
   }
+  if (/\b(reasoning|test[- ]time compute|chain[- ]of[- ]thought|tree[- ]search|mcts|verifier\w*|thinking budget)\b/i.test(blob)) {
+    return {
+      title: 'Reasoning Tree & Test-Time Compute Arena',
+      reason: 'Compare fast 1-shot answers against branching search trees, verifiers, and compute budgets.',
+      href: '/reasoning-tree/',
+    };
+  }
+  if (/\b(rag|retrieval|embedding\w*|cosine similarity|vector[- ]search|lost[- ]in[- ]the[- ]middle|context[- ]window|chunking)\b/i.test(blob)) {
+    return {
+      title: 'X-Ray My Prompt & 3D RAG Laser Lab',
+      reason: 'Inspect token cost, Lost-in-the-Middle attention drop-off, and 3D cosine-similarity chunk retrieval.',
+      href: '/prompt-xray/',
+    };
+  }
   if (/\b(prompt[- ]inject\w*|prompt[- ]surg\w*|context[- ]rot|mcp|tool[- ]call\w*|agent[- ]trace\w*|system[- ]prompt\w*)\b/i.test(blob)) {
     return {
       title: 'Glass-Box Agent & Prompt Surgery Lab',
       reason: 'Inspect a 6-node agent trace and toggle surgical guardrails against tool misuse and context rot.',
       href: '/agent-lab/',
+    };
+  }
+  if (/\b(goodhart|specification gaming|reward[- ]hack\w*|alignment protocol)\b/i.test(blob)) {
+    return {
+      title: 'Alignment Protocol 3D — Reward Hacking Physics Lab',
+      reason: 'Watch an RL agent exploit poorly written objectives in 3D physics chambers and patch the reward.',
+      href: '/games/alignment-protocol/',
     };
   }
   if (/\b(agent\w*|autonom\w*|budget\w*|reward\w*|loophole\w*|approval\w*|guardrail\w*)\b/i.test(blob)) {
