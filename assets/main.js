@@ -1,5 +1,5 @@
 import { initEngagement } from './engagement.js?v=roof20';
-import { initMissions, readMission } from './missions.js?v=trial1';
+import { initMissions, readMission, watchMissionLinks } from './missions.js?v=missionviews1';
 import { initStudio } from './studio.js?v=perf1';
 import { initEverydayLoop } from './everyday-loop.js?v=views1';
 import { initTrustTrail } from './trust-trail.js?v=views1';
@@ -60,9 +60,7 @@ function updateMotionUI() {
 const stats = initEngagement();
 const rooftopCard = document.getElementById('roof-feature');
 if (rooftopCard) stats.watchGame('rooftop', rooftopCard);
-for (const card of document.querySelectorAll('[data-mission][href^="#mission="]')) {
-  stats.watchGame(card.dataset.mission, card);
-}
+watchMissionLinks(document.querySelectorAll('a[data-mission][href]'), stats.watchGame);
 function openStats() {
   by('prefs').close();
   lab?.close(false);

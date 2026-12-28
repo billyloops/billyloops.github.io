@@ -1,6 +1,6 @@
 import { copyText } from './clipboard.js';
 import { ensureStyles } from './lazy-css.js?v=perf1';
-import { missionUrl } from './routes.js';
+import { missionUrl, missionFromPath } from './routes.js';
 
 const catalog = {
   loophole: { title: 'Loophole Bot', tone: 4, next: 'sculptor', styles: ['assets/wave.css?v=2'], load: () => import('./loophole.js?v=cards1') },
@@ -20,6 +20,16 @@ const storageKey = 'billyloops.missions.v1';
 export function readMission(hash) {
   const id = /^#mission=([a-z]+)$/.exec(hash)?.[1];
   return Object.hasOwn(catalog,id) ? id : null;
+}
+
+// Full missions start on launch. Guided tutorials measure their own visible
+// controls, even when a card shares its preview ID with a full mission.
+export function watchMissionLinks(links, watchGame) {
+  for (const link of links) {
+    const id = link.dataset.mission;
+    const route = link.pathname.startsWith('/missions/') ? missionFromPath(link.pathname) : null;
+    if (id === route || id === readMission(link.getAttribute('href'))) watchGame(id, link);
+  }
 }
 
 // Only the mission id goes into the link. Results and choices stay on the device.
