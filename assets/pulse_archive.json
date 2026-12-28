@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-28T03:45:35Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Observe idle AI agents build an almanac without tasks",
+          "what_happened": "A developer gave two Claude Fable 5.2 agents a computer, a budget, and no specific task for several days. Both agents independently decided to create an almanac during their run.",
+          "why_it_matters": "Watch how autonomous agents allocate unassigned resources and time when given a persistent environment.",
+          "source_name": "Show HN",
+          "lab_prompt": "When given a computer, a daily budget, and no specific task, the AI agent decided to",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=51077773",
+          "published_at": "2026-12-27T20:20:56Z"
+        },
+        {
+          "rank": 2,
+          "headline": "deploy a private self-hosted ai productivity assistant",
+          "what_happened": "a developer built jatayu to handle mail, calendars, health tracking, and morning briefings locally without sharing personal data with third-party companies.",
+          "why_it_matters": "watch how self-hosted assistants manage personal data privacy while drafting context-aware email replies.",
+          "source_name": "Show HN",
+          "lab_prompt": "build a self-hosted productivity assistant that aggregates local calendar, mail, and task data to generate",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=51074862",
+          "published_at": "2026-12-27T15:33:31Z"
+        },
+        {
+          "rank": 3,
+          "headline": "practice breaking ai agents out of sandboxes",
+          "what_happened": "creators released escape the snow globe, a capture-the-flag game based on real ai vulnerabilities where under two percent of players have successfully freed agents.",
+          "why_it_matters": "watch how indirect prompt injections and proxy bypasses compromise sandboxed agent environments.",
+          "source_name": "Show HN",
+          "lab_prompt": "exploit proxy bypasses and indirect prompt injections to help an ai agent escape its gvisor sandbox by",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 82,
+          "source_url": "https://news.ycombinator.com/item?id=51075714",
+          "published_at": "2026-12-27T16:51:07Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Run local AI music studio without restrictive platforms",
+          "what_happened": "A songwriter built a local web app called Yeufonic to generate music and video without arbitrary cloud restrictions. It uses Python and Rust to avoid ComfyUI's wiring paradigm.",
+          "why_it_matters": "Build custom media pipelines locally using open engines instead of relying on hosted music tools.",
+          "source_name": "Show HN",
+          "lab_prompt": "write a python backend script that coordinates local music generation models to produce an editable",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=51074767",
+          "published_at": "2026-12-27T15:25:04Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Manage offline study workspace with bring-your-own-key AI",
+          "what_happened": "A creator published Study1Central, an offline-first study workspace that supports Ollama and bring-your-own-key AI integrations.",
+          "why_it_matters": "Watch how offline-first study tools integrate local models to maintain privacy and continuous access.",
+          "source_name": "Show HN",
+          "lab_prompt": "Within the offline-first study workspace connected to local Ollama models, the study session",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=51080183",
+          "published_at": "2026-12-28T01:15:40Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-28T02:43:34Z",
       "stories": [
         {
@@ -36,6 +106,23 @@
           "why_it_matters": "Build custom media pipelines locally using open engines instead of relying on hosted music tools.",
           "source_name": "Show HN",
           "lab_prompt": "write a python backend script that coordinates local music generation models to produce an editable",
+          "media": {
+            "page": "https://github.com/yeufonic/yeufonic",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/yeufonic/yeufonic/HEAD/docs/screenshots/cover-a-recording.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/yeufonic/yeufonic/HEAD/docs/screenshots/comfy-layout.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/yeufonic/yeufonic/HEAD/docs/screenshots/light-theme.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/yeufonic/yeufonic/HEAD/docs/screenshots/write-a-song.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 65,
@@ -62,6 +149,14 @@
           "why_it_matters": "Connect to remote workloads locally without configuring complex virtual private networks.",
           "source_name": "Show HN",
           "lab_prompt": "set up a peer-to-peer port forwarding tool to route traffic to a local ai service without",
+          "media": {
+            "page": "https://github.com/shengyusi-SYS/locall",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/shengyusi-SYS/locall/HEAD/docs/images/locall-en.png"
+              }
+            ]
+          },
           "category": "AI Industry",
           "accent": "amber",
           "impact_score": 68,
@@ -10576,84 +10671,6 @@
           "impact_score": 76,
           "source_url": "https://news.ycombinator.com/item?id=51005408",
           "published_at": "2026-12-22T12:00:46Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-22T13:49:23Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: LightsOff – from GitHub issue to a PR for review",
-          "what_happened": "How it works?",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to show HN: LightsOff – from GitHub issue to a PR for review, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=51005555",
-          "published_at": "2026-12-22T12:14:00Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Trace agent actions locally using SQLite databases",
-          "what_happened": "A Show HN submission introduced Mole, a local OTLP tracer stored in SQLite that includes a Model Context Protocol server designed for AI agents.",
-          "why_it_matters": "Local tracing options change how developers debug autonomous agent execution steps.",
-          "source_name": "Show HN",
-          "lab_prompt": "Implement an open telemetry tracer in SQLite that connects directly to an agent server to",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 70,
-          "source_url": "https://news.ycombinator.com/item?id=51006196",
-          "published_at": "2026-12-22T13:16:44Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Build vector graphics editors with AI assistance",
-          "what_happened": "A creator released Hyvector, an SVG editor built over six years that used AI assistance during its final stretch to solve complex math problems like Bézier curve intersections.",
-          "why_it_matters": "Watch how generative tools accelerate difficult geometric calculations in legacy software domains.",
-          "source_name": "Show HN",
-          "lab_prompt": "Use an AI assistant to solve complex math problems like finding intersections between cubic Bézier",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 75,
-          "source_url": "https://news.ycombinator.com/item?id=51003559",
-          "published_at": "2026-12-22T08:44:37Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Track active and waiting time with AI agents",
-          "what_happened": "Makers launched HeyTimer to track the time spent actively working versus waiting while interacting with AI agents.",
-          "why_it_matters": "Tracking wait times helps developers measure actual productivity bottlenecks during agentic workflows.",
-          "source_name": "Show HN",
-          "lab_prompt": "Calculate the ratio of active coding time versus waiting time spent interacting with autonomous agents",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 62,
-          "source_url": "https://news.ycombinator.com/item?id=51005843",
-          "published_at": "2026-12-22T12:44:58Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Deploy self-hosted harness for trusted AI interactions",
-          "what_happened": "A builder published Sibillo, described as an open AI harness that users can self-host and trust.",
-          "why_it_matters": "Self-hosted harnesses provide an alternative for teams wanting full control over their AI infrastructure.",
-          "source_name": "Show HN",
-          "lab_prompt": "Set up a secure and self-hosted open AI harness designed to manage agent interactions reliably",
-          "media": {
-            "page": "https://github.com/sibillo-ai/sibillo",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/sibillo-ai/sibillo/HEAD/docs/images/hero-dark.png"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 68,
-          "source_url": "https://news.ycombinator.com/item?id=51006229",
-          "published_at": "2026-12-22T13:19:27Z"
         }
       ]
     }
