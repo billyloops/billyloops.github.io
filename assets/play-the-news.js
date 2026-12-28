@@ -2,7 +2,23 @@ import { newsEdition, shareNews } from './news-rounds.js?v=1';
 
 const by = id => document.getElementById(id);
 const say = (id, value) => { by(id).textContent = value; };
-let edition, step, score, answered;
+let edition, step, score, answered, stats, started;
+import('./engagement.js?v=news1').then(({initEngagement}) => {
+  stats = initEngagement({autoVisit:false});
+  by('newsStats').hidden = false;
+  by('newsStats').onclick = async () => {
+    const resume = edition && !answered && !paused && remaining > 0;
+    if (resume) by('timer').click();
+    try {
+      await stats.open('news');
+    } finally {
+      const dialog = by('playStats');
+      const restore = () => { if (resume && paused) by('timer').click(); };
+      if (dialog?.open) dialog.addEventListener('close', restore, {once:true});
+      else restore();
+    }
+  };
+}).catch(() => {});
 
 // Only count time spent deciding. Slow readers can always finish both rounds.
 let remaining, since, ticker, paused = false;
@@ -62,6 +78,7 @@ function showRound(focus) {
 
 function start(focus = true) {
   step = score = 0;
+  started = undefined;
   remaining = 60_000;
   since = null;
   say('message', '');
@@ -72,6 +89,8 @@ function start(focus = true) {
 function answer(index) {
   if (answered) return;
   answered = true;
+  if (step === 0) started = stats?.noteNews('start');
+  else if (started !== undefined) stats?.noteNews('finish', started);
   updateClock();
   const row = edition.rounds[step];
   const correct = index === row.correct;

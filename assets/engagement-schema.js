@@ -69,6 +69,9 @@ export function arcadeTotals(count) {
   ]));
 }
 const allowed = new Set();
+for (const width of layouts) {
+  for (const step of ['start','finish','return','late']) allowed.add(width+'/news/'+step);
+}
 for (const layout of layouts) {
   for (const [game, actions] of Object.entries(arcadeActions)) {
     for (const action of actions) allowed.add([layout,'arcade',game,action].join('/'));

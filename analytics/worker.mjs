@@ -101,7 +101,10 @@ async function handle(request, env) {
       eligibleFirstFinishes:row.eligible_first_finishes, sevenDayReturns:row.seven_day_returns,
       sevenDayReturnPct:row.seven_day_return_pct, pendingFirstFinishes:row.pending_first_finishes,
     }]));
+    const news = await db.prepare('SELECT * FROM play_the_news_days ORDER BY day DESC').all();
+    const newsSummary = await db.prepare('SELECT * FROM play_the_news_summary').all();
     return Response.json({
+      playTheNews:{summary:newsSummary.results[0], days:news.results},
       scope:env.STAGING_DB?'Synthetic test actions only':'Opted-in actions during the last 30 UTC days',
       dailyChallengeByDayUTC:Object.fromEntries(Object.entries(days).map(([day,counts]) =>
         [day,dailyTotals(summarize({counts}))])),
@@ -132,7 +135,12 @@ async function handle(request, env) {
   // just the original day's total, without a link between individual visits.
   const [width, category, group, delay] = code.split('/');
   const offset = category === 'daily' && group === 'cohort' ? returnOffsets.indexOf(delay) : -1;
-  if (offset >= 0) {
+  if (category === 'news' && (group === 'return' || group === 'late')) {
+    // Credit returns and midnight-spanning finishes to the original start day.
+    const credited = group === 'late' ? width+'/news/finish' : code;
+    await db.prepare("INSERT INTO daily(day,code,n) VALUES(date('now','-1 day'),?,1) ON CONFLICT(day,code) DO UPDATE SET n=n+1")
+      .bind(credited).run();
+  } else if (offset >= 0) {
     await db.prepare("INSERT INTO daily(day,code,n) VALUES(date('now',?),?,1) ON CONFLICT(day,code) DO UPDATE SET n=n+1")
       .bind('-'+offset+' days', width+'/daily/cohort/returned').run();
   } else {

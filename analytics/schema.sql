@@ -198,3 +198,34 @@ SELECT day, layout, game,
   sum(CASE WHEN action='copycozy' THEN n END) AS cozy_copies,
   sum(CASE WHEN action='copymovie' THEN n END) AS movie_copies
 FROM counts GROUP BY day, layout, game ORDER BY day DESC, layout, game;
+
+-- Play the News. The two most recent UTC dates still have an open return window.
+CREATE VIEW IF NOT EXISTS play_the_news_days AS
+WITH RECURSIVE dates(day) AS (
+  SELECT date('now','-29 days')
+  UNION ALL SELECT date(day,'+1 day') FROM dates WHERE day < date('now')
+), counts AS (
+  SELECT dates.day,
+    sum(CASE WHEN code IN ('compact/news/start','wide/news/start') THEN n ELSE 0 END) players,
+    sum(CASE WHEN code IN ('compact/news/finish','wide/news/finish') THEN n ELSE 0 END) finishes,
+    sum(CASE WHEN code IN ('compact/news/return','wide/news/return') THEN n ELSE 0 END) returns
+  FROM dates LEFT JOIN daily USING(day) GROUP BY dates.day
+)
+SELECT day, players, finishes,
+  CASE WHEN finishes<=players THEN round(100.0*finishes/players,1) END completion_pct,
+  CASE WHEN day<date('now','-1 day') THEN returns END next_day_returns,
+  CASE WHEN day<date('now','-1 day') AND returns<=players THEN round(100.0*returns/players,1) END next_day_return_pct
+FROM counts;
+
+CREATE VIEW IF NOT EXISTS play_the_news_summary AS
+WITH totals AS (
+  SELECT sum(players) player_days, sum(finishes) finishes,
+    sum(CASE WHEN next_day_returns IS NOT NULL THEN players ELSE 0 END) eligible_player_days,
+    sum(next_day_returns) next_day_returns
+  FROM play_the_news_days
+)
+SELECT player_days, finishes,
+  CASE WHEN finishes<=player_days THEN round(100.0*finishes/player_days,1) END completion_pct,
+  eligible_player_days, next_day_returns,
+  CASE WHEN next_day_returns<=eligible_player_days THEN round(100.0*next_day_returns/eligible_player_days,1) END next_day_return_pct
+FROM totals;
