@@ -1,5 +1,15 @@
 [
   {
+    "loop_number": 342,
+    "updated_at": "2026-12-28T13:53:39Z",
+    "category": "AI Tools",
+    "headline": "Tool fixes math differences between GPUs and NPUs",
+    "builder_note": "NumericBridge helps trace and fix math mismatches when moving large models between different hardware stacks. It is worth watching for smoother cross-hardware training.",
+    "source_label": "Hugging Face Papers",
+    "source_url": "https://huggingface.co/papers/2612.41334",
+    "engine": "gemini-2-pass-loop"
+  },
+  {
     "loop_number": 341,
     "updated_at": "2026-12-28T12:40:45Z",
     "category": "AI Agents",
@@ -287,16 +297,6 @@
     "builder_note": "Instead of just generating text, the model writes code directly into neural weights that a transformer loops to solve hard problems.",
     "source_label": "arXiv · cs.LG",
     "source_url": "https://arxiv.org/abs/2612.41432v1",
-    "engine": "gemini-2-pass-loop"
-  },
-  {
-    "loop_number": 312,
-    "updated_at": "2026-12-27T04:38:34Z",
-    "category": "AI Models",
-    "headline": "Aligns 3D shapes without finding direct point matches",
-    "builder_note": "It maps partial 3D scans into a shared space using geometric anchors. It is a neat approach to stitching point clouds together.",
-    "source_label": "Hugging Face Papers",
-    "source_url": "https://huggingface.co/papers/2612.37025",
     "engine": "gemini-2-pass-loop"
   }
 ]
