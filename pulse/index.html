@@ -140,6 +140,22 @@
           <span role="status" class="copy-live"></span>
         </div>
       </div>
+
+      <div class="prompt-box" id="mcpServerBox" style="margin-top:0.5rem">
+        <span class="ph-kicker">Zero-Auth Read-Only MCP Server (Claude · Cursor · Antigravity)</span>
+        <p style="margin:0;color:#cbd5e1;font-size:0.9rem">Query <code>get_24h_pulse</code>, <code>get_latest_signal</code>, <code>get_daily_briefing</code>, and <code>get_frontier_models</code> directly from your AI coding client:</p>
+        <code id="mcpConfigCode">{
+  "mcpServers": {
+    "billy-loops": {
+      "url": "https://billyloops-mcp.billy-loops.workers.dev/mcp"
+    }
+  }
+}</code>
+        <div class="copy-row">
+          <button type="button" id="copyMcpConfigBtn" class="ph-btn primary">Copy MCP JSON Config</button>
+          <span id="copyMcpConfigStatus" role="status" class="copy-live"></span>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -155,6 +171,6 @@
     </div>
   </footer>
 
-  <script type="module" src="/assets/pulse-hub.js?v=1"></script>
+  <script type="module" src="/assets/pulse-hub.js?v=2"></script>
 </body>
 </html>

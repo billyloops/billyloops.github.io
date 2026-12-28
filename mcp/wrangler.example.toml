@@ -1,0 +1,16 @@
+name = "billyloops-mcp-local"
+main = "worker.mjs"
+compatibility_date = "2026-02-01"
+workers_dev = false
+preview_urls = false
+
+[observability]
+enabled = false
+
+[env.production]
+name = "billyloops-mcp"
+workers_dev = true
+preview_urls = false
+
+[env.production.observability]
+enabled = false

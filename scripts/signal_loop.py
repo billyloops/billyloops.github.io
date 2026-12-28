@@ -778,6 +778,7 @@ def build_llms_txt(signal: dict, pulse: dict | None = None) -> str:
 - **X (Twitter):** https://x.com/billyloopsdev (@billyloopsdev)
 - **Email:** mailto:billy@billyloops.com
 - **Machine Agent Card:** https://billyloops.com/.well-known/agent.json
+- **Read-Only MCP Server (Streamable HTTP):** https://billyloops-mcp.billy-loops.workers.dev/mcp
 - **Daily Loop JSON:** https://billyloops.com/assets/daily_loop.json
 - **24h AI Pulse JSON:** https://billyloops.com/assets/pulse_24h.json
 - **Current Signal JSON:** https://billyloops.com/assets/signal.json
@@ -796,6 +797,7 @@ def build_agent_card(signal: dict, pulse: dict | None = None) -> dict:
         "url": "https://billyloops.com/",
         "endpoints": {
             "llms_txt": "https://billyloops.com/llms.txt",
+            "mcp_server": "https://billyloops-mcp.billy-loops.workers.dev/mcp",
             "daily_loop": "https://billyloops.com/assets/daily_loop.json",
             "multimedia_digest": "https://billyloops.com/assets/multimedia_digest.json",
             "daily_reel_poster": "https://billyloops.com/assets/daily_reel_poster.svg",

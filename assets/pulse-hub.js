@@ -313,5 +313,13 @@ for (const btn of document.querySelectorAll('[data-copy-endpoint]')) {
   });
 }
 
+const mcpBtn = by('copyMcpConfigBtn');
+const mcpCode = by('mcpConfigCode');
+const mcpStatus = by('copyMcpConfigStatus');
+mcpBtn?.addEventListener('click', () => {
+  const snippet = (mcpCode?.textContent || '').trim();
+  if (snippet) void copyWithFeedback(snippet, mcpBtn, mcpStatus);
+});
+
 void bootSignals();
 void bootPulseArchive();
