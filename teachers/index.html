@@ -14,7 +14,8 @@
   <link rel="stylesheet" href="/assets/base.css?v=ux1">
   <link rel="stylesheet" href="/teachers/classroom.css?v=3">
   <script type="module" src="/teachers/resources.js?v=1"></script>
-  <script type="module" src="/teachers/filter.js?v=1"></script>
+  <script type="module" src="/teachers/filter.js?v=2"></script>
+  <script type="module" src="/teachers/bell-ringer.js?v=1"></script>
   <meta property="og:type" content="website">
   <script type="application/ld+json">
   {
@@ -107,9 +108,25 @@
         <h2>Print all 12 activities</h2>
         <a class="primary" href="/teachers/student-pack.pdf">Student sheets <span>PDF ↓</span></a>
         <a class="secondary" href="/teachers/teacher-pack.pdf">Teacher keys <span>PDF ↓</span></a>
-        <small>12 pages each. Keep the keys separate.</small>
+        <a class="secondary" href="/teachers/district-privacy-sheet.pdf">District privacy &amp; standards <span>PDF ↓</span></a>
+        <small>12 pages each · Zero student logins or PII.</small>
       </aside>
     </div>
+
+    <section class="qotd-banner" id="bell-ringer" aria-labelledby="qotdHeading">
+      <div>
+        <span class="tag" id="qotdKicker">Today’s AI Bell-Ringer · 5 min</span>
+        <h2 id="qotdHeading">Did the AI change the plan?</h2>
+        <p id="qotdDesc">Compare a library notice with an AI summary. Find out which meeting changed rooms.</p>
+        <p class="qotd-meta" id="qotdStandards">ELA &amp; Media · AI4K12 Big Idea 4 · CSTA 2-IC-20 · ISTE 1.3.b</p>
+      </div>
+      <div class="qotd-actions">
+        <a class="primary" id="qotdProjectLink" href="/teachers/present/?activity=summary&amp;qotd=1">Project Today’s Bell-Ringer <span>→</span></a>
+        <a class="secondary" id="qotdSheetLink" href="/teachers/summary-student.pdf">Printable Student Sheet <span>PDF ↓</span></a>
+        <a class="secondary" id="qotdGuideLink" href="/teachers/check-ai-summaries/">Open 5-Min Teacher Guide <span>→</span></a>
+        <button type="button" id="qotdNextBtn" class="qotd-cycle">Preview next bell-ringer ↻</button>
+      </div>
+    </section>
 
     <section aria-labelledby="lessons">
       <h2 id="lessons">Choose a classroom activity</h2>
@@ -120,6 +137,13 @@
           <button type="button" data-time="5" aria-pressed="false">5 min</button>
           <button type="button" data-time="7" aria-pressed="false">7 min</button>
           <button type="button" data-time="10" aria-pressed="false">10 min</button>
+        </div>
+        <div role="group" aria-label="Filter activities by subject">
+          <button type="button" data-subject="" aria-pressed="true">All subjects</button>
+          <button type="button" data-subject="ela" aria-pressed="false">ELA &amp; Media</button>
+          <button type="button" data-subject="math" aria-pressed="false">Math &amp; Data</button>
+          <button type="button" data-subject="cs" aria-pressed="false">CS &amp; Science</button>
+          <button type="button" data-subject="safety" aria-pressed="false">Advisory &amp; Safety</button>
         </div>
         <span id="visible-count" role="status">12 activities</span>
       </div>
@@ -140,6 +164,7 @@
           <span class="tag">AI summaries · 5 min</span>
           <h3><a href="/teachers/check-ai-summaries/">Did the AI change the plan? <span aria-hidden="true">→</span></a></h3>
           <p>Compare a library notice with an AI summary. Find out which meeting changed rooms.</p>
+          <p class="card-standards" data-card-subject="ela">ELA &amp; Media · AI4K12 Big Idea 4 · CSTA 2-IC-20</p>
           <div class="actions">
             <a class="primary" href="/teachers/present/?activity=summary" aria-label="Project activity on AI summaries">Project activity <span>→</span></a>
             <a href="/teachers/summary-student.pdf" aria-label="Student sheet for AI summaries, PDF">Student sheet</a>
@@ -151,6 +176,7 @@
           <span class="tag">Photo captions · 5 min</span>
           <h3><a href="/teachers/photo-fact-checking/">Can a real photo tell a false story? <span aria-hidden="true">→</span></a></h3>
           <p>Check a group chat against a photo archive. Then decide what an old picture can tell you about a flood.</p>
+          <p class="card-standards" data-card-subject="ela">ELA &amp; Media · AI4K12 Big Idea 5 · CSTA 2-IC-20</p>
           <div class="actions">
             <a class="primary" href="/teachers/present/?activity=caption" aria-label="Project activity on photo captions">Project activity <span>→</span></a>
             <a href="/teachers/caption-student.pdf" aria-label="Student sheet for photo captions, PDF">Student sheet</a>
@@ -168,6 +194,7 @@
           <span class="tag">Polls and percentages · 7 min</span>
           <h3><a href="/teachers/poll-percentages/">Did the whole school vote? <span aria-hidden="true">→</span></a></h3>
           <p>Check an AI newsletter’s lunch poll headline. Work out the percentage and name the group it describes.</p>
+          <p class="card-standards" data-card-subject="math">Math &amp; Data · AI4K12 Big Idea 2 · CSTA 2-DA-08</p>
           <div class="actions">
             <a class="primary" href="/teachers/present/?activity=poll" aria-label="Project activity on polls">Project activity <span>→</span></a>
             <a href="/teachers/poll-student.pdf" aria-label="Student sheet for polls, PDF">Student sheet</a>
@@ -186,6 +213,7 @@
           <span class="tag">AI testing · 10 min</span>
           <h3><a href="/teachers/test-ai-captions/">Will the captions work at lunch? <span aria-hidden="true">→</span></a></h3>
           <p>Design a fair test of an AI captioning tool in a noisy cafeteria. Use the example on paper without recording anyone.</p>
+          <p class="card-standards" data-card-subject="cs">CS &amp; Science · AI4K12 Big Idea 1 · CSTA 2-IC-21</p>
           <div class="actions">
             <a class="primary" href="/teachers/present/?activity=sound" aria-label="Project activity on AI testing">Project activity <span>→</span></a>
             <a href="/teachers/sound-student.pdf" aria-label="Student sheet for AI testing, PDF">Student sheet</a>
@@ -205,6 +233,7 @@
           <span class="tag">Prompt privacy · 5 min</span>
           <h3><a href="/teachers/ai-prompt-privacy/">What should stay out of a prompt? <span aria-hidden="true">→</span></a></h3>
           <p>Help Lumi get funny comic titles while keeping personal details out of a chatbot request.</p>
+          <p class="card-standards" data-card-subject="safety">Advisory &amp; Safety · AI4K12 Big Idea 5 · CSTA 2-IC-23</p>
           <div class="actions">
             <a class="primary" href="/teachers/present/?activity=privacy" aria-label="Project activity on Prompt privacy">Project activity <span>→</span></a>
             <a href="/teachers/privacy-student.pdf" aria-label="Student sheet for Prompt privacy, PDF">Student sheet</a>
@@ -223,6 +252,7 @@
           <span class="tag">Voice scams · 5 min</span>
           <h3><a href="/teachers/ai-voice-scams/">Is that really the coach? <span aria-hidden="true">→</span></a></h3>
           <p>A familiar voice asks Kip for a gift card code. Spot the pressure tactics and plan a safe way to check the message.</p>
+          <p class="card-standards" data-card-subject="safety">Advisory &amp; Safety · AI4K12 Big Idea 5 · CSTA 2-IC-23</p>
           <div class="actions">
             <a class="primary" href="/teachers/present/?activity=voice" aria-label="Project activity on Voice scams">Project activity <span>→</span></a>
             <a href="/teachers/voice-student.pdf" aria-label="Student sheet for Voice scams, PDF">Student sheet</a>
@@ -241,6 +271,7 @@
           <span class="tag">Source checking · 7 min</span>
           <h3><a href="/teachers/check-ai-citations/">Does the citation support the claim? <span aria-hidden="true">→</span></a></h3>
           <p>A tree planting report and an AI article use the same numbers. Check whether they count the same thing.</p>
+          <p class="card-standards" data-card-subject="ela">ELA &amp; Media · AI4K12 Big Idea 4 · CSTA 2-IC-20</p>
           <div class="actions">
             <a class="primary" href="/teachers/present/?activity=sources" aria-label="Project activity on Source checking">Project activity <span>→</span></a>
             <a href="/teachers/sources-student.pdf" aria-label="Student sheet for Source checking, PDF">Student sheet</a>
@@ -258,6 +289,7 @@
           <span class="tag">Prompt writing · 7 min</span>
           <h3><a href="/teachers/write-clear-ai-prompts/">Can the robot follow your brief? <span aria-hidden="true">→</span></a></h3>
           <p>Give a chatbot a clear writing task. Check the word count and catch a made-up time in a seed swap notice.</p>
+          <p class="card-standards" data-card-subject="ela">ELA &amp; Media · AI4K12 Big Idea 4 · CSTA 2-AP-10</p>
           <div class="actions">
             <a class="primary" href="/teachers/present/?activity=prompt" aria-label="Project activity on Prompt writing">Project activity <span>→</span></a>
             <a href="/teachers/prompt-student.pdf" aria-label="Student sheet for Prompt writing, PDF">Student sheet</a>
@@ -275,6 +307,7 @@
           <span class="tag">Recommendations · 7 min</span>
           <h3><a href="/teachers/recommendation-algorithms/">Why is my feed full of frogs? <span aria-hidden="true">→</span></a></h3>
           <p>Trace a pretend app’s recommendations. Find out how a single homework assignment could change tomorrow’s videos.</p>
+          <p class="card-standards" data-card-subject="safety">Advisory &amp; Safety · AI4K12 Big Idea 2 · CSTA 2-IC-20</p>
           <div class="actions">
             <a class="primary" href="/teachers/present/?activity=feed" aria-label="Project activity on Recommendations">Project activity <span>→</span></a>
             <a href="/teachers/feed-student.pdf" aria-label="Student sheet for Recommendations, PDF">Student sheet</a>
@@ -292,6 +325,7 @@
           <span class="tag">Training data · 10 min</span>
           <h3><a href="/teachers/training-data-shortcuts/">Did the AI learn the background? <span aria-hidden="true">→</span></a></h3>
           <p>A recycling camera confuses a can with a bottle. Swap the backgrounds to test what the AI learned.</p>
+          <p class="card-standards" data-card-subject="cs">CS &amp; Science · AI4K12 Big Idea 3 · CSTA 2-IC-21</p>
           <div class="actions">
             <a class="primary" href="/teachers/present/?activity=training" aria-label="Project activity on Training data">Project activity <span>→</span></a>
             <a href="/teachers/training-student.pdf" aria-label="Student sheet for Training data, PDF">Student sheet</a>
@@ -310,6 +344,7 @@
           <span class="tag">AI goals · 10 min</span>
           <h3><a href="/teachers/ai-reward-loopholes/">Can a robot win without cleaning? <span aria-hidden="true">→</span></a></h3>
           <p>Score two cleanup robots. Find the loophole that lets one robot win by moving a single toy.</p>
+          <p class="card-standards" data-card-subject="cs">CS &amp; Science · AI4K12 Big Idea 3 · CSTA 2-AP-10</p>
           <div class="actions">
             <a class="primary" href="/teachers/present/?activity=reward" aria-label="Project activity on AI goals">Project activity <span>→</span></a>
             <a href="/teachers/reward-student.pdf" aria-label="Student sheet for AI goals, PDF">Student sheet</a>
@@ -327,6 +362,7 @@
           <span class="tag">AI errors · 10 min</span>
           <h3><a href="/teachers/ai-accuracy-and-errors/">Which mistakes matter most? <span aria-hidden="true">→</span></a></h3>
           <p>Two library scanners get 95% right. Compare the consequences of their errors before sending overdue notices.</p>
+          <p class="card-standards" data-card-subject="math">Math &amp; Data · AI4K12 Big Idea 3 · CSTA 2-DA-08</p>
           <div class="actions">
             <a class="primary" href="/teachers/present/?activity=errors" aria-label="Project activity on AI errors">Project activity <span>→</span></a>
             <a href="/teachers/errors-student.pdf" aria-label="Student sheet for AI errors, PDF">Student sheet</a>
@@ -335,6 +371,48 @@
         </article>
       </div>
       <p class="credit">All scenarios are fictional. The <a href="https://commons.wikimedia.org/wiki/File:Orange_Tabby.jpg">original cat photo</a> is by Miscellaneous contributor, CC0 1.0, via Wikimedia Commons. Cropped and resized.</p>
+    </section>
+
+    <section class="standards-matrix" id="standards" aria-labelledby="standards-heading">
+      <span class="tag">District Compliance · Standards Alignment</span>
+      <h2 id="standards-heading">Standards &amp; Zero-PII District Compliance</h2>
+      <p>Built to help middle and high school educators satisfy 2025–2027 state K–12 AI literacy and digital citizenship mandates (including CA, OH, UT, FL, NY, MD, NC, ID, AR, KS and OK) with zero IT onboarding friction.</p>
+      <div class="compliance-pills">
+        <span>✓ Zero Student Accounts (COPPA/FERPA Safe)</span>
+        <span>✓ Zero Student Devices Needed</span>
+        <span>✓ Zero Live Chatbot Student Data</span>
+        <span>✓ Zero Ads or Third-Party Cookies</span>
+      </div>
+      <div class="table-wrap">
+        <table class="matrix-table">
+          <thead>
+            <tr>
+              <th scope="col">Activity</th>
+              <th scope="col">Time</th>
+              <th scope="col">Subject Fit</th>
+              <th scope="col">AI4K12 Framework</th>
+              <th scope="col">CSTA / ISTE</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><a href="/teachers/check-ai-summaries/">01 · Did the AI change the plan?</a></td><td>5 min</td><td>ELA &amp; Media</td><td>Big Idea 4 · Interaction</td><td><code>2-IC-20</code> · <code>1.3.b</code></td></tr>
+            <tr><td><a href="/teachers/photo-fact-checking/">02 · Can a real photo tell a false story?</a></td><td>5 min</td><td>ELA &amp; Media</td><td>Big Idea 5 · Impact</td><td><code>2-IC-20</code> · <code>1.3.b</code></td></tr>
+            <tr><td><a href="/teachers/poll-percentages/">03 · Did the whole school vote?</a></td><td>7 min</td><td>Math &amp; Data</td><td>Big Idea 2 · Reasoning</td><td><code>2-DA-08</code> · <code>1.5.b</code></td></tr>
+            <tr><td><a href="/teachers/test-ai-captions/">04 · Will the captions work at lunch?</a></td><td>10 min</td><td>CS &amp; Science</td><td>Big Idea 1 · Perception</td><td><code>2-IC-21</code> · <code>1.5.c</code></td></tr>
+            <tr><td><a href="/teachers/ai-prompt-privacy/">05 · What should stay out of a prompt?</a></td><td>5 min</td><td>Advisory &amp; Safety</td><td>Big Idea 5 · Impact</td><td><code>2-IC-23</code> · <code>1.2.d</code></td></tr>
+            <tr><td><a href="/teachers/ai-voice-scams/">06 · Is that really the coach?</a></td><td>5 min</td><td>Advisory &amp; Safety</td><td>Big Idea 5 · Impact</td><td><code>2-IC-23</code> · <code>1.2.b</code></td></tr>
+            <tr><td><a href="/teachers/check-ai-citations/">07 · Does the citation support the claim?</a></td><td>7 min</td><td>ELA &amp; Media</td><td>Big Idea 4 · Interaction</td><td><code>2-IC-20</code> · <code>1.3.b</code></td></tr>
+            <tr><td><a href="/teachers/write-clear-ai-prompts/">08 · Can the robot follow your brief?</a></td><td>7 min</td><td>ELA &amp; Media</td><td>Big Idea 4 · Interaction</td><td><code>2-AP-10</code> · <code>1.6.a</code></td></tr>
+            <tr><td><a href="/teachers/recommendation-algorithms/">09 · Why is my feed full of frogs?</a></td><td>7 min</td><td>Advisory &amp; Safety</td><td>Big Idea 2 · Reasoning</td><td><code>2-IC-20</code> · <code>1.2.c</code></td></tr>
+            <tr><td><a href="/teachers/training-data-shortcuts/">10 · Did the AI learn the background?</a></td><td>10 min</td><td>CS &amp; Science</td><td>Big Idea 3 · Learning</td><td><code>2-IC-21</code> · <code>1.5.a</code></td></tr>
+            <tr><td><a href="/teachers/ai-reward-loopholes/">11 · Can a robot win without cleaning?</a></td><td>10 min</td><td>CS &amp; Science</td><td>Big Idea 3 · Learning</td><td><code>2-AP-10</code> · <code>1.5.d</code></td></tr>
+            <tr><td><a href="/teachers/ai-accuracy-and-errors/">12 · Which mistakes matter most?</a></td><td>10 min</td><td>Math &amp; Data</td><td>Big Idea 3 · Learning</td><td><code>2-DA-08</code> · <code>1.3.d</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="actions">
+        <a class="secondary" href="/teachers/district-privacy-sheet.pdf">Download 1-Page District IT &amp; Privacy Attestation (PDF) ↓</a>
+      </div>
     </section>
     <aside class="extension">
       <h2>Weekly challenge for grades 6–8</h2>

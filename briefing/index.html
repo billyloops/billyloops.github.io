@@ -16,15 +16,16 @@
   <link rel="stylesheet" href="/assets/everyday-loop.css?v=news1">
   <link rel="stylesheet" href="/assets/learn.css">
   <link rel="stylesheet" href="/assets/scorecard.css?v=1">
+  <link rel="stylesheet" href="/assets/pulse-hub.css?v=1">
   <link rel="stylesheet" href="/assets/cinema-reel.css?v=1">
-  <script type="module" src="/assets/learn.js"></script>
+  <script type="module" src="/assets/learn.js?v=depth1"></script>
   <script type="module" src="/assets/cinema-reel.js?v=1"></script>
   <script type="module" src="/assets/page-view.js?v=1"></script>
 </head>
 <body class="learn el-rebrand" data-game="">
   <header>
     <a href="/"><img src="/assets/billy-loops.svg" alt="Billy Loops" width="156" height="28"></a>
-    <a href="/#daily-challenge">Today’s challenge</a>
+    <a href="/pulse/">24h Builder Pulse →</a>
   </header>
   <main>
     <span id="edition" class="tag">Daily briefing</span>
@@ -48,30 +49,71 @@
           </div>
         </div>
       </div>
+      <span id="realityBadge" class="reality-pill" hidden></span>
       <h2 id="headline"></h2>
       <audio id="audio" controls hidden preload="none" aria-label="Listen to the daily briefing"></audio>
       <details><summary>Read the transcript</summary><p id="script"></p></details>
-      <p id="summary"></p>
-      <p id="why"></p>
-      <div id="briefingSplitWrap" class="el-split-compare is-split" hidden>
-        <div id="briefingBuzzPane" class="el-hype-pane buzz">
-          <div class="el-hype-pane-head"><span>🔥 Frontier Buzz</span><span id="briefingBuzzLabel"></span></div>
-          <div id="briefingBuzzText"></div>
+
+      <div id="briefingDepthShell" class="depth-shell">
+        <div class="depth-tabs" role="tablist" aria-label="Choose explanation depth">
+          <button type="button" role="tab" id="tab-depth-plain" aria-selected="true" aria-controls="panel-depth-plain" data-depth-tab="plain">1. Plain English</button>
+          <button type="button" role="tab" id="tab-depth-lab" aria-selected="false" tabindex="-1" aria-controls="panel-depth-lab" data-depth-tab="lab">2. Try &amp; Simulate</button>
+          <button type="button" role="tab" id="tab-depth-builder" aria-selected="false" tabindex="-1" aria-controls="panel-depth-builder" data-depth-tab="builder">3. Builder Source</button>
         </div>
-        <div id="briefingReceiptPane" class="el-hype-pane receipt">
-          <div class="el-hype-pane-head"><span>🧊 Zero-Hype Receipt</span><span id="briefingReceiptBadge"></span></div>
-          <div id="briefingReceiptText"></div>
+
+        <!-- Depth 1: Everyday Plain English -->
+        <div id="panel-depth-plain" class="depth-panel" role="tabpanel" aria-labelledby="tab-depth-plain" data-depth-panel="plain">
+          <p id="summary"></p>
+          <p id="why"></p>
+          <div id="briefingSplitWrap" class="el-split-compare is-split" hidden>
+            <div id="briefingBuzzPane" class="el-hype-pane buzz">
+              <div class="el-hype-pane-head"><span>🔥 Frontier Buzz</span><span id="briefingBuzzLabel"></span></div>
+              <div id="briefingBuzzText"></div>
+            </div>
+            <div id="briefingReceiptPane" class="el-hype-pane receipt">
+              <div class="el-hype-pane-head"><span>🧊 Zero-Hype Receipt</span><span id="briefingReceiptBadge"></span></div>
+              <div id="briefingReceiptText"></div>
+            </div>
+          </div>
+          <div id="jargonList" class="jargon-grid" hidden></div>
+          <h3>One safety habit</h3>
+          <p id="action"></p>
+          <a class="el-btn el-btn-cyan el-news-link" href="/play-the-news/">Play the News <span>60 seconds</span></a>
+        </div>
+
+        <!-- Depth 2: Hands-On Starter Prompt + Matched Interactive Lab -->
+        <div id="panel-depth-lab" class="depth-panel" role="tabpanel" aria-labelledby="tab-depth-lab" data-depth-panel="lab" hidden>
+          <div id="tryTodayBox" class="prompt-box" hidden>
+            <h3 id="tryTitle" style="margin:0 0 0.25rem;font-size:1.05rem">Try today’s sandbox</h3>
+            <p id="tryHowTo" style="margin:0"></p>
+            <code id="tryPrompt"></code>
+            <div class="copy-row">
+              <button type="button" id="copyBriefingPrompt" class="ph-btn primary">Copy Starter Prompt</button>
+              <span id="copyBriefingStatus" role="status" class="copy-live"></span>
+            </div>
+          </div>
+          <div class="lab-match-box">
+            <strong id="matchedLabTitle">Interactive AI Lab</strong>
+            <p id="matchedLabReason" style="margin:0 0 0.65rem"></p>
+            <a id="matchedLabLink" class="ph-btn" href="/labs/how-llms-think/">Open Interactive Simulation →</a>
+          </div>
+        </div>
+
+        <!-- Depth 3: Primary Source, Methodology Limits & Heavy-Builder Radar -->
+        <div id="panel-depth-builder" class="depth-panel" role="tabpanel" aria-labelledby="tab-depth-builder" data-depth-panel="builder" hidden>
+          <h3 style="margin:0;font-size:1.05rem">What to check in the primary reporting</h3>
+          <p id="limits"></p>
+          <div class="choices">
+            <a id="source" target="_blank" rel="noopener noreferrer" hidden>Read the source ↗</a>
+            <a id="coverage" target="_blank" rel="noopener noreferrer" hidden>Compare the reporting ↗</a>
+          </div>
+          <div class="lab-match-box">
+            <strong>Want raw daily papers, MCP tools &amp; open-weight benchmarks?</strong>
+            <p style="margin:0 0 0.65rem">Switch to the searchable 24h Builder Pulse &amp; 30-Loop Frontier Signal archive.</p>
+            <a class="ph-btn primary" href="/pulse/">Open 24h Builder Pulse →</a>
+          </div>
         </div>
       </div>
-      <a class="el-btn el-btn-cyan el-news-link" href="/play-the-news/">Play the News <span>60 seconds</span></a>
-      <h2>What to check</h2>
-      <p id="limits"></p>
-      <div class="choices">
-        <a id="source" hidden>Read the source ↗</a>
-        <a id="coverage" hidden>Compare the reporting ↗</a>
-      </div>
-      <h2>One habit to try</h2>
-      <p id="action"></p>
     </section>
     <a href="/#selector-dock">Explore the Daily Dock →</a>
     <section class="panel cr-shell" id="cinemaReel" aria-labelledby="cinemaHeading" hidden>
@@ -115,6 +157,7 @@
     <p role="status" id="notice"></p>
   </main>
   <footer>
+    <a href="/pulse/">24h Builder Pulse</a>
     <a href="/practice/">Practice</a>
     <a href="/spot-the-scam/">Spot the Scam</a>
     <a href="/briefing/">AI briefing</a>

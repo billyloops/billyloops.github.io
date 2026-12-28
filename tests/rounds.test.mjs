@@ -98,6 +98,6 @@ test('links reopen both photo orders and all claims independently of calendar or
 test('unknown keys cannot select arbitrary images or change the share host', () => {
   for (const key of ['../../other','https://invalid.example','anything?answer=1']) {
     assert.equal(findRound(all, 'real_or_ai', key), null);
-    assert.equal(cardData({id:'real', won:false, round:key}).url, 'https://billyloops.com/#real-or-ai');
+    assert.equal(cardData({id:'real', won:false, round:key}).url, 'https://billyloops.com/real-or-ai/');
   }
 });

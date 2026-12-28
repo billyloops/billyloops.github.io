@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { discoveryURL, readReplay, replaySuffix } from '../assets/discovery-link.js';
+import { LAB_PATHS } from '../assets/routes.js';
 
 const prompt = 'Is  this 🌐 a link? &=%+#\n' + 'token '.repeat(30);
 const run = Object.freeze({
@@ -12,15 +13,18 @@ const run = Object.freeze({
 test('replay keeps full text, focus, sampling controls, reset point and fork draw', () => {
   const link = new URL(discoveryURL({mode: 'llm', run}));
   assert.equal(link.origin, 'https://billyloops.com');
-  assert.equal(link.search, '');
-  assert.deepEqual(readReplay(new URLSearchParams(link.hash.slice(1))), run);
+  assert.equal(link.pathname, '/labs/how-llms-think/');
+  assert.equal(link.hash, '');
+  assert.deepEqual(readReplay(link.searchParams), run);
+  // Legacy #lab=llm&replay=1... hashes continue to parse identically
+  assert.deepEqual(readReplay(new URLSearchParams('lab=llm' + replaySuffix(run))), run);
 });
 
 test('no notebook metadata, hidden prompt or private notes travel in a link', () => {
   const link = discoveryURL({mode: 'llm', note: 'private', id: 'private', image: 'private',
     details: ['private'], run: {...run, selection: 'private', base: 'private', note: 'private'}});
   assert(!link.includes('private'));
-  const q = new URLSearchParams(new URL(link).hash.slice(1));
+  const q = new URL(link).searchParams;
   assert.equal(q.get('prompt'), run.prompt);
   assert.equal(q.get('tail'), null);
   assert.equal(q.get('start'), null);
@@ -47,6 +51,6 @@ test('invalid controls, unsupported versions and oversized prompts are ignored',
 
 test('snapshot links open only the matching lab', () => {
   for (const mode of ['swarm', 'evolve', 'arm', 'slam']) {
-    assert.equal(discoveryURL({mode, note: 'private', title: 'private'}), 'https://billyloops.com/#lab=' + mode);
+    assert.equal(discoveryURL({mode, note: 'private', title: 'private'}), 'https://billyloops.com' + LAB_PATHS[mode]);
   }
 });

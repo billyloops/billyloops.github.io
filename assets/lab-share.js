@@ -1,4 +1,5 @@
 import { copyText } from './clipboard.js';
+import { labPath, labUrl } from './routes.js';
 
 const id = name => document.getElementById(name);
 const CARD_W = 1200;
@@ -64,24 +65,36 @@ function announce(text, holdMs = 3200) {
   }
 }
 
+function extractLabQuery(hash) {
+  if (typeof hash !== 'string' || !hash.startsWith('#lab=')) return '';
+  const amp = hash.indexOf('&');
+  return amp === -1 ? '' : hash.slice(amp + 1);
+}
+
 export function currentShareUrl() {
+  if (lab?.isOpen) {
+    return labUrl(lab.mode, extractLabQuery(lab.hash || ''));
+  }
+  const pageMode = document.body?.dataset?.labPage;
+  if (pageMode) {
+    return labUrl(pageMode, location.search);
+  }
   const signalOpen = id('statusToggle')?.getAttribute('aria-expanded') === 'true';
   const pulseEl = id('pulse');
   const pulseVisible = pulseEl && pulseEl.getBoundingClientRect().top <= innerHeight / 2;
   const archiveVisible = id('pulse-archive')?.getBoundingClientRect().top <= innerHeight / 2;
-  const hash = lab?.isOpen
-    ? (lab.hash || '#lab=' + lab.mode)
-    : signalOpen
-      ? '#signal'
-        : archiveVisible ? '#pulse-archive'
-        : (pulseVisible || location.hash === '#pulse') ? '#pulse' : '';
+  const hash = signalOpen
+    ? '#signal'
+    : archiveVisible ? '#pulse-archive'
+    : (pulseVisible || location.hash === '#pulse') ? '#pulse' : '';
   return 'https://billyloops.com/' + hash;
 }
 
 export function buildLabXIntent() {
-  const mode = lab?.mode || 'llm';
+  const mode = lab?.mode || document.body?.dataset?.labPage || 'llm';
   const spec = modes[mode] || modes.llm;
-  const url = 'https://billyloops.com/' + (lab?.isOpen ? (lab.hash || '#lab=' + mode) : '#lab=' + mode);
+  const query = lab?.isOpen ? extractLabQuery(lab.hash || '') : (document.body?.dataset?.labPage ? location.search : '');
+  const url = labUrl(mode, query);
   const text = spec.shareText(mode === 'llm' ? lab?.getState?.() : null);
   return 'https://x.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(url);
 }
@@ -149,7 +162,7 @@ function paintCardFrame(ctx, mode, scale = 1) {
   ctx.textAlign = 'right';
   ctx.fillStyle = '#b4c2d8';
   ctx.font = '500 12px ' + MONO;
-  ctx.fillText('billyloops.com/#lab=' + mode + '  ·  @billyloopsdev', CARD_W - pad, 36);
+  ctx.fillText('billyloops.com' + labPath(mode) + '  ·  @billyloopsdev', CARD_W - pad, 36);
 
   const stageX = pad, stageY = 56, stageW = CARD_W - pad * 2, stageH = 548;
 
@@ -437,7 +450,7 @@ function paintPortrait(ctx, mode, fraction) {
       ctx.fillRect(44, top + 22, 632, 1);
     });
   }
-  line('billyloops.com/#lab=' + mode, 44, 1142, 26, '#e1dfda', 632, true);
+  line('billyloops.com' + labPath(mode), 44, 1142, 26, '#e1dfda', 632, true);
   ctx.restore();
 }
 

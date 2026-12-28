@@ -35,32 +35,106 @@
     {
       "id": "llm",
       "name": "How LLMs Think",
-      "url": "https://billyloops.com/#lab=llm",
+      "url": "https://billyloops.com/labs/how-llms-think/",
       "focus": "Tokenization, 3-head + RGB Prism self-attention, Temp 0.20 vs 1.40 dual-decode fork, Top-P/entropy sampling, and PNG cards and 5-second landscape or portrait clips in supported browsers."
     },
     {
       "id": "evolve",
       "name": "LiDAR Neuroevolution Lab",
-      "url": "https://billyloops.com/#lab=evolve",
+      "url": "https://billyloops.com/labs/lidar-neuroevolution/",
       "focus": "28 rovers evolving a 5->6->2 neural network from scratch using five LiDAR distance rays."
     },
     {
       "id": "swarm",
       "name": "Decentralized Swarm Playground",
-      "url": "https://billyloops.com/#lab=swarm",
+      "url": "https://billyloops.com/labs/swarm-playground/",
       "focus": "52 autonomous bots navigate user-drawn walls using local separation, alignment and goal pull. Try the weekly spacing challenge on the homepage."
     },
     {
       "id": "slam",
       "name": "LiDAR Room Mapping & A* Lab",
-      "url": "https://billyloops.com/#lab=slam",
+      "url": "https://billyloops.com/labs/lidar-room-mapping/",
       "focus": "56-ray occupancy grid mapping, frontier detection, and real-time A* path planning."
     },
     {
       "id": "arm",
       "name": "Inverse Kinematics Arm Lab",
-      "url": "https://billyloops.com/#lab=arm",
+      "url": "https://billyloops.com/labs/robotic-arm-ik/",
       "focus": "4-joint real-time inverse kinematics solver with obstacle avoidance and cube stacking."
+    }
+  ],
+  "guided_missions": [
+    {
+      "id": "mountain",
+      "name": "Blind Mountain",
+      "url": "https://billyloops.com/missions/blind-mountain/",
+      "teaches": "Gradient descent & local minima"
+    },
+    {
+      "id": "loophole",
+      "name": "Loophole Bot",
+      "url": "https://billyloops.com/games/loophole-bot/",
+      "teaches": "Reward hacking & specification gaming"
+    },
+    {
+      "id": "hand",
+      "name": "Fool the Hand",
+      "url": "https://billyloops.com/missions/fool-the-hand/",
+      "teaches": "Shortcut learning & spurious correlations"
+    },
+    {
+      "id": "racing",
+      "name": "Neural Racing",
+      "url": "https://billyloops.com/games/neural-racing/",
+      "teaches": "Generalization on unseen tracks"
+    },
+    {
+      "id": "sketch",
+      "name": "Sketch Sense",
+      "url": "https://billyloops.com/missions/sketch-sense/",
+      "teaches": "Stroke-by-stroke computer vision classification"
+    },
+    {
+      "id": "walk",
+      "name": "Teach Billy to Walk",
+      "url": "https://billyloops.com/missions/teach-billy-to-walk/",
+      "teaches": "Reinforcement control under wind disturbances"
+    },
+    {
+      "id": "playground",
+      "name": "AI Playground",
+      "url": "https://billyloops.com/missions/ai-playground/",
+      "teaches": "Interactive classifier decision boundaries"
+    },
+    {
+      "id": "duel",
+      "name": "Human vs. AI",
+      "url": "https://billyloops.com/missions/human-vs-ai/",
+      "teaches": "Sequential pattern prediction"
+    },
+    {
+      "id": "sculptor",
+      "name": "Static Sculptor",
+      "url": "https://billyloops.com/missions/static-sculptor/",
+      "teaches": "Diffusion denoising & guidance scale"
+    },
+    {
+      "id": "pixel",
+      "name": "Pixel Sabotage",
+      "url": "https://billyloops.com/missions/pixel-sabotage/",
+      "teaches": "Adversarial pixel perturbations"
+    },
+    {
+      "id": "compass",
+      "name": "Vector Compass",
+      "url": "https://billyloops.com/missions/vector-compass/",
+      "teaches": "Word embeddings & vector arithmetic"
+    },
+    {
+      "id": "forger",
+      "name": "Forger vs. Detective",
+      "url": "https://billyloops.com/missions/forger-vs-detective/",
+      "teaches": "GAN rivalry & mode collapse"
     }
   ],
   "current_signal": {

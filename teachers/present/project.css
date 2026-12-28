@@ -1,19 +1,24 @@
 body {display:flex;flex-direction:column;min-height:100dvh}
 [hidden] {display:none!important}
 .bar,main {width:min(93%,1480px);margin:0 auto}
-.bar,.timer,.move,.progress {display:flex;align-items:center;flex-wrap:wrap}
-.bar {padding:12px 0;gap:12px 24px}
+.bar,.timer,.move,.progress,.projector-tools,.timer-presets,.tally-bar {display:flex;align-items:center;flex-wrap:wrap}
+.bar {padding:12px 0;gap:12px 20px}
 header {border-bottom:1px solid #ffffff2e}
 header img {margin-right:auto;max-width:40vw;height:auto}
+.projector-tools {gap:8px}
 .bar button,.bar a {display:flex;align-items:center;justify-content:center;font-weight:600;font-size:1rem;min-height:46px}
-.bar button:not(.primary,.secondary) {color:#bceeff;padding-inline:8px}
+.bar button:not(.primary,.secondary) {color:#bceeff;padding-inline:10px;border-radius:10px;border:1px solid transparent;background:transparent}
+.bar button[aria-pressed="true"] {background:#16374b;border-color:#76ebca;color:#ffffff}
 .bar button:hover:not(:disabled,.primary) {color:white}
 main {flex:1;display:grid;align-content:center;padding:clamp(18px,3vh,38px) 0}
-.progress {justify-content:space-between;gap:8px;font-size:clamp(.95rem,1.45vw,1.4rem);color:#b2c5dc}
+.progress {justify-content:space-between;gap:8px 16px;font-size:clamp(.95rem,1.45vw,1.35rem);color:#b2c5dc}
 .progress .tag {font-size:inherit}
+.standard-pill {font-size:.82em;color:#c9e8ff;background:#13273f;border:1px solid #355679;padding:3px 11px;border-radius:999px}
 h1 {margin:10px 0 clamp(16px,3vh,30px);font-size:clamp(2rem,min(4.15vw,6.4vh),4rem)}
 h1:focus {outline:none}
 #content {display:grid;grid-template-columns:1fr 1.12fr;gap:clamp(16px,2vw,30px);align-items:start;font-size:clamp(1.2rem,min(2.08vw,3.38vh),2rem);line-height:1.37}
+body.large-room #content {font-size:clamp(1.42rem,min(2.45vw,3.95vh),2.4rem);line-height:1.4}
+body.large-room h1 {font-size:clamp(2.3rem,min(4.6vw,7vh),4.45rem)}
 #content section {border-radius:18px;padding:clamp(16px,2vw,30px);background:#14253b;border:1px solid #3e5676}
 #content section:first-child {background:#103039;border-color:#347378}
 #content p {color:#f2f6ff}
@@ -26,9 +31,16 @@ h1:focus {outline:none}
 #content li b {color:#95dffb}
 #content .prompt {grid-column:1/-1;color:#fff1be;font-weight:560}
 #content .wide {grid-column:1/-1;font-size:1.24em;max-width:49em}
+.tally-bar {margin-top:16px;gap:10px;padding:10px 14px;border-radius:14px;background:#0e1c2f;border:1px solid #2e4868}
+.tally-label {font-size:.95rem;color:#b8cce2;font-weight:600;margin-right:4px}
+.tally-btn,.tally-clear {min-height:40px;padding:4px 14px;border-radius:10px;border:1px solid #446589;background:#162b46;color:#f3f8ff;font:650 .98rem/1.2 Inter,sans-serif;font-variant-numeric:tabular-nums}
+.tally-btn b {color:#76ebca;margin-left:3px}
+.tally-clear {background:transparent;border-color:#334e6c;color:#b8cce2;font-size:.88rem}
 #controls {border-top:1px solid #ffffff2e;justify-content:space-between;padding:15px 0}
 .timer,.move {gap:10px}
-#time {font-size:1.35rem;font-weight:650;font-variant-numeric:tabular-nums}
+.timer-presets {gap:4px;background:#0e1b2d;padding:3px;border-radius:10px;border:1px solid #304966}
+.timer-presets button {min-height:36px!important;padding-inline:10px!important;font-size:.88rem!important;border-radius:7px!important}
+#time {font-size:1.35rem;font-weight:650;font-variant-numeric:tabular-nums;min-width:3.2ch}
 #done {color:#ffdb84}
 #reset {font-size:1.5rem;min-width:44px}
 #next {min-width:175px}
@@ -39,7 +51,8 @@ h1:focus {outline:none}
   #next {min-width:0}
   .bar button,.bar a {font-size:.94rem}
   header img {width:min(28vw,142px)}
-  .bar button:not(.primary,.secondary) {padding-inline:3px}
+  .bar button:not(.primary,.secondary) {padding-inline:6px}
+  .standard-pill {display:none}
 }
 @media(max-width:610px) {
   .timer,.move {width:100%;gap:6px}
@@ -47,7 +60,7 @@ h1:focus {outline:none}
   #controls {padding:8px 0 15px}
   #done {font-size:.85rem}
   #content .wide {font-size:1em}
-  #screen {display:none}
+  #screen,#scaleToggle {display:none}
   header img {width:132px;max-width:44vw}
 }
 @media(min-width:781px) {

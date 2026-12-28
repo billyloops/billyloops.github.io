@@ -52,7 +52,9 @@
         <p class="lead">What would you do if a voice that sounded like Grandma asked for money? Practice tricky moments together, one short conversation at a time.</p>
         <div class="actions">
           <a class="primary" href="#activities">Try an activity <span aria-hidden="true">↓</span></a>
+          <a class="secondary" href="#voice-drill">Voice-clone drill</a>
           <a class="secondary" href="#agreement">Family agreement</a>
+          <a class="secondary" href="/parents/family-ai-safety-card.pdf" download="billyloops-family-ai-safety-card.pdf">Fridge card (PDF)</a>
         </div>
         <p class="note">Free · No account, uploads or chatbot needed</p>
       </div>
@@ -166,8 +168,66 @@
           </details>
           <p class="ask"><b>Ask each other</b> Who else could we call if we couldn’t reach Grandma? Pick a backup adult together.</p>
           <a class="play" href="/spot-the-scam/">Play Spot the Scam <span aria-hidden="true">→</span></a>
+          <a class="play" href="#voice-drill">Try 3-Step Voice-Clone Drill <span aria-hidden="true">↓</span></a>
         </div>
       </article>
+    </section>
+
+    <section id="voice-drill" class="shield-drill" aria-labelledby="voice-drill-title">
+      <div class="intro">
+        <div>
+          <p class="kicker">For kids, parents &amp; grandparents</p>
+          <h2 id="voice-drill-title">60-second voice-clone protocol drill</h2>
+        </div>
+        <span class="time"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>3 quick steps</span>
+      </div>
+      <p class="shield-lead">Modern AI tools can imitate a familiar voice from as little as three seconds of public video or voicemail audio. Practice your household’s three-step response together—no typing, recording, or account needed.</p>
+
+      <p id="drillScoreStatus" class="drill-score" role="status">0 of 3 steps checked · Pick the safest move in each step below.</p>
+
+      <div class="drill-grid">
+        <div class="drill-card" data-drill-step="0">
+          <p class="kicker">Step 01 / 03 &nbsp; · &nbsp; Pause the panic</p>
+          <h3 id="drill-step1-title">An unknown caller sounds just like Uncle Leo: “My car is being towed—text me a $200 gift card right now and don’t worry Mom!”</h3>
+          <div class="drill-choices" role="group" aria-labelledby="drill-step1-title">
+            <button type="button" class="drill-choice" data-step="0" data-safe="no" aria-pressed="false">Listen closely for a robotic glitch in the voice</button>
+            <button type="button" class="drill-choice" data-step="0" data-safe="yes" aria-pressed="false">Pause and ask for your offline Family Code Word</button>
+          </div>
+          <p class="drill-feedback" id="drillFeedback0"> Safe rule: A three-second voice clone can sound smooth, and bad cell signal distorts real calls. Ask for a silly offline Family Code Word first.</p>
+        </div>
+
+        <div class="drill-card" data-drill-step="1">
+          <p class="kicker">Step 02 / 03 &nbsp; · &nbsp; Verify out-of-band</p>
+          <h3 id="drill-step2-title">The caller says: “I’m way too stressed to remember a silly code word—please hurry before the tow truck leaves!”</h3>
+          <div class="drill-choices" role="group" aria-labelledby="drill-step2-title">
+            <button type="button" class="drill-choice" data-step="1" data-safe="no" aria-pressed="false">Redial the incoming caller ID number to double-check</button>
+            <button type="button" class="drill-choice" data-step="1" data-safe="yes" aria-pressed="false">Hang up completely and call Uncle Leo’s saved number</button>
+          </div>
+          <p class="drill-feedback" id="drillFeedback1"> Safe rule: Caller ID can be spoofed, and redialing reaches the same stranger. Hang up and call a saved number you already trust—or check with a backup relative.</p>
+        </div>
+
+        <div class="drill-card" data-drill-step="2">
+          <p class="kicker">Step 03 / 03 &nbsp; · &nbsp; Lock the payment red line</p>
+          <h3 id="drill-step3-title">Which payment request is an automatic “Stop &amp; Check Offline” red flag, no matter whose voice asks?</h3>
+          <div class="drill-choices" role="group" aria-labelledby="drill-step3-title">
+            <button type="button" class="drill-choice" data-step="2" data-safe="yes" aria-pressed="false">Gift cards, wire transfers, crypto ATMs, or “keep this secret” transfers</button>
+            <button type="button" class="drill-choice" data-step="2" data-safe="no" aria-pressed="false">Splitting pizza in person at the kitchen table</button>
+          </div>
+          <p class="drill-feedback" id="drillFeedback2"> Safe rule: Gift cards, crypto, wires, and secrecy demands are almost impossible to reverse. Treat them as an automatic stop sign.</p>
+        </div>
+      </div>
+
+      <div class="codeword-box">
+        <div>
+          <p class="kicker">Pick out loud · Never type into websites or AI chats</p>
+          <h3>Choose your offline Family Code Word right now</h3>
+          <p id="codeThemePrompt">Prompt idea: Combine a weird pizza topping with the name of a childhood pet or stuffed animal.</p>
+        </div>
+        <div class="actions codeword-actions">
+          <button type="button" id="codeThemeBtn" class="secondary" hidden>New out-loud prompt idea</button>
+          <a class="primary" href="/parents/family-ai-safety-card.pdf" download="billyloops-family-ai-safety-card.pdf">Download 1-Page Fridge Card (PDF)</a>
+        </div>
+      </div>
     </section>
     <section class="guide" aria-labelledby="help-title">
       <div>
@@ -204,7 +264,10 @@
           <p class="kicker">For the whole family</p>
           <h2 id="agreement-title">Our family AI agreement</h2>
         </div>
-        <button id="print" class="primary" type="button" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H3V9h18v9h-3M6 14h12v7H6zM17 11.5h1"/></svg>Print agreement</button>
+        <div class="plan-actions">
+          <a class="secondary print-hide" href="/parents/family-ai-safety-card.pdf" download="billyloops-family-ai-safety-card.pdf">Fridge card (PDF)</a>
+          <button id="print" class="primary" type="button" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H3V9h18v9h-3M6 14h12v7H6zM17 11.5h1"/></svg>Print agreement</button>
+        </div>
       </div>
       <p>Read these promises together. Pick a trusted adult and add a rule of your own on paper.</p>
       <ol>

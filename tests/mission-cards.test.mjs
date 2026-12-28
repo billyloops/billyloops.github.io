@@ -1,13 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {makeChallenge,wrapResult} from '../assets/mission-cards.js';
+import {missionUrl} from '../assets/routes.js';
 
 test('all missions use distinct prompts and clean public URLs',()=>{
   const ids=['hand','racing','sketch','walk','playground','duel','loophole','sculptor','pixel','mountain','compass','forger'];
   const prompts=new Set();
   for(const id of ids){
     const challenge=makeChallenge({id,title:'Mission',summary:'  My   result.\n',ink:'private drawing',name:'private name'});
-    assert.equal(challenge.url,'https://billyloops.com/#mission='+id);
+    assert.equal(challenge.url,missionUrl(id));
     assert.equal(challenge.result,'My result.');
     assert.ok(challenge.text.includes('My result.'));
     assert.ok(!challenge.text.includes('private'));

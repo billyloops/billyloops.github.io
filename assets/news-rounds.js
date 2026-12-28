@@ -1,3 +1,5 @@
+import { buildDailyEmojiShare } from './share-card.js';
+
 // One feed supplies the briefing, both rounds and the source. No visitor-side model calls.
 const text = (s, limit) => typeof s === 'string' && s.trim() && s.length <= limit ? s.trim() : '';
 const terms = s => (s.toLowerCase().match(/[\p{L}\p{N}]+/gu) || []).join(' ');
@@ -134,9 +136,18 @@ export function newsEdition(data) {
     source: sourceLink(story.source_url), limits: text(story.limits, 340) };
 }
 
-export function shareNews(edition, score) {
-  return 'I scored ' + score + '/2 on Play the News at Billy Loops · ' + edition.date +
-    '. Can you spot the evidence? https://billyloops.com/play-the-news/?edition=' + edition.date;
+export function shareNews(edition, score, { roundsWon = null, seconds = null, streak = 0 } = {}) {
+  const won = Array.isArray(roundsWon) && roundsWon.length === 2
+    ? [Boolean(roundsWon[0]), Boolean(roundsWon[1])]
+    : [Number(score) >= 1, Number(score) >= 2];
+  return buildDailyEmojiShare({
+    game: 'play_the_news',
+    date: edition.date,
+    won,
+    seconds,
+    streak,
+    path: '/play-the-news/?edition=' + edition.date,
+  });
 }
 
 // Store the actual rounds so that changing the generator never changes old answers.

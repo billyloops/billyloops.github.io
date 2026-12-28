@@ -1,5 +1,6 @@
 import { copyText } from './clipboard.js';
 import { ensureStyles } from './lazy-css.js?v=perf1';
+import { missionUrl } from './routes.js';
 
 const catalog = {
   loophole: { title: 'Loophole Bot', tone: 4, next: 'sculptor', styles: ['assets/wave.css?v=2'], load: () => import('./loophole.js?v=cards1') },
@@ -233,7 +234,7 @@ export function initMissions({motion, sound, effect = () => {}, toggleSound, onC
   by('missionReset').onclick = () => start(id,source);
   by('missionLink').onclick = async () => {
     const ticket = generation;
-    const url = 'https://billyloops.com/#mission=' + id;
+    const url = missionUrl(id);
     const copied = await copyText(url,dialog);
     if (copied && ticket === generation) track('share',id,'link');
     if (dialog.open && ticket === generation) message(copied ? 'Mission link copied' : 'Copy the address in your browser to share.');
