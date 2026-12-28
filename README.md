@@ -55,7 +55,11 @@ The 16 editions in `weekly/editions.js` cycle from December 28, 2026. Keep the o
 
 ## Meet the family
 
-The five profiles at `/family/` use stable fragment links and work without JavaScript. Keep the portrait, lineup and game-night art consistent with the current character kit. Check the face positions in the picker if the lineup changes. Like the parents guide, this page needs no analytics or stored visitor information.
+The five profiles at `/family/` use stable fragment links and work without JavaScript. The approved master is `loops family.png` (1536 × 1024) in the BillyLoops project folder. Use its web copy `assets/family-portrait-v1.webp` as the visual reference for new family artwork. Billy has a short salt-and-pepper buzz cut, rectangular glasses and a goatee. Kaia has dark cat-eye glasses, swept-back hair and a coral cardigan. Kip wears orange, Lumi wears her purple bow and Vega wears yellow with a long braid. Keep the same character proportions and lighting across scenes.
+
+The family hero, player portraits and Game Night family scene share one image. The player portraits use CSS background positions in `family/family.css`. If the pose changes, check all five crops on small and large screens and update the family page’s JPEG sharing image from the same source.
+
+Like the parents guide, this page needs no analytics or stored visitor information.
 
 ## Family activities
 
