@@ -1,5 +1,5 @@
-import { FOLLOW_KEY, followUps, followUpCase, skillFor } from './follow-ups.js?v=week1';
-import { findRound, roundKey, roundPath, createEvidenceCheck, showEvidence, roundQuestion, roundExplanation, revealDistance } from './rounds.js?v=return1';
+import { FOLLOW_KEY, followUps, followUpCase, skillFor } from './follow-ups.js?v=calendar1';
+import { findRound, roundKey, roundPath, createEvidenceCheck, showEvidence, roundQuestion, roundExplanation, revealDistance } from './rounds.js?v=calendar1';
 import { copyText } from './clipboard.js';
 import { requestPlayback, releasePlayback } from './playback.js';
 
@@ -212,7 +212,10 @@ export function pickDailyChallenges(list, { now = new Date(), challengeRef = nul
     } };
   }
   const hallChallenge = quizzes.includes(byRef) ? byRef : rotate(quizzes);
-  const photoDay = byRef ? byRef.type === 'real_or_ai' : day % 2 === 0;
+  // Both pools are even. Shift which game leads halfway through each photo
+  // cycle so the other half of each pool also gets featured. Mirror in pulse_curate.py.
+  const reversed = Math.floor((day + 30) / 60) % 2 !== 0;
+  const photoDay = byRef ? byRef.type === 'real_or_ai' : (day % 2 === 0) !== reversed;
   const defaultMode = realChallenge && (photoDay || !hallChallenge)
     ? 'real_or_ai' : 'hallucination_hunter';
 

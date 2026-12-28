@@ -750,7 +750,10 @@ def select_challenge_ref(challenges_path: Path | None, date_str: str) -> dict:
             extras = data.get("additional_photos", [])
             photos = [r for r in items + extras if isinstance(r, dict) and r.get("type") == "real_or_ai"]
             claims = [r for r in items if isinstance(r, dict) and r.get("type") == "hallucination_hunter"]
-            pool = photos if photos and (offset % 2 == 0 or not claims) else claims
+            # Switch the leading game halfway through each 60-day photo cycle.
+            reverse_order = ((offset + 30) // 60) % 2 == 1
+            photo_day = (offset % 2 == 0) != reverse_order
+            pool = photos if photos and (photo_day or not claims) else claims
             if not pool:
                 return fallback_ref
             picked = pool[offset % len(pool)]

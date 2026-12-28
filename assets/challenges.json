@@ -2,7 +2,7 @@
   "schema_version": "1.2",
   "site": "billyloops.com",
   "pack_name": "Everyday AI Daily Challenges",
-  "rotation_note": "Start with the first photo on 2026-12-28. Both pools advance at local midnight. Feature photos on even offsets and claims on odd offsets. The 60 photo pairs swap sides on the next pass. Claim IDs and photo filenames are permanent share keys. Practice never extends a streak.",
+  "rotation_note": "Start with the first photo on 2026-12-28. Both pools advance at local midnight. Reverse the featured game order after 30 days and every 60 days thereafter. Over 120 days every photo leads once and each claim leads twice. The 60 photo pairs swap sides on the next pass. Claim IDs and photo filenames are permanent share keys. Practice never extends a streak.",
   "challenges": [
     {
       "id": "2026-12-28",
@@ -48,7 +48,17 @@
           "detail": "Compare the far tower with the near one. How much detail survives the haze?"
         }
       ],
-      "billy_takeaway": "Details can fool you. Check the original photo below."
+      "billy_takeaway": "Details can fool you. Check the original photo below.",
+      "evidence": [
+        "A post places this bridge in New York. How could you check the location?",
+        "Match the coastline to a map of the credited site.",
+        "Match the paint to a list of red bridges.",
+        "The source names the Golden Gate Bridge in San Francisco. The towers and shoreline give you fixed points to check against a map."
+      ],
+      "evidence_hint": "Which details would stay put if all the traffic changed?",
+      "evidence_distractor": "Look for yellow taxis in the bridge traffic.",
+      "skill": "places",
+      "evidence_level": "Easy"
     },
     {
       "id": "library-box",
@@ -841,7 +851,17 @@
           "detail": "Follow the outline from the back to the tail tip. Where do individual hairs disappear?"
         }
       ],
-      "billy_takeaway": "A strange detail can turn up in a real photo, too. Check the original below."
+      "billy_takeaway": "A strange detail can turn up in a real photo, too. Check the original below.",
+      "evidence": [
+        "The same fox photo appears in a wildlife archive dated May and a July post. What can you tell about the photo?",
+        "It existed by May.",
+        "It was taken in May.",
+        "A dated copy sets a latest possible date. The fox could have been photographed long before May."
+      ],
+      "evidence_hint": "Could a photographer wait before publishing a picture?",
+      "evidence_distractor": "It was taken twice in the same spot.",
+      "skill": "dates",
+      "evidence_level": "Intermediate"
     },
     {
       "id": "pizza",
@@ -887,7 +907,17 @@
           "detail": "Trace the edge of a melted patch. Which leaves cast shadows on it?"
         }
       ],
-      "billy_takeaway": "What convinced you? Open the source and see who took the photo."
+      "billy_takeaway": "What convinced you? Open the source and see who took the photo.",
+      "evidence": [
+        "A pizza shop posts its three best pies from 50 orders. A review says every order looks this good. What would test that claim most fairly?",
+        "Check photos of all 50 orders before pickup.",
+        "Ask the chef to pick three more pies.",
+        "Choosing the best pies leaves out any failures. Checking every order covers even the pizzas the shop chose to leave out."
+      ],
+      "evidence_hint": "How did a pizza get into the first three photos?",
+      "evidence_distractor": "Collect the most liked photos from the same shop.",
+      "skill": "selection",
+      "evidence_level": "Difficult"
     },
     {
       "id": "canyon",
@@ -933,7 +963,17 @@
           "detail": "Look at the transition from red rock to green shrubs. How does the texture change?"
         }
       ],
-      "billy_takeaway": "Compare the original with the crop. What did the frame leave out?"
+      "billy_takeaway": "Compare the original with the crop. What did the frame leave out?",
+      "evidence": [
+        "A travel guide labels this view “Grand Canyon, North Rim.” Which detail in the photo credit conflicts with that?",
+        "The original title says South Rim.",
+        "The photo shows steep cliffs.",
+        "Both rims are in Arizona. The original caption places the camera on the South Rim."
+      ],
+      "evidence_hint": "Look for the part of the credit that names a viewpoint.",
+      "evidence_distractor": "The source lists Arizona.",
+      "skill": "places",
+      "evidence_level": "Easy"
     },
     {
       "id": "duck",
@@ -979,7 +1019,17 @@
           "detail": "Follow the dark reflection below the duck. Which water ripples break its shape?"
         }
       ],
-      "billy_takeaway": "A convincing picture can still be invented. Check the photo record below."
+      "billy_takeaway": "A convincing picture can still be invented. Check the photo record below.",
+      "evidence": [
+        "A caption says this mallard is the only duck on the pond. What would help check that?",
+        "A wide view of the whole pond taken at the same time.",
+        "A sharper crop showing every feather on the duck.",
+        "A tight frame leaves most of the pond out. A wider view could reveal other birds beyond the edges."
+      ],
+      "evidence_hint": "Where could a second duck be hiding from the camera?",
+      "evidence_distractor": "A close-up of the water beside the bird.",
+      "skill": "visuals",
+      "evidence_level": "Intermediate"
     },
     {
       "id": "volcano",
@@ -1025,7 +1075,17 @@
           "detail": "Follow a bright channel downhill. Can you find where a smaller branch splits away?"
         }
       ],
-      "billy_takeaway": "Before sharing a picture, look for its first appearance and the photographer."
+      "billy_takeaway": "Before sharing a picture, look for its first appearance and the photographer.",
+      "evidence": [
+        "Three alerts use this lava photo and all cite the same blog. Which source gives an independent check on a new eruption at Kīlauea?",
+        "New sensor readings from the volcano observatory.",
+        "A local paper quoting all three alerts.",
+        "All three alerts share one source. Fresh instrument readings give you a separate way to check what the volcano is doing."
+      ],
+      "evidence_hint": "Follow each report back to the person or instrument that observed the volcano.",
+      "evidence_distractor": "A translation of the blog on a science site.",
+      "skill": "independent",
+      "evidence_level": "Difficult"
     },
     {
       "id": "rose",
@@ -1071,7 +1131,17 @@
           "detail": "Look where the red petals meet the leaves. Which edges are in focus?"
         }
       ],
-      "billy_takeaway": "The strongest evidence here is the source. Follow the link to see it."
+      "billy_takeaway": "The strongest evidence here is the source. Follow the link to see it.",
+      "evidence": [
+        "A seller says this red rose smells sweet. What can the picture show directly?",
+        "The color of the petals in the photo.",
+        "How strong the scent is.",
+        "A camera records light. To check the scent you would need someone to smell the flower."
+      ],
+      "evidence_hint": "Which of your senses can you use with a photo?",
+      "evidence_distractor": "How long the scent lasts.",
+      "skill": "visuals",
+      "evidence_level": "Easy"
     },
     {
       "id": "turtle",
@@ -1117,7 +1187,17 @@
           "detail": "Follow the rows of scales out to the flipper tip. How do the shapes change?"
         }
       ],
-      "billy_takeaway": "A strange detail can turn up in a real photo, too. Check the original below."
+      "billy_takeaway": "A strange detail can turn up in a real photo, too. Check the original below.",
+      "evidence": [
+        "A post says this sea turtle was released after treatment. What would best confirm the release?",
+        "A rescue center’s release record matching the turtle’s tag.",
+        "A list of species the center treats.",
+        "A tag can link this turtle to a dated release. A species list only tells you which animals the center can treat."
+      ],
+      "evidence_hint": "What could connect one animal to one event?",
+      "evidence_distractor": "Another sea turtle swimming near a beach.",
+      "skill": "sources",
+      "evidence_level": "Intermediate"
     },
     {
       "id": "castle",
@@ -1163,7 +1243,17 @@
           "detail": "Compare the rows of windows on the stepped facade. Do the gaps follow the slope of the roof?"
         }
       ],
-      "billy_takeaway": "What convinced you? Open the source and see who took the photo."
+      "billy_takeaway": "What convinced you? Open the source and see who took the photo.",
+      "evidence": [
+        "In a travel photo the hilltop castle looks as tall as a nearby tree. What would let you compare their real heights?",
+        "Measurements of both heights in meters.",
+        "A count of how many pixels tall each looks.",
+        "Objects at different distances can appear equal in height. Measurements in the same unit let you compare their actual sizes."
+      ],
+      "evidence_hint": "How big would the tree look if you stepped closer to it?",
+      "evidence_distractor": "A brighter copy of the same image.",
+      "skill": "scale",
+      "evidence_level": "Intermediate"
     },
     {
       "id": "train",
@@ -1209,7 +1299,17 @@
           "detail": "Follow the roofline toward the distance. Do the windows get smaller at the same rate?"
         }
       ],
-      "billy_takeaway": "Compare the original with the crop. What did the frame leave out?"
+      "billy_takeaway": "Compare the original with the crop. What did the frame leave out?",
+      "evidence": [
+        "A friend sees this steam train photo and says you can ride it tomorrow. What should you check first?",
+        "The operator’s timetable for tomorrow.",
+        "The number painted on the engine.",
+        "A timetable tells you whether a trip is scheduled for your date. A photograph only shows the train at one moment."
+      ],
+      "evidence_hint": "A train can still exist on a day it stays in the shed.",
+      "evidence_distractor": "The length of the train in the photo.",
+      "skill": "schedules",
+      "evidence_level": "Easy"
     },
     {
       "id": "owl",
@@ -1255,7 +1355,17 @@
           "detail": "Look at the snowy post. How much of each foot can you actually see beneath the feathers?"
         }
       ],
-      "billy_takeaway": "A convincing picture can still be invented. Check the photo record below."
+      "billy_takeaway": "A convincing picture can still be invented. Check the photo record below.",
+      "evidence": [
+        "A school reposts the snowy owl photo today. The caption says “Spotted today.” What would rule that out for this picture?",
+        "An identical copy in last winter’s newsletter.",
+        "A comment saying owls live nearby.",
+        "The same picture in an older newsletter had to exist before today. The school could still have seen a different owl this morning."
+      ],
+      "evidence_hint": "Think about the difference between taking a photo and reposting it.",
+      "evidence_distractor": "An upload time of 8 am today.",
+      "skill": "dates",
+      "evidence_level": "Intermediate"
     },
     {
       "id": "oranges",
@@ -1301,7 +1411,17 @@
           "detail": "Compare the tiny dimples on two patches of peel. Is the texture equally sharp?"
         }
       ],
-      "billy_takeaway": "Before sharing a picture, look for its first appearance and the photographer."
+      "billy_takeaway": "Before sharing a picture, look for its first appearance and the photographer.",
+      "evidence": [
+        "A picture shows 12 orange slices. The caption says they came from six oranges. What information is missing?",
+        "Slices per orange and any slices left out.",
+        "Seed counts for each of the 12 slices.",
+        "Six oranges would fit if each contributed two slices. Other cuts could produce 12 slices from fewer oranges."
+      ],
+      "evidence_hint": "Could one orange give you more than two slices?",
+      "evidence_distractor": "The number of pairs arranged on the plate.",
+      "skill": "units",
+      "evidence_level": "Difficult"
     },
     {
       "id": "beach",
@@ -1347,7 +1467,17 @@
           "detail": "Compare the shadow on the sand with the leaves above it. Can you match a branch to its outline?"
         }
       ],
-      "billy_takeaway": "The strongest evidence here is the source. Follow the link to see it."
+      "billy_takeaway": "The strongest evidence here is the source. Follow the link to see it.",
+      "evidence": [
+        "A postcard calls this beach “Hawaii.” Which place does the original photo title name?",
+        "The Maldives.",
+        "Hawaii.",
+        "The source describes a white beach in the Maldives. Sand and palm trees alone would fit many islands."
+      ],
+      "evidence_hint": "Palm trees grow on many coasts. Read the photographer’s description.",
+      "evidence_distractor": "The Caribbean.",
+      "skill": "places",
+      "evidence_level": "Easy"
     },
     {
       "id": "bison",
@@ -1393,7 +1523,17 @@
           "detail": "Compare the legs on the far side with the nearer ones. How much is hidden by grass?"
         }
       ],
-      "billy_takeaway": "A strange detail can turn up in a real photo, too. Check the original below."
+      "billy_takeaway": "A strange detail can turn up in a real photo, too. Check the original below.",
+      "evidence": [
+        "A park note says “Bison may cross this trail.” An AI pairs it with this photo. Which caption keeps the meaning?",
+        "Bison could cross the trail.",
+        "Bison cross here every morning.",
+        "The note describes a possibility. It gives neither a schedule nor a live sighting."
+      ],
+      "evidence_hint": "How certain is the word “may”?",
+      "evidence_distractor": "Bison are on the trail right now.",
+      "skill": "wording",
+      "evidence_level": "Easy"
     },
     {
       "id": "bicycle",
@@ -1439,7 +1579,17 @@
           "detail": "Pick a line near the hub and trace it toward the rim. What else crosses it?"
         }
       ],
-      "billy_takeaway": "What convinced you? Open the source and see who took the photo."
+      "billy_takeaway": "What convinced you? Open the source and see who took the photo.",
+      "evidence": [
+        "A city posts this bike photo after adding a bike lane. It says the lane doubled cycling. Which study would best test the lane’s effect?",
+        "Compare before and after bike counts on similar streets with and without new lanes.",
+        "Compare rush hour on the new lane with a quiet Sunday on the old street.",
+        "Tracking comparable streets over the same dates helps separate the lane’s effect from shared changes like warmer weather."
+      ],
+      "evidence_hint": "What if more people started riding across the entire city?",
+      "evidence_distractor": "Compare a summer photo with a winter photo of that street.",
+      "skill": "cause",
+      "evidence_level": "Difficult"
     },
     {
       "id": "aurora",
@@ -1485,7 +1635,17 @@
           "detail": "Compare the brightest green patches above and below the horizon. How much detail is lost in the water?"
         }
       ],
-      "billy_takeaway": "Compare the original with the crop. What did the frame leave out?"
+      "billy_takeaway": "Compare the original with the crop. What did the frame leave out?",
+      "evidence": [
+        "A post tags this northern lights photo as Iceland. Where does the original caption place the lights?",
+        "Tromsø, Norway.",
+        "Reykjavík, Iceland.",
+        "The credit names Tromsø in Norway. A new location tag can travel with a repost even when the picture stays the same."
+      ],
+      "evidence_hint": "The green glow can appear in many countries. Which town does the source name?",
+      "evidence_distractor": "Fairbanks, Alaska.",
+      "skill": "places",
+      "evidence_level": "Easy"
     },
     {
       "id": "frog",
@@ -1531,7 +1691,17 @@
           "detail": "See how many toes you can follow to their rounded ends. Where do two toes cross?"
         }
       ],
-      "billy_takeaway": "A convincing picture can still be invented. Check the photo record below."
+      "billy_takeaway": "A convincing picture can still be invented. Check the photo record below.",
+      "evidence": [
+        "An app calls this frog a toad. How could you check its answer?",
+        "Compare visible features with a trusted field guide for the region.",
+        "Ask the same app to label the same file again.",
+        "A field guide gives you traits to compare. If key features are hidden, you may need another view before deciding."
+      ],
+      "evidence_hint": "What reference could help you check the features the app used?",
+      "evidence_distractor": "Pick the animal name with more search results.",
+      "skill": "tests",
+      "evidence_level": "Intermediate"
     },
     {
       "id": "coffee",
@@ -1577,7 +1747,17 @@
           "detail": "Trace the curve of the near rim. Does it follow the surface of the drink?"
         }
       ],
-      "billy_takeaway": "Before sharing a picture, look for its first appearance and the photographer."
+      "billy_takeaway": "Before sharing a picture, look for its first appearance and the photographer.",
+      "evidence": [
+        "A timer starts when the barista pours milk and stops 20 seconds later. A caption says the whole latte took 20 seconds. What can the timer support?",
+        "Only the timed part took 20 seconds.",
+        "The coffee and milk were both ready in 20 seconds.",
+        "Any work done before the pour falls outside the timed interval. The picture of the finished latte cannot fill in that gap."
+      ],
+      "evidence_hint": "When did the clock start compared with grinding the beans?",
+      "evidence_distractor": "The whole drink took exactly 20 seconds.",
+      "skill": "limits",
+      "evidence_level": "Intermediate"
     },
     {
       "id": "colosseum",
@@ -1623,7 +1803,17 @@
           "detail": "Compare the columns at street level. How do their widths change around the curve?"
         }
       ],
-      "billy_takeaway": "The strongest evidence here is the source. Follow the link to see it."
+      "billy_takeaway": "The strongest evidence here is the source. Follow the link to see it.",
+      "evidence": [
+        "A post says the Colosseum has free entry this Sunday. Which source would you check before going?",
+        "The official visitor page for that Sunday.",
+        "A tourist’s photo of the outside.",
+        "The site can publish current ticket rules and special dates. An old visitor may have paid a different price."
+      ],
+      "evidence_hint": "Who sets the admission rules for your visit date?",
+      "evidence_distractor": "A travel diary from three years ago.",
+      "skill": "sources",
+      "evidence_level": "Easy"
     },
     {
       "id": "giraffe",
@@ -1669,7 +1859,17 @@
           "detail": "Pick a patch and follow it toward the edge of the neck. What happens to its shape?"
         }
       ],
-      "billy_takeaway": "A strange detail can turn up in a real photo, too. Check the original below."
+      "billy_takeaway": "A strange detail can turn up in a real photo, too. Check the original below.",
+      "evidence": [
+        "A caption claims this giraffe is exactly five meters tall. Which addition would help measure it from a photo?",
+        "A marked pole standing beside the giraffe.",
+        "A meter stick held next to the camera lens.",
+        "A known scale near the giraffe gives a useful comparison. A ruler near the camera looks much larger than it would beside the animal."
+      ],
+      "evidence_hint": "Imagine moving a ruler toward your eye while the giraffe stays still.",
+      "evidence_distractor": "A larger print with a ruler along the edge.",
+      "skill": "scale",
+      "evidence_level": "Intermediate"
     },
     {
       "id": "grapes",
@@ -1715,7 +1915,17 @@
           "detail": "Pick two grapes near the tip. Which one overlaps the other and which edge gives it away?"
         }
       ],
-      "billy_takeaway": "What convinced you? Open the source and see who took the photo."
+      "billy_takeaway": "What convinced you? Open the source and see who took the photo.",
+      "evidence": [
+        "An ad shows a perfect bunch of grapes from a shipment. Which check best estimates the fraction of damaged bunches?",
+        "Inspect a random sample from across the shipment.",
+        "Inspect every grape in the pictured bunch.",
+        "Sampling across crates gives damaged and undamaged bunches a chance to be counted. One handpicked bunch represents very little of the shipment."
+      ],
+      "evidence_hint": "Could a whole crate of damaged fruit be missing from your sample?",
+      "evidence_distractor": "Inspect the bunches selected for the ad.",
+      "skill": "selection",
+      "evidence_level": "Difficult"
     },
     {
       "id": "geyser",
@@ -1761,7 +1971,17 @@
           "detail": "Trace the line where the trees vanish behind the steam. Can you see any branches through it?"
         }
       ],
-      "billy_takeaway": "Compare the original with the crop. What did the frame leave out?"
+      "billy_takeaway": "Compare the original with the crop. What did the frame leave out?",
+      "evidence": [
+        "A guide claims Old Faithful will erupt at noon today. Where would you look for an updated estimate?",
+        "Today’s park ranger prediction.",
+        "The height of the spray in this photo.",
+        "Park staff publish estimates based on recent activity. Even a fresh prediction can have a window of uncertainty."
+      ],
+      "evidence_hint": "Who watches the geyser and updates visitors?",
+      "evidence_distractor": "A clock on an old souvenir card.",
+      "skill": "sources",
+      "evidence_level": "Easy"
     },
     {
       "id": "bee",
@@ -1807,7 +2027,17 @@
           "detail": "Compare the yellow patch on the leg with the center of the flower. How sharply defined is each?"
         }
       ],
-      "billy_takeaway": "A convincing picture can still be invented. Check the photo record below."
+      "billy_takeaway": "A convincing picture can still be invented. Check the photo record below.",
+      "evidence": [
+        "An AI caption says the bee spent ten minutes on this flower. Which evidence could establish how long it stayed?",
+        "Timed video from landing to takeoff.",
+        "A series of close-ups with no times.",
+        "A single frame captures one instant. The time between arrival and departure gives the length of the visit."
+      ],
+      "evidence_hint": "Which two moments would you need to time a visit?",
+      "evidence_distractor": "The exact time of a single photo.",
+      "skill": "visuals",
+      "evidence_level": "Intermediate"
     },
     {
       "id": "windmill",
@@ -1853,7 +2083,17 @@
           "detail": "Compare the dark shape in the water with the mill above it. Which details disappear?"
         }
       ],
-      "billy_takeaway": "Before sharing a picture, look for its first appearance and the photographer."
+      "billy_takeaway": "Before sharing a picture, look for its first appearance and the photographer.",
+      "evidence": [
+        "Two blogs label this windmill “Amsterdam.” Both copy one travel brochure. The photo credit says Kinderdijk. What would help settle it?",
+        "Check mill and canal positions on both maps.",
+        "Pick the town named by both travel blogs.",
+        "The blogs repeat one label. The pattern of canals and mills gives an independent location check against the source credit."
+      ],
+      "evidence_hint": "Do the blogs offer two observations if they copied one brochure?",
+      "evidence_distractor": "Compare which label has more likes online.",
+      "skill": "independent",
+      "evidence_level": "Difficult"
     },
     {
       "id": "city",
@@ -1899,7 +2139,17 @@
           "detail": "Compare the bottom edge of the buildings with the waterline. What sits between them?"
         }
       ],
-      "billy_takeaway": "The strongest evidence here is the source. Follow the link to see it."
+      "billy_takeaway": "The strongest evidence here is the source. Follow the link to see it.",
+      "evidence": [
+        "A post puts the camera in Midtown Manhattan. The credit says “Midtown Manhattan from One World Trade Center.” Where was the camera?",
+        "At One World Trade Center.",
+        "In the middle of the skyline shown.",
+        "“From” names the viewpoint. Midtown Manhattan is the subject the photographer faced."
+      ],
+      "evidence_hint": "Which word in the credit tells you where the view starts?",
+      "evidence_distractor": "On a boat facing Manhattan.",
+      "skill": "places",
+      "evidence_level": "Intermediate"
     },
     {
       "id": "bear",
@@ -1945,7 +2195,17 @@
           "detail": "Look for the source of each splash. Can you match the spray with a moving paw?"
         }
       ],
-      "billy_takeaway": "A strange detail can turn up in a real photo, too. Check the original below."
+      "billy_takeaway": "A strange detail can turn up in a real photo, too. Check the original below.",
+      "evidence": [
+        "A photo of a bear is posted beside a trail warning. The park archive has the same picture from 2019. What can you conclude?",
+        "Today’s sighting still needs checking.",
+        "The trail must be safe to use today.",
+        "An older bear photo can illustrate a current warning. Check the park’s current notice for conditions before visiting."
+      ],
+      "evidence_hint": "Could a park use an older picture with a new warning?",
+      "evidence_distractor": "The older date disproves the new warning.",
+      "skill": "dates",
+      "evidence_level": "Intermediate"
     },
     {
       "id": "tulips",
@@ -1991,7 +2251,17 @@
           "detail": "Start at a flower and follow its stem downward. Do any leaves cross in front?"
         }
       ],
-      "billy_takeaway": "What convinced you? Open the source and see who took the photo."
+      "billy_takeaway": "What convinced you? Open the source and see who took the photo.",
+      "evidence": [
+        "A gardener gave sunny tulips a new fertilizer and left shaded tulips untreated. The sunny plants grew taller. What makes the result hard to explain?",
+        "Both light and fertilizer changed.",
+        "The gardener measured height in centimeters.",
+        "Extra light could explain some of the growth. Compare similar plants under the same light to isolate the fertilizer’s effect."
+      ],
+      "evidence_hint": "List every difference between the two growing spots.",
+      "evidence_distractor": "The tulips were all the same color.",
+      "skill": "cause",
+      "evidence_level": "Difficult"
     },
     {
       "id": "pyramids",
@@ -2037,7 +2307,17 @@
           "detail": "Compare the contrast of the smallest pyramid with the nearest stones. How might haze affect both?"
         }
       ],
-      "billy_takeaway": "Compare the original with the crop. What did the frame leave out?"
+      "billy_takeaway": "Compare the original with the crop. What did the frame leave out?",
+      "evidence": [
+        "The caption reads “Pyramids of Giza.” Which reference could help you check the layout of the pyramids?",
+        "A map of the Giza site.",
+        "A list of the tallest buildings in Egypt.",
+        "A site map shows how the pyramids line up. You can compare that pattern with the camera angle."
+      ],
+      "evidence_hint": "What would show where each structure stands relative to the others?",
+      "evidence_distractor": "A calendar of Egyptian holidays.",
+      "skill": "places",
+      "evidence_level": "Easy"
     },
     {
       "id": "peacock",
@@ -2083,7 +2363,17 @@
           "detail": "Trace one long pale shaft toward the bird. Can you keep track of it among the crossing lines?"
         }
       ],
-      "billy_takeaway": "A convincing picture can still be invented. Check the photo record below."
+      "billy_takeaway": "A convincing picture can still be invented. Check the photo record below.",
+      "evidence": [
+        "A museum says a peacock “can spread its tail during courtship.” Which AI caption stays closest to that statement?",
+        "A tail display can be part of courtship.",
+        "Every tail display proves courtship.",
+        "The museum describes one possible use of the display. A single image cannot establish this bird’s motive."
+      ],
+      "evidence_hint": "Does “can” tell you the reason for every display?",
+      "evidence_distractor": "Peacocks spread their tails only once a year.",
+      "skill": "wording",
+      "evidence_level": "Easy"
     },
     {
       "id": "plane",
@@ -2129,7 +2419,17 @@
           "detail": "Compare the tiny windows near the front. What happens to the spacing as the body curves?"
         }
       ],
-      "billy_takeaway": "Before sharing a picture, look for its first appearance and the photographer."
+      "billy_takeaway": "Before sharing a picture, look for its first appearance and the photographer.",
+      "evidence": [
+        "A post uses this jet photo to announce a canceled flight. An airline bulletin canceled Flight 80 at 9 am. A 10 am correction says only Flight 81 was canceled. Which claim is supported?",
+        "Only Flight 81 is listed as canceled.",
+        "Both Flight 80 and Flight 81 are canceled.",
+        "The correction replaces 80 with 81. Removing a flight from a cancellation notice does not prove that it departed."
+      ],
+      "evidence_hint": "Does the later notice add a flight or correct the earlier number?",
+      "evidence_distractor": "Flight 80 definitely took off on time.",
+      "skill": "context",
+      "evidence_level": "Difficult"
     },
     {
       "id": "glacier",
@@ -2175,7 +2475,17 @@
           "detail": "Compare the ice wall with the reflection below it. Which features survive the ripples?"
         }
       ],
-      "billy_takeaway": "The strongest evidence here is the source. Follow the link to see it."
+      "billy_takeaway": "The strongest evidence here is the source. Follow the link to see it.",
+      "evidence": [
+        "The original credit describes glacier ice breaking away. Which claim can this single scene support?",
+        "Ice broke away during the scene shown.",
+        "The glacier shrank every year for a century.",
+        "The photo records one event. Long-term change takes measurements from many dates, and a record needs comparisons with earlier events."
+      ],
+      "evidence_hint": "How much time can a single scene cover?",
+      "evidence_distractor": "This was the glacier’s biggest break ever.",
+      "skill": "visuals",
+      "evidence_level": "Intermediate"
     },
     {
       "id": "elephant",
@@ -2221,7 +2531,17 @@
           "detail": "Look where the feet meet the trail. Which foot appears to be carrying the weight?"
         }
       ],
-      "billy_takeaway": "A strange detail can turn up in a real photo, too. Check the original below."
+      "billy_takeaway": "A strange detail can turn up in a real photo, too. Check the original below.",
+      "evidence": [
+        "An AI calls this the oldest elephant in a reserve. What evidence would you need to check that ranking?",
+        "Age records for all the reserve’s elephants.",
+        "Ear measurements for the biggest elephants.",
+        "The oldest elephant has the greatest age in the group. Even an exact age for one elephant leaves the other ages unknown."
+      ],
+      "evidence_hint": "What would you need to know about every animal in the comparison?",
+      "evidence_distractor": "Heights of the elephants in the same herd.",
+      "skill": "sources",
+      "evidence_level": "Intermediate"
     },
     {
       "id": "mushrooms",
@@ -2267,7 +2587,17 @@
           "detail": "Follow the stems into the moss. Where do you see a patch of soil or a shadow?"
         }
       ],
-      "billy_takeaway": "What convinced you? Open the source and see who took the photo."
+      "billy_takeaway": "What convinced you? Open the source and see who took the photo.",
+      "evidence": [
+        "A mushroom app scored 98% on clear studio photos of ten species. A post says it is safe to eat any wild mushroom the app identifies. What did the test establish?",
+        "Its performance on the limited studio set.",
+        "A 98% chance that this mushroom is safe.",
+        "The test leaves out other species and field conditions. Never use a photo or an app alone to decide whether to eat a wild mushroom."
+      ],
+      "evidence_hint": "Compare the range of species and conditions in the test with the forest.",
+      "evidence_distractor": "A guarantee for every species in the forest.",
+      "skill": "conditions",
+      "evidence_level": "Difficult"
     },
     {
       "id": "tower",
@@ -2313,7 +2643,17 @@
           "detail": "Compare the nearest people with those by the tower. How does their height change?"
         }
       ],
-      "billy_takeaway": "Compare the original with the crop. What did the frame leave out?"
+      "billy_takeaway": "Compare the original with the crop. What did the frame leave out?",
+      "evidence": [
+        "A tour ad calls this the view from the top of the Eiffel Tower. What does the source say about the viewpoint?",
+        "A view from Pont de Grenelle.",
+        "A view from the tower’s top floor.",
+        "The source places the camera at Pont de Grenelle. The tower itself is the subject of the view."
+      ],
+      "evidence_hint": "Look at the words following “from” in the photo title.",
+      "evidence_distractor": "A view from the tower lift.",
+      "skill": "places",
+      "evidence_level": "Easy"
     },
     {
       "id": "squirrel",
@@ -2359,7 +2699,17 @@
           "detail": "Look under the back feet. Can you see the toes wrap around the rough surface?"
         }
       ],
-      "billy_takeaway": "A convincing picture can still be invented. Check the photo record below."
+      "billy_takeaway": "A convincing picture can still be invented. Check the photo record below.",
+      "evidence": [
+        "A trail camera saved 18 pictures, each showing one squirrel. Why might those photos show fewer than 18 different squirrels?",
+        "One squirrel could trigger several photos.",
+        "The camera might also save photos at night.",
+        "The camera counts images. You would need a way to recognize repeat visitors to count individual animals."
+      ],
+      "evidence_hint": "What happens if a squirrel walks past the camera twice?",
+      "evidence_distractor": "More squirrels could be outside the frame.",
+      "skill": "units",
+      "evidence_level": "Intermediate"
     },
     {
       "id": "guitar",
@@ -2405,7 +2755,17 @@
           "detail": "Follow the strings toward the end of the neck. Can you match each one to a peg?"
         }
       ],
-      "billy_takeaway": "Before sharing a picture, look for its first appearance and the photographer."
+      "billy_takeaway": "Before sharing a picture, look for its first appearance and the photographer.",
+      "evidence": [
+        "A seller says this guitar is louder than another. Which test best isolates the effect of the guitar?",
+        "Play the same note with equal force at the same distance from the microphone.",
+        "Use equal force but move the microphone closer for one guitar.",
+        "Plucking force and microphone distance affect the reading. Keeping them steady makes the difference between guitars easier to judge."
+      ],
+      "evidence_hint": "Which changes could make the same guitar sound louder to a microphone?",
+      "evidence_distractor": "Use the same microphone but pluck one guitar harder.",
+      "skill": "tests",
+      "evidence_level": "Difficult"
     },
     {
       "id": "reef",
@@ -2451,7 +2811,17 @@
           "detail": "Pick a branch near the bottom. Can you follow it through the tangle to a tip?"
         }
       ],
-      "billy_takeaway": "The strongest evidence here is the source. Follow the link to see it."
+      "billy_takeaway": "The strongest evidence here is the source. Follow the link to see it.",
+      "evidence": [
+        "A post places this reef in the Caribbean. Which location appears in the original sanctuary credit?",
+        "American Samoa.",
+        "The coast of Jamaica.",
+        "The source names the National Marine Sanctuary of American Samoa, in the Pacific. Similar fish colors can appear in many seas."
+      ],
+      "evidence_hint": "Look up the name of the sanctuary attached to the photograph.",
+      "evidence_distractor": "The coast of Barbados.",
+      "skill": "places",
+      "evidence_level": "Easy"
     },
     {
       "id": "flamingo",
@@ -2497,7 +2867,17 @@
           "detail": "Follow each leg down toward the water. Where do the reflections begin?"
         }
       ],
-      "billy_takeaway": "A strange detail can turn up in a real photo, too. Check the original below."
+      "billy_takeaway": "A strange detail can turn up in a real photo, too. Check the original below.",
+      "evidence": [
+        "A photographer shares only the brightest pink flamingos. Can the photos tell you the flock’s usual color?",
+        "No. Paler birds were left out of the selection.",
+        "Yes. The brightest bird sets the average.",
+        "Picking birds by color skews the sample. A view that includes a cross section of the flock would give a fairer picture."
+      ],
+      "evidence_hint": "What happened to birds that failed the photographer’s color test?",
+      "evidence_distractor": "Yes, if the pictures are high resolution.",
+      "skill": "selection",
+      "evidence_level": "Intermediate"
     },
     {
       "id": "pumpkins",
@@ -2543,7 +2923,17 @@
           "detail": "Follow one straw toward the fruit. Does it pass underneath or bend around it?"
         }
       ],
-      "billy_takeaway": "What convinced you? Open the source and see who took the photo."
+      "billy_takeaway": "What convinced you? Open the source and see who took the photo.",
+      "evidence": [
+        "A farm sold 15 pumpkins this morning and 20 this afternoon. A post calls that a 25% increase. How should you check it?",
+        "Divide the gain of 5 by the original 15.",
+        "Divide the gain of 5 by the final 20.",
+        "Sales rose by 5 from a base of 15. That is one third, or about 33%. Dividing by 20 measures the gain as a share of the final total."
+      ],
+      "evidence_hint": "Which number was the starting point for the increase?",
+      "evidence_distractor": "Divide the gain of 5 by the combined 35.",
+      "skill": "percentages",
+      "evidence_level": "Difficult"
     },
     {
       "id": "liberty",
@@ -2589,7 +2979,17 @@
           "detail": "Follow the courses of stone around the pedestal. Do their edges line up across the steps?"
         }
       ],
-      "billy_takeaway": "Compare the original with the crop. What did the frame leave out?"
+      "billy_takeaway": "Compare the original with the crop. What did the frame leave out?",
+      "evidence": [
+        "A post says the Statue of Liberty’s crown is closed today. Where can you check before booking?",
+        "The park’s current alerts and ticket notices.",
+        "The color of the statue in the picture.",
+        "The park can update access notices when conditions change. A photo of the exterior gives no current ticket information."
+      ],
+      "evidence_hint": "Who can announce changes to visitor access?",
+      "evidence_distractor": "A postcard printed last year.",
+      "skill": "sources",
+      "evidence_level": "Easy"
     },
     {
       "id": "horse",
@@ -2635,7 +3035,17 @@
           "detail": "Imagine the rails continuing behind the horse. Would the two ends line up?"
         }
       ],
-      "billy_takeaway": "A convincing picture can still be invented. Check the photo record below."
+      "billy_takeaway": "A convincing picture can still be invented. Check the photo record below.",
+      "evidence": [
+        "A post tags this beach horse as being on Assateague Island. The source says Cumberland Island. What would be a good next check?",
+        "Check the location notes against coastal maps.",
+        "Match sand colors with a postcard of one island.",
+        "Horses can appear on different islands. A matching location record and recognizable shoreline provide a way to check the conflicting labels."
+      ],
+      "evidence_hint": "Which record could tie one photographer’s view to a particular shore?",
+      "evidence_distractor": "Pick the island with more wild horse photos.",
+      "skill": "places",
+      "evidence_level": "Intermediate"
     },
     {
       "id": "berries",
@@ -2681,7 +3091,17 @@
           "detail": "Pick a leaf and trace it back to the berry it belongs to. Is that berry in front or behind?"
         }
       ],
-      "billy_takeaway": "Before sharing a picture, look for its first appearance and the photographer."
+      "billy_takeaway": "Before sharing a picture, look for its first appearance and the photographer.",
+      "evidence": [
+        "A sign beside these strawberries reads “$3 per box with a membership card, limit two discounted boxes.” Which claim keeps both rules?",
+        "Members can get up to two boxes at $3 each.",
+        "Anyone can buy two boxes for $3 each.",
+        "The card limits who gets the price. The two-box cap limits how far the offer extends, even for members."
+      ],
+      "evidence_hint": "Check who qualifies and how many boxes qualify.",
+      "evidence_distractor": "Members get every box for $3.",
+      "skill": "limits",
+      "evidence_level": "Intermediate"
     },
     {
       "id": "redwoods",
@@ -2727,7 +3147,17 @@
           "detail": "Look at the patches of light near the ground. Where might sunlight get through the canopy?"
         }
       ],
-      "billy_takeaway": "The strongest evidence here is the source. Follow the link to see it."
+      "billy_takeaway": "The strongest evidence here is the source. Follow the link to see it.",
+      "evidence": [
+        "A post says the tallest redwood here is 80 meters high. What could verify its height?",
+        "A survey entry for this exact tree.",
+        "The length of its shadow without a scale.",
+        "A survey can pair a tree identifier with a measured height. The frame can make a tree look tall without giving a scale."
+      ],
+      "evidence_hint": "Look for a record that links a measurement to one particular tree.",
+      "evidence_distractor": "An average height for all trees in the park.",
+      "skill": "scale",
+      "evidence_level": "Easy"
     },
     {
       "id": "monarch",
@@ -2773,7 +3203,17 @@
           "detail": "Trace both antennae back to the head. A fine line can vanish against a busy background."
         }
       ],
-      "billy_takeaway": "Details can fool you. Check the original photo below."
+      "billy_takeaway": "Details can fool you. Check the original photo below.",
+      "evidence": [
+        "A butterfly tracker lists “observed September 4, uploaded September 10.” Which date belongs on a migration map of sightings?",
+        "September 4.",
+        "September 10.",
+        "The observation records when someone saw the monarch. The six-day delay tells you when the record reached the website."
+      ],
+      "evidence_hint": "Which event put the butterfly in that place?",
+      "evidence_distractor": "September 7, halfway between.",
+      "skill": "dates",
+      "evidence_level": "Intermediate"
     },
     {
       "id": "sailboat",
@@ -2819,7 +3259,17 @@
           "detail": "Trace the edge of the small sail. Can you work out how it connects to the boat?"
         }
       ],
-      "billy_takeaway": "Details can fool you. Check the original photo below."
+      "billy_takeaway": "Details can fool you. Check the original photo below.",
+      "evidence": [
+        "A boat sailed 12 km in its first two hours. A caption promises another 18 km in three hours. What must stay true for that estimate to work?",
+        "Its average speed stays at 6 km per hour.",
+        "It keeps the same number of sails.",
+        "The first leg averaged 6 km per hour. Three more hours at that speed gives 18 km, but changing wind could change the result."
+      ],
+      "evidence_hint": "What hidden assumption connects the distance already sailed with the distance ahead?",
+      "evidence_distractor": "The next photo is taken three hours later.",
+      "skill": "projection",
+      "evidence_level": "Difficult"
     },
     {
       "id": "apples",
@@ -2865,7 +3315,17 @@
           "detail": "Compare the highlights on neighboring apples. Could the same light make both?"
         }
       ],
-      "billy_takeaway": "Details can fool you. Check the original photo below."
+      "billy_takeaway": "Details can fool you. Check the original photo below.",
+      "evidence": [
+        "An ad calls these apples “picked this morning.” What can you check just by looking at the picture?",
+        "The color of the visible apples.",
+        "The hour the apples were picked.",
+        "The photograph shows the skin color. A harvest date would need a record from the grower."
+      ],
+      "evidence_hint": "Which detail can you point to on the screen?",
+      "evidence_distractor": "How long they spent in storage.",
+      "skill": "visuals",
+      "evidence_level": "Easy"
     },
     {
       "id": "waterfall",
@@ -2911,7 +3371,17 @@
           "detail": "Compare the green patches on different rocks. Do you see the same shape twice?"
         }
       ],
-      "billy_takeaway": "Details can fool you. Check the original photo below."
+      "billy_takeaway": "Details can fool you. Check the original photo below.",
+      "evidence": [
+        "A visitor says this waterfall always flows this strongly. Which set of photos would best test “always”?",
+        "One viewpoint across seasons and years.",
+        "One image per second for a full minute.",
+        "Sampling different seasons gives low water a chance to show up. A single low-flow example could disprove “always.”"
+      ],
+      "evidence_hint": "Which conditions could change the amount of water in the river?",
+      "evidence_distractor": "Wide and close views from a single visit.",
+      "skill": "conditions",
+      "evidence_level": "Difficult"
     },
     {
       "id": "balloons",
@@ -2957,7 +3427,17 @@
           "detail": "Compare the smaller balloons. Which parts disappear as they recede?"
         }
       ],
-      "billy_takeaway": "Details can fool you. Check the original photo below."
+      "billy_takeaway": "Details can fool you. Check the original photo below.",
+      "evidence": [
+        "A festival posts 24 balloon photos, exactly three per flight. Some balloons flew twice. How many flights do the photos cover?",
+        "Eight flights.",
+        "Twelve flights.",
+        "Dividing 24 by 3 gives eight flights. A balloon that flew twice contributes two flights to that total."
+      ],
+      "evidence_hint": "What does one group of three pictures represent?",
+      "evidence_distractor": "Twenty-four flights.",
+      "skill": "units",
+      "evidence_level": "Intermediate"
     },
     {
       "id": "eagle",
@@ -3003,7 +3483,17 @@
           "detail": "Compare the edges of the white and brown feathers. Do the layers overlap naturally?"
         }
       ],
-      "billy_takeaway": "Details can fool you. Check the original photo below."
+      "billy_takeaway": "Details can fool you. Check the original photo below.",
+      "evidence": [
+        "A caption says this bald eagle wears a tracking band. Which evidence would help check for a band?",
+        "A clear original view of both legs.",
+        "A sharp close-up of the eagle’s beak.",
+        "A clear view of the legs could reveal a band. If feathers hide the spot, the photo may leave the question open."
+      ],
+      "evidence_hint": "Where would the band actually be attached?",
+      "evidence_distractor": "A map of where eagles live.",
+      "skill": "sources",
+      "evidence_level": "Easy"
     },
     {
       "id": "barn",
@@ -3049,7 +3539,17 @@
           "detail": "Look for a hinge or a latch. Could you tell how this door opens from the image?"
         }
       ],
-      "billy_takeaway": "Details can fool you. Check the original photo below."
+      "billy_takeaway": "Details can fool you. Check the original photo below.",
+      "evidence": [
+        "A farm archive says “Barn built in 1890. Image digitized in 2010.” When was the barn photographed?",
+        "Neither date tells us.",
+        "When it was built in 1890.",
+        "Construction dates the building. Digitizing dates the conversion to a file. A photo record would have to give the camera date separately."
+      ],
+      "evidence_hint": "Which event does each date actually describe?",
+      "evidence_distractor": "When it was scanned in 2010.",
+      "skill": "dates",
+      "evidence_level": "Intermediate"
     },
     {
       "id": "moon",
@@ -3095,7 +3595,17 @@
           "detail": "Look for fine streaks around the craters. Compression can obscure small details."
         }
       ],
-      "billy_takeaway": "Details can fool you. Check the original photo below."
+      "billy_takeaway": "Details can fool you. Check the original photo below.",
+      "evidence": [
+        "The Moon fills twice as much of one photo as another. A caption says it moved twice as close. What should you check first?",
+        "Whether the zoom and cropping match.",
+        "Whether both photos have dark skies.",
+        "Zooming in or cutting away the sky can enlarge the Moon in the frame. Apparent size alone cannot establish the change in distance."
+      ],
+      "evidence_hint": "Could an editor make the Moon look larger without moving the camera?",
+      "evidence_distractor": "Whether the files have similar names.",
+      "skill": "scale",
+      "evidence_level": "Difficult"
     },
     {
       "id": "zebra",
@@ -3141,7 +3651,17 @@
           "detail": "Trace the legs from the body into the grass. Which ones are hidden?"
         }
       ],
-      "billy_takeaway": "Details can fool you. Check the original photo below."
+      "billy_takeaway": "Details can fool you. Check the original photo below.",
+      "evidence": [
+        "A photographer took ten photos of the same three zebras. How many different zebras are documented?",
+        "Three.",
+        "Ten.",
+        "The three animals appear repeatedly. Counting each appearance would count the same zebras over and over."
+      ],
+      "evidence_hint": "Imagine matching each zebra’s stripe pattern from shot to shot.",
+      "evidence_distractor": "Thirty.",
+      "skill": "units",
+      "evidence_level": "Easy"
     },
     {
       "id": "lighthouse",
@@ -3187,7 +3707,17 @@
           "detail": "Look at the narrow strip where water meets rock. What direction is the light coming from?"
         }
       ],
-      "billy_takeaway": "Details can fool you. Check the original photo below."
+      "billy_takeaway": "Details can fool you. Check the original photo below.",
+      "evidence": [
+        "Two towns claim the lighthouse in this photo. Which combination would help identify the right one?",
+        "The tower shape and the position of nearby buildings on a coastal chart.",
+        "The number of clouds and the direction the wind is blowing.",
+        "Buildings and coastline tend to stay in place. Their arrangement can help verify the credit naming Portland Head Light in Maine."
+      ],
+      "evidence_hint": "Which features could you still match next month?",
+      "evidence_distractor": "The number of boats and the size of the waves.",
+      "skill": "places",
+      "evidence_level": "Intermediate"
     },
     {
       "id": "bananas",
@@ -3233,7 +3763,17 @@
           "detail": "Trace the outline of one banana behind another. Does it come out where you expect?"
         }
       ],
-      "billy_takeaway": "Details can fool you. Check the original photo below."
+      "billy_takeaway": "Details can fool you. Check the original photo below.",
+      "evidence": [
+        "A fruit stand has four bunches like the one shown. A caption says “Six bananas in this bunch, so there are 24 in all.” What should you verify before using that total?",
+        "The other three bunches have 18 bananas combined.",
+        "At least one other bunch has six bananas.",
+        "The first bunch accounts for 6 of 24. The other three must supply 18 in total, even if their individual sizes vary."
+      ],
+      "evidence_hint": "Subtract the number already counted from the proposed total.",
+      "evidence_distractor": "All four bunches are the same color.",
+      "skill": "groups",
+      "evidence_level": "Difficult"
     },
     {
       "id": "mountain",
@@ -3279,7 +3819,17 @@
           "detail": "Compare the silhouettes of the near trees with the more distant ridges."
         }
       ],
-      "billy_takeaway": "Details can fool you. Check the original photo below."
+      "billy_takeaway": "Details can fool you. Check the original photo below.",
+      "evidence": [
+        "An AI labels the snowy peak Mount Everest. Which name appears in the original photo title?",
+        "Mount Rainier.",
+        "Mount Everest.",
+        "The photo credit identifies Mount Rainier. Snow on a summit is common to many mountains."
+      ],
+      "evidence_hint": "Check the title of the original view from Inspiration Point.",
+      "evidence_distractor": "Mount Fuji.",
+      "skill": "places",
+      "evidence_level": "Easy"
     },
     {
       "id": "penguins",
@@ -3325,7 +3875,17 @@
           "detail": "Look for contact shadows where the birds stand on the stones."
         }
       ],
-      "billy_takeaway": "Details can fool you. Check the original photo below."
+      "billy_takeaway": "Details can fool you. Check the original photo below.",
+      "evidence": [
+        "A cropped colony photo shows mostly adult penguins. What would help check whether most of the entire colony are adults?",
+        "Count adults and chicks across the whole colony on the same day.",
+        "Count only the adult penguins in several crops of the same section.",
+        "The crop might exclude groups of chicks. Counting across the colony fixes that gap and gives a total to compare with the adult count."
+      ],
+      "evidence_hint": "Which penguins never had a chance to appear in the crop?",
+      "evidence_distractor": "Zoom in on the biggest penguin.",
+      "skill": "selection",
+      "evidence_level": "Intermediate"
     },
     {
       "id": "bus",
@@ -3371,7 +3931,17 @@
           "detail": "Compare the headlights and the front panel. Can you read any of the signs?"
         }
       ],
-      "billy_takeaway": "Details can fool you. Check the original photo below."
+      "billy_takeaway": "Details can fool you. Check the original photo below.",
+      "evidence": [
+        "A bus sign says “Every 10 minutes until 6 pm, then every 30 minutes.” A bus leaves at 6 pm. Under this schedule, when is the next one?",
+        "6:30 pm.",
+        "6:10 pm.",
+        "The next trip falls in the half-hour service period. Adding 30 minutes to 6 pm gives 6:30 pm."
+      ],
+      "evidence_hint": "Which interval applies to the time after the 6 pm departure?",
+      "evidence_distractor": "6:20 pm.",
+      "skill": "schedules",
+      "evidence_level": "Intermediate"
     },
     {
       "id": "sunflower",
@@ -3417,7 +3987,17 @@
           "detail": "Look behind the lower petals. Can you tell which leaves attach to this stem?"
         }
       ],
-      "billy_takeaway": "Details can fool you. Check the original photo below."
+      "billy_takeaway": "Details can fool you. Check the original photo below.",
+      "evidence": [
+        "A caption says this sunflower attracted 100 bees today. What does the picture alone show?",
+        "A bee visited the flower.",
+        "Exactly 100 bees visited.",
+        "The image shows a bee on the sunflower. A full-day count would require monitoring visits over time."
+      ],
+      "evidence_hint": "Think about how many moments the camera recorded.",
+      "evidence_distractor": "The same bee returned 100 times.",
+      "skill": "visuals",
+      "evidence_level": "Easy"
     },
     {
       "id": "dunes",
@@ -3463,7 +4043,17 @@
           "detail": "Compare the spacing of the ripples as they recede. Does any pattern repeat exactly?"
         }
       ],
-      "billy_takeaway": "Details can fool you. Check the original photo below."
+      "billy_takeaway": "Details can fool you. Check the original photo below.",
+      "evidence": [
+        "An AI travel post labels these dunes “Egypt.” The original credit names Merzouga, Morocco. Which check could resolve the conflict?",
+        "Check the original location notes on a map.",
+        "Match sand color to an Egyptian postcard.",
+        "The original location notes can link this image to a mapped place. Many deserts share similar colors and shapes."
+      ],
+      "evidence_hint": "Similar landscapes can cross borders. Which record is closest to the camera?",
+      "evidence_distractor": "Trust the place named in the latest repost.",
+      "skill": "places",
+      "evidence_level": "Intermediate"
     },
     {
       "id": "cat",
@@ -3517,7 +4107,9 @@
         "The same photo was uploaded to Wikimedia Commons on June 1, 2021. That rules out the later date, but tells us nothing about the sender’s intentions."
       ],
       "evidence_hint": "Which date would make the caption impossible?",
-      "evidence_distractor": "The post has no location tag."
+      "evidence_distractor": "The post has no location tag.",
+      "skill": "dates",
+      "evidence_level": "Easy"
     }
   ]
 }

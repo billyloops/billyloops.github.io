@@ -16,6 +16,20 @@ function expectedAnswer(round, question) {
   return 'Trace the original caption and compare landmarks.';
 }
 
+test('each photo has its own prompt, hint, explanation, skill and difficulty', () => {
+  const photos = rounds.filter(r=>r.type === 'real_or_ai');
+  const levels = new Set(['Easy','Intermediate','Difficult']);
+  for (const r of photos) {
+    assert.equal(createEvidenceCheck(r).source, r, r.id);
+    assert.ok(levels.has(r.evidence_level), r.id);
+    assert.ok(r.skill && r.evidence_hint && r.evidence_distractor, r.id);
+  }
+  for (const get of [r=>r.evidence[0], r=>r.evidence[3], r=>r.evidence_hint]) {
+    assert.equal(new Set(photos.map(get)).size, photos.length);
+  }
+  for (const level of levels) assert.ok(photos.filter(r=>r.evidence_level === level).length >= 15);
+});
+
 test('all daily, practice and fallback checks have three distinct, stable choices and one answer', () => {
   for (const round of rounds) {
     const {question, choices} = createEvidenceCheck(round);
