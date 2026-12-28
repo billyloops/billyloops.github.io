@@ -1,6 +1,6 @@
 // Count each step once per game and local date, across the home and standalone
 // routes. Do not use the streak as an analytics history or identity.
-import { dailyGames, dailySteps, layouts, returnOffsets } from './engagement-schema.js?v=thirty1';
+import { dailyGames, dailySteps, layouts, returnOffsets } from './engagement-schema.js?v=arcade1';
 
 export const DAILY_KEY = 'billyloops.daily.stats.v1';
 const MS_DAY = 86400000;

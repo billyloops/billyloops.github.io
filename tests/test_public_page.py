@@ -52,7 +52,12 @@ class PublicPageTests(unittest.TestCase):
         paths = ["real-or-ai", "hallucination-hunter", "practice", "spot-the-scam", "briefing", "play-the-news", "teachers"]
         urls = [HOME + path + "/" for path in paths]
         self.assertEqual([n.text for n in sitemap.findall(".//{*}loc")],
-                         [HOME, wingman, HOME + "games/loophole-bot/", HOME + "games/neural-racing/", *urls])
+                         [HOME, wingman, HOME + "games/loophole-bot/", HOME + "games/fix-the-prompt/", HOME + "games/neural-racing/", *urls])
+        prompt = Page()
+        prompt.feed((ROOT / "games/fix-the-prompt/index.html").read_text(encoding="utf-8"))
+        self.assertEqual([a["href"] for t, a in prompt.tags if t == "link" and a.get("rel") == "canonical"],
+                         [HOME + "games/fix-the-prompt/"])
+        self.assertFalse(any("noindex" in a.get("content", "") for t, a in prompt.tags if t == "meta"))
         for path, url in zip(paths, urls):
             page = Page()
             page.feed((ROOT / path / "index.html").read_text(encoding="utf-8"))

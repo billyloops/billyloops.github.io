@@ -203,3 +203,122 @@ test('the two game pages attribute the same bundle to distinct sources',()=>{
   assert.match(view,/3 clicks/);
   assert.match(view,/From Neural Racing.*>1</);
 });
+
+function featuredGame({path='/games/loophole-bot/',hash='#featured',search='',referrer='https://billyloops.com/'}={}) {
+  const env=browser();
+  env.location={origin:'https://billyloops.com',pathname:path,hash,search};
+  env.document={referrer};
+  env.history={replaceState(state,title,url){
+    assert.equal(url,path);
+    env.location.hash='';
+  }};
+  return env;
+}
+test('the featured card counts one actual prediction per referral, separate from the trial',()=>{
+  for (const width of [390,1240]) {
+    const env=featuredGame({referrer:'https://billyloops.com/index.html?test=1'});
+    env.innerWidth=width;
+    const c=counter(env,endpoint);
+    assert.equal(env.location.hash,'');
+    c.setMode('share');
+    c.track('lesson','loophole','choicestart');
+    assert.deepEqual(env.sent,[]);
+    c.track('lesson','loophole','begin');
+    c.track('lesson','loophole','finish');
+    c.track('lesson','loophole','begin');
+    counter(env,endpoint).track('lesson','loophole','begin');
+    const layout=width<760?'compact':'wide';
+    const emitted=env.sent.map(([,options])=>options.body);
+    assert.deepEqual(emitted,['lesson/loophole/begin','launch/loophole','lesson/loophole/finish',
+      'lesson/loophole/begin','lesson/loophole/begin'].map(code=>layout+'/'+code));
+    assert.equal(summarize(c.snapshot().days)('launch/loophole'),1);
+    assert.match(renderStats(c.snapshot().days),/From the featured challenge/);
+  }
+});
+test('homepage credit excludes direct, external, QA and other links',()=>{
+  for(const options of [{hash:''},{hash:'#tutorial'},{search:'?mode=choice'},{search:'?mode=guided'},
+    {referrer:''},{referrer:'https://other.example/'},{referrer:'https://billyloops.com/teachers/'},{path:'/'}]){
+    const env=featuredGame(options),c=counter(env,endpoint);
+    c.setMode('share');
+    c.track('lesson','loophole','begin');
+    assert.equal(summarize(c.snapshot().days)('launch/loophole'),0);
+  }
+});
+test('private, blocked or local predictions never send or backfill a featured launch',()=>{
+  for (const mode of ['local','preview','gpc','dnt','off']) {
+    const env=featuredGame(),c=counter(env,mode==='preview'?'':endpoint);
+    if(mode==='off')c.setMode('off');
+    if(mode==='gpc')env.navigator.globalPrivacyControl=true;
+    if(mode==='dnt')env.navigator.doNotTrack='1';
+    c.track('lesson','loophole','begin');
+    assert.equal(summarize(c.snapshot().days)('launch/loophole'),['local','preview'].includes(mode)?1:0);
+    assert.deepEqual(env.sent,[]);
+    env.navigator={};c.setMode('share');
+    c.track('lesson','loophole','begin');
+    assert.ok(!env.sent.some(([,options])=>options.body.endsWith('/launch/loophole')));
+  }
+});
+
+test('each game credits one featured start, never a page load or replay',()=>{
+  for (const [game, path] of [['loophole','/games/loophole-bot/'],['prompt','/games/fix-the-prompt/']]){
+    const env=featuredGame({path});
+    const c=counter(env,endpoint);
+    assert.equal(env.location.hash,'');
+    assert.equal(summarize(c.snapshot().days)('arcade'),0);
+    c.setMode('share');
+    for (const action of ['start','retry','finish','start','replay']) c.track('arcade',game,action);
+    counter(env,endpoint).track('arcade',game,'start');
+    const sum=summarize(c.snapshot().days);
+    assert.equal(sum('arcade/'+game+'/start'),3);
+    assert.equal(sum('arcade/'+game+'/home'),1);
+    assert.equal(sum('bottrial'),0);
+    assert.deepEqual(env.sent.map(([,o])=>o.body),
+      ['start','home','retry','finish','start','replay','start'].map(a=>'compact/arcade/'+game+'/'+a));
+  }
+});
+
+test('game starts from unrelated links, changed consent or disabled tracking cannot earn featured credit later',()=>{
+  for (const [game, path] of [['loophole','/games/loophole-bot/'],['prompt','/games/fix-the-prompt/']]){
+    for (const settings of [{hash:''},{search:'?mode=guided'},{referrer:''},
+        {referrer:'https://elsewhere.example/'},{referrer:'https://billyloops.com/practice/'}]) {
+      const c=counter(featuredGame({path,...settings}),'');
+      c.track('arcade',game,'start');
+      assert.equal(summarize(c.snapshot().days)('arcade/'+game+'/home'),0);
+    }
+    for(const mode of ['local','off','dnt','gpc']){
+      const env=featuredGame({path}),c=counter(env,endpoint);
+      if(mode==='off')c.setMode('off');
+      if(mode==='dnt')env.navigator.doNotTrack='1';
+      if(mode==='gpc')env.navigator.globalPrivacyControl=true;
+      c.track('arcade',game,'start');
+      assert.deepEqual(env.sent,[]);
+      env.navigator={};
+      c.setMode('share');
+      c.track('arcade',game,'start');
+      assert.deepEqual(env.sent.map(([,o])=>o.body),['compact/arcade/'+game+'/start']);
+      assert.equal(summarize(c.snapshot().days)('arcade/'+game+'/home'),mode==='local'?1:0);
+    }
+  }
+});
+
+test('both cards link to the featured games, share one local stats panel and preserve layout filters',()=>{
+  const html=readFileSync(new URL('../index.html', import.meta.url),'utf8');
+  assert.match(html,/id="featured-game"/);
+  for (const path of ['loophole-bot','fix-the-prompt']) {
+    assert.ok(html.includes('href="games/'+path+'/#featured"'));
+    const game=readFileSync(new URL('../games/'+path+'/index.html',import.meta.url),'utf8');
+    assert.match(game,/href="..\/..\/#featured-game"/);
+  }
+  const env=featuredGame({path:'/games/fix-the-prompt/'}),c=counter(env,'');
+  c.setMode('share');
+  for (const action of ['start','finish','copymovie','copycozy']) c.track('arcade','prompt',action);
+  env.innerWidth=1300;
+  c.track('arcade','loophole','start');
+  assert.deepEqual(env.sent,[]);
+  const {days}=c.snapshot();
+  for(const [key,counts] of [['all',[1,1]],['compact',[0,1]],['wide',[1,0]]]){
+    const panel=renderStats(days,key,'arcade');
+    assert.ok(panel.includes('Starts</th><td>'+counts[0]+'</td><td>'+counts[1]+'</td>'));
+    assert.ok(panel.includes('Prompt copies</th><td>—</td><td>'+(2*counts[1])+'</td>'));
+  }
+});

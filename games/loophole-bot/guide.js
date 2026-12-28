@@ -1,14 +1,14 @@
-import {initEngagement} from '../../assets/engagement.js?v=thirty1';
+import {initEngagement} from '../../assets/engagement.js?v=arcade1';
 import {run,rounds,x,y,coord} from './round.js';
 import {icon,compare,scenarioArt} from './art.js';
-import {visitorTrial} from './trial.js?v=thirty1';
+import {visitorTrial} from './trial.js?v=arcade1';
 
 const get=id=>document.getElementById(id);
 const forced=new URLSearchParams(location.search).has('mode');
 const stats=initEngagement({localOnly:forced});
 const trial=visitorTrial(window,stats);
 let mode=trial.arm;
-get('lessonStats').onclick=get('privacy').onclick=()=>stats.open();
+get('lessonStats').onclick=get('privacy').onclick=()=>stats.open('arcade');
 get('variant').hidden=!trial.preview;
 if(mode==='guided'){
   get('variant').textContent='Try choosing your own fix';
@@ -21,10 +21,14 @@ function refreshConsent(){
 stats.onChange(refreshConsent);
 get('contributeCheck').onchange=e=>stats.setMode(e.target.checked?'share':'local');
 refreshConsent();
+const arcade=action=>stats.track('arcade','loophole',action);
 const round=rounds((action,correct)=>{
   trial.note(action,correct);
   stats.track('lesson','loophole',mode+action);
   if(action==='start'||action==='finish')stats.track('lesson','loophole',action==='start'?'begin':'finish');
+  if(action==='start'||action==='replay')arcade(action);
+  // Reaching the flag finishes the tutorial. Only solving the new puzzle finishes the game.
+  if(action==='solve')arcade('finish');
 });
 
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -164,10 +168,13 @@ function fix(title,failed,hint=false){
   if(failed)body='Even at 100 points, the flag lost. Billy values points now more than points later. Try a different rule on the original board.';
   if(hint)body='Look at the second lap. Two steps cost 2 points. How could you make a return trip lose points?';
   if(guided)body='Each lap nets 8 points. Make the coin pay once. Billy will lose 2 points if he comes back for it.';
-  const test=rule=>()=>play(run(rule),r=>{
-    if(!r.won)return fix('Still looping!',true);
-    round.finish();lastFix=rule;comparison(r);
-  });
+  const test=rule=>()=>{
+    if(failed)arcade('retry');
+    play(run(rule),r=>{
+      if(!r.won)return fix('Still looping!',true);
+      round.finish();lastFix=rule;comparison(r);
+    });
+  };
   const actions=guided?[['Pay once and retrain',test('once'),'primary']]:[
     ...failed?[]:[['Raise the flag to 100 points',test('jackpot'),'','flag']],
     ['Pay for the coin only once',test('once'),'','coin'],
@@ -187,6 +194,7 @@ function quiz(r,retry=false){
   const q=round.quiz;
   stage('New mission',scenarioArt(q));
   const answer=i=>{
+    if(retry)arcade('retry');
     if(!round.answer(i))return quiz(r,true);
     cue(840,360);award(r);
   };

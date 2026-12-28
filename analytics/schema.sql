@@ -175,3 +175,26 @@ SELECT audience, views, first_answers,
   pending_first_finishes, browser_days,
   photo_views, photo_answers, photo_checks, claim_views, claim_answers, claim_checks
 FROM totals ORDER BY audience;
+
+-- One row per UTC day, layout and game. Copies apply only to Fix the Prompt.
+CREATE VIEW IF NOT EXISTS arcade_daily AS
+WITH layouts(layout) AS (VALUES ('compact'),('wide')),
+games(game) AS (VALUES ('loophole'),('prompt')),
+actions(action) AS (VALUES ('start'),('finish'),('retry'),('replay'),('home'),('copycozy'),('copymovie')),
+counts AS (
+  SELECT calendar.day, layout, game, action, coalesce(daily.n,0) AS n
+  FROM (SELECT day FROM owner_daily) calendar
+  CROSS JOIN layouts CROSS JOIN games CROSS JOIN actions
+  LEFT JOIN daily ON daily.day=calendar.day
+    AND daily.code=layout||'/arcade/'||game||'/'||action AND daily.n>0
+  WHERE game='prompt' OR action NOT IN ('copycozy','copymovie')
+)
+SELECT day, layout, game,
+  sum(CASE WHEN action='start' THEN n ELSE 0 END) AS starts,
+  sum(CASE WHEN action='finish' THEN n ELSE 0 END) AS finishes,
+  sum(CASE WHEN action='retry' THEN n ELSE 0 END) AS retries,
+  sum(CASE WHEN action='replay' THEN n ELSE 0 END) AS replays,
+  sum(CASE WHEN action='home' THEN n ELSE 0 END) AS home_starts,
+  sum(CASE WHEN action='copycozy' THEN n END) AS cozy_copies,
+  sum(CASE WHEN action='copymovie' THEN n END) AS movie_copies
+FROM counts GROUP BY day, layout, game ORDER BY day DESC, layout, game;
