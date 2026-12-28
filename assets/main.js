@@ -1,8 +1,8 @@
 import { initEngagement } from './engagement.js?v=roof20';
-import { initMissions, readMission, watchMissionLinks } from './missions.js?v=missionviews1';
+import { initMissions, readMission, watchMissionLinks } from './missions.js?v=picks1';
 import { initStudio } from './studio.js?v=perf1';
-import { initEverydayLoop } from './everyday-loop.js?v=views1';
-import { initTrustTrail } from './trust-trail.js?v=views1';
+import { initEverydayLoop } from './everyday-loop.js?v=picks1';
+import { initTrustTrail } from './trust-trail.js?v=picks1';
 import { initFeaturedGame } from './featured-game.js?v=1';
 import { ensureStyles } from './lazy-css.js?v=perf1';
 

@@ -330,6 +330,7 @@ export function mount(root, api) {
     release();
     if(action==='clear')paths=[];
     else paths.pop();
+    if(!paths.length)api.clearPick?.();
     edit(); update();
   };
   button('replay').onclick=()=>{

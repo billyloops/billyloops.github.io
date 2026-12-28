@@ -1,3 +1,4 @@
+import { setFamilyPick } from '../../assets/family-picks.js?v=1';
 import {drive,train,LENGTH} from '../../assets/racing-engine.js';
 import {trackPainter} from '../../assets/racing-view.js';
 import {initEngagement} from '../../assets/engagement.js?v=views1';
@@ -95,6 +96,7 @@ function finish(correct){
       const {showResult}=await import('../../assets/scorecard.js?v=1');
       if(active===2&&!ending)showResult({id:'racing',gen:4,gates:gates(2),alive:runs[2].last.alive});
     }],['Play full game ↗','../../#mission=racing']]);
+  setFamilyPick(el('choices'), 'race');
 }
 el('reset').onclick=()=>restart();
 el('replay').onclick=()=>ending?ending():play(active);

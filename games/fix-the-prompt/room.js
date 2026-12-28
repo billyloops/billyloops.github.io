@@ -1,3 +1,4 @@
+import { setFamilyPick } from '../../assets/family-picks.js?v=1';
 import {initEngagement} from '../../assets/engagement.js?v=views1';
 import { rounds, prompts, checkRemix, order } from './rounds.js?v=intro1';
 
@@ -232,6 +233,7 @@ function finish(){
     '<label class="sr" for="prompt">Reusable prompt</label><textarea id="prompt" readonly rows="5"></textarea>'+
     '<button class="primary" id="copy-prompt">'+icon('copy')+'Copy prompt</button>'+
     '<button class="subtle" id="replay">'+icon('again')+'Play again</button>';
+  setFamilyPick(board, 'room');
   function select(name){
     clearTimeout(copyTimer);activePrompt=name;
     if(name==='cozy')showRoom('cozy','original',100);

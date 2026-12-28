@@ -71,6 +71,7 @@ export function mount(root,api){
   function update(){
     const p=last(),hit=p.loss<=target,done=p.n>=limit||hit;
     if(done)stop();
+    if(!p.n)api.clearPick?.();
     if(hit&&p.n){best.set(map,Math.min(p.n,best.get(map)??Infinity));reward()}
     q('[data-loss]').textContent=p.loss.toFixed(4);
     q('[data-steps]').textContent=p.n;

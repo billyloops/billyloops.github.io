@@ -100,6 +100,7 @@ export function mount(root,api){
     el('download').disabled=step===0;
     el('step').disabled=step===steps;
     el('play').textContent=running?'Ⅱ  Pause':step===steps?'↻  Replay':step?'▶  Continue':'▶  Denoise';
+    if(!step)api.clearPick?.();
     if(step===steps){
       if(guide>=4&&guide<=8){reward();say('Light shaper earned. Drag your subject to reframe it, or raise guidance to 15 and watch the highlights clip.')}
       else say(guide>8?'The brightest colors are clipping. Lower guidance toward 7 to recover detail.':'The contrast is low. Raise guidance toward 7 to bring out the colors.');
@@ -109,7 +110,7 @@ export function mount(root,api){
   function stop(){running=false;cancelAnimationFrame(raf)}
   function play(){
     if(running){stop();paint();return}
-    if(step===steps)step=0;
+    if(step===steps){step=0;api.clearPick?.();}
     running=true;
     const start=performance.now(),from=step;
     function tick(now){

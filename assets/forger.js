@@ -99,7 +99,7 @@ export function mount(root,api){
     step();if(el('train').disabled)return;
     el('train').textContent='Pause';timer=setTimeout(run,220);
   }
-  function reset(){stop();clearPair();state=start(gallery);update()}
+  function reset(){api.clearPick?.();stop();clearPair();state=start(gallery);update()}
   el('train').onclick=()=>timer?stop():run();el('step').onclick=()=>{stop();step()};
   el('gallery').onchange=()=>{gallery=+el('gallery').value;reset()};
   el('reset').onclick=reset;

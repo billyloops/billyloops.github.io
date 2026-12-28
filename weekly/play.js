@@ -1,3 +1,4 @@
+import { setFamilyPick } from '../assets/family-picks.js?v=1';
 import {counter} from '../assets/engagement.js?v=views1';
 import { getWeek, formatDate } from './calendar.js?v=1';
 
@@ -91,6 +92,7 @@ function recap() {
     game.scrollIntoView({block:'start'});
     focus(game.firstElementChild);
   }));
+  setFamilyPick(game, 'weekly');
   game.scrollIntoView({ block: 'start' });
   focus(heading);
 }
