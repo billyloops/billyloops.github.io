@@ -62,7 +62,7 @@ class PublicPageTests(unittest.TestCase):
                        "missions/sketch-sense", "missions/teach-billy-to-walk", "missions/ai-playground",
                        "missions/human-vs-ai", "missions/static-sculptor", "missions/pixel-sabotage",
                        "missions/vector-compass", "missions/forger-vs-detective", "pulse",
-                       "games/alignment-protocol", "prompt-xray", "games/echo-tide", "arena", "passport"]
+                       "games/alignment-protocol", "prompt-xray", "games/echo-tide", "arena", "passport", "reasoning-tree"]
         directories.append("briefing/archive")
         directories.extend(sorted((p.parent.relative_to(ROOT).as_posix()
                                    for p in (ROOT / "briefing/archive").glob("*/edition.json")), reverse=True))
@@ -139,6 +139,7 @@ class PublicPageTests(unittest.TestCase):
         self.assertEqual(entities[HOME + "prompt-xray/"]["@type"], "WebApplication")
         self.assertEqual(entities[HOME + "arena/"]["@type"], "WebApplication")
         self.assertEqual(entities[HOME + "passport/"]["@type"], "WebApplication")
+        self.assertEqual(entities[HOME + "reasoning-tree/"]["@type"], "WebApplication")
         reachable = {HOME}
         for _ in range(2):
             reachable.update(set().union(*(links[url] for url in reachable)) & set(urls))
