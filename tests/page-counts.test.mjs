@@ -120,3 +120,20 @@ test('Creator Studio counts the public hub but excludes shared games',async()=>{
   await countPage(env);
   assert.equal(sent.length,1);
 });
+
+test('archive loads share only the briefing label and respect privacy settings',async()=>{
+  const {sent,env,prefs}=browser();
+  env.location=new URL(origin+'/briefing/archive/');
+  await countPage(env);
+  env.location=new URL(origin+'/briefing/archive/2026-12-25/index.html');
+  await countPage(env);
+  env.navigator.globalPrivacyControl=true;
+  await countPage(env);
+  env.navigator.globalPrivacyControl=false;
+  prefs.set(choice,'1');
+  await countPage(env);
+  prefs.clear();
+  env.location=new URL(origin+'/briefing/archive/private/');
+  await countPage(env);
+  assert.deepEqual(sent.map(([,opts])=>opts.body),['briefing/google','briefing/google']);
+});

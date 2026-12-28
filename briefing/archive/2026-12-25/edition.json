@@ -1,0 +1,39 @@
+{
+  "game": {
+    "date": "2026-12-25",
+    "bus": false,
+    "rounds": [
+      {
+        "label": "Story · Missing word",
+        "evidence": "A new developer tool called Ravens ____ the common frustration of being stuck inside a single AI assistant's ecosystem. It lets users start a workflow or task using one AI model and seamlessly transfer it over to another.",
+        "question": "Which word completes this line from the briefing?",
+        "why": "A new developer tool called Ravens addresses the common frustration of being stuck inside a single AI assistant's ecosystem. It lets users start a workflow or task using one AI model and seamlessly transfer it over to another.",
+        "correct": 0,
+        "choices": [
+          "addresses",
+          "developer"
+        ]
+      },
+      {
+        "label": "Why it matters · Missing word",
+        "evidence": "As we try different AI helpers for different jobs, being ____ into one app wastes time. This makes it much easier to use the right tool for the specific task without starting…",
+        "question": "Which word completes this line from the briefing?",
+        "why": "As we try different AI helpers for different jobs, being locked into one app wastes time. This makes it much easier to use the right tool for the specific task without starting…",
+        "correct": 0,
+        "choices": [
+          "locked",
+          "different"
+        ]
+      }
+    ],
+    "headline": "Show HN: Ravens - Start a task in one AI, pick it up in another",
+    "summary": "A new developer tool called Ravens addresses the common frustration of being stuck inside a single AI assistant's ecosystem. It lets users start a workflow or task using one AI model and seamlessly transfer it over to another.",
+    "source": "https://news.ycombinator.com/item?id=51047293",
+    "limits": ""
+  },
+  "why": "A short handoff lets you try a different assistant without reconstructing the entire conversation. Check names, decisions and open questions before you switch.",
+  "activity": "Before switching to a new AI assistant, ask your current chat to summarize your progress, decisions made, and next steps into a single clean brief, then paste that brief into your new chat.",
+  "prompt": "Please summarize our progress so far, list the key decisions we have made, and write out the exact next step we need to take in a short bulleted list so I can paste it into another AI.",
+  "tip": "Always scrub sensitive personal or financial information out of your prompts before transferring your project notes to a new AI platform.",
+  "coverage": ""
+}
