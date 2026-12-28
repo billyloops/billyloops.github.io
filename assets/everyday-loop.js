@@ -1,4 +1,4 @@
-import { findRound, roundKey, roundPath, showEvidence } from './rounds.js?v=thirty1';
+import { findRound, roundKey, roundPath, showEvidence, roundQuestion, roundExplanation, revealDistance } from './rounds.js?v=phone1';
 import { copyText } from './clipboard.js';
 import { requestPlayback, releasePlayback } from './playback.js';
 
@@ -273,17 +273,6 @@ function launchConfetti(motionAllowed) {
     else canvas.remove();
   }
   requestAnimationFrame(tick);
-}
-
-function renderInlineReaction(won, innerHtml) {
-  const src = won ? POSES.excited : POSES.curious;
-  const alt = won ? 'Billy celebrating your win' : 'Curious Billy sharing a tip';
-  return (
-    `<div class="el-result-reaction">` +
-    `<img src="${src}" alt="${alt}" width="64" height="64" class="el-reaction-img" />` +
-    `<div class="el-reaction-copy">${innerHtml}</div>` +
-    `</div>`
-  );
 }
 
 export function initEverydayLoop({ stats, motionAllowed, toggleSfx, sfxOn, ping, duck, notify }) {
@@ -1845,7 +1834,7 @@ export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose
   comparePhotos?.addEventListener('click', () => {
     const expanded = by('challengePhotos').classList.toggle('is-expanded');
     comparePhotos.setAttribute('aria-expanded', String(expanded));
-    comparePhotos.textContent = expanded ? 'Show side by side' : 'Enlarge photos';
+    comparePhotos.textContent = expanded ? 'Side by side' : 'Enlarge photos';
   });
 
   // --- STREAK PERSISTENCE ---
@@ -1881,7 +1870,6 @@ export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose
       localStorage.setItem(STREAK_KEY, JSON.stringify(streakState));
     } catch {}
     renderStreak();
-    updateProgress();
   }
   function updateProgress() {
     if (practice || (pageMode && sharedKey && !pinned)) return;
@@ -1893,7 +1881,7 @@ export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose
       hint.textContent = left === 7 ? 'Weekly medal earned! Come back tomorrow.' :
         `Done for today! ${left} more ${left === 1 ? 'day' : 'days'} to your next medal.`;
     } else {
-      hint.textContent = 'Finish either game to keep your streak.';
+      hint.textContent = engineReal.hidden ? 'Pick one of four claims to see why.' : 'Choose A or B to see why.';
     }
   }
   renderStreak();
@@ -1918,6 +1906,105 @@ export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose
   let midnightTimer;
   if (modeRealBtn) modeRealBtn.disabled = true;
   if (modeHallBtn) modeHallBtn.disabled = true;
+
+  const question = by('heroTitle');
+  const jump = by('viewExplanation');
+  const photoClue = by('photoClue') || document.createElement('div');
+  if (!photoClue.id) {
+    // A cached game page may still have a single region for clues and results.
+    photoClue.id = 'photoClue';
+    photoClue.setAttribute('role', 'status');
+    by('realOrAiResult').before(photoClue);
+  }
+
+  function bringIntoView(el, requested = false) {
+    const viewport = window.visualViewport;
+    const top = Math.max(viewport?.offsetTop || 0, by('top')?.getBoundingClientRect().bottom || 0);
+    const bottom = viewport ? viewport.offsetTop + viewport.height : window.innerHeight;
+    const distance = revealDistance(el.getBoundingClientRect(), top + 12, bottom - 18, requested);
+    // An explicit jump can interrupt a scroll toward the button itself. Even
+    // if the answer is momentarily on screen, set its final position.
+    if (distance || requested) {
+      window.scrollTo({top:window.scrollY + distance, behavior:motionAllowed() ? 'smooth' : 'instant'});
+    }
+  }
+
+  function focusAnswer(el, requested = false) {
+    el.focus({preventScroll:true});
+    bringIntoView(el, requested);
+  }
+
+  function updateQuestion() {
+    const photo = !engineReal.hidden;
+    const active = photo ? activeRealChallenge : activeHallChallenge;
+    if (!active) return;
+    question.textContent = roundQuestion(active).question;
+    updateProgress();
+    if (!jump) return;
+    jump.hidden = !(photo ? realSolved : hallSolved);
+    jump.setAttribute('aria-controls', photo ? 'realOrAiResult' : 'hallucinationResult');
+  }
+
+  jump?.addEventListener('click', () => {
+    if (!refreshCalendar() && !jump.hidden) focusAnswer(engineReal.hidden ? hallResultEl : realOrAiResult, true);
+  });
+
+  function clearResult(el) {
+    el.hidden = true;
+    el.replaceChildren();
+    el.removeAttribute('role');
+    el.removeAttribute('aria-labelledby');
+    el.removeAttribute('aria-describedby');
+    delete el.dataset.outcome;
+  }
+
+  function retryQuestion() {
+    updateQuestion();
+    question.focus({preventScroll:true});
+    // Return to the beginning of the puzzle, including any reading passage.
+    by('daily-challenge').scrollIntoView({block:'start', behavior:motionAllowed() ? 'smooth' : 'instant'});
+  }
+
+  // One result for the first tap, with a persistent explanation. The optional
+  // evidence question and photo details have their own feedback areas.
+  function finishRound(round, result) {
+    const photo = round.type === 'real_or_ai';
+    const game = photo ? 'photo' : 'claim';
+    const box = photo ? realOrAiResult : hallResultEl;
+    const heading = box.id + 'Title', detail = box.id + 'Detail';
+    const pose = result.correct ? POSES.excited : POSES.curious;
+    const reply = (result.correct ? 'Correct! ' : '') + 'You picked ' + result.pick + '.';
+    const quote = result.statement ? '<p class="answer-quote">“' + escapeHtml(result.statement) + '”</p>' : '';
+    box.innerHTML =
+      '<div class="answer-head"><div>' +
+        '<p class="answer-kicker" id="' + box.id + 'Complete">Round complete</p>' +
+        '<h2 id="' + heading + '">' + escapeHtml(result.verdict) + '</h2>' +
+      '</div><img src="' + pose + '" alt="" width="52" height="52"></div>' +
+      '<div id="' + detail + '">' +
+        '<p class="answer-pick">' + escapeHtml(reply) + '</p>' + quote +
+        '<p class="answer-why"><strong>' + (photo ? 'How we know' : 'Why') + '</strong> ' +
+        escapeHtml(result.reason) + '</p>' +
+        '<p class="answer-tip">' + escapeHtml(result.tip) + '</p>' +
+      '</div>';
+    box.dataset.outcome = result.correct ? 'correct' : 'miss';
+    box.setAttribute('role','region');
+    box.setAttribute('aria-labelledby',box.id + 'Complete ' + heading);
+    box.setAttribute('aria-describedby',detail);
+    box.hidden = false;
+    showEvidence(by(game + 'Check'), round, feedback => {
+      note(game, 'check');
+      bringIntoView(feedback);
+    });
+    bumpStreak();
+    updateQuestion();
+    note(game, 'finish');
+    focusAnswer(box);
+    setBillyPose(result.correct ? 'excited' : 'curious');
+    if (result.correct) {
+      ping?.(4, true);
+      launchConfetti(motionAllowed);
+    } else ping?.(0);
+  }
 
   function note(game, step) {
     if (dailyMode && !practice && !document.hidden) stats?.noteDaily(game, step, renderedDay);
@@ -1950,6 +2037,7 @@ export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose
     modeHallBtn?.classList.toggle('active', !isReal);
     modeRealBtn?.setAttribute('aria-pressed', String(isReal));
     modeHallBtn?.setAttribute('aria-pressed', String(!isReal));
+    updateQuestion();
     noteVisible();
   }
 
@@ -1996,18 +2084,23 @@ export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose
     });
     img?.addEventListener('error', () => {
       enablePhotoPicks();
-      if (realOrAiResult) realOrAiResult.textContent =
-        'A photo didn’t load. Reload the page or switch to Hallucination Hunter.';
+      if (img.getAttribute('src') !== img.dataset.src || realSolved) return;
+      realOrAiResult.setAttribute('role','alert');
+      realOrAiResult.textContent = 'A photo didn’t load. Reload the page or switch to Hallucination Hunter.';
+      realOrAiResult.hidden = false;
     });
   }
 
   function renderRealChallenge(ch, now = new Date()) {
     by('photoCheck').hidden = true;
+    clearResult(realOrAiResult);
+    photoClue.hidden = true;
+    photoClue.replaceChildren();
     activeRealChallenge = ch;
     realSolved = false;
     realWon = false;
     const date = now.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-    if (realPromptEl) realPromptEl.textContent = `${pinned ? 'Shared' : date} · ${ch.title} — ${ch.prompt_question}`;
+    if (realPromptEl) realPromptEl.textContent = `${pinned ? 'Shared' : date} · ${ch.title}`;
     if (photoSource) {
       photoSource.hidden = true;
       photoSource.replaceChildren();
@@ -2040,22 +2133,22 @@ export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose
       btn.style.top = `${tell.y_pct}%`;
       btn.textContent = String(idx + 1);
       btn.setAttribute('aria-label', `Inspect detail ${idx + 1}: ${tell.label}`);
+      btn.setAttribute('aria-controls','photoClue');
+      btn.setAttribute('aria-pressed','false');
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         ping?.(2);
-        targetOverlay.querySelectorAll('.el-tell-hotspot').forEach((el) => el.classList.remove('active'));
-        btn.classList.add('active');
-        realOrAiResult.innerHTML = renderInlineReaction(
-          realWon,
-          `<strong style="color:#fda4af">${idx + 1}. ${escapeHtml(tell.label)}</strong> ${escapeHtml(tell.detail)}`
-        );
+        if (refreshCalendar() || !realSolved) return;
+        targetOverlay.querySelectorAll('button').forEach(el => el.setAttribute('aria-pressed', String(el === btn)));
+        const label = document.createElement('strong');
+        label.textContent = `Clue ${idx + 1} · ${tell.label}`;
+        photoClue.hidden = false;
+        photoClue.replaceChildren(label, tell.detail);
+        bringIntoView(photoClue);
       });
       targetOverlay?.append(btn);
     });
     if (realOrAiActions) realOrAiActions.hidden = true;
-    if (realOrAiResult) {
-      realOrAiResult.textContent = '👀 Look closely at the lighting, reflections, and small objects before you tap.';
-    }
   }
 
   function resolveRealOrAi(choiceKey) {
@@ -2063,8 +2156,8 @@ export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose
     note('photo', 'view');
     realSolved = true;
     const ch = activeRealChallenge;
-    const aiSide = ch.assets.photo_a.is_ai ? 'A' : 'B';
-    realWon = choiceKey === aiSide;
+    const result = roundExplanation(ch, choiceKey);
+    realWon = result.correct;
 
     const aIsAi = ch.assets.photo_a.is_ai;
     badgePhotoA.textContent = aIsAi ? 'A · AI GENERATED' : 'A · REAL PHOTO';
@@ -2093,35 +2186,13 @@ export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose
         return a;
       };
       photoSource.replaceChildren(
-        link(src.title, src.source_page), ` by ${src.author} · `,
-        link(src.license, src.license_url), ' · Cropped and resized. AI image made with ChatGPT.'
+        link(`Original photo ${aIsAi ? 'B' : 'A'} · ${src.title}`, src.source_page), ` by ${src.author} · `,
+        link(src.license, src.license_url), ' · Cropped and resized.'
       );
       photoSource.hidden = false;
     }
 
-    showEvidence(by('photoCheck'), ch, () => note('photo', 'check'));
-    bumpStreak();
-    if (realWon) {
-      setBillyPose('excited');
-      ping?.(4, true);
-      launchConfetti(motionAllowed);
-      realOrAiResult.innerHTML = renderInlineReaction(
-        true,
-        `<strong style="color:#6ee7b7">🎯 Nice eye! Photo ${aiSide} is AI.</strong> ` +
-          `Tap the numbers on Photo ${aiSide} to inspect the details. ` +
-          `<span style="color:#94a3b8">${escapeHtml(ch.billy_takeaway)}</span>`
-      );
-    } else {
-      setBillyPose('curious');
-      ping?.(0);
-      realOrAiResult.innerHTML = renderInlineReaction(
-        false,
-        `<strong style="color:#fda4af">Tricky one! Photo ${aiSide} was the AI image.</strong> ` +
-          `Tap numbers <strong>1, 2, or 3</strong> on Photo ${aiSide} to explore the clues. ` +
-          `<span style="color:#94a3b8">${escapeHtml(ch.billy_takeaway)}</span>`
-      );
-    }
-    note('photo', 'finish');
+    finishRound(ch, result);
   }
 
   pickPhotoA?.addEventListener('click', () => resolveRealOrAi('A'));
@@ -2129,7 +2200,10 @@ export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose
   resetRealBtn?.addEventListener('click', () => {
     if (refreshCalendar()) return;
     setBillyPose('wave');
-    if (activeRealChallenge) renderRealChallenge(activeRealChallenge);
+    if (activeRealChallenge) {
+      renderRealChallenge(activeRealChallenge);
+      retryQuestion();
+    }
   });
   shareRealBtn?.addEventListener('click', async () => {
     if (!activeRealChallenge || !realSolved) return;
@@ -2156,32 +2230,34 @@ export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose
     activeHallChallenge = ch;
     hallSolved = false;
     hallWon = false;
-    if (hallPromptEl) hallPromptEl.textContent =
-      `${ch.title} · ${ch.prompt_question}`;
-    const context = scenario || by('claimHint');
-    if (context) {
-      context.hidden = !ch.scenario;
+    clearResult(hallResultEl);
+    hallPromptEl.textContent = ch.title;
+    const { context } = roundQuestion(ch);
+    scenario.hidden = !context;
+    scenario.textContent = context;
+    if (ch.scenario) {
       const label = document.createElement('strong');
       label.textContent = 'Fictional example';
-      context.replaceChildren(label, ch.scenario || '');
+      scenario.prepend(label);
     }
-    if (scenario && by('claimHint')) by('claimHint').hidden = Boolean(ch.scenario);
     if (hallListEl) {
       hallListEl.replaceChildren();
       (ch.statements || []).forEach((stmt, idx) => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'el-hall-btn';
-        btn.textContent = `${idx + 1}. ${stmt}`;
+        const number = document.createElement('span');
+        number.className = 'claim-number';
+        number.textContent = String(idx + 1);
+        const text = document.createElement('span');
+        text.textContent = stmt;
+        btn.append(number, text);
         btn.addEventListener('click', () => resolveHallucination(idx));
         hallListEl.append(btn);
       });
     }
     if (hallActionsEl) hallActionsEl.hidden = true;
     if (shareHallBtn) shareHallBtn.hidden = !dailyMode;
-    if (hallResultEl) hallResultEl.textContent = dailyMode
-      ? 'Choose the one false statement to reveal the explanation.'
-      : 'The daily puzzle didn’t load. Try this practice round or reload to try again.';
   }
 
   function resolveHallucination(pickedIdx) {
@@ -2190,44 +2266,34 @@ export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose
     hallSolved = true;
     const ch = activeHallChallenge;
     const lieIdx = Number(ch.hallucination_index);
-    hallWon = pickedIdx === lieIdx;
+    const result = roundExplanation(ch, pickedIdx);
+    hallWon = result.correct;
 
     const btns = [...hallListEl.querySelectorAll('.el-hall-btn')];
     btns.forEach((btn, idx) => {
       btn.disabled = true;
       if (idx === lieIdx) btn.classList.add('is-lie');
-      else if (idx === pickedIdx && !hallWon) btn.classList.add('is-wrong-pick');
+      else if (idx === pickedIdx) btn.classList.add('is-wrong-pick');
       else btn.classList.add('is-dim');
+      if (idx === pickedIdx || idx === lieIdx) {
+        const status = document.createElement('span');
+        status.className = 'claim-label';
+        status.textContent = idx === pickedIdx ? (hallWon ? 'Your pick · False claim' : 'Your pick · True claim') : 'False claim';
+        btn.append(status);
+      }
     });
     if (hallActionsEl) hallActionsEl.hidden = false;
 
-    showEvidence(by('claimCheck'), ch, () => note('claim', 'check'));
-    bumpStreak();
-    if (hallWon) {
-      setBillyPose('excited');
-      ping?.(4, true);
-      launchConfetti(motionAllowed);
-      hallResultEl.innerHTML = renderInlineReaction(
-        true,
-        `<strong style="color:#6ee7b7">🎯 Caught the hallucination!</strong> ` +
-          `${escapeHtml(ch.explanation)} <span style="color:#94a3b8">${escapeHtml(ch.billy_takeaway)}</span>`
-      );
-    } else {
-      setBillyPose('curious');
-      ping?.(0);
-      hallResultEl.innerHTML = renderInlineReaction(
-        false,
-        `<strong style="color:#fda4af">That one is true—sentence #${lieIdx + 1} was the hallucination.</strong> ` +
-          `${escapeHtml(ch.explanation)} <span style="color:#94a3b8">${escapeHtml(ch.billy_takeaway)}</span>`
-      );
-    }
-    note('claim', 'finish');
+    finishRound(ch, result);
   }
 
   resetHallBtn?.addEventListener('click', () => {
     if (refreshCalendar()) return;
     setBillyPose('wave');
-    if (activeHallChallenge) renderHallChallenge(activeHallChallenge);
+    if (activeHallChallenge) {
+      renderHallChallenge(activeHallChallenge);
+      retryQuestion();
+    }
   });
   shareHallBtn?.addEventListener('click', async () => {
     if (!activeHallChallenge || !hallSolved || !dailyMode) return;
@@ -2300,7 +2366,7 @@ export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose
         if (pageMode === 'real_or_ai') realChallenge = match;
         else hallChallenge = match;
       }
-      by('roundLabel').textContent = practice ? 'Practice round' : 'Daily challenge · 60 sec';
+      by('roundLabel').textContent = practice ? 'Practice round' : 'Daily challenge';
       const hint = by('roundHint');
       hint.textContent = !pinned ? 'That round is unavailable. Try the latest as practice. ' :
         practice ? 'Practice keeps your streak unchanged. ' : 'Finish either game to keep your streak. ';
@@ -2311,7 +2377,6 @@ export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose
       by('modeRealOrAiBtn').parentElement.hidden = pinned;
     }
     dailyMode = realChallenge || hallChallenge ? defaultMode : null;
-    updateProgress();
     const quiz = dailyMode ? hallChallenge : {
       type: 'hallucination_hunter',
       id: 'fallback',
