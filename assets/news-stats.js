@@ -1,8 +1,8 @@
 // One start and finish per UTC day. Only these two buckets are needed for returns.
-const key = 'billyloops.news.stats.v1';
 const today = () => Math.floor(Date.now() / 86400000);
 
-export function newsTracker(env, {read, write, mode, layout, record}) {
+export function newsTracker(env, {read, write, mode, layout, record}, prefix = 'news') {
+  const key = 'billyloops.'+prefix.replace('/', '.')+'.stats.v1';
   let memory = {}, generation = 0;
   function load(day) {
     let raw;
@@ -37,14 +37,14 @@ export function newsTracker(env, {read, write, mode, layout, record}) {
         const width = layout(), shared = setting === 'share';
         state[day] = {width, shared, finished:false};
         save(state);
-        record(width+'/news/start', shared);
-        if (previous) record(previous.width+'/news/return', shared && previous.shared);
+        record(width+'/'+prefix+'/start', shared);
+        if (previous) record(previous.width+'/'+prefix+'/return', shared && previous.shared);
       } else if (step === 'finish' && (started === day || started === day-1)) {
         const item = state[started];
         if (!item || item.finished) return;
         item.finished = true;
         save(state);
-        record(item.width+'/news/'+(started === day ? 'finish' : 'late'), item.shared);
+        record(item.width+'/'+prefix+'/'+(started === day ? 'finish' : 'late'), item.shared);
       }
     };
     try {

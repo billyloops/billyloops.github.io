@@ -1,6 +1,6 @@
 import {drive,train,LENGTH} from '../../assets/racing-engine.js';
 import {trackPainter} from '../../assets/racing-view.js';
-import {initEngagement} from '../../assets/engagement.js?v=arcade1';
+import {initEngagement} from '../../assets/engagement.js?v=games1';
 const stats=initEngagement();
 document.getElementById('lessonStats').onclick=()=>stats.open();
 const el=id=>document.getElementById(id);
@@ -71,6 +71,7 @@ function restart(focus=true){
     [['It survives',()=>predict(true)],['It crashes',()=>predict(false)]],focus);
 }
 function predict(value){
+  stats.noteGame('guide','start');
   guess=value;
   play(1,()=>{
     results(2);
@@ -86,6 +87,7 @@ function compare(){
     [['It handled this track better',()=>finish(true)],['It can drive anywhere',()=>finish(false)]]);
 }
 function finish(correct){
+  stats.noteGame('guide','finish');
   prompt(3,'Finish',correct?'Exactly. That’s generalization.':'One track can’t prove that.',
     'Generalization means using a learned skill in a new situation. Generation 4 handled these bends better. To test it further, try a different track or switch off a sensor.',
     [['Share result',async()=>{

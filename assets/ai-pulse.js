@@ -134,7 +134,7 @@ function localCover(story) {
   return LOCAL_COVER.test(path) ? path : '';
 }
 
-export function initPulse({openArchive, openLab, motionAllowed, isCovered, playSound, showToast, playEffect}) {
+export function initPulse({stats, openArchive, openLab, motionAllowed, isCovered, playSound, showToast, playEffect}) {
   const section = document.getElementById('pulse');
   // Only this fixed template is HTML. Feed text is always written as text.
   section.innerHTML = `
@@ -254,7 +254,7 @@ export function initPulse({openArchive, openLab, motionAllowed, isCovered, playS
   cover.observe(test);
   function launchTest() {
     stopBriefing();
-    openRally();
+    openRally(stats);
     updateMotion();
   }
   window.BL ??= {};

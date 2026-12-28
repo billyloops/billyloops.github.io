@@ -6,10 +6,10 @@
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Play the News · Owner dashboard · Billy Loops</title>
+  <title>Games · Owner dashboard · Billy Loops</title>
   <link rel="icon" href="/assets/loop-icon.svg">
-  <link rel="stylesheet" href="dashboard.css">
-  <script type="module" src="dashboard.js"></script>
+  <link rel="stylesheet" href="dashboard.css?v=games1">
+  <script type="module" src="dashboard.js?v=games1"></script>
 </head>
 <body>
 <header>
@@ -20,8 +20,8 @@
 <main>
 <section id="gate" class="panel">
   <div class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-  <h1>Play the <em>News</em></h1>
-  <p>Sign in to see daily players, completions and next-day returns.</p>
+  <h1>Game <em>stats</em></h1>
+  <p>Compare daily players, finishes and next-day returns across Billy Loops.</p>
   <form id="login" method="post">
     <label for="key">Dashboard key</label>
     <input type="password" id="key" autocomplete="off" spellcheck="false" autocapitalize="none" required maxlength="128" disabled>
@@ -33,9 +33,10 @@
 </section>
 <section id="report" hidden>
   <div class="title">
-    <div><h1 tabindex="-1" id="heading">Play the <em>News</em></h1>
+    <div><h1 tabindex="-1" id="heading">Game <em>stats</em></h1>
       <p id="range"></p></div>
     <div class="actions">
+      <select id="game" aria-label="Game"><option value="all">All games</option></select>
       <select id="period" aria-label="Reporting period">
         <option value="7">Last 7 days</option>
         <option value="14">Last 14 days</option>
@@ -45,8 +46,19 @@
     </div>
   </div>
   <div id="cards"></div>
+  <section id="comparison" class="panel detail">
+    <div class="line"><h2>By game</h2><button id="downloadAll">Download all games</button></div>
+    <p>Choose a game for daily results. Each browser counts once per game per UTC day.</p>
+    <p class="hint">Scroll sideways for more stats →</p>
+    <div class="scroll" role="region" aria-label="Game comparison" tabindex="0">
+      <table><thead><tr><th>Game</th><th>Player-days</th><th>Finishes</th><th>Completion</th><th>Next-day returns</th><th>Return rate</th></tr></thead>
+        <tbody id="ranking"></tbody>
+      </table>
+    </div>
+    <p id="external"></p>
+  </section>
   <section class="panel trend">
-    <div class="line"><h2>Daily activity</h2><div class="legend"><span>Players</span><span>Finishes</span><span>Returns</span></div></div>
+    <div class="line"><h2>Daily activity</h2><div class="legend"><span id="units">Players</span><span>Finishes</span><span>Returns</span></div></div>
     <div id="chart" aria-hidden="true"></div>
     <p id="note"></p>
   </section>
@@ -54,16 +66,22 @@
     <div class="line"><h2>Daily breakdown</h2><button id="export">Download CSV</button></div>
     <p class="hint">Scroll sideways for return rates →</p>
     <div class="scroll" role="region" aria-label="Daily results" tabindex="0">
-      <table><thead><tr><th>Date · UTC</th><th>Players</th><th>Finishes</th><th>Completion</th><th>Next-day returns</th><th>Return rate</th></tr></thead>
+      <table><thead><tr><th>Date · UTC</th><th id="dailyUnit">Players</th><th>Finishes</th><th>Completion</th><th>Next-day returns</th><th>Return rate</th></tr></thead>
       <tbody id="rows"></tbody></table>
     </div>
+  </section>
+  <section class="panel detail" id="labs">
+    <h2>Lab activity</h2>
+    <p>Opens can repeat. These experiments have no finish line and are excluded from game totals.</p>
+    <div class="scroll"><table><thead><tr><th>Lab</th><th>Full opens</th><th>Quick opens</th></tr></thead><tbody id="labRows"></tbody></table></div>
   </section>
   <p id="status" role="status"></p>
   <details>
     <summary>How to read these numbers</summary>
-    <p>Only browsers that opt in before starting contribute. The first answer counts as a play and the second as a finish. Each browser counts once a day. Playing on three days adds three player-days. Different devices, cleared storage or missed requests can affect counts.</p>
-    <p>A return means the same browser answered round one again on the following UTC date. It counts against the original play date. The rate uses only days with a full following day. Today and yesterday are pending. A dash means no eligible players or inconsistent counts.</p>
-    <p>Times are UTC. Today is still in progress. Tracking began December 28, 2026. Reports cover up to 30 days. Downloaded CSV files stay on your device after you lock the dashboard.</p>
+    <p>Only opted-in browsers contribute. Playing two games on one day adds two player-days. Replays of the same game that day count once. A finish is reaching the game’s end, regardless of score. Different devices, cleared storage or missed requests can affect counts.</p>
+    <p>A return means the same browser started the same game again on the following UTC date. It counts against the original play date. The rate uses only days with a full following day. Today and yesterday are pending. A dash means no eligible players or inconsistent counts.</p>
+    <p>Play the News and Weekly Challenge count the first and second answers. For Real or AI? and Hallucination Hunter a single answer starts and finishes the round. Dated weekly practice and daily practice are excluded. Spot the Scam counts the first and third flags. Wingman AI runs from training through the race. Full missions count from opening to the mission’s completion signal.</p>
+    <p>Times are UTC. Today is still in progress. December 28, 2026 was a partial launch day. Older start and view counters may include activity before daily player tracking began. Reports cover up to 30 days. Downloaded CSV files stay on your device after you lock the dashboard.</p>
   </details>
 </section>
 </main>

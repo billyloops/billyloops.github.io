@@ -1,5 +1,5 @@
 import { renderWeek, weekStyle } from './week-view.js?v=week1';
-import { missions, labs, stages, channels, bundleTotals, loopholeTotals, comparisonTotals, dailyTotals, arcadeTotals, summarize } from './engagement-schema.js?v=news1';
+import { missions, labs, stages, channels, bundleTotals, loopholeTotals, comparisonTotals, dailyTotals, arcadeTotals, summarize } from './engagement-schema.js?v=games1';
 
 const style = `
 #playStats {color:#f0f5ff;background:radial-gradient(ellipse at 85% 0%,#162857,transparent 42%),#0a101e;
@@ -213,7 +213,7 @@ export function openStats(counter, section, dailyContext) {
       Weekly follow-up skills and results stay here for seven days. No drawings, prompts, point scores or player IDs.</p>` +
       (collector && opt && !temporary ?
         `<label><input type="checkbox" data-out ${setting==='share'?'checked':''}>Contribute future actions to site totals</label>
-        <p>Sharing applies across Billy Loops. It sends the activity, action and screen width group to <span></span>. This includes featured game starts from the homepage, retries, finishes, replays and which prompt was copied. Your choices and prompt text stay here. This browser remembers the first finish date to report a return on another day within a week. Play the News shares starts, finishes and next-day returns. Earlier actions stay here.</p>
+        <p>Sharing applies across Billy Loops. It sends the activity, action and screen width group to <span></span>. This includes featured game starts from the homepage, retries, finishes, replays and which prompt was copied. Your choices and prompt text stay here. This browser remembers the first finish date to report a return on another day within a week. Games share daily starts, finishes and next-day returns per game. This includes the current Weekly Challenge. Echo Tide shares launch clicks. Each game remembers today and yesterday on this browser to count returns. Earlier actions stay here.</p>
         <details><summary>How site totals work</summary><p>A return sends the number of UTC days since that first finish. Loophole Bot sends the coaching version, start, flag, first try right or wrong, eventual solve and replay for your first round. No answer text is sent. Cloudflare receives your IP address as part of the request. Billy Loops keeps daily totals for 30 days. Turning sharing off stops future contributions.</p></details>` :
         '<p>These stats stay on this device.</p>');
     if (get('[data-out]')) controls.querySelector('span').textContent = new URL(collector).hostname;

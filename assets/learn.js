@@ -1,5 +1,5 @@
-import { initEngagement } from './engagement.js?v=week1';
-import { initChallenge, initScam, pickDailyChallenges } from './everyday-loop.js?v=week1';
+import { initEngagement } from './engagement.js?v=games1';
+import { initChallenge, initScam, pickDailyChallenges } from './everyday-loop.js?v=games1';
 import { roundPath } from './rounds.js?v=return1';
 
 const by = id => document.getElementById(id);
@@ -62,6 +62,6 @@ async function briefing() {
 if (document.body.dataset.game) {
   initChallenge({ stats: initEngagement({ autoVisit: false }), notify, motionAllowed: () => !matchMedia('(prefers-reduced-motion: reduce)').matches });
 }
-if (by('parcelCheck')) initScam();
+if (by('parcelCheck')) initScam({stats:initEngagement({autoVisit:false})});
 if (by('archive')) practice().catch(() => { by('archive').textContent = 'Practice is unavailable. Try the daily challenge instead.'; });
 if (by('story')) briefing().catch(() => notify('This briefing could not load. Try again later or return to the homepage.'));

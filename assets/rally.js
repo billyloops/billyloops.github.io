@@ -2,15 +2,15 @@ import { requestPlayback, releasePlayback, resumePlayback } from './playback.js'
 /* A local perception experiment. No model, media upload or microphone. */
 let dialog;
 
-export function openRally() {
+export function openRally(stats) {
   if (dialog?.open) return;
-  dialog ??= makeDialog();
+  dialog ??= makeDialog(stats);
   dialog.showModal();
   dialog.resetRally();
   window.BL?.duck?.(true);
 }
 
-function makeDialog() {
+function makeDialog(stats) {
   const dialog = document.createElement('dialog');
   dialog.id = 'pulseBounce';
   dialog.className = 'bl-rally';
@@ -216,6 +216,7 @@ function makeDialog() {
     draw();
   }
   async function run(audible) {
+    if (!revealed) stats?.noteGame('bounce','start');
     stop();
     const id = generation;
     playing = true;
@@ -276,6 +277,7 @@ function makeDialog() {
   guesses.forEach(
     (b) =>
       (b.onclick = () => {
+        stats?.noteGame('bounce','finish');
         revealed = true;
         status.textContent =
           (+b.textContent === count ? 'You got it! ' : 'You picked ' + b.textContent + '. ') + answer();

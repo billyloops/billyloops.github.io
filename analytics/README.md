@@ -8,11 +8,13 @@ The daily Stats panel starts with the seven local dates ending today. The browse
 
 This summary spans all screen sizes. The width filter applies to the 30-day tables below. The weekly data is included in local JSON exports. No skill or follow-up result is sent to the site collector. Privacy signals and local opt-out pause the summary. Clearing stats removes the week and leaves the streak and pending follow-ups intact. Clearing follow-ups removes their weekly results and keeps the daily game counts.
 
-## Play the News
+## Private game dashboard
 
 Open the [private dashboard](https://billyloops.com/play-the-news/dashboard/) and enter the owner's dashboard key. Select 7, 14 or 30 UTC days, refresh or download a CSV. Lock before leaving a shared screen. The dashboard clears its in-memory key and results on lock, navigation or 15 minutes of inactivity. Keep downloads private.
 
-The public static files contain only the sign-in screen and rendering code. The Worker checks a dedicated high-entropy `NEWS_DASHBOARD_KEY` on every GET to `/news-report` and returns only aggregate Play the News rows since launch. The dashboard never uses the wider `REPORT_TOKEN`. Provision a different random 32-byte key per environment through Wrangler secrets. Keep keys out of URLs, source files and logs. Rotate the secret to revoke future requests or remove it to disable the dashboard. No database migration is needed.
+The public static files contain only the sign-in screen and rendering code. The Worker checks a dedicated high-entropy `NEWS_DASHBOARD_KEY` on each request to /games-report or the original /news-report. The new report includes only game and lab totals. Select a title for daily detail or download all game rows at once. Game starts and finishes count once per opted-in browser, game and UTC day. The browser checks yesterday locally for a same-game return. Raw starts and views are separate and can include repeats. The dashboard never uses the wider `REPORT_TOKEN`. Provision a different random 32-byte key per environment through Wrangler secrets. Keep keys out of URLs, source files and logs. Rotate the secret to revoke future requests or remove it to disable the dashboard. No database migration is needed.
+
+## Play the News
 
 For direct database access in **Cloudflare → D1 → billyloops-counts → Studio**, run either query. The first gives the last 30 UTC dates, newest first. The second gives pooled totals and percentages. The private JSON report also exposes `playTheNews.days` and `playTheNews.summary`.
 

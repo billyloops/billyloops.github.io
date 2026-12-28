@@ -1,3 +1,4 @@
+import {counter} from '../assets/engagement.js?v=games1';
 import { getWeek, formatDate } from './calendar.js?v=1';
 
 const by = id => document.getElementById(id);
@@ -7,6 +8,8 @@ const stamp = 'Week of ' + formatDate(week.start);
 const path = date => '/weekly/?week=' + date;
 const game = by('game');
 const picks = [];
+// Only a live edition can contribute, and only after site-wide opt-in.
+const stats = week.current && !location.search ? counter(window, undefined, {autoVisit:false}) : null;
 
 function el(tag, text, className) {
   const node = document.createElement(tag);
@@ -40,6 +43,8 @@ function play(index) {
     button.onclick = () => {
       if (picks.length !== index) return;
       picks.push(i);
+      if (index === 0) stats?.noteGame('weekly','start');
+      if (picks.length === rounds.length) stats?.noteGame('weekly','finish');
       const right = i === round.answer;
       const feedback = el('div', '', 'feedback');
       const verdict = el('h3', right ? 'Correct' : 'Check the evidence');
