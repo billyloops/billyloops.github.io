@@ -1,27 +1,10 @@
 {
-  "updated_at": "2026-12-28T04:55:04Z",
-  "next_scan_at": "2026-12-28T05:00:00Z",
-  "edition_theme": "Explore recent developer experiments in untasked AI agents, local iOS sandboxes, and self-hosted assistants.",
+  "updated_at": "2026-12-28T05:49:57Z",
+  "next_scan_at": "2026-12-28T06:00:00Z",
+  "edition_theme": "Exploring today's new agent security challenges, local mobile runtimes, and self-hosted personal AI suites.",
   "stories": [
     {
       "rank": 1,
-      "headline": "Observe untasked AI agents build an almanac independently",
-      "what_happened": "A developer gave two Claude-backed agents a budget, a Docker container, and no specific task for a week. Both independently decided to compile an almanac on their first day.",
-      "why_it_matters": "Watch how unprompted systems self-allocate resources and choose autonomous goals over time.",
-      "category": "AI Agents",
-      "impact_score": 75,
-      "lab_prompt": "When given a budget, a docker container, and no specific task, the autonomous agent decided to",
-      "accent": "cyan",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51077773",
-      "published_at": "2026-12-27T20:20:56Z",
-      "age_hours": 8.5688,
-      "cover_image": "assets/pulse-thumbs/399ab787f4a8-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
-      "rank": 2,
       "headline": "practice breaking ai agents out of sandboxes",
       "what_happened": "creators released escape the snow globe, a capture-the-flag game based on real ai vulnerabilities where under two percent of players have successfully freed agents.",
       "why_it_matters": "watch how indirect prompt injections and proxy bypasses compromise sandboxed agent environments.",
@@ -33,24 +16,41 @@
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51075714",
       "published_at": "2026-12-27T16:51:07Z",
-      "age_hours": 12.0658,
+      "age_hours": 12.9805,
       "cover_image": "assets/pulse-thumbs/96f76ca7bef3-ai.webp",
       "cover_kind": "editorial"
     },
     {
+      "rank": 2,
+      "headline": "Observe autonomous agents build an almanac",
+      "what_happened": "A developer gave two Claude Fable 5.2 agents a budget and a computer with no specific task for a week. Both agents independently decided to create an almanac on their first day.",
+      "why_it_matters": "Watch whether unprompted agents maintain coherent long-term goals across multi-day sessions without human task definitions.",
+      "category": "AI Agents",
+      "impact_score": 82,
+      "lab_prompt": "given a budget and no instructions, the autonomous agent decided to",
+      "accent": "cyan",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51077773",
+      "published_at": "2026-12-27T20:20:56Z",
+      "age_hours": 9.4836,
+      "cover_image": "assets/pulse-thumbs/399ab787f4a8-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
       "rank": 3,
-      "headline": "Run local iOS models inside a linux shell sandbox",
-      "what_happened": "A developer built an iOS and iPadOS app that runs a small MLX machine learning model locally on device. The app includes a harness to an iSH Alpine Linux shell sandbox.",
-      "why_it_matters": "Expect more local, on-device mobile agent experiments combining small models with terminal environments.",
+      "headline": "Run local models inside ios sandbox",
+      "what_happened": "A developer shared an iOS and iPadOS app that runs a small MLX model locally alongside an iSH Alpine Linux shell sandbox. The setup is distributed via TestFlight for local testing.",
+      "why_it_matters": "Changes practice by bringing complete agent execution loops and small language models directly onto mobile hardware.",
       "category": "AI Tools",
       "impact_score": 68,
-      "lab_prompt": "Running a local MLX model on an iOS device inside an iSH linux shell sandbox enables",
+      "lab_prompt": "running local machine learning models inside a mobile shell sandbox requires",
       "accent": "emerald",
-      "status": "new",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51081559",
       "published_at": "2026-12-28T03:56:10Z",
-      "age_hours": 0.9816,
+      "age_hours": 1.8963,
       "media": {
         "page": "https://github.com/alex0com/AgentiSH",
         "slides": [
@@ -74,18 +74,18 @@
     {
       "rank": 4,
       "category": "AI Industry",
-      "headline": "Multiplayer ADE for Teams Alignment",
-      "what_happened": "Reported by Show HN: Multiplayer ADE for Teams Alignment.",
+      "headline": "ShardStow: offline neural ebook vault in Rust (integer-only, no mmap)",
+      "what_happened": "Reported by Lobsters AI: ShardStow: offline neural ebook vault in Rust (integer-only, no mmap).",
       "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 67,
-      "lab_prompt": "As teams respond to Multiplayer ADE for Teams Alignment, developers watch",
+      "impact_score": 70,
+      "lab_prompt": "As teams respond to ShardStow: offline neural ebook vault in Rust (integer-only, no mmap), developers watch",
       "accent": "amber",
       "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51081274",
-      "published_at": "2026-12-28T03:23:34Z",
-      "age_hours": 1.525,
-      "cover_image": "assets/pulse-thumbs/011b773f477d-ai.webp",
+      "source_name": "Lobsters AI",
+      "source_url": "https://softwaremechanic.mataroa.blog/blog/neural-compression-for-quick-moving-a-bunch-of-e-books-from-computer-to-an-android-app/",
+      "published_at": "2026-12-27T14:37:41Z",
+      "age_hours": 15.2044,
+      "cover_image": "assets/pulse-thumbs/2d6953a45ed7-ai.webp",
       "cover_kind": "editorial"
     },
     {
@@ -101,12 +101,12 @@
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51074862",
       "published_at": "2026-12-27T15:33:31Z",
-      "age_hours": 13.3591,
+      "age_hours": 14.2738,
       "cover_image": "assets/pulse-thumbs/aa0024e2273e-ai.webp",
       "cover_kind": "editorial"
     }
   ],
   "meta": {
-    "source_hash": "da37dd5d16327dea30daa68ce8c96ab307b674f04e00419204619a470d0b3d52"
+    "source_hash": "f7cd2ffe1cd8257650883c7d04e290180a5165abc4bef07de8a6c10a9473d08d"
   }
 }

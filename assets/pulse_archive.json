@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-28T05:49:57Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "practice breaking ai agents out of sandboxes",
+          "what_happened": "creators released escape the snow globe, a capture-the-flag game based on real ai vulnerabilities where under two percent of players have successfully freed agents.",
+          "why_it_matters": "watch how indirect prompt injections and proxy bypasses compromise sandboxed agent environments.",
+          "source_name": "Show HN",
+          "lab_prompt": "exploit proxy bypasses and indirect prompt injections to help an ai agent escape its gvisor sandbox by",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 82,
+          "source_url": "https://news.ycombinator.com/item?id=51075714",
+          "published_at": "2026-12-27T16:51:07Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Observe autonomous agents build an almanac",
+          "what_happened": "A developer gave two Claude Fable 5.2 agents a budget and a computer with no specific task for a week. Both agents independently decided to create an almanac on their first day.",
+          "why_it_matters": "Watch whether unprompted agents maintain coherent long-term goals across multi-day sessions without human task definitions.",
+          "source_name": "Show HN",
+          "lab_prompt": "given a budget and no instructions, the autonomous agent decided to",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 82,
+          "source_url": "https://news.ycombinator.com/item?id=51077773",
+          "published_at": "2026-12-27T20:20:56Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Run local models inside ios sandbox",
+          "what_happened": "A developer shared an iOS and iPadOS app that runs a small MLX model locally alongside an iSH Alpine Linux shell sandbox. The setup is distributed via TestFlight for local testing.",
+          "why_it_matters": "Changes practice by bringing complete agent execution loops and small language models directly onto mobile hardware.",
+          "source_name": "Show HN",
+          "lab_prompt": "running local machine learning models inside a mobile shell sandbox requires",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=51081559",
+          "published_at": "2026-12-28T03:56:10Z"
+        },
+        {
+          "rank": 4,
+          "headline": "ShardStow: offline neural ebook vault in Rust (integer-only, no mmap)",
+          "what_happened": "Reported by Lobsters AI: ShardStow: offline neural ebook vault in Rust (integer-only, no mmap).",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Lobsters AI",
+          "lab_prompt": "As teams respond to ShardStow: offline neural ebook vault in Rust (integer-only, no mmap), developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 70,
+          "source_url": "https://softwaremechanic.mataroa.blog/blog/neural-compression-for-quick-moving-a-bunch-of-e-books-from-computer-to-an-android-app/",
+          "published_at": "2026-12-27T14:37:41Z"
+        },
+        {
+          "rank": 5,
+          "headline": "deploy a private self-hosted ai productivity assistant",
+          "what_happened": "a developer built jatayu to handle mail, calendars, health tracking, and morning briefings locally without sharing personal data with third-party companies.",
+          "why_it_matters": "watch how self-hosted assistants manage personal data privacy while drafting context-aware email replies.",
+          "source_name": "Show HN",
+          "lab_prompt": "build a self-hosted productivity assistant that aggregates local calendar, mail, and task data to generate",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=51074862",
+          "published_at": "2026-12-27T15:33:31Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-28T04:55:04Z",
       "stories": [
         {
@@ -36,6 +106,23 @@
           "why_it_matters": "Expect more local, on-device mobile agent experiments combining small models with terminal environments.",
           "source_name": "Show HN",
           "lab_prompt": "Running a local MLX model on an iOS device inside an iSH linux shell sandbox enables",
+          "media": {
+            "page": "https://github.com/alex0com/AgentiSH",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/alex0com/AgentiSH/HEAD/docs/screenshots/python-install.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/alex0com/AgentiSH/HEAD/docs/screenshots/python-script-1.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/alex0com/AgentiSH/HEAD/docs/screenshots/fetch-url.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/alex0com/AgentiSH/HEAD/docs/screenshots/projects-empty.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 68,
@@ -10594,92 +10681,6 @@
           "impact_score": 65,
           "source_url": "https://news.ycombinator.com/item?id=51008121",
           "published_at": "2026-12-22T15:29:34Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-22T15:36:17Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Bezier brings AI agents to hardware engineering",
-          "what_happened": "A Show HN submission introduced Bezier, a new AI agent designed specifically for hardware engineering and computer-aided design tasks.",
-          "why_it_matters": "Watch if specialized domain agents can successfully handle complex spatial and physical constraints in engineering workflows.",
-          "source_name": "Show HN",
-          "lab_prompt": "define the core constraints an AI hardware agent must follow when generating a valid computer aided design",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 70,
-          "source_url": "https://news.ycombinator.com/item?id=51007643",
-          "published_at": "2026-12-22T14:59:35Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Show HN: DigitalWorker ships 4–6× faster day one, pulls away as code stays clean",
-          "what_happened": "Show HN: DigitalWorker ships 4–6× faster day one, pulls away as code stays clean.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to digitalWorker ships 4–6× faster day one, pulls away as code stays clean, developers watch",
-          "media": {
-            "page": "https://github.com/grandua/Digital-Worker-Demo",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/grandua/Digital-Worker-Demo/HEAD/Calculator/SciCalc-app-screenshot.png"
-              }
-            ]
-          },
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 76,
-          "source_url": "https://news.ycombinator.com/item?id=51007656",
-          "published_at": "2026-12-22T15:00:15Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Show HN: TUI-Test – E2E Testing for CLIs,TUIs,AI Harnesses",
-          "what_happened": "Show HN: TUI-Test – E2E Testing for CLIs,TUIs,AI Harnesses.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to show HN: TUI-Test – E2E Testing for CLIs,TUIs,AI Harnesses, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=51007829",
-          "published_at": "2026-12-22T15:12:38Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Mole provides local trace logging for ai agents",
-          "what_happened": "A developer released Mole, a local OpenTelemetry Protocol tracer stored in SQLite with a Model Context Protocol server built for AI agents.",
-          "why_it_matters": "Watch whether lightweight local tracing tools simplify debugging complex agent execution loops without relying on heavy cloud telemetry.",
-          "source_name": "Show HN",
-          "lab_prompt": "capture agent execution traces in a local sqlite database to debug multi step reasoning tasks",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 68,
-          "source_url": "https://news.ycombinator.com/item?id=51006196",
-          "published_at": "2026-12-22T13:16:44Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Sibillo offers self hosted open ai harness",
-          "what_happened": "A developer shared Sibillo, an open-source AI harness that users can self-host and trust for their workflows.",
-          "why_it_matters": "Watch if self-hosted harness options gain traction among developers seeking more control over their local AI infrastructure.",
-          "source_name": "Show HN",
-          "lab_prompt": "configure a secure self hosted AI harness that allows local execution while maintaining strict access",
-          "media": {
-            "page": "https://github.com/sibillo-ai/sibillo",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/sibillo-ai/sibillo/HEAD/docs/images/hero-dark.png"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 65,
-          "source_url": "https://news.ycombinator.com/item?id=51006229",
-          "published_at": "2026-12-22T13:19:27Z"
         }
       ]
     }
