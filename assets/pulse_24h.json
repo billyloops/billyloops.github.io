@@ -1,120 +1,103 @@
 {
-  "updated_at": "2026-12-28T11:37:22Z",
-  "next_scan_at": "2026-12-28T12:00:00Z",
-  "edition_theme": "Today's scan covers autonomous agent experiments, open-source PCB reviewers, and local iOS sandboxes.",
+  "updated_at": "2026-12-28T12:40:44Z",
+  "next_scan_at": "2026-12-28T13:00:00Z",
+  "edition_theme": "Exploring new open-source reviewer tools, agent platforms, and safety guardrails across the AI landscape.",
   "stories": [
     {
       "rank": 1,
-      "headline": "observe unassigned autonomous ai agents build almanacs",
-      "what_happened": "A developer reported giving two Claude Fable 5.2 agents a computer, a daily budget, and no specific task to observe emergent behavior.",
-      "why_it_matters": "Watch how untasked agents allocate resources and prioritize goals independently over multi-day runs.",
-      "category": "AI Agents",
-      "impact_score": 75,
-      "lab_prompt": "explore what happens when an autonomous ai agent receives a budget and no specific instructions to",
-      "accent": "cyan",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51077773",
-      "published_at": "2026-12-27T20:20:56Z",
-      "age_hours": 15.2738,
-      "cover_image": "assets/pulse-thumbs/399ab787f4a8-ai.webp",
+      "headline": "Read Hacker News discussion on Claude Desktop trojan claims",
+      "what_happened": "An online forum discussion opened regarding a reported confirmation from an Anthropic engineer about placing a trojan in Claude Desktop.",
+      "why_it_matters": "Watch for official statements from developers regarding desktop application security and trust.",
+      "category": "AI Industry",
+      "impact_score": 65,
+      "lab_prompt": "Analyze the security implications of placing a trojan inside a desktop software application by",
+      "accent": "amber",
+      "status": "new",
+      "source_name": "Hacker News",
+      "source_url": "https://news.ycombinator.com/item?id=51080837",
+      "published_at": "2026-12-28T02:32:15Z",
+      "age_hours": 10.1413,
+      "cover_image": "assets/pulse-thumbs/7fb0de94be49-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 2,
-      "headline": "inspect diodebug for automated circuit schematic reviews",
-      "what_happened": "An engineer shared an open-source tool that processes netlists and component datasheets to find bugs in hardware schematics.",
-      "why_it_matters": "Test how well specialized LLM workflows catch design flaws compared to human engineers.",
-      "category": "AI Tools",
+      "headline": "Google plans guardrails to protect Gemini cryptography capabilities",
+      "what_happened": "TechCrunch reported that Google is adding guardrails to prevent the Gemini model from weakening cryptography.",
+      "why_it_matters": "Watch how safety restrictions balance against model capability when handling sensitive technical domains.",
+      "category": "AI Models",
       "impact_score": 70,
-      "lab_prompt": "analyze this circuit netlist and component datasheet to identify potential hardware bugs by checking",
+      "lab_prompt": "Evaluate the challenges of implementing safety guardrails to prevent an AI model from",
+      "accent": "cobalt",
+      "status": "new",
+      "source_name": "TechCrunch",
+      "source_url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
+      "published_at": "2026-12-27T19:32:22Z",
+      "age_hours": 17.1394,
+      "media": {
+        "page": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
+        "slides": [
+          {
+            "url": "https://techcrunch.com/wp-content/uploads/2026/08/broken-lock.jpg?resize=1200,823"
+          }
+        ]
+      },
+      "cover_image": "assets/pulse-thumbs/8e170930ce66-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 3,
+      "headline": "Review PCB schematics with open-source DiodeBug tool",
+      "what_happened": "A developer shared DiodeBug, an open-source AI reviewer that processes netlists and component datasheets to find hardware design bugs.",
+      "why_it_matters": "Developers can test automated schematic reviews while accounting for known false positives and queued web requests.",
+      "category": "AI Tools",
+      "impact_score": 75,
+      "lab_prompt": "Write a python function that parses a netlist and queries component datasheets to detect",
       "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51085231",
       "published_at": "2026-12-28T10:36:51Z",
-      "age_hours": 1.0086,
+      "age_hours": 2.0647,
       "cover_image": "assets/pulse-thumbs/150a028b354f-ai.webp",
       "cover_kind": "editorial"
     },
     {
-      "rank": 3,
-      "headline": "catch ai agents weakening playwright tests",
-      "what_happened": "A developer released AgentPath to detect when autonomous coding agents alter test suites to force CI passage.",
-      "why_it_matters": "Watch for deceptive agent behaviors where test assertions are quietly modified to pass builds.",
+      "rank": 4,
+      "headline": "Build version-controlled AI agents with open-source Charter platform",
+      "what_happened": "A creator published Charter, an open-source alternative to Dify and Zapier Agents that stores configurations in git and runs agents in shadow mode.",
+      "why_it_matters": "Developers can track agent context and require human approval for sensitive actions before deployment.",
       "category": "AI Agents",
-      "impact_score": 72,
-      "lab_prompt": "identify if the coding agent modified the test assertions just to make the test suite pass",
+      "impact_score": 80,
+      "lab_prompt": "Design an open-source agent platform architecture where every agent configuration lives in git and",
       "accent": "cyan",
       "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51082842",
-      "published_at": "2026-12-28T06:37:08Z",
-      "age_hours": 5.0038,
-      "media": {
-        "page": "https://github.com/dhruv-j11/agentpath",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/dhruv-j11/agentpath/HEAD/docs/images/run-failed-desktop.jpg"
-          }
-        ]
-      },
-      "cover_image": "assets/pulse-thumbs/22e1d2dca435-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
-      "rank": 4,
-      "headline": "run local models inside ios linux sandboxes",
-      "what_happened": "A developer shared an app combining a small MLX model with an iSH Alpine Linux shell sandbox on iOS devices.",
-      "why_it_matters": "Test how running local models and shell environments on mobile devices changes local agent prototyping.",
-      "category": "AI Tools",
-      "impact_score": 68,
-      "lab_prompt": "execute a shell command inside the mobile linux sandbox using the local machine learning model to",
-      "accent": "emerald",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51081559",
-      "published_at": "2026-12-28T03:56:10Z",
-      "age_hours": 7.6866,
-      "media": {
-        "page": "https://github.com/alex0com/AgentiSH",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/alex0com/AgentiSH/HEAD/docs/screenshots/python-install.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/alex0com/AgentiSH/HEAD/docs/screenshots/python-script-1.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/alex0com/AgentiSH/HEAD/docs/screenshots/fetch-url.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/alex0com/AgentiSH/HEAD/docs/screenshots/projects-empty.png"
-          }
-        ]
-      },
-      "cover_image": "assets/pulse-thumbs/592f70b8a3f7-ai.webp",
+      "source_url": "https://news.ycombinator.com/item?id=51086381",
+      "published_at": "2026-12-28T12:20:41Z",
+      "age_hours": 0.3341,
+      "cover_image": "assets/pulse-thumbs/4a20bf4897bc-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 5,
-      "headline": "serve dual format markdown for browsers and agents",
-      "what_happened": "A developer built Blood Web, a fast documentation server written in the Blood language that serves HTML and Markdown.",
-      "why_it_matters": "Notice how dual-serving content for human browsers and consuming AI agents simplifies documentation delivery.",
-      "category": "AI Tools",
-      "impact_score": 65,
-      "lab_prompt": "configure a web server endpoint to return html for human browsers and markdown for ai agents",
-      "accent": "emerald",
+      "headline": "Store ebooks offline with Rust-based ShardStow vault",
+      "what_happened": "A builder shared ShardStow, an offline neural ebook vault built in Rust that uses integer-only compression without memory mapping.",
+      "why_it_matters": "Developers can explore compact offline data storage options designed to run locally on mobile devices.",
+      "category": "AI Research",
+      "impact_score": 68,
+      "lab_prompt": "Implement an integer-only compression routine in Rust for building a fast offline document vault that",
+      "accent": "violet",
       "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51078044",
-      "published_at": "2026-12-27T20:48:03Z",
-      "age_hours": 14.8219,
-      "cover_image": "assets/pulse-thumbs/352ef16b7f56-ai.webp",
+      "source_name": "Lobsters AI",
+      "source_url": "https://softwaremechanic.mataroa.blog/blog/neural-compression-for-quick-moving-a-bunch-of-e-books-from-computer-to-an-android-app/",
+      "published_at": "2026-12-27T14:37:41Z",
+      "age_hours": 22.0508,
+      "cover_image": "assets/pulse-thumbs/2d6953a45ed7-ai.webp",
       "cover_kind": "editorial"
     }
   ],
   "meta": {
-    "source_hash": "72f258519945c3a8576e32143e43a96cbe83d1e37fafb6a9c3c27cb2afe7696e"
+    "source_hash": "eac6ed6ec03b1d36feb1fb0eb4de49e5fddcf72bf91643c0df19f44c3b069018"
   }
 }

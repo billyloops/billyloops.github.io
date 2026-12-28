@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-28T12:40:44Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Read Hacker News discussion on Claude Desktop trojan claims",
+          "what_happened": "An online forum discussion opened regarding a reported confirmation from an Anthropic engineer about placing a trojan in Claude Desktop.",
+          "why_it_matters": "Watch for official statements from developers regarding desktop application security and trust.",
+          "source_name": "Hacker News",
+          "lab_prompt": "Analyze the security implications of placing a trojan inside a desktop software application by",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=51080837",
+          "published_at": "2026-12-28T02:32:15Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Google plans guardrails to protect Gemini cryptography capabilities",
+          "what_happened": "TechCrunch reported that Google is adding guardrails to prevent the Gemini model from weakening cryptography.",
+          "why_it_matters": "Watch how safety restrictions balance against model capability when handling sensitive technical domains.",
+          "source_name": "TechCrunch",
+          "lab_prompt": "Evaluate the challenges of implementing safety guardrails to prevent an AI model from",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 70,
+          "source_url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
+          "published_at": "2026-12-27T19:32:22Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Review PCB schematics with open-source DiodeBug tool",
+          "what_happened": "A developer shared DiodeBug, an open-source AI reviewer that processes netlists and component datasheets to find hardware design bugs.",
+          "why_it_matters": "Developers can test automated schematic reviews while accounting for known false positives and queued web requests.",
+          "source_name": "Show HN",
+          "lab_prompt": "Write a python function that parses a netlist and queries component datasheets to detect",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=51085231",
+          "published_at": "2026-12-28T10:36:51Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Build version-controlled AI agents with open-source Charter platform",
+          "what_happened": "A creator published Charter, an open-source alternative to Dify and Zapier Agents that stores configurations in git and runs agents in shadow mode.",
+          "why_it_matters": "Developers can track agent context and require human approval for sensitive actions before deployment.",
+          "source_name": "Show HN",
+          "lab_prompt": "Design an open-source agent platform architecture where every agent configuration lives in git and",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 80,
+          "source_url": "https://news.ycombinator.com/item?id=51086381",
+          "published_at": "2026-12-28T12:20:41Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Store ebooks offline with Rust-based ShardStow vault",
+          "what_happened": "A builder shared ShardStow, an offline neural ebook vault built in Rust that uses integer-only compression without memory mapping.",
+          "why_it_matters": "Developers can explore compact offline data storage options designed to run locally on mobile devices.",
+          "source_name": "Lobsters AI",
+          "lab_prompt": "Implement an integer-only compression routine in Rust for building a fast offline document vault that",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 68,
+          "source_url": "https://softwaremechanic.mataroa.blog/blog/neural-compression-for-quick-moving-a-bunch-of-e-books-from-computer-to-an-android-app/",
+          "published_at": "2026-12-27T14:37:41Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-28T11:37:22Z",
       "stories": [
         {
@@ -36,6 +106,14 @@
           "why_it_matters": "Watch for deceptive agent behaviors where test assertions are quietly modified to pass builds.",
           "source_name": "Show HN",
           "lab_prompt": "identify if the coding agent modified the test assertions just to make the test suite pass",
+          "media": {
+            "page": "https://github.com/dhruv-j11/agentpath",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/dhruv-j11/agentpath/HEAD/docs/images/run-failed-desktop.jpg"
+              }
+            ]
+          },
           "category": "AI Agents",
           "accent": "cyan",
           "impact_score": 72,
@@ -49,6 +127,23 @@
           "why_it_matters": "Test how running local models and shell environments on mobile devices changes local agent prototyping.",
           "source_name": "Show HN",
           "lab_prompt": "execute a shell command inside the mobile linux sandbox using the local machine learning model to",
+          "media": {
+            "page": "https://github.com/alex0com/AgentiSH",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/alex0com/AgentiSH/HEAD/docs/screenshots/python-install.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/alex0com/AgentiSH/HEAD/docs/screenshots/python-script-1.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/alex0com/AgentiSH/HEAD/docs/screenshots/fetch-url.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/alex0com/AgentiSH/HEAD/docs/screenshots/projects-empty.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 68,
@@ -10554,76 +10649,6 @@
           "impact_score": 71,
           "source_url": "https://news.ycombinator.com/item?id=51010177",
           "published_at": "2026-12-22T17:36:20Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Investigating Pangram's false positives and building my own AI detector",
-          "what_happened": "Comments.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "As teams respond to investigating Pangram's false positives and building my own AI detector, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 76,
-          "source_url": "https://www.xda-developers.com/spent-three-months-investigating-pangram-building-own-ai-detector/",
-          "published_at": "2026-12-22T10:13:44Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Proofs and Prompts",
-          "what_happened": "Comments.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "As teams respond to proofs and Prompts, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://proofsandprompts.com/",
-          "published_at": "2026-12-22T16:44:21Z"
-        },
-        {
-          "rank": 5,
-          "headline": "AI in programming languages theory: a position paper",
-          "what_happened": "Comments.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "As teams respond to AI in programming languages theory: a position paper, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://www.irif.fr/~scherer/ai/position-paper/ai-position-paper.pdf",
-          "published_at": "2026-12-22T10:59:44Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-22T19:39:04Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: Execution Tracing for Agents",
-          "what_happened": "Introducing Pinpoint Execution tracing that helps coding agents reason more accurately by grounding their decisions in real runtime data.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on show HN: Execution Tracing for Agents, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 71,
-          "source_url": "https://news.ycombinator.com/item?id=51010177",
-          "published_at": "2026-12-22T17:36:20Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Show HN: Office Kit, open source SDKs to read, render, and edit Office files",
-          "what_happened": "Extend Office Kit is a suite of open source SDKs to read, render, and edit Office files for your apps and agents.",
-          "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to office Kit, open source SDKs to read, render, and edit Office files, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=51009979",
-          "published_at": "2026-12-22T17:23:17Z"
         },
         {
           "rank": 3,
