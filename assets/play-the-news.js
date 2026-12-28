@@ -3,8 +3,9 @@ import { loadEdition, shareNews } from './news-rounds.js?v=2';
 const by = id => document.getElementById(id);
 const say = (id, value) => { by(id).textContent = value; };
 let edition, step, score, answered, stats, started;
-import('./engagement.js?v=news1').then(({initEngagement}) => {
+import('./engagement.js?v=views1').then(({initEngagement}) => {
   stats = initEngagement({autoVisit:false});
+  observeChallenge();
   by('newsStats').hidden = false;
   by('newsStats').onclick = async () => {
     const resume = edition && !answered && !paused && remaining > 0;
@@ -145,6 +146,10 @@ async function share() {
   }
 }
 
+function observeChallenge() {
+  if (edition && !practice) stats?.watchGame('news', by('choices'));
+}
+
 let practice = false;
 async function load() {
   const requested = new URLSearchParams(location.search).get('edition');
@@ -184,6 +189,7 @@ async function load() {
   say('headline', edition.headline);
   by('edition').hidden = false;
   start(false);
+  observeChallenge();
 }
 
 by('retry').addEventListener('click', load);

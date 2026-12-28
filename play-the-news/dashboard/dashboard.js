@@ -1,10 +1,10 @@
 import {summary} from './metrics.js';
-import {games, labs, series, compare, validGames, gamesCSV} from './games.js?v=reports2';
+import {games, labs, series, compare, validGames, gamesCSV, gameFlow} from './games.js?v=views1';
 import {validInsights,widths,formats,unfinished,screenComparison,clicks,materials,recentReturns,funnel,rankGuides} from './insights.js?v=reports2';
 
 const endpoint = 'https://billyloops-counts.billy-loops.workers.dev/games-report';
 const by = id => document.getElementById(id);
-const number = n => n.toLocaleString('en-US');
+const number = n => n == null ? '—' : n.toLocaleString('en-US');
 const pct = n => n === null ? '—' : n + '%';
 const short = day => new Date(day).toLocaleDateString('en-US', {timeZone:'UTC', month:'short', day:'numeric'});
 const node = (tag, text) => {
@@ -39,7 +39,7 @@ function comparison(days, all) {
   by('external').textContent = '';
   if (!all) return;
   const sum = id => eventTotal(days,id);
-  const column = {plays:1, finishes:2, completion:3, returns:5, retention:6}[by('order').value];
+  const column = {views:1, startRate:2, plays:3, finishes:4, completion:5, returns:7, retention:8}[by('order').value];
   const headers = by('comparison').querySelectorAll('th');
   for (const th of headers) th.removeAttribute('aria-sort');
   headers[column].setAttribute('aria-sort','descending');
@@ -55,7 +55,7 @@ function comparison(days, all) {
     row.append(cell);
     const returns = g.eligible ? number(g.returns)+' / '+number(g.eligible) :
       (g.plays ? 'Pending' : '—');
-    for (const value of [number(g.plays),number(g.finishes),pct(g.completion),openLabel(g.plays,g.finishes),returns,pct(g.retention)]) {
+    for (const value of [number(g.views),pct(g.startRate),number(g.plays),number(g.finishes),pct(g.completion),openLabel(g.plays,g.finishes),returns,pct(g.retention)]) {
       row.append(node('td',value));
     }
     by('ranking').append(row);
@@ -219,12 +219,42 @@ function insights(game) {
   by('additional').replaceChildren(daily,classroom);
 }
 
+function renderFlow(days, game) {
+  const flow = gameFlow(days,game);
+  by('flow').hidden = !flow;
+  by('stages').replaceChildren();
+  by('flowNote').textContent = '';
+  if (!flow) return;
+  const {views,starts,finishes,startRate,finishRate,consistent} = flow;
+  const stages = [
+    ['Game views',views,'Opted in'],
+    ['Started',starts,startRate === null ? '—' : pct(startRate)+' of views'],
+    ['Finished',finishes,finishRate === null ? '—' : pct(finishRate)+' of starts'],
+  ];
+  for (const [name,n,detail] of stages) {
+    const row = node('div','');
+    const bar = node('progress','');
+    bar.max = Math.max(views,starts,finishes,1);
+    bar.value = n;
+    bar.setAttribute('aria-label',name+' out of game views');
+    bar.hidden = !consistent || !views;
+    row.append(node('span',name),node('strong',number(n)),bar,node('small',detail));
+    by('stages').append(row);
+  }
+  const coverage = flow.since !== days.at(-1).day ? 'Game views available from '+short(flow.since)+'. ' : '';
+  by('flowNote').textContent = coverage + (!consistent ? 'Some steps are missing. Rates are hidden for this selection.' :
+    !views ? 'No opted-in game views recorded yet. Website page loads are counted separately.' :
+    number(views-starts)+' viewed without starting · '+number(starts-finishes)+' started without finishing');
+}
+
 function render() {
   const game = by('game').value, all = game === 'all';
   const days = selection(), totals = summary(days);
   by('heading').textContent = all ? 'All games' : games[game];
   by('dailyUnit').textContent = by('units').textContent = all ? 'Player-days' : 'Players';
-  comparison(period(), all);
+  const rows = period();
+  renderFlow(rows, game);
+  comparison(rows, all);
   insights(game);
   const first = days.at(-1).day, last = days[0].day;
   by('range').textContent = (first === last ? short(last) : short(first)+' – '+short(last)) +
@@ -250,8 +280,9 @@ function render() {
   by('note').textContent = raw+single+'Returns appear on the original play date once the next UTC day ends.';
   by('rows').replaceChildren(...days.map((d,i)=>{
     const tr = node('tr','');
+    const flow = gameFlow([rows[i]], game);
     const pending = d.next_day_returns === null;
-    for (const value of [short(d.day)+(i===0?' · Today':''),number(d.players),number(d.finishes),
+    for (const value of [short(d.day)+(i===0?' · Today':''),number(flow?.views),pct(flow?.startRate ?? null),number(d.players),number(d.finishes),
       pct(d.completion_pct),openLabel(d.players,d.finishes),pending?'Pending':number(d.next_day_returns),pct(d.next_day_return_pct)]) {
       const td = node('td',value);
       if (value === 'Pending') td.className = 'pending';
@@ -270,7 +301,7 @@ function lock(message='') {
   by('key').value = '';
   by('report').hidden = by('lock').hidden = true;
   by('gate').hidden = false;
-  for (const id of ['additional','insights','cards','rows','status','chart','note','range','ranking','external','labRows','heading']) by(id).replaceChildren();
+  for (const id of ['stages','flowNote','additional','insights','cards','rows','status','chart','note','range','ranking','external','labRows','heading']) by(id).replaceChildren();
   by('game').value = by('width').value = 'all';
   by('order').value = 'plays';
   by('error').textContent = message;

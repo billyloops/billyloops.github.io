@@ -86,7 +86,7 @@ for (const width of layouts) {
   for (const game of dailyGames) for (const result of checks) allowed.add(width+'/checks/'+game+'/'+result);
   for (const id of Object.keys(games)) {
     const prefix = id === 'news' ? 'news' : 'games/'+id;
-    for (const step of ['start','finish','return','late']) allowed.add(width+'/'+prefix+'/'+step);
+    for (const step of ['start','finish','return','late','view','seenstart','seenfinish','seenlate']) allowed.add(width+'/'+prefix+'/'+step);
   }
 }
 for (const layout of layouts) {

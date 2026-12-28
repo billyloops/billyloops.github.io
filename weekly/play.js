@@ -1,4 +1,4 @@
-import {counter} from '../assets/engagement.js?v=insights1';
+import {counter} from '../assets/engagement.js?v=views1';
 import { getWeek, formatDate } from './calendar.js?v=1';
 
 const by = id => document.getElementById(id);
@@ -133,6 +133,7 @@ by('permalink').href = path(week.start);
 by('current').hidden = week.current;
 if (week.current) by('nextDate').textContent = 'Next challenge on Monday, ' + formatDate(week.next);
 play(0);
+stats?.watchGame('weekly', game);
 makePaper(false);
 by('dates').hidden = by('materials').hidden = false;
 by('student').onclick = () => { stats?.resource('printsheet'); makePaper(false); window.print(); };

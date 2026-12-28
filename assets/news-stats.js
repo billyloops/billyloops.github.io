@@ -11,7 +11,9 @@ export function newsTracker(env, {read, write, mode, layout, record}, prefix = '
     for (const d of [day-1, day]) {
       const item = raw?.[d];
       if (['compact','wide'].includes(item?.width)) {
-        buckets[d] = {width:item.width, shared:item.shared === true, finished:item.finished === true};
+        // Older buckets always represent a start. A view alone never earns a return.
+        buckets[d] = {width:item.width, shared:item.shared === true, finished:item.finished === true,
+          viewed:item.viewed === true, started:item.started !== false};
       }
     }
     return buckets;
@@ -28,23 +30,35 @@ export function newsTracker(env, {read, write, mode, layout, record}, prefix = '
   }
   function note(step, started) {
     const day = today(), setting = mode(), current = generation;
-    if (!['local','share'].includes(setting)) return;
+    if (!['local','share'].includes(setting) || (step === 'view' && setting !== 'share')) return;
     const apply = () => {
       if (current !== generation || mode() !== setting || today() !== day) return;
       const state = load(day);
-      if (step === 'start' && !state[day]) {
-        const previous = state[day-1];
-        const width = layout(), shared = setting === 'share';
-        state[day] = {width, shared, finished:false};
+      const shared = setting === 'share';
+      // A fast tap, keyboard start or deep link can beat IntersectionObserver.
+      // Only a visible, opted-in interaction can supply the missing view.
+      if (!state[day] && shared && (step === 'view' || step === 'start') &&
+          env.document?.visibilityState === 'visible' && !env.document.prerendering) {
+        const width = layout();
+        state[day] = {width, shared, viewed:true, started:false, finished:false};
         save(state);
-        record(width+'/'+prefix+'/start', shared);
-        if (previous) record(previous.width+'/'+prefix+'/return', shared && previous.shared);
+        record(width+'/'+prefix+'/view');
+      }
+      if (step === 'start' && !state[day]?.started) {
+        const previous = state[day-1];
+        const viewed = shared && state[day]?.shared && state[day].viewed;
+        const width = viewed ? state[day].width : layout();
+        state[day] = {width, shared, viewed:!!viewed, started:true, finished:false};
+        save(state);
+        record(width+'/'+prefix+'/'+(viewed ? 'seenstart' : 'start'), shared);
+        if (previous?.started) record(previous.width+'/'+prefix+'/return', shared && previous.shared);
       } else if (step === 'finish' && (started === day || started === day-1)) {
         const item = state[started];
-        if (!item || item.finished) return;
+        if (!item?.started || item.finished) return;
         item.finished = true;
         save(state);
-        record(item.width+'/'+prefix+'/'+(started === day ? 'finish' : 'late'), item.shared);
+        const action = started === day ? 'finish' : 'late';
+        record(item.width+'/'+prefix+'/'+(item.viewed && item.shared ? 'seen' : '')+action, item.shared);
       }
     };
     try {
