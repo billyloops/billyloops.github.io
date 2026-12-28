@@ -55,7 +55,7 @@ class PublicPageTests(unittest.TestCase):
                        "teachers/ai-prompt-privacy", "teachers/ai-voice-scams", "teachers/check-ai-citations",
                        "teachers/write-clear-ai-prompts", "teachers/recommendation-algorithms",
                        "teachers/training-data-shortcuts", "teachers/ai-reward-loopholes",
-                       "teachers/ai-accuracy-and-errors"]
+                       "teachers/ai-accuracy-and-errors", "creator-studio"]
         urls = [HOME + path + "/" for path in paths]
         new_urls = [HOME + path + "/" for path in directories]
         self.assertEqual([n.text for n in sitemap.findall(".//{*}loc")],
@@ -119,6 +119,12 @@ class PublicPageTests(unittest.TestCase):
                     self.assertEqual(entity["description"], meta["description"])
                     entities[url] = entity
 
+        for part in entities[HOME + "teachers/"]["hasPart"]:
+            lesson = part["url"]
+            incoming = {src for src, targets in links.items() if src != lesson and lesson in targets}
+            self.assertIn(HOME + "teachers/", incoming)
+            self.assertGreaterEqual(len(incoming), 3, lesson)
+        self.assertEqual(entities[HOME + "creator-studio/"]["@type"], "WebApplication")
         reachable = {HOME}
         for _ in range(2):
             reachable.update(set().union(*(links[url] for url in reachable)) & set(urls))
@@ -176,6 +182,30 @@ class PublicPageTests(unittest.TestCase):
                 pdf = f"/teachers/{key}-{audience}.pdf"
                 self.assertIn(f'href="{pdf}"', page)
                 self.assert_local_file(pdf)
+
+    def test_practice_examples_match_photo_pack(self):
+        pack = json.loads((ROOT / "assets/challenges.json").read_text(encoding="utf-8"))
+        rounds = {Path(item["assets"]["photo_a"]["src"]).stem: item for item in pack["additional_photos"]}
+        html = (ROOT / "real-or-ai/index.html").read_text(encoding="utf-8")
+        examples = html.split('<article class="quiz-example">')[1:]
+        self.assertEqual(len(examples), 3)
+        seen = set()
+        for block in examples:
+            block = block.split("</article>")[0]
+            page = Page()
+            page.feed(block)
+            images = [a["src"] for t, a in page.tags if t == "img"]
+            links = [a["href"] for t, a in page.tags if t == "a"]
+            key = Path(images[0]).stem
+            seen.add(key)
+            data = rounds[key]
+            a, b = data["assets"]["photo_a"], data["assets"]["photo_b"]
+            self.assertEqual(images, ["/" + a["src"], "/" + b["src"]])
+            self.assertIn(data["source"]["source_page"], links)
+            self.assertIn(f"/real-or-ai/?round={key}&practice=1", links)
+            answer = "A" if a["is_ai"] else "B"
+            self.assertIn(f"AI made image {answer}.", block.split("</summary>")[1])
+        self.assertEqual(len(seen), 3)
 
     def test_game_is_first_in_document_order(self):
         ids = [a["id"] for _, a in self.page.tags if "id" in a]

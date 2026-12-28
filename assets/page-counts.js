@@ -17,6 +17,7 @@ export const guides = [
 export const paths = new Map([
   ['/', 'home'],
   ['/briefing/', 'briefing'],
+  ['/creator-studio/', 'creator'],
   ['/game-night/', 'night'],
   ['/games/', 'games'],
   ['/games/fix-the-prompt/', 'prompt'],
@@ -84,6 +85,7 @@ export function countPage(env) {
     const params = new URLSearchParams(search);
     if (['preview','mode','print','edition','test'].some(key=>params.has(key))) return;
     const page = paths.get(pathname.replace(/\/index\.html$/, '/'));
+    if (page === 'creator' && env.location.hash.startsWith('#play=')) return;
     if (!page || pauseReason(env)) return;
     return env.fetch('https://billyloops-page-counts.billy-loops.workers.dev/view', {
       method:'POST',body:page+'/'+source(env.document.referrer),
