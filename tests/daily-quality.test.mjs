@@ -23,14 +23,33 @@ test('every rolling 30 local dates have 30 distinct openers and 30 distinct quiz
     assert.deepEqual(daily(new Date(2026, 11, 28 + i, 23, 59, 59)), game);
     assert.ok(!recent.some(q => q.id === game.id || q.title === game.title));
     assert.ok(!quizIds.includes(hallChallenge.id));
-    assert.notEqual(game.type, recent.at(-1)?.type);
+    // At a phase change two different puzzles from the same game lead in a row.
+    if (game.type === recent.at(-1)?.type) assert.equal((i % 60 + 60) % 60,30);
     recent.push(game);
     quizIds.push(hallChallenge.id);
     if (recent.length === 30) {
-      assert.equal(recent.filter(q => q.type === 'real_or_ai').length, 15);
+      const photoCount = recent.filter(q => q.type === 'real_or_ai').length;
+      assert.ok(photoCount >= 14 && photoCount <= 16);
       recent.shift();
       quizIds.shift();
     }
+  }
+});
+
+test('each 60-day block features every claim and every rolling 120 days feature all photos once', () => {
+  const days = Array.from({length:480}, (_,i) => daily(new Date(2026,11,28+i-120)));
+  const photos = days => days.filter(d => d.type === 'real_or_ai').map(d => d.id);
+  const claims = days => days.filter(d => d.type === 'hallucination_hunter').map(d => d.id);
+  const pool = [...challenges, ...additionalPhotos];
+  for (let i=0; i<days.length; i+=60) {
+    const block = days.slice(i,i+60);
+    assert.deepEqual(claims(block).sort(),claims(pool).sort());
+    assert.equal(photos(block).length,30);
+  }
+  for (let i=0; i<=days.length-120; ++i) {
+    const block = days.slice(i,i+120);
+    assert.deepEqual(photos(block).sort(),photos(pool).sort());
+    assert.deepEqual(claims(block).sort(),[...claims(pool),...claims(pool)].sort());
   }
 });
 

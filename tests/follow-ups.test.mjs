@@ -30,7 +30,7 @@ test('the entire daily library maps to new cases, including custom and default c
     const item = visit(db, 1).status().due;
     assert.ok(item);
     assert.notEqual(followUpCase(item).evidence[0], check.question);
-    if (round.type === 'real_or_ai') assert.equal(skill, check.question.includes('near your home') ? 'places' : 'dates');
+    if (round.type === 'real_or_ai') assert.equal(skill, round.skill, round.id);
   }
   assert.equal(skillFor(createEvidenceCheck({id:'fallback'}).source), undefined);
 });

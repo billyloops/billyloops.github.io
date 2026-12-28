@@ -225,7 +225,7 @@ const skills = {
      'Does the list contain a departure time?', 'A list of places gives the route. Departure times need a schedule.']],
 };
 
-// Most photos inherit the skill from the caption/location prompt in rounds.js.
+// Photo prompts carry their own skill. Keep the legacy cat mapping for older packs.
 const topics = new Map(Object.entries({
   'library-box':'schedules', 'show-times':'schedules', '2026-12-29':'tests',
   '2026-12-31':'discounts', 'robot-reset':'steps', '2027-01-02':'times',

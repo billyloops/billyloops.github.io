@@ -1,6 +1,6 @@
 import { initEngagement } from './engagement.js?v=insights1';
-import { initChallenge, initScam, pickDailyChallenges } from './everyday-loop.js?v=insights1';
-import { roundPath } from './rounds.js?v=return1';
+import { initChallenge, initScam, pickDailyChallenges } from './everyday-loop.js?v=calendar1';
+import { roundPath } from './rounds.js?v=calendar1';
 
 const by = id => document.getElementById(id);
 const notify = text => { by('notice').textContent = text; };

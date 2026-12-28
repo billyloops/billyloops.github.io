@@ -70,8 +70,8 @@ export function revealDistance(rect, top, bottom, requested = false) {
   return Math.round(rect.top - top - Math.min(spare / 2, space / 3));
 }
 
-// Most photos ask about either a date or a location. Bespoke checks live
-// alongside their rounds in challenges.json. The fallback quiz uses claimCheck.
+// Current rounds carry their own checks. Keep defaults for older packs
+// and the offline quiz.
 const caption = {
   skill:'dates',
   evidence: [
@@ -152,7 +152,8 @@ export function showEvidence(root, round, onCheck, followUp = false) {
   title.textContent = followUp ? 'Your follow-up' : 'Before you share';
   const optional = document.createElement('span');
   optional.className = 'optional-check';
-  optional.textContent = 'Optional';
+  const level = check.source.evidence_level;
+  optional.textContent = level ? 'Optional · ' + level : 'Optional';
   const heading = document.createElement('div');
   heading.className = 'evidence-heading';
   heading.append(title, optional);
