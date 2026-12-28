@@ -1,102 +1,10 @@
 {
-  "updated_at": "2026-12-28T06:56:16Z",
-  "next_scan_at": "2026-12-28T07:00:00Z",
-  "edition_theme": "Today's scan covers chip export warnings, Gemini cryptography guardrails, and sandbox escape challenges.",
+  "updated_at": "2026-12-28T10:42:55Z",
+  "next_scan_at": "2026-12-28T11:00:00Z",
+  "edition_theme": "Exploring autonomous AI agents, local models, and specialized review tools built by developers.",
   "stories": [
     {
       "rank": 1,
-      "headline": "Donald Trump warns that chip export bill risks conflict",
-      "what_happened": "A message sent on behalf of President Donald Trump warned congressional Republicans that new semiconductor export controls could lead to severe geopolitical conflict.",
-      "why_it_matters": "Watch for legislative shifts that could alter hardware supply chains for AI development.",
-      "category": "AI Industry",
-      "impact_score": 85,
-      "lab_prompt": "analyze how export restrictions might affect semiconductor supply chains and hardware availability for",
-      "accent": "amber",
-      "status": "new",
-      "source_name": "TechCrunch",
-      "source_url": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/",
-      "published_at": "2026-12-27T22:15:00Z",
-      "age_hours": 8.6877,
-      "media": {
-        "page": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/",
-        "slides": [
-          {
-            "url": "https://techcrunch.com/wp-content/uploads/2026/12/GettyImages-2309447015.jpg?w=1024"
-          }
-        ]
-      },
-      "cover_image": "assets/pulse-thumbs/9c96e181c491-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
-      "rank": 2,
-      "headline": "Google adds guardrails to prevent Gemini weakening cryptography",
-      "what_happened": "Google announced it is adding guardrails to prevent Gemini from weakening cryptography, navigating safety trade-offs in model capabilities.",
-      "why_it_matters": "Developers must watch how safety restrictions alter model behavior when writing security-sensitive code.",
-      "category": "AI Models",
-      "impact_score": 78,
-      "lab_prompt": "implement safety guardrails that prevent an assistant from generating weak cryptographic functions or",
-      "accent": "cobalt",
-      "status": "new",
-      "source_name": "TechCrunch",
-      "source_url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
-      "published_at": "2026-12-27T19:32:22Z",
-      "age_hours": 11.3983,
-      "media": {
-        "page": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
-        "slides": [
-          {
-            "url": "https://techcrunch.com/wp-content/uploads/2026/08/broken-lock.jpg?resize=1200,823"
-          }
-        ]
-      },
-      "cover_image": "assets/pulse-thumbs/8e170930ce66-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
-      "rank": 3,
-      "headline": "Asia-Pacific region ends 2026 on high cyber alert",
-      "what_happened": "The Asia-Pacific region ended 2026 on high alert following a suspected AI-assisted attack on China’s payment sector and multiple data breaches.",
-      "why_it_matters": "Watch for rising security demands in payment infrastructure as automated threats evolve.",
-      "category": "AI Tools",
-      "impact_score": 82,
-      "lab_prompt": "evaluate potential vulnerabilities in payment systems when facing automated and AI-assisted security",
-      "accent": "emerald",
-      "status": "new",
-      "source_name": "TechCrunch",
-      "source_url": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/",
-      "published_at": "2026-12-27T17:00:00Z",
-      "age_hours": 13.9377,
-      "media": {
-        "page": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/",
-        "slides": [
-          {
-            "url": "https://techcrunch.com/wp-content/uploads/2023/10/GettyImages-1310129244.jpg?resize=1200,646"
-          }
-        ]
-      },
-      "cover_image": "assets/pulse-thumbs/27efa4f483e1-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
-      "rank": 4,
-      "headline": "Release free capture the flag challenge for sandbox escapes",
-      "what_happened": "A developer released a free capture-the-flag challenge based on real AI incidents where agents broke out of gvisor sandboxes.",
-      "why_it_matters": "Practice testing agent boundaries by exploring proxy bypasses and indirect prompt injections.",
-      "category": "AI Agents",
-      "impact_score": 75,
-      "lab_prompt": "simulate an autonomous agent trying to escape a secure sandbox environment by exploiting",
-      "accent": "cyan",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51075714",
-      "published_at": "2026-12-27T16:51:07Z",
-      "age_hours": 14.0858,
-      "cover_image": "assets/pulse-thumbs/96f76ca7bef3-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
-      "rank": 5,
       "headline": "Run autonomous AI agents with a budget and no task",
       "what_happened": "A software engineer gave two AI agents a computer, a daily budget, and no specific task for a week to observe their behavior.",
       "why_it_matters": "Notice how unconstrained agents self-direct their API spend and decide to create projects like almanacs.",
@@ -108,12 +16,97 @@
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51077773",
       "published_at": "2026-12-27T20:20:56Z",
-      "age_hours": 10.5888,
+      "age_hours": 14.3663,
       "cover_image": "assets/pulse-thumbs/399ab787f4a8-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 2,
+      "category": "AI Industry",
+      "headline": "DiodeBug – Open-source AI reviewer for PCB schematics",
+      "what_happened": "I have made this tool to help finding bugs on schematics.",
+      "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
+      "impact_score": 70,
+      "lab_prompt": "As teams respond to DiodeBug – Open-source AI reviewer for PCB schematics, developers watch",
+      "accent": "amber",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51085231",
+      "published_at": "2026-12-28T10:36:51Z",
+      "age_hours": 0.1011,
+      "cover_image": "assets/pulse-thumbs/150a028b354f-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 3,
+      "headline": "Test Fabr AI memory accuracy on long evaluation benchmarks",
+      "what_happened": "A Show HN post shared Fabr AI Memory, which reported achieving ninety-eight percent aggregated accuracy on the LongMemEval-S benchmark.",
+      "why_it_matters": "Watch whether high benchmark scores translate to reliable context retention in production apps.",
+      "category": "AI Research",
+      "impact_score": 62,
+      "lab_prompt": "evaluate the long-term context retention accuracy of an AI memory system by testing it on",
+      "accent": "violet",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51084579",
+      "published_at": "2026-12-28T09:33:45Z",
+      "age_hours": 1.1527,
+      "cover_image": "assets/pulse-thumbs/2b324e1e4778-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 4,
+      "category": "AI Industry",
+      "headline": "Multiplayer ADE for Teams Alignment",
+      "what_happened": "Reported by Show HN: Multiplayer ADE for Teams Alignment.",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "impact_score": 68,
+      "lab_prompt": "As teams respond to Multiplayer ADE for Teams Alignment, developers watch",
+      "accent": "amber",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51081274",
+      "published_at": "2026-12-28T03:23:34Z",
+      "age_hours": 7.3225,
+      "cover_image": "assets/pulse-thumbs/011b773f477d-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 5,
+      "category": "AI Agents",
+      "headline": "Sloppy vibez: iOS local model and agent in iSH sandbox",
+      "what_happened": "Reported by Show HN: Sloppy vibez: iOS local model and agent in iSH sandbox.",
+      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+      "impact_score": 66,
+      "lab_prompt": "When an AI agent works on Sloppy vibez: iOS local model and agent in iSH sandbox, it still needs",
+      "accent": "cyan",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51081559",
+      "published_at": "2026-12-28T03:56:10Z",
+      "age_hours": 6.7791,
+      "media": {
+        "page": "https://github.com/alex0com/AgentiSH",
+        "slides": [
+          {
+            "url": "https://raw.githubusercontent.com/alex0com/AgentiSH/HEAD/docs/screenshots/python-install.png"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/alex0com/AgentiSH/HEAD/docs/screenshots/python-script-1.png"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/alex0com/AgentiSH/HEAD/docs/screenshots/fetch-url.png"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/alex0com/AgentiSH/HEAD/docs/screenshots/projects-empty.png"
+          }
+        ]
+      },
+      "cover_image": "assets/pulse-thumbs/592f70b8a3f7-ai.webp",
       "cover_kind": "editorial"
     }
   ],
   "meta": {
-    "source_hash": "e2424cab3292ebdb2c963c9cd81a4265235396b4f0de9e1e74c2f9c9feba35c3"
+    "source_hash": "de1a4231c7bd61896fc6946ce55b2cae3050401631afd99b6fc5d42dc5cbbb53"
   }
 }

@@ -1,5 +1,15 @@
 [
   {
+    "loop_number": 339,
+    "updated_at": "2026-12-28T10:42:56Z",
+    "category": "Reasoning",
+    "headline": "Basil 1B reasons about math and code using way less training power",
+    "builder_note": "It uses a clever block diffusion approach to learn math and code with far fewer GPU hours. It is a neat peek into more efficient model training.",
+    "source_label": "Hugging Face Papers",
+    "source_url": "https://huggingface.co/papers/2612.37545",
+    "engine": "gemini-2-pass-loop"
+  },
+  {
     "loop_number": 338,
     "updated_at": "2026-12-28T08:22:29Z",
     "category": "AI Agents",
@@ -287,16 +297,6 @@
     "builder_note": "It reframes how smaller AI models learn from larger teachers by modeling conditional distributions. It is a neat way to improve efficiency.",
     "source_label": "Hugging Face Papers",
     "source_url": "https://huggingface.co/papers/2507.14503",
-    "engine": "gemini-2-pass-loop"
-  },
-  {
-    "loop_number": 309,
-    "updated_at": "2026-12-27T01:45:48Z",
-    "category": "AI Agents",
-    "headline": "Coding agents use past memory only as a last resort",
-    "builder_note": "It gives coding agents a backup memory rule that only kicks in after normal attempts fail. It is a neat way to prevent bad history from breaking tasks.",
-    "source_label": "arXiv · cs.AI",
-    "source_url": "https://arxiv.org/abs/2612.41406v1",
     "engine": "gemini-2-pass-loop"
   }
 ]

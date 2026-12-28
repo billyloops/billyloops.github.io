@@ -61,61 +61,21 @@
     }
   ],
   "current_signal": {
-    "loop_number": 338,
-    "updated_at": "2026-12-28T08:22:29Z",
-    "category": "AI Agents",
-    "headline": "Testing if AI agents can improve their own harnesses",
-    "builder_note": "A new benchmark tests if AI agents can safely update their own testing setups. It is worth watching to see how agents handle recursive self-improvement.",
-    "source_label": "arXiv · cs.CL",
-    "source_url": "https://arxiv.org/abs/2612.41450v1"
+    "loop_number": 339,
+    "updated_at": "2026-12-28T10:42:56Z",
+    "category": "Reasoning",
+    "headline": "Basil 1B reasons about math and code using way less training power",
+    "builder_note": "It uses a clever block diffusion approach to learn math and code with far fewer GPU hours. It is a neat peek into more efficient model training.",
+    "source_label": "Hugging Face Papers",
+    "source_url": "https://huggingface.co/papers/2612.37545"
   },
   "pulse_24h": {
-    "updated_at": "2026-12-28T06:56:16Z",
-    "next_scan_at": "2026-12-28T07:00:00Z",
-    "edition_theme": "Today's scan covers chip export warnings, Gemini cryptography guardrails, and sandbox escape challenges.",
+    "updated_at": "2026-12-28T10:42:55Z",
+    "next_scan_at": "2026-12-28T11:00:00Z",
+    "edition_theme": "Exploring autonomous AI agents, local models, and specialized review tools built by developers.",
     "stories": [
       {
         "rank": 1,
-        "category": "AI Industry",
-        "headline": "Donald Trump warns that chip export bill risks conflict",
-        "why_it_matters": "Watch for legislative shifts that could alter hardware supply chains for AI development.",
-        "impact_score": 85,
-        "source_name": "TechCrunch",
-        "source_url": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/",
-        "published_at": "2026-12-27T22:15:00Z"
-      },
-      {
-        "rank": 2,
-        "category": "AI Models",
-        "headline": "Google adds guardrails to prevent Gemini weakening cryptography",
-        "why_it_matters": "Developers must watch how safety restrictions alter model behavior when writing security-sensitive code.",
-        "impact_score": 78,
-        "source_name": "TechCrunch",
-        "source_url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
-        "published_at": "2026-12-27T19:32:22Z"
-      },
-      {
-        "rank": 3,
-        "category": "AI Tools",
-        "headline": "Asia-Pacific region ends 2026 on high cyber alert",
-        "why_it_matters": "Watch for rising security demands in payment infrastructure as automated threats evolve.",
-        "impact_score": 82,
-        "source_name": "TechCrunch",
-        "source_url": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/",
-        "published_at": "2026-12-27T17:00:00Z"
-      },
-      {
-        "rank": 4,
-        "category": "AI Agents",
-        "headline": "Release free capture the flag challenge for sandbox escapes",
-        "why_it_matters": "Practice testing agent boundaries by exploring proxy bypasses and indirect prompt injections.",
-        "impact_score": 75,
-        "source_name": "Show HN",
-        "source_url": "https://news.ycombinator.com/item?id=51075714",
-        "published_at": "2026-12-27T16:51:07Z"
-      },
-      {
-        "rank": 5,
         "category": "AI Agents",
         "headline": "Run autonomous AI agents with a budget and no task",
         "why_it_matters": "Notice how unconstrained agents self-direct their API spend and decide to create projects like almanacs.",
@@ -123,6 +83,46 @@
         "source_name": "Show HN",
         "source_url": "https://news.ycombinator.com/item?id=51077773",
         "published_at": "2026-12-27T20:20:56Z"
+      },
+      {
+        "rank": 2,
+        "category": "AI Industry",
+        "headline": "DiodeBug – Open-source AI reviewer for PCB schematics",
+        "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
+        "impact_score": 70,
+        "source_name": "Show HN",
+        "source_url": "https://news.ycombinator.com/item?id=51085231",
+        "published_at": "2026-12-28T10:36:51Z"
+      },
+      {
+        "rank": 3,
+        "category": "AI Research",
+        "headline": "Test Fabr AI memory accuracy on long evaluation benchmarks",
+        "why_it_matters": "Watch whether high benchmark scores translate to reliable context retention in production apps.",
+        "impact_score": 62,
+        "source_name": "Show HN",
+        "source_url": "https://news.ycombinator.com/item?id=51084579",
+        "published_at": "2026-12-28T09:33:45Z"
+      },
+      {
+        "rank": 4,
+        "category": "AI Industry",
+        "headline": "Multiplayer ADE for Teams Alignment",
+        "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+        "impact_score": 68,
+        "source_name": "Show HN",
+        "source_url": "https://news.ycombinator.com/item?id=51081274",
+        "published_at": "2026-12-28T03:23:34Z"
+      },
+      {
+        "rank": 5,
+        "category": "AI Agents",
+        "headline": "Sloppy vibez: iOS local model and agent in iSH sandbox",
+        "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+        "impact_score": 66,
+        "source_name": "Show HN",
+        "source_url": "https://news.ycombinator.com/item?id=51081559",
+        "published_at": "2026-12-28T03:56:10Z"
       }
     ]
   }
