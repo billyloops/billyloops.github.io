@@ -53,6 +53,42 @@ article {position:relative;display:flex;flex-direction:column;scroll-margin-top:
 article:has(.illustration) :is(.tag,h3) {margin-right:23%}
 article:has(.illustration) p {margin-right:20%}
 article p {padding-bottom:22px;max-width:54ch}
+article p.card-standards {padding-bottom:14px;font-size:.8rem;color:#9cc3e6;font-weight:550}
+.standards-line {font-size:.9rem;color:#a8d5f7;font-weight:550}
+.qotd-banner {
+  margin-bottom:38px;
+  padding:clamp(18px,2.5vw,28px);
+  border-radius:20px;
+  border:1px solid #3c7374;
+  background:linear-gradient(135deg,#102f3b,#111f35);
+  display:grid;
+  grid-template-columns:1.35fr minmax(240px,.85fr);
+  gap:22px;
+  align-items:center;
+}
+.qotd-banner h2 {margin:6px 0 10px;font-size:clamp(1.45rem,2.5vw,1.9rem)}
+.qotd-banner p {max-width:60ch;margin-bottom:8px}
+.qotd-meta {font-size:.83rem;color:#9fd8f5;font-weight:600;margin-bottom:0!important}
+.qotd-actions {display:grid;gap:9px}
+.qotd-cycle {
+  appearance:none;border:1px solid #486580;background:transparent;color:#cde4f9;
+  min-height:40px;border-radius:10px;padding:6px 12px;font:600 .86rem/1.2 Inter,sans-serif;cursor:pointer;
+}
+.qotd-cycle:hover {border-color:var(--mint);color:#ffffff}
+.standards-matrix {margin-block:34px 18px;border:1px solid var(--edge);background:var(--surface);padding:clamp(18px,2.5vw,28px);border-radius:20px}
+.standards-matrix h2 {margin-bottom:10px;font-size:1.5rem}
+.standards-matrix > p {max-width:74ch;margin-bottom:16px}
+.compliance-pills {display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.compliance-pills span {font-size:.8rem;font-weight:600;padding:5px 11px;border-radius:999px;background:#132d3b;border:1px solid #36666d;color:#aef5df}
+.table-wrap {overflow-x:auto;margin-bottom:16px;border-radius:12px;border:1px solid #2b425e}
+.matrix-table {width:100%;border-collapse:collapse;font-size:.88rem;min-width:620px}
+.matrix-table th,.matrix-table td {text-align:left;padding:10px 13px;border-bottom:1px solid #22364f}
+.matrix-table th {background:#13253d;color:#9be9ff;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
+.matrix-table tr:last-child td {border-bottom:0}
+.matrix-table code {color:#8ff0d2;font-size:.84rem}
+@media(max-width:800px) {
+  .qotd-banner {grid-template-columns:1fr}
+}
 .actions {margin-top:auto;gap:4px 18px;font-size:.92rem;font-weight:560}
 .actions .primary span {font-size:1.12rem;line-height:1}
 .credit {margin:17px 0 38px}
@@ -106,8 +142,8 @@ article p {padding-bottom:22px;max-width:54ch}
 .extension h2 {font-size:1.45rem;margin-bottom:10px}
 @media(max-width:800px) {.plan {grid-template-columns:1fr}}
 
-#duration:not([hidden]) {display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;margin-bottom:20px}
-#duration [role=group] {display:flex;gap:6px}
+#duration:not([hidden]) {display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;margin-bottom:20px}
+#duration [role=group] {display:flex;flex-wrap:wrap;gap:6px}
 #duration button {
   color:#d9e8fa;border:1px solid #436182;border-radius:10px;background:#12223a;
   padding:0 clamp(9px,2vw,20px);min-height:44px;font-size:.93rem;font-weight:650;

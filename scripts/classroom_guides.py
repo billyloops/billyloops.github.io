@@ -13,6 +13,10 @@ GUIDES = {
         "tip": "Ask pairs to swap rewrites. Would both readers show up in the same room next week? If they disagree, have each reader underline the words that led them there.",
         "game": "/hallucination-hunter/",
         "link": "Play Hallucination Hunter",
+        "subject": "ELA & Media Literacy",
+        "ai4k12": "AI4K12 Big Idea 4 · Natural Interaction",
+        "csta": "CSTA 2-IC-20",
+        "iste": "ISTE 1.3.b Evaluate Accuracy",
     },
     "caption": {
         "slug": "photo-fact-checking",
@@ -22,6 +26,10 @@ GUIDES = {
         "tip": "Ask students to write two captions for the same picture, one they can support and one they would need to verify. Trade captions and name the evidence each would require.",
         "game": "/real-or-ai/",
         "link": "Try the Real or AI? photo quiz",
+        "subject": "ELA & Media Literacy",
+        "ai4k12": "AI4K12 Big Idea 5 · Societal Impact",
+        "csta": "CSTA 2-IC-20",
+        "iste": "ISTE 1.3.b Evaluate Accuracy",
     },
     "poll": {
         "slug": "poll-percentages",
@@ -31,6 +39,10 @@ GUIDES = {
         "tip": "Keep all 50 votes the same, but imagine the school has 600 students. Which percentage stays the same? Ask pairs to explain why a bigger school changes the share who voted.",
         "game": "/hallucination-hunter/",
         "link": "Find another false claim in Hallucination Hunter",
+        "subject": "Math & Data Literacy",
+        "ai4k12": "AI4K12 Big Idea 2 · Representation & Reasoning",
+        "csta": "CSTA 2-DA-08",
+        "iste": "ISTE 1.5.b Data Analysis",
     },
     "sound": {
         "slug": "test-ai-captions",
@@ -40,6 +52,10 @@ GUIDES = {
         "tip": "Imagine a caption misses one word in “Do not enter.” Compare that error with a misspelled name. Ask the class what a useful safety check could add to the accuracy score.",
         "game": "/games/neural-racing/",
         "link": "Test an AI driver in Neural Racing",
+        "subject": "CS & Science",
+        "ai4k12": "AI4K12 Big Idea 1 · Perception",
+        "csta": "CSTA 2-IC-21",
+        "iste": "ISTE 1.5.c Break Down Tests",
     },
     "privacy": {
         "slug": "ai-prompt-privacy",
@@ -49,6 +65,10 @@ GUIDES = {
         "tip": "Ask pairs to invent a robot with an unusual hobby. Exchange prompts and write one title for each other. Did the invented detail help?",
         "game": "/games/fix-the-prompt/",
         "link": "Practice with Fix the Prompt",
+        "subject": "Advisory & Digital Safety",
+        "ai4k12": "AI4K12 Big Idea 5 · Societal Impact",
+        "csta": "CSTA 2-IC-23",
+        "iste": "ISTE 1.2.d Digital Privacy",
     },
     "voice": {
         "slug": "ai-voice-scams",
@@ -58,6 +78,10 @@ GUIDES = {
         "tip": "Replace the demand for a code with a request to change the pickup point. Have pairs name a trusted person and a safe way to check the change.",
         "game": "/spot-the-scam/",
         "link": "Play Spot the Scam",
+        "subject": "Advisory & Digital Safety",
+        "ai4k12": "AI4K12 Big Idea 5 · Societal Impact",
+        "csta": "CSTA 2-IC-23",
+        "iste": "ISTE 1.2.b Online Safety",
     },
     "sources": {
         "slug": "check-ai-citations",
@@ -67,6 +91,10 @@ GUIDES = {
         "tip": "Give pairs a follow-up record. Ten trees from each group survived their first year. Have students compare the number planted, the number that lived and the fraction that lived.",
         "game": "/hallucination-hunter/",
         "link": "Check another claim in Hallucination Hunter",
+        "subject": "ELA & Media Literacy",
+        "ai4k12": "AI4K12 Big Idea 4 · Natural Interaction",
+        "csta": "CSTA 2-IC-20",
+        "iste": "ISTE 1.3.b Evaluate Accuracy",
     },
     "prompt": {
         "slug": "write-clear-ai-prompts",
@@ -76,6 +104,10 @@ GUIDES = {
         "tip": "Give the writer a new limit of 12 words. Have the checker mark any missing facts or added promises. Discuss whether the shorter message still works.",
         "game": "/games/fix-the-prompt/",
         "link": "Play Fix the Prompt",
+        "subject": "ELA & Media Literacy",
+        "ai4k12": "AI4K12 Big Idea 4 · Natural Interaction",
+        "csta": "CSTA 2-AP-10",
+        "iste": "ISTE 1.6.a Clear Communication",
     },
     "feed": {
         "slug": "recommendation-algorithms",
@@ -85,6 +117,10 @@ GUIDES = {
         "tip": "Start two pretend viewers with opposite viewing times. Each watches only the suggested topic for two days. Compare the feeds and design a rule that adds variety.",
         "game": "/games/loophole-bot/",
         "link": "Explore scoring rules in Loophole Bot",
+        "subject": "Advisory & Digital Safety",
+        "ai4k12": "AI4K12 Big Idea 2 · Representation & Reasoning",
+        "csta": "CSTA 2-IC-20",
+        "iste": "ISTE 1.2.c Algorithmic Feeds",
     },
     "training": {
         "slug": "training-data-shortcuts",
@@ -94,6 +130,10 @@ GUIDES = {
         "tip": "Ask pairs to create a balanced set of eight training photos using both objects and both backgrounds. Which new photos would they save for testing?",
         "game": "/games/neural-racing/",
         "link": "Test a trained driver in Neural Racing",
+        "subject": "CS & Science",
+        "ai4k12": "AI4K12 Big Idea 3 · Learning",
+        "csta": "CSTA 2-IC-21",
+        "iste": "ISTE 1.5.a Problem Definitions",
     },
     "reward": {
         "slug": "ai-reward-loopholes",
@@ -103,6 +143,10 @@ GUIDES = {
         "tip": "Add a bonus point for finishing first. Ask the class to invent a fast strategy and decide whether the bonus could change which robot wins.",
         "game": "/games/loophole-bot/",
         "link": "Test another rule in Loophole Bot",
+        "subject": "CS & Science",
+        "ai4k12": "AI4K12 Big Idea 3 · Learning",
+        "csta": "CSTA 2-AP-10",
+        "iste": "ISTE 1.5.d Algorithmic Systems",
     },
     "errors": {
         "slug": "ai-accuracy-and-errors",
@@ -112,6 +156,10 @@ GUIDES = {
         "tip": "Try a new priority. The librarian wants every book marked available to be on the shelf. Ask which scanner’s mistakes matter most now and what to check.",
         "game": "/games/neural-racing/",
         "link": "Investigate mistakes in Neural Racing",
+        "subject": "Math & Data Literacy",
+        "ai4k12": "AI4K12 Big Idea 3 · Learning",
+        "csta": "CSTA 2-DA-08",
+        "iste": "ISTE 1.3.d Real-World Impact",
     },
 }
 
@@ -139,6 +187,12 @@ def render(key, lesson):
         "learningResourceType": "Classroom activity", "educationalLevel": "Grades 6–8",
         "teaches": lesson["goal"], "timeRequired": f"PT{lesson['minutes']}M",
         "isAccessibleForFree": True,
+        "educationalAlignment": [
+            {"@type": "AlignmentObject", "alignmentType": "educationalSubject", "targetName": guide["subject"]},
+            {"@type": "AlignmentObject", "alignmentType": "teaches", "educationalFramework": "AI4K12", "targetName": guide["ai4k12"]},
+            {"@type": "AlignmentObject", "alignmentType": "teaches", "educationalFramework": "CSTA K-12 CS Standards", "targetName": guide["csta"]},
+            {"@type": "AlignmentObject", "alignmentType": "teaches", "educationalFramework": "ISTE Standards for Students", "targetName": guide["iste"]},
+        ],
     }
     schema = json.dumps(data, ensure_ascii=False, indent=2).replace("<", "\\u003c").replace("\n", "\n  ")
     a = {k: escape(str(v)) for k, v in lesson.items()}
@@ -180,7 +234,7 @@ def render(key, lesson):
   <main id="{key}">
     <div class="intro">
       <div>
-        <span class="tag">Grades 6–8 · {a['minutes']} minutes · Free</span>
+        <span class="tag">Grades 6–8 · {a['minutes']} minutes · {g['subject']}</span>
         <h1>{g['heading']}</h1>
         <p>{a['goal']}</p>
         <p class="note">Use one screen or printed copies. Students need only paper and a pencil.</p>
@@ -216,6 +270,9 @@ def render(key, lesson):
         </ol>
         <h3>Exit ticket</h3>
         <p>{a['exit']}</p>
+        <h3>Standards &amp; privacy</h3>
+        <p class="standards-line">{g['ai4k12']} · {g['csta']} · {g['iste']}</p>
+        <p><a href="/teachers/district-privacy-sheet.pdf"> Zero-PII District &amp; IT Privacy Sheet (PDF) ↓</a></p>
       </article>
     </div>
     <aside class="extension">
