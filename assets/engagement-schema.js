@@ -59,6 +59,7 @@ export function dailyTotals(count) {
   return {...group(dailyGames), photo:group(['photo']), claim:group(['claim']), daysPlayed:count('daily/day/played')};
 }
 const roundActions = ['start','finish','retry','replay','home'];
+export const rooftopActions = ['start','finish','retry','restart','timeout','daily','delivered','dayone','daythree','dayfive','dayseven','tutorial','guided','skip','equipped','card','download','share'];
 const arcadeActions = {
   loophole:roundActions,
   prompt:[...roundActions,'copycozy','copymovie'],
@@ -70,6 +71,7 @@ export function arcadeTotals(count) {
 }
 // The two guided versions and full missions have independent finish lines.
 export const games = {
+  rooftop:'Rooftop Pizza Run 3D',
   studioStar:'Creator Studio · Star Collector', studioPizza:'Creator Studio · Rooftop Pizza Run', studioReef:'Creator Studio · Coral Quest',
   news:'Play the News', photo:'Real or AI?', claim:'Hallucination Hunter',
   scam:'Spot the Scam', weekly:'Weekly Challenge', trail:'Trust Trail',
@@ -90,6 +92,8 @@ for (const width of layouts) {
   }
 }
 for (const layout of layouts) {
+  // Preserve the two-game arcade_daily SQL view. Rooftop has separate report totals.
+  for (const action of rooftopActions) allowed.add([layout,'arcade','rooftop',action].join('/'));
   for (const [game, actions] of Object.entries(arcadeActions)) {
     for (const action of actions) allowed.add([layout,'arcade',game,action].join('/'));
   }

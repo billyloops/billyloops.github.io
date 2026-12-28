@@ -1,4 +1,4 @@
-import { initEngagement } from './engagement.js?v=views1';
+import { initEngagement } from './engagement.js?v=roof20';
 import { initMissions, readMission } from './missions.js?v=trial1';
 import { initStudio } from './studio.js?v=perf1';
 import { initEverydayLoop } from './everyday-loop.js?v=views1';
@@ -58,6 +58,8 @@ function updateMotionUI() {
 }
 
 const stats = initEngagement();
+const rooftopCard = document.getElementById('roof-feature');
+if (rooftopCard) stats.watchGame('rooftop', rooftopCard);
 for (const card of document.querySelectorAll('[data-mission][href^="#mission="]')) {
   stats.watchGame(card.dataset.mission, card);
 }

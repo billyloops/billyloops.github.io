@@ -1,4 +1,4 @@
-import {games, labs, layouts, missions, dailyGames, checks, resources} from '../assets/engagement-schema.js';
+import {rooftopActions, games, labs, layouts, missions, dailyGames, checks, resources} from '../assets/engagement-schema.js';
 import {guides} from '../assets/page-counts.js';
 
 // Retain the original event counters separately. Repeated attempts and views
@@ -60,7 +60,7 @@ export async function gamesReport(db) {
         const prefix = id === 'news' ? 'news/' : 'games/'+id+'/';
         return {views:count(prefix+'view'), starts:count(prefix+'seenstart'), finishes:count(prefix+'seenfinish')};
       });
-      return {games:results,events,insights,exposure};
+      return {games:results,events,insights,exposure,rooftop:entries(rooftopActions, k=>count('arcade/rooftop/'+k))};
     }
     // Page loads are independent of opt-in events and have no width or visitor ID.
     const guideViews = Object.fromEntries(guides.map(([,code]) =>
