@@ -75,7 +75,7 @@ test('reveal a clipped explanation below the header and leave a visible one in p
 
 test('links reopen both photo orders and all claims independently of calendar or pack order', () => {
   const links = new Set();
-  for (let i = 0; i < 120; i++) {
+  for (let i = 0; i < 180; i++) {
     const {realChallenge: photo, hallChallenge: claim} = pickDailyChallenges(pack.challenges, {
       now: new Date(2026, 11, 28 + i), additionalPhotos: pack.additional_photos,
     });
@@ -92,7 +92,7 @@ test('links reopen both photo orders and all claims independently of calendar or
       }
     }
   }
-  assert.equal(links.size, 60 * 2 + 30);
+  assert.equal(links.size, 90 * 2 + 90);
 });
 
 test('unknown keys cannot select arbitrary images or change the share host', () => {

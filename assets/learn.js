@@ -1,5 +1,5 @@
 import { initEngagement } from './engagement.js?v=insights1';
-import { initChallenge, initScam, pickDailyChallenges } from './everyday-loop.js?v=calendar1';
+import { initChallenge, initScam, pickDailyChallenges } from './everyday-loop.js?v=ninety1';
 import { roundPath } from './rounds.js?v=calendar1';
 
 const by = id => document.getElementById(id);
@@ -15,7 +15,9 @@ async function practice() {
   const today = new Date();
   const items = document.createDocumentFragment();
   const seen = new Set();
-  for (let i = 1; i <= 60; ++i) {
+  const archive = [];
+  const normalize = value => value.toLowerCase().replaceAll('’', "'");
+  for (let i = 1; i <= 90; ++i) {
     const day = new Date(today.getFullYear(), today.getMonth(), today.getDate() - i);
     const { realChallenge, hallChallenge } = pickDailyChallenges(pack.challenges, {
       now: day, additionalPhotos: pack.additional_photos,
@@ -28,11 +30,29 @@ async function practice() {
       label.textContent = item === realChallenge ? 'Real or AI?' : 'Hallucination Hunter';
       a.href = roundPath(item) + '&practice=1';
       a.append(label, item.title);
+      archive.push({link:a, title:normalize(item.title), game:item.type});
       items.append(a);
     }
   }
   by('archive').replaceChildren(items);
   by('practiceCount').textContent = seen.size + ' practice rounds';
+  const search = by('practiceSearch'), game = by('practiceGame');
+  if (!search || !game) return;
+  function filter() {
+    const term = normalize(search.value.trim());
+    let count = 0;
+    for (const row of archive) {
+      row.link.hidden = Boolean(game.value && row.game !== game.value) || !row.title.includes(term);
+      if (!row.link.hidden) count++;
+    }
+    by('matches').textContent = count ? count + (count === 1 ? ' round' : ' rounds') + ' shown' :
+      'No matches. Try a different title or choose All games.';
+  }
+  by('practiceFilters').hidden = false;
+  search.addEventListener('input',filter);
+  game.addEventListener('change',filter);
+  window.addEventListener('pageshow',filter);
+  filter();
 }
 
 async function briefing() {

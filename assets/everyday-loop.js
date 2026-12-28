@@ -199,7 +199,7 @@ export function pickDailyChallenges(list, { now = new Date(), challengeRef = nul
   const byRef = challengeRef?.id && list.find((c) =>
     c?.id === challengeRef.id && (!challengeRef.type || c.type === challengeRef.type));
   // IDs identify shared puzzles, including six legacy IDs that resemble dates.
-  // Advance both games daily. A full rotation has 60 photo pairs and 30 claims.
+  // Advance both games daily. A full rotation has 90 photo pairs and 90 claims.
   const photos = list.concat(Array.isArray(additionalPhotos) ? additionalPhotos : [])
     .filter((c) => c?.type === 'real_or_ai' && hasBothRealPhotos(c, readyImages));
   const quizzes = list.filter(isPlayableQuiz);
@@ -212,9 +212,10 @@ export function pickDailyChallenges(list, { now = new Date(), challengeRef = nul
     } };
   }
   const hallChallenge = quizzes.includes(byRef) ? byRef : rotate(quizzes);
-  // Both pools are even. Shift which game leads halfway through each photo
-  // cycle so the other half of each pool also gets featured. Mirror in pulse_curate.py.
-  const reversed = Math.floor((day + 30) / 60) % 2 !== 0;
+  // Keep the launch month, then reverse the lead every 90 days. The same
+  // puzzle is featured on exactly one of its two passes in 180 days.
+  // Mirror this calendar in scripts/pulse_curate.py.
+  const reversed = Math.floor((day - 30) / 90) % 2 === 0;
   const photoDay = byRef ? byRef.type === 'real_or_ai' : (day % 2 === 0) !== reversed;
   const defaultMode = realChallenge && (photoDay || !hallChallenge)
     ? 'real_or_ai' : 'hallucination_hunter';

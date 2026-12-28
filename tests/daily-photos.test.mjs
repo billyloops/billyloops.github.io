@@ -11,7 +11,7 @@ const select = (now) => pickDailyChallenges(challenges, { now, additionalPhotos:
 const sources = (ch) => Object.values(ch.assets).map(a => a.src);
 
 test('Real or AI has a complete camera and AI pair, a source and three clues per day', () => {
-  assert.ok(rounds.length >= 60, 'Keep at least 60 playable days in the photo library');
+  assert.ok(rounds.length >= 90, 'Keep at least 90 playable days in the photo library');
   const hashes = new Set();
   const ids = new Set();
   const sourcePages = new Set();
@@ -43,16 +43,16 @@ test('Real or AI has a complete camera and AI pair, a source and three clues per
   }
 });
 
-test('the first 60 dates have different photo pairs and a balanced answer key', () => {
+test('the first 90 dates have different photo pairs and a balanced answer key', () => {
   const seen = new Set();
   let left = 0;
-  for (let i = 0; i < 60; i++) {
+  for (let i = 0; i < 90; i++) {
     const { realChallenge: photo } = select(new Date(2026, 11, 28 + i));
     if (photo.assets.photo_a.is_ai) left++;
     for (const path of sources(photo)) seen.add(path);
   }
-  assert.equal(seen.size, 120);
-  assert.equal(left, 30);
+  assert.equal(seen.size, 180);
+  assert.equal(left, 45);
 });
 
 test('full photo cycle advances on every local day including quiz days, DST, New Year and leap day', () => {
