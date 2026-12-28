@@ -41,6 +41,78 @@ GUIDES = {
         "game": "/games/neural-racing/",
         "link": "Test an AI driver in Neural Racing",
     },
+    "privacy": {
+        "slug": "ai-prompt-privacy",
+        "heading": "Protect privacy in AI prompts",
+        "description": "Help middle school students rewrite a comic prompt in five minutes. Keep useful story details and leave out names, schools and travel routines.",
+        "setup": "Make two columns for story ideas and identifying details. Use only the fictional example. No one needs to share a name, location or real routine.",
+        "tip": "Ask pairs to invent a robot with an unusual hobby. Exchange prompts and write one title for each other. Did the invented detail help?",
+        "game": "/games/fix-the-prompt/",
+        "link": "Practice with Fix the Prompt",
+    },
+    "voice": {
+        "slug": "ai-voice-scams",
+        "heading": "Check an urgent voice message",
+        "description": "Practice spotting pressure tactics in a possible AI voice scam. In five minutes, students choose an independent way to check a request for money.",
+        "setup": "Read the message in your usual voice. Explain that AI can imitate voices. Use the printed scenario only, without recording anyone or making calls.",
+        "tip": "Replace the demand for a code with a request to change the pickup point. Have pairs name a trusted person and a safe way to check the change.",
+        "game": "/spot-the-scam/",
+        "link": "Play Spot the Scam",
+    },
+    "sources": {
+        "slug": "check-ai-citations",
+        "heading": "Check an AI citation against the source",
+        "description": "Trace an AI claim about tree survival to a planting record. In seven minutes, students check the arithmetic and decide which evidence is missing.",
+        "setup": "Write the two spring counts on the board. Leave a blank after each number for students to fill in with exactly what the club counted.",
+        "tip": "Give pairs a follow-up record. Ten trees from each group survived their first year. Have students compare the number planted, the number that lived and the fraction that lived.",
+        "game": "/hallucination-hunter/",
+        "link": "Check another claim in Hallucination Hunter",
+    },
+    "prompt": {
+        "slug": "write-clear-ai-prompts",
+        "heading": "Write and test a clear AI prompt",
+        "description": "Use a seed swap notice to practice prompt writing in grades 6–8. Check a word limit, write for an audience and handle missing facts on paper.",
+        "setup": "Ask one partner to play the writer and the other to check the finished notice. Count a contraction as one word. Keep the poster notes visible.",
+        "tip": "Give the writer a new limit of 12 words. Have the checker mark any missing facts or added promises. Discuss whether the shorter message still works.",
+        "game": "/games/fix-the-prompt/",
+        "link": "Play Fix the Prompt",
+    },
+    "feed": {
+        "slug": "recommendation-algorithms",
+        "heading": "How recommendation algorithms shape a feed",
+        "description": "Model a video recommendation algorithm using watch time. In seven minutes, students predict a feed and explore why a homework topic keeps appearing.",
+        "setup": "Draw two columns for yesterday’s viewing and today’s suggestions. Use the pretend app’s single rule. Real services can combine many signals.",
+        "tip": "Start two pretend viewers with opposite viewing times. Each watches only the suggested topic for two days. Compare the feeds and design a rule that adds variety.",
+        "game": "/games/loophole-bot/",
+        "link": "Explore scoring rules in Loophole Bot",
+    },
+    "training": {
+        "slug": "training-data-shortcuts",
+        "heading": "Spot shortcuts in AI training data",
+        "description": "Plan a classroom experiment with cans, bottles and colored mats. Test whether an AI recycling camera learned a background shortcut from its training data.",
+        "setup": "Draw a blank grid with rows for can and bottle and columns for green and blue. Explain that training photos are examples a system learns from. Use color names on paper.",
+        "tip": "Ask pairs to create a balanced set of eight training photos using both objects and both backgrounds. Which new photos would they save for testing?",
+        "game": "/games/neural-racing/",
+        "link": "Test a trained driver in Neural Racing",
+    },
+    "reward": {
+        "slug": "ai-reward-loopholes",
+        "heading": "Find a loophole in a robot’s reward",
+        "description": "Model an AI reward rule with a toy cleanup contest. Students score two robots, explain an unexpected winner and design a rule that rewards the real goal.",
+        "setup": "Draw a bin and four numbered toys on paper. Have partners trace each robot’s moves separately, starting with an empty bin each time. Tally entries as they go.",
+        "tip": "Add a bonus point for finishing first. Ask the class to invent a fast strategy and decide whether the bonus could change which robot wins.",
+        "game": "/games/loophole-bot/",
+        "link": "Test another rule in Loophole Bot",
+    },
+    "errors": {
+        "slug": "ai-accuracy-and-errors",
+        "heading": "Look beyond an AI accuracy score",
+        "description": "Compare two library scanners with 95% accuracy. Students distinguish false alarms from missed cases and choose a human check to prevent unfair notices.",
+        "setup": "Draw two columns labeled false alarm and missed case. Ask students to give an everyday example of each before you introduce the scanners.",
+        "tip": "Try a new priority. The librarian wants every book marked available to be on the shelf. Ask which scanner’s mistakes matter most now and what to check.",
+        "game": "/games/neural-racing/",
+        "link": "Investigate mistakes in Neural Racing",
+    },
 }
 
 
@@ -77,7 +149,7 @@ def render(key, lesson):
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/loop-icon.svg">
   <link rel="stylesheet" href="/assets/base.css?v=ux1">
-  <link rel="stylesheet" href="/teachers/classroom.css?v=2">
+  <link rel="stylesheet" href="/teachers/classroom.css?v=3">
   <script type="module" src="/teachers/resources.js?v=1"></script>
   <script type="application/ld+json">
   {schema}

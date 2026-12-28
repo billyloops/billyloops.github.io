@@ -143,7 +143,7 @@ window.addEventListener('pagehide', () => {
 
 async function load() {
   try {
-    const response = await fetch('/teachers/activities.json?v=1');
+    const response = await fetch('/teachers/activities.json?v=2');
     if (!response.ok) throw Error();
     const lessons = await response.json();
     if (!Object.hasOwn(lessons, id)) throw Error();

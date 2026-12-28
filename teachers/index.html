@@ -5,15 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Free AI literacy activities for grades 6–8 · Billy Loops</title>
   <link rel="canonical" href="https://billyloops.com/teachers/">
-  <meta name="description" content="Teach AI literacy in middle school with four free 5–10 minute activities. Get printable worksheets, teacher keys and projector slides for grades 6–8.">
+  <meta name="description" content="Teach AI literacy in middle school with 12 free 5–10 minute activities. Get printable worksheets, teacher keys and projector slides for grades 6–8.">
   <meta property="og:title" content="Free AI literacy activities for grades 6–8 · Billy Loops">
-  <meta property="og:description" content="Teach AI literacy in middle school with four free 5–10 minute activities. Get printable worksheets, teacher keys and projector slides for grades 6–8.">
+  <meta property="og:description" content="Teach AI literacy in middle school with 12 free 5–10 minute activities. Get printable worksheets, teacher keys and projector slides for grades 6–8.">
   <meta property="og:url" content="https://billyloops.com/teachers/">
   <meta property="og:image" content="https://billyloops.com/assets/character/homepage-hero-og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/assets/base.css?v=ux1">
-  <link rel="stylesheet" href="/teachers/classroom.css?v=2">
+  <link rel="stylesheet" href="/teachers/classroom.css?v=3">
   <script type="module" src="/teachers/resources.js?v=1"></script>
+  <script type="module" src="/teachers/filter.js?v=1"></script>
   <meta property="og:type" content="website">
   <script type="application/ld+json">
   {
@@ -21,7 +22,7 @@
     "@type": "CollectionPage",
     "name": "AI literacy in 5–10 minutes",
     "url": "https://billyloops.com/teachers/",
-    "description": "Teach AI literacy in middle school with four free 5–10 minute activities. Get printable worksheets, teacher keys and projector slides for grades 6–8.",
+    "description": "Teach AI literacy in middle school with 12 free 5–10 minute activities. Get printable worksheets, teacher keys and projector slides for grades 6–8.",
     "inLanguage": "en",
     "hasPart": [
       {
@@ -43,6 +44,46 @@
         "@type": "LearningResource",
         "name": "Will the captions work at lunch?",
         "url": "https://billyloops.com/teachers/test-ai-captions/"
+      },
+      {
+        "@type": "LearningResource",
+        "name": "What should stay out of a prompt?",
+        "url": "https://billyloops.com/teachers/ai-prompt-privacy/"
+      },
+      {
+        "@type": "LearningResource",
+        "name": "Is that really the coach?",
+        "url": "https://billyloops.com/teachers/ai-voice-scams/"
+      },
+      {
+        "@type": "LearningResource",
+        "name": "Does the citation support the claim?",
+        "url": "https://billyloops.com/teachers/check-ai-citations/"
+      },
+      {
+        "@type": "LearningResource",
+        "name": "Can the robot follow your brief?",
+        "url": "https://billyloops.com/teachers/write-clear-ai-prompts/"
+      },
+      {
+        "@type": "LearningResource",
+        "name": "Why is my feed full of frogs?",
+        "url": "https://billyloops.com/teachers/recommendation-algorithms/"
+      },
+      {
+        "@type": "LearningResource",
+        "name": "Did the AI learn the background?",
+        "url": "https://billyloops.com/teachers/training-data-shortcuts/"
+      },
+      {
+        "@type": "LearningResource",
+        "name": "Can a robot win without cleaning?",
+        "url": "https://billyloops.com/teachers/ai-reward-loopholes/"
+      },
+      {
+        "@type": "LearningResource",
+        "name": "Which mistakes matter most?",
+        "url": "https://billyloops.com/teachers/ai-accuracy-and-errors/"
       }
     ]
   }
@@ -63,18 +104,27 @@
         <p class="note">Free activities · No accounts or student devices needed</p>
       </div>
       <aside aria-label="Printable activity packs">
-        <h2>Print all four activities</h2>
+        <h2>Print all 12 activities</h2>
         <a class="primary" href="/teachers/student-pack.pdf">Student sheets <span>PDF ↓</span></a>
         <a class="secondary" href="/teachers/teacher-pack.pdf">Teacher keys <span>PDF ↓</span></a>
-        <small>Four pages each. Keep the keys separate.</small>
+        <small>12 pages each. Keep the keys separate.</small>
       </aside>
     </div>
 
     <section aria-labelledby="lessons">
       <h2 id="lessons">Choose a classroom activity</h2>
       <p class="guide-note">Open a title for the lesson plan, or project the activity to start right away.</p>
-      <div class="cards">
-        <article id="summary">
+      <div id="duration" hidden>
+        <div role="group" aria-label="Filter activities by duration">
+          <button type="button" data-time="" aria-pressed="true">All</button>
+          <button type="button" data-time="5" aria-pressed="false">5 min</button>
+          <button type="button" data-time="7" aria-pressed="false">7 min</button>
+          <button type="button" data-time="10" aria-pressed="false">10 min</button>
+        </div>
+        <span id="visible-count" role="status">12 activities</span>
+      </div>
+      <div class="cards" id="activities">
+        <article id="summary" data-minutes="5">
           <div class="illustration" aria-hidden="true">
             <svg viewBox="0 0 112 96" fill="none">
               <g transform="rotate(-9 50 48)">
@@ -88,7 +138,7 @@
             </svg>
           </div>
           <span class="tag">AI summaries · 5 min</span>
-          <h3><a href="/teachers/check-ai-summaries/">Did the AI change the plan? <span aria-hidden="true">↗</span></a></h3>
+          <h3><a href="/teachers/check-ai-summaries/">Did the AI change the plan? <span aria-hidden="true">→</span></a></h3>
           <p>Compare a library notice with an AI summary. Find out which meeting changed rooms.</p>
           <div class="actions">
             <a class="primary" href="/teachers/present/?activity=summary" aria-label="Project activity on AI summaries">Project activity <span>→</span></a>
@@ -96,10 +146,10 @@
             <a href="/teachers/summary-key.pdf" aria-label="Teacher key for AI summaries, PDF">Teacher key</a>
           </div>
         </article>
-        <article id="caption">
+        <article id="caption" data-minutes="5">
           <div class="illustration"><img src="/assets/challenges/rounds/cat-7017fee9f7.webp" alt="Orange tabby" width="100" height="100"></div>
           <span class="tag">Photo captions · 5 min</span>
-          <h3><a href="/teachers/photo-fact-checking/">Can a real photo tell a false story? <span aria-hidden="true">↗</span></a></h3>
+          <h3><a href="/teachers/photo-fact-checking/">Can a real photo tell a false story? <span aria-hidden="true">→</span></a></h3>
           <p>Check a group chat against a photo archive. Then decide what an old picture can tell you about a flood.</p>
           <div class="actions">
             <a class="primary" href="/teachers/present/?activity=caption" aria-label="Project activity on photo captions">Project activity <span>→</span></a>
@@ -107,7 +157,7 @@
             <a href="/teachers/caption-key.pdf" aria-label="Teacher key for photo captions, PDF">Teacher key</a>
           </div>
         </article>
-        <article id="poll">
+        <article id="poll" data-minutes="7">
           <div class="illustration" aria-hidden="true">
             <svg viewBox="0 0 112 96" fill="none">
               <circle cx="48" cy="48" r="35" stroke="#8a70ec" stroke-width="15"/>
@@ -116,7 +166,7 @@
             </svg>
           </div>
           <span class="tag">Polls and percentages · 7 min</span>
-          <h3><a href="/teachers/poll-percentages/">Did the whole school vote? <span aria-hidden="true">↗</span></a></h3>
+          <h3><a href="/teachers/poll-percentages/">Did the whole school vote? <span aria-hidden="true">→</span></a></h3>
           <p>Check an AI newsletter’s lunch poll headline. Work out the percentage and name the group it describes.</p>
           <div class="actions">
             <a class="primary" href="/teachers/present/?activity=poll" aria-label="Project activity on polls">Project activity <span>→</span></a>
@@ -124,7 +174,7 @@
             <a href="/teachers/poll-key.pdf" aria-label="Teacher key for polls, PDF">Teacher key</a>
           </div>
         </article>
-        <article id="sound">
+        <article id="sound" data-minutes="10">
           <div class="illustration" aria-hidden="true">
             <svg viewBox="0 0 112 96" fill="none">
               <rect x="34" y="7" width="43" height="61" rx="21" fill="#ffca88"/>
@@ -134,12 +184,153 @@
             </svg>
           </div>
           <span class="tag">AI testing · 10 min</span>
-          <h3><a href="/teachers/test-ai-captions/">Will the captions work at lunch? <span aria-hidden="true">↗</span></a></h3>
+          <h3><a href="/teachers/test-ai-captions/">Will the captions work at lunch? <span aria-hidden="true">→</span></a></h3>
           <p>Design a fair test of an AI captioning tool in a noisy cafeteria. Use the example on paper without recording anyone.</p>
           <div class="actions">
             <a class="primary" href="/teachers/present/?activity=sound" aria-label="Project activity on AI testing">Project activity <span>→</span></a>
             <a href="/teachers/sound-student.pdf" aria-label="Student sheet for AI testing, PDF">Student sheet</a>
             <a href="/teachers/sound-key.pdf" aria-label="Teacher key for AI testing, PDF">Teacher key</a>
+          </div>
+        </article>
+        <article id="privacy" data-minutes="5">
+          <div class="illustration" aria-hidden="true">
+            <svg viewBox="0 0 112 96" fill="none">
+              <path fill="#67dabb" d="M55 5 94 19v26Q94 75 55 92 16 75 16 45V19Z"/>
+              <path fill="#b5f5df" d="M55 5 16 19v26q0 30 39 47Z"/>
+              <rect x="37" y="39" width="36" height="29" rx="6" fill="#134c52"/>
+              <path d="M44 42V32a11 11 0 0 1 22 0v10" stroke="#134c52" stroke-width="6"/>
+              <path d="M55 50v7" stroke="#cafff0" stroke-linecap="round" stroke-width="6"/>
+            </svg>
+          </div>
+          <span class="tag">Prompt privacy · 5 min</span>
+          <h3><a href="/teachers/ai-prompt-privacy/">What should stay out of a prompt? <span aria-hidden="true">→</span></a></h3>
+          <p>Help Lumi get funny comic titles while keeping personal details out of a chatbot request.</p>
+          <div class="actions">
+            <a class="primary" href="/teachers/present/?activity=privacy" aria-label="Project activity on Prompt privacy">Project activity <span>→</span></a>
+            <a href="/teachers/privacy-student.pdf" aria-label="Student sheet for Prompt privacy, PDF">Student sheet</a>
+            <a href="/teachers/privacy-key.pdf" aria-label="Teacher key for Prompt privacy, PDF">Teacher key</a>
+          </div>
+        </article>
+        <article id="voice" data-minutes="5">
+          <div class="illustration" aria-hidden="true">
+            <svg viewBox="0 0 112 96" fill="none">
+              <g transform="rotate(-13 46 48)"><rect x="18" y="5" width="52" height="84" rx="10" fill="#6ebffb"/>
+              <rect x="23" y="11" width="42" height="64" rx="6" fill="#163c67"/><circle cx="44" cy="82" r="3" fill="#163c67"/></g>
+              <path fill="#b5ecff" d="M48 18h48q9 0 9 9v23q0 9-9 9H70L54 71V59h-6q-9 0-9-9V27q0-9 9-9Z"/>
+              <path d="M52 36v6m10-11v15m10-20v25m10-20v15m10-10v6" stroke="#2259a4" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="tag">Voice scams · 5 min</span>
+          <h3><a href="/teachers/ai-voice-scams/">Is that really the coach? <span aria-hidden="true">→</span></a></h3>
+          <p>A familiar voice asks Kip for a gift card code. Spot the pressure tactics and plan a safe way to check the message.</p>
+          <div class="actions">
+            <a class="primary" href="/teachers/present/?activity=voice" aria-label="Project activity on Voice scams">Project activity <span>→</span></a>
+            <a href="/teachers/voice-student.pdf" aria-label="Student sheet for Voice scams, PDF">Student sheet</a>
+            <a href="/teachers/voice-key.pdf" aria-label="Teacher key for Voice scams, PDF">Teacher key</a>
+          </div>
+        </article>
+        <article id="sources" data-minutes="7">
+          <div class="illustration" aria-hidden="true">
+            <svg viewBox="0 0 112 96" fill="none">
+              <g transform="rotate(-8 44 42)"><rect x="12" y="9" width="66" height="76" rx="7" fill="#dcd2ff"/>
+              <path d="M25 25h40M25 37h26M25 49h19M25 61h16" stroke="#876bd7" stroke-width="5" stroke-linecap="round"/></g>
+              <path d="m83 67 19 19" stroke="#ffc487" stroke-width="11" stroke-linecap="round"/><circle cx="68" cy="52" r="22" fill="#313461" stroke="#b397ff" stroke-width="7"/>
+              <path d="m58 52 7 7 12-14" stroke="#9cf4e3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="tag">Source checking · 7 min</span>
+          <h3><a href="/teachers/check-ai-citations/">Does the citation support the claim? <span aria-hidden="true">→</span></a></h3>
+          <p>A tree planting report and an AI article use the same numbers. Check whether they count the same thing.</p>
+          <div class="actions">
+            <a class="primary" href="/teachers/present/?activity=sources" aria-label="Project activity on Source checking">Project activity <span>→</span></a>
+            <a href="/teachers/sources-student.pdf" aria-label="Student sheet for Source checking, PDF">Student sheet</a>
+            <a href="/teachers/sources-key.pdf" aria-label="Teacher key for Source checking, PDF">Teacher key</a>
+          </div>
+        </article>
+        <article id="prompt" data-minutes="7">
+          <div class="illustration" aria-hidden="true">
+            <svg viewBox="0 0 112 96" fill="none">
+              <path fill="#ffe0b3" d="M12 13h64q8 0 8 8v42q0 8-8 8H41L19 86V71h-7q-8 0-8-8V21q0-8 8-8Z"/>
+              <path d="M20 30h44M20 43h26M20 56h17" stroke="#bd6838" stroke-width="5" stroke-linecap="round"/>
+              <g transform="rotate(36 78 52)"><rect x="68" y="12" width="20" height="62" rx="4" fill="#ff9d59"/><path d="M68 74h20L78 91Z" fill="#fff1cc"/><path d="M68 26h20" stroke="#ffd99e" stroke-width="7"/></g>
+            </svg>
+          </div>
+          <span class="tag">Prompt writing · 7 min</span>
+          <h3><a href="/teachers/write-clear-ai-prompts/">Can the robot follow your brief? <span aria-hidden="true">→</span></a></h3>
+          <p>Give a chatbot a clear writing task. Check the word count and catch a made-up time in a seed swap notice.</p>
+          <div class="actions">
+            <a class="primary" href="/teachers/present/?activity=prompt" aria-label="Project activity on Prompt writing">Project activity <span>→</span></a>
+            <a href="/teachers/prompt-student.pdf" aria-label="Student sheet for Prompt writing, PDF">Student sheet</a>
+            <a href="/teachers/prompt-key.pdf" aria-label="Teacher key for Prompt writing, PDF">Teacher key</a>
+          </div>
+        </article>
+        <article id="feed" data-minutes="7">
+          <div class="illustration" aria-hidden="true">
+            <svg viewBox="0 0 112 96" fill="none">
+              <g transform="rotate(11 60 38)"><rect x="28" y="10" width="73" height="51" rx="10" fill="#42b992"/></g>
+              <rect x="9" y="27" width="75" height="53" rx="10" fill="#b1f6de"/><path fill="#10705e" d="M39 39v29l23-15Z"/>
+              <circle cx="83" cy="67" r="21" fill="#269be6" stroke="#123c53" stroke-width="3"/><path d="M83 54v14l9 5" stroke="white" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="tag">Recommendations · 7 min</span>
+          <h3><a href="/teachers/recommendation-algorithms/">Why is my feed full of frogs? <span aria-hidden="true">→</span></a></h3>
+          <p>Trace a pretend app’s recommendations. Find out how a single homework assignment could change tomorrow’s videos.</p>
+          <div class="actions">
+            <a class="primary" href="/teachers/present/?activity=feed" aria-label="Project activity on Recommendations">Project activity <span>→</span></a>
+            <a href="/teachers/feed-student.pdf" aria-label="Student sheet for Recommendations, PDF">Student sheet</a>
+            <a href="/teachers/feed-key.pdf" aria-label="Teacher key for Recommendations, PDF">Teacher key</a>
+          </div>
+        </article>
+        <article id="training" data-minutes="10">
+          <div class="illustration" aria-hidden="true">
+            <svg viewBox="0 0 112 96" fill="none">
+              <rect x="5" y="13" width="48" height="70" rx="10" fill="#3abb96"/><rect x="58" y="13" width="48" height="70" rx="10" fill="#488edb"/>
+              <rect x="17" y="30" width="24" height="37" rx="4" fill="#d3fff2"/><path d="M17 36h24M17 61h24" stroke="#47afa6" stroke-width="3"/>
+              <path fill="#c2edff" d="M76 26h12v11l6 9v21q0 5-5 5H75q-5 0-5-5V46l6-9Z"/><path d="M75 26h14" stroke="#183f68" stroke-width="5"/>
+            </svg>
+          </div>
+          <span class="tag">Training data · 10 min</span>
+          <h3><a href="/teachers/training-data-shortcuts/">Did the AI learn the background? <span aria-hidden="true">→</span></a></h3>
+          <p>A recycling camera confuses a can with a bottle. Swap the backgrounds to test what the AI learned.</p>
+          <div class="actions">
+            <a class="primary" href="/teachers/present/?activity=training" aria-label="Project activity on Training data">Project activity <span>→</span></a>
+            <a href="/teachers/training-student.pdf" aria-label="Student sheet for Training data, PDF">Student sheet</a>
+            <a href="/teachers/training-key.pdf" aria-label="Teacher key for Training data, PDF">Teacher key</a>
+          </div>
+        </article>
+        <article id="reward" data-minutes="10">
+          <div class="illustration" aria-hidden="true">
+            <svg viewBox="0 0 112 96" fill="none">
+              <path d="M55 15v12" stroke="#e0ccff" stroke-width="6"/><circle cx="55" cy="11" r="7" fill="#ffc764"/>
+              <rect x="5" y="41" width="101" height="23" rx="8" fill="#9878ee"/><rect x="14" y="24" width="83" height="57" rx="16" fill="#d9ceff"/>
+              <rect x="24" y="34" width="63" height="30" rx="13" fill="#302758"/><path d="M42 46v6m27-6v6" stroke="#91f6d1" stroke-linecap="round" stroke-width="7"/>
+              <path d="m88 54 6 11 13 2-10 10 2 13-11-6-12 6 3-13-10-10 13-2Z" fill="#ffd274" stroke="#45365e" stroke-width="2"/>
+            </svg>
+          </div>
+          <span class="tag">AI goals · 10 min</span>
+          <h3><a href="/teachers/ai-reward-loopholes/">Can a robot win without cleaning? <span aria-hidden="true">→</span></a></h3>
+          <p>Score two cleanup robots. Find the loophole that lets one robot win by moving a single toy.</p>
+          <div class="actions">
+            <a class="primary" href="/teachers/present/?activity=reward" aria-label="Project activity on AI goals">Project activity <span>→</span></a>
+            <a href="/teachers/reward-student.pdf" aria-label="Student sheet for AI goals, PDF">Student sheet</a>
+            <a href="/teachers/reward-key.pdf" aria-label="Teacher key for AI goals, PDF">Teacher key</a>
+          </div>
+        </article>
+        <article id="errors" data-minutes="10">
+          <div class="illustration" aria-hidden="true">
+            <svg viewBox="0 0 112 96" fill="none">
+              <g transform="rotate(-8 50 48)"><rect x="10" y="24" width="72" height="58" rx="9" fill="#ff9e69"/>
+              <rect x="10" y="13" width="72" height="54" rx="8" fill="#ffdcaa"/><path d="M24 13v54M35 31h33M35 43h17" stroke="#c16a44" stroke-width="5"/></g>
+              <circle cx="81" cy="63" r="24" fill="#ef8168" stroke="#473646" stroke-width="3"/><path d="M81 50v14m0 10v1" stroke="#fff2db" stroke-width="6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="tag">AI errors · 10 min</span>
+          <h3><a href="/teachers/ai-accuracy-and-errors/">Which mistakes matter most? <span aria-hidden="true">→</span></a></h3>
+          <p>Two library scanners get 95% right. Compare the consequences of their errors before sending overdue notices.</p>
+          <div class="actions">
+            <a class="primary" href="/teachers/present/?activity=errors" aria-label="Project activity on AI errors">Project activity <span>→</span></a>
+            <a href="/teachers/errors-student.pdf" aria-label="Student sheet for AI errors, PDF">Student sheet</a>
+            <a href="/teachers/errors-key.pdf" aria-label="Teacher key for AI errors, PDF">Teacher key</a>
           </div>
         </article>
       </div>

@@ -45,9 +45,9 @@ aside a span {font-size:.82rem}
 .cards {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 article {position:relative;display:flex;flex-direction:column;scroll-margin-top:12px;
   background:radial-gradient(circle at 98% 4%,var(--wash,#154047),transparent 40%),var(--surface)}
-#caption {--lesson-color:#8adaff;--wash:#1f3c5f}
-#poll {--lesson-color:#c7b6ff;--wash:#332d54}
-#sound {--lesson-color:#ffc991;--wash:#42303a}
+#caption,#voice,#training {--lesson-color:#8adaff;--wash:#1f3c5f}
+#poll,#sources,#reward {--lesson-color:#c7b6ff;--wash:#332d54}
+#sound,#prompt,#errors {--lesson-color:#ffc991;--wash:#42303a}
 .illustration {position:absolute;right:5%;top:26px;width:20%;max-width:105px}
 .illustration img {object-fit:cover;display:block;width:92%;height:auto;aspect-ratio:1;border-radius:18px;transform:rotate(5deg);border:3px solid #cbeaff}
 article:has(.illustration) :is(.tag,h3) {margin-right:23%}
@@ -105,3 +105,18 @@ article p {padding-bottom:22px;max-width:54ch}
 .extension p {max-width:77ch;margin-bottom:15px}
 .extension h2 {font-size:1.45rem;margin-bottom:10px}
 @media(max-width:800px) {.plan {grid-template-columns:1fr}}
+
+#duration:not([hidden]) {display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;margin-bottom:20px}
+#duration [role=group] {display:flex;gap:6px}
+#duration button {
+  color:#d9e8fa;border:1px solid #436182;border-radius:10px;background:#12223a;
+  padding:0 clamp(9px,2vw,20px);min-height:44px;font-size:.93rem;font-weight:650;
+}
+#duration button:hover {border-color:var(--mint)}
+#duration button[aria-pressed=true] {background:var(--mint);color:#0a1b29;border-color:var(--mint)}
+#visible-count {color:#b4c5db;font-size:.9rem}
+#activities article[hidden] {display:none}
+@media(max-width:380px) {
+  #duration [role=group] {width:100%;display:grid;grid-template-columns:repeat(4,1fr)}
+  #duration button {font-size:.86rem;padding:0 3px}
+}

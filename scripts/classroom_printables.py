@@ -56,7 +56,7 @@ def title(c, key, a, teacher):
     rule(c, 50)
     paragraph(c, 33, "BILLYLOOPS.COM/TEACHERS", 9, bold=True, color=GREEN)
     c.linkURL("https://billyloops.com/teachers/", (LEFT, 28, 188, 45))
-    c.drawRightString(RIGHT, 33, f"ACTIVITY    {list(LESSONS).index(key)+1:02}    /    04")
+    c.drawRightString(RIGHT, 33, f"ACTIVITY    {list(LESSONS).index(key)+1:02}    /    {len(LESSONS):02}")
 
 
 def student(c, a):
