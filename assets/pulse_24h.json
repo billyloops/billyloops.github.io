@@ -18,7 +18,17 @@
       "published_at": "2026-12-28T10:36:51Z",
       "age_hours": 6.0413,
       "cover_image": "assets/pulse-thumbs/150a028b354f-ai.webp",
-      "cover_kind": "editorial"
+      "cover_kind": "editorial",
+      "zero_hype": {
+        "evidence_tag": "Live Demo",
+        "shipped": "A developer released DiodeBug, an open-source AI reviewer that analyzes circuit schematics using component datasheets and netlists.",
+        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+      },
+      "depth_notes": {
+        "curious": "Watch for false positives and duplicate findings when testing automated schematic reviews on your own hardware designs.",
+        "power": "Watch for false positives and duplicate findings when testing automated schematic reviews on your own hardware designs. Practical check: Confirm license terms, local hardware needs, and whether core features require a pa",
+        "builder": "A developer released DiodeBug, an open-source AI reviewer that analyzes circuit schematics using component datasheets and netlists. [Live Demo] Test prompt: write a python function that parses schematic netlists and queries component datash"
+      }
     },
     {
       "rank": 2,
@@ -35,7 +45,17 @@
       "published_at": "2026-12-28T12:20:41Z",
       "age_hours": 4.3108,
       "cover_image": "assets/pulse-thumbs/4a20bf4897bc-ai.webp",
-      "cover_kind": "editorial"
+      "cover_kind": "editorial",
+      "zero_hype": {
+        "evidence_tag": "Live Demo",
+        "shipped": "An open-source platform named Charter was introduced to let developers build, version, and test AI agents using git.",
+        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
+      },
+      "depth_notes": {
+        "curious": "Practice setting strict budgets and human-in-the-loop approvals for sensitive agent actions before deployment.",
+        "power": "Practice setting strict budgets and human-in-the-loop approvals for sensitive agent actions before deployment. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
+        "builder": "An open-source platform named Charter was introduced to let developers build, version, and test AI agents using git. [Live Demo] Test prompt: define a shadow mode configuration for an autonomous agent that requires human approval when."
+      }
     },
     {
       "rank": 3,
@@ -52,7 +72,17 @@
       "published_at": "2026-12-28T12:38:42Z",
       "age_hours": 4.0105,
       "cover_image": "assets/pulse-thumbs/5643e82fbe06-ai.webp",
-      "cover_kind": "editorial"
+      "cover_kind": "editorial",
+      "zero_hype": {
+        "evidence_tag": "Live Demo",
+        "shipped": "A creator built Ultrafine, a deterministic embedded vector database for Rust and Python that uses int8 pruning for speed.",
+        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+      },
+      "depth_notes": {
+        "curious": "Watch how int8 pruning affects memory consumption and retrieval accuracy in local generative AI applications.",
+        "power": "Watch how int8 pruning affects memory consumption and retrieval accuracy in local generative AI applications. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "A creator built Ultrafine, a deterministic embedded vector database for Rust and Python that uses int8 pruning for speed. [Live Demo] Test prompt: implement a vector pruning algorithm that optimizes f32 embeddings using lower precision repr"
+      }
     },
     {
       "rank": 4,
@@ -69,7 +99,17 @@
       "published_at": "2026-12-28T16:13:32Z",
       "age_hours": 0.43,
       "cover_image": "assets/pulse-thumbs/4adfa2d5aa05-ai.webp",
-      "cover_kind": "editorial"
+      "cover_kind": "editorial",
+      "zero_hype": {
+        "evidence_tag": "Live Demo",
+        "shipped": "A developer shared a custom Model Context Protocol tool designed to surface newly posted job listings quickly.",
+        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
+      },
+      "depth_notes": {
+        "curious": "Focus your automated job hunting workflows on listings published within the first 72 hours to improve response rates.",
+        "power": "Focus your automated job hunting workflows on listings published within the first 72 hours to improve response rates. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended r",
+        "builder": "A developer shared a custom Model Context Protocol tool designed to surface newly posted job listings quickly. [Live Demo] Test prompt: query job board apis using a model context protocol server to filter listings published under."
+      }
     },
     {
       "rank": 5,
@@ -86,10 +126,187 @@
       "published_at": "2026-12-28T13:02:33Z",
       "age_hours": 3.613,
       "cover_image": "assets/pulse-thumbs/b569fd192178-ai.webp",
-      "cover_kind": "editorial"
+      "cover_kind": "editorial",
+      "zero_hype": {
+        "evidence_tag": "Live Demo",
+        "shipped": "A creator released Rewind, an iPhone app that analyzes local camera rolls by location and time to generate recap films.",
+        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+      },
+      "depth_notes": {
+        "curious": "Notice how on-device photo analysis maintains user privacy while grouping media into meaningful temporal moments.",
+        "power": "Notice how on-device photo analysis maintains user privacy while grouping media into meaningful temporal moments. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tie",
+        "builder": "A creator released Rewind, an iPhone app that analyzes local camera rolls by location and time to generate recap films. [Live Demo] Test prompt: analyze device photo metadata by time and location clusters to select the most significant."
+      }
     }
   ],
   "meta": {
     "source_hash": "29f558a4ab0a5fdefdc67d0f556b6ffa7749ee1f19448bfb89791e57542daf31"
-  }
+  },
+  "buzz_stories": [
+    {
+      "rank": 1,
+      "headline": "Review PCB schematics using open-source AI tools",
+      "what_happened": "A developer released DiodeBug, an open-source AI reviewer that analyzes circuit schematics using component datasheets and netlists.",
+      "why_it_matters": "Watch for false positives and duplicate findings when testing automated schematic reviews on your own hardware designs.",
+      "category": "AI Tools",
+      "impact_score": 72,
+      "lab_prompt": "write a python function that parses schematic netlists and queries component datasheets to detect",
+      "accent": "emerald",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51085231",
+      "published_at": "2026-12-28T10:36:51Z",
+      "age_hours": 6.0413,
+      "cover_image": "assets/pulse-thumbs/150a028b354f-ai.webp",
+      "cover_kind": "editorial",
+      "zero_hype": {
+        "evidence_tag": "Live Demo",
+        "shipped": "A developer released DiodeBug, an open-source AI reviewer that analyzes circuit schematics using component datasheets and netlists.",
+        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+      },
+      "depth_notes": {
+        "curious": "Watch for false positives and duplicate findings when testing automated schematic reviews on your own hardware designs.",
+        "power": "Watch for false positives and duplicate findings when testing automated schematic reviews on your own hardware designs. Practical check: Confirm license terms, local hardware needs, and whether core features require a pa",
+        "builder": "A developer released DiodeBug, an open-source AI reviewer that analyzes circuit schematics using component datasheets and netlists. [Live Demo] Test prompt: write a python function that parses schematic netlists and queries component datash"
+      },
+      "is_buzz": true,
+      "buzz_meta": {
+        "confidence_badge": "Live Demo",
+        "excitement_angle": "Why builders are talking: Review PCB schematics using open-source AI tools hints at faster ai tools loops if independent tests hold up.",
+        "reality_check": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+      }
+    },
+    {
+      "rank": 2,
+      "headline": "Build versioned AI agents with human approval workflows",
+      "what_happened": "An open-source platform named Charter was introduced to let developers build, version, and test AI agents using git.",
+      "why_it_matters": "Practice setting strict budgets and human-in-the-loop approvals for sensitive agent actions before deployment.",
+      "category": "AI Agents",
+      "impact_score": 75,
+      "lab_prompt": "define a shadow mode configuration for an autonomous agent that requires human approval when",
+      "accent": "cyan",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51086381",
+      "published_at": "2026-12-28T12:20:41Z",
+      "age_hours": 4.3108,
+      "cover_image": "assets/pulse-thumbs/4a20bf4897bc-ai.webp",
+      "cover_kind": "editorial",
+      "zero_hype": {
+        "evidence_tag": "Live Demo",
+        "shipped": "An open-source platform named Charter was introduced to let developers build, version, and test AI agents using git.",
+        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
+      },
+      "depth_notes": {
+        "curious": "Practice setting strict budgets and human-in-the-loop approvals for sensitive agent actions before deployment.",
+        "power": "Practice setting strict budgets and human-in-the-loop approvals for sensitive agent actions before deployment. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
+        "builder": "An open-source platform named Charter was introduced to let developers build, version, and test AI agents using git. [Live Demo] Test prompt: define a shadow mode configuration for an autonomous agent that requires human approval when."
+      },
+      "is_buzz": true,
+      "buzz_meta": {
+        "confidence_badge": "Live Demo",
+        "excitement_angle": "Why builders are talking: Build versioned AI agents with human approval workflows hints at faster ai agents loops if independent tests hold up.",
+        "reality_check": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
+      }
+    },
+    {
+      "rank": 3,
+      "headline": "Run deterministic vector search using embedded python databases",
+      "what_happened": "A creator built Ultrafine, a deterministic embedded vector database for Rust and Python that uses int8 pruning for speed.",
+      "why_it_matters": "Watch how int8 pruning affects memory consumption and retrieval accuracy in local generative AI applications.",
+      "category": "AI Tools",
+      "impact_score": 68,
+      "lab_prompt": "implement a vector pruning algorithm that optimizes f32 embeddings using lower precision representations while",
+      "accent": "emerald",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51086647",
+      "published_at": "2026-12-28T12:38:42Z",
+      "age_hours": 4.0105,
+      "cover_image": "assets/pulse-thumbs/5643e82fbe06-ai.webp",
+      "cover_kind": "editorial",
+      "zero_hype": {
+        "evidence_tag": "Live Demo",
+        "shipped": "A creator built Ultrafine, a deterministic embedded vector database for Rust and Python that uses int8 pruning for speed.",
+        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+      },
+      "depth_notes": {
+        "curious": "Watch how int8 pruning affects memory consumption and retrieval accuracy in local generative AI applications.",
+        "power": "Watch how int8 pruning affects memory consumption and retrieval accuracy in local generative AI applications. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "A creator built Ultrafine, a deterministic embedded vector database for Rust and Python that uses int8 pruning for speed. [Live Demo] Test prompt: implement a vector pruning algorithm that optimizes f32 embeddings using lower precision repr"
+      },
+      "is_buzz": true,
+      "buzz_meta": {
+        "confidence_badge": "Live Demo",
+        "excitement_angle": "Why builders are talking: Run deterministic vector search using embedded python databases hints at faster ai tools loops if independent tests hold up.",
+        "reality_check": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+      }
+    },
+    {
+      "rank": 4,
+      "headline": "Find fresh job listings using custom MCP tools",
+      "what_happened": "A developer shared a custom Model Context Protocol tool designed to surface newly posted job listings quickly.",
+      "why_it_matters": "Focus your automated job hunting workflows on listings published within the first 72 hours to improve response rates.",
+      "category": "AI Agents",
+      "impact_score": 65,
+      "lab_prompt": "query job board apis using a model context protocol server to filter listings published under",
+      "accent": "cyan",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51089748",
+      "published_at": "2026-12-28T16:13:32Z",
+      "age_hours": 0.43,
+      "cover_image": "assets/pulse-thumbs/4adfa2d5aa05-ai.webp",
+      "cover_kind": "editorial",
+      "zero_hype": {
+        "evidence_tag": "Live Demo",
+        "shipped": "A developer shared a custom Model Context Protocol tool designed to surface newly posted job listings quickly.",
+        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
+      },
+      "depth_notes": {
+        "curious": "Focus your automated job hunting workflows on listings published within the first 72 hours to improve response rates.",
+        "power": "Focus your automated job hunting workflows on listings published within the first 72 hours to improve response rates. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended r",
+        "builder": "A developer shared a custom Model Context Protocol tool designed to surface newly posted job listings quickly. [Live Demo] Test prompt: query job board apis using a model context protocol server to filter listings published under."
+      },
+      "is_buzz": true,
+      "buzz_meta": {
+        "confidence_badge": "Live Demo",
+        "excitement_angle": "Why builders are talking: Find fresh job listings using custom MCP tools hints at faster ai agents loops if independent tests hold up.",
+        "reality_check": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
+      }
+    },
+    {
+      "rank": 5,
+      "headline": "Turn phone photos into films using on-device processing",
+      "what_happened": "A creator released Rewind, an iPhone app that analyzes local camera rolls by location and time to generate recap films.",
+      "why_it_matters": "Notice how on-device photo analysis maintains user privacy while grouping media into meaningful temporal moments.",
+      "category": "AI Tools",
+      "impact_score": 70,
+      "lab_prompt": "analyze device photo metadata by time and location clusters to select the most significant",
+      "accent": "emerald",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51086939",
+      "published_at": "2026-12-28T13:02:33Z",
+      "age_hours": 3.613,
+      "cover_image": "assets/pulse-thumbs/b569fd192178-ai.webp",
+      "cover_kind": "editorial",
+      "zero_hype": {
+        "evidence_tag": "Live Demo",
+        "shipped": "A creator released Rewind, an iPhone app that analyzes local camera rolls by location and time to generate recap films.",
+        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+      },
+      "depth_notes": {
+        "curious": "Notice how on-device photo analysis maintains user privacy while grouping media into meaningful temporal moments.",
+        "power": "Notice how on-device photo analysis maintains user privacy while grouping media into meaningful temporal moments. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tie",
+        "builder": "A creator released Rewind, an iPhone app that analyzes local camera rolls by location and time to generate recap films. [Live Demo] Test prompt: analyze device photo metadata by time and location clusters to select the most significant."
+      },
+      "is_buzz": true,
+      "buzz_meta": {
+        "confidence_badge": "Live Demo",
+        "excitement_angle": "Why builders are talking: Turn phone photos into films using on-device processing hints at faster ai tools loops if independent tests hold up.",
+        "reality_check": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+      }
+    }
+  ]
 }

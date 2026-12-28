@@ -1,6 +1,7 @@
 import { initEngagement } from './engagement.js?v=insights1';
 import { initChallenge, initScam, pickDailyChallenges } from './everyday-loop.js?v=ninety1';
 import { roundPath } from './rounds.js?v=calendar1';
+import { getActiveDepth, getActiveNewsMode, initDepthAndNewsControls } from './depth-dial.js';
 
 const by = id => document.getElementById(id);
 const notify = text => { by('notice').textContent = text; };
@@ -56,15 +57,14 @@ async function practice() {
 }
 
 async function briefing() {
+  initDepthAndNewsControls();
   const data = await read('daily_loop.json');
   const story = data.news_cards.big_story;
   by('edition').textContent = 'Loop ' + data.loop_number + ' · ' + data.date;
-  by('headline').textContent = story.headline;
-  by('summary').textContent = story.summary;
-  by('why').textContent = story.why_care;
   by('script').textContent = data.audio_script_90s;
-  if (data.audio_updated_at && data.audio_url === 'assets/daily_loop.mp3') {
-    by('audio').src = '/' + data.audio_url + '?v=' + encodeURIComponent(data.audio_updated_at);
+  if (data.audio_updated_at && typeof data.audio_url === 'string' && (data.audio_url === 'assets/daily_loop.mp3' || data.audio_url.startsWith('https://'))) {
+    const prefix = data.audio_url.startsWith('https://') ? '' : '/';
+    by('audio').src = prefix + data.audio_url + '?v=' + encodeURIComponent(data.audio_updated_at);
     by('audio').hidden = false;
   }
   if (/^https:\/\//.test(story.source_url)) {
@@ -77,6 +77,38 @@ async function briefing() {
   }
   by('limits').textContent = story.limits || 'Check the original source for who was studied, what was tested and what might differ in your situation.';
   by('action').textContent = data.news_cards.safety_watch.quick_fix;
+
+  function renderBriefingLens() {
+    const depth = getActiveDepth();
+    const mode = getActiveNewsMode('split');
+    const layer = data.depth_layers?.[depth] || null;
+    const hvr = data.hype_vs_reality || null;
+
+    by('headline').textContent = layer?.headline || story.headline;
+    by('summary').textContent =
+      mode === 'nohype' && hvr?.the_receipt
+        ? hvr.the_receipt
+        : mode === 'buzz' && hvr?.the_buzz
+          ? hvr.the_buzz
+          : layer?.summary || story.summary;
+    by('why').textContent = layer?.why_care || story.why_care;
+
+    const wrap = by('briefingSplitWrap');
+    if (wrap && hvr) {
+      wrap.hidden = false;
+      wrap.classList.toggle('is-split', mode === 'split');
+      if (by('briefingBuzzPane')) by('briefingBuzzPane').hidden = !(mode === 'split' || mode === 'buzz');
+      if (by('briefingReceiptPane')) by('briefingReceiptPane').hidden = !(mode === 'split' || mode === 'nohype');
+      if (by('briefingBuzzLabel')) by('briefingBuzzLabel').textContent = String(hvr.buzz_label || 'Frontier Buzz');
+      if (by('briefingBuzzText')) by('briefingBuzzText').textContent = String(hvr.the_buzz || '');
+      if (by('briefingReceiptBadge')) by('briefingReceiptBadge').textContent = String(hvr.evidence_badge || 'Verified');
+      if (by('briefingReceiptText')) by('briefingReceiptText').textContent = String(hvr.the_receipt || '');
+    }
+  }
+
+  renderBriefingLens();
+  window.addEventListener('billyloops:depthchange', renderBriefingLens);
+  window.addEventListener('billyloops:newsmode', renderBriefingLens);
   by('story').hidden = false;
 }
 if (document.body.dataset.game) {
