@@ -2745,9 +2745,30 @@ export function initScam({stats, ping, setBillyPose = () => {}, notify = () => {
   });
 
   by('parcelCheck').querySelectorAll('button').forEach(button => {
+    if (button.id === 'shareScamBtn') return;
     button.addEventListener('click', () => {
       by('parcelAnswer').textContent = (button.dataset.safe ? 'Exactly. ' : 'That could lead to a scam. ') +
         'Open the carrier’s official app yourself, or use a known phone number. Never use the contact details in the message.';
     });
   });
+
+  const voiceCloneWrap = by('voiceCloneChoices');
+  const voiceCloneVerdict = by('voiceCloneVerdict');
+  if (voiceCloneWrap && voiceCloneVerdict) {
+    const verdicts = {
+      glitch: 'Careful: a 3-second AI voice clone can sound smooth, and bad cell reception distorts real voices too. Use an offline Family Code Word and a saved callback number instead.',
+      redial: 'Careful: Caller ID can be spoofed, and redialing an unknown number connects back to the impersonator. Hang up and dial a saved contact number you already trust.',
+      protocol: 'Spot on! Pause the panic, ask for your offline Family Code Word, hang up completely, and call back on a saved phone number you already know.',
+    };
+    const voiceBtns = [...voiceCloneWrap.querySelectorAll('button[data-voice-choice]')];
+    for (const btn of voiceBtns) {
+      btn.addEventListener('click', () => {
+        for (const peer of voiceBtns) {
+          peer.setAttribute('aria-pressed', String(peer === btn));
+        }
+        const key = btn.dataset.voiceChoice;
+        voiceCloneVerdict.textContent = verdicts[key] || verdicts.protocol;
+      });
+    }
+  }
 }
