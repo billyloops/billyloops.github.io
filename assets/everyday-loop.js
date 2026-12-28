@@ -114,6 +114,40 @@ export function previousLocalDateISO(now = new Date()) {
   return localDateISO(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1));
 }
 
+const HOSTS = [
+  {
+    name: 'Billy',
+    photo: 'Pick A or B. What caught your eye first?',
+    claim: 'Pick one claim. How would you check it?',
+  },
+  {
+    name: 'Kaia',
+    photo: 'Check the background before you pick A or B.',
+    claim: 'Look for a detail you can disprove. Pick that claim.',
+  },
+  {
+    name: 'Kip',
+    photo: 'Cover one photo, then the other. Pick A or B.',
+    claim: 'Try to prove each claim wrong. Which one fails?',
+  },
+  {
+    name: 'Lumi',
+    photo: 'Look for repeating shapes. Pick A or B.',
+    claim: 'Rule out the claims you can prove. What’s left?',
+  },
+  {
+    name: 'Vega',
+    photo: 'Trace the edges with your eyes. Pick A or B.',
+    claim: 'Which claim would you rewrite to make it true?',
+  },
+];
+
+export function dailyHost(now = new Date()) {
+  // Count calendar dates, independent of DST, the year and the puzzle pack.
+  const day = Date.parse(localDateISO(now)) / 86400000;
+  return HOSTS[((day % HOSTS.length) + HOSTS.length) % HOSTS.length];
+}
+
 export function dayOfYear(now = new Date()) {
   return (Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(now.getFullYear(), 0, 0)) / 86400000;
 }
@@ -1970,6 +2004,23 @@ export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose
   const pageMode = document.body.dataset.game;
   let practice = false;
   let pinned = false;
+  let host = null;
+
+  function setHost(now) {
+    const link = by('dailyHost');
+    if (!link) return;
+    host = dailyMode && !practice ? dailyHost(now) : null;
+    link.hidden = !host;
+    const game = by('daily-challenge');
+    if (!host) {
+      delete game.dataset.host;
+      return;
+    }
+    const id = host.name.toLowerCase();
+    game.dataset.host = id;
+    link.href = '/family/#' + id;
+    by('hostName').textContent = host.name;
+  }
 
   function renderStreak() {
     const count = effectiveStreakCount(streakState);
@@ -1998,6 +2049,8 @@ export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose
       const left = 7 - (streakState.count % 7);
       hint.textContent = left === 7 ? 'Weekly medal earned! Come back tomorrow.' :
         `Done for today! ${left} more ${left === 1 ? 'day' : 'days'} to your next medal.`;
+    } else if (host) {
+      hint.textContent = engineReal.hidden ? host.claim : host.photo;
     } else {
       hint.textContent = engineReal.hidden ? 'Pick one of four claims to see why.' : 'Choose A or B to see why.';
     }
@@ -2132,7 +2185,10 @@ export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose
       });
       const photo = next.defaultMode === 'real_or_ai';
       const title = (photo ? next.realChallenge : next.hallChallenge)?.title;
-      if (title) by('tomorrowTitle').textContent = (photo ? 'Real or AI? · ' : 'Hallucination Hunter · ') + title;
+      if (title) {
+        const game = photo ? 'Real or AI?' : 'Hallucination Hunter';
+        by('tomorrowTitle').textContent = game + (host ? ' with ' + dailyHost(midnight).name : '') + ' · ' + title;
+      }
       try { reviews = followUps(window.localStorage, renderedDay); } catch {}
     }
     loadReview();
@@ -2206,18 +2262,21 @@ export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose
     const box = photo ? realOrAiResult : hallResultEl;
     const heading = box.id + 'Title', detail = box.id + 'Detail';
     const pose = result.correct ? POSES.excited : POSES.curious;
+    const portrait = host ? '<span class="host-face" aria-hidden="true"></span>' :
+      '<img src="' + pose + '" alt="" width="52" height="52">';
+    const tipLabel = host ? '<strong>' + escapeHtml(host.name) + '’s tip</strong> ' : '';
     const reply = (result.correct ? 'Correct! ' : '') + 'You picked ' + result.pick + '.';
     const quote = result.statement ? '<p class="answer-quote">“' + escapeHtml(result.statement) + '”</p>' : '';
     box.innerHTML =
       '<div class="answer-head"><div>' +
         '<p class="answer-kicker" id="' + box.id + 'Complete">Round complete</p>' +
         '<h2 id="' + heading + '">' + escapeHtml(result.verdict) + '</h2>' +
-      '</div><img src="' + pose + '" alt="" width="52" height="52"></div>' +
+      '</div>' + portrait + '</div>' +
       '<div id="' + detail + '">' +
         '<p class="answer-pick">' + escapeHtml(reply) + '</p>' + quote +
         '<p class="answer-why"><strong>' + (photo ? 'How we know' : 'Why') + '</strong> ' +
         escapeHtml(result.reason) + '</p>' +
-        '<p class="answer-tip">' + escapeHtml(result.tip) + '</p>' +
+        '<p class="answer-tip">' + tipLabel + escapeHtml(result.tip) + '</p>' +
       '</div>';
     box.dataset.outcome = result.correct ? 'correct' : 'miss';
     box.setAttribute('role','region');
@@ -2623,6 +2682,7 @@ export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose
       by('modeRealOrAiBtn').parentElement.hidden = pinned;
     }
     dailyMode = realChallenge || hallChallenge ? defaultMode : null;
+    setHost(now);
     prepareNextRound(midnight);
     const quiz = dailyMode ? hallChallenge : {
       type: 'hallucination_hunter',
