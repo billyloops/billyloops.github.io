@@ -111,3 +111,10 @@ test('llms.txt and .well-known/agent.json point exclusively to canonical /labs/ 
     assert.ok(llms.includes(m.url), m.url);
   }
 });
+
+test('mission and lab modules use root-relative /assets/ image paths so nested routes never 404', () => {
+  for (const file of ['assets/walk-art.js', 'assets/sketch.js', 'assets/sorter.js']) {
+    const src = read(file);
+    assert.doesNotMatch(src, /['"]assets\/(?:billy-guide-new|hand-rest)\.webp['"]/, `${file} must use root-relative /assets/ path`);
+  }
+});
