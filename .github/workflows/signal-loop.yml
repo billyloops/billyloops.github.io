@@ -97,6 +97,18 @@ jobs:
           fi
           python -B scripts/signal_loop.py "${args[@]}"
 
+      - name: Set up Node for the briefing archive
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Archive eligible daily briefing and Play the News rounds
+        if: ${{ !inputs.media_only && !inputs.frontier_only && !inputs.tts_only }}
+        run: |
+          node --test tests/briefing-archive.test.mjs
+          node scripts/briefing_archive.mjs
+          python -B -m unittest discover -s tests -p 'test_public_page.py'
+
       - name: Curate daily Frontier Models news (Big 6 AI labs)
         if: ${{ github.event.inputs.media_only != true && github.event.inputs.tts_only != true }}
         continue-on-error: true
@@ -141,6 +153,7 @@ jobs:
         run: |
           git config user.name "Billy Loops"
           git config user.email "github@billyloops.com"
+          git add briefing/archive sitemap.xml
           git add assets/signal.json assets/signal_history.json assets/pulse_24h.json assets/pulse_archive.json assets/daily_loop.json llms.txt .well-known/agent.json feed.json
           if [ -f assets/frontier_models.json ]; then
             git add assets/frontier_models.json

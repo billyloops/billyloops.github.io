@@ -56,6 +56,9 @@ class PublicPageTests(unittest.TestCase):
                        "teachers/write-clear-ai-prompts", "teachers/recommendation-algorithms",
                        "teachers/training-data-shortcuts", "teachers/ai-reward-loopholes",
                        "teachers/ai-accuracy-and-errors", "creator-studio", "family", "pulse"]
+        directories.append("briefing/archive")
+        directories.extend(sorted((p.parent.relative_to(ROOT).as_posix()
+                                   for p in (ROOT / "briefing/archive").glob("*/edition.json")), reverse=True))
         urls = [HOME + path + "/" for path in paths]
         new_urls = [HOME + path + "/" for path in directories]
         self.assertEqual([n.text for n in sitemap.findall(".//{*}loc")],
