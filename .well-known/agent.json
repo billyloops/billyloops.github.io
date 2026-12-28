@@ -63,20 +63,6 @@
       "focus": "4-joint real-time inverse kinematics solver with obstacle avoidance and cube stacking."
     }
   ],
-  "flagship_3d_games": [
-    {
-      "id": "wingman-ai",
-      "name": "Wingman AI",
-      "url": "https://billyloops.com/games/wingman/",
-      "focus": "3D canyon flight imitation learning and DAgger crosswind coaching with Bullet-Time Neural X-Ray."
-    },
-    {
-      "id": "alignment-protocol-3d",
-      "name": "Alignment Protocol 3D",
-      "url": "https://billyloops.com/games/alignment-protocol/",
-      "focus": "3D rigid-body physics reward-hacking chambers teaching specification gaming, Goodhart's Law, and side-effect impact regularization with Bullet-Time X-Ray and 5-second WebM clip export."
-    }
-  ],
   "guided_missions": [
     {
       "id": "mountain",
@@ -152,68 +138,68 @@
     }
   ],
   "current_signal": {
-    "loop_number": 349,
-    "updated_at": "2026-12-28T20:27:38Z",
+    "loop_number": 350,
+    "updated_at": "2026-12-28T21:28:45Z",
     "category": "AI Models",
-    "headline": "Automating prompt updates while balancing costs and accuracy",
-    "builder_note": "It helps models refine their own prompts automatically while balancing competing goals like accuracy and cost. It is a neat approach to making prompt tuning practical.",
-    "source_label": "arXiv · cs.AI",
-    "source_url": "https://arxiv.org/abs/2612.41428v1"
+    "headline": "Predicting future video and motion for robot control",
+    "builder_note": "It uses video diffusion to predict future camera views and depth from a text command. Neat way to help robots understand physical spaces.",
+    "source_label": "Hugging Face Papers",
+    "source_url": "https://huggingface.co/papers/2612.41448"
   },
   "pulse_24h": {
-    "updated_at": "2026-12-28T20:27:37Z",
-    "next_scan_at": "2026-12-28T21:00:00Z",
-    "edition_theme": "Today's scan covers public coding traces, agent backends, local harnesses, monitoring tools, and SEC data servers.",
+    "updated_at": "2026-12-28T21:28:45Z",
+    "next_scan_at": "2026-12-28T22:00:00Z",
+    "edition_theme": "Today's scan covers new backend defenses, agent tools, and floating desktop assistants.",
     "stories": [
       {
         "rank": 1,
-        "category": "AI Research",
-        "headline": "Explore public coding-agent traces",
-        "why_it_matters": "Watch for how developers use these real traces to evaluate and improve coding-agent behaviors.",
-        "impact_score": 62,
-        "source_name": "Lobsters AI",
-        "source_url": "https://commontraces.org/",
-        "published_at": "2026-12-28T19:43:34Z"
-      },
-      {
-        "rank": 2,
         "category": "AI Tools",
-        "headline": "Route backend requests through models",
-        "why_it_matters": "Watch for whether running models in the request path successfully defends against automated agent traffic.",
+        "headline": "Run HTTP backends directly through AI agents",
+        "why_it_matters": "Watch how dynamic model-driven security handles automated traffic compared to static rate limits.",
         "impact_score": 75,
         "source_name": "Show HN",
         "source_url": "https://news.ycombinator.com/item?id=51092200",
         "published_at": "2026-12-28T18:46:56Z"
       },
       {
+        "rank": 2,
+        "category": "AI Research",
+        "headline": "Prune language models by directly editing weights",
+        "why_it_matters": "Watch if agent-guided weight editing becomes a reliable method for model compression.",
+        "impact_score": 70,
+        "source_name": "Show HN",
+        "source_url": "https://news.ycombinator.com/item?id=51093726",
+        "published_at": "2026-12-28T20:29:28Z"
+      },
+      {
         "rank": 3,
         "category": "AI Tools",
-        "headline": "Run DeepSeek harness locally in browser tabs",
-        "why_it_matters": "Watch if running AI agent harnesses locally in browsers simplifies developer testing workflows.",
+        "headline": "Build floating AI desktop assistants for Windows",
+        "why_it_matters": "Watch how multi-model desktop overlays manage focus and transparency during live tasks.",
         "impact_score": 68,
         "source_name": "Show HN",
-        "source_url": "https://news.ycombinator.com/item?id=51092221",
-        "published_at": "2026-12-28T18:48:26Z"
+        "source_url": "https://news.ycombinator.com/item?id=51091520",
+        "published_at": "2026-12-28T18:05:29Z"
       },
       {
         "rank": 4,
-        "category": "AI Agents",
-        "headline": "Manage autonomous agents with Traccia",
-        "why_it_matters": "Watch for adoption of open-source SDKs aimed at reducing the need to babysit running agents.",
-        "impact_score": 70,
-        "source_name": "Show HN",
-        "source_url": "https://news.ycombinator.com/item?id=51092997",
-        "published_at": "2026-12-28T19:41:32Z"
-      },
-      {
-        "rank": 5,
         "category": "AI Tools",
-        "headline": "Access financial MCP servers without authentication",
-        "why_it_matters": "Watch how easily financial data sources integrate into custom AI agent workflows using this server.",
-        "impact_score": 65,
+        "headline": "Access free financial trading data via Model Context Protocol",
+        "why_it_matters": "Watch how open MCP servers simplify data retrieval for financial research agents.",
+        "impact_score": 72,
         "source_name": "Show HN",
         "source_url": "https://news.ycombinator.com/item?id=51090138",
         "published_at": "2026-12-28T16:40:18Z"
+      },
+      {
+        "rank": 5,
+        "category": "AI Agents",
+        "headline": "Manage autonomous agents with open-source control SDKs",
+        "why_it_matters": "Watch if open-source agent SDKs improve oversight without slowing down agent execution.",
+        "impact_score": 74,
+        "source_name": "Show HN",
+        "source_url": "https://news.ycombinator.com/item?id=51092997",
+        "published_at": "2026-12-28T19:41:32Z"
       }
     ]
   }

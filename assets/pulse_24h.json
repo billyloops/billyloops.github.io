@@ -1,141 +1,141 @@
 {
-  "updated_at": "2026-12-28T20:27:37Z",
-  "next_scan_at": "2026-12-28T21:00:00Z",
-  "edition_theme": "Today's scan covers public coding traces, agent backends, local harnesses, monitoring tools, and SEC data servers.",
+  "updated_at": "2026-12-28T21:28:45Z",
+  "next_scan_at": "2026-12-28T22:00:00Z",
+  "edition_theme": "Today's scan covers new backend defenses, agent tools, and floating desktop assistants.",
   "stories": [
     {
       "rank": 1,
-      "headline": "Explore public coding-agent traces",
-      "what_happened": "Lobsters AI highlighted commontraces, a release of real coding-agent traces in the public domain.",
-      "why_it_matters": "Watch for how developers use these real traces to evaluate and improve coding-agent behaviors.",
-      "category": "AI Research",
-      "impact_score": 62,
-      "lab_prompt": "Analyze these public coding-agent execution traces to identify common failure modes and",
-      "accent": "violet",
-      "status": "new",
-      "source_name": "Lobsters AI",
-      "source_url": "https://commontraces.org/",
-      "published_at": "2026-12-28T19:43:34Z",
-      "age_hours": 0.7341,
-      "zero_hype": {
-        "evidence_tag": "Community Buzz",
-        "shipped": "Lobsters AI highlighted commontraces, a release of real coding-agent traces in the public domain.",
-        "caveat": "Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
-      },
-      "depth_notes": {
-        "curious": "Watch for how developers use these real traces to evaluate and improve coding-agent behaviors.",
-        "power": "Watch for how developers use these real traces to evaluate and improve coding-agent behaviors. Practical check: Preprint or lab benchmark result; check whether code and weights are publicly reproducible.",
-        "builder": "Lobsters AI highlighted commontraces, a release of real coding-agent traces in the public domain. [Community Buzz] Test prompt: Analyze these public coding-agent execution traces to identify common failure modes and."
-      },
-      "cover_image": "assets/pulse-thumbs/27cc86e273ba-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
-      "rank": 2,
-      "headline": "Route backend requests through models",
-      "what_happened": "A developer shared rHTTP, a backend where each HTTP request goes directly to a model instead of app code.",
-      "why_it_matters": "Watch for whether running models in the request path successfully defends against automated agent traffic.",
+      "headline": "Run HTTP backends directly through AI agents",
+      "what_happened": "A developer shared rHTTP, a backend project where every request goes to an AI model that evaluates visitor behavior, queries databases, and handles defense decisions.",
+      "why_it_matters": "Watch how dynamic model-driven security handles automated traffic compared to static rate limits.",
       "category": "AI Tools",
       "impact_score": 75,
-      "lab_prompt": "Configure an HTTP request handler that routes incoming visitor traffic directly to a language",
+      "lab_prompt": "Write a security rule for an AI-powered HTTP backend that handles incoming requests by",
       "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51092200",
       "published_at": "2026-12-28T18:46:56Z",
-      "age_hours": 1.678,
+      "age_hours": 2.6969,
       "zero_hype": {
         "evidence_tag": "Live Demo",
-        "shipped": "A developer shared rHTTP, a backend where each HTTP request goes directly to a model instead of app code.",
+        "shipped": "A developer shared rHTTP, a backend project where every request goes to an AI model that evaluates visitor behavior, queries databases, and handles defense decisions.",
         "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "depth_notes": {
-        "curious": "Watch for whether running models in the request path successfully defends against automated agent traffic.",
-        "power": "Watch for whether running models in the request path successfully defends against automated agent traffic. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "A developer shared rHTTP, a backend where each HTTP request goes directly to a model instead of app code. [Live Demo] Test prompt: Configure an HTTP request handler that routes incoming visitor traffic directly to a language."
+        "curious": "Watch how dynamic model-driven security handles automated traffic compared to static rate limits.",
+        "power": "Watch how dynamic model-driven security handles automated traffic compared to static rate limits. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "A developer shared rHTTP, a backend project where every request goes to an AI model that evaluates visitor behavior, queries databases, and handles defense decisions. [Live Demo] Test prompt: Write a security rule for an AI-powered HTTP bac"
       },
       "cover_image": "assets/pulse-thumbs/7101162c1f28-ai.webp",
       "cover_kind": "editorial"
     },
     {
-      "rank": 3,
-      "headline": "Run DeepSeek harness locally in browser tabs",
-      "what_happened": "A Show HN post introduced a tool to run the DeepSeek Harness AI agent locally inside a browser tab.",
-      "why_it_matters": "Watch if running AI agent harnesses locally in browsers simplifies developer testing workflows.",
-      "category": "AI Tools",
-      "impact_score": 68,
-      "lab_prompt": "Set up a local browser environment to execute the DeepSeek Harness agent workflow without",
-      "accent": "emerald",
-      "status": "holding",
+      "rank": 2,
+      "headline": "Prune language models by directly editing weights",
+      "what_happened": "A developer shared a project exploring weight-space pruning, where LLM agents attempt to prune models by modifying their internal weights.",
+      "why_it_matters": "Watch if agent-guided weight editing becomes a reliable method for model compression.",
+      "category": "AI Research",
+      "impact_score": 70,
+      "lab_prompt": "Explain how an AI agent can safely prune model parameters by modifying weights directly to",
+      "accent": "violet",
+      "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51092221",
-      "published_at": "2026-12-28T18:48:26Z",
-      "age_hours": 1.653,
+      "source_url": "https://news.ycombinator.com/item?id=51093726",
+      "published_at": "2026-12-28T20:29:28Z",
+      "age_hours": 0.988,
       "zero_hype": {
         "evidence_tag": "Live Demo",
-        "shipped": "A Show HN post introduced a tool to run the DeepSeek Harness AI agent locally inside a browser tab.",
+        "shipped": "A developer shared a project exploring weight-space pruning, where LLM agents attempt to prune models by modifying their internal weights.",
+        "caveat": "Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
+      },
+      "depth_notes": {
+        "curious": "Watch if agent-guided weight editing becomes a reliable method for model compression.",
+        "power": "Watch if agent-guided weight editing becomes a reliable method for model compression. Practical check: Preprint or lab benchmark result; check whether code and weights are publicly reproducible.",
+        "builder": "A developer shared a project exploring weight-space pruning, where LLM agents attempt to prune models by modifying their internal weights. [Live Demo] Test prompt: Explain how an AI agent can safely prune model parameters by modifying weigh"
+      },
+      "cover_image": "assets/pulse-thumbs/e8e00f615b62-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 3,
+      "headline": "Build floating AI desktop assistants for Windows",
+      "what_happened": "An independent developer released Kivwick, a floating Windows assistant that stays hidden during screen sharing while integrating ChatGPT, Gemini, and Claude.",
+      "why_it_matters": "Watch how multi-model desktop overlays manage focus and transparency during live tasks.",
+      "category": "AI Tools",
+      "impact_score": 68,
+      "lab_prompt": "Configure a floating desktop assistant interface that integrates multiple model APIs by",
+      "accent": "emerald",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51091520",
+      "published_at": "2026-12-28T18:05:29Z",
+      "age_hours": 3.3877,
+      "zero_hype": {
+        "evidence_tag": "Live Demo",
+        "shipped": "An independent developer released Kivwick, a floating Windows assistant that stays hidden during screen sharing while integrating ChatGPT, Gemini, and Claude.",
         "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "depth_notes": {
-        "curious": "Watch if running AI agent harnesses locally in browsers simplifies developer testing workflows.",
-        "power": "Watch if running AI agent harnesses locally in browsers simplifies developer testing workflows. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "A Show HN post introduced a tool to run the DeepSeek Harness AI agent locally inside a browser tab. [Live Demo] Test prompt: Set up a local browser environment to execute the DeepSeek Harness agent workflow without."
+        "curious": "Watch how multi-model desktop overlays manage focus and transparency during live tasks.",
+        "power": "Watch how multi-model desktop overlays manage focus and transparency during live tasks. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "An independent developer released Kivwick, a floating Windows assistant that stays hidden during screen sharing while integrating ChatGPT, Gemini, and Claude. [Live Demo] Test prompt: Configure a floating desktop assistant interface that in"
       },
-      "cover_image": "assets/pulse-thumbs/d18a5906874b-ai.webp",
+      "cover_image": "assets/pulse-thumbs/9bcf67a9746b-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 4,
-      "headline": "Manage autonomous agents with Traccia",
-      "what_happened": "A developer released Traccia as an open-source SDK designed to help monitor and control autonomous agents.",
-      "why_it_matters": "Watch for adoption of open-source SDKs aimed at reducing the need to babysit running agents.",
-      "category": "AI Agents",
-      "impact_score": 70,
-      "lab_prompt": "Implement an oversight layer using the open-source SDK to monitor and restrict autonomous agent",
-      "accent": "cyan",
-      "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51092997",
-      "published_at": "2026-12-28T19:41:32Z",
-      "age_hours": 0.768,
-      "zero_hype": {
-        "evidence_tag": "Live Demo",
-        "shipped": "A developer released Traccia as an open-source SDK designed to help monitor and control autonomous agents.",
-        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
-      },
-      "depth_notes": {
-        "curious": "Watch for adoption of open-source SDKs aimed at reducing the need to babysit running agents.",
-        "power": "Watch for adoption of open-source SDKs aimed at reducing the need to babysit running agents. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
-        "builder": "A developer released Traccia as an open-source SDK designed to help monitor and control autonomous agents. [Live Demo] Test prompt: Implement an oversight layer using the open-source SDK to monitor and restrict autonomous agent."
-      },
-      "cover_image": "assets/pulse-thumbs/2f30ce030157-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
-      "rank": 5,
-      "headline": "Access financial MCP servers without authentication",
-      "what_happened": "A developer published a free, zero-auth Model Context Protocol server for SEC filings and Congress trades.",
-      "why_it_matters": "Watch how easily financial data sources integrate into custom AI agent workflows using this server.",
+      "headline": "Access free financial trading data via Model Context Protocol",
+      "what_happened": "A developer shared a zero-authentication MCP server providing access to SEC 13F, Form 4, and congressional trading data.",
+      "why_it_matters": "Watch how open MCP servers simplify data retrieval for financial research agents.",
       "category": "AI Tools",
-      "impact_score": 65,
-      "lab_prompt": "Connect a local Model Context Protocol client to fetch SEC 13F and Form 4",
+      "impact_score": 72,
+      "lab_prompt": "Query an MCP server to retrieve SEC filings and congressional trading data by calling",
       "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51090138",
       "published_at": "2026-12-28T16:40:18Z",
-      "age_hours": 3.7886,
+      "age_hours": 4.8075,
       "zero_hype": {
         "evidence_tag": "Live Demo",
-        "shipped": "A developer published a free, zero-auth Model Context Protocol server for SEC filings and Congress trades.",
+        "shipped": "A developer shared a zero-authentication MCP server providing access to SEC 13F, Form 4, and congressional trading data.",
         "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "depth_notes": {
-        "curious": "Watch how easily financial data sources integrate into custom AI agent workflows using this server.",
-        "power": "Watch how easily financial data sources integrate into custom AI agent workflows using this server. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "A developer published a free, zero-auth Model Context Protocol server for SEC filings and Congress trades. [Live Demo] Test prompt: Connect a local Model Context Protocol client to fetch SEC 13F and Form 4."
+        "curious": "Watch how open MCP servers simplify data retrieval for financial research agents.",
+        "power": "Watch how open MCP servers simplify data retrieval for financial research agents. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "A developer shared a zero-authentication MCP server providing access to SEC 13F, Form 4, and congressional trading data. [Live Demo] Test prompt: Query an MCP server to retrieve SEC filings and congressional trading data by calling."
       },
       "cover_image": "assets/pulse-thumbs/b638308c9985-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 5,
+      "headline": "Manage autonomous agents with open-source control SDKs",
+      "what_happened": "A creator published Traccia, an open-source SDK designed to help autonomous agents handle more tasks while keeping user control intact.",
+      "why_it_matters": "Watch if open-source agent SDKs improve oversight without slowing down agent execution.",
+      "category": "AI Agents",
+      "impact_score": 74,
+      "lab_prompt": "Set up an open-source agent control SDK to monitor autonomous tasks and ensure",
+      "accent": "cyan",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51092997",
+      "published_at": "2026-12-28T19:41:32Z",
+      "age_hours": 1.7869,
+      "zero_hype": {
+        "evidence_tag": "Live Demo",
+        "shipped": "A creator published Traccia, an open-source SDK designed to help autonomous agents handle more tasks while keeping user control intact.",
+        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
+      },
+      "depth_notes": {
+        "curious": "Watch if open-source agent SDKs improve oversight without slowing down agent execution.",
+        "power": "Watch if open-source agent SDKs improve oversight without slowing down agent execution. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
+        "builder": "A creator published Traccia, an open-source SDK designed to help autonomous agents handle more tasks while keeping user control intact. [Live Demo] Test prompt: Set up an open-source agent control SDK to monitor autonomous tasks and ensure."
+      },
+      "cover_image": "assets/pulse-thumbs/2f30ce030157-ai.webp",
       "cover_kind": "editorial"
     }
   ],
@@ -153,7 +153,7 @@
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51089748",
       "published_at": "2026-12-28T16:13:32Z",
-      "age_hours": 4.2347,
+      "age_hours": 5.2536,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Live Demo",
@@ -173,130 +173,130 @@
     },
     {
       "rank": 2,
-      "category": "AI Tools",
-      "headline": "I Built an AI Editor That Finds the Hook Inside Your Own Reel",
-      "what_happened": "Reported by Show HN: I Built an AI Editor That Finds the Hook Inside Your Own Reel.",
-      "why_it_matters": "The question for me is where this fits into a real project and how much setup it takes.",
-      "impact_score": 84,
-      "lab_prompt": "To put an AI tool to work on I Built an AI Editor That Finds the Hook Inside Your Own Reel, a developer checks",
-      "accent": "emerald",
-      "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51087994",
-      "published_at": "2026-12-28T14:22:37Z",
-      "age_hours": 6.0833,
-      "is_buzz": true,
-      "buzz_meta": {
-        "confidence_badge": "Live Demo",
-        "excitement_angle": "Why builders are talking: I Built an AI Editor That Finds the Hook Inside Your Own Reel points toward faster ai tools workflows if real-world tests hold up.",
-        "reality_check": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
-      },
-      "zero_hype": {
-        "evidence_tag": "Live Demo",
-        "shipped": "Reported by Show HN: I Built an AI Editor That Finds the Hook Inside Your Own Reel.",
-        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
-      },
-      "depth_notes": {
-        "curious": "The question for me is where this fits into a real project and how much setup it takes.",
-        "power": "The question for me is where this fits into a real project and how much setup it takes. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "Reported by Show HN: I Built an AI Editor That Finds the Hook Inside Your Own Reel. [Live Demo] Test prompt: To put an AI tool to work on I Built an AI Editor That Finds the Hook Inside Your Own Reel, a developer checks."
-      }
-    },
-    {
-      "rank": 3,
-      "headline": "Explore public coding-agent traces",
-      "what_happened": "Lobsters AI highlighted commontraces, a release of real coding-agent traces in the public domain.",
-      "why_it_matters": "Watch for how developers use these real traces to evaluate and improve coding-agent behaviors.",
-      "category": "AI Research",
-      "impact_score": 68,
-      "lab_prompt": "Analyze these public coding-agent execution traces to identify common failure modes and",
-      "accent": "violet",
-      "status": "new",
-      "source_name": "Lobsters AI",
-      "source_url": "https://commontraces.org/",
-      "published_at": "2026-12-28T19:43:34Z",
-      "age_hours": 0.7341,
-      "is_buzz": true,
-      "buzz_meta": {
-        "confidence_badge": "Community Buzz",
-        "excitement_angle": "Why builders are talking: Explore public coding-agent traces points toward faster ai research workflows if real-world tests hold up.",
-        "reality_check": "Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
-      },
-      "zero_hype": {
-        "evidence_tag": "Community Buzz",
-        "shipped": "Lobsters AI highlighted commontraces, a release of real coding-agent traces in the public domain.",
-        "caveat": "Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
-      },
-      "depth_notes": {
-        "curious": "Watch for how developers use these real traces to evaluate and improve coding-agent behaviors.",
-        "power": "Watch for how developers use these real traces to evaluate and improve coding-agent behaviors. Practical check: Preprint or lab benchmark result; check whether code and weights are publicly reproducible.",
-        "builder": "Lobsters AI highlighted commontraces, a release of real coding-agent traces in the public domain. [Community Buzz] Test prompt: Analyze these public coding-agent execution traces to identify common failure modes and."
-      }
-    },
-    {
-      "rank": 4,
-      "headline": "Route backend requests through models",
-      "what_happened": "A developer shared rHTTP, a backend where each HTTP request goes directly to a model instead of app code.",
-      "why_it_matters": "Watch for whether running models in the request path successfully defends against automated agent traffic.",
+      "headline": "Run HTTP backends directly through AI agents",
+      "what_happened": "A developer shared rHTTP, a backend project where every request goes to an AI model that evaluates visitor behavior, queries databases, and handles defense decisions.",
+      "why_it_matters": "Watch how dynamic model-driven security handles automated traffic compared to static rate limits.",
       "category": "AI Tools",
       "impact_score": 81,
-      "lab_prompt": "Configure an HTTP request handler that routes incoming visitor traffic directly to a language",
+      "lab_prompt": "Write a security rule for an AI-powered HTTP backend that handles incoming requests by",
       "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51092200",
       "published_at": "2026-12-28T18:46:56Z",
-      "age_hours": 1.678,
+      "age_hours": 2.6969,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Live Demo",
-        "excitement_angle": "Why builders are talking: Route backend requests through models points toward faster ai tools workflows if real-world tests hold up.",
+        "excitement_angle": "Why builders are talking: Run HTTP backends directly through AI agents points toward faster ai tools workflows if real-world tests hold up.",
         "reality_check": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "zero_hype": {
         "evidence_tag": "Live Demo",
-        "shipped": "A developer shared rHTTP, a backend where each HTTP request goes directly to a model instead of app code.",
+        "shipped": "A developer shared rHTTP, a backend project where every request goes to an AI model that evaluates visitor behavior, queries databases, and handles defense decisions.",
         "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "depth_notes": {
-        "curious": "Watch for whether running models in the request path successfully defends against automated agent traffic.",
-        "power": "Watch for whether running models in the request path successfully defends against automated agent traffic. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "A developer shared rHTTP, a backend where each HTTP request goes directly to a model instead of app code. [Live Demo] Test prompt: Configure an HTTP request handler that routes incoming visitor traffic directly to a language."
+        "curious": "Watch how dynamic model-driven security handles automated traffic compared to static rate limits.",
+        "power": "Watch how dynamic model-driven security handles automated traffic compared to static rate limits. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "A developer shared rHTTP, a backend project where every request goes to an AI model that evaluates visitor behavior, queries databases, and handles defense decisions. [Live Demo] Test prompt: Write a security rule for an AI-powered HTTP bac"
       }
     },
     {
-      "rank": 5,
-      "headline": "Run DeepSeek harness locally in browser tabs",
-      "what_happened": "A Show HN post introduced a tool to run the DeepSeek Harness AI agent locally inside a browser tab.",
-      "why_it_matters": "Watch if running AI agent harnesses locally in browsers simplifies developer testing workflows.",
-      "category": "AI Tools",
+      "rank": 3,
+      "category": "AI Agents",
+      "headline": "Run DeepSeek Harness (AI agent) locally in a browser tab",
+      "what_happened": "Reported by Show HN: Run DeepSeek Harness (AI agent) locally in a browser tab.",
+      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
       "impact_score": 78,
-      "lab_prompt": "Set up a local browser environment to execute the DeepSeek Harness agent workflow without",
-      "accent": "emerald",
+      "lab_prompt": "When an AI agent works on Run DeepSeek Harness (AI agent) locally in a browser tab, it still needs",
+      "accent": "cyan",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51092221",
       "published_at": "2026-12-28T18:48:26Z",
-      "age_hours": 1.653,
+      "age_hours": 2.6719,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Live Demo",
-        "excitement_angle": "Why builders are talking: Run DeepSeek harness locally in browser tabs points toward faster ai tools workflows if real-world tests hold up.",
+        "excitement_angle": "Why builders are talking: Run DeepSeek Harness (AI agent) locally in a browser tab points toward faster ai agents workflows if real-world tests hold up.",
+        "reality_check": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
+      },
+      "zero_hype": {
+        "evidence_tag": "Live Demo",
+        "shipped": "Reported by Show HN: Run DeepSeek Harness (AI agent) locally in a browser tab.",
+        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
+      },
+      "depth_notes": {
+        "curious": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+        "power": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
+        "builder": "Reported by Show HN: Run DeepSeek Harness (AI agent) locally in a browser tab. [Live Demo] Test prompt: When an AI agent works on Run DeepSeek Harness (AI agent) locally in a browser tab, it still needs."
+      }
+    },
+    {
+      "rank": 4,
+      "headline": "Prune language models by directly editing weights",
+      "what_happened": "A developer shared a project exploring weight-space pruning, where LLM agents attempt to prune models by modifying their internal weights.",
+      "why_it_matters": "Watch if agent-guided weight editing becomes a reliable method for model compression.",
+      "category": "AI Research",
+      "impact_score": 76,
+      "lab_prompt": "Explain how an AI agent can safely prune model parameters by modifying weights directly to",
+      "accent": "violet",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51093726",
+      "published_at": "2026-12-28T20:29:28Z",
+      "age_hours": 0.988,
+      "is_buzz": true,
+      "buzz_meta": {
+        "confidence_badge": "Live Demo",
+        "excitement_angle": "Why builders are talking: Prune language models by directly editing weights points toward faster ai research workflows if real-world tests hold up.",
+        "reality_check": "Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
+      },
+      "zero_hype": {
+        "evidence_tag": "Live Demo",
+        "shipped": "A developer shared a project exploring weight-space pruning, where LLM agents attempt to prune models by modifying their internal weights.",
+        "caveat": "Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
+      },
+      "depth_notes": {
+        "curious": "Watch if agent-guided weight editing becomes a reliable method for model compression.",
+        "power": "Watch if agent-guided weight editing becomes a reliable method for model compression. Practical check: Preprint or lab benchmark result; check whether code and weights are publicly reproducible.",
+        "builder": "A developer shared a project exploring weight-space pruning, where LLM agents attempt to prune models by modifying their internal weights. [Live Demo] Test prompt: Explain how an AI agent can safely prune model parameters by modifying weigh"
+      }
+    },
+    {
+      "rank": 5,
+      "headline": "Build floating AI desktop assistants for Windows",
+      "what_happened": "An independent developer released Kivwick, a floating Windows assistant that stays hidden during screen sharing while integrating ChatGPT, Gemini, and Claude.",
+      "why_it_matters": "Watch how multi-model desktop overlays manage focus and transparency during live tasks.",
+      "category": "AI Tools",
+      "impact_score": 75,
+      "lab_prompt": "Configure a floating desktop assistant interface that integrates multiple model APIs by",
+      "accent": "emerald",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51091520",
+      "published_at": "2026-12-28T18:05:29Z",
+      "age_hours": 3.3877,
+      "is_buzz": true,
+      "buzz_meta": {
+        "confidence_badge": "Live Demo",
+        "excitement_angle": "Why builders are talking: Build floating AI desktop assistants for Windows points toward faster ai tools workflows if real-world tests hold up.",
         "reality_check": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "zero_hype": {
         "evidence_tag": "Live Demo",
-        "shipped": "A Show HN post introduced a tool to run the DeepSeek Harness AI agent locally inside a browser tab.",
+        "shipped": "An independent developer released Kivwick, a floating Windows assistant that stays hidden during screen sharing while integrating ChatGPT, Gemini, and Claude.",
         "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "depth_notes": {
-        "curious": "Watch if running AI agent harnesses locally in browsers simplifies developer testing workflows.",
-        "power": "Watch if running AI agent harnesses locally in browsers simplifies developer testing workflows. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "A Show HN post introduced a tool to run the DeepSeek Harness AI agent locally inside a browser tab. [Live Demo] Test prompt: Set up a local browser environment to execute the DeepSeek Harness agent workflow without."
+        "curious": "Watch how multi-model desktop overlays manage focus and transparency during live tasks.",
+        "power": "Watch how multi-model desktop overlays manage focus and transparency during live tasks. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "An independent developer released Kivwick, a floating Windows assistant that stays hidden during screen sharing while integrating ChatGPT, Gemini, and Claude. [Live Demo] Test prompt: Configure a floating desktop assistant interface that in"
       }
     }
   ],
   "meta": {
-    "source_hash": "5fe48f9ca7b17b326ea6e97c5e90f0b7335e1da8b366e9072b5d6eb079713fd2"
+    "source_hash": "32b871fb5167d0625a915e4e876eac07fc34554597488c0700005020397c0984"
   }
 }
