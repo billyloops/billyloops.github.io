@@ -6,12 +6,35 @@ export const DAILY_KEY = 'billyloops.daily.stats.v1';
 const MS_DAY = 86400000;
 const localDay = date => Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / MS_DAY;
 
+// Only the last seven local calendar days belong to the player summary.
+// Older clients stored one exact local date. Preserve its known finishes,
+// but never guess local dates from UTC analytics totals or streak length.
+const validSkill = skill => typeof skill === 'string' && /^[a-z]{3,16}$/.test(skill);
+const outcomes = ['solo', 'guided', 'miss'];
+function weekFrom(saved, today) {
+  const week = {};
+  for (let date = today - 6; date <= today; date++) {
+    const row = saved?.week?.[date];
+    const entry = {};
+    for (const game of dailyGames) {
+      const finished = date === saved?.date && ['finish', 'check'].includes(saved[game]?.step);
+      if (row?.[game] === true || finished) entry[game] = true;
+    }
+    if (validSkill(row?.skill) && outcomes.includes(row.outcome)) {
+      entry.skill = row.skill;
+      entry.outcome = row.outcome;
+    }
+    if (Object.keys(entry).length) week[date] = entry;
+  }
+  return week;
+}
+
 export function dailyTracker(env, { read, write, mode, record, send, layout, canShare }) {
   let memory = {}, generation = 0;
   function load(date, utc) {
     let saved;
     try { saved = JSON.parse(read(DAILY_KEY, JSON.stringify(memory))); } catch {}
-    const state = { date };
+    const state = {date, week:weekFrom(saved, date)};
     for (const k of dailyGames) {
       const item = saved?.[k];
       if (saved?.date === date && layouts.includes(item?.width) && dailySteps.includes(item?.step)) {
@@ -28,6 +51,45 @@ export function dailyTracker(env, { read, write, mode, record, send, layout, can
   function save(state) {
     memory = state;
     write(DAILY_KEY, JSON.stringify(state));
+  }
+  function locked(apply) {
+    if (!env.navigator.locks?.request) return apply();
+    try { return env.navigator.locks.request(DAILY_KEY, apply).catch(() => {}); } catch {}
+  }
+  function weekly() {
+    if (!['local','share'].includes(mode())) return null;
+    const now = new Date(Date.now());
+    const date = localDay(now);
+    return {date, days:load(date, Math.floor(now.getTime()/MS_DAY)).week};
+  }
+  // Review outcomes only update this browser. Never call record() or send().
+  function noteReview(skill, outcome, renderedDate) {
+    const active = generation;
+    if (!validSkill(skill) || !outcomes.includes(outcome) || !['local','share'].includes(mode())) return;
+    return locked(() => {
+      const now = new Date(Date.now());
+      const date = localDay(now);
+      if (active !== generation || date !== Date.parse(renderedDate)/MS_DAY || !['local','share'].includes(mode())) return;
+      const state = load(date, Math.floor(now.getTime()/MS_DAY));
+      const row = state.week[date] ??= {};
+      if (row.outcome) return;
+      Object.assign(row, {skill, outcome});
+      save(state);
+    });
+  }
+  function clearReviews() {
+    const active = generation;
+    return locked(() => {
+      if (active !== generation) return;
+      const now = new Date(Date.now());
+      const state = load(localDay(now), Math.floor(now.getTime()/MS_DAY));
+      if (!Object.values(state.week).some(row => row.skill)) return;
+      for (const row of Object.values(state.week)) {
+        delete row.skill;
+        delete row.outcome;
+      }
+      save(state);
+    });
   }
   function note(game, step, renderedDate) {
     const pos = dailySteps.indexOf(step);
@@ -62,14 +124,13 @@ export function dailyTracker(env, { read, write, mode, record, send, layout, can
           cohortCode = c.width+'/daily/cohort/'+returnOffsets[utc-c.utc];
         }
       }
+      if (step === 'finish') (state.week[date] ??= {})[game] = true;
       save(state);
       record(prefix+game+'/'+step, slot.shared);
       if (firstToday) record(prefix+'day/played', slot.shared);
       if (cohortCode && canShare()) send(cohortCode);
     }
-    // Serialize simultaneous tabs where supported. Analytics never blocks play.
-    if (!env.navigator.locks?.request) return apply();
-    try { return env.navigator.locks.request(DAILY_KEY, apply).catch(() => {}); } catch {}
+    return locked(apply);
   }
   function reset(clear) {
     generation++;
@@ -82,11 +143,11 @@ export function dailyTracker(env, { read, write, mode, record, send, layout, can
     const state = load(localDay(now), Math.floor(now.getTime()/MS_DAY));
     delete state.cohort;
     for (const game of dailyGames) if (state[game]) state[game].shared = false;
-    if (dailyGames.some(game => state[game])) save(state);
+    if (dailyGames.some(game => state[game]) || Object.keys(state.week).length) save(state);
     else {
       memory = {};
       write(DAILY_KEY, null);
     }
   }
-  return {note, reset};
+  return {note, reset, weekly, noteReview, clearReviews};
 }

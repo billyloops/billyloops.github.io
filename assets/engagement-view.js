@@ -1,3 +1,4 @@
+import { renderWeek, weekStyle } from './week-view.js?v=week1';
 import { missions, labs, stages, channels, bundleTotals, loopholeTotals, comparisonTotals, dailyTotals, arcadeTotals, summarize } from './engagement-schema.js?v=arcade1';
 
 const style = `
@@ -11,6 +12,7 @@ const style = `
 #playStats .line {display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between}
 #playStats :is(button,select,summary) {cursor:pointer;min-height:42px;display:flex;align-items:center;font:500 14px Inter,sans-serif}
 #playStats :is(button,select) {color:#f0f5ff;border-radius:12px;background:#17243f;border:1px solid #415575;padding:6px 11px}
+#playStats .stats-head {position:sticky;top:calc(-1 * clamp(15px,4vw,28px));background:#0d182c;z-index:1;margin:calc(-1 * clamp(15px,4vw,28px));margin-bottom:0;padding:12px clamp(15px,4vw,28px);border-bottom:1px solid #283b58}
 #playStats button:hover {border-color:#85e8ff}
 #playStats .tiles {display:grid;grid-template-columns:repeat(4,1fr);margin:18px 0;gap:7px}
 #playStats .tiles div {background:#121f39;border-radius:12px;padding:10px 12px;font-size:12px;color:#c5d5f7}
@@ -159,14 +161,16 @@ export function renderStats(days, layout, section) {
     ${Object.entries(labs).map(([id,name])=>row(name,total('quick/'+id)+' quick · '+total('lab/'+id)+' full')).join('')}</details>`;
 }
 
-export function openStats(counter, section) {
+export function openStats(counter, section, dailyContext) {
   if (document.getElementById('playStats')) return;
   const el = document.createElement('dialog');
   el.id = 'playStats';
   el.setAttribute('aria-labelledby', 'playStatsTitle');
-  el.innerHTML = `<style>${style}</style>
-    <div class="line"><div><span class="caps">This browser · 30 days</span><h2 id="playStatsTitle">My play stats</h2></div>
+  el.innerHTML = `<style>${style}${weekStyle}</style>
+    <div class="line stats-head"><div><span class="caps">This browser</span><h2 id="playStatsTitle">My play stats</h2></div>
     <button autofocus data-close>Close</button></div>
+    <div data-week></div>
+    <div class="caps">Last 30 days · UTC</div>
     <p>A visit starts after 30 minutes away. Return visits count this browser coming back within 30 days.</p>
     <div class="line"><span>Screen width</span><select aria-label="Screen width"><option value="all">All sizes</option>
     <option value="compact">Up to 760 px</option><option value="wide">Above 760 px</option></select></div>
@@ -179,6 +183,17 @@ export function openStats(counter, section) {
   const status = text => {get('[role=status]').textContent = text;};
   function refresh() {
     const {days, setting, collector, temporary} = counter.snapshot();
+    if (section === 'daily') {
+      const context = dailyContext?.() || {};
+      get('[data-week]').innerHTML = renderWeek(counter.weekly(), context);
+      const link = get('[data-week] a');
+      if (link) link.onclick = () => el.close();
+      const jump = get('[data-follow]');
+      if (jump) jump.onclick = () => {
+        el.close();
+        context.followUp();
+      };
+    }
     get('[data-body]').innerHTML = renderStats(days, get('select').value, section);
     if (section === 'daily') get('[data-featured]').replaceChildren(get('[data-body] .daily-table'));
     if (section === 'arcade') get('[data-featured]').replaceChildren(get('[data-body] .arcade-table'));
@@ -187,14 +202,14 @@ export function openStats(counter, section) {
     controls.innerHTML = setting==='blocked' ? '<p>Stats paused by your browser privacy settings.</p>' :
       `<label><input type="checkbox" data-local ${opt?'checked':''}>Count my plays and lesson actions here</label>
       <p>${temporary?'Session only. Browser storage is unavailable.':'This browser saves totals, the last active minute, daily progress and your Loophole Bot version and start day for up to 30 days.'}
-      No drawings, prompts, point scores or player IDs.</p>` +
+      Weekly follow-up skills and results stay here for seven days. No drawings, prompts, point scores or player IDs.</p>` +
       (collector && opt && !temporary ?
         `<label><input type="checkbox" data-out ${setting==='share'?'checked':''}>Contribute future actions to site totals</label>
         <p>Sharing applies across Billy Loops. It sends the activity, action and screen width group to <span></span>. This includes featured game starts from the homepage, retries, finishes, replays and which prompt was copied. Your choices and prompt text stay here. This browser remembers the first finish date to report a return on another day within a week. Earlier actions stay here.</p>
         <details><summary>How site totals work</summary><p>A return sends the number of UTC days since that first finish. Loophole Bot sends the coaching version, start, flag, first try right or wrong, eventual solve and replay for your first round. No answer text is sent. Cloudflare receives your IP address as part of the request. Billy Loops keeps daily totals for 30 days. Turning sharing off stops future contributions.</p></details>` :
         '<p>These stats stay on this device.</p>');
     if (get('[data-out]')) controls.querySelector('span').textContent = new URL(collector).hostname;
-    get('[data-export]').disabled = !Object.keys(days).length;
+    get('[data-export]').disabled = !Object.keys(days).length && !Object.keys(counter.weekly()?.days || {}).length;
     get('[data-clear]').textContent = 'Clear stats';
   }
   get('[data-controls]').onchange = ({target}) => {
@@ -217,7 +232,7 @@ export function openStats(counter, section) {
     status('Local stats cleared.');
   };
   get('[data-export]').onclick = () => {
-    const data = {scope:'this browser', days:counter.snapshot().days};
+    const data = {scope:'this browser', days:counter.snapshot().days, week:counter.weekly()};
     const file = URL.createObjectURL(new Blob([JSON.stringify(data,null,2)], {type:'application/json'}));
     const link = document.createElement('a');
     link.href = file;

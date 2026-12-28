@@ -3494,3 +3494,23 @@ html:has(.el-game :focus-visible) { scroll-behavior: auto; }
   font-size: .82rem;
   color: #bbcbde;
 }
+
+.el-game .week-link {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 48px;
+  width: 100%;
+  margin-bottom: 10px;
+  border: 1px solid #34776f;
+  border-radius: 12px;
+  padding: 10px 14px;
+  background: #10332f;
+  color: #95f6d8;
+  font-size: .95rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+.el-game .week-link span { margin-left: auto; font-size: 1.15em; }
+.el-game .week-link:hover, .el-game .week-link:focus-visible { border-color: #95f6d8; }
+.el-game .week-link[hidden] { display: none; }
