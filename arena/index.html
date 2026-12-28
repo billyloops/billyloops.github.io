@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#060b17" />
+  <title>Blind Frontier Model Arena &amp; Daily News-to-Game Seeds · Billy Loops</title>
+  <meta
+    name="description"
+    content="Compare frontier AI models completely blind across everyday, coding, and alignment prompts before names unlock — plus play today's auto-generated AI news challenge."
+  />
+  <link rel="canonical" href="https://billyloops.com/arena/" />
+  <meta property="og:title" content="Blind Frontier Model Arena &amp; Daily News-to-Game Seeds · Billy Loops" />
+  <meta
+    property="og:description"
+    content="Compare frontier AI models completely blind across everyday, coding, and alignment prompts before names unlock — plus play today's auto-generated AI news challenge."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://billyloops.com/arena/" />
+  <meta property="og:image" content="https://billyloops.com/assets/character/homepage-hero-og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="/assets/loop-icon.svg" />
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./arena.css?v=1" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Blind Frontier Model Arena",
+    "url": "https://billyloops.com/arena/",
+    "description": "Compare frontier AI models completely blind across everyday, coding, and alignment prompts before names unlock — plus play today's auto-generated AI news challenge.",
+    "inLanguage": "en",
+    "operatingSystem": "Any",
+    "applicationCategory": "EducationalApplication",
+    "isAccessibleForFree": true
+  }
+  </script>
+</head>
+<body>
+  <a href="#arenaMain" class="ar-skip">Skip to Blind Frontier Model Arena</a>
+
+  <header class="ar-topbar">
+    <div class="ar-wrap ar-topbar-inner">
+      <div class="ar-brand-row">
+        <a href="/" class="ar-brand" aria-label="Back to Billy Loops Home">
+          <span aria-hidden="true">←</span>
+          <img src="/assets/billy-loops.svg" alt="Billy Loops" width="132" height="24" />
+        </a>
+        <span class="ar-pill">Blind A/B Taste-Test · Zero Brand Bias</span>
+      </div>
+
+      <div class="ar-depth-group" role="group" aria-label="Explanation depth lens">
+        <button type="button" class="ar-depth-btn" data-depth="curious" aria-pressed="true">🌱 Everyday</button>
+        <button type="button" class="ar-depth-btn" data-depth="power" aria-pressed="false">🛠️ Heavy User</button>
+        <button type="button" class="ar-depth-btn" data-depth="builder" aria-pressed="false">⚡ Builder</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="arenaMain" class="ar-wrap ar-main">
+    <section class="ar-hero">
+      <div>
+        <span class="ar-eyebrow">Community Taste-Test &amp; Daily News Engine</span>
+        <h1>Blind Frontier Model Arena</h1>
+        <p class="ar-sub">
+          Read two real AI answers side-by-side <strong>without knowing which lab wrote them</strong>. Pick the winner to unlock model names, latency, token cost, and your personal taste-test card.
+        </p>
+      </div>
+
+      <div class="ar-round-tabs" role="tablist" aria-label="Blind Taste-Test Rounds">
+        <button id="tab-everyday-battery" type="button" role="tab" class="ar-tab" data-round="everyday-battery" aria-selected="true" aria-controls="matchupStage" tabindex="0">01 · Everyday</button>
+        <button id="tab-heavy-debugging" type="button" role="tab" class="ar-tab" data-round="heavy-debugging" aria-selected="false" aria-controls="matchupStage" tabindex="-1">02 · Debugging</button>
+        <button id="tab-frontier-alignment" type="button" role="tab" class="ar-tab" data-round="frontier-alignment" aria-selected="false" aria-controls="matchupStage" tabindex="-1">03 · Alignment</button>
+      </div>
+    </section>
+
+    <aside class="ar-lens-banner" aria-live="polite">
+      <strong id="arLensBadge" class="ar-lens-badge"></strong>
+      <p id="arLensBody" class="ar-lens-body"></p>
+    </aside>
+
+    <!-- BLIND A/B MATCHUP STAGE -->
+    <section id="matchupStage" class="ar-stage" role="tabpanel" aria-labelledby="tab-everyday-battery">
+      <div class="ar-prompt-card">
+        <div class="ar-prompt-meta">
+          <span id="roundTierPill" class="ar-tier-pill">🌱 Everyday Clarity</span>
+          <span id="roundStatusText" class="ar-status-note">Names hidden until you vote</span>
+        </div>
+        <h2 id="roundPromptText" class="ar-prompt-text"></h2>
+      </div>
+
+      <div class="ar-pair-grid">
+        <article id="cardA" class="ar-model-card">
+          <div class="ar-card-head">
+            <strong id="labelA" class="ar-model-label">🎭 Model A (Hidden)</strong>
+            <span id="metaA" class="ar-model-meta" hidden></span>
+          </div>
+          <pre id="responseA" class="ar-response"></pre>
+          <div id="priorBarA" class="ar-prior-wrap" hidden>
+            <div class="ar-prior-top"><span>Baseline Community Split</span><strong id="priorPctA">50%</strong></div>
+            <div class="ar-bar-track"><div id="priorFillA" class="ar-bar-fill"></div></div>
+          </div>
+        </article>
+
+        <article id="cardB" class="ar-model-card">
+          <div class="ar-card-head">
+            <strong id="labelB" class="ar-model-label">🎭 Model B (Hidden)</strong>
+            <span id="metaB" class="ar-model-meta" hidden></span>
+          </div>
+          <pre id="responseB" class="ar-response"></pre>
+          <div id="priorBarB" class="ar-prior-wrap" hidden>
+            <div class="ar-prior-top"><span>Baseline Community Split</span><strong id="priorPctB">50%</strong></div>
+            <div class="ar-bar-track"><div id="priorFillB" class="ar-bar-fill"></div></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="ar-vote-bar">
+        <button id="voteABtn" type="button" class="ar-vote-btn primary">👈 Model A Wins</button>
+        <button id="voteTieBtn" type="button" class="ar-vote-btn">🤝 Too Close / Tie</button>
+        <button id="voteBBtn" type="button" class="ar-vote-btn primary">👉 Model B Wins</button>
+      </div>
+
+      <div class="ar-tally-card">
+        <div class="ar-tally-head">
+          <div>
+            <strong>Your Blind Taste-Test Scorecard</strong>
+            <span id="tallySummary" class="ar-tally-sub">0 / 3 rounds voted (stored privately in your browser)</span>
+          </div>
+          <div class="ar-tally-actions">
+            <button id="exportArenaCardBtn" type="button" class="ar-mini-btn accent">🖼️ Save Taste-Test Card (.png)</button>
+            <button id="resetVotesBtn" type="button" class="ar-mini-btn">↺ Reset Votes</button>
+          </div>
+        </div>
+        <div id="leaderboardRow" class="ar-leader-row"></div>
+      </div>
+    </section>
+
+    <!-- AUTONOMOUS NEWS-TO-GAME ENGINE SECTION -->
+    <section id="newsToGameSection" class="ar-seeds-section" aria-labelledby="seedsHeading">
+      <div class="ar-seeds-head">
+        <div>
+          <span class="ar-eyebrow">Autonomous Daily Pipeline · signal_loop.py</span>
+          <h2 id="seedsHeading">Play Today’s Breaking AI News</h2>
+          <p id="seedsTheme" class="ar-seeds-theme">Loading today’s auto-matched playable AI challenges…</p>
+        </div>
+        <span id="seedsUpdatedBadge" class="ar-pill">Synced daily</span>
+      </div>
+
+      <div id="newsSeedsGrid" class="ar-seeds-grid"></div>
+    </section>
+
+    <footer class="ar-footer">
+      <a href="/">Billy Loops Home</a>
+      <a href="/briefing/">Daily AI Briefing</a>
+      <a href="/games/">All AI Games</a>
+      <a href="/prompt-xray/">Prompt X-Ray &amp; 3D RAG Lab</a>
+      <a href="/page-privacy/">Page privacy</a>
+    </footer>
+  </main>
+
+  <div id="arToast" class="ar-toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="./main.js?v=1"></script>
+</body>
+</html>

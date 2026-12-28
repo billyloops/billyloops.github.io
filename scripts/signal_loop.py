@@ -1161,6 +1161,14 @@ def main(argv: list[str] | None = None) -> int:
             )
         except Exception as exc:
             print(f"[warn] Multimedia digest refresh unavailable; keeping existing files: {exc}", file=sys.stderr)
+        try:
+            if __package__:
+                from .news_to_game import refresh_news_game_seed
+            else:
+                from news_to_game import refresh_news_game_seed
+            refresh_news_game_seed()
+        except Exception as exc:
+            print(f"[warn] News-to-Game seed refresh unavailable; keeping existing file: {exc}", file=sys.stderr)
         sync_agent_beacons()
     return result
 
