@@ -13,54 +13,21 @@
   "language": "en-US",
   "items": [
     {
-      "id": "https://billyloops.com/#signal-loop-342",
+      "id": "https://billyloops.com/#signal-loop-343",
       "url": "https://billyloops.com/#signal",
-      "external_url": "https://huggingface.co/papers/2612.41334",
-      "title": "[Signal #342] Tool fixes math differences between GPUs and NPUs",
-      "content_text": "NumericBridge helps trace and fix math mismatches when moving large models between different hardware stacks. It is worth watching for smoother cross-hardware training. (Hugging Face Papers)",
-      "date_published": "2026-12-28T13:53:39Z",
-      "tags": [
-        "AI Tools"
-      ]
-    },
-    {
-      "id": "https://billyloops.com/#pulse-2026-12-28T12:40:44Z-rank-1",
-      "url": "https://billyloops.com/#pulse",
-      "external_url": "https://news.ycombinator.com/item?id=51080837",
-      "title": "[24h Pulse #1] Read Hacker News discussion on Claude Desktop trojan claims",
-      "content_text": "An online forum discussion opened regarding a reported confirmation from an Anthropic engineer about placing a trojan in Claude Desktop. Why it matters: Watch for official statements from developers regarding desktop application security and trust. (Source: Hacker News)",
-      "date_published": "2026-12-28T02:32:15Z",
-      "tags": [
-        "AI Industry"
-      ]
-    },
-    {
-      "id": "https://billyloops.com/#pulse-2026-12-28T12:40:44Z-rank-2",
-      "url": "https://billyloops.com/#pulse",
-      "external_url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
-      "title": "[24h Pulse #2] Google plans guardrails to protect Gemini cryptography capabilities",
-      "content_text": "TechCrunch reported that Google is adding guardrails to prevent the Gemini model from weakening cryptography. Why it matters: Watch how safety restrictions balance against model capability when handling sensitive technical domains. (Source: TechCrunch)",
-      "date_published": "2026-12-27T19:32:22Z",
+      "external_url": "https://arxiv.org/abs/2612.41429v1",
+      "title": "[Signal #343] Testing if decision AI copies judge biases",
+      "content_text": "Researchers tested 20 decision models to see if they inherit hidden biases from LLM judges. It is a useful look at how training changes AI fairness. (arXiv · cs.CL)",
+      "date_published": "2026-12-28T14:43:36Z",
       "tags": [
         "AI Models"
       ]
     },
     {
-      "id": "https://billyloops.com/#pulse-2026-12-28T12:40:44Z-rank-3",
-      "url": "https://billyloops.com/#pulse",
-      "external_url": "https://news.ycombinator.com/item?id=51085231",
-      "title": "[24h Pulse #3] Review PCB schematics with open-source DiodeBug tool",
-      "content_text": "A developer shared DiodeBug, an open-source AI reviewer that processes netlists and component datasheets to find hardware design bugs. Why it matters: Developers can test automated schematic reviews while accounting for known false positives and queued web requests. (Source: Show HN)",
-      "date_published": "2026-12-28T10:36:51Z",
-      "tags": [
-        "AI Tools"
-      ]
-    },
-    {
-      "id": "https://billyloops.com/#pulse-2026-12-28T12:40:44Z-rank-4",
+      "id": "https://billyloops.com/#pulse-2026-12-28T14:43:35Z-rank-1",
       "url": "https://billyloops.com/#pulse",
       "external_url": "https://news.ycombinator.com/item?id=51086381",
-      "title": "[24h Pulse #4] Build version-controlled AI agents with open-source Charter platform",
+      "title": "[24h Pulse #1] Build version-controlled AI agents with open-source Charter platform",
       "content_text": "A creator published Charter, an open-source alternative to Dify and Zapier Agents that stores configurations in git and runs agents in shadow mode. Why it matters: Developers can track agent context and require human approval for sensitive actions before deployment. (Source: Show HN)",
       "date_published": "2026-12-28T12:20:41Z",
       "tags": [
@@ -68,14 +35,47 @@
       ]
     },
     {
-      "id": "https://billyloops.com/#pulse-2026-12-28T12:40:44Z-rank-5",
+      "id": "https://billyloops.com/#pulse-2026-12-28T14:43:35Z-rank-2",
       "url": "https://billyloops.com/#pulse",
-      "external_url": "https://softwaremechanic.mataroa.blog/blog/neural-compression-for-quick-moving-a-bunch-of-e-books-from-computer-to-an-android-app/",
-      "title": "[24h Pulse #5] Store ebooks offline with Rust-based ShardStow vault",
-      "content_text": "A builder shared ShardStow, an offline neural ebook vault built in Rust that uses integer-only compression without memory mapping. Why it matters: Developers can explore compact offline data storage options designed to run locally on mobile devices. (Source: Lobsters AI)",
-      "date_published": "2026-12-27T14:37:41Z",
+      "external_url": "https://news.ycombinator.com/item?id=51085231",
+      "title": "[24h Pulse #2] Review PCB schematics with open-source DiodeBug tool",
+      "content_text": "A developer shared DiodeBug, an open-source AI reviewer that processes netlists and component datasheets to find hardware design bugs. Why it matters: Developers can test automated schematic reviews while accounting for known false positives and queued web requests. (Source: Show HN)",
+      "date_published": "2026-12-28T10:36:51Z",
+      "tags": [
+        "AI Tools"
+      ]
+    },
+    {
+      "id": "https://billyloops.com/#pulse-2026-12-28T14:43:35Z-rank-3",
+      "url": "https://billyloops.com/#pulse",
+      "external_url": "https://news.ycombinator.com/item?id=51086647",
+      "title": "[24h Pulse #3] Run ultrafine embedded vector database for rust",
+      "content_text": "A developer built Ultrafine, a deterministic embedded vector database for Rust and Python. It uses Int8 pruning on Int16 representations to reduce memory usage and increase speed. Why it matters: Watch how quantization and pruning techniques improve memory efficiency without sacrificing vector search accuracy. (Source: Show HN)",
+      "date_published": "2026-12-28T12:38:42Z",
       "tags": [
         "AI Research"
+      ]
+    },
+    {
+      "id": "https://billyloops.com/#pulse-2026-12-28T14:43:35Z-rank-4",
+      "url": "https://billyloops.com/#pulse",
+      "external_url": "https://news.ycombinator.com/item?id=51086939",
+      "title": "[24h Pulse #4] Rewind – iPhone app that turns your photos into films, stories and maps",
+      "content_text": "I have thousands of photos and videos in my camera roll, but finding the best footage to share takes too much time. Why it matters: I'm watching for what changes for people paying for, building with, or relying on these tools. (Source: Show HN)",
+      "date_published": "2026-12-28T13:02:33Z",
+      "tags": [
+        "AI Industry"
+      ]
+    },
+    {
+      "id": "https://billyloops.com/#pulse-2026-12-28T14:43:35Z-rank-5",
+      "url": "https://billyloops.com/#pulse",
+      "external_url": "https://news.ycombinator.com/item?id=51087312",
+      "title": "[24h Pulse #5] A flight simulator in the browser with agent support",
+      "content_text": "Reported by Show HN: A flight simulator in the browser with agent support. Why it matters: I'd look at which steps the agent can finish on its own and where someone still needs to check its work. (Source: Show HN)",
+      "date_published": "2026-12-28T13:34:00Z",
+      "tags": [
+        "AI Agents"
       ]
     }
   ]

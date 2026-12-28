@@ -61,51 +61,21 @@
     }
   ],
   "current_signal": {
-    "loop_number": 342,
-    "updated_at": "2026-12-28T13:53:39Z",
-    "category": "AI Tools",
-    "headline": "Tool fixes math differences between GPUs and NPUs",
-    "builder_note": "NumericBridge helps trace and fix math mismatches when moving large models between different hardware stacks. It is worth watching for smoother cross-hardware training.",
-    "source_label": "Hugging Face Papers",
-    "source_url": "https://huggingface.co/papers/2612.41334"
+    "loop_number": 343,
+    "updated_at": "2026-12-28T14:43:36Z",
+    "category": "AI Models",
+    "headline": "Testing if decision AI copies judge biases",
+    "builder_note": "Researchers tested 20 decision models to see if they inherit hidden biases from LLM judges. It is a useful look at how training changes AI fairness.",
+    "source_label": "arXiv · cs.CL",
+    "source_url": "https://arxiv.org/abs/2612.41429v1"
   },
   "pulse_24h": {
-    "updated_at": "2026-12-28T12:40:44Z",
-    "next_scan_at": "2026-12-28T13:00:00Z",
-    "edition_theme": "Exploring new open-source reviewer tools, agent platforms, and safety guardrails across the AI landscape.",
+    "updated_at": "2026-12-28T14:43:35Z",
+    "next_scan_at": "2026-12-28T15:00:00Z",
+    "edition_theme": "Explore open source developer tools, agent builders, and embedded vector databases released today.",
     "stories": [
       {
         "rank": 1,
-        "category": "AI Industry",
-        "headline": "Read Hacker News discussion on Claude Desktop trojan claims",
-        "why_it_matters": "Watch for official statements from developers regarding desktop application security and trust.",
-        "impact_score": 65,
-        "source_name": "Hacker News",
-        "source_url": "https://news.ycombinator.com/item?id=51080837",
-        "published_at": "2026-12-28T02:32:15Z"
-      },
-      {
-        "rank": 2,
-        "category": "AI Models",
-        "headline": "Google plans guardrails to protect Gemini cryptography capabilities",
-        "why_it_matters": "Watch how safety restrictions balance against model capability when handling sensitive technical domains.",
-        "impact_score": 70,
-        "source_name": "TechCrunch",
-        "source_url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
-        "published_at": "2026-12-27T19:32:22Z"
-      },
-      {
-        "rank": 3,
-        "category": "AI Tools",
-        "headline": "Review PCB schematics with open-source DiodeBug tool",
-        "why_it_matters": "Developers can test automated schematic reviews while accounting for known false positives and queued web requests.",
-        "impact_score": 75,
-        "source_name": "Show HN",
-        "source_url": "https://news.ycombinator.com/item?id=51085231",
-        "published_at": "2026-12-28T10:36:51Z"
-      },
-      {
-        "rank": 4,
         "category": "AI Agents",
         "headline": "Build version-controlled AI agents with open-source Charter platform",
         "why_it_matters": "Developers can track agent context and require human approval for sensitive actions before deployment.",
@@ -115,14 +85,44 @@
         "published_at": "2026-12-28T12:20:41Z"
       },
       {
-        "rank": 5,
+        "rank": 2,
+        "category": "AI Tools",
+        "headline": "Review PCB schematics with open-source DiodeBug tool",
+        "why_it_matters": "Developers can test automated schematic reviews while accounting for known false positives and queued web requests.",
+        "impact_score": 75,
+        "source_name": "Show HN",
+        "source_url": "https://news.ycombinator.com/item?id=51085231",
+        "published_at": "2026-12-28T10:36:51Z"
+      },
+      {
+        "rank": 3,
         "category": "AI Research",
-        "headline": "Store ebooks offline with Rust-based ShardStow vault",
-        "why_it_matters": "Developers can explore compact offline data storage options designed to run locally on mobile devices.",
-        "impact_score": 68,
-        "source_name": "Lobsters AI",
-        "source_url": "https://softwaremechanic.mataroa.blog/blog/neural-compression-for-quick-moving-a-bunch-of-e-books-from-computer-to-an-android-app/",
-        "published_at": "2026-12-27T14:37:41Z"
+        "headline": "Run ultrafine embedded vector database for rust",
+        "why_it_matters": "Watch how quantization and pruning techniques improve memory efficiency without sacrificing vector search accuracy.",
+        "impact_score": 72,
+        "source_name": "Show HN",
+        "source_url": "https://news.ycombinator.com/item?id=51086647",
+        "published_at": "2026-12-28T12:38:42Z"
+      },
+      {
+        "rank": 4,
+        "category": "AI Industry",
+        "headline": "Rewind – iPhone app that turns your photos into films, stories and maps",
+        "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+        "impact_score": 71,
+        "source_name": "Show HN",
+        "source_url": "https://news.ycombinator.com/item?id=51086939",
+        "published_at": "2026-12-28T13:02:33Z"
+      },
+      {
+        "rank": 5,
+        "category": "AI Agents",
+        "headline": "A flight simulator in the browser with agent support",
+        "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+        "impact_score": 66,
+        "source_name": "Show HN",
+        "source_url": "https://news.ycombinator.com/item?id=51087312",
+        "published_at": "2026-12-28T13:34:00Z"
       }
     ]
   }

@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-28T14:43:35Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Build version-controlled AI agents with open-source Charter platform",
+          "what_happened": "A creator published Charter, an open-source alternative to Dify and Zapier Agents that stores configurations in git and runs agents in shadow mode.",
+          "why_it_matters": "Developers can track agent context and require human approval for sensitive actions before deployment.",
+          "source_name": "Show HN",
+          "lab_prompt": "Design an open-source agent platform architecture where every agent configuration lives in git and",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 80,
+          "source_url": "https://news.ycombinator.com/item?id=51086381",
+          "published_at": "2026-12-28T12:20:41Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Review PCB schematics with open-source DiodeBug tool",
+          "what_happened": "A developer shared DiodeBug, an open-source AI reviewer that processes netlists and component datasheets to find hardware design bugs.",
+          "why_it_matters": "Developers can test automated schematic reviews while accounting for known false positives and queued web requests.",
+          "source_name": "Show HN",
+          "lab_prompt": "Write a python function that parses a netlist and queries component datasheets to detect",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=51085231",
+          "published_at": "2026-12-28T10:36:51Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Run ultrafine embedded vector database for rust",
+          "what_happened": "A developer built Ultrafine, a deterministic embedded vector database for Rust and Python. It uses Int8 pruning on Int16 representations to reduce memory usage and increase speed.",
+          "why_it_matters": "Watch how quantization and pruning techniques improve memory efficiency without sacrificing vector search accuracy.",
+          "source_name": "Show HN",
+          "lab_prompt": "Implement int8 pruning on vector embeddings to optimize memory usage and search speed in",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=51086647",
+          "published_at": "2026-12-28T12:38:42Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Rewind – iPhone app that turns your photos into films, stories and maps",
+          "what_happened": "I have thousands of photos and videos in my camera roll, but finding the best footage to share takes too much time.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Show HN",
+          "lab_prompt": "As teams respond to Rewind – iPhone app that turns your photos into films, stories and maps, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 71,
+          "source_url": "https://news.ycombinator.com/item?id=51086939",
+          "published_at": "2026-12-28T13:02:33Z"
+        },
+        {
+          "rank": 5,
+          "headline": "A flight simulator in the browser with agent support",
+          "what_happened": "Reported by Show HN: A flight simulator in the browser with agent support.",
+          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+          "source_name": "Show HN",
+          "lab_prompt": "When an AI agent works on a flight simulator in the browser with agent support, it still needs",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 66,
+          "source_url": "https://news.ycombinator.com/item?id=51087312",
+          "published_at": "2026-12-28T13:34:00Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-28T12:40:44Z",
       "stories": [
         {
@@ -23,6 +93,14 @@
           "why_it_matters": "Watch how safety restrictions balance against model capability when handling sensitive technical domains.",
           "source_name": "TechCrunch",
           "lab_prompt": "Evaluate the challenges of implementing safety guardrails to prevent an AI model from",
+          "media": {
+            "page": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
+            "slides": [
+              {
+                "url": "https://techcrunch.com/wp-content/uploads/2026/08/broken-lock.jpg?resize=1200,823"
+              }
+            ]
+          },
           "category": "AI Models",
           "accent": "cobalt",
           "impact_score": 70,
@@ -10553,76 +10631,6 @@
     },
     {
       "updated_at": "2026-12-22T21:24:47Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: Office Kit, open source SDKs to read, render, and edit Office files",
-          "what_happened": "Extend Office Kit is a suite of open source SDKs to read, render, and edit Office files for your apps and agents.",
-          "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to office Kit, open source SDKs to read, render, and edit Office files, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=51009979",
-          "published_at": "2026-12-22T17:23:17Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Show HN: Execution Tracing for Agents",
-          "what_happened": "Introducing Pinpoint Execution tracing that helps coding agents reason more accurately by grounding their decisions in real runtime data.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on show HN: Execution Tracing for Agents, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 71,
-          "source_url": "https://news.ycombinator.com/item?id=51010177",
-          "published_at": "2026-12-22T17:36:20Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Investigating Pangram's false positives and building my own AI detector",
-          "what_happened": "Comments.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "As teams respond to investigating Pangram's false positives and building my own AI detector, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 76,
-          "source_url": "https://www.xda-developers.com/spent-three-months-investigating-pangram-building-own-ai-detector/",
-          "published_at": "2026-12-22T10:13:44Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Proofs and Prompts",
-          "what_happened": "Comments.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "As teams respond to proofs and Prompts, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://proofsandprompts.com/",
-          "published_at": "2026-12-22T16:44:21Z"
-        },
-        {
-          "rank": 5,
-          "headline": "AI in programming languages theory: a position paper",
-          "what_happened": "Comments.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "As teams respond to AI in programming languages theory: a position paper, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://www.irif.fr/~scherer/ai/position-paper/ai-position-paper.pdf",
-          "published_at": "2026-12-22T10:59:44Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-22T20:30:04Z",
       "stories": [
         {
           "rank": 1,
