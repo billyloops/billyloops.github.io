@@ -137,6 +137,7 @@
           <a href="#trust-trail">AI Trail</a>
           <a href="#selector-dock">Daily Dock</a>
           <a href="#frontier-models">Models</a>
+          <a href="#rsi-telemetry">Singularity</a>
           <a href="#labs">Arcade</a>
         </nav>
 
@@ -566,7 +567,10 @@
                   <strong style="color: #67e8f9">Daily transcript</strong> Hey, I'm Billy, and here's your 90-second AI loop. First, the big story: new phone updates are running smaller local AI models right on your device, meaning your phone can summarize long group texts without sending your messages to a cloud server. Second, try this today: snap a photo of your open fridge and ask AI for three easy 20-minute dinner ideas using only what you see. Finally, watch out for 3-second voice-clone scams. Agree on a simple family safe-word so nobody can fake an urgent emergency call.
                 </p>
               </div>
-              <a class="el-btn el-btn-cyan el-news-link" href="/play-the-news/">Play the News <span>60 seconds</span></a>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
+                <a class="el-btn el-btn-cyan el-news-link" style="margin-top:0;flex:1 1 180px" href="/play-the-news/">Play the News <span>60 seconds</span></a>
+                <a class="el-btn" style="flex:1 1 180px;justify-content:center" href="/briefing/#cinemaReel">🎬 60s AI Cinema Reel →</a>
+              </div>
             </div>
               <a class="echo-hero-link" href="#cinematic-arcade">
                 <span class="echo-hero-badge">New</span>
@@ -675,6 +679,24 @@
           <!-- TAB 1: DAILY NEWS (3-CARD LOOP) -->
           <div id="panel-news" role="tabpanel" aria-labelledby="tabBtn-news">
             <div class="el-panel-inner">
+              <div id="dailyNewsTunerBar" class="el-tuner-bar">
+                <div class="el-tuner-group">
+                  <span class="el-tuner-label">News Filter</span>
+                  <div class="el-segmented" role="group" aria-label="News signal mode">
+                    <button type="button" data-news-mode="buzz" aria-pressed="false">🔥 Frontier Buzz</button>
+                    <button type="button" data-news-mode="nohype" aria-pressed="false">🧊 Zero-Hype</button>
+                    <button type="button" class="active" data-news-mode="split" aria-pressed="true">⚖️ Hype vs. Reality</button>
+                  </div>
+                </div>
+                <div class="el-tuner-group">
+                  <span class="el-tuner-label">Depth Lens</span>
+                  <div class="el-segmented el-depth-dial" role="group" aria-label="Explanation depth">
+                    <button type="button" class="active" data-depth-btn="curious" aria-pressed="true">🌱 Everyday</button>
+                    <button type="button" data-depth-btn="power" aria-pressed="false">🛠️ Heavy User</button>
+                    <button type="button" data-depth-btn="builder" aria-pressed="false">⚡ Builder</button>
+                  </div>
+                </div>
+              </div>
               <div class="el-news-grid">
                 <article class="el-news-card">
                   <div>
@@ -688,6 +710,29 @@
                       <button type="button" class="el-jargon-chip" data-jargon="local model">local model</button>
                       directly on your phone's chip. That lets it summarize long group texts and emails without sending personal messages to a cloud server.
                     </p>
+                    <div id="dailyHypeSplitWrap" class="el-split-compare is-split">
+                      <div id="dailyBuzzPane" class="el-hype-pane buzz">
+                        <div class="el-hype-pane-head">
+                          <span>🔥 Frontier Buzz</span>
+                          <span id="dailyBuzzLabel" class="font-mono-tech">Viral Take</span>
+                        </div>
+                        <div id="dailyBuzzCopy">Online buzz paints local phone AI as an instant replacement for every cloud model overnight.</div>
+                      </div>
+                      <div id="dailyReceiptPane" class="el-hype-pane receipt">
+                        <div class="el-hype-pane-head">
+                          <span>🧊 Zero-Hype Receipt</span>
+                          <span id="dailyReceiptBadge" class="font-mono-tech">Verified Check</span>
+                        </div>
+                        <div id="dailyReceiptCopy">Great for short private message summaries; complex research and coding still need full frontier models.</div>
+                      </div>
+                    </div>
+                    <div id="dailyHypePoll" class="el-hype-poll">
+                      <span id="hypeVoteStatus" class="font-mono-tech">Community Call: 66% Real Leap · 34% Overhyped</span>
+                      <div class="el-hype-poll-btns" role="group" aria-label="Rate this story">
+                        <button id="hypeVoteRealBtn" type="button" class="el-hype-vote-btn" aria-pressed="false">🚀 Real Leap</button>
+                        <button id="hypeVoteOverBtn" type="button" class="el-hype-vote-btn" aria-pressed="false">🎈 Overhyped</button>
+                      </div>
+                    </div>
                   </div>
                   <div class="el-news-foot-wrap">
                     <div id="dailyBigWhy" class="el-news-foot">
@@ -1058,6 +1103,46 @@
 
         <div id="frontierGrid" class="el-fm-grid" aria-live="polite">
           <p class="el-fm-loading">Loading today's frontier model updates…</p>
+        </div>
+      </section>
+
+      <!-- SINGULARITY & RSI TELEMETRY DECK (5 EMPIRICAL DIALS) -->
+      <section id="rsi-telemetry" tabindex="-1" class="el-card el-rsi-section" aria-labelledby="rsiHeading">
+        <div class="el-section-head">
+          <div>
+            <span class="el-card-eyebrow cyan">Empirical Capability &amp; RSI Status</span>
+            <h2 id="rsiHeading" class="el-section-title" style="margin-top: 4px">
+              <span>Singularity &amp; RSI Telemetry</span>
+              <span id="rsiUpdatedBadge" class="el-progress-badge">5 Primary Dials</span>
+            </h2>
+            <p class="el-section-sub">
+              Zero sci-fi guesswork—five measurable benchmarks tracking autonomous task horizons, AI-assisted R&amp;D, fluid reasoning, cost collapse, and safety locks.
+            </p>
+          </div>
+          <div class="el-tuner-group">
+            <div class="el-segmented" role="group" aria-label="Telemetry hype filter">
+              <button type="button" data-news-mode="buzz" aria-pressed="false">🔥 Buzz Claims</button>
+              <button type="button" data-news-mode="nohype" aria-pressed="false">🧊 Zero-Hype</button>
+              <button type="button" class="active" data-news-mode="split" aria-pressed="true">⚖️ Split View</button>
+            </div>
+            <div class="el-segmented el-depth-dial" role="group" aria-label="Telemetry audience depth">
+              <button type="button" class="active" data-depth-btn="curious" aria-pressed="true">🌱 Everyday</button>
+              <button type="button" data-depth-btn="power" aria-pressed="false">🛠️ Heavy User</button>
+              <button type="button" data-depth-btn="builder" aria-pressed="false">⚡ Builder</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="el-rsi-phase-banner">
+          <div>
+            <strong style="color: #67e8f9">Current Regime: </strong>
+            <span id="rsiPhaseBadge" class="font-mono-tech">Assisted Acceleration (Pre-Autonomous RSI)</span>
+          </div>
+          <span id="rsiPhaseSummary">AI agents handle multi-hour tasks and speed up coding, while human engineers still steer core breakthroughs.</span>
+        </div>
+
+        <div id="rsiGrid" class="el-rsi-grid" aria-live="polite">
+          <p class="el-fm-loading">Loading verified RSI &amp; capability benchmarks…</p>
         </div>
       </section>
 
@@ -1486,6 +1571,18 @@
         </div>
 
         <div id="playbooksGrid" class="el-playbook-grid"></div>
+        <a
+          id="glassbox-agent-lab"
+          href="/agent-lab/"
+          style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:16px 18px;margin:14px 0;border-radius:18px;border:1px solid rgba(34,211,238,0.48);background:linear-gradient(110deg,rgba(8,28,52,0.92),rgba(15,23,45,0.94));color:#f8fafc;text-decoration:none"
+        >
+          <span style="display:grid;gap:4px;max-width:66ch">
+            <span style="font-size:11px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#67e8f9">★ New Interactive Lab · Everyday to Builder</span>
+            <strong style="font-size:1.15rem">Glass-Box AI Agent &amp; Prompt Surgery Lab</strong>
+            <span style="font-size:13.5px;color:#cbd5e1">Peek inside a live 6-node AI agent loop. Flip five prompt-surgery switches to stop hallucinations, block hidden email prompt injections, and copy reusable AI blueprints.</span>
+          </span>
+          <span class="el-btn el-btn-cyan" style="pointer-events:none">Open Glass-Box Lab →</span>
+        </a>
         <div id="playbooksDisclosure" class="el-disclosure-bar">
           BillyLoops is independent and ad-free—every tool here is something I've actually tested myself. Never sponsored hype.
         </div>
@@ -1660,7 +1757,7 @@
       </div>
       <div class="navbox">
         <a href="#top-anchor">Today</a><a href="#trust-trail">AI Trail</a>
-          <a href="#selector-dock">Daily Dock</a><a href="#frontier-models">Models</a><a href="#labs">Arcade</a><a href="#playbooks">Playbooks</a><a href="#pulse">AI Pulse</a><button id="prefSignal">Current Signal</button><button id="prefBounce">Hidden bounce</button><button id="prefBook">My notebook</button><button id="prefStats">Play stats &amp; privacy</button><button id="prefSearch">Search commands</button>
+          <a href="#selector-dock">Daily Dock</a><a href="#frontier-models">Models</a><a href="#rsi-telemetry">Singularity</a><a href="#labs">Arcade</a><a href="#playbooks">Playbooks</a><a href="#pulse">AI Pulse</a><button id="prefSignal">Current Signal</button><button id="prefBounce">Hidden bounce</button><button id="prefBook">My notebook</button><button id="prefStats">Play stats &amp; privacy</button><button id="prefSearch">Search commands</button>
       </div>
       <label class="menuLine">Music <small>Pocket Mix · 116 BPM</small><input type="checkbox" id="music" /></label>
       <label class="menuLine">Sound effects<input type="checkbox" id="effects" /></label>

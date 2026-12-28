@@ -189,6 +189,15 @@ function drawNode(ctx, node, active, sweep, moving, briefingProgress) {
       ctx.stroke();
     }
   }
+  if (node.story.is_buzz) {
+    ctx.save();
+    ctx.setLineDash([3, 3]);
+    circle(ctx, x, y, r + 3.2);
+    ctx.strokeStyle = '#ffb379d8';
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+    ctx.restore();
+  }
   circle(ctx, x, y, r);
   ctx.fillStyle = color;
   ctx.fill();

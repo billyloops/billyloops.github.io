@@ -55,7 +55,7 @@ class PublicPageTests(unittest.TestCase):
                        "teachers/ai-prompt-privacy", "teachers/ai-voice-scams", "teachers/check-ai-citations",
                        "teachers/write-clear-ai-prompts", "teachers/recommendation-algorithms",
                        "teachers/training-data-shortcuts", "teachers/ai-reward-loopholes",
-                       "teachers/ai-accuracy-and-errors", "creator-studio", "family"]
+                       "teachers/ai-accuracy-and-errors", "creator-studio", "family", "agent-lab"]
         directories.append("briefing/archive")
         directories.extend(sorted((p.parent.relative_to(ROOT).as_posix()
                                    for p in (ROOT / "briefing/archive").glob("*/edition.json")), reverse=True))
@@ -128,6 +128,7 @@ class PublicPageTests(unittest.TestCase):
             self.assertIn(HOME + "teachers/", incoming)
             self.assertGreaterEqual(len(incoming), 3, lesson)
         self.assertEqual(entities[HOME + "creator-studio/"]["@type"], "WebApplication")
+        self.assertEqual(entities[HOME + "agent-lab/"]["@type"], "WebApplication")
         reachable = {HOME}
         for _ in range(2):
             reachable.update(set().union(*(links[url] for url in reachable)) & set(urls))

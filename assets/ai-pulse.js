@@ -7,6 +7,7 @@ import { createVisit } from './pulse-visit.js';
 import { initPulseArchive } from './pulse-archive.js?v=edition1';
 import { initRadar } from './ai-radar.js?v=sounds1';
 import { buildPulseXIntent, downloadPulseCard } from './pulse-export.js?v=sounds1';
+import { getActiveDepth } from './depth-dial.js';
 
 const HOUR = 3_600_000;
 const DAY = 24 * HOUR;
@@ -146,6 +147,10 @@ export function initPulse({stats, openArchive, openLab, motionAllowed, isCovered
         </div>
         <canvas width="960" height="160" id="pulseWave" aria-hidden="true"></canvas>
         <div class="pulse-toolbar-tools">
+          <div class="pulse-channel-switch" role="group" aria-label="Pulse channel">
+            <button type="button" id="pulseModeZero" aria-pressed="true">🧊 Zero-Hype</button>
+            <button type="button" id="pulseModeBuzz" aria-pressed="false">🔥 Frontier Buzz</button>
+          </div>
           <button type="button" id="pulseBriefing" data-playing="false" disabled>
             <span class="pulse-briefing-glyph" aria-hidden="true"></span><span id="pulseBriefingLabel">Play briefing</span>
           </button>
@@ -183,7 +188,7 @@ export function initPulse({stats, openArchive, openLab, motionAllowed, isCovered
           <div class="pulse-notes">
             <div class="pulse-story-notes">
               <div><h4>The story</h4><p id="pulseWhat"></p></div>
-              <div><h4>Why it matters</h4><p id="pulseWhy"></p></div>
+              <div><h4>Why it matters</h4><p id="pulseWhy"></p><p id="pulseChannelNote" class="pulse-receipt-pill" hidden></p></div>
             </div>
             <div id="pulseTestSlot"></div>
             <a id="pulseTry" aria-haspopup="dialog" hidden>
@@ -274,7 +279,7 @@ export function initPulse({stats, openArchive, openLab, motionAllowed, isCovered
     }
   });
   let recommendation;
-  let all = [], live = [], visible = [];
+  let all = [], editionZero = [], editionBuzz = [], pulseChannel = 'zero', live = [], visible = [];
   let filter = 'All', selected, fingerprint, nextScan, loadFailed = false;
   let scannedAt = 0, nextAttempt = 0, loading = false;
   let tickerIndex = 0, tickerTimer, bridgeVisible = false, clockTimer;
@@ -509,7 +514,26 @@ export function initPulse({stats, openArchive, openLab, motionAllowed, isCovered
     byId('pulseHeadline').textContent = story.headline;
     byId('pulseHeadline').dataset.long=String(story.headline.length>69);
     byId('pulseWhat').textContent = story.what_happened;
-    byId('pulseWhy').textContent = story.why_it_matters;
+    const activeDepth = getActiveDepth();
+    const depthWhy = story.depth_notes?.[activeDepth];
+    byId('pulseWhy').textContent = depthWhy || story.why_it_matters;
+    const channelNote = byId('pulseChannelNote');
+    if (channelNote) {
+      if (pulseChannel === 'buzz' && story.buzz_meta) {
+        const badge = story.buzz_meta.confidence_badge || 'Frontier Buzz';
+        const angle = story.buzz_meta.excitement_angle || '';
+        channelNote.className = 'pulse-buzz-pill';
+        channelNote.textContent = `🔥 ${badge}: ${angle}`;
+        channelNote.hidden = !angle;
+      } else if (story.zero_hype?.caveat) {
+        const tag = story.zero_hype.evidence_tag || 'Verified';
+        channelNote.className = 'pulse-receipt-pill';
+        channelNote.textContent = `🧊 ${tag} · Boundary: ${story.zero_hype.caveat}`;
+        channelNote.hidden = false;
+      } else {
+        channelNote.hidden = true;
+      }
+    }
     byId('pulseSource').href = story.source_url;
     byId('pulseSource').setAttribute('aria-label', 'Read source at ' + story.source_name + ' (opens in a new tab)');
     recommendation = experimentFor(story, all);
@@ -815,6 +839,24 @@ export function initPulse({stats, openArchive, openLab, motionAllowed, isCovered
   wide.addEventListener('change', updateMotion);
   document.addEventListener('visibilitychange', () => { if (fingerprint !== undefined) tick(); updateMotion(); });
 
+  const modeZeroBtn = byId('pulseModeZero'), modeBuzzBtn = byId('pulseModeBuzz');
+  function setPulseChannel(channel) {
+    const next = channel === 'buzz' && editionBuzz.length ? 'buzz' : 'zero';
+    pulseChannel = next;
+    modeZeroBtn?.setAttribute('aria-pressed', String(next === 'zero'));
+    modeBuzzBtn?.setAttribute('aria-pressed', String(next === 'buzz'));
+    all = next === 'buzz' ? editionBuzz : editionZero;
+    fingerprint = '';
+    playSound?.('tick');
+    tick();
+  }
+  modeZeroBtn?.addEventListener('click', () => setPulseChannel('zero'));
+  modeBuzzBtn?.addEventListener('click', () => setPulseChannel('buzz'));
+  window.addEventListener('billyloops:depthchange', () => {
+    const activeStory = visible.find(s => s.rank === selected);
+    if (activeStory) applySpotlight(activeStory);
+  });
+
   async function load() {
     if (loading) return;
     loading = true;
@@ -831,8 +873,11 @@ export function initPulse({stats, openArchive, openLab, motionAllowed, isCovered
       if (!Number.isFinite(scanned) || scanned > Date.now() || !Array.isArray(data.stories)) throw Error('Invalid scan');
       const edition = readStories(data.stories, scanned);
       if (data.stories.length && !edition.length) throw Error('Invalid stories');
+      const parsedBuzz = Array.isArray(data.buzz_stories) ? readStories(data.buzz_stories, scanned) : [];
       if (scanned >= scannedAt) {
-        all = edition;
+        editionZero = edition;
+        editionBuzz = parsedBuzz.length ? parsedBuzz : edition;
+        all = pulseChannel === 'buzz' ? editionBuzz : editionZero;
         archive.add(scanned, edition);
         scannedAt = scanned;
         scan.dateTime = data.updated_at;

@@ -202,24 +202,44 @@ body {
   color: #e0f2fe;
 }
 
-@media (max-width: 440px) {
+@media (max-width: 600px) {
   .wm-topbar {
     gap: 6px;
+    padding-left: max(8px, env(safe-area-inset-left, 0px));
+    padding-right: max(8px, env(safe-area-inset-right, 0px));
   }
   .wm-top-left,
   .wm-top-right {
-    gap: 5px;
-  }
-  .wm-back-btn {
-    padding: 0 9px;
-    font-size: 12px;
+    gap: 4px;
   }
   .wm-stat-chip {
-    padding: 5px 8px;
-    font-size: 11.5px;
+    padding: 5px 7px;
+    font-size: 11px;
   }
   .wm-stat-label {
     display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .wm-back-btn span:last-child {
+    display: none;
+  }
+  .wm-back-btn {
+    padding: 0;
+  }
+  .wm-mobile-stage {
+    padding: 4px 7px;
+    font-size: 10.5px;
+  }
+  .wm-icon-btn,
+  .wm-back-btn,
+  .wm-xray-btn {
+    min-width: 34px;
+    min-height: 34px;
+    min-inline-size: 34px;
+    min-block-size: 34px;
+    font-size: 13.5px;
   }
 }
 
@@ -247,6 +267,16 @@ body {
 
 .wm-wind-alert[hidden] {
   display: none;
+}
+
+@media (max-width: 520px) {
+  .wm-wind-alert {
+    left: max(10px, env(safe-area-inset-left, 0px));
+    transform: none;
+    padding: 4px 9px;
+    font-size: 10.5px;
+    max-width: calc(100vw - 216px);
+  }
 }
 
 /* ---------------- LIVE NEURAL BRAIN HUD ---------------- */
@@ -783,9 +813,273 @@ body {
 .wm-btn:focus-visible,
 .wm-back-btn:focus-visible,
 .wm-icon-btn:focus-visible,
-.wm-boost-btn:focus-visible {
+.wm-boost-btn:focus-visible,
+.wm-xray-btn:focus-visible,
+.wm-depth-btn:focus-visible {
   outline: 2px solid var(--wm-cyan);
   outline-offset: 3px;
+}
+
+/* ---------------- BULLET-TIME NEURAL X-RAY TOGGLE & LIVE ATTRIBUTION ---------------- */
+.wm-xray-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-block-size: var(--target-size);
+  min-inline-size: var(--target-size);
+  padding: 0 11px;
+  border-radius: 9999px;
+  background: rgba(10, 18, 36, 0.88);
+  border: 1px solid rgba(34, 211, 238, 0.42);
+  color: #a5f3fc;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.wm-xray-btn[hidden] {
+  display: none;
+}
+
+@media (hover: hover) {
+  .wm-xray-btn:hover {
+    border-color: rgba(103, 232, 249, 0.85);
+    background: rgba(14, 38, 66, 0.92);
+  }
+}
+
+.wm-xray-btn[aria-pressed="true"] {
+  background: linear-gradient(135deg, #22d3ee 0%, #38bdf8 55%, #818cf8 100%);
+  border-color: #e0f2fe;
+  color: #031120;
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.72), inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+}
+
+.wm-xray-kbd {
+  display: inline-block;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 9.5px;
+  font-weight: 800;
+  color: inherit;
+}
+
+.wm-xray-btn[aria-pressed="true"] .wm-xray-kbd {
+  background: rgba(3, 17, 32, 0.18);
+  border-color: rgba(3, 17, 32, 0.35);
+}
+
+@media (max-width: 640px) {
+  .wm-xray-kbd {
+    display: none;
+  }
+  .wm-xray-btn {
+    padding: 0 9px;
+  }
+}
+
+@media (max-width: 400px) {
+  .wm-xray-label {
+    display: none;
+  }
+  .wm-xray-btn {
+    padding: 0;
+  }
+}
+
+.wm-brain-hud.xray-open {
+  width: 248px;
+  border-color: rgba(103, 232, 249, 0.75);
+  box-shadow: 0 16px 36px rgba(2, 6, 23, 0.85), 0 0 24px -6px rgba(34, 211, 238, 0.55);
+}
+
+@media (max-width: 520px) {
+  .wm-brain-hud.xray-open {
+    width: 196px;
+  }
+}
+
+.wm-brain-xray {
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(34, 211, 238, 0.22);
+}
+
+.wm-brain-xray[hidden] {
+  display: none;
+}
+
+.wm-xray-subhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 6px;
+  font-size: 9.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #67e8f9;
+}
+
+.wm-xray-pill {
+  padding: 1px 6px;
+  border-radius: 9999px;
+  background: rgba(129, 140, 248, 0.24);
+  border: 1px solid rgba(165, 180, 252, 0.5);
+  color: #e0e7ff;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 9px;
+}
+
+.wm-attr-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.wm-attr-row {
+  display: grid;
+  grid-template-columns: 54px 1fr 30px;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  color: var(--wm-soft);
+}
+
+.wm-attr-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 700;
+}
+
+.wm-attr-track {
+  height: 5px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.wm-attr-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #22d3ee, #34d399);
+}
+
+.wm-attr-fill.wind {
+  background: linear-gradient(90deg, #f97316, #fbbf24);
+}
+
+.wm-attr-fill.hazard {
+  background: linear-gradient(90deg, #ec4899, #f43f5e);
+}
+
+.wm-attr-val {
+  text-align: right;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 9.5px;
+  color: #e2e8f0;
+}
+
+.wm-decision-note {
+  margin: 7px 0 0;
+  font-size: 10.5px;
+  line-height: 1.35;
+  color: #bae6fd;
+}
+
+/* ---------------- 3-TIER DUAL-DEPTH AI EXPLANATION LENS ---------------- */
+.wm-depth-box {
+  margin: 0 0 14px;
+}
+
+.wm-depth-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 4px;
+  border-radius: 12px;
+  background: rgba(5, 10, 22, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  margin-bottom: 8px;
+}
+
+.wm-depth-btn {
+  flex: 1 1 calc(33.333% - 6px);
+  min-width: 0;
+  min-block-size: 34px;
+  padding: 4px 8px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--wm-soft);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+@media (pointer: coarse) {
+  .wm-depth-btn {
+    min-block-size: 40px;
+  }
+}
+
+@media (hover: hover) {
+  .wm-depth-btn:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.06);
+  }
+}
+
+.wm-depth-btn[aria-pressed="true"] {
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.24), rgba(59, 130, 246, 0.28));
+  border-color: rgba(34, 211, 238, 0.65);
+  color: #e0f2fe;
+}
+
+.wm-depth-card {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(8, 25, 44, 0.62);
+  border: 1px solid rgba(34, 211, 238, 0.26);
+}
+
+.wm-depth-badge {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #67e8f9;
+  margin-bottom: 4px;
+}
+
+.wm-depth-body {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: #e2e8f0;
+  text-wrap: pretty;
+}
+
+@media (forced-colors: active) {
+  .wm-xray-btn[aria-pressed="true"],
+  .wm-depth-btn[aria-pressed="true"] {
+    background: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+  }
 }
 
 .wm-toast {
