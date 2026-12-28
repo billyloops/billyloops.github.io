@@ -530,7 +530,6 @@ header#top.el-nav {
   .el-hero .el-challenge-kicker { font-size: .75rem; letter-spacing: .035em; }
   .el-hero .el-mode-btn { padding-inline: 5px; flex: 1 1 auto; }
   .el-hero .el-hall-btn { min-height: 48px; padding: 10px 12px; }
-  .el-hero #engineHallucination .el-challenge-sub { display: none; }
   .el-hero .el-photo-grid { gap: 6px; }
   .el-nav-inner { height: 58px; }
   .el-nav-controls { gap: 4px; }
@@ -1055,7 +1054,7 @@ header#top.el-nav {
 .el-streak-pill {
   display: inline-flex;
   align-items: center;
-  min-height: 34px;
+  min-height: 44px;
   gap: 7px;
   cursor: pointer;
   font-family: inherit;
@@ -1140,6 +1139,14 @@ header#top.el-nav {
   line-height: 1.4;
 }
 
+.photo-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  column-gap: .55rem;
+}
+.photo-heading .el-prompt-q { flex: 1 1 9rem; }
 .el-photo-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1150,12 +1157,18 @@ header#top.el-nav {
   grid-template-columns: minmax(0, 1fr);
 }
 
-#comparePhotos {
-  align-self: start;
+#comparePhotos, .round-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
   color: #a5f3fc;
-  min-height: 36px;
-  margin-block: -6px;
+  font-size: .875rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
+#comparePhotos { margin-block: -5px; }
+.round-jump { font-weight: 600; }
 
 .el-photo-slot {
   position: relative;
@@ -1198,17 +1211,19 @@ header#top.el-nav {
 }
 
 .el-photo-tag {
-  position: absolute;
-  top: 8px;
-  left: 8px;
-  font-size: 11px;
-  font-weight: 700;
-  padding: 2px 8px;
-  border-radius: 6px;
-  background: rgba(0, 0, 0, 0.72);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  font-size: .91rem;
+  font-weight: 650;
+  background: #0c2a38;
+  color: #a5f3fc;
 }
+.el-photo-btn:not(:disabled) { border-color: #297387; }
+.el-photo-btn:active .el-photo-tag { background: #185467; }
+.el-photo-btn:disabled:not(.is-ai,.is-real) .el-photo-tag { color: #a7b9d4; }
 
 .el-photo-btn:is(.is-ai, .is-real) .el-photo-tag { display: none; }
 .el-photo-verdict:not([hidden]) {
@@ -1277,7 +1292,7 @@ header#top.el-nav {
 }
 
 .el-tell-hotspot:hover,
-.el-tell-hotspot.active {
+.el-tell-hotspot[aria-pressed=true] {
   background: var(--el-rose);
   color: var(--el-carbon);
   transform: translate(-50%, -50%) scale(1.12);
@@ -1293,25 +1308,74 @@ header#top.el-nav {
   color: #cbd5e1;
 }
 
-.el-result-reaction {
+/* The answer is the end of the round. Follow-up clues never overwrite it. */
+.el-game .el-result-box {
+  padding: clamp(14px,3vw,20px);
+  font-size: 1rem;
+  line-height: 1.48;
+  overflow-wrap: anywhere;
+  color: #e8effc;
+  background: linear-gradient(135deg, #0f2b36, #101b2b 68%);
+  border: 1px solid #31838b;
+  border-radius: 16px;
+}
+.el-game .el-result-box p { margin: 0; }
+.el-game .answer-head {
   display: flex;
   align-items: center;
-  gap: 12px;
-  min-width: 0;
+  justify-content: space-between;
+  gap: 6px;
 }
-
-.el-reaction-img {
-  width: 64px;
-  height: 64px;
-  object-fit: contain;
-  flex-shrink: 0;
-  filter: drop-shadow(0 6px 14px rgba(34, 211, 238, 0.36));
+.answer-head img { flex: none; object-fit: contain; }
+.el-game .answer-head h2 {
+  margin: .2em 0 0;
+  font-size: clamp(1.22rem, 3.2vw, 1.55rem);
+  letter-spacing: -.03em;
+  line-height: 1.18;
+  color: white;
 }
-
-.el-reaction-copy {
-  min-width: 0;
-  flex: 1;
+.answer-kicker, .claim-label {
+  font-weight: 700;
+  font-size: .73rem;
+  letter-spacing: .06em;
+  line-height: 1.35;
+  text-transform: uppercase;
+  color: #84f7d1;
 }
+.el-game .el-result-box .answer-pick { margin-top: 5px; color: #8ff2d0; font-weight: 650; }
+.el-game [data-outcome=miss] .answer-pick { color: #ffdf9d; }
+.el-game .el-result-box .answer-quote {
+  margin-top: 8px;
+  padding-inline-start: 10px;
+  border-left: 2px solid #fb91a4;
+  color: #ffe1e7;
+  font-size: .94em;
+}
+.el-game .el-result-box .answer-why { margin-top: 12px; }
+.answer-why strong, .photo-clue strong {
+  display: block;
+  color: #92ecfd;
+  margin-bottom: 3px;
+}
+.el-game .el-result-box .answer-tip {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #ffffff26;
+  font-size: .94em;
+  color: #ccdcef;
+}
+.photo-clue {
+  background: #1d263a;
+  border-left: 3px solid #64d7ea;
+  color: #f0f4fa;
+  font-size: .95rem;
+  line-height: 1.45;
+  padding: .8em 1em;
+  border-radius: 0 10px 10px 0;
+}
+.el-game .el-action-row .el-btn { min-height: 44px; font-size: .875rem; }
+.el-game .el-result-box:focus { outline: none; }
+.el-game .el-result-box:focus-visible { outline: 3px solid #67e8f9; outline-offset: 3px; }
 
 .el-action-row {
   display: flex;
@@ -1357,9 +1421,30 @@ header#top.el-nav {
   background: rgba(251, 191, 36, 0.1);
 }
 
-.el-hall-btn.is-dim {
-  opacity: 0.58;
+.el-hall-btn.is-dim { color: #b2c1d8; }
+.el-hall-list .el-hall-btn {
+  display: grid;
+  grid-template-columns: 1.65rem minmax(0,1fr);
+  align-items: center;
+  gap: 4px 10px;
+  font-size: .975rem;
+  line-height: 1.42;
 }
+.claim-number {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  font-weight: 700;
+  font-size: .84rem;
+  background: #163141;
+  color: #a3f3ff;
+  border-radius: 50%;
+}
+.claim-label { grid-column: 2; }
+.is-lie .claim-label { color: #ffaebe; }
+.is-wrong-pick .claim-label { color: #ffdf9d; }
+.is-lie .claim-number { color: #210710; background: #ff9caf; }
+.is-wrong-pick .claim-number { color: #231500; background: #ffdb89; }
 
 /* ============================================================
    BAND 3: "TODAY'S LOOP" 4-TAB SELECTOR DOCK
@@ -3087,6 +3172,8 @@ dialog.el-dialog::backdrop {
 }
 
 /* Daily play, shared by the front page and the two game pages. */
+/* Let keyboard focus settle immediately before the game reveals its answer. */
+html:has(.el-game :focus-visible) { scroll-behavior: auto; }
 .daily-title {
   margin: 10px 0 5px;
   font-size: clamp(1.5rem, 3.2vw, 2.65rem);
@@ -3117,7 +3204,11 @@ dialog.el-dialog::backdrop {
 .round-links a { font-size: .875rem; font-weight: 600; padding-block: 13px; }
 .evidence { background: #0a232d; border: 1px solid #2c6368; padding: 15px; border-radius: 14px; }
 .evidence p { margin: 6px 0; line-height: 1.5; }
+.evidence-heading { display: flex; align-items: center; justify-content: space-between; gap: 4px; flex-wrap: wrap; }
 .evidence strong { color: #79eccb; }
+.optional-check { font-size: .8rem; color: #c3d4ee; }
+.el-game .evidence button { font-size: .95rem; }
+.evidence [role=status]:not(:empty) { margin-top: 14px; border-top: 1px solid #367283; padding-top: 10px; }
 .evidence button { display: block; width: 100%; text-align: left; margin-top: 8px; }
 .evidence [aria-pressed=true] { border-color: #79eccb; }
 .evidence [aria-disabled=true] { cursor: default; }
@@ -3125,7 +3216,23 @@ dialog.el-dialog::backdrop {
   .el-game .round-links a { font-size: .78rem; }
   .el-game .el-mode-btn { line-height: 1.25; }
   .el-game .el-engine { gap: 10px; }
-  .el-game .el-hall-btn { font-size: .9rem; }
+  .el-game .el-hall-btn { font-size: .94rem; }
+  .el-game .el-hall-list .el-hall-btn { padding: 8px 10px; min-height: 48px; }
+  .el-game .el-hall-list { gap: 7px; }
+  .el-game .el-prompt-q { font-size: 1.055rem; line-height: 1.32; }
+  .el-game .el-result-box { font-size: .975rem; }
+  .el-game .el-action-row { display: grid; grid-template-columns: 1fr 1fr; }
+  .el-game .el-action-row a { grid-column: 1/-1; }
+  .el-game .el-action-row .el-btn { padding: 8px; white-space: normal; }
+  .el-game .el-action-row button { font-size: .85rem; }
+  .el-game .el-streak-pill { padding-inline: 8px; }
+  .el-game .el-challenge-eyebrow { gap: 2px 6px; }
+  .el-game .el-challenge-kicker { font-size: .72rem; letter-spacing: .045em; }
+  .el-game .daily-title { font-size: clamp(1.35rem, 6.7vw, 1.75rem); margin: 7px 0 3px; }
+  .el-game .el-challenge-sub { line-height: 1.38; color: #bccbe0; }
+  .el-hero .el-game, .learn #daily-challenge.el-game { padding: 10px 12px 12px; gap: 11px; }
+  .el-game .el-photo-verdict:not([hidden]) { padding: 5px; font-size: .7rem; letter-spacing: 0; }
+  .el-game .answer-head img { width: 46px; height: 46px; }
 }
 .el-hero-backdrop video { filter: blur(9px); }
 .topic-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 26px; }
@@ -3142,4 +3249,14 @@ dialog.el-dialog::backdrop {
   display: block; font-size: .72rem;
   font-weight: 700; letter-spacing: .055em; text-transform: uppercase;
   color: #7de8d6; margin-bottom: .2rem;
+}
+
+@media (max-width: 374px) {
+  .el-game .round-duration { display: none; }
+  .el-game .el-challenge-kicker { font-size: .7rem; letter-spacing: .015em; }
+  .el-game .el-streak-pill { padding-inline: 7px; }
+  .el-game .el-hall-list .el-hall-btn { gap: 3px 7px; padding: 8px; }
+  .el-game .claim-scenario { padding: .5rem .65rem; }
+  .el-game .answer-head img { width: 38px; height: 38px; }
+  .el-game .el-mode-btn { padding-inline: 5px; }
 }

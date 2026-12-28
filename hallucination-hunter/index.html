@@ -13,10 +13,10 @@
   <meta property="og:image" content="https://billyloops.com/assets/character/homepage-hero-og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/assets/base.css?v=ux1">
-  <link rel="stylesheet" href="/assets/everyday-loop.css?v=thirty1">
+  <link rel="stylesheet" href="/assets/everyday-loop.css?v=phone1">
   <link rel="stylesheet" href="/assets/learn.css">
   <link rel="stylesheet" href="/assets/scorecard.css?v=1">
-  <script type="module" src="/assets/learn.js?v=thirty1"></script>
+  <script type="module" src="/assets/learn.js?v=phone1"></script>
 </head>
 <body class="learn el-rebrand" data-game="hallucination_hunter">
   <header>
@@ -28,14 +28,15 @@
             <div class="el-challenge-head" id="real-or-ai">
               <div>
                 <div class="el-challenge-eyebrow">
-                  <span class="el-challenge-kicker" id="roundLabel">Daily challenge · 60 sec</span>
+                  <span class="el-challenge-kicker" id="roundLabel">Daily challenge<span class="round-duration"> · 1 min</span></span>
                   <button id="dailyStats" class="el-streak-pill" type="button" aria-haspopup="dialog" title="Open play stats and privacy">
                     <span id="streakPill">🔥 Streak: 0</span>
                     <span class="el-stats-label">Stats</span>
                   </button>
                 </div>
-                <h1 id="heroTitle" class="daily-title">Hallucination Hunter</h1>
-                <p class="el-challenge-sub" id="roundHint">Finish either game to keep your streak.</p>
+                <h1 id="heroTitle" class="daily-title" tabindex="-1">Hallucination Hunter</h1>
+                <p class="el-challenge-sub" id="roundHint">Pick one answer to see why.</p>
+                <button type="button" id="viewExplanation" class="round-jump" hidden>View explanation <span aria-hidden="true">↓</span></button>
               </div>
 
               <div class="el-mode-switch" role="group" aria-label="Daily challenge game mode">
@@ -50,12 +51,13 @@
 
             <!-- ENGINE 1: REAL OR AI? -->
             <div id="engineRealOrAi" class="el-engine">
-              <p id="realOrAiPrompt" class="el-prompt-q">Loading today’s photos…</p>
-
-              <button type="button" id="comparePhotos" class="el-link-btn" aria-controls="challengePhotos" aria-expanded="false">Enlarge photos</button>
-              <div id="challengePhotos" class="el-photo-grid">
+              <div class="photo-heading">
+                <p id="realOrAiPrompt" class="el-prompt-q">Loading today’s photos…</p>
+                <button type="button" id="comparePhotos" class="el-link-btn" aria-controls="challengePhotos" aria-expanded="false">Enlarge photos</button>
+              </div>
+              <div id="challengePhotos" class="el-photo-grid" role="group" aria-labelledby="heroTitle realOrAiPrompt">
                 <div class="el-photo-slot">
-                  <button id="pickPhotoA" aria-describedby="badgePhotoA" disabled type="button" class="el-photo-btn">
+                  <button id="pickPhotoA" aria-label="Choose A" aria-describedby="badgePhotoA" disabled type="button" class="el-photo-btn">
                     <div class="el-photo-frame">
                       <img
                         id="imgPhotoA"
@@ -65,15 +67,15 @@
                         height="432"
                         decoding="async"
                       />
-                      <span class="el-photo-tag">Photo A</span>
                     </div>
+                    <span class="el-photo-tag">Choose A</span>
                   </button>
                   <div id="tellsOverlayA" class="el-tells-overlay" hidden></div>
                   <span id="badgePhotoA" class="el-photo-verdict" hidden></span>
                 </div>
 
                 <div class="el-photo-slot">
-                  <button id="pickPhotoB" aria-describedby="badgePhotoB" disabled type="button" class="el-photo-btn">
+                  <button id="pickPhotoB" aria-label="Choose B" aria-describedby="badgePhotoB" disabled type="button" class="el-photo-btn">
                     <div class="el-photo-frame">
                       <img
                         id="imgPhotoB"
@@ -83,23 +85,21 @@
                         height="432"
                         decoding="async"
                       />
-                      <span class="el-photo-tag">Photo B</span>
                     </div>
+                    <span class="el-photo-tag">Choose B</span>
                   </button>
                   <div id="tellsOverlayB" class="el-tells-overlay" hidden></div>
                   <span id="badgePhotoB" class="el-photo-verdict" hidden></span>
                 </div>
               </div>
 
-              <div id="realOrAiResult" class="el-result-box" role="status" aria-live="polite">
-                👀 Look closely at the lighting, reflections, and small objects before you tap.
-              </div>
-
+              <div id="photoClue" role="status" class="photo-clue" hidden></div>
+              <div id="realOrAiResult" class="el-result-box" tabindex="-1" hidden></div>
               <p id="photoSource" class="el-photo-source" hidden></p>
               <div id="photoCheck" class="evidence" hidden></div>
               <div id="realOrAiActions" class="el-action-row" hidden>
                 <button id="shareRealOrAiBtn" type="button" class="el-btn el-btn-emerald">Share result</button>
-                <button id="resetRealOrAiBtn" type="button" class="el-btn">↻ Try Again</button>
+                <button id="resetRealOrAiBtn" type="button" class="el-btn">Try again</button>
                 <a class="el-btn el-btn-cyan" href="/#trust-trail">Try the 2-minute trail</a>
               </div>
             </div>
@@ -107,23 +107,15 @@
             <!-- ENGINE 2: HALLUCINATION HUNTER -->
             <div id="engineHallucination" class="el-engine" hidden>
               <div>
-                <p id="hallucinationPrompt" class="el-prompt-q">
-                  Loading today’s claims…
-                </p>
+                <p id="hallucinationPrompt" class="el-prompt-q">Loading today’s claims…</p>
                 <p id="claimScenario" class="claim-scenario" hidden></p>
-                <p id="claimHint" class="el-challenge-sub">Confidence alone can’t tell you which claim is true.</p>
               </div>
-
-              <div id="hallucinationList" class="el-hall-list"></div>
-
-              <div id="hallucinationResult" class="el-result-box" role="status" aria-live="polite">
-                Choose the one false statement to reveal the explanation.
-              </div>
-
+              <div id="hallucinationList" class="el-hall-list" role="group" aria-labelledby="heroTitle hallucinationPrompt" aria-describedby="claimScenario"></div>
+              <div id="hallucinationResult" class="el-result-box" tabindex="-1" hidden></div>
               <div id="claimCheck" class="evidence" hidden></div>
               <div id="hallucinationActions" class="el-action-row" hidden>
-                <button id="shareHallucinationBtn" type="button" class="el-btn el-btn-emerald">📋 Share Result</button>
-                <button id="resetHallucinationBtn" type="button" class="el-btn">↻ Reset Puzzle</button>
+                <button id="shareHallucinationBtn" type="button" class="el-btn el-btn-emerald">Share result</button>
+                <button id="resetHallucinationBtn" type="button" class="el-btn">Try again</button>
                 <a class="el-btn el-btn-cyan" href="/#trust-trail">Try the 2-minute trail</a>
               </div>
             </div>
