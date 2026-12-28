@@ -82,6 +82,27 @@ async function handle(request, env) {
   const {pathname, search, protocol} = new URL(request.url);
   const db = database(env);
   if (search) return empty(400);
+  if (pathname === '/news-report') {
+    // Never expose the site-wide /report token or payload to a browser.
+    const origin = env.STAGING_DB ? 'https://billyloops-preview.invalid' : 'https://billyloops.com';
+    if (protocol !== 'https:' || request.headers.get('Origin') !== origin) return empty(403);
+    const cors = {...headers, 'Access-Control-Allow-Origin':origin, Vary:'Origin'};
+    const deny = status => new Response(null, {status, headers:cors});
+    if (request.method === 'OPTIONS') {
+      return new Response(null, {status:204, headers:{...cors,
+        'Access-Control-Allow-Methods':'GET', 'Access-Control-Allow-Headers':'Authorization'}});
+    }
+    if (request.method !== 'GET') return deny(405);
+    if (!env.NEWS_DASHBOARD_KEY || env.NEWS_DASHBOARD_KEY === env.REPORT_TOKEN ||
+        !await authorized(request, env.NEWS_DASHBOARD_KEY)) return deny(401);
+    if (!db) return deny(503);
+    // Start on the actual launch date. Never show days before tracking as zero traffic.
+    const rows = await db.prepare(
+      "SELECT day,players,finishes,completion_pct,next_day_returns,next_day_return_pct " +
+      "FROM play_the_news_days WHERE day >= '2026-12-28' ORDER BY day DESC LIMIT 30"
+    ).all();
+    return Response.json({days:rows.results, updated:new Date().toISOString()}, {headers:cors});
+  }
   if (pathname === '/report' && request.method === 'GET') {
     // Studio uses the account login. The optional JSON interface is off
     // without a separate secret, and never has browser CORS access.

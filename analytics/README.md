@@ -10,7 +10,11 @@ This summary spans all screen sizes. The width filter applies to the 30-day tabl
 
 ## Play the News
 
-In **Cloudflare → D1 → billyloops-counts → Studio**, run either query. The first gives the last 30 UTC dates, newest first. The second gives pooled totals and percentages. The private JSON report also exposes `playTheNews.days` and `playTheNews.summary`.
+Open the [private dashboard](https://billyloops.com/play-the-news/dashboard/) and enter the owner's dashboard key. Select 7, 14 or 30 UTC days, refresh or download a CSV. Lock before leaving a shared screen. The dashboard clears its in-memory key and results on lock, navigation or 15 minutes of inactivity. Keep downloads private.
+
+The public static files contain only the sign-in screen and rendering code. The Worker checks a dedicated high-entropy `NEWS_DASHBOARD_KEY` on every GET to `/news-report` and returns only aggregate Play the News rows since launch. The dashboard never uses the wider `REPORT_TOKEN`. Provision a different random 32-byte key per environment through Wrangler secrets. Keep keys out of URLs, source files and logs. Rotate the secret to revoke future requests or remove it to disable the dashboard. No database migration is needed.
+
+For direct database access in **Cloudflare → D1 → billyloops-counts → Studio**, run either query. The first gives the last 30 UTC dates, newest first. The second gives pooled totals and percentages. The private JSON report also exposes `playTheNews.days` and `playTheNews.summary`.
 
 ```sql
 SELECT * FROM play_the_news_days ORDER BY day DESC;
