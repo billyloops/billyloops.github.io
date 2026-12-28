@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#060b17" />
+  <title>Reasoning Tree &amp; Test-Time Compute Arena | System-1 vs. System-2 AI · Billy Loops</title>
+  <meta
+    name="description"
+    content="Watch how thinking AI models beat fast guesses. Slide the Thinking Token Budget, toggle Verifier Pruning, and explore live System-2 reasoning trees."
+  />
+  <link rel="canonical" href="https://billyloops.com/reasoning-tree/" />
+  <meta property="og:title" content="Reasoning Tree &amp; Test-Time Compute Arena | System-1 vs. System-2 AI · Billy Loops" />
+  <meta
+    property="og:description"
+    content="Watch how thinking AI models beat fast guesses. Slide the Thinking Token Budget, toggle Verifier Pruning, and explore live System-2 reasoning trees."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://billyloops.com/reasoning-tree/" />
+  <meta property="og:image" content="https://billyloops.com/assets/character/homepage-hero-og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="/assets/loop-icon.svg" />
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./reasoning-tree.css?v=1" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Reasoning Tree & Test-Time Compute Arena",
+    "url": "https://billyloops.com/reasoning-tree/",
+    "description": "Watch how thinking AI models beat fast guesses. Slide the Thinking Token Budget, toggle Verifier Pruning, and explore live System-2 reasoning trees.",
+    "inLanguage": "en",
+    "operatingSystem": "Any",
+    "applicationCategory": "EducationalApplication",
+    "isAccessibleForFree": true
+  }
+  </script>
+</head>
+<body>
+  <a href="#rtMain" class="rt-skip">Skip to Reasoning Tree Arena</a>
+
+  <header class="rt-topbar">
+    <div class="rt-wrap rt-topbar-inner">
+      <div class="rt-brand-row">
+        <a href="/" class="rt-brand" aria-label="Back to Billy Loops Home">
+          <span aria-hidden="true">←</span>
+          <img src="/assets/billy-loops.svg" alt="Billy Loops" width="132" height="24" />
+        </a>
+        <span class="rt-pill">System-1 vs. System-2 · Test-Time Compute</span>
+      </div>
+
+      <div class="rt-depth-group" role="group" aria-label="Explanation depth">
+        <button type="button" class="rt-depth-btn" data-depth="curious" aria-pressed="true">🌱 Everyday</button>
+        <button type="button" class="rt-depth-btn" data-depth="power" aria-pressed="false">🛠️ Heavy User</button>
+        <button type="button" class="rt-depth-btn" data-depth="builder" aria-pressed="false">⚡ Builder</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="rtMain" class="rt-wrap rt-main">
+    <section class="rt-hero">
+      <div>
+        <span class="rt-eyebrow">Interactive AI Reasoning Visualizer</span>
+        <h1>Reasoning Tree &amp; Test-Time Compute Arena</h1>
+        <p class="rt-sub">
+          See why <strong>thinking longer</strong> unlocks harder problems. Adjust the <strong>Thinking Token Budget</strong>, toggle the <strong>Verifier Pruner</strong>, and click any thought node to inspect its internal check.
+        </p>
+      </div>
+
+      <div class="rt-tabs" role="tablist" aria-label="Reasoning Challenges">
+        <button id="tab-pricing-trap" type="button" role="tab" class="rt-tab" data-challenge="pricing-trap" aria-selected="true" aria-controls="rtWorkspace" tabindex="0">01 · $110 Trap</button>
+        <button id="tab-leap-billing" type="button" role="tab" class="rt-tab" data-challenge="leap-billing" aria-selected="false" aria-controls="rtWorkspace" tabindex="-1">02 · Leap Bug</button>
+        <button id="tab-agent-budget" type="button" role="tab" class="rt-tab" data-challenge="agent-budget" aria-selected="false" aria-controls="rtWorkspace" tabindex="-1">03 · $12 Budget</button>
+      </div>
+    </section>
+
+    <aside class="rt-lens-banner" aria-live="polite">
+      <strong id="rtLensBadge" class="rt-lens-badge"></strong>
+      <p id="rtLensBody" class="rt-lens-body"></p>
+    </aside>
+
+    <section id="rtWorkspace" class="rt-grid" role="tabpanel" aria-labelledby="tab-pricing-trap">
+      <!-- LEFT: PROMPT + INTERACTIVE SVG THOUGHT TREE + NODE INSPECTOR -->
+      <div class="rt-col">
+        <div class="rt-card">
+          <div class="rt-card-head">
+            <span id="challengeTierPill" class="rt-tier-pill">🌱 Everyday Logic</span>
+            <button id="animateTreeBtn" type="button" class="rt-btn primary">▶ Animate Thinking Tree</button>
+          </div>
+          <h2 id="challengePrompt" class="rt-prompt"></h2>
+        </div>
+
+        <div class="rt-card">
+          <div class="rt-card-head">
+            <h3>Live Branching Reasoning Tree</h3>
+            <span class="rt-legend">
+              <i class="rt-dot sol"></i> Verified
+              <i class="rt-dot prune"></i> Pruned Dead-End
+              <i class="rt-dot dim"></i> Unreached
+            </span>
+          </div>
+          <div class="rt-svg-wrap">
+            <svg id="treeSvg" viewBox="0 0 640 310" role="img" aria-label="Interactive branching AI reasoning tree"></svg>
+          </div>
+          <div id="nodeInspector" class="rt-inspector" aria-live="polite">
+            <strong id="inspTitle">Click any node above to inspect its thought step</strong>
+            <p id="inspBody">Every branch is scored by the Verifier (0.00–1.00) so dead ends get pruned before wasting tokens.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: CONTROLS + SYSTEM-1 vs SYSTEM-2 VERDICT + SCALING CURVE -->
+      <div class="rt-col">
+        <div class="rt-card">
+          <div class="rt-card-head">
+            <h3>1. Tune Test-Time Compute Budget</h3>
+            <span id="solveStatusBadge" class="rt-status-pill is-good">✅ Verified Solved</span>
+          </div>
+
+          <div class="rt-slider-wrap">
+            <div class="rt-slider-top">
+              <label for="budgetSlider">Thinking Token Budget</label>
+              <output id="budgetOut" for="budgetSlider">640 tokens</output>
+            </div>
+            <input id="budgetSlider" class="rt-range" type="range" min="64" max="2048" step="32" value="640" />
+          </div>
+
+          <label class="rt-switch-row" for="verifierSwitch">
+            <span>Process Verifier Pruning (Catch &amp; Cut Wrong Branches)</span>
+            <input id="verifierSwitch" class="rt-switch" type="checkbox" switch role="switch" checked />
+          </label>
+
+          <div class="rt-kpis">
+            <div class="rt-kpi"><span class="rt-kpi-label">Accuracy</span><strong id="kpiAcc" class="rt-kpi-val is-good">96%</strong></div>
+            <div class="rt-kpi"><span class="rt-kpi-label">Latency</span><strong id="kpiLat" class="rt-kpi-val">1.2s</strong></div>
+            <div class="rt-kpi"><span class="rt-kpi-label">Cost / 1k</span><strong id="kpiCost" class="rt-kpi-val">$0.27</strong></div>
+            <div class="rt-kpi"><span class="rt-kpi-label">Pruned</span><strong id="kpiPruned" class="rt-kpi-val">2</strong></div>
+          </div>
+        </div>
+
+        <div class="rt-card">
+          <div class="rt-card-head">
+            <h3>2. System-1 Blurt vs. System-2 Search</h3>
+          </div>
+          <div class="rt-compare">
+            <div class="rt-comp-box is-s1">
+              <strong>⚡ System-1 (Fast Guess · 0.3s)</strong>
+              <p id="s1Answer" class="rt-ans"></p>
+              <small id="s1Why"></small>
+            </div>
+            <div class="rt-comp-box is-s2">
+              <strong>🧠 System-2 (Tree Search Verdict)</strong>
+              <p id="s2Answer" class="rt-ans"></p>
+              <small id="s2Meta"></small>
+            </div>
+          </div>
+        </div>
+
+        <div class="rt-card">
+          <div class="rt-card-head">
+            <h3>3. Test-Time Scaling Curve (Tokens → Accuracy)</h3>
+            <button id="exportTreeCardBtn" type="button" class="rt-btn">🖼️ Save Card (.png)</button>
+          </div>
+          <canvas id="scalingCanvas" width="460" height="118" aria-label="Test-time compute scaling curve"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <footer class="rt-footer">
+      <a href="/">Billy Loops Home</a>
+      <a href="/prompt-xray/">Prompt X-Ray &amp; 3D RAG Lab</a>
+      <a href="/agent-lab/">Glass-Box AI Agent Lab</a>
+      <a href="/passport/">AI Explorer Passport</a>
+      <a href="/page-privacy/">Page privacy</a>
+    </footer>
+  </main>
+
+  <div id="rtToast" class="rt-toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="./main.js?v=1"></script>
+</body>
+</html>
