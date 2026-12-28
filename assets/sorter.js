@@ -100,7 +100,7 @@ export function mount(root, api) {
       </div>
       <div class="sorter-machine">
         <div class="sorter-stage">
-          <img src="assets/hand-rest.webp" alt="" width="1440" height="960"/>
+          <img src="/assets/hand-rest.webp" alt="" width="1440" height="960"/>
           <canvas width="1080" height="720" aria-hidden="true"></canvas>
           <span class="sorter-hud"></span>
           <button class="sorter-motion" type="button" data-pick="motion"></button>
@@ -111,7 +111,7 @@ export function mount(root, api) {
       <div class="sorter-task">
         <div class="sorter-work"></div>
         <div class="sorter-guide">
-          <span><img width="420" height="887" src="assets/billy-guide-new.webp" alt="Billy"/></span>
+          <span><img width="420" height="887" src="/assets/billy-guide-new.webp" alt="Billy"/></span>
           <p role="status"></p>
         </div>
         <div class="sorter-actions"></div>

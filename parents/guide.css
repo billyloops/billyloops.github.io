@@ -45,8 +45,28 @@ header a {color:var(--text)}
 .primary:hover {background:#acffe6;text-decoration:none}
 .secondary:hover,.today:hover {background:#213853;text-decoration:none}
 .note,.credits {color:#afc0d6;font-size:.86rem}
-#activities,.guide,footer {border-top:1px solid #ffffff22}
-#activities,.guide {padding:clamp(32px,4vw,50px) 0}
+#activities,.shield-drill,.guide,footer {border-top:1px solid #ffffff22}
+#activities,.shield-drill,.guide {padding:clamp(32px,4vw,50px) 0}
+.shield-lead {max-width:68ch;margin-bottom:16px}
+.drill-score {display:inline-block;margin:0 0 18px;padding:10px 16px;border-radius:12px;border:1px solid #355f63;background:#0e2c33;color:var(--mint);font-weight:700;font-size:.94rem}
+.drill-grid {display:grid;gap:16px}
+.drill-card {background:var(--card);border:1px solid var(--edge);border-radius:20px;padding:clamp(18px,2.6vw,28px)}
+.drill-card .kicker {margin-bottom:8px}
+.drill-card h3 {font-size:clamp(1.12rem,2vw,1.34rem);line-height:1.32;letter-spacing:-.02em;margin-bottom:14px}
+.drill-choices {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.drill-choice {appearance:none;font:inherit;text-align:left;cursor:pointer;min-height:52px;padding:13px 16px;border-radius:12px;border:1px solid #3d5573;background:#14233b;color:var(--text);font-weight:600;line-height:1.38}
+.drill-choice:hover {background:#1e3250}
+.drill-choice[aria-pressed="true"][data-safe="yes"] {border-color:var(--mint);background:#0e363c;color:var(--mint)}
+.drill-choice[aria-pressed="true"][data-safe="no"] {border-color:var(--amber);background:#342736;color:var(--amber)}
+.drill-feedback {margin-top:12px;padding:12px 15px;border-radius:11px;background:#13263d;border-left:3px solid var(--mint);font-size:.95rem}
+.drill-feedback.warn {border-left-color:var(--amber);background:#2a2232}
+.codeword-box {margin-top:20px;padding:clamp(18px,2.8vw,28px);border-radius:20px;border:1px solid #386061;background:linear-gradient(120deg,#113438,#101e32 88%);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px 24px}
+.codeword-box h3 {font-size:clamp(1.2rem,2.1vw,1.48rem);margin:6px 0 8px}
+.codeword-box p {max-width:58ch}
+.codeword-actions {margin:0}
+.codeword-actions button {cursor:pointer;font:inherit}
+.plan-actions {display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.play+.play {margin-left:14px}
 .intro,.plan-top {flex-wrap:wrap;gap:10px 18px;margin-bottom:12px}
 .time {gap:6px;color:var(--mint);font-size:.92rem;font-weight:600}
 .time svg {width:18px;height:18px}
@@ -127,6 +147,8 @@ footer {padding:18px 0 36px;flex-wrap:wrap;gap:2px 22px}
   .actions {margin:19px 0 10px}
   .actions a {padding:12px 16px;font-size:.93rem}
   .topics {grid-template-columns:1fr 1fr;gap:8px}
+  .drill-choices {grid-template-columns:1fr}
+  .play+.play {margin-left:0;display:flex}
   .topics a {min-height:48px}
   article {grid-template-columns:1fr;gap:22px;padding:20px}
   .example figure {max-width:420px}
@@ -153,7 +175,7 @@ footer {padding:18px 0 36px;flex-wrap:wrap;gap:2px 22px}
 @media print {
   @page {margin:16mm;size:auto}
   html,body,main,#agreement {margin:0;padding:0;width:100%;background:white;border:0;color:black;color-scheme:light}
-  body>:not(main),main>:not(#agreement),#agreement button {display:none !important}
+  body>:not(main),main>:not(#agreement),#agreement button,#agreement .print-hide {display:none !important}
   #agreement * {color:black !important}
   #agreement {font-size:11pt;line-height:1.45}
   #agreement .kicker {font-size:9pt}

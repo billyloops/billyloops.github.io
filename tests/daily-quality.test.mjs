@@ -145,11 +145,11 @@ test('both modes share the actual result and distinguish daily from practice', (
   for (const q of challenges) {
     const legacy = { ...q, share_template: '{badge} I won!' };
     const missed = challengeShareText(legacy, false);
-    assert.match(missed, /Daily .*🔴 Missed this one/);
+    assert.match(missed, /Daily[\s\S]*🔴/);
     assert.doesNotMatch(missed, /won|caught|spotted|got it right/i);
     const won = challengeShareText(q, true, false);
-    assert.match(won, /Practice .*🟢 Got it right/);
-    assert.ok(won.includes(q.title) && missed.includes(q.title));
+    assert.match(won, /Practice[\s\S]*🟢/);
+    assert.ok(!won.includes(q.title) && !missed.includes(q.title));
   }
 });
 

@@ -20,7 +20,7 @@ export const portraitReady = new Promise(resolve => {
   if (!portrait) return resolve(false);
   portrait.onload = () => resolve(true);
   portrait.onerror = () => resolve(false);
-  portrait.src = 'assets/billy-guide-new.webp';
+  portrait.src = '/assets/billy-guide-new.webp';
 });
 
 function oval(c,x,y,rx,ry,fill){

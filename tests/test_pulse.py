@@ -101,7 +101,9 @@ class PulseTests(unittest.TestCase):
             feed_data = json.loads(feed.read_text(encoding="utf-8"))
 
         self.assertIn("https://billyloops.com/assets/pulse_24h.json", llms_text)
-        self.assertIn("https://billyloops.com/#lab=llm", llms_text)
+        self.assertIn("https://billyloops.com/labs/how-llms-think/", llms_text)
+        self.assertIn("https://billyloops.com/missions/blind-mountain/", llms_text)
+        self.assertEqual(len(agent_data["guided_missions"]), 12)
         self.assertIn("OpenAI ships multimodal audio model", llms_text)
         self.assertEqual(agent_data["current_signal"]["category"], "AI Research")
         self.assertEqual(len(agent_data["interactive_labs"]), 5)

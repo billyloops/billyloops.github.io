@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How LLMs Think | Interactive Token, Attention &amp; Temp Lab</title>
+  <meta name="description" content="Explore how large language models tokenize text, connect words with 3-head RGB self-attention, and fork predictions at Temperature 0.20 vs 1.40.">
+  <link rel="canonical" href="https://billyloops.com/labs/how-llms-think/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://billyloops.com/labs/how-llms-think/">
+  <meta property="og:title" content="How LLMs Think | Interactive Token, Attention &amp; Temp Lab">
+  <meta property="og:description" content="Explore how large language models tokenize text, connect words with 3-head RGB self-attention, and fork predictions at Temperature 0.20 vs 1.40.">
+  <meta property="og:image" content="https://billyloops.com/assets/character/homepage-hero-og.jpg">
+  <meta property="og:image:alt" content="Billy Loops How LLMs Think interactive token, self-attention, and temperature sampling lab.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@billyloopsdev">
+  <meta name="twitter:title" content="How LLMs Think | Interactive Token, Attention &amp; Temp Lab">
+  <meta name="twitter:description" content="Explore how large language models tokenize text, connect words with 3-head RGB self-attention, and fork predictions at Temperature 0.20 vs 1.40.">
+  <meta name="twitter:image" content="https://billyloops.com/assets/character/homepage-hero-og.jpg">
+  <meta name="twitter:image:alt" content="Billy Loops How LLMs Think interactive token, self-attention, and temperature sampling lab.">
+  <meta name="theme-color" content="#090d16">
+  <link rel="icon" href="/assets/loop-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/base.css?v=ux1">
+  <link rel="stylesheet" href="/assets/standalone-pages.css?v=1">
+  <link rel="stylesheet" href="/assets/ik-lab.css">
+  <link rel="stylesheet" href="/assets/swarm-lab.css">
+  <link rel="stylesheet" href="/assets/evolve-lab.css">
+  <link rel="stylesheet" href="/assets/slam-lab.css">
+  <link rel="stylesheet" href="/assets/lab-tools.css">
+  <link rel="stylesheet" href="/assets/lab-finish.css?v=cobalt1">
+  <link rel="stylesheet" href="/assets/llm-lab.css?v=ux1">
+  <link rel="stylesheet" href="/assets/lab-notebook.css">
+  <link rel="stylesheet" href="/assets/notebook-compare.css">
+  <link rel="stylesheet" href="/assets/notebook-backup.css">
+  <link rel="stylesheet" href="/assets/discovery.css">
+  <link rel="stylesheet" href="/assets/workbench.css?v=cobalt1">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LearningResource",
+    "name": "How LLMs Think",
+    "url": "https://billyloops.com/labs/how-llms-think/",
+    "description": "Explore how large language models tokenize text, connect words with 3-head RGB self-attention, and fork predictions at Temperature 0.20 vs 1.40.",
+    "inLanguage": "en",
+    "isAccessibleForFree": true,
+    "learningResourceType": "Interactive simulation",
+    "teaches": [
+      "Tokenization",
+      "Self-attention heads",
+      "Temperature sampling",
+      "Top-P nucleus filtering",
+      "Shannon entropy"
+    ]
+  }
+  </script>
+  <script type="module" src="/assets/page-view.js?v=1"></script>
+</head>
+<body class="standalone-page lab-standalone" data-lab-page="llm">
+<svg aria-hidden="true" width="0" height="0" style="position: absolute">
+      <symbol id="experimentIcon" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 3h6m-5 0v6l-6 9a2 2 0 0 0 1.7 3h12.6a2 2 0 0 0 1.7-3l-6-9V3" />
+          <path d="M7 14c3-2 7 2 10 0m-6 3h.1m3 1h.1" />
+        </g>
+      </symbol>
+      <defs>
+        <symbol id="play" viewBox="0 0 24 24">
+          <path d="M5 3.8q0-2 2-1l14.2 8.3q1.6.9 0 1.9L7 21.2q-2 1-2-1Z" fill="currentColor" stroke="none" />
+        </symbol>
+        <symbol id="pulseIcon" viewBox="0 0 24 24"><path d="M1 12h5l3-8 5.2 16 3.2-10 2.2 2H23" /></symbol>
+        <symbol id="grid" viewBox="0 0 24 24">
+          <rect x="3" y="3" width="7" height="7" rx="1.5" />
+          <rect x="14" y="3" width="7" height="7" rx="1.5" />
+          <rect x="3" y="14" width="7" height="7" rx="1.5" />
+          <rect x="14" y="14" width="7" height="7" rx="1.5" />
+        </symbol>
+        <symbol id="notebook" viewBox="0 0 24 24">
+          <rect x="4" y="3" width="16" height="18" rx="2" />
+          <path d="M8 3v18M2 7h4m-4 5h4m-4 5h4M12 8h5" />
+        </symbol>
+      </defs>
+    </svg>
+  <header class="sp-header">
+    <nav class="sp-nav" aria-label="Primary">
+      <a href="/"><img src="/assets/billy-loops.svg" alt="Billy Loops" width="156" height="28"></a>
+      <div class="sp-nav-links">
+        <a href="/#daily-challenge">Daily challenge</a>
+        <a href="/missions/">Guided missions</a>
+        <a href="/labs/">AI Labs</a>
+        <a href="/games/">Arcade</a>
+        <a href="/teachers/">For teachers</a>
+      </div>
+    </nav>
+  </header>
+  <main class="sp-main">
+    <section class="sp-hero">
+      <span class="sp-kicker">Interactive AI Lab · Language Models</span>
+      <h1>How LLMs Think: Interactive Token, Attention &amp; Temperature Lab</h1>
+      <p class="sp-lead">Type or pick a prompt, inspect live self-attention arcs across three heads, and watch low vs. high temperature diverge on the exact same random draws.</p>
+    </section>
+
+    <section class="sp-lab-preview" aria-label="Interactive sandbox launcher">
+      <canvas class="sp-art-canvas" width="720" height="400" data-art-kind="lab" data-art-id="1" role="img" aria-label="Billy Loops How LLMs Think interactive token, self-attention, and temperature sampling lab."></canvas>
+      <div>
+        <h2>Zero-Install Browser Sandbox</h2>
+        <p>Runs 100% locally in your browser with no sign-up, API key, or data uploads. Export high-res PNG snapshots, 5-second clips, or shareable replay URLs directly from the lab toolbar.</p>
+        <div class="sp-preset-row">
+            <button type="button" id="labToggle" class="sp-btn primary" data-open-lab="llm">Launch LLM Sandbox</button>
+            <button type="button" class="sp-btn" data-open-lab="llm" data-lab-query="?fork=1&amp;t=1.4">Compare Temp 0.20 vs 1.40</button>
+            <button type="button" class="sp-btn" data-open-lab="llm" data-lab-query="?head=3">Inspect RGB Prism Attention</button>
+            <button type="button" id="labPageCopyBtn" class="sp-btn">Copy Lab Link</button>
+            <span id="labPageCopyStatus" role="status" class="sp-copy-status"></span>
+        </div>
+      </div>
+    </section>
+
+    <article class="sp-capsule" aria-labelledby="capsule-heading">
+      <h2 id="capsule-heading">How do large language models pick the next word?</h2>
+      <p><strong>Plain-English Concept:</strong> Large language models do not read whole sentences like humans or look up facts in a database. First they split text into word fragments called tokens, use self-attention heads to weigh how earlier tokens relate to the current spot, and assign a probability score to every possible next token.</p>
+      <p><strong>Real-World AI Connection:</strong> Settings like Temperature and Top-P shape how bold or predictable an AI assistant feels. Low temperature (0.20) sticks tightly to the safest top choice for coding or summaries, while high temperature (1.40) flattens the odds—unlocking creative phrasing at a much higher risk of confident hallucinations.</p>
+      <div class="sp-try-box">
+        <h3>60-Second Experiment</h3>
+        <p>Open the sandbox and toggle Compare endings to run Temperature 0.20 and 1.40 side-by-side with identical random draws, then switch Attention Head to RGB Prism to see grammar and meaning links at once.</p>
+      </div>
+    </article>
+
+    <nav class="sp-next-dock" aria-label="Related experiments">
+      <a class="sp-btn" href="/missions/vector-compass/">Play Vector Compass (Word Embeddings Puzzle) →</a>
+      <a class="sp-btn" href="/labs/swarm-playground/">Next Lab: Decentralized Swarm Playground →</a>
+    </nav>
+  </main>
+  <footer class="sp-footer">
+    <div class="sp-footer-inner">
+      <a href="/">Billy Loops home</a>
+      <a href="/missions/">Guided missions</a>
+      <a href="/labs/">Interactive AI labs</a>
+      <a href="/games/">All AI games</a>
+      <a href="/briefing/">Daily AI briefing</a>
+      <a href="/teachers/">Classroom activities</a>
+      <a href="/parents/">For parents</a>
+      <a href="/page-privacy/">Page privacy</a>
+    </div>
+  </footer>
+<dialog id="ikLab" class="ik-lab" aria-labelledby="labTitle" data-mode="llm">
+      <div class="lab-shell">
+        <header class="lab-head">
+          <div class="lab-heading">
+            <h2 id="labTitle">How LLMs Think</h2>
+            <p id="labHelp">Pick a token to trace its connections. Then sample what comes next.</p>
+          </div>
+          <div class="lab-tabs" role="tablist" aria-label="Lab mode">
+            <button id="llmTab" type="button" role="tab" aria-selected="true" aria-controls="llmPanel">
+              <i class="tab-llm" aria-hidden="true"></i>LLM
+            </button>
+            <button id="evolveTab" type="button" role="tab" aria-selected="false" aria-controls="evolvePanel" tabindex="-1">
+              <i class="tab-evolve" aria-hidden="true"></i>Evolve
+            </button>
+            <button id="swarmTab" type="button" role="tab" aria-selected="false" aria-controls="swarmPanel" tabindex="-1">
+              <i class="tab-swarm" aria-hidden="true"></i>Swarm
+            </button>
+            <button id="slamTab" type="button" role="tab" aria-selected="false" aria-controls="slamPanel" tabindex="-1">
+              <i class="tab-slam" aria-hidden="true"></i>SLAM
+            </button>
+            <button id="armTab" type="button" role="tab" aria-selected="false" aria-controls="armPanel" tabindex="-1">
+              <i class="tab-arm" aria-hidden="true"></i>Arm IK
+            </button>
+          </div>
+          <button
+            type="button"
+            id="notebookToggle"
+            aria-label="My Lab Notebook"
+            title="My Lab Notebook"
+            aria-controls="labNotebook"
+          >
+            <svg
+              width="18"
+              height="18"
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.65"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 3h13a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5zM3 7h4M3 12h4M3 17h4M11 8h5M11 12h3" /></svg
+            ><span>Notebook</span>
+          </button>
+          <div class="lab-tools" role="group" aria-label="Lab actions">
+            <button
+              id="labNotesToggle"
+              type="button"
+              aria-label="Notes"
+              title="Notes"
+              aria-expanded="false"
+              aria-controls="labNotes"
+            >
+              <span class="lab-question" aria-hidden="true">?</span>
+            </button>
+            <button id="labShare" type="button" aria-label="Share" title="Share a link to this lab">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path
+                  d="M10 13a4 4 0 0 0 6 .5l3-3a4 4 0 0 0-5.7-5.6l-1.6 1.6M14 11a4 4 0 0 0-6-.5l-3 3a4 4 0 0 0 5.7 5.6l1.6-1.6"
+                />
+              </svg>
+            </button>
+            <button id="labSnapshot" type="button" aria-label="Snapshot" title="Download a snapshot">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M4 7h4l1.6-2.5h4.8L16 7h4a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z" />
+                <circle cx="12" cy="13" r="3.5" />
+              </svg>
+            </button>
+            <button id="labClose" class="lab-close" type="button" aria-label="Close Lab" title="Close Lab">
+              <span aria-hidden="true">×</span><span class="lab-close-label">Close</span>
+            </button>
+          </div>
+          <p id="labToolStatus" class="lab-tool-status" role="status" aria-atomic="true"></p>
+          <aside id="labNotes" class="lab-notes" aria-labelledby="labNotesTitle" hidden>
+            <div class="lab-notes-head">
+              <h3 id="labNotesTitle" tabindex="-1"></h3>
+              <button id="labNotesClose" type="button" aria-label="Close notes" title="Close notes">
+                <span aria-hidden="true">×</span>
+              </button>
+            </div>
+            <section>
+              <h4>What's running</h4>
+              <p id="labRunningNote"></p>
+            </section>
+            <section>
+              <h4>What surprised me</h4>
+              <p id="labSurpriseNote"></p>
+            </section>
+            <section>
+              <h4>Try this</h4>
+              <p id="labTryNote"></p>
+            </section>
+          </aside>
+        </header>
+        <section id="llmPanel" class="lab-mode-panel" role="tabpanel" aria-labelledby="llmTab">
+          <div class="llm-board">
+            <section class="llm-card llm-input-card" aria-labelledby="llmInputTitle">
+              <div id="llmExperiment" hidden role="group" aria-labelledby="llmQuestion">
+                <div class="llm-task">
+                  <span class="llm-task-label"
+                    ><svg aria-hidden="true" width="17" height="17"><use href="#experimentIcon" /></svg>Try this · Local
+                    simulation</span
+                  >
+                  <strong id="llmQuestion"></strong>
+                  <div id="llmResult" role="status" aria-atomic="true"></div>
+                </div>
+                <div class="llm-task-actions">
+                  <button id="llmRun" type="button" aria-describedby="llmQuestion"></button>
+                  <button id="llmDone" type="button">Explore freely</button>
+                </div>
+              </div>
+              <div class="llm-card-head">
+                <h3 id="llmInputTitle">Prompt &amp; tokens</h3>
+                <label class="llm-label" for="llmPrompt">Custom prompt</label>
+              </div>
+              <div id="llmPresets" class="llm-pills" role="group" aria-label="Example prompts"></div>
+              <textarea
+                id="llmPrompt"
+                rows="2"
+                maxlength="180"
+                spellcheck="false"
+                placeholder="Type a short sentence"
+              ></textarea>
+              <div id="llmTokens" role="group" aria-label="Prompt tokens. Choose a token to inspect its attention."></div>
+            </section>
+            <section class="llm-card llm-attention-card" aria-labelledby="llmAttentionTitle">
+              <div class="llm-card-head">
+                <h3 id="llmAttentionTitle">Attention demo</h3>
+                <button id="llmTour" type="button" aria-pressed="false">Auto-Tour</button>
+              </div>
+              <div id="llmHeads" class="llm-heads" role="group" aria-label="Attention head">
+                <button type="button" data-head="0" aria-pressed="true"><small>H1</small>Context</button>
+                <button type="button" data-head="1" aria-pressed="false"><small>H2</small>Grammar</button>
+                <button type="button" data-head="2" aria-pressed="false"><small>H3</small>Meaning</button>
+                <button
+                  type="button"
+                  data-head="3"
+                  class="llm-prism-btn"
+                  aria-description="All three attention heads"
+                  aria-pressed="false"
+                >
+                  <small>RGB</small>Prism
+                </button>
+              </div>
+              <div class="llm-plot">
+                <canvas
+                  id="llmCanvas"
+                  tabindex="0"
+                  aria-label="Illustrative self-attention map with hand-set rules"
+                  aria-describedby="llmAttentionSummary"
+                  >Select a token above to inspect its strongest connections.</canvas
+                >
+              </div>
+              <p id="llmAttentionSummary" class="llm-explainer"></p>
+              <p class="llm-explainer">These heads use hand-set rules to illustrate attention. They don’t set the next-word odds.</p>
+            </section>
+            <section class="llm-card llm-prediction-card" aria-labelledby="llmNextTitle">
+              <div class="llm-card-head">
+                <h3 id="llmNextTitle">Next token</h3>
+                <button
+                  type="button"
+                  id="llmForkToggle"
+                  aria-pressed="false"
+                  title="Sample at two temperatures with the same random draws"
+                >
+                  Compare endings
+                </button>
+              </div>
+              <div id="llmSingleView" class="llm-single-view">
+                <div class="llm-sliders">
+                  <label for="llmTemp"
+                    >Temperature <output id="llmTempValue" for="llmTemp">0.85</output>
+                    <input id="llmTemp" type="range" min="0.1" max="2" step="0.001" value="0.85" />
+                  </label>
+                  <label for="llmTopP"
+                    >Top-P <output id="llmTopPValue" for="llmTopP">1.00</output>
+                    <input id="llmTopP" type="range" min="0.20" max="1.00" step="0.01" value="1.00" />
+                  </label>
+                </div>
+                <ol id="llmCandidates" aria-label="Next-token probabilities before Top-P filtering"></ol>
+                <p class="llm-explainer">
+                  Bars show the odds before Top-P. Step samples from the lit tokens. Entropy measures uncertainty after the
+                  cutoff.
+                </p>
+                <p class="llm-explainer">
+                  The sampler scores choices using word patterns from local examples and topic keywords.
+                </p>
+              </div>
+              <div id="llmForkView" class="llm-fork-view" hidden>
+                <div class="llm-fork-track llm-fork-low" aria-label="Low temperature sample">
+                  <div class="llm-fork-head">
+                    <span class="llm-fork-tag">Low · Temp 0.20</span>
+                    <span id="llmForkLowEntropy" class="llm-fork-meta">–</span>
+                    <button type="button" id="llmForkUseLow" aria-label="Inspect low temperature sample" class="llm-fork-use">Inspect</button>
+                  </div>
+                  <p id="llmForkLowOut" class="llm-fork-out"></p>
+                </div>
+                <div class="llm-fork-track llm-fork-high" aria-label="High temperature sample">
+                  <div class="llm-fork-head">
+                    <span class="llm-fork-tag">High · Temp 1.40</span>
+                    <span id="llmForkHighEntropy" class="llm-fork-meta">–</span>
+                    <button type="button" id="llmForkUseHigh" aria-label="Inspect high temperature sample" class="llm-fork-use">Inspect</button>
+                  </div>
+                  <p id="llmForkHighOut" class="llm-fork-out"></p>
+                </div>
+                <p class="llm-explainer">Both samples use Top-P 1.00 and the same random draws. Bits measure uncertainty at the first pick.</p>
+                <div id="llmTrials" hidden></div>
+                <p id="llmForkSummary" class="llm-explainer" role="status">
+                  Both samples start from the same prompt. They can match.
+                </p>
+              </div>
+              <div class="llm-actions">
+                <button type="button" id="llmStep">Step Next Token</button>
+                <button type="button" id="llmGenerate" aria-pressed="false">Auto-Generate</button>
+                <button type="button" id="llmReset">Reset</button>
+              </div>
+              <p id="llmHint" role="status"></p>
+            </section>
+            <dl class="llm-telemetry" aria-label="Live language model telemetry">
+              <div>
+                <dt>Tokens</dt>
+                <dd id="llmTokenCount">–</dd>
+              </div>
+              <div>
+                <dt>Active head</dt>
+                <dd id="llmHeadValue">1 · Context</dd>
+              </div>
+              <div>
+                <dt>Temp</dt>
+                <dd id="llmHudTemp">0.85</dd>
+              </div>
+              <div>
+                <dt>Top-P</dt>
+                <dd id="llmHudTopP">1.00</dd>
+              </div>
+              <div title="Shannon entropy of the sampling distribution after Top-P">
+                <dt>Entropy</dt>
+                <dd id="llmEntropy">–</dd>
+              </div>
+              <div>
+                <dt>FPS</dt>
+                <dd id="llmFps">–</dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+        <section id="armPanel" class="lab-mode-panel" role="tabpanel" aria-labelledby="armTab" hidden>
+          <div class="lab-stage">
+            <div class="lab-surface">
+              <canvas
+                id="armCanvas"
+                tabindex="0"
+                role="application"
+                aria-label="Robotic arm playground"
+                aria-describedby="labHelp labKeys labHint"
+                >Use the arrow keys to aim and Space to operate the claw.</canvas
+              >
+            </div>
+            <div class="lab-hud" role="group" aria-label="Live arm telemetry">
+              <div class="lab-hud-title">Telemetry</div>
+              <dl class="lab-joints">
+                <div>
+                  <dt>J1</dt>
+                  <dd id="labJ1">—</dd>
+                </div>
+                <div>
+                  <dt>J2</dt>
+                  <dd id="labJ2">—</dd>
+                </div>
+                <div>
+                  <dt>J3</dt>
+                  <dd id="labJ3">—</dd>
+                </div>
+                <div>
+                  <dt>J4</dt>
+                  <dd id="labJ4">—</dd>
+                </div>
+              </dl>
+              <dl class="lab-readings">
+                <div>
+                  <dt>Tip (x, y)</dt>
+                  <dd id="labTip">—</dd>
+                </div>
+                <div>
+                  <dt>Claw</dt>
+                  <dd id="labClaw">OPEN</dd>
+                </div>
+                <div>
+                  <dt>Reach</dt>
+                  <dd id="labReach">IN RANGE</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+          <div class="lab-controls">
+            <div class="lab-buttons">
+              <button id="labObstacles" type="button" aria-pressed="false">
+                <i class="obstacle-icon" aria-hidden="true"></i>Obstacles
+              </button>
+              <button id="labDemo" type="button" aria-pressed="false">
+                <i class="demo-icon" aria-hidden="true"></i>Auto Demo
+              </button>
+              <button id="labReset" type="button"><span aria-hidden="true">↺</span>Reset</button>
+            </div>
+            <p id="labHint" role="status"></p>
+            <p id="labKeys">
+              <kbd>↑↓←→</kbd> aim <span>·</span> <kbd>C</kbd> next cube <span>·</span> <kbd>Space</kbd> grip
+            </p>
+          </div>
+        </section>
+        <section id="swarmPanel" class="lab-mode-panel" role="tabpanel" aria-labelledby="swarmTab" hidden>
+          <div class="lab-stage swarm-stage">
+            <div class="swarm-field">
+              <canvas
+                id="swarmCanvas"
+                tabindex="0"
+                role="application"
+                aria-label="Swarm field"
+                aria-describedby="swarmHint swarmKeys"
+                >Use the arrow keys to move the beacon or mark wall ends.</canvas
+              >
+            </div>
+            <div class="lab-hud swarm-hud" role="group" aria-label="Live swarm telemetry">
+              <div class="lab-hud-title">Telemetry</div>
+              <dl>
+                <div>
+                  <dt>AGENTS</dt>
+                  <dd id="swarmAgents">52</dd>
+                </div>
+                <div>
+                  <dt>WALL SEGMENTS</dt>
+                  <dd id="swarmWallCount">2</dd>
+                </div>
+                <div>
+                  <dt>AVG SPEED</dt>
+                  <dd id="swarmSpeed">—</dd>
+                </div>
+                <div>
+                  <dt>NEAR GOAL</dt>
+                  <dd id="swarmNear">—</dd>
+                </div>
+                <div>
+                  <dt>FPS</dt>
+                  <dd id="swarmFps">—</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+          <div class="swarm-controls">
+            <div class="swarm-actions">
+              <div class="swarm-tools" role="group" aria-label="Canvas tool">
+                <button id="swarmMove" type="button" aria-pressed="true">Move Goal</button>
+                <button id="swarmDraw" type="button" aria-pressed="false">Draw Walls</button>
+              </div>
+              <button id="swarmRoam" type="button" aria-pressed="false">Auto Roam</button>
+              <button id="swarmClear" type="button">Clear Walls</button>
+              <button id="swarmReset" type="button">Reset</button>
+              <button id="swarmStep" type="button" hidden>Step</button>
+            </div>
+            <div class="swarm-sliders" role="group" aria-label="Flocking rules">
+              <label
+                ><span id="separationLabel">Separation</span
+                ><input
+                  id="swarmSeparation"
+                  aria-labelledby="separationLabel"
+                  type="range"
+                  min="0"
+                  max="200"
+                  step="5"
+                  value="110"
+                  data-weight="separation"
+                /><output for="swarmSeparation">110%</output></label
+              >
+              <label
+                ><span id="alignmentLabel">Alignment</span
+                ><input
+                  id="swarmAlignment"
+                  aria-labelledby="alignmentLabel"
+                  type="range"
+                  min="0"
+                  max="200"
+                  step="5"
+                  value="80"
+                  data-weight="alignment"
+                /><output for="swarmAlignment">80%</output></label
+              >
+              <label
+                ><span id="pullLabel">Goal Pull</span
+                ><input
+                  id="swarmPull"
+                  aria-labelledby="pullLabel"
+                  type="range"
+                  min="0"
+                  max="200"
+                  step="5"
+                  value="100"
+                  data-weight="pull"
+                /><output for="swarmPull">100%</output></label
+              >
+            </div>
+            <p id="swarmHint" role="status">Tap or drag to move the beacon.</p>
+            <span id="swarmKeys" class="lab-sr-only"
+              >Arrow keys move the beacon or wall cursor. Shift takes larger steps. In Draw Walls, press Enter at each
+              end.</span
+            >
+          </div>
+        </section>
+        <section id="evolvePanel" class="lab-mode-panel" role="tabpanel" aria-labelledby="evolveTab" hidden>
+          <div class="lab-stage evolve-stage">
+            <div class="evolve-field">
+              <canvas
+                id="evolveCanvas"
+                tabindex="0"
+                role="application"
+                aria-label="LiDAR rover circuit"
+                aria-describedby="evolveHint evolveKeys"
+                >Rovers learn to drive a closed circuit using five rays.</canvas
+              >
+            </div>
+            <aside class="evolve-rail" aria-label="Rover instruments">
+              <div class="evolve-hud">
+                <h3>Run telemetry</h3>
+                <dl>
+                  <div>
+                    <dt>Gen #</dt>
+                    <dd id="evolveGen">1</dd>
+                  </div>
+                  <div>
+                    <dt>Alive</dt>
+                    <dd id="evolveAlive">28 / 28</dd>
+                  </div>
+                  <div title="Full laps and extra checkpoints in the best run">
+                    <dt>Best laps / checkpoints</dt>
+                    <dd id="evolveBest">0 / 00</dd>
+                  </div>
+                  <div>
+                    <dt>Mutation</dt>
+                    <dd id="evolveMutation">18%</dd>
+                  </div>
+                  <div>
+                    <dt>FPS</dt>
+                    <dd id="evolveFps">—</dd>
+                  </div>
+                </dl>
+                <p id="evolveBaseline">24 checkpoints per lap</p>
+              </div>
+              <figure class="evolve-brain">
+                <figcaption>Lead network <span>5 → 6 → 2</span></figcaption>
+                <canvas
+                  id="evolveNetwork"
+                  role="img"
+                  aria-label="Leading rover's neural network. Five distance readings feed six hidden neurons and two outputs. Amber connections have positive weights and slate connections have negative weights."
+                ></canvas>
+                <div class="evolve-outputs">
+                  <div class="evolve-turn">
+                    <span>Steer</span><output id="evolveSteer" aria-label="Steering" aria-live="off">0%</output>
+                  </div>
+                  <div>
+                    <span>Throttle</span><output id="evolveThrottle" aria-label="Throttle" aria-live="off">0%</output>
+                  </div>
+                </div>
+              </figure>
+            </aside>
+          </div>
+          <div class="evolve-controls">
+            <label class="evolve-track-label"
+              >Track
+              <select id="evolveTrack">
+                <option>Loop</option>
+                <option>Chicane</option>
+                <option>S-Curves</option>
+              </select>
+            </label>
+            <div id="evolveSpeeds" role="group" aria-label="Simulation speed">
+              <button type="button" data-speed="1" aria-pressed="true">1×</button>
+              <button type="button" data-speed="3" aria-pressed="false">3×</button>
+              <button type="button" data-speed="8" aria-pressed="false">8×</button>
+            </div>
+            <div class="evolve-buttons">
+              <button id="evolveObstacles" type="button" aria-pressed="false"><i aria-hidden="true"></i>Obstacles</button>
+              <button id="evolveNext" type="button">Next Gen</button>
+              <button id="evolveReset" type="button">Reset</button>
+              <button id="evolveStep" type="button" hidden>Step</button>
+            </div>
+            <p id="evolveHint" role="status">The amber rover leads this run.</p>
+            <span id="evolveKeys" class="lab-sr-only"
+              >With Obstacles on, arrow keys move the marker. Shift takes bigger steps. Enter places or removes a
+              pylon.</span
+            >
+          </div>
+        </section>
+        <section id="slamPanel" class="lab-mode-panel" role="tabpanel" aria-labelledby="slamTab" hidden>
+          <div class="lab-stage slam-stage">
+            <div class="slam-field">
+              <canvas
+                id="slamCanvas"
+                tabindex="0"
+                role="application"
+                aria-label="LiDAR room map"
+                aria-describedby="slamHint slamKeys"
+                >Choose a mapped cell to send the rover there.</canvas
+              >
+            </div>
+            <aside class="slam-rail" aria-label="Mapping telemetry and map key">
+              <div class="slam-hud">
+                <div class="slam-coverage">
+                  <span>Mapped</span><strong id="slamMapped">0%</strong>
+                  <small id="slamCells">0 / 1,440 cells</small>
+                  <progress id="slamProgress" max="1440" value="0" aria-label="Mapped cells"></progress>
+                </div>
+                <dl>
+                  <div>
+                    <dt>Frontiers</dt>
+                    <dd id="slamFrontiers">0</dd>
+                  </div>
+                  <div>
+                    <dt>Path steps</dt>
+                    <dd id="slamPathSteps">0</dd>
+                  </div>
+                  <div>
+                    <dt>LiDAR rays</dt>
+                    <dd id="slamRays">56</dd>
+                  </div>
+                  <div>
+                    <dt>FPS</dt>
+                    <dd id="slamFps">—</dd>
+                  </div>
+                </dl>
+              </div>
+              <div class="slam-key" aria-label="Map key">
+                <span><i class="key-floor" aria-hidden="true"></i>Mapped floor</span>
+                <span><i class="key-wall" aria-hidden="true"></i>Wall</span>
+                <span title="Known floor next to unseen space"><i class="key-frontier" aria-hidden="true"></i>Frontier</span>
+              </div>
+            </aside>
+          </div>
+          <div class="slam-controls">
+            <label
+              >Room
+              <select id="slamPreset">
+                <option>Studio</option>
+                <option>Warehouse</option>
+                <option>Labyrinth</option>
+              </select></label
+            >
+            <div id="slamSpeeds" role="group" aria-label="Mapping speed">
+              <button type="button" data-speed="1" aria-pressed="true">1×</button>
+              <button type="button" data-speed="2" aria-pressed="false">2×</button>
+            </div>
+            <div class="slam-actions">
+              <button id="slamAuto" type="button" aria-pressed="true">Auto Explore</button>
+              <button id="slamDraw" type="button" aria-pressed="false">Draw Walls</button>
+              <button id="slamPeek" type="button" aria-pressed="false">Peek Truth</button>
+            </div>
+            <div class="slam-actions">
+              <button id="slamReset" type="button">Reset</button><button id="slamStep" type="button" hidden>Step</button>
+            </div>
+            <p id="slamHint" role="status">Tap mapped floor to set a waypoint.</p>
+            <span id="slamKeys" class="lab-sr-only"
+              >Arrow keys move the cursor. Shift moves four cells. Enter sets a waypoint, or adds or erases a wall when Draw
+              Walls is on.</span
+            >
+          </div>
+        </section>
+        <footer class="lab-caption lab-foot">
+          <span id="labCaptionText" class="lab-caption-text"
+            >Built to learn how tokens, self-attention, and Temperature shape every word an AI predicts.</span
+          >
+          <div class="lab-export-bar" role="group" aria-label="Export and share lab">
+            <button id="labCardBtn" type="button" title="Download 1200×675 X card PNG">Save X Card</button>
+            <button id="labClipBtn" type="button" title="Record a five-second video clip">5s Clip</button>
+            <a
+              id="labPostX"
+              href="https://x.com/intent/tweet"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Share this interactive lab on X"
+              >Post on X</a
+            >
+          </div>
+        </footer>
+      </div>
+      <section id="labNotebook" aria-labelledby="bookTitle" hidden></section>
+    </dialog>
+  <script type="module" src="/assets/lab-standalone.js?v=1"></script>
+</body>
+</html>

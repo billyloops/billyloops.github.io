@@ -1,4 +1,5 @@
 import { validRun } from './notebook-store.js?v=paired1';
+import { labUrl } from './routes.js';
 
 // Share only the visible prompt and controls. Prefix/suffix lengths recover the
 // reset point and highlighted sample without putting hidden text in a link.
@@ -41,5 +42,5 @@ export function readReplay(q) {
 }
 
 export function discoveryURL(entry) {
-  return 'https://billyloops.com/#lab=' + entry.mode + (entry.run ? replaySuffix(entry.run) : '');
+  return labUrl(entry.mode, entry.run ? replaySuffix(entry.run).slice(1) : '');
 }

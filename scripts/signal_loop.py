@@ -74,33 +74,48 @@ INTERACTIVE_LABS = [
     {
         "id": "llm",
         "name": "How LLMs Think",
-        "url": "https://billyloops.com/#lab=llm",
+        "url": "https://billyloops.com/labs/how-llms-think/",
         "focus": "Tokenization, 3-head + RGB Prism self-attention, Temp 0.20 vs 1.40 dual-decode fork, Top-P/entropy sampling, and PNG cards and 5-second landscape or portrait clips in supported browsers.",
     },
     {
         "id": "evolve",
         "name": "LiDAR Neuroevolution Lab",
-        "url": "https://billyloops.com/#lab=evolve",
+        "url": "https://billyloops.com/labs/lidar-neuroevolution/",
         "focus": "28 rovers evolving a 5->6->2 neural network from scratch using five LiDAR distance rays.",
     },
     {
         "id": "swarm",
         "name": "Decentralized Swarm Playground",
-        "url": "https://billyloops.com/#lab=swarm",
+        "url": "https://billyloops.com/labs/swarm-playground/",
         "focus": "52 autonomous bots navigate user-drawn walls using local separation, alignment and goal pull. Try the weekly spacing challenge on the homepage.",
     },
     {
         "id": "slam",
         "name": "LiDAR Room Mapping & A* Lab",
-        "url": "https://billyloops.com/#lab=slam",
+        "url": "https://billyloops.com/labs/lidar-room-mapping/",
         "focus": "56-ray occupancy grid mapping, frontier detection, and real-time A* path planning.",
     },
     {
         "id": "arm",
         "name": "Inverse Kinematics Arm Lab",
-        "url": "https://billyloops.com/#lab=arm",
+        "url": "https://billyloops.com/labs/robotic-arm-ik/",
         "focus": "4-joint real-time inverse kinematics solver with obstacle avoidance and cube stacking.",
     },
+]
+
+GUIDED_MISSIONS = [
+    {"id": "mountain", "name": "Blind Mountain", "url": "https://billyloops.com/missions/blind-mountain/", "teaches": "Gradient descent & local minima"},
+    {"id": "loophole", "name": "Loophole Bot", "url": "https://billyloops.com/games/loophole-bot/", "teaches": "Reward hacking & specification gaming"},
+    {"id": "hand", "name": "Fool the Hand", "url": "https://billyloops.com/missions/fool-the-hand/", "teaches": "Shortcut learning & spurious correlations"},
+    {"id": "racing", "name": "Neural Racing", "url": "https://billyloops.com/games/neural-racing/", "teaches": "Generalization on unseen tracks"},
+    {"id": "sketch", "name": "Sketch Sense", "url": "https://billyloops.com/missions/sketch-sense/", "teaches": "Stroke-by-stroke computer vision classification"},
+    {"id": "walk", "name": "Teach Billy to Walk", "url": "https://billyloops.com/missions/teach-billy-to-walk/", "teaches": "Reinforcement control under wind disturbances"},
+    {"id": "playground", "name": "AI Playground", "url": "https://billyloops.com/missions/ai-playground/", "teaches": "Interactive classifier decision boundaries"},
+    {"id": "duel", "name": "Human vs. AI", "url": "https://billyloops.com/missions/human-vs-ai/", "teaches": "Sequential pattern prediction"},
+    {"id": "sculptor", "name": "Static Sculptor", "url": "https://billyloops.com/missions/static-sculptor/", "teaches": "Diffusion denoising & guidance scale"},
+    {"id": "pixel", "name": "Pixel Sabotage", "url": "https://billyloops.com/missions/pixel-sabotage/", "teaches": "Adversarial pixel perturbations"},
+    {"id": "compass", "name": "Vector Compass", "url": "https://billyloops.com/missions/vector-compass/", "teaches": "Word embeddings & vector arithmetic"},
+    {"id": "forger", "name": "Forger vs. Detective", "url": "https://billyloops.com/missions/forger-vs-detective/", "teaches": "GAN rivalry & mode collapse"},
 ]
 
 PASS1_SCHEMA = {
@@ -736,21 +751,24 @@ def build_llms_txt(signal: dict, pulse: dict | None = None) -> str:
 - **Builder Note:** {signal['builder_note']}
 {pulse_lines}
 ## Guided missions
-- [Blind Mountain](https://billyloops.com/#mission=mountain) — Launch a probe into the fog. Can you find the deepest valley in 24 steps?
-- [Loophole Bot](https://billyloops.com/#mission=loophole) — Help Lumi fix the rules so Billy reaches the flag instead of collecting coins forever.
-- [Fool the Hand](https://billyloops.com/#mission=hand) teaches shortcut learning with a one-question classifier.
-- [Neural Racing](https://billyloops.com/#mission=racing) tests evolved neural controllers on two courses.
-- [Sketch Sense](https://billyloops.com/#mission=sketch) shows how a neural network classifies a sketch as you draw.
-- [Teach Billy to Walk](https://billyloops.com/#mission=walk) — Help Billy stay upright as he walks through a gust of wind.
-- [AI Playground](https://billyloops.com/#mission=playground) — Teach a classifier with your own examples on a star map.
-- [Human vs. AI](https://billyloops.com/#mission=duel) — Dodge a scanner that learns your habits over nine rounds.
-- [Static Sculptor](https://billyloops.com/#mission=sculptor) — Turn a storm of noise into cosmic art. How much guidance is too much?
-- [Pixel Sabotage](https://billyloops.com/#mission=pixel) — Fool a digit classifier with just 12 pixel edits. Can a friend still read the number?
-- [Vector Compass](https://billyloops.com/#mission=compass) — Hunt a hidden word among the stars, then solve a puzzle with word arrows.
-- [Forger vs. Detective](https://billyloops.com/#mission=forger) — Train two rivals to copy a collection of holographic stamps. Keep all four designs alive.
+- [All Guided Missions](https://billyloops.com/missions/) — Browse all 12 zero-signup interactive AI browser missions.
+- [Blind Mountain](https://billyloops.com/missions/blind-mountain/) — Launch a probe into the fog. Can you find the deepest valley in 24 steps?
+- [Loophole Bot](https://billyloops.com/games/loophole-bot/) — Help Lumi fix the rules so Billy reaches the flag instead of collecting coins forever.
+- [Fool the Hand](https://billyloops.com/missions/fool-the-hand/) teaches shortcut learning with a one-question classifier.
+- [Neural Racing](https://billyloops.com/games/neural-racing/) tests evolved neural controllers on two courses.
+- [Sketch Sense](https://billyloops.com/missions/sketch-sense/) shows how a neural network classifies a sketch as you draw.
+- [Teach Billy to Walk](https://billyloops.com/missions/teach-billy-to-walk/) — Help Billy stay upright as he walks through a gust of wind.
+- [AI Playground](https://billyloops.com/missions/ai-playground/) — Teach a classifier with your own examples on a star map.
+- [Human vs. AI](https://billyloops.com/missions/human-vs-ai/) — Dodge a scanner that learns your habits over nine rounds.
+- [Static Sculptor](https://billyloops.com/missions/static-sculptor/) — Turn a storm of noise into cosmic art. How much guidance is too much?
+- [Pixel Sabotage](https://billyloops.com/missions/pixel-sabotage/) — Fool a digit classifier with just 12 pixel edits. Can a friend still read the number?
+- [Vector Compass](https://billyloops.com/missions/vector-compass/) — Hunt a hidden word among the stars, then solve a puzzle with word arrows.
+- [Forger vs. Detective](https://billyloops.com/missions/forger-vs-detective/) — Train two rivals to copy a collection of holographic stamps. Keep all four designs alive.
 
 ## Quick experiments
-- [Pick an experiment](https://billyloops.com/#labs).
+- [Explore all Interactive AI Labs](https://billyloops.com/labs/).
+- [Glass-Box Agent & Prompt Surgery Lab](https://billyloops.com/agent-lab/) — Trace 6 agent steps and toggle 5 surgical guardrails against prompt injection and context rot.
+- [24h Builder Pulse & Frontier Signal Hub](https://billyloops.com/pulse/) — Searchable archive of daily AI papers, MCP tools, and open-weight releases with 3-Depth Story Toggles.
 - [Try the swarm challenge](https://billyloops.com/#challenge=swarm-v1.0.46). Change spacing and see how many bots cross the gap in four seconds. Saved results stay in this browser.
 
 ## Interactive AI Labs (Zero-Dependency Browser Experiments)
@@ -803,6 +821,7 @@ def build_agent_card(signal: dict, pulse: dict | None = None) -> dict:
             "email": "billy@billyloops.com",
         },
         "interactive_labs": INTERACTIVE_LABS,
+        "guided_missions": GUIDED_MISSIONS,
         "current_signal": {
             "loop_number": signal["loop_number"],
             "updated_at": signal["updated_at"],

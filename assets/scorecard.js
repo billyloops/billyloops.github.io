@@ -1,4 +1,5 @@
 import {copyText} from './clipboard.js';
+import {MISSION_PATHS} from './routes.js';
 
 const brand='https://billyloops.com/';
 export function cardData(r) {
@@ -16,7 +17,7 @@ export function cardData(r) {
       lesson=[r.fix==='once'?'I made the coin pay only once.':'I made the coin worth one point.','A second lap cost more than it paid.'];
     }
     question='Can you get Billy to the flag?';
-    path=r.guided?'games/loophole-bot/#tutorial':'#mission=loophole';
+    path=r.guided?'games/loophole-bot/#tutorial':'games/loophole-bot/';
     pose=r.won?'excited':'curious';
   }else if(id==='real'&&typeof r.won==='boolean'){
     title='Real or AI?';accent='#6ffff1';tint='#078cb6';
@@ -26,7 +27,7 @@ export function cardData(r) {
     lesson=['Visual clues can be misleading.','Check where the image came from.'];
     question='Can you spot the AI image?';
     path=typeof r.round==='string' && /^[a-z0-9-]{1,90}$/.test(r.round)
-      ? 'real-or-ai/?round='+r.round : '#real-or-ai';
+      ? 'real-or-ai/?round='+r.round : 'real-or-ai/';
     pose=r.won?'excited':'curious';
   }else if(id==='racing'&&count(r.gates)&&count(r.gen)&&typeof r.alive==='boolean'){
     title='Neural Racing';accent='#d4b1ff';tint='#7342e3';
@@ -35,7 +36,17 @@ export function cardData(r) {
     detail='Gen '+r.gen+'  ·  '+(r.sensor?'One sensor off':'S-curves')+'  ·  '+(r.alive?'Survived':'Crashed');
     lesson=r.sensor?['One missing sensor can change','how the driver takes a turn.']:['An AI trained on an oval still','needs a test on unfamiliar curves.'];
     question='Can your AI survive the bends?';
-    path='#mission=racing';pose=r.alive?'excited':'friendly-wave';
+    path='games/neural-racing/';pose=r.alive?'excited':'friendly-wave';
+  }else if(typeof id==='string'&&Object.hasOwn(MISSION_PATHS,id)&&id!=='loophole'&&id!=='racing'&&typeof r.summary==='string'&&r.summary.trim()){
+    title=typeof r.title==='string'&&r.title.trim()?r.title.trim():'AI Mission';
+    accent='#58e6ff';tint='#1d4ed8';
+    score=typeof r.score==='string'&&r.score.trim()?r.score.trim():'DONE';unit='';
+    badge=typeof r.badge==='string'&&r.badge.trim()?r.badge.trim():'Mission explorer';
+    detail=r.summary.replace(/\s+/g,' ').trim().slice(0,90);
+    lesson=['Interactive AI experiments build intuition','faster than memorizing definitions.'];
+    question=typeof r.question==='string'&&r.question.trim()?r.question.trim():'Can you beat this run?';
+    path=MISSION_PATHS[id].slice(1);
+    pose='excited';
   }else throw Error('Incomplete result');
   const text=title+' · '+badge+'\n'+score+(unit?' '+unit:'')+' · '+detail+'\n'+lesson.join(' ')+'\n\n'+question;
   return {id,title,accent,tint,badge,score,unit,detail,lesson,question,pose,text,url:brand+path};

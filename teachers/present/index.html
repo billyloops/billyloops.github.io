@@ -6,35 +6,55 @@
   <title>Classroom projector · Billy Loops</title>
   <meta name="robots" content="noindex">
   <link rel="stylesheet" href="/assets/base.css?v=ux1">
-  <link rel="stylesheet" href="/teachers/classroom.css?v=1">
-  <link rel="stylesheet" href="/teachers/present/project.css?v=1">
-  <script type="module" src="/teachers/present/project.js?v=2"></script>
+  <link rel="stylesheet" href="/teachers/classroom.css?v=3">
+  <link rel="stylesheet" href="/teachers/present/project.css?v=2">
+  <script type="module" src="/teachers/present/project.js?v=3"></script>
 </head>
 <body>
   <header class="bar">
     <img src="/assets/billy-loops.svg" alt="Billy Loops" width="142" height="25">
-    <button id="screen" hidden>Full screen</button>
+    <div class="projector-tools" role="group" aria-label="Display controls">
+      <button type="button" id="scaleToggle" aria-pressed="false" title="Boost font size for large classrooms (L)">Large text</button>
+      <button type="button" id="nextBell" hidden title="Switch to the next bell-ringer question">Next question</button>
+      <button type="button" id="screen" hidden title="Toggle full screen (F)">Full screen</button>
+    </div>
     <a id="exit" href="/teachers/">Exit activity</a>
   </header>
   <main>
     <div id="loading" role="status">Opening the activity…</div>
     <noscript><p>Projector mode needs JavaScript. <a href="/teachers/student-pack.pdf">Open the printable student sheets</a>.</p></noscript>
     <div id="activity" hidden>
-      <div class="progress"><span class="tag" id="stage"></span><span id="count"></span></div>
+      <div class="progress">
+        <span class="tag" id="stage"></span>
+        <span id="standardTag" class="standard-pill"></span>
+        <span id="count"></span>
+      </div>
       <h1 id="title" tabindex="-1"></h1>
       <div id="content"></div>
+      <div id="tallyBar" class="tally-bar" role="group" aria-label="Optional offline hand-raise tally" hidden>
+        <span class="tally-label">Hand-raise count:</span>
+        <button type="button" data-vote="0" class="tally-btn">A: <b>0</b></button>
+        <button type="button" data-vote="1" class="tally-btn">B: <b>0</b></button>
+        <button type="button" data-vote="2" class="tally-btn">C: <b>0</b></button>
+        <button type="button" id="clearTally" class="tally-clear" aria-label="Clear hand-raise count">Clear</button>
+      </div>
     </div>
   </main>
   <nav id="controls" class="bar" aria-label="Presentation controls" hidden>
     <div class="timer">
       <span id="time" role="timer" aria-label="Time left">1:00</span>
-      <button id="start">Start timer</button>
-      <button id="reset" aria-label="Reset timer" title="Reset timer">↺</button>
+      <div class="timer-presets" role="group" aria-label="Timer length">
+        <button type="button" data-mins="1" aria-pressed="true">1m</button>
+        <button type="button" data-mins="2" aria-pressed="false">2m</button>
+        <button type="button" data-mins="3" aria-pressed="false">3m</button>
+      </div>
+      <button type="button" id="start">Start timer</button>
+      <button type="button" id="reset" aria-label="Reset timer" title="Reset timer">↺</button>
       <span id="done" role="status"></span>
     </div>
     <div class="move">
-      <button id="back" class="secondary">Back</button>
-      <button id="next" class="primary"></button>
+      <button type="button" id="back" class="secondary">Back</button>
+      <button type="button" id="next" class="primary"></button>
     </div>
   </nav>
 </body>
