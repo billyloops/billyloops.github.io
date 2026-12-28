@@ -138,3 +138,28 @@ export function shareNews(edition, score) {
   return 'I scored ' + score + '/2 on Play the News at Billy Loops · ' + edition.date +
     '. Can you spot the evidence? https://billyloops.com/play-the-news/?edition=' + edition.date;
 }
+
+// Store the actual rounds so that changing the generator never changes old answers.
+export function validSnapshot(game, date) {
+  return game?.date === date && typeof game.bus === 'boolean' &&
+    !!text(game.headline, 140) && !!text(game.summary, 340) &&
+    !!game.source && sourceLink(game.source) === game.source &&
+    typeof game.limits === 'string' && Array.isArray(game.rounds) && game.rounds.length === 2 &&
+    game.rounds.every(row => [0, 1].includes(row?.correct) &&
+      Array.isArray(row.choices) && row.choices.length === 2 &&
+      [row.label, row.evidence, row.question, row.why, ...row.choices].every(s => text(s, 360)));
+}
+
+export async function loadEdition(date, read, today = new Date().toISOString().slice(0, 10)) {
+  if (date !== null) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || new Date(date).toISOString().slice(0, 10) !== date)
+      throw Error('Invalid edition');
+    // Today's share link also works while the archive is being published.
+    const snapshot = await read('/briefing/archive/' + date + '/edition.json').catch(() => null);
+    if (validSnapshot(snapshot?.game, date))
+      return { game: snapshot.game, practice: date !== today, archived: true };
+  }
+  const game = newsEdition(await read('/assets/daily_loop.json'));
+  if (!game || (date !== null && game.date !== date)) throw Error('Unavailable edition');
+  return { game, practice: date !== null && date !== today, archived: false };
+}
