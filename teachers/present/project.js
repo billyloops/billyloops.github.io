@@ -1,0 +1,162 @@
+// One shared screen. Students vote offline. Nothing is submitted or persisted.
+const by = id => document.getElementById(id);
+const stages = ['Read and vote', 'Compare with a partner', 'Check the evidence', 'Exit ticket', 'Compare your reasoning'];
+const actions = ['Discuss in pairs', 'Reveal answer', 'Try a new case', 'Show sample answer', 'Restart activity'];
+const id = new URLSearchParams(location.search).get('activity');
+let activity, step = 0, timer, deadline, remaining = 60_000;
+
+function element(tag, text) {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  return node;
+}
+
+function card(label, ...blocks) {
+  const section = document.createElement('section');
+  section.append(element('h2', label), ...blocks.map(b => typeof b === 'string' ? element('p', b) : b));
+  return section;
+}
+
+function prompt(text) {
+  const note = element('p', text);
+  note.className = 'prompt';
+  return note;
+}
+
+function sourceCard() {
+  const source = card(activity.sourceTitle, activity.source, activity.claim);
+  if (id === 'caption') {
+    const image = document.createElement('img');
+    image.alt = 'Orange tabby';
+    image.src = '/assets/challenges/rounds/cat-7017fee9f7.webp';
+    source.querySelector('p').prepend(image);
+  }
+  return source;
+}
+
+function render(focus = true) {
+  resetTimer();
+  const a = activity;
+  by('stage').textContent = stages[step];
+  by('count').textContent = 'Step ' + (step+1) + ' of ' + stages.length;
+  by('title').textContent = step < 3 ? a.title : step === 3 ? 'Try a new case' : 'How did you decide?';
+  const content = by('content');
+  content.dataset.step = step;
+  // Build only the current step. Hidden answers never enter the reading order.
+  if (step === 0) {
+    const options = document.createElement('ol');
+    a.options.forEach((text,i) => {
+      const item = document.createElement('li');
+      item.append(element('b', 'ABC'[i]), text);
+      options.append(item);
+    });
+    content.replaceChildren(sourceCard(), card(a.question, options),
+      prompt('Fictional scenario · Choose A, B or C on your own. Be ready to explain your choice.'));
+  } else if (step === 1) {
+    content.replaceChildren(sourceCard(), card('Work together', a.task),
+      prompt('Take turns. Each partner should point to one detail that supports their answer.'));
+  } else if (step === 2) {
+    content.replaceChildren(card('Answer ' + 'ABC'[a.answer], a.options[a.answer], a.explanation),
+      card('One possible response', a.model), prompt(a.discussion));
+  } else if (step === 3) {
+    const ticket = card('Write your own answer', a.exit);
+    ticket.className = 'wide';
+    content.replaceChildren(ticket, prompt('Include one detail that supports your reasoning.'));
+  } else {
+    content.replaceChildren(card('The new case', a.exit), card('One possible response', a.solution),
+      prompt('Compare with your answer. Which detail mattered most?'));
+  }
+  by('back').disabled = step === 0;
+  by('next').textContent = actions[step];
+  if (focus) {
+    by('title').focus({preventScroll:true});
+    window.scrollTo(0,0);
+  }
+}
+
+function timeText() {
+  const seconds = Math.ceil(remaining / 1000);
+  by('time').textContent = Math.floor(seconds/60) + ':' + String(seconds%60).padStart(2,'0');
+}
+
+function pause() {
+  clearInterval(timer);
+  timer = undefined;
+  by('start').textContent = remaining ? 'Resume' : 'Start again';
+}
+
+function tick() {
+  remaining = Math.max(0,deadline - performance.now());
+  timeText();
+  if (!remaining) {
+    pause();
+    by('done').textContent = 'Time’s up';
+  }
+}
+
+function resetTimer() {
+  pause();
+  remaining = 60_000;
+  by('done').textContent = '';
+  by('start').textContent = 'Start timer';
+  timeText();
+}
+
+by('start').onclick = () => {
+  if (timer) {
+    tick();
+    pause();
+    return;
+  }
+  if (!remaining) resetTimer();
+  deadline = performance.now() + remaining;
+  by('start').textContent = 'Pause';
+  timer = setInterval(tick,200);
+};
+by('reset').onclick = resetTimer;
+by('next').onclick = e => {
+  if (e.detail > 1) return;
+  step = (step+1) % stages.length;
+  render();
+};
+by('back').onclick = () => {
+  step = Math.max(0,step-1);
+  render();
+};
+const screenButton = by('screen');
+if (document.fullscreenEnabled) {
+  screenButton.hidden = false;
+  screenButton.onclick = async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen();
+    } catch { screenButton.hidden = true; }
+  };
+  document.addEventListener('fullscreenchange', () => {
+    screenButton.textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen';
+  });
+}
+// Reopening from browser history should start with a question for the next class.
+window.addEventListener('pagehide', () => {
+  if (activity) { step = 0; render(false); }
+});
+
+async function load() {
+  try {
+    const response = await fetch('/teachers/activities.json?v=1');
+    if (!response.ok) throw Error();
+    const lessons = await response.json();
+    if (!Object.hasOwn(lessons, id)) throw Error();
+    activity = lessons[id];
+    document.title = activity.title + ' · Billy Loops';
+    by('exit').href = '/teachers/#' + id;
+    render(false);
+    by('loading').hidden = true;
+    by('activity').hidden = by('controls').hidden = false;
+  } catch {
+    const pdf = element('a', 'Open the printable student sheets');
+    pdf.href = '/teachers/student-pack.pdf';
+    by('loading').replaceChildren('This activity could not open. Choose an activity on the teacher page or use paper. ',pdf);
+  }
+}
+load();
