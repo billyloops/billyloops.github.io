@@ -100,6 +100,9 @@ export class WingmanAudio {
     this.windNorm = 0;
     this.lowConfidence = false;
     this.lastOodChirpTime = 0;
+    this.xrayActive = false;
+    this.lastHeartbeatTime = 0;
+    this.stemLevels = { pad: 0.85, bass: 0, arp: 0.35, drums: 0 };
 
     // Google Lyria 4 dual-track state
     this.lyriaCruiseReady = false;
@@ -137,6 +140,20 @@ export class WingmanAudio {
       const ctx = new AC();
       this.ctx = ctx;
 
+      // Orient 3D Binaural HRTF Listener at player cockpit looking down-canyon (-Z in Web Audio = forward)
+      if (ctx.listener) {
+        if (ctx.listener.forwardX) {
+          ctx.listener.forwardX.value = 0;
+          ctx.listener.forwardY.value = 0;
+          ctx.listener.forwardZ.value = -1;
+          ctx.listener.upX.value = 0;
+          ctx.listener.upY.value = 1;
+          ctx.listener.upZ.value = 0;
+        } else if (ctx.listener.setOrientation) {
+          ctx.listener.setOrientation(0, 0, -1, 0, 1, 0);
+        }
+      }
+
       // Master bus with smooth DynamicsCompressor glue so mix stays punchy & clean
       this.compressor = ctx.createDynamicsCompressor();
       this.compressor.threshold.value = -14;
@@ -165,6 +182,23 @@ export class WingmanAudio {
       this.musicDuckGain.connect(this.musicBus);
       this.musicBus.connect(this.musicFilter);
       this.musicFilter.connect(this.compressor);
+
+      // 4-Stem Adaptive Vertical Remix Sub-Buses (Pad, Sidechain Bass, Neural Arp, Overdrive Drums)
+      this.stemPadGain = ctx.createGain();
+      this.stemPadGain.gain.value = 0.88;
+      this.stemPadGain.connect(this.musicDuckGain);
+
+      this.stemBassGain = ctx.createGain();
+      this.stemBassGain.gain.value = 0.0;
+      this.stemBassGain.connect(this.musicDuckGain);
+
+      this.stemArpGain = ctx.createGain();
+      this.stemArpGain.gain.value = 0.40;
+      this.stemArpGain.connect(this.musicDuckGain);
+
+      this.stemDrumsGain = ctx.createGain();
+      this.stemDrumsGain.gain.value = 0.0;
+      this.stemDrumsGain.connect(this.musicDuckGain);
 
       // SFX sub-mix bus
       this.sfxBus = ctx.createGain();
@@ -284,7 +318,7 @@ export class WingmanAudio {
       this.jetWashGain.connect(this.sfxBus);
       this.jetWashSrc.start();
 
-      // ---- 3D SPATIALIZED AI WINGMAN DOPPLER FLYBY LAYER ----
+      // ---- 3D BINAURAL HRTF SPATIALIZED AI WINGMAN DOPPLER FLYBY LAYER ----
       this.aiJetOsc = ctx.createOscillator();
       this.aiJetOsc.type = 'sawtooth';
       this.aiJetOsc.frequency.value = 108;
@@ -297,7 +331,7 @@ export class WingmanAudio {
       this.aiJetWhine.frequency.value = 540;
       this.aiJetWhineGain = ctx.createGain();
       this.aiJetWhineGain.gain.value = 0.22;
-      this.aiPanner = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+      this.aiPanner = this._create3DPanner(ctx, 5.5);
       this.aiJetGain = ctx.createGain();
       this.aiJetGain.gain.value = 0;
       this.aiJetOsc.connect(this.aiJetFilter);
@@ -313,6 +347,52 @@ export class WingmanAudio {
       this.aiJetGain.connect(this.sfxBus);
       this.aiJetOsc.start();
       this.aiJetWhine.start();
+
+      // ---- 3D BINAURAL HRTF UPCOMING ENERGY GATE HARMONIC BEACON ----
+      this.gateBeaconOscA = ctx.createOscillator();
+      this.gateBeaconOscA.type = 'sine';
+      this.gateBeaconOscA.frequency.value = MIDI_HZ(62); // D4
+      this.gateBeaconOscB = ctx.createOscillator();
+      this.gateBeaconOscB.type = 'triangle';
+      this.gateBeaconOscB.frequency.value = MIDI_HZ(69); // A4 fifth shimmer
+      this.gateBeaconFilter = ctx.createBiquadFilter();
+      this.gateBeaconFilter.type = 'lowpass';
+      this.gateBeaconFilter.frequency.value = 1450;
+      this.gatePanner = this._create3DPanner(ctx, 6.5);
+      this.gateBeaconGain = ctx.createGain();
+      this.gateBeaconGain.gain.value = 0;
+      this.gateBeaconOscA.connect(this.gateBeaconFilter);
+      this.gateBeaconOscB.connect(this.gateBeaconFilter);
+      if (this.gatePanner) {
+        this.gateBeaconFilter.connect(this.gatePanner);
+        this.gatePanner.connect(this.gateBeaconGain);
+      } else {
+        this.gateBeaconFilter.connect(this.gateBeaconGain);
+      }
+      this.gateBeaconGain.connect(this.sfxBus);
+      this.gateBeaconOscA.start();
+      this.gateBeaconOscB.start();
+
+      // ---- 3D BINAURAL HRTF HAZARD PYLON PROXIMITY PULSE ----
+      this.hazardOsc = ctx.createOscillator();
+      this.hazardOsc.type = 'sawtooth';
+      this.hazardOsc.frequency.value = 92;
+      this.hazardFilter = ctx.createBiquadFilter();
+      this.hazardFilter.type = 'bandpass';
+      this.hazardFilter.frequency.value = 260;
+      this.hazardFilter.Q.value = 2.4;
+      this.hazardPanner = this._create3DPanner(ctx, 4.5);
+      this.hazardGain = ctx.createGain();
+      this.hazardGain.gain.value = 0;
+      this.hazardOsc.connect(this.hazardFilter);
+      if (this.hazardPanner) {
+        this.hazardFilter.connect(this.hazardPanner);
+        this.hazardPanner.connect(this.hazardGain);
+      } else {
+        this.hazardFilter.connect(this.hazardGain);
+      }
+      this.hazardGain.connect(this.sfxBus);
+      this.hazardOsc.start();
 
       // ---- LOW-ALTITUDE OCEAN-SKIM WATER SPRAY SWOOSH ----
       this.skimSrc = ctx.createBufferSource();
@@ -402,6 +482,81 @@ export class WingmanAudio {
 
   setStageMode(mode) {
     this.stageMode = mode || 'title';
+  }
+
+  _create3DPanner(ctx, refDistance = 5.5) {
+    if (ctx.createPanner) {
+      const p = ctx.createPanner();
+      p.panningModel = 'HRTF';
+      p.distanceModel = 'inverse';
+      p.refDistance = refDistance;
+      p.maxDistance = 120;
+      p.rolloffFactor = 1.05;
+      p._is3D = true;
+      return p;
+    }
+    if (ctx.createStereoPanner) {
+      const sp = ctx.createStereoPanner();
+      sp._is3D = false;
+      return sp;
+    }
+    return null;
+  }
+
+  _set3DPos(panner, dx, dy, dz, t) {
+    if (!panner) return;
+    // Canyon coords: +X = screen-left, +Y = up, +Z = forward down-canyon
+    // Web Audio HRTF coords: +X = right ear, +Y = up, -Z = forward
+    const hx = -dx;
+    const hy = dy;
+    const hz = -dz;
+    if (panner._is3D) {
+      if (panner.positionX) {
+        panner.positionX.setTargetAtTime(hx, t, 0.05);
+        panner.positionY.setTargetAtTime(hy, t, 0.05);
+        panner.positionZ.setTargetAtTime(hz, t, 0.05);
+      } else if (panner.setPosition) {
+        panner.setPosition(hx, hy, hz);
+      }
+    } else if (panner.pan) {
+      const pan = Math.max(-0.92, Math.min(0.92, hx / 8.0));
+      panner.pan.setTargetAtTime(pan, t, 0.06);
+    }
+  }
+
+  getStemLevels() {
+    return { ...this.stemLevels };
+  }
+
+  setXrayMode(active, silent = false) {
+    const next = Boolean(active);
+    if (this.xrayActive === next) return;
+    this.xrayActive = next;
+    if (!this.unlocked || !this.ctx) return;
+    const t = this.ctx.currentTime;
+    if (next) {
+      this.musicFilter?.frequency.setTargetAtTime(340, t, 0.09);
+      if (!silent) this.playXraySweep(true);
+    } else {
+      this.musicFilter?.frequency.setTargetAtTime(this.lyriaActive ? 14000 : 3800, t, 0.11);
+      if (!silent) this.playXraySweep(false);
+    }
+  }
+
+  playXraySweep(entering = true) {
+    if (this.sfxMuted || !this.unlocked || !this.ctx) return;
+    const t = this.ctx.currentTime;
+    // Time-dilation sub-warp sweep + crystalline neural chime
+    this._tone(entering ? 380 : 68, 0.28, 'sine', 0.24, 0, entering ? 54 : 440);
+    this._tone(entering ? 1320 : 880, 0.18, 'triangle', 0.075, 0.03, entering ? 660 : 1760, true);
+  }
+
+  playHeartbeatPulse() {
+    if (this.sfxMuted || !this.unlocked || !this.ctx) return;
+    // Tactile lub-dub 54 Hz sub-bass heartbeat + delicate 1760 Hz synapse tick
+    this._tone(58, 0.11, 'sine', 0.20, 0, 38);
+    this._tone(52, 0.13, 'sine', 0.14, 0.14, 34);
+    this._tone(1760, 0.045, 'sine', 0.025, 0.02, 1320, true);
   }
 
   setSfxMuted(muted) {
@@ -525,17 +680,36 @@ export class WingmanAudio {
     }
     this.wasBoosting = this.boosting;
 
-    // Crossfade Google Lyria 4 Cruise <-> Race studio stems smoothly (~1s)
     const wantRace = this.stageMode === 'race' && this.lyriaRaceReady;
     const isCalm = this.stageMode === 'title' || this.stageMode === 'paused';
+    const isDriving = !isCalm;
+    const spdNorm = Math.max(0.2, Math.min(1.4, speedRatio || 0.6));
+
+    // Update 4-Stem Vertical Remix Gain Architecture (Pad, Bass, Neural Arp, Drums)
+    const padLvl = isCalm ? 0.84 : 0.96;
+    const bassLvl = isCalm ? 0.0 : this.stageMode === 'teach' ? 0.78 : 0.96;
+    const arpLvl = isCalm ? 0.34 : Math.min(1.0, 0.55 + spdNorm * 0.28 + (1 - aiConfidence) * 0.22);
+    const drumsLvl = isCalm ? 0.0 : this.stageMode === 'race' || this.boosting ? 1.0 : 0.76;
+    this.stemLevels = { pad: padLvl, bass: bassLvl, arp: arpLvl, drums: drumsLvl };
+    this.stemPadGain?.gain.setTargetAtTime(padLvl, t, 0.16);
+    this.stemBassGain?.gain.setTargetAtTime(bassLvl, t, 0.16);
+    this.stemArpGain?.gain.setTargetAtTime(arpLvl, t, 0.16);
+    this.stemDrumsGain?.gain.setTargetAtTime(drumsLvl, t, 0.16);
+
     const cruiseTarget = this.lyriaCruiseReady ? (wantRace ? 0.0 : isCalm ? 0.66 : 0.90) : 0.0;
     const raceTarget = wantRace ? 0.94 : 0.0;
     this.cruiseGain?.gain.setTargetAtTime(cruiseTarget, t, 0.36);
     this.raceGain?.gain.setTargetAtTime(raceTarget, t, 0.36);
 
-    // Adaptive Music Filter Sweep (crystal clear for Lyria 4 studio tracks, warmer for procedural fallback)
+    // Adaptive Music Filter Sweep (submerged 340 Hz sub-bass during Bullet-Time Neural X-Ray!)
     let targetCut;
-    if (this.lyriaActive) {
+    if (this.xrayActive && isDriving) {
+      targetCut = 340;
+      if (t - this.lastHeartbeatTime > 0.72) {
+        this.lastHeartbeatTime = t;
+        this.playHeartbeatPulse();
+      }
+    } else if (this.lyriaActive) {
       if (isCalm) targetCut = 3800;
       else if (this.stageMode === 'race') targetCut = 18500;
       else targetCut = 12800;
@@ -544,13 +718,15 @@ export class WingmanAudio {
       targetCut = isCalm ? 1050 : this.stageMode === 'race' ? 5200 : 3200;
       if (this.boosting) targetCut += 2800;
     }
-    this.musicFilter?.frequency.setTargetAtTime(targetCut, t, 0.14);
+    this.musicFilter?.frequency.setTargetAtTime(targetCut, t, 0.12);
 
     if (this.sfxMuted || !active) {
       this.jetSubGain?.gain.setTargetAtTime(0, t, 0.07);
       this.jetWhineGain?.gain.setTargetAtTime(0, t, 0.07);
       this.jetWashGain?.gain.setTargetAtTime(0, t, 0.07);
       this.aiJetGain?.gain.setTargetAtTime(0, t, 0.07);
+      this.gateBeaconGain?.gain.setTargetAtTime(0, t, 0.07);
+      this.hazardGain?.gain.setTargetAtTime(0, t, 0.07);
       this.skimGain?.gain.setTargetAtTime(0, t, 0.07);
       this.windGain?.gain.setTargetAtTime(0, t, 0.07);
       return;
@@ -570,22 +746,43 @@ export class WingmanAudio {
     this.jetWashFilter.frequency.setTargetAtTime(500 + spd * 620 + gMag * 280 + (this.boosting ? 650 : 0), t, 0.06);
     this.jetWashGain.gain.setTargetAtTime((this.boosting ? 0.22 : 0.095) + gMag * 0.045, t, 0.07);
 
-    // 3D Spatialized AI Wingman Doppler Flyby (screen-left = +X -> -pan, screen-right = -X -> +pan)
+    // 3D Binaural HRTF AI Wingman Doppler Flyby
     const aiRel = telemetry?.aiRel;
     if (aiRel && this.aiJetGain) {
-      const dist = Math.hypot(aiRel.dx, aiRel.dz);
-      const prox = Math.max(0, Math.min(1, 1 / (1 + dist * 0.14)));
-      const pan = Math.max(-0.92, Math.min(0.92, -aiRel.dx / 8.0));
+      const dy = aiRel.dy || 0;
+      const dist = Math.hypot(aiRel.dx, dy, aiRel.dz);
+      const prox = Math.max(0, Math.min(1, 1 / (1 + dist * 0.11)));
       const doppler = 1 + Math.max(-0.18, Math.min(0.22, -(aiRel.dvz || 0) * Math.sign(aiRel.dz || 1) * 0.005));
-      if (this.aiPanner) this.aiPanner.pan.setTargetAtTime(pan, t, 0.06);
+      this._set3DPos(this.aiPanner, aiRel.dx, dy, aiRel.dz, t);
       this.aiJetOsc.frequency.setTargetAtTime(106 * doppler, t, 0.06);
       this.aiJetWhine.frequency.setTargetAtTime(540 * doppler, t, 0.06);
-      this.aiJetFilter.frequency.setTargetAtTime(280 + prox * 520, t, 0.07);
-      // Audible warm twin-jet hum when flying wingtip-to-wingtip or screaming past in Race
-      const aiVol = (this.stageMode === 'race' ? 0.11 : 0.055) * prox;
+      this.aiJetFilter.frequency.setTargetAtTime(280 + prox * 540, t, 0.07);
+      const aiVol = (this.stageMode === 'race' ? 0.15 : 0.075);
       this.aiJetGain.gain.setTargetAtTime(aiVol, t, 0.08);
     } else if (this.aiJetGain) {
       this.aiJetGain.gain.setTargetAtTime(0, t, 0.08);
+    }
+
+    // 3D Binaural HRTF Upcoming Energy Gate Harmonic Beacon
+    const gateRel = telemetry?.gateRel;
+    if (gateRel && this.gateBeaconGain && gateRel.dz > -2 && gateRel.dz < 48) {
+      this._set3DPos(this.gatePanner, gateRel.dx, gateRel.dy || 0, gateRel.dz, t);
+      const gProx = Math.max(0, 1 - Math.max(0, gateRel.dz) / 48);
+      this.gateBeaconFilter.frequency.setTargetAtTime(900 + gProx * 1200, t, 0.06);
+      this.gateBeaconGain.gain.setTargetAtTime(gProx * 0.065, t, 0.07);
+    } else if (this.gateBeaconGain) {
+      this.gateBeaconGain.gain.setTargetAtTime(0, t, 0.08);
+    }
+
+    // 3D Binaural HRTF Hazard Pylon Proximity Warning Hum
+    const hazRel = telemetry?.hazardRel;
+    if (hazRel && this.hazardGain && hazRel.dz > -2 && hazRel.dz < 30) {
+      this._set3DPos(this.hazardPanner, hazRel.dx, hazRel.dy || 0, hazRel.dz, t);
+      const hProx = Math.max(0, 1 - Math.max(0, hazRel.dz) / 30);
+      this.hazardFilter.frequency.setTargetAtTime(220 + hProx * 380 + Math.sin(t * 14) * 45, t, 0.05);
+      this.hazardGain.gain.setTargetAtTime(hProx * 0.085, t, 0.06);
+    } else if (this.hazardGain) {
+      this.hazardGain.gain.setTargetAtTime(0, t, 0.08);
     }
 
     // Low-Altitude Ocean-Skim Water Spray Swoosh (swells when skimming < 3.6m above ocean!)
@@ -698,7 +895,7 @@ export class WingmanAudio {
     g.gain.setValueAtTime(vol, t);
     g.gain.exponentialRampToValueAtTime(0.0001, t + 0.24);
     osc.connect(g);
-    g.connect(this.musicDuckGain);
+    g.connect(this.stemDrumsGain || this.musicDuckGain);
     osc.start(t);
     osc.stop(t + 0.25);
   }
@@ -716,7 +913,7 @@ export class WingmanAudio {
     g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
     src.connect(bp);
     bp.connect(g);
-    g.connect(this.musicDuckGain);
+    g.connect(this.stemDrumsGain || this.musicDuckGain);
     g.connect(this.reverbSend);
     src.start(t, Math.random() * 0.5, 0.2);
 
@@ -728,7 +925,7 @@ export class WingmanAudio {
     bg.gain.setValueAtTime(vol * 0.55, t);
     bg.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
     body.connect(bg);
-    bg.connect(this.musicDuckGain);
+    bg.connect(this.stemDrumsGain || this.musicDuckGain);
     body.start(t);
     body.stop(t + 0.10);
   }
@@ -744,7 +941,7 @@ export class WingmanAudio {
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     src.connect(hp);
     hp.connect(g);
-    g.connect(this.musicDuckGain);
+    g.connect(this.stemDrumsGain || this.musicDuckGain);
     src.start(t, Math.random() * 0.8, dur + 0.01);
   }
 
@@ -763,7 +960,7 @@ export class WingmanAudio {
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     osc.connect(lpf);
     lpf.connect(g);
-    g.connect(this.musicDuckGain);
+    g.connect(this.stemBassGain || this.musicDuckGain);
     osc.start(t);
     osc.stop(t + dur + 0.02);
   }
@@ -778,7 +975,7 @@ export class WingmanAudio {
     g.gain.setValueAtTime(vol * 0.85, t + dur - 0.45);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     lpf.connect(g);
-    g.connect(this.musicDuckGain);
+    g.connect(this.stemPadGain || this.musicDuckGain);
     g.connect(this.reverbSend);
 
     for (const m of midis) {
@@ -803,7 +1000,7 @@ export class WingmanAudio {
     g.gain.linearRampToValueAtTime(vol, t + 0.01);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     osc.connect(g);
-    g.connect(this.musicDuckGain);
+    g.connect(this.stemArpGain || this.musicDuckGain);
     g.connect(this.delaySend);
     osc.start(t);
     osc.stop(t + dur + 0.02);
@@ -819,7 +1016,7 @@ export class WingmanAudio {
     g.gain.linearRampToValueAtTime(vol, t + 0.015);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     lpf.connect(g);
-    g.connect(this.musicDuckGain);
+    g.connect(this.stemArpGain || this.musicDuckGain);
     g.connect(this.delaySend);
     g.connect(this.reverbSend);
 
