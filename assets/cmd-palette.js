@@ -50,6 +50,7 @@ export function initPalette({playEffect,openStats,visibility,openLab,openArchive
         {group:'Explore',label:"Jump to Today's Loop Dock · Daily News & Jargon",tone:'signal',mark:'◈',run:()=>explore(()=>jumpSection('selector-dock'))},
         {group:'Explore',label:'Jump to Frontier Models Daily · Big 6 AI Labs',tone:'llm',mark:'◉',run:()=>explore(()=>jumpSection('frontier-models'))},
         {group:'Explore',label:'Play Wingman AI · 3D drone racing',tone:'swarm',mark:'★',run:()=>explore(()=>location.assign('games/wingman/'))},
+        {group:'Explore',label:'Open Glass-Box AI Agent Lab · Prompt Surgery',tone:'llm',mark:'◈',run:()=>explore(()=>location.assign('/agent-lab/'))},
         {group:'Explore',label:'AI Challenge Trail · Can I trust this?',tone:'signal',mark:'✧',run:()=>explore(()=>jumpSection('trust-trail'))},
         {group:'Explore',label:'Jump to Echo Tide · 3D Arctic Arcade',tone:'swarm',mark:'★',run:()=>explore(()=>jumpSection('echoHeading'))},
         {group:'Explore',label:'Jump to Visual Playbooks · Use It & Stay Safe',tone:'slam',mark:'▤',run:()=>explore(()=>jumpSection('playbooks'))},
