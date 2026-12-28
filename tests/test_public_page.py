@@ -51,7 +51,7 @@ class PublicPageTests(unittest.TestCase):
         self.assertEqual([a["href"] for t, a in game.tags if t == "link" and a.get("rel") == "canonical"], [wingman])
         paths = ["real-or-ai", "hallucination-hunter", "practice", "spot-the-scam", "briefing", "play-the-news", "teachers"]
         directories = ["games", "teachers/check-ai-summaries", "teachers/photo-fact-checking",
-                       "teachers/poll-percentages", "teachers/test-ai-captions", "weekly"]
+                       "teachers/poll-percentages", "teachers/test-ai-captions", "weekly", "parents"]
         urls = [HOME + path + "/" for path in paths]
         new_urls = [HOME + path + "/" for path in directories]
         self.assertEqual([n.text for n in sitemap.findall(".//{*}loc")],
@@ -129,6 +129,34 @@ class PublicPageTests(unittest.TestCase):
                 self.assertEqual(target["@type"], kind)
                 self.assertIn(part["name"], [target["name"], target.get("alternateName")])
                 self.assertTrue(target["isAccessibleForFree"])
+
+    def test_parent_activities_are_linkable_and_private_without_scripts(self):
+        page = Page()
+        page.feed((ROOT / "parents/index.html").read_text(encoding="utf-8"))
+        self.assertTrue(any(t == "a" and a.get("href") == "/parents/" for t, a in self.page.tags))
+        anchors = {a["id"] for _, a in page.tags if "id" in a}
+        links = {a["href"] for t, a in page.tags if t == "a"}
+        self.assertIn("#agreement", links)
+        self.assertLessEqual({link[1:] for link in links if link.startswith("#")}, anchors)
+        activities = [a for t, a in page.tags if t == "article"]
+        self.assertEqual(len(activities), 4)
+        for activity in activities:
+            self.assertIn("#" + activity["id"], links)
+            self.assertNotIn("hidden", activity)
+            self.assertIn(activity["aria-labelledby"], anchors)
+        choices = [a for t, a in page.tags if t == "details" and "name" in a]
+        groups = {a["name"] for a in choices}
+        self.assertEqual(len(groups), len(activities))
+        for name in groups:
+            answers = [a for a in choices if a["name"] == name]
+            self.assertEqual(len(answers), 3)
+            self.assertEqual(sum("data-best" in a for a in answers), 1)
+        for tag, attrs in page.tags:
+            self.assertNotIn(tag, {"form", "input", "textarea", "iframe"})
+            if "src" in attrs:
+                self.assert_local_file(attrs["src"])
+        self.assertEqual([urlsplit(a["src"]).path for t, a in page.tags if t == "script" and "src" in a],
+                         ["/parents/guide.js"])
 
     def test_lesson_guides_match_projector_and_handouts(self):
         from scripts.classroom_guides import GUIDES, render
