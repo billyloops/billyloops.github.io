@@ -1,4 +1,4 @@
-import {games, labs, layouts, missions} from '../assets/engagement-schema.js';
+import {games, labs, layouts, missions, dailyGames, checks, resources} from '../assets/engagement-schema.js';
 
 // Retain the original event counters separately. Repeated attempts and views
 // cannot be used to reconstruct unique browser counts or same-game returns.
@@ -29,15 +29,28 @@ export async function gamesReport(db) {
   ).all();
   for (const {day,code,n} of results) dates.get(day)?.set(code,n);
   const days = Array.from(dates, ([day,values],i) => {
-    const count = action => layouts.reduce((n,w) => n+(values.get(w+'/'+action) ?? 0),0);
-    const results = {};
-    for (const id of Object.keys(games)) {
-      const prefix = id === 'news' ? 'news/' : 'games/'+id+'/';
-      results[id] = {players:count(prefix+'start'), finishes:count(prefix+'finish'),
-        next_day_returns:i<2 ? null : count(prefix+'return')};
+    function aggregate(widths) {
+      const count = action => widths.reduce((n,w) => n+(values.get(w+'/'+action) ?? 0),0);
+      const entries = (keys, value) => Object.fromEntries(keys.map(k => [k,value(k)]));
+      const results = entries(Object.keys(games), id => {
+        const prefix = id === 'news' ? 'news/' : 'games/'+id+'/';
+        return {players:count(prefix+'start'), finishes:count(prefix+'finish'),
+          next_day_returns:i<2 ? null : count(prefix+'return')};
+      });
+      const events = entries(Object.keys(activities), id => count(activities[id]));
+      // Return only named aggregates. Nine UTC dates remain open for seven local days.
+      const insights = {
+        first:count('daily/cohort/first'),
+        back:i < 9 ? null : count('daily/cohort/returned'),
+        resources:entries(resources, type => count('resources/'+type)),
+        checks:entries(dailyGames, id => ({
+          attempts:count('daily/'+id+'/check'),
+          ...entries(checks, result => count('checks/'+id+'/'+result)),
+        })),
+      };
+      return {games:results,events,insights};
     }
-    const events = Object.fromEntries(Object.entries(activities).map(([id,action])=>[id,count(action)]));
-    return {day,games:results,events};
+    return {day, ...aggregate(layouts), widths:Object.fromEntries(layouts.map(w=>[w,aggregate([w])]))};
   });
   return {updated:now.toISOString(),days};
 }

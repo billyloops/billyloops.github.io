@@ -17,6 +17,10 @@ node --test tests/*.test.mjs
 python -B -m unittest discover -s tests -p 'test_*.py'
 ```
 
+## Private reporting
+
+See the [dashboard guide](analytics/README.md#private-game-dashboard) for the owner key, opt-in controls, screen comparisons, return windows and how to interpret evidence and classroom counts.
+
 ## Daily challenge and briefing
 
 The homepage, `/real-or-ai/` and `/hallucination-hunter/` use the same controller in `assets/everyday-loop.js`. Keep the game control IDs in sync across the three HTML files. A daily attempt counts once per local calendar day when the explanation appears, regardless of the answer. Every seven consecutive days earns a medal for that streak. Practice never advances it.

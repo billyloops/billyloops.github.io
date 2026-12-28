@@ -1,11 +1,12 @@
 import { newsTracker } from './news-stats.js?v=games1';
-import { dailyTracker } from './daily-stats.js?v=week1';
-import { games, missions, encode, validCode, shareableCode } from './engagement-schema.js?v=games1';
+import { dailyTracker } from './daily-stats.js?v=insights1';
+import { games, missions, encode, validCode, shareableCode } from './engagement-schema.js?v=insights1';
 
 // Keep blank for a local-only build. Only the operator can configure a collector.
 const COLLECTOR = globalThis.location?.origin === 'https://billyloops.com'
   ? 'https://billyloops-counts.billy-loops.workers.dev/event' : '';
 const DATA = 'billyloops.activity.v1';
+const LEARNING = 'billyloops.learning.preference.v1';
 const PREF = 'billyloops.activity.preference.v1';
 const day = time => new Date(time).toISOString().slice(0, 10);
 const MAX_COUNT = 999999;
@@ -79,6 +80,7 @@ export function counter(env, url = COLLECTOR, { autoVisit = true } = {}) {
     if (setting === 'off') return 'off';
     return collector && setting === collector && !temporary ? 'share' : 'local';
   }
+  const learningEnabled = () => mode() === 'share' && read(LEARNING, '') === collector && !temporary;
   const changes = new Set();
   const notify = () => changes.forEach(f => f());
   function send(body) {
@@ -113,7 +115,7 @@ export function counter(env, url = COLLECTOR, { autoVisit = true } = {}) {
   }
   const layout = () => env.innerWidth <= 760 ? 'compact' : 'wide';
   const daily = dailyTracker(env, {read, write, mode, record, send, layout,
-    canShare: () => mode() === 'share' && !temporary,
+    learningEnabled, canShare: () => mode() === 'share' && !temporary,
   });
   const news = newsTracker(env, {read, write, mode, layout, record});
   // Keep just two UTC buckets per game on opted-in browsers. Replays do
@@ -136,6 +138,16 @@ export function counter(env, url = COLLECTOR, { autoVisit = true } = {}) {
   }
   if (autoVisit) record();
   return {
+    learningEnabled,
+    setLearning(enabled) {
+      write(LEARNING, enabled === true && mode() === 'share' ? collector : null);
+      daily.cancelRetries();
+      notify();
+    },
+    resource(type) {
+      const code = encode(layout(), 'resources', type);
+      if (code && learningEnabled()) send(code);
+    },
     noteGame,
     noteNews: news.note,
     noteDaily: daily.note,
@@ -151,12 +163,12 @@ export function counter(env, url = COLLECTOR, { autoVisit = true } = {}) {
     },
     onChange(fn) {
       changes.add(fn);
-      const changed = e => { if ([null,PREF,TRIAL_KEY].includes(e.key)) fn(e.key === PREF || e.key === null) };
+      const changed = e => { if ([null,PREF,LEARNING,TRIAL_KEY].includes(e.key)) fn(e.key === PREF || e.key === null) };
       env.addEventListener?.('storage', changed);
       return () => { changes.delete(fn);env.removeEventListener?.('storage',changed) };
     },
     track(event, id, detail) {
-      if(event === 'games' || event === 'news' || event === 'bottrial' || event === 'daily') return;
+      if(event === 'resources' || event === 'checks' || event === 'games' || event === 'news' || event === 'bottrial' || event === 'daily') return;
       const code = encode(layout(), event, id, detail);
       if (code && event !== 'visit') record(code);
       if (fromFeature && event === 'arcade' && id === fromFeature && detail === 'start') {
@@ -176,7 +188,7 @@ export function counter(env, url = COLLECTOR, { autoVisit = true } = {}) {
     setMode(next) {
       if (blocked() || !['off', 'local', 'share'].includes(next)) return;
       const before = mode();
-      if (before === 'share' && next !== 'share') { daily.reset(false); news.reset(false); resetGames(false); }
+      if (before === 'share' && next !== 'share') { write(LEARNING, null); daily.reset(false); news.reset(false); resetGames(false); }
       preference = next === 'share' && collector && !temporary ? collector : next === 'off' ? 'off' : '';
       write(PREF, preference);
       if (before === 'off' && next !== 'off') record();
@@ -185,6 +197,7 @@ export function counter(env, url = COLLECTOR, { autoVisit = true } = {}) {
     clear() {
       memory = {};
       write(DATA, null);
+      write(LEARNING, null);
       write(TRIAL_KEY, null);
       daily.reset(true);
       news.reset(true);
@@ -216,7 +229,7 @@ export function initEngagement({localOnly=false, autoVisit=true}={}) {
       }
     },
     async open(section, dailyContext) {
-      const { openStats } = await import('./engagement-view.js?v=games1');
+      const { openStats } = await import('./engagement-view.js?v=insights1');
       openStats(counts, section, dailyContext);
     },
   };

@@ -1,5 +1,6 @@
 import {summary} from './metrics.js';
-import {games, labs, series, compare, validGames, gamesCSV} from './games.js';
+import {games, labs, series, compare, validGames, gamesCSV} from './games.js?v=insights1';
+import {validInsights,widths,formats,unfinished,screenComparison,clicks,materials,recentReturns,funnel} from './insights.js?v=1';
 
 const endpoint = 'https://billyloops-counts.billy-loops.workers.dev/games-report';
 const by = id => document.getElementById(id);
@@ -12,7 +13,13 @@ const node = (tag, text) => {
   return el;
 };
 let report, key, request, timer, expires = 0;
-const period = () => report.days.slice(0, Number(by('period').value));
+const limit = () => Number(by('period').value);
+const width = () => by('width').value;
+const period = () => widths(report.days.slice(0,limit()),width());
+const openLabel = (plays,finishes) => {
+  const {open, rate} = unfinished(plays,finishes);
+  return open === null ? '—' : number(open)+(rate === null ? '' : ' · '+pct(rate));
+};
 const selection = () => series(period(), by('game').value);
 for (const [id,name] of Object.entries(games)) by('game').add(new Option(name,id));
 function chooseGame(id) {
@@ -43,7 +50,7 @@ function comparison(days, all) {
     }
     row.append(cell);
     const returns = days.length < 3 ? 'Pending' : number(g.returns);
-    for (const value of [number(g.plays),number(g.finishes),pct(g.completion),returns,pct(g.retention)]) {
+    for (const value of [number(g.plays),number(g.finishes),pct(g.completion),openLabel(g.plays,g.finishes),returns,pct(g.retention)]) {
       row.append(node('td',value));
     }
     by('ranking').append(row);
@@ -102,15 +109,100 @@ function chart(days) {
   target.append(svg);
 }
 
+function insights(game) {
+  const root = by('insights');
+  by('additional').replaceChildren();
+  root.replaceChildren();
+  by('jump').hidden = game !== 'all' || by('width').disabled;
+  if (by('width').disabled) {
+    root.append(node('p','Detailed metrics are temporarily unavailable. Showing all screens.'));
+    return;
+  }
+  const rows = period();
+  function panel(id, heading, description) {
+    const section = node('section','');
+    section.className = 'panel';
+    section.id = id;
+    section.append(node('h2',heading),node('p',description));
+    root.append(section);
+    return section;
+  }
+  function metric(box, label, value, detail) {
+    const item = node('div','');
+    item.append(node('span',label),node('strong',value),node('small',detail));
+    box.append(item);
+  }
+  const screens = panel('screens','Completion by screen size','Both widths for the selected game and dates. Compact means 760px or less.');
+  const bars = node('div','');
+  bars.className = 'split';
+  for (const group of screenComparison(report.days.slice(0,limit()), game)) {
+    const item = node('div','');
+    const label = node('div','');
+    label.className = 'line';
+    label.append(node('strong',formats[group.width]),node('b',pct(group.completion)));
+    item.append(label);
+    if (group.completion !== null) {
+      const bar = node('progress','');
+      bar.max = 100;
+      bar.value = group.completion;
+      bar.setAttribute('aria-label',formats[group.width]+' completion');
+      item.append(bar);
+    }
+    item.append(node('small',number(group.finishes)+' finishes / '+number(group.plays)+' player-days'));
+    bars.append(item);
+  }
+  screens.append(bars);
+  // Keep the ranking and chart near the top. Other panels follow the comparison.
+  if (game !== 'all') return;
+  const daily = panel('learning','Daily challenges','From a playable view to an answer and an optional evidence check. Practice is excluded.');
+  const r = recentReturns(widths(report.days,width()),limit());
+  const grid = node('div','');
+  grid.className = 'figures';
+  const dailyGames = ['photo','claim'].map(id=>funnel(rows,id));
+  const total = field => dailyGames.reduce((n,g)=>n+g[field],0);
+  const ratio = (n,d) => number(n)+' / '+number(d);
+  metric(grid,'Daily answers',number(total('answers')),number(total('views'))+' playable views');
+  metric(grid,'Evidence checks',number(total('checks')),'First attempts');
+  metric(grid,'Seven-day return',pct(r.rate),r.first ? ratio(r.back,r.first)+' eligible finishes' : 'No eligible finishes yet');
+  daily.append(grid);
+  daily.append(node('p',(r.from ? 'Return start dates · '+short(r.from)+' – '+short(r.to)+'. ' : '')+
+    number(r.pending)+' first finishes still pending. Returns count another daily finish within seven local days.'));
+  const split = node('div','');
+  split.className = 'split';
+  for (const [i,item] of dailyGames.entries()) {
+    const box = node('div','');
+    box.append(node('h3',i ? games.claim : games.photo));
+    const pair = (label,value) => {
+      const line = node('div','');
+      line.className = 'line stat';
+      line.append(node('span',label),node('strong',value));
+      box.append(line);
+    };
+    pair('Answers / views', ratio(item.answers,item.views)+' · '+pct(item.completion));
+    pair('Evidence checks',number(item.checks));
+    pair('First try correct', ratio(item.right,item.measured)+' · '+pct(item.accuracy));
+    pair('Correct after hint', ratio(item.recovered,item.retries)+' · '+pct(item.recovery));
+    split.append(box);
+  }
+  daily.append(split,node('p','Accuracy uses only players who also opted into learning counts. Correct after hint counts successful retries out of retries attempted. A dash means too little or inconsistent data.'));
+  const classroom = panel('classroom','Classroom resources','Teacher page clicks and weekly print requests with learning counts enabled. These do not measure student attendance or completed downloads.');
+  const resources = node('div','');
+  resources.className = 'figures resources';
+  for (const [key,n] of Object.entries(clicks(rows))) metric(resources,materials[key],number(n),'');
+  classroom.append(resources);
+  by('additional').replaceChildren(daily,classroom);
+}
+
 function render() {
   const game = by('game').value, all = game === 'all';
   const days = selection(), totals = summary(days);
   by('heading').textContent = all ? 'All games' : games[game];
   by('dailyUnit').textContent = by('units').textContent = all ? 'Player-days' : 'Players';
   comparison(period(), all);
+  insights(game);
   const first = days.at(-1).day, last = days[0].day;
   by('range').textContent = (first === last ? short(last) : short(first)+' – '+short(last)) +
-    ', '+last.slice(0,4)+' · UTC · Opted-in browsers';
+    ', '+last.slice(0,4)+' · UTC · '+formats[width()]+' · Opted-in browsers';
   const card = (title,value,detail) => {
     const el = node('article','');
     el.append(node('h2',title),node('strong',value),node('p',detail));
@@ -119,6 +211,8 @@ function render() {
   by('cards').replaceChildren(
     card('Player-days',number(totals.plays), number(days[0].players)+' today'+(all ? ' across games' : '')),
     card('Finishes',number(totals.finishes),totals.completion === null ? 'No completion rate yet' : pct(totals.completion)+' completion'),
+    card('Unfinished',totals.plays && totals.plays >= totals.finishes ? number(totals.plays-totals.finishes) : '—',
+      unfinished(totals.plays,totals.finishes).rate === null ? 'No reliable rate yet' : pct(unfinished(totals.plays,totals.finishes).rate)+' of starts'),
     card('Next-day returns',totals.eligible ? number(totals.returns) : '—',
       totals.eligible ? pct(totals.retention)+' of '+number(totals.eligible)+' eligible player-days' : 'No eligible player-days yet')
   );
@@ -132,7 +226,7 @@ function render() {
     const tr = node('tr','');
     const pending = d.next_day_returns === null;
     for (const value of [short(d.day)+(i===0?' · Today':''),number(d.players),number(d.finishes),
-      pct(d.completion_pct),pending?'Pending':number(d.next_day_returns),pct(d.next_day_return_pct)]) {
+      pct(d.completion_pct),openLabel(d.players,d.finishes),pending?'Pending':number(d.next_day_returns),pct(d.next_day_return_pct)]) {
       const td = node('td',value);
       if (value === 'Pending') td.className = 'pending';
       tr.append(td);
@@ -150,8 +244,8 @@ function lock(message='') {
   by('key').value = '';
   by('report').hidden = by('lock').hidden = true;
   by('gate').hidden = false;
-  for (const id of ['cards','rows','status','chart','note','range','ranking','external','labRows','heading']) by(id).replaceChildren();
-  by('game').value = 'all';
+  for (const id of ['additional','insights','cards','rows','status','chart','note','range','ranking','external','labRows','heading']) by(id).replaceChildren();
+  by('game').value = by('width').value = 'all';
   by('error').textContent = message;
   by('unlock').disabled = by('refresh').disabled = false;
   by('key').focus();
@@ -179,6 +273,8 @@ async function load(candidate) {
     const data = await res.json();
     if (request !== controller) return;
     if (!validGames(data)) throw Error();
+    by('width').disabled = !validInsights(data.days,validGames,data.updated);
+    if (by('width').disabled) by('width').value = 'all';
     key = candidate;
     report = data;
     expires = Date.now()+900000;
@@ -211,13 +307,13 @@ by('login').onsubmit = e => {
 };
 by('lock').onclick = () => lock();
 by('refresh').onclick = () => load(key);
-by('period').onchange = render;
+by('width').onchange = by('period').onchange = render;
 by('game').onchange = () => chooseGame(by('game').value);
 by('downloadAll').onclick = by('export').onclick = () => {
   const days = period(), game = by('game').value;
   const url = URL.createObjectURL(new Blob([gamesCSV(days,game)],{type:'text/csv;charset=utf-8'}));
   const a = document.createElement('a');
-  a.download = 'billyloops-'+game+'-'+days.at(-1).day+'-to-'+days[0].day+'.csv';
+  a.download = 'billyloops-'+game+'-'+width()+'-'+days.at(-1).day+'-to-'+days[0].day+'.csv';
   a.href = url;
   a.click();
   setTimeout(()=>URL.revokeObjectURL(url),1000);

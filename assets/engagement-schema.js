@@ -76,9 +76,13 @@ export const games = {
   guide:'Neural Racing · Guided', wingman:'Wingman AI',
   ...missions, racing:'Neural Racing · Full', loophole:'Loophole Bot · Full',
 };
+export const resources = ['project','sheet','key','preview','printsheet','printkey'];
+export const checks = ['right','wrong','recovered','missed'];
 const allowed = new Set();
 for (const width of layouts) {
   allowed.add(width+'/echo/launch');
+  for (const type of resources) allowed.add(width+'/resources/'+type);
+  for (const game of dailyGames) for (const result of checks) allowed.add(width+'/checks/'+game+'/'+result);
   for (const id of Object.keys(games)) {
     const prefix = id === 'news' ? 'news' : 'games/'+id;
     for (const step of ['start','finish','return','late']) allowed.add(width+'/'+prefix+'/'+step);
