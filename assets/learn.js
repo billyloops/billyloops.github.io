@@ -1,6 +1,8 @@
 import { initEngagement } from './engagement.js?v=insights1';
 import { initChallenge, initScam, pickDailyChallenges } from './everyday-loop.js?v=ninety1';
 import { roundPath } from './rounds.js?v=calendar1';
+import { publicSource } from './signal-archive.js';
+import { copyWithFeedback, matchStoryLab, wireDepthTabs } from './three-depth.js';
 
 const by = id => document.getElementById(id);
 const notify = text => { by('notice').textContent = text; };
@@ -60,6 +62,10 @@ async function briefing() {
   const story = data.news_cards.big_story;
   by('edition').textContent = 'Loop ' + data.loop_number + ' · ' + data.date;
   by('headline').textContent = story.headline;
+  if (by('realityBadge') && story.reality_rating) {
+    by('realityBadge').textContent = 'Reality Rating · ' + story.reality_rating;
+    by('realityBadge').hidden = false;
+  }
   by('summary').textContent = story.summary;
   by('why').textContent = story.why_care;
   by('script').textContent = data.audio_script_90s;
@@ -67,16 +73,53 @@ async function briefing() {
     by('audio').src = '/' + data.audio_url + '?v=' + encodeURIComponent(data.audio_updated_at);
     by('audio').hidden = false;
   }
-  if (/^https:\/\//.test(story.source_url)) {
-    by('source').href = story.source_url;
+
+  const jargonWrap = by('jargonList');
+  if (jargonWrap && Array.isArray(data.jargon_terms) && data.jargon_terms.length) {
+    jargonWrap.replaceChildren();
+    for (const item of data.jargon_terms.slice(0, 4)) {
+      if (!item?.term || !item?.plain_english) continue;
+      const box = document.createElement('div');
+      box.className = 'jargon-box';
+      const term = document.createElement('strong');
+      term.textContent = item.term;
+      const desc = document.createElement('span');
+      desc.textContent = item.plain_english;
+      box.append(term, desc);
+      jargonWrap.append(box);
+    }
+    jargonWrap.hidden = !jargonWrap.childElementCount;
+  }
+
+  const tryCard = data.news_cards.try_today;
+  if (by('tryTodayBox') && tryCard?.starter_prompt) {
+    if (by('tryTitle') && tryCard.title) by('tryTitle').textContent = tryCard.title;
+    if (by('tryHowTo')) by('tryHowTo').textContent = tryCard.how_to || '';
+    if (by('tryPrompt')) by('tryPrompt').textContent = tryCard.starter_prompt;
+    by('tryTodayBox').hidden = false;
+    by('copyBriefingPrompt')?.addEventListener('click', () => {
+      void copyWithFeedback(tryCard.starter_prompt, by('copyBriefingPrompt'), by('copyBriefingStatus'));
+    });
+  }
+
+  const matched = matchStoryLab(story);
+  if (by('matchedLabTitle')) by('matchedLabTitle').textContent = matched.title;
+  if (by('matchedLabReason')) by('matchedLabReason').textContent = matched.reason;
+  if (by('matchedLabLink')) by('matchedLabLink').href = matched.href;
+
+  const safeSrc = publicSource(story.source_url);
+  if (safeSrc) {
+    by('source').href = safeSrc;
     by('source').hidden = false;
   }
-  if (/^https:\/\//.test(story.coverage_url)) {
-    by('coverage').href = story.coverage_url;
+  const safeCov = publicSource(story.coverage_url);
+  if (safeCov) {
+    by('coverage').href = safeCov;
     by('coverage').hidden = false;
   }
   by('limits').textContent = story.limits || 'Check the original source for who was studied, what was tested and what might differ in your situation.';
   by('action').textContent = data.news_cards.safety_watch.quick_fix;
+  wireDepthTabs(by('briefingDepthShell'));
   by('story').hidden = false;
 }
 if (document.body.dataset.game) {

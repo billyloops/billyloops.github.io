@@ -55,7 +55,7 @@ class PublicPageTests(unittest.TestCase):
                        "teachers/ai-prompt-privacy", "teachers/ai-voice-scams", "teachers/check-ai-citations",
                        "teachers/write-clear-ai-prompts", "teachers/recommendation-algorithms",
                        "teachers/training-data-shortcuts", "teachers/ai-reward-loopholes",
-                       "teachers/ai-accuracy-and-errors", "creator-studio", "family"]
+                       "teachers/ai-accuracy-and-errors", "creator-studio", "family", "pulse"]
         urls = [HOME + path + "/" for path in paths]
         new_urls = [HOME + path + "/" for path in directories]
         self.assertEqual([n.text for n in sitemap.findall(".//{*}loc")],

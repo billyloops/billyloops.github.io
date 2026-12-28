@@ -27,6 +27,7 @@ export const paths = new Map([
   ['/hallucination-hunter/', 'hunter'],
   ['/play-the-news/', 'news'],
   ['/practice/', 'practice'],
+  ['/pulse/', 'pulse'],
   ['/real-or-ai/', 'photo'],
   ['/spot-the-scam/', 'scam'],
   ['/teachers/', 'teachers'],
