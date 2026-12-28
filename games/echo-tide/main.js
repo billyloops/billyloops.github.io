@@ -1,3 +1,4 @@
+import { setFamilyPick } from '../../assets/family-picks.js?v=1';
 /**
  * Echo Tide: Abyssal Swarm 3D — Interactive Cockpit Orchestrator & 5s WebM Replay Studio
  */
@@ -85,6 +86,7 @@ function syncControls() {
 
 function loadMission(id) {
   world.setMission(id);
+  setFamilyPick($('missionBriefText').parentElement, null);
   renderer3d.loadMissionScene(world);
   document.querySelectorAll('.et-tab').forEach((t) => {
     const active = t.dataset.mission === world.mission.id;
@@ -157,6 +159,7 @@ $('camToggleBtn').addEventListener('click', (e) => {
 $('restartBtn').addEventListener('click', () => {
   audio.playUiClick(620);
   world.reset();
+  setFamilyPick($('missionBriefText').parentElement, null);
   world.triggerSonarPing();
 });
 
@@ -291,6 +294,7 @@ function tick(now) {
   for (const ev of events) {
     audio.handleEvent(ev);
     if (ev.type === 'mission_complete') {
+      setFamilyPick($('missionBriefText').parentElement, 'echo');
       showToast(`All ${world.survivors.length} survivors safely aboard the Icebreaker!`);
     }
   }

@@ -105,6 +105,7 @@ export function mount(root,api){
     q('.walk-footer p').textContent=(custom()?'Your stride':'Gen '+gen.value)+' · '+run.pace.toFixed(2)+' m/s target · '+run.gain.toFixed(2)+' s correction';
     el('save').disabled=!acted;
     if(run.won && acted)api.complete?.();
+    else api.clearPick?.();
     draw();
     if(t===0)play();
   }

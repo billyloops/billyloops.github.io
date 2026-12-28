@@ -1,3 +1,4 @@
+import { setFamilyPick } from './family-picks.js?v=1';
 import { initFamilyBadges } from './family-badges.js?v=1';
 import { FOLLOW_KEY, followUps, followUpCase, skillFor } from './follow-ups.js?v=calendar1';
 import { findRound, roundKey, roundPath, createEvidenceCheck, showEvidence, roundQuestion, roundExplanation, revealDistance } from './rounds.js?v=calendar1';
@@ -2310,6 +2311,7 @@ export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose
       bringIntoView(feedback, false, evidence);
     });
     badges?.offer(evidence);
+    setFamilyPick(photo ? realOrAiActions : hallActionsEl, game, host?.name);
     bumpStreak();
     showNextRound();
     updateQuestion();
@@ -2418,6 +2420,7 @@ export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose
 
   function renderRealChallenge(ch, now = new Date()) {
     clearResult(by('photoCheck'));
+    setFamilyPick(realOrAiActions, null);
     clearResult(realOrAiResult);
     photoClue.hidden = true;
     photoClue.replaceChildren();
@@ -2554,6 +2557,7 @@ export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose
 
   function renderHallChallenge(ch) {
     clearResult(by('claimCheck'));
+    setFamilyPick(hallActionsEl, null);
     activeHallChallenge = ch;
     hallSolved = false;
     hallWon = false;
@@ -2778,6 +2782,7 @@ export function initScam({stats, ping, setBillyPose = () => {}, notify = () => {
       by('parcelAnswer').textContent = (parcelSafe ? 'Exactly. ' : 'That could lead to a scam. ') +
         'Open the carrier’s official app yourself, or use a known phone number. Never use the contact details in the message.';
       if (scamShareRow) scamShareRow.hidden = false;
+      setFamilyPick(by('parcelCheck'), 'scam');
     });
   });
 

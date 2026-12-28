@@ -1,3 +1,4 @@
+import { setFamilyPick } from '../../assets/family-picks.js?v=1';
 /**
  * Wingman AI — Main Game Controller
  *
@@ -442,6 +443,7 @@ function openOverlay({ eyebrow, title, desc, stats, curve, showTips, depthCtx, p
   overlayDepthCtx = depthCtx || { stage: 'title' };
   renderOverlayDepth();
 
+  setFamilyPick($('overlayActions').parentElement, depthCtx?.stage === 'race_done' ? 'wingman' : null);
   const statsEl = $('overlayStats');
   if (stats && stats.length) {
     statsEl.hidden = false;

@@ -1,3 +1,4 @@
+import { setFamilyPick } from '../assets/family-picks.js?v=1';
 /**
  * X-Ray My Prompt & 3D RAG Laser Lab — Interactive Controller
  */
@@ -115,6 +116,7 @@ function drawAttentionCurve(tokens) {
 }
 
 function updatePromptXray() {
+  setFamilyPick($('upgradedPromptOut').parentElement, null);
   const raw = $('promptInput').value;
   const rep = analyzePrompt(raw, currentDepth);
   lastAnalysis = rep;
@@ -266,9 +268,9 @@ function updateRagLab() {
 
 function playRetrieval() {
   const matched = updateRagLab();
-  if ($('ragQuestionInput').value.trim() && $('ragNotesInput').value.trim()) {
-    noteExperiment(matched);
-  }
+  const ready = $('ragQuestionInput').value.trim() && $('ragNotesInput').value.trim();
+  if (ready) noteExperiment(matched);
+  setFamilyPick($('ragGroundedBox').closest('.px-card'), ready && matched ? 'retrieval' : null);
 }
 
 function switchMode(mode) {
@@ -352,6 +354,7 @@ $('copyUpgradedBtn').addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText(txt);
     if (hasPrompt) noteExperiment(true);
+    if (hasPrompt && txt === $('upgradedPromptOut').textContent) setFamilyPick($('upgradedPromptOut').parentElement, 'xray');
     showToast('Copied 1-Click Upgraded Prompt!');
   } catch {
     showToast('Select and copy the upgraded prompt text.');
@@ -407,7 +410,10 @@ $('exportXrayCardBtn').addEventListener('click', () => {
   a.href = c.toDataURL('image/png');
   a.download = 'billyloops-prompt-xray-card.png';
   a.click();
-  if ($('promptInput').value.trim()) noteExperiment(true);
+  if ($('promptInput').value.trim()) {
+    noteExperiment(true);
+    setFamilyPick($('upgradedPromptOut').parentElement, 'xray');
+  }
   showToast('Saved Prompt X-Ray Card (.png)!');
 });
 

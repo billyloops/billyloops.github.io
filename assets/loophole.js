@@ -89,6 +89,7 @@ export function mount(root,api){
   }
   function stop(){cancelAnimationFrame(frame);active=false;el('replay').textContent='Replay'}
   function ready(){
+    api.clearPick?.();
     el('share').hidden=true;
     stop();result=null;index=travel=0;model=null;
     q('[data-state]').textContent=board.name;

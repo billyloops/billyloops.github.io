@@ -1,3 +1,4 @@
+import { setFamilyPick } from '../assets/family-picks.js?v=1';
 /**
  * Reasoning Tree & Test-Time Compute Arena — Interactive SVG Tree & Scaling Curve UI (`reasoning-tree/main.js`)
  */
@@ -172,7 +173,7 @@ function drawScalingCurve(run) {
   ctx.fillText(`${run.accuracyPct}% @ ${run.budget}t`, Math.min(w - 92, Math.max(40, cx - 28)), Math.max(18, cy - 10));
 }
 
-function updateRun() {
+function updateRun(played = false) {
   const budgetTokens = Number($('budgetSlider').value);
   const verifierOn = $('verifierSwitch').checked;
   const txt = `${budgetTokens} tokens`;
@@ -205,6 +206,8 @@ function updateRun() {
 
   renderTreeSvg(run);
   drawScalingCurve(run);
+  // Opening a preset can show a solved example before the player has tried it.
+  setFamilyPick($('scalingCanvas').parentElement, played && run.solved ? 'reasoning' : null);
 }
 
 // Event Bindings
@@ -230,9 +233,9 @@ document.querySelectorAll('.rt-tab').forEach((t, idx, all) => {
 
 $('budgetSlider').addEventListener('input', () => {
   clearInterval(animTimer);
-  updateRun();
+  updateRun(true);
 });
-$('verifierSwitch').addEventListener('change', updateRun);
+$('verifierSwitch').addEventListener('change', () => updateRun(true));
 
 $('animateTreeBtn').addEventListener('click', () => {
   clearInterval(animTimer);
@@ -246,7 +249,7 @@ $('animateTreeBtn').addEventListener('click', () => {
       clearInterval(animTimer);
     }
     $('budgetSlider').value = String(b);
-    updateRun();
+    updateRun(b === 960);
   }, 240);
 });
 

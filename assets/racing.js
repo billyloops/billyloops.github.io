@@ -247,7 +247,7 @@ export function mount(root, api) {
 
   function watch() {
     if (playing) return pause();
-    if (clock >= finish) clock = 0;
+    if (clock >= finish) { clock = 0; api.clearPick?.(); }
     playing = true;
     buttons.watch.textContent = 'Pause';
     previous = performance.now();
@@ -266,6 +266,8 @@ export function mount(root, api) {
     BEAMS.forEach((_, i) => pressed(buttons['beam' + i], beam === i));
     if (!ready) return;
     loadRuns();
+    if (clock >= finish && observed.has(key())) api.complete();
+    else api.clearPick?.();
     pause();
     feedback();
     draw(true);
@@ -313,6 +315,7 @@ export function mount(root, api) {
       clock = finish;
       observe();
     } else {
+      api.clearPick?.();
       pause();
       feedback();
       draw(true);

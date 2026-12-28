@@ -1,3 +1,4 @@
+import { pickMarkup } from './family-picks.js?v=1';
 // This short practice trail has its own in-memory progress. It never updates the daily streak.
 const stops = [
   {
@@ -100,10 +101,10 @@ export function initTrustTrail(root = document.getElementById('trust-trail'), st
         ${end ? `<strong>Trail complete · ${score} of ${stops.length} correct</strong>` : ''}
       </div>
       <div class="trail-actions">
-        ${end ? `<a class="trail-primary" href="#echoHeading">Explore Echo Tide</a>
-          <button type="button" class="trail-quiet" data-trail="start">Play again</button>`
+        ${end ? `<button type="button" class="trail-quiet" data-trail="start">Play again</button>`
           : `<button type="button" class="trail-primary" data-trail="next">Next stop</button>`}
-      </div>`;
+      </div>
+      ${end ? pickMarkup('trail') : ''}`;
     root.querySelector('.trail-feedback').focus();
   }
 
