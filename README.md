@@ -53,13 +53,17 @@ Open `/weekly/` for two fictional cases, feedback after each choice and a final 
 
 The 16 editions in `weekly/editions.js` cycle from December 28, 2026. Keep the order stable to preserve dated links. Add new cases at the end before the first repeat on April 19, 2027. After a repeat, start a separate dated rotation if expanding the library so earlier links retain their original questions. For each new pair, review the correct zero-based answer indices, explanations and transfer question. Run `node --test tests/weekly.test.mjs` and check both print buttons on Letter and A4. The browser print command defaults to the student version even from the recap.
 
+## Meet the family
+
+The five profiles at `/family/` use stable fragment links and work without JavaScript. Keep the portrait, lineup and game-night art consistent with the current character kit. Check the face positions in the picker if the lineup changes. Like the parents guide, this page needs no analytics or stored visitor information.
+
 ## Family activities
 
 Open `/parents/` to try four fictional situations together. Each topic has a shareable fragment link. Without JavaScript, all four sections remain visible and the answers open with native disclosure controls. Use the browser print command or the print button to print just the agreement. The page keeps no answer history and uses no analytics. Keep the source credits with any licensed photographs and review the family safety references when updating guidance.
 
 ## Search and navigation
 
-The homepage links to `/games/`, `/teachers/` and `/parents/`. Keep each directory’s HTML links and JSON-LD in sync with the pages in `sitemap.xml`. Only list permanent pages. Round links use their game’s canonical URL, and projector screens stay outside the sitemap. Run `python3 -m unittest discover -s tests -p 'test_public_page.py'` to check page identity, static navigation and lesson guides.
+The homepage links to `/games/`, `/teachers/`, `/parents/` and `/family/`. Keep each directory’s HTML links and JSON-LD in sync with the pages in `sitemap.xml`. Only list permanent pages. Round links use their game’s canonical URL, and projector screens stay outside the sitemap. Run `python3 -m unittest discover -s tests -p 'test_public_page.py'` to check page identity, static navigation and lesson guides.
 
 ## Missions, result cards and play stats
 

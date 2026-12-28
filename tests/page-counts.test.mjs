@@ -53,7 +53,7 @@ test('one include and privacy link per eligible document, excludes sensitive sur
     assert.equal(html.split('/assets/page-view.js').length,2,path);
     assert.match(html,/href="\/page-privacy\/"/);
   }
-  for(const p of ['parents','teachers/present','page-privacy','play-the-news/dashboard']){
+  for(const p of ['parents','family','teachers/present','page-privacy','play-the-news/dashboard']){
     assert.doesNotMatch(read('/'+p+'/index.html'),/page-view\.js/);
   }
 });
