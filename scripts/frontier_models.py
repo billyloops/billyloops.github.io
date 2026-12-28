@@ -465,6 +465,34 @@ def _normalize_entry(raw: dict, lab: dict, rss_entries: list[dict], today_iso: s
     }
 
 
+def enrich_frontier_entry(entry: dict) -> dict:
+    """Attach additive zero-hype receipt and 3-tier audience depth copy to a frontier model card."""
+    out = dict(entry)
+    flagship = _clean(out.get("flagship") or out.get("family") or "Model", 60)
+    summary = _clean(out.get("summary") or "", 240)
+    why = _clean(out.get("why_it_matters") or "", 180)
+    tier = out.get("tier") or "closed"
+    tier_note = (
+        "Open-weight release: verify VRAM budget, quantization quality, and license terms before production self-hosting."
+        if tier == "open"
+        else "Hosted frontier tier: benchmark latency, rate limits, and token cost on your own prompts before migrating."
+    )
+    out.setdefault(
+        "hype_claim",
+        f"Social buzz paints {flagship} as a drop-in replacement for every existing workflow overnight.",
+    )
+    out.setdefault("verified_receipt", f"{summary} {tier_note}"[:260])
+    out.setdefault(
+        "depth",
+        {
+            "curious": why or summary,
+            "power": f"{why} Practical check: {tier_note}"[:230],
+            "builder": f"{summary} [{flagship} · {'Open weights' if tier == 'open' else 'Managed API'}] {tier_note}"[:260],
+        },
+    )
+    return out
+
+
 def refresh_frontier_models(
     path: Path = FRONTIER_PATH,
     *,
@@ -519,7 +547,7 @@ def refresh_frontier_models(
             # Retain last verified entry rather than dropping a lab or writing filler.
             entry = existing_by_id[lid]
         if entry:
-            final_models.append(entry)
+            final_models.append(enrich_frontier_entry(entry))
 
     if not final_models or fresh_count == 0:
         print("[warn] Frontier Models Daily found zero fresh qualifying updates; retaining existing file.")

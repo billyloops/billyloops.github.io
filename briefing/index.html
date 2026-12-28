@@ -28,11 +28,39 @@
     <span id="edition" class="tag">Daily briefing</span>
     <h1>AI news in plain English</h1>
     <section class="panel" id="story" hidden>
+      <div class="el-tuner-bar" style="margin-bottom: 16px">
+        <div class="el-tuner-group">
+          <span class="el-tuner-label">Mode</span>
+          <div class="el-segmented" role="group" aria-label="Briefing signal mode">
+            <button type="button" data-news-mode="buzz" aria-pressed="false">🔥 Frontier Buzz</button>
+            <button type="button" data-news-mode="nohype" aria-pressed="false">🧊 Zero-Hype</button>
+            <button type="button" class="active" data-news-mode="split" aria-pressed="true">⚖️ Hype vs. Reality</button>
+          </div>
+        </div>
+        <div class="el-tuner-group">
+          <span class="el-tuner-label">Depth</span>
+          <div class="el-segmented el-depth-dial" role="group" aria-label="Briefing explanation depth">
+            <button type="button" class="active" data-depth-btn="curious" aria-pressed="true">🌱 Everyday</button>
+            <button type="button" data-depth-btn="power" aria-pressed="false">🛠️ Heavy User</button>
+            <button type="button" data-depth-btn="builder" aria-pressed="false">⚡ Builder</button>
+          </div>
+        </div>
+      </div>
       <h2 id="headline"></h2>
       <audio id="audio" controls hidden preload="none" aria-label="Listen to the daily briefing"></audio>
       <details><summary>Read the transcript</summary><p id="script"></p></details>
       <p id="summary"></p>
       <p id="why"></p>
+      <div id="briefingSplitWrap" class="el-split-compare is-split" hidden>
+        <div id="briefingBuzzPane" class="el-hype-pane buzz">
+          <div class="el-hype-pane-head"><span>🔥 Frontier Buzz</span><span id="briefingBuzzLabel"></span></div>
+          <div id="briefingBuzzText"></div>
+        </div>
+        <div id="briefingReceiptPane" class="el-hype-pane receipt">
+          <div class="el-hype-pane-head"><span>🧊 Zero-Hype Receipt</span><span id="briefingReceiptBadge"></span></div>
+          <div id="briefingReceiptText"></div>
+        </div>
+      </div>
       <a class="el-btn el-btn-cyan el-news-link" href="/play-the-news/">Play the News <span>60 seconds</span></a>
       <h2>What to check</h2>
       <p id="limits"></p>
