@@ -483,6 +483,13 @@ header#top.el-nav {
   align-items: stretch;
 }
 
+.el-hero-grid > #roof-feature,
+.el-hero-grid > #creator-studio {
+  grid-column: 1 / -1;
+  min-width: 0;
+  scroll-margin-top: 64px;
+}
+
 @media (min-width: 1024px) {
   .el-hero-grid {
     grid-template-columns: repeat(12, minmax(0, 1fr));
