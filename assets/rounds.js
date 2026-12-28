@@ -25,6 +25,51 @@ export function findRound(pool, type, key) {
   return null;
 }
 
+// Keep the actual question at the top of the round. Some older puzzles also
+// include a premise in the prompt, which must stay visible above the answers.
+export function roundQuestion(round) {
+  const prompt = (typeof round.prompt_question === 'string' && round.prompt_question.trim()) ||
+    (round.type === 'real_or_ai' ? 'Which image did AI make?' : 'Which claim is false?');
+  const start = prompt.lastIndexOf('. ');
+  return {
+    question: start < 0 ? prompt : prompt.slice(start + 2),
+    context: round.scenario || (start < 0 ? '' : prompt.slice(0, start + 1)),
+  };
+}
+
+export function roundExplanation(round, choice) {
+  if (round.type === 'real_or_ai') {
+    const ai = round.assets.photo_a.is_ai ? 'A' : 'B';
+    const real = ai === 'A' ? 'B' : 'A';
+    return {
+      correct: choice === ai,
+      pick: 'photo ' + choice,
+      verdict: 'AI made photo ' + ai,
+      reason: 'We generated ' + ai + ' with ChatGPT and cropped ' + real + ' from a real photograph.',
+      tip: 'Tap a number on ' + ai + ' for a clue. ' + (round.billy_takeaway || 'Check the original below.'),
+    };
+  }
+  const index = round.hallucination_index;
+  return {
+    correct: choice === index,
+    pick: 'claim ' + (choice + 1),
+    verdict: 'Claim ' + (index + 1) + ' is false',
+    statement: round.statements[index],
+    reason: round.explanation,
+    tip: round.billy_takeaway,
+  };
+}
+
+// Account for the sticky header and short landscape screens. Leave a result
+// that is already readable in place. Otherwise keep a little of the puzzle
+// above it when there is room, and prioritize the start of a long explanation.
+export function revealDistance(rect, top, bottom, requested = false) {
+  const space = bottom - top;
+  if (space <= 0 || (!requested && rect.top >= top && rect.bottom <= bottom)) return 0;
+  const spare = Math.max(0, space - rect.height);
+  return Math.round(rect.top - top - Math.min(spare / 2, space / 3));
+}
+
 const caption = [
   'A post says the real photo was taken this morning. What would help you check?',
   'Find the earliest published copy.',
@@ -97,6 +142,12 @@ export function showEvidence(root, round, onCheck) {
     (photo ? (seed % 3 ? caption : locationCheck) : claim);
   const title = document.createElement('strong');
   title.textContent = 'Before you share';
+  const optional = document.createElement('span');
+  optional.className = 'optional-check';
+  optional.textContent = 'Optional';
+  const heading = document.createElement('div');
+  heading.className = 'evidence-heading';
+  heading.append(title, optional);
   const prompt = document.createElement('p');
   prompt.textContent = question;
   const feedback = document.createElement('p');
@@ -115,10 +166,10 @@ export function showEvidence(root, round, onCheck) {
         b.setAttribute('aria-pressed', String(b === button));
       });
       feedback.textContent = (text === correct ? 'Exactly. ' : correct + ' ') + reason;
-      onCheck?.();
+      onCheck?.(feedback);
     });
     return button;
   });
-  root.replaceChildren(title, prompt, ...buttons, feedback);
+  root.replaceChildren(heading, prompt, ...buttons, feedback);
   root.hidden = false;
 }
