@@ -82,6 +82,7 @@ def render(key, lesson):
   <script type="application/ld+json">
   {schema}
   </script>
+  <script type="module" src="/assets/page-view.js?v=1"></script>
 </head>
 <body>
   <header class="top">
@@ -139,6 +140,7 @@ def render(key, lesson):
     <a href="/teachers/">AI literacy activities for grades 6–8</a>
     <a href="/games/">All AI games</a>
     <a href="/practice/">Practice quizzes</a>
+    <a href="/page-privacy/">Page privacy</a>
   </footer>
 </body>
 </html>
