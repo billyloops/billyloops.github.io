@@ -1,6 +1,7 @@
 import { FOLLOW_KEY, followUps, followUpCase, skillFor } from './follow-ups.js?v=calendar1';
 import { findRound, roundKey, roundPath, createEvidenceCheck, showEvidence, roundQuestion, roundExplanation, revealDistance } from './rounds.js?v=calendar1';
 import { copyText } from './clipboard.js';
+import { announceCopy, buildDailyEmojiShare } from './share-card.js';
 import { requestPlayback, releasePlayback } from './playback.js';
 
 const POSES = {
@@ -223,9 +224,17 @@ export function pickDailyChallenges(list, { now = new Date(), challengeRef = nul
   return { realChallenge, hallChallenge, defaultMode };
 }
 
-export function challengeShareText(challenge, won, daily = true) {
-  const outcome = won ? '🟢 Got it right!' : '🔴 Missed this one.';
-  return `Billy Loops ${daily ? 'Daily' : 'Practice'} · ${challenge.title} · ${outcome} Can you spot it? https://billyloops.com${roundPath(challenge)}`;
+export function challengeShareText(challenge, won, daily = true, extra = {}) {
+  const game = challenge?.type === 'real_or_ai' ? 'real_or_ai' : 'hallucination_hunter';
+  return buildDailyEmojiShare({
+    game,
+    daily,
+    won: Boolean(won),
+    followUpWon: typeof extra?.followUpWon === 'boolean' ? extra.followUpWon : null,
+    streak: Number.isInteger(extra?.streak) ? extra.streak : 0,
+    loopNumber: extra?.loopNumber ?? null,
+    path: roundPath(challenge),
+  });
 }
 
 function launchConfetti(motionAllowed) {
@@ -2128,6 +2137,10 @@ export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose
     const attempt = Symbol();
     showEvidence(evidence, round, (feedback, answer, source) => {
       if (refreshCalendar()) return;
+      if (!answer.hint) {
+        if (photo) realFollowWon = answer.right === true;
+        else hallFollowWon = answer.right === true;
+      }
       note(game, answer.first ? 'check' : 'retry', answer.right === true, attempt);
       if (answer.hint && reviews?.remember(skillFor(source))) showNextRound();
       feedback.focus({preventScroll:true});
@@ -2214,6 +2227,7 @@ export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose
   let activeRealChallenge = null;
   let realSolved = false;
   let realWon = false;
+  let realFollowWon = null;
 
   function enablePhotoPicks() {
     const ready = [imgPhotoA, imgPhotoB].every((img) =>
@@ -2245,6 +2259,7 @@ export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose
     activeRealChallenge = ch;
     realSolved = false;
     realWon = false;
+    realFollowWon = null;
     const date = now.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
     if (realPromptEl) realPromptEl.textContent = `${pinned ? 'Shared' : date} · ${ch.title}`;
     if (photoSource) {
@@ -2370,12 +2385,14 @@ export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose
   let activeHallChallenge = null;
   let hallSolved = false;
   let hallWon = false;
+  let hallFollowWon = null;
 
   function renderHallChallenge(ch) {
     clearResult(by('claimCheck'));
     activeHallChallenge = ch;
     hallSolved = false;
     hallWon = false;
+    hallFollowWon = null;
     clearResult(hallResultEl);
     hallPromptEl.textContent = ch.title;
     const { context } = roundQuestion(ch);
@@ -2443,8 +2460,13 @@ export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose
   });
   shareHallBtn?.addEventListener('click', async () => {
     if (!activeHallChallenge || !hallSolved || !dailyMode) return;
-    const text = challengeShareText(activeHallChallenge, hallWon, !practice);
-    notify((await copyText(text)) ? 'Score copied to clipboard!' : text);
+    const text = challengeShareText(activeHallChallenge, hallWon, !practice, {
+      followUpWon: hallFollowWon,
+      streak: effectiveStreakCount(streakState),
+    });
+    const ok = await copyText(text);
+    announceCopy(shareHallBtn, null, ok);
+    notify(ok ? 'Score copied to clipboard!' : text);
   });
 
   function labelMode(btn, challenge) {
@@ -2577,10 +2599,35 @@ export function initScam({stats, ping, setBillyPose = () => {}, notify = () => {
     });
   });
 
+  let parcelSafe = null;
+  const scamShareRow = by('scamShareRow');
+  const shareScamBtn = by('shareScamBtn');
+  const shareScamStatus = by('shareScamStatus');
+
   by('parcelCheck').querySelectorAll('button').forEach(button => {
+    if (button.id === 'shareScamBtn') return;
     button.addEventListener('click', () => {
-      by('parcelAnswer').textContent = (button.dataset.safe ? 'Exactly. ' : 'That could lead to a scam. ') +
+      parcelSafe = Boolean(button.dataset.safe);
+      by('parcelAnswer').textContent = (parcelSafe ? 'Exactly. ' : 'That could lead to a scam. ') +
         'Open the carrier’s official app yourself, or use a known phone number. Never use the contact details in the message.';
+      if (scamShareRow) scamShareRow.hidden = false;
     });
+  });
+
+  shareScamBtn?.addEventListener('click', async () => {
+    let streak = 0;
+    try {
+      streak = effectiveStreakCount(JSON.parse(localStorage.getItem(STREAK_KEY) || 'null'));
+    } catch {}
+    const text = buildDailyEmojiShare({
+      game: 'spot_the_scam',
+      won: foundScams.size,
+      followUpWon: parcelSafe,
+      streak,
+      path: '/spot-the-scam/',
+    });
+    const ok = await copyText(text);
+    announceCopy(shareScamBtn, shareScamStatus, ok);
+    notify(ok ? 'Scam score copied to clipboard!' : text);
   });
 }

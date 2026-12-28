@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teach Billy to Walk | AI Balance &amp; Wind Control Browser Game</title>
+  <meta name="description" content="Help Billy stay upright while walking into sudden gusts of wind. Explore control policies, balance feedback loops, and real-world robustness in 4 minutes.">
+  <link rel="canonical" href="https://billyloops.com/missions/teach-billy-to-walk/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://billyloops.com/missions/teach-billy-to-walk/">
+  <meta property="og:title" content="Teach Billy to Walk | AI Balance &amp; Wind Control Browser Game">
+  <meta property="og:description" content="Help Billy stay upright while walking into sudden gusts of wind. Explore control policies, balance feedback loops, and real-world robustness in 4 minutes.">
+  <meta property="og:image" content="https://billyloops.com/assets/character/homepage-hero-og.jpg">
+  <meta property="og:image:alt" content="Teach Billy to Walk balance and wind disturbance AI mission on Billy Loops.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@billyloopsdev">
+  <meta name="twitter:title" content="Teach Billy to Walk | AI Balance &amp; Wind Control Browser Game">
+  <meta name="twitter:description" content="Help Billy stay upright while walking into sudden gusts of wind. Explore control policies, balance feedback loops, and real-world robustness in 4 minutes.">
+  <meta name="twitter:image" content="https://billyloops.com/assets/character/homepage-hero-og.jpg">
+  <meta name="twitter:image:alt" content="Teach Billy to Walk balance and wind disturbance AI mission on Billy Loops.">
+  <meta name="theme-color" content="#090d16">
+  <link rel="icon" href="/assets/loop-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/base.css?v=ux1">
+  <link rel="stylesheet" href="/assets/missions.css?v=3">
+  <link rel="stylesheet" href="/assets/walk.css?v=1">
+  <link rel="stylesheet" href="/assets/standalone-pages.css?v=1">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LearningResource",
+    "name": "Teach Billy to Walk",
+    "url": "https://billyloops.com/missions/teach-billy-to-walk/",
+    "description": "Help Billy stay upright while walking into sudden gusts of wind. Explore control policies, balance feedback loops, and real-world robustness in 4 minutes.",
+    "inLanguage": "en",
+    "isAccessibleForFree": true,
+    "learningResourceType": "Interactive game",
+    "timeRequired": "PT4M",
+    "teaches": [
+      "Feedback control loops",
+      "Policy robustness",
+      "Sim-to-real disturbances",
+      "Reinforcement learning intuition"
+    ]
+  }
+  </script>
+  <script type="module" src="/assets/page-view.js?v=1"></script>
+</head>
+<body class="standalone-page mission-standalone" data-mission-page="walk">
+  <header class="sp-header">
+    <nav class="sp-nav" aria-label="Primary">
+      <a href="/"><img src="/assets/billy-loops.svg" alt="Billy Loops" width="156" height="28"></a>
+      <div class="sp-nav-links">
+        <a href="/#daily-challenge">Daily challenge</a>
+        <a href="/missions/">Guided missions</a>
+        <a href="/labs/">AI Labs</a>
+        <a href="/games/">Arcade</a>
+        <a href="/teachers/">For teachers</a>
+      </div>
+    </nav>
+  </header>
+  <main class="sp-main">
+    <section class="sp-hero">
+      <span class="sp-kicker">Guided AI Mission · Control &amp; Evolution · 4 min</span>
+      <h1>Teach Billy to Walk: Reinforcement Balance &amp; Wind Simulator</h1>
+      <p class="sp-lead">Tune stride and balance feedback so Billy walks steadily across calm ground—and survives sudden gusts of headwind without tipping over.</p>
+    </section>
+
+    <section class="sp-stage-shell" aria-label="Interactive mission workspace">
+      <div class="sp-stage-toolbar">
+        <div role="tablist" aria-label="Mission view" class="sp-tabs">
+          <button id="view-play" type="button" role="tab" aria-selected="true" aria-controls="missionBody" data-view="play">Play</button>
+          <button id="view-discover" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="missionBody" data-view="discover">Discover</button>
+          <button id="view-engineer" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="missionBody" data-view="engineer">Engineer</button>
+        </div>
+        <div class="sp-toolbar-actions">
+          <button type="button" id="missionReset" class="sp-btn">↻ Restart</button>
+          <button type="button" id="missionLink" class="sp-btn">Copy Link</button>
+          <span id="missionLinkStatus" role="status" class="sp-copy-status"></span>
+        </div>
+      </div>
+
+      <div id="missionBody" class="sp-mission-body" role="tabpanel" aria-labelledby="view-play">
+        <noscript>Enable JavaScript to play this interactive AI mission in your browser.</noscript>
+      </div>
+
+      <div id="missionShareBar" class="sp-share-bar" hidden>
+        <span id="missionShareSummary" class="sp-share-summary">Mission complete!</span>
+        <div class="sp-share-controls">
+          <button type="button" id="missionCopyScore" class="sp-btn primary">Copy Zero-Spoiler Score</button>
+          <button type="button" id="missionOpenCard" class="sp-btn">Save PNG Card</button>
+          <span id="missionCopyStatus" role="status" class="sp-copy-status"></span>
+        </div>
+      </div>
+    </section>
+
+    <article class="sp-capsule" aria-labelledby="capsule-heading">
+      <h2 id="capsule-heading">Why do robot walkers stumble when real-world conditions shift?</h2>
+      <p><strong>Plain-English Concept:</strong> A walking controller balances forward momentum against posture recovery—leaning into motion while correcting tilt before gravity wins. A gait tuned only for flat, windless floors often collapses the moment an unexpected push pushes its joints outside familiar angles.</p>
+      <p><strong>Real-World AI Connection:</strong> Humanoid and quadruped robotics teams train controllers across thousands of randomized wind pushes, slippery tiles, and uneven payloads (domain randomization) so the robot learns recovery reflexes rather than one brittle choreography.</p>
+      <div class="sp-try-box">
+        <h3>60-Second Experiment</h3>
+        <p>Find a fast stride that scores distance in calm air, then trigger the wind gust test and switch to the Discover tab to see how recovery damping trades top speed for stability.</p>
+      </div>
+    </article>
+
+    <nav class="sp-next-dock" aria-label="Next steps">
+      <a class="sp-btn" href="/missions/ai-playground/">Next Mission: AI Playground (Star Map Classifier) →</a>
+      <a class="sp-btn" href="/labs/robotic-arm-ik/">Explore Related Lab: 4-Joint Robotic Arm IK →</a>
+    </nav>
+  </main>
+  <footer class="sp-footer">
+    <div class="sp-footer-inner">
+      <a href="/">Billy Loops home</a>
+      <a href="/missions/">Guided missions</a>
+      <a href="/labs/">Interactive AI labs</a>
+      <a href="/games/">All AI games</a>
+      <a href="/briefing/">Daily AI briefing</a>
+      <a href="/teachers/">Classroom activities</a>
+      <a href="/parents/">For parents</a>
+      <a href="/page-privacy/">Page privacy</a>
+    </div>
+  </footer>
+  <script type="module" src="/assets/mission-standalone.js?v=1"></script>
+</body>
+</html>

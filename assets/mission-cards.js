@@ -1,6 +1,7 @@
 import {copyText} from './clipboard.js';
 import {drawMission} from './mission-art.js?v=stride1';
 import {portraitReady} from './walk-art.js?v=stride1';
+import {missionUrl} from './routes.js';
 
 // Keep challenge URLs independent of the current query, settings and notebook.
 const missions = {
@@ -24,7 +25,7 @@ export function makeChallenge({id,title,summary}) {
   const [number,accent,question]=missions[id];
   const result=summary.replace(/\s+/g,' ').trim().slice(0,500);
   if (!result) return null;
-  const url='https://billyloops.com/#mission='+id;
+  const url=missionUrl(id);
   const text=title+' · Billy Loops\n'+result+'\n\n'+question;
   return {id,title,number,accent,question,result,url,text};
 }

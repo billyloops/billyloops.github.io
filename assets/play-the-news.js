@@ -3,6 +3,7 @@ import { newsEdition, shareNews } from './news-rounds.js?v=1';
 const by = id => document.getElementById(id);
 const say = (id, value) => { by(id).textContent = value; };
 let edition, step, score, answered, stats, started;
+let roundVerdicts = [false, false];
 import('./engagement.js?v=news1').then(({initEngagement}) => {
   stats = initEngagement({autoVisit:false});
   by('newsStats').hidden = false;
@@ -78,6 +79,7 @@ function showRound(focus) {
 
 function start(focus = true) {
   step = score = 0;
+  roundVerdicts = [false, false];
   started = undefined;
   remaining = 60_000;
   since = null;
@@ -94,6 +96,7 @@ function answer(index) {
   updateClock();
   const row = edition.rounds[step];
   const correct = index === row.correct;
+  roundVerdicts[step] = correct;
   if (correct) score++;
   Array.from(by('choices').children).forEach((button, i) => {
     button.disabled = true;
@@ -131,7 +134,8 @@ function finish() {
 }
 
 async function share() {
-  const text = shareNews(edition, score);
+  const elapsedSec = typeof remaining === 'number' ? Math.max(1, Math.round((60_000 - remaining) / 1000)) : null;
+  const text = shareNews(edition, score, { roundsWon: roundVerdicts, seconds: elapsedSec });
   try {
     if (navigator.share) return await navigator.share({ text });
     await navigator.clipboard.writeText(text);

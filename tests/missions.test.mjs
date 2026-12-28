@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {recentMissions, readMission} from '../assets/missions.js';
 import {drawMission} from '../assets/mission-art.js';
+import {MISSION_PATHS} from '../assets/routes.js';
 
 test('mission links accept just the twelve public lesson IDs', () => {
   assert.equal(readMission('#mission=hand'), 'hand');
@@ -35,7 +36,8 @@ test('Loophole Bot enters the game page while sandbox and keyboard destinations 
 
   for (const id of ['hand','racing','sketch','walk','playground','duel','loophole','sculptor','pixel','mountain','compass','forger']) {
     assert.ok(palette.includes("launchMission('" + id + "')"));
-    assert.ok(html.includes('href="#mission='+id+'" data-mission="'+id+'"'));
+    const relPath = MISSION_PATHS[id].slice(1);
+    assert.ok(html.includes('class="mission-card" href="' + relPath + '" data-mission="' + id + '"'), id);
   }
   assert.equal((html.match(/aria-controls="missionBody"/g)||[]).length,3);
   assert.match(html,/id="missionBody" role="tabpanel" aria-labelledby="view-play"/);

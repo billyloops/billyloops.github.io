@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Playground | Interactive Classifier Decision Boundary Game</title>
+  <meta name="description" content="Place training examples on an interactive star map and watch an AI classifier carve its decision boundary live—no camera, code, or account required.">
+  <link rel="canonical" href="https://billyloops.com/missions/ai-playground/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://billyloops.com/missions/ai-playground/">
+  <meta property="og:title" content="AI Playground | Interactive Classifier Decision Boundary Game">
+  <meta property="og:description" content="Place training examples on an interactive star map and watch an AI classifier carve its decision boundary live—no camera, code, or account required.">
+  <meta property="og:image" content="https://billyloops.com/assets/character/homepage-hero-og.jpg">
+  <meta property="og:image:alt" content="AI Playground interactive star-map classifier and decision boundary mission on Billy Loops.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@billyloopsdev">
+  <meta name="twitter:title" content="AI Playground | Interactive Classifier Decision Boundary Game">
+  <meta name="twitter:description" content="Place training examples on an interactive star map and watch an AI classifier carve its decision boundary live—no camera, code, or account required.">
+  <meta name="twitter:image" content="https://billyloops.com/assets/character/homepage-hero-og.jpg">
+  <meta name="twitter:image:alt" content="AI Playground interactive star-map classifier and decision boundary mission on Billy Loops.">
+  <meta name="theme-color" content="#090d16">
+  <link rel="icon" href="/assets/loop-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/base.css?v=ux1">
+  <link rel="stylesheet" href="/assets/missions.css?v=3">
+  <link rel="stylesheet" href="/assets/playground.css?v=1">
+  <link rel="stylesheet" href="/assets/standalone-pages.css?v=1">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LearningResource",
+    "name": "AI Playground",
+    "url": "https://billyloops.com/missions/ai-playground/",
+    "description": "Place training examples on an interactive star map and watch an AI classifier carve its decision boundary live—no camera, code, or account required.",
+    "inLanguage": "en",
+    "isAccessibleForFree": true,
+    "learningResourceType": "Interactive game",
+    "timeRequired": "PT3M",
+    "teaches": [
+      "Supervised learning",
+      "Decision boundaries",
+      "Overfitting vs. generalization",
+      "Class imbalance"
+    ]
+  }
+  </script>
+  <script type="module" src="/assets/page-view.js?v=1"></script>
+</head>
+<body class="standalone-page mission-standalone" data-mission-page="playground">
+  <header class="sp-header">
+    <nav class="sp-nav" aria-label="Primary">
+      <a href="/"><img src="/assets/billy-loops.svg" alt="Billy Loops" width="156" height="28"></a>
+      <div class="sp-nav-links">
+        <a href="/#daily-challenge">Daily challenge</a>
+        <a href="/missions/">Guided missions</a>
+        <a href="/labs/">AI Labs</a>
+        <a href="/games/">Arcade</a>
+        <a href="/teachers/">For teachers</a>
+      </div>
+    </nav>
+  </header>
+  <main class="sp-main">
+    <section class="sp-hero">
+      <span class="sp-kicker">Guided AI Mission · Classification · 3 min</span>
+      <h1>AI Playground: Train a Decision Boundary Classifier Live</h1>
+      <p class="sp-lead">Drop your own labeled examples onto a 2D star map and watch the model redraw its decision boundary instantly—zero code, webcam, or sign-up needed.</p>
+    </section>
+
+    <section class="sp-stage-shell" aria-label="Interactive mission workspace">
+      <div class="sp-stage-toolbar">
+        <div role="tablist" aria-label="Mission view" class="sp-tabs">
+          <button id="view-play" type="button" role="tab" aria-selected="true" aria-controls="missionBody" data-view="play">Play</button>
+          <button id="view-discover" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="missionBody" data-view="discover">Discover</button>
+          <button id="view-engineer" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="missionBody" data-view="engineer">Engineer</button>
+        </div>
+        <div class="sp-toolbar-actions">
+          <button type="button" id="missionReset" class="sp-btn">↻ Restart</button>
+          <button type="button" id="missionLink" class="sp-btn">Copy Link</button>
+          <span id="missionLinkStatus" role="status" class="sp-copy-status"></span>
+        </div>
+      </div>
+
+      <div id="missionBody" class="sp-mission-body" role="tabpanel" aria-labelledby="view-play">
+        <noscript>Enable JavaScript to play this interactive AI mission in your browser.</noscript>
+      </div>
+
+      <div id="missionShareBar" class="sp-share-bar" hidden>
+        <span id="missionShareSummary" class="sp-share-summary">Mission complete!</span>
+        <div class="sp-share-controls">
+          <button type="button" id="missionCopyScore" class="sp-btn primary">Copy Zero-Spoiler Score</button>
+          <button type="button" id="missionOpenCard" class="sp-btn">Save PNG Card</button>
+          <span id="missionCopyStatus" role="status" class="sp-copy-status"></span>
+        </div>
+      </div>
+    </section>
+
+    <article class="sp-capsule" aria-labelledby="capsule-heading">
+      <h2 id="capsule-heading">How do your training examples shape an AI decision boundary?</h2>
+      <p><strong>Plain-English Concept:</strong> In supervised learning, an AI draws a mathematical border (decision boundary) separating categories based purely on the labeled points you give it. Where data points are sparse or lopsided, the boundary guesses blindly—coloring whole regions based on a single outlier.</p>
+      <p><strong>Real-World AI Connection:</strong> Spam filters, fraud detectors, and credit models all slice high-dimensional data with decision boundaries. Adding a handful of well-placed boundary examples near confusing edge cases improves accuracy far more than dumping thousands of duplicate easy examples.</p>
+      <div class="sp-try-box">
+        <h3>60-Second Experiment</h3>
+        <p>Cluster all examples of one class tightly in a corner to see how much territory the rival class claims, then place two strategic border points to reshape the split.</p>
+      </div>
+    </article>
+
+    <nav class="sp-next-dock" aria-label="Next steps">
+      <a class="sp-btn" href="/missions/human-vs-ai/">Next Mission: Human vs. AI (Habit Scanner Duel) →</a>
+      <a class="sp-btn" href="/missions/fool-the-hand/">Related Mission: Spot Bias in Fool the Hand →</a>
+    </nav>
+  </main>
+  <footer class="sp-footer">
+    <div class="sp-footer-inner">
+      <a href="/">Billy Loops home</a>
+      <a href="/missions/">Guided missions</a>
+      <a href="/labs/">Interactive AI labs</a>
+      <a href="/games/">All AI games</a>
+      <a href="/briefing/">Daily AI briefing</a>
+      <a href="/teachers/">Classroom activities</a>
+      <a href="/parents/">For parents</a>
+      <a href="/page-privacy/">Page privacy</a>
+    </div>
+  </footer>
+  <script type="module" src="/assets/mission-standalone.js?v=1"></script>
+</body>
+</html>
