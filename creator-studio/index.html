@@ -1,5 +1,28 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#060b1d"><title>AI Creator Studio · Billy Loops</title><link rel="icon" href="assets/loop-icon.svg"><link rel="preload" href="sky.webp" as="image"><style>@font-face{font-family:Inter;src:url(assets/fonts/inter-latin.woff2);font-weight:100 900;font-display:swap}
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#060b1d">
+<title>Make a Game Without Coding | AI Creator Studio | Billy Loops</title>
+<link rel="canonical" href="https://billyloops.com/creator-studio/">
+<meta name="description" content="Build a free browser game with Star Collector, Rooftop Pizza Run or Coral Quest. Change the rules, test your ideas and save your creation without writing code.">
+<meta property="og:title" content="Make a Game Without Coding | AI Creator Studio | Billy Loops">
+<meta property="og:description" content="Build a free browser game with Star Collector, Rooftop Pizza Run or Coral Quest. Change the rules, test your ideas and save your creation without writing code.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://billyloops.com/creator-studio/">
+<meta property="og:image" content="https://billyloops.com/creator-studio/worlds.webp">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "AI Creator Studio",
+  "description": "Build a free browser game with Star Collector, Rooftop Pizza Run or Coral Quest. Change the rules, test your ideas and save your creation without writing code.",
+  "url": "https://billyloops.com/creator-studio/",
+  "operatingSystem": "Any",
+  "applicationCategory": "EducationalApplication",
+  "isAccessibleForFree": true
+}
+</script>
+<script type="module" src="/assets/page-view.js?v=3"></script>
+<link rel="icon" href="assets/loop-icon.svg"><link rel="preload" href="sky.webp" as="image"><style>@font-face{font-family:Inter;src:url(assets/fonts/inter-latin.woff2);font-weight:100 900;font-display:swap}
 *{box-sizing:border-box} [hidden]{display:none!important}
 :root{color-scheme:dark;--cyan:#55f6ff;--border:#364b78;--muted:#becee9;font:16px Inter,system-ui,sans-serif;background:#05091a;color:#f7faff}
 body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 24% 35%,#11275277,transparent 52%),radial-gradient(ellipse at 90% 70%,#21155650,transparent 50%);padding:env(safe-area-inset-top) 0 calc(20px + env(safe-area-inset-bottom))}
@@ -178,10 +201,16 @@ body[data-step="0"] main{padding-top:25px}
 .missionCard.done i{background:#ffda76;color:#70390b;border-color:#fff3c3;box-shadow:0 0 20px #ffcd5066}
 body[data-step="6"] #steps{display:none}
 #missions[hidden],.questRules[hidden],#challengeHub[hidden],.questLink[hidden],#back[hidden]{display:none!important}
+
+.studio-guide{width:min(1060px,92%);margin:24px auto;padding:18px 0;border-top:1px solid var(--border);color:var(--muted);line-height:1.6}
+.studio-guide h2{color:white;font-size:1.25rem;margin:0}
+.studio-guide p{max-width:75ch;margin:8px 0 14px}
+.studio-guide a{color:var(--cyan);text-underline-offset:4px}
+body[data-step]:not([data-step="0"]):not([data-step="6"]) .studio-guide{display:none}
 </style></head>
 <body>
 <header><img src="assets/billy-loops.svg" alt="Billy Loops"><strong>AI Creator Studio</strong><button id="library" aria-label="My Creations"><svg viewBox="0 0 24 24"><path d="M2 6q0-2 2-2h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2z"/></svg><span>My Creations</span></button><button class="icon" aria-label="Settings and help" id="settings"><svg viewBox="0 0 24 24"><path d="M3 6h6m4 0h8M3 18h10m4 0h4M3 12h2m4 0h12"/><circle cx="11" cy="6" r="2"/><circle cx="7" cy="12" r="2"/><circle cx="15" cy="18" r="2"/></svg></button></header>
-<main><section id="story"><div id="steps" aria-label="Progress"></div><h1 tabindex="-1">Pick a game</h1>
+<main><section id="story"><div id="steps" aria-label="Progress"></div><h1 tabindex="-1">Make a game</h1>
 <div class="coach"><img id="billy" alt="Billy" src="assets/character/friendly-wave.webp"><div id="hint" aria-live="polite"></div></div>
 <div id="lab" hidden><canvas width="400" height="140" id="live" aria-label="Live game preview"></canvas><span id="liveLabel">Live preview</span><b id="badge"></b></div>
 </section>
@@ -230,6 +259,12 @@ body[data-step="6"] #steps{display:none}
 <div class="actions"><button id="remix" class="primary">Edit rules</button><button id="saveDive">Save</button><button id="sendDive">Share</button></div>
 </div>
 <button hidden class="questLink" id="board">View challenges</button><button id="templates" hidden>All templates</button></section></main>
+<aside class="studio-guide" aria-labelledby="guide-heading">
+  <h2 id="guide-heading">How to make a game without coding</h2>
+  <p>Choose a template in AI Creator Studio. Fly through space in <strong>Star Collector</strong>, jump between buildings in <strong>Rooftop Pizza Run</strong> or explore the reef in <strong>Coral Quest</strong>.</p>
+  <p>Play once, change one rule and try again. For example, can you make Star Collector harder by increasing the number of stars you need? Save a version you like in My Creations.</p>
+  <a href="/games/">Explore all games</a> · <a href="/page-privacy/">Page privacy</a>
+</aside>
 <dialog id="box"><form method="dialog"><button class="icon" aria-label="Close">×</button></form><div id="inside"></div></dialog>
 <script type="module">
 const module0=(()=>{
@@ -957,7 +992,7 @@ function page(n){
  ;['pick','edit','play'].forEach((id,i)=>$(id).hidden=i!==n-1)
  $('steps').innerHTML=[1,2,3].map(i=>'<span class="'+(i<=(n>=4?n-2:n)?'on':'')+'"></span>').join('')
  $('steps').setAttribute('aria-label','Step '+(n>=4?n-2:n)+' of 3')
- let title=document.querySelector('h1');title.textContent=n===6?'Creator Challenges':n===0?'Pick a game':['Pick a flight','Set the rules','Star Collector','Coral Quest','Coral Quest'][n-1]
+ let title=document.querySelector('h1');title.textContent=n===6?'Creator Challenges':n===0?'Make a game':['Pick a flight','Set the rules','Star Collector','Coral Quest','Coral Quest'][n-1]
  title.focus({preventScroll:true});scrollTo(0,0)
 }
 function choose(i){

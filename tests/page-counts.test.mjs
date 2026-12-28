@@ -47,7 +47,7 @@ test('opt-out, explicit local stats, privacy signals, inaccessible storage and p
   }
 });
 test('one include and privacy link per eligible document, excludes sensitive surfaces',()=>{
-  assert.equal(paths.size,27);
+  assert.equal(paths.size,28);
   for(const path of paths.keys()){
     const html=read(path+'index.html');
     assert.equal(html.split('/assets/page-view.js').length,2,path);
@@ -109,4 +109,14 @@ test('every teacher guide sends one distinct allowlisted code and respects priva
     assert.equal(sent.length,1);
   }
   assert.equal(codes.size,12);
+});
+
+test('Creator Studio counts the public hub but excludes shared games',async()=>{
+  const {sent,env}=browser();
+  env.location=new URL(origin+'/creator-studio/#challenges');
+  await countPage(env);
+  assert.equal(sent[0][1].body,'creator/google');
+  env.location.hash='#play=private';
+  await countPage(env);
+  assert.equal(sent.length,1);
 });
