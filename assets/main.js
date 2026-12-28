@@ -1,7 +1,7 @@
 import { initEngagement } from './engagement.js?v=insights1';
 import { initMissions, readMission } from './missions.js?v=trial1';
 import { initStudio } from './studio.js?v=perf1';
-import { initEverydayLoop } from './everyday-loop.js?v=ninety1';
+import { initEverydayLoop } from './everyday-loop.js?v=hosts1';
 import { initTrustTrail } from './trust-trail.js?v=1';
 import { initFeaturedGame } from './featured-game.js?v=1';
 import { ensureStyles } from './lazy-css.js?v=perf1';
