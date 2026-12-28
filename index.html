@@ -79,7 +79,7 @@
       <link rel="stylesheet" href="assets/missions.css?v=3" />
       <link rel="stylesheet" href="assets/panel-finish.css" />
     </noscript>
-    <link rel="stylesheet" href="assets/everyday-loop.css?v=weekly1" />
+    <link rel="stylesheet" href="assets/everyday-loop.css?v=hosts1" />
     <link rel="stylesheet" href="assets/echo-tide.css?v=ux1" />
     <link rel="stylesheet" href="assets/trust-trail.css?v=1" media="print" onload="this.media='all'" />
     <link rel="stylesheet" href="assets/scorecard.css?v=1" media="print" onload="this.media='all'" />
@@ -252,7 +252,13 @@
                   </button>
                 </div>
                 <h1 id="heroTitle" class="daily-title" tabindex="-1">Can you spot the fake?</h1>
-                <p class="el-challenge-sub" id="roundHint">Pick one answer to see why.</p>
+                <div class="round-guide">
+                  <a id="dailyHost" hidden>
+                    <span class="host-face" aria-hidden="true"></span>
+                    <span>Today’s host · <strong id="hostName"></strong></span>
+                  </a>
+                  <p class="el-challenge-sub" id="roundHint">Pick one answer to see why.</p>
+                </div>
                 <button type="button" id="jumpFollow" class="round-jump" aria-controls="followCheck" hidden>Try your follow-up <span aria-hidden="true">↓</span></button>
                 <button type="button" id="viewExplanation" class="round-jump" hidden>View explanation <span aria-hidden="true">↓</span></button>
               </div>

@@ -3530,3 +3530,44 @@ html:has(.el-game :focus-visible) { scroll-behavior: auto; }
   .weekly-feature svg {width:30px;height:30px}
   .weekly-feature b {grid-column:2;margin-left:0}
 }
+
+/* Same portrait framing as the player picker on /family/. */
+.el-game[data-host="billy"] { --host-color:#83ccff; --host-size:393.85%; --host-pos:36.91% 3.15%; }
+.el-game[data-host="kaia"] { --host-color:#ff9e93; --host-size:391.84%; --host-pos:61.71% 5.06%; }
+.el-game[data-host="kip"] { --host-color:#ffb06b; --host-size:436.36%; --host-pos:22.89% 53.72%; }
+.el-game[data-host="lumi"] { --host-color:#c9a1ff; --host-size:404.21%; --host-pos:52.08% 64.91%; }
+.el-game[data-host="vega"] { --host-color:#ffdc66; --host-size:419.67%; --host-pos:80.68% 53.50%; }
+.host-face {
+  flex: none;
+  width: 44px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #132039 url(family-portrait-small-v1.webp) var(--host-pos) / var(--host-size) auto no-repeat;
+  box-shadow: 0 0 0 2px var(--host-color);
+}
+.el-game[data-host] .round-guide {
+  position: relative;
+  margin-top: 10px;
+  padding-inline-start: 58px;
+  min-height: 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+#dailyHost:not([hidden]) {
+  color: var(--host-color);
+  font-size: .825rem;
+  line-height: 1.4;
+  font-weight: 600;
+  text-decoration: none;
+}
+#dailyHost .host-face {
+  position: absolute;
+  left: 2px;
+  top: calc(50% - 22px);
+}
+#dailyHost strong { text-decoration: underline; text-underline-offset: 3px; }
+#dailyHost:is(:focus-visible, :hover) { color: white; }
+.el-game[data-host] #roundHint { margin: 2px 0 0; line-height: 1.4; color: #e2ebfc; }
+.answer-tip strong { display: block; color: var(--host-color); margin-bottom: 3px; }

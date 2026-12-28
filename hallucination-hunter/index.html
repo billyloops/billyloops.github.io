@@ -13,7 +13,7 @@
   <meta property="og:image" content="https://billyloops.com/assets/character/homepage-hero-og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/assets/base.css?v=ux1">
-  <link rel="stylesheet" href="/assets/everyday-loop.css?v=week1">
+  <link rel="stylesheet" href="/assets/everyday-loop.css?v=hosts1">
   <link rel="stylesheet" href="/assets/learn.css">
   <link rel="stylesheet" href="/assets/scorecard.css?v=1">
   <script type="module" src="/assets/learn.js?v=views1"></script>
@@ -49,7 +49,13 @@
                   </button>
                 </div>
                 <h1 id="heroTitle" class="daily-title" tabindex="-1">Hallucination Hunter</h1>
-                <p class="el-challenge-sub" id="roundHint">Pick one answer to see why.</p>
+                <div class="round-guide">
+                  <a id="dailyHost" hidden>
+                    <span class="host-face" aria-hidden="true"></span>
+                    <span>Today’s host · <strong id="hostName"></strong></span>
+                  </a>
+                  <p class="el-challenge-sub" id="roundHint">Pick one answer to see why.</p>
+                </div>
                 <button type="button" id="jumpFollow" class="round-jump" aria-controls="followCheck" hidden>Try your follow-up <span aria-hidden="true">↓</span></button>
                 <button type="button" id="viewExplanation" class="round-jump" hidden>View explanation <span aria-hidden="true">↓</span></button>
               </div>
