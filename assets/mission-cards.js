@@ -1,6 +1,7 @@
 import {copyText} from './clipboard.js';
 import {drawMission} from './mission-art.js?v=stride1';
 import {portraitReady} from './walk-art.js?v=stride1';
+import {formatMissionEmojiGrid} from './telemetry-share.js';
 
 // Keep challenge URLs independent of the current query, settings and notebook.
 const missions = {
@@ -142,6 +143,7 @@ export function openResultCard({id,title,summary,onShare}) {
     <canvas width="1200" height="1200" role="img"></canvas>
     <div class="card-actions">
       <button type="button" data-card="download" disabled>Save PNG</button>
+      <button type="button" data-card="grid">Emoji grid</button>
       <button type="button" data-card="copy">Copy challenge</button>
       <button type="button" data-card="share" hidden>Share</button>
     </div>
@@ -168,6 +170,20 @@ export function openResultCard({id,title,summary,onShare}) {
   document.body.append(dialog);
   dialog.showModal();
   status.textContent='Copy the result and a link to play this mission.';
+  find('grid').onclick=async()=>{
+    const grid=formatMissionEmojiGrid(data)||data.text+'\n'+data.url;
+    if (await copyText(grid,dialog)) {
+      manual.hidden=true;
+      status.textContent='Emoji grid and link copied.';
+      onShare?.('copy');
+    } else {
+      manual.value=grid;
+      status.textContent='Select and copy the emoji grid below.';
+      manual.hidden=false;
+      manual.focus();
+      manual.select();
+    }
+  };
   find('copy').onclick=async()=>{
     const text=data.text+'\n'+data.url;
     if (await copyText(text,dialog)) {

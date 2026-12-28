@@ -16,6 +16,7 @@ import {
   limit,
 } from './quick-sim.js?v=cobalt1';
 import { copyText } from './clipboard.js';
+import { evaluateSwarmPar, formatSwarmEmojiGrid, swarmParInfo } from './telemetry-share.js';
 
 const labs = [
   [
@@ -319,7 +320,7 @@ export function initQuickLabs({ onQuick, openFull, save, motion, ping, notify, o
   quick.innerHTML = `
     <div class="q-top"><span id="blQTag"></span><button class="q-close" type="button" aria-label="Close quick experiment" autofocus>×</button></div>
     <h2 id="blQTitle"></h2><p id="blQHelp"></p>
-    <div class="q-course"><select aria-label="Swarm course"></select><span id="blQBest"></span></div>
+    <div class="q-course"><select aria-label="Swarm course"></select><span id="blQPar" class="q-par-pill"></span><span id="blQBest"></span></div>
     <canvas width="1280" height="576" role="img"></canvas>
     <label for="blQRange"><span id="blQControl"></span><span id="blQValue"></span></label>
     <input id="blQRange" type="range" min="0" max="100" aria-describedby="blQHelp">
@@ -327,6 +328,7 @@ export function initQuickLabs({ onQuick, openFull, save, motion, ping, notify, o
     <div class="q-actions">
       <button type="button" class="q-primary" id="blQRun"></button>
       <button type="button" id="blQSave">Save result</button>
+      <button type="button" id="blQGrid" hidden>Copy score grid</button>
       <button type="button" id="blQCard" hidden>Result card</button>
       <button type="button" id="blQFull">Open full lab</button>
     </div>
@@ -339,6 +341,7 @@ export function initQuickLabs({ onQuick, openFull, save, motion, ping, notify, o
     <img alt="">
     <div class="q-actions">
       <a download="BillyLoops-Swarm.png">Download PNG</a>
+      <button type="button" data-qgrid>Copy emoji grid</button>
       <button type="button" class="q-primary">Copy challenge link</button>
     </div>
     <p role="status"></p>
@@ -351,9 +354,11 @@ export function initQuickLabs({ onQuick, openFull, save, motion, ping, notify, o
     value = find('#blQValue'),
     status = find('#blQResult');
   const layoutSelect = find('select'),
+    parLabel = find('#blQPar'),
     bestLabel = find('#blQBest');
   const run = find('#blQRun'),
     store = find('#blQSave'),
+    copyGridBtn = find('#blQGrid'),
     showCard = find('#blQCard');
   let id,
     sim,
@@ -385,8 +390,15 @@ export function initQuickLabs({ onQuick, openFull, save, motion, ping, notify, o
   };
 
   function paintBest() {
+    const par = swarmParInfo(layout);
+    parLabel.textContent = par.badge;
     const best = readBest(layout);
-    bestLabel.textContent = best ? 'Best ' + best.score + '/52 · ' + best.spacing + '%' : 'No runs yet';
+    if (!best) {
+      bestLabel.textContent = 'No runs yet';
+      return;
+    }
+    const metPar = evaluateSwarmPar(best.score, best.spacing, layout).beatOrMatchedPar;
+    bestLabel.textContent = 'Best ' + best.score + '/52 · ' + best.spacing + '%' + (metPar ? ' ★' : '');
   }
   function report(message) {
     status.textContent = message;
@@ -398,6 +410,8 @@ export function initQuickLabs({ onQuick, openFull, save, motion, ping, notify, o
     halt();
     done = false;
     showCard.hidden = true;
+    copyGridBtn.hidden = true;
+    copyGridBtn.textContent = 'Copy score grid';
     const v = Number(knob.value);
     run.textContent = labs[id][6];
     run.disabled = false;
@@ -448,7 +462,12 @@ export function initQuickLabs({ onQuick, openFull, save, motion, ping, notify, o
             : 'Target to beat · ' + challenge.target + '/52 at ' + challenge.spacing + '%.';
     } else {
       if (best && improved) message += 'New best! ';
-      message += current.score === 52 ? 'Try wider spacing.' : 'Try tighter spacing.';
+      const parEval = evaluateSwarmPar(current.score, current.spacing, layout);
+      message += parEval.beatOrMatchedPar
+        ? '★ Billy’s Par unlocked!'
+        : current.score === 52
+          ? 'Try wider spacing to reach Par (' + parEval.parSpacing + '%).'
+          : 'Try tighter spacing.';
     }
     if (motion() && typeof canvas.animate === 'function' && (current.score === 52 || (best && improved))) {
       canvas.animate(
@@ -461,6 +480,7 @@ export function initQuickLabs({ onQuick, openFull, save, motion, ping, notify, o
     }
     report(message);
     showCard.hidden = false;
+    copyGridBtn.hidden = false;
     run.textContent = 'Run again';
     run.disabled = false;
     ping(0, true);
@@ -513,8 +533,25 @@ export function initQuickLabs({ onQuick, openFull, save, motion, ping, notify, o
   const image = card.querySelector('img'),
     download = card.querySelector('a');
   const copy = card.querySelector('.q-primary'),
+    cardGridBtn = card.querySelector('[data-qgrid]'),
     link = card.querySelector('input'),
     feedback = card.querySelector('p');
+  copyGridBtn.onclick = async () => {
+    if (!done || id !== 0) return;
+    const grid = formatSwarmEmojiGrid({ score: sim.score, spacing: Number(knob.value), layout });
+    const ok = await copyText(grid, quick);
+    copyGridBtn.textContent = ok ? 'Copied grid ✓' : 'Copy unavailable';
+    ping(0, true);
+  };
+  cardGridBtn.onclick = async () => {
+    const epoch = cardEpoch;
+    const grid = formatSwarmEmojiGrid({ score: sim.score, spacing: Number(knob.value), layout });
+    const copied = await copyText(grid, card);
+    if (!card.open || epoch !== cardEpoch) return;
+    feedback.textContent = copied
+      ? 'Spoiler-free emoji score grid copied to clipboard.'
+      : 'Select and copy the challenge below.';
+  };
   showCard.onclick = () => {
     if (!done || id !== 0) return;
     const out = document.createElement('canvas');

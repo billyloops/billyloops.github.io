@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Teach Billy to Walk — AI Locomotion &amp; Wind Robustness Game | Billy Loops</title>
+  <meta name="description" content="Train Billy across generations to walk four meters upright, then test whether a calm-weather gait survives a surprise gust of wind on step seven." />
+  <link rel="canonical" href="https://billyloops.com/games/teach-billy-to-walk/" />
+  <link rel="describedby" href="/llms.txt" type="text/plain" title="LLM Context" />
+  <link rel="alternate" href="/feed.json" type="application/feed+json" title="Billy Loops Live AI Feed" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://billyloops.com/games/teach-billy-to-walk/" />
+  <meta property="og:title" content="Teach Billy to Walk — AI Locomotion &amp; Wind Robustness Game | Billy Loops" />
+  <meta property="og:description" content="Train Billy across generations to walk four meters upright, then test whether a calm-weather gait survives a surprise gust of wind on step seven." />
+  <meta property="og:image" content="https://billyloops.com/assets/character/homepage-hero-og.jpg" />
+  <meta property="og:image:alt" content="Teach Billy to Walk — interactive AI literacy game on Billy Loops." />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@billyloopsdev" />
+  <meta name="twitter:title" content="Teach Billy to Walk — AI Locomotion &amp; Wind Robustness Game | Billy Loops" />
+  <meta name="twitter:description" content="Train Billy across generations to walk four meters upright, then test whether a calm-weather gait survives a surprise gust of wind on step seven." />
+  <meta name="twitter:image" content="https://billyloops.com/assets/character/homepage-hero-og.jpg" />
+  <meta name="twitter:image:alt" content="Teach Billy to Walk — interactive AI literacy game on Billy Loops." />
+
+  <meta name="theme-color" content="#090b17" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/loop-icon.svg" />
+  <link rel="stylesheet" href="../../assets/guide-pages.css?v=tracka1" />
+  <style>:root { --accent: #ffb477; }</style>
+  <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "LearningResource",
+    "name": "Teach Billy to Walk",
+    "url": "https://billyloops.com/games/teach-billy-to-walk/",
+    "description": "Train Billy across generations to walk four meters upright, then test whether a calm-weather gait survives a surprise gust of wind on step seven.",
+    "inLanguage": "en",
+    "learningResourceType": "Educational Game",
+    "isAccessibleForFree": true,
+    "author": {
+      "@type": "Person",
+      "name": "Billy Loops",
+      "url": "https://billyloops.com/"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Billy Loops",
+        "item": "https://billyloops.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "AI Games Arcade",
+        "item": "https://billyloops.com/games/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Teach Billy to Walk",
+        "item": "https://billyloops.com/games/teach-billy-to-walk/"
+      }
+    ]
+  }
+]
+  </script>
+  <script type="module" src="../../assets/guide-page.js?v=tracka1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap nav-bar">
+      <a class="brand-link" href="../../" aria-label="Billy Loops home">
+        <img src="../../assets/billy-loops.svg" alt="Billy Loops" width="148" height="26" />
+      </a>
+      <nav class="nav-links" aria-label="Guide directories">
+        <a href="../../games/" aria-current="page">AI Games</a><a href="../../labs/">Sim Labs</a><a href="../../teachers/">For Teachers</a><a href="../../pulse/">24h AI Pulse</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap crumbs" aria-label="Breadcrumb">
+      <a href="../../">Billy Loops</a>
+      <span aria-hidden="true">/</span>
+      <a href="../">AI Games</a>
+      <span aria-hidden="true">/</span>
+      <span>Teach Billy to Walk</span>
+    </div>
+
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">Mission #04 · Evolutionary Control · Robustness</span>
+          <h1>Teach Billy <em>to Walk</em></h1>
+          <p class="lead">Evolve a steady walking gait across five generations, then stress-test Billy against an unexpected gust of wind.</p>
+          <div class="meta-pills">
+            <span class="pill-tag">4 min · Play / Discover / Engineer</span>
+            <span class="pill-tag">0 sign-ups · Chromebook &amp; mobile ready</span>
+          </div>
+          <div class="actions">
+            <a class="btn primary" href="../../#mission=walk">▶ Play Free in Browser</a>
+            <button type="button" class="btn" data-copy-url="https://billyloops.com/games/teach-billy-to-walk/" data-status-id="copyStatus">Copy Share Link</button>
+          </div>
+          <div id="copyStatus" class="copy-status" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="stage-card">
+          <div class="stage-top">
+            <span><i class="stage-dot" aria-hidden="true"></i>Mission #04 Live Preview</span>
+            <span>Play · Discover · Engineer</span>
+          </div>
+          <canvas
+            class="stage-canvas"
+            width="960"
+            height="420"
+            data-art-kind="mission"
+            data-art-id="walk"
+            role="img"
+            aria-label="Teach Billy to Walk interactive preview illustration"
+          ></canvas>
+          <p class="stage-caption">Save your run inside the game to generate a custom 1200×1200 result card in your browser.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="modesHeading">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 id="modesHeading">How the 3-Stage Mission Works</h2>
+            <p class="section-sub">Every Billy Loops mission moves from hands-on play to peeking inside the model, then engineering a fix yourself.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+        <article class="card">
+          <div>
+            <div class="card-kicker">01 · Play</div>
+            <h3>Train Five Generations of Strides</h3>
+            <p>Watch early wobbly falls evolve into a balanced four-meter walk on calm ground.</p>
+          </div>
+          <div class="card-foot">
+            <a href="../../#mission=walk">Play Mission #04 →</a>
+          </div>
+        </article>
+        <article class="card">
+          <div>
+            <div class="card-kicker">02 · Discover</div>
+            <h3>Trigger the Step-Seven Wind Gust</h3>
+            <p>Compare the calm run side-by-side against a sudden crosswind to see why brittle gaits tip over.</p>
+          </div>
+          <div class="card-foot">
+            <a href="../../#mission=walk">Play Mission #04 →</a>
+          </div>
+        </article>
+        <article class="card">
+          <div>
+            <div class="card-kicker">03 · Engineer</div>
+            <h3>Tune Stride Pace for Stability</h3>
+            <p>Adjust gait cadence so Billy trades fragile top speed for recovery balance when pushed.</p>
+          </div>
+          <div class="card-foot">
+            <a href="../../#mission=walk">Play Mission #04 →</a>
+          </div>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="conceptHeading">
+      <div class="wrap explainer-grid">
+        <div class="prose-box">
+          <h2 id="conceptHeading" style="font-size:clamp(22px,2.5vw,30px);margin-bottom:14px">Sim-to-Real Gap &amp; Out-of-Distribution Shocks</h2>
+          <p>Controllers optimized purely for a calm, flat simulator often exploit razor-thin balance margins. Introducing disturbances (domain randomization) forces policies to keep recovery margin.</p>
+          <p><strong>Where this shows up in everyday life:</strong> Humanoid and quadruped robots learning to walk over icy sidewalks, wet floors, and sudden shoves outside clean laboratory mats.</p>
+        </div>
+
+        <aside class="teach-box" aria-labelledby="promptHeading">
+          <div class="card-kicker">Family &amp; Classroom Spark</div>
+          <h3 id="promptHeading">Ask After Playing</h3>
+          <p>Why does training in slightly messy, windy conditions produce a better real-world robot walker than training in a perfect room?</p>
+          <div class="actions">
+            <a class="btn primary" href="../../teachers/">Free Printable Warm-Ups &amp; Sub Plans →</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" style="border-bottom:0" aria-labelledby="nextHeading">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="nextHeading">Next Missions to Play</h2>
+        </div>
+        <div class="grid-3">
+          <a class="card" href="../ai-playground/">
+            <div>
+              <div class="card-kicker">Mission #05 · Classification · Nearest Neighbors</div>
+              <h3>AI Playground</h3>
+              <p>Place suns and moons on a star map to sculpt live decision boundaries and compare 1-neighbor vs. 3-neighbor voting.</p>
+            </div>
+            <div class="card-foot"><span>Open mission guide →</span></div>
+          </a>
+          <a class="card" href="../loophole-bot/">
+            <div>
+              <div class="card-kicker">Mission #07 · Free PDF Warm-Up</div>
+              <h3>Loophole Bot with Lumi</h3>
+              <p>Play the guided reward-hacking puzzle and download Lumi's free 2-page printable sheet.</p>
+            </div>
+            <div class="card-foot"><span>Play &amp; get free PDF →</span></div>
+          </a>
+          <a class="card" href="../neural-racing/">
+            <div>
+              <div class="card-kicker">Mission #02 · Free Worksheet</div>
+              <h3>Neural Racing</h3>
+              <p>Test an oval-trained AI driver on unseen S-curves and grab the 2-page track worksheet.</p>
+            </div>
+            <div class="card-foot"><span>Race &amp; get free PDF →</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-foot">
+    <div class="wrap foot-row">
+      <div>Billy Loops · Independent, ad-free interactive AI literacy &amp; browser experiments.</div>
+      <div class="foot-links">
+        <a href="../../">Daily Loop Home</a>
+        <a href="../../games/">All Games</a>
+        <a href="../../labs/">All Labs</a>
+        <a href="../../teachers/">Teachers &amp; Printables</a>
+        <a href="../../pulse/">24h AI Pulse</a>
+        <a href="https://x.com/billyloopsdev" target="_blank" rel="noopener noreferrer">@billyloopsdev ↗</a>
+        <a href="mailto:billy@billyloops.com">billy@billyloops.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LiDAR Neuroevolution Lab — Evolve 28 Neural Network Rovers in Browser | Billy Loops</title>
+  <meta name="description" content="Watch 28 autonomous rovers evolve a 5-to-6-to-2 neural network from random noise using five LiDAR distance rays, fitness selection, and mutation." />
+  <link rel="canonical" href="https://billyloops.com/labs/neuroevolution/" />
+  <link rel="describedby" href="/llms.txt" type="text/plain" title="LLM Context" />
+  <link rel="alternate" href="/feed.json" type="application/feed+json" title="Billy Loops Live AI Feed" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://billyloops.com/labs/neuroevolution/" />
+  <meta property="og:title" content="LiDAR Neuroevolution Lab — Evolve 28 Neural Network Rovers in Browser | Billy Loops" />
+  <meta property="og:description" content="Watch 28 autonomous rovers evolve a 5-to-6-to-2 neural network from random noise using five LiDAR distance rays, fitness selection, and mutation." />
+  <meta property="og:image" content="https://billyloops.com/assets/living-loop-card.jpg" />
+  <meta property="og:image:alt" content="Billy Loops LiDAR Neuroevolution Lab showing 28 rovers evolving neural steering lines." />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@billyloopsdev" />
+  <meta name="twitter:title" content="LiDAR Neuroevolution Lab — Evolve 28 Neural Network Rovers in Browser | Billy Loops" />
+  <meta name="twitter:description" content="Watch 28 autonomous rovers evolve a 5-to-6-to-2 neural network from random noise using five LiDAR distance rays, fitness selection, and mutation." />
+  <meta name="twitter:image" content="https://billyloops.com/assets/living-loop-card.jpg" />
+  <meta name="twitter:image:alt" content="Billy Loops LiDAR Neuroevolution Lab showing 28 rovers evolving neural steering lines." />
+
+  <meta name="theme-color" content="#090b17" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/loop-icon.svg" />
+  <link rel="stylesheet" href="../../assets/guide-pages.css?v=tracka1" />
+  <style>:root { --accent: #c292ff; }</style>
+  <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "LearningResource",
+    "name": "LiDAR Neuroevolution Lab",
+    "url": "https://billyloops.com/labs/neuroevolution/",
+    "description": "Watch 28 autonomous rovers evolve a 5-to-6-to-2 neural network from random noise using five LiDAR distance rays, fitness selection, and mutation.",
+    "inLanguage": "en",
+    "learningResourceType": "Interactive Simulation",
+    "educationalUse": [
+      "Interactive Lab",
+      "Classroom Demonstration",
+      "Self-Directed Study"
+    ],
+    "isAccessibleForFree": true,
+    "author": {
+      "@type": "Person",
+      "name": "Billy Loops",
+      "url": "https://billyloops.com/"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Billy Loops",
+        "item": "https://billyloops.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Interactive AI Labs",
+        "item": "https://billyloops.com/labs/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "LiDAR Neuroevolution Lab",
+        "item": "https://billyloops.com/labs/neuroevolution/"
+      }
+    ]
+  }
+]
+  </script>
+  <script type="module" src="../../assets/guide-page.js?v=tracka1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap nav-bar">
+      <a class="brand-link" href="../../" aria-label="Billy Loops home">
+        <img src="../../assets/billy-loops.svg" alt="Billy Loops" width="148" height="26" />
+      </a>
+      <nav class="nav-links" aria-label="Guide directories">
+        <a href="../../games/">AI Games</a><a href="../../labs/" aria-current="page">Sim Labs</a><a href="../../teachers/">For Teachers</a><a href="../../pulse/">24h AI Pulse</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap crumbs" aria-label="Breadcrumb">
+      <a href="../../">Billy Loops</a>
+      <span aria-hidden="true">/</span>
+      <a href="../">Sim Labs</a>
+      <span aria-hidden="true">/</span>
+      <span>LiDAR Neuroevolution Lab</span>
+    </div>
+
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">Evolutionary AI · Neural Controllers</span>
+          <h1>LiDAR <em>Neuroevolution</em></h1>
+          <p class="lead">Watch 28 autonomous rovers evolve a 5-to-6-to-2 neural network from random noise using five LiDAR distance rays, fitness selection, and mutation.</p>
+          <div class="meta-pills">
+            <span class="pill-tag">4 min experiment</span>
+            <span class="pill-tag">0 logins · 0 installs</span>
+            <span class="pill-tag">Runs 100% in browser</span>
+          </div>
+          <div class="actions">
+            <a class="btn primary" href="../../#lab=evolve">▶ Open Neuroevolution Lab</a>
+            
+            <button type="button" class="btn" data-copy-url="https://billyloops.com/labs/neuroevolution/" data-status-id="copyStatus">Copy Share Link</button>
+          </div>
+          <div id="copyStatus" class="copy-status" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="stage-card">
+          <div class="stage-top">
+            <span><i class="stage-dot" aria-hidden="true"></i>Interactive Lab Preview</span>
+            <span>60 FPS Canvas · Zero Tracking</span>
+          </div>
+          <canvas
+            class="stage-canvas"
+            width="720"
+            height="400"
+            data-art-kind="lab"
+            data-art-id="2"
+            role="img"
+            aria-label="Billy Loops LiDAR Neuroevolution Lab showing 28 rovers evolving neural steering lines."
+          ></canvas>
+          <p class="stage-caption">Live study: 28 rovers feeding 5 LiDAR distance rays into evolved 5→6→2 networks.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="tryHeading">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 id="tryHeading">Three Quick Experiments to Try</h2>
+            <p class="section-sub">Each mini-test takes under a minute inside the live browser sandbox—and saves locally in your Lab Notebook if you want to compare runs.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+        <article class="card">
+          <div>
+            <div class="card-kicker">01 · Generation 1 Chaos</div>
+            <h3>Watch Random Weights Crash Immediately</h3>
+            <p>Generation 1 starts with completely random neural weights—most rovers spin or hit the first wall, except one or two lucky survivors.</p>
+          </div>
+          <div class="card-foot">
+            <a href="../../#lab=evolve">Run in browser →</a>
+          </div>
+        </article>
+        <article class="card">
+          <div>
+            <div class="card-kicker">02 · Mutate the Champions</div>
+            <h3>Advance Generations &amp; Track Fitness</h3>
+            <p>Top finishers pass mutated copies of their 5→6→2 weight matrices to the next 28 rovers, rapidly discovering smooth cornering.</p>
+          </div>
+          <div class="card-foot">
+            <a href="../../#lab=evolve">Run in browser →</a>
+          </div>
+        </article>
+        <article class="card">
+          <div>
+            <div class="card-kicker">03 · Reshape the Track</div>
+            <h3>Test Overfitting vs. True Driving Skill</h3>
+            <p>Change the course geometry mid-run to see whether your evolved champion actually learned obstacle avoidance or just memorized turns.</p>
+          </div>
+          <div class="card-foot">
+            <a href="../../#lab=evolve">Run in browser →</a>
+          </div>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="howHeading">
+      <div class="wrap explainer-grid">
+        <div class="prose-box">
+          <h2 id="howHeading" style="font-size:clamp(22px,2.5vw,30px);margin-bottom:14px">Learning Without Backpropagation or Labeled Data</h2>
+          <p>Nobody gives these rovers human driving demonstrations. Each rover has five forward LiDAR distance rays feeding six hidden neurons and two outputs: steering angle and throttle.</p>
+          <p>Neuroevolution searches for good weights the way biology adapts: test 28 variations in parallel, keep the networks that travel farthest safely, and add small random mutations each generation.</p>
+          <ul>
+            <li><strong>Sensor-to-Action Policy:</strong> Five numbers in (wall distances), two control signals out (turn + speed).</li>
+            <li><strong>Exploration vs. Exploitation:</strong> Too little mutation stalls progress; too much mutation breaks winning drivers.</li>
+            <li><strong>Distribution Shift:</strong> Why an AI trained on gentle curves can still fail on a sudden hairpin.</li>
+          </ul>
+          <p style="margin-top:16px"><strong>Where you see this in real life:</strong> Applied in robotics locomotion, aerodynamic design, game AI testing, and reinforcement learning where clean human labels do not exist.</p>
+        </div>
+
+        <aside class="teach-box" aria-labelledby="classHeading">
+          <div class="card-kicker">Classroom &amp; Homeschool Ready</div>
+          <h3 id="classHeading">45-Minute Discussion Prompt</h3>
+          <p>Record how many generations it takes for half the fleet to finish a lap. What happens if mutation rate is set to zero—or cranked all the way up?</p>
+          <p style="font-size:13px;color:var(--muted)"><strong>Alignment:</strong> NGSS MS-LS4-4 (Selection &amp; Adaptation Parallels) · AI4K12 Big Idea 3 (Machine Learning)</p>
+          <div class="actions">
+            <a class="btn primary" href="../../teachers/">Teacher Guides &amp; Free PDFs →</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" style="border-bottom:0" aria-labelledby="moreHeading">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="moreHeading">Keep Exploring</h2>
+        </div>
+        <div class="grid-3">
+          <a class="card" href="../swarm/">
+            <div>
+              <div class="card-kicker">Multi-Agent Robotics · Emergent Behavior</div>
+              <h3>Decentralized Swarm Playground</h3>
+              <p>Guide 52 autonomous bots through user-drawn walls and narrow doorways using local separation, alignment, and goal pull—no central controller required.</p>
+            </div>
+            <div class="card-foot"><span>Explore lab guide →</span></div>
+          </a>
+          <a class="card" href="../lidar-slam/">
+            <div>
+              <div class="card-kicker">Robotics Mapping · Occupancy Grids &amp; A*</div>
+              <h3>LiDAR Room Mapping &amp; A* Lab</h3>
+              <p>See through a robot&#x27;s 56-ray LiDAR scanner as it builds an occupancy grid map from scratch, detects unexplored frontiers, and plans shortest A* routes.</p>
+            </div>
+            <div class="card-foot"><span>Explore lab guide →</span></div>
+          </a>
+          <a class="card" href="../../games/">
+            <div>
+              <div class="card-kicker">15 Playable AI Games</div>
+              <h3>Billy Loops AI Arcade</h3>
+              <p>Try 3-minute guided missions on reward hacking, neural racing, diffusion art, and adversarial vision.</p>
+            </div>
+            <div class="card-foot"><span>Browse all games →</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-foot">
+    <div class="wrap foot-row">
+      <div>Billy Loops · Independent, ad-free interactive AI literacy &amp; browser experiments.</div>
+      <div class="foot-links">
+        <a href="../../">Daily Loop Home</a>
+        <a href="../../games/">All Games</a>
+        <a href="../../labs/">All Labs</a>
+        <a href="../../teachers/">Teachers &amp; Printables</a>
+        <a href="../../pulse/">24h AI Pulse</a>
+        <a href="https://x.com/billyloopsdev" target="_blank" rel="noopener noreferrer">@billyloopsdev ↗</a>
+        <a href="mailto:billy@billyloops.com">billy@billyloops.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

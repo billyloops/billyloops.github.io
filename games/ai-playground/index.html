@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Playground — Interactive k-Nearest Neighbors Classifier Game | Billy Loops</title>
+  <meta name="description" content="Place suns and moons on an interactive star map to sculpt live classification boundaries and compare 1-neighbor vs. 3-neighbor voting." />
+  <link rel="canonical" href="https://billyloops.com/games/ai-playground/" />
+  <link rel="describedby" href="/llms.txt" type="text/plain" title="LLM Context" />
+  <link rel="alternate" href="/feed.json" type="application/feed+json" title="Billy Loops Live AI Feed" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://billyloops.com/games/ai-playground/" />
+  <meta property="og:title" content="AI Playground — Interactive k-Nearest Neighbors Classifier Game | Billy Loops" />
+  <meta property="og:description" content="Place suns and moons on an interactive star map to sculpt live classification boundaries and compare 1-neighbor vs. 3-neighbor voting." />
+  <meta property="og:image" content="https://billyloops.com/assets/cobalt-loop-card.jpg" />
+  <meta property="og:image:alt" content="AI Playground — interactive AI literacy game on Billy Loops." />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@billyloopsdev" />
+  <meta name="twitter:title" content="AI Playground — Interactive k-Nearest Neighbors Classifier Game | Billy Loops" />
+  <meta name="twitter:description" content="Place suns and moons on an interactive star map to sculpt live classification boundaries and compare 1-neighbor vs. 3-neighbor voting." />
+  <meta name="twitter:image" content="https://billyloops.com/assets/cobalt-loop-card.jpg" />
+  <meta name="twitter:image:alt" content="AI Playground — interactive AI literacy game on Billy Loops." />
+
+  <meta name="theme-color" content="#090b17" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/loop-icon.svg" />
+  <link rel="stylesheet" href="../../assets/guide-pages.css?v=tracka1" />
+  <style>:root { --accent: #92e4ff; }</style>
+  <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "LearningResource",
+    "name": "AI Playground",
+    "url": "https://billyloops.com/games/ai-playground/",
+    "description": "Place suns and moons on an interactive star map to sculpt live classification boundaries and compare 1-neighbor vs. 3-neighbor voting.",
+    "inLanguage": "en",
+    "learningResourceType": "Educational Game",
+    "isAccessibleForFree": true,
+    "author": {
+      "@type": "Person",
+      "name": "Billy Loops",
+      "url": "https://billyloops.com/"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Billy Loops",
+        "item": "https://billyloops.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "AI Games Arcade",
+        "item": "https://billyloops.com/games/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "AI Playground",
+        "item": "https://billyloops.com/games/ai-playground/"
+      }
+    ]
+  }
+]
+  </script>
+  <script type="module" src="../../assets/guide-page.js?v=tracka1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap nav-bar">
+      <a class="brand-link" href="../../" aria-label="Billy Loops home">
+        <img src="../../assets/billy-loops.svg" alt="Billy Loops" width="148" height="26" />
+      </a>
+      <nav class="nav-links" aria-label="Guide directories">
+        <a href="../../games/" aria-current="page">AI Games</a><a href="../../labs/">Sim Labs</a><a href="../../teachers/">For Teachers</a><a href="../../pulse/">24h AI Pulse</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap crumbs" aria-label="Breadcrumb">
+      <a href="../../">Billy Loops</a>
+      <span aria-hidden="true">/</span>
+      <a href="../">AI Games</a>
+      <span aria-hidden="true">/</span>
+      <span>AI Playground</span>
+    </div>
+
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">Mission #05 · Classification · Nearest Neighbors</span>
+          <h1>AI <em>Playground</em></h1>
+          <p class="lead">Place suns and moons on a star map to sculpt live decision boundaries and compare 1-neighbor vs. 3-neighbor voting.</p>
+          <div class="meta-pills">
+            <span class="pill-tag">3 min · Play / Discover / Engineer</span>
+            <span class="pill-tag">0 sign-ups · Chromebook &amp; mobile ready</span>
+          </div>
+          <div class="actions">
+            <a class="btn primary" href="../../#mission=playground">▶ Play Free in Browser</a>
+            <button type="button" class="btn" data-copy-url="https://billyloops.com/games/ai-playground/" data-status-id="copyStatus">Copy Share Link</button>
+          </div>
+          <div id="copyStatus" class="copy-status" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="stage-card">
+          <div class="stage-top">
+            <span><i class="stage-dot" aria-hidden="true"></i>Mission #05 Live Preview</span>
+            <span>Play · Discover · Engineer</span>
+          </div>
+          <canvas
+            class="stage-canvas"
+            width="960"
+            height="420"
+            data-art-kind="mission"
+            data-art-id="playground"
+            role="img"
+            aria-label="AI Playground interactive preview illustration"
+          ></canvas>
+          <p class="stage-caption">Save your run inside the game to generate a custom 1200×1200 result card in your browser.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="modesHeading">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 id="modesHeading">How the 3-Stage Mission Works</h2>
+            <p class="section-sub">Every Billy Loops mission moves from hands-on play to peeking inside the model, then engineering a fix yourself.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+        <article class="card">
+          <div>
+            <div class="card-kicker">01 · Play</div>
+            <h3>Paint Training Examples on the Star Map</h3>
+            <p>Drop sun and moon markers to teach the map which territories belong to each class and classify all six target stars.</p>
+          </div>
+          <div class="card-foot">
+            <a href="../../#mission=playground">Play Mission #05 →</a>
+          </div>
+        </article>
+        <article class="card">
+          <div>
+            <div class="card-kicker">02 · Discover</div>
+            <h3>Inspect Neighbor Distance Votes</h3>
+            <p>Tap any test star to see the exact nearby training points casting votes for its predicted label.</p>
+          </div>
+          <div class="card-foot">
+            <a href="../../#mission=playground">Play Mission #05 →</a>
+          </div>
+        </article>
+        <article class="card">
+          <div>
+            <div class="card-kicker">03 · Engineer</div>
+            <h3>Switch From k=1 to k=3 Neighbors</h3>
+            <p>See how majority voting across three neighbors smooths out noisy single-point islands.</p>
+          </div>
+          <div class="card-foot">
+            <a href="../../#mission=playground">Play Mission #05 →</a>
+          </div>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="conceptHeading">
+      <div class="wrap explainer-grid">
+        <div class="prose-box">
+          <h2 id="conceptHeading" style="font-size:clamp(22px,2.5vw,30px);margin-bottom:14px">k-Nearest Neighbors (k-NN) &amp; Decision Boundaries</h2>
+          <p>Not every AI needs millions of neural weights. A nearest-neighbor classifier predicts a new point&#x27;s label by checking the closest known examples on the map—making every training point visibly bend the boundary.</p>
+          <p><strong>Where this shows up in everyday life:</strong> Recommendation engines (&#x27;listeners near your taste profile&#x27;), anomaly detection, and vector similarity search in modern RAG systems.</p>
+        </div>
+
+        <aside class="teach-box" aria-labelledby="promptHeading">
+          <div class="card-kicker">Family &amp; Classroom Spark</div>
+          <h3 id="promptHeading">Ask After Playing</h3>
+          <p>When one noisy outlier example sits inside the opposite territory, what changes on the map when you switch from 1 neighbor to 3 neighbors?</p>
+          <div class="actions">
+            <a class="btn primary" href="../../teachers/">Free Printable Warm-Ups &amp; Sub Plans →</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" style="border-bottom:0" aria-labelledby="nextHeading">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="nextHeading">Next Missions to Play</h2>
+        </div>
+        <div class="grid-3">
+          <a class="card" href="../human-vs-ai/">
+            <div>
+              <div class="card-kicker">Mission #06 · Pattern Prediction · Game Theory</div>
+              <h3>Human vs. AI</h3>
+              <p>Slip past an adaptive pattern scanner five times in nine rounds—and discover why humans are surprisingly predictable when trying to act random.</p>
+            </div>
+            <div class="card-foot"><span>Open mission guide →</span></div>
+          </a>
+          <a class="card" href="../loophole-bot/">
+            <div>
+              <div class="card-kicker">Mission #07 · Free PDF Warm-Up</div>
+              <h3>Loophole Bot with Lumi</h3>
+              <p>Play the guided reward-hacking puzzle and download Lumi's free 2-page printable sheet.</p>
+            </div>
+            <div class="card-foot"><span>Play &amp; get free PDF →</span></div>
+          </a>
+          <a class="card" href="../neural-racing/">
+            <div>
+              <div class="card-kicker">Mission #02 · Free Worksheet</div>
+              <h3>Neural Racing</h3>
+              <p>Test an oval-trained AI driver on unseen S-curves and grab the 2-page track worksheet.</p>
+            </div>
+            <div class="card-foot"><span>Race &amp; get free PDF →</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-foot">
+    <div class="wrap foot-row">
+      <div>Billy Loops · Independent, ad-free interactive AI literacy &amp; browser experiments.</div>
+      <div class="foot-links">
+        <a href="../../">Daily Loop Home</a>
+        <a href="../../games/">All Games</a>
+        <a href="../../labs/">All Labs</a>
+        <a href="../../teachers/">Teachers &amp; Printables</a>
+        <a href="../../pulse/">24h AI Pulse</a>
+        <a href="https://x.com/billyloopsdev" target="_blank" rel="noopener noreferrer">@billyloopsdev ↗</a>
+        <a href="mailto:billy@billyloops.com">billy@billyloops.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

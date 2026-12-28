@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Blind Mountain — Interactive Gradient Descent &amp; Optimization Game | Billy Loops</title>
+  <meta name="description" content="Launch a probe into thick mountain fog and find the deepest hidden valley in 24 steps—an interactive game teaching gradient descent, learning rate, and local minima." />
+  <link rel="canonical" href="https://billyloops.com/games/blind-mountain/" />
+  <link rel="describedby" href="/llms.txt" type="text/plain" title="LLM Context" />
+  <link rel="alternate" href="/feed.json" type="application/feed+json" title="Billy Loops Live AI Feed" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://billyloops.com/games/blind-mountain/" />
+  <meta property="og:title" content="Blind Mountain — Interactive Gradient Descent &amp; Optimization Game | Billy Loops" />
+  <meta property="og:description" content="Launch a probe into thick mountain fog and find the deepest hidden valley in 24 steps—an interactive game teaching gradient descent, learning rate, and local minima." />
+  <meta property="og:image" content="https://billyloops.com/assets/living-loop-card.jpg" />
+  <meta property="og:image:alt" content="Blind Mountain — interactive AI literacy game on Billy Loops." />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@billyloopsdev" />
+  <meta name="twitter:title" content="Blind Mountain — Interactive Gradient Descent &amp; Optimization Game | Billy Loops" />
+  <meta name="twitter:description" content="Launch a probe into thick mountain fog and find the deepest hidden valley in 24 steps—an interactive game teaching gradient descent, learning rate, and local minima." />
+  <meta name="twitter:image" content="https://billyloops.com/assets/living-loop-card.jpg" />
+  <meta name="twitter:image:alt" content="Blind Mountain — interactive AI literacy game on Billy Loops." />
+
+  <meta name="theme-color" content="#090b17" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/loop-icon.svg" />
+  <link rel="stylesheet" href="../../assets/guide-pages.css?v=tracka1" />
+  <style>:root { --accent: #57f9d0; }</style>
+  <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "LearningResource",
+    "name": "Blind Mountain",
+    "url": "https://billyloops.com/games/blind-mountain/",
+    "description": "Launch a probe into thick mountain fog and find the deepest hidden valley in 24 steps—an interactive game teaching gradient descent, learning rate, and local minima.",
+    "inLanguage": "en",
+    "learningResourceType": "Educational Game",
+    "isAccessibleForFree": true,
+    "author": {
+      "@type": "Person",
+      "name": "Billy Loops",
+      "url": "https://billyloops.com/"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Billy Loops",
+        "item": "https://billyloops.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "AI Games Arcade",
+        "item": "https://billyloops.com/games/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Blind Mountain",
+        "item": "https://billyloops.com/games/blind-mountain/"
+      }
+    ]
+  }
+]
+  </script>
+  <script type="module" src="../../assets/guide-page.js?v=tracka1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap nav-bar">
+      <a class="brand-link" href="../../" aria-label="Billy Loops home">
+        <img src="../../assets/billy-loops.svg" alt="Billy Loops" width="148" height="26" />
+      </a>
+      <nav class="nav-links" aria-label="Guide directories">
+        <a href="../../games/" aria-current="page">AI Games</a><a href="../../labs/">Sim Labs</a><a href="../../teachers/">For Teachers</a><a href="../../pulse/">24h AI Pulse</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap crumbs" aria-label="Breadcrumb">
+      <a href="../../">Billy Loops</a>
+      <span aria-hidden="true">/</span>
+      <a href="../">AI Games</a>
+      <span aria-hidden="true">/</span>
+      <span>Blind Mountain</span>
+    </div>
+
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">Mission #10 · Optimization · Gradient Descent</span>
+          <h1>Blind <em>Mountain</em></h1>
+          <p class="lead">Guide a probe through mountain fog using local slope readings to find the deepest valley in 24 steps without getting trapped in shallow craters.</p>
+          <div class="meta-pills">
+            <span class="pill-tag">4 min · Play / Discover / Engineer</span>
+            <span class="pill-tag">0 sign-ups · Chromebook &amp; mobile ready</span>
+          </div>
+          <div class="actions">
+            <a class="btn primary" href="../../#mission=mountain">▶ Play Free in Browser</a>
+            <button type="button" class="btn" data-copy-url="https://billyloops.com/games/blind-mountain/" data-status-id="copyStatus">Copy Share Link</button>
+          </div>
+          <div id="copyStatus" class="copy-status" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="stage-card">
+          <div class="stage-top">
+            <span><i class="stage-dot" aria-hidden="true"></i>Mission #10 Live Preview</span>
+            <span>Play · Discover · Engineer</span>
+          </div>
+          <canvas
+            class="stage-canvas"
+            width="960"
+            height="420"
+            data-art-kind="mission"
+            data-art-id="mountain"
+            role="img"
+            aria-label="Blind Mountain interactive preview illustration"
+          ></canvas>
+          <p class="stage-caption">Save your run inside the game to generate a custom 1200×1200 result card in your browser.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="modesHeading">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 id="modesHeading">How the 3-Stage Mission Works</h2>
+            <p class="section-sub">Every Billy Loops mission moves from hands-on play to peeking inside the model, then engineering a fix yourself.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+        <article class="card">
+          <div>
+            <div class="card-kicker">01 · Play</div>
+            <h3>Follow Local Slope in Thick Fog</h3>
+            <p>You cannot see the whole terrain—only the tilt under your probe&#x27;s feet. Reach the lowest elevation before your 24-step budget runs out.</p>
+          </div>
+          <div class="card-foot">
+            <a href="../../#mission=mountain">Play Mission #10 →</a>
+          </div>
+        </article>
+        <article class="card">
+          <div>
+            <div class="card-kicker">02 · Discover</div>
+            <h3>Reveal the False Local Valleys</h3>
+            <p>Lift the fog after your run to see whether your probe settled into a shallow false crater instead of the true global minimum.</p>
+          </div>
+          <div class="card-foot">
+            <a href="../../#mission=mountain">Play Mission #10 →</a>
+          </div>
+        </article>
+        <article class="card">
+          <div>
+            <div class="card-kicker">03 · Engineer</div>
+            <h3>Tune Step Size (Learning Rate) &amp; Momentum</h3>
+            <p>Too tiny a step wastes your budget on the hillside; too huge a step overshoots and bounces right out of the valley.</p>
+          </div>
+          <div class="card-foot">
+            <a href="../../#mission=mountain">Play Mission #10 →</a>
+          </div>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="conceptHeading">
+      <div class="wrap explainer-grid">
+        <div class="prose-box">
+          <h2 id="conceptHeading" style="font-size:clamp(22px,2.5vw,30px);margin-bottom:14px">Gradient Descent: The Engine Behind Modern AI Training</h2>
+          <p>Training a neural network means minimizing error across a hilly loss landscape you cannot see all at once. Gradient descent measures which direction slopes downhill and steps proportionally to the learning rate.</p>
+          <p><strong>Where this shows up in everyday life:</strong> Every deep learning training run—from speech recognizers to frontier language models—uses variants of gradient descent and momentum (like Adam) to descend loss valleys.</p>
+        </div>
+
+        <aside class="teach-box" aria-labelledby="promptHeading">
+          <div class="card-kicker">Family &amp; Classroom Spark</div>
+          <h3 id="promptHeading">Ask After Playing</h3>
+          <p>If you were blindfolded on a bumpy golf course trying to find the lowest bunker in 20 steps, how would you combine big exploratory strides with smaller finishing steps?</p>
+          <div class="actions">
+            <a class="btn primary" href="../../teachers/">Free Printable Warm-Ups &amp; Sub Plans →</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" style="border-bottom:0" aria-labelledby="nextHeading">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="nextHeading">Next Missions to Play</h2>
+        </div>
+        <div class="grid-3">
+          <a class="card" href="../static-sculptor/">
+            <div>
+              <div class="card-kicker">Mission #08 · Generative AI · Diffusion &amp; Guidance</div>
+              <h3>Static Sculptor</h3>
+              <p>Carve recognizable cosmic scenes out of pure random noise and find the sweet spot for classifier-free guidance before contrast burns out.</p>
+            </div>
+            <div class="card-foot"><span>Open mission guide →</span></div>
+          </a>
+          <a class="card" href="../loophole-bot/">
+            <div>
+              <div class="card-kicker">Mission #07 · Free PDF Warm-Up</div>
+              <h3>Loophole Bot with Lumi</h3>
+              <p>Play the guided reward-hacking puzzle and download Lumi's free 2-page printable sheet.</p>
+            </div>
+            <div class="card-foot"><span>Play &amp; get free PDF →</span></div>
+          </a>
+          <a class="card" href="../neural-racing/">
+            <div>
+              <div class="card-kicker">Mission #02 · Free Worksheet</div>
+              <h3>Neural Racing</h3>
+              <p>Test an oval-trained AI driver on unseen S-curves and grab the 2-page track worksheet.</p>
+            </div>
+            <div class="card-foot"><span>Race &amp; get free PDF →</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-foot">
+    <div class="wrap foot-row">
+      <div>Billy Loops · Independent, ad-free interactive AI literacy &amp; browser experiments.</div>
+      <div class="foot-links">
+        <a href="../../">Daily Loop Home</a>
+        <a href="../../games/">All Games</a>
+        <a href="../../labs/">All Labs</a>
+        <a href="../../teachers/">Teachers &amp; Printables</a>
+        <a href="../../pulse/">24h AI Pulse</a>
+        <a href="https://x.com/billyloopsdev" target="_blank" rel="noopener noreferrer">@billyloopsdev ↗</a>
+        <a href="mailto:billy@billyloops.com">billy@billyloops.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

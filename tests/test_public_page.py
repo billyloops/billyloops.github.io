@@ -45,14 +45,25 @@ class PublicPageTests(unittest.TestCase):
         links = [a["href"] for tag, a in self.page.tags if tag == "link" and a.get("rel") == "canonical"]
         self.assertEqual(links, [HOME])
         sitemap = ET.parse(ROOT / "sitemap.xml")
+        locs = [n.text for n in sitemap.findall(".//{*}loc")]
+        self.assertEqual(len(locs), 31)
+        self.assertEqual(len(locs), len(set(locs)))
         game = Page()
         game.feed((ROOT / "games/wingman/index.html").read_text(encoding="utf-8"))
         wingman = HOME + "games/wingman/"
         self.assertEqual([a["href"] for t, a in game.tags if t == "link" and a.get("rel") == "canonical"], [wingman])
-        paths = ["real-or-ai", "hallucination-hunter", "practice", "spot-the-scam", "briefing", "play-the-news", "teachers"]
+        paths = ["real-or-ai", "hallucination-hunter", "practice", "spot-the-scam", "briefing", "play-the-news", "teachers", "hour-of-ai-sub-plan", "games", "labs", "pulse"]
         urls = [HOME + path + "/" for path in paths]
-        self.assertEqual([n.text for n in sitemap.findall(".//{*}loc")],
-                         [HOME, wingman, HOME + "games/loophole-bot/", HOME + "games/fix-the-prompt/", HOME + "games/neural-racing/", *urls])
+        for expected in [HOME, wingman, HOME + "games/loophole-bot/", HOME + "games/fix-the-prompt/", HOME + "games/neural-racing/", *urls]:
+            self.assertIn(expected, locs)
+        for loc in locs:
+            self.assertTrue(loc.startswith(HOME) and loc.endswith("/"), loc)
+            rel = loc[len(HOME):]
+            html_file = ROOT / rel / "index.html" if rel else ROOT / "index.html"
+            self.assertTrue(html_file.is_file(), f"Missing page for {loc}")
+            sub = Page()
+            sub.feed(html_file.read_text(encoding="utf-8"))
+            self.assertEqual([a["href"] for t, a in sub.tags if t == "link" and a.get("rel") == "canonical"], [loc], loc)
         prompt = Page()
         prompt.feed((ROOT / "games/fix-the-prompt/index.html").read_text(encoding="utf-8"))
         self.assertEqual([a["href"] for t, a in prompt.tags if t == "link" and a.get("rel") == "canonical"],
@@ -64,11 +75,15 @@ class PublicPageTests(unittest.TestCase):
             self.assertEqual([a["href"] for t, a in page.tags if t == "link" and a.get("rel") == "canonical"], [url])
             self.assertEqual(sum(t == "h1" for t, _ in page.tags), 1)
             self.assertTrue(any(t == "a" and a.get("href") == "/" + path + "/" for t, a in self.page.tags))
+            base_url = HOME if any(t == "base" and a.get("href") == "/" for t, a in page.tags) else url
             for tag, attrs in page.tags:
                 value = attrs.get("src") or attrs.get("href") or ""
                 if not value or value.startswith("https://"):
                     continue
-                local = ROOT / urlsplit(urljoin(HOME, value)).path.lstrip("/")
+                if value.startswith("mailto:"):
+                    self.assertTrue(value.startswith("mailto:billy@billyloops.com"), value)
+                    continue
+                local = ROOT / urlsplit(urljoin(base_url, value)).path.lstrip("/")
                 self.assertTrue((local / "index.html" if local.is_dir() else local).is_file(), value)
             if path in ("real-or-ai", "hallucination-hunter"):
                 self.assertEqual(self.challenge_ids(page), self.challenge_ids(self.page))

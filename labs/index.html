@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Interactive AI &amp; Robotics Simulation Labs in Your Browser | Billy Loops</title>
+  <meta name="description" content="Run 5 real-time AI and robotics sandboxes in your browser: How LLMs Think (Attention &amp; Top-P), 52-Bot Swarm, LiDAR Neuroevolution, A* SLAM, and Robot Arm IK." />
+  <link rel="canonical" href="https://billyloops.com/labs/" />
+  <link rel="describedby" href="/llms.txt" type="text/plain" title="LLM Context" />
+  <link rel="alternate" href="/feed.json" type="application/feed+json" title="Billy Loops Live AI Feed" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://billyloops.com/labs/" />
+  <meta property="og:title" content="Interactive AI &amp; Robotics Simulation Labs in Your Browser | Billy Loops" />
+  <meta property="og:description" content="Run 5 real-time AI and robotics sandboxes in your browser: How LLMs Think (Attention &amp; Top-P), 52-Bot Swarm, LiDAR Neuroevolution, A* SLAM, and Robot Arm IK." />
+  <meta property="og:image" content="https://billyloops.com/assets/cobalt-loop-card.jpg" />
+  <meta property="og:image:alt" content="Billy Loops five interactive AI and robotics browser simulation labs." />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@billyloopsdev" />
+  <meta name="twitter:title" content="Interactive AI &amp; Robotics Simulation Labs in Your Browser | Billy Loops" />
+  <meta name="twitter:description" content="Run 5 real-time AI and robotics sandboxes in your browser: How LLMs Think (Attention &amp; Top-P), 52-Bot Swarm, LiDAR Neuroevolution, A* SLAM, and Robot Arm IK." />
+  <meta name="twitter:image" content="https://billyloops.com/assets/cobalt-loop-card.jpg" />
+  <meta name="twitter:image:alt" content="Billy Loops five interactive AI and robotics browser simulation labs." />
+
+  <meta name="theme-color" content="#090b17" />
+  <link rel="icon" type="image/svg+xml" href="../assets/loop-icon.svg" />
+  <link rel="stylesheet" href="../assets/guide-pages.css?v=tracka1" />
+  <style>:root { --accent: #76edff; }</style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Billy Loops Interactive AI & Robotics Labs",
+  "url": "https://billyloops.com/labs/",
+  "description": "Five zero-dependency browser simulations for exploring LLM self-attention, decentralized robot swarms, LiDAR neuroevolution, A* SLAM mapping, and 4-joint inverse kinematics.",
+  "mainEntity": {
+    "@type": "ItemList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "How LLMs Think",
+        "url": "https://billyloops.com/labs/how-llms-think/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Decentralized Swarm Playground",
+        "url": "https://billyloops.com/labs/swarm/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "LiDAR Neuroevolution Lab",
+        "url": "https://billyloops.com/labs/neuroevolution/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "LiDAR Room Mapping & A* Lab",
+        "url": "https://billyloops.com/labs/lidar-slam/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "name": "Inverse Kinematics Arm Lab",
+        "url": "https://billyloops.com/labs/robot-arm-ik/"
+      }
+    ]
+  }
+}
+  </script>
+  <script type="module" src="../assets/guide-page.js?v=tracka1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap nav-bar">
+      <a class="brand-link" href="../" aria-label="Billy Loops home">
+        <img src="../assets/billy-loops.svg" alt="Billy Loops" width="148" height="26" />
+      </a>
+      <nav class="nav-links" aria-label="Guide directories">
+        <a href="../games/">AI Games</a><a href="../labs/" aria-current="page">Sim Labs</a><a href="../teachers/">For Teachers</a><a href="../pulse/">24h AI Pulse</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <span class="eyebrow">Zero-Dependency Browser Sandboxes · 60 FPS</span>
+        <h1>AI &amp; Robotics You Can <em>Experiment With</em></h1>
+        <p class="lead">Peek under the hood of language models and autonomous robots. Tweak live parameters, compare runs in your local Lab Notebook, and export shareable snapshots.</p>
+        <div class="actions">
+          <a class="btn primary" href="how-llms-think/">▶ Inspect How LLMs Think</a>
+          <a class="btn" href="../#challenge=swarm-v1.0.46">Try Weekly 52-Bot Swarm Challenge →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="border-bottom:0" aria-labelledby="allLabsHeading">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 id="allLabsHeading">All 5 Interactive Simulation Labs</h2>
+            <p class="section-sub">Each guide breaks down the math and intuition in plain English before launching you straight into the live instrument.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+        <a class="card" href="how-llms-think/">
+          <div>
+            <canvas class="card-canvas" width="360" height="200" data-art-kind="lab" data-art-id="1" aria-hidden="true"></canvas>
+            <div class="card-kicker">Language Models · Attention &amp; Sampling</div>
+            <h3>How LLMs Think</h3>
+            <p>Explore how large language models tokenize text, connect words across 3 self-attention heads, and pick the next token using Temperature, Top-P, and Shannon entropy.</p>
+          </div>
+          <div class="card-foot"><span>Open visual explainer &amp; sandbox →</span></div>
+        </a>
+        <a class="card" href="swarm/">
+          <div>
+            <canvas class="card-canvas" width="360" height="200" data-art-kind="lab" data-art-id="0" aria-hidden="true"></canvas>
+            <div class="card-kicker">Multi-Agent Robotics · Emergent Behavior</div>
+            <h3>Decentralized Swarm Playground</h3>
+            <p>Guide 52 autonomous bots through user-drawn walls and narrow doorways using local separation, alignment, and goal pull—no central controller required.</p>
+          </div>
+          <div class="card-foot"><span>Open visual explainer &amp; sandbox →</span></div>
+        </a>
+        <a class="card" href="neuroevolution/">
+          <div>
+            <canvas class="card-canvas" width="360" height="200" data-art-kind="lab" data-art-id="2" aria-hidden="true"></canvas>
+            <div class="card-kicker">Evolutionary AI · Neural Controllers</div>
+            <h3>LiDAR Neuroevolution Lab</h3>
+            <p>Watch 28 autonomous rovers evolve a 5-to-6-to-2 neural network from random noise using five LiDAR distance rays, fitness selection, and mutation.</p>
+          </div>
+          <div class="card-foot"><span>Open visual explainer &amp; sandbox →</span></div>
+        </a>
+        <a class="card" href="lidar-slam/">
+          <div>
+            <canvas class="card-canvas" width="360" height="200" data-art-kind="lab" data-art-id="3" aria-hidden="true"></canvas>
+            <div class="card-kicker">Robotics Mapping · Occupancy Grids &amp; A*</div>
+            <h3>LiDAR Room Mapping &amp; A* Lab</h3>
+            <p>See through a robot&#x27;s 56-ray LiDAR scanner as it builds an occupancy grid map from scratch, detects unexplored frontiers, and plans shortest A* routes.</p>
+          </div>
+          <div class="card-foot"><span>Open visual explainer &amp; sandbox →</span></div>
+        </a>
+        <a class="card" href="robot-arm-ik/">
+          <div>
+            <canvas class="card-canvas" width="360" height="200" data-art-kind="lab" data-art-id="4" aria-hidden="true"></canvas>
+            <div class="card-kicker">Robotics Control · Inverse Kinematics</div>
+            <h3>Inverse Kinematics Arm Lab</h3>
+            <p>Control a 4-joint robotic arm in real time. Explore how inverse kinematics solves joint angles to reach targets, avoid obstacles, and stack cubes.</p>
+          </div>
+          <div class="card-foot"><span>Open visual explainer &amp; sandbox →</span></div>
+        </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-foot">
+    <div class="wrap foot-row">
+      <div>Billy Loops · Independent, ad-free interactive AI literacy &amp; browser experiments.</div>
+      <div class="foot-links">
+        <a href="../">Daily Loop Home</a>
+        <a href="../games/">All Games</a>
+        <a href="../labs/">All Labs</a>
+        <a href="../teachers/">Teachers &amp; Printables</a>
+        <a href="../pulse/">24h AI Pulse</a>
+        <a href="https://x.com/billyloopsdev" target="_blank" rel="noopener noreferrer">@billyloopsdev ↗</a>
+        <a href="mailto:billy@billyloops.com">billy@billyloops.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

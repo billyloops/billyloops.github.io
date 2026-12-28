@@ -1,5 +1,6 @@
 import { copyText } from './clipboard.js';
 import { ensureStyles } from './lazy-css.js?v=perf1';
+import { initMissionProjector } from './classroom-mode.js';
 
 const catalog = {
   loophole: { title: 'Loophole Bot', tone: 4, next: 'sculptor', styles: ['assets/wave.css?v=2'], load: () => import('./loophole.js?v=cards1') },
@@ -31,6 +32,7 @@ export function recentMissions(rows) {
 export function initMissions({motion, sound, effect = () => {}, toggleSound, onChange, openFull, track = () => {}}) {
   const by = id => document.getElementById(id);
   const dialog = by('mission'), root = by('missionBody'), journal = by('journal');
+  const projector = initMissionProjector();
   const tabs = [...dialog.querySelectorAll('[data-view]')];
   const cards = [...document.querySelectorAll('.mission-card')];
   let previewsStarted = false;
@@ -172,6 +174,7 @@ export function initMissions({motion, sound, effect = () => {}, toggleSound, onC
     if (!id) return;
     dispose();
     id = null;
+    projector.syncMission(null);
     onChange();
   }
   function close() {
@@ -189,6 +192,7 @@ export function initMissions({motion, sound, effect = () => {}, toggleSound, onC
     source = trigger;
     dialog.dataset.mission = name;
     by('missionTitle').textContent = details.title;
+    projector.syncMission(name);
     root.innerHTML = '<p class="mission-loading" role="status">Loading the experiment…</p>';
     select('play');
     if (!dialog.open) dialog.showModal();

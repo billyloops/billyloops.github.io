@@ -1,4 +1,5 @@
 import {copyText} from './clipboard.js';
+import {formatScorecardEmojiGrid} from './telemetry-share.js';
 
 const brand='https://billyloops.com/';
 export function cardData(r) {
@@ -107,7 +108,7 @@ export function showResult(result,onShare){
   el.innerHTML=`<div class="sc-head"><h2 id="sc-title">Your result card</h2><button data-close aria-label="Close result card" autofocus>×</button></div>
     <canvas width="1200" height="1200" role="img"></canvas>
     <button data-send disabled>Challenge a friend</button>
-    <div class="sc-row"><button data-save disabled>Save PNG</button><button data-copy>Copy link</button><a target="_blank" rel="noopener noreferrer" data-x>Post on X</a></div>
+    <div class="sc-row"><button data-save disabled>Save PNG</button><button data-grid>Emoji grid</button><button data-copy>Copy link</button><a target="_blank" rel="noopener noreferrer" data-x>Post on X</a></div>
     <p role="status">Preparing your card…</p><textarea aria-label="Challenge text and link" hidden readonly></textarea>`;
   const q=s=>el.querySelector(s),msg=s=>q('p').textContent=s;
   const canvas=q('canvas'),save=q('[data-save]'),send=q('[data-send]'),manual=q('textarea');
@@ -130,6 +131,7 @@ export function showResult(result,onShare){
     else{manual.value=text;manual.hidden=false;manual.focus();manual.select();msg('Select and copy the text below.');}
   };
   q('[data-copy]').onclick=()=>copy(d.url);
+  q('[data-grid]').onclick=()=>copy(formatScorecardEmojiGrid(d)||d.url);
   send.onclick=async()=>{
     if(typeof navigator.share!=='function')return copy(d.text+'\n'+d.url);
     const payload={title:d.title+' · Billy Loops',text:d.text,url:d.url};
