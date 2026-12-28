@@ -37,6 +37,8 @@ DAILY_LOOP_PATH = ROOT / "assets" / "daily_loop.json"
 DAILY_LOOP_AUDIO_PATH = ROOT / "assets" / "daily_loop.mp3"
 DAILY_LOOP_AUDIO_URL = "assets/daily_loop.mp3"
 RSI_TELEMETRY_PATH = ROOT / "assets" / "rsi_telemetry.json"
+MULTIMEDIA_DIGEST_PATH = ROOT / "assets" / "multimedia_digest.json"
+REEL_POSTER_PATH = ROOT / "assets" / "daily_reel_poster.svg"
 
 
 def resolve_media_url(relative_path: str) -> str:
@@ -777,6 +779,8 @@ def build_agent_card(signal: dict, pulse: dict | None = None) -> dict:
         "endpoints": {
             "llms_txt": "https://billyloops.com/llms.txt",
             "daily_loop": "https://billyloops.com/assets/daily_loop.json",
+            "multimedia_digest": "https://billyloops.com/assets/multimedia_digest.json",
+            "daily_reel_poster": "https://billyloops.com/assets/daily_reel_poster.svg",
             "rsi_telemetry": "https://billyloops.com/assets/rsi_telemetry.json",
             "pulse_24h": "https://billyloops.com/assets/pulse_24h.json",
             "current_signal": "https://billyloops.com/assets/signal.json",
@@ -1121,6 +1125,21 @@ def main(argv: list[str] | None = None) -> int:
             refresh_rsi_telemetry(RSI_TELEMETRY_PATH, now_utc, force=args.force)
         except Exception as exc:
             print(f"[warn] RSI Telemetry refresh unavailable; keeping existing file: {exc}", file=sys.stderr)
+        try:
+            if __package__:
+                from .multimedia_reel import refresh_multimedia_digest
+            else:
+                from multimedia_reel import refresh_multimedia_digest
+            refresh_multimedia_digest(
+                MULTIMEDIA_DIGEST_PATH,
+                REEL_POSTER_PATH,
+                daily_loop_path=DAILY_LOOP_PATH,
+                rsi_path=RSI_TELEMETRY_PATH,
+                now_utc=now_utc,
+                force=daily_loop_written or args.force,
+            )
+        except Exception as exc:
+            print(f"[warn] Multimedia digest refresh unavailable; keeping existing files: {exc}", file=sys.stderr)
         sync_agent_beacons()
     return result
 
