@@ -57,6 +57,7 @@ export function initPalette({playEffect,openStats,visibility,openLab,openArchive
         {group:'Explore',label:'Open X-Ray My Prompt & 3D RAG Laser Lab',tone:'llm',mark:'◎',run:()=>explore(()=>location.assign('/prompt-xray/'))},
         {group:'Explore',label:'Watch 60s AI Cinema Reel · Export Social Clip',tone:'signal',mark:'▶',run:()=>explore(()=>location.assign('/briefing/#cinemaReel'))},
         {group:'Explore',label:'Open Blind Frontier Model Arena & News-to-Game Seeds',tone:'llm',mark:'🎭',run:()=>explore(()=>location.assign('/arena/'))},
+        {group:'Explore',label:'Open AI Explorer Passport & Daily 3-Min Workout',tone:'signal',mark:'🧭',run:()=>explore(()=>location.assign('/passport/'))},
         {group:'Explore',label:'AI Challenge Trail · Can I trust this?',tone:'signal',mark:'✧',run:()=>explore(()=>jumpSection('trust-trail'))},
         {group:'Explore',label:'Play Echo Tide: Abyssal Swarm 3D · Arctic swarm rescue',tone:'swarm',mark:'★',run:()=>explore(()=>location.assign('/games/echo-tide/'))},
         {group:'Explore',label:'Jump to Visual Playbooks · Use It & Stay Safe',tone:'slam',mark:'▤',run:()=>explore(()=>jumpSection('playbooks'))},

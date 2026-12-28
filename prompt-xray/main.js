@@ -9,6 +9,7 @@ import {
   explainXrayByDepth,
 } from './xray-engine.js';
 import { RagVector3DViewer } from './rag3d.js';
+import { awardPassportBadge } from '../assets/passport-store.js';
 
 const DEPTH_KEY = 'billyloops.depth.v1';
 const $ = (id) => document.getElementById(id);
@@ -265,6 +266,7 @@ function switchMode(mode) {
 
   renderLensBanner();
   if (currentMode === 'rag') {
+    awardPassportBadge('prompt-xray-master');
     ensureRagViewer();
     updateRagLab();
   } else {

@@ -10,6 +10,7 @@ import {
 } from './physics-rl.js';
 import { ChamberRenderer3D } from './chamber3d.js';
 import { AlignmentAudioEngine } from './audio.js';
+import { awardPassportBadge } from '../../assets/passport-store.js';
 
 const DEPTH_STORAGE_KEY = 'billyloops.depth.v1';
 const $ = (id) => document.getElementById(id);
@@ -201,6 +202,7 @@ function runPolicyTrainingAndRollout(announce = false) {
   updateXrayAttributionBars();
 
   if (announce) {
+    if (!trainingReport.isExploiting) awardPassportBadge('alignment-architect');
     audio.playTrainSweep(trainingReport.isExploiting);
     showToast(
       trainingReport.isExploiting

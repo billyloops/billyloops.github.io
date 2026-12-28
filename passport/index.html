@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#060b17" />
+  <title>AI Explorer Passport &amp; Daily 3-Minute AI Workout · Billy Loops</title>
+  <meta
+    name="description"
+    content="Track your zero-login AI Explorer badges across 3D games and labs, complete Today’s 3-Minute AI Workout, and share your Wordle-style Passport grid."
+  />
+  <link rel="canonical" href="https://billyloops.com/passport/" />
+  <meta property="og:title" content="AI Explorer Passport &amp; Daily 3-Minute AI Workout · Billy Loops" />
+  <meta
+    property="og:description"
+    content="Track your zero-login AI Explorer badges across 3D games and labs, complete Today’s 3-Minute AI Workout, and share your Wordle-style Passport grid."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://billyloops.com/passport/" />
+  <meta property="og:image" content="https://billyloops.com/assets/character/homepage-hero-og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="/assets/loop-icon.svg" />
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./passport.css?v=1" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "AI Explorer Passport",
+    "url": "https://billyloops.com/passport/",
+    "description": "Track your zero-login AI Explorer badges across 3D games and labs, complete Today’s 3-Minute AI Workout, and share your Wordle-style Passport grid.",
+    "inLanguage": "en",
+    "operatingSystem": "Any",
+    "applicationCategory": "EducationalApplication",
+    "isAccessibleForFree": true
+  }
+  </script>
+</head>
+<body>
+  <a href="#ppMain" class="pp-skip">Skip to AI Explorer Passport</a>
+
+  <header class="pp-topbar">
+    <div class="pp-wrap pp-topbar-inner">
+      <div class="pp-brand-row">
+        <a href="/" class="pp-brand" aria-label="Back to Billy Loops Home">
+          <span aria-hidden="true">←</span>
+          <img src="/assets/billy-loops.svg" alt="Billy Loops" width="132" height="24" />
+        </a>
+        <span class="pp-pill">🔒 Zero-Login · Stored Locally</span>
+      </div>
+      <div class="pp-top-actions">
+        <button id="copyEmojiBtn" type="button" class="pp-btn primary">📋 Copy Share Grid</button>
+        <button id="downloadPngBtn" type="button" class="pp-btn">🖼️ Save Card (.png)</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="ppMain" class="pp-wrap pp-main">
+    <!-- HERO RANK & STREAK BANNER -->
+    <section class="pp-hero-card">
+      <div class="pp-hero-copy">
+        <span class="pp-eyebrow">Billy Loops Cross-Game Progression</span>
+        <h1>AI Explorer Passport</h1>
+        <p class="pp-sub">
+          Collect all <strong>8 holographic stamps</strong> across our 3D AI games, Glass-Box labs, and daily briefings. Zero sign-up required—everything saves privately on your device.
+        </p>
+      </div>
+
+      <div class="pp-rank-panel">
+        <div class="pp-stat-pill">
+          <span class="pp-stat-label">Explorer Rank</span>
+          <strong id="rankDisplay" class="pp-stat-val">🌱 Curious Rookie</strong>
+        </div>
+        <div class="pp-stat-pill">
+          <span class="pp-stat-label">Daily Streak</span>
+          <strong id="streakDisplay" class="pp-stat-val is-amber">🔥 0 days</strong>
+        </div>
+        <div class="pp-stat-pill">
+          <span class="pp-stat-label">Stamps Earned</span>
+          <strong id="countDisplay" class="pp-stat-val is-good">0 / 8</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- TODAY'S 3-MINUTE AI WORKOUT -->
+    <section class="pp-section" aria-labelledby="workoutHeading">
+      <div class="pp-sec-head">
+        <div>
+          <span class="pp-eyebrow">Fresh Playlist Every Day</span>
+          <h2 id="workoutHeading">Today’s 3-Minute AI Workout</h2>
+        </div>
+        <span id="workoutDateBadge" class="pp-pill">Today</span>
+      </div>
+
+      <div id="workoutGrid" class="pp-workout-grid"></div>
+    </section>
+
+    <!-- 8-STAMP HOLOGRAPHIC PASSPORT GRID -->
+    <section class="pp-section" aria-labelledby="stampsHeading">
+      <div class="pp-sec-head">
+        <div>
+          <span class="pp-eyebrow">Collect All 8 Badges</span>
+          <h2 id="stampsHeading">Holographic Passport Stamps</h2>
+        </div>
+        <button id="resetPassportBtn" type="button" class="pp-mini-btn">↺ Reset Local Passport</button>
+      </div>
+
+      <div id="badgesGrid" class="pp-badges-grid"></div>
+    </section>
+
+    <!-- LIVE WORDLE-STYLE SHARE PREVIEW -->
+    <section class="pp-section pp-share-card" aria-labelledby="shareHeading">
+      <div class="pp-sec-head">
+        <div>
+          <span class="pp-eyebrow">Zero-Spoiler Social Share</span>
+          <h2 id="shareHeading">Your Wordle-Style Share Grid</h2>
+        </div>
+        <button id="copyEmojiBtn2" type="button" class="pp-btn primary">📋 Copy to Clipboard</button>
+      </div>
+      <pre id="sharePreviewBox" class="pp-share-pre"></pre>
+    </section>
+
+    <footer class="pp-footer">
+      <a href="/">Billy Loops Home</a>
+      <a href="/games/">All AI Games</a>
+      <a href="/prompt-xray/">Prompt X-Ray &amp; 3D RAG Lab</a>
+      <a href="/arena/">Blind Frontier Arena</a>
+      <a href="/page-privacy/">Page privacy</a>
+    </footer>
+  </main>
+
+  <div id="ppToast" class="pp-toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="./main.js?v=1"></script>
+</body>
+</html>

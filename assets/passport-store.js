@@ -1,0 +1,286 @@
+/**
+ * Billy Loops — Zero-Login Local-First AI Explorer Passport & Daily 3-Min Workout Store
+ *
+ * 100% private in-browser progress (no accounts, no cookies, no server tracking).
+ * Unifies all 3D Web-AAA games, Glass-Box labs, and Daily News features into
+ * collectible holographic passport stamps, a daily streak flame, and Wordle-style share grids.
+ */
+
+export const PASSPORT_STORAGE_KEY = 'billyloops.passport.v1';
+
+export const PASSPORT_BADGES = [
+  {
+    id: 'wingman-pilot',
+    icon: '✈️',
+    name: 'Canyon Pilot',
+    category: '3D Game',
+    source: 'Wingman AI: Overdrive',
+    url: '/games/wingman/',
+    howToEarn: 'Fly the 3D neon canyon and toggle Bullet-Time Neural X-Ray (TAB).',
+  },
+  {
+    id: 'alignment-architect',
+    icon: '🛡️',
+    name: 'Alignment Architect',
+    category: '3D Game',
+    source: 'Alignment Protocol 3D',
+    url: '/games/alignment-protocol/',
+    howToEarn: 'Fix Kip’s broken reward rules in a 3D test chamber to hit 100% Human Goal.',
+  },
+  {
+    id: 'abyssal-commander',
+    icon: '🌊',
+    name: 'Abyssal Commander',
+    category: '3D Game',
+    source: 'Echo Tide: Abyssal Swarm 3D',
+    url: '/games/echo-tide/',
+    howToEarn: 'Fire a 3D Sonar Ping and coordinate the Arctic rescue swarm under radio blackout.',
+  },
+  {
+    id: 'agent-surgeon',
+    icon: '🔬',
+    name: 'Agent Surgeon',
+    category: 'Interactive Lab',
+    source: 'Glass-Box AI Agent Lab',
+    url: '/agent-lab/',
+    howToEarn: 'Flip prompt-surgery switches to stop agent hallucinations or block an inbox trap.',
+  },
+  {
+    id: 'prompt-xray-master',
+    icon: '🔦',
+    name: 'Prompt & RAG Master',
+    category: 'Daily Utility',
+    source: 'X-Ray My Prompt & 3D RAG Lab',
+    url: '/prompt-xray/',
+    howToEarn: 'Inspect a prompt attention heatmap or fire 3D RAG retrieval laser beams.',
+  },
+  {
+    id: 'blind-judge',
+    icon: '🎭',
+    name: 'Blind Frontier Judge',
+    category: 'Arena',
+    source: 'Blind Frontier Model Arena',
+    url: '/arena/',
+    howToEarn: 'Vote blind on a frontier AI matchup before unlocking model names.',
+  },
+  {
+    id: 'cinema-watcher',
+    icon: '🎬',
+    name: 'Signal Watcher',
+    category: 'Daily News',
+    source: '60s AI Cinema Reel',
+    url: '/briefing/#cinemaReel',
+    howToEarn: 'Watch today’s 60-second visual AI briefing reel or export a clip.',
+  },
+  {
+    id: 'rsi-tracker',
+    icon: '📊',
+    name: 'Frontier RSI Analyst',
+    category: 'Telemetry',
+    source: '5-Dial RSI & Singularity Deck',
+    url: '/#rsi-telemetry',
+    howToEarn: 'Inspect the 5 empirical RSI capability & intelligence-deflation dials.',
+  },
+];
+
+export function todayLocalDateKey(now = new Date()) {
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+export function getExplorerRank(earnedCount) {
+  if (earnedCount >= 8) return { title: 'Billy Loops Legend', icon: '🏆', nextAt: 8 };
+  if (earnedCount >= 6) return { title: 'Frontier Architect', icon: '🚀', nextAt: 8 };
+  if (earnedCount >= 4) return { title: 'Systems Builder', icon: '⚡', nextAt: 6 };
+  if (earnedCount >= 2) return { title: 'AI Explorer', icon: '🛠️', nextAt: 4 };
+  return { title: 'Curious Rookie', icon: '🌱', nextAt: 2 };
+}
+
+export function computeStreakDays(activeDates = [], todayKey = todayLocalDateKey()) {
+  const unique = [...new Set(activeDates.filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)))].sort();
+  if (unique.length === 0) return 0;
+
+  const toDayNum = (iso) => {
+    const [y, m, d] = iso.split('-').map(Number);
+    return Math.floor(Date.UTC(y, m - 1, d) / 86_400_000);
+  };
+
+  const todayNum = toDayNum(todayKey);
+  const lastNum = toDayNum(unique[unique.length - 1]);
+  if (todayNum - lastNum > 1) return 0;
+
+  let streak = 1;
+  for (let i = unique.length - 2; i >= 0; i--) {
+    if (toDayNum(unique[i + 1]) - toDayNum(unique[i]) === 1) {
+      streak++;
+    } else {
+      break;
+    }
+  }
+  return streak;
+}
+
+export function loadPassportState(storage = null) {
+  const store = storage || (typeof localStorage !== 'undefined' ? localStorage : null);
+  const base = { earned: {}, activeDates: [], workoutDone: {} };
+  if (!store) return base;
+  try {
+    const raw = JSON.parse(store.getItem(PASSPORT_STORAGE_KEY) || '{}');
+    const state = {
+      earned: raw && typeof raw.earned === 'object' && raw.earned ? { ...raw.earned } : {},
+      activeDates: Array.isArray(raw?.activeDates) ? [...raw.activeDates] : [],
+      workoutDone: raw && typeof raw.workoutDone === 'object' && raw.workoutDone ? { ...raw.workoutDone } : {},
+    };
+
+    // Auto-detect existing Blind Arena votes so returning visitors get instant credit!
+    const arenaVotes = JSON.parse(store.getItem('billyloops.arena.votes.v1') || '{}');
+    if (arenaVotes && Object.keys(arenaVotes).length > 0 && !state.earned['blind-judge']) {
+      const today = todayLocalDateKey();
+      state.earned['blind-judge'] = today;
+      if (!state.activeDates.includes(today)) state.activeDates.push(today);
+    }
+    return state;
+  } catch {
+    return base;
+  }
+}
+
+export function savePassportState(state, storage = null) {
+  const store = storage || (typeof localStorage !== 'undefined' ? localStorage : null);
+  if (!store) return;
+  try {
+    store.setItem(PASSPORT_STORAGE_KEY, JSON.stringify(state));
+  } catch {}
+}
+
+/**
+ * Award a badge from any BillyLoops game, lab, or news page (safe no-op if storage disabled).
+ */
+export function awardPassportBadge(badgeId, { dateKey = todayLocalDateKey(), storage = null } = {}) {
+  const valid = PASSPORT_BADGES.some((b) => b.id === badgeId);
+  if (!valid) return null;
+  const state = loadPassportState(storage);
+  if (!state.earned[badgeId]) {
+    state.earned[badgeId] = dateKey;
+  }
+  if (!state.activeDates.includes(dateKey)) {
+    state.activeDates.push(dateKey);
+  }
+  savePassportState(state, storage);
+  return state;
+}
+
+/**
+ * Deterministic "Today's 3-Minute AI Workout" rotating daily across News/Arena, Lab, and 3D Game.
+ */
+export function getDailyWorkout(dateKey = todayLocalDateKey()) {
+  let hash = 0;
+  for (let i = 0; i < dateKey.length; i++) {
+    hash = (hash * 31 + dateKey.charCodeAt(i)) >>> 0;
+  }
+
+  const newsPool = [
+    {
+      step: 1,
+      duration: '60 sec',
+      kind: 'News & Arena',
+      title: 'Take 1 Blind Frontier Model Taste-Test',
+      badgeId: 'blind-judge',
+      url: '/arena/',
+    },
+    {
+      step: 1,
+      duration: '60 sec',
+      kind: 'News & Media',
+      title: 'Watch Today’s 60s AI Cinema Reel',
+      badgeId: 'cinema-watcher',
+      url: '/briefing/#cinemaReel',
+    },
+    {
+      step: 1,
+      duration: '60 sec',
+      kind: 'Signal Check',
+      title: 'Scan the 5-Dial RSI & Singularity Deck',
+      badgeId: 'rsi-tracker',
+      url: '/#rsi-telemetry',
+    },
+  ];
+
+  const labPool = [
+    {
+      step: 2,
+      duration: '60 sec',
+      kind: 'Hands-On Lab',
+      title: 'X-Ray a Prompt or Fire 3D RAG Lasers',
+      badgeId: 'prompt-xray-master',
+      url: '/prompt-xray/?mode=rag',
+    },
+    {
+      step: 2,
+      duration: '60 sec',
+      kind: 'Hands-On Lab',
+      title: 'Stop an Agent Hallucination in Glass-Box Lab',
+      badgeId: 'agent-surgeon',
+      url: '/agent-lab/',
+    },
+  ];
+
+  const gamePool = [
+    {
+      step: 3,
+      duration: '60 sec',
+      kind: '3D Arcade',
+      title: 'Catch Kip’s Loophole in Alignment Protocol 3D',
+      badgeId: 'alignment-architect',
+      url: '/games/alignment-protocol/?xray=1',
+    },
+    {
+      step: 3,
+      duration: '60 sec',
+      kind: '3D Arcade',
+      title: 'Fire 3D Sonar Pings in Echo Tide: Abyssal Swarm',
+      badgeId: 'abyssal-commander',
+      url: '/games/echo-tide/?mission=trench&xray=1',
+    },
+    {
+      step: 3,
+      duration: '60 sec',
+      kind: '3D Arcade',
+      title: 'Coach Your AI Drone in Wingman AI: Overdrive',
+      badgeId: 'wingman-pilot',
+      url: '/games/wingman/',
+    },
+  ];
+
+  return [
+    newsPool[hash % newsPool.length],
+    labPool[(hash >> 2) % labPool.length],
+    gamePool[(hash >> 4) % gamePool.length],
+  ];
+}
+
+/**
+ * Wordle-style zero-spoiler emoji share grid for X, Discord, Slack & classrooms.
+ */
+export function formatPassportShareText(state, dateKey = todayLocalDateKey()) {
+  const earnedCount = PASSPORT_BADGES.filter((b) => Boolean(state?.earned?.[b.id])).length;
+  const rank = getExplorerRank(earnedCount);
+  const streak = computeStreakDays(state?.activeDates || [], dateKey);
+
+  const row1 = PASSPORT_BADGES.slice(0, 4)
+    .map((b) => `${b.icon}${state?.earned?.[b.id] ? '🟩' : '⬜'}`)
+    .join(' ');
+  const row2 = PASSPORT_BADGES.slice(4, 8)
+    .map((b) => `${b.icon}${state?.earned?.[b.id] ? '🟩' : '⬜'}`)
+    .join(' ');
+
+  return [
+    `Billy Loops · AI Explorer Passport 🧭 (${dateKey})`,
+    `🔥 Streak: ${streak} day${streak === 1 ? '' : 's'} · ${rank.icon} ${rank.title} · ${earnedCount}/${PASSPORT_BADGES.length} Badges`,
+    row1,
+    row2,
+    'Play free -> https://billyloops.com/passport/',
+  ].join('\n');
+}
