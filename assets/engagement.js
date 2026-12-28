@@ -1,6 +1,6 @@
 import { newsTracker } from './news-stats.js?v=views1';
 import { dailyTracker } from './daily-stats.js?v=insights1';
-import { games, missions, encode, validCode, shareableCode } from './engagement-schema.js?v=views1';
+import { games, missions, encode, validCode, shareableCode } from './engagement-schema.js?v=roof20';
 
 // Keep blank for a local-only build. Only the operator can configure a collector.
 const COLLECTOR = globalThis.location?.origin === 'https://billyloops.com'

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080e24"><title>Rooftop Pizza Run 3D · AI Creator Studio</title>
+<link rel="icon" href="../assets/loop-icon.svg"><link rel="stylesheet" href="run.css?v=19"><link rel="stylesheet" href="garage.css?v=19"><link rel="stylesheet" href="daily.css?v=19"><link rel="stylesheet" href="guide.css?v=20"><link rel="modulepreload" href="play.min.js?v=21"></head>
+<body>
+<main id="app" class="mapping">
+<section id="garage" aria-label="Robot Garage" hidden>
+ <div id="gTop"><button id="exitGarage" class="icon" aria-label="Back to city map" data-i="back"></button><h2>Robot Garage</h2><b id="gCount"></b></div>
+ <div id="turntable" tabindex="0" aria-label="Rotate robot by dragging or using the left and right keys">
+  <div id="stageShadow"></div><div id="garageFallback" hidden></div>
+  <div id="gHeadline" hidden><small></small><strong></strong></div>
+  <div id="bits" aria-hidden="true"></div>
+  <div id="spinGuide"><svg viewBox="0 0 130 18" aria-hidden="true"><path d="M5 5 Q65 24 125 5 M11 2 L5 5 9 12 M119 2 L125 5 121 12"/></svg><span>Drag to rotate</span></div>
+  <div id="ribbon" hidden><i>★</i><strong></strong></div>
+ </div>
+ <div id="gShelf">
+  <div id="gTabs" role="group" aria-label="Garage categories"><button>Paint</button><button>Pizza boxes</button><button>Badges</button></div>
+  <div id="gSelection"><div id="gTitle"><strong></strong><span></span></div><div id="swatches"></div></div>
+  <div id="gCoach"><img alt="Billy" src="../assets/character/friendly-wave.webp"><span id="gHint" aria-live="polite"></span></div>
+  <button id="equip" class="primary"></button>
+  <div id="gFoot"><button id="testGear">Practice run</button><button id="showAward">Preview unlock</button></div>
+ </div>
+</section>
+<section id="atlas" aria-label="City map">
+ <div id="topbar"><a class="icon glass" href="../" aria-label="Back to Creator Studio" data-i="back"></a><button id="garageBtn" class="glass" aria-label="Robot Garage"><i data-i="bot"></i>Garage</button><button id="maker" class="glass"><i data-i="layers"></i>Course editor</button><button class="icon glass" id="sound" aria-label="Sound" data-i="note"></button></div>
+ <div id="mapTitle"><h1>Rooftop <em>Pizza Run</em></h1><div><div id="zones" role="group" aria-label="Map area"><button id="harbor">Harbor</button><button id="heights">Highlands</button></div><b id="total"></b></div></div>
+ <div id="bay">
+  <button id="dailyBtn" aria-label="Daily Delivery" disabled><i data-i="calendar"></i><span>Daily<br>Delivery</span></button>
+  <svg id="road" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M28 77 C23 47 78 69 72 46 C71 34 25 47 29 16"/></svg>
+  <div id="pins"></div>
+ </div>
+ <section id="brief" aria-live="polite">
+  <div id="briefTop"><strong id="districtName"></strong><span id="stars"></span></div>
+  <div id="best"></div>
+  <div id="guide"><img src="../assets/character/friendly-wave.webp" alt="Billy"><p id="briefing"></p></div>
+  <button id="launch" class="primary" disabled><i data-i="play"></i><span>Loading…</span></button>
+  <div id="local" hidden>Progress is available for this session only.</div>
+ </section>
+</section>
+<header><a class="icon" href="../" aria-label="Back to Creator Studio" data-i="back"></a><button id="returnMap"><i data-i="map"></i>City map</button><button class="icon" id="save" aria-label="Save to My Creations" data-i="save"></button></header>
+<section id="view" aria-label="3D course">
+<div id="sky"></div><div id="storm" hidden aria-hidden="true"></div><canvas id="scene" aria-label="3D rooftop delivery course"></canvas>
+<canvas id="lite" hidden aria-label="Lightweight rooftop course"></canvas><div id="editorHud"><b>Rooftop Pizza Run</b><button id="mode" class="glass" hidden>Lite</button><button id="expand" class="glass icon" aria-label="Expand preview" data-i="expand"></button></div>
+<div id="select" hidden><span></span><span></span><span></span><span></span><i data-i="drag"></i></div>
+<div id="loading" role="status">Building the city…</div>
+<div id="hud" hidden>
+<div class="stats glass"><div><b><i data-i="pizza"></i>Delivery <span id="num">1/3</span></b><div id="progress"><i></i><i></i><i></i></div></div><b><i data-i="time"></i><span id="timer">00:45</span></b></div>
+<button class="icon glass" id="pause" data-i="pause" aria-label="Pause"></button>
+<div id="fps" class="glass" hidden>… FPS</div><div id="windLabel" class="glass"><i data-i="wind"></i><span></span></div>
+</div>
+<div id="traffic" hidden><span></span><b></b></div>
+<div id="hazards" hidden>
+<span id="gust"><i data-i="wind"></i><b></b></span>
+<span id="lift"><i data-i="layers"></i>Lift</span>
+<span id="patrol"><i data-i="drone"></i>Drone</span>
+</div>
+<div id="controls" hidden><button class="glass" data-i="back" aria-label="Move left" id="left"></button><button class="glass" data-i="next" aria-label="Move right" id="right"></button><button id="jump"><i data-i="up"></i>JUMP</button></div>
+<aside id="mentor" hidden><img alt="Billy" src="../assets/character/friendly-wave.webp"><b id="cueStep"></b><p id="cue" aria-live="polite"></p><button id="skipGuide"><span>Skip guide</span></button></aside>
+<div id="toast" role="status"></div><canvas id="confetti"></canvas>
+</section>
+<section id="tools">
+<div id="coach"><img alt="Billy" src="../assets/character/friendly-wave.webp"><strong id="tip" aria-live="polite">Drag the drone above the jump path.</strong></div>
+<nav aria-label="Game settings"><button data-tab="world"><i data-i="layers"></i>World</button><button data-tab="obstacles" aria-pressed="true"><i data-i="drone"></i>Obstacles</button><button data-tab="robot"><i data-i="bot"></i>Robot</button><button data-tab="music"><i data-i="note"></i>Music</button></nav>
+<div id="panels">
+<div id="obstacles">
+<div class="box"><img src="../models/drone.webp" alt=""><b>Drone</b><div class="step"><button id="minus" aria-label="Remove drone">−</button><output id="count">1</output><button id="plus" aria-label="Add drone">+</button></div></div>
+<label>Height <input type="range" min="12" max="50" value="40" id="height"><output for="height" id="meters">4 m</output></label>
+</div>
+<div id="world" hidden>
+<div class="group"><button data-weather="0">Rain</button><button data-weather="1">Clear</button><button data-weather="2">Storm</button></div>
+<label>Wind <input type="range" min="-16" max="16" id="wind"><output id="mph" for="wind"></output></label>
+<button id="moving" class="setting">Moving rooftops<i></i></button>
+</div>
+<div id="robot" hidden>
+<div class="box"><b>Paint</b><div id="paints"></div></div>
+<button class="setting" id="assist">Jump assist<i></i></button>
+</div>
+<div id="music" hidden>
+<div class="box"><button class="icon" id="listen" aria-label="Preview soundtrack" data-i="play"></button><div><b>Midnight Lane Change</b><small>Google Lyria</small></div></div>
+<button class="setting" id="song">Background music<i></i></button>
+<button class="setting" id="effects">Effects & victory<i></i></button>
+</div>
+</div>
+<button id="test" class="primary" disabled><i data-i="play"></i>Test run</button>
+</section>
+</main>
+<dialog id="daily" aria-labelledby="dayTitle">
+ <div class="dayFrame">
+  <div class="dayArt">
+   <div class="dayTop"><button id="dBack" aria-label="Back to city map" data-i="back"></button><strong><i data-i="calendar"></i><span id="dDate"></span></strong><button id="dSound" aria-label="Sound" data-i="note"></button></div>
+   <img id="express" src="express.webp" loading="lazy" alt="">
+   <div class="dayName"><small id="dStatus"></small><h2 id="dayTitle">Daily<br><em>Delivery</em></h2></div>
+   <div class="dayRoute"><strong id="dRoute"></strong><span id="dClock"></span></div>
+  </div>
+  <section class="dayList">
+   <div id="dayStats"></div>
+   <div class="dayTip"><img id="dGuide" alt="Billy" src="../assets/character/friendly-wave.webp"><div><b id="dLabel"></b><p id="dHint"></p></div></div>
+   <div id="medals"><div><strong>Streak rewards</strong><span id="dRecord"></span></div><div id="prizes"></div></div>
+   <div id="dActions"><button id="dPlay" class="primary"><i data-i="play"></i><span></span></button><div><button id="dGear"></button><button id="dShare"><i data-i="share"></i>Scorecard</button></div></div>
+   <div id="dNote"></div>
+  </section>
+ </div>
+</dialog>
+<dialog id="scorecard" aria-label="Daily scorecard"><img id="cardArt" alt="Daily Delivery scorecard"><div><button id="cardBack">Back</button><a id="cardSave" download>Save PNG</a><button id="cardShare"><i data-i="share"></i>Share</button></div><small id="shareNote" role="status"></small></dialog>
+<dialog id="modal"><form id="form"><h2 id="title"></h2><p id="desc"></p><input id="name" aria-label="Game name" maxlength="40" hidden><div id="choices"></div></form></dialog>
+<script type="module" src="play.min.js?v=21"></script></body></html>
