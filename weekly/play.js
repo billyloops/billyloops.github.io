@@ -1,4 +1,4 @@
-import {counter} from '../assets/engagement.js?v=games1';
+import {counter} from '../assets/engagement.js?v=insights1';
 import { getWeek, formatDate } from './calendar.js?v=1';
 
 const by = id => document.getElementById(id);
@@ -135,6 +135,6 @@ if (week.current) by('nextDate').textContent = 'Next challenge on Monday, ' + fo
 play(0);
 makePaper(false);
 by('dates').hidden = by('materials').hidden = false;
-by('student').onclick = () => { makePaper(false); window.print(); };
-by('teacher').onclick = () => { makePaper(true); window.print(); };
+by('student').onclick = () => { stats?.resource('printsheet'); makePaper(false); window.print(); };
+by('teacher').onclick = () => { stats?.resource('printkey'); makePaper(true); window.print(); };
 window.addEventListener('afterprint', () => makePaper(false));

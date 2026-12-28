@@ -214,6 +214,8 @@ export function openStats(counter, section, dailyContext) {
       (collector && opt && !temporary ?
         `<label><input type="checkbox" data-out ${setting==='share'?'checked':''}>Contribute future actions to site totals</label>
         <p>Sharing applies across Billy Loops. It sends the activity, action and screen width group to <span></span>. This includes featured game starts from the homepage, retries, finishes, replays and which prompt was copied. Your choices and prompt text stay here. This browser remembers the first finish date to report a return on another day within a week. Games share daily starts, finishes and next-day returns per game. This includes the current Weekly Challenge. Echo Tide shares launch clicks. Each game remembers today and yesterday on this browser to count returns. Earlier actions stay here.</p>
+        ${setting==='share' && counter.learningEnabled ? `<label><input type="checkbox" data-learning ${counter.learningEnabled()?'checked':''}>Also share evidence results and classroom resource clicks</label>
+        <p>Optional. Counts correct and missed first checks and retries, plus clicks to open or print classroom materials. Only the activity category, outcome and screen width group are sent. No answer text, student names or follow-up results.</p>` : ''}
         <details><summary>How site totals work</summary><p>A return sends the number of UTC days since that first finish. Loophole Bot sends the coaching version, start, flag, first try right or wrong, eventual solve and replay for your first round. No answer text is sent. Cloudflare receives your IP address as part of the request. Billy Loops keeps daily totals for 30 days. Turning sharing off stops future contributions.</p></details>` :
         '<p>These stats stay on this device.</p>');
     if (get('[data-out]')) controls.querySelector('span').textContent = new URL(collector).hostname;
@@ -221,6 +223,13 @@ export function openStats(counter, section, dailyContext) {
     get('[data-clear]').textContent = 'Clear stats';
   }
   get('[data-controls]').onchange = ({target}) => {
+    if (target.hasAttribute('data-learning')) {
+      counter.setLearning(target.checked);
+      refresh();
+      get('[data-learning]')?.focus();
+      status('Preference updated.');
+      return;
+    }
     const local = target.hasAttribute('data-local');
     counter.setMode(local ? (target.checked?'local':'off') : (target.checked?'share':'local'));
     refresh();

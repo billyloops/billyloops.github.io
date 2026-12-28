@@ -29,7 +29,7 @@ function weekFrom(saved, today) {
   return week;
 }
 
-export function dailyTracker(env, { read, write, mode, record, send, layout, canShare }) {
+export function dailyTracker(env, { read, write, mode, record, send, layout, canShare, learningEnabled = () => false }) {
   let memory = {}, generation = 0;
   function load(date, utc) {
     let saved;
@@ -91,19 +91,30 @@ export function dailyTracker(env, { read, write, mode, record, send, layout, can
       save(state);
     });
   }
-  function note(game, step, renderedDate) {
+  // A retry belongs only to the exact first check that showed a hint.
+  // Keep that association in memory. Never store or send the question or choice.
+  const retries = new Map();
+  function note(game, step, renderedDate, result, attempt) {
     const pos = dailySteps.indexOf(step);
-    if (!dailyGames.includes(game) || pos < 0) return;
+    if (!dailyGames.includes(game) || (pos < 0 && step !== 'retry')) return;
     const now = new Date(Date.now());
     const date = localDay(now), utc = Math.floor(now.getTime()/MS_DAY);
     if (date !== Date.parse(renderedDate)/MS_DAY) return;
     const setting = mode();
     if (setting !== 'local' && setting !== 'share') return;
+    const measure = (step === 'check' || step === 'retry') &&
+      typeof result === 'boolean' && typeof attempt === 'symbol' && learningEnabled();
     const shared = canShare(), width = layout(), active = generation;
     function apply() {
       if (active !== generation || mode() !== setting) return;
       const state = load(date, utc);
       const prev = state[game];
+      if (step === 'retry') {
+        if (!measure || retries.get(game) !== attempt || !prev?.shared || prev.step !== 'check') return;
+        retries.delete(game);
+        if (learningEnabled()) send(prev.width+'/checks/'+game+(result ? '/recovered' : '/missed'));
+        return;
+      }
       // Never reconstruct missing views, or upload a round started before opt-in.
       if (dailySteps.indexOf(prev?.step) !== pos-1) return;
       const firstToday = step === 'finish' && !dailyGames.some(k =>
@@ -127,6 +138,10 @@ export function dailyTracker(env, { read, write, mode, record, send, layout, can
       if (step === 'finish') (state.week[date] ??= {})[game] = true;
       save(state);
       record(prefix+game+'/'+step, slot.shared);
+      if (measure && slot.shared && learningEnabled()) {
+        send(slot.width+'/checks/'+game+(result ? '/right' : '/wrong'));
+        if (!result) retries.set(game, attempt);
+      }
       if (firstToday) record(prefix+'day/played', slot.shared);
       if (cohortCode && canShare()) send(cohortCode);
     }
@@ -134,6 +149,7 @@ export function dailyTracker(env, { read, write, mode, record, send, layout, can
   }
   function reset(clear) {
     generation++;
+    retries.clear();
     if (clear) {
       memory = {};
       write(DAILY_KEY, null);
@@ -149,5 +165,5 @@ export function dailyTracker(env, { read, write, mode, record, send, layout, can
       write(DAILY_KEY, null);
     }
   }
-  return {note, reset, weekly, noteReview, clearReviews};
+  return {note, reset, weekly, noteReview, clearReviews, cancelRetries: () => retries.clear()};
 }

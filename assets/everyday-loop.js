@@ -2121,9 +2121,10 @@ export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose
     box.setAttribute('aria-describedby',detail);
     box.hidden = false;
     const evidence = by(game + 'Check');
+    const attempt = Symbol();
     showEvidence(evidence, round, (feedback, answer, source) => {
       if (refreshCalendar()) return;
-      if (answer.first) note(game, 'check');
+      note(game, answer.first ? 'check' : 'retry', answer.right === true, attempt);
       if (answer.hint && reviews?.remember(skillFor(source))) showNextRound();
       feedback.focus({preventScroll:true});
       bringIntoView(feedback, false, evidence);
@@ -2140,9 +2141,9 @@ export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose
     } else ping?.(0);
   }
 
-  function note(game, step) {
+  function note(game, step, result, attempt) {
     if (dailyMode && !practice && !document.hidden) {
-      stats?.noteDaily(game, step, renderedDay);
+      stats?.noteDaily(game, step, renderedDay, result, attempt);
       // A single answer plays and finishes these one-question games.
       if (step === 'finish') {
         stats?.noteGame?.(game,'start');

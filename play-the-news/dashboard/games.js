@@ -1,4 +1,4 @@
-import {games, labs} from '../../assets/engagement-schema.js?v=games1';
+import {games, labs} from '../../assets/engagement-schema.js?v=insights1';
 import {percent, summary, validReport} from './metrics.js';
 export {games, labs};
 export const ids = Object.keys(games);
@@ -33,11 +33,13 @@ export function compare(days) {
 }
 
 export function gamesCSV(days, game) {
-  const rows = ['game,day,players,finishes,completion_pct,next_day_returns,next_day_return_pct,starts_or_views,finish_events'];
+  const rows = ['game,day,players,finishes,completion_pct,next_day_returns,next_day_return_pct,starts_or_views,finish_events,unfinished,unfinished_pct'];
   for (const id of game === 'all' ? ids : [game]) {
     for (const [i,d] of series(days,id).entries()) {
       rows.push([games[id],d.day,d.players,d.finishes,d.completion_pct,d.next_day_returns,
-        d.next_day_return_pct,days[i].events[id],days[i].events[id+'Done']].join(','));
+        d.next_day_return_pct,days[i].events[id],days[i].events[id+'Done'],
+        d.players>=d.finishes ? d.players-d.finishes : null,
+        d.players>=d.finishes ? percent(d.players-d.finishes,d.players) : null].join(','));
     }
   }
   return rows.join('\r\n')+'\r\n';
