@@ -3457,3 +3457,40 @@ html:has(.el-game :focus-visible) { scroll-behavior: auto; }
 #bot-player video { display: block; width: 100%; height: auto; aspect-ratio: 4/5; background: #04071c; border-radius: 12px; }
 #bot-player p { padding: 1rem; line-height: 1.5; }
 @media (max-height: 450px) { #bot-trailer { width: min(92vw, 330px); } }
+
+/* The follow-up stays below the daily round. Its jump link is optional. */
+.el-game .round-jump[hidden], .next-round[hidden], .next-round [hidden] { display: none; }
+#jumpFollow { margin-right: 14px; color: #7cedcc; }
+.next-round {
+  padding-top: 13px;
+  border-top: 1px solid #ffffff24;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+#followCheck:focus-visible { outline: 3px solid #8aeaff; outline-offset: 3px; }
+#followCheck .evidence-feedback small {
+  display: block;
+  margin-top: 9px;
+  color: #b1eee5;
+  font-weight: 600;
+}
+#tomorrow {
+  padding: 12px 15px;
+  border-radius: 12px;
+  background: linear-gradient(105deg, #15354b, #19263d);
+  border: 1px solid #315571;
+}
+#tomorrow strong { color: #9ce9ff; font-size: .875rem; }
+#tomorrowTitle { margin: 3px 0 0; font-weight: 600; color: #f1f7ff; }
+#followNotice { color: #c6f5e6; font-size: .925rem; margin: 10px 0 0; }
+#followNotice:empty { margin: 0; }
+#followPrivacy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  column-gap: 12px;
+  margin-top: 8px;
+  font-size: .82rem;
+  color: #bbcbde;
+}
