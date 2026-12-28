@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-28T18:33:56Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Trump refuses to sign tougher AI export control bill — but will let it become law",
+          "what_happened": "President Donald Trump says he won't sign an export control bill limiting China's access to advanced AI chips, but will allow it to become law, as reported earlier by CNBC.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "The Verge",
+          "lab_prompt": "As teams respond to Trump refuses to sign tougher AI export control bill, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 66,
+          "source_url": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act",
+          "published_at": "2026-12-28T15:13:10Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Google adds guardrails to protect encryption software",
+          "what_happened": "Google reported it is introducing new safety guardrails to prevent the Gemini model from inadvertently weakening cryptography.",
+          "why_it_matters": "Developers must balance model helpfulness with strict security constraints when generating cryptographic code.",
+          "source_name": "TechCrunch",
+          "lab_prompt": "Explain how safety guardrails prevent language models from generating flawed cryptographic algorithms during",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
+          "published_at": "2026-12-27T19:32:22Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Developer builds model context protocol for early job alerts",
+          "what_happened": "A developer shared a Model Context Protocol tool designed to surface job postings faster than traditional search engines, targeting listings under 72 hours old.",
+          "why_it_matters": "This approach highlights how custom protocol tools can automate fast-moving discovery tasks in daily workflows.",
+          "source_name": "Show HN",
+          "lab_prompt": "Design a model context protocol server that scans fresh job postings to surface timely",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=51089748",
+          "published_at": "2026-12-28T16:13:32Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Launch free zero authentication model context server for trades",
+          "what_happened": "A developer released a free, zero-authentication Model Context Protocol server that accesses SEC filings, Form 4 data, and congressional trades.",
+          "why_it_matters": "Watch for new open data integrations that simplify financial research workflows inside language environments.",
+          "source_name": "Show HN",
+          "lab_prompt": "Query a zero authentication model context server to extract recent congressional stock trades from",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 60,
+          "source_url": "https://news.ycombinator.com/item?id=51090138",
+          "published_at": "2026-12-28T16:40:18Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Google details methods for new year resolutions",
+          "what_happened": "Google outlined six ways users can leverage tools like AI Mode, Search Live, and Personal Intelligence to tackle resolutions.",
+          "why_it_matters": "Users should test how personal intelligence features integrate across different assistant surfaces for planning.",
+          "source_name": "Google AI",
+          "lab_prompt": "List the ways personal intelligence and search tools can help users achieve their annual",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 60,
+          "source_url": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/",
+          "published_at": "2026-12-28T16:00:00Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-28T16:39:20Z",
       "stories": [
         {
@@ -10626,76 +10696,6 @@
           "impact_score": 65,
           "source_url": "https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month/",
           "published_at": "2026-12-22T21:13:30Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-22T23:24:57Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Run local scam detection using built-in chrome models",
-          "what_happened": "A developer shared Scam Shield, a Chrome extension that warns users about social engineering scams by running entirely on local hardware using Chrome's built-in Gemini Nano.",
-          "why_it_matters": "Watch for more client-side extensions leveraging local runtime engines to protect user privacy without relying on cloud APIs.",
-          "source_name": "Show HN",
-          "lab_prompt": "Write a browser extension script that intercepts page content and sends it to Gemini Nano locally to check if",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 75,
-          "source_url": "https://news.ycombinator.com/item?id=51014305",
-          "published_at": "2026-12-22T21:50:47Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Feed full dependency diffs into coding agents",
-          "what_happened": "A developer released Truediff, a tool that exposes the full code diff behind dependency updates so coding agents can analyze breaking changes and malicious code.",
-          "why_it_matters": "Developers can now automate deep security reviews for seemingly minor package version bumps instead of manual inspection.",
-          "source_name": "Show HN",
-          "lab_prompt": "Analyze the hidden dependency changes in this pull request diff to determine if the update contains any breaking",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 80,
-          "source_url": "https://news.ycombinator.com/item?id=51014124",
-          "published_at": "2026-12-22T21:40:07Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Investigating Pangram's false positives and building my own AI detector",
-          "what_happened": "Comments.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "As teams respond to investigating Pangram's false positives and building my own AI detector, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 76,
-          "source_url": "https://www.xda-developers.com/spent-three-months-investigating-pangram-building-own-ai-detector/",
-          "published_at": "2026-12-22T10:13:44Z"
-        },
-        {
-          "rank": 4,
-          "headline": "tufazip: Learning to Compress a Billion Bytes of Wikipedia",
-          "what_happened": "Comments.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "As teams respond to tufazip: Learning to Compress a Billion Bytes of Wikipedia, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://tufalabs.ai/research/tufazip/",
-          "published_at": "2026-12-22T22:25:31Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Proofs and Prompts",
-          "what_happened": "Comments.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "As teams respond to proofs and Prompts, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://proofsandprompts.com/",
-          "published_at": "2026-12-22T16:44:21Z"
         }
       ]
     }
