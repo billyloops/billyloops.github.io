@@ -47,7 +47,7 @@ test('opt-out, explicit local stats, privacy signals, inaccessible storage and p
   }
 });
 test('one include and privacy link per eligible document, excludes sensitive surfaces',()=>{
-  assert.equal(paths.size,19);
+  assert.equal(paths.size,27);
   for(const path of paths.keys()){
     const html=read(path+'index.html');
     assert.equal(html.split('/assets/page-view.js').length,2,path);
@@ -84,4 +84,29 @@ test('staging uses atomic, separate page and source totals and fails closed',asy
   assert.equal((await post('news/google',{},undefined,'/view?token=x')).status,404);
   assert.equal(sql.prepare('SELECT count(*) AS total FROM daily').get().total,paths.size+sources.length);
   sql.close();
+});
+
+test('every teacher guide sends one distinct allowlisted code and respects privacy settings',async()=>{
+  const hub=read('/teachers/index.html');
+  const guides=JSON.parse(hub.split('application/ld+json">')[1].split('</script>')[0]).hasPart;
+  assert.equal(guides.length,12);
+  assert.equal(new Set(paths.values()).size,paths.size);
+  const codes=new Set();
+  for(const {url} of guides){
+    const {sent,env,prefs}=browser();
+    env.location=new URL(url+'index.html?private=123#name');
+    await countPage(env);
+    assert.equal(sent.length,1,url);
+    const code=paths.get(new URL(url).pathname);
+    assert.match(code,/^[a-z]+$/);
+    assert.equal(sent[0][1].body,code+'/google');
+    codes.add(code);
+    prefs.set(choice,'off');
+    await countPage(env);
+    prefs.clear();
+    env.navigator.globalPrivacyControl=true;
+    await countPage(env);
+    assert.equal(sent.length,1);
+  }
+  assert.equal(codes.size,12);
 });

@@ -1,4 +1,5 @@
 import {games, labs, layouts, missions, dailyGames, checks, resources} from '../assets/engagement-schema.js';
+import {guides} from '../assets/page-counts.js';
 
 // Retain the original event counters separately. Repeated attempts and views
 // cannot be used to reconstruct unique browser counts or same-game returns.
@@ -50,7 +51,10 @@ export async function gamesReport(db) {
       };
       return {games:results,events,insights};
     }
-    return {day, ...aggregate(layouts), widths:Object.fromEntries(layouts.map(w=>[w,aggregate([w])]))};
+    // Page loads are independent of opt-in events and have no width or visitor ID.
+    const guideViews = Object.fromEntries(guides.map(([,code]) =>
+      [code, values.get('pv/page/'+code) ?? 0]));
+    return {day, guideViews, ...aggregate(layouts), widths:Object.fromEntries(layouts.map(w=>[w,aggregate([w])]))};
   });
   return {updated:now.toISOString(),days};
 }

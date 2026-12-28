@@ -1,6 +1,6 @@
 import {summary} from './metrics.js';
-import {games, labs, series, compare, validGames, gamesCSV} from './games.js?v=studio1228';
-import {validInsights,widths,formats,unfinished,screenComparison,clicks,materials,recentReturns,funnel} from './insights.js?v=studio1228';
+import {games, labs, series, compare, validGames, gamesCSV} from './games.js?v=reports2';
+import {validInsights,widths,formats,unfinished,screenComparison,clicks,materials,recentReturns,funnel,rankGuides} from './insights.js?v=reports2';
 
 const endpoint = 'https://billyloops-counts.billy-loops.workers.dev/games-report';
 const by = id => document.getElementById(id);
@@ -39,7 +39,11 @@ function comparison(days, all) {
   by('external').textContent = '';
   if (!all) return;
   const sum = id => eventTotal(days,id);
-  for (const g of compare(days)) {
+  const column = {plays:1, finishes:2, completion:3, returns:5, retention:6}[by('order').value];
+  const headers = by('comparison').querySelectorAll('th');
+  for (const th of headers) th.removeAttribute('aria-sort');
+  headers[column].setAttribute('aria-sort','descending');
+  for (const g of compare(days, by('order').value)) {
     const row = node('tr',''), cell = node('td','');
     const link = node('button',games[g.id]);
     link.onclick = () => chooseGame(g.id);
@@ -49,7 +53,8 @@ function comparison(days, all) {
       cell.append(node('small',sum(g.id)+(views ? ' daily views' : ' starts incl. repeats')));
     }
     row.append(cell);
-    const returns = days.length < 3 ? 'Pending' : number(g.returns);
+    const returns = g.eligible ? number(g.returns)+' / '+number(g.eligible) :
+      (g.plays ? 'Pending' : '—');
     for (const value of [number(g.plays),number(g.finishes),pct(g.completion),openLabel(g.plays,g.finishes),returns,pct(g.retention)]) {
       row.append(node('td',value));
     }
@@ -188,8 +193,29 @@ function insights(game) {
   const classroom = panel('classroom','Classroom resources','Teacher page clicks and weekly print requests with learning counts enabled. These do not measure student attendance or completed downloads.');
   const resources = node('div','');
   resources.className = 'figures resources';
-  for (const [key,n] of Object.entries(clicks(rows))) metric(resources,materials[key],number(n),'');
+  for (const [key,n] of Object.entries(clicks(rows)).sort((a,b)=>b[1]-a[1])) metric(resources,materials[key],number(n),'');
   classroom.append(resources);
+  const ranked = rankGuides(report.days.slice(0,limit()));
+  classroom.append(node('h3','Lesson guide views · All screens'));
+  if (ranked) {
+    const totalViews = ranked.reduce((sum,item)=>sum+item.views,0);
+    classroom.append(node('p',number(totalViews)+' page loads across '+ranked.length+' guides. These counts include reloads and use the separate page privacy setting. The date filter applies to all screens. Eight guides began counting later on Dec 28.'));
+    const list = node('ol','');
+    list.className = 'guide-views';
+    const max = ranked[0].views || 1;
+    for (const {name,views} of ranked) {
+      const item = node('li','');
+      const bar = node('progress','');
+      bar.max = max;
+      bar.value = views;
+      bar.setAttribute('aria-hidden','true');
+      item.append(node('span',name),node('strong',number(views)),bar);
+      list.append(item);
+    }
+    classroom.append(list);
+  } else {
+    classroom.append(node('p','Guide views are unavailable for this period.'));
+  }
   by('additional').replaceChildren(daily,classroom);
 }
 
@@ -202,7 +228,7 @@ function render() {
   insights(game);
   const first = days.at(-1).day, last = days[0].day;
   by('range').textContent = (first === last ? short(last) : short(first)+' – '+short(last)) +
-    ', '+last.slice(0,4)+' · UTC · '+formats[width()]+' · Opted-in browsers';
+    ', '+last.slice(0,4)+' · UTC · '+formats[width()]+' · Opted-in game stats';
   const card = (title,value,detail) => {
     const el = node('article','');
     el.append(node('h2',title),node('strong',value),node('p',detail));
@@ -246,6 +272,7 @@ function lock(message='') {
   by('gate').hidden = false;
   for (const id of ['additional','insights','cards','rows','status','chart','note','range','ranking','external','labRows','heading']) by(id).replaceChildren();
   by('game').value = by('width').value = 'all';
+  by('order').value = 'plays';
   by('error').textContent = message;
   by('unlock').disabled = by('refresh').disabled = false;
   by('key').focus();
@@ -308,6 +335,12 @@ by('login').onsubmit = e => {
 by('lock').onclick = () => lock();
 by('refresh').onclick = () => load(key);
 by('width').onchange = by('period').onchange = render;
+by('order').onchange = () => {
+  comparison(period(),true);
+  const box = by('comparison').querySelector('.scroll');
+  const cell = box.querySelector('[aria-sort]');
+  box.scrollTo(Math.max(0,cell.offsetLeft+cell.offsetWidth-box.clientWidth),0);
+};
 by('game').onchange = () => chooseGame(by('game').value);
 by('downloadAll').onclick = by('export').onclick = () => {
   const days = period(), game = by('game').value;

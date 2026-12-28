@@ -112,3 +112,27 @@ test('report splits widths, excludes open windows and pools counts for accuracy 
   days[0].widths.wide.insights.first=-1;
   assert.ok(!validInsights(days,validGames,updated));
 });
+
+test('guide views rank only named guides, independently of clicks and screen widths',async t=>{
+  const {rankGuides}=await import('../play-the-news/dashboard/insights.js');
+  t.mock.timers.enable({apis:['Date'],now:Date.parse('2027-01-22')});
+  const results=[
+    ['2027-01-22','pv/page/voicescams',5],
+    ['2027-01-22','pv/page/summary',4],
+    ['2027-01-14','pv/page/summary',3],
+    ['2027-01-22','pv/source/google',9999],
+    ['2027-01-22','pv/page/private',8888],
+    ['2027-01-22','wide/resources/sheet',2],
+  ].map(([day,code,n])=>({day,code,n}));
+  const {days}=await gamesReport({prepare:()=>({all:()=>({results})})});
+  assert.equal(rankGuides(days).length,12);
+  assert.deepEqual(rankGuides(days)[0],{name:'Check AI summaries',views:7});
+  assert.deepEqual(rankGuides(days.slice(0,7))[0],{name:'AI voice scams',views:5});
+  assert.equal(clicks(widths(days,'wide')).sheet,2);
+  assert.equal(clicks(widths(days,'compact')).sheet,0);
+  assert.equal(rankGuides(widths(days,'wide')),null);
+  assert.doesNotMatch(JSON.stringify(days),/8888|9999/);
+  assert.equal(rankGuides([{}]),null);
+  days[0].guideViews.summary=-1;
+  assert.equal(rankGuides(days),null);
+});

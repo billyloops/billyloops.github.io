@@ -90,3 +90,23 @@ test('games report isolates read access, strips unrelated events, and credits or
   days[0].games.news.players=-1;
   assert.ok(!validGames(data));
 });
+
+test('sorts by reach, completion and eligible next-day performance without ranking missing rates first',async t=>{
+  const {gamesReport}=await import('../analytics/games-report.mjs');
+  t.mock.timers.enable({apis:['Date'],now:Date.parse('2027-01-22')});
+  const results=[];
+  for(const [game,start,finish,back] of [['hand',40,14,5],['scam',20,15,6],['weekly',5,5,4]]){
+    for (const [action,n] of Object.entries({start,finish,return:back})) {
+      results.push({day:'2027-01-18',code:'compact/games/'+game+'/'+action,n});
+    }
+  }
+  results.push({day:'2027-01-22',code:'wide/games/wingman/start',n:50});
+  const {days}=await gamesReport({prepare:()=>({all:()=>({results})})});
+  assert.equal(compare(days)[0].id,'wingman');
+  assert.equal(compare(days,'finishes')[0].id,'scam');
+  assert.equal(compare(days,'returns')[0].id,'scam');
+  assert.equal(compare(days,'completion')[0].id,'weekly');
+  assert.equal(compare(days,'retention')[0].id,'weekly');
+  assert.equal(compare(days,'retention')[0].retention,80);
+  assert.equal(compare(days,'retention').find(g=>g.id==='wingman').retention,null);
+});
