@@ -307,3 +307,71 @@ test('D1 and private JSON pool counts by width and exclude partial follow-up, ex
   assert.equal(impossible.evidence_check_pct,null);
   assert.equal((await (await report()).json()).all.dailyChallenge.checkPct,null);
 });
+
+test('news counts first answers and finishes once across tabs, and only consecutive UTC days return',t=>{
+  const {open,env,sent,setDay}=browser(t);
+  const c=open();
+  c.setMode('share');
+  const start=c.noteNews('start');
+  env.innerWidth=1000;
+  open().noteNews('start');
+  c.noteNews('finish',start);
+  open().noteNews('finish',start);
+  setDay(1);
+  open().noteNews('start');
+  open().noteNews('start');
+  setDay(3);
+  c.noteNews('start');
+  assert.deepEqual(sent.map(r=>r.body).filter(s=>s.includes('/news/')),[
+    'compact/news/start','compact/news/finish','wide/news/start','compact/news/return','wide/news/start'
+  ]);
+  assert.match(renderStats(c.snapshot().days,'all','news'), /Next-day returns/);
+});
+
+test('news honors opt-in, revocation, clearing, blocked storage and privacy signals', t=>{
+  const {open,env,sent,setDay}=browser(t);
+  const c=open();
+  const day=c.noteNews('start');
+  c.setMode('share');
+  c.noteNews('finish',day);
+  assert.equal(sent.length,0);
+  setDay(1);
+  c.noteNews('start');
+  c.setMode('local');
+  c.setMode('share');
+  setDay(2);
+  c.noteNews('start');
+  c.clear();
+  setDay(3);
+  c.noteNews('start');
+  for(const flag of [{globalPrivacyControl:true},{doNotTrack:'1'}]){
+    env.navigator=flag;
+    setDay(4);
+    c.noteNews('start');
+  }
+  env.navigator={};
+  env.localStorage=null;
+  c.noteNews('start');
+  assert.deepEqual(sent.map(r=>r.body).filter(s=>s.includes('/news/')),Array(3).fill('compact/news/start'));
+});
+
+test('news collector credits midnight finishes to start day and excludes unfinished return windows',async t=>{
+  const {send,report,add}=reports(t);
+  assert.equal((await send('compact/news/start')).status,204);
+  assert.equal((await send('wide/news/score')).status,400);
+  add(1,'compact/news/start',1);
+  for(const action of ['late','return']) assert.equal((await send('compact/news/'+action)).status,204);
+  add(2,'wide/news/start',4);
+  add(2,'wide/news/finish',3);
+  add(2,'wide/news/return',2);
+  const {days,summary}=(await (await report()).json()).playTheNews;
+  assert.equal(days.length,30);
+  assert.equal(days[1].finishes,1);
+  assert.equal(days[0].next_day_returns,null);
+  assert.equal(days[1].next_day_return_pct,null);
+  assert.equal(days[2].completion_pct,75);
+  assert.equal(days[2].next_day_return_pct,50);
+  assert.equal(days[3].next_day_return_pct,null);
+  assert.deepEqual(summary,{player_days:6,finishes:4,completion_pct:66.7,eligible_player_days:4,
+    next_day_returns:2,next_day_return_pct:50});
+});

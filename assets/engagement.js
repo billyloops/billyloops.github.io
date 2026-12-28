@@ -1,5 +1,6 @@
+import { newsTracker } from './news-stats.js';
 import { dailyTracker } from './daily-stats.js?v=week1';
-import { encode, validCode, shareableCode } from './engagement-schema.js?v=arcade1';
+import { encode, validCode, shareableCode } from './engagement-schema.js?v=news1';
 
 // Keep blank for a local-only build. Only the operator can configure a collector.
 const COLLECTOR = globalThis.location?.origin === 'https://billyloops.com'
@@ -114,8 +115,10 @@ export function counter(env, url = COLLECTOR, { autoVisit = true } = {}) {
   const daily = dailyTracker(env, {read, write, mode, record, send, layout,
     canShare: () => mode() === 'share' && !temporary,
   });
+  const news = newsTracker(env, {read, write, mode, layout, record});
   if (autoVisit) record();
   return {
+    noteNews: news.note,
     noteDaily: daily.note,
     weekly: daily.weekly,
     noteReview: daily.noteReview,
@@ -134,7 +137,7 @@ export function counter(env, url = COLLECTOR, { autoVisit = true } = {}) {
       return () => { changes.delete(fn);env.removeEventListener?.('storage',changed) };
     },
     track(event, id, detail) {
-      if(event === 'bottrial' || event === 'daily') return;
+      if(event === 'news' || event === 'bottrial' || event === 'daily') return;
       const code = encode(layout(), event, id, detail);
       if (code && event !== 'visit') record(code);
       if (fromFeature && event === 'arcade' && id === fromFeature && detail === 'start') {
@@ -154,7 +157,7 @@ export function counter(env, url = COLLECTOR, { autoVisit = true } = {}) {
     setMode(next) {
       if (blocked() || !['off', 'local', 'share'].includes(next)) return;
       const before = mode();
-      if (before === 'share' && next !== 'share') daily.reset(false);
+      if (before === 'share' && next !== 'share') { daily.reset(false); news.reset(false); }
       preference = next === 'share' && collector && !temporary ? collector : next === 'off' ? 'off' : '';
       write(PREF, preference);
       if (before === 'off' && next !== 'off') record();
@@ -165,6 +168,7 @@ export function counter(env, url = COLLECTOR, { autoVisit = true } = {}) {
       write(DATA, null);
       write(TRIAL_KEY, null);
       daily.reset(true);
+      news.reset(true);
       notify();
     },
   };
@@ -183,7 +187,7 @@ export function initEngagement({localOnly=false, autoVisit=true}={}) {
   return {
     ...counts,
     async open(section, dailyContext) {
-      const { openStats } = await import('./engagement-view.js?v=week1');
+      const { openStats } = await import('./engagement-view.js?v=news1');
       openStats(counts, section, dailyContext);
     },
   };

@@ -8,6 +8,24 @@ The daily Stats panel starts with the seven local dates ending today. The browse
 
 This summary spans all screen sizes. The width filter applies to the 30-day tables below. The weekly data is included in local JSON exports. No skill or follow-up result is sent to the site collector. Privacy signals and local opt-out pause the summary. Clearing stats removes the week and leaves the streak and pending follow-ups intact. Clearing follow-ups removes their weekly results and keeps the daily game counts.
 
+## Play the News
+
+In **Cloudflare → D1 → billyloops-counts → Studio**, run either query. The first gives the last 30 UTC dates, newest first. The second gives pooled totals and percentages. The private JSON report also exposes `playTheNews.days` and `playTheNews.summary`.
+
+```sql
+SELECT * FROM play_the_news_days ORDER BY day DESC;
+```
+
+```sql
+SELECT * FROM play_the_news_summary;
+```
+
+- **Players** counts opted-in browsers that answered round one. **Finishes** counts those that also answered round two. Replaying or refreshing does not add a second count that UTC day. A finish just after midnight is credited to its start day.
+- **Next-day returns** counts the original players who answered round one again the following UTC day, even if they never finished the first game. The percentage divides returns by players on the original date. Today and yesterday stay blank until the next day has ended. Blank percentages can also mean zero eligible players or more events than starts.
+- **Player days** adds daily counts. One browser playing on three days contributes three. Devices, resets, missing events and shared browsers affect counts. Empty dates before launch have no historical data. Only players who opt in before starting contribute. No answers, scores, story text or browser IDs go to the collector.
+- **Stats & privacy** inside the game shows only that browser's activity and sharing preference. Two UTC dates of browser state deduplicate plays and detect returns. The existing clear and withdrawal controls remove return eligibility.
+- Apply both additive play_the_news views from schema.sql before deploying the Worker and page. Verify with synthetic events only on staging.
+
 ## Daily challenges
 
 Open **Cloudflare → D1 → billyloops-counts → Studio** with the Billy Loops account. Run the first query for the rolling 30-day report. The second shows daily numbers for the photo and claim games.

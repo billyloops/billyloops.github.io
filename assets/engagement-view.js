@@ -1,5 +1,5 @@
 import { renderWeek, weekStyle } from './week-view.js?v=week1';
-import { missions, labs, stages, channels, bundleTotals, loopholeTotals, comparisonTotals, dailyTotals, arcadeTotals, summarize } from './engagement-schema.js?v=arcade1';
+import { missions, labs, stages, channels, bundleTotals, loopholeTotals, comparisonTotals, dailyTotals, arcadeTotals, summarize } from './engagement-schema.js?v=news1';
 
 const style = `
 #playStats {color:#f0f5ff;background:radial-gradient(ellipse at 85% 0%,#162857,transparent 42%),#0a101e;
@@ -135,7 +135,14 @@ export function renderStats(days, layout, section) {
   const bundle = bundleTotals(total);
   const first = section === 'daily' ? renderDaily(total) + renderComparison(total)
     : renderComparison(total) + renderDaily(total);
-  return `${first}${renderArcade(total)}<section aria-label="AI Games Bundle">
+  const news = `<section class="compare news-table" aria-label="Play the News">
+    <h3>Play the News</h3>
+    ${row('Days played',total('news/start'))}
+    ${row('Finishes',total('news/finish') + total('news/late'))}
+    ${row('Next-day returns',total('news/return'))}
+    <p>Answer once to play, twice to finish. Playing again the next UTC day counts as a return. Replays count once per day.</p>
+    </section>`;
+  return `${first}${news}${renderArcade(total)}<section aria-label="AI Games Bundle">
     <div class="line"><b>AI Games Bundle</b><span class="right">${quantity(bundle.total,'click')}</span></div>
     ${row('From Loophole Bot',bundle.loophole)}
     ${row('From Neural Racing',bundle.racing)}
@@ -196,6 +203,7 @@ export function openStats(counter, section, dailyContext) {
     }
     get('[data-body]').innerHTML = renderStats(days, get('select').value, section);
     if (section === 'daily') get('[data-featured]').replaceChildren(get('[data-body] .daily-table'));
+    if (section === 'news') get('[data-featured]').replaceChildren(get('[data-body] .news-table'));
     if (section === 'arcade') get('[data-featured]').replaceChildren(get('[data-body] .arcade-table'));
     const opt = setting==='local' || setting==='share';
     const controls = get('[data-controls]');
@@ -205,7 +213,7 @@ export function openStats(counter, section, dailyContext) {
       Weekly follow-up skills and results stay here for seven days. No drawings, prompts, point scores or player IDs.</p>` +
       (collector && opt && !temporary ?
         `<label><input type="checkbox" data-out ${setting==='share'?'checked':''}>Contribute future actions to site totals</label>
-        <p>Sharing applies across Billy Loops. It sends the activity, action and screen width group to <span></span>. This includes featured game starts from the homepage, retries, finishes, replays and which prompt was copied. Your choices and prompt text stay here. This browser remembers the first finish date to report a return on another day within a week. Earlier actions stay here.</p>
+        <p>Sharing applies across Billy Loops. It sends the activity, action and screen width group to <span></span>. This includes featured game starts from the homepage, retries, finishes, replays and which prompt was copied. Your choices and prompt text stay here. This browser remembers the first finish date to report a return on another day within a week. Play the News shares starts, finishes and next-day returns. Earlier actions stay here.</p>
         <details><summary>How site totals work</summary><p>A return sends the number of UTC days since that first finish. Loophole Bot sends the coaching version, start, flag, first try right or wrong, eventual solve and replay for your first round. No answer text is sent. Cloudflare receives your IP address as part of the request. Billy Loops keeps daily totals for 30 days. Turning sharing off stops future contributions.</p></details>` :
         '<p>These stats stay on this device.</p>');
     if (get('[data-out]')) controls.querySelector('span').textContent = new URL(collector).hostname;
