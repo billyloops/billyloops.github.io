@@ -13,10 +13,10 @@
   <meta property="og:image" content="https://billyloops.com/assets/character/homepage-hero-og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/assets/base.css?v=ux1">
-  <link rel="stylesheet" href="/assets/everyday-loop.css?v=return1">
+  <link rel="stylesheet" href="/assets/everyday-loop.css?v=week1">
   <link rel="stylesheet" href="/assets/learn.css">
   <link rel="stylesheet" href="/assets/scorecard.css?v=1">
-  <script type="module" src="/assets/learn.js?v=return1"></script>
+  <script type="module" src="/assets/learn.js?v=week1"></script>
 </head>
 <body class="learn el-rebrand" data-game="real_or_ai">
   <header>
@@ -29,7 +29,7 @@
               <div>
                 <div class="el-challenge-eyebrow">
                   <span class="el-challenge-kicker" id="roundLabel">Daily challenge<span class="round-duration"> · 1 min</span></span>
-                  <button id="dailyStats" class="el-streak-pill" type="button" aria-haspopup="dialog" title="Open play stats and privacy">
+                  <button id="dailyStats" class="el-streak-pill" type="button" aria-haspopup="dialog" title="View your week, play stats and privacy">
                     <span id="streakPill">🔥 Streak: 0</span>
                     <span class="el-stats-label">Stats</span>
                   </button>
@@ -123,6 +123,10 @@
             <section class="next-round" id="nextRound" aria-label="More daily challenges" hidden>
               <div id="followCheck" class="evidence" tabindex="-1" hidden></div>
               <button type="button" id="backToRound" class="round-jump" hidden>Back to today’s challenge ↑</button>
+              <button id="weekStats" class="week-link" type="button" aria-haspopup="dialog" hidden>
+                <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M9 15l2 2 4-4"/></svg>
+                See your week <span aria-hidden="true">→</span>
+              </button>
               <div id="tomorrow" hidden>
                 <strong>Tomorrow’s challenge</strong>
                 <p id="tomorrowTitle"></p>

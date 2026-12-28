@@ -1,5 +1,5 @@
-import { initEngagement } from './engagement.js?v=arcade1';
-import { initChallenge, initScam, pickDailyChallenges } from './everyday-loop.js?v=return1';
+import { initEngagement } from './engagement.js?v=week1';
+import { initChallenge, initScam, pickDailyChallenges } from './everyday-loop.js?v=week1';
 import { roundPath } from './rounds.js?v=return1';
 
 const by = id => document.getElementById(id);

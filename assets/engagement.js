@@ -1,4 +1,4 @@
-import { dailyTracker } from './daily-stats.js?v=arcade1';
+import { dailyTracker } from './daily-stats.js?v=week1';
 import { encode, validCode, shareableCode } from './engagement-schema.js?v=arcade1';
 
 // Keep blank for a local-only build. Only the operator can configure a collector.
@@ -117,6 +117,9 @@ export function counter(env, url = COLLECTOR, { autoVisit = true } = {}) {
   if (autoVisit) record();
   return {
     noteDaily: daily.note,
+    weekly: daily.weekly,
+    noteReview: daily.noteReview,
+    clearReviews: daily.clearReviews,
     // Study events require a first-play claim. Ordinary track() cannot send them.
     contributeTrial(width, arm, outcome) {
       const code = encode(width, 'bottrial', arm, outcome);
@@ -179,9 +182,9 @@ export function initEngagement({localOnly=false, autoVisit=true}={}) {
   document.addEventListener('auxclick',noteLink);
   return {
     ...counts,
-    async open(section) {
-      const { openStats } = await import('./engagement-view.js?v=arcade1');
-      openStats(counts, section);
+    async open(section, dailyContext) {
+      const { openStats } = await import('./engagement-view.js?v=week1');
+      openStats(counts, section, dailyContext);
     },
   };
 }

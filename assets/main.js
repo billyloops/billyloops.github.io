@@ -1,7 +1,7 @@
-import { initEngagement } from './engagement.js?v=arcade1';
+import { initEngagement } from './engagement.js?v=week1';
 import { initMissions, readMission } from './missions.js?v=trial1';
 import { initStudio } from './studio.js?v=perf1';
-import { initEverydayLoop } from './everyday-loop.js?v=return1';
+import { initEverydayLoop } from './everyday-loop.js?v=week1';
 import { initTrustTrail } from './trust-trail.js?v=1';
 import { initFeaturedGame } from './featured-game.js?v=1';
 import { ensureStyles } from './lazy-css.js?v=perf1';
@@ -61,7 +61,8 @@ const stats = initEngagement();
 function openStats() {
   by('prefs').close();
   lab?.close(false);
-  stats.open(by('daily-challenge') ? 'daily' : undefined);
+  if (by('dailyStats')) by('dailyStats').click();
+  else stats.open();
 }
 by('prefStats').onclick = openStats;
 by('gameStats')?.addEventListener('click', () => stats.open('arcade'));

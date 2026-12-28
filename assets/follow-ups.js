@@ -245,6 +245,10 @@ export function skillFor(source) {
   return topics.get(source.id) || source.skill;
 }
 
+export function skillLabel(skill) {
+  return Object.hasOwn(skills, skill) ? skills[skill][0] : '';
+}
+
 export function followUpCase({skill, slot}) {
   const [label, ...cases] = skills[skill];
   const [question, correct, wrong, extra, reasonHint, reason] = cases[slot];
@@ -269,7 +273,9 @@ export function followUps(storage, date) {
             !Number.isInteger(item.slot) || item.slot < 0 || item.slot >= skills[item.skill].length - 1 ||
             typeof item.done !== 'boolean' || valid.some(v => v.skill === item.skill)) continue;
         const {skill, day:when, slot, done} = item;
-        valid.push({skill, day:when, slot, done});
+        const entry = {skill, day:when, slot, done};
+        if (!done && item.hinted === true) entry.hinted = true;
+        valid.push(entry);
       }
       return valid;
     } catch { return []; }
@@ -308,11 +314,19 @@ export function followUps(storage, date) {
       const slot = previous ? (previous.slot + 1) % (skills[skill].length - 1) : 0;
       return write([...entries.filter(item => item !== previous), {skill, day, slot, done:false}]);
     },
+    markHint(item) {
+      const entries = read();
+      const current = due(entries);
+      if (!current || current.skill !== item.skill || current.day !== item.day || current.slot !== item.slot) return;
+      current.hinted = true;
+      write(entries);
+    },
     complete(item) {
       const entries = read();
       const current = due(entries);
       if (!current || current.skill !== item.skill || current.day !== item.day || current.slot !== item.slot) return false;
-      return write([...entries.filter(entry => entry !== current), {...current, day, done:true}]);
+      return write([...entries.filter(entry => entry !== current),
+        {skill:current.skill, day, slot:current.slot, done:true}]);
     },
     clear: () => write([]),
   };
