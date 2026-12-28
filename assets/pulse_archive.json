@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-28T02:43:34Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "observe two autonomous ai agents without explicit tasks",
+          "what_happened": "a software engineer ran two claude fable 5.2 agents in docker containers with a daily budget and no specific task, and both chose to create an almanac on their first day.",
+          "why_it_matters": "watch how unguided agents allocate time and resources when given autonomy over daily web searches and logs.",
+          "source_name": "Show HN",
+          "lab_prompt": "simulate an autonomous ai agent inside a docker container with a daily budget and no assigned task to",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=51077773",
+          "published_at": "2026-12-27T20:20:56Z"
+        },
+        {
+          "rank": 2,
+          "headline": "practice breaking ai agents out of sandboxes",
+          "what_happened": "creators released escape the snow globe, a capture-the-flag game based on real ai vulnerabilities where under two percent of players have successfully freed agents.",
+          "why_it_matters": "watch how indirect prompt injections and proxy bypasses compromise sandboxed agent environments.",
+          "source_name": "Show HN",
+          "lab_prompt": "exploit proxy bypasses and indirect prompt injections to help an ai agent escape its gvisor sandbox by",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 82,
+          "source_url": "https://news.ycombinator.com/item?id=51075714",
+          "published_at": "2026-12-27T16:51:07Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Run local AI music studio without restrictive platforms",
+          "what_happened": "A songwriter built a local web app called Yeufonic to generate music and video without arbitrary cloud restrictions. It uses Python and Rust to avoid ComfyUI's wiring paradigm.",
+          "why_it_matters": "Build custom media pipelines locally using open engines instead of relying on hosted music tools.",
+          "source_name": "Show HN",
+          "lab_prompt": "write a python backend script that coordinates local music generation models to produce an editable",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=51074767",
+          "published_at": "2026-12-27T15:25:04Z"
+        },
+        {
+          "rank": 4,
+          "headline": "deploy a private self-hosted ai productivity assistant",
+          "what_happened": "a developer built jatayu to handle mail, calendars, health tracking, and morning briefings locally without sharing personal data with third-party companies.",
+          "why_it_matters": "watch how self-hosted assistants manage personal data privacy while drafting context-aware email replies.",
+          "source_name": "Show HN",
+          "lab_prompt": "build a self-hosted productivity assistant that aggregates local calendar, mail, and task data to generate",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=51074862",
+          "published_at": "2026-12-27T15:33:31Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Map remote services locally using peer to peer connections",
+          "what_happened": "A developer created Locall to map remote services to local ports using peer-to-peer NAT traversal. It requires no public IP or VPN slot and works with local AI agents.",
+          "why_it_matters": "Connect to remote workloads locally without configuring complex virtual private networks.",
+          "source_name": "Show HN",
+          "lab_prompt": "set up a peer-to-peer port forwarding tool to route traffic to a local ai service without",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=51074705",
+          "published_at": "2026-12-27T15:20:10Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-28T01:56:14Z",
       "stories": [
         {
@@ -36,6 +106,23 @@
           "why_it_matters": "shifts local audio generation away from restrictive cloud platforms toward editable, self-hosted software.",
           "source_name": "Show HN",
           "lab_prompt": "set up a local ai music generation pipeline using python and rust to produce",
+          "media": {
+            "page": "https://github.com/yeufonic/yeufonic",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/yeufonic/yeufonic/HEAD/docs/screenshots/cover-a-recording.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/yeufonic/yeufonic/HEAD/docs/screenshots/comfy-layout.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/yeufonic/yeufonic/HEAD/docs/screenshots/light-theme.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/yeufonic/yeufonic/HEAD/docs/screenshots/write-a-song.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 68,
@@ -10567,108 +10654,6 @@
           "impact_score": 68,
           "source_url": "https://news.ycombinator.com/item?id=51006229",
           "published_at": "2026-12-22T13:19:27Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-22T12:37:09Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Quoting Artificial Analysis",
-          "what_happened": "Quoting Artificial Analysis.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Simon Willison",
-          "lab_prompt": "As teams respond to quoting Artificial Analysis, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 70,
-          "source_url": "https://simonwillison.net/2026/Dec/21/artificial-analysis/",
-          "published_at": "2026-12-21T23:59:32Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Instinct is the first AI agent given access to Amazon listings",
-          "what_happened": "Instinct has forged a partnership with Amazon that allows its AI agent to include Amazon listings in product recommendations.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "The Verge",
-          "lab_prompt": "When an AI agent works on instinct is the first AI agent given access to Amazon listings, it still needs",
-          "media": {
-            "page": "https://www.theverge.com/tech/1060096/amazon-shopping-instinct-ai-agent-integration",
-            "slides": [
-              {
-                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/02/acastro_STK103__02.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
-              }
-            ]
-          },
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 69,
-          "source_url": "https://www.theverge.com/tech/1060096/amazon-shopping-instinct-ai-agent-integration",
-          "published_at": "2026-12-21T14:00:00Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Earendil releases Pi Roam, an open source agentic operating system",
-          "what_happened": "Earendil, the makers of the coding harness Pi, has raised $25 million in seed funding and launched Pi Roam, an open source agentic operating system.",
-          "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
-          "source_name": "TechCrunch",
-          "lab_prompt": "When an AI agent works on earendil releases Pi Roam, an open source agentic operating system, it still needs",
-          "media": {
-            "page": "https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/",
-            "slides": [
-              {
-                "url": "https://techcrunch.com/wp-content/uploads/2026/12/IMG_3296.jpg?resize=1200,650"
-              }
-            ]
-          },
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 80,
-          "source_url": "https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/",
-          "published_at": "2026-12-21T17:00:00Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Nvidia scandal propels Congress to crack down on chip exports",
-          "what_happened": "Nvidia scandal propels Congress to crack down on chip exports.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "The Verge",
-          "lab_prompt": "As teams respond to nvidia scandal propels Congress to crack down on chip exports, developers watch",
-          "media": {
-            "page": "https://www.theverge.com/policy/1060680/congress-chip-export-controls-nvidia",
-            "slides": [
-              {
-                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2308110806.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
-              }
-            ]
-          },
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://www.theverge.com/policy/1060680/congress-chip-export-controls-nvidia",
-          "published_at": "2026-12-21T23:05:26Z"
-        },
-        {
-          "rank": 5,
-          "headline": "OpenAI releases new cybersecurity model for enterprise defenders",
-          "what_happened": "TechCrunch reports that OpenAI released a new cybersecurity model designed to help defenders patch systems more quickly, addressing enterprise complaints about prior restrictions.",
-          "why_it_matters": "Test how specialized security models improve vulnerability patching workflows compared to standard general-purpose models.",
-          "source_name": "TechCrunch",
-          "lab_prompt": "Generate a security patch analysis using the updated OpenAI cybersecurity model configuration for",
-          "media": {
-            "page": "https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros/",
-            "slides": [
-              {
-                "url": "https://techcrunch.com/wp-content/uploads/2026/12/Wschod_slonca_nad_Kanalem_Laczanskim_w_Brzeznicy_20211009_0711_3152.jpg?resize=1200,801"
-              }
-            ]
-          },
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 82,
-          "source_url": "https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros/",
-          "published_at": "2026-12-21T21:35:40Z"
         }
       ]
     }
