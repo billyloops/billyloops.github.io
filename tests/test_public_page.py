@@ -55,7 +55,7 @@ class PublicPageTests(unittest.TestCase):
                        "teachers/ai-prompt-privacy", "teachers/ai-voice-scams", "teachers/check-ai-citations",
                        "teachers/write-clear-ai-prompts", "teachers/recommendation-algorithms",
                        "teachers/training-data-shortcuts", "teachers/ai-reward-loopholes",
-                       "teachers/ai-accuracy-and-errors", "creator-studio"]
+                       "teachers/ai-accuracy-and-errors", "creator-studio", "family"]
         urls = [HOME + path + "/" for path in paths]
         new_urls = [HOME + path + "/" for path in directories]
         self.assertEqual([n.text for n in sitemap.findall(".//{*}loc")],
@@ -139,6 +139,32 @@ class PublicPageTests(unittest.TestCase):
                 self.assertEqual(target["@type"], kind)
                 self.assertIn(part["name"], [target["name"], target.get("alternateName")])
                 self.assertTrue(target["isAccessibleForFree"])
+
+    def test_family_profiles_and_games_are_linkable_without_scripts(self):
+        page = Page()
+        page.feed((ROOT / "family/index.html").read_text(encoding="utf-8"))
+        self.assertTrue(any(t == "a" and a.get("href") == "/family/" for t, a in self.page.tags))
+        picks = {"billy": "/real-or-ai/", "kaia": "/spot-the-scam/", "kip": "/games/neural-racing/",
+                 "lumi": "/games/loophole-bot/", "vega": "/games/fix-the-prompt/"}
+        links = {a["href"] for t, a in page.tags if t == "a"}
+        profiles = {}
+        for tag, attrs in page.tags:
+            if tag == "article":
+                self.assertNotIn("hidden", attrs)
+                profile = attrs["id"]
+                self.assertIn("#" + profile, links)
+                self.assertNotIn(profile, profiles)
+                profiles[profile] = None
+            if tag == "a" and attrs.get("class") == "game":
+                profiles[profile] = attrs["href"]
+                self.assert_local_file(attrs["href"] + "index.html")
+            if "src" in attrs:
+                self.assert_local_file(attrs["src"])
+        self.assertEqual(profiles, picks)
+        parts = json.loads(page.content["script"])["hasPart"]
+        self.assertEqual({p["url"] for p in parts}, {HOME + "family/#" + name for name in picks})
+        self.assertEqual([urlsplit(a["src"]).path for t, a in page.tags if t == "script" and "src" in a],
+                         ["/family/family.js"])
 
     def test_parent_activities_are_linkable_and_private_without_scripts(self):
         page = Page()
