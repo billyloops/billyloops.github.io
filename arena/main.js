@@ -7,6 +7,7 @@ import {
   tallyVotes,
   explainArenaByDepth,
 } from './arena-engine.js';
+import { awardPassportBadge } from '../assets/passport-store.js';
 
 const DEPTH_KEY = 'billyloops.depth.v1';
 const VOTES_KEY = 'billyloops.arena.votes.v1';
@@ -133,6 +134,7 @@ function castVote(choice) {
   const resolved = choice === 'A' ? sideA.modelName : choice === 'B' ? sideB.modelName : 'tie';
   votes[round.id] = resolved;
   try { localStorage.setItem(VOTES_KEY, JSON.stringify(votes)); } catch {}
+  awardPassportBadge('blind-judge');
   renderMatchup();
   showToast(resolved === 'tie' ? 'Revealed! Marked as a Tie.' : `Revealed! You picked ${resolved}!`);
 }

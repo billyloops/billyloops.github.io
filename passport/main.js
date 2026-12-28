@@ -1,0 +1,178 @@
+/**
+ * AI Explorer Passport & Daily 3-Minute AI Workout UI (`passport/main.js`)
+ */
+import {
+  PASSPORT_BADGES,
+  todayLocalDateKey,
+  getExplorerRank,
+  computeStreakDays,
+  loadPassportState,
+  savePassportState,
+  awardPassportBadge,
+  getDailyWorkout,
+  formatPassportShareText,
+} from '../assets/passport-store.js';
+
+const $ = (id) => document.getElementById(id);
+const todayKey = todayLocalDateKey();
+let toastTimer = 0;
+
+function showToast(msg) {
+  const el = $('ppToast');
+  el.textContent = msg;
+  el.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.hidden = true; }, 2600);
+}
+
+function escapeHtml(s) {
+  return String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+}
+
+function renderPassport() {
+  const state = loadPassportState();
+  const earnedCount = PASSPORT_BADGES.filter((b) => Boolean(state.earned[b.id])).length;
+  const rank = getExplorerRank(earnedCount);
+  const streak = computeStreakDays(state.activeDates, todayKey);
+
+  $('rankDisplay').textContent = `${rank.icon} ${rank.title}`;
+  $('streakDisplay').textContent = `🔥 ${streak} day${streak === 1 ? '' : 's'}`;
+  $('countDisplay').textContent = `${earnedCount} / ${PASSPORT_BADGES.length}`;
+  $('workoutDateBadge').textContent = todayKey;
+
+  // Render Today's 3-Minute AI Workout
+  const workout = getDailyWorkout(todayKey);
+  $('workoutGrid').innerHTML = workout
+    .map((item) => {
+      const done = Boolean(state.earned[item.badgeId]);
+      return `<article class="pp-workout-card ${done ? 'is-done' : ''}">
+        <div class="pp-wk-meta">
+          <span>Step ${item.step} · ${escapeHtml(item.kind)}</span>
+          <span>${done ? '✅ Completed' : `⏱️ ${item.duration}`}</span>
+        </div>
+        <h3>${escapeHtml(item.title)}</h3>
+        <div class="pp-wk-actions">
+          <a class="pp-link-btn" href="${escapeHtml(item.url)}">${done ? 'Play Again →' : 'Launch Now →'}</a>
+          <button type="button" class="pp-mini-btn" data-stamp="${escapeHtml(item.badgeId)}">${done ? 'Stamped ✓' : 'Mark Done'}</button>
+        </div>
+      </article>`;
+    })
+    .join('');
+
+  // Render 8-Stamp Holographic Grid
+  $('badgesGrid').innerHTML = PASSPORT_BADGES.map((b) => {
+    const earnedDate = state.earned[b.id];
+    const earned = Boolean(earnedDate);
+    return `<article class="pp-badge-card ${earned ? 'is-earned' : ''}">
+      <div class="pp-badge-top">
+        <span class="pp-badge-icon" aria-hidden="true">${b.icon}</span>
+        <span class="pp-stamp-tag">${earned ? `✓ ${earnedDate}` : 'Locked'}</span>
+      </div>
+      <h3>${escapeHtml(b.name)}</h3>
+      <span class="pp-badge-src">${escapeHtml(b.source)}</span>
+      <p class="pp-badge-desc">${escapeHtml(b.howToEarn)}</p>
+      <div class="pp-badge-foot">
+        <a class="pp-link-btn" href="${escapeHtml(b.url)}">${earned ? 'Replay →' : 'Earn Now →'}</a>
+        <button type="button" class="pp-mini-btn" data-stamp="${escapeHtml(b.id)}">${earned ? '✓' : 'Stamp'}</button>
+      </div>
+    </article>`;
+  }).join('');
+
+  $('sharePreviewBox').textContent = formatPassportShareText(state, todayKey);
+
+  // Wire stamp buttons
+  document.querySelectorAll('[data-stamp]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.stamp;
+      awardPassportBadge(id, { dateKey: todayKey });
+      renderPassport();
+      showToast('Passport stamp unlocked & streak updated!');
+    });
+  });
+}
+
+async function copyShareGrid() {
+  const txt = $('sharePreviewBox').textContent;
+  try {
+    await navigator.clipboard.writeText(txt);
+    showToast('Copied Wordle-style Passport grid to clipboard!');
+  } catch {
+    showToast('Select and copy the Passport grid below.');
+  }
+}
+
+function downloadPassportPng() {
+  const state = loadPassportState();
+  const earnedCount = PASSPORT_BADGES.filter((b) => Boolean(state.earned[b.id])).length;
+  const rank = getExplorerRank(earnedCount);
+  const streak = computeStreakDays(state.activeDates, todayKey);
+
+  const c = document.createElement('canvas');
+  c.width = 1200;
+  c.height = 630;
+  const ctx = c.getContext('2d');
+
+  const g = ctx.createLinearGradient(0, 0, 1200, 630);
+  g.addColorStop(0, '#061124');
+  g.addColorStop(1, '#0b223e');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 1200, 630);
+
+  ctx.strokeStyle = '#34f5c5';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(24, 24, 1152, 582);
+
+  ctx.fillStyle = '#38bdf8';
+  ctx.font = '800 24px Inter, system-ui, sans-serif';
+  ctx.fillText(`BILLY LOOPS · AI EXPLORER PASSPORT (${todayKey})`, 56, 86);
+
+  ctx.fillStyle = '#f8fafc';
+  ctx.font = '800 48px Inter, system-ui, sans-serif';
+  ctx.fillText(`${rank.icon} ${rank.title}`, 56, 158);
+
+  ctx.fillStyle = '#fbbf24';
+  ctx.font = '700 28px Inter, system-ui, sans-serif';
+  ctx.fillText(`🔥 ${streak}-Day Streak   ·   ${earnedCount} / ${PASSPORT_BADGES.length} Holographic Stamps Earned`, 56, 212);
+
+  PASSPORT_BADGES.forEach((b, idx) => {
+    const col = idx % 4;
+    const row = Math.floor(idx / 4);
+    const x = 56 + col * 276;
+    const y = 258 + row * 140;
+    const earned = Boolean(state.earned[b.id]);
+
+    ctx.fillStyle = earned ? 'rgba(16, 185, 129, 0.22)' : 'rgba(30, 41, 59, 0.55)';
+    ctx.strokeStyle = earned ? '#34f5c5' : 'rgba(148, 163, 184, 0.32)';
+    ctx.lineWidth = 2;
+    ctx.fillRect(x, y, 256, 118);
+    ctx.strokeRect(x, y, 256, 118);
+
+    ctx.fillStyle = earned ? '#f8fafc' : '#94a3b8';
+    ctx.font = '800 22px Inter, system-ui, sans-serif';
+    ctx.fillText(`${b.icon} ${b.name}`, x + 16, y + 48);
+    ctx.font = '600 16px Inter, system-ui, sans-serif';
+    ctx.fillStyle = earned ? '#34f5c5' : '#64748b';
+    ctx.fillText(earned ? `✓ EARNED ${state.earned[b.id]}` : 'LOCKED', x + 16, y + 86);
+  });
+
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '700 20px Inter, system-ui, sans-serif';
+  ctx.fillText('Collect all 8 AI Explorer badges free -> billyloops.com/passport/', 56, 578);
+
+  const a = document.createElement('a');
+  a.href = c.toDataURL('image/png');
+  a.download = `billyloops-ai-passport-${todayKey}.png`;
+  a.click();
+  showToast('Saved AI Explorer Passport Card (.png)!');
+}
+
+$('copyEmojiBtn').addEventListener('click', copyShareGrid);
+$('copyEmojiBtn2').addEventListener('click', copyShareGrid);
+$('downloadPngBtn').addEventListener('click', downloadPassportPng);
+$('resetPassportBtn').addEventListener('click', () => {
+  savePassportState({ earned: {}, activeDates: [], workoutDone: {} });
+  renderPassport();
+  showToast('Local Passport reset.');
+});
+
+renderPassport();

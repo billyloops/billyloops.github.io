@@ -8,6 +8,7 @@ import {
 } from './swarm-sim.js';
 import { EchoOceanRenderer3D } from './ocean3d.js';
 import { EchoAudioEngine } from './audio.js';
+import { awardPassportBadge } from '../../assets/passport-store.js';
 
 const DEPTH_KEY = 'billyloops.depth.v1';
 const $ = (id) => document.getElementById(id);
@@ -142,6 +143,7 @@ $('autopilotSwitch').addEventListener('change', (e) => {
 
 $('sonarPingBtn').addEventListener('click', () => {
   audio.ensureContext();
+  awardPassportBadge('abyssal-commander');
   const p = world.triggerSonarPing();
   audio.handleEvent({ type: 'sonar_ping', x: p.x, y: 0.5, z: p.z });
 });
