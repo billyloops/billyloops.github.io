@@ -1,3 +1,4 @@
+import { initFamilyBadges } from './family-badges.js?v=1';
 import { FOLLOW_KEY, followUps, followUpCase, skillFor } from './follow-ups.js?v=calendar1';
 import { findRound, roundKey, roundPath, createEvidenceCheck, showEvidence, roundQuestion, roundExplanation, revealDistance } from './rounds.js?v=calendar1';
 import { copyText } from './clipboard.js';
@@ -107,27 +108,27 @@ export function previousLocalDateISO(now = new Date()) {
 
 const HOSTS = [
   {
-    name: 'Billy',
+    name: 'Billy', badge: 'Curious Mind',
     photo: 'Pick A or B. What caught your eye first?',
     claim: 'Pick one claim. How would you check it?',
   },
   {
-    name: 'Kaia',
+    name: 'Kaia', badge: 'Clue Detective',
     photo: 'Check the background before you pick A or B.',
     claim: 'Look for a detail you can disprove. Pick that claim.',
   },
   {
-    name: 'Kip',
+    name: 'Kip', badge: 'Experimenter',
     photo: 'Cover one photo, then the other. Pick A or B.',
     claim: 'Try to prove each claim wrong. Which one fails?',
   },
   {
-    name: 'Lumi',
+    name: 'Lumi', badge: 'Puzzle Solver',
     photo: 'Look for repeating shapes. Pick A or B.',
     claim: 'Rule out the claims you can prove. What’s left?',
   },
   {
-    name: 'Vega',
+    name: 'Vega', badge: 'Detail Spotter',
     photo: 'Trace the edges with your eyes. Pick A or B.',
     claim: 'Which claim would you rewrite to make it true?',
   },
@@ -1904,12 +1905,14 @@ export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose
   const pageMode = document.body.dataset.game;
   let practice = false;
   let pinned = false;
+  const badges = initFamilyBadges(HOSTS);
   let host = null;
 
   function setHost(now) {
     const link = by('dailyHost');
     if (!link) return;
     host = dailyMode && !practice ? dailyHost(now) : null;
+    badges?.setHost(host);
     link.hidden = !host;
     const game = by('daily-challenge');
     if (!host) {
@@ -2188,10 +2191,12 @@ export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose
     showEvidence(evidence, round, (feedback, answer, source) => {
       if (refreshCalendar()) return;
       note(game, answer.first ? 'check' : 'retry', answer.right === true, attempt);
+      badges?.check(evidence, feedback, answer);
       if (answer.hint && reviews?.remember(skillFor(source))) showNextRound();
       feedback.focus({preventScroll:true});
       bringIntoView(feedback, false, evidence);
     });
+    badges?.offer(evidence);
     bumpStreak();
     showNextRound();
     updateQuestion();

@@ -3532,11 +3532,11 @@ html:has(.el-game :focus-visible) { scroll-behavior: auto; }
 }
 
 /* Same portrait framing as the player picker on /family/. */
-.el-game[data-host="billy"] { --host-color:#83ccff; --host-size:393.85%; --host-pos:36.91% 3.15%; }
-.el-game[data-host="kaia"] { --host-color:#ff9e93; --host-size:391.84%; --host-pos:61.71% 5.06%; }
-.el-game[data-host="kip"] { --host-color:#ffb06b; --host-size:436.36%; --host-pos:22.89% 53.72%; }
-.el-game[data-host="lumi"] { --host-color:#c9a1ff; --host-size:404.21%; --host-pos:52.08% 64.91%; }
-.el-game[data-host="vega"] { --host-color:#ffdc66; --host-size:419.67%; --host-pos:80.68% 53.50%; }
+:is(.el-game, .badge-case li)[data-host="billy"] { --host-color:#83ccff; --host-size:393.85%; --host-pos:36.91% 3.15%; }
+:is(.el-game, .badge-case li)[data-host="kaia"] { --host-color:#ff9e93; --host-size:391.84%; --host-pos:61.71% 5.06%; }
+:is(.el-game, .badge-case li)[data-host="kip"] { --host-color:#ffb06b; --host-size:436.36%; --host-pos:22.89% 53.72%; }
+:is(.el-game, .badge-case li)[data-host="lumi"] { --host-color:#c9a1ff; --host-size:404.21%; --host-pos:52.08% 64.91%; }
+:is(.el-game, .badge-case li)[data-host="vega"] { --host-color:#ffdc66; --host-size:419.67%; --host-pos:80.68% 53.50%; }
 .host-face {
   flex: none;
   width: 44px;
@@ -3550,10 +3550,11 @@ html:has(.el-game :focus-visible) { scroll-behavior: auto; }
   margin-top: 10px;
   padding-inline-start: 58px;
   min-height: 48px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 5px;
+  align-items: center;
+  align-content: center;
 }
 #dailyHost:not([hidden]) {
   color: var(--host-color);
@@ -3569,5 +3570,120 @@ html:has(.el-game :focus-visible) { scroll-behavior: auto; }
 }
 #dailyHost strong { text-decoration: underline; text-underline-offset: 3px; }
 #dailyHost:is(:focus-visible, :hover) { color: white; }
-.el-game[data-host] #roundHint { margin: 2px 0 0; line-height: 1.4; color: #e2ebfc; }
+.el-game[data-host] #roundHint { grid-column: 1/-1; margin: 5px 0 0; line-height: 1.4; color: #e2ebfc; }
 .answer-tip strong { display: block; color: var(--host-color); margin-bottom: 3px; }
+
+/* Keep the collection within the host row so answers stay in reach. */
+#dailyHost { justify-self: start; }
+#familyBadges {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 34px;
+  margin-block: -3px;
+  padding: 3px 9px;
+  border-radius: 12px;
+  background: #29253b;
+  border: 1px solid #736049;
+  color: #ffdb80;
+  font-size: .78rem;
+  font-weight: 650;
+}
+#familyBadges:hover { border-color: #ffdb80; }
+.el-game .evidence .badge-note {
+  width: auto;
+  color: #ffdd93;
+  font-size: .85rem;
+  font-weight: 550;
+  line-height: 1.4;
+  margin: 5px 0;
+  padding: 0;
+}
+.el-game .evidence button.badge-note {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 10px 0 0;
+  width: 100%;
+  padding: 9px 12px;
+  min-height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(110deg,#423121,#282438);
+  border: 1px solid #aa8040;
+}
+button.badge-note::before { content: "★"; font-size: 1.22rem; }
+button.badge-note::after { content: "›"; margin-left:auto; font-size: 1.35rem; }
+.badge-case {
+  box-sizing: border-box;
+  width: min(454px, 95vw);
+  max-width: none;
+  max-height: 94dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(14px, 4vw, 22px);
+  margin: auto;
+  border: 1px solid #425475;
+  background: radial-gradient(ellipse at top left,#1c3055,transparent 55%),#0c1426;
+  color: #f6f9ff;
+  font: 500 .925rem/1.4 Inter, system-ui, sans-serif;
+  border-radius: 24px;
+  box-shadow: 0 24px 85px #0009;
+}
+.badge-case::backdrop { background: #030714ce; }
+.badge-heading, .badge-actions, .badge-case li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.badge-case h2 { font-size: 1.6rem; letter-spacing: -.04em; margin: 0; }
+.badge-case button { min-height: 44px; border-radius: 14px; font-weight: 650; }
+.badge-case button:hover { filter: brightness(1.18); }
+.badge-case [data-close] { background: #ffffff12; min-width: 44px; font-size: 1.5rem; }
+.badge-case p { margin: 6px 0 0; color: #d5e2f2; }
+.badge-case .badge-summary { color: #ffdd8b; font-size: 1rem; font-weight: 700; }
+.badge-case ul { display: grid; gap: 7px; margin: 16px 0; padding: 0; }
+.badge-case li {
+  border: 1px solid #2e3c52;
+  border-radius: 15px;
+  background: #131f33;
+  padding: 10px 13px;
+  gap: 14px;
+}
+.badge-case li div { flex: 1; }
+.badge-case li strong { font-size: 1rem; }
+.badge-case li small { display: block; font-size: .825rem; color: #c8d6eb; }
+.badge-case li b { font-size: .81rem; color: #bccde6; }
+.badge-case .host-face { position:relative; width: 40px; }
+.badge-case li:not(.collected, .available) .host-face { filter: saturate(.32); opacity: .78; }
+.badge-case .available { border-color: var(--host-color); }
+.badge-case .available b { color: var(--host-color); }
+.badge-case .collected { background: linear-gradient(105deg,#3b2e21,#201f30); border-color: #937744; }
+.badge-case .collected b { color: #ffdb86; }
+.badge-case .collected .host-face { box-shadow: 0 0 0 2px #ffda79, 0 0 0 5px #ffc64833; }
+.badge-case .collected .host-face::after {
+  content: '★';
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  width: 18px;
+  line-height: 18px;
+  font-size: .85rem;
+  text-align: center;
+  background: #ffdb86;
+  color: #502315;
+  border-radius: 50%;
+}
+.badge-case .badge-storage { font-size: .82rem; color: #b8c7df; }
+.badge-actions { margin-top: 12px; flex-wrap: wrap; }
+.badge-actions button { padding: 6px 11px; font-size: .87rem; }
+.badge-actions [data-back] { background: #90f1e1; color: #082332; margin-left: auto; }
+.badge-actions [data-clear] { color: #ffc2ba; border: 1px solid #754a51; }
+.badge-case .badge-status { color: #ffdb86; }
+.badge-case .badge-status:empty { margin: 0; }
+@media(max-width: 374px) {
+  #familyBadges span { display: none; }
+  .badge-case li { padding: 9px; gap: 10px; }
+  .badge-actions button { padding-inline: 7px; font-size: .8rem; }
+}

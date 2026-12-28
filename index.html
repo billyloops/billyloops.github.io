@@ -57,9 +57,9 @@
     <link rel="icon" type="image/svg+xml" href="assets/loop-icon.svg" />
     <meta name="theme-color" content="#0b0d12" />
     <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="modulepreload" href="assets/main.js?v=hosts1" />
+    <link rel="modulepreload" href="assets/main.js?v=badges1" />
     <link rel="modulepreload" href="assets/studio.js?v=perf1" />
-    <link rel="modulepreload" href="assets/everyday-loop.js?v=hosts1" />
+    <link rel="modulepreload" href="assets/everyday-loop.js?v=badges1" />
     <link rel="modulepreload" href="assets/rounds.js?v=calendar1" />
     <link rel="modulepreload" href="assets/missions.js?v=trial1" />
     <link rel="modulepreload" href="assets/score.js?v=wave2" />
@@ -79,7 +79,7 @@
       <link rel="stylesheet" href="assets/missions.css?v=3" />
       <link rel="stylesheet" href="assets/panel-finish.css" />
     </noscript>
-    <link rel="stylesheet" href="assets/everyday-loop.css?v=hosts1" />
+    <link rel="stylesheet" href="assets/everyday-loop.css?v=badges1" />
     <link rel="stylesheet" href="assets/echo-tide.css?v=ux1" />
     <link rel="stylesheet" href="assets/trust-trail.css?v=1" media="print" onload="this.media='all'" />
     <link rel="stylesheet" href="assets/scorecard.css?v=1" media="print" onload="this.media='all'" />
@@ -257,6 +257,10 @@
                     <span class="host-face" aria-hidden="true"></span>
                     <span>Today’s host · <strong id="hostName"></strong></span>
                   </a>
+                  <button type="button" id="familyBadges" aria-haspopup="dialog" hidden>
+                    <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 1.5 15.3 8l7.2 1-5.2 5.2 1.2 7.3-6.5-3.4-6.5 3.4 1.2-7.3L1.5 9l7.2-1Z"/></svg>
+                    <span>Badges</span> <b>0/5</b>
+                  </button>
                   <p class="el-challenge-sub" id="roundHint">Pick one answer to see why.</p>
                 </div>
                 <button type="button" id="jumpFollow" class="round-jump" aria-controls="followCheck" hidden>Try your follow-up <span aria-hidden="true">↓</span></button>
@@ -2359,6 +2363,6 @@
       <p id="bot-description" class="skip">Billy keeps collecting the same coin. Even when the flag is worth 100 points, Billy scores 24 points without reaching it. Can you change the rule?</p>
       <a class="bot-play" href="games/loophole-bot/#featured"><svg width="18" height="18" aria-hidden="true"><use href="#play"/></svg>Play Loophole Bot</a>
     </dialog>
-    <script type="module" src="assets/main.js?v=hosts1"></script>
+    <script type="module" src="assets/main.js?v=badges1"></script>
   </body>
 </html>
