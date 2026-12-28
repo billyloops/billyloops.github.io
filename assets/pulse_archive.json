@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-28T20:27:37Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Explore public coding-agent traces",
+          "what_happened": "Lobsters AI highlighted commontraces, a release of real coding-agent traces in the public domain.",
+          "why_it_matters": "Watch for how developers use these real traces to evaluate and improve coding-agent behaviors.",
+          "source_name": "Lobsters AI",
+          "lab_prompt": "Analyze these public coding-agent execution traces to identify common failure modes and",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 62,
+          "source_url": "https://commontraces.org/",
+          "published_at": "2026-12-28T19:43:34Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Route backend requests through models",
+          "what_happened": "A developer shared rHTTP, a backend where each HTTP request goes directly to a model instead of app code.",
+          "why_it_matters": "Watch for whether running models in the request path successfully defends against automated agent traffic.",
+          "source_name": "Show HN",
+          "lab_prompt": "Configure an HTTP request handler that routes incoming visitor traffic directly to a language",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=51092200",
+          "published_at": "2026-12-28T18:46:56Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Run DeepSeek harness locally in browser tabs",
+          "what_happened": "A Show HN post introduced a tool to run the DeepSeek Harness AI agent locally inside a browser tab.",
+          "why_it_matters": "Watch if running AI agent harnesses locally in browsers simplifies developer testing workflows.",
+          "source_name": "Show HN",
+          "lab_prompt": "Set up a local browser environment to execute the DeepSeek Harness agent workflow without",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=51092221",
+          "published_at": "2026-12-28T18:48:26Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Manage autonomous agents with Traccia",
+          "what_happened": "A developer released Traccia as an open-source SDK designed to help monitor and control autonomous agents.",
+          "why_it_matters": "Watch for adoption of open-source SDKs aimed at reducing the need to babysit running agents.",
+          "source_name": "Show HN",
+          "lab_prompt": "Implement an oversight layer using the open-source SDK to monitor and restrict autonomous agent",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=51092997",
+          "published_at": "2026-12-28T19:41:32Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Access financial MCP servers without authentication",
+          "what_happened": "A developer published a free, zero-auth Model Context Protocol server for SEC filings and Congress trades.",
+          "why_it_matters": "Watch how easily financial data sources integrate into custom AI agent workflows using this server.",
+          "source_name": "Show HN",
+          "lab_prompt": "Connect a local Model Context Protocol client to fetch SEC 13F and Form 4",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=51090138",
+          "published_at": "2026-12-28T16:40:18Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-28T19:38:50Z",
       "stories": [
         {
@@ -10571,76 +10641,6 @@
           "impact_score": 70,
           "source_url": "https://news.ycombinator.com/item?id=51014305",
           "published_at": "2026-12-22T21:50:47Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Investigating Pangram's false positives and building my own AI detector",
-          "what_happened": "Comments.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "As teams respond to investigating Pangram's false positives and building my own AI detector, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 76,
-          "source_url": "https://www.xda-developers.com/spent-three-months-investigating-pangram-building-own-ai-detector/",
-          "published_at": "2026-12-22T10:13:44Z"
-        },
-        {
-          "rank": 4,
-          "headline": "tufazip: Learning to Compress a Billion Bytes of Wikipedia",
-          "what_happened": "Comments.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "As teams respond to tufazip: Learning to Compress a Billion Bytes of Wikipedia, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://tufalabs.ai/research/tufazip/",
-          "published_at": "2026-12-22T22:25:31Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Proofs and Prompts",
-          "what_happened": "Comments.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "As teams respond to proofs and Prompts, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://proofsandprompts.com/",
-          "published_at": "2026-12-22T16:44:21Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-23T01:51:57Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: Scam Shield – a Chrome scam detector running on built-in Gemini Nano",
-          "what_happened": "Hey all!",
-          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
-          "source_name": "Show HN",
-          "lab_prompt": "When a language model handles a Chrome scam detector running on built-in Gemini Nano, the next token depends on",
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=51014305",
-          "published_at": "2026-12-22T21:50:47Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Show HN: Truediff – give your AI agent the full diff of a dependency update",
-          "what_happened": "Hi HN, I'm Medad.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on give your AI agent the full diff of a dependency update, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 80,
-          "source_url": "https://news.ycombinator.com/item?id=51014124",
-          "published_at": "2026-12-22T21:40:07Z"
         },
         {
           "rank": 3,

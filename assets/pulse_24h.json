@@ -1,95 +1,302 @@
 {
-  "updated_at": "2026-12-28T19:38:50Z",
-  "next_scan_at": "2026-12-28T20:00:00Z",
-  "edition_theme": "Today's scan covers new AI backend defenses, trading tools, and browser agents.",
+  "updated_at": "2026-12-28T20:27:37Z",
+  "next_scan_at": "2026-12-28T21:00:00Z",
+  "edition_theme": "Today's scan covers public coding traces, agent backends, local harnesses, monitoring tools, and SEC data servers.",
   "stories": [
     {
       "rank": 1,
-      "headline": "Run HTTP backends directly through an AI agent",
-      "what_happened": "An independent developer shared rHTTP, a backend where every HTTP request goes to a model that reviews behavior and state to decide actions.",
-      "why_it_matters": "Watch whether agent-driven backends can reliably handle complex security decisions without human site reliability engineering intervention.",
-      "category": "AI Agents",
-      "impact_score": 75,
-      "lab_prompt": "Write a system prompt for an HTTP routing model that decides whether to answer, refuse, or return a misleading response to",
-      "accent": "cyan",
+      "headline": "Explore public coding-agent traces",
+      "what_happened": "Lobsters AI highlighted commontraces, a release of real coding-agent traces in the public domain.",
+      "why_it_matters": "Watch for how developers use these real traces to evaluate and improve coding-agent behaviors.",
+      "category": "AI Research",
+      "impact_score": 62,
+      "lab_prompt": "Analyze these public coding-agent execution traces to identify common failure modes and",
+      "accent": "violet",
       "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51092200",
-      "published_at": "2026-12-28T18:46:56Z",
-      "age_hours": 0.865,
-      "cover_image": "assets/pulse-thumbs/7101162c1f28-ai.webp",
+      "source_name": "Lobsters AI",
+      "source_url": "https://commontraces.org/",
+      "published_at": "2026-12-28T19:43:34Z",
+      "age_hours": 0.7341,
+      "zero_hype": {
+        "evidence_tag": "Community Buzz",
+        "shipped": "Lobsters AI highlighted commontraces, a release of real coding-agent traces in the public domain.",
+        "caveat": "Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
+      },
+      "depth_notes": {
+        "curious": "Watch for how developers use these real traces to evaluate and improve coding-agent behaviors.",
+        "power": "Watch for how developers use these real traces to evaluate and improve coding-agent behaviors. Practical check: Preprint or lab benchmark result; check whether code and weights are publicly reproducible.",
+        "builder": "Lobsters AI highlighted commontraces, a release of real coding-agent traces in the public domain. [Community Buzz] Test prompt: Analyze these public coding-agent execution traces to identify common failure modes and."
+      },
+      "cover_image": "assets/pulse-thumbs/27cc86e273ba-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 2,
-      "headline": "Launch Kivwick floating AI assistant for Windows desktops",
-      "what_happened": "An independent developer built a floating desktop app that integrates ChatGPT, Gemini, and Claude into one window for live interviews and system design.",
-      "why_it_matters": "Bring-your-own-key desktop overlays change how developers access multiple frontier models during screen shares without losing window focus.",
+      "headline": "Route backend requests through models",
+      "what_happened": "A developer shared rHTTP, a backend where each HTTP request goes directly to a model instead of app code.",
+      "why_it_matters": "Watch for whether running models in the request path successfully defends against automated agent traffic.",
       "category": "AI Tools",
-      "impact_score": 68,
-      "lab_prompt": "Configure a multi-model desktop overlay UI that sends user keystrokes to ChatGPT, Gemini, or Claude while maintaining",
+      "impact_score": 75,
+      "lab_prompt": "Configure an HTTP request handler that routes incoming visitor traffic directly to a language",
       "accent": "emerald",
-      "status": "new",
+      "status": "holding",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51091520",
-      "published_at": "2026-12-28T18:05:29Z",
-      "age_hours": 1.5558,
-      "cover_image": "assets/pulse-thumbs/9bcf67a9746b-ai.webp",
+      "source_url": "https://news.ycombinator.com/item?id=51092200",
+      "published_at": "2026-12-28T18:46:56Z",
+      "age_hours": 1.678,
+      "zero_hype": {
+        "evidence_tag": "Live Demo",
+        "shipped": "A developer shared rHTTP, a backend where each HTTP request goes directly to a model instead of app code.",
+        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+      },
+      "depth_notes": {
+        "curious": "Watch for whether running models in the request path successfully defends against automated agent traffic.",
+        "power": "Watch for whether running models in the request path successfully defends against automated agent traffic. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "A developer shared rHTTP, a backend where each HTTP request goes directly to a model instead of app code. [Live Demo] Test prompt: Configure an HTTP request handler that routes incoming visitor traffic directly to a language."
+      },
+      "cover_image": "assets/pulse-thumbs/7101162c1f28-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 3,
-      "headline": "Access free zero-auth MCP server for financial trades",
-      "what_happened": "An independent developer released a zero-authentication Model Context Protocol server providing access to SEC 13F, Form 4, and Congressional trades data.",
-      "why_it_matters": "Model Context Protocol servers simplify fetching public financial disclosures directly into local language model workflows.",
+      "headline": "Run DeepSeek harness locally in browser tabs",
+      "what_happened": "A Show HN post introduced a tool to run the DeepSeek Harness AI agent locally inside a browser tab.",
+      "why_it_matters": "Watch if running AI agent harnesses locally in browsers simplifies developer testing workflows.",
       "category": "AI Tools",
-      "impact_score": 64,
-      "lab_prompt": "Query an MCP server for SEC Form 4 insider trading data and summarize the recent transactions for",
+      "impact_score": 68,
+      "lab_prompt": "Set up a local browser environment to execute the DeepSeek Harness agent workflow without",
+      "accent": "emerald",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51092221",
+      "published_at": "2026-12-28T18:48:26Z",
+      "age_hours": 1.653,
+      "zero_hype": {
+        "evidence_tag": "Live Demo",
+        "shipped": "A Show HN post introduced a tool to run the DeepSeek Harness AI agent locally inside a browser tab.",
+        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+      },
+      "depth_notes": {
+        "curious": "Watch if running AI agent harnesses locally in browsers simplifies developer testing workflows.",
+        "power": "Watch if running AI agent harnesses locally in browsers simplifies developer testing workflows. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "A Show HN post introduced a tool to run the DeepSeek Harness AI agent locally inside a browser tab. [Live Demo] Test prompt: Set up a local browser environment to execute the DeepSeek Harness agent workflow without."
+      },
+      "cover_image": "assets/pulse-thumbs/d18a5906874b-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 4,
+      "headline": "Manage autonomous agents with Traccia",
+      "what_happened": "A developer released Traccia as an open-source SDK designed to help monitor and control autonomous agents.",
+      "why_it_matters": "Watch for adoption of open-source SDKs aimed at reducing the need to babysit running agents.",
+      "category": "AI Agents",
+      "impact_score": 70,
+      "lab_prompt": "Implement an oversight layer using the open-source SDK to monitor and restrict autonomous agent",
+      "accent": "cyan",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51092997",
+      "published_at": "2026-12-28T19:41:32Z",
+      "age_hours": 0.768,
+      "zero_hype": {
+        "evidence_tag": "Live Demo",
+        "shipped": "A developer released Traccia as an open-source SDK designed to help monitor and control autonomous agents.",
+        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
+      },
+      "depth_notes": {
+        "curious": "Watch for adoption of open-source SDKs aimed at reducing the need to babysit running agents.",
+        "power": "Watch for adoption of open-source SDKs aimed at reducing the need to babysit running agents. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
+        "builder": "A developer released Traccia as an open-source SDK designed to help monitor and control autonomous agents. [Live Demo] Test prompt: Implement an oversight layer using the open-source SDK to monitor and restrict autonomous agent."
+      },
+      "cover_image": "assets/pulse-thumbs/2f30ce030157-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 5,
+      "headline": "Access financial MCP servers without authentication",
+      "what_happened": "A developer published a free, zero-auth Model Context Protocol server for SEC filings and Congress trades.",
+      "why_it_matters": "Watch how easily financial data sources integrate into custom AI agent workflows using this server.",
+      "category": "AI Tools",
+      "impact_score": 65,
+      "lab_prompt": "Connect a local Model Context Protocol client to fetch SEC 13F and Form 4",
       "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51090138",
       "published_at": "2026-12-28T16:40:18Z",
-      "age_hours": 2.9755,
+      "age_hours": 3.7886,
+      "zero_hype": {
+        "evidence_tag": "Live Demo",
+        "shipped": "A developer published a free, zero-auth Model Context Protocol server for SEC filings and Congress trades.",
+        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+      },
+      "depth_notes": {
+        "curious": "Watch how easily financial data sources integrate into custom AI agent workflows using this server.",
+        "power": "Watch how easily financial data sources integrate into custom AI agent workflows using this server. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "A developer published a free, zero-auth Model Context Protocol server for SEC filings and Congress trades. [Live Demo] Test prompt: Connect a local Model Context Protocol client to fetch SEC 13F and Form 4."
+      },
       "cover_image": "assets/pulse-thumbs/b638308c9985-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
-      "rank": 4,
-      "headline": "Build 7MEX trading system for autonomous AI agents",
-      "what_happened": "An independent developer published 7MEX, a trading system built in Zig specifically designed for agentic trading workflows.",
-      "why_it_matters": "Specialized low-level trading infrastructure enables faster execution and experimentation for autonomous financial agent loops.",
-      "category": "AI Agents",
-      "impact_score": 62,
-      "lab_prompt": "Design an agentic trading loop in Zig that evaluates market signals and executes orders through",
-      "accent": "cyan",
-      "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51091177",
-      "published_at": "2026-12-28T17:48:34Z",
-      "age_hours": 1.8377,
-      "cover_image": "assets/pulse-thumbs/50446a50aa27-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
-      "rank": 5,
-      "headline": "Execute DeepSeek Harness AI agents locally in browsers",
-      "what_happened": "An independent developer introduced a project allowing users to run the DeepSeek Harness AI agent directly inside a browser tab.",
-      "why_it_matters": "Running agent harnesses locally in the browser reduces friction for testing and inspecting agent behavior without cloud setup.",
-      "category": "AI Tools",
-      "impact_score": 70,
-      "lab_prompt": "Set up a local browser environment to execute the DeepSeek Harness agent loop and monitor its",
-      "accent": "emerald",
-      "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51092221",
-      "published_at": "2026-12-28T18:48:26Z",
-      "age_hours": 0.84,
-      "cover_image": "assets/pulse-thumbs/d18a5906874b-ai.webp",
       "cover_kind": "editorial"
     }
   ],
+  "buzz_stories": [
+    {
+      "rank": 1,
+      "category": "AI Industry",
+      "headline": "I built an MCP that finds jobs before Google and LinkedIn",
+      "what_happened": "After I was laid off in feb 2023, I struggled to find a job.",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "impact_score": 87,
+      "lab_prompt": "As teams respond to I built an MCP that finds jobs before Google and LinkedIn, developers watch",
+      "accent": "amber",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51089748",
+      "published_at": "2026-12-28T16:13:32Z",
+      "age_hours": 4.2347,
+      "is_buzz": true,
+      "buzz_meta": {
+        "confidence_badge": "Live Demo",
+        "excitement_angle": "Why builders are talking: I built an MCP that finds jobs before Google and LinkedIn points toward faster ai industry workflows if real-world tests hold up.",
+        "reality_check": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+      },
+      "zero_hype": {
+        "evidence_tag": "Live Demo",
+        "shipped": "After I was laid off in feb 2023, I struggled to find a job.",
+        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+      },
+      "depth_notes": {
+        "curious": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+        "power": "I'm watching for what changes for people paying for, building with, or relying on these tools. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
+        "builder": "After I was laid off in feb 2023, I struggled to find a job. [Live Demo] Test prompt: As teams respond to I built an MCP that finds jobs before Google and LinkedIn, developers watch."
+      }
+    },
+    {
+      "rank": 2,
+      "category": "AI Tools",
+      "headline": "I Built an AI Editor That Finds the Hook Inside Your Own Reel",
+      "what_happened": "Reported by Show HN: I Built an AI Editor That Finds the Hook Inside Your Own Reel.",
+      "why_it_matters": "The question for me is where this fits into a real project and how much setup it takes.",
+      "impact_score": 84,
+      "lab_prompt": "To put an AI tool to work on I Built an AI Editor That Finds the Hook Inside Your Own Reel, a developer checks",
+      "accent": "emerald",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51087994",
+      "published_at": "2026-12-28T14:22:37Z",
+      "age_hours": 6.0833,
+      "is_buzz": true,
+      "buzz_meta": {
+        "confidence_badge": "Live Demo",
+        "excitement_angle": "Why builders are talking: I Built an AI Editor That Finds the Hook Inside Your Own Reel points toward faster ai tools workflows if real-world tests hold up.",
+        "reality_check": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+      },
+      "zero_hype": {
+        "evidence_tag": "Live Demo",
+        "shipped": "Reported by Show HN: I Built an AI Editor That Finds the Hook Inside Your Own Reel.",
+        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+      },
+      "depth_notes": {
+        "curious": "The question for me is where this fits into a real project and how much setup it takes.",
+        "power": "The question for me is where this fits into a real project and how much setup it takes. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "Reported by Show HN: I Built an AI Editor That Finds the Hook Inside Your Own Reel. [Live Demo] Test prompt: To put an AI tool to work on I Built an AI Editor That Finds the Hook Inside Your Own Reel, a developer checks."
+      }
+    },
+    {
+      "rank": 3,
+      "headline": "Explore public coding-agent traces",
+      "what_happened": "Lobsters AI highlighted commontraces, a release of real coding-agent traces in the public domain.",
+      "why_it_matters": "Watch for how developers use these real traces to evaluate and improve coding-agent behaviors.",
+      "category": "AI Research",
+      "impact_score": 68,
+      "lab_prompt": "Analyze these public coding-agent execution traces to identify common failure modes and",
+      "accent": "violet",
+      "status": "new",
+      "source_name": "Lobsters AI",
+      "source_url": "https://commontraces.org/",
+      "published_at": "2026-12-28T19:43:34Z",
+      "age_hours": 0.7341,
+      "is_buzz": true,
+      "buzz_meta": {
+        "confidence_badge": "Community Buzz",
+        "excitement_angle": "Why builders are talking: Explore public coding-agent traces points toward faster ai research workflows if real-world tests hold up.",
+        "reality_check": "Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
+      },
+      "zero_hype": {
+        "evidence_tag": "Community Buzz",
+        "shipped": "Lobsters AI highlighted commontraces, a release of real coding-agent traces in the public domain.",
+        "caveat": "Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
+      },
+      "depth_notes": {
+        "curious": "Watch for how developers use these real traces to evaluate and improve coding-agent behaviors.",
+        "power": "Watch for how developers use these real traces to evaluate and improve coding-agent behaviors. Practical check: Preprint or lab benchmark result; check whether code and weights are publicly reproducible.",
+        "builder": "Lobsters AI highlighted commontraces, a release of real coding-agent traces in the public domain. [Community Buzz] Test prompt: Analyze these public coding-agent execution traces to identify common failure modes and."
+      }
+    },
+    {
+      "rank": 4,
+      "headline": "Route backend requests through models",
+      "what_happened": "A developer shared rHTTP, a backend where each HTTP request goes directly to a model instead of app code.",
+      "why_it_matters": "Watch for whether running models in the request path successfully defends against automated agent traffic.",
+      "category": "AI Tools",
+      "impact_score": 81,
+      "lab_prompt": "Configure an HTTP request handler that routes incoming visitor traffic directly to a language",
+      "accent": "emerald",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51092200",
+      "published_at": "2026-12-28T18:46:56Z",
+      "age_hours": 1.678,
+      "is_buzz": true,
+      "buzz_meta": {
+        "confidence_badge": "Live Demo",
+        "excitement_angle": "Why builders are talking: Route backend requests through models points toward faster ai tools workflows if real-world tests hold up.",
+        "reality_check": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+      },
+      "zero_hype": {
+        "evidence_tag": "Live Demo",
+        "shipped": "A developer shared rHTTP, a backend where each HTTP request goes directly to a model instead of app code.",
+        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+      },
+      "depth_notes": {
+        "curious": "Watch for whether running models in the request path successfully defends against automated agent traffic.",
+        "power": "Watch for whether running models in the request path successfully defends against automated agent traffic. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "A developer shared rHTTP, a backend where each HTTP request goes directly to a model instead of app code. [Live Demo] Test prompt: Configure an HTTP request handler that routes incoming visitor traffic directly to a language."
+      }
+    },
+    {
+      "rank": 5,
+      "headline": "Run DeepSeek harness locally in browser tabs",
+      "what_happened": "A Show HN post introduced a tool to run the DeepSeek Harness AI agent locally inside a browser tab.",
+      "why_it_matters": "Watch if running AI agent harnesses locally in browsers simplifies developer testing workflows.",
+      "category": "AI Tools",
+      "impact_score": 78,
+      "lab_prompt": "Set up a local browser environment to execute the DeepSeek Harness agent workflow without",
+      "accent": "emerald",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51092221",
+      "published_at": "2026-12-28T18:48:26Z",
+      "age_hours": 1.653,
+      "is_buzz": true,
+      "buzz_meta": {
+        "confidence_badge": "Live Demo",
+        "excitement_angle": "Why builders are talking: Run DeepSeek harness locally in browser tabs points toward faster ai tools workflows if real-world tests hold up.",
+        "reality_check": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+      },
+      "zero_hype": {
+        "evidence_tag": "Live Demo",
+        "shipped": "A Show HN post introduced a tool to run the DeepSeek Harness AI agent locally inside a browser tab.",
+        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+      },
+      "depth_notes": {
+        "curious": "Watch if running AI agent harnesses locally in browsers simplifies developer testing workflows.",
+        "power": "Watch if running AI agent harnesses locally in browsers simplifies developer testing workflows. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "A Show HN post introduced a tool to run the DeepSeek Harness AI agent locally inside a browser tab. [Live Demo] Test prompt: Set up a local browser environment to execute the DeepSeek Harness agent workflow without."
+      }
+    }
+  ],
   "meta": {
-    "source_hash": "5407d89c78f49cb1cc20625ff166b0649226ac866320caec8724964ee495f9a9"
+    "source_hash": "5fe48f9ca7b17b326ea6e97c5e90f0b7335e1da8b366e9072b5d6eb079713fd2"
   }
 }
