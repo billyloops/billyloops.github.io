@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#040a18" />
+  <title>Echo Tide: Abyssal Swarm 3D | Arctic AI swarm rescue game · Billy Loops</title>
+  <meta
+    name="description"
+    content="Command a pod of six autonomous rescue drones through 3D Arctic storm swells under radio blackout. Fire 3D sonar pings, tune swarm mesh rules, and bring the crew home."
+  />
+  <link rel="canonical" href="https://billyloops.com/games/echo-tide/" />
+  <meta property="og:title" content="Echo Tide: Abyssal Swarm 3D | Arctic AI swarm rescue game · Billy Loops" />
+  <meta
+    property="og:description"
+    content="Command a pod of six autonomous rescue drones through 3D Arctic storm swells under radio blackout. Fire 3D sonar pings, tune swarm mesh rules, and bring the crew home."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://billyloops.com/games/echo-tide/" />
+  <meta property="og:image" content="https://billyloops.com/assets/echo-tide/hero.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="/assets/loop-icon.svg" />
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./echo-tide.css?v=1" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "Echo Tide: Abyssal Swarm 3D",
+    "url": "https://billyloops.com/games/echo-tide/",
+    "description": "Command a pod of six autonomous rescue drones through 3D Arctic storm swells under radio blackout. Fire 3D sonar pings, tune swarm mesh rules, and bring the crew home.",
+    "inLanguage": "en",
+    "isAccessibleForFree": true,
+    "gamePlatform": "Web browser"
+  }
+  </script>
+</head>
+<body>
+  <a href="#etConsole" class="et-skip">Skip to Swarm Command Console</a>
+
+  <header class="et-topbar">
+    <div class="et-top-left">
+      <a href="/games/" class="et-back-link" aria-label="Back to Billy Loops AI Games">
+        <span aria-hidden="true">←</span>
+        <img src="/assets/billy-loops.svg" alt="Billy Loops" width="124" height="22" />
+      </a>
+      <div class="et-title-group">
+        <span class="et-eyebrow">3D Arctic Swarm Rescue</span>
+        <h1>Echo Tide: Abyssal Swarm 3D</h1>
+      </div>
+    </div>
+
+    <div id="missionTabs" class="et-tabs" role="tablist" aria-label="Arctic Rescue Missions">
+      <button id="tab-whiteout" type="button" role="tab" class="et-tab" data-mission="whiteout" aria-selected="true" aria-controls="etStage" tabindex="0">
+        <span class="et-tab-num">01</span> Whiteout
+      </button>
+      <button id="tab-swell" type="button" role="tab" class="et-tab" data-mission="swell" aria-selected="false" aria-controls="etStage" tabindex="-1">
+        <span class="et-tab-num">02</span> Rogue Swell
+      </button>
+      <button id="tab-trench" type="button" role="tab" class="et-tab" data-mission="trench" aria-selected="false" aria-controls="etStage" tabindex="-1">
+        <span class="et-tab-num">03</span> Abyssal Trench
+      </button>
+    </div>
+
+    <div class="et-top-right">
+      <button id="xrayBtn" type="button" class="et-xray-btn" aria-pressed="false" title="Bullet-Time Swarm X-Ray (Tab)">
+        <span aria-hidden="true">🧠</span>
+        <span class="et-xray-text">X-Ray</span>
+        <kbd class="et-kbd" aria-hidden="true">TAB</kbd>
+      </button>
+      <button id="musicBtn" type="button" class="et-icon-btn" aria-pressed="false" aria-label="Toggle Arctic synth music">🎵</button>
+      <button id="sfxBtn" type="button" class="et-icon-btn" aria-pressed="true" aria-label="Toggle 3D HRTF sonar SFX">🔊</button>
+    </div>
+  </header>
+
+  <main class="et-workspace">
+    <!-- 3D STORM OCEAN STAGE -->
+    <section id="etStage" class="et-stage" role="tabpanel" aria-labelledby="tab-whiteout">
+      <canvas id="etCanvas" class="et-canvas" aria-label="3D Arctic storm ocean with autonomous rescue drone swarm and icebreaker"></canvas>
+
+      <div class="et-hud-top">
+        <div id="missionStatusBanner" class="et-status-banner" role="status" aria-live="polite">
+          <span class="et-dot" aria-hidden="true"></span>
+          <strong id="statusText">RADIO BLACKOUT ACTIVE · Local Acoustic Mesh Guiding 6 Rescue Drones</strong>
+        </div>
+
+        <div class="et-metrics">
+          <div class="et-chip">
+            <span class="et-chip-label">Rescued</span>
+            <strong id="hudRescued" class="et-chip-val is-good">0 / 3</strong>
+          </div>
+          <div class="et-chip">
+            <span class="et-chip-label">Mesh Link</span>
+            <strong id="hudMesh" class="et-chip-val">100%</strong>
+          </div>
+          <div class="et-chip">
+            <span class="et-chip-label">Bay Coverage</span>
+            <strong id="hudCoverage" class="et-chip-val">24%</strong>
+          </div>
+          <div class="et-chip">
+            <span class="et-chip-label">Storm Clock</span>
+            <strong id="hudClock" class="et-chip-val">0.0s</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTTOM TOOLBAR -->
+      <div class="et-stage-toolbar">
+        <div class="et-btn-row">
+          <button id="sonarPingBtn" type="button" class="et-action-btn primary">🔊 Sonar Ping (Space)</button>
+          <button id="camToggleBtn" type="button" class="et-action-btn" aria-pressed="false">🎥 Chase Skiff</button>
+          <button id="restartBtn" type="button" class="et-action-btn">↺ Reset Storm</button>
+        </div>
+        <span class="et-steer-hint">Steer Lead Skiff: <strong>WASD / Arrows</strong> · Drag ocean to orbit</span>
+      </div>
+    </section>
+
+    <!-- SWARM COMMAND CONSOLE -->
+    <aside id="etConsole" class="et-console" aria-label="Swarm Command & AI Explanation Console">
+      <div class="et-brief-card">
+        <div class="et-brief-head">
+          <strong>Mission <span id="missionNum">01</span> · <span id="missionTitle">Whiteout Beacon</span></strong>
+          <span id="missionTag" class="et-tag">Mesh Relay</span>
+        </div>
+        <p id="missionBriefText" class="et-brief-copy"></p>
+      </div>
+
+      <section class="et-card" aria-labelledby="swarmRulesTitle">
+        <div class="et-card-head">
+          <h2 id="swarmRulesTitle">1. Tune Swarm Consensus Rules</h2>
+          <span id="commsBadge" class="et-comms-badge">📡 Local Mesh Only</span>
+        </div>
+
+        <div class="et-sliders">
+          <div class="et-slider-row">
+            <div class="et-slider-top">
+              <label for="sepSlider">Drone Separation (Spread Net)</label>
+              <output id="sepOut" for="sepSlider">62%</output>
+            </div>
+            <input id="sepSlider" class="et-range" type="range" min="10" max="100" step="2" value="62" />
+          </div>
+
+          <div class="et-slider-row">
+            <div class="et-slider-top">
+              <label for="relaySlider">Mesh Relay Cohesion (Stay Linked)</label>
+              <output id="relayOut" for="relaySlider">66%</output>
+            </div>
+            <input id="relaySlider" class="et-range" type="range" min="0" max="100" step="2" value="66" />
+          </div>
+
+          <div class="et-slider-row">
+            <div class="et-slider-top">
+              <label for="pullSlider">Survivor Beacon Pull</label>
+              <output id="pullOut" for="pullSlider">72%</output>
+            </div>
+            <input id="pullSlider" class="et-range" type="range" min="20" max="100" step="2" value="72" />
+          </div>
+        </div>
+
+        <div class="et-switches">
+          <label class="et-switch-row" for="blackoutSwitch">
+            <span>Radio Blackout (Force Local Peer-to-Peer Mesh)</span>
+            <input id="blackoutSwitch" class="et-switch" type="checkbox" switch role="switch" checked />
+          </label>
+          <label class="et-switch-row" for="autopilotSwitch">
+            <span>Lead Skiff Swarm Autopilot (Or Steer With WASD)</span>
+            <input id="autopilotSwitch" class="et-switch" type="checkbox" switch role="switch" checked />
+          </label>
+        </div>
+      </section>
+
+      <section class="et-card" aria-labelledby="echoDepthTitle">
+        <div class="et-card-head">
+          <h2 id="echoDepthTitle">2. How Decentralized Swarms Think</h2>
+          <div class="et-depth-bar" role="group" aria-label="Explanation Depth">
+            <button type="button" class="et-depth-btn" data-depth="curious" aria-pressed="true">🌱 Everyday</button>
+            <button type="button" class="et-depth-btn" data-depth="power" aria-pressed="false">🛠️ Heavy User</button>
+            <button type="button" class="et-depth-btn" data-depth="builder" aria-pressed="false">⚡ Builder</button>
+          </div>
+        </div>
+        <div class="et-depth-panel">
+          <span id="echoDepthBadge" class="et-depth-badge"></span>
+          <p id="echoDepthBody" class="et-depth-body"></p>
+        </div>
+      </section>
+
+      <section class="et-card" aria-labelledby="echoShareTitle">
+        <div class="et-card-head">
+          <h2 id="echoShareTitle">3. Capture Storm Rescue</h2>
+          <span id="echoClipStatus" class="et-clip-status" role="status" aria-live="polite">Ready</span>
+        </div>
+        <div class="et-share-row">
+          <button id="exportEchoClipBtn" type="button" class="et-btn clip">🎬 Export 5s Replay (.webm)</button>
+          <button id="exportEchoCardBtn" type="button" class="et-btn">🖼️ Rescue Card (.png)</button>
+        </div>
+      </section>
+
+      <footer class="et-footer">
+        <a href="/games/">All AI games</a>
+        <a href="/games/wingman/">Wingman AI 3D</a>
+        <a href="/games/alignment-protocol/">Alignment Protocol 3D</a>
+        <a href="/prompt-xray/">Prompt X-Ray &amp; RAG Lab</a>
+        <a href="/page-privacy/">Page privacy</a>
+      </footer>
+    </aside>
+  </main>
+
+  <div id="etToast" class="et-toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "../wingman/vendor/three.module.js"
+    }
+  }
+  </script>
+  <script type="module" src="./main.js?v=1"></script>
+</body>
+</html>
