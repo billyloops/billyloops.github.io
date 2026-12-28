@@ -138,21 +138,31 @@
     }
   ],
   "current_signal": {
-    "loop_number": 350,
-    "updated_at": "2026-12-28T21:28:45Z",
-    "category": "AI Models",
-    "headline": "Predicting future video and motion for robot control",
-    "builder_note": "It uses video diffusion to predict future camera views and depth from a text command. Neat way to help robots understand physical spaces.",
-    "source_label": "Hugging Face Papers",
-    "source_url": "https://huggingface.co/papers/2612.41448"
+    "loop_number": 351,
+    "updated_at": "2026-12-28T22:28:38Z",
+    "category": "Reasoning",
+    "headline": "LLMs write small programs that solve complex mazes",
+    "builder_note": "Instead of guessing answers, the model writes a tiny program into weights and loops it. It's a neat way to handle long logic steps.",
+    "source_label": "arXiv · cs.LG",
+    "source_url": "https://arxiv.org/abs/2612.41432v1"
   },
   "pulse_24h": {
-    "updated_at": "2026-12-28T21:28:45Z",
-    "next_scan_at": "2026-12-28T22:00:00Z",
-    "edition_theme": "Today's scan covers new backend defenses, agent tools, and floating desktop assistants.",
+    "updated_at": "2026-12-28T22:28:37Z",
+    "next_scan_at": "2026-12-28T23:00:00Z",
+    "edition_theme": "Explore new developer projects featuring AI agents managing backends, trading systems, and desktop tools.",
     "stories": [
       {
         "rank": 1,
+        "category": "AI Research",
+        "headline": "Train full 5v5 League of Legends game agents",
+        "why_it_matters": "See if modest compute methods can successfully scale complex multi-agent game training without massive enterprise clusters.",
+        "impact_score": 68,
+        "source_name": "Show HN",
+        "source_url": "https://news.ycombinator.com/item?id=51095107",
+        "published_at": "2026-12-28T22:00:11Z"
+      },
+      {
+        "rank": 2,
         "category": "AI Tools",
         "headline": "Run HTTP backends directly through AI agents",
         "why_it_matters": "Watch how dynamic model-driven security handles automated traffic compared to static rate limits.",
@@ -162,17 +172,17 @@
         "published_at": "2026-12-28T18:46:56Z"
       },
       {
-        "rank": 2,
+        "rank": 3,
         "category": "AI Research",
-        "headline": "Prune language models by directly editing weights",
-        "why_it_matters": "Watch if agent-guided weight editing becomes a reliable method for model compression.",
+        "headline": "Prune language models using agent weight-space editing",
+        "why_it_matters": "Watch how automated weight editing techniques perform compared to traditional pruning methods for optimizing model sizes.",
         "impact_score": 70,
         "source_name": "Show HN",
         "source_url": "https://news.ycombinator.com/item?id=51093726",
         "published_at": "2026-12-28T20:29:28Z"
       },
       {
-        "rank": 3,
+        "rank": 4,
         "category": "AI Tools",
         "headline": "Build floating AI desktop assistants for Windows",
         "why_it_matters": "Watch how multi-model desktop overlays manage focus and transparency during live tasks.",
@@ -182,24 +192,14 @@
         "published_at": "2026-12-28T18:05:29Z"
       },
       {
-        "rank": 4,
-        "category": "AI Tools",
-        "headline": "Access free financial trading data via Model Context Protocol",
-        "why_it_matters": "Watch how open MCP servers simplify data retrieval for financial research agents.",
-        "impact_score": 72,
-        "source_name": "Show HN",
-        "source_url": "https://news.ycombinator.com/item?id=51090138",
-        "published_at": "2026-12-28T16:40:18Z"
-      },
-      {
         "rank": 5,
         "category": "AI Agents",
-        "headline": "Manage autonomous agents with open-source control SDKs",
-        "why_it_matters": "Watch if open-source agent SDKs improve oversight without slowing down agent execution.",
-        "impact_score": 74,
+        "headline": "Build 7MEX trading system for AI agents in Zig",
+        "why_it_matters": "Watch whether systems languages like Zig gain traction for building high-performance infrastructure tailored to autonomous agents.",
+        "impact_score": 65,
         "source_name": "Show HN",
-        "source_url": "https://news.ycombinator.com/item?id=51092997",
-        "published_at": "2026-12-28T19:41:32Z"
+        "source_url": "https://news.ycombinator.com/item?id=51091177",
+        "published_at": "2026-12-28T17:48:34Z"
       }
     ]
   }

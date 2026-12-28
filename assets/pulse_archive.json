@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-28T22:28:37Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Train full 5v5 League of Legends game agents",
+          "what_happened": "A developer showcased a project aiming to build superhuman League of Legends AI on modest compute using a custom method. The work targets full 5v5 matches from patch 16.19.",
+          "why_it_matters": "See if modest compute methods can successfully scale complex multi-agent game training without massive enterprise clusters.",
+          "source_name": "Show HN",
+          "lab_prompt": "Design a reinforcement learning reward function for an AI agent playing a five-versus-five multiplayer online battle arena game where",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=51095107",
+          "published_at": "2026-12-28T22:00:11Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Run HTTP backends directly through AI agents",
+          "what_happened": "A developer shared rHTTP, a backend project where every request goes to an AI model that evaluates visitor behavior, queries databases, and handles defense decisions.",
+          "why_it_matters": "Watch how dynamic model-driven security handles automated traffic compared to static rate limits.",
+          "source_name": "Show HN",
+          "lab_prompt": "Write a security rule for an AI-powered HTTP backend that handles incoming requests by",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=51092200",
+          "published_at": "2026-12-28T18:46:56Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Prune language models using agent weight-space editing",
+          "what_happened": "A developer shared a project called weight-space pruning, which involves LLM agents directly pruning language models by editing their weights.",
+          "why_it_matters": "Watch how automated weight editing techniques perform compared to traditional pruning methods for optimizing model sizes.",
+          "source_name": "Show HN",
+          "lab_prompt": "Explain how an AI agent can analyze a neural network's weight matrices to determine which parameters to prune without",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=51093726",
+          "published_at": "2026-12-28T20:29:28Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Build floating AI desktop assistants for Windows",
+          "what_happened": "An independent developer released Kivwick, a floating Windows assistant that stays hidden during screen sharing while integrating ChatGPT, Gemini, and Claude.",
+          "why_it_matters": "Watch how multi-model desktop overlays manage focus and transparency during live tasks.",
+          "source_name": "Show HN",
+          "lab_prompt": "Configure a floating desktop assistant interface that integrates multiple model APIs by",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=51091520",
+          "published_at": "2026-12-28T18:05:29Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Build 7MEX trading system for AI agents in Zig",
+          "what_happened": "A developer shared 7MEX, a trading system built specifically for AI agents using the Zig programming language.",
+          "why_it_matters": "Watch whether systems languages like Zig gain traction for building high-performance infrastructure tailored to autonomous agents.",
+          "source_name": "Show HN",
+          "lab_prompt": "Write the core execution loop in Zig for an agent-based trading system that validates and executes incoming orders by",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=51091177",
+          "published_at": "2026-12-28T17:48:34Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-28T21:28:45Z",
       "stories": [
         {
@@ -10545,76 +10615,6 @@
     },
     {
       "updated_at": "2026-12-23T04:40:33Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: Scam Shield – a Chrome scam detector running on built-in Gemini Nano",
-          "what_happened": "Hey all!",
-          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
-          "source_name": "Show HN",
-          "lab_prompt": "When a language model handles a Chrome scam detector running on built-in Gemini Nano, the next token depends on",
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=51014305",
-          "published_at": "2026-12-22T21:50:47Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Show HN: Truediff – give your AI agent the full diff of a dependency update",
-          "what_happened": "Hi HN, I'm Medad.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on give your AI agent the full diff of a dependency update, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 80,
-          "source_url": "https://news.ycombinator.com/item?id=51014124",
-          "published_at": "2026-12-22T21:40:07Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Investigating Pangram's false positives and building my own AI detector",
-          "what_happened": "Comments.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "As teams respond to investigating Pangram's false positives and building my own AI detector, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 76,
-          "source_url": "https://www.xda-developers.com/spent-three-months-investigating-pangram-building-own-ai-detector/",
-          "published_at": "2026-12-22T10:13:44Z"
-        },
-        {
-          "rank": 4,
-          "headline": "tufazip: Learning to Compress a Billion Bytes of Wikipedia",
-          "what_happened": "Comments.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "As teams respond to tufazip: Learning to Compress a Billion Bytes of Wikipedia, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://tufalabs.ai/research/tufazip/",
-          "published_at": "2026-12-22T22:25:31Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Proofs and Prompts",
-          "what_happened": "Comments.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "As teams respond to proofs and Prompts, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://proofsandprompts.com/",
-          "published_at": "2026-12-22T16:44:21Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-23T03:38:38Z",
       "stories": [
         {
           "rank": 1,

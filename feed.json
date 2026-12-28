@@ -13,21 +13,32 @@
   "language": "en-US",
   "items": [
     {
-      "id": "https://billyloops.com/#signal-loop-350",
+      "id": "https://billyloops.com/#signal-loop-351",
       "url": "https://billyloops.com/#signal",
-      "external_url": "https://huggingface.co/papers/2612.41448",
-      "title": "[Signal #350] Predicting future video and motion for robot control",
-      "content_text": "It uses video diffusion to predict future camera views and depth from a text command. Neat way to help robots understand physical spaces. (Hugging Face Papers)",
-      "date_published": "2026-12-28T21:28:45Z",
+      "external_url": "https://arxiv.org/abs/2612.41432v1",
+      "title": "[Signal #351] LLMs write small programs that solve complex mazes",
+      "content_text": "Instead of guessing answers, the model writes a tiny program into weights and loops it. It's a neat way to handle long logic steps. (arXiv · cs.LG)",
+      "date_published": "2026-12-28T22:28:38Z",
       "tags": [
-        "AI Models"
+        "Reasoning"
       ]
     },
     {
-      "id": "https://billyloops.com/#pulse-2026-12-28T21:28:45Z-rank-1",
+      "id": "https://billyloops.com/#pulse-2026-12-28T22:28:37Z-rank-1",
+      "url": "https://billyloops.com/#pulse",
+      "external_url": "https://news.ycombinator.com/item?id=51095107",
+      "title": "[24h Pulse #1] Train full 5v5 League of Legends game agents",
+      "content_text": "A developer showcased a project aiming to build superhuman League of Legends AI on modest compute using a custom method. The work targets full 5v5 matches from patch 16.19. Why it matters: See if modest compute methods can successfully scale complex multi-agent game training without massive enterprise clusters. (Source: Show HN)",
+      "date_published": "2026-12-28T22:00:11Z",
+      "tags": [
+        "AI Research"
+      ]
+    },
+    {
+      "id": "https://billyloops.com/#pulse-2026-12-28T22:28:37Z-rank-2",
       "url": "https://billyloops.com/#pulse",
       "external_url": "https://news.ycombinator.com/item?id=51092200",
-      "title": "[24h Pulse #1] Run HTTP backends directly through AI agents",
+      "title": "[24h Pulse #2] Run HTTP backends directly through AI agents",
       "content_text": "A developer shared rHTTP, a backend project where every request goes to an AI model that evaluates visitor behavior, queries databases, and handles defense decisions. Why it matters: Watch how dynamic model-driven security handles automated traffic compared to static rate limits. (Source: Show HN)",
       "date_published": "2026-12-28T18:46:56Z",
       "tags": [
@@ -35,21 +46,21 @@
       ]
     },
     {
-      "id": "https://billyloops.com/#pulse-2026-12-28T21:28:45Z-rank-2",
+      "id": "https://billyloops.com/#pulse-2026-12-28T22:28:37Z-rank-3",
       "url": "https://billyloops.com/#pulse",
       "external_url": "https://news.ycombinator.com/item?id=51093726",
-      "title": "[24h Pulse #2] Prune language models by directly editing weights",
-      "content_text": "A developer shared a project exploring weight-space pruning, where LLM agents attempt to prune models by modifying their internal weights. Why it matters: Watch if agent-guided weight editing becomes a reliable method for model compression. (Source: Show HN)",
+      "title": "[24h Pulse #3] Prune language models using agent weight-space editing",
+      "content_text": "A developer shared a project called weight-space pruning, which involves LLM agents directly pruning language models by editing their weights. Why it matters: Watch how automated weight editing techniques perform compared to traditional pruning methods for optimizing model sizes. (Source: Show HN)",
       "date_published": "2026-12-28T20:29:28Z",
       "tags": [
         "AI Research"
       ]
     },
     {
-      "id": "https://billyloops.com/#pulse-2026-12-28T21:28:45Z-rank-3",
+      "id": "https://billyloops.com/#pulse-2026-12-28T22:28:37Z-rank-4",
       "url": "https://billyloops.com/#pulse",
       "external_url": "https://news.ycombinator.com/item?id=51091520",
-      "title": "[24h Pulse #3] Build floating AI desktop assistants for Windows",
+      "title": "[24h Pulse #4] Build floating AI desktop assistants for Windows",
       "content_text": "An independent developer released Kivwick, a floating Windows assistant that stays hidden during screen sharing while integrating ChatGPT, Gemini, and Claude. Why it matters: Watch how multi-model desktop overlays manage focus and transparency during live tasks. (Source: Show HN)",
       "date_published": "2026-12-28T18:05:29Z",
       "tags": [
@@ -57,23 +68,12 @@
       ]
     },
     {
-      "id": "https://billyloops.com/#pulse-2026-12-28T21:28:45Z-rank-4",
+      "id": "https://billyloops.com/#pulse-2026-12-28T22:28:37Z-rank-5",
       "url": "https://billyloops.com/#pulse",
-      "external_url": "https://news.ycombinator.com/item?id=51090138",
-      "title": "[24h Pulse #4] Access free financial trading data via Model Context Protocol",
-      "content_text": "A developer shared a zero-authentication MCP server providing access to SEC 13F, Form 4, and congressional trading data. Why it matters: Watch how open MCP servers simplify data retrieval for financial research agents. (Source: Show HN)",
-      "date_published": "2026-12-28T16:40:18Z",
-      "tags": [
-        "AI Tools"
-      ]
-    },
-    {
-      "id": "https://billyloops.com/#pulse-2026-12-28T21:28:45Z-rank-5",
-      "url": "https://billyloops.com/#pulse",
-      "external_url": "https://news.ycombinator.com/item?id=51092997",
-      "title": "[24h Pulse #5] Manage autonomous agents with open-source control SDKs",
-      "content_text": "A creator published Traccia, an open-source SDK designed to help autonomous agents handle more tasks while keeping user control intact. Why it matters: Watch if open-source agent SDKs improve oversight without slowing down agent execution. (Source: Show HN)",
-      "date_published": "2026-12-28T19:41:32Z",
+      "external_url": "https://news.ycombinator.com/item?id=51091177",
+      "title": "[24h Pulse #5] Build 7MEX trading system for AI agents in Zig",
+      "content_text": "A developer shared 7MEX, a trading system built specifically for AI agents using the Zig programming language. Why it matters: Watch whether systems languages like Zig gain traction for building high-performance infrastructure tailored to autonomous agents. (Source: Show HN)",
+      "date_published": "2026-12-28T17:48:34Z",
       "tags": [
         "AI Agents"
       ]
