@@ -1,6 +1,6 @@
-import { newsTracker } from './news-stats.js';
+import { newsTracker } from './news-stats.js?v=games1';
 import { dailyTracker } from './daily-stats.js?v=week1';
-import { encode, validCode, shareableCode } from './engagement-schema.js?v=news1';
+import { games, missions, encode, validCode, shareableCode } from './engagement-schema.js?v=games1';
 
 // Keep blank for a local-only build. Only the operator can configure a collector.
 const COLLECTOR = globalThis.location?.origin === 'https://billyloops.com'
@@ -116,8 +116,27 @@ export function counter(env, url = COLLECTOR, { autoVisit = true } = {}) {
     canShare: () => mode() === 'share' && !temporary,
   });
   const news = newsTracker(env, {read, write, mode, layout, record});
+  // Keep just two UTC buckets per game on opted-in browsers. Replays do
+  // not produce another player or finish. No cross-game identifier is sent.
+  const gamesById = new Map();
+  function tracker(id) {
+    if (!gamesById.has(id)) gamesById.set(id, newsTracker(env,
+      {read, write, mode, layout, record}, 'games/'+id));
+    return gamesById.get(id);
+  }
+  const started = new Map();
+  function resetGames(clear) {
+    started.clear();
+    for (const id of Object.keys(games)) if (id !== 'news') tracker(id).reset(clear);
+  }
+  function noteGame(id, step) {
+    if (mode() !== 'share' || typeof id !== 'string' || !Object.hasOwn(games,id) || id === 'news') return;
+    if (step === 'start') started.set(id, tracker(id).note(step));
+    if (step === 'finish') tracker(id).note(step, started.get(id));
+  }
   if (autoVisit) record();
   return {
+    noteGame,
     noteNews: news.note,
     noteDaily: daily.note,
     weekly: daily.weekly,
@@ -137,7 +156,7 @@ export function counter(env, url = COLLECTOR, { autoVisit = true } = {}) {
       return () => { changes.delete(fn);env.removeEventListener?.('storage',changed) };
     },
     track(event, id, detail) {
-      if(event === 'news' || event === 'bottrial' || event === 'daily') return;
+      if(event === 'games' || event === 'news' || event === 'bottrial' || event === 'daily') return;
       const code = encode(layout(), event, id, detail);
       if (code && event !== 'visit') record(code);
       if (fromFeature && event === 'arcade' && id === fromFeature && detail === 'start') {
@@ -157,7 +176,7 @@ export function counter(env, url = COLLECTOR, { autoVisit = true } = {}) {
     setMode(next) {
       if (blocked() || !['off', 'local', 'share'].includes(next)) return;
       const before = mode();
-      if (before === 'share' && next !== 'share') { daily.reset(false); news.reset(false); }
+      if (before === 'share' && next !== 'share') { daily.reset(false); news.reset(false); resetGames(false); }
       preference = next === 'share' && collector && !temporary ? collector : next === 'off' ? 'off' : '';
       write(PREF, preference);
       if (before === 'off' && next !== 'off') record();
@@ -169,6 +188,7 @@ export function counter(env, url = COLLECTOR, { autoVisit = true } = {}) {
       write(TRIAL_KEY, null);
       daily.reset(true);
       news.reset(true);
+      resetGames(true);
       notify();
     },
   };
@@ -178,6 +198,7 @@ export function initEngagement({localOnly=false, autoVisit=true}={}) {
   const counts = counter(window, localOnly ? '' : COLLECTOR, {autoVisit});
   function noteLink(event) {
     if (event.defaultPrevented || event.button !== (event.type === 'click' ? 0 : 1)) return;
+    if (event.target.closest?.('a[href*="/flight?play="]')) return counts.track('echo','launch');
     const link = event.target.closest?.('a[data-loophole],a[data-bundle]');
     if (link?.dataset.bundle) counts.track('bundle',link.dataset.bundle);
     else if (link) counts.track('lesson','loophole',link.dataset.loophole);
@@ -186,8 +207,16 @@ export function initEngagement({localOnly=false, autoVisit=true}={}) {
   document.addEventListener('auxclick',noteLink);
   return {
     ...counts,
+    track(event, id, detail) {
+      counts.track(event,id,detail);
+      if (Object.hasOwn(missions,id) && (event === 'start' || event === 'complete')) {
+        counts.noteGame(id,event === 'start' ? 'start' : 'finish');
+      } else if (event === 'arcade' && ['prompt','loophole'].includes(id)) {
+        counts.noteGame(id === 'loophole' ? 'bot' : id,detail);
+      }
+    },
     async open(section, dailyContext) {
-      const { openStats } = await import('./engagement-view.js?v=news1');
+      const { openStats } = await import('./engagement-view.js?v=games1');
       openStats(counts, section, dailyContext);
     },
   };

@@ -68,9 +68,21 @@ export function arcadeTotals(count) {
     game, Object.fromEntries(actions.map(action => [action, count('arcade/'+game+'/'+action)])),
   ]));
 }
+// The two guided versions and full missions have independent finish lines.
+export const games = {
+  news:'Play the News', photo:'Real or AI?', claim:'Hallucination Hunter',
+  scam:'Spot the Scam', weekly:'Weekly Challenge', trail:'Trust Trail',
+  bounce:'Hidden Bounce', prompt:'Fix the Prompt', bot:'Loophole Bot · Guided',
+  guide:'Neural Racing · Guided', wingman:'Wingman AI',
+  ...missions, racing:'Neural Racing · Full', loophole:'Loophole Bot · Full',
+};
 const allowed = new Set();
 for (const width of layouts) {
-  for (const step of ['start','finish','return','late']) allowed.add(width+'/news/'+step);
+  allowed.add(width+'/echo/launch');
+  for (const id of Object.keys(games)) {
+    const prefix = id === 'news' ? 'news' : 'games/'+id;
+    for (const step of ['start','finish','return','late']) allowed.add(width+'/'+prefix+'/'+step);
+  }
 }
 for (const layout of layouts) {
   for (const [game, actions] of Object.entries(arcadeActions)) {

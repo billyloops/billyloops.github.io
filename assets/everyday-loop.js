@@ -1291,7 +1291,7 @@ export function initEverydayLoop({ stats, motionAllowed, toggleSfx, sfxOn, ping,
   });
   renderWord('hallucination');
 
-  if (by('parcelCheck')) initScam({ ping, setBillyPose, notify });
+  if (by('parcelCheck')) initScam({ stats, ping, setBillyPose, notify });
 
   // --- BAND 4: SHOW ALL 12 MISSIONS TOGGLE ---
   const toggleMoreMissionsBtn = by('toggleMoreMissions');
@@ -2141,7 +2141,14 @@ export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose
   }
 
   function note(game, step) {
-    if (dailyMode && !practice && !document.hidden) stats?.noteDaily(game, step, renderedDay);
+    if (dailyMode && !practice && !document.hidden) {
+      stats?.noteDaily(game, step, renderedDay);
+      // A single answer plays and finishes these one-question games.
+      if (step === 'finish') {
+        stats?.noteGame?.(game,'start');
+        stats?.noteGame?.(game,'finish');
+      }
+    }
   }
   // A loaded pack contains both games. Count only playable choices that actually
   // enter the viewport. The answer handler also covers keyboard and fast taps.
@@ -2536,7 +2543,7 @@ export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose
   void loadChallenges();
 }
 
-export function initScam({ping, setBillyPose = () => {}, notify = () => {}} = {}) {
+export function initScam({stats, ping, setBillyPose = () => {}, notify = () => {}} = {}) {
   const by = id => document.getElementById(id);
   // --- TAB 4: SAFETY WATCH SCAM INSPECTOR ---
   const foundScams = new Set();
@@ -2546,6 +2553,7 @@ export function initScam({ping, setBillyPose = () => {}, notify = () => {}} = {}
   document.querySelectorAll('.el-scam-pin').forEach((pin) => {
     pin.addEventListener('click', () => {
       const idx = Number(pin.dataset.scam);
+      if (!foundScams.size) stats?.noteGame?.('scam','start');
       foundScams.add(idx);
       pin.classList.add('found');
       ping?.(2);
@@ -2554,6 +2562,7 @@ export function initScam({ping, setBillyPose = () => {}, notify = () => {}} = {}
         scamDetailBox.innerHTML = `<strong style="color:#fda4af">${escapeHtml(SCAM_EXPLANATIONS[idx] || '')}</strong>`;
       }
       if (foundScams.size === 3 && by('parcelCheck').hidden) {
+        stats?.noteGame?.('scam','finish');
         by('parcelCheck').hidden = false;
         if (scamFoundCount) scamFoundCount.className = 'el-pill emerald';
         setBillyPose('excited');

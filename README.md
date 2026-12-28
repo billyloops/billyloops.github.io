@@ -45,7 +45,7 @@ To check a release, open the game from each entry point, answer both rounds, ins
 
 ## Weekly challenge
 
-Open `/weekly/` for two fictional cases, feedback after each choice and a final recap. The local Monday selects the edition when the page opens. A dated link such as `/weekly/?week=2026-12-28` replays that Monday. Future, malformed and non-Monday dates show the current edition with a notice. There are no score, streak or analytics writes.
+Open `/weekly/` for two fictional cases, feedback after each choice and a final recap. The local Monday selects the edition when the page opens. A dated link such as `/weekly/?week=2026-12-28` replays that Monday. Future, malformed and non-Monday dates show the current edition with a notice. The live edition counts first and final answers only for browsers sharing site totals. Dated practice and printing are excluded. Scores and streaks are never recorded here.
 
 The 16 editions in `weekly/editions.js` cycle from December 28, 2026. Keep the order stable to preserve dated links. Add new cases at the end before the first repeat on April 19, 2027. After a repeat, start a separate dated rotation if expanding the library so earlier links retain their original questions. For each new pair, review the correct zero-based answer indices, explanations and transfer question. Run `node --test tests/weekly.test.mjs` and check both print buttons on Letter and A4. The browser print command defaults to the student version even from the recap.
 

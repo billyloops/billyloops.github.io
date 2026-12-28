@@ -1,3 +1,4 @@
+import {gamesReport} from './games-report.mjs';
 import {bundleTotals, loopholeTotals, dailyTotals, returnOffsets, reportableCode, shareableCode,
   summarize, lessonTotals, missions, stages, labs, channels, arcadeTotals, layouts} from '../assets/engagement-schema.js';
 
@@ -82,7 +83,7 @@ async function handle(request, env) {
   const {pathname, search, protocol} = new URL(request.url);
   const db = database(env);
   if (search) return empty(400);
-  if (pathname === '/news-report') {
+  if (pathname === '/news-report' || pathname === '/games-report') {
     // Never expose the site-wide /report token or payload to a browser.
     const origin = env.STAGING_DB ? 'https://billyloops-preview.invalid' : 'https://billyloops.com';
     if (protocol !== 'https:' || request.headers.get('Origin') !== origin) return empty(403);
@@ -96,6 +97,7 @@ async function handle(request, env) {
     if (!env.NEWS_DASHBOARD_KEY || env.NEWS_DASHBOARD_KEY === env.REPORT_TOKEN ||
         !await authorized(request, env.NEWS_DASHBOARD_KEY)) return deny(401);
     if (!db) return deny(503);
+    if (pathname === '/games-report') return Response.json(await gamesReport(db), {headers:cors});
     // Start on the actual launch date. Never show days before tracking as zero traffic.
     const rows = await db.prepare(
       "SELECT day,players,finishes,completion_pct,next_day_returns,next_day_return_pct " +
@@ -152,13 +154,14 @@ async function handle(request, env) {
   if (!/^[1-9]\d?$/.test(h.get('Content-Length')) || h.has('Content-Encoding')) return empty(413);
   const code = await request.text();
   if (!shareableCode(code) || code.length !== Number(h.get('Content-Length'))) return empty(400);
-  // Only the nine fixed delay codes can increment an earlier date. Store
+  // Only fixed delay codes can increment an earlier date. Store
   // just the original day's total, without a link between individual visits.
   const [width, category, group, delay] = code.split('/');
   const offset = category === 'daily' && group === 'cohort' ? returnOffsets.indexOf(delay) : -1;
-  if (category === 'news' && (group === 'return' || group === 'late')) {
+  const step = category === 'games' ? delay : category === 'news' ? group : null;
+  if (step === 'return' || step === 'late') {
     // Credit returns and midnight-spanning finishes to the original start day.
-    const credited = group === 'late' ? width+'/news/finish' : code;
+    const credited = step === 'late' ? code.slice(0,-4)+'finish' : code;
     await db.prepare("INSERT INTO daily(day,code,n) VALUES(date('now','-1 day'),?,1) ON CONFLICT(day,code) DO UPDATE SET n=n+1")
       .bind(credited).run();
   } else if (offset >= 0) {

@@ -1,7 +1,7 @@
-import { initEngagement } from './engagement.js?v=week1';
+import { initEngagement } from './engagement.js?v=games1';
 import { initMissions, readMission } from './missions.js?v=trial1';
 import { initStudio } from './studio.js?v=perf1';
-import { initEverydayLoop } from './everyday-loop.js?v=week1';
+import { initEverydayLoop } from './everyday-loop.js?v=games1';
 import { initTrustTrail } from './trust-trail.js?v=1';
 import { initFeaturedGame } from './featured-game.js?v=1';
 import { ensureStyles } from './lazy-css.js?v=perf1';
@@ -124,6 +124,7 @@ function ensurePulse() {
     ])
       .then(([, { initPulse }]) => {
         pulse = initPulse({
+          stats,
           openArchive,
           openLab,
           motionAllowed,
@@ -296,7 +297,7 @@ everyday = initEverydayLoop({
 });
 
 syncFeatured = initFeaturedGame(motionAllowed);
-initTrustTrail();
+initTrustTrail(undefined, stats);
 
 by('supportLesson')?.addEventListener('click', () => by('supportModal').close());
 const playSound = (type) => studio.ping({ focus: 1, radar: 3, tick: 2, chime: 4 }[type] ?? 0, type === 'chime');

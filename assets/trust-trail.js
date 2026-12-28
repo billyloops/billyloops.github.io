@@ -55,7 +55,7 @@ const intro = `<div class="trail-intro">
   <button type="button" class="trail-primary" data-trail="start">Start trail</button>
 </div>`;
 
-export function initTrustTrail(root = document.getElementById('trust-trail')) {
+export function initTrustTrail(root = document.getElementById('trust-trail'), stats) {
   if (!root || root.dataset.ready) return;
   root.dataset.ready = 'true';
   root.innerHTML = intro;
@@ -90,6 +90,7 @@ export function initTrustTrail(root = document.getElementById('trust-trail')) {
     const hit = index === stop.correct;
     if (hit) score++;
     const end = step === stops.length - 1;
+    if (end) stats?.noteGame('trail','finish');
     root.querySelector('.trail-prompt').innerHTML = `
       <div tabindex="-1" class="trail-feedback">
         <p class="trail-tag" data-correct="${hit}">${hit ? 'Correct' : 'Missed this one'}</p>
@@ -110,6 +111,7 @@ export function initTrustTrail(root = document.getElementById('trust-trail')) {
     if (!button || !root.contains(button)) return;
     switch (button.dataset.trail) {
       case 'start':
+        stats?.noteGame('trail','start');
         step = score = 0;
         showStep();
         break;

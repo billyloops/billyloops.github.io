@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
+import {counter} from '../assets/engagement.js';
 import * as course from '../games/wingman/course.js';
 import * as model from '../games/wingman/wingman-ai.js';
 
@@ -40,7 +41,7 @@ function simulate() {
     getContext: () => ctx, toDataURL: () => 'data:image/png', click: noop,
   });
   const get = id => elements[id] ??= element();
-  const window = { addEventListener: (key, fn) => { events[key] = fn; }, removeEventListener: noop };
+  const window = { navigator:{}, addEventListener: (key, fn) => { events[key] = fn; }, removeEventListener: noop };
   const document = {
     getElementById: get, querySelectorAll: () => [],
     createElement: () => element(drawing(text => png.push(text))),
@@ -48,7 +49,7 @@ function simulate() {
   // Bind the controller's imports to the same modules used by the pure tests.
   const source = readFileSync(new URL('../games/wingman/main.js', import.meta.url), 'utf8');
   runInNewContext(source.replace(/^import [^;]+;/gm, ''), {
-    ...course, ...model, window, document, setTimeout: noop, clearTimeout: noop,
+    ...course, ...model, counter, window, document, setTimeout: noop, clearTimeout: noop,
     WingmanWorld3D: class { constructor() { return stub(); } },
     WingmanAudio: class { constructor() { return stub({ playComms: key => calls.push(key) }); } },
     performance: { now: () => ts }, requestAnimationFrame: fn => { frame = fn; },

@@ -50,10 +50,12 @@ test('dated links replay the original week and reject invalid, non-Monday and fu
   }
 });
 
-test('weekly practice has a separate print layout and no analytics, storage or daily streak writes', () => {
+test('only the live weekly game uses opt-in game counters and print stays independent', () => {
   const read = name => readFileSync(new URL('../weekly/' + name, import.meta.url), 'utf8');
   const sources = ['index.html', 'play.js', 'calendar.js', 'editions.js'].map(read).join('\n');
-  assert.doesNotMatch(sources, /localStorage|sessionStorage|engagement\.js|daily-stats|sendBeacon|fetch\(/);
+  assert.doesNotMatch(sources, /localStorage|sessionStorage|daily-stats|sendBeacon|fetch\(/);
+  assert.match(read('play.js'), /week\.current && !location\.search \? counter\(window, undefined, \{autoVisit:false\}\) : null/);
+  assert.doesNotMatch(read('play.js').split('function makePaper')[1], /noteGame/);
   assert.match(read('weekly.css'), /@media print/);
   for (const name of ['index.html','games/index.html','teachers/index.html']) {
     assert.match(readFileSync(new URL('../'+name, import.meta.url), 'utf8'), /href="\/weekly\/"/);

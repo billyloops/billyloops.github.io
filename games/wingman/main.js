@@ -21,6 +21,7 @@ import {
   getNearestObstacle,
   getRaceResult,
 } from './course.js?v=6';
+import {counter} from '../../assets/engagement.js?v=games1';
 import { WingmanWorld3D } from './world3d.js?v=5';
 import { WingmanAudio } from './audio.js?v=5';
 
@@ -381,7 +382,9 @@ function openOverlay({ eyebrow, title, desc, stats, curve, showTips, primary, se
 }
 
 /* ---------------- Mission Flow ---------------- */
+const stats = counter(window, undefined, {autoVisit:false});
 function startStage(stageId) {
+  if (stageId === 'teach') stats.noteGame('wingman','start');
   mode = stageId;
   course = createCourse(stageId);
   renderer.resetTrails();
@@ -518,6 +521,7 @@ function finishCoachRun() {
 }
 
 function finishRace({ human, wingman, winner }) {
+  stats.noteGame('wingman','finish');
   mode = 'paused';
   audio.updateFlight(false, 0, false, 0);
   const playerWon = winner === 'human';

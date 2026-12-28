@@ -1,6 +1,7 @@
-import {summary, validReport, csv} from './metrics.js';
+import {summary} from './metrics.js';
+import {games, labs, series, compare, validGames, gamesCSV} from './games.js';
 
-const endpoint = 'https://billyloops-counts.billy-loops.workers.dev/news-report';
+const endpoint = 'https://billyloops-counts.billy-loops.workers.dev/games-report';
 const by = id => document.getElementById(id);
 const number = n => n.toLocaleString('en-US');
 const pct = n => n === null ? '—' : n + '%';
@@ -11,7 +12,49 @@ const node = (tag, text) => {
   return el;
 };
 let report, key, request, timer, expires = 0;
-const selection = () => report.days.slice(0, Number(by('period').value));
+const period = () => report.days.slice(0, Number(by('period').value));
+const selection = () => series(period(), by('game').value);
+for (const [id,name] of Object.entries(games)) by('game').add(new Option(name,id));
+function chooseGame(id) {
+  by('game').value = id;
+  render();
+  by('heading').focus({preventScroll:true});
+  window.scrollTo(0,0);
+}
+
+function eventTotal(days, id) {
+  return number(days.reduce((n,d)=>n+(d.events[id] ?? 0),0));
+}
+function comparison(days, all) {
+  by('comparison').hidden = by('labs').hidden = !all;
+  by('ranking').replaceChildren();
+  by('labRows').replaceChildren();
+  by('external').textContent = '';
+  if (!all) return;
+  const sum = id => eventTotal(days,id);
+  for (const g of compare(days)) {
+    const row = node('tr',''), cell = node('td','');
+    const link = node('button',games[g.id]);
+    link.onclick = () => chooseGame(g.id);
+    cell.append(link);
+    if (Object.hasOwn(days[0].events,g.id)) {
+      const views = ['photo','claim'].includes(g.id);
+      cell.append(node('small',sum(g.id)+(views ? ' daily views' : ' starts incl. repeats')));
+    }
+    row.append(cell);
+    const returns = days.length < 3 ? 'Pending' : number(g.returns);
+    for (const value of [number(g.plays),number(g.finishes),pct(g.completion),returns,pct(g.retention)]) {
+      row.append(node('td',value));
+    }
+    by('ranking').append(row);
+  }
+  by('external').textContent = 'Echo Tide · '+sum('echo')+' launch clicks. Gameplay takes place on another site.';
+  for (const [id,name] of Object.entries(labs)) {
+    const row = node('tr','');
+    row.append(node('td',name),node('td',sum(id)),node('td',sum(id+'Quick')));
+    by('labRows').append(row);
+  }
+}
 
 function chart(days) {
   const target = by('chart');
@@ -21,7 +64,7 @@ function chart(days) {
     const empty = node('div','');
     empty.className = 'empty';
     empty.append(node('strong','No shared plays yet'),
-      node('p','Activity will appear here when someone who has opted in answers the first question.'));
+      node('p','Activity will appear here when someone who has opted in plays.'));
     target.append(empty);
     return;
   }
@@ -60,7 +103,11 @@ function chart(days) {
 }
 
 function render() {
+  const game = by('game').value, all = game === 'all';
   const days = selection(), totals = summary(days);
+  by('heading').textContent = all ? 'All games' : games[game];
+  by('dailyUnit').textContent = by('units').textContent = all ? 'Player-days' : 'Players';
+  comparison(period(), all);
   const first = days.at(-1).day, last = days[0].day;
   by('range').textContent = (first === last ? short(last) : short(first)+' – '+short(last)) +
     ', '+last.slice(0,4)+' · UTC · Opted-in browsers';
@@ -70,13 +117,17 @@ function render() {
     return el;
   };
   by('cards').replaceChildren(
-    card('Player-days',number(totals.plays), number(days[0].players)+(days[0].players===1?' player today':' players today')),
+    card('Player-days',number(totals.plays), number(days[0].players)+' today'+(all ? ' across games' : '')),
     card('Finishes',number(totals.finishes),totals.completion === null ? 'No completion rate yet' : pct(totals.completion)+' completion'),
     card('Next-day returns',totals.eligible ? number(totals.returns) : '—',
       totals.eligible ? pct(totals.retention)+' of '+number(totals.eligible)+' eligible player-days' : 'No eligible player-days yet')
   );
   chart(days);
-  by('note').textContent = 'Returns appear on the original play date once the next UTC day ends.';
+  const single = ['claim','photo'].includes(game) ? 'One answer counts as both a play and a finish. ' : '';
+  const raw = Object.hasOwn(report.days[0].events,game) ? eventTotal(period(),game)+
+    (single ? ' daily views and ' : ' starts and ')+eventTotal(period(),game+'Done')+
+    (single ? ' answers. ' : ' finishes including repeat attempts. ') : '';
+  by('note').textContent = raw+single+'Returns appear on the original play date once the next UTC day ends.';
   by('rows').replaceChildren(...days.map((d,i)=>{
     const tr = node('tr','');
     const pending = d.next_day_returns === null;
@@ -99,7 +150,8 @@ function lock(message='') {
   by('key').value = '';
   by('report').hidden = by('lock').hidden = true;
   by('gate').hidden = false;
-  for (const id of ['cards','rows','status','chart','note','range']) by(id).replaceChildren();
+  for (const id of ['cards','rows','status','chart','note','range','ranking','external','labRows','heading']) by(id).replaceChildren();
+  by('game').value = 'all';
   by('error').textContent = message;
   by('unlock').disabled = by('refresh').disabled = false;
   by('key').focus();
@@ -126,7 +178,7 @@ async function load(candidate) {
     if (!res.ok) throw Error();
     const data = await res.json();
     if (request !== controller) return;
-    if (!validReport(data)) throw Error();
+    if (!validGames(data)) throw Error();
     key = candidate;
     report = data;
     expires = Date.now()+900000;
@@ -160,11 +212,12 @@ by('login').onsubmit = e => {
 by('lock').onclick = () => lock();
 by('refresh').onclick = () => load(key);
 by('period').onchange = render;
-by('export').onclick = () => {
-  const days = selection();
-  const url = URL.createObjectURL(new Blob([csv(days)],{type:'text/csv;charset=utf-8'}));
+by('game').onchange = () => chooseGame(by('game').value);
+by('downloadAll').onclick = by('export').onclick = () => {
+  const days = period(), game = by('game').value;
+  const url = URL.createObjectURL(new Blob([gamesCSV(days,game)],{type:'text/csv;charset=utf-8'}));
   const a = document.createElement('a');
-  a.download = 'play-the-news-'+days.at(-1).day+'-to-'+days[0].day+'.csv';
+  a.download = 'billyloops-'+game+'-'+days.at(-1).day+'-to-'+days[0].day+'.csv';
   a.href = url;
   a.click();
   setTimeout(()=>URL.revokeObjectURL(url),1000);
