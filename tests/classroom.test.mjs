@@ -8,7 +8,8 @@ const lessons = JSON.parse(read('activities.json'));
 const hub = read('index.html');
 
 test('every classroom activity has a question, a supported choice and a separate exit ticket', () => {
-  assert.deepEqual(Object.keys(lessons), ['summary', 'caption', 'poll', 'sound']);
+  assert.deepEqual(Object.keys(lessons), ['summary', 'caption', 'poll', 'sound',
+    'privacy', 'voice', 'sources', 'prompt', 'feed', 'training', 'reward', 'errors']);
   for (const [id, lesson] of Object.entries(lessons)) {
     assert.equal(lesson.options.length, 3);
     assert.equal(new Set(lesson.options).size, 3);
@@ -46,4 +47,21 @@ test('projector keeps voting offline and offers a student-only fallback', () => 
   assert.doesNotMatch(html + script, /teacher-pack\.pdf|-key\.pdf|<form|localStorage|sessionStorage|sendBeacon|https?:\/\//);
   assert.match(script, /fetch\('\/teachers\/activities\.json/);
   assert.equal(script.match(/fetch\(/g)?.length, 1);
+});
+
+test('time filters match the printable lessons and show the same titles in pack order', () => {
+  const cards = [...hub.matchAll(/<article id="([a-z]+)" data-minutes="(\d+)">([\s\S]*?)<\/article>/g)];
+  assert.deepEqual(cards.map(match => match[1]), Object.keys(lessons));
+  for (const [, id, time, card] of cards) {
+    assert.equal(Number(time), lessons[id].minutes);
+    assert.ok(card.includes(lessons[id].title));
+    assert.ok(card.includes(time + ' min'));
+    for (const url of ['present/?activity=' + id, id + '-student.pdf', id + '-key.pdf']) {
+      assert.ok(card.includes('href="/teachers/' + url + '"'));
+    }
+  }
+  assert.deepEqual([...hub.matchAll(/data-time="(.*?)"/g)].map(m => m[1]), ['', '5', '7', '10']);
+  for (const minutes of [5, 7, 10]) {
+    assert.equal(Object.values(lessons).filter(l => l.minutes === minutes).length, 4);
+  }
 });

@@ -51,7 +51,11 @@ class PublicPageTests(unittest.TestCase):
         self.assertEqual([a["href"] for t, a in game.tags if t == "link" and a.get("rel") == "canonical"], [wingman])
         paths = ["real-or-ai", "hallucination-hunter", "practice", "spot-the-scam", "briefing", "play-the-news", "teachers"]
         directories = ["games", "teachers/check-ai-summaries", "teachers/photo-fact-checking",
-                       "teachers/poll-percentages", "teachers/test-ai-captions", "weekly", "parents"]
+                       "teachers/poll-percentages", "teachers/test-ai-captions", "weekly", "parents",
+                       "teachers/ai-prompt-privacy", "teachers/ai-voice-scams", "teachers/check-ai-citations",
+                       "teachers/write-clear-ai-prompts", "teachers/recommendation-algorithms",
+                       "teachers/training-data-shortcuts", "teachers/ai-reward-loopholes",
+                       "teachers/ai-accuracy-and-errors"]
         urls = [HOME + path + "/" for path in paths]
         new_urls = [HOME + path + "/" for path in directories]
         self.assertEqual([n.text for n in sitemap.findall(".//{*}loc")],
@@ -119,7 +123,7 @@ class PublicPageTests(unittest.TestCase):
         for _ in range(2):
             reachable.update(set().union(*(links[url] for url in reachable)) & set(urls))
         self.assertEqual(set(urls), reachable)
-        for directory, kind, count in [("games/", "VideoGame", 8), ("teachers/", "LearningResource", 4)]:
+        for directory, kind, count in [("games/", "VideoGame", 8), ("teachers/", "LearningResource", 12)]:
             hub = HOME + directory
             parts = entities[hub]["hasPart"]
             self.assertEqual(len({part["url"] for part in parts}), count)
