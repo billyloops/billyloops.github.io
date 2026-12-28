@@ -1,4 +1,4 @@
-import { missions, labs, stages, channels, bundleTotals, loopholeTotals, comparisonTotals, dailyTotals, summarize } from './engagement-schema.js?v=thirty1';
+import { missions, labs, stages, channels, bundleTotals, loopholeTotals, comparisonTotals, dailyTotals, arcadeTotals, summarize } from './engagement-schema.js?v=arcade1';
 
 const style = `
 #playStats {color:#f0f5ff;background:radial-gradient(ellipse at 85% 0%,#162857,transparent 42%),#0a101e;
@@ -36,6 +36,9 @@ const style = `
 #playStats .compare .key-result {background:#17334b;color:#93f6dd}
 #playStats .compare .key-result th {padding-left:4px}
 #playStats .daily-table tr>:first-child {width:37%}
+#playStats .arcade-table tr>:first-child {width:39%}
+#playStats .arcade-table thead th:last-child {color:#d3bbff}
+#playStats .arcade-table table {margin-top:10px}
 #playStats .daily-table td {color:#e0eaff}
 #playStats .daily-table .key-result td {color:#94fadd;font-weight:700}
 #playStats .daily-table .right {font-weight:600}
@@ -91,6 +94,28 @@ function renderComparison(count) {
   </section>`;
 }
 
+function renderArcade(count) {
+  const {loophole, prompt} = arcadeTotals(count);
+  const rows = [
+    ['Starts', loophole.start, prompt.start],
+    ['From homepage', loophole.home, prompt.home],
+    ['Finishes', loophole.finish, prompt.finish],
+    ['Retries', loophole.retry, prompt.retry],
+    ['Replay starts', loophole.replay, prompt.replay],
+    ['Prompt copies', '—', prompt.copycozy + prompt.copymovie],
+  ];
+  return `<section class="compare arcade-table" aria-labelledby="arcade-title">
+    <h3 id="arcade-title">Featured challenges</h3>
+    <table aria-labelledby="arcade-title">
+      <thead><tr><th scope="col">Activity</th><th scope="col">Loophole Bot</th><th scope="col">Fix the Prompt</th></tr></thead>
+      <tbody>${rows.map(([label, bot, room]) =>
+        `<tr${label==='Finishes'?' class="key-result"':''}><th scope="row">${label}</th><td>${bot}</td><td>${room}</td></tr>`).join('')}</tbody>
+    </table>
+    <p>Prompts copied · Cozy room ${prompt.copycozy} · Movie night ${prompt.copymovie}</p>
+    <p>Your first answer starts a round. Solve the last puzzle to finish. A retry is another attempt after a miss. Replays count as new starts.</p>
+  </section>`;
+}
+
 export function renderStats(days, layout, section) {
   const total = summarize(days, layout);
   const quantity = (n, label) => n+' '+label+(n===1?'':'s');
@@ -108,7 +133,7 @@ export function renderStats(days, layout, section) {
   const bundle = bundleTotals(total);
   const first = section === 'daily' ? renderDaily(total) + renderComparison(total)
     : renderComparison(total) + renderDaily(total);
-  return `${first}<section aria-label="AI Games Bundle">
+  return `${first}${renderArcade(total)}<section aria-label="AI Games Bundle">
     <div class="line"><b>AI Games Bundle</b><span class="right">${quantity(bundle.total,'click')}</span></div>
     ${row('From Loophole Bot',bundle.loophole)}
     ${row('From Neural Racing',bundle.racing)}
@@ -117,7 +142,9 @@ export function renderStats(days, layout, section) {
     <section aria-label="Loophole Bot activity">
     <div class="line"><b>Loophole Bot</b><span class="caps">Game &amp; lesson</span></div>
     <div class="tiles">${figure(bot.plays,'Full game starts')}${figure(bot.tutorialCompletions,'Tutorial finishes')}${figure(bot.downloadRequests,'Download clicks')}${figure(bot.classfulClicks,'Classful clicks')}</div>
-    ${row('Tutorial starts',bot.tutorialStarts)}${row('PDF open clicks',bot.pdfOpens)}
+    ${row('Tutorial starts',bot.tutorialStarts)}
+    ${row('From the featured challenge',total('launch/loophole'))}
+    ${row('PDF open clicks',bot.pdfOpens)}
     <details><summary>Where Classful clicks came from</summary>
       ${row('Homepage',bot.sources.home)}${row('Inside the game',bot.sources.game)}${row('Lesson preview',bot.sources.lesson)}
     </details>
@@ -154,6 +181,7 @@ export function openStats(counter, section) {
     const {days, setting, collector, temporary} = counter.snapshot();
     get('[data-body]').innerHTML = renderStats(days, get('select').value, section);
     if (section === 'daily') get('[data-featured]').replaceChildren(get('[data-body] .daily-table'));
+    if (section === 'arcade') get('[data-featured]').replaceChildren(get('[data-body] .arcade-table'));
     const opt = setting==='local' || setting==='share';
     const controls = get('[data-controls]');
     controls.innerHTML = setting==='blocked' ? '<p>Stats paused by your browser privacy settings.</p>' :
@@ -162,7 +190,7 @@ export function openStats(counter, section) {
       No drawings, prompts, point scores or player IDs.</p>` +
       (collector && opt && !temporary ?
         `<label><input type="checkbox" data-out ${setting==='share'?'checked':''}>Contribute future actions to site totals</label>
-        <p>Sharing applies across Billy Loops. It sends the activity, action and screen width group to <span></span>. We count when you see a challenge, answer it or try an evidence check. Your choices stay here. This browser remembers the first finish date to report a return on another day within a week. Earlier actions stay here.</p>
+        <p>Sharing applies across Billy Loops. It sends the activity, action and screen width group to <span></span>. This includes featured game starts from the homepage, retries, finishes, replays and which prompt was copied. Your choices and prompt text stay here. This browser remembers the first finish date to report a return on another day within a week. Earlier actions stay here.</p>
         <details><summary>How site totals work</summary><p>A return sends the number of UTC days since that first finish. Loophole Bot sends the coaching version, start, flag, first try right or wrong, eventual solve and replay for your first round. No answer text is sent. Cloudflare receives your IP address as part of the request. Billy Loops keeps daily totals for 30 days. Turning sharing off stops future contributions.</p></details>` :
         '<p>These stats stay on this device.</p>');
     if (get('[data-out]')) controls.querySelector('span').textContent = new URL(collector).hostname;

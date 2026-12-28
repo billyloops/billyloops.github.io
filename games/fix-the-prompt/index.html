@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b0e20">
+  <link rel="canonical" href="https://billyloops.com/games/fix-the-prompt/">
+  <meta property="og:url" content="https://billyloops.com/games/fix-the-prompt/">
+  <meta property="og:title" content="Fix the Prompt · Living Room | Billy Loops">
+  <meta property="og:image" content="https://billyloops.com/games/fix-the-prompt/cozy.webp">
+  <title>Fix the Prompt · Living Room | Billy Loops</title>
+  <meta name="description" content="Can you give Billy’s living room a cozy makeover without remodeling it? Compare the photos, fix the AI prompt and try a movie-night remix.">
+  <link rel="icon" href="../../assets/loop-icon.svg">
+  <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="room.css?v=arcade1">
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+    <symbol id="spark" viewBox="0 0 24 24"><path d="M12 1c-1.2 7.7-3.1 9.9-11 11 7.9 1.1 9.8 3.3 11 11 1.2-7.7 3.1-9.9 11-11C15.1 10.9 13.2 8.7 12 1Z" stroke="none" fill="currentColor"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="sound" viewBox="0 0 24 24"><path d="M11 4 5.5 9H2v6h3.5l5.5 5zM15 8.5q3.6 3.5 0 7M18 5q7 7 0 14"/></symbol>
+    <symbol id="quiet" viewBox="0 0 24 24"><path d="M11 4 5.5 9H2v6h3.5l5.5 5zM16 9l6 6m0-6-6 6"/></symbol>
+    <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3"/><path d="M9 9a3.05 3.05 0 0 1 6 .7c0 2.3-3 2.4-3 4.1m0 3h.01"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="again" viewBox="0 0 24 24"><path d="M3.7 5v5h5m-4.8 0A8.45 8.45 0 1 1 4 15"/></symbol>
+    <symbol id="sofa" viewBox="0 0 24 24"><path d="M4.5 10V7A2.5 2.5 0 0 1 7 4.5h10A2.5 2.5 0 0 1 19.5 7v3M6 14h12v-2a2 2 0 1 1 4 0v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-4a2 2 0 1 1 4 0Zm-1 4v2m14-2v2M12 5v6"/></symbol>
+    <symbol id="plant" viewBox="0 0 24 24"><path d="M12 15v-4q0-8 9-8 0 8-9 8Zm0 2q0-10-9-10 0 8 8.5 7M7 16h10l-1 6H8z"/></symbol>
+    <symbol id="window" viewBox="0 0 24 24"><path d="M4 20V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v15m-8-17v17M4 11h16M2 21h20"/></symbol>
+    <symbol id="rug" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="1.5"/><path d="M4 8H1m3 4H1m3 4H1m22-8h-3m3 4h-3m3 4h-3M8 12l4-3.5 4 3.5-4 3.5z"/></symbol>
+    <symbol id="compare" viewBox="0 0 24 24"><path d="M12 2v20m-4-17H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h4M16 5h4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-4"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V4a1 1 0 0 1 1-1h5m6 0h5a1 1 0 0 1 1 1v5m0 6v5a1 1 0 0 1-1 1h-5m-6 0H4a1 1 0 0 1-1-1v-5"/></symbol>
+    <symbol id="bulb" viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9ZM10 21h4M12 17v-6l-2-2m2 2 2-2"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 4v3"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="9" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M21 14A9.2 9.2 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap nav">
+      <a class="home-games" href="../../#featured-game" aria-label="Back to Billy Loops featured challenges"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10h-6v-7H9v7H3z"/></svg><img class="logo" src="../../assets/billy-loops.svg" alt="Billy Loops" width="155" height="27"></a>
+      <span class="scene-name"><svg><use href="#sofa"/></svg> Living room challenge</span>
+      <div class="tools">
+        <button id="gameStats" class="icon-button" aria-haspopup="dialog" aria-label="Play stats and privacy" title="Play stats and privacy"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 20v-7m7 7V4m7 16V9"/></svg></button>
+        <button id="audio" class="icon-button" aria-label="Sound effects" aria-pressed="false" title="Sound effects"><svg><use href="#quiet"/></svg></button>
+        <button id="info" aria-haspopup="dialog" aria-label="How to play"><svg><use href="#help"/></svg><span>How to play</span></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="mast">
+      <h1>Fix the <span>Prompt<svg class="swash" aria-hidden="true" viewBox="0 0 200 15" preserveAspectRatio="none"><path fill="currentColor" stroke="none" d="M1 11Q80-7 195 6l4 3Q110 3 8 15Z"/></svg></span><svg class="rays" viewBox="0 0 39 41" aria-hidden="true"><path d="m5 16 4-13m6 19L30 9m-10 23 15-2"/></svg></h1>
+      <ol id="progress" aria-label="Your progress"></ol>
+    </div>
+    <div class="game">
+      <section class="gallery" aria-label="Room photos">
+        <div id="compare-panel">
+          <div class="photo" id="photo">
+            <img id="right" width="1152" height="864" fetchpriority="high" alt="Original living room. A gray sofa sits against a plain wall with one window on the right." src="../../assets/before-after/before-living-room.webp">
+            <img id="left" width="1152" height="864" fetchpriority="high" alt="AI edit with plants, a rug, a sofa and new windows on the left." src="../../assets/before-after/after-living-room.webp">
+            <div class="tags" aria-hidden="true">
+              <span class="tag new"><svg><use href="#spark"/></svg><span id="new-tag">AI edit</span></span>
+              <span class="tag ref" id="ref-tag">Original</span>
+            </div>
+            <div class="split" aria-hidden="true"><div class="grip"><svg viewBox="0 0 32 24"><path d="m11 6-6 6 6 6m10-12 6 6-6 6"/></svg></div></div>
+            <span class="drag-label" aria-hidden="true">Drag to compare</span>
+            <input type="range" aria-label="Compare room photos" aria-describedby="slider-help" id="slide" min="0" max="100" value="53">
+          </div>
+          <div class="controls">
+            <div class="switch" role="group" aria-label="Choose photo view">
+              <button data-view="100">AI edit</button>
+              <button data-view="50" aria-pressed="true"><svg><use href="#compare"/></svg>Compare</button>
+              <button data-view="0">Original</button>
+            </div>
+            <button class="icon-button" id="zoom" aria-label="Enlarge photos" aria-haspopup="dialog" title="Enlarge photos"><svg><use href="#expand"/></svg></button>
+          </div>
+          <span class="sr" id="slider-help">Slide right for the new image or left for the earlier one. Use the buttons below to see either image in full.</span>
+        </div>
+      </section>
+      <section class="play" id="play" aria-label="Challenge with Billy">
+        <div class="guide">
+          <div class="portrait"><img id="billy" width="309" height="360" src="../../assets/character/curious.webp" alt="Billy"><svg><use href="#spark"/></svg><svg><use href="#spark"/></svg></div>
+          <div class="bubble"><strong id="speaker">Billy</strong><p id="speech"></p></div>
+        </div>
+        <div id="challenge"></div>
+        <div id="contribute" hidden>
+          <label><input type="checkbox" id="contributeCheck">Share future play stats</label>
+          <button type="button" id="privacy" aria-haspopup="dialog">Details</button>
+        </div>
+        <div class="sr" id="announce" role="status" aria-live="polite" aria-atomic="true"></div>
+        <noscript>Turn on JavaScript to compare the images and play with Billy.</noscript>
+      </section>
+    </div>
+  </main>
+  <dialog id="fullscreen" aria-label="Enlarged photos"><div class="dialog-top"><strong>Room comparison</strong><button class="icon-button" aria-label="Close enlarged photos" data-close autofocus><svg><use href="#close"/></svg></button></div></dialog>
+  <dialog id="instructions" aria-labelledby="directions">
+    <div class="dialog-top"><h2 id="directions">How to play</h2><button class="icon-button" aria-label="Close instructions" data-close autofocus><svg><use href="#close"/></svg></button></div>
+    <ol class="how">
+      <li><strong>Spot it</strong><p>Drag the divider or tap a photo label below the image. Find the edit that changed Billy’s rental.</p></li>
+      <li><strong>Fix it</strong><p>Choose an instruction that protects the room. Billy will help if you miss.</p></li>
+      <li><strong>Remix</strong><p>Build a new prompt for movie night. Finish to copy both prompts for your own photos.</p></li>
+    </ol>
+    <p class="note">Try as often as you like. These are prepared examples. No photos or prompts are uploaded. Real AI edits can vary.</p>
+    <button class="primary" data-close>Got it</button>
+    <button class="subtle" id="restart"><svg><use href="#again"/></svg>Restart challenge</button>
+  </dialog>
+  <script type="module" src="room.js?v=arcade1"></script>
+</body>
+</html>

@@ -1,5 +1,5 @@
-import { dailyTracker } from './daily-stats.js?v=thirty1';
-import { encode, validCode, shareableCode } from './engagement-schema.js?v=thirty1';
+import { dailyTracker } from './daily-stats.js?v=arcade1';
+import { encode, validCode, shareableCode } from './engagement-schema.js?v=arcade1';
 
 // Keep blank for a local-only build. Only the operator can configure a collector.
 const COLLECTOR = globalThis.location?.origin === 'https://billyloops.com'
@@ -35,8 +35,24 @@ function endpoint(url) {
   return '';
 }
 
+// A fragment never travels to the collector. Consume it on arrival, so a
+// reload, copied game URL or replay cannot credit a second homepage start.
+function featuredEntry(env) {
+  try {
+    const { pathname, hash, search, origin } = env.location;
+    const game = pathname === '/games/loophole-bot/' ? 'loophole'
+      : pathname === '/games/fix-the-prompt/' ? 'prompt' : null;
+    if (!game || hash !== '#featured' || search) return false;
+    env.history.replaceState(env.history.state, '', pathname);
+    const from = new URL(env.document.referrer);
+    return from.origin === origin && (from.pathname === '/' || from.pathname === '/index.html') && game;
+  } catch { return false; }
+}
+
 export function counter(env, url = COLLECTOR, { autoVisit = true } = {}) {
   const collector = endpoint(url);
+  let fromFeature = featuredEntry(env);
+  let botLaunch = fromFeature === 'loophole';
   const blocked = () => env.navigator.globalPrivacyControl === true ||
     ['1', 'yes'].includes(env.navigator.doNotTrack) || env.doNotTrack === '1';
   let memory = {}, preference = '', temporary = false;
@@ -118,6 +134,14 @@ export function counter(env, url = COLLECTOR, { autoVisit = true } = {}) {
       if(event === 'bottrial' || event === 'daily') return;
       const code = encode(layout(), event, id, detail);
       if (code && event !== 'visit') record(code);
+      if (fromFeature && event === 'arcade' && id === fromFeature && detail === 'start') {
+        fromFeature = false;
+        record(encode(layout(), 'arcade', id, 'home'));
+      }
+      if (botLaunch && event === 'lesson' && id === 'loophole' && detail === 'begin') {
+        botLaunch = false;
+        record(encode(layout(), 'launch', 'loophole'));
+      }
     },
     snapshot() {
       const setting = mode();
@@ -156,7 +180,7 @@ export function initEngagement({localOnly=false, autoVisit=true}={}) {
   return {
     ...counts,
     async open(section) {
-      const { openStats } = await import('./engagement-view.js?v=thirty1');
+      const { openStats } = await import('./engagement-view.js?v=arcade1');
       openStats(counts, section);
     },
   };

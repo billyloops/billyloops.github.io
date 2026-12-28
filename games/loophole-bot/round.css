@@ -253,3 +253,7 @@ footer{flex-wrap:wrap}
 #contribute input{width:18px;height:18px;accent-color:var(--purple);margin:0}
 #contribute button{color:var(--cyan);min-height:44px}
 @media(max-width:380px){#contribute{font-size:13px}}
+
+.home-games{display:inline-flex;align-items:center;color:#b8c8f9;min-height:44px;gap:7px}
+.home-games:focus-visible{outline:3px solid #71f7fb;outline-offset:2px}
+@media(max-width:359px){.home-games img{width:103px}.home-games svg{width:17px}}

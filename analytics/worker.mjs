@@ -1,5 +1,5 @@
 import {bundleTotals, loopholeTotals, dailyTotals, returnOffsets, reportableCode, shareableCode,
-  summarize, lessonTotals, missions, stages, labs, channels} from '../assets/engagement-schema.js';
+  summarize, lessonTotals, missions, stages, labs, channels, arcadeTotals, layouts} from '../assets/engagement-schema.js';
 
 const headers = {
   'Cache-Control':'no-store', 'X-Content-Type-Options':'nosniff',
@@ -37,6 +37,7 @@ function totals(days, width, returnStats) {
   const map = (keys, f) => Object.fromEntries(keys.map(k=>[k,f(k)]));
   return {
     dailyChallenge:{...dailyTotals(count), ...returnStats[width]},
+    arcade:arcadeTotals(count),
     loopholeTrial:trialTotals(count),
     bundle:bundleTotals(count), lesson:lessonTotals(count), loophole:loopholeTotals(count),
     visits:count('visit'), returns:count('visit/return'),
@@ -104,6 +105,9 @@ async function handle(request, env) {
       scope:env.STAGING_DB?'Synthetic test actions only':'Opted-in actions during the last 30 UTC days',
       dailyChallengeByDayUTC:Object.fromEntries(Object.entries(days).map(([day,counts]) =>
         [day,dailyTotals(summarize({counts}))])),
+      arcadeByDayUTC:Object.fromEntries(Object.entries(days).map(([day,counts]) => [
+        day, Object.fromEntries(['all', ...layouts].map(width => [width, arcadeTotals(summarize({counts},width))])),
+      ])),
       loopholeTrialByDayUTC:Object.fromEntries(Object.entries(days).map(([day,counts])=>[day,{
         all:trialTotals(summarize({counts})),
         compact:trialTotals(summarize({counts},'compact')),

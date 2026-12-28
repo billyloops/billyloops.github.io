@@ -1,6 +1,6 @@
 import {drive,train,LENGTH} from '../../assets/racing-engine.js';
 import {trackPainter} from '../../assets/racing-view.js';
-import {initEngagement} from '../../assets/engagement.js?v=thirty1';
+import {initEngagement} from '../../assets/engagement.js?v=arcade1';
 const stats=initEngagement();
 document.getElementById('lessonStats').onclick=()=>stats.open();
 const el=id=>document.getElementById(id);

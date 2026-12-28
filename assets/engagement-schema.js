@@ -58,8 +58,21 @@ export function dailyTotals(count) {
   };
   return {...group(dailyGames), photo:group(['photo']), claim:group(['claim']), daysPlayed:count('daily/day/played')};
 }
+const roundActions = ['start','finish','retry','replay','home'];
+const arcadeActions = {
+  loophole:roundActions,
+  prompt:[...roundActions,'copycozy','copymovie'],
+};
+export function arcadeTotals(count) {
+  return Object.fromEntries(Object.entries(arcadeActions).map(([game, actions]) => [
+    game, Object.fromEntries(actions.map(action => [action, count('arcade/'+game+'/'+action)])),
+  ]));
+}
 const allowed = new Set();
 for (const layout of layouts) {
+  for (const [game, actions] of Object.entries(arcadeActions)) {
+    for (const action of actions) allowed.add([layout,'arcade',game,action].join('/'));
+  }
   for (const game of dailyGames) for (const action of dailySteps) {
     allowed.add([layout,'daily',game,action].join('/'));
   }

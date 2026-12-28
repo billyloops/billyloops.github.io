@@ -1,8 +1,9 @@
-import { initEngagement } from './engagement.js?v=thirty1';
+import { initEngagement } from './engagement.js?v=arcade1';
 import { initMissions, readMission } from './missions.js?v=trial1';
 import { initStudio } from './studio.js?v=perf1';
 import { initEverydayLoop } from './everyday-loop.js?v=thirty1';
 import { initTrustTrail } from './trust-trail.js?v=1';
+import { initFeaturedGame } from './featured-game.js?v=1';
 import { ensureStyles } from './lazy-css.js?v=perf1';
 
 const by = (name) => document.getElementById(name);
@@ -37,6 +38,7 @@ let lab = null,
   archivePromise = null,
   publicSourceFn = null,
   everyday = null,
+  syncFeatured = null,
   toastTime,
   lastLab;
 
@@ -52,6 +54,7 @@ function updateMotionUI() {
   lab?.updateMotion();
   pulse?.updateMotion();
   everyday?.updateMotion();
+  syncFeatured?.();
 }
 
 const stats = initEngagement();
@@ -61,6 +64,20 @@ function openStats() {
   stats.open(by('daily-challenge') ? 'daily' : undefined);
 }
 by('prefStats').onclick = openStats;
+by('gameStats')?.addEventListener('click', () => stats.open('arcade'));
+const roomSlider = by('room-split');
+function updateRoomPreview() {
+  const [edit, original] = roomSlider.parentElement.querySelectorAll('.room-tags span');
+  edit.hidden = roomSlider.value < 28;
+  original.hidden = roomSlider.value > 72;
+  roomSlider.parentElement.style.setProperty('--split', roomSlider.value + '%');
+  roomSlider.setAttribute('aria-valuetext', roomSlider.value + '% AI edit');
+}
+if (roomSlider) {
+  updateRoomPreview();
+  roomSlider.addEventListener('input', updateRoomPreview);
+  window.addEventListener('pageshow', updateRoomPreview);
+}
 
 function ensureLab() {
   if (lab) return Promise.resolve(lab);
@@ -277,6 +294,7 @@ everyday = initEverydayLoop({
   notify: showToast,
 });
 
+syncFeatured = initFeaturedGame(motionAllowed);
 initTrustTrail();
 
 by('supportLesson')?.addEventListener('click', () => by('supportModal').close());

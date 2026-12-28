@@ -114,3 +114,26 @@ A blank percentage indicates no denominator or a numerator above its base. Check
 2. After release approval, verify the Billy Loops Worker and D1 binding in the dedicated profile. Apply the two additive study views from schema.sql, verify both rows, and deploy the matching collector before merging the game page. Preserve existing bindings, access controls, scheduled cleanup and disabled request logging.
 3. Verify both preview modes and the main arcade entry. On the live site, confirm the privacy default, then review the first genuine opt-in counts in the private report. A click alone does not verify ingestion.
 4. To pause the experiment without stopping existing reports, roll the game back to the previous revision first. The added views can remain. Preserve historical counters and review the Worker separately.
+
+## Featured homepage challenge
+
+For dates after the homepage feature ships, `owner_daily.bot_launches` counts the first prediction per visit from the featured card or its trailer. The shared counter recognizes a same-origin homepage referrer and the temporary `#featured` fragment, which it clears on game entry. Opening the game, watching, restarting and replaying do not add another launch. These launches are also tutorial starts, so do not add the two totals. They count starts, not unique players. Referrer restrictions and optional sharing can lower the reported count.
+
+The existing `launch/loophole` event uses the ordinary compact/wide layout groups. It includes no trial arm or referrer. Keep this count separate from the one-round `bottrial` comparison. Preview counts stay in local play stats.
+
+## Comparing the two homepage games
+
+The private preview keeps counts in the current browser. Keep preview activity separate from visitor data. After release approval, apply the additive view and update the collector before enabling the new homepage. The collector accepts only fixed codes of the form `<layout>/arcade/<game>/<action>` for `compact` and `wide`. It receives no prompt text, images, clipboard contents, player names or URLs.
+
+| Action | What counts |
+| --- | --- |
+| `start` | First prediction in a Loophole Bot round or first answer in a Fix the Prompt round |
+| `finish` | Solving the final puzzle |
+| `retry` | Another attempt after a wrong choice |
+| `replay` | First answer or prediction in a fresh round after solving the previous one |
+| `home` | First start after following a direct homepage feature link |
+| `copycozy`, `copymovie` | Successful clipboard writes for the respective Fix the Prompt result |
+
+Read `all.arcade`, `compact.arcade` or `wide.arcade` in the authenticated report for 30 UTC days of opted-in action totals. Each has a `loophole` and a `prompt` group. The daily breakdown is `arcadeByDayUTC[day][layout]`, including `all`. In Studio, `SELECT * FROM arcade_daily ORDER BY day DESC, layout, game` includes days without activity. Copy columns for Loophole Bot are null.
+
+These totals measure actions and cannot identify unique players. Home starts and replays already count toward starts. Keep these figures separate from legacy launches, tutorial milestones and the `bottrial` comparison. A player can finish on a different day or layout from the one where they started.
