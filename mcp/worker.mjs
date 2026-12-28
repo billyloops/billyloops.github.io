@@ -247,16 +247,23 @@ export async function runTool(name, args = {}, fetcher = null) {
   }
 
   if (name === 'get_frontier_models') {
-    const models = await fetchFeed('frontier_models.json', fetcher);
-    const labs = Array.isArray(models?.labs) ? models.labs : [];
+    const data = await fetchFeed('frontier_models.json', fetcher);
+    const rows = Array.isArray(data?.models) ? data.models : Array.isArray(data?.labs) ? data.labs : [];
     return {
-      edition_date: models?.edition_date || models?.updated_at || '',
-      summary: models?.summary || '',
-      labs: labs.map((lab) => ({
+      edition_date: data?.edition_date || data?.updated_at || '',
+      updated_at: data?.updated_at || '',
+      count: rows.length,
+      labs: rows.map((lab) => ({
         lab: lab.lab || lab.name || '',
-        flagship_model: lab.flagship_model || lab.model || '',
-        release_date: lab.release_date || '',
-        plain_english: lab.plain_english || lab.summary || '',
+        family: lab.family || '',
+        flagship: lab.flagship || lab.flagship_model || lab.model || '',
+        tier: lab.tier || '',
+        status: lab.status || '',
+        headline: lab.headline || '',
+        summary: lab.summary || lab.plain_english || '',
+        why_it_matters: lab.why_it_matters || '',
+        verified_receipt: lab.verified_receipt || '',
+        published_date: lab.published_date || lab.release_date || '',
         source_url: sanitizePublicUrl(lab.source_url),
       })),
       hub_url: `${SITE_ORIGIN}/pulse/`,

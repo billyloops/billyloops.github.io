@@ -75,13 +75,16 @@ const MOCK_FEEDS = {
   },
   'https://billyloops.com/assets/frontier_models.json': {
     edition_date: '2026-12-28',
-    summary: 'Six frontier labs tracked.',
-    labs: [
+    updated_at: '2026-12-28T00:32:48Z',
+    models: [
       {
         lab: 'Example Lab',
-        flagship_model: 'Example-4',
-        release_date: '2026-12-20',
-        plain_english: 'Improved reasoning reliability.',
+        family: 'Example',
+        flagship: 'Example-4',
+        tier: 'closed',
+        headline: 'Example Lab releases Example-4',
+        summary: 'Improved reasoning reliability.',
+        published_date: '2026-12-20',
         source_url: 'https://example.org/model-4',
       },
     ],
