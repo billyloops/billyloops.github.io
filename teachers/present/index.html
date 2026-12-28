@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Classroom projector · Billy Loops</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="/assets/base.css?v=ux1">
+  <link rel="stylesheet" href="/teachers/classroom.css?v=1">
+  <link rel="stylesheet" href="/teachers/present/project.css?v=1">
+  <script type="module" src="/teachers/present/project.js?v=1"></script>
+</head>
+<body>
+  <header class="bar">
+    <img src="/assets/billy-loops.svg" alt="Billy Loops" width="142" height="25">
+    <button id="screen" hidden>Full screen</button>
+    <a id="exit" href="/teachers/">Exit activity</a>
+  </header>
+  <main>
+    <div id="loading" role="status">Opening the activity…</div>
+    <noscript><p>Projector mode needs JavaScript. <a href="/teachers/student-pack.pdf">Open the printable student sheets</a>.</p></noscript>
+    <div id="activity" hidden>
+      <div class="progress"><span class="tag" id="stage"></span><span id="count"></span></div>
+      <h1 id="title" tabindex="-1"></h1>
+      <div id="content"></div>
+    </div>
+  </main>
+  <nav id="controls" class="bar" aria-label="Presentation controls" hidden>
+    <div class="timer">
+      <span id="time" role="timer" aria-label="Time left">1:00</span>
+      <button id="start">Start timer</button>
+      <button id="reset" aria-label="Reset timer" title="Reset timer">↺</button>
+      <span id="done" role="status"></span>
+    </div>
+    <div class="move">
+      <button id="back" class="secondary">Back</button>
+      <button id="next" class="primary"></button>
+    </div>
+  </nav>
+</body>
+</html>

@@ -2,6 +2,12 @@
 
 **By default** — Open **Stats** next to the challenge streak, use **Menu & settings → Play stats & privacy** or search for “stats” in the command palette. The dashboard and JSON export cover the current browser only. Analytics requests require a separate opt-in on billyloops.com. No account or external service is required.
 
+## Weekly summary on this device
+
+The daily Stats panel starts with the seven local dates ending today. The browser keeps a seven-day window in the existing daily stats record and drops older rows on the next daily write. Each row can hold photo and claim completion flags and one follow-up skill with a solo, guided or missed outcome. Only exact local records are counted. The calendar never estimates a player’s history from UTC counts or the streak.
+
+This summary spans all screen sizes. The width filter applies to the 30-day tables below. The weekly data is included in local JSON exports. No skill or follow-up result is sent to the site collector. Privacy signals and local opt-out pause the summary. Clearing stats removes the week and leaves the streak and pending follow-ups intact. Clearing follow-ups removes their weekly results and keeps the daily game counts.
+
 ## Daily challenges
 
 Open **Cloudflare → D1 → billyloops-counts → Studio** with the Billy Loops account. Run the first query for the rolling 30-day report. The second shows daily numbers for the photo and claim games.

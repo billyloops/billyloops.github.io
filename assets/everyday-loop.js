@@ -1,5 +1,5 @@
-import { FOLLOW_KEY, followUps, followUpCase, skillFor } from './follow-ups.js?v=return1';
-import { findRound, roundKey, roundPath, showEvidence, roundQuestion, roundExplanation, revealDistance } from './rounds.js?v=return1';
+import { FOLLOW_KEY, followUps, followUpCase, skillFor } from './follow-ups.js?v=week1';
+import { findRound, roundKey, roundPath, createEvidenceCheck, showEvidence, roundQuestion, roundExplanation, revealDistance } from './rounds.js?v=return1';
 import { copyText } from './clipboard.js';
 import { requestPlayback, releasePlayback } from './playback.js';
 
@@ -1830,7 +1830,20 @@ function hydrateLazyMedia(panel) {
 export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose = () => {} }) {
   const by = id => document.getElementById(id);
   if (!by('daily-challenge')) return;
-  by('dailyStats')?.addEventListener('click', () => stats?.open('daily'));
+  function openWeek() {
+    stats?.open('daily', () => ({
+      streak:effectiveStreakCount(streakState),
+      followUp:reviews?.status().due ? () => followJump.click() : null,
+      practiceLink(skill) {
+        const pool = [challengePack?.challenges, challengePack?.additional_photos].filter(Array.isArray).flat();
+        const match = pool.find(q => (isPlayableQuiz(q) || (q?.type === 'real_or_ai' && hasBothRealPhotos(q))) &&
+          skillFor(createEvidenceCheck(q).source) === skill);
+        return match ? roundPath(match) + '&practice=1' : '/practice/';
+      },
+    }));
+  }
+  by('dailyStats')?.addEventListener('click', openWeek);
+  by('weekStats')?.addEventListener('click', openWeek);
   const comparePhotos = by('comparePhotos');
   comparePhotos?.addEventListener('click', () => {
     const expanded = by('challengePhotos').classList.toggle('is-expanded');
@@ -1957,6 +1970,7 @@ export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose
     const finished = enabled && streakState.lastDate === renderedDay;
     tomorrow.hidden = !finished || !by('tomorrowTitle').textContent;
     const status = reviews?.status();
+    if (by('weekStats')) by('weekStats').hidden = !finished && !status?.reviewed;
     const visible = enabled && !follow.hidden;
     followJump.hidden = back.hidden = !visible;
     by('followPrivacy').hidden = !status?.saved;
@@ -1981,8 +1995,16 @@ export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose
       const example = followUpCase(current);
       showEvidence(follow, example, (feedback, answer) => {
         if (refreshCalendar() || current !== activeReview) return;
-        if (!answer.hint) {
-          reviews.complete(current);
+        if (answer.hint) {
+          reviews.markHint(current);
+        } else {
+          // A page reload or another tab must not turn a hint into a solo win.
+          const assisted = !answer.first || reviews.status().due?.hinted;
+          if (answer.right && assisted) feedback.querySelector('strong').textContent = 'You used the clue and got it!';
+          if (reviews.complete(current)) {
+            const outcome = !answer.right ? 'miss' : assisted ? 'guided' : 'solo';
+            stats?.noteReview?.(current.skill, outcome, renderedDay);
+          }
           followJump.firstChild.textContent = 'View your follow-up ';
           const skill = document.createElement('small');
           skill.textContent = 'Skill practiced · ' + example.label;
@@ -2025,6 +2047,7 @@ export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose
       notice.textContent = 'Could not clear follow-ups. Check your browser storage settings.';
       return;
     }
+    stats?.clearReviews?.();
     loadReview();
     nextRound.hidden = false;
     notice.textContent = 'Follow-ups cleared. Your streak is unchanged.';
