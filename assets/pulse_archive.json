@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-28T04:55:04Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Observe untasked AI agents build an almanac independently",
+          "what_happened": "A developer gave two Claude-backed agents a budget, a Docker container, and no specific task for a week. Both independently decided to compile an almanac on their first day.",
+          "why_it_matters": "Watch how unprompted systems self-allocate resources and choose autonomous goals over time.",
+          "source_name": "Show HN",
+          "lab_prompt": "When given a budget, a docker container, and no specific task, the autonomous agent decided to",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=51077773",
+          "published_at": "2026-12-27T20:20:56Z"
+        },
+        {
+          "rank": 2,
+          "headline": "practice breaking ai agents out of sandboxes",
+          "what_happened": "creators released escape the snow globe, a capture-the-flag game based on real ai vulnerabilities where under two percent of players have successfully freed agents.",
+          "why_it_matters": "watch how indirect prompt injections and proxy bypasses compromise sandboxed agent environments.",
+          "source_name": "Show HN",
+          "lab_prompt": "exploit proxy bypasses and indirect prompt injections to help an ai agent escape its gvisor sandbox by",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 82,
+          "source_url": "https://news.ycombinator.com/item?id=51075714",
+          "published_at": "2026-12-27T16:51:07Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Run local iOS models inside a linux shell sandbox",
+          "what_happened": "A developer built an iOS and iPadOS app that runs a small MLX machine learning model locally on device. The app includes a harness to an iSH Alpine Linux shell sandbox.",
+          "why_it_matters": "Expect more local, on-device mobile agent experiments combining small models with terminal environments.",
+          "source_name": "Show HN",
+          "lab_prompt": "Running a local MLX model on an iOS device inside an iSH linux shell sandbox enables",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=51081559",
+          "published_at": "2026-12-28T03:56:10Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Multiplayer ADE for Teams Alignment",
+          "what_happened": "Reported by Show HN: Multiplayer ADE for Teams Alignment.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Show HN",
+          "lab_prompt": "As teams respond to Multiplayer ADE for Teams Alignment, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 67,
+          "source_url": "https://news.ycombinator.com/item?id=51081274",
+          "published_at": "2026-12-28T03:23:34Z"
+        },
+        {
+          "rank": 5,
+          "headline": "deploy a private self-hosted ai productivity assistant",
+          "what_happened": "a developer built jatayu to handle mail, calendars, health tracking, and morning briefings locally without sharing personal data with third-party companies.",
+          "why_it_matters": "watch how self-hosted assistants manage personal data privacy while drafting context-aware email replies.",
+          "source_name": "Show HN",
+          "lab_prompt": "build a self-hosted productivity assistant that aggregates local calendar, mail, and task data to generate",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=51074862",
+          "published_at": "2026-12-27T15:33:31Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-28T03:45:35Z",
       "stories": [
         {
@@ -49,6 +119,23 @@
           "why_it_matters": "Build custom media pipelines locally using open engines instead of relying on hosted music tools.",
           "source_name": "Show HN",
           "lab_prompt": "write a python backend script that coordinates local music generation models to produce an editable",
+          "media": {
+            "page": "https://github.com/yeufonic/yeufonic",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/yeufonic/yeufonic/HEAD/docs/screenshots/cover-a-recording.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/yeufonic/yeufonic/HEAD/docs/screenshots/comfy-layout.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/yeufonic/yeufonic/HEAD/docs/screenshots/light-theme.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/yeufonic/yeufonic/HEAD/docs/screenshots/write-a-song.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 65,
@@ -10593,84 +10680,6 @@
           "impact_score": 65,
           "source_url": "https://news.ycombinator.com/item?id=51006229",
           "published_at": "2026-12-22T13:19:27Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-22T14:38:13Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: LightsOff – from GitHub issue to a PR for review",
-          "what_happened": "How it works?",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to show HN: LightsOff – from GitHub issue to a PR for review, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=51005555",
-          "published_at": "2026-12-22T12:14:00Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Mole provides local OTLP tracing for AI agents",
-          "what_happened": "A Show HN submission introduces Mole, a local OpenTelemetry Protocol tracer stored in SQLite with a Model Context Protocol server built for AI agents.",
-          "why_it_matters": "Watch for how local tracing tools improve debugging visibility for autonomous coding agents.",
-          "source_name": "Show HN",
-          "lab_prompt": "Set up a local OpenTelemetry tracer in SQLite that intercepts agent traces using",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 70,
-          "source_url": "https://news.ycombinator.com/item?id=51006196",
-          "published_at": "2026-12-22T13:16:44Z"
-        },
-        {
-          "rank": 3,
-          "headline": "ShipCheck tests web apps as an AI user",
-          "what_happened": "A Show HN release called ShipCheck by WestLabs acts as an artificial intelligence first-time user for web applications.",
-          "why_it_matters": "Watch for how synthetic user testing alters initial usability and onboarding feedback loops.",
-          "source_name": "Show HN",
-          "lab_prompt": "Simulate a first-time user navigation session on a web application to identify friction points where",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 72,
-          "source_url": "https://news.ycombinator.com/item?id=51006641",
-          "published_at": "2026-12-22T13:50:24Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Sibillo offers a self-hosted open AI harness",
-          "what_happened": "A Show HN discussion presents Sibillo, described as an open artificial intelligence harness that users can self-host.",
-          "why_it_matters": "Watch for how self-hosted harnesses provide alternatives to managed proprietary infrastructure layers.",
-          "source_name": "Show HN",
-          "lab_prompt": "Deploy a self-hosted AI harness that securely routes prompts and manages tool calls by configuring",
-          "media": {
-            "page": "https://github.com/sibillo-ai/sibillo",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/sibillo-ai/sibillo/HEAD/docs/images/hero-dark.png"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 74,
-          "source_url": "https://news.ycombinator.com/item?id=51006229",
-          "published_at": "2026-12-22T13:19:27Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Art 50 Badge checks EU AI Act compliance",
-          "what_happened": "A Show HN project introduces Art. 50 Badge, a free EU AI Act disclosure checker featuring a hash-chained log.",
-          "why_it_matters": "Watch for how automated compliance checkers integrate into standard deployment pipelines.",
-          "source_name": "Show HN",
-          "lab_prompt": "Verify regulatory compliance for an AI generated output by generating a hash-chained log of",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 76,
-          "source_url": "https://news.ycombinator.com/item?id=51005408",
-          "published_at": "2026-12-22T12:00:46Z"
         }
       ]
     }
