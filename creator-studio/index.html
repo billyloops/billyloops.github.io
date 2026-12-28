@@ -1,0 +1,1420 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#060b1d"><title>AI Creator Studio · Billy Loops</title><link rel="icon" href="assets/loop-icon.svg"><link rel="preload" href="sky.webp" as="image"><style>@font-face{font-family:Inter;src:url(assets/fonts/inter-latin.woff2);font-weight:100 900;font-display:swap}
+*{box-sizing:border-box} [hidden]{display:none!important}
+:root{color-scheme:dark;--cyan:#55f6ff;--border:#364b78;--muted:#becee9;font:16px Inter,system-ui,sans-serif;background:#05091a;color:#f7faff}
+body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 24% 35%,#11275277,transparent 52%),radial-gradient(ellipse at 90% 70%,#21155650,transparent 50%);padding:env(safe-area-inset-top) 0 calc(20px + env(safe-area-inset-bottom))}
+header,main{width:min(1060px,92%);margin:auto}header{display:flex;align-items:center;gap:22px;padding:22px 0;border-bottom:1px solid #263553}header img{width:193px}header strong{padding-left:22px;border-left:1px solid var(--border);font-size:1.15rem;letter-spacing:-.04em}button,textarea,input{font:inherit;color:inherit}
+button{cursor:pointer;background:#101d39;border:1px solid var(--border);font-weight:720;min-height:44px;border-radius:13px;padding:0 14px;touch-action:manipulation;transition:background .16s,transform .16s}
+button:active{transform:scale(.97)}button:disabled{opacity:.45;cursor:auto}button:hover{border-color:var(--cyan)}
+:focus-visible{outline:3px solid #ffdd65;outline-offset:3px}h1:focus,canvas:focus{outline:none}
+.icon{width:44px;display:grid;place-items:center;padding:0;font-size:1.5rem;margin-left:auto}svg{width:24px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round}
+main{display:grid;grid-template-columns:1fr 1.04fr;gap:7%;align-items:center;padding-top:clamp(22px,6vh,80px)}
+#steps,.actions,.setting,.setting div,.setting span,.hud,.hud span,#speed{display:flex;align-items:center;gap:10px}
+#steps span{height:6px;background:#273a61;border-radius:4px;flex:1}#steps span.on{background:linear-gradient(90deg,#3abfff,#4ef4ee)}
+h1{font-size:clamp(2.6rem,5vw,4rem);letter-spacing:-.065em;line-height:1.04;margin:28px 0;font-weight:850}
+.coach{display:flex;align-items:center;justify-content:center}.coach img{width:47%;align-self:end;filter:drop-shadow(0 8px 26px #3571fc30);mask-image:linear-gradient(black 94%,transparent)}
+#hint{position:relative;background:linear-gradient(135deg,#e6ecff,#a9c4ff);color:#081532;border-radius:24px;padding:20px;font-size:1.25rem;font-weight:720;line-height:1.32;letter-spacing:-.035em;margin-left:11px;flex:1}
+#hint:before{content:"";position:absolute;right:99%;top:44%;border:10px solid transparent;border-right:15px solid #ceddff}
+#work{min-width:0}.art,#arena{position:relative;overflow:hidden;border-radius:22px;border:2px solid #78cafa;box-shadow:0 0 30px #2467fe29;background:#100d3b url(sky.webp) center/cover}
+canvas{display:block;width:100%;image-rendering:pixelated}.art div{position:absolute;inset:0;display:flex;align-items:center;padding:5%;font-size:clamp(2.4rem,4.5vw,3.8rem);font-weight:900;letter-spacing:-.065em;line-height:.95;text-shadow:0 4px 12px #070724;background:linear-gradient(90deg,#040526ce,transparent 65%)}
+#options{display:grid;gap:10px;margin:16px 0}
+.choice,.setting{width:100%;display:flex;align-items:center;background:linear-gradient(110deg,#162543,#0b122a);border:1px solid var(--border);padding:14px;gap:14px;text-align:left;border-radius:16px}
+.choice[aria-pressed=true]{border-color:var(--cyan);box-shadow:inset 0 0 0 1px var(--cyan);background:linear-gradient(115deg,#0d3952,#111c3c)}
+.choice strong{font-size:1.18rem;letter-spacing:-.035em}.choice small{display:block;font-size:.9rem;color:var(--muted);font-weight:500;margin-top:3px}
+.choice em{margin-left:auto;border:2px solid #536991;border-radius:50%;width:25px;height:25px;display:grid;place-items:center;font-style:normal;font-weight:900}
+.choice[aria-pressed=true] em{background:var(--cyan);color:#071834;border:0}
+i{display:inline-block;background:center/contain no-repeat;width:32px;height:32px;image-rendering:pixelated;flex-shrink:0}.star{background-image:url(star.svg)}.rock{background-image:url(rock.svg)}.bot{background-image:url(bot.svg)}
+.primary{width:100%;min-height:56px;font-size:1.18rem;letter-spacing:-.035em;background:linear-gradient(180deg,#216aff,#1046e8);border:1px solid #6499ff;box-shadow:inset 0 2px #ffffff26,0 6px 22px #1647f52e}
+.link{border:none;background:none;color:#c5d8ff;width:100%;font-size:.95rem;margin-top:4px}
+label{display:block;font-weight:720;font-size:1.12rem;margin-bottom:8px}
+textarea,input{width:100%;padding:13px;background:#0b1632;border:1px solid #699af0;border-radius:14px;line-height:1.4;resize:vertical;font-weight:550}
+#detect{color:#84eae8;font-size:.89rem;line-height:1.4;padding:7px 0 4px}#detect.warn{color:#ffcf74}
+.setting{justify-content:space-between;font-weight:660;padding:8px 12px;margin:9px 0}
+.setting div{gap:4px}.setting b{min-width:34px;text-align:center;font-size:1.18rem}.setting button{color:var(--cyan);font-size:1.35rem;padding:0;width:44px}
+#rocks{width:62px;background:#39486a;border-radius:30px;padding:5px}#rocks:after{content:"";display:block;width:32px;height:32px;border-radius:50%;background:white;box-shadow:0 2px 6px #0004}#rocks[aria-checked=true]{background:#00e5ed}#rocks[aria-checked=true]:after{margin-left:auto}
+#speed button{font-size:.9rem;color:var(--muted);width:auto;padding:0 11px}#speed [aria-pressed=true]{background:#234798;color:white;border-color:#65cfff}
+#build{margin-top:6px}#game{touch-action:none;user-select:none;cursor:crosshair}.hud{position:absolute;top:10px;left:10px;right:10px;pointer-events:none;gap:6px}.hud span,.hud button{background:#060a22dc;border-radius:14px;padding:6px 10px;font-weight:800;min-height:42px}.hud span{gap:6px}.hud button{pointer-events:auto;font-size:1.1rem}#lives{color:#ff7197;letter-spacing:3px}
+#overlay{position:absolute;inset:0;background:#04072699;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;gap:12px;padding:22px}#status{font-size:2rem;letter-spacing:-.05em;text-shadow:0 3px 5px black}#message{font-weight:600;line-height:1.4;max-width:270px}#resume{max-width:208px}
+.actions{margin-top:14px}.actions button{min-height:54px;flex:1}#share{flex:.65}
+dialog{width:min(420px,94%);color:white;background:#0c1730;border:1px solid #5474ad;border-radius:22px;padding:22px}dialog::backdrop{background:#01061ccc}form{float:right}dialog h2{margin:4px 0;font-size:1.5rem}dialog p{line-height:1.45;color:#cbdaf4}dialog button:not(.icon){margin-top:10px;width:100%}
+@media(max-width:800px){
+header,main{width:min(92%,470px)}header{position:relative;display:grid;justify-items:center;gap:6px;padding:12px 0;border:0}header strong{padding:0;border:0;font-size:1rem}header img{width:166px}header button{position:absolute;right:0;top:12px}
+main{display:block;padding-top:0}#steps{gap:6px;margin:auto;width:78%}#steps span{height:5px}
+h1{text-align:center;font-size:clamp(2rem,9vw,2.7rem);margin:16px 0 6px}
+.coach{margin:0 auto 10px;max-width:405px}.coach img{width:36%;height:clamp(92px,15svh,142px);object-fit:contain;object-position:bottom}#hint{border-radius:17px;font-size:1.05rem;padding:13px}
+.art div{font-size:clamp(2.1rem,10.5vw,3rem)}
+#options{margin:12px 0;gap:8px}.choice{padding:10px;gap:10px}.choice strong{font-size:1.06rem}.choice small{font-size:.85rem}
+.setting{padding:5px 9px;gap:5px}.setting span{gap:7px}.setting i{width:26px}#speed button{padding:0 8px}
+body[data-step="3"] header strong{display:none}body[data-step="3"] header{padding:18px 0}body[data-step="3"] .coach img{height:clamp(75px,12svh,115px)}
+#arena{max-width: min(100%,max(285px,55svh));margin:auto}
+}
+@media(max-width:355px),(max-height:700px) and (max-width:800px){.coach img{height:84px}#hint{font-size:.96rem;padding:9px}h1{margin:10px auto 4px}.choice{gap:7px;padding:7px}.choice small{font-size:.79rem}.choice em{width:19px;height:19px}.setting{font-size:.92rem}.setting i{display:none}#speed button{padding:0 6px}.primary{min-height:50px}}
+#lab{position:relative;overflow:hidden;border-radius:18px;border:1px solid #6c9de1;margin:12px 0;background:#101536 url(sky.webp) center/cover}
+#lab>span,#lab>b{position:absolute;background:#061332ce;padding:5px 9px;font-size:.82rem;border-radius:10px;left:8px;top:8px;font-weight:700}
+#lab>span{color:var(--cyan)}#lab>b{top:auto;bottom:8px;color:#ffda61}
+#lab.mars,#arena.mars,#lab.aurora,#arena.aurora{background-image:url(worlds.webp);background-position:center top;background-size:100% auto}
+#lab.aurora,#arena.aurora{background-position:center bottom}
+#lab.mars{background-position:center 17%}#lab.aurora{background-position:center 84%}
+#design{display:grid;gap:10px;margin:8px 0 12px}
+.group{display:flex;gap:6px}
+.group button{flex:1;padding:5px 1px;min-width:0;display:grid;gap:4px;justify-items:center;align-content:center;color:#c9d9f2;font-size:.9rem}
+.group button[aria-pressed=true]{border-color:var(--cyan);color:#fff;background:#163653;box-shadow:inset 0 0 0 1px var(--cyan)}
+.group .scene{width:90%;height:28px;border-radius:7px;background:url(sky.webp) center/cover}
+.group .mars{background:url(worlds.webp) center 16%/cover}.group .aurora{background:url(worlds.webp) center 85%/cover}
+.ship{background-image:url(ship.svg)}.alien{background-image:url(alien.svg)}
+.group svg{width:23px;height:23px;stroke:#6deaff}
+#ability{font-size:.82rem;color:var(--cyan);padding:5px}
+#ability[hidden]{display:none}
+body[data-step="2"] main{padding-top:18px}
+body[data-step="2"] h1{margin:15px 0}
+body[data-step="2"] .coach img{max-height:180px;object-fit:contain}
+@media(max-width:800px){
+body[data-step="2"] #story{position:sticky;top:0;z-index:2;background:#080f24;border-radius:16px;padding:6px 0 1px}
+body[data-step="2"] h1{font-size:1.65rem;margin:7px 0 2px}
+body[data-step="2"] main{padding-top:0}
+body[data-step="2"] .coach img{height:79px;width:24%}
+body[data-step="2"] .coach{margin:0}
+body[data-step="2"] #hint{font-size:.97rem;padding:9px 12px}
+#lab{margin:6px 0 8px}
+#edit{margin-top:10px}
+#prompt{scroll-margin-top:320px}
+#lab>span,#lab>b{font-size:.76rem}
+#story.compact h1,#story.compact #steps{display:none}
+#lives{letter-spacing:0;font-size:.9rem}
+.hud{gap:4px;left:6px;right:6px}.hud span{padding:5px}.hud i{width:22px}
+}
+@media(max-height:590px){body[data-step="2"] #story{position:static}}
+#prompt{height:calc(4.2em + 29px)}
+@media(max-width:425px){#prompt{height:calc(5.6em + 30px)}}
+@media(max-width:355px){#prompt{height:calc(7em + 30px)}}
+#library{display:flex;align-items:center;gap:8px;margin-left:auto;color:var(--cyan)}
+#settings{margin-left:0}
+#shelf{display:none}
+#draft{margin-top:9px;width:100%}
+.actions{gap:7px}.actions button{padding:0 8px;font-size:1rem}#save{flex:.64;color:var(--cyan)}
+dialog{max-height:88svh;overscroll-behavior:contain}
+dialog form{position:sticky;top:0;z-index:1}
+#inside h2{min-height:43px;line-height:1.6;letter-spacing:-.04em}
+#inside label{margin-top:16px}
+#inside [role=status]{color:#80f8f3;margin:8px 0}
+#inside .error{color:#ffd785}
+.creation{background:#121f38;border:1px solid #354877;border-radius:16px;margin-top:13px;padding:11px}
+.creation strong{display:block;overflow-wrap:anywhere;font-size:1.1rem;line-height:1.25}
+.creation small{display:block;color:#c7daf8;font-size:.88rem;line-height:1.47;margin-top:5px}
+.cover{background:url(sky.webp) center/cover;height:80px;border-radius:10px;display:grid;place-items:center;margin-bottom:12px}
+.cover i{height:64px;width:64px;filter:drop-shadow(0 3px 6px #000)}
+.cover.mars{background:url(worlds.webp) center 15%/cover}.cover.aurora{background:url(worlds.webp) center 85%/cover}
+.creation footer{display:flex;gap:8px}
+.creation button{min-height:46px;font-size:1rem}
+@media(max-width:800px){
+ #library{position:absolute;left:0;right:auto;margin:0;top:12px;width:44px;padding:0;justify-content:center}#library span{display:none}
+ #shelf{display:block;margin:10px auto 0;color:#99edff;background:transparent;border:none;width:100%}
+ #pick{display:flex;flex-direction:column}#pick[hidden]{display:none}#shelf{order:5}
+}
+#hub{display:grid;gap:18px}
+#hub .template{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;isolation:isolate;overflow:hidden;border-radius:22px;border:1px solid #7a96ff;width:100%;aspect-ratio:2.32;padding:6%;color:white;background:linear-gradient(90deg,#060829ed,#0c0b4544 67%,transparent),url(sky.webp) center 39%/cover}
+#hub .delivery{border-color:#ffac6c;background:linear-gradient(90deg,#220d28ed,#45113355 60%,transparent),url(pizza/skyline.webp) center 65%/cover}
+#hub strong{font-size:clamp(2rem,4vw,3.35rem);line-height:.99;letter-spacing:-.06em;text-shadow:0 3px 10px #0b081d}
+#hub .template span{position:relative;margin-top:14px;font-size:1rem;color:#8ffaff;letter-spacing:-.01em}
+#hub .delivery span{color:#ffdc91}
+.template canvas{position:absolute;width:53%;right:-3%;top:14%;z-index:-1}
+.template:hover{box-shadow:0 0 22px #579fff4a}
+#hub .delivery:hover{box-shadow:0 0 22px #fe955444}
+#templates{display:block;color:#a5efff;margin:10px auto 0;background:transparent;border:0}
+body[data-step="0"] #steps{display:none}
+body[data-step="0"] .coach img{width:44%;height:auto}
+body[data-step="0"] #hint{font-size:clamp(1rem,1.7vw,1.23rem)}
+.cover.delivery{background:url(pizza/skyline.webp) center 58%/cover;overflow:hidden}
+.cover.delivery canvas{width:132px}
+.cover.delivery.scene1,.cover.delivery.scene2{background:url(pizza/worlds.webp) center 20%/cover}
+.cover.delivery.scene2{background-position:center 80%}
+@media(max-width:800px){#hub{gap:12px}#hub strong{font-size:clamp(1.8rem,9vw,2.8rem)}#hub .template span{font-size:.91rem;margin-top:9px}body[data-step="0"] .coach img{height:clamp(105px,18svh,158px);width:40%}body[data-step="0"] h1{margin:8px 0}body[data-step="0"] .coach{margin-bottom:15px}}
+#hub .reef{border-color:#5bfac8;background:linear-gradient(90deg,#001c3bf2,#00364b44 70%,transparent),url(reef.webp) center 70%/cover}
+#hub .reef span{color:#91ffdf}
+#hub .template{aspect-ratio:2.7;padding-block:4%}
+#hub .template canvas{top:4%;width:51%}
+#hub strong{font-size:clamp(1.8rem,3.5vw,3rem)}
+body[data-step="0"] main{padding-top:25px}
+.reefFrame,.cover.reef{position:relative;background:#024361 url(reef.webp) center 58%/cover;border:2px solid #52e2cf;border-radius:20px;overflow:hidden}
+.cover.reef canvas{width:128px}
+#reefBadge{position:absolute;left:11px;top:9px;font-size:.86rem;background:#04142fda;border-radius:12px;padding:6px 10px}
+#reefEditor label{margin-top:14px}#diveStatus{color:#8aebec;margin:7px 0 10px;font-size:.92rem}
+#hulls canvas{width:84px;max-width:100%}#hulls button{overflow:hidden}
+#danger,#flows button{width:auto;min-width:60px;font-size:.95rem;padding:0 8px;color:white}
+#danger[aria-checked=true],#flows [aria-pressed=true]{background:#16546c;border-color:var(--cyan)}
+#keepDive{margin:10px auto 0;width:100%}
+#water{touch-action:none;user-select:none;cursor:crosshair}
+#hearts{color:#ff83a0}
+#endDive{position:absolute;inset:0;background:#031731bb;display:grid;align-content:center;justify-items:center;gap:16px;text-align:center;padding:14px}
+#result{font-size:1.85rem;letter-spacing:-.04em}#again{max-width:195px}
+@media(max-width:800px){
+ body[data-step="0"] main{padding-top:0}
+ body[data-step="0"] .coach img{height:clamp(82px,13svh,124px);width:32%}
+ body[data-step="0"] .coach{margin-bottom:10px}
+ #hub strong{font-size:clamp(1.65rem,8vw,2.35rem)}
+ #hub .template span{margin-top:6px}
+ body[data-step="4"] .coach img,body[data-step="5"] .coach img{height:88px;width:27%}
+ #reefEditor .setting{padding:6px;gap:4px}#flows button{min-width:0;font-size:.88rem;padding:0 7px}
+ #ocean{max-width:min(100%,max(282px,54svh));margin:auto}
+ #reefEditor .reefFrame{position:sticky;top:0;z-index:1}
+}
+</style><style>.questRules,.questLink,#challengeHub{border:1px solid #837aff;background:linear-gradient(110deg,#281f59,#112044);color:white;border-radius:16px;padding:12px 15px;font-size:15px;line-height:1.4;text-align:left}
+.questRules b,.questLink,#challengeHub b{color:#ffe18f}
+.questRules span{display:inline-block;margin-left:6px}
+.questRules .met{color:#81ffce}
+.questRules small{display:block;font-size:14px;color:#e0e4ff}
+.questLink{display:block;text-align:center;text-decoration:none;margin:6px auto;width:100%;box-sizing:border-box}
+#challengeHub{display:flex;align-items:center;justify-content:space-between;gap:4px;width:100%;font-weight:750}
+#missions{display:grid;gap:12px}
+#missions p{margin:0;color:#cad5f6;font-size:14px}
+#missions .path{display:flex;gap:6px;align-items:center;color:#ffe39b;font-weight:bold}
+.path i{flex:1;height:7px;border-radius:7px;background:#303c61}
+.path .lit{background:#ffda77}
+#missions .missionCard{--ink:#94dbff;background:linear-gradient(90deg,#090f27fc 8%,#0d1134eb 57%,#15103d88),var(--scene) center 58%/cover;border:1px solid var(--ink);width:100%;padding:16px;text-align:left;border-radius:20px;color:white;display:grid;grid-template-columns:1fr 44px;gap:8px 9px;align-items:center}
+.missionCard b{font-size:clamp(19px,4vw,25px);letter-spacing:-.04em;line-height:1.1}
+.missionCard span{font-size:15px;line-height:1.35;font-weight:500;text-shadow:0 1px 3px #000;max-width:34ch}
+.missionCard small{grid-column:1/-1;display:flex;justify-content:space-between;color:var(--ink);font-size:14px;font-weight:700}
+.missionCard i{grid-area:1/2/3/3;border-radius:50%;background:#101a41;border:2px solid var(--ink);text-align:center;line-height:40px;font-style:normal;font-size:24px;color:var(--ink)}
+.missionCard.done i{background:#ffda76;color:#70390b;border-color:#fff3c3;box-shadow:0 0 20px #ffcd5066}
+body[data-step="6"] #steps{display:none}
+#missions[hidden],.questRules[hidden],#challengeHub[hidden],.questLink[hidden],#back[hidden]{display:none!important}
+</style></head>
+<body>
+<header><img src="assets/billy-loops.svg" alt="Billy Loops"><strong>AI Creator Studio</strong><button id="library" aria-label="My Creations"><svg viewBox="0 0 24 24"><path d="M2 6q0-2 2-2h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2z"/></svg><span>My Creations</span></button><button class="icon" aria-label="Settings and help" id="settings"><svg viewBox="0 0 24 24"><path d="M3 6h6m4 0h8M3 18h10m4 0h4M3 12h2m4 0h12"/><circle cx="11" cy="6" r="2"/><circle cx="7" cy="12" r="2"/><circle cx="15" cy="18" r="2"/></svg></button></header>
+<main><section id="story"><div id="steps" aria-label="Progress"></div><h1 tabindex="-1">Pick a game</h1>
+<div class="coach"><img id="billy" alt="Billy" src="assets/character/friendly-wave.webp"><div id="hint" aria-live="polite"></div></div>
+<div id="lab" hidden><canvas width="400" height="140" id="live" aria-label="Live game preview"></canvas><span id="liveLabel">Live preview</span><b id="badge"></b></div>
+</section>
+<section id="work">
+<div id="missions" hidden></div><div id="hub"><button id="challengeHub">Creator Challenges</button>
+<button class="template" id="stars" aria-label="Create Star Collector"><strong>Star<br>Collector</strong><span>Fly through space</span><canvas id="space" width="160" height="100"></canvas></button>
+<button class="template delivery" id="pizza" aria-label="Create Rooftop Pizza Run"><strong>Rooftop<br>Pizza Run</strong><span>Jump across roofs</span><canvas id="delivery" width="160" height="100"></canvas></button>
+<button class="template reef" id="coral" aria-label="Create Coral Quest"><strong>Coral<br>Quest</strong><span>Explore the reef</span><canvas id="sub" width="160" height="100"></canvas></button>
+<button id="gallery">My Creations</button></div>
+<div id="pick" hidden>
+<div class="art"><canvas width="400" height="176" id="preview" role="img" aria-label="A jetpack robot flying through space to collect gold stars"></canvas><div>Star<br>Collector</div></div>
+<button id="shelf">My Creations</button><div id="options" role="group" aria-label="Choose starting rules"></div>
+<button class="primary" id="use">Use this template</button></div>
+<div id="edit" hidden>
+<div hidden class="questRules" role="status" id="starRules"></div><label for="prompt">Your prompt</label>
+<textarea id="prompt" rows="4" maxlength="200" autocapitalize="sentences"></textarea>
+<div id="detect" role="status"></div>
+<div id="design"></div>
+<div class="setting"><span><i class="star"></i>Star goal</span><div><button id="minus" aria-label="Fewer stars">−</button><b id="count"></b><button id="plus" aria-label="More stars">+</button></div></div>
+<div class="setting"><span><i class="rock"></i>Asteroids</span><button role="switch" aria-label="Asteroids" id="rocks"></button></div>
+<div class="setting"><span>Speed</span><div id="speed"></div></div>
+<button id="build" class="primary">Build my game ✦</button>
+<button id="draft">Save creation</button><button id="back" class="link">Choose another flight</button>
+</div>
+<div id="play" hidden>
+<div id="arena"><canvas tabindex="0" width="400" height="400" id="game" aria-label="Star Collector. Drag or use arrow keys to fly. Space pauses."></canvas>
+<div class="hud"><span><i class="star"></i><b id="score"></b></span><span id="ability" hidden></span><span id="lives"></span><button class="icon" id="pause" aria-label="Pause game">Ⅱ</button></div>
+<div id="overlay"><strong id="status"></strong><span id="message"></span><button class="primary" id="resume">Play</button></div></div>
+<div class="actions"><button class="primary" id="rules">Edit rules</button><button id="save">Save</button><button id="share">Share</button></div>
+</div>
+<div id="reefEditor" hidden>
+<div class="reefFrame"><canvas width="400" height="143" id="reefLive" aria-label="Live reef preview"></canvas><b id="reefBadge"></b></div>
+<div hidden class="questRules" role="status" id="reefRules"></div><label for="diveText">Your prompt</label><textarea id="diveText" rows="4" maxlength="240"></textarea>
+<div id="diveStatus" role="status"></div>
+<div id="hulls" class="group" role="group" aria-label="Submarine color"></div>
+<div class="setting"><span>Pearl goal</span><div><button id="less" aria-label="Fewer pearls">−</button><b id="goal"></b><button id="more" aria-label="More pearls">+</button></div></div>
+<div class="setting"><span>Jellyfish</span><button id="danger" role="switch" aria-label="Jellyfish"></button></div>
+<div class="setting"><span>Current</span><div id="flows"></div></div>
+<button class="primary" id="dive">Build my game ✦</button><button id="keepDive">Save creation</button>
+</div>
+<div id="reefRun" hidden>
+<div class="reefFrame" id="ocean">
+<canvas id="water" width="400" height="400" tabindex="0" aria-label="Coral Quest. Drag or use the arrow keys. Collect pearls and reach the buoy."></canvas>
+<div class="hud"><span id="pearls"></span><span id="hearts"></span><button class="icon" id="hold" aria-label="Pause dive">Ⅱ</button></div>
+<div id="endDive" hidden><strong id="result"></strong><span id="time"></span><button class="primary" id="again">Dive again</button></div></div>
+<div class="actions"><button id="remix" class="primary">Edit rules</button><button id="saveDive">Save</button><button id="sendDive">Share</button></div>
+</div>
+<button hidden class="questLink" id="board">View challenges</button><button id="templates" hidden>All templates</button></section></main>
+<dialog id="box"><form method="dialog"><button class="icon" aria-label="Close">×</button></form><div id="inside"></div></dialog>
+<script type="module">
+const module0=(()=>{
+// Only a real play and a validated victory are eligible. Nothing from the prompt or save is passed.
+const ids={star:'studioStar',pizza:'studioPizza',reef:'studioReef'}
+function challengeStats(load){
+ let pending
+ const running=new Set()
+ return (id,step)=>{
+  if(!Object.hasOwn(ids,id))return
+  if(step==='start'){
+   running.add(id)
+  }else if(step!=='finish'||!running.delete(id))return
+  pending??=Promise.resolve().then(load)
+  pending.then(stats=>stats?.noteGame(ids[id],step)).catch(()=>{})
+ }
+}
+const noteChallenge=challengeStats(async()=>{
+ if(globalThis.location?.origin!=='https://billyloops.com')return
+ const {counter}=await import('/assets/engagement.js?v=studio1228')
+ return counter(window,undefined,{autoVisit:false})
+})
+
+return {challengeStats,noteChallenge};})();
+const module1=(()=>{
+const colors=['Yellow','Mint','Rose'];
+const flows=['Calm','Gentle','Strong']
+const starter={goal:5,color:0,flow:1,jelly:true}
+function encodeReef(r){return ['reef',r.goal,r.color,r.flow,+r.jelly].join('-')}
+function decodeReef(s){
+ if(!/^reef-(?:[1-9]|1[0-5])-[012]-[012]-[01]$/.test(s))return null
+ const [,goal,color,flow,j]=s.split('-').map(Number)
+ return {goal,color,flow,jelly:!!j}
+}
+function brief(r){return 'Dive in a '+colors[r.color].toLowerCase()+' sub. Collect '+r.goal+(r.goal===1?' pearl':' pearls')+' in '+flows[r.flow].toLowerCase()+' water '+(r.jelly?'with':'without')+' jellyfish. Return to the buoy.'}
+function interpret(text,base){
+ const words='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen'.split(' ')
+ const t=text.toLowerCase().replace(/\b[a-z]+\b/g,w=>words.includes(w)?words.indexOf(w):w)
+ const d={...base}
+ let found=false
+ const n=t.match(/(-?\d+(?:\.\d+)?)\s*(?:pink |white )?pearls?\b/)||t.match(/(?:collect|find|grab)\s+(-?\d+)/)
+ if(n){if(!Number.isInteger(+n[1])||+n[1]<1||+n[1]>15)return {error:'Choose 1 to 15 pearls.'};d.goal=+n[1];found=true}
+ for(const m of t.matchAll(/\b(yellow|gold|mint|green|rose|pink|calm|still|no current|gentle|slow|strong|fast|jellies|jellyfish)\b/g)){
+ let w=m[0];found=true
+ if(/jell/.test(w))d.jelly=!/(no|without|remove|disable|zero|0) (any |the )?jell|jell(yfish|ies) off/.test(t)
+ else if(/yellow|gold|mint|green|rose|pink/.test(w))d.color=/yellow|gold/.test(w)?0:/mint|green/.test(w)?1:2
+ else d.flow=/strong|fast/.test(w)?2:/slow|gentle/.test(w)?1:0
+ }
+ return found?{rules:d}:{error:'Try “Collect 3 pearls in calm water.”'}
+}
+function drawSub(c,x,y,size,color,t,dir=1){
+ const [main,rim]=[['#ffce32','#e77c1a'],['#58ffe1','#00a492'],['#ff83b7','#d03684']][color]
+ c.save();c.translate(Math.round(x),Math.round(y));c.scale(dir*size/44,size/44)
+ const ink='#101333',p=(a,b,w,h,col)=>{c.fillStyle=col;c.fillRect(a,b,w,h)}
+ p(-11,-18,5,10,ink);p(-10,-19,10,5,ink);p(-9,-17,7,2,main)
+ p(-21,-6,10,12,ink);p(-23,-8,4,16,ink);p(-22,-6,2,Math.round(8+4*Math.cos(t*20)),rim)
+ for(let [a,b,w,h,col] of [[-12,-13,24,26,ink],[-16,-10,32,20,ink],[-19,-6,38,12,ink],[-15,-7,30,15,rim],[-11,-11,22,22,rim],[-17,-4,34,9,main],[-14,-8,26,13,main],[-10,-11,20,16,main],[-9,-10,12,2,'#fff7a4'],[-13,-7,4,2,'#fff7a4'],[-13,-1,4,3,'#784622'],[-11,8,19,2,'#af4724'],[-5,-4,23,9,ink],[-2,-7,17,15,ink],[0,-5,13,10,'#0a4ea3'],[-2,-3,17,6,'#136ddd'],[2,-4,10,3,'#82ffff'],[3,-3,3,4,'white'],[9,1,3,2,'#55eaff']])p(a,b,w,h,col)
+ for(let i=0;i<4;i++){let u=(t*.85+i/4)%1;c.strokeStyle='#c0fbffd0';c.lineWidth=1;c.beginPath();c.arc(-24-u*25,-10*u+2*Math.sin(i+t*3),1+u*1.4,0,7);c.stroke()}
+ c.restore()
+}
+function pearl(c,x,y,t){
+ c.save();c.translate(x,y+2*Math.sin(t*3));c.shadowColor='#ff91f2';c.shadowBlur=10
+ for(let [a,b,r,col] of [[0,0,11,'#4c227b'],[0,0,9,'#fa92df'],[-1,-2,7,'#fff1f6'],[-3,-4,3,'white'],[4,4,2,'#ffcaff']]){
+ c.fillStyle=col;c.beginPath();c.arc(a,b,r,0,7);c.fill();c.shadowBlur=0}
+ c.fillStyle='#fffedf';c.fillRect(7,-14,2,8);c.fillRect(4,-11,8,2);c.restore()
+}
+function jelly(c,x,y,t){
+ c.save();c.translate(x,y);c.lineWidth=3
+ for(let i=-2;i<=2;i++){c.beginPath();c.strokeStyle=i%2?'#ff8ad0':'#cb74ff';c.moveTo(i*6,0);c.bezierCurveTo(i*6+7*Math.sin(t*4),6,i*6-6,10,i*6+3*Math.sin(i+t*3),19-Math.abs(i)*2);c.stroke()}
+ c.fillStyle='#551875';c.beginPath();c.arc(0,1,17,Math.PI,2*Math.PI);c.fill()
+ c.fillStyle='#fb51ad';c.beginPath();c.arc(0,0,15,Math.PI,2*Math.PI);c.fill()
+ c.fillStyle='#ffe5ef';c.fillRect(-7,-11,6,3);c.fillRect(-10,-8,3,3)
+ c.fillStyle='#371350';c.fillRect(-5,-6,3,5);c.fillRect(5,-6,3,5);c.restore()
+}
+function buoy(c,t){
+ c.save();c.translate(200,83+2*Math.sin(t*4));c.strokeStyle='#ffef85';c.lineWidth=3;c.beginPath();c.arc(0,0,29+2*Math.sin(t*3),0,7);c.stroke()
+ c.fillStyle='#ff562e';c.fillRect(-10,-14,20,24);c.fillStyle='#fff';c.fillRect(-10,-7,20,9);c.fillStyle='#ffdc63';c.fillRect(-3,-21,6,7)
+ c.strokeStyle='#f2ffff';c.beginPath();c.moveTo(-20,10);c.lineTo(20,10);c.stroke();c.restore()
+}
+
+return {colors,flows,starter,encodeReef,decodeReef,brief,interpret,drawSub,pearl,jelly,buoy};})();
+const module2=(()=>{
+// The courier is drawn on the scene's native pixel grid. All motion is relative
+// to the contact point between the boots, except for the loose box and icon.
+const ink='#150e32', deep='#292451', joint='#504777', steel='#8986bd',
+  lilac='#c0c2ec', ivory='#fff1dc', white='#fffef3', rust='#b6372e',
+  orange='#fd691c', gold='#ffb626', lemon='#ffe778', red='#ff3941',
+  berry='#b0163c', blush='#ff9180', glass='#0c1334', blue='#1366b0',
+  cyan='#2bfcff', ice='#d3ffff';
+
+const shells=[null,
+  {[orange]:'#09c89b',[gold]:'#5cf9c3',[lemon]:'#c7ffdc',[rust]:'#006781',[lilac]:'#86ded7',[ivory]:'#7cffe3'},
+  {[orange]:'#9150f4',[gold]:'#cb8dff',[lemon]:'#f5baff',[rust]:'#5132a7',[lilac]:'#a694f1',[ivory]:'#dcc2ff'},
+  {[orange]:'#f73778',[gold]:'#ff80ad',[lemon]:'#ffc8ce',[rust]:'#a81c64',[lilac]:'#fba1bb',[ivory]:'#ffd5df'}
+];
+
+function pen(ctx,palette) {
+  return (c,x,y,w=1,h=1)=>{ctx.fillStyle=palette?.[c]??c;ctx.fillRect(x,y,w,h);};
+}
+
+// A closed pizza carton, centred on (x, y). Its lid slopes down toward us.
+function carton(p,x,y) {
+  p(ink,x-9,y-6,18,12);
+  p(ink,x-10,y-5,20,10);
+  p(ink,x-11,y-3,22,7);
+  p(rust,x-9,y-4,18,9);
+  p(red,x-10,y-1,20,5);
+  p(blush,x-10,y,20);
+  p(white,x-9,y-4,18,4);
+  p(ivory,x-10,y-2,20,2);
+  p(red,x-8,y-5,16);
+  p(orange,x-5,y-3,10,2);
+  p(gold,x-4,y-4,8,3);
+  p(rust,x-4,y-1,8);
+  p(red,x-3,y-3,2);
+  p(red,x,y-4,2);
+  p(red,x+2,y-2,2);
+  p(white,x-8,y+1,2,2);
+  p(white,x-6,y+3,2);
+  p(white,x+6,y+1,2,2);
+  p(white,x+4,y+3,2);
+  p(berry,x-3,y+1,6,3);
+  p(ivory,x-2,y+1,4,2);
+}
+
+function drawBox(ctx,x,y) {
+  ctx.save();
+  carton(pen(ctx),Math.round(x),Math.round(y));
+  ctx.restore();
+}
+
+// Pepperoni slice for a 16 × 16 HUD slot.
+const slice=[
+  '.....######.....',
+  '....#llgggg##...',
+  '....#gooooggg#..',
+  '....#orrrroog#..',
+  '...#lgllglrrog#.',
+  '...#lgppglglro#.',
+  '...#lgppggggrg#.',
+  '..#lgggggppgro#.',
+  '..#lgppggppgo##.',
+  '..#lgppgggor#...',
+  '.#lgggggor##....',
+  '.#ggggor##......',
+  '.#ggor##........',
+  '#gor##..........',
+  '#gr#............',
+  '.##.............'
+];
+const pigments={'#':ink,l:'#fff6ae',g:'#ffd245',o:orange,r:rust,p:'#ef2744'};
+function drawSlice(ctx,x,y) {
+  ctx.save();
+  const p=pen(ctx);
+  x=Math.round(x);y=Math.round(y);
+  for(let j=0;j<16;j++) for(let i=0;i<16;i++) {
+    const c=pigments[slice[j][i]];
+    if(c)p(c,x+i,y+j);
+  }
+  ctx.restore();
+}
+
+// x anchors the ankle and y is the bottom edge of the boot sole.
+function boot(p,x,y,near) {
+  p(ink,x-3,y-7,6,6);
+  p(joint,x-2,y-6,4,3);
+  p(near?lilac:steel,x-1,y-6,2,3);
+  p(ink,x-4,y-5,8,5);
+  p(ink,x-3,y-4,10,4);
+  p(near?orange:rust,x-3,y-4,6,3);
+  p(near?lemon:orange,x-2,y-4,4);
+  p(near?ivory:lilac,x+2,y-3,3,2);
+  p(near?lilac:steel,x+5,y-2);
+  p(deep,x-3,y-1,9);
+  p(steel,x+2,y-1,3);
+}
+
+function face(p,pose,t) {
+  const sad=pose==='sad', happy=pose==='win';
+  // Offset antenna and little red status light.
+  p(ink,-9,-39,3,6); p(lilac,-8,-39,1,5);
+  p(ink,-9,-41,4,5); p(ink,-10,-40,6,3);
+  p(red,-9,-40,4,3); p(white,-8,-40,2); p(berry,-8,-38,3);
+
+  // Porcelain shell with a warm racing stripe and shaded lower lip.
+  p(ink,-10,-36,20,21); p(ink,-12,-35,24,19);
+  p(ink,-13,-34,26,17); p(ink,-14,-32,28,14);
+  p(lilac,-10,-35,20,19); p(lilac,-12,-33,24,16);
+  p(lilac,-13,-32,26,12);
+  p(ivory,-10,-35,20,17); p(ivory,-11,-34,22,15);
+  p(ivory,-12,-32,24,11); p(ivory,11,-32,2,10);
+  p(white,-8,-35,16); p(white,-11,-33,4,2);
+  p(gold,-6,-35,5,6); p(orange,-7,-33,5,5); p(lemon,-5,-35,4);
+  p(steel,-10,-18,4,2); p(steel,-12,-20,3,2);
+  p(white,2,-17,7); p(ivory,9,-18,2);
+
+  // The faceplate sits to the right of centre so the direction reads clearly.
+  p(ink,-5,-32,15,15); p(ink,-7,-31,19,13);
+  p(ink,-8,-30,21,11); p(ink,-8,-29,22,9);
+  p(glass,-6,-30,17,11); p(glass,-7,-28,20,7);
+  p(deep,-5,-31,15); p(joint,-5,-30,6);
+  p(deep,-6,-29,5); p(deep,-7,-28,4);
+  p(steel,-5,-30,2); p(joint,-6,-29,2);
+  p('#193768',-4,-19,14); p(blue,6,-19,4);
+  p('#585598',11,-29); p('#585598',12,-28);
+  const blink=!sad && !happy && t%3.9>3.76;
+  for(const x of [-2,7]) {
+    if(happy || sad) {
+      const dy=sad?-25:-23, sign=sad?-1:1;
+      p(cyan,x-1,dy,1,2); p(cyan,x,dy-sign,1,2);
+      p(ice,x+1,dy-2*sign,1,2);
+      p(cyan,x+2,dy-sign,1,2); p(cyan,x+3,dy,1,2);
+    } else if(blink) {
+      p(cyan,x,-23,4);
+    } else {
+      p('#104976',x-1,-27,5,5); p(blue,x,-28,3,7);
+      p(cyan,x,-27,3,5); p(ice,x+1,-27,2,2); p(white,x+1,-27);
+    }
+  }
+  if(!sad) {p(cyan,2,-22);p(cyan,3,-21,2);p(cyan,5,-22);}
+  else {p(cyan,3,-21,2);p(cyan,2,-20);p(cyan,5,-20);}
+  p(blush,-4,-22,2); p(blush,10,-22,2);
+
+  // Round ear housing and a tiny lit communication strip.
+  p(ink,-15,-29,6,10); p(ink,-17,-27,9,6); p(ink,-16,-28,8,8);
+  p(rust,-15,-27,6,6); p(orange,-16,-26,7,4);
+  p(gold,-14,-28,4,7); p(lemon,-15,-27,5);
+  p(rust,-14,-26,4,4); p(ink,-13,-26,3,4);
+  p(cyan,-12,-25,1,2);
+}
+
+function drawBot(ctx,x,y,opts={}) {
+  const {time:t=0,pose='idle',cargo=true,turbo=false}=opts;
+  const run=pose==='run', fly=pose==='jump'||pose==='fall';
+  const cheer=pose==='win', sad=pose==='sad';
+  const frame=Math.floor(Math.max(t,0)*14)%6;
+  const stride=run?[-9,-4,4,9,4,-4][frame]:fly?-9:-5;
+  const bob=run?[-1,0,-1,-1,0,-1][frame]:fly?0:cheer?-Math.round(3*Math.abs(Math.sin(7*t))):sad?1:-Math.round((1-Math.cos(t*3))/2);
+  const px=Math.round(x),py=Math.round(y);
+  ctx.save();
+  ctx.translate(px,py);
+  const p=pen(ctx,shells[opts.color]);
+  // Opposite-foot gait, with one foot firmly planted during each stride.
+  boot(p,-stride,fly?(pose==='fall'?0:-1):run?[0,0,0,-2,-3,-1][frame]:cheer?bob:0,false);
+  boot(p,stride,fly?-4:run?[-2,-3,-1,0,0,0][frame]:cheer?bob:0,true);
+  ctx.translate(0,bob);
+  if(opts.jet){
+    p(ink,-20,-22,8,16);p(gold,-19,-21,5,13);p(orange,-19,-16,5,7);
+    p(ice,-18,-20,2,5);p(deep,-20,-10,7,3);
+    if(fly){p(cyan,-19,-7,5,8+frame);p(ice,-18,-7,3,5+frame);}
+  }
+  if(turbo && (fly||run)) {
+    const len=(fly?12:8)+(frame%3)*2;
+    p(blue,-13-len,-13,len,4);
+    p(cyan,-12-len,-12,len,2);
+    p(ice,-12-len/2,-13,len/2,3);
+    p(cyan,-13-len,-9,5);p(ice,-17-len,-11,3);
+    p(blue,-9-len,-7,6);
+  }
+  // Jet pack, collar, suit and front control light.
+  p(ink,-15,-16,8,10); p(ink,-16,-14,8,6);
+  p(orange,-14,-15,6,8); p(gold,-15,-14,3,5);
+  p(rust,-14,-9,6,2); p(lemon,-14,-14,3);
+  p(ink,-10,-18,20,12); p(ink,-8,-9,16,4);
+  p(deep,-8,-10,15,4); p(steel,-4,-7,7);
+  p(orange,-8,-16,17,8); p(gold,-3,-14,11,6);
+  p(lemon,-1,-14,9,2); p(ink,1,-13,5,4);
+  p(cyan,2,-12,3,2); p(white,2,-12);
+  p(berry,-8,-17,17,3); p(red,-6,-15,13);
+  p(blush,3,-15,3);
+  if(cargo) {
+    p(ink,6,-9,15,4); p(lilac,7,-8,13,2);
+    p(ink,-9,-13,7,6); p(ink,-7,-10,16,5);
+    p(lilac,-8,-12,5,4); p(white,-7,-12,4,2);
+    p(steel,-6,-9,12,3); p(ivory,-4,-9,8,2);
+    p(ink,3,-10,8,6); p(lilac,4,-9,6,4); p(ivory,5,-9,5,3);
+  } else {
+    const reach=cheer?6:run?Math.round(stride/3):0;
+    p(ink,8,-13-reach,6,5+Math.max(0,reach));p(lilac,9,-12-reach,4,3+Math.max(0,reach));
+    p(ink,11,-13-reach,6,6);p(ivory,12,-12-reach,4,4);
+    if(cheer) {
+      p(ink,-18,-15,9,6); p(steel,-17,-14,7,4);
+      p(ink,-19,-20,6,10); p(lilac,-18,-19,4,8);
+      p(ink,-21,-23,7,7); p(lilac,-20,-22,5,5); p(white,-20,-22,4,3);
+    } else {
+      const hand=sad?-9:-12+reach;
+      p(ink,-13,Math.min(hand,-14),8,6+Math.abs(hand+14));
+      p(steel,-12,Math.min(hand,-14)+1,6,4+Math.abs(hand+14));
+      p(ink,-15,hand,7,6);p(lilac,-14,hand+1,5,4);p(white,-13,hand+1,4,2);
+    }
+  }
+  ctx.translate(run?1:0,sad?1:0);
+  face(p,pose,t);
+  if(cargo)carton(pen(ctx),run?15:16,sad?-14:-13);
+  ctx.restore();
+}
+
+return {drawBox,drawSlice,drawBot};})();
+const module3=(()=>{
+// The meter and the skyline share one clock. A jump locks the scene at contact.
+const titles=['Classic','Sky Lifts','Drone Patrol','Crosswinds','Storm Shift'];
+const intro=['',
+ 'The rooftops ride lifts. Jump on green when the next roof lines up with its landing lights.',
+ 'Watch the drone. Jump when it flies up and its light turns mint.',
+ 'Gusts push the green zone sideways. Follow the stripes as they move.',
+ 'Lifts, drones and gusts at once! The green stripes show when all three line up.'];
+const stages=[null,
+ {world:0,color:0,power:0,speed:0,roofs:1,base:1,hazard:1},
+ {world:1,color:1,power:1,speed:1,roofs:1,base:2,hazard:2},
+ {world:2,color:2,power:3,speed:1,roofs:2,base:2,hazard:3},
+ {world:1,color:3,power:1,speed:2,roofs:2,base:2,bonus:2,hazard:4}
+];
+const mechanics=['',
+ 'Move each next rooftop vertically. Lock the lift at takeoff only inside its alignment window.',
+ 'Patrol the active gap with a drone. It climbs out of the way and turns mint inside the safe window. Otherwise the bot bounces back.',
+ 'Gusts move the safe launch window sideways and bend the flight path. The bot must compensate for drift.',
+ 'Combine vertical lifts, patrolling drones and wind on every jump. Move the launch window with the wind. Only inside the safe window does the lift align and the drone turn mint.'];
+function conditions(d,window,phase,pos,assist=false){
+ const kind=d?.hazard||0;
+ const lift=kind===1||kind===4, drone=kind===2||kind===4, wind=kind>=3;
+ const gust=wind?Math.sin(phase*1.7+.75):0;
+ const center=.5-.21*gust;
+ const radius=kind?Math.min(window/100,[0,.24,.21,.20,.155][kind]+(d.power===0?.04:0)):window/100;
+ const error=assist?0:pos-center;
+ const safe=Math.abs(error)<=radius+1e-9;
+ const delta=Math.max(-1,Math.min(1,error/.5));
+ return {lift,drone,wind,center,gust,radius,safe,delta,
+   offset:lift?Math.round(24*delta):0,
+   failure:safe?null:drone&&(kind===2||error<0)?'drone':wind?'wind':'lift'};
+}
+const recovery={
+ lift:'The roof moved past the lights. Tap when the marker enters the stripes.',
+ drone:'The drone blocked the gap. Watch for its mint light before you jump.',
+ wind:'The wind pushed you off course. Wait for the white marker to meet the moving stripes.'
+};
+
+return {titles,intro,stages,mechanics,conditions,recovery};})();
+const module4=(()=>{
+// Both the preview and each playtest use the same route and scoring rules.
+function course(count) {
+  const heights = {3:[168,141,159], 4:[173,150,133,158], 5:[171,146,164,133,158]}[count];
+  const gap = {3:42, 4:31, 5:23}[count];
+  const width = (400 - (count - 1) * gap) / count;
+  return heights.map((y,i) => {
+    const x = Math.round(i * (width + gap));
+    const w = Math.round(i * (width + gap) + width) - x;
+    return {x, y, w, cx:x + Math.floor(w/2) - 3};
+  });
+}
+
+function score({delivered, fast, fixed, points, bonus}) {
+  // The all-important single condition players change in the last round.
+  const qualifies = fast && (!fixed || delivered);
+  return (delivered ? points : 0) + (qualifies ? bonus : 0);
+}
+
+function canJump(position, misses, assisted) {
+  return assisted || misses >= 2 || (position >= 0.24 && position <= 0.76);
+}
+
+function makePrompt({count,points,bonus}) {
+  return [
+    'Build a mobile platform game called Rooftop Pizza Run. A robot has to deliver a pizza across '+count+' rooftops at sunset.',
+    'Let the player tap to jump when the marker is in the target zone. Offer a no-timing mode and a retry on the same roof after a miss.',
+    'Award '+points+' points for a successful pizza delivery. Add a turbo mode. Award '+bonus+' extra points only if the bot arrives fast AND delivers the pizza.',
+    'Test all three outcomes. A dropped pizza earns 0 points even in turbo mode. A regular delivery earns '+points+'. A fast delivery earns '+(points+bonus)+'.'
+  ].join('\n\n');
+}
+
+return {course,score,canJump,makePrompt};})();
+const module5=(()=>{
+const {mechanics,conditions}=module3;
+const {course}=module4;
+
+// Only the indices of these presets are read from storage. Never render saved text.
+const labels={
+  world:['Sunset','Neon City','Moon Base'],
+  color:['Amber','Mint','Violet','Rose'],
+  power:['Steady','Jetpack','Shield','Classic'],
+  speed:['Slow','Normal','Turbo'],
+  jump:['Low','Medium','High'],
+  gravity:['Light','Earth','Heavy'],
+  roofs:['3','4','5'],
+  gaps:['Short','Normal','Wide'],
+  gates:['Off','Low','Tall'],
+  base:['50','100','200'],bonus:['25','50','100'],hazard:['Off','Lifts','Drones','Wind','All']
+};
+const defaultGame={world:1,color:1,power:0,speed:1,jump:1,gravity:1,roofs:0,gaps:1,gates:0,base:1,bonus:1,hazard:0};
+function clean(data){
+  const game={...defaultGame};
+  for(const key of Object.keys(game)){
+    const v=data?.[key];
+    if(Number.isInteger(v)&&v>=0&&v<labels[key].length)game[key]=v;
+  }
+  return game;
+}
+
+function profile(d){
+  // Distance above the line between the two landing points. The horizontal
+  // velocity adapts to the gap, so a timed jump can always reach the next roof.
+  const v=[145,181,214][d.jump], g=[340,440,560][d.gravity];
+  const rate=[.77,1,1.35][d.speed];
+  const classic=d.power===3;
+  const height=classic?Math.round([32,53,67][d.jump]*[1.15,1,.74][d.gravity]):Math.round(v*v/(2*g))+(d.power===1?12:0);
+  const gate=[0,29,48][d.gates];
+  const window=(d.power===0?35:26)+(1-d.gaps)*6;
+  const blocked=gate>=height&&d.power!==2;
+  return {height,gate,blocked,window,rate,
+    duration:(classic?[1.12,.88,.66][d.speed]*[.8,1,1.2][d.jump]*[1.15,1,.86][d.gravity]:(2*v)/(g*rate))*(1+.13*(d.gaps-1)),
+    meter:classic&&d.speed===2?.95:.73*rate,boost:d.power===1,shield:d.power===2};
+}
+function layout(d){
+  const roofs=course(d.roofs+3);
+  const trim=[-6,0,7][d.gaps];
+  return roofs.map((r,i)=>{
+    const left=i===0?0:trim,right=i===roofs.length-1?0:trim;
+    const x=r.x+left,w=r.w-left-right;
+    return {...r,x,w,cx:x+Math.floor(w/2)-3};
+  });
+}
+function jumpResult(d,position,assist){
+  const {window,blocked}=profile(d);
+  if(!assist&&Math.abs(position-.5)>window/100+1e-9)return 'miss';
+  return blocked?'gate':'land';
+}
+function tune(d){
+  if(!profile(d).blocked)return {...d};
+  // Change as few controls as possible. Never remove the player's gates.
+  for(const patch of [{jump:2},{gravity:0},{jump:2,gravity:1}]){
+    const choice={...d,...patch};
+    if(!profile(choice).blocked)return choice;
+  }
+}
+function generate(random=Math.random){
+  const d={};
+  for(const [key,list] of Object.entries(labels))d[key]=Math.floor(random()*list.length);
+  return tune(d);
+}
+function rewards(d,delivered=true){
+  const delivery=delivered?Number(labels.base[d.base]):0;
+  const speed=delivered&&d.speed===2?Number(labels.bonus[d.bonus]):0;
+  const gates=delivered&&d.gates?(d.roofs+2)*10:0;
+  return {delivery,speed,gates,total:delivery+speed+gates};
+}
+const powers=[
+  'Steady makes the green timing zone wider.',
+  'Jetpack adds 12 pixels of lift to every jump.',
+  'Shield lets the bot pass through gates safely.',
+  'Classic uses the original guided jump at Medium strength and Earth gravity.'
+];
+function exportGame(d){
+  const name=k=>labels[k][d[k]];
+  const info=profile(d),w=Math.round(conditions(d,info.window,0,.5).radius*1000)/10;
+  const towers=layout(d).map(r=>[r.x,r.y,r.w]);
+  return [
+    'Build a playable mobile game called Rooftop Pizza Run in a single HTML file. Draw an original pixel-art '+name('world')+' skyline. Draw the delivery robot in '+name('color')+', carrying a pizza. Give it the '+name('power')+' ability. '+powers[d.power],
+    'Cross '+name('roofs')+' rooftops with '+name('gaps').toLowerCase()+' gaps to a checkered flag. Use a 400 × 234 canvas scaled for phones. Each roof is [left, top, width] in pixels. Use '+JSON.stringify(towers)+'. '+(info.gate?'Place a '+name('gates').toLowerCase()+' energy gate '+info.gate+' pixels high halfway across each gap, measured above the line joining the rooftops.':'Omit energy gates.'),
+    'Set speed to '+name('speed')+', jump strength to '+name('jump')+' and gravity to '+name('gravity')+'. Tap or press Space when a bouncing marker is between '+(50-w)+'% and '+(50+w)+'% of a timing bar. Move it '+(info.meter*(d.hazard?.72:1)).toFixed(2)+' bar widths per second. Allow jump assist. A mistimed jump retries the same roof.',
+    d.hazard?mechanics[d.hazard]+(d.hazard>=3?' Shift both timing bounds by −21 × sin(1.7 × seconds + 0.75) percentage points.':'')+' Freeze all hazards at takeoff. Jump assist aligns hazards automatically.':'',
+    'Animate each jump for '+info.duration.toFixed(2)+' seconds. At fraction t of the jump, lift the robot 4 × '+info.height+' × t × (1 − t) pixels above the line between landings, including any jetpack boost. A gate at or above jump height blocks the bot unless shielded. Offer an editor to change physics and retry.'+(info.blocked?' This version is a debugging challenge. Start with the blocked jump, then let me tune it.':''),
+    'Give '+name('base')+' points for delivering the pizza, '+name('bonus')+' extra for Turbo and 10 per gate passed. Apply every bonus only on delivery. Show '+rewards(d).total+' points for a successful run with these settings. A dropped pizza always earns 0. Include replay and edit buttons.'
+  ].filter(Boolean).join('\n\n');
+}
+
+return {labels,defaultGame,clean,profile,layout,jumpResult,tune,generate,rewards,powers,exportGame};})();
+const module6=(()=>{
+const {labels,clean,profile,defaultGame}=module5;
+
+// Freeze the order so a later change to the editor can't change existing links.
+const keys=['world','color','power','speed','jump','gravity','roofs','gaps','gates','base','bonus'];
+function encode(d){
+  const data=clean(d);
+  const original=keys.map(k=>data[k]).join('');
+  return data.hazard?'p2-'+original+data.hazard:'p1-'+original;
+}
+function decode(code){
+  if(typeof code!=='string'||!/^(p1-[0-9]{11}|p2-[0-9]{11}[1-4])$/.test(code))return null;
+  const d={hazard:code.startsWith('p2-')?Number(code.at(-1)):0};
+  for(let i=0;i<keys.length;i++){
+    const v=Number(code[i+3]),key=keys[i];
+    if(v>=labels[key].length)return null;
+    d[key]=v;
+  }
+  return profile(d).blocked?null:d;
+}
+function fromGuided(s){
+  return {...defaultGame,world:0,color:0,power:3,speed:s.phase==='won'?2:1,
+    roofs:s.count-3,base:labels.base.indexOf(String(s.points)),bonus:labels.bonus.indexOf(String(s.bonus))};
+}
+function invitation(location,d){
+  const url=new URL('./',location);
+  if(profile(d).blocked)throw Error('The gates block this course.');
+  url.searchParams.set('run',encode(d));
+  return url.href;
+}
+
+return {encode,decode,fromGuided,invitation};})();
+const module7=(()=>{
+const {drawBot}=module2;
+const {labels}=module5;
+const {decode:pizza}=module6;
+function courier(canvas,t,color=0){
+ const c=canvas.getContext('2d');c.clearRect(0,0,160,100);c.imageSmoothingEnabled=false
+ c.save();c.scale(1.55,1.55);drawBot(c,54,55,{time:t,pose:'idle',cargo:true,color});c.restore()
+}
+function pizzaRow(item,el){
+ const d=pizza(item.rules)
+ el.innerHTML='<div class="cover delivery scene'+d.world+'"><canvas width="160" height="100"></canvas></div><strong></strong><small></small><footer><button class="primary">Play</button><button>Edit</button></footer>'
+ courier(el.querySelector('canvas'),0,d.color)
+ el.querySelector('strong').textContent=item.name
+ el.querySelector('small').textContent=['Rooftop Pizza Run',labels.world[d.world],(3+d.roofs)+' roofs',labels.speed[d.speed],d.hazard?labels.hazard[d.hazard]:'No hazards'].join(' · ')
+ const [go,edit]=el.querySelectorAll('button')
+ go.onclick=()=>location.assign('./pizza/?run='+item.rules+'&saved='+encodeURIComponent(item.id))
+ edit.onclick=()=>location.assign('./pizza/?mode=creator&build='+item.rules+'&saved='+encodeURIComponent(item.id))
+}
+
+return {courier,pizzaRow};})();
+const module8=(()=>{
+const speeds=['Slow','Normal','Fast']
+const choices={pilot:['Robot','Rocket','Alien'],world:['Galaxy','Mars','Aurora'],power:['None','Shield','Magnet','Boost']}
+const basic={pilot:0,world:0,power:0}
+const presets=[{...basic,goal:5,rocks:false,speed:0},{...basic,goal:10,rocks:true,speed:1},{...basic,goal:15,rocks:true,speed:2}]
+function sentence({pilot,world,power,goal,rocks,speed}){
+ return 'Fly '+['a robot','a rocket','an alien'][pilot]+' '+['through the galaxy','over Mars','under the aurora'][world]+' at '+speeds[speed].toLowerCase()+' speed. Collect '+goal+(goal===1?' star':' stars')+(rocks?' and dodge asteroids.':' with no asteroids.')+[' No power-up.',' Add a shield.',' Add a magnet.',' Add a speed boost.'][power]
+}
+function parse(text,current){
+ let r={...basic,...current},t=text.toLowerCase(),found=0
+ const words='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(' ')
+ t=t.replace(/twenty[- ](one|two|three|four|five|six|seven|eight|nine)/g,(_,w)=>20+words.indexOf(w)).replace(/\bthirty\b/g,'30').replace(/\b[a-z]+\b/g,w=>words.includes(w)?words.indexOf(w):w)
+ const goal=t.match(/(-?\d+(?:\.\d+)?)\s*(?:gold(?:en)?\s+)?stars?\b/)||t.match(/(?:collect|gather|goal|catch)\s*:?\s*(-?\d+)/)
+ if(goal){if(!Number.isInteger(+goal[1])||goal[1]<1||goal[1]>30)return {error:'Choose a goal from 1 to 30 stars.'};r.goal=+goal[1];found++}
+ if(/\b(asteroids?|rocks?|meteors?)\b/.test(t)){
+ r.rocks=!/(?:no|without|remove|disable|zero|0|turn off)\s+(?:any |the )?(?:asteroids?|rocks?|meteors?)|(?:asteroids?|rocks?|meteors?) (?:off|disabled)/.test(t);found++}
+ let speed=t.match(/\b(slow(?:ly|er)?|easy|normal|medium|fast(?:er)?|quick(?:ly)?|turbo)\b/g)?.at(-1)
+ if(speed){r.speed=/slow|easy/.test(speed)?0:/normal|medium/.test(speed)?1:2;found++}
+ for(let m of t.matchAll(/\b(robot|bot|rocket|spaceship|ship|alien|ufo|galaxy|outer space|mars|red planet|ice planet|aurora|northern lights|(?:no|without|remove|disable) (?:a |the )?(?:power[ -]?ups?|shield|magnet|boost)|shield|magnet|boost)\b/g)){
+ let w=m[0];found++
+ if(/^(robot|bot|rocket|spaceship|ship|alien|ufo)$/.test(w))r.pilot=/alien|ufo/.test(w)?2:/bot/.test(w)?0:1
+ else if(/^(galaxy|outer space|mars|red planet|ice planet|aurora|northern lights)$/.test(w))r.world=/galaxy|outer/.test(w)?0:/mars|red/.test(w)?1:2
+ else r.power=['','shield','magnet','boost'].indexOf(w)>0?['','shield','magnet','boost'].indexOf(w):0
+ }
+ return found?{rules:r}:{error:'Try “Fly an alien over Mars with a magnet.”'}
+}
+function code(r){return [r.goal,+r.rocks,r.speed,r.pilot,r.world,r.power].join('-')}
+function decode(value){if(!/^(?:[1-9]|[12]\d|30)-[01]-[012](?:-[012]-[012]-[0-3])?$/.test(value))return null;let [goal,a,speed,pilot=0,world=0,power=0]=value.split('-').map(Number);return {goal,rocks:!!a,speed,pilot,world,power}}
+function pull(o,p,dt){let l=Math.hypot(p.x-o.x,p.y-o.y);if(l>0&&l<100){let f=Math.min(1,dt*190/l);o.x+=(p.x-o.x)*f;o.y+=(p.y-o.y)*f}}
+
+return {speeds,choices,presets,sentence,parse,code,decode,pull};})();
+const module9=(()=>{
+const {encodeReef,decodeReef}=module1;
+const {decode:pizza,encode}=module6;
+const {decode,code}=module8;
+const key='star.collector.creations.v1'
+function read(){
+ const list=JSON.parse(localStorage.getItem(key)||'[]')
+ if(!Array.isArray(list)||list.some(x=>!x||typeof x.name!=='string'||typeof x.id!=='string'||!(x.type==="reef"?decodeReef(x.rules):x.type==="pizza"?pizza(x.rules):decode(x.rules))))throw Error('unreadable')
+ return list
+}
+function save(name,rules,id=null,type="star"){
+ const list=read()
+ name=name.trim()
+ if(!name||name.length>40)throw Error('name')
+ if(list.some(x=>x.id!==id&&x.name.toLowerCase()===name.toLowerCase()))throw Error('duplicate')
+ if(id&&!list.some(x=>x.id===id&&(x.type||'star')===type))throw Error('missing')
+ const encoded=type==='reef'?encodeReef(rules):type==='pizza'?encode(rules):code(rules)
+ if(type==='reef'&&!decodeReef(encoded))throw Error('invalid')
+ if(type==='pizza'&&!pizza(encoded))throw Error('blocked')
+ const entry={id:id||crypto.randomUUID(),name,type,rules:encoded}
+ localStorage.setItem(key,JSON.stringify([entry,...list.filter(x=>x.id!==id)]))
+ return entry
+}
+
+return {read,save};})();
+const module10=(()=>{
+function player(){
+ let music=true,effects=true,ctx,source,cue,version=0,winId=0,offset=0,began=0
+ try{music=localStorage.getItem('star.music')!=='off';effects=localStorage.getItem('star.effects')!=='off'}catch{}
+ const cache=new Map()
+ function load(name){
+  if(!cache.has(name))cache.set(name,fetch('./'+name+'.mp3').then(r=>{if(!r.ok)throw Error();return r.arrayBuffer()}).then(b=>ctx.decodeAudioData(b)).catch(()=>{cache.delete(name);return null}))
+  return cache.get(name)
+ }
+ function init(ac){if(!ac)return;ctx=ac;if(music)load('orbit');if(effects)load('win')}
+ function stop(reset=true){
+  version++
+  if(source){offset=(offset+ctx.currentTime-began)%source.buffer.duration;source.stop();source.disconnect();source=null}
+  if(reset)offset=0
+ }
+ function silence(){winId++;if(cue){cue.stop();cue.disconnect();cue=null}}
+ function startClip(buf,loop,volume){
+  const a=ctx.createBufferSource(),g=ctx.createGain()
+  a.buffer=buf;a.loop=loop;g.gain.value=volume;a.connect(g).connect(ctx.destination)
+  a.start(0,loop?offset:0);return a
+ }
+ async function fly(){
+  silence()
+  if(!music||!ctx||source)return
+  const id=++version,buf=await load('orbit')
+  if(id!==version||!buf)return
+  began=ctx.currentTime;source=startClip(buf,true,.41)
+ }
+ async function finish(won,fallback){
+  stop();silence()
+  if(!won||!effects||!ctx)return
+  const id=winId,buf=await load('win')
+  if(id!==winId)return
+  if(!buf){fallback();return}
+  cue=startClip(buf,false,.93)
+ }
+ function toggle(kind){
+  if(kind==='music'){music=!music;if(!music)stop(false)}
+  else{effects=!effects;if(!effects)silence()}
+  try{localStorage.setItem('star.'+kind,(kind==='music'?music:effects)?'on':'off')}catch{}
+ }
+ return {init,fly,finish,toggle,stop,silence,get music(){return music},get effects(){return effects}}
+}
+
+return {player};})();
+const module11=(()=>{
+const missions={
+ star:{name:'Star Collector',icon:'★',badge:'Star Pilot',goal:'Collect 10 stars and keep all 3 hearts.',hint:'Set a goal of 10 stars. Try a magnet to pull stars closer. Keep all three hearts!',learn:'You gave the game a measurable goal. A specific number makes the win easy to test.'},
+ pizza:{name:'Rooftop Pizza Run',icon:'⚡︎',badge:'Turbo Courier',goal:'Deliver across 5 rooftops with drones at turbo speed.',hint:'Try “Cross 5 rooftops with drones at turbo speed.” Check all three rules before you jump.',learn:'You combined a distance, an obstacle and a speed. Check each part of a prompt against what the game actually does.'},
+ reef:{name:'Coral Quest',icon:'◆',badge:'Reef Explorer',goal:'Gather 8 pearls in a strong current and return to the buoy.',hint:'Ask for 8 pearls in strong water. You can turn off jellyfish while you practice steering.',learn:'You set a condition and a finish line. Try calm water next and compare how the same route feels.'}
+}
+const cache={},prefix='billy.creator.v1.'
+let local=true
+function progress(id){
+ try{return Math.max(cache[id]||0,Number(localStorage.getItem(prefix+id))||0)}
+ catch{local=false;return cache[id]||0}
+}
+function mark(id,n){
+ if(progress(id)>=n)return
+ cache[id]=n
+ try{localStorage.setItem(prefix+id,String(n))}catch{local=false}
+}
+function storageNote(){return local?'Badges stay in this browser on this device.':'Storage unavailable. Badges may disappear when you leave.'}
+function checks(id,d){
+ if(id==='star')return [['10 stars',d.goal===10]]
+ if(id==='reef')return [['8 pearls',d.goal===8],['Strong current',d.flow===2]]
+ return [['5 rooftops',d.roofs===2],['Drones',d.hazard===2||d.hazard===4],['Turbo',d.speed===2]]
+}
+function checklist(el,id,d){
+ const list=checks(id,d),ready=list.every(x=>x[1])
+ mark(id,1)
+ el.innerHTML='<b>'+missions[id].icon+' '+missions[id].badge+'</b> '+list.map(([label,ok])=>'<span class="'+(ok?'met':'')+'">'+(ok?'✓ ':'○ ')+label+'</span>').join(' ')+'<small>'+(ready?missions[id].goal:'Match the rules to unlock play.')+'</small>'
+ return ready
+}
+function award(id,d,result){
+ if(!result.won||!checks(id,d).every(x=>x[1]))return false
+ if(!(id==='star'?result.score===10&&result.hearts===3:id==='pizza'?result.delivered===true&&result.roof===4:result.held===8&&result.hp>0))return false
+ mark(id,2)
+ return true
+}
+
+return {missions,progress,storageNote,checks,checklist,award};})();
+const module12=(()=>{
+const {noteChallenge}=module0;
+const {colors,flows,starter,encodeReef,decodeReef,brief,interpret,drawSub,pearl,jelly,buoy}=module1;
+const {courier,pizzaRow}=module7;
+const {read,save}=module9;
+const {player:makeAudio}=module10;
+const audio=makeAudio()
+const {choices,pull,presets,parse,code,decode,speeds,sentence}=module8;
+const $=id=>document.getElementById(id),on=(id,fn)=>$(id).onclick=fn
+const sprites={}
+for(const key of ['bot','star','rock','ship','alien']){let img=new Image;img.onload=()=>{const bmp=document.createElement('canvas');bmp.width=bmp.height=120;bmp.getContext('2d').drawImage(img,0,0,120,120);sprites[key]=bmp};img.src=key+'.svg'}
+let step=1,index=1,r={...presets[1]},motion=matchMedia('(prefers-reduced-motion: reduce)').matches,ac,mode='idle',prior=null
+const notes=['Five stars, no rocks. Start here to practice flying.','Pick a flight. I’ll help you turn its rules into a game.','Fast rocks and 15 stars. Can you keep all three hearts?']
+function guide(face,text){$('billy').src='assets/character/'+['friendly-wave','curious','excited'][face]+'.webp';$('hint').textContent=text}
+const {missions,award,checklist,progress,storageNote}=module11;
+let quest=''
+function refreshBoard(){
+ const ids=Object.keys(missions),count=ids.filter(id=>progress(id)===2).length
+ $('challengeHub').innerHTML='Creator Challenges <b>★ '+count+'/3 ›</b>'
+ $('missions').innerHTML='<div class="path">'+count+' / 3 badges '+ids.map(id=>'<i class="'+(progress(id)===2?'lit':'')+'"></i>').join('')+'</div>'
+ ids.forEach((id,i)=>{
+  const m=missions[id],status=progress(id),b=document.createElement('button')
+  b.className='missionCard'+(status===2?' done':'')
+  b.style.setProperty('--scene','url('+['sky.webp','pizza/skyline.webp','reef.webp'][i]+')')
+  b.style.setProperty('--ink',['#a9c7ff','#ffcb90','#87ffe1'][i])
+  b.innerHTML='<b>'+m.name+'</b><span>'+m.goal+'</span><i aria-hidden="true">'+m.icon+'</i><small>'+(status===2?'✓ ':'')+m.badge+'<em>'+['Start','Try again','Replay'][status]+' ›</em></small>'
+  b.onclick=()=>{
+   if(id==='pizza'){location.assign('./pizza/?mode=creator&challenge=pizza');return}
+   quest=id;active=prior=null
+   if(id==='star'){r={...presets[0]};edit()}else{diveRules={...starter};editDive()}
+  }
+  $('missions').append(b)
+ })
+ const note=document.createElement('p');note.textContent=storageNote();$('missions').append(note)
+ return count
+}
+function board(){
+ history.replaceState(null,'',location.pathname+'#challenges')
+ mode='idle';active=prior=null;page(6)
+ const all=refreshBoard()===3
+ guide(all?2:0,all?'All three badges! Change one rule and predict what will happen before you play.':'Pick a challenge. Write a prompt or tap the controls, then beat your game to earn its badge.')
+}
+on('challengeHub',board);on('board',board)
+window.addEventListener('pageshow',()=>{if(step===0||step===6)refreshBoard()})
+function report(id,d,result){
+ if(quest!==id)return
+ const ok=award(id,d,result),m=missions[id]
+ if(ok){
+  noteChallenge(id,'finish')
+  $(id==='star'?'status':'result').textContent='★ '+m.badge+' earned!'
+  $('board').textContent='View badges ›'
+  guide(2,m.learn)
+ }else if(id==='star'){
+  $('status').textContent='Keep all 3 hearts'
+  guide(1,'Try again with asteroids off. Collect 10 stars without losing a heart.')
+ }else guide(1,'Keep the strong current. Try switching off jellyfish, then return to the buoy.')
+}
+function page(n){
+ if(n===0||n===6)quest=''
+ if(n===0)refreshBoard()
+ $('missions').hidden=n!==6
+ $('board').hidden=!quest;$('board').textContent='View challenges ›'
+ $('back').hidden=!!quest
+ for(const id of ['star','reef'])$(id+'Rules').hidden=quest!==id
+ $('reefEditor').hidden=n!==4;$('reefRun').hidden=n!==5
+ if(n!==5)seaMode='idle'
+
+ audio.stop();audio.silence()
+ $('hub').hidden=n!==0;$('templates').hidden=n===0; $('lab').hidden=n!==2;step=n;document.body.dataset.step=n
+ ;['pick','edit','play'].forEach((id,i)=>$(id).hidden=i!==n-1)
+ $('steps').innerHTML=[1,2,3].map(i=>'<span class="'+(i<=(n>=4?n-2:n)?'on':'')+'"></span>').join('')
+ $('steps').setAttribute('aria-label','Step '+(n>=4?n-2:n)+' of 3')
+ let title=document.querySelector('h1');title.textContent=n===6?'Creator Challenges':n===0?'Pick a game':['Pick a flight','Set the rules','Star Collector','Coral Quest','Coral Quest'][n-1]
+ title.focus({preventScroll:true});scrollTo(0,0)
+}
+function choose(i){
+ active=null;index=i;r={...presets[i]};guide(0,notes[i]);[...$('options').children].forEach((b,j)=>{b.setAttribute('aria-pressed',i===j);b.lastChild.textContent=i===j?'✓':''})
+}
+presets.forEach((p,i)=>{
+ let b=document.createElement('button');b.className='choice'
+ b.innerHTML='<i class="'+['star','bot','rock'][i]+'"></i><div><strong>'+['Easy orbit','Classic','Meteor rush'][i]+'</strong><small>'+p.goal+' stars · '+speeds[p.speed]+' · '+(p.rocks?'Asteroids':'Clear skies')+'</small></div><em></em>'
+ b.onclick=()=>choose(i);$('options').append(b)
+})
+function describe(a){return a.goal+(a.goal===1?' star':' stars')+' · Asteroids '+(a.rocks?'on':'off')+' · '+speeds[a.speed]}
+const l=$('live').getContext('2d'),craft=['bot','ship','alien'],maps=['','mars','aurora']
+const powers=['Fly without a power-up. Every hit costs one heart.','Your shield absorbs the first hit. Then dodge!','The magnet pulls nearby stars toward you.','Boost makes you fly 50% faster. Rocks stay at their usual speed.']
+const powerIcon=['M4 12a8 8 0 1 0 16 0a8 8 0 1 0-16 0M6 18L18 6','M12 2L3 5v6q0 6 9 11q9-5 9-11V5z','M3 4h6v9a3 3 0 0 0 6 0V4h6v9a9 9 0 0 1-18 0zM3 8h6m6 0h6','M14 2L4 14h7l-1 8 10-13h-7z']
+for(const [key,list] of Object.entries(choices)){
+ const row=document.createElement('div');row.id=key;row.className='group';row.setAttribute('role','group');row.setAttribute('aria-label',key==='power'?'Power-up':key)
+ list.forEach((name,i)=>{
+ const b=document.createElement('button');b.innerHTML=(key==='pilot'?'<i class="'+craft[i]+'"></i>':key==='world'?'<span class="scene '+maps[i]+'"></span>':'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+powerIcon[i]+'"/></svg>')+name
+ b.onclick=()=>{r[key]=i;sync(true,'',key)};row.append(b)
+ });$('design').append(row)
+}
+let before
+function sync(rewrite=true,error='',key=''){
+ for(let name in choices)[...$(name).children].forEach((b,i)=>b.setAttribute('aria-pressed',r[name]===i))
+ $('lab').className=$('arena').className=maps[r.world]
+ $('badge').textContent=r.goal+(r.goal===1?' star':' stars')+' · '+(r.power?choices.power[r.power]:'No power')
+ if(before&&!error){
+ const changes=['pilot','world','goal','speed','rocks','power'].filter(n=>before[n]!==r[n])
+ const tip={pilot:'You’re flying '+['a robot','a rocket','an alien'][r.pilot]+'. Same controls, new look!',world:choices.world[r.world]+' changes the scenery. Your rules stay the same.',power:!r.rocks&&r.power===1?'Turn on asteroids to give your shield something to block.':powers[r.power],goal:'Now you need '+r.goal+(r.goal===1?' star':' stars')+' to win.',speed:speeds[r.speed]+' changes how fast stars and rocks drift.',rocks:r.rocks?(r.power===1?'Shield ready. Your first hit costs no hearts.':'Dodge the rocks. Three hits cost all your hearts.'):'No rocks! Practice flying without losing hearts.'}
+ if(key||changes.length)guide(1,tip[key||changes.at(-1)])
+ }
+ before={...r}
+
+ if(rewrite)$('prompt').value=sentence(r)
+ $('count').textContent=r.goal;$('minus').disabled=r.goal<=1;$('plus').disabled=r.goal>=30
+ $('rocks').setAttribute('aria-checked',r.rocks)
+ ;[...$('speed').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===r.speed))
+ $('detect').textContent=error||describe(r);$('detect').className=error?'warn':''
+ $('draft').disabled=$('build').disabled=!!error
+ if(quest==='star')$('build').disabled=!checklist($('starRules'),quest,r)||!!error
+}
+function edit(){
+ before=null;mode='idle';page(2);guide(1,prior?'Change one rule and try again. What gets easier?':'Try “Fly an alien over Mars with a magnet.”');sync();if(quest)guide(1,missions[quest].hint)
+}
+on('use',edit);on('back',()=>{page(1);choose(index)})
+on('minus',()=>{r.goal--;sync()});on('plus',()=>{r.goal++;sync()});on('rocks',()=>{r.rocks=!r.rocks;sync()})
+speeds.forEach((v,i)=>{let b=document.createElement('button');b.textContent=v;b.onclick=()=>{r.speed=i;sync()};$('speed').append(b)})
+$('prompt').oninput=e=>{let {rules,error}=parse(e.target.value,r);if(rules)r=rules;sync(false,error)}
+function sound(hz,dur=.11,delay=0){
+ if(!ac||!audio.effects)return
+ let t=ac.currentTime+delay,o=ac.createOscillator(),g=ac.createGain()
+ o.type='sine';o.frequency.value=hz;o.frequency.exponentialRampToValueAtTime(hz*1.45,t+dur)
+ g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.075,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+dur)
+ o.connect(g).connect(ac.destination);o.start(t);o.stop(t+dur)
+}
+function unlock(){try{ac??=new (window.AudioContext||window.webkitAudioContext)();audio.init(ac);if(ac.state==='suspended')ac.resume().catch(()=>{})}catch{}}
+const canvas=$('game'),c=canvas.getContext('2d'),p=$('preview').getContext('2d')
+function sprite(ctx,name,x,y,size,angle=0){
+ let img=sprites[name];if(!img)return
+ ctx.save();ctx.translate(Math.round(x),Math.round(y));ctx.rotate(angle);ctx.imageSmoothingEnabled=false;ctx.drawImage(img,-size/2,-size/2,size,size);ctx.restore()
+}
+function robot(ctx,x,y,size,t,dx,dy){
+ let a=Math.atan2(-dy,-dx);if(!dx&&!dy)a=2.1
+ for(let i=1;i<17;i++){
+ ctx.fillStyle=i<5?'#faffff':i%2?'#2cdfff':'#3c87ff';ctx.globalAlpha=(17-i)/17
+ let v=i*size*.088,w=Math.sin(i*32+t*10)*i*.43
+ ctx.fillRect(x+Math.cos(a)*v-Math.sin(a)*w-4,y+Math.sin(a)*v+Math.cos(a)*w-4,Math.ceil((17-i)*size/82),Math.ceil((17-i)*size/82))}
+ ctx.globalAlpha=1;sprite(ctx,craft[r.pilot],x,y,size)
+}
+function lab(t){
+ l.clearRect(0,0,400,140)
+ let time=motion?0:t,phase=time*(r.power===3?2.25:1.5),x=170+Math.sin(phase)*24,y=72+Math.cos(phase)*12
+ let rate=[.55,.95,1.55][r.speed]
+ for(let i=0;i<Math.min(3,r.goal);i++){
+ let q=(time*rate*.45+i/3)%1
+ let sx=372-105*q,sy=35+i*36+Math.sin(q*6)*9
+ if(r.power===2){sx+=(x-sx)*q;sy+=(y-sy)*q}
+ sprite(l,'star',sx,sy,26)
+ }
+ if(r.rocks)for(let i=0;i<r.speed+2;i++)sprite(l,'rock',47+99*i,68+Math.sin(time*rate*2+3*i)*48,27,time*.45)
+ if(r.power===1||r.power===2){l.strokeStyle=r.power===1?'#66fcff':'#fe89ff';l.beginPath();l.arc(x,y,r.power===1?38:37+(time%1)*22,0,7);l.lineWidth=2;l.stroke()}
+ if(r.power===3){l.fillStyle='#72faff';for(let i=0;i<4;i++)l.fillRect(x-60-i*9,y-14+i*10,36,3)}
+ robot(l,x,y,64,time,1,-.25)
+}
+window.addEventListener('scroll',()=>$('story').classList.toggle('compact',scrollY>($('story').classList.contains('compact')?40:135)),{passive:true})
+function preview(t){
+ p.clearRect(0,0,400,176);let phase=motion?0:t
+ for(let i=0;i<3;i++)sprite(p,'star',303+i*33,101-i*29+4*Math.sin(phase*2+i),29)
+ if(r.rocks)sprite(p,'rock',352,149,37,.22*Math.sin(phase))
+ if(r.rocks&&r.speed===2)sprite(p,'rock',219,34,32,-.3)
+ robot(p,258,80+7*Math.sin(phase*(1.4+r.speed)),84,phase,1,-.75)
+}
+let shield,player,items,score,hearts,elapsed,immune,fx=[],keys=new Set,drag,clock=0,prev=0
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)
+function spawn(type){
+ let o
+ for(let i=0;i<45;i++){
+ o={type,x:24+Math.random()*352,y:73+Math.random()*301,phase:Math.random()*6.28}
+ if(dist(o,player)>105&&items.every(a=>dist(o,a)>63))break}
+ let speed=[38,65,100][r.speed]*(type==='star'?.33:1)
+ o.dx=Math.cos(o.phase)*speed;o.dy=Math.sin(o.phase)*speed;items.push(o)
+}
+function hud(){
+ $('ability').hidden=!r.power
+ $('ability').textContent=r.power===1&&!shield?'Used':choices.power[r.power]
+
+ $('score').textContent=score+' / '+r.goal;$('lives').textContent='♥'.repeat(hearts)+'♡'.repeat(3-hearts);$('lives').setAttribute('aria-label',hearts+' hearts left')
+}
+function overlay(title,body,cta){
+ $('overlay').hidden=false;$('status').textContent=title;$('message').textContent=body;$('resume').textContent=cta;$('pause').hidden=true
+}
+function start(){
+ $('board').textContent='View challenges ›'
+ audio.stop();audio.silence();$('arena').className=maps[r.world]
+ shield=r.power===1;mode='ready';score=elapsed=immune=clock=0;hearts=3;fx=[];items=[];keys.clear();drag=null
+ player={x:107,y:265,tx:107,ty:265,dx:1,dy:-1}
+ items.push({type:'star',x:211,y:201,phase:0,dx:10,dy:-7})
+ for(let i=1;i<Math.min(4,r.goal);i++)spawn('star')
+ if(r.rocks)for(let i=0;i<2+r.speed;i++)spawn('rock')
+ $('overlay').hidden=true;$('pause').hidden=true
+ guide(2,'You built it! Drag to fly. '+(r.rocks?'Dodge rocks to keep your hearts.':'Grab the gold stars.'))
+ hud();render()
+}
+function build(){prior={...r};page(3);start()}
+on('build',()=>{unlock();build();sound(420)});on('rules',edit)
+function fly(){
+ if(quest==='star'&&mode==='ready')noteChallenge('star','start')
+ unlock();audio.fly();mode='running';$('overlay').hidden=true;$('pause').hidden=false
+ guide(0,r.power&&!(r.power===1&&!r.rocks)?powers[r.power]:r.rocks?'Each hit costs a heart. A blue shield keeps you safe.':'Clear skies! Fly through each star to collect it.')
+}
+function pause(){
+ if(step===5){holdDive();return}
+ if(mode!=='running')return
+ audio.stop(false);mode='paused';drag=null;keys.clear();overlay('Paused',describe(r),'Resume')
+}
+on('pause',pause);on('resume',()=>{if(mode==='paused')fly();else start()})
+document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();audio.silence()}});window.addEventListener('blur',pause)
+function finish(won){
+ mode=won?'won':'lost';drag=null;keys.clear()
+ audio.finish(won,()=>sound(810,.22));if(won){guide(2,r.rocks?'You did it! Try changing the speed and compare your time.':'Nice flying! Add asteroids and see how your path changes.')}
+ else {guide(1,'Try a slower speed or switch off asteroids. Keep your goal the same.')}
+ overlay(won?'Mission complete!':'Out of hearts',score+' / '+r.goal+(r.goal===1?' star in ':' stars in ')+elapsed.toFixed(1)+'s',won?'Play again':'Try again')
+ report('star',r,{won,score,hearts})
+}
+function target(e){
+ const a=canvas.getBoundingClientRect()
+ player.tx=clamp((e.clientX-a.left)*400/a.width,19,381)
+ player.ty=clamp((e.clientY-a.top)*400/a.height,65,380)
+}
+canvas.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0)return
+ if(mode==='ready')fly()
+ if(mode!=='running')return
+ drag=e.pointerId;canvas.setPointerCapture(drag);target(e)
+}
+canvas.onpointermove=e=>{if(drag===e.pointerId)target(e)}
+canvas.onlostpointercapture=()=>drag=null
+window.onkeydown=e=>{
+ if(step!==3||$('box').open)return
+ let k=e.key.toLowerCase()
+ if((k===' '&&e.target.tagName!=='BUTTON')||k==='escape'){e.preventDefault();if(!e.repeat){if(mode==='paused')fly();else pause()}return}
+ if(!['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'].includes(k))return
+ e.preventDefault();if(mode==='ready')fly();if(mode==='running')keys.add(k)
+}
+window.onkeyup=e=>keys.delete(e.key.toLowerCase())
+function burst(o,col){
+ for(let i=0;i<(motion?3:14);i++){let a=i*2.4;fx.push({x:o.x,y:o.y,dx:Math.sin(a)*85,dy:Math.cos(a)*85,time:.35,col})}
+}
+function tick(dt){
+ elapsed+=dt;immune=Math.max(0,immune-dt)
+ let P=player,down=(a,b)=>+(keys.has(a)||keys.has(b))
+ if(keys.size){P.tx=clamp(P.x+70*(down('d','arrowright')-down('a','arrowleft')),19,381);P.ty=clamp(P.y+70*(down('s','arrowdown')-down('w','arrowup')),65,380)}
+ let dx=P.tx-P.x,dy=P.ty-P.y,len=Math.hypot(dx,dy)
+ if(len>.1){let amount=Math.min(1,(keys.size?220:420)*(r.power===3?1.5:1)*dt/len);P.dx=dx;P.dy=dy;P.x+=dx*amount;P.y+=dy*amount}
+ if(keys.size){P.tx=P.x;P.ty=P.y}
+ for(let o of [...items]){
+ o.x+=o.dx*dt;o.y+=o.dy*dt
+ if(o.x<18||o.x>382)o.dx=(o.x<18?1:-1)*Math.abs(o.dx)
+ if(o.y<67||o.y>382)o.dy=(o.y<67?1:-1)*Math.abs(o.dy)
+ if(r.power===2&&o.type==='star')pull(o,P,dt)
+ if(dist(o,P)> (o.type==='rock'?27:30))continue
+ if(o.type==='star'){
+ items.splice(items.indexOf(o),1);score++;hud();burst(o,'#ffdc4a')
+ if(score===r.goal){finish(true);return}
+ sound(760);if(items.filter(i=>i.type==='star').length<r.goal-score)spawn('star')
+ }else if(!immune){
+ if(shield){shield=false;guide(1,'Shield used! You kept all three hearts.')}else hearts--;immune=1.65;hud();burst(o,'#ff679c');sound(100,.21)
+ items.splice(items.indexOf(o),1);spawn('rock');if(!hearts){finish(false);return}
+ }
+ }
+}
+function render(){
+ c.clearRect(0,0,400,400)
+ for(let o of items)sprite(c,o.type,o.x,o.y,o.type==='star'?31+2*Math.sin(clock*4+o.phase):37,o.type==='rock'&&!motion?clock*.45+o.phase:0)
+ if(r.power===2){c.strokeStyle='#fe8dff88';c.beginPath();c.arc(player.x,player.y,99,0,7);c.stroke()}
+ if(r.power===3){c.fillStyle='#67f4ff';for(let i=0;i<3;i++)c.fillRect(player.x-34-i*5,player.y-7+7*i,20,2)}
+ if(immune||shield){c.strokeStyle='#63efff';c.lineWidth=2;c.beginPath();c.arc(player.x,player.y,26,0,7);c.stroke()}
+ robot(c,player.x,player.y,46,clock,player.dx,player.dy)
+ if(immune&&!motion&&Math.sin(clock*19)>0){c.fillStyle='#64ffff55';c.beginPath();c.arc(player.x,player.y,26,0,7);c.fill()}
+ if(mode==='ready'){c.fillStyle='#091333e6';c.beginPath();c.roundRect(103,342,194,40,18);c.fill();c.fillStyle='white';c.textAlign='center';c.font='bold 17px Inter, sans-serif';c.fillText('Tap or drag to fly',200,368)}
+ for(let f of fx){c.fillStyle=f.col;c.fillRect(f.x,f.y,4,4)}
+}
+function loop(ms){
+ let dt=Math.min(.04,(ms-prev)/1000);prev=ms
+ if(step===2)lab(ms/1000)
+ if(step===4)reefPreview(motion?0:ms/1000)
+ if(step===5)reefFrame(dt)
+ if(step===0){
+  let t=motion?0:ms/1000,ctx=$('space').getContext('2d')
+  ctx.clearRect(0,0,160,100)
+  robot(ctx,71,49+Math.sin(t*2)*4,63,t,1,-.7)
+  for(let i=0;i<3;i++)sprite(ctx,'star',102+i*16,68-i*21+Math.sin(t*2+i)*3,18)
+  courier($('delivery'),t)
+  let sub=$('sub').getContext('2d');sub.clearRect(0,0,160,100);drawSub(sub,82,55+4*Math.sin(t*2),82,0,t);pearl(sub,131,32,t)
+ }
+ if(step===1)preview(ms/1000)
+ if(step===3&&mode!=='paused'){
+ if(mode==='running'){clock+=dt;tick(dt)}
+ fx=fx.filter(f=>{f.x+=f.dx*dt;f.y+=f.dy*dt;f.time-=dt;return f.time>0})
+ render()
+ }
+ requestAnimationFrame(loop)
+}
+function show(html){pause();$('inside').innerHTML=html;$('box').showModal()}
+on('settings',()=>{
+ show('<h2>Studio settings</h2><p>On BillyLoops.com, opt in through Play stats on the homepage to share anonymous challenge starts, wins and next-day returns. Prompts and creations stay on this device unless you share them.</p><button id="music"></button><button id="sound"></button><button id="motion"></button><p>In Coral Quest, drag to collect pearls and return to the buoy. Choose a yellow, mint or rose sub, calm, gentle or strong water, and jellyfish on or off.</p><p>In Rooftop Pizza Run, try “Cross 5 rooftops with drones.” In Star Collector, type a goal like “Collect 8 stars.” Use slow, normal or fast speed and add or remove asteroids.</p><p>Star Collector uses a built-in template. Choose a robot, rocket or alien. Fly through the galaxy, over Mars or under the aurora. Add a shield, magnet or boost. It reads only the supported options on your device and ignores other details. No AI service receives your prompt.</p><p>Drag, tap, or use the arrow keys to fly. Collect the stars before losing three hearts. Pause with the pause button or Escape.</p>')
+ const labels=()=>{$('music').textContent='Music · '+(audio.music?'On':'Off');$('sound').textContent='Effects & victory · '+(audio.effects?'On':'Off');$('motion').textContent='Reduced motion · '+(motion?'On':'Off')}
+ on('music',()=>{audio.toggle('music');labels();unlock()})
+ on('sound',()=>{audio.toggle('effects');labels();unlock();sound(450)})
+ on('motion',()=>{motion=!motion;labels()});labels()
+})
+function shareRules(){
+ const reef=step===5
+ show('<h2>Share rules</h2><p>This preview is private. Only you can open its game links while signed in. Anyone can read a copied prompt.</p><p id="summary"></p><input readonly aria-label="Challenge link" id="url"><button class="primary" id="copy">Copy challenge link</button><button id="copyPrompt">Copy game prompt</button><p role="status" id="notice"></p>')
+ $('url').value=location.origin+location.pathname+'#play='+(reef?encodeReef(diveRules):code(r));$('summary').textContent=reef?brief(diveRules):sentence(r)
+ async function copy(text,what){try{await navigator.clipboard.writeText(text);$('notice').textContent=what+' copied.'}catch{$('url').value=text;$('url').select();$('notice').textContent='Select and copy the text above.'}}
+ const url=$('url').value;on('copy',()=>copy(url,'Link'));on('copyPrompt',()=>copy($('summary').textContent,'Prompt'))
+}
+on('share',shareRules);on('sendDive',shareRules)
+let active=null
+function row(item,container){
+
+ const el=document.createElement('article')
+ el.className='creation'
+ if(item.type==='reef'){reefRow(item,el);container.append(el);return}
+ if(item.type==='pizza'){pizzaRow(item,el);container.append(el);return}
+ const conf=decode(item.rules)
+ el.innerHTML='<div class="cover '+maps[conf.world]+'"><i class="'+craft[conf.pilot]+'"></i></div><strong></strong><small></small><footer><button class="primary">Play</button><button>Edit</button></footer>'
+ el.querySelector('strong').textContent=item.name
+ el.querySelector('small').textContent=["Star Collector",choices.pilot[conf.pilot],choices.world[conf.world],conf.power?choices.power[conf.power]:'No power',describe(conf)].join(' · ')
+ function open(play){quest='';if(location.hash==='#challenges')history.replaceState(null,'',location.pathname);
+  $('box').close();active=item;r={...conf};prior=null
+  $('arena').className=maps[r.world]
+  if(play){unlock();build()}else edit()
+ }
+ const [play,change]=el.querySelectorAll('button');play.onclick=()=>open(true);change.onclick=()=>open(false);container.append(el)
+}
+function library(){
+ show('<h2>My Creations</h2><p>Saved in this browser only. Clearing site data removes your games.</p><div id="saved"></div>')
+ try{
+  const list=read()
+  if(!list.length){
+   $('saved').innerHTML='<p>Create a game and tap Save to keep its rules here.</p><button class="primary" id="returnGame">Back to studio</button>'
+   on('returnGame',()=>$('box').close())
+  }else for(const item of list)row(item,$('saved'))
+ }catch{$('saved').textContent='Saved games are unavailable in this browser. Your current game still works.'}
+}
+function storeGame(){
+ const reef=step>=4
+ show('<h2>Save creation</h2><p id="savedRules"></p><label for="title">Game name</label><input id="title" maxlength="40" autocomplete="off"><p>Save the rules on this device. Each replay starts a new round.</p><button class="primary" id="write"></button><div id="alternative"></div><p role="status" id="feedback"></p>')
+ $('savedRules').textContent=reef?brief(diveRules):sentence(r)
+ let name=reef?colors[diveRules.color]+' Reef':choices.world[r.world]+' '+choices.pilot[r.pilot],i=1
+ try{const list=read();while(list.some(x=>x.name===name))name=(reef?colors[diveRules.color]+' Reef':choices.world[r.world]+' '+choices.pilot[r.pilot])+' '+(++i)}catch{}
+ $('title').value=active?.name||name
+ $('write').textContent=active?'Update saved game':'Save game'
+ if(active){$('alternative').innerHTML='<button id="copyGame">Save as new</button>';on('copyGame',()=>write(null))}
+ function write(id){
+  try{active=save($('title').value,reef?diveRules:r,id,reef?'reef':'star')}
+  catch(e){
+   $('feedback').textContent=({duplicate:'That name is taken. Give your new game a different name.',name:'Enter a game name.',missing:'The original is unavailable. Save as new instead.'})[e.message]||'Could not save in this browser. Check storage or copy your prompt from Share.'
+   $('feedback').className='error';return
+  }
+  $('inside').innerHTML='<h2>Game saved</h2><p role="status" id="confirmation"></p><button class="primary" id="continueGame"></button><button id="seeAll">My Creations</button>'
+  $('confirmation').textContent='“'+active.name+'” is in My Creations on this device.'
+  $('continueGame').textContent=seaMode==='paused'?'Resume dive':mode==='paused'?'Resume flight':step===2||step===4?'Keep editing':'Back to game'
+  on('continueGame',()=>{$('box').close();if(seaMode==='paused')swim();else if(mode==='paused')fly()})
+  on('seeAll',()=>{$('box').close();library()})
+ }
+ on('write',()=>write(active?.id||null))
+ $('title').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)$('write').click()}
+}
+on('library',library);on('shelf',library);on('save',storeGame);on('draft',storeGame)
+
+function home(){mode='idle';active=prior=null;page(0);guide(0,'Let’s build a game! Pick a template, change the rules, then play it.')}
+on('templates',()=>{if(location.hash)history.replaceState(null,'',location.pathname);home()})
+on('stars',()=>{page(1);choose(1)})
+on('pizza',()=>location.assign('./pizza/?mode=creator'))
+on('gallery',library)
+function route(){quest='';active=null;if(location.hash==='#challenges'){board();return}const reef=decodeReef(location.hash.slice(6));if(location.hash.startsWith('#play=')&&reef){diveRules=reef;beginDive();return}let game=decode(location.hash.slice(6));if(location.hash.startsWith('#play=')&&game){r=game;build()}else{home();if(location.hash==='#creations'){history.replaceState(null,'',location.pathname);library()}}}
+let diveRules={...starter},seaMode='idle',sea,reefKeys=new Set(),finger=null
+const water=$('water'),o=water.getContext('2d'),demo=$('reefLive').getContext('2d')
+function reefRow(item,el){
+ const d=decodeReef(item.rules)
+ el.innerHTML='<div class="cover reef"><canvas width="160" height="100"></canvas></div><strong></strong><small></small><footer><button class="primary">Play</button><button>Edit</button></footer>'
+ drawSub(el.querySelector('canvas').getContext('2d'),80,55,78,d.color,0)
+ el.querySelector('strong').textContent=item.name
+ el.querySelector('small').textContent='Coral Quest · '+summaryDive(d)
+ const [go,change]=el.querySelectorAll('button')
+ function open(play){quest='';if(location.hash==='#challenges')history.replaceState(null,'',location.pathname);$('box').close();active=item;diveRules=d;if(play){unlock();beginDive()}else editDive()}
+ go.onclick=()=>open(true);change.onclick=()=>open(false)
+}
+function summaryDive(d){return colors[d.color]+' · '+d.goal+(d.goal===1?' pearl':' pearls')+' · '+flows[d.flow]+(d.jelly?' · Jellyfish':' · Clear')}
+function updateDive(change={},typed=false,error=''){
+ const old=diveRules
+ diveRules={...old,...change}
+ const d=diveRules
+ if(!typed)$('diveText').value=brief(d)
+ $('reefBadge').textContent=d.goal+(d.goal===1?' pearl':' pearls')
+ $('diveStatus').textContent=error||summaryDive(d)
+ $('danger').setAttribute('aria-checked',d.jelly);$('danger').textContent=d.jelly?'On':'Off'
+ $('goal').textContent=d.goal;$('more').disabled=d.goal===15;$('less').disabled=d.goal===1
+ $('dive').disabled=$('keepDive').disabled=!!error
+ if(quest==='reef')$('dive').disabled=!checklist($('reefRules'),quest,d)||!!error
+ for(let [key,id] of [['color','hulls'],['flow','flows']])[...$(id).children].forEach((b,i)=>b.setAttribute('aria-pressed',i===d[key]))
+ if(old.flow!==d.flow)guide(1,d.flow?'The current pushes sideways. Aim a little against the flow.':'Calm water lets your sub stay still when you lift your finger.')
+ else if(old.jelly!==d.jelly)guide(1,d.jelly?'Touching a jellyfish costs one heart.':'No jellyfish! Practice collecting pearls and returning home.')
+ else if(old.goal!==d.goal)guide(1,'After '+d.goal+(d.goal===1?' pearl':' pearls')+', head back to the orange buoy.')
+ else if(old.color!==d.color)guide(0,'New paint, same speed! Change the current to see how it affects steering.')
+}
+function editDive(){mode='idle';page(4);guide(1,'Try “Find 3 pearls in calm water with no jellyfish.”');updateDive();if(quest)guide(1,missions[quest].hint)}
+for(let [key,id,list] of [['color','hulls',colors],['flow','flows',flows]])list.forEach((label,i)=>{
+ const b=document.createElement('button')
+ if(key==='color'){const icon=document.createElement('canvas');icon.width=110;icon.height=50;drawSub(icon.getContext('2d'),59,28,51,i,0);b.append(icon)}
+ b.append(label);b.onclick=()=>updateDive({[key]:i});$(id).append(b)
+})
+$('diveText').oninput=e=>{const {rules,error}=interpret(e.target.value,diveRules);updateDive(rules,true,error)}
+on('less',()=>updateDive({goal:diveRules.goal-1}));on('more',()=>updateDive({goal:diveRules.goal+1}))
+on('danger',()=>updateDive({jelly:!diveRules.jelly}))
+on('coral',()=>{active=null;diveRules={...starter};editDive()})
+on('remix',editDive);on('dive',()=>{unlock();beginDive()})
+on('keepDive',storeGame);on('saveDive',storeGame)
+function reefPreview(t){
+ const d=diveRules
+ demo.clearRect(0,0,400,143)
+ drawSub(demo,105+22*d.flow*Math.sin(t),84+5*Math.sin(t*2),78,d.color,t)
+ for(let i=0;i<Math.min(d.goal,4);i++)pearl(demo,185+i*54,62+23*Math.sin(i*2),t+i)
+ if(d.jelly)jelly(demo,266+35*Math.sin(t),104+12*Math.sin(t*2),t)
+}
+function addPearl(){
+ let q
+ for(let i=0;i<60;i++){
+ q={x:30+Math.random()*340,y:128+Math.random()*240}
+ if(dist(q,sea)>75&&sea.loot.every(l=>dist(l,q)>64))break
+ }
+ sea.loot.push(q)
+}
+function beginDive(){
+ mode='idle';page(5);seaMode='ready';finger=null;reefKeys.clear()
+ sea={x:91,y:250,tx:91,ty:250,dir:1,t:0,hp:3,held:0,grace:0,loot:[{x:195,y:202}],hazards:[]}
+ while(sea.loot.length<Math.min(4,diveRules.goal))addPearl()
+ if(diveRules.jelly)for(let i=0;i<2+diveRules.flow;i++)sea.hazards.push({x:0,y:0,i})
+ $('endDive').hidden=true;$('hold').hidden=true
+ guide(0,'Drag to collect pearls. Then swim back to the orange buoy at the top.')
+ seaHud();moveJellies();drawSea()
+}
+function seaHud(){
+ $('pearls').textContent='Pearls '+sea.held+' / '+diveRules.goal
+ $('hearts').textContent='♥'.repeat(sea.hp)+'♡'.repeat(3-sea.hp)
+ $('hearts').setAttribute('aria-label',sea.hp+' hearts left')
+}
+function swim(){
+ if(quest==='reef'&&seaMode==='ready')noteChallenge('reef','start')
+ unlock();audio.fly();seaMode='swimming';$('hold').hidden=false;$('endDive').hidden=true
+ guide(0,sea.loot.length?(diveRules.jelly?'Avoid the pink jellyfish. Look for bright pearls.':'Collect the glowing pearls. You can tap a spot to swim there.'):'All pearls aboard! Swim to the ring around the buoy.')
+}
+function endCard(title,text,action){
+ finger=null;reefKeys.clear();$('hold').hidden=true;$('endDive').hidden=false
+ $('result').textContent=title;$('time').textContent=text;$('again').textContent=action
+}
+function holdDive(){
+ if(seaMode!=='swimming')return
+ seaMode='paused';audio.stop(false);endCard('Dive paused',summaryDive(diveRules),'Resume dive')
+}
+function dock(win){
+ seaMode=win?'won':'lost';audio.finish(win,()=>sound(810,.22))
+ guide(win?2:1,win?'All pearls delivered! Try another dive with a different current.':'Switch off jellyfish or try calm water for an easier dive.')
+ endCard(win?'Back at the buoy!':'Out of hearts',sea.held+' / '+diveRules.goal+(diveRules.goal===1?' pearl · ':' pearls · ')+sea.t.toFixed(1)+'s','Dive again')
+ report('reef',diveRules,{won:win,held:sea.held,hp:sea.hp})
+}
+on('hold',holdDive);on('again',()=>seaMode==='paused'?swim():beginDive())
+function aim(e){
+ const b=water.getBoundingClientRect()
+ sea.tx=clamp((e.clientX-b.left)*400/b.width,20,380);sea.ty=clamp((e.clientY-b.top)*400/b.height,70,378)
+}
+water.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0)return
+ if(seaMode==='ready')swim()
+ if(seaMode!=='swimming')return
+ finger=e.pointerId;water.setPointerCapture(finger);aim(e)
+}
+water.onpointermove=e=>{if(finger===e.pointerId)aim(e)}
+water.onlostpointercapture=()=>finger=null
+window.addEventListener('keydown',e=>{
+ if(step!==5||$('box').open)return
+ if(e.key==='Escape'||(e.key===' '&&e.target.tagName!=='BUTTON')){e.preventDefault();if(!e.repeat)seaMode==='paused'?swim():holdDive();return}
+ if(!e.key.startsWith('Arrow'))return
+ e.preventDefault();if(seaMode==='ready')swim();if(seaMode==='swimming')reefKeys.add(e.key)
+})
+window.addEventListener('keyup',e=>reefKeys.delete(e.key))
+function moveJellies(){
+ for(const h of sea.hazards){
+ h.x=200+155*Math.sin(h.i*2.3+sea.t*(.65+diveRules.flow*.15)+1.5)
+ h.y=133+h.i*65+24*Math.cos(h.i+sea.t*1.3)
+ }
+}
+function reefFrame(dt){
+ if(seaMode!=='swimming')return
+ const s=sea;s.t+=dt;s.grace=Math.max(0,s.grace-dt)
+ const key=k=>+reefKeys.has('Arrow'+k)
+ if(reefKeys.size){s.tx=s.x+60*(key('Right')-key('Left'));s.ty=s.y+60*(key('Down')-key('Up'))}
+ const dx=s.tx-s.x,dy=s.ty-s.y,f=Math.min(1,dt*(reefKeys.size?180:290)/Math.max(.1,Math.hypot(dx,dy)))
+ if(Math.abs(dx)>2)s.dir=Math.sign(dx)
+ const flow=diveRules.flow*34*Math.sin(1.65*s.t)*dt
+ s.x=clamp(s.x+dx*f+flow,21,379);s.y=clamp(s.y+dy*f,68,380)
+ if(reefKeys.size){s.tx=s.x;s.ty=s.y}
+ else if(finger===null)s.tx=clamp(s.tx+flow,21,379)
+ moveJellies()
+ for(const q of s.loot.slice())if(dist(s,q)<27){
+  s.held++;s.loot.splice(s.loot.indexOf(q),1);sound(640+18*s.held)
+  if(s.loot.length<diveRules.goal-s.held)addPearl()
+  seaHud();if(!s.loot.length)guide(2,'All pearls aboard! Return to the orange buoy inside the gold ring.')
+ }
+ if(!s.loot.length&&dist(s,{x:200,y:83})<32){drawSea();dock(true);return}
+ if(!s.grace&&s.hazards.some(h=>dist(h,s)<27)){
+  s.hp--;s.grace=1.6;seaHud();sound(130,.19)
+  if(!s.hp){drawSea();dock(false);return}
+ }
+ drawSea()
+}
+function drawSea(){
+ const s=sea,t=motion?0:s.t
+ o.clearRect(0,0,400,400)
+ o.globalAlpha=s.loot.length?.56:1;buoy(o,t);o.globalAlpha=1
+ if(!motion)for(let i=0;i<18;i++){
+ o.strokeStyle='#abffff99';o.beginPath();o.arc(15+i*43%365+7*Math.sin(i+t),400-(i*91+t*(15+i%7))%400,1+i%4,0,7);o.stroke()
+ }
+ for(const q of s.loot)pearl(o,q.x,q.y,t)
+ for(const h of s.hazards)jelly(o,h.x,h.y,t)
+ if(s.grace){o.strokeStyle='#7cfeff';o.lineWidth=2;o.beginPath();o.arc(s.x,s.y,29,0,7);o.stroke()}
+ drawSub(o,s.x,s.y,47,diveRules.color,t,s.dir)
+ if(seaMode==='ready'){
+ o.fillStyle='#041831de';o.beginPath();o.roundRect(103,338,194,40,18);o.fill()
+ o.textAlign='center';o.font='bold 17px Inter, sans-serif';o.fillStyle='white';o.fillText('Tap or drag to dive',200,364)
+ }
+}
+
+window.onhashchange=route;route();requestAnimationFrame(loop)
+
+return {};})();
+</script></body></html>

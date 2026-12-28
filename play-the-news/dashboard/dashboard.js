@@ -1,6 +1,6 @@
 import {summary} from './metrics.js';
-import {games, labs, series, compare, validGames, gamesCSV} from './games.js?v=insights1';
-import {validInsights,widths,formats,unfinished,screenComparison,clicks,materials,recentReturns,funnel} from './insights.js?v=1';
+import {games, labs, series, compare, validGames, gamesCSV} from './games.js?v=studio1228';
+import {validInsights,widths,formats,unfinished,screenComparison,clicks,materials,recentReturns,funnel} from './insights.js?v=studio1228';
 
 const endpoint = 'https://billyloops-counts.billy-loops.workers.dev/games-report';
 const by = id => document.getElementById(id);

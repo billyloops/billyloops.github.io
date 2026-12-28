@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="176" viewBox="0 0 510 88" role="img" aria-label="Billy Loops">
+  <title>Billy Loops</title>
+  <defs>
+    <linearGradient id="back" gradientUnits="userSpaceOnUse" x1="4" y1="21" x2="116" y2="59">
+      <stop stop-color="#63ffff"/><stop offset=".24" stop-color="#26a7ff"/>
+      <stop offset=".47" stop-color="#152baf"/><stop offset=".56" stop-color="#100960"/>
+      <stop offset=".81" stop-color="#874bff"/><stop offset="1" stop-color="#ff75df"/>
+    </linearGradient>
+    <linearGradient id="face" gradientUnits="userSpaceOnUse" x1="14" y1="70" x2="111" y2="15">
+      <stop stop-color="#00bbff"/><stop offset=".16" stop-color="#48ffff"/>
+      <stop offset=".36" stop-color="#28b2ff"/><stop offset=".53" stop-color="#4560ff"/>
+      <stop offset=".72" stop-color="#976aff"/><stop offset=".91" stop-color="#ff82df"/>
+      <stop offset="1" stop-color="#ffc9ed"/>
+    </linearGradient>
+    <linearGradient id="edge" gradientUnits="userSpaceOnUse" x1="25" y1="72" x2="99" y2="14">
+      <stop stop-color="#1ce8ff"/><stop offset=".29" stop-color="#0066e2"/>
+      <stop offset=".55" stop-color="#2033f5"/><stop offset=".84" stop-color="#8a27f5"/>
+      <stop offset="1" stop-color="#ff50ce"/>
+    </linearGradient>
+    <linearGradient id="rim" x2=".2" y2="1">
+      <stop stop-color="#fff"/><stop offset=".5" stop-color="#bce9ff"/><stop offset="1" stop-color="#72cfff"/>
+    </linearGradient>
+    <linearGradient id="type" x2=".13" y2="1">
+      <stop stop-color="white"/><stop offset=".55" stop-color="#f4f8ff"/><stop offset="1" stop-color="#c6d8ff"/>
+    </linearGradient>
+    <linearGradient id="right" x1=".2" y1="1" x2=".65" y2="0">
+      <stop stop-color="#633bff"/><stop offset=".57" stop-color="#ff62d3"/><stop offset="1" stop-color="#ffdfef"/>
+    </linearGradient>
+  </defs>
+  <!-- One ribbon. The crossing casts a shadow on the return. -->
+  <g id="ribbon">
+    <path fill="url(#back)" d="M3 48C5 27 17 14 34 14C47 14 55 23 66 33L81 47C91 56 102 59 109 38L118 37C116 52 112 71 94 71C83 71 76 65 63 54L45 37C36 29 26 26 20 48Z"/>
+    <path fill="url(#rim)" d="M5 39C10 23 20 14 34 14C47 14 55 23 66 33L81 47C90 55 96 55 100 52C89 64 76 47 63 36C40 14 26 9 5 39Z"/>
+    <path fill="#020e58" opacity=".45" d="M36 31Q46 31 58 40L83 62Q92 70 103 69C88 75 78 67 63 54L45 37Q40 32 36 31"/>
+    <path fill="url(#right)" d="M99 6C121 6 129 28 121 49Q114 67 99 70C112 61 112 38 104 28L93 15Z"/>
+    <path fill="url(#edge)" d="M4 40C4 62 21 68 39 49L75 17Q90 3 104 7C113 9 120 14 124 26C113 15 101 17 88 31L52 66C32 87 5 78 3 55Q2 47 4 40Z"/>
+    <path fill="url(#face)" d="M4 40C13 9 40 11 51 23C31 12 20 36 20 48Q20 65 39 49L73 18C90 2 113 1 124 26C112 11 93 20 80 33L49 63C21 88 -3 69 4 40Z"/>
+    <path fill="#003499" opacity=".48" d="M29 19Q11 45 22 62Q11 57 12 45Q13 27 29 19Z"/>
+    <path fill="url(#rim)" d="M4 45C9 17 29 10 47 20C26 13 14 30 10 48Q8 61 18 70C7 65 3 57 4 45Z"/>
+    <path fill="white" opacity=".86" d="M19 68Q30 73 49 56L79 28C96 12 111 11 122 23C111 13 94 19 80 33L49 63Q32 77 19 68Z"/>
+    <path fill="#fff" opacity=".9" d="M38 50L74 16C87 4 103 2 114 12C97 3 83 15 73 23Z"/>
+  </g>
+  <!-- Custom lettering with an angled cut on the terminals. -->
+  <g fill="url(#type)" fill-rule="evenodd" transform="translate(148 18) skewX(-6)">
+    <path d="M0 0H23Q42 0 42 14Q42 22 34 25Q44 27 44 37Q44 52 25 52H0ZM12 10V21H23Q30 21 30 15.5T23 10ZM12 31V42H24Q32 42 32 36.5T24 31Z"/>
+    <path d="M49 14H61V52H49ZM67 0H79V52H67ZM85 0H97V52H85Z"/>
+    <path fill="#54d9ff" d="M48 2Q48 -2 52 -2H62V5Q62 9 58 9H48Z"/>
+    <path d="M100 14H113L122 39L131 14H144L127 56Q123 67 111 67H103L106 57H111Q116 57 117 52Z"/>
+    <path d="M162 0H175V41H196L192 52H162Z"/>
+    <path d="M217 13A20 20 0 1 0 217 53A20 20 0 1 0 217 13M217 23A9 10 0 1 0 217 43A9 10 0 1 0 217 23"/>
+    <path d="M260 13A20 20 0 1 0 260 53A20 20 0 1 0 260 13M260 23A9 10 0 1 0 260 43A9 10 0 1 0 260 23"/>
+    <path d="M284 14H295V18Q299 13 307 13C331 13 331 53 307 53Q300 53 296 48V64L284 67ZM304 23A9 10 0 1 0 304 43A9 10 0 1 0 304 23"/>
+    <path d="M360 18L355 26C349 21 339 20 339 25C339 30 361 26 361 40C361 54 341 57 326 47L331 39C339 45 349 46 349 41C349 36 327 39 327 26C327 13 345 9 360 18Z"/>
+  </g>
+</svg>

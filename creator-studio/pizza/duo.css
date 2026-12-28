@@ -1,0 +1,23 @@
+#compose{margin:10px 0}
+#compose label{display:block;font-size:1rem;font-weight:720;margin:0 0 6px}
+#compose textarea{min-height:6em;padding:9px 12px;line-height:1.32}
+#understood{font-size:.88rem;color:#96efff;margin-top:4px}
+#studio-nav{display:flex;gap:9px;justify-content:center;align-items:center;flex-wrap:wrap;margin:13px 0}
+#studio-nav>*{font-size:.92rem;font-weight:700;text-decoration:none;min-height:44px;display:flex;align-items:center;padding:0 10px;color:#c6dbff}
+#save-route{background:#163959;border:1px solid #55e4ff;color:#adf8ff;border-radius:12px}
+#route-name{cursor:text;display:block;padding:10px;background:#11142b;border:1px solid #7c94e5;border-radius:12px;width:100%;margin:8px 0}
+#save-box button:not(.square),#save-box a{width:100%;margin:6px 0}
+#save-box a{display:flex;align-items:center;justify-content:center;text-decoration:none}
+#saved-name{overflow-wrap:anywhere}
+button:disabled{opacity:.5}
+@media(max-width:500px){#studio-nav{gap:3px}#studio-nav>*{font-size:.88rem;padding:0 6px}#studio-links{flex-wrap:wrap}#studio-links .link{font-size:.84rem}}
+#scene{scroll-margin-top:8px}
+#compose textarea{height:auto;min-height:calc(4 * 1.35em + 24px)}
+@media(max-width:380px){#compose textarea{min-height:calc(6 * 1.35em + 24px)}}
+@media(max-width:850px){
+.maker:has(#compose:not([hidden])) #scene{position:sticky;top:0;background:#0b0d1f;z-index:3}
+.maker:has(#compose:not([hidden])) #scene .view{max-height:31svh;aspect-ratio:400/234;margin-inline:auto;width:auto}
+.maker:has(#compose:not([hidden])) #scene #routes{margin-top:5px}
+#brief{scroll-margin-top:calc(31svh + 86px)}
+}
+@media(max-height:540px){.maker:has(#compose:not([hidden])) #scene{position:static}}

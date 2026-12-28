@@ -1,6 +1,6 @@
 import { percent, summary } from './metrics.js';
-import { series } from './games.js?v=insights1';
-import { dailyGames, layouts, checks, resources } from '../../assets/engagement-schema.js?v=insights1';
+import { series } from './games.js?v=studio1228';
+import { dailyGames, layouts, checks, resources } from '../../assets/engagement-schema.js?v=studio1228';
 
 export const formats = {all:'All screens',compact:'Compact',wide:'Wide'};
 export const materials = {

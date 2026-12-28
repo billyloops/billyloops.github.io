@@ -1,0 +1,66 @@
+.maker .tabs button{flex-direction:column;min-height:54px;font-size:13px;gap:4px}
+.maker .tabs svg{width:20px;height:20px}
+.power button{font-size:13px}
+.maker .seg.power{display:grid;grid-template-columns:repeat(4,1fr)}
+#studio-links{flex-wrap:wrap}
+#studio-links .link{gap:5px}
+#studio-links .share{color:#79efd4}
+.privacy-bar{margin:4px auto 0;display:flex;justify-content:center}
+#usage{font-size:13px;color:#adb0ca}
+#usage.on{color:var(--mint)}
+#usage svg{width:15px}
+#test-counts,#test-route{margin:12px auto 0;text-align:center;display:flex;align-items:center;justify-content:center;min-height:44px;text-decoration:none}
+#counts-status,.private,#share-status{font-size:14px;line-height:1.45}
+#share-status{color:var(--mint);text-align:center}
+.ticket,.race-card{margin-top:17px;border-radius:17px;overflow:hidden;background:#242240;border:1px solid #655384}
+#course-art{min-height:140px;aspect-ratio:2/1;background-size:cover;display:flex;flex-direction:column;justify-content:flex-end;padding:12px 17px;position:relative;isolation:isolate}
+#course-art::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 32%,#0c0c23ea 98%);z-index:-1}
+#course-art.scene-1,#course-art.scene-2{background-size:100% 201%}
+#course-art span,.eyebrow{font:750 13px var(--mono);letter-spacing:.06em;color:#fff1bf}
+#course-art strong,.race-card h2{font-size:28px;font-weight:865;letter-spacing:-.05em}
+.stub{padding:14px 16px;display:flex;align-items:center;justify-content:space-between;border-top:2px dashed #79709e;gap:8px}
+.stub span{font-size:14px;color:#e2dcff}
+.stub strong{color:var(--gold);white-space:nowrap}
+#route-url{padding:10px 12px;border-radius:11px;border:1px solid #52597e;background:#101026;width:100%;font:500 16px var(--mono);color:#eeebff}
+.private b{color:var(--gold)}
+.race-card{padding:16px;background:linear-gradient(115deg,#252144,#181c38)}
+.eyebrow{color:var(--lav);margin-bottom:4px}
+.race-card .stats{border:none;background:transparent;box-shadow:none;padding:14px 0 0}
+.race-card .outcome b{font:770 17px Inter,sans-serif;letter-spacing:-.03em;margin-top:4px}
+.race-card .outcome span{font-size:13px}
+.race-card h2{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.race-card h2 span{color:var(--gold);font:800 19px var(--mono);letter-spacing:-.06em}
+.run-rule{display:flex;align-items:center;gap:8px;line-height:1.3;margin:12px auto 0;color:#d6d2ef;font-size:14px}
+.run-rule svg{width:18px;color:var(--gold)}
+.maker .actions .small{font-size:16px}
+.maker .play-take{margin-top:8px}
+.play-take,.race-links{display:flex;gap:5px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.race-links a,.play-take a,.back{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;gap:6px}
+.race-links,.back{margin-top:10px}
+.score-line{font-size:14px;font-weight:650;color:var(--mint);line-height:1.3;margin-top:10px}
+.invalid{border:1px solid #fdaf79;border-radius:12px;background:#392237;padding:12px 14px;font-size:15px;color:#ffe2b0;margin-bottom:12px}
+@media(max-width:1080px) and (min-width:901px), (max-width:415px){
+ .maker .power button{font-size:12px;letter-spacing:-.045em}
+ .maker .setting:has(.power){gap:1px}
+}
+@media(max-width:540px){
+ .maker .tabs button{font-size:12px;min-height:51px}
+ .maker #studio-links{gap:3px}
+ .maker #studio-links .link{font-size:13px;gap:4px}
+ .maker #studio-links svg{width:16px}
+ .maker .export{padding-inline:10px}
+ .race-card h2{font-size:24px}
+ .race-card h2 span{font-size:17px}
+ .race-card{padding:13px;margin-top:10px}
+ #usage{font-size:12px}
+}
+@media(max-width:360px){
+ .maker #studio-links svg,.maker .setting:has(.power)>b{display:none}
+ .maker .tabs button{font-size:11.5px}
+ .race-card .outcome b{font-size:15px}
+ .maker .actions .small{font-size:14px}
+}
+#course-art.scene-0{background-image:url(skyline.webp);background-position:center}
+a.studio-link.primary{text-decoration:none;font-size:18px;font-weight:820}
+.race-links .link{font-size:14px}
+@media(max-width:365px){.race-links .link{font-size:13px;gap:4px}.race-links svg{width:14px}}
