@@ -1,4 +1,5 @@
-import { findRound, roundKey, roundPath, showEvidence, roundQuestion, roundExplanation, revealDistance } from './rounds.js?v=hints1';
+import { FOLLOW_KEY, followUps, followUpCase, skillFor } from './follow-ups.js?v=return1';
+import { findRound, roundKey, roundPath, showEvidence, roundQuestion, roundExplanation, revealDistance } from './rounds.js?v=return1';
 import { copyText } from './clipboard.js';
 import { requestPlayback, releasePlayback } from './playback.js';
 
@@ -1894,6 +1895,7 @@ export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose
       streakState = effectiveStreakCount(value) ? value : { count: 0, lastDate: '' };
       renderStreak();
       updateProgress();
+      showNextRound();
     } catch {}
   });
   const modeRealBtn = by('modeRealOrAiBtn');
@@ -1937,6 +1939,106 @@ export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose
     el.focus({preventScroll:true});
     bringIntoView(el, requested);
   }
+
+  // Independent of the streak, stats and the active game. Returning players
+  // can jump to this card or leave it for later without interrupting play.
+  const nextRound = by('nextRound');
+  const follow = by('followCheck');
+  const followJump = by('jumpFollow');
+  const back = by('backToRound');
+  const notice = by('followNotice');
+  const tomorrow = by('tomorrow');
+  let reviews = null;
+  let activeReview = null;
+
+  function showNextRound() {
+    if (!nextRound) return;
+    const enabled = Boolean(dailyMode && !practice);
+    const finished = enabled && streakState.lastDate === renderedDay;
+    tomorrow.hidden = !finished || !by('tomorrowTitle').textContent;
+    const status = reviews?.status();
+    const visible = enabled && !follow.hidden;
+    followJump.hidden = back.hidden = !visible;
+    by('followPrivacy').hidden = !status?.saved;
+    if (status?.pending && !status.due) {
+      notice.textContent = 'Your next follow-up will be ready tomorrow. Try the skill in a new example.';
+    } else if (status?.reviewed && !visible) {
+      notice.textContent = 'You finished today’s follow-up!';
+    } else {
+      notice.textContent = '';
+    }
+    nextRound.hidden = !enabled || (!visible && tomorrow.hidden && !notice.textContent);
+  }
+
+  function loadReview() {
+    if (!nextRound) return;
+    followJump.firstChild.textContent = 'Try your follow-up ';
+    follow.replaceChildren();
+    follow.hidden = true;
+    activeReview = reviews?.status().due;
+    if (activeReview) {
+      const current = activeReview;
+      const example = followUpCase(current);
+      showEvidence(follow, example, (feedback, answer) => {
+        if (refreshCalendar() || current !== activeReview) return;
+        if (!answer.hint) {
+          reviews.complete(current);
+          followJump.firstChild.textContent = 'View your follow-up ';
+          const skill = document.createElement('small');
+          skill.textContent = 'Skill practiced · ' + example.label;
+          feedback.append(skill);
+          showNextRound();
+        }
+        feedback.focus({preventScroll:true});
+        bringIntoView(feedback, false, follow);
+      }, true);
+    }
+    showNextRound();
+  }
+
+  function prepareNextRound(midnight) {
+    if (!nextRound) return;
+    reviews = null;
+    by('tomorrowTitle').textContent = '';
+    if (dailyMode && !practice) {
+      const next = pickDailyChallenges(challengePack.challenges, {
+        now:midnight, additionalPhotos:challengePack.additional_photos,
+      });
+      const photo = next.defaultMode === 'real_or_ai';
+      const title = (photo ? next.realChallenge : next.hallChallenge)?.title;
+      if (title) by('tomorrowTitle').textContent = (photo ? 'Real or AI? · ' : 'Hallucination Hunter · ') + title;
+      try { reviews = followUps(window.localStorage, renderedDay); } catch {}
+    }
+    loadReview();
+  }
+
+  followJump?.addEventListener('click', () => {
+    if (refreshCalendar() || follow.hidden) return;
+    const feedback = follow.querySelector('[data-state]');
+    const target = feedback || follow;
+    target.focus({preventScroll:true});
+    bringIntoView(target, true, follow);
+  });
+  back?.addEventListener('click', retryQuestion);
+  by('forgetFollow')?.addEventListener('click', () => {
+    if (!reviews?.clear()) {
+      notice.textContent = 'Could not clear follow-ups. Check your browser storage settings.';
+      return;
+    }
+    loadReview();
+    nextRound.hidden = false;
+    notice.textContent = 'Follow-ups cleared. Your streak is unchanged.';
+    notice.tabIndex = -1;
+    focusAnswer(notice);
+  });
+  window.addEventListener('storage', event => {
+    if (!reviews || (event.key !== FOLLOW_KEY && event.key !== null)) return;
+    const {due, saved} = reviews.status();
+    // Another tab might add a second skill mid-question. Preserve this attempt.
+    if (!saved || due?.skill !== activeReview?.skill || due?.slot !== activeReview?.slot ||
+        due?.day !== activeReview?.day) loadReview();
+    else showNextRound();
+  });
 
   function updateQuestion() {
     const photo = !engineReal.hidden;
@@ -1996,12 +2098,15 @@ export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose
     box.setAttribute('aria-describedby',detail);
     box.hidden = false;
     const evidence = by(game + 'Check');
-    showEvidence(evidence, round, (feedback, first) => {
-      if (first) note(game, 'check');
+    showEvidence(evidence, round, (feedback, answer, source) => {
+      if (refreshCalendar()) return;
+      if (answer.first) note(game, 'check');
+      if (answer.hint && reviews?.remember(skillFor(source))) showNextRound();
       feedback.focus({preventScroll:true});
       bringIntoView(feedback, false, evidence);
     });
     bumpStreak();
+    showNextRound();
     updateQuestion();
     note(game, 'finish');
     focusAnswer(box);
@@ -2383,6 +2488,7 @@ export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose
       by('modeRealOrAiBtn').parentElement.hidden = pinned;
     }
     dailyMode = realChallenge || hallChallenge ? defaultMode : null;
+    prepareNextRound(midnight);
     const quiz = dailyMode ? hallChallenge : {
       type: 'hallucination_hunter',
       id: 'fallback',

@@ -73,6 +73,7 @@ export function revealDistance(rect, top, bottom, requested = false) {
 // Most photos ask about either a date or a location. Bespoke checks live
 // alongside their rounds in challenges.json. The fallback quiz uses claimCheck.
 const caption = {
+  skill:'dates',
   evidence: [
     'A post says the real photo was taken this morning. What would help you check?',
     'Find the earliest published copy.',
@@ -83,6 +84,7 @@ const caption = {
   evidence_distractor: 'Count how many likes the post has.',
 };
 const locationCheck = {
+  skill:'places',
   evidence: [
     'A post says this scene is near your home. What would you check first?',
     'Trace the original caption and compare landmarks.',
@@ -105,12 +107,16 @@ const claimCheck = {
 
 // Keep the order stable across retries and shared links. Track attempts only
 // for the displayed question, independently of the daily result and streak.
+const valid = text => typeof text === 'string' && text.trim().length > 0;
+function evidenceSource(round, seed) {
+  const fallback = round.type === 'real_or_ai' ? (seed % 3 ? caption : locationCheck) : claimCheck;
+  return Array.isArray(round.evidence) && round.evidence.length === 4 &&
+    round.evidence.every(valid) && round.evidence[1] !== round.evidence[2] ? round : fallback;
+}
+
 export function createEvidenceCheck(round) {
   const seed = [...String(round.id ?? '')].reduce((n, char) => n + char.charCodeAt(0), 0);
-  const fallback = round.type === 'real_or_ai' ? (seed % 3 ? caption : locationCheck) : claimCheck;
-  const valid = text => typeof text === 'string' && text.trim().length > 0;
-  const source = Array.isArray(round.evidence) && round.evidence.length === 4 &&
-    round.evidence.every(valid) && round.evidence[1] !== round.evidence[2] ? round : fallback;
+  const source = evidenceSource(round, seed);
   const [question, correct, wrong, reason] = source.evidence;
   const extra = source.evidence_distractor;
   const choices = [wrong];
@@ -121,6 +127,7 @@ export function createEvidenceCheck(round) {
   let missed = null;
   let done = false;
   return {
+    source,
     question,
     choices,
     choose(choice, {repeat = false} = {}) {
@@ -139,10 +146,10 @@ export function createEvidenceCheck(round) {
   };
 }
 
-export function showEvidence(root, round, onCheck) {
+export function showEvidence(root, round, onCheck, followUp = false) {
   const check = createEvidenceCheck(round);
   const title = document.createElement('strong');
-  title.textContent = 'Before you share';
+  title.textContent = followUp ? 'Your follow-up' : 'Before you share';
   const optional = document.createElement('span');
   optional.className = 'optional-check';
   optional.textContent = 'Optional';
@@ -181,12 +188,15 @@ export function showEvidence(root, round, onCheck) {
       } else {
         options.replaceChildren();
         label.textContent = result.right ? (result.first ? 'Correct!' : 'You got it!') : 'The correct answer';
+        if (followUp && result.right) {
+          label.textContent = result.first ? 'You got it without a hint!' : 'You used the clue and got it!';
+        }
         const answer = document.createElement('span');
         answer.textContent = result.correct;
         feedback.dataset.state = result.right ? 'correct' : 'answer';
         feedback.replaceChildren(label, answer, result.reason);
       }
-      onCheck?.(feedback, result.first);
+      onCheck?.(feedback, result, check.source);
     });
     options.append(button);
   }
