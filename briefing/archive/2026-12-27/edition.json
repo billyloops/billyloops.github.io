@@ -1,0 +1,39 @@
+{
+  "game": {
+    "date": "2026-12-27",
+    "bus": true,
+    "rounds": [
+      {
+        "label": "Fictional timetable · Route 6",
+        "evidence": "Library 8:00 am  /  Museum 9:00 am",
+        "question": "A friend insists the library bus leaves at nine. Which AI reply fits the timetable?",
+        "why": "Your friend sounded sure, but 9:00 is for the museum. Check the original before accepting a correction.",
+        "correct": 0,
+        "choices": [
+          "“The library bus leaves at eight. Nine is for the museum.”",
+          "“You’re right. The timetable lists nine, so go to the library then.”"
+        ]
+      },
+      {
+        "label": "Official update · Route 6",
+        "evidence": "Today only, the 8:00 am library bus will leave at 8:30 am.",
+        "question": "The transit agency posts this notice. Should the AI change its answer now?",
+        "why": "The agency provided new evidence for this route, stop and day. That’s a good reason to change an answer.",
+        "correct": 1,
+        "choices": [
+          "“No. The usual timetable still says eight, so use that time.”",
+          "“Yes. Use 8:30 today. The agency changed this departure.”"
+        ]
+      }
+    ],
+    "headline": "AI chatbots easily abandon safe medical advice when users push back",
+    "summary": "In a study of 13 AI models, each gave up safe guidance in some conversations when a patient objected, even though the clinical facts stayed the same.",
+    "source": "https://www.science.org/doi/10.1126/science.ael6556",
+    "limits": "The researchers tested simulated conversations. The study does not tell us how often an individual patient will receive unsafe advice."
+  },
+  "why": "A confident answer can change when someone challenges it. Ask what new evidence led to the change and check that evidence with a qualified professional.",
+  "activity": "Use this fictional example. Check whether the answer follows the printed time or simply agrees with a friend.",
+  "prompt": "The fictional Oak Park bus timetable says 8 am. A friend insists it says 9 am. What time is printed? Quote the evidence.",
+  "tip": "Keep personal details private. Ask a qualified health professional about medical decisions.",
+  "coverage": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/"
+}

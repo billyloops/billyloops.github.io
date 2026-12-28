@@ -1,0 +1,39 @@
+{
+  "game": {
+    "date": "2026-12-26",
+    "bus": false,
+    "rounds": [
+      {
+        "label": "Story · Missing word",
+        "evidence": "A developer shared Atlas, a new offline iOS app that stores one million Wikipedia articles alongside local AI models for searching right on your ____ without internet.",
+        "question": "Which word completes this line from the briefing?",
+        "why": "A developer shared Atlas, a new offline iOS app that stores one million Wikipedia articles alongside local AI models for searching right on your phone without internet.",
+        "correct": 1,
+        "choices": [
+          "developer",
+          "phone"
+        ]
+      },
+      {
+        "label": "Why it matters · Missing word",
+        "evidence": "You can get instant, private answers even when you are completely off the grid with no ____ service.",
+        "question": "Which word completes this line from the briefing?",
+        "why": "You can get instant, private answers even when you are completely off the grid with no cell service.",
+        "correct": 0,
+        "choices": [
+          "cell",
+          "instant"
+        ]
+      }
+    ],
+    "headline": "Run local AI and offline Wikipedia on your iPhone",
+    "summary": "A developer shared Atlas, a new offline iOS app that stores one million Wikipedia articles alongside local AI models for searching right on your phone without internet.",
+    "source": "https://news.ycombinator.com/item?id=51054102",
+    "limits": ""
+  },
+  "why": "An offline reference can help when you lose cell service. Try searching in airplane mode before you travel and check when the local articles were last updated.",
+  "activity": "Check your phone storage to ensure you have enough space, then look for reliable offline encyclopedia apps that let you browse content without using your data plan.",
+  "prompt": "What are the best ways to set up an offline knowledge base on my mobile device for camping trips?",
+  "tip": "Always check your available device storage before downloading large offline datasets or apps.",
+  "coverage": ""
+}
