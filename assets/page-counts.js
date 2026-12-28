@@ -1,0 +1,81 @@
+// This module does not identify a visitor, start a session or read play history.
+export const paths = new Map([
+  ['/', 'home'],
+  ['/briefing/', 'briefing'],
+  ['/game-night/', 'night'],
+  ['/games/', 'games'],
+  ['/games/fix-the-prompt/', 'prompt'],
+  ['/games/loophole-bot/', 'bot'],
+  ['/games/neural-racing/', 'racing'],
+  ['/games/wingman/', 'wingman'],
+  ['/hallucination-hunter/', 'hunter'],
+  ['/play-the-news/', 'news'],
+  ['/practice/', 'practice'],
+  ['/real-or-ai/', 'photo'],
+  ['/spot-the-scam/', 'scam'],
+  ['/teachers/', 'teachers'],
+  ['/teachers/check-ai-summaries/', 'summary'],
+  ['/teachers/photo-fact-checking/', 'fact'],
+  ['/teachers/poll-percentages/', 'poll'],
+  ['/teachers/test-ai-captions/', 'captions'],
+  ['/weekly/', 'weekly'],
+]);
+const hosts = {
+  internal:['billyloops.com'],
+  google:['google.com','google.co.uk','google.ca','google.com.au','google.de','google.fr','google.co.in','google.co.jp'],
+  bing:['bing.com'],
+  search:['duckduckgo.com','search.yahoo.com','ecosia.org','search.brave.com','startpage.com'],
+  chatgpt:['chatgpt.com','chat.openai.com'],
+  ai:['claude.ai','perplexity.ai','copilot.microsoft.com','gemini.google.com','grok.com'],
+  facebook:['facebook.com','fb.com','fb.me'],
+  reddit:['reddit.com','redd.it'], youtube:['youtube.com','youtu.be'],
+  x:['x.com','twitter.com','t.co'],
+  social:['linkedin.com','lnkd.in','instagram.com','threads.net','threads.com','bsky.app','tiktok.com','pinterest.com'],
+};
+export const sources = [...Object.keys(hosts),'direct','other'];
+export function source(ref) {
+  if (!ref) return 'direct';
+  try {
+    const {hostname,protocol} = new URL(ref);
+    if (!['http:','https:'].includes(protocol)) return 'direct';
+    // More specific services such as Gemini take priority over Google.
+    let result = 'other', length = 0;
+    for (const [key,domains] of Object.entries(hosts)) {
+      for (const domain of domains) {
+        if (domain.length > length && (hostname === domain || hostname.endsWith('.'+domain))) {
+          result = key;
+          length = domain.length;
+        }
+      }
+    }
+    return result;
+  } catch { return 'direct'; }
+}
+
+export const choice = 'billyloops.pages.disabled.v1';
+export function pauseReason(env) {
+  try {
+    if (env.navigator.globalPrivacyControl === true ||
+        [env.navigator.doNotTrack,env.doNotTrack].some(v=>/^(1|yes)$/i.test(v))) return 'signal';
+    const pref = env.localStorage.getItem('billyloops.activity.preference.v1');
+    // Explicit local-only, off and unrecognized settings all take precedence.
+    if (pref !== null && pref !== 'https://billyloops-counts.billy-loops.workers.dev/event') return 'local';
+    if (env.localStorage.getItem(choice) !== null) return 'optout';
+    return '';
+  } catch { return 'storage'; }
+}
+export function countPage(env) {
+  try {
+    const {origin,pathname,search} = env.location;
+    if (origin !== 'https://billyloops.com' || env.top !== env || env.navigator.webdriver ||
+        env.document.visibilityState !== 'visible' || env.document.prerendering) return;
+    const params = new URLSearchParams(search);
+    if (['preview','mode','print','edition','test'].some(key=>params.has(key))) return;
+    const page = paths.get(pathname.replace(/\/index\.html$/, '/'));
+    if (!page || pauseReason(env)) return;
+    return env.fetch('https://billyloops-page-counts.billy-loops.workers.dev/view', {
+      method:'POST',body:page+'/'+source(env.document.referrer),
+      credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',cache:'no-store',keepalive:true
+    }).catch(()=>{});
+  } catch { /* The site remains usable if analytics is unavailable. */ }
+}
