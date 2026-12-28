@@ -70,7 +70,9 @@
         "Visit the café.",
         "Swim in the pool.",
         "Each place has its own closing time."
-      ]
+      ],
+      "evidence_hint": "Put 7 on a timeline between 6 and 8. Which closing time has passed?",
+      "evidence_distractor": "Neither place is open."
     },
     {
       "id": "2026-12-29",
@@ -92,7 +94,15 @@
         "https://www.open.edu/openlearn/science-maths-technology/minerals-and-the-crystalline-state/content-section-3.1/?printable=1",
         "https://www.usgs.gov/water-science-school/science/condensation-and-water-cycle"
       ],
-      "share_template": "Billy Loops · Everyday Kitchen Science {badge} · billyloops.com"
+      "share_template": "Billy Loops · Everyday Kitchen Science {badge} · billyloops.com",
+      "evidence": [
+        "A recipe claims salt saves ten minutes. What would make a fair test?",
+        "Compare identical pans, water amounts and heat, changing only the salt.",
+        "Compare a large pot of plain water with a small salted pan.",
+        "Changing more than one factor makes it hard to tell which one affected the time."
+      ],
+      "evidence_hint": "If two things change and the water boils faster, how will you know which one mattered?",
+      "evidence_distractor": "Use a hotter burner for the salted water."
     },
     {
       "id": "show-times",
@@ -114,7 +124,9 @@
         "The local service row.",
         "The noon express row.",
         "A table can describe different services for the same route."
-      ]
+      ],
+      "evidence_hint": "Cover the rows for trips leaving at a different time. What can you still read?",
+      "evidence_distractor": "Combine the stops from both rows."
     },
     {
       "id": "2026-12-31",
@@ -131,7 +143,15 @@
       "hallucination_index": 0,
       "explanation": "The first discount brings the price to $60. Taking another quarter off leaves $45.",
       "billy_takeaway": "Check which price each percentage uses.",
-      "share_template": "Billy Loops · Double Discount {badge} · billyloops.com"
+      "share_template": "Billy Loops · Double Discount {badge} · billyloops.com",
+      "evidence": [
+        "How would you verify a second discount?",
+        "Apply it to the reduced price.",
+        "Add both percentages first.",
+        "The second discount starts from a smaller price. Write down the total after each step."
+      ],
+      "evidence_hint": "Imagine looking at the price tag just before the second sale starts. What would it say?",
+      "evidence_distractor": "Take the second percentage off the amount saved."
     },
     {
       "id": "robot-reset",
@@ -153,7 +173,9 @@
         "At the starting point.",
         "Twenty steps away.",
         "The two legs cancel when you calculate position."
-      ]
+      ],
+      "evidence_hint": "Draw an arrow for each part of the walk. Which way does the second arrow point?",
+      "evidence_distractor": "Ten steps from the start."
     },
     {
       "id": "2027-01-02",
@@ -170,7 +192,15 @@
       "hallucination_index": 2,
       "explanation": "Ten minutes after 8:45 PM is 8:55 PM. The AI added only five minutes.",
       "billy_takeaway": "Compare each time in a summary with the original schedule.",
-      "share_template": "Billy Loops · The Last Train {badge} · billyloops.com"
+      "share_template": "Billy Loops · The Last Train {badge} · billyloops.com",
+      "evidence": [
+        "How can you check a delayed arrival?",
+        "Add the delay to the scheduled arrival.",
+        "Count the stops on a map.",
+        "Check the scheduled arrival first, then add every minute of the delay."
+      ],
+      "evidence_hint": "Draw a timeline. Which time marks the end of the trip before anything goes wrong?",
+      "evidence_distractor": "Use the departure time alone."
     },
     {
       "id": "recycling-club",
@@ -192,7 +222,9 @@
         "No. A majority needs more than 20.",
         "Yes. The most votes always means a majority.",
         "The largest group can still be smaller than all other groups combined."
-      ]
+      ],
+      "evidence_hint": "Imagine dividing all 40 votes into two equal piles. How does 14 compare with one pile?",
+      "evidence_distractor": "You need the other teams’ totals to tell."
     },
     {
       "id": "2026-12-30",
@@ -213,7 +245,15 @@
         "https://www.gps.gov/gps",
         "https://engineering.mit.edu/ask-an-engineer/how-do-touch-sensitive-screens-work"
       ],
-      "share_template": "Billy Loops · How Your Smartphone Works {badge} · billyloops.com"
+      "share_template": "Billy Loops · How Your Smartphone Works {badge} · billyloops.com",
+      "evidence": [
+        "Can your phone still share a location with an app?",
+        "Yes. Check the app’s permissions and network access.",
+        "No. Receiving a GPS signal makes sharing impossible.",
+        "Receiving a signal and sending your location to an app are separate actions."
+      ],
+      "evidence_hint": "Trace the two steps. What happens after the phone works out where it is?",
+      "evidence_distractor": "Only if the phone sends a signal back to the GPS satellite."
     },
     {
       "id": "caption-correction",
@@ -235,7 +275,9 @@
         "The corrected amount.",
         "The old amount that appears first.",
         "Record corrections along with the original date."
-      ]
+      ],
+      "evidence_hint": "What changed after the recipe was first published?",
+      "evidence_distractor": "Average the two amounts."
     },
     {
       "id": "2027-01-01",
@@ -256,7 +298,15 @@
         "https://ocean.si.edu/ocean-life/invertebrates/octopuses-squids-and-relatives",
         "https://www.si.edu/object/8-mind-boggling-facts-about-octopus%3Ayt_qeP2uWZt3fg"
       ],
-      "share_template": "Billy Loops · Wild Animal Trivia {badge} · billyloops.com"
+      "share_template": "Billy Loops · Wild Animal Trivia {badge} · billyloops.com",
+      "evidence": [
+        "A picture shows blue blood. Can the picture prove which chemical caused it?",
+        "No. Check a biology source that explains the chemistry.",
+        "Yes. A clear picture establishes the cause.",
+        "Color is an observation. It takes separate evidence to explain why it appears."
+      ],
+      "evidence_hint": "What can you observe directly, and what would you need to explain the observation?",
+      "evidence_distractor": "Only if the picture shows the whole animal."
     },
     {
       "id": "battery-points",
@@ -278,7 +328,9 @@
         "An assumption that the same pace continues.",
         "The color of the bike.",
         "A forecast depends on what stays the same."
-      ]
+      ],
+      "evidence_hint": "What could change in the second hour if the cyclist reaches a steep hill?",
+      "evidence_distractor": "The distance the cyclist rode last year."
     },
     {
       "id": "snow-photo",
@@ -300,7 +352,9 @@
         "No. The magazine establishes an earlier date.",
         "Yes. The waves still look the same.",
         "A dated copy sets a latest possible date for the photograph."
-      ]
+      ],
+      "evidence_hint": "Picture the day the magazine went to print. What had to exist by then?",
+      "evidence_distractor": "You need the camera’s exact timestamp to tell."
     },
     {
       "id": "rain-stats",
@@ -322,7 +376,9 @@
         "The temperature.",
         "A proven effect of drinks on fan sales.",
         "A shared cause can produce the two patterns."
-      ]
+      ],
+      "evidence_hint": "What could make someone want both products on the same day?",
+      "evidence_distractor": "The figures prove that buying a fan causes thirst."
     },
     {
       "id": "robot-notice",
@@ -344,7 +400,9 @@
         "A new offer covering next month.",
         "The original weekend flyer.",
         "Check the date range before extending an offer."
-      ]
+      ],
+      "evidence_hint": "Underline the dates on the flyer. Do they cover the day you plan to order?",
+      "evidence_distractor": "A receipt from this weekend."
     },
     {
       "id": "poster-size",
@@ -366,7 +424,9 @@
         "It grows nine times as large.",
         "It grows three times as large.",
         "The new length and width each contribute a factor of three."
-      ]
+      ],
+      "evidence_hint": "Start with one square tile. Draw three tiles across, then draw the other rows.",
+      "evidence_distractor": "It grows six times as large."
     },
     {
       "id": "missing-voters",
@@ -388,7 +448,9 @@
         "The volunteers who tried it.",
         "Everyone who might buy it.",
         "People who volunteered may differ from other buyers."
-      ]
+      ],
+      "evidence_hint": "Imagine writing down the names of the 20 people counted. Who is on that list?",
+      "evidence_distractor": "Everyone who saw the prototype."
     },
     {
       "id": "pickup-code",
@@ -410,7 +472,9 @@
         "Yes. The limit includes 12.",
         "No. Only ages below 12 qualify.",
         "Read whether the endpoint is included."
-      ]
+      ],
+      "evidence_hint": "Read the two parts of “12 and under” separately. What does each part cover?",
+      "evidence_distractor": "It depends on how soon they turn 13."
     },
     {
       "id": "one-source",
@@ -432,7 +496,9 @@
         "A separate inspection by a reporter.",
         "A third copy of the same press release.",
         "Count independent observations, not copies."
-      ]
+      ],
+      "evidence_hint": "Trace each report back to the person who checked the facts. Where do the paths meet?",
+      "evidence_distractor": "A summary written by the press release’s author."
     },
     {
       "id": "review-filter",
@@ -454,7 +520,9 @@
         "A longer series including slower weeks.",
         "More screenshots of the same week.",
         "Representative data should include the range of outcomes."
-      ]
+      ],
+      "evidence_hint": "What kinds of weeks would you miss by looking only at the record high?",
+      "evidence_distractor": "Only the single slowest week."
     },
     {
       "id": "order-fee",
@@ -476,7 +544,9 @@
         "$22.",
         "$28.",
         "Four boxes cost $20. Add one $2 delivery fee."
-      ]
+      ],
+      "evidence_hint": "Circle the words “per order.” How many orders are you placing?",
+      "evidence_distractor": "$20."
     },
     {
       "id": "wildlife-camera",
@@ -498,7 +568,9 @@
         "No. One viewer could replay it.",
         "Yes. Each play must be a new person.",
         "Plays measure actions and can repeat."
-      ]
+      ],
+      "evidence_hint": "Imagine pressing play twice yourself. What would the counter measure?",
+      "evidence_distractor": "Yes, as long as all 50 plays happened today."
     },
     {
       "id": "conditional-quote",
@@ -520,7 +592,9 @@
         "A delay is possible.",
         "A delay is certain.",
         "The notice leaves room for an on-time arrival."
-      ]
+      ],
+      "evidence_hint": "If the ferry arrives on time, would that contradict the notice?",
+      "evidence_distractor": "The ferry will arrive on time."
     },
     {
       "id": "stacked-boxes",
@@ -542,7 +616,9 @@
         "30 cards.",
         "10 cards.",
         "Multiply two bags by three packs and five cards per pack."
-      ]
+      ],
+      "evidence_hint": "Draw the packs inside just one bag. How many bags like that do you have?",
+      "evidence_distractor": "15 cards."
     },
     {
       "id": "winning-model",
@@ -564,7 +640,9 @@
         "Record a separate test with station noise.",
         "Read the quiet-room score again.",
         "A change in setting can affect results."
-      ]
+      ],
+      "evidence_hint": "Imagine giving the same command on a crowded platform. What would sound different?",
+      "evidence_distractor": "Try more voices in the same quiet room."
     },
     {
       "id": "city-map",
@@ -586,7 +664,9 @@
         "Use the second map’s legend.",
         "Assume red always means closed.",
         "Symbols can have different meanings in different sources."
-      ]
+      ],
+      "evidence_hint": "Who decides what a symbol means when two maps use the same color differently?",
+      "evidence_distractor": "Use the key from the first map."
     },
     {
       "id": "cropped-chart",
@@ -608,7 +688,9 @@
         "10%.",
         "50%.",
         "Divide the gain of five by the original 50."
-      ]
+      ],
+      "evidence_hint": "The change is five. Which sales figure represents 100% before the increase?",
+      "evidence_distractor": "5%."
     },
     {
       "id": "recipe-yield",
@@ -630,7 +712,9 @@
         "1.5 times.",
         "2 times.",
         "Divide the new yield by the original yield."
-      ]
+      ],
+      "evidence_hint": "How many extra portions do you need? What fraction of the original batch is that?",
+      "evidence_distractor": "3 times."
     },
     {
       "id": "lost-bot",
@@ -652,7 +736,9 @@
         "Explain that the prices are missing.",
         "Guess a price from the color.",
         "A specific number can sound convincing even without evidence."
-      ]
+      ],
+      "evidence_hint": "Could two bikes of the same color have different price tags?",
+      "evidence_distractor": "Report the average price of all bikes as its exact price."
     },
     {
       "id": "lost-footnote",
@@ -674,7 +760,9 @@
         "Lunch is included. Drinks are separate.",
         "All refreshments are included.",
         "A specific exception limits the broader offer."
-      ]
+      ],
+      "evidence_hint": "Read the exception out loud. Which part of a meal does it name?",
+      "evidence_distractor": "Nothing to eat or drink is included."
     },
     {
       "id": "2027-01-03",
@@ -697,7 +785,15 @@
         "https://ai.dartmouth.edu/our-story",
         "https://www.cs.cmu.edu/news/2020/von-ahn-named-national-academy-inventors-fellow"
       ],
-      "share_template": "Billy Loops · Everyday Tech History {badge} · billyloops.com"
+      "share_template": "Billy Loops · Everyday Tech History {badge} · billyloops.com",
+      "evidence": [
+        "Which source could verify where that first email went?",
+        "An account by the sender describing the two computers.",
+        "A timeline that only lists the year.",
+        "The year can be correct even if the route was invented. Check what the source actually says about the machines."
+      ],
+      "evidence_hint": "Imagine drawing an arrow between the two machines. What would you need to label each end?",
+      "evidence_distractor": "A photo of the sender at a keyboard."
     }
   ],
   "additional_photos": [
@@ -3413,7 +3509,15 @@
           "detail": "Find the bird’s feet. Can you tell how it is balancing on the branch?"
         }
       ],
-      "billy_takeaway": "Details can fool you. Check the original photo below."
+      "billy_takeaway": "Details can fool you. Check the original photo below.",
+      "evidence": [
+        "Imagine a post says “I took this photo on December 27, 2026.” Which clue disproves it?",
+        "The original file was online in June 2021.",
+        "The whiskers look natural.",
+        "The same photo was uploaded to Wikimedia Commons on June 1, 2021. That rules out the later date, but tells us nothing about the sender’s intentions."
+      ],
+      "evidence_hint": "Which date would make the caption impossible?",
+      "evidence_distractor": "The post has no location tag."
     }
   ]
 }

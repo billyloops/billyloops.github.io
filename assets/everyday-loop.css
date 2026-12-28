@@ -3212,7 +3212,35 @@ html:has(.el-game :focus-visible) { scroll-behavior: auto; }
 .evidence button { display: block; width: 100%; text-align: left; margin-top: 8px; }
 .evidence [aria-pressed=true] { border-color: #79eccb; }
 .evidence [aria-disabled=true] { cursor: default; }
-@media(max-width: 480px) {
+.el-game .evidence-feedback:not(:empty) {
+  margin: 12px 0 0;
+  padding: 12px 14px;
+  border: 1px solid #39717a;
+  border-radius: 12px;
+  background: #0d3440;
+  color: #e4f1f8;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.evidence-feedback strong, .evidence-feedback span {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 650;
+}
+.evidence-feedback span { color: #fff; }
+.el-game .evidence-feedback[data-state=hint] {
+  border-color: #8e7346;
+  background: #2c2823;
+  color: #fff2de;
+}
+.evidence-feedback[data-state=hint] strong { color: #ffda8a; }
+.evidence-feedback[data-state=answer] strong { color: #94eaff; }
+.evidence-feedback:focus-visible { outline: 3px solid #8aeaff; outline-offset: 3px; }
+.el-game .evidence button:focus-visible { outline: 3px solid #8aeaff; outline-offset: 2px; }
+@media (max-width: 480px) {
+  .el-game .evidence { padding: 12px; }
+  .el-game .evidence button { padding: 9px 11px; }
+  .el-game .evidence-feedback:not(:empty) { padding: 10px 12px; }
   .el-game .round-links a { font-size: .78rem; }
   .el-game .el-mode-btn { line-height: 1.25; }
   .el-game .el-engine { gap: 10px; }

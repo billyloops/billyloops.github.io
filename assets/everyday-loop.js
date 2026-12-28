@@ -1,4 +1,4 @@
-import { findRound, roundKey, roundPath, showEvidence, roundQuestion, roundExplanation, revealDistance } from './rounds.js?v=phone1';
+import { findRound, roundKey, roundPath, showEvidence, roundQuestion, roundExplanation, revealDistance } from './rounds.js?v=hints1';
 import { copyText } from './clipboard.js';
 import { requestPlayback, releasePlayback } from './playback.js';
 
@@ -1917,11 +1917,15 @@ export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose
     by('realOrAiResult').before(photoClue);
   }
 
-  function bringIntoView(el, requested = false) {
+  function bringIntoView(el, requested = false, context = el) {
     const viewport = window.visualViewport;
     const top = Math.max(viewport?.offsetTop || 0, by('top')?.getBoundingClientRect().bottom || 0);
     const bottom = viewport ? viewport.offsetTop + viewport.height : window.innerHeight;
-    const distance = revealDistance(el.getBoundingClientRect(), top + 12, bottom - 18, requested);
+    // Keep a hint and its remaining choices together where possible. On very
+    // short screens or with enlarged text, start with the feedback itself.
+    const bounds = context.getBoundingClientRect();
+    const target = bounds.height <= bottom - top - 30 ? bounds : el.getBoundingClientRect();
+    const distance = revealDistance(target, top + 12, bottom - 18, requested);
     // An explicit jump can interrupt a scroll toward the button itself. Even
     // if the answer is momentarily on screen, set its final position.
     if (distance || requested) {
@@ -1991,9 +1995,11 @@ export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose
     box.setAttribute('aria-labelledby',box.id + 'Complete ' + heading);
     box.setAttribute('aria-describedby',detail);
     box.hidden = false;
-    showEvidence(by(game + 'Check'), round, feedback => {
-      note(game, 'check');
-      bringIntoView(feedback);
+    const evidence = by(game + 'Check');
+    showEvidence(evidence, round, (feedback, first) => {
+      if (first) note(game, 'check');
+      feedback.focus({preventScroll:true});
+      bringIntoView(feedback, false, evidence);
     });
     bumpStreak();
     updateQuestion();
@@ -2092,7 +2098,7 @@ export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose
   }
 
   function renderRealChallenge(ch, now = new Date()) {
-    by('photoCheck').hidden = true;
+    clearResult(by('photoCheck'));
     clearResult(realOrAiResult);
     photoClue.hidden = true;
     photoClue.replaceChildren();
@@ -2226,7 +2232,7 @@ export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose
   let hallWon = false;
 
   function renderHallChallenge(ch) {
-    by('claimCheck').hidden = true;
+    clearResult(by('claimCheck'));
     activeHallChallenge = ch;
     hallSolved = false;
     hallWon = false;
