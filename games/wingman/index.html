@@ -11,7 +11,7 @@
     <meta name="theme-color" content="#070b18" />
     <link rel="canonical" href="https://billyloops.com/games/wingman/" />
     <link rel="icon" type="image/svg+xml" href="../../assets/loop-icon.svg" />
-    <link rel="stylesheet" href="./wingman.css?v=5" />
+    <link rel="stylesheet" href="./wingman.css?v=7" />
     <meta property="og:title" content="Wingman AI | Train a drone in a 3D flying game · Billy Loops">
     <meta property="og:description" content="Pilot a drone through a neon canyon. Teach an AI wingman to fly by watching your moves, coach it through crosswinds and race it head-to-head.">
     <meta property="og:type" content="website">
@@ -61,6 +61,19 @@
             <strong id="hudTime">0.0s</strong>
           </div>
           <button
+            id="xrayBtn"
+            class="wm-xray-btn"
+            type="button"
+            aria-label="Toggle Bullet-Time Neural X-Ray"
+            aria-pressed="false"
+            title="Bullet-Time Neural X-Ray (Tab)"
+            hidden
+          >
+            <span aria-hidden="true">🧠</span>
+            <span class="wm-xray-label">X-Ray</span>
+            <kbd class="wm-xray-kbd" aria-hidden="true">TAB</kbd>
+          </button>
+          <button
             id="musicBtn"
             class="wm-icon-btn"
             type="button"
@@ -102,6 +115,14 @@
         </div>
         <div class="wm-conf-track" aria-hidden="true">
           <div id="brainConfFill" class="wm-conf-fill"></div>
+        </div>
+        <div id="brainXrayPanel" class="wm-brain-xray" hidden>
+          <div class="wm-xray-subhead">
+            <span>Sensor Attribution</span>
+            <span class="wm-xray-pill">0.24× TIME</span>
+          </div>
+          <div id="brainAttrBars" class="wm-attr-bars"></div>
+          <p id="brainDecisionNote" class="wm-decision-note">Locking onto next canyon gate centerline.</p>
         </div>
       </aside>
 
@@ -165,14 +186,27 @@
             Fly a glowing neon canyon while a real neural network watches your moves, flies solo into a surprise crosswind, learns from your coaching, and races you head-to-head.
           </p>
 
+          <!-- 3-Tier Dual-Depth AI Explanation Switcher -->
+          <div class="wm-depth-box">
+            <div id="wmDepthBar" class="wm-depth-bar" role="group" aria-label="Choose AI explanation depth">
+              <button id="depthCuriousBtn" type="button" class="wm-depth-btn" data-depth="curious" aria-pressed="true">🌱 Everyday</button>
+              <button id="depthPowerBtn" type="button" class="wm-depth-btn" data-depth="power" aria-pressed="false">🛠️ Heavy User</button>
+              <button id="depthBuilderBtn" type="button" class="wm-depth-btn" data-depth="builder" aria-pressed="false">⚡ Builder</button>
+            </div>
+            <div class="wm-depth-card">
+              <span id="overlayDepthBadge" class="wm-depth-badge">🌱 Everyday Lens · How AI Learns by Watching</span>
+              <p id="overlayDepthBody" class="wm-depth-body">Instead of following hand-coded rules, your Wingman watches how you steer and builds an intuition from your examples. Press TAB anytime mid-flight to slow time into Neural X-Ray and peek inside its brain!</p>
+            </div>
+          </div>
+
           <!-- Dynamic Phase Content (Training Curve, Solo Report, or Race Verdict) -->
           <a href="/page-privacy/" style="color:inherit;font-size:.85rem">Page privacy</a>
           <div id="overlayStats" class="wm-stats" hidden></div>
           <canvas id="lossCanvas" class="wm-loss-canvas" width="380" height="84" hidden aria-label="Neural training loss curve"></canvas>
 
           <div id="overlayTips" class="wm-tips">
-            <span><strong>Desktop:</strong> WASD / Arrows or drag + Space to boost</span>
-            <span><strong>Phone:</strong> Drag thumbstick + Hold Boost</span>
+            <span><strong>Desktop:</strong> WASD / Arrows + Space to boost · <strong>TAB</strong> for Bullet-Time AI X-Ray</span>
+            <span><strong>Phone:</strong> Drag thumbstick + Hold Boost · Tap <strong>🧠 X-Ray</strong> anytime</span>
           </div>
 
           <div id="overlayActions" class="wm-actions">
@@ -192,6 +226,6 @@
         }
       }
     </script>
-    <script type="module" src="./main.js?v=6"></script>
+    <script type="module" src="./main.js?v=views1"></script>
   </body>
 </html>

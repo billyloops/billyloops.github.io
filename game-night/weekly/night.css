@@ -1,0 +1,96 @@
+body {
+  min-height:100vh; margin:0; color:#f5f7ff;
+  background:radial-gradient(ellipse at 80% 5%,#302149,transparent 52%),radial-gradient(ellipse at 8% 46%,#102d46,transparent 50%),#080e1e;
+  font:500 1rem/1.48 Inter,system-ui,sans-serif;
+}
+header,main,footer {width:min(1100px,92%); margin:auto}
+header,footer,.bar,.scores li {display:flex; align-items:center; justify-content:space-between; gap:12px}
+header {padding:24px 0}
+header img {display:block; max-width:43vw; height:auto}
+header a,footer a {color:#c9d8f0; font-size:.9rem; padding:9px 0}
+footer {justify-content:center; flex-wrap:wrap; gap:4px 24px; padding:24px 0}
+a:hover,.link:hover {text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible + span {outline:3px solid #70f1ef; outline-offset:3px}
+.intro,#table {background:#10192e; border-radius:26px; border:1px solid #435075; overflow:hidden; box-shadow:0 14px 44px #04081555}
+.intro {display:grid; grid-template-columns:46% 54%; align-items:center; background:linear-gradient(118deg,#182b47,#14182f 55%,#281b3f)}
+.art {position:relative; grid-area:1/2; margin-right:26px}
+.art img {display:block; width:100%; height:auto; border-radius:18px}
+.art span {position:absolute; bottom:14px; left:14px; background:#0b1026ef; color:#ffdd90; border:1px solid #ffffff44; border-radius:30px; padding:7px 13px; font-size:.85rem; font-weight:700}
+.setup {padding:clamp(22px,3vw,40px)}
+p {color:#cfdbef; margin:.65em 0}
+.label,.turn,.talk strong,#lineup span {font-size:.81rem; font-weight:700; color:#84eada; letter-spacing:.07em; text-transform:uppercase}
+.label {margin:0}
+h1,h2 {letter-spacing:-.045em; line-height:1.07; text-wrap:balance}
+h1 {font-size:clamp(2.1rem,4vw,3.45rem); margin:12px 0 18px}
+h1 em {font-style:normal; color:#ffda83}
+h2 {font-size:clamp(1.55rem,3vw,2.1rem); margin:12px 0 18px}
+#lobby h2 {margin:30px 0 16px; font-size:1.5rem}
+fieldset {min-width:0; border:0; margin:22px 0 0; padding:0}
+legend {padding:0; font-weight:650; font-size:.94rem}
+#players {display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin-top:9px}
+#players label {position:relative; cursor:pointer}
+#players input {position:absolute; width:100%; height:100%; inset:0; opacity:0; cursor:pointer; margin:0}
+#players span,.choices>* ,.photos>* {display:block; font-weight:650; background:#1b2a44; border:1px solid #455878; border-radius:14px}
+#players span {text-align:center; padding:10px 0}
+#players label:hover span,.choices button:hover,.photos button:hover {border-color:#85ebdd}
+#players input:checked + span {background:#82ecdb; border-color:#82ecdb; color:#0a2732}
+.primary {display:block; width:100%; background:#ffda85; border-radius:14px; padding:14px; margin-top:18px; color:#271938; font-weight:700}
+.primary:hover {background:#ffe5a9}
+#notice:empty {display:none}
+#notice a,.link,.credit a {color:#8ceeff; text-decoration:underline; text-underline-offset:3px}
+ol {list-style:none; padding:0; margin:0}
+#lineup {display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+#lineup li,.scores li {border:1px solid #34405d; background:#131d32; padding:16px 20px; border-radius:16px}
+#lineup li:nth-child(2) span {color:#cfb4ff}
+#lineup li:last-child span {color:#ffcf82}
+#lineup strong {display:block; font-size:1.05rem; margin-top:5px}
+.note,.credit {color:#acbed6; font-size:.875rem; margin-top:18px}
+#table {max-width:750px; margin:auto; padding:clamp(16px,3vw,32px)}
+.bar {border-bottom:1px solid #ffffff28; padding-bottom:14px; margin-bottom:18px}
+.bar b,.scores b,#table[data-phase=recap] h2 {color:#ffdb81; white-space:nowrap}
+.turn {color:#ffda89; letter-spacing:.03em}
+.photos,.choices,.scores {display:grid; gap:10px; margin-top:18px}
+.photos {grid-template-columns:repeat(2,minmax(0,1fr))}
+.photos>* {overflow:hidden; text-align:center}
+.photos img {display:block; width:100%; aspect-ratio:4/3; object-fit:cover}
+.photos button:disabled {opacity:.6; cursor:wait}
+.option {display:flex; align-items:center; text-align:left; line-height:1.4; gap:12px; padding:13px}
+.photos .option {justify-content:center; padding:10px 0}
+.option b {color:#95ebff; font-size:.89rem}
+.choices small,.photos small {display:block; color:#b1c3dd; padding:0 12px 10px; font-weight:600}
+.choices small {padding-left:36px}
+.right {background:#10393b; border-color:#55d2b4}
+.right small {color:#88f4cf}
+.why {margin:20px 0 8px; color:#fff}
+.credit {margin-top:6px; overflow-wrap:anywhere}
+.talk {padding:14px 16px; margin-top:20px; border-left:3px solid #c2a1fb; border-radius:0 12px 12px 0; background:#29243f}
+.talk strong {color:#dfbdff}
+.talk p {margin:4px 0 0; color:#f5efff}
+.seal {margin:45px auto 16px; width:66px; line-height:66px; font-size:2rem; background:#8af2df; color:#06172d; border-radius:50%}
+#table:is([data-phase=pass],[data-phase=gather]) {text-align:center}
+.seal ~ button {margin:32px auto 10px; max-width:360px}
+@media(max-width:800px) {
+  header {padding:10px 0}
+  .intro {display:flex; flex-direction:column}
+  .art {margin:0; width:100%}
+  .art img {border-radius:0; max-height:260px; object-fit:cover; object-position:50% 37%}
+  .setup {padding:20px; width:100%}
+  h1 {margin:6px 0 12px}
+  h1 br {display:none}
+  #lineup {grid-template-columns:1fr}
+  #lineup li {padding:12px 16px}
+  .primary {margin-top:14px}
+  fieldset {margin-top:14px}
+}
+@media(max-width:430px) {
+  header a {font-size:.82rem}
+  .label,.turn,#lineup span {font-size:.73rem}
+  .setup {padding:17px}
+  .intro,#table {border-radius:18px}
+  .photos {gap:6px; margin-inline:-8px}
+  .option {font-size:.94rem; padding:11px}
+  .photos small {font-size:.78rem; padding-inline:5px}
+  .bar {margin-bottom:14px}
+  .scores li {padding:12px}
+  #table[data-phase=recap] h2 {white-space:normal}
+}

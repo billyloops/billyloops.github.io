@@ -11,6 +11,10 @@ import {
   buildBaselineSamples,
   extractFeatures,
   clamp,
+  FEATURE_NAMES,
+  computeFeatureAttribution,
+  rolloutWingmanTrajectory,
+  explainStageByDepth,
 } from './wingman-ai.js';
 import {
   createCourse,
@@ -21,9 +25,9 @@ import {
   getNearestObstacle,
   getRaceResult,
 } from './course.js?v=6';
-import {counter} from '../../assets/engagement.js?v=games1';
-import { WingmanWorld3D } from './world3d.js?v=5';
-import { WingmanAudio } from './audio.js?v=5';
+import {counter} from '../../assets/engagement.js?v=views1';
+import { WingmanWorld3D } from './world3d.js?v=7';
+import { WingmanAudio } from './audio.js?v=6';
 
 const $ = (id) => document.getElementById(id);
 
@@ -57,6 +61,21 @@ let lastSoloSummary = null;
 let lastBrainSnap = { inputs: new Array(7).fill(0), hidden: new Array(14).fill(0), out: [0, 0], confidence: 0.95 };
 let coached = false;
 let soloWindCommsPlayed = false;
+let xrayActive = false;
+let lastAttribution = null;
+
+// Shared 3-Tier Dual-Depth AI Lens ('curious' | 'power' | 'builder') synced with site-wide storage
+const DEPTH_STORAGE_KEY = 'billyloops.depth_lens.v1';
+let depthTier = 'curious';
+try {
+  const qsDepth = new URLSearchParams(window.location?.search || '').get('depth');
+  const savedDepth = window.localStorage?.getItem(DEPTH_STORAGE_KEY);
+  const candidate = qsDepth || savedDepth;
+  if (candidate === 'curious' || candidate === 'power' || candidate === 'builder') {
+    depthTier = candidate;
+  }
+} catch {}
+let overlayDepthCtx = { stage: 'title' };
 
 // Input State (Keyboard + Touch Thumbstick + Canvas Pointer)
 const keys = new Set();
@@ -65,6 +84,55 @@ let touchBoost = false;
 
 const sfxBtn = $('sfxBtn');
 const musicBtn = $('musicBtn');
+const xrayBtn = $('xrayBtn');
+
+function renderOverlayDepth() {
+  const info = explainStageByDepth(depthTier, overlayDepthCtx);
+  const badgeEl = $('overlayDepthBadge');
+  const bodyEl = $('overlayDepthBody');
+  if (badgeEl) badgeEl.textContent = info.badge;
+  if (bodyEl) bodyEl.textContent = info.body;
+  const map = [
+    ['curious', $('depthCuriousBtn')],
+    ['power', $('depthPowerBtn')],
+    ['builder', $('depthBuilderBtn')],
+  ];
+  for (const [id, btn] of map) {
+    btn?.setAttribute('aria-pressed', String(id === depthTier));
+  }
+}
+
+function setDepthTier(next) {
+  if (next !== 'curious' && next !== 'power' && next !== 'builder') return;
+  depthTier = next;
+  try {
+    window.localStorage?.setItem(DEPTH_STORAGE_KEY, depthTier);
+  } catch {}
+  renderOverlayDepth();
+}
+
+$('depthCuriousBtn')?.addEventListener('click', () => setDepthTier('curious'));
+$('depthPowerBtn')?.addEventListener('click', () => setDepthTier('power'));
+$('depthBuilderBtn')?.addEventListener('click', () => setDepthTier('builder'));
+renderOverlayDepth();
+
+function setXrayActive(next, silent = false) {
+  const canXray = mode === 'teach' || mode === 'solo' || mode === 'coach' || mode === 'race';
+  xrayActive = Boolean(next && canXray);
+  xrayBtn?.setAttribute('aria-pressed', String(xrayActive));
+  const panel = $('brainXrayPanel');
+  if (panel) panel.hidden = !xrayActive;
+  $('brainHud')?.classList.toggle('xray-open', xrayActive);
+  audio.setXrayMode?.(xrayActive, silent);
+  if (!silent && canXray) {
+    showToast(xrayActive ? '🧠 Bullet-Time Neural X-Ray ON (0.24×)' : '⚡ Real-Time Flight Speed Restored');
+  }
+}
+
+xrayBtn?.addEventListener('click', () => {
+  audio.unlock();
+  setXrayActive(!xrayActive);
+});
 
 function syncAudioBtns() {
   sfxBtn.textContent = audio.sfxMuted ? '🔇' : '🔊';
@@ -126,15 +194,22 @@ function updateStagePills(activeStep) {
 
 /* ---------------- Controls Setup ---------------- */
 window.addEventListener('keydown', (e) => {
-  if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', ' '].includes(e.key)) {
-    if (mode === 'teach' || mode === 'coach' || mode === 'race') e.preventDefault();
+  const isFlight = mode === 'teach' || mode === 'solo' || mode === 'coach' || mode === 'race';
+  if ((e.key === 'Tab' || e.key === 'x' || e.key === 'X') && isFlight && !e.repeat) {
+    e.preventDefault?.();
+    audio.unlock();
+    setXrayActive(!xrayActive);
+    return;
   }
-  keys.add(e.key.toLowerCase());
+  if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', ' '].includes(e.key)) {
+    if (mode === 'teach' || mode === 'coach' || mode === 'race') e.preventDefault?.();
+  }
+  if (e.key) keys.add(e.key.toLowerCase());
   if (e.code === 'Space') keys.add('space');
 });
 
 window.addEventListener('keyup', (e) => {
-  keys.delete(e.key.toLowerCase());
+  if (e.key) keys.delete(e.key.toLowerCase());
   if (e.code === 'Space') keys.delete('space');
 });
 
@@ -292,6 +367,22 @@ function drawBrainHud() {
     ctx.arc(outX, oy, 4.5 + v * 2.0, 0, Math.PI * 2);
     ctx.fill();
   }
+
+  if (xrayActive) {
+    lastAttribution = computeFeatureAttribution(policy, inputs);
+    const barsEl = $('brainAttrBars');
+    if (barsEl) {
+      barsEl.innerHTML = FEATURE_NAMES.map((name, idx) => {
+        const pct = Math.round(lastAttribution.scores[idx] * 100);
+        const val = inputs[idx] || 0;
+        const sign = val >= 0 ? '+' : '';
+        const cls = idx === 5 ? ' wind' : idx === 3 || idx === 4 ? ' hazard' : '';
+        return `<div class="wm-attr-row"><span class="wm-attr-name">${name}</span><div class="wm-attr-track"><div class="wm-attr-fill${cls}" style="width:${pct}%"></div></div><span class="wm-attr-val">${sign}${val.toFixed(1)}</span></div>`;
+      }).join('');
+    }
+    const noteEl = $('brainDecisionNote');
+    if (noteEl) noteEl.textContent = lastAttribution.summary;
+  }
 }
 
 function drawLossCurve(curve) {
@@ -335,7 +426,9 @@ function drawLossCurve(curve) {
 }
 
 /* ---------------- Overlay Manager ---------------- */
-function openOverlay({ eyebrow, title, desc, stats, curve, showTips, primary, secondary, tertiary }) {
+function openOverlay({ eyebrow, title, desc, stats, curve, showTips, depthCtx, primary, secondary, tertiary }) {
+  setXrayActive(false, true);
+  if (xrayBtn) xrayBtn.hidden = true;
   const overlayEl = $('overlay');
   overlayEl.hidden = false;
   overlayEl.classList.remove('title-mode');
@@ -346,6 +439,8 @@ function openOverlay({ eyebrow, title, desc, stats, curve, showTips, primary, se
   $('overlayTitle').textContent = title;
   $('overlayDesc').textContent = desc;
   $('overlayTips').hidden = !showTips;
+  overlayDepthCtx = depthCtx || { stage: 'title' };
+  renderOverlayDepth();
 
   const statsEl = $('overlayStats');
   if (stats && stats.length) {
@@ -386,6 +481,8 @@ const stats = counter(window, undefined, {autoVisit:false});
 function startStage(stageId) {
   if (stageId === 'teach') stats.noteGame('wingman','start');
   mode = stageId;
+  setXrayActive(false, true);
+  if (xrayBtn) xrayBtn.hidden = false;
   course = createCourse(stageId);
   renderer.resetTrails();
   elapsed = 0;
@@ -466,6 +563,12 @@ function finishTeachRun() {
     ],
     curve: lastTrainStats.curve,
     showTips: false,
+    depthCtx: {
+      stage: 'teach_done',
+      samples: teachSamples.length,
+      lossStart: lastTrainStats.lossStart,
+      lossEnd: lastTrainStats.lossEnd,
+    },
     primary: { label: 'Watch Wingman Fly Solo →', onClick: () => startStage('solo') },
     secondary: { label: 'Re-fly Teach Run', onClick: () => startStage('teach') },
   });
@@ -489,6 +592,11 @@ function finishSoloRun() {
     ],
     curve: lastTrainStats?.curve,
     showTips: false,
+    depthCtx: {
+      stage: 'solo_done',
+      samples: teachSamples.length,
+      minConfPct,
+    },
     primary: { label: 'Coach 12s Gust Recovery (DAgger)', onClick: () => startStage('coach') },
     secondary: { label: 'Skip Coaching · Race Now', onClick: () => startStage('race') },
   });
@@ -516,6 +624,12 @@ function finishCoachRun() {
     ],
     curve: lastTrainStats.curve,
     showTips: false,
+    depthCtx: {
+      stage: 'coach_done',
+      samples: teachSamples.length,
+      coachSamples: coachSamples.length,
+      lossEnd: lastTrainStats.lossEnd,
+    },
     primary: { label: 'Start Head-to-Head Race →', onClick: () => startStage('race') },
   });
 }
@@ -554,6 +668,14 @@ function finishRace({ human, wingman, winner }) {
     ],
     curve: lastTrainStats?.curve,
     showTips: false,
+    depthCtx: {
+      stage: 'race_done',
+      samples: teachSamples.length,
+      coachSamples: coachSamples.length,
+      coached,
+      lossEnd: lastTrainStats?.lossEnd,
+      winner,
+    },
     primary: { label: 'Race Again', onClick: () => startStage('race') },
     secondary: { label: 'Train Fresh Wingman', onClick: () => startStage('teach') },
     tertiary: { label: 'Save Score Card PNG', onClick: () => exportScoreCard(card) },
@@ -640,6 +762,7 @@ window.addEventListener('resize', onResize);
 onResize();
 
 // Wire initial Title screen button
+stats.watchGame('wingman', $('primaryBtn'));
 $('primaryBtn').onclick = () => {
   audio.unlock();
   startStage('teach');
@@ -647,6 +770,7 @@ $('primaryBtn').onclick = () => {
 
 function tick(ts) {
   const dt = Math.min(0.05, Math.max(0.001, (ts - lastTs) / 1000));
+  const simDt = xrayActive ? dt * 0.24 : dt;
   lastTs = ts;
   const time = ts / 1000;
   frameCount++;
@@ -654,6 +778,18 @@ function tick(ts) {
   let windForce = 0;
   let focusDrone = player || ai;
   let showSensorRays = false;
+
+  const buildSpatialTelemetry = (pilot, includeAi) => {
+    if (!pilot) return { altitude: 4.8, aiRel: null, gateRel: null, hazardRel: null };
+    const g = getNextGate(course, pilot.z);
+    const h = getNearestObstacle(course, pilot.z);
+    return {
+      altitude: pilot.y,
+      aiRel: includeAi && ai ? { dx: ai.x - pilot.x, dy: ai.y - pilot.y, dz: ai.z - pilot.z, dvz: (ai.vz || 0) - (pilot.vz || 0) } : null,
+      gateRel: g ? { dx: g.x - pilot.x, dy: g.y - pilot.y, dz: g.z - pilot.z } : null,
+      hazardRel: h ? { dx: h.x - pilot.x, dy: 4.8 - pilot.y, dz: h.z - pilot.z } : null,
+    };
+  };
 
   audio.setStageMode(mode);
 
@@ -694,9 +830,9 @@ function tick(ts) {
       audio.playCountdown(true);
     }
   } else if (mode === 'teach' || mode === 'coach') {
-    elapsed += dt;
+    elapsed += simDt;
     const input = readPlayerInput();
-    const ev = stepDrone(player, course, input, dt, elapsed, false);
+    const ev = stepDrone(player, course, input, simDt, elapsed, false);
     windForce = ev.windForce;
 
     // Wingman flies in clean forward-echelon formation AHEAD & flanking outside — NEVER blocks camera or clips wings!
@@ -704,13 +840,13 @@ function tick(ts) {
     const targetAiX = clamp(player.x + flankSide * 6.0, -8.4, 8.4);
     const targetAiY = clamp(player.y + 0.95, 2.8, 8.6);
     ai.z = player.z + 5.8;
-    ai.x += (targetAiX - ai.x) * Math.min(1, dt * 3.8);
+    ai.x += (targetAiX - ai.x) * Math.min(1, simDt * 3.8);
     // Hard lateral safety separation whenever near player X
     if (Math.abs(ai.x - player.x) < 4.8) {
       ai.x = clamp(player.x + Math.sign(ai.x - player.x || flankSide) * 4.8, -8.6, 8.6);
     }
-    ai.y += (targetAiY - ai.y) * Math.min(1, dt * 4.0);
-    ai.roll += (player.roll * 0.72 - ai.roll) * Math.min(1, dt * 6.0);
+    ai.y += (targetAiY - ai.y) * Math.min(1, simDt * 4.0);
+    ai.roll += (player.roll * 0.72 - ai.roll) * Math.min(1, simDt * 6.0);
     ai.pitch = player.pitch * 0.7;
     ai.boosting = player.boosting;
     showSensorRays = true;
@@ -751,17 +887,22 @@ function tick(ts) {
     $('brainConfFill').style.width = `${Math.min(100, (sampleCount / 220) * 100)}%`;
     $('brainConfFill').classList.remove('warn');
     $('boostFill').style.width = `${Math.round(player.boost * 100)}%`;
-    audio.updateFlight(true, player.vz / course.boostSpeed, player.boosting, windForce / 8, player.roll, 1.0, {
-      altitude: player.y,
-      aiRel: { dx: ai.x - player.x, dz: ai.z - player.z, dvz: 0 },
-    });
+    audio.updateFlight(
+      true,
+      player.vz / course.boostSpeed,
+      player.boosting,
+      windForce / 8,
+      player.roll,
+      1.0,
+      buildSpatialTelemetry(player, true)
+    );
 
     if (player.finished) {
       if (mode === 'coach') finishCoachRun();
       else finishTeachRun();
     }
   } else if (mode === 'solo') {
-    elapsed += dt;
+    elapsed += simDt;
     const nextG = getNextGate(course, ai.z);
     const haz = getNearestObstacle(course, ai.z);
     const wNow = getWindAt(course, ai.z);
@@ -771,7 +912,7 @@ function tick(ts) {
     if (pred.confidence < ai.minConfidence) ai.minConfidence = pred.confidence;
     if (pred.confidence < 0.62) ai.lowConfidenceEvents++;
 
-    const ev = stepDrone(ai, course, { steerX: pred.steerX, steerY: pred.steerY, boost: pred.confidence > 0.8 }, dt, elapsed, true);
+    const ev = stepDrone(ai, course, { steerX: pred.steerX, steerY: pred.steerY, boost: pred.confidence > 0.8 }, simDt, elapsed, true);
     windForce = ev.windForce;
     focusDrone = ai;
     showSensorRays = true;
@@ -804,17 +945,22 @@ function tick(ts) {
         audio.playComms('solo_wind_dip');
       }
     }
-    audio.updateFlight(true, ai.vz / course.boostSpeed, ai.boosting, windForce / 8, ai.roll, pred.confidence, {
-      altitude: ai.y,
-      aiRel: null,
-    });
+    audio.updateFlight(
+      true,
+      ai.vz / course.boostSpeed,
+      ai.boosting,
+      windForce / 8,
+      ai.roll,
+      pred.confidence,
+      buildSpatialTelemetry(ai, false)
+    );
 
     if (ai.finished) finishSoloRun();
   } else if (mode === 'race') {
-    elapsed += dt;
+    elapsed += simDt;
     // stepDrone keeps each finisher's time and gates fixed while the other pilot flies.
     const input = readPlayerInput();
-    const pEv = stepDrone(player, course, input, dt, elapsed, false);
+    const pEv = stepDrone(player, course, input, simDt, elapsed, false);
     windForce = pEv.windForce;
 
     if (!ai.finished) {
@@ -824,7 +970,7 @@ function tick(ts) {
       const aFeat = extractFeatures(ai, aGate, aHaz, aWind);
       const pred = policy.predict(aFeat);
       ai.lastConfidence = pred.confidence;
-      const aEv = stepDrone(ai, course, { steerX: pred.steerX, steerY: pred.steerY, boost: pred.confidence > 0.76 }, dt, elapsed, true);
+      const aEv = stepDrone(ai, course, { steerX: pred.steerX, steerY: pred.steerY, boost: pred.confidence > 0.76 }, simDt, elapsed, true);
       showSensorRays = true;
       lastBrainSnap = { inputs: aFeat, hidden: pred.hidden, out: [pred.steerX, pred.steerY], confidence: pred.confidence };
       if (aEv.gateHit) {
@@ -860,10 +1006,15 @@ function tick(ts) {
     $('brainConfFill').style.width = `${confPct}%`;
     $('brainConfFill').classList.toggle('warn', confPct < 65);
     $('boostFill').style.width = `${Math.round(player.boost * 100)}%`;
-    audio.updateFlight(true, focusDrone.vz / course.boostSpeed, focusDrone.boosting, windForce / 8, focusDrone.roll, ai.lastConfidence, {
-      altitude: focusDrone.y,
-      aiRel: player.finished || ai.finished ? null : { dx: ai.x - player.x, dz: ai.z - player.z, dvz: ai.vz - player.vz },
-    });
+    audio.updateFlight(
+      true,
+      focusDrone.vz / course.boostSpeed,
+      focusDrone.boosting,
+      windForce / 8,
+      focusDrone.roll,
+      ai.lastConfidence,
+      buildSpatialTelemetry(focusDrone, !(player.finished || ai.finished))
+    );
 
     const result = getRaceResult(player, ai);
     if (result) finishRace(result);
@@ -878,10 +1029,13 @@ function tick(ts) {
     windEl.hidden = true;
   }
 
-  renderer.stepParticles(dt);
+  renderer.stepParticles(simDt);
   const focus = focusDrone || player || ai;
   const nextGate = focus ? getNextGate(course, focus.z) : null;
   const nearestObstacle = focus ? getNearestObstacle(course, focus.z) : null;
+  const xrayTrajectory = xrayActive && ai && !ai.finished
+    ? rolloutWingmanTrajectory(policy, ai, course, { getNextGate, getNearestObstacle, getWindAt })
+    : null;
 
   renderer.render({
     time,
@@ -896,6 +1050,9 @@ function tick(ts) {
     showSensorRays,
     nextGate,
     nearestObstacle,
+    xrayActive,
+    xrayTrajectory,
+    xraySteerOut: lastBrainSnap.out,
   });
 
   if (!$('brainHud').hidden && frameCount % 2 === 0) {
@@ -908,6 +1065,8 @@ function tick(ts) {
 // Non-intrusive visual QA & automated playtest inspection hook
 window.__wingmanDebug = {
   setCamera: (camMode) => renderer.setDebugCamera(camMode),
+  setXray: (on) => setXrayActive(Boolean(on), true),
+  setDepth: (tier) => setDepthTier(tier),
   startStage: (id) => {
     if ((id === 'solo' || id === 'race') && !policy.trained) {
       policy.train(buildBaselineSamples(64), { epochs: 95, lr: 0.028, warmStart: false });
@@ -917,6 +1076,9 @@ window.__wingmanDebug = {
   getState: () => ({
     mode,
     elapsed,
+    xrayActive,
+    depthTier,
+    attribution: lastAttribution,
     player: player ? { x: player.x, y: player.y, z: player.z, gatesHit: player.gatesHit, boost: player.boost } : null,
     ai: ai ? { x: ai.x, y: ai.y, z: ai.z, gatesHit: ai.gatesHit, conf: ai.lastConfidence } : null,
     policyTrained: policy.trained,
@@ -928,6 +1090,8 @@ window.__wingmanDebug = {
       lyriaCruiseReady: audio.lyriaCruiseReady,
       lyriaRaceReady: audio.lyriaRaceReady,
       commsPlaying: audio.commsPlaying,
+      xrayActive: audio.xrayActive,
+      stems: audio.getStemLevels ? audio.getStemLevels() : null,
     },
   }),
   jumpToZ: (z, y = null) => {
@@ -955,5 +1119,21 @@ window.__wingmanDebug = {
     if (tb) tb.style.visibility = hide ? 'hidden' : '';
   },
 };
+
+// Optional URL deep-link parameters (?stage=solo&xray=1&z=150) for 1-click demos & visual QA
+try {
+  const params = new URLSearchParams(window.location?.search || '');
+  const qsStage = params.get('stage');
+  if (qsStage === 'teach' || qsStage === 'solo' || qsStage === 'coach' || qsStage === 'race') {
+    window.__wingmanDebug.startStage(qsStage);
+    const qsZ = Number(params.get('z'));
+    if (Number.isFinite(qsZ) && qsZ > 0) {
+      window.__wingmanDebug.jumpToZ(qsZ);
+    }
+    if (params.get('xray') === '1' || params.get('xray') === 'true') {
+      setXrayActive(true, true);
+    }
+  }
+} catch {}
 
 requestAnimationFrame(tick);

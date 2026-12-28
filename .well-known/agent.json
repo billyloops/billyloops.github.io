@@ -8,6 +8,9 @@
   "endpoints": {
     "llms_txt": "https://billyloops.com/llms.txt",
     "daily_loop": "https://billyloops.com/assets/daily_loop.json",
+    "multimedia_digest": "https://billyloops.com/assets/multimedia_digest.json",
+    "daily_reel_poster": "https://billyloops.com/assets/daily_reel_poster.svg",
+    "rsi_telemetry": "https://billyloops.com/assets/rsi_telemetry.json",
     "pulse_24h": "https://billyloops.com/assets/pulse_24h.json",
     "current_signal": "https://billyloops.com/assets/signal.json",
     "signal_history": "https://billyloops.com/assets/signal_history.json",
@@ -135,68 +138,68 @@
     }
   ],
   "current_signal": {
-    "loop_number": 347,
-    "updated_at": "2026-12-28T18:33:56Z",
-    "category": "AI Agents",
-    "headline": "Coding agents use past memory only when normal attempts fail",
-    "builder_note": "It gives coding agents a safety net by trying a past fix only after regular attempts fail. It is a neat way to handle memory without messing up normal runs.",
+    "loop_number": 349,
+    "updated_at": "2026-12-28T20:27:38Z",
+    "category": "AI Models",
+    "headline": "Automating prompt updates while balancing costs and accuracy",
+    "builder_note": "It helps models refine their own prompts automatically while balancing competing goals like accuracy and cost. It is a neat approach to making prompt tuning practical.",
     "source_label": "arXiv · cs.AI",
-    "source_url": "https://arxiv.org/abs/2612.41406v1"
+    "source_url": "https://arxiv.org/abs/2612.41428v1"
   },
   "pulse_24h": {
-    "updated_at": "2026-12-28T18:33:56Z",
-    "next_scan_at": "2026-12-28T19:00:00Z",
-    "edition_theme": "Today's scan covers new export bills, security guardrails, job-hunting tools, and trade data servers.",
+    "updated_at": "2026-12-28T20:27:37Z",
+    "next_scan_at": "2026-12-28T21:00:00Z",
+    "edition_theme": "Today's scan covers public coding traces, agent backends, local harnesses, monitoring tools, and SEC data servers.",
     "stories": [
       {
         "rank": 1,
-        "category": "AI Industry",
-        "headline": "Trump refuses to sign tougher AI export control bill — but will let it become law",
-        "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-        "impact_score": 66,
-        "source_name": "The Verge",
-        "source_url": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act",
-        "published_at": "2026-12-28T15:13:10Z"
+        "category": "AI Research",
+        "headline": "Explore public coding-agent traces",
+        "why_it_matters": "Watch for how developers use these real traces to evaluate and improve coding-agent behaviors.",
+        "impact_score": 62,
+        "source_name": "Lobsters AI",
+        "source_url": "https://commontraces.org/",
+        "published_at": "2026-12-28T19:43:34Z"
       },
       {
         "rank": 2,
         "category": "AI Tools",
-        "headline": "Google adds guardrails to protect encryption software",
-        "why_it_matters": "Developers must balance model helpfulness with strict security constraints when generating cryptographic code.",
-        "impact_score": 70,
-        "source_name": "TechCrunch",
-        "source_url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
-        "published_at": "2026-12-27T19:32:22Z"
+        "headline": "Route backend requests through models",
+        "why_it_matters": "Watch for whether running models in the request path successfully defends against automated agent traffic.",
+        "impact_score": 75,
+        "source_name": "Show HN",
+        "source_url": "https://news.ycombinator.com/item?id=51092200",
+        "published_at": "2026-12-28T18:46:56Z"
       },
       {
         "rank": 3,
-        "category": "AI Agents",
-        "headline": "Developer builds model context protocol for early job alerts",
-        "why_it_matters": "This approach highlights how custom protocol tools can automate fast-moving discovery tasks in daily workflows.",
-        "impact_score": 65,
+        "category": "AI Tools",
+        "headline": "Run DeepSeek harness locally in browser tabs",
+        "why_it_matters": "Watch if running AI agent harnesses locally in browsers simplifies developer testing workflows.",
+        "impact_score": 68,
         "source_name": "Show HN",
-        "source_url": "https://news.ycombinator.com/item?id=51089748",
-        "published_at": "2026-12-28T16:13:32Z"
+        "source_url": "https://news.ycombinator.com/item?id=51092221",
+        "published_at": "2026-12-28T18:48:26Z"
       },
       {
         "rank": 4,
-        "category": "AI Tools",
-        "headline": "Launch free zero authentication model context server for trades",
-        "why_it_matters": "Watch for new open data integrations that simplify financial research workflows inside language environments.",
-        "impact_score": 60,
+        "category": "AI Agents",
+        "headline": "Manage autonomous agents with Traccia",
+        "why_it_matters": "Watch for adoption of open-source SDKs aimed at reducing the need to babysit running agents.",
+        "impact_score": 70,
         "source_name": "Show HN",
-        "source_url": "https://news.ycombinator.com/item?id=51090138",
-        "published_at": "2026-12-28T16:40:18Z"
+        "source_url": "https://news.ycombinator.com/item?id=51092997",
+        "published_at": "2026-12-28T19:41:32Z"
       },
       {
         "rank": 5,
         "category": "AI Tools",
-        "headline": "Google details methods for new year resolutions",
-        "why_it_matters": "Users should test how personal intelligence features integrate across different assistant surfaces for planning.",
-        "impact_score": 60,
-        "source_name": "Google AI",
-        "source_url": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/",
-        "published_at": "2026-12-28T16:00:00Z"
+        "headline": "Access financial MCP servers without authentication",
+        "why_it_matters": "Watch how easily financial data sources integrate into custom AI agent workflows using this server.",
+        "impact_score": 65,
+        "source_name": "Show HN",
+        "source_url": "https://news.ycombinator.com/item?id=51090138",
+        "published_at": "2026-12-28T16:40:18Z"
       }
     ]
   }

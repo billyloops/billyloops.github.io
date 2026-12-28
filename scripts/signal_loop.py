@@ -36,6 +36,15 @@ PULSE_PATH = ROOT / "assets" / "pulse_24h.json"
 DAILY_LOOP_PATH = ROOT / "assets" / "daily_loop.json"
 DAILY_LOOP_AUDIO_PATH = ROOT / "assets" / "daily_loop.mp3"
 DAILY_LOOP_AUDIO_URL = "assets/daily_loop.mp3"
+RSI_TELEMETRY_PATH = ROOT / "assets" / "rsi_telemetry.json"
+MULTIMEDIA_DIGEST_PATH = ROOT / "assets" / "multimedia_digest.json"
+REEL_POSTER_PATH = ROOT / "assets" / "daily_reel_poster.svg"
+
+
+def resolve_media_url(relative_path: str) -> str:
+    base = os.environ.get("BILLYLOOPS_MEDIA_BASE_URL", "").strip().rstrip("/")
+    rel = str(relative_path or "").lstrip("/")
+    return f"{base}/{rel}" if base.startswith("https://") else rel
 CHALLENGES_PATH = ROOT / "assets" / "challenges.json"
 HISTORY_FIELDS = (
     "loop_number", "updated_at", "category", "headline",
@@ -55,6 +64,7 @@ GEMINI_TTS_MODELS = [
     "gemini-3.8-flash-lite-tts",
 ]
 GEMINI_TTS_VOICE = "Puck"
+GEMINI_TTS_COHOST_VOICE = "Kore"
 GEMINI_TTS_STYLE = (
     "Read in a warm, friendly, upbeat everyday podcast host tone at a natural "
     "conversational pace, like a curious friend chatting over morning coffee."
@@ -343,6 +353,79 @@ def _extract_interaction_audio(result: dict) -> tuple[bytes, str] | None:
     return (raw, mime_type) if raw else None
 
 
+def call_gemini_tts_dialogue(
+    api_key: str,
+    turns: list[dict],
+    *,
+    billy_voice: str = GEMINI_TTS_VOICE,
+    lumi_voice: str = GEMINI_TTS_COHOST_VOICE,
+) -> tuple[bytes, str] | None:
+    if not api_key or not isinstance(turns, list) or len(turns) < 2:
+        return None
+    content_items = []
+    for turn in turns[:8]:
+        if not isinstance(turn, dict):
+            continue
+        speaker = clean_ws(str(turn.get("speaker") or ""))
+        text = clean_ws(str(turn.get("text") or ""))
+        style = clean_ws(str(turn.get("style") or ""))
+        if speaker not in {"Billy", "Lumi"} or not text:
+            continue
+        annotation: dict[str, str] = {"type": "speech_metadata", "speaker": speaker}
+        if style:
+            annotation["style"] = style[:120]
+        content_items.append({
+            "type": "text",
+            "text": text,
+            "annotations": [annotation],
+        })
+    if len(content_items) < 2:
+        return None
+
+    url = "https://generativelanguage.googleapis.com/v1beta/interactions"
+    seen: set[str] = set()
+    for model in GEMINI_TTS_MODELS:
+        if not model or model in seen:
+            continue
+        seen.add(model)
+        payload = {
+            "model": model,
+            "input": [{"type": "user_input", "content": content_items}],
+            "response_format": {"type": "audio"},
+            "generation_config": {
+                "speech_config": {
+                    "speakers": [
+                        {"speaker": "Billy", "voice": billy_voice},
+                        {"speaker": "Lumi", "voice": lumi_voice},
+                    ]
+                }
+            },
+        }
+        req = urllib.request.Request(
+            url,
+            data=json.dumps(payload).encode("utf-8"),
+            headers={
+                "Content-Type": "application/json",
+                "User-Agent": USER_AGENT,
+                "x-goog-api-key": api_key,
+            },
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=120) as resp:
+                result = json.loads(resp.read().decode("utf-8"))
+            extracted = _extract_interaction_audio(result)
+            if extracted:
+                return extracted
+            print(f"[warn] Gemini 2-host TTS model {model} returned no audio payload.", file=sys.stderr)
+        except urllib.error.HTTPError as exc:
+            err_body = _scrub_secret(exc.read().decode("utf-8", errors="replace")[:240], api_key)
+            print(f"[warn] Gemini 2-host TTS model {model} HTTP {exc.code}: {err_body}", file=sys.stderr)
+        except Exception as exc:
+            print(f"[warn] Gemini 2-host TTS model {model} error: {_scrub_secret(str(exc), api_key)}", file=sys.stderr)
+    return None
+
+
 def call_gemini_tts(
     api_key: str,
     script: str,
@@ -476,7 +559,15 @@ def refresh_daily_loop_audio(
         print("[info] GEMINI_API_KEY not set; skipping Daily Loop TTS audio generation.")
         return False
 
-    generated = synthesize(script) if synthesize is not None else call_gemini_tts(api_key, script)
+    if synthesize is not None:
+        generated = synthesize(script)
+        voice_label = GEMINI_TTS_VOICE
+    else:
+        turns = data.get("dialogue_turns") if isinstance(data.get("dialogue_turns"), list) else None
+        generated = call_gemini_tts_dialogue(api_key, turns) if turns else None
+        voice_label = f"{GEMINI_TTS_VOICE}+{GEMINI_TTS_COHOST_VOICE}" if generated else GEMINI_TTS_VOICE
+        if not generated:
+            generated = call_gemini_tts(api_key, script)
     if not generated:
         return False
     audio_bytes, mime_type = generated
@@ -484,11 +575,12 @@ def refresh_daily_loop_audio(
         return False
 
     stamp = now_utc.astimezone(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
-    data["audio_url"] = DAILY_LOOP_AUDIO_URL
+    resolved_audio_url = resolve_media_url(DAILY_LOOP_AUDIO_URL)
+    data["audio_url"] = resolved_audio_url
     data["audio_updated_at"] = stamp
     atomic_write_text(daily_loop_path, json.dumps(data, indent=2, ensure_ascii=False) + "\n")
     size_kb = audio_path.stat().st_size / 1024.0
-    print(f"[ok] Daily Loop audio ({GEMINI_TTS_VOICE}): {DAILY_LOOP_AUDIO_URL} ({size_kb:.1f} KB, updated {stamp})")
+    print(f"[ok] Daily Loop audio ({voice_label}): {resolved_audio_url} ({size_kb:.1f} KB, updated {stamp})")
     return True
 
 
@@ -703,6 +795,9 @@ def build_agent_card(signal: dict, pulse: dict | None = None) -> dict:
         "endpoints": {
             "llms_txt": "https://billyloops.com/llms.txt",
             "daily_loop": "https://billyloops.com/assets/daily_loop.json",
+            "multimedia_digest": "https://billyloops.com/assets/multimedia_digest.json",
+            "daily_reel_poster": "https://billyloops.com/assets/daily_reel_poster.svg",
+            "rsi_telemetry": "https://billyloops.com/assets/rsi_telemetry.json",
             "pulse_24h": "https://billyloops.com/assets/pulse_24h.json",
             "current_signal": "https://billyloops.com/assets/signal.json",
             "signal_history": "https://billyloops.com/assets/signal_history.json",
@@ -1039,6 +1134,29 @@ def main(argv: list[str] | None = None) -> int:
                 f"[warn] Daily Loop TTS audio unavailable; keeping existing MP3: {_scrub_secret(str(exc), key)}",
                 file=sys.stderr,
             )
+        try:
+            if __package__:
+                from .rsi_telemetry import refresh_rsi_telemetry
+            else:
+                from rsi_telemetry import refresh_rsi_telemetry
+            refresh_rsi_telemetry(RSI_TELEMETRY_PATH, now_utc, force=args.force)
+        except Exception as exc:
+            print(f"[warn] RSI Telemetry refresh unavailable; keeping existing file: {exc}", file=sys.stderr)
+        try:
+            if __package__:
+                from .multimedia_reel import refresh_multimedia_digest
+            else:
+                from multimedia_reel import refresh_multimedia_digest
+            refresh_multimedia_digest(
+                MULTIMEDIA_DIGEST_PATH,
+                REEL_POSTER_PATH,
+                daily_loop_path=DAILY_LOOP_PATH,
+                rsi_path=RSI_TELEMETRY_PATH,
+                now_utc=now_utc,
+                force=daily_loop_written or args.force,
+            )
+        except Exception as exc:
+            print(f"[warn] Multimedia digest refresh unavailable; keeping existing files: {exc}", file=sys.stderr)
         sync_agent_beacons()
     return result
 

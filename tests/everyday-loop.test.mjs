@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import {
   annotateJargonHtml,
   computeNextStreak,
+  dailyHost,
   effectiveStreakCount,
   localDateISO,
   pickDailyChallenges,
@@ -158,5 +159,46 @@ test('accessibility and navigation invariants stay intact in index.html and base
   for (const [tag] of echoLinks) {
     assert.match(tag, /target="_blank"/);
     assert.match(tag, /rel="noopener noreferrer"/);
+  }
+});
+
+test('the host changes once per local date through New Year, leap day and clock changes', () => {
+  const names = ['Billy', 'Kaia', 'Kip', 'Lumi', 'Vega'];
+  for (let i = 0; i < 550; i++) {
+    const morning = dailyHost(new Date(2026, 11, 28 + i, 0, 0));
+    const evening = dailyHost(new Date(2026, 11, 28 + i, 23, 59));
+    assert.equal(morning.name, names[i % names.length]);
+    assert.deepEqual(evening, morning);
+  }
+});
+
+test('each host has two distinct prompts, a family profile and matching portrait framing', () => {
+  const profiles = read('family/index.html');
+  const familyCss = read('family/family.css');
+  const css = read('assets/everyday-loop.css');
+  const prompts = new Set();
+  for (let i = 0; i < 5; i++) {
+    const {name, photo, claim} = dailyHost(new Date(2026, 11, 28 + i));
+    for (const prompt of [photo, claim]) {
+      assert.ok(prompt.trim().length > 0);
+      prompts.add(prompt);
+    }
+    const id = name.toLowerCase();
+    assert.ok(profiles.includes('<article id="' + id + '"'));
+    const style = css.split('[data-host="' + id + '"] {')[1].split('}')[0];
+    const original = familyCss.split('.' + id + ' {')[1].split('}')[0];
+    for (const property of ['size', 'pos']) {
+      const value = original.split('--' + property + ':')[1].split(';')[0];
+      assert.ok(style.includes('--host-' + property + ':' + value + ';'));
+    }
+  }
+  assert.equal(prompts.size, 10);
+});
+
+test('all three daily pages keep the host hidden until a daily round loads', () => {
+  for (const file of ['index.html', 'real-or-ai/index.html', 'hallucination-hunter/index.html']) {
+    const html = read(file);
+    assert.equal(html.match(/id="dailyHost"/g)?.length, 1);
+    assert.match(html, /<a id="dailyHost" hidden>[\s\S]*?id="hostName"[\s\S]*?<\/a>/);
   }
 });

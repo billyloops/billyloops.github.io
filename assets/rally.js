@@ -7,6 +7,7 @@ export function openRally(stats) {
   dialog ??= makeDialog(stats);
   dialog.showModal();
   dialog.resetRally();
+  stats?.gameView?.('bounce');
   window.BL?.duck?.(true);
 }
 

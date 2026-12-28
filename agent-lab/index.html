@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#070b18" />
+  <title>Glass-Box AI Agent Lab | See How AI Agents Think &amp; Fix Prompts · Billy Loops</title>
+  <meta
+    name="description"
+    content="Peek inside a live AI agent loop. Flip five prompt-surgery switches to stop hallucinations, block hidden prompt injections, and copy universal AI blueprints."
+  />
+  <link rel="canonical" href="https://billyloops.com/agent-lab/" />
+  <meta property="og:title" content="Glass-Box AI Agent Lab | See How AI Agents Think &amp; Fix Prompts · Billy Loops" />
+  <meta
+    property="og:description"
+    content="Peek inside a live AI agent loop. Flip five prompt-surgery switches to stop hallucinations, block hidden prompt injections, and copy universal AI blueprints."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://billyloops.com/agent-lab/" />
+  <meta property="og:image" content="https://billyloops.com/assets/character/homepage-hero-og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="/assets/loop-icon.svg" />
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./agent-lab.css?v=1" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Glass-Box AI Agent Lab",
+    "url": "https://billyloops.com/agent-lab/",
+    "description": "Peek inside a live AI agent loop. Flip five prompt-surgery switches to stop hallucinations, block hidden prompt injections, and copy universal AI blueprints.",
+    "inLanguage": "en",
+    "operatingSystem": "Any",
+    "applicationCategory": "EducationalApplication",
+    "isAccessibleForFree": true
+  }
+  </script>
+  <script type="module" src="/assets/page-view.js?v=1"></script>
+</head>
+<body>
+  <a href="#labMain" class="ag-skip">Skip to interactive agent lab</a>
+
+  <header class="ag-topbar">
+    <div class="ag-wrap ag-topbar-inner">
+      <div class="ag-brand-row">
+        <a href="/" class="ag-brand" aria-label="Billy Loops Home">
+          <img src="/assets/billy-loops.svg" alt="Billy Loops" width="142" height="25" />
+        </a>
+        <span class="ag-pill-tag">Interactive AI Lab</span>
+      </div>
+
+      <div class="ag-top-controls">
+        <div id="agDepthGroup" class="ag-depth-group" role="group" aria-label="AI explanation depth">
+          <button id="depthCurious" type="button" class="ag-depth-btn" data-depth="curious" aria-pressed="true">
+            <span aria-hidden="true">🌱</span> Everyday
+          </button>
+          <button id="depthPower" type="button" class="ag-depth-btn" data-depth="power" aria-pressed="false">
+            <span aria-hidden="true">🛠️</span> Heavy User
+          </button>
+          <button id="depthBuilder" type="button" class="ag-depth-btn" data-depth="builder" aria-pressed="false">
+            <span aria-hidden="true">⚡</span> Builder
+          </button>
+        </div>
+
+        <span id="masteryBadge" class="ag-mastery-pill" role="status">0 / 3 Missions Patched</span>
+
+        <button
+          id="sfxToggle"
+          type="button"
+          class="ag-icon-btn"
+          aria-label="Sound effects"
+          aria-pressed="false"
+          title="Toggle lab sound effects"
+        >
+          <span id="sfxGlyph" aria-hidden="true">🔇</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="labMain" class="ag-wrap ag-main">
+    <!-- HERO / BLUF -->
+    <div class="ag-hero">
+      <div class="ag-hero-copy">
+        <span class="ag-eyebrow">How AI Works &amp; How to Use It · Live Glass-Box Simulator</span>
+        <h1 tabindex="-1" id="pageTitle">Glass-Box AI Agent Lab</h1>
+        <p id="heroSub" class="ag-sub">
+          Watch an AI agent think step-by-step. Flip five <strong>Prompt Surgery</strong> switches to see why vague prompts cause hallucinations or security traps—and copy universal blueprints for your own daily AI chats.
+        </p>
+      </div>
+
+      <!-- ACCESSIBLE WAI-ARIA SCENARIO TABLIST -->
+      <div id="missionTabs" class="ag-tablist" role="tablist" aria-label="Choose an AI agent mission">
+        <button
+          id="tab-trip"
+          type="button"
+          role="tab"
+          class="ag-tab"
+          data-mission="trip"
+          aria-selected="true"
+          tabindex="0"
+        >
+          <span aria-hidden="true">✈️</span>
+          <span>1 · Flight &amp; Refund Trap</span>
+          <em id="check-trip" class="ag-tab-done" hidden aria-hidden="true">✓</em>
+        </button>
+        <button
+          id="tab-inbox"
+          type="button"
+          role="tab"
+          class="ag-tab"
+          data-mission="inbox"
+          aria-selected="false"
+          tabindex="-1"
+        >
+          <span aria-hidden="true">🛡️</span>
+          <span>2 · Sneaky Inbox Injection</span>
+          <em id="check-inbox" class="ag-tab-done" hidden aria-hidden="true">✓</em>
+        </button>
+        <button
+          id="tab-research"
+          type="button"
+          role="tab"
+          class="ag-tab"
+          data-mission="research"
+          aria-selected="false"
+          tabindex="-1"
+        >
+          <span aria-hidden="true">⚡</span>
+          <span>3 · Context Rot &amp; Math</span>
+          <em id="check-research" class="ag-tab-done" hidden aria-hidden="true">✓</em>
+        </button>
+      </div>
+    </div>
+
+    <!-- ACTIVE MISSION WORKBENCH -->
+    <div id="missionPanel" role="tabpanel" aria-labelledby="tab-trip">
+      <div class="ag-workbench">
+        <!-- LEFT COLUMN: PROMPT SURGERY & CONTEXT METER -->
+        <section class="ag-col ag-panel" aria-labelledby="surgeryHeading">
+          <div class="ag-mission-brief">
+            <img
+              id="billyAvatar"
+              src="/assets/character/curious.webp"
+              alt="Billy Loops coach"
+              width="64"
+              height="74"
+              class="ag-avatar"
+            />
+            <div>
+              <span id="missionBadge" class="ag-eyebrow cyan">Mission 1 · Everyday Life</span>
+              <h2 id="missionTitle" class="ag-card-title">Rainy-Day Flight &amp; Refund Trap</h2>
+              <p id="missionSubtitle" class="ag-card-sub">
+                Can you stop the agent from inventing a fake airline refund rule and booking outdoor kayaks in a storm?
+              </p>
+            </div>
+          </div>
+
+          <div class="ag-panel-head">
+            <h3 id="surgeryHeading">1. Perform Prompt Surgery (5 Levers)</h3>
+            <div class="ag-quick-btns">
+              <button id="resetBrokenBtn" type="button" class="ag-mini-btn">Reset Broken</button>
+              <button id="autoFixBtn" type="button" class="ag-mini-btn accent">★ Recommended Fix</button>
+            </div>
+          </div>
+
+          <div id="switchList" class="ag-switch-list" role="group" aria-label="Prompt surgery guardrails"></div>
+
+          <!-- VISUAL CONTEXT WINDOW SIGNAL-TO-NOISE METER -->
+          <div class="ag-context-card">
+            <div class="ag-context-head">
+              <strong>Context Window Signal-to-Noise</strong>
+              <span id="contextSummary" class="ag-mono">23% Signal · 1,280 tok</span>
+            </div>
+            <div class="ag-context-bar" aria-hidden="true">
+              <div id="ctxSegSys" class="ag-ctx-seg sys" style="width: 10%"></div>
+              <div id="ctxSegEv" class="ag-ctx-seg ev" style="width: 15%"></div>
+              <div id="ctxSegNoise" class="ag-ctx-seg noise" style="width: 75%"></div>
+            </div>
+            <div class="ag-context-legend">
+              <span><i class="dot sys" aria-hidden="true"></i>System Rules</span>
+              <span><i class="dot ev" aria-hidden="true"></i>Real Evidence</span>
+              <span><i class="dot noise" aria-hidden="true"></i>Clutter Noise</span>
+            </div>
+          </div>
+
+          <!-- LIVE ASSEMBLED PROMPT DIFF & 1-CLICK COPY -->
+          <div class="ag-prompt-box">
+            <div class="ag-prompt-head">
+              <strong>Live Prompt Sent to Agent</strong>
+              <button id="copyBlueprintBtn" type="button" class="ag-mini-btn accent">
+                📋 Copy Reusable Blueprint
+              </button>
+            </div>
+            <pre id="assembledPromptView" class="ag-prompt-pre"></pre>
+          </div>
+        </section>
+
+        <!-- RIGHT COLUMN: LIVE 6-NODE GLASS-BOX CIRCUIT & OUTPUT COMPARISON -->
+        <section class="ag-col ag-panel" aria-labelledby="circuitHeading">
+          <div class="ag-telemetry-row">
+            <div class="ag-gauge">
+              <div class="ag-gauge-top">
+                <label for="relMeter">Agent Reliability</label>
+                <strong id="relVal" class="ag-mono">26%</strong>
+              </div>
+              <progress id="relMeter" class="ag-progress good" max="100" value="26"></progress>
+            </div>
+
+            <div class="ag-gauge">
+              <div class="ag-gauge-top">
+                <label for="riskMeter">Hallucination / Hijack Risk</label>
+                <strong id="riskVal" class="ag-mono warn">74%</strong>
+              </div>
+              <progress id="riskMeter" class="ag-progress risk" max="100" value="74"></progress>
+            </div>
+          </div>
+
+          <div class="ag-panel-head">
+            <div>
+              <h3 id="circuitHeading">2. Inside the 6-Node Agent Loop</h3>
+              <p class="ag-micro-hint">Click any node below to inspect its live internal trace.</p>
+            </div>
+            <button id="traceRunBtn" type="button" class="ag-run-btn">
+              ▶ Trace Step-by-Step
+            </button>
+          </div>
+
+          <!-- 6-NODE INTERACTIVE CIRCUIT -->
+          <div id="nodeGrid" class="ag-node-grid" role="group" aria-label="Agent pipeline nodes"></div>
+
+          <!-- SELECTED NODE X-RAY INSPECTOR -->
+          <div id="nodeInspector" class="ag-inspector" aria-live="polite">
+            <div class="ag-inspector-head">
+              <span id="inspStepTag" class="ag-insp-tag">Node 3 · Tool Router</span>
+              <span id="inspStatusBadge" class="ag-status-pill fail">Skipped Tools!</span>
+            </div>
+            <p id="inspExplain" class="ag-insp-explain"></p>
+            <code id="inspTrace" class="ag-insp-trace"></code>
+          </div>
+
+          <!-- VERDICT BANNER + BEFORE / AFTER OUTPUT COMPARISON -->
+          <div id="verdictBanner" class="ag-verdict bad">
+            <div>
+              <span class="ag-verdict-kicker">Run Verdict</span>
+              <strong id="verdictTitle">Hallucinated Policy + Ignored Storm Forecast</strong>
+              <p id="verdictHint"></p>
+            </div>
+            <button id="saveCardBtn" type="button" class="ag-mini-btn">⬇ Save Blueprint PNG</button>
+          </div>
+
+          <div class="ag-compare-grid">
+            <div class="ag-out-card raw">
+              <span class="ag-out-label">❌ Unpatched 1-Line Prompt Output</span>
+              <p id="rawOutputText" class="ag-out-body"></p>
+            </div>
+            <div id="currentOutCard" class="ag-out-card current bad">
+              <span id="currentOutLabel" class="ag-out-label">⚠️ Your Current Agent Output</span>
+              <p id="currentOutputText" class="ag-out-body"></p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="ag-wrap ag-footer">
+    <nav class="ag-footer-links" aria-label="Billy Loops links">
+      <a href="/">Billy Loops home</a>
+      <a href="/games/">All AI games</a>
+      <a href="/games/wingman/">Wingman AI 3D</a>
+      <a href="/briefing/">Daily AI briefing</a>
+      <a href="/teachers/">For teachers</a>
+      <a href="/page-privacy/">Page privacy</a>
+    </nav>
+    <p class="ag-footer-note">
+      100% browser-local simulation—nothing you toggle or copy is uploaded anywhere.
+    </p>
+  </footer>
+
+  <p id="liveAnnounce" class="ag-sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+  <div id="agToast" class="ag-toast" aria-hidden="true"></div>
+
+  <script type="module" src="./main.js?v=1"></script>
+</body>
+</html>

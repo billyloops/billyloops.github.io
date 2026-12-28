@@ -55,13 +55,16 @@ class PublicPageTests(unittest.TestCase):
                        "teachers/ai-prompt-privacy", "teachers/ai-voice-scams", "teachers/check-ai-citations",
                        "teachers/write-clear-ai-prompts", "teachers/recommendation-algorithms",
                        "teachers/training-data-shortcuts", "teachers/ai-reward-loopholes",
-                       "teachers/ai-accuracy-and-errors", "creator-studio", "family",
+                       "teachers/ai-accuracy-and-errors", "creator-studio", "family", "agent-lab", "game-night/weekly",
                        "labs", "labs/how-llms-think", "labs/swarm-playground",
                        "labs/lidar-neuroevolution", "labs/lidar-room-mapping", "labs/robotic-arm-ik",
                        "missions", "missions/blind-mountain", "missions/fool-the-hand",
                        "missions/sketch-sense", "missions/teach-billy-to-walk", "missions/ai-playground",
                        "missions/human-vs-ai", "missions/static-sculptor", "missions/pixel-sabotage",
                        "missions/vector-compass", "missions/forger-vs-detective"]
+        directories.append("briefing/archive")
+        directories.extend(sorted((p.parent.relative_to(ROOT).as_posix()
+                                   for p in (ROOT / "briefing/archive").glob("*/edition.json")), reverse=True))
         urls = [HOME + path + "/" for path in paths]
         new_urls = [HOME + path + "/" for path in directories]
         self.assertEqual([n.text for n in sitemap.findall(".//{*}loc")],
@@ -131,6 +134,7 @@ class PublicPageTests(unittest.TestCase):
             self.assertIn(HOME + "teachers/", incoming)
             self.assertGreaterEqual(len(incoming), 3, lesson)
         self.assertEqual(entities[HOME + "creator-studio/"]["@type"], "WebApplication")
+        self.assertEqual(entities[HOME + "agent-lab/"]["@type"], "WebApplication")
         reachable = {HOME}
         for _ in range(2):
             reachable.update(set().union(*(links[url] for url in reachable)) & set(urls))
@@ -146,6 +150,28 @@ class PublicPageTests(unittest.TestCase):
                 self.assertEqual(target["@type"], kind)
                 self.assertIn(part["name"], [target["name"], target.get("alternateName")])
                 self.assertTrue(target["isAccessibleForFree"])
+
+    def test_family_art_is_consistent_across_pages(self):
+        def read_tags(path):
+            page = Page()
+            page.feed((ROOT / path / "index.html").read_text(encoding="utf-8"))
+            return page.tags
+
+        stage = read_tags("game-night")
+        scenes = {a["id"]: a for tag, a in stage if tag in {"img", "video"} and "id" in a}
+        still = scenes["gameStill"]["src"]
+        self.assertEqual(still, scenes["gameClip"]["poster"])
+        self.assert_local_file(still)
+        self.assert_local_file(scenes["lineupScene"]["src"])
+        for path in ("family", "games"):
+            images = {a.get("src") for t, a in read_tags(path) if t == "img"}
+            self.assertIn("/" + still, images)
+            if path == "family":
+                self.assertIn("/" + scenes["portraitScene"]["src"], images)
+        cards = [a["content"] for t, a in stage + read_tags("games/loophole-bot")
+                 if t == "meta" and a.get("property", a.get("name")) in {"og:image", "twitter:image"}]
+        self.assertEqual(cards, [HOME + still.replace(".webp", ".jpg")] * 3)
+        self.assert_local_file(cards[0])
 
     def test_family_profiles_and_games_are_linkable_without_scripts(self):
         page = Page()

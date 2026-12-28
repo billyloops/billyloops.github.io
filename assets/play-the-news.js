@@ -1,11 +1,12 @@
-import { newsEdition, shareNews } from './news-rounds.js?v=1';
+import { loadEdition, shareNews } from './news-rounds.js?v=2';
 
 const by = id => document.getElementById(id);
 const say = (id, value) => { by(id).textContent = value; };
 let edition, step, score, answered, stats, started;
 let roundVerdicts = [false, false];
-import('./engagement.js?v=news1').then(({initEngagement}) => {
+import('./engagement.js?v=views1').then(({initEngagement}) => {
   stats = initEngagement({autoVisit:false});
+  observeChallenge();
   by('newsStats').hidden = false;
   by('newsStats').onclick = async () => {
     const resume = edition && !answered && !paused && remaining > 0;
@@ -91,7 +92,7 @@ function start(focus = true) {
 function answer(index) {
   if (answered) return;
   answered = true;
-  if (step === 0) started = stats?.noteNews('start');
+  if (step === 0 && !practice) started = stats?.noteNews('start');
   else if (started !== undefined) stats?.noteNews('finish', started);
   updateClock();
   const row = edition.rounds[step];
@@ -149,26 +150,42 @@ async function share() {
   }
 }
 
+function observeChallenge() {
+  if (edition && !practice) stats?.watchGame('news', by('choices'));
+}
+
+let practice = false;
 async function load() {
+  const requested = new URLSearchParams(location.search).get('edition');
+  by('latest').hidden = true;
   by('retry').hidden = true;
-  say('notice', 'Loading the latest briefing…');
+  say('notice', requested ? 'Loading the requested briefing…' : 'Loading the latest briefing…');
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 12000);
   try {
-    const res = await fetch('/assets/daily_loop.json', { cache: 'no-cache', signal: controller.signal });
-    if (!res.ok) throw Error('No briefing');
-    edition = newsEdition(await res.json());
-    if (!edition) throw Error('Incomplete briefing');
+    const result = await loadEdition(requested, async path => {
+      const res = await fetch(path, { cache: 'no-cache', signal: controller.signal });
+      if (!res.ok) throw Error('No briefing');
+      return res.json();
+    });
+    edition = result.game;
+    practice = result.practice;
+    if (result.archived) {
+      for (const link of document.querySelectorAll('a[href="/briefing/"]')) {
+        link.href = '/briefing/archive/' + edition.date + '/';
+        link.textContent = 'Read the briefing';
+      }
+    }
   } catch {
-    say('notice', 'The briefing couldn’t load. Try again or play a daily game below.');
+    by('latest').hidden = requested === null;
+    say('notice', requested !== null ? 'That edition is unavailable.' : 'The briefing couldn’t load. Try again or play a daily game below.');
     by('retry').hidden = false;
     return;
   } finally {
     clearTimeout(timeout);
   }
-  const requested = new URLSearchParams(location.search).get('edition');
-  say('notice', requested && requested !== edition.date ?
-    'That edition has changed. You’re playing the latest available briefing.' : '');
+  say('notice', practice ? 'Archive practice · Plays here don’t count toward daily stats.' : '');
+  by('latest').hidden = !practice;
   by('date').dateTime = edition.date;
   say('date', new Date(edition.date + 'T00:00:00Z').toLocaleDateString('en-US', {
     day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
@@ -176,6 +193,7 @@ async function load() {
   say('headline', edition.headline);
   by('edition').hidden = false;
   start(false);
+  observeChallenge();
 }
 
 by('retry').addEventListener('click', load);

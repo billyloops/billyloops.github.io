@@ -29,7 +29,20 @@ RELEASE = re.compile(r"\b(?:launch(?:ed|es)?|releas(?:ed?|es)|unveils?|introduc(
 CONCRETE = re.compile(r"\b(?:launch|releas|open.weights|ship|approv|acquir|invest|introduc|publish|deploy|lawsuit|recall|funding|price|outage|roll(?:s|ing)? out|updat|resigns?|announc|adopt|raises? \$|retains? ownership|finds?)", re.I)
 MODEL_ID = re.compile(r"[a-z]+[-.]?\d+(?:\.\d+)+", re.I)
 EXTERNAL_TEXT = re.compile(r"https?://|www\.|mailto:|\b[\w.+-]+@[\w.-]+\.\w+|(?<!\w)@[\w_]+|\bgithub(?:usercontent|assets)?\.(?:com|io)\b", re.I)
-HYPE = re.compile(r"\b(?:game.chang(?:er|ing)|revolutionary|synergy)\b", re.I)
+HYPE = re.compile(
+    r"\b(?:game.chang(?:er|ing)|revolutionary|synergy|mind.blowing|earth.shattering|miraculous|unbelievable)\b",
+    re.I,
+)
+ZERO_HYPE_ADJECTIVES = re.compile(
+    r"\b(?:game[- ]chang(?:er|ing)|revolutionary|synergy|mind[- ]blowing|unprecedented|magic(?:al)?|"
+    r"shocking|insane|incredible|jaw[- ]dropping|massive\s+breakthrough|destroys|obliterates)\b",
+    re.I,
+)
+BUZZ_SIGNAL = re.compile(
+    r"\b(?:agents?|autonomous|self[- ]improv\w*|singularity|agi|world\s+models?|frontier|open[- ]weights?|"
+    r"preview|demo|rumor|leak\w*|reasoning|multimodal|real[- ]time|voice|video|3d|local)\b",
+    re.I,
+)
 DISCUSSION = "Hacker News discussion: "
 
 
@@ -312,17 +325,130 @@ def trusted_copy(edit):
     return {**copy, "category": edit["category"], "impact_score": impact, "lab_prompt": lab_prompt}
 
 
+def strip_hype_adjectives(text: str) -> str:
+    cleaned = ZERO_HYPE_ADJECTIVES.sub("", words(text))
+    cleaned = re.sub(r"\s+([,.;:!?])", r"\1", cleaned)
+    return " ".join(cleaned.split())
+
+
+def classify_confidence_badge(item: dict) -> str:
+    source = words(item.get("source_name")).lower()
+    title = words(item.get("title") or item.get("headline")).lower()
+    if source in {"arxiv", "hugging face papers"} or "preprint" in title:
+        return "Research Preprint"
+    if source in {"openai", "anthropic", "google ai", "hugging face blog"} or "releases" in source:
+        return "Confirmed Release"
+    if is_show_hn(item) or "spaces" in source or "demo" in title or "preview" in title:
+        return "Live Demo"
+    return "Community Buzz"
+
+
+def build_story_zero_hype(story: dict, item: dict | None = None) -> dict:
+    raw_item = item or story
+    badge = classify_confidence_badge(raw_item)
+    shipped = strip_hype_adjectives(story.get("what_happened") or "")
+    cat = story.get("category") or "AI Tools"
+    caveat_by_cat = {
+        "AI Models": "Check independent evals, context pricing, and rate limits on your own tasks.",
+        "AI Agents": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
+        "AI Tools": "Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "AI Research": "Preprint or lab benchmark result; check whether code and weights are publicly reproducible.",
+        "AI Industry": "Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
+    }
+    return {
+        "evidence_tag": badge,
+        "shipped": shipped[:180],
+        "caveat": caveat_by_cat.get(cat, caveat_by_cat["AI Tools"]),
+    }
+
+
+def build_story_depth_notes(story: dict, zero_hype: dict) -> dict:
+    why = strip_hype_adjectives(story.get("why_it_matters") or "")
+    what = strip_hype_adjectives(story.get("what_happened") or "")
+    prompt = words(story.get("lab_prompt") or "")
+    return {
+        "curious": why[:160],
+        "power": f"{why} Practical check: {zero_hype['caveat']}"[:220],
+        "builder": f"{what} [{zero_hype['evidence_tag']}] Test prompt: {prompt}."[:240],
+    }
+
+
+def buzz_priority(item: dict) -> tuple[int, float]:
+    base_score, recency = priority(item)
+    text = f"{item.get('title', '')} {item.get('summary', '')}"
+    buzz_hits = len(set(m.group(0).lower() for m in BUZZ_SIGNAL.finditer(text)))
+    points = item.get("points")
+    social_boost = min(10, round(math.log2(2 + points))) if type(points) is int and points > 0 else 0
+    demo_boost = 5 if (is_show_hn(item) or "Trending" in item.get("source_name", "")) else 0
+    return max(62, min(99, base_score + 2 * buzz_hits + social_boost + demo_boost)), recency
+
+
+def build_buzz_stories(pool: list[dict], edits: dict[int, dict], prior_keys: set) -> list[dict]:
+    if not pool:
+        return []
+    ordered = sorted(range(len(pool)), key=lambda idx: buzz_priority(pool[idx]), reverse=True)
+    picked: list[int] = []
+    for idx in ordered:
+        publisher = pool[idx]["source_name"]
+        if sum(pool[i]["source_name"] == publisher for i in picked) >= 2 and len(pool) > 5:
+            continue
+        picked.append(idx)
+        if len(picked) == 5:
+            break
+    if len(picked) < min(5, len(pool)):
+        for idx in ordered:
+            if idx not in picked:
+                picked.append(idx)
+            if len(picked) == 5:
+                break
+
+    buzz_list: list[dict] = []
+    for idx in picked[:5]:
+        item = pool[idx]
+        copy = dict(edits.get(idx) or fallback(item))
+        b_score, _ = buzz_priority(item)
+        copy["impact_score"] = max(copy.get("impact_score", 65), b_score)
+        badge = classify_confidence_badge(item)
+        zh = build_story_zero_hype(copy, item)
+        excitement = (
+            f"Why builders are talking: {copy['headline'].rstrip('.!?')} "
+            f"points toward faster {copy['category'].lower()} workflows if real-world tests hold up."
+        )[:180]
+        status = "holding" if prior_keys and item["_link"] in prior_keys else "new"
+        buzz_list.append({
+            "rank": len(buzz_list) + 1,
+            **copy,
+            "accent": ACCENTS[copy["category"]],
+            "status": status,
+            "source_name": item["source_name"],
+            "source_url": item["url"],
+            "published_at": item["published_at"],
+            "age_hours": math.floor(item["age_hours"] * 10000) / 10000,
+            "is_buzz": True,
+            "buzz_meta": {
+                "confidence_badge": badge,
+                "excitement_angle": excitement,
+                "reality_check": zh["caveat"],
+            },
+            "zero_hype": zh,
+            "depth_notes": build_story_depth_notes(copy, zh),
+        })
+    return buzz_list
+
+
 def _pad_ranked(pool: list[dict], ranked: list[int], skip: set[int], limit: int = 5) -> list[int]:
     """Backfill ranked candidate indices up to limit while enforcing publisher diversity and Show HN cap."""
     out = list(ranked)
     remaining = [i for i in range(len(pool)) if i not in out and i not in skip]
+    non_show_total = sum(1 for i in range(len(pool)) if i not in skip and not is_show_hn(pool[i]))
+    max_show = 1 if non_show_total >= 4 else 2
     while remaining and len(out) < limit:
         def pick_score(idx):
             score, recency = priority(pool[idx])
             publisher = pool[idx]["source_name"]
             previous = sum(pool[i]["source_name"] == publisher for i in out)
             show_prior = sum(is_show_hn(pool[i]) for i in out)
-            show_penalty = 18 if (is_show_hn(pool[idx]) and show_prior >= 2) else 0
+            show_penalty = 24 if (is_show_hn(pool[idx]) and show_prior >= max_show) else 0
             return score - 3 * previous - show_penalty, recency
         best = max(remaining, key=pick_score)
         out.append(best)
@@ -354,13 +480,14 @@ Use only integer IDs from these candidates.\n""" + json.dumps([evidence(i) for i
         return [], {}, set(), ""
     valid = set(ids)
     raw_ranked = list(dict.fromkeys(i for i in first["ranked_ids"] if type(i) is int and i in valid))
-    # Cap self-announced Show HN items to <= 2 of 5 slots whenever independent non-Show-HN sources exist
+    # Cap self-announced Show HN items to <= 1 when >= 4 non-Show-HN sources exist (<= 2 when >= 3 exist)
     non_show_avail = sum(1 for i in valid if not is_show_hn(pool[i]))
+    max_show = 1 if non_show_avail >= 4 else 2
     ranked = []
     show_count = 0
     for i in raw_ranked:
         is_show = is_show_hn(pool[i])
-        if is_show and show_count >= 2 and non_show_avail >= 3:
+        if is_show and show_count >= max_show and non_show_avail >= 3:
             continue
         ranked.append(i)
         if is_show:
@@ -432,10 +559,14 @@ def curate_pulse(candidates, now, ask=None, previous_urls=None, previous_stories
         item = pool[idx]
         copy = edits.get(idx) or prior_verified.get(item["_link"]) or fallback(item)
         status = "holding" if prior_keys and item["_link"] in prior_keys else "new"
+        zh = build_story_zero_hype(copy, item)
         stories.append({"rank": len(stories) + 1, **copy, "accent": ACCENTS[copy["category"]],
                         "status": status,
                         "source_name": item["source_name"], "source_url": item["url"],
-                        "published_at": item["published_at"], "age_hours": math.floor(item["age_hours"] * 10000) / 10000})
+                        "published_at": item["published_at"], "age_hours": math.floor(item["age_hours"] * 10000) / 10000,
+                        "zero_hype": zh,
+                        "depth_notes": build_story_depth_notes(copy, zh)})
+    buzz_stories = build_buzz_stories(pool, edits, prior_keys)
     # Match the authorized hourly (`0 * * * *`) UTC workflow cadence.
     next_scan = now.replace(minute=0, second=0) + dt.timedelta(hours=1)
     return {
@@ -443,6 +574,7 @@ def curate_pulse(candidates, now, ask=None, previous_urls=None, previous_stories
         "next_scan_at": iso(next_scan),
         "edition_theme": theme or default_edition_theme(stories),
         "stories": stories,
+        "buzz_stories": buzz_stories,
     }
 
 
@@ -606,7 +738,22 @@ def refresh_pulse(
             previous_stories = []
     scan_time = (now or dt.datetime.now(UTC)).astimezone(UTC)
     if candidates is None:
-        candidates = fetch_candidates(scan_time, force_slow=force_slow)
+        fetched = list(fetch_candidates(scan_time, force_slow=force_slow))
+        if fetched:
+            # Preserve <24h verified Slow-Lane stories across hourly Fast-Lane runs so Show HN never wipes them 1h later.
+            seen_urls = {str(c.get("url", "")).strip() for c in fetched if isinstance(c, dict)}
+            for prev in previous_stories:
+                purl = str(prev.get("source_url") or "").strip()
+                if purl and purl not in seen_urls and not is_show_hn(prev):
+                    fetched.append({
+                        "title": prev.get("headline", ""),
+                        "summary": prev.get("what_happened", ""),
+                        "url": purl,
+                        "source_name": prev.get("source_name", ""),
+                        "published_at": prev.get("published_at", ""),
+                    })
+                    seen_urls.add(purl)
+        candidates = fetched
     current_hash = source_hash if source_hash is not None else compute_source_hash(candidates)
     prev_hash = previous_source_hash(existing)
     if not force and prev_hash and current_hash == prev_hash:
@@ -817,6 +964,98 @@ def align_daily_cards(cards: dict, script: str = "", *, story: dict | None = Non
     return script if len(script.split()) >= 45 else _briefing_from_cards(cards)
 
 
+def build_daily_hype_and_depth(cards: dict, story: dict | None, date_str: str, loop_number: int) -> tuple[dict, dict, list[dict]]:
+    """Build deterministic, zero-slop Hype-vs-Reality, 3-tier Depth Dial layers, and 2-host Billy & Lumi dialogue turns."""
+    big = cards["big_story"]
+    tip = cards["try_today"]
+    safe = cards["safety_watch"]
+    raw_story = story or {}
+    badge = classify_confidence_badge(raw_story) if raw_story else "Verified Check"
+    rating = big.get("reality_rating") or "Real & Useful"
+    hype_score = 78 if rating == "Mostly Hype" else 56 if rating == "Watch & Wait" else 34
+
+    clean_headline = strip_hype_adjectives(big["headline"]).rstrip(".!?")
+    clean_summary = strip_hype_adjectives(big["summary"])
+    clean_why = strip_hype_adjectives(big["why_care"])
+    source_name = words(raw_story.get("source_name")) or "Today's source"
+    cat = words(raw_story.get("category")) or "AI Tools"
+
+    the_buzz = (
+        f"Online buzz frames '{clean_headline}' as an instant leap that could automate whole {cat.lower()} "
+        f"workflows overnight with almost zero human setup."
+    )[:220]
+    zh_caveat = build_story_zero_hype({"category": cat, "what_happened": clean_summary}, raw_story)["caveat"]
+    the_receipt = f"{clean_summary} Boundary check: {zh_caveat}"[:240]
+
+    hype_vs_reality = {
+        "poll_id": f"loop-{max(1, int(loop_number or 1))}-{date_str}",
+        "buzz_label": "Viral Take" if rating != "Real & Useful" else "Frontier Buzz",
+        "the_buzz": the_buzz,
+        "evidence_badge": badge,
+        "the_receipt": the_receipt,
+        "hype_score": hype_score,
+        "source_name": source_name,
+    }
+
+    depth_layers = {
+        "curious": {
+            "headline": big["headline"],
+            "summary": big["summary"],
+            "why_care": big["why_care"],
+            "mode_hint": "Plain-English everyday view",
+        },
+        "power": {
+            "headline": f"{clean_headline} — Workflow & Trade-Offs"[:96],
+            "summary": f"{clean_summary} Best daily use: pair with '{tip['title']}' and keep private data scrubbed."[:280],
+            "why_care": f"{clean_why} Guardrail: {zh_caveat}"[:210],
+            "mode_hint": "Daily heavy-user workflow & limits",
+        },
+        "builder": {
+            "headline": f"[{badge}] {clean_headline}"[:96],
+            "summary": f"Source ({source_name} · {cat}): {clean_summary} Verify failure modes before wiring into automated pipelines."[:280],
+            "why_care": f"Engineering check: {zh_caveat} Safety invariant: {safe['quick_fix']}"[:220],
+            "mode_hint": "Architecture, evidence & boundary check",
+        },
+    }
+
+    dialogue_turns = [
+        {
+            "speaker": "Billy",
+            "style": "cheerful, curious everyday podcast host",
+            "text": (
+                f"Hey friends, Billy here with Lumi for Loop {max(1, int(loop_number or 1))}. "
+                f"Everyone is talking about this headline today: {clean_headline}. "
+                f"Lumi, is this actually useful right now or mostly internet hype?"
+            ),
+        },
+        {
+            "speaker": "Lumi",
+            "style": "calm, sharp, friendly technical co-host",
+            "text": (
+                f"Here is the zero-hype receipt, Billy. We rated it {rating}. "
+                f"{clean_summary} {clean_why}"
+            ),
+        },
+        {
+            "speaker": "Billy",
+            "style": "upbeat and practical",
+            "text": (
+                f"Love that. And if someone wants a sixty-second win today, try {tip['title'].rstrip('.!?')}. "
+                f"{tip['how_to']}"
+            ),
+        },
+        {
+            "speaker": "Lumi",
+            "style": "warm and clear",
+            "text": (
+                f"Just keep one safety habit in mind: {safe['title'].rstrip('.!?')}. "
+                f"{safe['quick_fix']} Tap Play the News below to test your eye in sixty seconds."
+            ),
+        },
+    ]
+    return hype_vs_reality, depth_layers, dialogue_turns
+
+
 def _fallback_daily_loop(stories: list[dict], date_str: str, loop_number: int, challenge_ref: dict) -> dict:
     top = stories[0] if stories else {}
     headline = _clean_daily_text(top.get("headline"), 96, strip_forum=True) or "Everyday AI Tools Keep Getting Simpler to Use"
@@ -873,6 +1112,10 @@ def _fallback_daily_loop(stories: list[dict], date_str: str, loop_number: int, c
         "challenge_ref": challenge_ref,
     }
     payload["audio_script_90s"] = align_daily_cards(payload["news_cards"], story=top)
+    hvr, depths, turns = build_daily_hype_and_depth(payload["news_cards"], top, date_str, payload["loop_number"])
+    payload["hype_vs_reality"] = hvr
+    payload["depth_layers"] = depths
+    payload["dialogue_turns"] = turns
     return payload
 
 
@@ -1029,11 +1272,15 @@ def curate_daily_loop(
     script = _clean_daily_text(raw.get("audio_script_90s"), 1600)
     script = align_daily_cards(final_cards, script, story=chosen_story)
 
+    hvr, depths, turns = build_daily_hype_and_depth(final_cards, chosen_story, date_str, max(1, int(loop_number or 1)))
     payload = {
         "date": date_str,
         "loop_number": max(1, int(loop_number or 1)),
         "audio_script_90s": script,
         "news_cards": final_cards,
+        "hype_vs_reality": hvr,
+        "depth_layers": depths,
+        "dialogue_turns": turns,
         "jargon_terms": jargon_terms,
         "challenge_ref": challenge_ref,
     }

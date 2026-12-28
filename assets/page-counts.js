@@ -101,7 +101,9 @@ export function countPage(env) {
         env.document.visibilityState !== 'visible' || env.document.prerendering) return;
     const params = new URLSearchParams(search);
     if (['preview','mode','print','edition','test'].some(key=>params.has(key))) return;
-    const page = paths.get(pathname.replace(/\/index\.html$/, '/'));
+    const path = pathname.replace(/\/index\.html$/, '/');
+    // Keep dates and article identifiers out of the counter.
+    const page = /^\/briefing\/archive\/(?:\d{4}-\d{2}-\d{2}\/)?$/.test(path) ? 'briefing' : paths.get(path);
     if (page === 'creator' && env.location.hash.startsWith('#play=')) return;
     if (!page || pauseReason(env)) return;
     return env.fetch('https://billyloops-page-counts.billy-loops.workers.dev/view', {

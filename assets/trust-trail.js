@@ -59,6 +59,7 @@ export function initTrustTrail(root = document.getElementById('trust-trail'), st
   if (!root || root.dataset.ready) return;
   root.dataset.ready = 'true';
   root.innerHTML = intro;
+  stats?.watchGame?.('trail', root);
   let step = 0;
   let score = 0;
   let answered = false;

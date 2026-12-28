@@ -1,0 +1,39 @@
+{
+  "game": {
+    "date": "2026-12-28",
+    "bus": false,
+    "rounds": [
+      {
+        "label": "Story · Missing word",
+        "evidence": "An engineer gave two AI ____ a computer, a daily budget, and no specific task for a week to observe their behavior and self-directed spending.",
+        "question": "Which word completes this line from the briefing?",
+        "why": "An engineer gave two AI agents a computer, a daily budget, and no specific task for a week to observe their behavior and self-directed spending.",
+        "correct": 1,
+        "choices": [
+          "engineer",
+          "agents"
+        ]
+      },
+      {
+        "label": "Why it matters · Missing word",
+        "evidence": "It shows how unconstrained helpers might ____ funds and choose projects, but we are a long way from needing this at home.",
+        "question": "Which word completes this line from the briefing?",
+        "why": "It shows how unconstrained helpers might manage funds and choose projects, but we are a long way from needing this at home.",
+        "correct": 1,
+        "choices": [
+          "shows",
+          "manage"
+        ]
+      }
+    ],
+    "headline": "Running autonomous AI agents with a budget and no assigned task",
+    "summary": "An engineer gave two AI agents a computer, a daily budget, and no specific task for a week to observe their behavior and self-directed spending.",
+    "source": "https://news.ycombinator.com/item?id=51077773",
+    "limits": ""
+  },
+  "why": "It shows how unconstrained helpers might manage funds and choose projects, but we are a long way from needing this at home.",
+  "activity": "Give your helper tool a tiny, imaginary budget and a simple creative goal, then observe how it breaks down the steps.",
+  "prompt": "Help me plan a movie night snack menu using a strict budget of twenty dollars, and show me your step-by-step math.",
+  "tip": "Always set a hard, non-negotiable financial limit in your account settings before letting any helper run experiments.",
+  "coverage": ""
+}
