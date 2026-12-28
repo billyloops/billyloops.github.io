@@ -154,7 +154,7 @@ def render(key, lesson):
   <script type="application/ld+json">
   {schema}
   </script>
-  <script type="module" src="/assets/page-view.js?v=1"></script>
+  <script type="module" src="/assets/page-view.js?v=2"></script>
 </head>
 <body>
   <header class="top">

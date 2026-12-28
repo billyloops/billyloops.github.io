@@ -1,4 +1,19 @@
 // This module does not identify a visitor, start a session or read play history.
+// Stable page codes are shared by the collector and private classroom report.
+export const guides = [
+  ['check-ai-summaries', 'summary', 'Check AI summaries'],
+  ['photo-fact-checking', 'fact', 'Photo fact-checking'],
+  ['poll-percentages', 'poll', 'Poll percentages'],
+  ['test-ai-captions', 'captions', 'Test AI captions'],
+  ['ai-prompt-privacy', 'promptprivacy', 'Prompt privacy'],
+  ['ai-voice-scams', 'voicescams', 'AI voice scams'],
+  ['check-ai-citations', 'citations', 'Check AI citations'],
+  ['write-clear-ai-prompts', 'writing', 'Write clear AI prompts'],
+  ['recommendation-algorithms', 'feeds', 'Recommendation algorithms'],
+  ['training-data-shortcuts', 'training', 'Training data shortcuts'],
+  ['ai-reward-loopholes', 'rewards', 'AI reward loopholes'],
+  ['ai-accuracy-and-errors', 'accuracy', 'AI accuracy and errors'],
+];
 export const paths = new Map([
   ['/', 'home'],
   ['/briefing/', 'briefing'],
@@ -14,10 +29,7 @@ export const paths = new Map([
   ['/real-or-ai/', 'photo'],
   ['/spot-the-scam/', 'scam'],
   ['/teachers/', 'teachers'],
-  ['/teachers/check-ai-summaries/', 'summary'],
-  ['/teachers/photo-fact-checking/', 'fact'],
-  ['/teachers/poll-percentages/', 'poll'],
-  ['/teachers/test-ai-captions/', 'captions'],
+  ...guides.map(([slug,code]) => ['/teachers/'+slug+'/', code]),
   ['/weekly/', 'weekly'],
 ]);
 const hosts = {

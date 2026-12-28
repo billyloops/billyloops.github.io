@@ -1,3 +1,4 @@
+import {guides} from '../../assets/page-counts.js?v=2';
 import { percent, summary } from './metrics.js';
 import { series } from './games.js?v=studio1228';
 import { dailyGames, layouts, checks, resources } from '../../assets/engagement-schema.js?v=studio1228';
@@ -57,4 +58,11 @@ export function screenComparison(days, game) {
 }
 export function clicks(days) {
   return Object.fromEntries(resources.map(k=>[k,sum(days,d=>d.insights.resources[k])]));
+}
+
+export function rankGuides(days) {
+  // An older or incomplete API response must not appear as zero traffic.
+  if (!days.length || !days.every(day => guides.every(([,code]) => count(day.guideViews?.[code])))) return null;
+  return guides.map(([,code,name]) => ({name, views:sum(days,day=>day.guideViews[code])}))
+    .sort((a,b)=>b.views-a.views || a.name.localeCompare(b.name));
 }

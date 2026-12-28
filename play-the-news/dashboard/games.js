@@ -27,8 +27,12 @@ export function validGames(data) {
   return validReport({updated:data.updated, days:series(data.days,'all')});
 }
 
-export function compare(days) {
+export function compare(days, order='plays') {
+  const field = ['plays','finishes','completion','returns','retention'].includes(order) ? order : 'plays';
   return ids.map(id=>({id,...summary(series(days,id))})).sort((a,b)=>
+    // Missing rates sort below measured zeroes. Break ties by sample size.
+    ((b[field] ?? -1) - (a[field] ?? -1)) ||
+    (field === 'retention' ? b.eligible-a.eligible : 0) ||
     b.plays-a.plays || b.finishes-a.finishes || games[a.id].localeCompare(games[b.id]));
 }
 
