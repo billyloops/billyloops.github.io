@@ -70,6 +70,7 @@ export function arcadeTotals(count) {
 }
 // The two guided versions and full missions have independent finish lines.
 export const games = {
+  studioStar:'Creator Studio · Star Collector', studioPizza:'Creator Studio · Rooftop Pizza Run', studioReef:'Creator Studio · Coral Quest',
   news:'Play the News', photo:'Real or AI?', claim:'Hallucination Hunter',
   scam:'Spot the Scam', weekly:'Weekly Challenge', trail:'Trust Trail',
   bounce:'Hidden Bounce', prompt:'Fix the Prompt', bot:'Loophole Bot · Guided',

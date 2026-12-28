@@ -1,0 +1,20 @@
+.questRules,.questLink,#challengeHub{border:1px solid #837aff;background:linear-gradient(110deg,#281f59,#112044);color:white;border-radius:16px;padding:12px 15px;font-size:15px;line-height:1.4;text-align:left}
+.questRules b,.questLink,#challengeHub b{color:#ffe18f}
+.questRules span{display:inline-block;margin-left:6px}
+.questRules .met{color:#81ffce}
+.questRules small{display:block;font-size:14px;color:#e0e4ff}
+.questLink{display:block;text-align:center;text-decoration:none;margin:6px auto;width:100%;box-sizing:border-box}
+#challengeHub{display:flex;align-items:center;justify-content:space-between;gap:4px;width:100%;font-weight:750}
+#missions{display:grid;gap:12px}
+#missions p{margin:0;color:#cad5f6;font-size:14px}
+#missions .path{display:flex;gap:6px;align-items:center;color:#ffe39b;font-weight:bold}
+.path i{flex:1;height:7px;border-radius:7px;background:#303c61}
+.path .lit{background:#ffda77}
+#missions .missionCard{--ink:#94dbff;background:linear-gradient(90deg,#090f27fc 8%,#0d1134eb 57%,#15103d88),var(--scene) center 58%/cover;border:1px solid var(--ink);width:100%;padding:16px;text-align:left;border-radius:20px;color:white;display:grid;grid-template-columns:1fr 44px;gap:8px 9px;align-items:center}
+.missionCard b{font-size:clamp(19px,4vw,25px);letter-spacing:-.04em;line-height:1.1}
+.missionCard span{font-size:15px;line-height:1.35;font-weight:500;text-shadow:0 1px 3px #000;max-width:34ch}
+.missionCard small{grid-column:1/-1;display:flex;justify-content:space-between;color:var(--ink);font-size:14px;font-weight:700}
+.missionCard i{grid-area:1/2/3/3;border-radius:50%;background:#101a41;border:2px solid var(--ink);text-align:center;line-height:40px;font-style:normal;font-size:24px;color:var(--ink)}
+.missionCard.done i{background:#ffda76;color:#70390b;border-color:#fff3c3;box-shadow:0 0 20px #ffcd5066}
+body[data-step="6"] #steps{display:none}
+#missions[hidden],.questRules[hidden],#challengeHub[hidden],.questLink[hidden],#back[hidden]{display:none!important}
