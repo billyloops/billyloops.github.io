@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weekly AI challenge | Two questions and a recap · Billy Loops</title>
+  <link rel="canonical" href="https://billyloops.com/weekly/">
+  <meta name="description" content="Test an AI claim, try the same skill in a different situation and get an answer recap. A free weekly quiz with printable student sheets and teacher keys.">
+  <meta property="og:title" content="Weekly AI challenge | Two questions and a recap · Billy Loops">
+  <meta property="og:description" content="Test an AI claim, try the same skill in a different situation and get an answer recap. A free weekly quiz with printable student sheets and teacher keys.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://billyloops.com/weekly/">
+  <meta property="og:image" content="https://billyloops.com/assets/character/homepage-hero-og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/loop-icon.svg">
+  <link rel="stylesheet" href="/assets/base.css?v=ux1">
+  <link rel="stylesheet" href="/weekly/weekly.css?v=1">
+  <script type="module" src="/weekly/play.js?v=1"></script>
+</head>
+<body>
+  <header>
+    <a href="/"><img src="/assets/billy-loops.svg" alt="Billy Loops" width="150" height="26"></a>
+    <a href="/#daily-challenge">Daily challenge →</a>
+  </header>
+  <main>
+    <p class="label">Weekly challenge <span id="date"></span></p>
+    <h1 id="title">Check an AI claim</h1>
+    <p id="intro">Two questions, one skill. Get an answer recap and a printable classroom activity. The challenge changes on Mondays.</p>
+    <p id="notice" hidden></p>
+    <section id="game" aria-label="Weekly quiz">
+      <p>This quiz needs JavaScript. If it doesn’t open, try reloading or <a href="/teachers/student-pack.pdf">use the printable activities</a>.</p>
+    </section>
+    <section id="materials" hidden>
+      <div>
+        <h2>For the classroom</h2>
+        <p>Grades 6–8 · Print or save as PDF</p>
+      </div>
+      <div class="buttons">
+        <button id="student">Print student sheet</button>
+        <button id="teacher">Print teacher key</button>
+      </div>
+    </section>
+    <nav aria-label="Challenge dates" id="dates" hidden>
+      <a id="previous" hidden>← Previous week</a>
+      <a id="permalink">Link to this edition</a>
+      <a id="current" href="/weekly/" hidden>Play this week →</a>
+      <span id="nextDate"></span>
+    </nav>
+  </main>
+  <footer>
+    <a href="/games/">All AI games</a>
+    <a href="/practice/">Practice quizzes</a>
+    <a href="/teachers/">Classroom activities</a>
+  </footer>
+  <div id="paper"></div>
+</body>
+</html>

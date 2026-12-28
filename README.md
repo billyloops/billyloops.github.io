@@ -43,6 +43,12 @@ When the questions are missing, rejected or out of date, `assets/news-rounds.js`
 
 To check a release, open the game from each entry point, answer both rounds, inspect the source and replay. Run `node --test tests/play-the-news.test.mjs` and `python -B -m unittest discover -s tests -p 'test_play_the_news.py'` to test daily rotation and rejected questions without publishing or calling a model.
 
+## Weekly challenge
+
+Open `/weekly/` for two fictional cases, feedback after each choice and a final recap. The local Monday selects the edition when the page opens. A dated link such as `/weekly/?week=2026-12-28` replays that Monday. Future, malformed and non-Monday dates show the current edition with a notice. There are no score, streak or analytics writes.
+
+The 16 editions in `weekly/editions.js` cycle from December 28, 2026. Keep the order stable to preserve dated links. Add new cases at the end before the first repeat on April 19, 2027. After a repeat, start a separate dated rotation if expanding the library so earlier links retain their original questions. For each new pair, review the correct zero-based answer indices, explanations and transfer question. Run `node --test tests/weekly.test.mjs` and check both print buttons on Letter and A4. The browser print command defaults to the student version even from the recap.
+
 ## Search and navigation
 
 The homepage links to `/games/` and `/teachers/`. Keep each directory’s HTML links and JSON-LD in sync with the pages in `sitemap.xml`. Only list permanent pages. Round links use their game’s canonical URL, and projector screens stay outside the sitemap. Run `python3 -m unittest discover -s tests -p 'test_public_page.py'` to check page identity, static navigation and lesson guides.
