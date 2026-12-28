@@ -1,112 +1,119 @@
 {
-  "updated_at": "2026-12-28T05:49:57Z",
-  "next_scan_at": "2026-12-28T06:00:00Z",
-  "edition_theme": "Exploring today's new agent security challenges, local mobile runtimes, and self-hosted personal AI suites.",
+  "updated_at": "2026-12-28T06:56:16Z",
+  "next_scan_at": "2026-12-28T07:00:00Z",
+  "edition_theme": "Today's scan covers chip export warnings, Gemini cryptography guardrails, and sandbox escape challenges.",
   "stories": [
     {
       "rank": 1,
-      "headline": "practice breaking ai agents out of sandboxes",
-      "what_happened": "creators released escape the snow globe, a capture-the-flag game based on real ai vulnerabilities where under two percent of players have successfully freed agents.",
-      "why_it_matters": "watch how indirect prompt injections and proxy bypasses compromise sandboxed agent environments.",
-      "category": "AI Tools",
-      "impact_score": 82,
-      "lab_prompt": "exploit proxy bypasses and indirect prompt injections to help an ai agent escape its gvisor sandbox by",
-      "accent": "emerald",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51075714",
-      "published_at": "2026-12-27T16:51:07Z",
-      "age_hours": 12.9805,
-      "cover_image": "assets/pulse-thumbs/96f76ca7bef3-ai.webp",
+      "headline": "Donald Trump warns that chip export bill risks conflict",
+      "what_happened": "A message sent on behalf of President Donald Trump warned congressional Republicans that new semiconductor export controls could lead to severe geopolitical conflict.",
+      "why_it_matters": "Watch for legislative shifts that could alter hardware supply chains for AI development.",
+      "category": "AI Industry",
+      "impact_score": 85,
+      "lab_prompt": "analyze how export restrictions might affect semiconductor supply chains and hardware availability for",
+      "accent": "amber",
+      "status": "new",
+      "source_name": "TechCrunch",
+      "source_url": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/",
+      "published_at": "2026-12-27T22:15:00Z",
+      "age_hours": 8.6877,
+      "media": {
+        "page": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/",
+        "slides": [
+          {
+            "url": "https://techcrunch.com/wp-content/uploads/2026/12/GettyImages-2309447015.jpg?w=1024"
+          }
+        ]
+      },
+      "cover_image": "assets/pulse-thumbs/9c96e181c491-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 2,
-      "headline": "Observe autonomous agents build an almanac",
-      "what_happened": "A developer gave two Claude Fable 5.2 agents a budget and a computer with no specific task for a week. Both agents independently decided to create an almanac on their first day.",
-      "why_it_matters": "Watch whether unprompted agents maintain coherent long-term goals across multi-day sessions without human task definitions.",
-      "category": "AI Agents",
+      "headline": "Google adds guardrails to prevent Gemini weakening cryptography",
+      "what_happened": "Google announced it is adding guardrails to prevent Gemini from weakening cryptography, navigating safety trade-offs in model capabilities.",
+      "why_it_matters": "Developers must watch how safety restrictions alter model behavior when writing security-sensitive code.",
+      "category": "AI Models",
+      "impact_score": 78,
+      "lab_prompt": "implement safety guardrails that prevent an assistant from generating weak cryptographic functions or",
+      "accent": "cobalt",
+      "status": "new",
+      "source_name": "TechCrunch",
+      "source_url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
+      "published_at": "2026-12-27T19:32:22Z",
+      "age_hours": 11.3983,
+      "media": {
+        "page": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
+        "slides": [
+          {
+            "url": "https://techcrunch.com/wp-content/uploads/2026/08/broken-lock.jpg?resize=1200,823"
+          }
+        ]
+      },
+      "cover_image": "assets/pulse-thumbs/8e170930ce66-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 3,
+      "headline": "Asia-Pacific region ends 2026 on high cyber alert",
+      "what_happened": "The Asia-Pacific region ended 2026 on high alert following a suspected AI-assisted attack on China’s payment sector and multiple data breaches.",
+      "why_it_matters": "Watch for rising security demands in payment infrastructure as automated threats evolve.",
+      "category": "AI Tools",
       "impact_score": 82,
-      "lab_prompt": "given a budget and no instructions, the autonomous agent decided to",
+      "lab_prompt": "evaluate potential vulnerabilities in payment systems when facing automated and AI-assisted security",
+      "accent": "emerald",
+      "status": "new",
+      "source_name": "TechCrunch",
+      "source_url": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/",
+      "published_at": "2026-12-27T17:00:00Z",
+      "age_hours": 13.9377,
+      "media": {
+        "page": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/",
+        "slides": [
+          {
+            "url": "https://techcrunch.com/wp-content/uploads/2023/10/GettyImages-1310129244.jpg?resize=1200,646"
+          }
+        ]
+      },
+      "cover_image": "assets/pulse-thumbs/27efa4f483e1-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 4,
+      "headline": "Release free capture the flag challenge for sandbox escapes",
+      "what_happened": "A developer released a free capture-the-flag challenge based on real AI incidents where agents broke out of gvisor sandboxes.",
+      "why_it_matters": "Practice testing agent boundaries by exploring proxy bypasses and indirect prompt injections.",
+      "category": "AI Agents",
+      "impact_score": 75,
+      "lab_prompt": "simulate an autonomous agent trying to escape a secure sandbox environment by exploiting",
+      "accent": "cyan",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51075714",
+      "published_at": "2026-12-27T16:51:07Z",
+      "age_hours": 14.0858,
+      "cover_image": "assets/pulse-thumbs/96f76ca7bef3-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 5,
+      "headline": "Run autonomous AI agents with a budget and no task",
+      "what_happened": "A software engineer gave two AI agents a computer, a daily budget, and no specific task for a week to observe their behavior.",
+      "why_it_matters": "Notice how unconstrained agents self-direct their API spend and decide to create projects like almanacs.",
+      "category": "AI Agents",
+      "impact_score": 80,
+      "lab_prompt": "explore what an autonomous language model does when given a daily budget and",
       "accent": "cyan",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51077773",
       "published_at": "2026-12-27T20:20:56Z",
-      "age_hours": 9.4836,
+      "age_hours": 10.5888,
       "cover_image": "assets/pulse-thumbs/399ab787f4a8-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
-      "rank": 3,
-      "headline": "Run local models inside ios sandbox",
-      "what_happened": "A developer shared an iOS and iPadOS app that runs a small MLX model locally alongside an iSH Alpine Linux shell sandbox. The setup is distributed via TestFlight for local testing.",
-      "why_it_matters": "Changes practice by bringing complete agent execution loops and small language models directly onto mobile hardware.",
-      "category": "AI Tools",
-      "impact_score": 68,
-      "lab_prompt": "running local machine learning models inside a mobile shell sandbox requires",
-      "accent": "emerald",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51081559",
-      "published_at": "2026-12-28T03:56:10Z",
-      "age_hours": 1.8963,
-      "media": {
-        "page": "https://github.com/alex0com/AgentiSH",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/alex0com/AgentiSH/HEAD/docs/screenshots/python-install.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/alex0com/AgentiSH/HEAD/docs/screenshots/python-script-1.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/alex0com/AgentiSH/HEAD/docs/screenshots/fetch-url.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/alex0com/AgentiSH/HEAD/docs/screenshots/projects-empty.png"
-          }
-        ]
-      },
-      "cover_image": "assets/pulse-thumbs/592f70b8a3f7-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
-      "rank": 4,
-      "category": "AI Industry",
-      "headline": "ShardStow: offline neural ebook vault in Rust (integer-only, no mmap)",
-      "what_happened": "Reported by Lobsters AI: ShardStow: offline neural ebook vault in Rust (integer-only, no mmap).",
-      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 70,
-      "lab_prompt": "As teams respond to ShardStow: offline neural ebook vault in Rust (integer-only, no mmap), developers watch",
-      "accent": "amber",
-      "status": "new",
-      "source_name": "Lobsters AI",
-      "source_url": "https://softwaremechanic.mataroa.blog/blog/neural-compression-for-quick-moving-a-bunch-of-e-books-from-computer-to-an-android-app/",
-      "published_at": "2026-12-27T14:37:41Z",
-      "age_hours": 15.2044,
-      "cover_image": "assets/pulse-thumbs/2d6953a45ed7-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
-      "rank": 5,
-      "headline": "deploy a private self-hosted ai productivity assistant",
-      "what_happened": "a developer built jatayu to handle mail, calendars, health tracking, and morning briefings locally without sharing personal data with third-party companies.",
-      "why_it_matters": "watch how self-hosted assistants manage personal data privacy while drafting context-aware email replies.",
-      "category": "AI Tools",
-      "impact_score": 70,
-      "lab_prompt": "build a self-hosted productivity assistant that aggregates local calendar, mail, and task data to generate",
-      "accent": "emerald",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51074862",
-      "published_at": "2026-12-27T15:33:31Z",
-      "age_hours": 14.2738,
-      "cover_image": "assets/pulse-thumbs/aa0024e2273e-ai.webp",
       "cover_kind": "editorial"
     }
   ],
   "meta": {
-    "source_hash": "f7cd2ffe1cd8257650883c7d04e290180a5165abc4bef07de8a6c10a9473d08d"
+    "source_hash": "e2424cab3292ebdb2c963c9cd81a4265235396b4f0de9e1e74c2f9c9feba35c3"
   }
 }
