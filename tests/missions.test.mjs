@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {recentMissions, readMission} from '../assets/missions.js';
+import {recentMissions, readMission, watchMissionLinks} from '../assets/missions.js';
 import {drawMission} from '../assets/mission-art.js';
 import {MISSION_PATHS} from '../assets/routes.js';
 
@@ -60,5 +60,23 @@ test('mission illustrations keep finite coordinates during an idle frame and aft
     drawMission(c,id,t);
     assert.ok(calls.includes('stroke') && calls.includes('createRadialGradient'));
     assert.equal(c.globalCompositeOperation,'source-over');
+  }
+});
+
+test('homepage and game night watch full mission links without counting guided tutorials',()=>{
+  for (const page of ['index.html','game-night/index.html']) {
+    const html = readFileSync(new URL('../'+page, import.meta.url),'utf8');
+    const links = Array.from(html.matchAll(/<a\b[^>]*\bdata-mission="(\w+)"[^>]*>/g), ([tag,mission])=>{
+      const href = tag.match(/href="([^"]+)"/)[1];
+      return {dataset:{mission},getAttribute:()=>href,pathname:new URL(href,'https://billyloops.com/').pathname};
+    });
+    const observed = [];
+    watchMissionLinks(links,(id,link)=>{
+      assert.equal(id,link.dataset.mission);
+      observed.push(id);
+    });
+    const guided = page === 'index.html' ? 'racing' : 'loophole';
+    const expected = Object.keys(MISSION_PATHS).filter(id=>id !== guided);
+    assert.deepEqual(observed.sort(), expected.sort());
   }
 });
