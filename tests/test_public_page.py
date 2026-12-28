@@ -55,7 +55,7 @@ class PublicPageTests(unittest.TestCase):
                        "teachers/ai-prompt-privacy", "teachers/ai-voice-scams", "teachers/check-ai-citations",
                        "teachers/write-clear-ai-prompts", "teachers/recommendation-algorithms",
                        "teachers/training-data-shortcuts", "teachers/ai-reward-loopholes",
-                       "teachers/ai-accuracy-and-errors", "creator-studio", "family", "agent-lab"]
+                       "teachers/ai-accuracy-and-errors", "creator-studio", "family", "agent-lab", "game-night/weekly"]
         directories.append("briefing/archive")
         directories.extend(sorted((p.parent.relative_to(ROOT).as_posix()
                                    for p in (ROOT / "briefing/archive").glob("*/edition.json")), reverse=True))

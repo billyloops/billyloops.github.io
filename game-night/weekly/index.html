@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weekly Family Game Night | Free AI game for 2–6 players · Billy Loops</title>
+  <meta name="description" content="Pass one device around the family. Spot an AI image, catch a false claim and solve a story together. Three rounds for 2–6 players, refreshed every Monday.">
+  <link rel="canonical" href="https://billyloops.com/game-night/weekly/">
+  <meta property="og:title" content="Weekly Family Game Night | Free AI game for 2–6 players · Billy Loops">
+  <meta property="og:description" content="Pass one device around the family. Spot an AI image, catch a false claim and solve a story together. Three rounds for 2–6 players, refreshed every Monday.">
+  <meta property="og:url" content="https://billyloops.com/game-night/weekly/">
+  <meta property="og:image" content="https://billyloops.com/assets/family-game-night-v1.jpg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/loop-icon.svg">
+  <link rel="stylesheet" href="/assets/base.css?v=ux1">
+  <link rel="stylesheet" href="night.css?v=1">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Game",
+      "name": "Weekly Family Game Night",
+      "url": "https://billyloops.com/game-night/weekly/",
+      "description": "Pass one device around the family. Spot an AI image, catch a false claim and solve a story together. Three rounds for 2–6 players, refreshed every Monday.",
+      "numberOfPlayers": {"@type":"QuantitativeValue","minValue":2,"maxValue":6},
+      "isAccessibleForFree": true,
+      "image": "https://billyloops.com/assets/family-game-night-v1.jpg"
+    }
+  </script>
+  <script type="module" src="play.js?v=1"></script>
+</head>
+<body>
+  <header>
+    <a href="/"><img src="/assets/billy-loops.svg" alt="Billy Loops home" width="150" height="26"></a>
+    <a href="/family/">Meet the family</a>
+  </header>
+  <main>
+    <div id="lobby">
+      <div class="intro">
+        <div class="art">
+          <img src="/assets/family-game-night-v1.webp" alt="Billy, Kaia, Kip, Lumi and Vega playing around a table." width="1280" height="720">
+          <span>3 rounds · 2–6 players</span>
+        </div>
+        <div class="setup">
+          <p class="label" id="week">New each Monday</p>
+          <h1>Weekly Family <br><em>Game Night</em></h1>
+          <p>Number yourselves in order. Pass one device around for secret votes, then reveal the results. Each correct pick earns a team star.</p>
+          <fieldset hidden>
+            <legend>How many players?</legend>
+            <div id="players"></div>
+          </fieldset>
+          <button class="primary" id="start" type="button" hidden>Start game night →</button>
+          <p id="notice" role="status">Turn on JavaScript to play, or try the <a href="/parents/">family activities</a>.</p>
+        </div>
+      </div>
+      <h2>On the table this week</h2>
+      <ol id="lineup">
+        <li><span>01 · Real or AI?</span><strong>Spot the generated photo</strong></li>
+        <li><span>02 · Fact check</span><strong>Find the false claim</strong></li>
+        <li><span>03 · Family finale</span><strong>Solve a story together</strong></li>
+      </ol>
+      <p class="note">New lineup every Monday. No account needed. Votes stay on this page and disappear when you reload.</p>
+    </div>
+    <section id="table" aria-label="Weekly Family Game Night" hidden></section>
+  </main>
+  <footer>
+    <a href="/#daily-challenge">Daily challenge</a>
+    <a href="/weekly/">Weekly quiz</a>
+    <a href="/games/">All games</a>
+    <a href="/parents/">For parents</a>
+  </footer>
+</body>
+</html>
