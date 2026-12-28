@@ -1,8 +1,9 @@
-import {initEngagement} from '../../assets/engagement.js?v=games1';
+import {initEngagement} from '../../assets/engagement.js?v=views1';
 import { rounds, prompts, checkRemix, order } from './rounds.js';
 
 const $=id=>document.getElementById(id);
 const stats=initEngagement();
+stats.watchGame('prompt', $('challenge'));
 $('gameStats').onclick=$('privacy').onclick=()=>stats.open('arcade');
 const log=action=>stats.track('arcade','prompt',action);
 let started=false, pendingRetry=false, replayPending=false;

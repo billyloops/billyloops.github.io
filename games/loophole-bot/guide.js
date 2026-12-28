@@ -1,4 +1,4 @@
-import {initEngagement} from '../../assets/engagement.js?v=games1';
+import {initEngagement} from '../../assets/engagement.js?v=views1';
 import {run,rounds,x,y,coord} from './round.js';
 import {icon,compare,scenarioArt} from './art.js';
 import {visitorTrial} from './trial.js?v=arcade1';
@@ -6,6 +6,7 @@ import {visitorTrial} from './trial.js?v=arcade1';
 const get=id=>document.getElementById(id);
 const forced=new URLSearchParams(location.search).has('mode');
 const stats=initEngagement({localOnly:forced});
+stats.watchGame('bot', get('choices'));
 const trial=visitorTrial(window,stats);
 let mode=trial.arm;
 get('lessonStats').onclick=get('privacy').onclick=()=>stats.open('arcade');

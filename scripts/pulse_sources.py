@@ -31,6 +31,8 @@ FAST_GITHUB_ATOM_FEEDS = {
     "vLLM Releases": "https://github.com/vllm-project/vllm/releases.atom",
     "Transformers Releases": "https://github.com/huggingface/transformers/releases.atom",
     "Claude Code Releases": "https://github.com/anthropics/claude-code/releases.atom",
+    "Google GenAI SDK Releases": "https://github.com/googleapis/python-genai/releases.atom",
+    "OpenAI Codex Releases": "https://github.com/openai/codex/releases.atom",
 }
 PRERELEASE_RE = re.compile(
     r"(?:^|[-._/\s(\[])(?:rc\d*|alpha\d*|beta\d*)(?:$|[-._/\s)\]])|\d+rc\d*\b",
@@ -42,6 +44,7 @@ NEWS_FEEDS = {
     "Google AI": "https://blog.google/technology/ai/rss/",
     "Hugging Face Blog": "https://huggingface.co/blog/feed.xml",
     "Simon Willison": "https://simonwillison.net/tags/ai.atom",
+    "Epoch AI": "https://epoch.ai/blog/rss.xml",
     "TechCrunch": "https://techcrunch.com/category/artificial-intelligence/feed/",
     "The Verge": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
     "Ars Technica": "https://arstechnica.com/ai/feed/",

@@ -14,6 +14,14 @@ Open the [private dashboard](https://billyloops.com/play-the-news/dashboard/) an
 
 The public static files contain only the sign-in screen and rendering code. The Worker checks a dedicated high-entropy `NEWS_DASHBOARD_KEY` on each request to /games-report or the original /news-report. The report includes only aggregate game, lab, daily challenge and classroom counters. Select a title for daily detail or download all game rows at once. Game starts and finishes count once per opted-in browser, game and UTC day. The browser checks yesterday locally for a same-game return. Raw starts and views are separate and can include repeats. The dashboard never uses the wider `REPORT_TOKEN`. Provision a different random 32-byte key per environment through Wrangler secrets. Keep keys out of URLs, source files and logs. Rotate the secret to revoke future requests or remove it to disable the dashboard. No database migration is needed.
 
+### Game views, starts and finishes
+
+**From view to finish** counts a game once per opted-in browser and UTC day. A visible launch card for a full mission, visible game controls, or the ready screen of an opened challenge counts as a view. A direct start in a visible tab also qualifies. Loading a page alone does not qualify. Timing, missing requests and blocked storage can affect totals. Archive practice in Play the News and old weekly quizzes are excluded.
+
+Only starts and finishes associated with a shared game view contribute to these rates. The screen group is set on first view. A finish just after midnight is credited to the previous start date. Only an actual start makes a player eligible for a next-day return. Earlier totals remain in the original rankings. The first date of view coverage may be partial. CSV columns for earlier days are blank. A dash means no denominator, unavailable data, or inconsistent steps.
+
+Deploy the collector and private report before the browser changes. The existing daily table stores the new fixed codes. Each seen start or finish increments its original counter and the corresponding view-based counter in one statement. No database migration, new permission, visitor identifier, or changes to page counting are required.
+
 ### Reading the dashboard
 
 - **All games** defaults to player-days. You can rank by finishes, completion rate, next-day returns or return rate. The return count shows its eligible player-days alongside it. Pending days stay out of that denominator. One browser can contribute to several games each day. Unfinished counts subtract recorded finishes from starts. Missing events and plays still in progress can affect the difference. For the single-answer daily games, use **Daily challenges** to compare playable views with answers.

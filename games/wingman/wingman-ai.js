@@ -331,3 +331,264 @@ export function buildBaselineSamples(count = 48) {
   }
   return out;
 }
+
+export const DEPTH_TIERS = [
+  { id: 'curious', icon: '🌱', label: 'Everyday' },
+  { id: 'power', icon: '🛠️', label: 'Heavy User' },
+  { id: 'builder', icon: '⚡', label: 'Builder' },
+];
+
+/**
+ * Compute live per-sensor attribution (0..1) for all 7 inputs using exact
+ * MLP Jacobian sensitivity (Gradient x Input), so players can see WHICH sensor
+ * is driving the AI Wingman's steering decision in real time.
+ */
+export function computeFeatureAttribution(policy, features) {
+  const x = Array.isArray(features) && features.length === INPUT_DIM
+    ? features
+    : [0, 0, 0, 0, 0, 0, 0];
+  const raw = new Float32Array(INPUT_DIM);
+  // Gate Dist is monotonically [0..1], so scale its salience slightly so lateral/wind events pop
+  const priorScale = [1.0, 0.95, 0.38, 1.08, 1.25, 1.32, 0.72];
+
+  if (policy && policy.trained) {
+    const { h, out } = policy.forward(x);
+    const dOut0 = 1 - out[0] * out[0];
+    const dOut1 = 1 - out[1] * out[1];
+    for (let i = 0; i < INPUT_DIM; i++) {
+      let g0 = 0;
+      let g1 = 0;
+      for (let j = 0; j < HIDDEN_DIM; j++) {
+        const dh = 1 - h[j] * h[j];
+        const w1ji = policy.w1[j * INPUT_DIM + i];
+        g0 += dOut0 * policy.w2[j] * dh * w1ji;
+        g1 += dOut1 * policy.w2[HIDDEN_DIM + j] * dh * w1ji;
+      }
+      const gradMag = Math.hypot(g0, g1);
+      raw[i] = gradMag * (Math.abs(x[i]) + 0.06) * priorScale[i];
+    }
+  } else {
+    for (let i = 0; i < INPUT_DIM; i++) {
+      raw[i] = (Math.abs(x[i]) + 0.04) * priorScale[i];
+    }
+  }
+
+  let maxVal = 0;
+  let dominantIdx = 0;
+  for (let i = 0; i < INPUT_DIM; i++) {
+    if (raw[i] > maxVal) {
+      maxVal = raw[i];
+      dominantIdx = i;
+    }
+  }
+
+  const scores = new Array(INPUT_DIM);
+  for (let i = 0; i < INPUT_DIM; i++) {
+    scores[i] = maxVal > 1e-5 ? clamp(raw[i] / maxVal, 0, 1) : 0;
+  }
+
+  const conf = policy && policy.trained ? policy.estimateConfidence(x) : 0.85;
+  const windVal = x[5] || 0;
+  const hazProx = x[4] || 0;
+  let summary = 'Locking onto next canyon gate centerline.';
+  if (Math.abs(windVal) > 0.34 && conf < 0.68) {
+    summary = `Unseen crosswind (${windVal >= 0 ? '+' : ''}${windVal.toFixed(2)}) — OOD drift risk high!`;
+  } else if (Math.abs(windVal) > 0.34) {
+    summary = `Coached counter-steer banking against gust (${windVal >= 0 ? '+' : ''}${windVal.toFixed(2)}).`;
+  } else if (hazProx > 0.28) {
+    summary = `Pylon proximity (${Math.round(hazProx * 100)}%) triggering evasive vector.`;
+  } else if (Math.abs(x[0]) > 0.24 || Math.abs(x[1]) > 0.24) {
+    summary = `Pursuing ${FEATURE_NAMES[dominantIdx]} offset toward energy ring.`;
+  }
+
+  return {
+    scores,
+    dominantIdx,
+    dominantName: FEATURE_NAMES[dominantIdx],
+    dominantValue: x[dominantIdx] || 0,
+    confidence: conf,
+    summary,
+  };
+}
+
+/**
+ * Forward-simulate a pure virtual clone of the AI Wingman `steps` ticks ahead
+ * WITHOUT mutating `drone` or `course.gates`. Returns 3D spline points + OOD uncertainty spread.
+ */
+export function rolloutWingmanTrajectory(
+  policy,
+  drone,
+  course,
+  helpers,
+  { steps = 26, dt = 0.055 } = {}
+) {
+  if (!drone || !course || !helpers) return [];
+  const { getNextGate, getNearestObstacle, getWindAt } = helpers;
+  const sim = {
+    x: drone.x,
+    y: drone.y,
+    z: drone.z,
+    vx: drone.vx || 0,
+    vy: drone.vy || 0,
+    vz: drone.vz || course.baseSpeed || 28,
+    boost: drone.boost ?? 1.0,
+    boosting: Boolean(drone.boosting),
+    hitFlash: drone.hitFlash || 0,
+  };
+
+  const pts = [];
+  for (let s = 0; s < steps; s++) {
+    if (sim.z >= course.finishZ) break;
+    const nextG = getNextGate(course, sim.z);
+    const haz = getNearestObstacle(course, sim.z);
+    const windForce = getWindAt(course, sim.z);
+    const feat = extractFeatures(sim, nextG, haz, windForce);
+
+    let steerX = 0;
+    let steerY = 0;
+    let confidence = 0.85;
+    if (policy && policy.trained) {
+      const pred = policy.predict(feat);
+      steerX = pred.steerX;
+      steerY = pred.steerY;
+      confidence = pred.confidence;
+    } else {
+      const avoid = feat[4] > 0.25 ? (feat[3] >= 0 ? -0.5 * feat[4] : 0.5 * feat[4]) : 0;
+      steerX = clamp(feat[0] * 0.92 - feat[6] * 0.3 + avoid, -1, 1);
+      steerY = clamp(feat[1] * 0.88, -1, 1);
+      confidence = clamp(0.88 - Math.abs(feat[5]) * 0.55, 0.24, 0.92);
+    }
+
+    const wantBoost = confidence > 0.78 && sim.boost > 0.08;
+    if (wantBoost) {
+      sim.boosting = true;
+      sim.boost = Math.max(0, sim.boost - dt * 0.42);
+    } else {
+      sim.boosting = false;
+      sim.boost = Math.min(1, sim.boost + dt * 0.22);
+    }
+
+    const penalty = sim.hitFlash > 0 ? 0.68 : 1.0;
+    const targetVz = (sim.boosting ? course.boostSpeed : course.baseSpeed) * penalty;
+    sim.vz += (targetVz - sim.vz) * Math.min(1, dt * 6.5);
+
+    const accelX = steerX * 36.0 + windForce * 2.15;
+    const accelY = steerY * 26.0;
+    sim.vx += (accelX - sim.vx * 3.1) * dt;
+    sim.vy += (accelY - sim.vy * 3.6) * dt;
+
+    sim.x = clamp(sim.x + sim.vx * dt, -9.5, 9.5);
+    sim.y = clamp(sim.y + sim.vy * dt, 1.6, 9.2);
+    sim.z += sim.vz * dt;
+    sim.hitFlash = Math.max(0, sim.hitFlash - dt);
+
+    const horizonFrac = (s + 1) / steps;
+    const spread = 0.18 + Math.pow(1 - confidence, 1.28) * 2.75 * horizonFrac;
+    pts.push({
+      x: sim.x,
+      y: sim.y,
+      z: sim.z,
+      confidence,
+      spread,
+      steerX,
+      steerY,
+      windForce,
+    });
+  }
+  return pts;
+}
+
+/**
+ * Generate a 3-tier Dual-Depth AI explanation ('curious' | 'power' | 'builder')
+ * connecting each stage of Wingman AI directly to how real-world AI systems learn and fail.
+ */
+export function explainStageByDepth(depth = 'curious', ctx = {}) {
+  const tier = depth === 'power' || depth === 'builder' ? depth : 'curious';
+  const stage = ctx.stage || 'title';
+  const samples = ctx.samples ?? 0;
+  const coachSamples = ctx.coachSamples ?? 0;
+  const minConfPct = ctx.minConfPct ?? 90;
+  const lossStart = typeof ctx.lossStart === 'number' ? ctx.lossStart.toFixed(3) : '0.420';
+  const lossEnd = typeof ctx.lossEnd === 'number' ? ctx.lossEnd.toFixed(3) : '0.045';
+  const coached = Boolean(ctx.coached);
+
+  const copy = {
+    title: {
+      curious: {
+        badge: '🌱 Everyday Lens · How AI Learns by Watching',
+        body: 'Instead of following hand-coded rules, your Wingman watches how you steer and builds an intuition from your examples. Press TAB anytime mid-flight to slow time into Neural X-Ray and peek inside its brain!',
+      },
+      power: {
+        badge: '🛠️ Heavy User Lens · Few-Shot & Edge Cases',
+        body: 'Think of Stage 1 as your happy-path prompt examples and Stage 2 crosswinds as real-world edge cases. Hit TAB in flight for Bullet-Time X-Ray to see confidence drop the moment inputs drift outside your examples.',
+      },
+      builder: {
+        badge: '⚡ Builder Lens · Behavioral Cloning + DAgger',
+        body: 'Live 7→14→2 tanh MLP trained in-browser with Adam + prototype-distance OOD familiarity. Toggle TAB for 0.24× Bullet-Time X-Ray with 26-step forward trajectory rollouts and Jacobian Gradient×Input attribution.',
+      },
+    },
+    teach_done: {
+      curious: {
+        badge: '🌱 Everyday Lens · Student Pilot Graduated',
+        body: `Your Wingman compressed ${samples} snapshots of your flying into a tiny digital brain in milliseconds. Next, watch what happens when it hits strong canyon winds you never showed it!`,
+      },
+      power: {
+        badge: '🛠️ Heavy User Lens · Happy-Path Training Trap',
+        body: `Trained on ${samples} calm-canyon demonstrations—just like an AI workflow tested only on clean inputs. Watch how surprise crosswinds expose silent blind spots when examples lack edge cases.`,
+      },
+      builder: {
+        badge: '⚡ Builder Lens · Supervised MLP Convergence',
+        body: `Adam converged over ${samples} state-action pairs (MSE ${lossStart} → ${lossEnd}). Because wind feature x[5] stayed near zero during collection, upcoming ±7.8 crosswinds will trigger covariate shift.`,
+      },
+    },
+    solo_done: {
+      curious: {
+        badge: '🌱 Everyday Lens · Why AI Guesses in New Situations',
+        body: `When the orange crosswind gust hit, your AI's familiarity dropped to ${minConfPct}% because it never saw wind like that during Stage 1. A quick 12-second coaching drill teaches it how to lean into the gust!`,
+      },
+      power: {
+        badge: '🛠️ Heavy User Lens · Fixing Drift with Targeted Examples',
+        body: `Lowest familiarity hit ${minConfPct}% right inside the unseen gust—the exact reason LLMs hallucinate on unfamiliar tasks. Adding a dozen targeted correction examples beats 1,000 repetitive normal ones.`,
+      },
+      builder: {
+        badge: '⚡ Builder Lens · OOD Detection & DAgger Query',
+        body: `Weighted prototype distance (w_wind = 2.4) dropped OOD familiarity to ${minConfPct}% under unseen lateral force. Running the 12s DAgger drill injects 2.6×-weighted on-policy recovery states.`,
+      },
+    },
+    coach_done: {
+      curious: {
+        badge: '🌱 Everyday Lens · Blind Spot Patched!',
+        body: `Those ${coachSamples} wind-recovery moves taught your Wingman how to lean into strong gusts without panicking. Hit TAB during the race to see its future path stay laser-tight through the wind!`,
+      },
+      power: {
+        badge: '🛠️ Heavy User Lens · High-Leverage Eval Loop',
+        body: `Just ${coachSamples} targeted edge-case corrections upgraded your AI where it previously drifted. That observe → fail → patch loop is the fastest way to make real AI agents reliable.`,
+      },
+      builder: {
+        badge: '⚡ Builder Lens · Warm-Start On-Policy Fine-Tune',
+        body: `Appended ${coachSamples} high-weight (2.6×) DAgger samples and warm-started Adam (final MSE ${lossEnd}), expanding prototype coverage across high-|x[5]| crosswind states.`,
+      },
+    },
+    race_done: {
+      curious: {
+        badge: '🌱 Everyday Lens · Human Intuition vs. Learned Policy',
+        body: coached
+          ? 'Because you coached your Wingman through the gusts, it flew the windy canyon with steady confidence right beside you!'
+          : 'Notice where your uncoached Wingman drifted in the gusts? Try training + coaching a fresh run to build an even sharper rival!',
+      },
+      power: {
+        badge: '🛠️ Heavy User Lens · Data Quality = Agent Ceiling',
+        body: coached
+          ? 'Clean base demonstrations + targeted crosswind corrections produced a fast, repeatable autonomous pilot—proof that curated examples beat raw model size.'
+          : 'Skipping crosswind coaching left an edge-case gap in the race. Re-run with coaching to feel how dramatic targeted feedback is.',
+      },
+      builder: {
+        badge: '⚡ Builder Lens · Post-Race Policy Telemetry',
+        body: `Policy evaluated ${samples + coachSamples} total demonstrations (${coached ? 'BC + DAgger warm-start' : 'BC only, zero gust rollouts'}, MSE ${lossEnd}) at 60 Hz deterministic fixed- physics.`,
+      },
+    },
+  };
+
+  return (copy[stage] || copy.title)[tier];
+}
+

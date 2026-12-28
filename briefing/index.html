@@ -17,7 +17,9 @@
   <link rel="stylesheet" href="/assets/learn.css">
   <link rel="stylesheet" href="/assets/scorecard.css?v=1">
   <link rel="stylesheet" href="/assets/pulse-hub.css?v=1">
+  <link rel="stylesheet" href="/assets/cinema-reel.css?v=1">
   <script type="module" src="/assets/learn.js?v=depth1"></script>
+  <script type="module" src="/assets/cinema-reel.js?v=1"></script>
   <script type="module" src="/assets/page-view.js?v=1"></script>
 </head>
 <body class="learn el-rebrand" data-game="">
@@ -29,6 +31,24 @@
     <span id="edition" class="tag">Daily briefing</span>
     <h1>AI news in plain English</h1>
     <section class="panel" id="story" hidden>
+      <div class="el-tuner-bar" style="margin-bottom: 16px">
+        <div class="el-tuner-group">
+          <span class="el-tuner-label">Mode</span>
+          <div class="el-segmented" role="group" aria-label="Briefing signal mode">
+            <button type="button" data-news-mode="buzz" aria-pressed="false">🔥 Frontier Buzz</button>
+            <button type="button" data-news-mode="nohype" aria-pressed="false">🧊 Zero-Hype</button>
+            <button type="button" class="active" data-news-mode="split" aria-pressed="true">⚖️ Hype vs. Reality</button>
+          </div>
+        </div>
+        <div class="el-tuner-group">
+          <span class="el-tuner-label">Depth</span>
+          <div class="el-segmented el-depth-dial" role="group" aria-label="Briefing explanation depth">
+            <button type="button" class="active" data-depth-btn="curious" aria-pressed="true">🌱 Everyday</button>
+            <button type="button" data-depth-btn="power" aria-pressed="false">🛠️ Heavy User</button>
+            <button type="button" data-depth-btn="builder" aria-pressed="false">⚡ Builder</button>
+          </div>
+        </div>
+      </div>
       <span id="realityBadge" class="reality-pill" hidden></span>
       <h2 id="headline"></h2>
       <audio id="audio" controls hidden preload="none" aria-label="Listen to the daily briefing"></audio>
@@ -45,6 +65,16 @@
         <div id="panel-depth-plain" class="depth-panel" role="tabpanel" aria-labelledby="tab-depth-plain" data-depth-panel="plain">
           <p id="summary"></p>
           <p id="why"></p>
+          <div id="briefingSplitWrap" class="el-split-compare is-split" hidden>
+            <div id="briefingBuzzPane" class="el-hype-pane buzz">
+              <div class="el-hype-pane-head"><span>🔥 Frontier Buzz</span><span id="briefingBuzzLabel"></span></div>
+              <div id="briefingBuzzText"></div>
+            </div>
+            <div id="briefingReceiptPane" class="el-hype-pane receipt">
+              <div class="el-hype-pane-head"><span>🧊 Zero-Hype Receipt</span><span id="briefingReceiptBadge"></span></div>
+              <div id="briefingReceiptText"></div>
+            </div>
+          </div>
           <div id="jargonList" class="jargon-grid" hidden></div>
           <h3>One safety habit</h3>
           <p id="action"></p>
@@ -86,6 +116,43 @@
       </div>
     </section>
     <a href="/#selector-dock">Explore the Daily Dock →</a>
+    <section class="panel cr-shell" id="cinemaReel" aria-labelledby="cinemaHeading" hidden>
+      <div class="cr-head">
+        <div>
+          <span class="cr-eyebrow">Daily Multimedia Edition · Billy &amp; Lumi</span>
+          <h2 id="cinemaHeading" class="cr-title">60s AI Cinema Reel &amp; Social Clip Studio</h2>
+        </div>
+        <div class="cr-toolbar">
+          <button id="reelPlayBtn" type="button" class="cr-play-btn">▶ Play 60s Visual Reel</button>
+          <div class="cr-aspect-group" role="group" aria-label="Reel aspect ratio">
+            <button id="reelWideBtn" type="button" class="cr-aspect-btn" aria-pressed="true">16:9 Wide</button>
+            <button id="reelShortsBtn" type="button" class="cr-aspect-btn" aria-pressed="false">9:16 Shorts</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cr-stage">
+        <canvas
+          id="cinemaCanvas"
+          class="cr-canvas"
+          width="1280"
+          height="720"
+          role="img"
+          aria-label="60-second animated AI news cinema reel showing today's Hype vs Zero-Hype receipt and Singularity RSI dials"
+        ></canvas>
+      </div>
+
+      <div id="reelChapters" class="cr-chapters" role="group" aria-label="Cinema reel chapters"></div>
+
+      <div class="cr-exports">
+        <div class="cr-export-btns">
+          <button id="reelExportPngBtn" type="button" class="cr-export-btn accent">⬇ Save Slide PNG</button>
+          <button id="reelExportVideoBtn" type="button" class="cr-export-btn">🎥 Export 6s Video Clip (WebM)</button>
+          <a href="/assets/daily_reel_poster.svg" download="billyloops-daily-digest.svg" class="cr-export-btn">⬇ Vector Digest Poster (SVG)</a>
+        </div>
+        <p id="reelStatus" class="cr-status" role="status" aria-live="polite">Synced to your active Hype Filter &amp; Depth Lens.</p>
+      </div>
+    </section>
     <p><a href="/briefing/archive/">Browse past AI briefings and replay their challenges →</a></p>
     <p role="status" id="notice"></p>
   </main>
