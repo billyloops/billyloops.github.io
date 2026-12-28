@@ -50,9 +50,12 @@ class PublicPageTests(unittest.TestCase):
         wingman = HOME + "games/wingman/"
         self.assertEqual([a["href"] for t, a in game.tags if t == "link" and a.get("rel") == "canonical"], [wingman])
         paths = ["real-or-ai", "hallucination-hunter", "practice", "spot-the-scam", "briefing", "play-the-news", "teachers"]
+        directories = ["games", "teachers/check-ai-summaries", "teachers/photo-fact-checking",
+                       "teachers/poll-percentages", "teachers/test-ai-captions"]
         urls = [HOME + path + "/" for path in paths]
+        new_urls = [HOME + path + "/" for path in directories]
         self.assertEqual([n.text for n in sitemap.findall(".//{*}loc")],
-                         [HOME, wingman, HOME + "games/loophole-bot/", HOME + "games/fix-the-prompt/", HOME + "games/neural-racing/", *urls])
+                         [HOME, wingman, HOME + "games/loophole-bot/", HOME + "games/fix-the-prompt/", HOME + "games/neural-racing/", *urls, *new_urls])
         prompt = Page()
         prompt.feed((ROOT / "games/fix-the-prompt/index.html").read_text(encoding="utf-8"))
         self.assertEqual([a["href"] for t, a in prompt.tags if t == "link" and a.get("rel") == "canonical"],
@@ -81,6 +84,66 @@ class PublicPageTests(unittest.TestCase):
     def challenge_ids(page):
         ids = [a["id"] for _, a in page.tags if "id" in a]
         return ids[ids.index("daily-challenge"):ids.index("resetHallucinationBtn") + 1]
+
+    def test_discovery_without_javascript(self):
+        urls = [n.text for n in ET.parse(ROOT / "sitemap.xml").findall(".//{*}loc")]
+        titles, descriptions, links, entities = set(), set(), {}, {}
+        for url in urls:
+            with self.subTest(url=url):
+                page = Page()
+                page.feed((ROOT / urlsplit(url).path.lstrip("/") / "index.html").read_text(encoding="utf-8"))
+                meta = {a.get("property", a.get("name")): a.get("content") for t, a in page.tags if t == "meta"}
+                title = page.content["title"]
+                self.assertTrue(title and meta["description"])
+                self.assertNotIn(title, titles)
+                self.assertNotIn(meta["description"], descriptions)
+                titles.add(title)
+                descriptions.add(meta["description"])
+                self.assertEqual(meta["og:title"], title)
+                self.assertEqual(meta["og:description"], meta["description"])
+                self.assertEqual(meta["og:url"], url)
+                self.assert_local_file(meta["og:image"])
+                self.assertNotIn("noindex", meta.get("robots", "").lower())
+                self.assertEqual([a["href"] for t, a in page.tags if t == "link" and a.get("rel") == "canonical"], [url])
+                self.assertEqual(sum(t == "h1" for t, _ in page.tags), 1)
+                base = next((urljoin(url, a["href"]) for t, a in page.tags if t == "base"), url)
+                links[url] = {urljoin(base, a["href"]) for t, a in page.tags if t == "a" and a.get("href")}
+                if "script" in page.content:
+                    entity = json.loads(page.content["script"])
+                    self.assertEqual(entity["@context"], "https://schema.org")
+                    self.assertEqual(entity["url"], url)
+                    self.assertEqual(entity["description"], meta["description"])
+                    entities[url] = entity
+
+        reachable = {HOME}
+        for _ in range(2):
+            reachable.update(set().union(*(links[url] for url in reachable)) & set(urls))
+        self.assertEqual(set(urls), reachable)
+        for directory, kind, count in [("games/", "VideoGame", 8), ("teachers/", "LearningResource", 4)]:
+            hub = HOME + directory
+            parts = entities[hub]["hasPart"]
+            self.assertEqual(len({part["url"] for part in parts}), count)
+            for part in parts:
+                self.assertIn(part["url"], links[hub])
+                target = entities[part["url"]]
+                self.assertEqual(target["@type"], kind)
+                self.assertIn(part["name"], [target["name"], target.get("alternateName")])
+                self.assertTrue(target["isAccessibleForFree"])
+
+    def test_lesson_guides_match_projector_and_handouts(self):
+        from scripts.classroom_guides import GUIDES, render
+
+        lessons = json.loads((ROOT / "teachers/activities.json").read_text(encoding="utf-8"))
+        self.assertEqual(GUIDES.keys(), lessons.keys())
+        for key, lesson in lessons.items():
+            path = ROOT / "teachers" / GUIDES[key]["slug"] / "index.html"
+            page = path.read_text(encoding="utf-8")
+            self.assertEqual(page, render(key, lesson), "Run python3 scripts/classroom_guides.py")
+            self.assertIn(f'href="/teachers/present/?activity={key}"', page)
+            for audience in ("student", "key"):
+                pdf = f"/teachers/{key}-{audience}.pdf"
+                self.assertIn(f'href="{pdf}"', page)
+                self.assert_local_file(pdf)
 
     def test_game_is_first_in_document_order(self):
         ids = [a["id"] for _, a in self.page.tags if "id" in a]

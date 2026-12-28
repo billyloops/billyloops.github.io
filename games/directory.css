@@ -1,0 +1,46 @@
+.welcome {
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  border-bottom:1px solid #ffffff24;
+  background:radial-gradient(ellipse at 85% 100%,#23577988,transparent 38%);
+}
+.welcome div {padding-block:36px}
+.welcome img {width:min(25%,230px);align-self:end}
+.welcome p {font-size:1.08rem;max-width:56ch}
+.welcome .primary {margin-top:20px;width:fit-content}
+section,aside {margin-top:38px}
+.game {
+  --lesson-color:#83ecd6;
+  display:flex;gap:20px;padding:21px;align-items:center;
+  border-radius:18px;border:1px solid #36506b;background:#101e33;
+  color:white;text-decoration:none;
+}
+.game:nth-child(2) {--lesson-color:#c7b6ff}
+.game:nth-child(3) {--lesson-color:#ffcb8d}
+.game:nth-child(4) {--lesson-color:#93dfff}
+.game:hover,.game:focus-visible {background:#182c47;border-color:var(--lesson-color)}
+.game h3 {margin:5px 0 9px}
+.game h3 span {font-size:.8em;color:var(--lesson-color)}
+.game p {font-size:.96rem}
+.game svg {
+  flex:none;width:60px;padding:13px;border-radius:17px;background:#ffffff0b;
+  fill:none;stroke:var(--lesson-color);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;
+}
+.game img {width:30%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:12px}
+aside h2 {margin-bottom:10px}
+aside p+p {margin-top:8px}
+@media(max-width:900px) {
+  .game {padding:16px;gap:15px}
+  .welcome img {width:23%}
+}
+@media(max-width:600px) {
+  .welcome {background:none}
+  .welcome img {display:none}
+  .welcome div {padding-block:26px}
+  .welcome p {font-size:1rem}
+  .game {align-items:flex-start}
+  .game svg {width:42px;padding:8px;border-radius:12px}
+  .game img {width:24%;aspect-ratio:4/5}
+  .game .tag {font-size:.68rem}
+  section,aside {margin-top:26px}
+  .cards {gap:12px}
+}

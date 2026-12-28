@@ -31,7 +31,7 @@ The homepage, `/real-or-ai/` and `/hallucination-hunter/` use the same controlle
 - Keep quiz IDs and photo filenames stable when extending `assets/challenges.json`. Links use the first photo’s filename stem to recover the same left/right order after a calendar change. A retired key opens the current game as practice with a notice.
 - The `/practice/` library lists all 90 rounds once each. Select a round, try a wrong answer, then replay it. Verify the streak and daily stats stay unchanged. Test the same link in a second browser.
 - Open `/teachers/` to project or print four classroom activities. The teacher advances each step, including both answer reveals. Students can participate on paper. Print `/teachers/student-pack.pdf` for students and keep `/teachers/teacher-pack.pdf` separate. The two older game previews contain both student and teacher pages.
-- Edit `teachers/activities.json` for the projector and worksheets. Run `python3 scripts/classroom_printables.py` with ReportLab installed and `LIBERATION_FONTS` pointing to the directory containing LiberationSans-Regular.ttf and LiberationSans-Bold.ttf. Review both packs and run `node --test tests/classroom.test.mjs` before committing the regenerated PDFs.
+- Edit `teachers/activities.json` for the projector, lesson pages and worksheets. Run `python3 scripts/classroom_guides.py` to rebuild the four static lesson guides. Run `python3 scripts/classroom_printables.py` with ReportLab installed and `LIBERATION_FONTS` pointing to the directory containing LiberationSans-Regular.ttf and LiberationSans-Bold.ttf. Review both packs and run `node --test tests/classroom.test.mjs` before committing the regenerated PDFs.
 - Review the source, transcript, safety guidance and copied starter together before approving a sensitive edition. The keyword check in `scripts/pulse_curate.py` substitutes a fictional example for recognized medical topics. It cannot judge every claim. Keep the active recording paired with its transcript. The briefing page accepts optional verified `coverage_url` and `limits` fields on the big story.
 - When merging after the scheduled feed advances, retain the newer edition and review its actual content. Avoid replacing a new briefing with an older JSON file.
 
@@ -42,6 +42,10 @@ The homepage and [briefing](/briefing/) link to [Play the News](/play-the-news/)
 When the questions are missing, rejected or out of date, `assets/news-rounds.js` makes two missing-word puzzles from that edition. The Oak Park exercise uses a fictional timetable and a service update. The 60-second clock pauses during explanations and players can keep going after zero. Scores stay separate from the photo and claim streaks. Sharing includes the score, edition date and link, with a notice if the link opens a newer edition.
 
 To check a release, open the game from each entry point, answer both rounds, inspect the source and replay. Run `node --test tests/play-the-news.test.mjs` and `python -B -m unittest discover -s tests -p 'test_play_the_news.py'` to test daily rotation and rejected questions without publishing or calling a model.
+
+## Search and navigation
+
+The homepage links to `/games/` and `/teachers/`. Keep each directory’s HTML links and JSON-LD in sync with the pages in `sitemap.xml`. Only list permanent pages. Round links use their game’s canonical URL, and projector screens stay outside the sitemap. Run `python3 -m unittest discover -s tests -p 'test_public_page.py'` to check page identity, static navigation and lesson guides.
 
 ## Missions, result cards and play stats
 
