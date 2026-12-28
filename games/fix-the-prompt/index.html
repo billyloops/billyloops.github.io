@@ -29,6 +29,7 @@
   }
   </script>
   <script type="module" src="/assets/page-view.js?v=1"></script>
+  <link rel="stylesheet" href="/assets/game-guide.css?v=1">
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
@@ -92,10 +93,10 @@
           <span class="sr" id="slider-help">Slide right for the new image or left for the earlier one. Use the buttons below to see either image in full.</span>
         </div>
       </section>
-      <section class="play" id="play" aria-label="Challenge with Billy">
+      <section class="play" id="play" aria-label="Challenge with Vega and Billy">
         <div class="guide">
-          <div class="portrait"><img id="billy" width="309" height="360" src="../../assets/character/curious.webp" alt="Billy"><svg><use href="#spark"/></svg><svg><use href="#spark"/></svg></div>
-          <div class="bubble"><strong id="speaker">Billy</strong><p id="speech"></p></div>
+          <div class="portrait"><span id="vega" class="guide-face" data-guide="vega" aria-hidden="true"></span><img id="billy" hidden width="309" height="360" src="../../assets/character/curious.webp" alt="Billy"><svg><use href="#spark"/></svg><svg><use href="#spark"/></svg></div>
+          <div class="bubble"><strong id="speaker">Vega</strong><p id="speech"></p></div>
         </div>
         <div id="challenge"></div>
         <div id="contribute" hidden>
@@ -121,6 +122,6 @@
     <button class="primary" data-close>Got it</button>
     <button class="subtle" id="restart"><svg><use href="#again"/></svg>Restart challenge</button>
   </dialog>
-  <script type="module" src="room.js?v=views1"></script>
+  <script type="module" src="room.js?v=intro1"></script>
 </body>
 </html>

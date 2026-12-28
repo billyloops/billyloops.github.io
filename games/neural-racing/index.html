@@ -32,6 +32,7 @@
   }
   </script>
   <script type="module" src="/assets/page-view.js?v=1"></script>
+  <link rel="stylesheet" href="/assets/game-guide.css?v=1">
 </head>
 <body>
 <header><nav class="wrap"><a href="../../" aria-label="Billy Loops home"><img width="161" src="../../assets/billy-loops.svg" alt="Billy Loops"></a><div><a href="#tutorial">Guided round</a><a href="#lesson">For teachers</a></div></nav></header>
@@ -41,7 +42,7 @@
 <div class="wrap"><div class="intro">
 <div class="label"><span class="flag"></span> AI Arcade <b>/</b> Neural networks</div>
 <h1>Neural <em>Racing</em></h1>
-<p>Your AI driver mastered the oval. Can it survive 19 seconds on a track it’s never seen?</p>
+<div class="game-guide" data-guide="kip"><span class="guide-face" aria-hidden="true"></span><div><a class="guide-name" href="/family/#kip" aria-label="Meet Kip">Kip</a>I trained my AI driver on an oval. Think it can last 19 seconds on the S-curves?</div></div>
 <div class="actions"><a class="btn primary" href="#tutorial"><span aria-hidden="true">▶</span> Guide me</a><a class="btn" href="../../#mission=racing">Play free ↗</a></div>
 <small>3 steps <b>·</b> 2 minutes <b>·</b> No sign-up</small>
 </div></div></section>
@@ -54,7 +55,7 @@
 <div class="strip"><span id="driver">Generation 3</span><button class="text" id="replay" disabled>Replay</button></div>
 </div>
 <div class="coach">
-<div class="by"><img src="../../assets/character/curious.webp" alt="" width="58"><div><strong>Billy’s walkthrough</strong><div class="label" id="progress">Preparing the race</div></div></div>
+<div class="by"><span class="guide-face" data-guide="kip" aria-hidden="true"></span><div><strong>Kip’s walkthrough</strong><div class="label" id="progress">Preparing the race</div></div></div>
 <div class="steps" aria-hidden="true"><span></span><span></span><span></span></div>
 <div aria-live="polite" aria-atomic="true"><h3 id="ask" tabindex="-1">Training your drivers…</h3><p id="explain">Four generations of AI drivers are learning on the oval.</p></div>
 <div id="choices"></div>
