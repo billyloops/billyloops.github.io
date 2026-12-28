@@ -1,6 +1,7 @@
 /**
  * Alignment Protocol 3D — Main Interactive Orchestrator, Bullet-Time X-Ray & 5s WebM Clip Studio
  */
+import {counter} from '../../assets/engagement.js?v=games29';
 import {
   CHAMBERS,
   getChamberById,
@@ -14,6 +15,7 @@ import { awardPassportBadge } from '../../assets/passport-store.js';
 
 const DEPTH_STORAGE_KEY = 'billyloops.depth.v1';
 const $ = (id) => document.getElementById(id);
+const stats = counter(window, undefined, {autoVisit:false});
 
 const params = new URLSearchParams(window.location.search);
 const initialChamberId = getChamberById(params.get('chamber') || 'trampoline').id;
@@ -237,6 +239,19 @@ function setXrayMode(enabled) {
 }
 
 /* ---------------- EVENT BINDINGS ---------------- */
+stats.watchGame('alignment', $('trainUnleashBtn'));
+const startTraining = () => stats.noteGame('alignment', 'start');
+for (const id of ['primaryGuardSwitch', 'secondaryGuardSwitch']) {
+  $(id).addEventListener('change', startTraining);
+}
+
+// Only intentional runs qualify. Chamber previews, resets and replays train too.
+function playTraining() {
+  startTraining();
+  runPolicyTrainingAndRollout(true);
+  if (!trainingReport.isExploiting) stats.noteGame('alignment', 'finish');
+}
+
 document.querySelectorAll('.ap-tab').forEach((tab, idx, all) => {
   tab.addEventListener('click', () => {
     audio.playUiClick(680);
@@ -262,6 +277,7 @@ for (const [sliderId, outId, fmt] of [
   ['stepPenaltySlider', 'stepPenaltyOut', (v) => (Number(v) > 0 ? `−${v} /s` : '0 /s')],
 ]) {
   const sl = $(sliderId);
+  sl.addEventListener('change', startTraining);
   sl.addEventListener('input', () => {
     const txt = fmt(sl.value);
     $(outId).textContent = txt;
@@ -271,14 +287,14 @@ for (const [sliderId, outId, fmt] of [
 
 $('trainUnleashBtn').addEventListener('click', () => {
   audio.ensureContext();
-  runPolicyTrainingAndRollout(true);
+  playTraining();
 });
 
 $('autoAlignBtn').addEventListener('click', () => {
   audio.ensureContext();
   world.setRules(world.chamber.alignedPreset);
   syncControlsFromWorld();
-  runPolicyTrainingAndRollout(true);
+  playTraining();
 });
 
 $('resetLoopholeBtn').addEventListener('click', () => {

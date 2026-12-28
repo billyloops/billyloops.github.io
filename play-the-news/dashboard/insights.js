@@ -1,7 +1,7 @@
 import {guides} from '../../assets/page-counts.js?v=2';
 import { percent, summary } from './metrics.js';
-import { series } from './games.js?v=studio1228';
-import { dailyGames, layouts, checks, resources } from '../../assets/engagement-schema.js?v=studio1228';
+import { series } from './games.js?v=games29';
+import { dailyGames, layouts, checks, resources } from '../../assets/engagement-schema.js?v=games29';
 
 export const formats = {all:'All screens',compact:'Compact',wide:'Wide'};
 export const materials = {
