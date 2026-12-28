@@ -1,0 +1,40 @@
+/* Use the same portrait and crops as the family picker. */
+[data-guide="billy"] {--guide-color:#83ccff;--guide-size:393.85%;--guide-pos:36.91% 3.15%}
+[data-guide="kaia"] {--guide-color:#ff9e93;--guide-size:391.84%;--guide-pos:61.71% 5.06%}
+[data-guide="kip"] {--guide-color:#ffb06b;--guide-size:436.36%;--guide-pos:22.89% 53.72%}
+[data-guide="lumi"] {--guide-color:#c9a1ff;--guide-size:404.21%;--guide-pos:52.08% 64.91%}
+[data-guide="vega"] {--guide-color:#ffdc66;--guide-size:419.67%;--guide-pos:80.68% 53.50%}
+
+.guide-face {
+  display:block;
+  flex:none;
+  width:52px;
+  aspect-ratio:1;
+  border-radius:50%;
+  background:#132039 url(/assets/family-portrait-small-v1.webp) var(--guide-pos) / var(--guide-size) auto no-repeat;
+  box-shadow:0 0 0 2px var(--guide-color),0 3px 12px #04091755;
+}
+.game-guide {
+  display:flex;
+  gap:14px;
+  align-items:center;
+  text-align:left;
+  font-size:1rem;
+  line-height:1.45;
+  color:#f1f5ff;
+  margin:14px 0 20px;
+  max-width:65ch;
+}
+.game-guide[data-guide] .guide-name, .mission-info b[data-guide] {
+  color:var(--guide-color);
+  font-weight:750;
+}
+.game-guide .guide-name {display:block; width:fit-content; text-underline-offset:3px}
+.game-guide a:focus-visible {outline:2px solid currentColor;outline-offset:3px}
+#play.second #newsGuide, .portrait .guide-face[hidden], .portrait #billy[hidden] {display:none}
+.portrait .guide-face {position:relative;align-self:center;width:min(80%,88px)}
+@media (max-width:540px) {
+  .game-guide {gap:12px;font-size:.94rem;margin:10px 0 16px}
+  .guide-face {width:44px}
+}
+@media print {.game-guide {display:none}}

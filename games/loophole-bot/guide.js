@@ -222,8 +222,8 @@ function review(r){
 function restart(focus){
   clearTimeout(timer);round.reset();layout(first);
   const body=lastFix&&mode==='choice'?'You won with '+(lastFix==='once'?'a single payout':'a 1-point coin')+'. Can you find another fix this time?':
-    'I chase points. The coin pays 10 every visit. The flag pays 40 and ends the game.';
-  prompt(0,'curious','What will I do?',body,[
+    'I found a puzzle in the rules! Billy wants points. The coin pays 10 every visit. The flag pays 40 and ends the game.';
+  prompt(0,'lumi','What will Billy do?',body,[
     ['Keep collecting the coin',()=>predict('coin'),'gold','coin'],
     ['Go to the flag',()=>predict('flag'),'green','flag']
   ],false);

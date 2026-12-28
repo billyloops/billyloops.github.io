@@ -960,7 +960,7 @@ function board(){
  history.replaceState(null,'',location.pathname+'#challenges')
  mode='idle';active=prior=null;page(6)
  const all=refreshBoard()===3
- guide(all?2:0,all?'All three badges! Change one rule and predict what will happen before you play.':'Pick a challenge. Write a prompt or tap the controls, then beat your game to earn its badge.')
+ guide(all?2:0,all?'All three badges! Change one rule and predict what will happen before you play.':'I’m Billy. Try my challenges! Write a prompt or tap the controls, then beat your game to earn a badge.')
 }
 on('challengeHub',board);on('board',board)
 window.addEventListener('pageshow',()=>{if(step===0||step===6)refreshBoard()})
@@ -1287,7 +1287,7 @@ function storeGame(){
 }
 on('library',library);on('shelf',library);on('save',storeGame);on('draft',storeGame)
 
-function home(){mode='idle';active=prior=null;page(0);guide(0,'Let’s build a game! Pick a template, change the rules, then play it.')}
+function home(){mode='idle';active=prior=null;page(0);guide(0,'I’m Billy. Pick a template and change one rule. Can you guess what happens when you play?')}
 on('templates',()=>{if(location.hash)history.replaceState(null,'',location.pathname);home()})
 on('stars',()=>{page(1);choose(1)})
 on('pizza',()=>location.assign('./pizza/?mode=creator'))

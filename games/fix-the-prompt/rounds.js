@@ -7,7 +7,7 @@ export const prompts = {
 export const rounds = [
   {
     title: 'Spot it',
-    speech: 'I asked AI to “make my living room cozy.” But I’m just renting!',
+    speech: 'Billy rents this room. He asked AI for “cozy.” Slide to compare. I spotted a change he can’t take with him!',
     question: 'Which edit goes beyond decor?',
     hint: 'The rug and plants can move with me. Check the walls on both sides.',
     options: [
