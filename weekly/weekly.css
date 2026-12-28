@@ -1,0 +1,85 @@
+body {
+  --mint:#7cf0d4;
+  min-height:100vh;color:#f3f8ff;line-height:1.5;
+  background:radial-gradient(ellipse at 15% 0,#113547,transparent 55rem),#090f1d;
+}
+header,main,footer {width:min(91%,820px);margin:auto}
+header,footer,nav,.buttons,#materials {display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px}
+header {justify-content:space-between;border-bottom:1px solid #ffffff26;padding:12px 0;margin-bottom:30px}
+header img {display:block;max-width:40vw;height:auto}
+a {color:#9ae5ff;text-decoration:underline;text-underline-offset:4px}
+header a,footer a,nav a {display:inline-flex;align-items:center;min-height:44px}
+header a:first-child {text-decoration:none}
+header a,nav,footer {font-size:.92rem}
+a:hover {color:white}
+h1,h2,h3,p {margin:0}
+h1,h2,h3 {font-weight:700;line-height:1.2;letter-spacing:-.03em}
+h1 {font-size:clamp(2rem,5vw,3rem);margin:8px 0 10px;letter-spacing:-.05em;text-wrap:balance}
+h2,h3 {font-size:1.2rem}
+p {color:#d9e6f7}
+[hidden],#paper {display:none}
+.label {font-size:.83rem;letter-spacing:.085em;text-transform:uppercase;font-weight:700;color:var(--mint);line-height:1.45}
+#date {display:inline-block;letter-spacing:.02em;text-transform:none;color:#bed4ee;font-weight:540;margin-left:12px}
+#intro,#materials p,nav {font-size:.94rem;color:#bacde4}
+#notice,.picked {color:#ffd58e;margin-top:8px}
+#game {
+  background:radial-gradient(circle at 98% 0,#193753,transparent 18rem),#101d31;
+  border:1px solid #395674;border-radius:22px;margin:24px 0;
+  padding:clamp(16px,3.4vw,30px);scroll-margin-top:12px;
+}
+#game .label {color:#9ddfff}
+.source {margin:16px 0 24px;border-left:3px solid var(--mint);padding-left:18px;font-size:clamp(1.06rem,2.3vw,1.25rem);line-height:1.55;color:#f2f7ff}
+.source h3 {margin-bottom:6px;color:var(--mint)}
+.choices {display:grid;gap:10px;margin-top:16px}
+button {
+  border:1px solid #496181;background:#182b45;border-radius:12px;min-height:46px;padding:10px 14px;
+  font-size:.96rem;font-weight:620;color:#f3f8ff;text-align:left;line-height:1.4;cursor:pointer;
+}
+button:hover:enabled {background:#243e60;border-color:#a9d7ff}
+.choices button {display:flex;align-items:center;gap:14px;font-size:1.04rem;font-weight:520}
+.choices b {display:grid;place-items:center;flex:0 0 32px;height:32px;border-radius:8px;background:#ffffff12;color:#ade4ff}
+.choices span {margin-left:auto;font-size:.84rem;font-weight:700}
+.choices button:disabled {cursor:default;opacity:1;color:#b6c8e1}
+.choices button.right {background:#113b38;border-color:#55cfae;color:#bcffec}
+.choices button.miss {background:#392b30;border-color:#e7a765;color:#ffe2b0}
+.feedback {margin:18px 0 0;scroll-margin:18px}
+.feedback p,.review p {margin-top:6px}
+.action {margin-top:15px;background:var(--mint);color:#09202b;font-weight:750;padding-inline:22px;scroll-margin-bottom:18px}
+.action:hover:enabled {background:#b3ffeb}
+.review {padding:18px 0 10px;border-top:1px solid #ffffff30}
+.review strong {display:block;margin-top:10px;color:var(--mint)}
+#materials {justify-content:space-between;gap:16px}
+#materials h2 {margin-bottom:4px}
+.buttons {gap:10px}
+nav,footer {border-top:1px solid #ffffff26;margin-top:22px;padding:12px 0}
+footer {padding-bottom:38px}
+#nextDate {margin-left:auto}
+:focus-visible {outline:3px solid #ffe096;outline-offset:3px}
+[tabindex="-1"]:focus {outline:none}
+@media(max-width:600px){
+  header {margin-bottom:20px;padding:6px 0;gap:6px}
+  header a {font-size:.84rem}
+  #date {display:block;margin:2px 0}
+  .label {font-size:.78rem}
+  #game {margin:18px 0}
+  .source {margin:12px 0 18px;padding-left:12px}
+  .choices button {padding:10px;gap:10px;font-size:1rem}
+  .choices span {max-width:62px}
+  .action,.buttons {width:100%}
+  .buttons button,.action {flex:1;text-align:center}
+  #nextDate {margin:0}
+}
+@page {margin:16mm}
+@media print {
+  :root,html,body {color-scheme:light;background:white;color:black;min-height:0;height:auto}
+  header,main,footer {display:none}
+  #paper {display:block;font:12pt/1.32 Arial,sans-serif;color:#102738}
+  #paper h1 {font-size:22pt;margin:8pt 0}
+  #paper h2 {font-size:14pt;margin:15pt 0 6pt}
+  #paper p {margin:6pt 0;color:#102738}
+  #paper ol {margin:6pt 0;padding-left:24pt}
+  #paper li {padding:2pt}
+  #paper strong {color:#075e57}
+  #paper small {display:block;border-top:1px solid #666;margin-top:16pt;padding-top:8pt;font-size:9pt}
+  .lines {border-block:1px solid #909dad;height:26pt;margin-top:25pt}
+}

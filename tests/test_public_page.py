@@ -51,7 +51,7 @@ class PublicPageTests(unittest.TestCase):
         self.assertEqual([a["href"] for t, a in game.tags if t == "link" and a.get("rel") == "canonical"], [wingman])
         paths = ["real-or-ai", "hallucination-hunter", "practice", "spot-the-scam", "briefing", "play-the-news", "teachers"]
         directories = ["games", "teachers/check-ai-summaries", "teachers/photo-fact-checking",
-                       "teachers/poll-percentages", "teachers/test-ai-captions"]
+                       "teachers/poll-percentages", "teachers/test-ai-captions", "weekly"]
         urls = [HOME + path + "/" for path in paths]
         new_urls = [HOME + path + "/" for path in directories]
         self.assertEqual([n.text for n in sitemap.findall(".//{*}loc")],

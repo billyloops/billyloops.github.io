@@ -3514,3 +3514,19 @@ html:has(.el-game :focus-visible) { scroll-behavior: auto; }
 .el-game .week-link span { margin-left: auto; font-size: 1.15em; }
 .el-game .week-link:hover, .el-game .week-link:focus-visible { border-color: #95f6d8; }
 .el-game .week-link[hidden] { display: none; }
+
+.weekly-feature {
+  display:flex;align-items:center;gap:16px;margin:0 0 18px;padding:17px 22px;border-radius:18px;
+  background:linear-gradient(114deg,#123e46,#112642 68%);border:1px solid #3f7880;
+  color:#effaff;text-decoration:none;
+}
+.weekly-feature:hover {border-color:#7befd4}
+.weekly-feature svg {flex:none;color:#7befd4}
+.weekly-feature strong {font-size:1.24rem;letter-spacing:-.035em}
+.weekly-feature small {display:block;color:#c3dced;font-size:.95rem;line-height:1.45;margin-top:4px}
+.weekly-feature b {margin-left:auto;white-space:nowrap;color:#7befd4;font-size:.98rem}
+@media(max-width:640px) {
+  .weekly-feature {display:grid;grid-template-columns:auto 1fr;gap:8px 14px;padding:16px;align-items:start}
+  .weekly-feature svg {width:30px;height:30px}
+  .weekly-feature b {grid-column:2;margin-left:0}
+}
