@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#060b17" />
+  <title>X-Ray My Prompt &amp; 3D RAG Laser Lab | Live AI Attention &amp; Retrieval · Billy Loops</title>
+  <meta
+    name="description"
+    content="Paste your own prompt or notes 100% privately in-browser. Inspect token costs, Lost-in-the-Middle attention heatmaps, 3D RAG laser retrieval beams, and copy 1-click prompt upgrades."
+  />
+  <link rel="canonical" href="https://billyloops.com/prompt-xray/" />
+  <meta property="og:title" content="X-Ray My Prompt &amp; 3D RAG Laser Lab | Live AI Attention &amp; Retrieval · Billy Loops" />
+  <meta
+    property="og:description"
+    content="Paste your own prompt or notes 100% privately in-browser. Inspect token costs, Lost-in-the-Middle attention heatmaps, 3D RAG laser retrieval beams, and copy 1-click prompt upgrades."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://billyloops.com/prompt-xray/" />
+  <meta property="og:image" content="https://billyloops.com/assets/character/homepage-hero-og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="/assets/loop-icon.svg" />
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./prompt-xray.css?v=1" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "X-Ray My Prompt & 3D RAG Laser Lab",
+    "url": "https://billyloops.com/prompt-xray/",
+    "description": "Paste your own prompt or notes 100% privately in-browser. Inspect token costs, Lost-in-the-Middle attention heatmaps, 3D RAG laser retrieval beams, and copy 1-click prompt upgrades.",
+    "inLanguage": "en",
+    "operatingSystem": "Any",
+    "applicationCategory": "EducationalApplication",
+    "isAccessibleForFree": true
+  }
+  </script>
+</head>
+<body>
+  <a href="#pxMain" class="px-skip">Skip to Prompt X-Ray &amp; 3D RAG Lab</a>
+
+  <header class="px-topbar">
+    <div class="px-wrap px-topbar-inner">
+      <div class="px-brand-row">
+        <a href="/" class="px-brand" aria-label="Back to Billy Loops Home">
+          <span aria-hidden="true">←</span>
+          <img src="/assets/billy-loops.svg" alt="Billy Loops" width="132" height="24" />
+        </a>
+        <span class="px-privacy-pill">🔒 100% Private · In-Browser</span>
+      </div>
+
+      <div id="pxDepthGroup" class="px-depth-group" role="group" aria-label="Choose explanation depth">
+        <button type="button" class="px-depth-btn" data-depth="curious" aria-pressed="true">🌱 Everyday</button>
+        <button type="button" class="px-depth-btn" data-depth="power" aria-pressed="false">🛠️ Heavy User</button>
+        <button type="button" class="px-depth-btn" data-depth="builder" aria-pressed="false">⚡ Builder</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="pxMain" class="px-wrap px-main">
+    <!-- HERO + MODE TABS -->
+    <section class="px-hero">
+      <div class="px-hero-copy">
+        <span class="px-eyebrow">Interactive Daily AI Utility</span>
+        <h1>X-Ray My Prompt &amp; 3D RAG Laser Lab</h1>
+        <p class="px-subtitle">
+          Paste any prompt or notes to inspect live token costs, <strong>Lost-in-the-Middle</strong> attention decay, and <strong>3D cosine-similarity RAG laser beams</strong>—with zero data ever leaving your browser.
+        </p>
+      </div>
+
+      <div id="modeTabs" class="px-mode-tabs" role="tablist" aria-label="Prompt X-Ray and 3D RAG Lab Modes">
+        <button
+          id="tab-prompt"
+          type="button"
+          role="tab"
+          class="px-mode-tab"
+          data-mode="prompt"
+          aria-selected="true"
+          aria-controls="panel-prompt"
+          tabindex="0"
+        >
+          🔬 X-Ray My Prompt
+        </button>
+        <button
+          id="tab-rag"
+          type="button"
+          role="tab"
+          class="px-mode-tab"
+          data-mode="rag"
+          aria-selected="false"
+          aria-controls="panel-rag"
+          tabindex="-1"
+        >
+          🔦 3D RAG Laser Lab
+        </button>
+      </div>
+    </section>
+
+    <!-- DYNAMIC DEPTH EXPLAINER STRIP -->
+    <aside class="px-lens-banner" aria-live="polite">
+      <strong id="lensBadge" class="px-lens-badge">🌱 Everyday Lens · Why Order &amp; Clarity Matter</strong>
+      <p id="lensBody" class="px-lens-body">
+        AI reads your whole message, but it pays sharpest attention to the very beginning and very end—just like a busy friend skimming a long text!
+      </p>
+    </aside>
+
+    <!-- ==================== PANEL 1: X-RAY MY PROMPT ==================== -->
+    <section id="panel-prompt" class="px-panel" role="tabpanel" aria-labelledby="tab-prompt">
+      <div class="px-grid-2">
+        <!-- LEFT COLUMN: INPUT + HEATMAP -->
+        <div class="px-col">
+          <div class="px-card">
+            <div class="px-card-head">
+              <h2>1. Paste or Edit Any Prompt</h2>
+              <button id="clearPromptBtn" type="button" class="px-mini-btn">Clear</button>
+            </div>
+
+            <div id="promptPresets" class="px-preset-row" aria-label="Sample prompts"></div>
+
+            <label for="promptInput" class="px-sr-only">Your prompt to X-Ray</label>
+            <textarea
+              id="promptInput"
+              class="px-textarea"
+              placeholder="Paste any ChatGPT, Claude, or Gemini prompt here..."
+              spellcheck="true"
+            ></textarea>
+
+            <div class="px-kpi-row">
+              <div class="px-kpi">
+                <span class="px-kpi-label">Clarity Score</span>
+                <strong id="kpiClarity" class="px-kpi-val">0 / 100</strong>
+              </div>
+              <div class="px-kpi">
+                <span class="px-kpi-label">BPE Tokens</span>
+                <strong id="kpiTokens" class="px-kpi-val">0</strong>
+              </div>
+              <div class="px-kpi">
+                <span class="px-kpi-label">Middle Attention</span>
+                <strong id="kpiAttention" class="px-kpi-val">100%</strong>
+              </div>
+              <div class="px-kpi">
+                <span class="px-kpi-label">Hallucination Risk</span>
+                <strong id="kpiRisk" class="px-kpi-val">Low</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="px-card">
+            <div class="px-card-head">
+              <h2>2. Live Token &amp; Lost-in-the-Middle Attention Heatmap</h2>
+              <span class="px-legend-inline">
+                <i class="px-dot high"></i> High Focus
+                <i class="px-dot mid"></i> Attention Dip
+                <i class="px-dot vague"></i> Vague Word
+                <i class="px-dot buried"></i> Buried Rule
+              </span>
+            </div>
+            <div id="tokenHeatmap" class="px-heatmap" aria-live="polite"></div>
+            <canvas id="attentionCurveCanvas" class="px-curve-canvas" width="560" height="72" aria-label="U-shaped transformer attention curve across prompt positions"></canvas>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: DIAGNOSTICS + MULTI-MODEL COST + 1-CLICK UPGRADER -->
+        <div class="px-col">
+          <div class="px-card">
+            <div class="px-card-head">
+              <h2>3. 6-Point Prompt Diagnostics</h2>
+              <span id="diagSummaryBadge" class="px-pill-status">0 / 6 Passed</span>
+            </div>
+            <ul id="diagList" class="px-diag-list"></ul>
+          </div>
+
+          <div class="px-card">
+            <div class="px-card-head">
+              <h2>4. Frontier Model Token Cost</h2>
+              <span class="px-muted-note">Input tokens · per 10,000 runs</span>
+            </div>
+            <div class="px-table-wrap">
+              <table class="px-cost-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Model</th>
+                    <th scope="col">Speed Tier</th>
+                    <th scope="col">Cost / 10k Runs</th>
+                    <th scope="col">Context Used</th>
+                  </tr>
+                </thead>
+                <tbody id="modelCostBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="px-card px-upgrade-card">
+            <div class="px-card-head">
+              <h2>5. 1-Click Upgraded Prompt (<span id="upgradeTierLabel">Everyday</span>)</h2>
+              <div class="px-btn-group">
+                <button id="copyUpgradedBtn" type="button" class="px-btn primary">📋 Copy Upgrade</button>
+                <button id="exportXrayCardBtn" type="button" class="px-btn ghost">🖼️ Save Card (.png)</button>
+              </div>
+            </div>
+            <pre id="upgradedPromptOut" class="px-code-box"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANEL 2: 3D RAG LASER LAB ==================== -->
+    <section id="panel-rag" class="px-panel" role="tabpanel" aria-labelledby="tab-rag" hidden>
+      <div class="px-grid-rag">
+        <!-- LEFT: 3D EMBEDDING SPACE + LASER BEAMS -->
+        <div class="px-col">
+          <div class="px-card px-rag-stage-card">
+            <div class="px-card-head">
+              <h2>3D Semantic Vector Space &amp; Retrieval Lasers</h2>
+              <label class="px-rag-switch-wrap" for="ragEnabledSwitch">
+                <span id="ragSwitchLabel">Memory Book (RAG): ON</span>
+                <input id="ragEnabledSwitch" class="px-switch" type="checkbox" switch role="switch" checked />
+              </label>
+            </div>
+
+            <div class="px-rag-canvas-wrap">
+              <canvas
+                id="ragCanvas"
+                class="px-rag-canvas"
+                aria-label="Interactive 3D semantic embedding space showing query prism firing laser beams to matching document chunks"
+              ></canvas>
+              <div class="px-rag-overlay-hud">
+                <span class="px-rag-pill"><i class="px-dot query"></i> Query Vector</span>
+                <span class="px-rag-pill"><i class="px-dot high"></i> Retrieved Chunk</span>
+                <span class="px-rag-pill"><i class="px-dot vague"></i> Near-Miss</span>
+                <span id="ragGroundingPill" class="px-rag-grounding">Grounding: 92%</span>
+              </div>
+            </div>
+
+            <!-- TUNABLE RAG SLIDERS -->
+            <div class="px-rag-sliders">
+              <div class="px-slider-item">
+                <div class="px-slider-top">
+                  <label for="chunkSizeSlider">Chunk Size</label>
+                  <output id="chunkSizeOut" for="chunkSizeSlider">190 chars</output>
+                </div>
+                <input id="chunkSizeSlider" class="px-range" type="range" min="80" max="340" step="10" value="190" />
+              </div>
+
+              <div class="px-slider-item">
+                <div class="px-slider-top">
+                  <label for="topKSlider">Top-K Chunks</label>
+                  <output id="topKOut" for="topKSlider">2 chunks</output>
+                </div>
+                <input id="topKSlider" class="px-range" type="range" min="1" max="4" step="1" value="2" />
+              </div>
+
+              <div class="px-slider-item">
+                <div class="px-slider-top">
+                  <label for="thresholdSlider">Min Similarity</label>
+                  <output id="thresholdOut" for="thresholdSlider">22%</output>
+                </div>
+                <input id="thresholdSlider" class="px-range" type="range" min="10" max="60" step="2" value="22" />
+              </div>
+            </div>
+          </div>
+
+          <!-- WITHOUT RAG vs WITH RAG COMPARISON -->
+          <div class="px-card">
+            <div class="px-card-head">
+              <h2>Hallucination vs. Grounded Evidence</h2>
+              <span id="ragHitSummary" class="px-pill-status">2 / 4 Chunks Matched</span>
+            </div>
+            <div class="px-compare-box">
+              <div class="px-compare-col is-off">
+                <strong>🚫 Closed-Book Guess (RAG OFF)</strong>
+                <p id="ragHallucinationBox"></p>
+              </div>
+              <div class="px-compare-col is-on">
+                <strong>✅ Grounded Context Sent to AI (RAG ON)</strong>
+                <pre id="ragGroundedBox" class="px-grounded-pre"></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: USER NOTES + QUESTION + LIVE CHUNK SCORES -->
+        <div class="px-col">
+          <div class="px-card">
+            <div class="px-card-head">
+              <h2>1. Pick a Dataset or Paste Your Own Notes</h2>
+            </div>
+            <div id="ragPresets" class="px-preset-row" aria-label="Sample RAG knowledge bases"></div>
+
+            <label for="ragQuestionInput" class="px-field-label">Your Question (Query Vector)</label>
+            <input id="ragQuestionInput" class="px-input" type="text" />
+
+            <label for="ragNotesInput" class="px-field-label">Your Private Notes (Memory Book)</label>
+            <textarea id="ragNotesInput" class="px-textarea px-notes-area"></textarea>
+          </div>
+
+          <div class="px-card">
+            <div class="px-card-head">
+              <h2>2. Live Chunk Cosine-Similarity Scores</h2>
+              <span id="ragChunkCountBadge" class="px-muted-note">4 chunks indexed</span>
+            </div>
+            <div id="ragChunkList" class="px-chunk-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="px-footer">
+      <a href="/">Billy Loops Home</a>
+      <a href="/agent-lab/">Glass-Box AI Agent Lab</a>
+      <a href="/games/alignment-protocol/">Alignment Protocol 3D</a>
+      <a href="/games/wingman/">Wingman AI 3D</a>
+      <a href="/page-privacy/">Page privacy</a>
+    </footer>
+  </main>
+
+  <div id="pxToast" class="px-toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "../games/wingman/vendor/three.module.js"
+    }
+  }
+  </script>
+  <script type="module" src="./main.js?v=1"></script>
+</body>
+</html>
