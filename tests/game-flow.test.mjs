@@ -61,6 +61,32 @@ test('only visible opted-in play controls count, once per game, and view-only da
   assert.equal(events().length,4);
 });
 
+test('Alignment Protocol and Prompt X-Ray earn separate player-days and same-game returns', t=>{
+  t.mock.timers.enable({apis:['Date'],now:Date.parse('2027-01-01')});
+  const {stats,events}=client();
+  const play=id=>{
+    stats.noteGame(id,'start');
+    stats.noteGame(id,'finish');
+  };
+  play('alignment');
+  play('xray');
+  assert.deepEqual(events(),[]);
+  stats.setMode('share');
+  for (const id of ['alignment','xray']) {
+    play(id);
+    play(id);
+  }
+  t.mock.timers.tick(day);
+  play('xray');
+  assert.deepEqual(events().filter(e=>e.endsWith('/return')),['compact/games/xray/return']);
+  play('alignment');
+  for (const id of ['alignment','xray']) {
+    const prefix='compact/games/'+id+'/';
+    assert.deepEqual(events().filter(e=>e.startsWith(prefix)).map(e=>e.slice(prefix.length)),
+      ['view','seenstart','seenfinish','view','seenstart','return','seenfinish']);
+  }
+});
+
 test('all game views, starts and finishes preserve original totals and share one width and date',async t=>{
   t.mock.timers.enable({apis:['Date'],now:Date.parse('2027-01-02T23:59Z')});
   const db=new DatabaseSync(':memory:');
@@ -110,6 +136,11 @@ test('all game views, starts and finishes preserve original totals and share one
   assert.equal(gameFlow(widths(data.days,'wide'),'news').startRate,null);
   assert.equal(gameFlow(data.days,'all').views,Object.keys(games).length+1);
   assert.match(gamesCSV(data.days,'news'),/Play the News,2027-01-02,5,1,20,.*1,1,1,100,100/);
+  for (const [id, name] of [['alignment','Alignment Protocol'], ['xray','Prompt X-Ray']]) {
+    assert.equal(games[id],name);
+    assert.ok(gamesCSV(data.days,id).includes(name+',2027-01-02,1,1,100,'));
+    assert.ok(!shareableCode('wide/games/'+id+'/start/private'));
+  }
   assert.ok(!shareableCode('wide/games/unknown/view'));
   assert.ok(!shareableCode('compact/news/view/private'));
   assert.equal(compare(data.days,'views')[0].id,'scam');

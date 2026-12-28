@@ -22,6 +22,12 @@ Only starts and finishes associated with a shared game view contribute to these 
 
 Deploy the collector and private report before the browser changes. The existing daily table stores the new fixed codes. Each seen start or finish increments its original counter and the corresponding view-based counter in one statement. No database migration, new permission, visitor identifier, or changes to page counting are required.
 
+For Alignment Protocol (`alignment`), a reward or guard change, Train or Auto-Align starts play. Only an intentional training run that produces an aligned policy finishes it. Automatic demos, chamber switches and resets do neither.
+
+Prompt X-Ray and the retrieval lab share `xray`. Editing a nonempty prompt, selecting a sample or experimenting with retrieval starts play. Copying an upgrade successfully, exporting a card or getting a retrieval match finishes it. A direct copy or export with a nonempty sample also qualifies as a start. The counter receives only the game ID and action. Keep prompts, notes, questions, analysis and retrieved content local.
+
+When adding a game, update the private weekly reader’s name map and verify the weekly totals against synthetic data before releasing the site. The weekly reader uses the original start, finish and return counters.
+
 ### Reading the dashboard
 
 - **All games** defaults to player-days. You can rank by finishes, completion rate, next-day returns or return rate. The return count shows its eligible player-days alongside it. Pending days stay out of that denominator. One browser can contribute to several games each day. Unfinished counts subtract recorded finishes from starts. Missing events and plays still in progress can affect the difference. For the single-answer daily games, use **Daily challenges** to compare playable views with answers.

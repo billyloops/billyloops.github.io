@@ -71,6 +71,7 @@ export function arcadeTotals(count) {
 }
 // The two guided versions and full missions have independent finish lines.
 export const games = {
+  alignment:'Alignment Protocol', xray:'Prompt X-Ray',
   rooftop:'Rooftop Pizza Run 3D',
   studioStar:'Creator Studio · Star Collector', studioPizza:'Creator Studio · Rooftop Pizza Run', studioReef:'Creator Studio · Coral Quest',
   news:'Play the News', photo:'Real or AI?', claim:'Hallucination Hunter',
