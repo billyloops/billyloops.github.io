@@ -1,3 +1,4 @@
+import { setFamilyPick } from '../../assets/family-picks.js?v=1';
 import {noteChallenge} from '../challenge-stats.js'
 import {connect} from './bridge.js';
 import {titles,stages,intro,conditions,recovery} from './hazards.mjs';
@@ -231,6 +232,7 @@ function completeCustom(){
   guide(ok?'yay':'think',ok?missions.pizza.learn:'Reach the flag with your pizza to earn the badge.');
   controls.insertAdjacentHTML('afterbegin','<a class="questLink" href="../#challenges">'+(ok?'★ Turbo Courier earned! View badges ›':'View challenges ›')+'</a>');
  }
+ setFamilyPick(controls, 'pizza');
 }
 function startRun(kind){
  if(enabled&&!audio){try{audio=new (window.AudioContext||window.webkitAudioContext)()}catch{}}
@@ -350,6 +352,7 @@ function finish(){
     '</div><a class="primary studio-link" href="?mode=creator">'+icon('wand')+'Remix in Creator Mode</a>'+
     '<div class="race-links">'+button('prompt','Get my game prompt','code','link')+shareButton('Share course')+'</div><div class="replay">'+button('final','Play again','play','link')+button('restart','New game','reset','link')+'</div>');
    prepareTransfer();
+   setFamilyPick(controls, 'pizza');
  }
 }
 function recheck(){

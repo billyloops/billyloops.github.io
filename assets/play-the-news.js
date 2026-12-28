@@ -1,3 +1,4 @@
+import { setFamilyPick } from './family-picks.js?v=1';
 import { loadEdition, shareNews } from './news-rounds.js?v=2';
 
 const by = id => document.getElementById(id);
@@ -120,6 +121,7 @@ function answer(index) {
 function finish() {
   by('play').hidden = true;
   by('finish').hidden = false;
+  setFamilyPick(by('finish'), 'news');
   say('duration', '60 seconds');
   say('score', score + ' of 2 correct');
   say('takeaway', edition.bus ? 'Look for new evidence when an AI changes its answer.' :

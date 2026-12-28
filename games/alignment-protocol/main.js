@@ -1,3 +1,4 @@
+import { setFamilyPick } from '../../assets/family-picks.js?v=1';
 /**
  * Alignment Protocol 3D — Main Interactive Orchestrator, Bullet-Time X-Ray & 5s WebM Clip Studio
  */
@@ -203,6 +204,7 @@ function runPolicyTrainingAndRollout(announce = false) {
   refreshExplanationAndStatus();
   updateXrayAttributionBars();
 
+  setFamilyPick($('coachLiveNote').parentElement, announce && !trainingReport.isExploiting ? 'alignment' : null);
   if (announce) {
     if (!trainingReport.isExploiting) awardPassportBadge('alignment-architect');
     audio.playTrainSweep(trainingReport.isExploiting);

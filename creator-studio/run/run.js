@@ -1,3 +1,4 @@
+import { setFamilyPick } from '/assets/family-picks.js?v=1'
 import {recorder,milestoneCode,demo} from './metrics.js'
 import {lite} from './lite.js?v=19'
 import {dailyUI} from './dayview.js?v=19'
@@ -516,6 +517,7 @@ function finish(success){
  const buttons=[[success?'Play again':'Try again',start],['Edit course',edit],['Save to My Creations',()=>{edit();saveGame()}]]
  popup(success?result(landings,misses)+'!':'Time’s up',msg,buttons)
  }
+ if(success)setFamilyPick($('choices'),'pizza')
  if(stats){const b=document.createElement('small');b.className='report';b.textContent=stats;$('desc').append(b)}
 }
 function miss(reason){

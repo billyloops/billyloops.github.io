@@ -38,3 +38,46 @@
   .guide-face {width:44px}
 }
 @media print {.game-guide {display:none}}
+
+/* Post-round picks use the host's existing portrait and one whole-card link. */
+a.family-pick[data-guide] {
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;
+  gap:clamp(10px,2vw,16px);
+  box-sizing:border-box;
+  width:100%;
+  max-width:42rem;
+  margin:14px 0 2px;
+  padding:14px 16px;
+  border:1px solid #516481;
+  border-color:color-mix(in srgb,var(--guide-color) 45%,#15203a);
+  border-radius:18px;
+  background:#111c32;
+  background:linear-gradient(110deg,color-mix(in srgb,var(--guide-color) 12%,#111c32),#10192f 75%);
+  color:#f7faff;
+  font:500 1rem/1.35 Inter,system-ui,sans-serif;
+  letter-spacing:normal;
+  text-align:left;
+  text-decoration:none;
+  text-transform:none;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+a.family-pick[data-guide]:is(:hover,:focus-visible) {border-color:var(--guide-color);text-decoration:none}
+a.family-pick[data-guide]:focus-visible {outline:3px solid var(--guide-color);outline-offset:3px}
+.family-pick .guide-face {width:44px}
+.family-pick .pick-copy {display:grid;gap:4px}
+.family-pick .pick-by {color:var(--guide-color);font-size:.8rem;font-weight:750}
+.family-pick .pick-copy strong {color:#fff;font-size:1.04rem;line-height:1.2;letter-spacing:-.02em}
+.family-pick .pick-tip {color:#d7e2f6;font-size:.9rem;line-height:1.4}
+.family-pick .pick-go {color:var(--guide-color);width:20px;height:20px}
+#trust-trail a.family-pick {display:grid}
+#missionBody[aria-labelledby="view-engineer"] > a.family-pick {display:none}
+.el-action-row .family-pick, #choices .family-pick {grid-column:1/-1;flex:1 0 100%}
+@media(max-width:540px) {
+  a.family-pick[data-guide] {padding:12px;gap:10px}
+  .family-pick .guide-face {width:36px}
+  .family-pick .pick-go {width:18px;height:18px}
+}
+@media print {a.family-pick[data-guide] {display:none}}

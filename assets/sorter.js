@@ -222,7 +222,7 @@ export function mount(root, api) {
       work.innerHTML = table(model, current, true);
       const result = predict(model, training.test);
       guide.textContent = `${run.guess === result ? 'You called it!' : 'You picked ' + choice(run.guess) + '.'} On the unseen loop the hand chose ${choice(result)}. Try Discover to see why.`;
-      actions.innerHTML = button('save', 'Save result', true) + button('next', 'Neural Racing →');
+      actions.innerHTML = button('save', 'Save result', true);
     }
   }
 
@@ -293,7 +293,6 @@ export function mount(root, api) {
       return;
     }
     if (scan) return;
-    if (action === 'next') return api.next();
     if (action === 'save') {
       const { test, rows } = run.training;
       return api.save(`Added ${name(rows.at(-1))}. Shape beat light, 2/4 → 4/4. On ${name(test)}, I predicted ${choice(run.guess)}. The hand chose ${choice(predict(run.training.model, test))}.`);

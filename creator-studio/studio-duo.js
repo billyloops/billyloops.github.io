@@ -1,3 +1,4 @@
+import { setFamilyPick } from '../assets/family-picks.js?v=1'
 import {noteChallenge} from './challenge-stats.js'
 import {colors,flows,starter,encodeReef,decodeReef,brief,interpret,drawSub,pearl,jelly,buoy} from './reef.js'
 import {courier,pizzaRow} from './duo.js'
@@ -182,6 +183,7 @@ function overlay(title,body,cta){
  $('overlay').hidden=false;$('status').textContent=title;$('message').textContent=body;$('resume').textContent=cta;$('pause').hidden=true
 }
 function start(){
+ setFamilyPick($('play'),null)
  $('board').textContent='View challenges ›'
  audio.stop();audio.silence();$('arena').className=maps[r.world]
  if(quest==='star')noteChallenge('star','view')
@@ -213,6 +215,7 @@ function finish(won){
  audio.finish(won,()=>sound(810,.22));if(won){guide(2,r.rocks?'You did it! Try changing the speed and compare your time.':'Nice flying! Add asteroids and see how your path changes.')}
  else {guide(1,'Try a slower speed or switch off asteroids. Keep your goal the same.')}
  overlay(won?'Mission complete!':'Out of hearts',score+' / '+r.goal+(r.goal===1?' star in ':' stars in ')+elapsed.toFixed(1)+'s',won?'Play again':'Try again')
+ setFamilyPick($('play'),'stars')
  report('star',r,{won,score,hearts})
 }
 function target(e){
@@ -436,6 +439,7 @@ function addPearl(){
  sea.loot.push(q)
 }
 function beginDive(){
+ setFamilyPick($('reefRun'),null)
  mode='idle';page(5);
  if(quest==='reef')noteChallenge('reef','view')
  seaMode='ready';finger=null;reefKeys.clear()
@@ -468,6 +472,7 @@ function dock(win){
  seaMode=win?'won':'lost';audio.finish(win,()=>sound(810,.22))
  guide(win?2:1,win?'All pearls delivered! Try another dive with a different current.':'Switch off jellyfish or try calm water for an easier dive.')
  endCard(win?'Back at the buoy!':'Out of hearts',sea.held+' / '+diveRules.goal+(diveRules.goal===1?' pearl · ':' pearls · ')+sea.t.toFixed(1)+'s','Dive again')
+ setFamilyPick($('reefRun'),'reef')
  report('reef',diveRules,{won:win,held:sea.held,hp:sea.hp})
 }
 on('hold',holdDive);on('again',()=>seaMode==='paused'?swim():beginDive())

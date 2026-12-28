@@ -67,7 +67,7 @@ export function mount(root,api) {
   const press=(id,on)=>btn(id).setAttribute('aria-pressed',String(on));
   const grid=$('.pg-grid'), panel=$('.pg'), heading=$('.pg-score strong');
   const states=maps.map((_,i)=>({
-    examples:i?[]:[[1,3,0]], undo:[], k:1, stretch:1, focus:i?0:3, brush:i?0:1, done:false
+    examples:i?[]:[[1,3,0]], undo:[], k:1, stretch:1, focus:i?0:3, brush:i?0:1
   }));
   let index=0,state=states[0],mode='play',cursor=34,results;
   const cells=Array.from({length:63},(_,i)=>{
@@ -137,10 +137,8 @@ export function mount(root,api) {
     btn('inspect').textContent=show?'Inspect next star':'Inspect a vote';
     btn('more').textContent=mode==='engineer'?'Next mission →':mode==='discover'?'Tune the model →':
       win && index<2?'Next map →':'Discover →';
-    if(win && !state.done){
-      state.done=true;
-      api.complete?.();
-    }
+    if(win)api.complete?.();
+    else api.clearPick?.();
   }
   function edit(next){
     if(next===state.examples)return;

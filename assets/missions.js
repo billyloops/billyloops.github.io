@@ -1,20 +1,21 @@
+import { setFamilyPick } from './family-picks.js?v=1';
 import { copyText } from './clipboard.js';
 import { ensureStyles } from './lazy-css.js?v=perf1';
 import { missionUrl, missionFromPath } from './routes.js';
 
 const catalog = {
-  loophole: { title: 'Loophole Bot', tone: 4, next: 'sculptor', styles: ['assets/wave.css?v=2'], load: () => import('./loophole.js?v=cards1') },
-  sculptor: { title: 'Static Sculptor', tone: 3, next: 'pixel', styles: ['assets/wave.css?v=2'], load: () => import('./sculptor.js?v=1') },
-  pixel: { title: 'Pixel Sabotage', tone: 1, next: 'mountain', styles: ['assets/wave.css?v=2'], load: () => import('./pixel.js?v=2') },
-  mountain: { title: 'Blind Mountain', tone: 1, next: 'compass', styles: ['assets/wave.css?v=2', 'assets/wave-two.css?v=1'], load: () => import('./mountain.js?v=1') },
-  compass: { title: 'Vector Compass', tone: 3, next: 'forger', styles: ['assets/wave.css?v=2', 'assets/wave-two.css?v=1'], load: () => import('./compass.js?v=1') },
-  forger: { title: 'Forger vs. Detective', tone: 2, next: 'hand', styles: ['assets/wave.css?v=2', 'assets/wave-two.css?v=1'], load: () => import('./forger.js?v=1') },
-  hand: { title: 'Fool the Hand', tone: 1, next: 'racing', styles: ['assets/sorter.css?v=1'], load: () => import('./sorter.js?v=character2') },
-  racing: { title: 'Neural Racing', tone: 2, next: 'sketch', styles: ['assets/racing.css?v=1'], load: () => import('./racing.js?v=guide1') },
-  sketch: { title: 'Sketch Sense', tone: 3, next: 'walk', styles: ['assets/sketch.css?v=1'], load: () => import('./sketch.js?v=character2') },
-  walk: { title: 'Teach Billy to Walk', tone: 4, next: 'playground', styles: ['assets/walk.css?v=1'], load: () => import('./walk.js?v=character2') },
-  playground: { title: 'AI Playground', tone: 1, next: 'duel', styles: ['assets/playground.css?v=1'], load: () => import('./playground.js?v=1') },
-  duel: { title: 'Human vs. AI', tone: 2, next: 'loophole', styles: ['assets/duel.css?v=1'], load: () => import('./duel.js?v=1') },
+  loophole: { title: 'Loophole Bot', tone: 4, next: 'sculptor', styles: ['assets/wave.css?v=2'], load: () => import('./loophole.js?v=picks1') },
+  sculptor: { title: 'Static Sculptor', tone: 3, next: 'pixel', styles: ['assets/wave.css?v=2'], load: () => import('./sculptor.js?v=picks1') },
+  pixel: { title: 'Pixel Sabotage', tone: 1, next: 'mountain', styles: ['assets/wave.css?v=2'], load: () => import('./pixel.js?v=picks1') },
+  mountain: { title: 'Blind Mountain', tone: 1, next: 'compass', styles: ['assets/wave.css?v=2', 'assets/wave-two.css?v=1'], load: () => import('./mountain.js?v=picks1') },
+  compass: { title: 'Vector Compass', tone: 3, next: 'forger', styles: ['assets/wave.css?v=2', 'assets/wave-two.css?v=1'], load: () => import('./compass.js?v=picks1') },
+  forger: { title: 'Forger vs. Detective', tone: 2, next: 'hand', styles: ['assets/wave.css?v=2', 'assets/wave-two.css?v=1'], load: () => import('./forger.js?v=picks1') },
+  hand: { title: 'Fool the Hand', tone: 1, next: 'racing', styles: ['assets/sorter.css?v=1'], load: () => import('./sorter.js?v=picks1') },
+  racing: { title: 'Neural Racing', tone: 2, next: 'sketch', styles: ['assets/racing.css?v=1'], load: () => import('./racing.js?v=picks1') },
+  sketch: { title: 'Sketch Sense', tone: 3, next: 'walk', styles: ['assets/sketch.css?v=1'], load: () => import('./sketch.js?v=picks1') },
+  walk: { title: 'Teach Billy to Walk', tone: 4, next: 'playground', styles: ['assets/walk.css?v=1'], load: () => import('./walk.js?v=picks1') },
+  playground: { title: 'AI Playground', tone: 1, next: 'duel', styles: ['assets/playground.css?v=1'], load: () => import('./playground.js?v=picks1') },
+  duel: { title: 'Human vs. AI', tone: 2, next: 'loophole', styles: ['assets/duel.css?v=1'], load: () => import('./duel.js?v=picks1') },
 };
 const storageKey = 'billyloops.missions.v1';
 export function readMission(hash) {
@@ -71,9 +72,21 @@ export function initMissions({motion, sound, effect = () => {}, toggleSound, onC
   try { saved = recentMissions(JSON.parse(localStorage.getItem(storageKey))); }
   catch { sessionOnly = true; }
   let completed = false;
+  function updatePick() {
+    // Engineer already has a next-mission control. In Play and Discover,
+    // preserve the dialog, its close target and the normal mission lifecycle.
+    const next = catalog[id].next;
+    const link = setFamilyPick(root, next);
+    if (link) link.onclick = event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      start(next, source);
+    };
+  }
   function complete() {
     if (id && !completed) track('complete',id);
     completed = true;
+    updatePick();
   }
   function leave() {
     if (id && !completed) track('exit',id,view);
@@ -210,7 +223,9 @@ export function initMissions({motion, sound, effect = () => {}, toggleSound, onC
       if (ticket !== generation || !dialog.open) return;
       root.replaceChildren();
       mission = module.mount(root, {
-        motion, save, complete, effect,
+        motion, save, effect,
+        complete: () => { if (ticket === generation) complete(); },
+        clearPick: () => { if (ticket === generation) setFamilyPick(root, null); },
         result: async data => {
           const {showResult}=await import('./scorecard.js?v=1');
           if(ticket===generation && dialog.open)showResult({...data,id:name},action=>track('share',name,action));

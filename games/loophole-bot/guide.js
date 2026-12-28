@@ -1,3 +1,4 @@
+import { setFamilyPick } from '../../assets/family-picks.js?v=1';
 import {initEngagement} from '../../assets/engagement.js?v=views1';
 import {run,rounds,x,y,coord} from './round.js';
 import {icon,compare,scenarioArt} from './art.js';
@@ -214,6 +215,7 @@ function award(r){
   };
   prompt(4,'lumi','Rule fixer unlocked!',round.quiz.why,
     [['Save or share your badge',share,'primary'],['Play again',()=>restart(true),''],['Review both routes',()=>review(r),'quiet']]);
+  setFamilyPick(get('choices'), 'bot');
 }
 function review(r){
   stage('Two routes',compare(first,r));

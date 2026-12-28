@@ -613,6 +613,7 @@ body[data-step="6"] #steps{display:none}
  <span id="copy-msg" role="status"></span>
 </dialog>
 <script type="module">
+import { setFamilyPick } from '../../assets/family-picks.js?v=1';
 const module0=(()=>{
 // Only challenge views, real plays and validated victories. No prompt or save data.
 const ids={star:'studioStar',pizza:'studioPizza',reef:'studioReef'}
@@ -2098,6 +2099,7 @@ function completeCustom(){
   guide(ok?'yay':'think',ok?missions.pizza.learn:'Reach the flag with your pizza to earn the badge.');
   controls.insertAdjacentHTML('afterbegin','<a class="questLink" href="../#challenges">'+(ok?'★ Turbo Courier earned! View badges ›':'View challenges ›')+'</a>');
  }
+ setFamilyPick(controls, 'pizza');
 }
 function startRun(kind){
  if(enabled&&!audio){try{audio=new (window.AudioContext||window.webkitAudioContext)()}catch{}}
@@ -2217,6 +2219,7 @@ function finish(){
     '</div><a class="primary studio-link" href="?mode=creator">'+icon('wand')+'Remix in Creator Mode</a>'+
     '<div class="race-links">'+button('prompt','Get my game prompt','code','link')+shareButton('Share course')+'</div><div class="replay">'+button('final','Play again','play','link')+button('restart','New game','reset','link')+'</div>');
    prepareTransfer();
+   setFamilyPick(controls, 'pizza');
  }
 }
 function recheck(){

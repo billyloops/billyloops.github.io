@@ -1,3 +1,4 @@
+import { setFamilyPick } from '/assets/family-picks.js?v=1'
 import {mission,streak,localDay,dateText,dailyKey} from './daily.js?v=19'
 import {milestones,collections} from './rewards.js?v=19'
 const $=id=>document.getElementById(id)
@@ -41,6 +42,7 @@ export function dailyUI(book,{note,back,start,gear,sound,audio}){
   const fresh=report?milestones.filter(m=>report.result.previous<m.days&&m.days<=best):[]
   award=fresh.at(-1)
   dialog.classList.toggle('win',!!report)
+  setFamilyPick($('dNote').parentElement,report?'pizza':null)
   dialog.style.setProperty('--sky','url('+sky+')')
   $('dSound').setAttribute('aria-pressed',String(audio()))
   $('dDate').textContent=dateText(day)

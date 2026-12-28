@@ -127,6 +127,7 @@ export function mount(root,api){
     },true);
   });
   function reset(){
+    api.clearPick?.();
     history=[];hint=false;won=false;chain=0;
     target=snap?answer(puzzle()):(target+1+Math.floor(Math.random()*11))%12;update();
   }

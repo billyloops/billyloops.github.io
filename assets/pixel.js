@@ -73,6 +73,7 @@ export function mount(root,api){
     else if(hint>=0)say('Try the gold square. It gives '+rival.id+' the biggest boost relative to '+id+' right now.');
     else if(scan)say('Pink dots mark the strongest remaining edits toward '+rival.id+'. They update after each tap.');
     else say('Tap a square to lighten or darken it. Tap again to restore it. Try X-Ray for clues.');
+    if(done&&!win)api.clearPick?.();
     done=win;
   }
   function reset(){changes.clear();hint=-1;render()}

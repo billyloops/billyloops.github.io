@@ -1,3 +1,4 @@
+import { setFamilyPick } from '../assets/family-picks.js?v=1';
 /**
  * Blind Frontier Model Arena & Daily News-to-Game UI Controller (`arena/main.js`)
  */
@@ -120,6 +121,7 @@ function renderTally() {
   const t = tallyVotes(votes);
   $('tallySummary').textContent = `${t.totalVotes} / ${ARENA_ROUNDS.length} rounds voted (stored privately in your browser)`;
   const row = $('leaderboardRow');
+  setFamilyPick(row.parentElement, t.totalVotes === ARENA_ROUNDS.length ? 'arena' : null);
   if (t.totalVotes === 0) {
     row.innerHTML = '<span class="ar-tally-sub">Vote on Round 01 above to unlock your blind preference leaderboard!</span>';
     return;

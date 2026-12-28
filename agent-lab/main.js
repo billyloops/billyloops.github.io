@@ -1,3 +1,4 @@
+import { setFamilyPick } from '../assets/family-picks.js?v=1';
 import {
   MISSIONS,
   SURGERY_SWITCHES,
@@ -476,6 +477,7 @@ function renderAll(precomputed = null, tracingIdx = -1) {
 
   // Verdict & Before/After Output Comparison
   const vBanner = $('verdictBanner');
+  setFamilyPick(vBanner.parentElement, metrics.passed && solvedMissions.size === MISSIONS.length ? 'agent' : null);
   vBanner.className = `ag-verdict ${metrics.verdictTone}`;
   $('verdictTitle').textContent = metrics.verdictTitle;
   $('verdictHint').textContent = outputComparison.fixHint;

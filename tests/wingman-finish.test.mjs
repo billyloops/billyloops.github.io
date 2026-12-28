@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import {counter} from '../assets/engagement.js';
+import {pickFor} from '../assets/family-picks.js';
 import * as course from '../games/wingman/course.js';
 import * as model from '../games/wingman/wingman-ai.js';
 
@@ -50,6 +51,7 @@ function simulate() {
   const source = readFileSync(new URL('../games/wingman/main.js', import.meta.url), 'utf8');
   runInNewContext(source.replace(/^import [^;]+;/gm, ''), {
     ...course, ...model, counter, window, document, setTimeout: noop, clearTimeout: noop,
+    setFamilyPick: (_, source) => { get('overlayActions').pick = pickFor(source); },
     WingmanWorld3D: class { constructor() { return stub(); } },
     WingmanAudio: class { constructor() { return stub({ playComms: key => calls.push(key) }); } },
     performance: { now: () => ts }, requestAnimationFrame: fn => { frame = fn; },
@@ -74,8 +76,10 @@ for (const offset of [0, 1]) {
     if (offset) tick();
     get('primaryBtn').onclick(); // Teach, with neutral steering.
     until(s => s.mode === 'paused');
+    assert.equal(get('overlayActions').pick, null);
     get('primaryBtn').onclick(); // Solo.
     until(s => s.mode === 'paused');
+    assert.equal(get('overlayActions').pick, null);
     get('secondaryBtn').onclick(); // Race, no coaching.
     events.keydown({ key: 'Shift' });
     events.keydown({ key: 'ArrowRight', preventDefault() {} });
@@ -98,6 +102,7 @@ for (const offset of [0, 1]) {
     assert.equal(get('hudTime').textContent, time);
     assert.deepEqual([end.player.gatesHit, end.ai.gatesHit], [4, 5]);
     assert.match(get('overlayTitle').textContent, /Wingman Beat You/);
+    assert.equal(get('overlayActions').pick.href, '/games/echo-tide/');
     get('tertiaryBtn').onclick();
     assert.ok(png.includes('My Trained AI Wingman Beat Me!'));
     for (const line of ['4/10 · 12.53s', '5/10 · 13.28s']) {

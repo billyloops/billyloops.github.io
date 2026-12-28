@@ -97,7 +97,7 @@ export function mount(root,api) {
     for(const key of ['play','discover','engineer'])el(key).hidden=key!==mode;
     el('controls').hidden=!play||done;
     el('finish').hidden=!play||!done;
-    action('next').hidden=!done;
+    action('next').hidden=!done||mode!=='engineer';
     action('resume').hidden=play;
     const prefix=sample?'Demo':'Replay';
     set('you',human);set('ai',n-human);
@@ -169,6 +169,7 @@ export function mount(root,api) {
     const id=node.dataset.duel;
     if(id==='left'||id==='right')return play(id==='left'?'L':'R');
     if(id==='again'||id==='apply'){
+      api.clearPick?.();
       game=match(id==='apply'?depth:game.depth);
       depth=game.depth;
       if(mode==='play')draw();
