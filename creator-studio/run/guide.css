@@ -1,0 +1,28 @@
+#mentor{position:absolute;bottom:max(3.5%,env(safe-area-inset-bottom));left:4%;width:calc(89% - 5.9em);max-width:399px;z-index:4;text-align:left;padding:.78em .72em .8em .97em;background:linear-gradient(135deg,#112e53f5,#060e28fa);border:1px solid #42cef2;border-radius:1em;box-shadow:0 5px 24px #0008;pointer-events:none}
+#mentor img{width:4.8em;height:5.1em;object-fit:contain;object-position:center bottom;position:absolute;bottom:100%;left:.4em;filter:drop-shadow(0 3px 7px #0007)}
+#mentor b{display:block;font-size:.76em;letter-spacing:.1em;color:#5bfaff;font-weight:840;text-transform:uppercase}
+#mentor p{margin:.38em 0 0;line-height:1.25;font-size:.92em;font-weight:680;letter-spacing:-.015em;color:white}
+#skipGuide{position:absolute;bottom:100%;right:0;pointer-events:auto;min-height:44px;color:#e4f5ff;padding:.35em;font-size:.8em;text-shadow:0 2px 4px #02102e}
+#skipGuide span{border-radius:2em;border:1px solid #9ca9cd77;background:#07142ee0;padding:.45em .85em}
+#view.lesson #toast{display:none}
+#view.lesson #jump{background:linear-gradient(#74fcff,#18d4ef);color:#04122b}
+#view.lesson #timer{font-size:.86em;color:#65ffff;letter-spacing:.025em}
+#view.lesson #controls{z-index:3}
+#mentor.gettingReady{opacity:0}
+@media(prefers-reduced-motion:no-preference){.lesson #controls #jump:after{content:"";position:absolute;inset:-5px;border:2px solid #78ffff;border-radius:50%;animation:promptJump 1.55s ease-out infinite;pointer-events:none}.lesson #controls #jump{position:relative}@keyframes promptJump{to{transform:scale(1.22);opacity:0}}}
+@media(max-height:670px){
+ #mentor{font-size:13px;padding:.55em .68em;width:calc(89% - 6em)}
+ #mentor img{height:3.6em;width:3.8em}
+ #mentor p{font-size:1em}
+}
+@media(max-height:490px) and (orientation:landscape){
+ #mentor{left:2%;bottom:2%;width:48%;font-size:13px;padding:.55em .7em .55em 4.6em}
+ #mentor img{bottom:0}
+ #mentor p{font-size:.97em}
+ #skipGuide{bottom:90%}
+ #view.lesson #traffic{right:4%;top:4%;left:auto;transform:none}
+}
+@media(min-width:700px) and (min-height:600px){
+ #mentor{left:6%;padding-left:6.5em;bottom:6%}#mentor img{bottom:0;height:116%;width:5.8em}
+}
+@media(max-width:380px){#mentor{width:calc(88% - 6em)}}

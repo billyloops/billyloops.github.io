@@ -315,6 +315,14 @@ function row(item,container){
 
  const el=document.createElement('article')
  el.className='creation'
+ if(item.type==='run'){
+  el.innerHTML='<div class="cover delivery" style="background:url(run/city.webp) center / cover"></div><strong></strong><small>Rooftop Pizza Run 3D</small><footer><button class="primary">Play</button><button>Edit</button></footer>'
+  el.querySelector('strong').textContent=item.name
+  const link='./run/?saved='+encodeURIComponent(item.id)
+  const [go,change]=el.querySelectorAll('button')
+  go.onclick=()=>location.assign(link+'&play=1');change.onclick=()=>location.assign(link)
+  container.append(el);return
+ }
  if(item.type==='reef'){reefRow(item,el);container.append(el);return}
  if(item.type==='pizza'){pizzaRow(item,el);container.append(el);return}
  const conf=decode(item.rules)
