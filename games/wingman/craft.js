@@ -55,6 +55,49 @@ void main() {
 }
 `;
 
+/* ---------------- Supersonic Prandtl-Glauert Mach Vapor Condensation Cone ---------------- */
+const MACH_CONE_VERT = /* glsl */ `
+precision highp float;
+varying vec2 vUv;
+varying vec3 vNormal;
+varying vec3 vViewPos;
+void main() {
+  vUv = uv;
+  vNormal = normalize(normalMatrix * normal);
+  vec4 mv = modelViewMatrix * vec4(position, 1.0);
+  vViewPos = -mv.xyz;
+  gl_Position = projectionMatrix * mv;
+}
+`;
+
+const MACH_CONE_FRAG = /* glsl */ `
+precision highp float;
+uniform float uTime;
+uniform float uMix;
+uniform vec3 uTint;
+varying vec2 vUv;
+varying vec3 vNormal;
+varying vec3 vViewPos;
+
+void main() {
+  // vUv.y = 1.0 at forward apex, 0.0 at aft vapor skirt
+  float t = clamp(vUv.y, 0.0, 1.0);
+  vec3 N = normalize(vNormal);
+  vec3 V = normalize(vViewPos);
+  float rim = 1.0 - abs(dot(N, V));
+  float fresnel = smoothstep(0.12, 0.92, rim);
+
+  // Feathered forward compression onset & trailing vapor dissipation (zero polygon edge!)
+  float axial = smoothstep(0.0, 0.38, t) * smoothstep(1.0, 0.68, t);
+  float striation = 0.65 + 0.35 * sin(vUv.x * 62.8318 + uTime * 18.0 - t * 14.0);
+  float ripple = 0.75 + 0.25 * cos(t * 22.0 - uTime * 26.0);
+
+  vec3 mist = mix(vec3(0.86, 0.95, 1.0), uTint, 0.35);
+  float alpha = axial * (0.28 + fresnel * 0.72) * striation * ripple * uMix * 0.46;
+  gl_FragColor = vec4(mist, clamp(alpha, 0.0, 0.55));
+}
+`;
+
 /* ---------------- Lofted 3D Tapered Airfoil Wing Geometry ---------------- */
 function buildLoftedWing(side = 1) {
   // 5 spanwise airfoil stations from root (x=0.42) to sleek swept wingtip (x=2.76)
@@ -517,6 +560,43 @@ export function buildInterceptorCraft({ variant = 'hero', hullTex, glowTex }) {
   engineLight.position.set(0, -0.1, -1.85);
   root.add(engineLight);
 
+  // 6. Supersonic Prandtl-Glauert Mach Vapor Condensation Cone + Afterburner Plasma Halo
+  const machUniforms = {
+    uTime: { value: 0 },
+    uMix: { value: 0 },
+    uTint: { value: new THREE.Color(accentHex) },
+  };
+  const machConeGeo = new THREE.ConeGeometry(2.05, 2.35, 32, 1, true);
+  machConeGeo.rotateX(Math.PI / 2); // Apex forward (+Z), vapor skirt aft (-Z) over delta wings
+  const machConeMat = new THREE.ShaderMaterial({
+    vertexShader: MACH_CONE_VERT,
+    fragmentShader: MACH_CONE_FRAG,
+    uniforms: machUniforms,
+    transparent: true,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    side: THREE.DoubleSide,
+  });
+  const machCone = new THREE.Mesh(machConeGeo, machConeMat);
+  machCone.position.set(0, 0.04, -0.12);
+  machCone.visible = false;
+  root.add(machCone);
+
+  const shockHaloMat = new THREE.MeshBasicMaterial({
+    color: accentHex,
+    transparent: true,
+    opacity: 0,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    side: THREE.DoubleSide,
+  });
+  const shockHalo = new THREE.Mesh(new THREE.TorusGeometry(0.92, 0.026, 8, 28), shockHaloMat);
+  shockHalo.position.set(0, -0.02, -1.86);
+  shockHalo.visible = false;
+  root.add(shockHalo);
+
+  let boostMix = 0;
+
   return {
     root,
     hullMat,
@@ -525,6 +605,7 @@ export function buildInterceptorCraft({ variant = 'hero', hullTex, glowTex }) {
     flares,
     engineLight,
     aiCoreOrb,
+    machCone,
     update(drone, time) {
       root.position.set(drone.x, drone.y, drone.z);
       root.rotation.set(drone.pitch, 0, drone.roll);
@@ -538,6 +619,9 @@ export function buildInterceptorCraft({ variant = 'hero', hullTex, glowTex }) {
         rotors[i].rotation.z = time * (drone.boosting ? 28 : 14) * (i % 2 ? 1 : -1);
       }
 
+      const targetMix = drone.boosting ? 1.0 : 0.0;
+      boostMix += (targetMix - boostMix) * 0.16;
+
       const boostScale = drone.boosting ? 1.85 : 0.92;
       const flicker = 0.92 + 0.10 * Math.sin(time * 42) + 0.05 * Math.cos(time * 73);
       for (let i = 0; i < plumes.length; i++) {
@@ -547,13 +631,30 @@ export function buildInterceptorCraft({ variant = 'hero', hullTex, glowTex }) {
           boostScale * flicker
         );
         plumeUniformsList[i].uTime.value = time;
-        plumeUniformsList[i].uBoost.value = drone.boosting ? 1.0 : 0.0;
+        plumeUniformsList[i].uBoost.value = boostMix;
       }
       for (const fl of flares) {
         const s = (drone.boosting ? 1.12 : 0.65) * flicker;
         fl.scale.set(s, s, 1);
       }
-      engineLight.intensity = drone.boosting ? 5.2 : 2.4;
+      engineLight.intensity = 2.4 + boostMix * 3.0;
+
+      // Animate supersonic Mach vapor cone & twin-exhaust plasma halo
+      if (boostMix > 0.02) {
+        machCone.visible = true;
+        machUniforms.uTime.value = time;
+        machUniforms.uMix.value = boostMix;
+        const pulse = 0.96 + 0.06 * Math.sin(time * 28.0);
+        machCone.scale.set(pulse, pulse * 0.82, 0.85 + boostMix * 0.30);
+
+        shockHalo.visible = true;
+        const hScale = 0.88 + boostMix * 0.24 + 0.05 * Math.sin(time * 36.0);
+        shockHalo.scale.set(hScale, hScale * 0.72, 1);
+        shockHaloMat.opacity = boostMix * 0.34;
+      } else {
+        machCone.visible = false;
+        shockHalo.visible = false;
+      }
 
       if (aiCoreOrb) {
         aiCoreOrb.rotation.y = time * 2.2;

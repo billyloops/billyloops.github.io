@@ -28,7 +28,7 @@
 #pulseDate{color:var(--subtle);border-left:1px solid #ffffff3a;padding-left:11px}
 .pulse-beat{border-radius:50%;width:7px;height:7px;background:#65ffd1;box-shadow:0 0 11px #62ffbf99}
 #pulseWave{flex:1;min-width:0;width:0;max-width:570px;align-self:center;opacity:1;filter:drop-shadow(0 0 8px #9867ff70);position:static;height:auto}
-.pulse-toolbar-tools{gap:9px}
+.pulse-toolbar-tools{gap:9px;flex-wrap:wrap;justify-content:flex-end}
 #pulse :is(.pulse-toolbar-tools,.pulse-actions,.pulse-transport) :is(button,a),#pulseMapToggle,#pulseMedia,#pulseViewer button,#pulseArchive {
   background:#ffffff06;border:1px solid #ffffff28;display:inline-flex;align-items:center;justify-content:center;
   border-radius:100px;color:var(--paper);min-height:44px;padding:0 18px;gap:9px;line-height:1.22;
@@ -36,6 +36,11 @@
 }
 #pulse #pulseBriefing{background:#f6f7ff;color:#060915;border:1px solid #fff;padding-inline:20px}
 #pulse #pulseBriefing:hover{background:#b7efff}
+.pulse-channel-switch{display:inline-flex;gap:4px;padding:3px;border-radius:100px;background:#ffffff0a;border:1px solid #ffffff24}
+#pulse .pulse-channel-switch button{min-height:38px;padding:0 13px;font-size:12.5px;border:1px solid transparent;background:transparent}
+#pulse .pulse-channel-switch button[aria-pressed=true]{background:#55deff26;border-color:#66dfff88;color:#fff}
+.pulse-buzz-pill{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 11px;border-radius:10px;background:#ffb3791a;border:1px solid #ffb37955;color:#ffe2c6;font-size:12.5px;line-height:1.45}
+.pulse-receipt-pill{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 11px;border-radius:10px;background:#55deff14;border:1px solid #55deff45;color:#d6f8ff;font-size:12.5px;line-height:1.45}
 .pulse-briefing-glyph{width:0;height:0;border-left:10px solid;border-block:6px solid transparent}
 #pulseBriefing[data-playing=true] .pulse-briefing-glyph{width:10px;height:12px;border:0;border-inline:3px solid}
 #pulse :is(.pulse-toolbar-tools a,.pulse-actions a,.pulse-actions button,#pulseMapToggle,#pulseMedia,.pulse-transport button,#pulseArchive):hover,#pulseViewer button:hover{background:#ffffff20;border-color:#ffffff54}

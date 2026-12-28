@@ -5,6 +5,7 @@ export { copyText };
 
 const files = [
   ['daily_loop.json','/assets/daily_loop.json'], ['frontier_models.json','/assets/frontier_models.json'],
+  ['rsi_telemetry.json','/assets/rsi_telemetry.json'],
   ['signal.json','/assets/signal.json'], ['signal_history.json','/assets/signal_history.json'],
   ['pulse_24h.json','/assets/pulse_24h.json'], ['feed.json','/feed.json'],
   ['llms.txt','/llms.txt'], ['agent.json','/.well-known/agent.json']
@@ -49,7 +50,10 @@ export function initPalette({playEffect,openStats,visibility,openLab,openArchive
         {group:'Explore',label:"Jump to Today's 60-Second Challenge",tone:'signal',mark:'⚡',run:()=>explore(()=>jumpSection('daily-challenge'))},
         {group:'Explore',label:"Jump to Today's Loop Dock · Daily News & Jargon",tone:'signal',mark:'◈',run:()=>explore(()=>jumpSection('selector-dock'))},
         {group:'Explore',label:'Jump to Frontier Models Daily · Big 6 AI Labs',tone:'llm',mark:'◉',run:()=>explore(()=>jumpSection('frontier-models'))},
+        {group:'Explore',label:'Jump to Singularity & RSI Telemetry · 5 Empirical Dials',tone:'signal',mark:'◎',run:()=>explore(()=>jumpSection('rsi-telemetry'))},
         {group:'Explore',label:'Play Wingman AI · 3D drone racing',tone:'swarm',mark:'★',run:()=>explore(()=>location.assign('games/wingman/'))},
+        {group:'Explore',label:'Open Glass-Box AI Agent Lab · Prompt Surgery',tone:'llm',mark:'◈',run:()=>explore(()=>location.assign('/agent-lab/'))},
+        {group:'Explore',label:'Watch 60s AI Cinema Reel · Export Social Clip',tone:'signal',mark:'▶',run:()=>explore(()=>location.assign('/briefing/#cinemaReel'))},
         {group:'Explore',label:'AI Challenge Trail · Can I trust this?',tone:'signal',mark:'✧',run:()=>explore(()=>jumpSection('trust-trail'))},
         {group:'Explore',label:'Jump to Echo Tide · 3D Arctic Arcade',tone:'swarm',mark:'★',run:()=>explore(()=>jumpSection('echoHeading'))},
         {group:'Explore',label:'Jump to Visual Playbooks · Use It & Stay Safe',tone:'slam',mark:'▤',run:()=>explore(()=>jumpSection('playbooks'))},

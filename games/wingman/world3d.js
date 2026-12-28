@@ -46,13 +46,14 @@ export function bendYaw(z) {
   return Math.atan(Math.cos(z * CURVE_K) * CURVE_AMP * CURVE_K);
 }
 
-/* ---------------- Post-Processing Boost Speed-Lines + Chromatic Aberration + Vignette ---------------- */
+/* ---------------- Post-Processing Overdrive Speed-Lines, Twilight Scatter & Bullet-Time X-Ray ---------------- */
 const BOOST_VFX_SHADER = {
   uniforms: {
     tDiffuse: { value: null },
     uTime: { value: 0 },
     uBoost: { value: 0 },
     uImpact: { value: 0 },
+    uXray: { value: 0 },
   },
   vertexShader: /* glsl */ `
     precision highp float;
@@ -68,6 +69,7 @@ const BOOST_VFX_SHADER = {
     uniform float uTime;
     uniform float uBoost;
     uniform float uImpact;
+    uniform float uXray;
     varying vec2 vUv;
 
     float hash11(float p) {
@@ -81,11 +83,16 @@ const BOOST_VFX_SHADER = {
       float dist = length(centered);
       vec2 dir = centered / max(dist, 0.0001);
 
-      float caStrength = (uBoost * 0.0042 + uImpact * 0.0052) * smoothstep(0.18, 0.72, dist);
+      float caStrength = (uBoost * 0.0044 + uImpact * 0.0052 + uXray * 0.0022) * smoothstep(0.16, 0.72, dist);
       float r = texture2D(tDiffuse, clamp(vUv + dir * caStrength, 0.001, 0.999)).r;
       float g = texture2D(tDiffuse, vUv).g;
       float b = texture2D(tDiffuse, clamp(vUv - dir * caStrength, 0.001, 0.999)).b;
       vec3 col = vec3(r, g, b);
+
+      // Subtle horizon god-ray atmospheric scatter
+      vec2 horizonCenter = vec2(0.5, 0.54);
+      float hDist = length((vUv - horizonCenter) * vec2(0.85, 1.35));
+      col += vec3(0.035, 0.085, 0.145) * exp(-hDist * 3.6) * (0.35 + uBoost * 0.25);
 
       if (uBoost > 0.02) {
         float ang = atan(centered.y, centered.x);
@@ -100,7 +107,23 @@ const BOOST_VFX_SHADER = {
         col += vec3(0.18, 0.82, 0.96) * smoothstep(0.28, 0.78, dist) * uImpact * 0.20;
       }
 
-      float vig = 1.0 - smoothstep(0.48, 0.96, dist) * 0.24;
+      // Bullet-Time Neural X-Ray tactical cobalt focus & holographic telemetry grid pulse
+      if (uXray > 0.01) {
+        float luma = dot(col, vec3(0.2126, 0.7152, 0.0722));
+        // Keep bright cyan/amber/emerald neural splines & gates vivid while cooling peripheral canyon rock
+        float brightMask = smoothstep(0.32, 0.78, max(max(col.r, col.g), col.b));
+        vec3 tacticalBase = mix(vec3(luma * 0.42, luma * 0.72, luma * 1.15) + vec3(0.01, 0.035, 0.085), col * 1.12, brightMask);
+        col = mix(col, tacticalBase, uXray * 0.74);
+
+        // Subtle holographic HUD scanlines & edge telemetry frame
+        float scan = 0.5 + 0.5 * sin(vUv.y * 420.0 - uTime * 9.0);
+        float sweep = exp(-pow((fract(vUv.y - uTime * 0.22) - 0.5) * 9.0, 2.0));
+        float edgeHud = smoothstep(0.36, 0.78, dist);
+        col += vec3(0.06, 0.42, 0.58) * (scan * 0.035 + sweep * 0.055) * uXray;
+        col += vec3(0.08, 0.58, 0.78) * edgeHud * 0.09 * uXray;
+      }
+
+      float vig = 1.0 - smoothstep(0.48, 0.96, dist) * (0.24 + uXray * 0.12);
       col *= vig;
 
       gl_FragColor = vec4(col, 1.0);
@@ -963,11 +986,15 @@ export class WingmanWorld3D {
       powerPreference: 'high-performance',
       preserveDrawingBuffer: true,
     });
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    const gl = this.renderer.getContext();
+    const dbgExt = gl?.getExtension?.('WEBGL_debug_renderer_info');
+    const gpuName = dbgExt ? String(gl.getParameter(dbgExt.UNMASKED_RENDERER_WEBGL) || '') : '';
+    this.isSoftwareGl = /SwiftShader|Basic Render Driver|llvmpipe|Software/i.test(gpuName);
+    this.renderer.setPixelRatio(this.isSoftwareGl ? 0.65 : Math.min(window.devicePixelRatio || 1, 2));
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.08;
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
-    this.renderer.shadowMap.enabled = true;
+    this.renderer.shadowMap.enabled = !this.isSoftwareGl;
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
 
     // 2. Scene, Layered Twilight Atmospheric Haze Fog & PMREM Reflections
@@ -1187,6 +1214,213 @@ export class WingmanWorld3D {
     this.scene.add(this.sprayGroup);
     this._initSprayPool();
     this.spraySpawnAcc = 0;
+
+    // 14. Overdrive State + 3D Bullet-Time Neural X-Ray Holographic Spline & Force Vectors
+    this.xrayVfxMix = 0;
+    this.wasHeroBoosting = false;
+    this.wasAiBoosting = false;
+    this.renderFrameIdx = 0;
+    this.avgFrameMs = 16.0;
+    this.lowPowerMode = false;
+    this._initNeuralXray();
+  }
+
+  _initNeuralXray() {
+    this.xrayGroup = new THREE.Group();
+    this.xrayGroup.visible = false;
+    this.scene.add(this.xrayGroup);
+
+    // 3D Forward-Simulated AI Trajectory Spline (up to 28 waypoints)
+    this.xrayMaxPts = 28;
+    const linePos = new Float32Array(this.xrayMaxPts * 3);
+    const lineCol = new Float32Array(this.xrayMaxPts * 3);
+    const lineGeo = new THREE.BufferGeometry();
+    lineGeo.setAttribute('position', new THREE.BufferAttribute(linePos, 3));
+    lineGeo.setAttribute('color', new THREE.BufferAttribute(lineCol, 3));
+
+    const lineMat = new THREE.LineBasicMaterial({
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.95,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    });
+    this.xraySpline = new THREE.Line(lineGeo, lineMat);
+    this.xraySpline.frustumCulled = false;
+    this.xrayGroup.add(this.xraySpline);
+
+    // 8 Holographic Uncertainty Probability Rings along the predicted path
+    this.xrayRings = [];
+    const ringGeo = new THREE.TorusGeometry(1.0, 0.045, 8, 28);
+    for (let i = 0; i < 8; i++) {
+      const rMat = new THREE.MeshBasicMaterial({
+        color: 0x22d3ee,
+        transparent: true,
+        opacity: 0.55,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+      });
+      const ring = new THREE.Mesh(ringGeo, rMat);
+      ring.visible = false;
+      this.xrayGroup.add(ring);
+      this.xrayRings.push({ mesh: ring, mat: rMat });
+    }
+
+    // Helper to build a crisp 3D Holographic Force Arrow pointing along +Y (rotated via quaternion)
+    const makeForceArrow = (hex) => {
+      const grp = new THREE.Group();
+      const mat = new THREE.MeshBasicMaterial({
+        color: hex,
+        transparent: true,
+        opacity: 0.88,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+      });
+      const shaftGeo = new THREE.CylinderGeometry(0.045, 0.045, 1.0, 8);
+      shaftGeo.translate(0, 0.5, 0);
+      const shaft = new THREE.Mesh(shaftGeo, mat);
+      const headGeo = new THREE.ConeGeometry(0.16, 0.38, 10);
+      headGeo.translate(0, 1.15, 0);
+      const head = new THREE.Mesh(headGeo, mat);
+      grp.add(shaft, head);
+      grp.visible = false;
+      this.xrayGroup.add(grp);
+      return { grp, mat, dirVec: new THREE.Vector3(), upVec: new THREE.Vector3(0, 1, 0) };
+    };
+
+    // Orange = External Crosswind Push Vector; Gold/Cyan = AI Neural Counter-Steer Vector
+    this.xrayWindArrow = makeForceArrow(0xf97316);
+    this.xraySteerArrow = makeForceArrow(0xfbbf24);
+
+    // Direct target lock filament from AI nose to upcoming Energy Gate center
+    const lockGeo = new THREE.BufferGeometry();
+    lockGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(6), 3));
+    this.xrayGateLock = new THREE.Line(
+      lockGeo,
+      new THREE.LineBasicMaterial({
+        color: 0x38bdf8,
+        transparent: true,
+        opacity: 0.52,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+      })
+    );
+    this.xrayGateLock.frustumCulled = false;
+    this.xrayGroup.add(this.xrayGateLock);
+  }
+
+  _updateNeuralXray({ mix, trajectory, ai, aiWx, windForce, steerOut, nextGate, time }) {
+    if (!ai || mix <= 0.02 || !trajectory || trajectory.length < 2) {
+      this.xrayGroup.visible = false;
+      return;
+    }
+    this.xrayGroup.visible = true;
+
+    const posArr = this.xraySpline.geometry.attributes.position.array;
+    const colArr = this.xraySpline.geometry.attributes.color.array;
+    const count = Math.min(this.xrayMaxPts, trajectory.length + 1);
+
+    // Anchor vertex 0 at current AI nose position
+    posArr[0] = aiWx;
+    posArr[1] = ai.y + 0.08;
+    posArr[2] = ai.z + 1.8;
+    colArr[0] = 0.20 * mix;
+    colArr[1] = 0.92 * mix;
+    colArr[2] = 0.98 * mix;
+
+    for (let i = 1; i < count; i++) {
+      const pt = trajectory[i - 1];
+      const wx = pt.x + bendX(pt.z);
+      const idx = i * 3;
+      posArr[idx] = wx;
+      posArr[idx + 1] = pt.y;
+      posArr[idx + 2] = pt.z;
+
+      // Confidence color map: High (>=0.72) -> Laser Cyan/Mint; Low (<0.66) -> Amber/Crimson warning!
+      const c = pt.confidence ?? 0.85;
+      let r, g, b;
+      if (c >= 0.72) {
+        r = 0.14; g = 0.92; b = 0.86;
+      } else if (c >= 0.54) {
+        const t = (0.72 - c) / 0.18;
+        r = 0.14 + t * 0.84;
+        g = 0.92 - t * 0.22;
+        b = 0.86 - t * 0.72;
+      } else {
+        r = 0.98; g = 0.28; b = 0.36;
+      }
+      const fade = (1.0 - (i / count) * 0.42) * mix;
+      colArr[idx] = r * fade;
+      colArr[idx + 1] = g * fade;
+      colArr[idx + 2] = b * fade;
+    }
+
+    this.xraySpline.geometry.attributes.position.needsUpdate = true;
+    this.xraySpline.geometry.attributes.color.needsUpdate = true;
+    this.xraySpline.geometry.setDrawRange(0, count);
+
+    // Position 8 Holographic Uncertainty Probability Rings along the rollout
+    const stepStride = Math.max(1, Math.floor(trajectory.length / this.xrayRings.length));
+    for (let r = 0; r < this.xrayRings.length; r++) {
+      const ringObj = this.xrayRings[r];
+      const pIdx = Math.min(trajectory.length - 1, (r + 1) * stepStride - 1);
+      const pt = trajectory[pIdx];
+      if (!pt) {
+        ringObj.mesh.visible = false;
+        continue;
+      }
+      ringObj.mesh.visible = true;
+      ringObj.mesh.position.set(pt.x + bendX(pt.z), pt.y, pt.z);
+      ringObj.mesh.rotation.set(0, bendYaw(pt.z), time * (1.2 + r * 0.15));
+
+      const isUncertain = pt.confidence < 0.68;
+      const pulse = isUncertain ? 1.0 + 0.14 * Math.sin(time * 12.0 + r) : 1.0;
+      const radius = Math.max(0.26, pt.spread * pulse);
+      ringObj.mesh.scale.set(radius, radius, 1);
+      ringObj.mat.color.setHex(pt.confidence >= 0.72 ? 0x22d3ee : pt.confidence >= 0.54 ? 0xfbbf24 : 0xf43f5e);
+      ringObj.mat.opacity = (isUncertain ? 0.68 : 0.44) * mix * (1.0 - r * 0.06);
+    }
+
+    // Orient 3D Force Vector Triad above AI Wingman canopy
+    const orientArrow = (arrow, dx, dy, dz, magScale) => {
+      const mag = Math.hypot(dx, dy, dz);
+      if (mag < 0.06) {
+        arrow.grp.visible = false;
+        return;
+      }
+      arrow.grp.visible = true;
+      arrow.grp.position.set(aiWx, ai.y + 0.72, ai.z + 0.4);
+      arrow.dirVec.set(dx, dy, dz).normalize();
+      arrow.grp.quaternion.setFromUnitVectors(arrow.upVec, arrow.dirVec);
+      const len = Math.min(4.2, Math.max(0.65, mag * magScale));
+      arrow.grp.scale.set(1, len, 1);
+      arrow.mat.opacity = 0.86 * mix;
+    };
+
+    // Wind Push Vector (lateral push in canyon frame)
+    orientArrow(this.xrayWindArrow, windForce * 0.45, 0, 0.05, 1.0);
+
+    // Neural Policy Steer Vector (lateral + vertical counter-steer + forward intent)
+    const sx = steerOut ? steerOut[0] : 0;
+    const sy = steerOut ? steerOut[1] : 0;
+    orientArrow(this.xraySteerArrow, sx * 2.4, sy * 2.0, 0.9, 1.0);
+
+    // Upcoming Gate Target Lock Line
+    if (nextGate && nextGate.z > ai.z) {
+      this.xrayGateLock.visible = true;
+      const lp = this.xrayGateLock.geometry.attributes.position.array;
+      lp[0] = aiWx;
+      lp[1] = ai.y + 0.1;
+      lp[2] = ai.z + 1.8;
+      lp[3] = nextGate.x + bendX(nextGate.z);
+      lp[4] = nextGate.y;
+      lp[5] = nextGate.z;
+      this.xrayGateLock.geometry.attributes.position.needsUpdate = true;
+      this.xrayGateLock.material.opacity = 0.46 * mix;
+    } else {
+      this.xrayGateLock.visible = false;
+    }
   }
 
   _buildCanyonTiles(cliffTex, bldgTex) {
@@ -1279,6 +1513,17 @@ export class WingmanWorld3D {
       slPivot.add(slCone);
       tile.add(slPivot);
       this.searchlights.push({ pivot: slPivot, side: slSide, phase: t * 1.7 });
+
+      // Angled Volumetric Twilight God-Ray Shaft slicing between Neo-Tokyo spires across the fjord
+      const shaftZ = 88;
+      const shaftBeam = new THREE.Mesh(
+        new THREE.ConeGeometry(7.5, 64, 14, 1, true),
+        makeVolumetricBeamMat(isEven ? 0x38bdf8 : 0xa855f7, 0.048)
+      );
+      shaftBeam.position.set(bendX(shaftZ + zBase) - slSide * 8.0, 26.0, shaftZ);
+      shaftBeam.rotation.z = slSide * 0.46;
+      shaftBeam.rotation.x = 0.14;
+      tile.add(shaftBeam);
 
       // Clustered Hexagonal Columnar Basalt Formations aligned along the S-bend shoreline
       for (let c = 0; c < 14; c++) {
@@ -1555,6 +1800,24 @@ export class WingmanWorld3D {
     this.shake = Math.min(1.0, this.shake + amount);
   }
 
+  burstSonicBoom(x, y, z, colorRgb = [0.32, 0.90, 1.0]) {
+    const col = new THREE.Color(colorRgb[0], colorRgb[1], colorRgb[2]);
+    const wx = x + bendX(z);
+    const shockMat = new THREE.MeshBasicMaterial({
+      color: col,
+      transparent: true,
+      opacity: 0.52,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+    });
+    const shockRing = new THREE.Mesh(new THREE.TorusGeometry(1.55, 0.065, 8, 32), shockMat);
+    shockRing.position.set(wx, y, z - 0.8);
+    shockRing.rotation.y = bendYaw(z);
+    this.sparkGroup.add(shockRing);
+    this.shockwaves.push({ mesh: shockRing, mat: shockMat, life: 0.36, maxLife: 0.36 });
+  }
+
   burstGate(x, y, z, colorRgb = [0.18, 0.92, 0.96]) {
     const col = new THREE.Color(colorRgb[0], colorRgb[1], colorRgb[2]);
     const wx = x + bendX(z);
@@ -1760,6 +2023,9 @@ export class WingmanWorld3D {
       reducedMotion = false,
       showSensorRays = false,
       nextGate = null,
+      xrayActive = false,
+      xrayTrajectory = null,
+      xraySteerOut = null,
     } = state;
 
     this._syncCourse(course);
@@ -1779,9 +2045,14 @@ export class WingmanWorld3D {
       this.heroCraft.root.rotation.set(player.pitch, pYaw, player.roll);
       this._updateWingtipTrails(this.heroTrails, player, pWx, pYaw);
       this.waterUniforms.uCraft1.value.set(pWx, player.y, player.z, player.boosting ? 1.0 : 0.0);
+      if (player.boosting && !this.wasHeroBoosting && mode !== 'title' && !reducedMotion) {
+        this.burstSonicBoom(player.x, player.y, player.z, [0.22, 0.88, 1.0]);
+      }
+      this.wasHeroBoosting = Boolean(player.boosting);
     } else {
       this.heroCraft.root.visible = false;
       this.waterUniforms.uCraft1.value.set(0, 99, 0, 0);
+      this.wasHeroBoosting = false;
     }
 
     let aiWx = 0;
@@ -1794,9 +2065,14 @@ export class WingmanWorld3D {
       this.aiCraft.root.rotation.set(ai.pitch, aYaw, ai.roll);
       this._updateWingtipTrails(this.aiTrails, ai, aiWx, aYaw);
       this.waterUniforms.uCraft2.value.set(aiWx, ai.y, ai.z, ai.boosting ? 1.0 : 0.0);
+      if (ai.boosting && !this.wasAiBoosting && (mode === 'solo' || mode === 'race') && !reducedMotion) {
+        this.burstSonicBoom(ai.x, ai.y, ai.z, [0.98, 0.74, 0.20]);
+      }
+      this.wasAiBoosting = Boolean(ai.boosting);
     } else {
       this.aiCraft.root.visible = false;
       this.waterUniforms.uCraft2.value.set(0, 99, 0, 0);
+      this.wasAiBoosting = false;
     }
 
     this.spraySpawnAcc += dt;
@@ -1991,8 +2267,20 @@ export class WingmanWorld3D {
       }
     }
 
-    // 7. Update Holographic AI Sensor Scan Fan
+    // 7. Update Holographic AI Sensor Scan Fan + 3D Bullet-Time Neural X-Ray Spline
+    const targetXrayMix = xrayActive && mode !== 'title' && mode !== 'paused' ? 1.0 : 0.0;
+    this.xrayVfxMix += (targetXrayMix - this.xrayVfxMix) * Math.min(1, dt * 9.5);
     this._updateSensorFan(ai, aiWx, nextGate, showSensorRays && !hideOtherInCloseup, time);
+    this._updateNeuralXray({
+      mix: this.xrayVfxMix,
+      trajectory: xrayTrajectory,
+      ai,
+      aiWx,
+      windForce,
+      steerOut: xraySteerOut,
+      nextGate,
+      time,
+    });
 
     // 8. Update High-Speed 3D Rain/Mist Streaks centered along S-bend canyon
     const posArr = this.weatherStreaks.geometry.attributes.position.array;
@@ -2050,15 +2338,25 @@ export class WingmanWorld3D {
       this.windGroup.visible = false;
     }
 
-    // 10. Render Real-Time Planar Mirror Ocean Reflection Pass!
-    this._renderMirrorReflection();
+    // 10. Render Real-Time Planar Mirror Ocean Reflection Pass (adaptive cadence on software/mobile GPUs)!
+    this.renderFrameIdx++;
+    this.avgFrameMs = this.avgFrameMs * 0.9 + dt * 1000 * 0.1;
+    if (!this.lowPowerMode && (this.isSoftwareGl || (this.renderFrameIdx > 12 && this.avgFrameMs > 34))) {
+      this.lowPowerMode = true;
+      this.renderer.setPixelRatio(this.isSoftwareGl ? 0.65 : 1);
+      this.renderer.shadowMap.enabled = false;
+    }
+    if (!this.lowPowerMode || (this.isSoftwareGl ? this.renderFrameIdx === 1 : this.renderFrameIdx % 4 === 1)) {
+      this._renderMirrorReflection();
+    }
 
-    // 11. Update Boost Speed-Lines + Chromatic Aberration Post-FX Uniforms & Render!
+    // 11. Update Overdrive Speed-Lines + Chromatic Aberration + Bullet-Time X-Ray Uniforms & Render!
     const targetBoostMix = !reducedMotion && focus.boosting && mode !== 'title' ? 1.0 : 0.0;
     this.boostVfxMix += (targetBoostMix - this.boostVfxMix) * Math.min(1, dt * 8.0);
     this.boostVfxPass.uniforms.uTime.value = time;
     this.boostVfxPass.uniforms.uBoost.value = this.boostVfxMix;
     this.boostVfxPass.uniforms.uImpact.value = reducedMotion ? 0 : this.impactPulse;
+    this.boostVfxPass.uniforms.uXray.value = reducedMotion ? this.xrayVfxMix * 0.45 : this.xrayVfxMix;
 
     this.composer.render();
   }

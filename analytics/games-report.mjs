@@ -29,6 +29,12 @@ export async function gamesReport(db) {
     "SELECT day,code,n FROM daily WHERE day BETWEEN date('now','-29 days') AND date('now')"
   ).all();
   for (const {day,code,n} of results) dates.get(day)?.set(code,n);
+  // Leave earlier dates blank. The first observed game view marks partial
+  // coverage, independently of page counts and legacy plays.
+  let firstView = now.toISOString().slice(0,10);
+  for (const {day,code} of results) {
+    if (day < firstView && /^(compact|wide)\/(news|games\/\w+)\/view$/.test(code)) firstView = day;
+  }
   const days = Array.from(dates, ([day,values],i) => {
     function aggregate(widths) {
       const count = action => widths.reduce((n,w) => n+(values.get(w+'/'+action) ?? 0),0);
@@ -49,7 +55,12 @@ export async function gamesReport(db) {
           ...entries(checks, result => count('checks/'+id+'/'+result)),
         })),
       };
-      return {games:results,events,insights};
+      if (day < firstView) return {games:results,events,insights};
+      const exposure = entries(Object.keys(games), id => {
+        const prefix = id === 'news' ? 'news/' : 'games/'+id+'/';
+        return {views:count(prefix+'view'), starts:count(prefix+'seenstart'), finishes:count(prefix+'seenfinish')};
+      });
+      return {games:results,events,insights,exposure};
     }
     // Page loads are independent of opt-in events and have no width or visitor ID.
     const guideViews = Object.fromEntries(guides.map(([,code]) =>

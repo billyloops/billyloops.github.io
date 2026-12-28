@@ -140,3 +140,18 @@ summary{color:var(--blue);font-weight:600}
 @media(max-width:740px){.guide-views{grid-template-columns:1fr}.order select{min-width:0}}
 #comparison .scroll{position:relative}
 #comparison [aria-sort]{color:var(--blue)}
+
+#flow{margin-top:20px}
+#flow details{margin-top:12px}
+#stages{display:grid;gap:12px;margin:20px 0}
+#stages>div{display:grid;align-items:center;grid-template-columns:6rem 5rem 1fr 8rem;gap:14px}
+#stages strong,#stages small{text-align:right;font-variant-numeric:tabular-nums}
+#stages small{color:var(--muted);grid-column:4}
+#stages progress{width:100%;height:16px;accent-color:var(--blue)}
+#stages>div:nth-child(2) progress{accent-color:var(--purple)}
+#stages>div:last-child progress{accent-color:var(--green)}
+@media(max-width:620px){
+ #stages>div{grid-template-columns:1fr auto auto;gap:4px 10px}
+ #stages small{grid-column:3}
+ #stages progress{grid-column:1/-1;grid-row:2}
+}

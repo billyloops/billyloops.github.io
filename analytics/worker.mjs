@@ -159,7 +159,15 @@ async function handle(request, env) {
   const [width, category, group, delay] = code.split('/');
   const offset = category === 'daily' && group === 'cohort' ? returnOffsets.indexOf(delay) : -1;
   const step = category === 'games' ? delay : category === 'news' ? group : null;
-  if (step === 'return' || step === 'late') {
+  if (['seenstart','seenfinish','seenlate'].includes(step)) {
+    // One request, one atomic write. Keep the original counters for the weekly
+    // report while isolating starts and finishes with a same-day shared view.
+    const prefix = code.slice(0,-step.length);
+    const action = step === 'seenstart' ? 'start' : 'finish';
+    const offset = step === 'seenlate' ? '-1 day' : '0 days';
+    await db.prepare("INSERT INTO daily(day,code,n) VALUES(date('now',?),?,1),(date('now',?),?,1) ON CONFLICT(day,code) DO UPDATE SET n=n+1")
+      .bind(offset, prefix+action, offset, prefix+'seen'+action).run();
+  } else if (step === 'return' || step === 'late') {
     // Credit returns and midnight-spanning finishes to the original start day.
     const credited = step === 'late' ? code.slice(0,-4)+'finish' : code;
     await db.prepare("INSERT INTO daily(day,code,n) VALUES(date('now','-1 day'),?,1) ON CONFLICT(day,code) DO UPDATE SET n=n+1")

@@ -8,8 +8,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Games · Owner dashboard · Billy Loops</title>
   <link rel="icon" href="/assets/loop-icon.svg">
-  <link rel="stylesheet" href="dashboard.css?v=reports2">
-  <script type="module" src="dashboard.js?v=reports2"></script>
+  <link rel="stylesheet" href="dashboard.css?v=views1">
+  <script type="module" src="dashboard.js?v=views1"></script>
 </head>
 <body>
 <header>
@@ -50,6 +50,16 @@
     </div>
   </div>
   <div id="cards"></div>
+  <section id="flow" class="panel" hidden aria-labelledby="flowHeading">
+    <h2 id="flowHeading">From view to finish</h2>
+    <div id="stages"></div>
+    <p id="flowNote"></p>
+    <details>
+      <summary>How we count game views</summary>
+      <p>One view per opted-in browser, game and UTC day when play controls or a full mission’s launch card come into view. Starting directly also counts as a view. A single quiz answer can count as both a start and a finish.</p>
+      <p>Only starts and finishes connected to a shared view enter these rates. Earlier plays still appear in player-days. Page loads use a separate privacy setting. Screen size follows the first view. Missing requests and games in progress can affect the totals.</p>
+    </details>
+  </section>
   <nav id="jump" aria-label="Dashboard sections">
     <a href="#comparison">Games</a><a href="#screens">Screen sizes</a><a href="#learning">Daily challenges</a>
     <a href="#classroom">Classroom</a><a href="#trend">Daily trends</a>
@@ -61,6 +71,8 @@
       <label for="order">Rank games by</label>
       <select id="order">
         <option value="plays">Player-days</option>
+        <option value="views">Game views</option>
+        <option value="startRate">View to start rate</option>
         <option value="finishes">Finishes</option>
         <option value="completion">Completion rate</option>
         <option value="returns">Next-day returns</option>
@@ -70,7 +82,7 @@
     <p>Choose a game for daily results. Compare rates alongside the number of eligible player-days. Small samples can swing sharply.</p>
     <p class="hint">Scroll sideways for more stats →</p>
     <div class="scroll" role="region" aria-label="Game comparison" tabindex="0">
-      <table><thead><tr><th>Game</th><th>Player-days</th><th>Finishes</th><th>Completion</th><th>Unfinished</th><th>Returns / eligible</th><th>Return rate</th></tr></thead>
+      <table><thead><tr><th>Game</th><th>Game views</th><th>View to start</th><th>Player-days</th><th>Finishes</th><th>Completion</th><th>Unfinished</th><th>Returns / eligible</th><th>Return rate</th></tr></thead>
         <tbody id="ranking"></tbody>
       </table>
     </div>
@@ -86,7 +98,7 @@
     <div class="line"><h2>Daily breakdown</h2><button id="export">Download CSV</button></div>
     <p class="hint">Scroll sideways for return rates →</p>
     <div class="scroll" role="region" aria-label="Daily results" tabindex="0">
-      <table><thead><tr><th>Date · UTC</th><th id="dailyUnit">Players</th><th>Finishes</th><th>Completion</th><th>Unfinished</th><th>Next-day returns</th><th>Return rate</th></tr></thead>
+      <table><thead><tr><th>Date · UTC</th><th>Game views</th><th>View to start</th><th id="dailyUnit">Players</th><th>Finishes</th><th>Completion</th><th>Unfinished</th><th>Next-day returns</th><th>Return rate</th></tr></thead>
       <tbody id="rows"></tbody></table>
     </div>
   </section>

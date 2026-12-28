@@ -248,6 +248,7 @@ function startRun(kind){
  surface.hidden=false;
  controls.querySelector('[data-do="assist"]').setAttribute('aria-pressed',s.assisted);
  ready();hud();sound(s.turbo?'turbo':'tap');
+ if(missionPizza)noteChallenge('pizza','view');
  if(innerWidth<850)requestAnimationFrame(()=>document.querySelector("#scene").scrollIntoView({block:"start"}));
  if(!reduced)$('#scene').animate([{filter:'brightness(1)'},{filter:'brightness(1.35)'},{filter:'brightness(1)'}],{duration:300});
 }

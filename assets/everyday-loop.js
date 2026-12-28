@@ -1,7 +1,17 @@
+import { initFamilyBadges } from './family-badges.js?v=1';
 import { FOLLOW_KEY, followUps, followUpCase, skillFor } from './follow-ups.js?v=calendar1';
 import { findRound, roundKey, roundPath, createEvidenceCheck, showEvidence, roundQuestion, roundExplanation, revealDistance } from './rounds.js?v=calendar1';
 import { copyText } from './clipboard.js';
 import { requestPlayback, releasePlayback } from './playback.js';
+import {
+  computeCommunityTallies,
+  getActiveDepth,
+  getActiveNewsMode,
+  initDepthAndNewsControls,
+  readPollVote,
+  recordPollVote,
+} from './depth-dial.js';
+import { initRsiDeck } from './rsi-deck.js';
 
 const POSES = {
   wave: 'assets/character/friendly-wave.webp',
@@ -103,6 +113,40 @@ export function localDateISO(now = new Date()) {
 
 export function previousLocalDateISO(now = new Date()) {
   return localDateISO(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1));
+}
+
+const HOSTS = [
+  {
+    name: 'Billy', badge: 'Curious Mind',
+    photo: 'Pick A or B. What caught your eye first?',
+    claim: 'Pick one claim. How would you check it?',
+  },
+  {
+    name: 'Kaia', badge: 'Clue Detective',
+    photo: 'Check the background before you pick A or B.',
+    claim: 'Look for a detail you can disprove. Pick that claim.',
+  },
+  {
+    name: 'Kip', badge: 'Experimenter',
+    photo: 'Cover one photo, then the other. Pick A or B.',
+    claim: 'Try to prove each claim wrong. Which one fails?',
+  },
+  {
+    name: 'Lumi', badge: 'Puzzle Solver',
+    photo: 'Look for repeating shapes. Pick A or B.',
+    claim: 'Rule out the claims you can prove. What’s left?',
+  },
+  {
+    name: 'Vega', badge: 'Detail Spotter',
+    photo: 'Trace the edges with your eyes. Pick A or B.',
+    claim: 'Which claim would you rewrite to make it true?',
+  },
+];
+
+export function dailyHost(now = new Date()) {
+  // Count calendar dates, independent of DST, the year and the puzzle pack.
+  const day = Date.parse(localDateISO(now)) / 86400000;
+  return HOSTS[((day % HOSTS.length) + HOSTS.length) % HOSTS.length];
 }
 
 export function dayOfYear(now = new Date()) {
@@ -1105,6 +1149,104 @@ export function initEverydayLoop({ stats, motionAllowed, toggleSfx, sfxOn, ping,
     notify((await copyText(dailyStarterPrompt)) ? 'Starter prompt copied!' : dailyStarterPrompt);
   });
 
+  initDepthAndNewsControls({ ping });
+  initRsiDeck({ ping });
+
+  let latestDailyData = null;
+
+  function renderDailyLoopModeAndDepth() {
+    if (!latestDailyData || typeof latestDailyData !== 'object') return;
+    const data = latestDailyData;
+    const cards = data.news_cards || {};
+    const bs = cards.big_story;
+    if (!bs) return;
+
+    const depth = getActiveDepth();
+    const mode = getActiveNewsMode('split');
+    const layer = data.depth_layers?.[depth] || null;
+    const hvr = data.hype_vs_reality || null;
+
+    const ratingEl = by('dailyBigRating');
+    if (ratingEl) {
+      const rating = bs.reality_rating || 'Real & Useful';
+      ratingEl.textContent = mode === 'nohype' ? 'Zero-Hype Verified' : mode === 'buzz' ? 'Frontier Buzz' : rating;
+      ratingEl.className =
+        mode === 'buzz' || rating === 'Mostly Hype'
+          ? 'el-pill amber'
+          : rating === 'Watch & Wait'
+            ? 'el-pill amber'
+            : 'el-pill emerald';
+    }
+
+    const baseHeadline = String(layer?.headline || bs.headline || '').replace(/^Show HN:\s*/i, '').trim() || bs.headline;
+    const hEl = by('dailyBigHeadline');
+    if (hEl && baseHeadline) hEl.textContent = baseHeadline;
+
+    const activeSummary =
+      mode === 'nohype' && hvr?.the_receipt
+        ? hvr.the_receipt
+        : mode === 'buzz' && hvr?.the_buzz
+          ? hvr.the_buzz
+          : layer?.summary || bs.summary;
+
+    const sEl = by('dailyBigSummary');
+    if (sEl && activeSummary) sEl.innerHTML = annotateJargonHtml(activeSummary, jargonMap);
+
+    const activeWhy = layer?.why_care || bs.why_care;
+    const wEl = by('dailyBigWhy');
+    if (wEl && activeWhy) wEl.innerHTML = `<strong>Why care:</strong> ${escapeHtml(activeWhy)}`;
+
+    const splitWrap = by('dailyHypeSplitWrap');
+    const buzzPane = by('dailyBuzzPane');
+    const receiptPane = by('dailyReceiptPane');
+    if (splitWrap && hvr) {
+      const showBuzz = mode === 'split' || mode === 'buzz';
+      const showReceipt = mode === 'split' || mode === 'nohype';
+      splitWrap.classList.toggle('is-split', mode === 'split');
+      if (buzzPane) buzzPane.hidden = !showBuzz;
+      if (receiptPane) receiptPane.hidden = !showReceipt;
+      if (by('dailyBuzzLabel')) by('dailyBuzzLabel').textContent = String(hvr.buzz_label || 'Frontier Buzz');
+      if (by('dailyBuzzCopy')) by('dailyBuzzCopy').textContent = String(hvr.the_buzz || '');
+      if (by('dailyReceiptBadge')) by('dailyReceiptBadge').textContent = String(hvr.evidence_badge || 'Verified');
+      if (by('dailyReceiptCopy')) by('dailyReceiptCopy').textContent = String(hvr.the_receipt || '');
+    }
+
+    const pollWrap = by('dailyHypePoll');
+    const voteStatus = by('hypeVoteStatus');
+    const realBtn = by('hypeVoteRealBtn');
+    const overBtn = by('hypeVoteOverBtn');
+    if (pollWrap && hvr?.poll_id) {
+      const userVote = readPollVote(hvr.poll_id);
+      const { realPct, hypePct } = computeCommunityTallies(hvr.hype_score, userVote);
+      if (voteStatus) {
+        voteStatus.textContent =
+          `Community Call: ${realPct}% Real Leap · ${hypePct}% Overhyped` + (userVote ? ' (Voted)' : '');
+      }
+      if (realBtn) realBtn.setAttribute('aria-pressed', String(userVote === 'real'));
+      if (overBtn) overBtn.setAttribute('aria-pressed', String(userVote === 'hype'));
+    }
+
+    wireJargonChips(by('panel-news'));
+  }
+
+  function handleDailyPollVote(choice) {
+    const pollId = latestDailyData?.hype_vs_reality?.poll_id || 'default-daily-poll';
+    recordPollVote(pollId, choice);
+    ping?.(2);
+    renderDailyLoopModeAndDepth();
+  }
+
+  by('hypeVoteRealBtn')?.addEventListener('click', () => handleDailyPollVote('real'));
+  by('hypeVoteOverBtn')?.addEventListener('click', () => handleDailyPollVote('hype'));
+  globalThis.window?.addEventListener('billyloops:depthchange', () => {
+    renderDailyLoopModeAndDepth();
+    renderFrontierModels();
+  });
+  globalThis.window?.addEventListener('billyloops:newsmode', () => {
+    renderDailyLoopModeAndDepth();
+    renderFrontierModels();
+  });
+
   async function loadDailyLoop() {
     try {
       const res = await fetch('assets/daily_loop.json', { cache: 'no-cache' });
@@ -1144,28 +1286,10 @@ export function initEverydayLoop({ stats, motionAllowed, toggleSfx, sfxOn, ping,
         }
       }
 
+      latestDailyData = data;
       const cards = data.news_cards || {};
       if (cards.big_story) {
         const bs = cards.big_story;
-        const ratingEl = by('dailyBigRating');
-        if (ratingEl) {
-          const rating = bs.reality_rating || 'Real & Useful';
-          ratingEl.textContent = rating;
-          ratingEl.className =
-            rating === 'Mostly Hype'
-              ? 'el-pill rose'
-              : rating === 'Watch & Wait'
-                ? 'el-pill amber'
-                : 'el-pill emerald';
-        }
-        const hEl = by('dailyBigHeadline');
-        if (hEl && bs.headline) {
-          hEl.textContent = String(bs.headline).replace(/^Show HN:\s*/i, '').trim() || bs.headline;
-        }
-        const sEl = by('dailyBigSummary');
-        if (sEl && bs.summary) sEl.innerHTML = annotateJargonHtml(bs.summary, jargonMap);
-        const wEl = by('dailyBigWhy');
-        if (wEl && bs.why_care) wEl.innerHTML = `<strong>Why care:</strong> ${escapeHtml(bs.why_care)}`;
         const srcEl = by('dailyBigSource');
         if (srcEl) {
           const rawUrl = typeof bs.source_url === 'string' ? bs.source_url.trim() : '';
@@ -1177,6 +1301,7 @@ export function initEverydayLoop({ stats, motionAllowed, toggleSfx, sfxOn, ping,
             srcEl.hidden = true;
           }
         }
+        renderDailyLoopModeAndDepth();
       }
 
       if (cards.try_today) {
@@ -1449,6 +1574,15 @@ export function initEverydayLoop({ stats, motionAllowed, toggleSfx, sfxOn, ping,
       const targetAttrs = isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
       const dateStr = formatShortDate(item.published_date);
       const sourceLabel = item.source_label || item.lab || 'Official source';
+      const depth = getActiveDepth();
+      const mode = getActiveNewsMode('split');
+      const whyText = item.depth?.[depth] || item.why_it_matters || '';
+      const modeCallout =
+        mode === 'buzz' && item.hype_claim
+          ? `🔥 Buzz: ${item.hype_claim}`
+          : mode === 'nohype' && item.verified_receipt
+            ? `🧊 Receipt: ${item.verified_receipt}`
+            : '';
 
       card.innerHTML =
         `<header>` +
@@ -1464,7 +1598,8 @@ export function initEverydayLoop({ stats, motionAllowed, toggleSfx, sfxOn, ping,
         `<h3><a class="card-link" href="${escapeHtml(href)}"${targetAttrs}>${escapeHtml(item.headline || '')}</a></h3>` +
         `<div class="el-fm-body">` +
         `<p class="el-fm-summary">${escapeHtml(item.summary || '')}</p>` +
-        `<p class="el-fm-why">${escapeHtml(item.why_it_matters || '')}</p>` +
+        `<p class="el-fm-why">${escapeHtml(whyText)}</p>` +
+        (modeCallout ? `<p class="el-fm-receipt-note">${escapeHtml(modeCallout)}</p>` : '') +
         `</div>` +
         `<div class="el-fm-foot">` +
         `<span class="el-fm-meta">${escapeHtml(sourceLabel)} · ${escapeHtml(dateStr)}</span>` +
@@ -1870,6 +2005,25 @@ export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose
   const pageMode = document.body.dataset.game;
   let practice = false;
   let pinned = false;
+  const badges = initFamilyBadges(HOSTS);
+  let host = null;
+
+  function setHost(now) {
+    const link = by('dailyHost');
+    if (!link) return;
+    host = dailyMode && !practice ? dailyHost(now) : null;
+    badges?.setHost(host);
+    link.hidden = !host;
+    const game = by('daily-challenge');
+    if (!host) {
+      delete game.dataset.host;
+      return;
+    }
+    const id = host.name.toLowerCase();
+    game.dataset.host = id;
+    link.href = '/family/#' + id;
+    by('hostName').textContent = host.name;
+  }
 
   function renderStreak() {
     const count = effectiveStreakCount(streakState);
@@ -1898,6 +2052,8 @@ export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose
       const left = 7 - (streakState.count % 7);
       hint.textContent = left === 7 ? 'Weekly medal earned! Come back tomorrow.' :
         `Done for today! ${left} more ${left === 1 ? 'day' : 'days'} to your next medal.`;
+    } else if (host) {
+      hint.textContent = engineReal.hidden ? host.claim : host.photo;
     } else {
       hint.textContent = engineReal.hidden ? 'Pick one of four claims to see why.' : 'Choose A or B to see why.';
     }
@@ -2032,7 +2188,10 @@ export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose
       });
       const photo = next.defaultMode === 'real_or_ai';
       const title = (photo ? next.realChallenge : next.hallChallenge)?.title;
-      if (title) by('tomorrowTitle').textContent = (photo ? 'Real or AI? · ' : 'Hallucination Hunter · ') + title;
+      if (title) {
+        const game = photo ? 'Real or AI?' : 'Hallucination Hunter';
+        by('tomorrowTitle').textContent = game + (host ? ' with ' + dailyHost(midnight).name : '') + ' · ' + title;
+      }
       try { reviews = followUps(window.localStorage, renderedDay); } catch {}
     }
     loadReview();
@@ -2106,18 +2265,21 @@ export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose
     const box = photo ? realOrAiResult : hallResultEl;
     const heading = box.id + 'Title', detail = box.id + 'Detail';
     const pose = result.correct ? POSES.excited : POSES.curious;
+    const portrait = host ? '<span class="host-face" aria-hidden="true"></span>' :
+      '<img src="' + pose + '" alt="" width="52" height="52">';
+    const tipLabel = host ? '<strong>' + escapeHtml(host.name) + '’s tip</strong> ' : '';
     const reply = (result.correct ? 'Correct! ' : '') + 'You picked ' + result.pick + '.';
     const quote = result.statement ? '<p class="answer-quote">“' + escapeHtml(result.statement) + '”</p>' : '';
     box.innerHTML =
       '<div class="answer-head"><div>' +
         '<p class="answer-kicker" id="' + box.id + 'Complete">Round complete</p>' +
         '<h2 id="' + heading + '">' + escapeHtml(result.verdict) + '</h2>' +
-      '</div><img src="' + pose + '" alt="" width="52" height="52"></div>' +
+      '</div>' + portrait + '</div>' +
       '<div id="' + detail + '">' +
         '<p class="answer-pick">' + escapeHtml(reply) + '</p>' + quote +
         '<p class="answer-why"><strong>' + (photo ? 'How we know' : 'Why') + '</strong> ' +
         escapeHtml(result.reason) + '</p>' +
-        '<p class="answer-tip">' + escapeHtml(result.tip) + '</p>' +
+        '<p class="answer-tip">' + tipLabel + escapeHtml(result.tip) + '</p>' +
       '</div>';
     box.dataset.outcome = result.correct ? 'correct' : 'miss';
     box.setAttribute('role','region');
@@ -2129,10 +2291,12 @@ export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose
     showEvidence(evidence, round, (feedback, answer, source) => {
       if (refreshCalendar()) return;
       note(game, answer.first ? 'check' : 'retry', answer.right === true, attempt);
+      badges?.check(evidence, feedback, answer);
       if (answer.hint && reviews?.remember(skillFor(source))) showNextRound();
       feedback.focus({preventScroll:true});
       bringIntoView(feedback, false, evidence);
     });
+    badges?.offer(evidence);
     bumpStreak();
     showNextRound();
     updateQuestion();
@@ -2147,6 +2311,7 @@ export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose
 
   function note(game, step, result, attempt) {
     if (dailyMode && !practice && !document.hidden) {
+      if (step === 'view') stats?.gameView?.(game);
       stats?.noteDaily(game, step, renderedDay, result, attempt);
       // A single answer plays and finishes these one-question games.
       if (step === 'finish') {
@@ -2523,6 +2688,7 @@ export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose
       by('modeRealOrAiBtn').parentElement.hidden = pinned;
     }
     dailyMode = realChallenge || hallChallenge ? defaultMode : null;
+    setHost(now);
     prepareNextRound(midnight);
     const quiz = dailyMode ? hallChallenge : {
       type: 'hallucination_hunter',
@@ -2551,6 +2717,7 @@ export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose
 export function initScam({stats, ping, setBillyPose = () => {}, notify = () => {}} = {}) {
   const by = id => document.getElementById(id);
   // --- TAB 4: SAFETY WATCH SCAM INSPECTOR ---
+  stats?.watchGame?.('scam', document.querySelector('.el-scam-email'));
   const foundScams = new Set();
   const scamFoundCount = by('scamFoundCount');
   const scamDetailBox = by('scamDetailBox');

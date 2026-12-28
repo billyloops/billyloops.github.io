@@ -1,4 +1,4 @@
-// Only a real play and a validated victory are eligible. Nothing from the prompt or save is passed.
+// Only challenge views, real plays and validated victories. No prompt or save data.
 const ids={star:'studioStar',pizza:'studioPizza',reef:'studioReef'}
 export function challengeStats(load){
  let pending
@@ -7,13 +7,13 @@ export function challengeStats(load){
   if(!Object.hasOwn(ids,id))return
   if(step==='start'){
    running.add(id)
-  }else if(step!=='finish'||!running.delete(id))return
+  }else if(step!=='view'&&(step!=='finish'||!running.delete(id)))return
   pending??=Promise.resolve().then(load)
-  pending.then(stats=>stats?.noteGame(ids[id],step)).catch(()=>{})
+  pending.then(stats=>step==='view'?stats?.gameView(ids[id]):stats?.noteGame(ids[id],step)).catch(()=>{})
  }
 }
 export const noteChallenge=challengeStats(async()=>{
  if(globalThis.location?.origin!=='https://billyloops.com')return
- const {counter}=await import('/assets/engagement.js?v=studio1228')
+ const {counter}=await import('/assets/engagement.js?v=views1')
  return counter(window,undefined,{autoVisit:false})
 })
