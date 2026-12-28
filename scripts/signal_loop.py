@@ -767,6 +767,8 @@ def build_llms_txt(signal: dict, pulse: dict | None = None) -> str:
 
 ## Quick experiments
 - [Explore all Interactive AI Labs](https://billyloops.com/labs/).
+- [Glass-Box Agent & Prompt Surgery Lab](https://billyloops.com/agent-lab/) — Trace 6 agent steps and toggle 5 surgical guardrails against prompt injection and context rot.
+- [24h Builder Pulse & Frontier Signal Hub](https://billyloops.com/pulse/) — Searchable archive of daily AI papers, MCP tools, and open-weight releases with 3-Depth Story Toggles.
 - [Try the swarm challenge](https://billyloops.com/#challenge=swarm-v1.0.46). Change spacing and see how many bots cross the gap in four seconds. Saved results stay in this browser.
 
 ## Interactive AI Labs (Zero-Dependency Browser Experiments)
