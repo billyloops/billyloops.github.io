@@ -1,8 +1,8 @@
-import { initEngagement } from './engagement.js?v=insights1';
+import { initEngagement } from './engagement.js?v=views1';
 import { initMissions, readMission } from './missions.js?v=trial1';
 import { initStudio } from './studio.js?v=perf1';
-import { initEverydayLoop } from './everyday-loop.js?v=badges1';
-import { initTrustTrail } from './trust-trail.js?v=1';
+import { initEverydayLoop } from './everyday-loop.js?v=views1';
+import { initTrustTrail } from './trust-trail.js?v=views1';
 import { initFeaturedGame } from './featured-game.js?v=1';
 import { ensureStyles } from './lazy-css.js?v=perf1';
 
@@ -58,6 +58,9 @@ function updateMotionUI() {
 }
 
 const stats = initEngagement();
+for (const card of document.querySelectorAll('[data-mission][href^="#mission="]')) {
+  stats.watchGame(card.dataset.mission, card);
+}
 function openStats() {
   by('prefs').close();
   lab?.close(false);
@@ -120,7 +123,7 @@ function ensurePulse() {
   if (!pulsePromise) {
     pulsePromise = Promise.all([
       ensureStyles(['assets/ai-pulse.css?v=covers1', 'assets/pulse-archive.css?v=edition1']),
-      import('./ai-pulse.js?v=covers1'),
+      import('./ai-pulse.js?v=views1'),
     ])
       .then(([, { initPulse }]) => {
         pulse = initPulse({

@@ -2311,6 +2311,7 @@ export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose
 
   function note(game, step, result, attempt) {
     if (dailyMode && !practice && !document.hidden) {
+      if (step === 'view') stats?.gameView?.(game);
       stats?.noteDaily(game, step, renderedDay, result, attempt);
       // A single answer plays and finishes these one-question games.
       if (step === 'finish') {
@@ -2716,6 +2717,7 @@ export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose
 export function initScam({stats, ping, setBillyPose = () => {}, notify = () => {}} = {}) {
   const by = id => document.getElementById(id);
   // --- TAB 4: SAFETY WATCH SCAM INSPECTOR ---
+  stats?.watchGame?.('scam', document.querySelector('.el-scam-email'));
   const foundScams = new Set();
   const scamFoundCount = by('scamFoundCount');
   const scamDetailBox = by('scamDetailBox');

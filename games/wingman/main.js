@@ -25,7 +25,7 @@ import {
   getNearestObstacle,
   getRaceResult,
 } from './course.js?v=6';
-import {counter} from '../../assets/engagement.js?v=games1';
+import {counter} from '../../assets/engagement.js?v=views1';
 import { WingmanWorld3D } from './world3d.js?v=7';
 import { WingmanAudio } from './audio.js?v=6';
 
@@ -762,6 +762,7 @@ window.addEventListener('resize', onResize);
 onResize();
 
 // Wire initial Title screen button
+stats.watchGame('wingman', $('primaryBtn'));
 $('primaryBtn').onclick = () => {
   audio.unlock();
   startStage('teach');

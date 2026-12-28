@@ -184,6 +184,7 @@ function overlay(title,body,cta){
 function start(){
  $('board').textContent='View challenges ›'
  audio.stop();audio.silence();$('arena').className=maps[r.world]
+ if(quest==='star')noteChallenge('star','view')
  shield=r.power===1;mode='ready';score=elapsed=immune=clock=0;hearts=3;fx=[];items=[];keys.clear();drag=null
  player={x:107,y:265,tx:107,ty:265,dx:1,dy:-1}
  items.push({type:'star',x:211,y:201,phase:0,dx:10,dy:-7})
@@ -427,7 +428,9 @@ function addPearl(){
  sea.loot.push(q)
 }
 function beginDive(){
- mode='idle';page(5);seaMode='ready';finger=null;reefKeys.clear()
+ mode='idle';page(5);
+ if(quest==='reef')noteChallenge('reef','view')
+ seaMode='ready';finger=null;reefKeys.clear()
  sea={x:91,y:250,tx:91,ty:250,dir:1,t:0,hp:3,held:0,grace:0,loot:[{x:195,y:202}],hazards:[]}
  while(sea.loot.length<Math.min(4,diveRules.goal))addPearl()
  if(diveRules.jelly)for(let i=0;i<2+diveRules.flow;i++)sea.hazards.push({x:0,y:0,i})

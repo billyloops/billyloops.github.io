@@ -1,6 +1,6 @@
-import { newsTracker } from './news-stats.js?v=games1';
+import { newsTracker } from './news-stats.js?v=views1';
 import { dailyTracker } from './daily-stats.js?v=insights1';
-import { games, missions, encode, validCode, shareableCode } from './engagement-schema.js?v=studio1228';
+import { games, missions, encode, validCode, shareableCode } from './engagement-schema.js?v=views1';
 
 // Keep blank for a local-only build. Only the operator can configure a collector.
 const COLLECTOR = globalThis.location?.origin === 'https://billyloops.com'
@@ -105,7 +105,11 @@ export function counter(env, url = COLLECTOR, { autoVisit = true } = {}) {
     }
     if (code) events.push(code);
     current.last = minute;
-    for (const key of events) counts[key] = Math.min(MAX_COUNT, (counts[key] || 0) + 1);
+    for (const event of events) {
+      // Keep local totals compatible with earlier starts and midnight finishes.
+      const key = event.replace(/\/seen(start|finish|late)$/, '/$1');
+      counts[key] = Math.min(MAX_COUNT, (counts[key] || 0) + 1);
+    }
     memory = current;
     if (!temporary) write(DATA, JSON.stringify(current));
     if (setting !== 'share' || temporary || !contribute) return;
@@ -136,6 +140,31 @@ export function counter(env, url = COLLECTOR, { autoVisit = true } = {}) {
     if (step === 'start') started.set(id, tracker(id).note(step));
     if (step === 'finish') tracker(id).note(step, started.get(id));
   }
+  function gameView(id) {
+    if (typeof id !== 'string' || !Object.hasOwn(games,id) ||
+        env.document?.visibilityState !== 'visible' || mode() !== 'share') return;
+    (id === 'news' ? news : tracker(id)).note('view');
+  }
+  // Observe the actual controls or launch card, never the hosting page.
+  function watchGame(id, element) {
+    if (!element || !env.IntersectionObserver) return;
+    try {
+      const observer = new env.IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting || entry.intersectionRatio < 0.25) continue;
+          if (env.document.visibilityState === 'visible') gameView(id);
+        }
+      }, {threshold:0.25});
+      observer.observe(element);
+      // Recheck controls that were already visible when a background tab opens.
+      env.document.addEventListener('visibilitychange', () => {
+        if (!env.document.hidden) {
+          observer.unobserve(element);
+          observer.observe(element);
+        }
+      });
+    } catch { /* A failed measurement must not prevent play. */ }
+  }
   if (autoVisit) record();
   return {
     learningEnabled,
@@ -148,7 +177,7 @@ export function counter(env, url = COLLECTOR, { autoVisit = true } = {}) {
       const code = encode(layout(), 'resources', type);
       if (code && learningEnabled()) send(code);
     },
-    noteGame,
+    noteGame, gameView, watchGame,
     noteNews: news.note,
     noteDaily: daily.note,
     weekly: daily.weekly,
@@ -229,7 +258,7 @@ export function initEngagement({localOnly=false, autoVisit=true}={}) {
       }
     },
     async open(section, dailyContext) {
-      const { openStats } = await import('./engagement-view.js?v=insights1');
+      const { openStats } = await import('./engagement-view.js?v=views1');
       openStats(counts, section, dailyContext);
     },
   };
