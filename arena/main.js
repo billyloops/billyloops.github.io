@@ -8,6 +8,7 @@ import {
   tallyVotes,
   explainArenaByDepth,
 } from './arena-engine.js';
+import { counter } from '../assets/engagement.js?v=games32';
 import { awardPassportBadge } from '../assets/passport-store.js';
 
 const DEPTH_KEY = 'billyloops.depth.v1';
@@ -131,10 +132,17 @@ function renderTally() {
       .join('') + (t.ties > 0 ? `<span class="ar-leader-chip">🤝 ${t.ties} tie${t.ties === 1 ? '' : 's'}</span>` : '');
 }
 
+const stats = counter(window, undefined, { autoVisit: false });
+stats.watchGame('arena', document.querySelector('.ar-vote-bar'));
+
 function castVote(choice) {
   const { round, sideA, sideB } = buildBlindMatchup(currentRoundId, sessionSeed);
   const resolved = choice === 'A' ? sideA.modelName : choice === 'B' ? sideB.modelName : 'tie';
+  if (votes[round.id]) return;
   votes[round.id] = resolved;
+  // Restoring previous votes only renders the scorecard. Never send choices.
+  stats.noteGame('arena', 'start');
+  if (ARENA_ROUNDS.every(r => votes[r.id])) stats.noteGame('arena', 'finish');
   try { localStorage.setItem(VOTES_KEY, JSON.stringify(votes)); } catch {}
   awardPassportBadge('blind-judge');
   renderMatchup();

@@ -61,26 +61,26 @@ test('only visible opted-in play controls count, once per game, and view-only da
   assert.equal(events().length,4);
 });
 
-test('Alignment Protocol and Prompt X-Ray earn separate player-days and same-game returns', t=>{
+test('Standalone games earn separate player-days and same-game returns', t=>{
   t.mock.timers.enable({apis:['Date'],now:Date.parse('2027-01-01')});
   const {stats,events}=client();
   const play=id=>{
     stats.noteGame(id,'start');
     stats.noteGame(id,'finish');
   };
-  play('alignment');
-  play('xray');
+  const ids = ['alignment','xray','echoTide','agentLab','arena'];
+  ids.forEach(play);
   assert.deepEqual(events(),[]);
   stats.setMode('share');
-  for (const id of ['alignment','xray']) {
+  for (const id of ids) {
     play(id);
     play(id);
   }
   t.mock.timers.tick(day);
   play('xray');
   assert.deepEqual(events().filter(e=>e.endsWith('/return')),['compact/games/xray/return']);
-  play('alignment');
-  for (const id of ['alignment','xray']) {
+  ids.forEach(play);
+  for (const id of ids) {
     const prefix='compact/games/'+id+'/';
     assert.deepEqual(events().filter(e=>e.startsWith(prefix)).map(e=>e.slice(prefix.length)),
       ['view','seenstart','seenfinish','view','seenstart','return','seenfinish']);
@@ -136,7 +136,11 @@ test('all game views, starts and finishes preserve original totals and share one
   assert.equal(gameFlow(widths(data.days,'wide'),'news').startRate,null);
   assert.equal(gameFlow(data.days,'all').views,Object.keys(games).length+1);
   assert.match(gamesCSV(data.days,'news'),/Play the News,2027-01-02,5,1,20,.*1,1,1,100,100/);
-  for (const [id, name] of [['alignment','Alignment Protocol'], ['xray','Prompt X-Ray']]) {
+  for (const [id, name] of [
+    ['alignment','Alignment Protocol'], ['xray','Prompt X-Ray'],
+    ['echoTide','Echo Tide: Abyssal Swarm 3D'], ['agentLab','Glass-Box AI Agent Lab'],
+    ['arena','Blind Frontier Model Arena'],
+  ]) {
     assert.equal(games[id],name);
     assert.ok(gamesCSV(data.days,id).includes(name+',2027-01-02,1,1,100,'));
     assert.ok(!shareableCode('wide/games/'+id+'/start/private'));

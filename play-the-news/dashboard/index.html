@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src https://billyloops-counts.billy-loops.workers.dev; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self' https://billyloops-counts.billy-loops.workers.dev; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Games · Owner dashboard · Billy Loops</title>
   <link rel="icon" href="/assets/loop-icon.svg">
-  <link rel="stylesheet" href="dashboard.css?v=views1">
-  <script type="module" src="dashboard.js?v=games29"></script>
+  <link rel="stylesheet" href="dashboard.css?v=games32">
+  <script type="module" src="dashboard.js?v=games32"></script>
 </head>
 <body>
 <header>
@@ -49,6 +49,7 @@
       <button id="refresh">Refresh</button>
     </div>
   </div>
+  <div id="coverage" role="status" hidden></div>
   <div id="cards"></div>
   <section id="flow" class="panel" hidden aria-labelledby="flowHeading">
     <h2 id="flowHeading">From view to finish</h2>
@@ -80,7 +81,10 @@
       </select>
     </div>
     <details>
-      <summary>How do Alignment Protocol and Prompt X-Ray count a finish?</summary>
+      <summary>What counts as a play and a finish?</summary>
+      <p><strong>Echo Tide</strong> starts with a sonar ping, steering input or change to swarm rules. Rescuing every survivor in that mission counts as a finish. Watching the automatic rescue alone does not count.</p>
+      <p><strong>Glass-Box AI Agent Lab</strong> starts when someone changes a guardrail, applies a recommended fix or runs a trace. Patching all three missions counts as a finish.</p>
+      <p><strong>Blind Frontier Model Arena</strong> starts with a vote and finishes when all three matchups have a vote. Ties count. Vote choices stay in the browser.</p>
       <p>Alignment Protocol starts when someone changes a reward or guard, trains Kip or uses Auto-Align. A finish means their training produced an aligned policy, including with Auto-Align.</p>
       <p>Prompt X-Ray starts with a nonempty edit, a sample selection or a retrieval experiment. Copying an upgrade, exporting a card or getting a match in the retrieval lab counts as a finish. A direct copy or export also starts a play. Both modes count as one game. Prompts, questions and notes stay in the browser.</p>
     </details>

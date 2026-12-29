@@ -26,7 +26,15 @@ For Alignment Protocol (`alignment`), a reward or guard change, Train or Auto-Al
 
 Prompt X-Ray and the retrieval lab share `xray`. Editing a nonempty prompt, selecting a sample or experimenting with retrieval starts play. Copying an upgrade successfully, exporting a card or getting a retrieval match finishes it. A direct copy or export with a nonempty sample also qualifies as a start. The counter receives only the game ID and action. Keep prompts, notes, questions, analysis and retrieved content local.
 
-When adding a game, update the private weekly reader’s name map and verify the weekly totals against synthetic data before releasing the site. The weekly reader uses the original start, finish and return counters.
+Echo Tide (`echoTide`) counts intentional steering, manual sonar or a rule change, then a rescue of all survivors on that run. Keep historical `echo/launch` clicks separate. Agent Lab (`agentLab`) starts with a guardrail change, recommended fix or trace and finishes when all three missions are patched. Arena (`arena`) counts the first vote and the vote that completes all matchups. Votes, settings and saved progress stay local. Restoring progress cannot create a play.
+
+### Checking coverage
+
+1. Register new titles in `assets/engagement-schema.js` and their paths in `assets/game-coverage.js`. Use a separate ID per independently ranked mode. Add a reviewed exception for an intentional non-game page. Weekly Family Game Night must remain tracker-free.
+2. Connect the shared opt-in counter to visible controls, intentional play and completion. Run `node scripts/check-game-tracking.mjs` and the Node and Python test suites. The source check looks for unreviewed pages, unknown IDs and missing controller wiring. New standalone games use a local `main.js` by default. For a shared adapter, declare the entry point and test the game events. A static check cannot prove that a player can reach a finish.
+3. The existing hourly Signal Loop runs the coverage test through Python discovery. It emits GitHub warnings and a run summary for coverage gaps without interrupting news publishing. Locally the test fails on a gap.
+4. Bundle the private weekly reader and collector from the same revision before publishing the site. The weekly reader uses the shared game registry and original start, finish and return counters. Verify both with synthetic data and compare the deployed game counts. Keep reader configuration and credentials outside Git.
+5. Dashboard refreshes and the private weekly report check the public homepage, games directory and sitemap. The check lists routes for review, including new non-game pages, and reports unavailable listings separately. It sends no credentials or visitor events. Zero plays alone never trigger a warning.
 
 ### Reading the dashboard
 
