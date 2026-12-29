@@ -167,11 +167,16 @@ jobs:
           if [ -d assets/pulse-thumbs ]; then
             git add -A assets/pulse-thumbs
           fi
+          for extra in assets/rsi_telemetry.json assets/multimedia_digest.json assets/daily_reel_poster.svg assets/news_game_seed.json; do
+            if [ -f "$extra" ]; then
+              git add "$extra"
+            fi
+          done
           if git diff --cached --quiet; then
             echo "No changes to commit."
             exit 0
           fi
           git commit -m "chore(loop): refresh AI signal, frontier models, 24h pulse and media"
-          git pull --rebase origin main
+          git pull --rebase --autostash origin main
           git push origin main
           gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
