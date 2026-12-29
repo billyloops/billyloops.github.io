@@ -7,13 +7,14 @@ import {
   EchoSwarmWorld,
   explainEchoByDepth,
 } from './swarm-sim.js';
-import { EchoOceanRenderer3D } from './ocean3d.js';
+import { EchoOceanRenderer3D } from './ocean3d.js?v=feel1';
 import { EchoAudioEngine } from './audio.js';
 import { counter, bindPlayStats } from '../../assets/engagement.js?v=stats34';
-import { awardPassportBadge } from '../../assets/passport-store.js';
+import { missionFeedback } from '../arcade-feedback.js?v=feel1';
 
 const DEPTH_KEY = 'billyloops.depth.v1';
 const $ = (id) => document.getElementById(id);
+const feedback = missionFeedback('abyssal-commander');
 
 const params = new URLSearchParams(window.location.search);
 const initMission = getEchoMission(params.get('mission') || 'whiteout').id;
@@ -92,8 +93,32 @@ stats.watchGame('echoTide', $('sonarPingBtn'));
 // The swarm can finish an entire mission on its own. Require player input
 // in this run, even if a previous run already started on the same UTC day.
 let activeRescue = false;
+let launched = false;
+let preview = false;
+let pingedInBlackout = false;
+let autoPingTimer = 0;
+let lastPing = -1;
+
+function prepareRescue(demo = false) {
+  activeRescue = false;
+  launched = demo;
+  preview = demo;
+  pingedInBlackout = false;
+  autoPingTimer = 0;
+  lastPing = -1;
+  keys.clear();
+  $('etToast').hidden = true;
+  $('demoBtn').textContent = preview ? 'Take command' : 'Watch demo';
+  if (preview) {
+    world.triggerSonarPing();
+    feedback.update('Autopilot preview', 'Watch the gold escorts guide rafts home. Take command to try a rescue.');
+  } else {
+    feedback.update('Bring the rafts home', 'Ping during a radio blackout and finish under blackout. Gold rings mark an escort. Green rafts are in tow.');
+  }
+}
+
 function startRescue() {
-  if (activeRescue || world.finished) return;
+  if (activeRescue || world.finished || !launched || preview) return;
   activeRescue = true;
   stats.noteGame('echoTide', 'start');
 }
@@ -110,7 +135,7 @@ function loadMission(id) {
     if (active) $('etStage').setAttribute('aria-labelledby', t.id);
   });
   syncControls();
-  world.triggerSonarPing();
+  prepareRescue();
 }
 
 function setXray(on) {
@@ -153,6 +178,11 @@ for (const [id, outId, key] of [
 $('blackoutSwitch').addEventListener('change', (e) => {
   startRescue();
   world.setRules({ radioBlackout: e.target.checked });
+  if (!e.target.checked) pingedInBlackout = false;
+  if (!preview && !world.finished) {
+    feedback.update(e.target.checked ? 'Blackout restored' : 'Satellite assistance', e.target.checked
+      ? 'Ping to coordinate a local rescue.' : 'Practice with satellite guidance, or restore blackout and ping for the stamp.');
+  }
   $('commsBadge').textContent = e.target.checked ? '📡 Local Mesh Only' : '🛰️ Global Satellite ON';
 });
 
@@ -163,8 +193,19 @@ $('autopilotSwitch').addEventListener('change', (e) => {
 
 $('sonarPingBtn').addEventListener('click', () => {
   audio.ensureContext();
+  if (world.finished || preview) {
+    world.reset();
+    setFamilyPick($('missionBriefText').parentElement, null);
+    prepareRescue();
+  }
+  if (world.time - lastPing < 0.35) return;
+  lastPing = world.time;
+  launched = true;
   startRescue();
-  awardPassportBadge('abyssal-commander');
+  pingedInBlackout = world.rules.radioBlackout;
+  feedback.update('Sonar sent', world.rules.radioBlackout
+    ? 'Watch the wave reach the rafts. Keep blackout on as escorts return.'
+    : 'Satellite practice. Restore blackout and ping for the stamp.');
   const p = world.triggerSonarPing();
   audio.handleEvent({ type: 'sonar_ping', x: p.x, y: 0.5, z: p.z });
 });
@@ -180,7 +221,15 @@ $('restartBtn').addEventListener('click', () => {
   activeRescue = false;
   world.reset();
   setFamilyPick($('missionBriefText').parentElement, null);
-  world.triggerSonarPing();
+  prepareRescue();
+});
+
+$('demoBtn').addEventListener('click', () => {
+  const demo = !preview;
+  world.setMission(world.mission.id);
+  setFamilyPick($('missionBriefText').parentElement, null);
+  syncControls();
+  prepareRescue(demo);
 });
 
 $('xrayBtn').addEventListener('click', () => {
@@ -212,24 +261,35 @@ document.querySelectorAll('.et-depth-btn').forEach((btn) => {
   });
 });
 
-// Keyboard steering + Space Sonar + Tab X-Ray
+// Pointer capture keeps the virtual helm responsive if a thumb slides off.
+for (const button of document.querySelectorAll('[data-steer]')) {
+  const key = button.dataset.steer;
+  button.addEventListener('pointerdown', e => {
+    button.setPointerCapture(e.pointerId);
+    keys.add(key);
+  });
+  button.addEventListener('lostpointercapture', () => keys.delete(key));
+  button.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') keys.add(key);
+  });
+  button.addEventListener('keyup', () => keys.delete(key));
+  button.addEventListener('blur', () => keys.delete(key));
+}
+window.addEventListener('blur', () => keys.clear());
+
+// Keyboard steering and Space sonar
 window.addEventListener('keydown', (e) => {
   if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'KeyW', 'KeyA', 'KeyS', 'KeyD'].includes(e.code)) {
     // Arrow keys on tabs and sliders also change controls.
     if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey ||
         (e.code.startsWith('Arrow') && e.target?.matches?.('input, [role="tab"]'))) return;
+    e.preventDefault();
     if (!e.repeat) startRescue();
     keys.add(e.code);
   }
   if (e.code === 'Space' && (!document.activeElement || document.activeElement === document.body || document.activeElement === $('etCanvas'))) {
     e.preventDefault();
-    $('sonarPingBtn').click();
-  }
-  if (e.key === 'Tab' && !e.altKey && !e.ctrlKey && !e.metaKey) {
-    if (!document.activeElement || document.activeElement === document.body || document.activeElement === $('etCanvas')) {
-      e.preventDefault();
-      setXray(!xrayActive);
-    }
+    if (!e.repeat) $('sonarPingBtn').click();
   }
 });
 window.addEventListener('keyup', (e) => keys.delete(e.code));
@@ -303,7 +363,6 @@ loadMission(initMission);
 if (xrayActive) setXray(true);
 
 let lastMs = performance.now();
-let autoPingTimer = 0;
 
 function tick(now) {
   const rawDt = Math.min(0.05, Math.max(0.001, (now - lastMs) / 1000));
@@ -311,22 +370,33 @@ function tick(now) {
 
   const ix = (keys.has('KeyD') || keys.has('ArrowRight') ? 1 : 0) - (keys.has('KeyA') || keys.has('ArrowLeft') ? 1 : 0);
   const iz = (keys.has('KeyS') || keys.has('ArrowDown') ? 1 : 0) - (keys.has('KeyW') || keys.has('ArrowUp') ? 1 : 0);
-  world.setPlayerInput(ix, iz);
+  world.setPlayerInput(preview ? 0 : ix, preview ? 0 : iz);
 
   const simDt = rawDt * (xrayActive ? 0.25 : 1.0);
-  const events = world.step(simDt);
+  const events = launched && !world.finished ? world.step(simDt) : [];
   for (const ev of events) {
     audio.handleEvent(ev);
     if (ev.type === 'mission_complete') {
-      if (activeRescue) stats.noteGame('echoTide', 'finish');
+      const count = world.survivors.length;
+      if (activeRescue) {
+        stats.noteGame('echoTide', 'finish');
+        setFamilyPick($('missionBriefText').parentElement, 'echo');
+      }
+      if (activeRescue && pingedInBlackout && world.rules.radioBlackout) {
+        feedback.finish('All aboard', `${count} rescued under blackout in ${world.time.toFixed(1)} seconds. Try the next storm.`);
+      } else {
+        feedback.update(preview ? 'Demo complete' : 'Assisted rescue', `${count} safe. Reset and ping under blackout to earn the stamp.`);
+      }
       activeRescue = false;
-      setFamilyPick($('missionBriefText').parentElement, 'echo');
-      showToast(`All ${world.survivors.length} survivors safely aboard the Icebreaker!`);
+    } else if (ev.type === 'survivor_pickup' && !preview) {
+      feedback.update(`Raft ${ev.id + 1} in tow`, 'Follow the gold escort to the icebreaker. The crew counts each safe arrival.');
+    } else if (ev.type === 'survivor_rescued' && !preview) {
+      feedback.update(`Raft ${ev.id + 1} aboard`, 'Look for the remaining amber flares.');
     }
   }
 
   // Periodic automatic sonar sweep every 4.2s in Trench autopilot so hidden rafts light up smoothly
-  autoPingTimer += simDt;
+  if (launched) autoPingTimer += simDt;
   if (world.mission.id === 'trench' && world.rules.autopilot && autoPingTimer > 4.2 && !world.finished) {
     autoPingTimer = 0;
     world.triggerSonarPing();
@@ -337,11 +407,11 @@ function tick(now) {
   $('hudMesh').textContent = `${world.meshConnectivityPct}%`;
   $('hudCoverage').textContent = `${world.coveragePct}%`;
   $('hudClock').textContent = `${world.time.toFixed(1)}s`;
-  $('statusText').textContent = world.finished
-    ? `MISSION COMPLETE · All ${world.survivors.length} Survivors Safely Aboard the Icebreaker!`
-    : world.rules.radioBlackout
-    ? `RADIO BLACKOUT · Local Acoustic Mesh Relay (${world.meshConnectivityPct}% Linked)`
-    : `GLOBAL SATELLITE LINK ONLINE · 6 Rescue Drones Sweeping Storm Bay`;
+  const inTow = world.survivors.filter(s => !s.rescued && s.escortedBy >= 0).length;
+  const status = !launched ? 'Send a sonar ping to launch the rescue'
+    : world.finished ? `All ${rescued} safe aboard the icebreaker`
+    : `${preview ? 'Demo · ' : ''}${world.rules.radioBlackout ? 'Radio blackout' : 'Satellite online'} · ${inTow} in tow`;
+  if ($('statusText').textContent !== status) $('statusText').textContent = status;
 
   audio.updateAdaptive({
     xrayActive,

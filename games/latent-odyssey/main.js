@@ -4,16 +4,18 @@
 import {
   LATENT_PRESETS,
   getLatentMission,
-  slerpLatent,
+  blendLatent,
   computeResonance,
   explainLatentByDepth,
-} from './latent-engine.js';
-import { LatentWorld3D } from './world3d.js';
+} from './latent-engine.js?v=feel1';
+import { LatentWorld3D } from './world3d.js?v=feel1';
 import { LatentAudioSynth } from './audio.js';
+import { missionFeedback } from '../arcade-feedback.js?v=feel1';
 import { counter, bindPlayStats } from '../../assets/engagement.js?v=stats34';
 
 const DEPTH_KEY = 'billyloops.depth.v1';
 const $ = (id) => document.getElementById(id);
+const feedback = missionFeedback('latent-odyssey');
 
 const params = new URLSearchParams(window.location.search);
 let mission = getLatentMission(params.get('mission') || 'neon-oasis');
@@ -41,7 +43,9 @@ function startPlay() {
 }
 
 let wasLocked = false;
-let slerpAnim = null;
+let manual = false;
+let accomplished = false;
+let blendAnim = null;
 let toastTimer = 0;
 
 const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false;
@@ -92,13 +96,18 @@ function updateHud() {
     : `Navigating Latent Manifold · Reach 94%+ Resonance · ${mission.title}`;
 
   if (res.locked && !wasLocked) {
-    wasLocked = true;
-    if (playing) stats.noteGame('latent', 'finish');
-    synth.playResonanceChord();
-    showToast(`✨ Resonance Locked on ${mission.title}!`);
-  } else if (!res.locked) {
-    wasLocked = false;
+    if (manual && !accomplished) {
+      accomplished = true;
+      if (playing) stats.noteGame('latent', 'finish');
+      synth.playResonanceChord();
+      feedback.finish('Matched by hand', `${mission.title} · ${res.resonancePct}% resonance. Try a new destination.`);
+    } else if (!manual) {
+      feedback.update('Preview only', 'Move a slider away from the target, then recover the match by hand.');
+    }
+  } else if (!res.locked && wasLocked) {
+    $('loToast').hidden = true;
   }
+  wasLocked = res.locked;
 
   synth.updateVector(vec);
   return res.locked;
@@ -121,7 +130,11 @@ function renderMissionInfo() {
 
 function loadMission(id) {
   playing = false;
-  slerpAnim = null;
+  blendAnim = null;
+  manual = false;
+  accomplished = false;
+  $('loToast').hidden = true;
+  feedback.update('Reach 94% by hand', 'Move one axis at a time. A smaller distance means a closer match.');
   mission = getLatentMission(id);
   vec = { ...mission.start };
   wasLocked = false;
@@ -144,8 +157,9 @@ for (const p of LATENT_PRESETS) {
   btn.className = 'lo-preset-btn';
   btn.textContent = p.label;
   btn.addEventListener('click', () => {
-    startPlay();
-    slerpAnim = { from: { ...vec }, to: { ...p.vec }, t: 0 };
+    manual = false;
+    feedback.update('Preset preview', 'Adjust the vector yourself to earn a match.');
+    blendAnim = { from: { ...vec }, to: { ...p.vec }, t: 0 };
   });
   presetBox.appendChild(btn);
 }
@@ -168,9 +182,14 @@ for (const [id, key] of [
   ['gravSlider', 'gravity'],
 ]) {
   $(id).addEventListener('input', (e) => {
-    slerpAnim = null;
+    blendAnim = null;
     startPlay();
+    const previous = computeResonance(vec, mission.target).resonancePct;
+    manual = true;
     vec[key] = Number(e.target.value) / 100;
+    const next = computeResonance(vec, mission.target).resonancePct;
+    feedback.update(`${key[0].toUpperCase() + key.slice(1)} · ${previous}% → ${next}%`, next >= 94
+      ? 'Inside the target zone.' : next < previous ? 'Farther away. Reverse direction or try another axis.' : 'Try to shrink the remaining distance.');
     syncSlidersFromVec();
     updateHud();
   });
@@ -179,13 +198,15 @@ for (const [id, key] of [
 $('slerpAutoBtn').addEventListener('click', () => {
   // The walkthrough moves straight to the answer without player input.
   playing = false;
-  slerpAnim = { from: { ...vec }, to: { ...mission.target }, t: 0 };
-  showToast('Running smooth SLERP interpolation toward target vector…');
+  manual = false;
+  blendAnim = { from: { ...vec }, to: { ...mission.target }, t: 0 };
+  feedback.update('Preview only', 'Move a slider away from the target, then recover the match by hand.');
 });
 
 $('randomizeBtn').addEventListener('click', () => {
-  startPlay();
-  slerpAnim = {
+  manual = false;
+  feedback.update('Random world', 'Find your way back with the sliders.');
+  blendAnim = {
     from: { ...vec },
     to: {
       biome: Number((Math.random() * 2 - 1).toFixed(2)),
@@ -200,15 +221,6 @@ $('xrayBtn').addEventListener('click', (e) => {
   const on = e.currentTarget.getAttribute('aria-pressed') !== 'true';
   e.currentTarget.setAttribute('aria-pressed', String(on));
   world3d.setXray(on);
-});
-
-window.addEventListener('keydown', (e) => {
-  if (e.key === 'Tab' && !e.altKey && !e.ctrlKey && !e.metaKey) {
-    if (!document.activeElement || document.activeElement === document.body || document.activeElement === $('loCanvas')) {
-      e.preventDefault();
-      $('xrayBtn').click();
-    }
-  }
 });
 
 $('musicBtn').setAttribute('aria-pressed', String(synth.musicEnabled));
@@ -259,15 +271,15 @@ function loop(now) {
   const dt = Math.min(0.05, Math.max(0.001, (now - lastMs) / 1000));
   lastMs = now;
 
-  if (slerpAnim) {
-    slerpAnim.t = Math.min(1, slerpAnim.t + dt * 0.85);
-    vec = slerpLatent(slerpAnim.from, slerpAnim.to, slerpAnim.t);
+  if (blendAnim) {
+    blendAnim.t = reducedMotion ? 1 : Math.min(1, blendAnim.t + dt * 0.85);
+    vec = blendLatent(blendAnim.from, blendAnim.to, blendAnim.t);
     syncSlidersFromVec();
-    if (slerpAnim.t >= 1) slerpAnim = null;
+    updateHud();
+    if (blendAnim.t >= 1) blendAnim = null;
   }
 
-  const locked = updateHud();
-  world3d.renderFrame(vec, locked, dt);
+  world3d.renderFrame(vec, wasLocked, dt);
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);

@@ -21,7 +21,8 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="/assets/loop-icon.svg" />
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="./attention-galaxy.css?v=1" />
+  <link rel="stylesheet" href="./attention-galaxy.css?v=feel1" />
+  <link rel="stylesheet" href="../arcade-feedback.css?v=feel1" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -65,7 +66,7 @@
     </div>
 
     <div class="ag-top-right">
-      <button id="xrayBtn" type="button" class="ag-pill-btn" aria-pressed="false" title="Wireframe low-weight stars & isolate dominant Q·K arcs (Tab)">✨ Matrix X-Ray</button>
+      <button id="xrayBtn" type="button" class="ag-pill-btn" aria-pressed="false" title="Wireframe low-weight stars & isolate dominant Q·K arcs">✨ Matrix X-Ray</button>
       <button id="audioBtn" type="button" class="ag-pill-btn" aria-pressed="false" title="Toggle Cosmic Attention Synth">🎵 Synth</button>
     </div>
   </header>
@@ -88,6 +89,7 @@
     </section>
 
     <aside id="agConsole" class="ag-console" aria-label="Multi-Head Attention, Temperature & RoPE Controls">
+      <p id="missionFeedback"><strong></strong><span></span></p>
       <div class="ag-card">
         <h2>Live Q · K · V Softmax Telemetry</h2>
         <div class="ag-stat-grid">
@@ -137,6 +139,6 @@
   </main>
 
   <div id="agToast" class="ag-toast" role="status" aria-live="polite" hidden></div>
-  <script type="module" src="./main.js?v=1"></script>
+  <script type="module" src="./main.js?v=feel1"></script>
 </body>
 </html>

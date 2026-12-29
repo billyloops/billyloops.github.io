@@ -11,7 +11,7 @@
     <meta name="theme-color" content="#070b18" />
     <link rel="canonical" href="https://billyloops.com/games/wingman/" />
     <link rel="icon" type="image/svg+xml" href="../../assets/loop-icon.svg" />
-    <link rel="stylesheet" href="./wingman.css?v=7" />
+    <link rel="stylesheet" href="./wingman.css?v=8" />
     <meta property="og:title" content="Wingman AI | Train a drone in a 3D flying game · Billy Loops">
     <meta property="og:description" content="Pilot a drone through a neon canyon. Teach an AI wingman to fly by watching your moves, coach it through crosswinds and race it head-to-head.">
     <meta property="og:type" content="website">
@@ -67,12 +67,12 @@
             type="button"
             aria-label="Toggle Bullet-Time Neural X-Ray"
             aria-pressed="false"
-            title="Bullet-Time Neural X-Ray (Tab)"
+            title="Bullet-Time Neural X-Ray (X)"
             hidden
           >
             <span aria-hidden="true">🧠</span>
             <span class="wm-xray-label">X-Ray</span>
-            <kbd class="wm-xray-kbd" aria-hidden="true">TAB</kbd>
+            <kbd class="wm-xray-kbd" aria-hidden="true">X</kbd>
           </button>
           <button
             id="musicBtn"
@@ -196,7 +196,7 @@
             </div>
             <div class="wm-depth-card">
               <span id="overlayDepthBadge" class="wm-depth-badge">🌱 Everyday Lens · How AI Learns by Watching</span>
-              <p id="overlayDepthBody" class="wm-depth-body">Instead of following hand-coded rules, your Wingman watches how you steer and builds an intuition from your examples. Press TAB anytime mid-flight to slow time into Neural X-Ray and peek inside its brain!</p>
+              <p id="overlayDepthBody" class="wm-depth-body">Instead of following hand-coded rules, your Wingman watches how you steer and builds an intuition from your examples. Press X anytime mid-flight to slow time into Neural X-Ray and peek inside its brain!</p>
             </div>
           </div>
 
@@ -210,7 +210,7 @@
           <canvas id="lossCanvas" class="wm-loss-canvas" width="380" height="84" hidden aria-label="Neural training loss curve"></canvas>
 
           <div id="overlayTips" class="wm-tips">
-            <span><strong>Desktop:</strong> WASD / Arrows + Space to boost · <strong>TAB</strong> for Bullet-Time AI X-Ray</span>
+            <span><strong>Desktop:</strong> WASD / Arrows + Space to boost · <strong>X</strong> for Bullet-Time AI X-Ray</span>
             <span><strong>Phone:</strong> Drag thumbstick + Hold Boost · Tap <strong>🧠 X-Ray</strong> anytime</span>
           </div>
 
@@ -231,6 +231,6 @@
         }
       }
     </script>
-    <script type="module" src="./main.js?v=stats34"></script>
+    <script type="module" src="./main.js?v=flight1"></script>
   </body>
 </html>

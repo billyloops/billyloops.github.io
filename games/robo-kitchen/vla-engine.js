@@ -63,8 +63,8 @@ export const VLA_TASKS = [
     baseDifficulty: 26,
     depthExplain: {
       curious: {
-        badge: '🌱 Everyday Lens · Press TAB to See Inside the Robot’s Vision-Action Brain!',
-        body: 'Press TAB (VLA X-Ray) to reveal the green camera vision cone and glowing predicted path arc—showing where the AI thinks the block is vs. where it actually sits when glare shifts the view.',
+        badge: '🌱 Everyday Lens · Select X-Ray to See Inside the Robot’s Vision-Action Brain!',
+        body: 'Select VLA X-Ray to reveal the green camera vision cone and glowing predicted path arc—showing where the AI thinks the block is vs. where it actually sits when glare shifts the view.',
       },
       power: {
         badge: '🛠️ Heavy User Lens · Closed-Loop Recovery vs. Open-Loop Blindness',

@@ -6,13 +6,14 @@ import {
   MAX_TIMESTEP,
   evaluateDiffusionState,
   explainDiffusionByDepth,
-} from './diffusion-engine.js';
-import { DiffusionForge3D } from './forge3d.js';
+} from './diffusion-engine.js?v=feel1';
+import { DiffusionForge3D } from './forge3d.js?v=feel1';
 import { DiffusionAudioSynth } from './audio.js';
-import { awardPassportBadge } from '../../assets/passport-store.js';
+import { missionFeedback } from '../arcade-feedback.js?v=feel1';
 
 const DEPTH_KEY = 'billyloops.depth.v1';
 const $ = (id) => document.getElementById(id);
+const feedback = missionFeedback('diffusion-forge');
 
 const params = new URLSearchParams(window.location.search);
 let currentPromptId = DIFFUSION_PROMPTS.some((p) => p.id === params.get('prompt'))
@@ -35,6 +36,8 @@ let seed = 42;
 let xrayActive = false;
 let denoiseAnim = null;
 let currentState = null;
+let damaged = null;
+let repaired = false;
 let toastTimer = 0;
 
 const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false;
@@ -94,7 +97,6 @@ function recomputeState() {
   if (currentState.locked) {
     statusChip.className = 'df-hud-chip is-locked';
     statusChip.textContent = `✨ CRYSTAL FORGE LOCKED (${currentState.fidelityPct}% Fidelity)`;
-    try { awardPassportBadge('prompt-xray-master'); } catch {}
   } else if (currentState.timestep === MAX_TIMESTEP) {
     statusChip.className = 'df-hud-chip';
     statusChip.textContent = `Step t = 50 · Pure Gaussian Noise (Seed #${currentState.seed})`;
@@ -113,11 +115,32 @@ function recomputeState() {
     btn.setAttribute('aria-pressed', String(Number(btn.dataset.seed) === seed));
   });
 
+  // Compare only complete images from the same prompt and seed.
+  if (timestep === 0 && currentState.cfgRegime !== 'optimal') {
+    if (!damaged || currentState.fidelityPct < damaged.fidelityPct) damaged = currentState;
+    repaired = false;
+    feedback.update(currentState.cfgRegime === 'burn' ? 'Edges burned' : 'Shape drifting',
+      `Seed #${seed} · ${currentState.fidelityPct}% fidelity. Tune guidance toward 7.5 without changing the seed.`, 'warn');
+  } else if (timestep === 0 && damaged && currentState.locked && !repaired) {
+    repaired = true;
+    const detail = `Seed #${seed} · CFG ${damaged.cfgScale} → ${cfgScale} · fidelity ${damaged.fidelityPct}% → ${currentState.fidelityPct}%.`;
+    feedback.finish('Shape restored', detail);
+    damaged = null;
+  } else if (timestep === 0 && !repaired) {
+    feedback.update('Try breaking the shape', 'Push guidance to either end, then find the cleanest setting with this seed.');
+  } else if (timestep !== 0) {
+    repaired = false;
+    if (!denoiseAnim || timestep === MAX_TIMESTEP) {
+      feedback.update('Find the silhouette', 'Run a pass or drag time to zero. When do the first recognizable details appear?');
+    }
+  }
   synth.update(currentState);
 }
 
 function selectPrompt(id) {
   currentPromptId = id;
+  damaged = null;
+  repaired = false;
   denoiseAnim = null;
   document.querySelectorAll('.df-tab').forEach((tab) => {
     const active = tab.dataset.prompt === id;
@@ -205,12 +228,16 @@ function init() {
   document.querySelectorAll('[data-seed]').forEach((btn) => {
     btn.addEventListener('click', () => {
       seed = Number(btn.dataset.seed);
+      damaged = null;
+      repaired = false;
       recomputeState();
     });
   });
 
   $('randomSeedBtn').addEventListener('click', () => {
     seed = Math.floor(100 + Math.random() * 899);
+    damaged = null;
+    repaired = false;
     recomputeState();
     showToast(`🎲 New Gaussian Seed #${seed} sampled!`);
   });
@@ -228,15 +255,6 @@ function init() {
     if (on && currentState) synth.update(currentState);
   });
   $('exportPngBtn').addEventListener('click', exportPngCard);
-
-  window.addEventListener('keydown', (e) => {
-    if (e.key === 'Tab' && !e.ctrlKey && !e.metaKey && !e.altKey) {
-      if (document.activeElement === document.body || document.activeElement === $('dfCanvas')) {
-        e.preventDefault();
-        toggleXray();
-      }
-    }
-  });
 
   window.addEventListener('resize', () => forge3d.resize());
 
@@ -256,9 +274,6 @@ function init() {
       }
       if (p >= 1) {
         denoiseAnim = null;
-        if (currentState?.locked) {
-          showToast(`✨ Crystal Forge Locked! ${currentState.prompt.title} denoised cleanly.`);
-        }
       }
     }
 

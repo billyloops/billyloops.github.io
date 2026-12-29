@@ -1104,3 +1104,19 @@ body {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
 }
+
+/* Give the flight path priority on phones. Keep the strongest signal in view. */
+@media (max-width: 520px), (max-height: 600px) {
+  .wm-brain-hud.xray-open #brainCanvas,
+  .wm-brain-hud.xray-open .wm-attr-row:not(.strongest),
+  .wm-brain-hud.xray-open .wm-decision-note { display: none; }
+  .wm-brain-hud.xray-open .wm-xray-subhead > span:first-child { font-size: 0; }
+  .wm-brain-hud.xray-open .wm-xray-subhead > span:first-child::after {
+    content: "Top sensor";
+    font-size: 10px;
+  }
+}
+@media (max-height: 600px) {
+  .wm-brain-hud #brainCanvas, .wm-radio-name, .wm-radio-avatar { display:none; }
+  .wm-radio { top: 58px; bottom: auto; width: calc(100vw - 230px); padding: 7px; }
+}

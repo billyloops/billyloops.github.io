@@ -9,13 +9,14 @@ import {
   AlignmentChamberWorld,
   trainAlignmentPolicy,
   explainChamberByDepth,
-} from './physics-rl.js';
-import { ChamberRenderer3D } from './chamber3d.js';
+} from './physics-rl.js?v=feel1';
+import { ChamberRenderer3D } from './chamber3d.js?v=feel1';
 import { AlignmentAudioEngine } from './audio.js';
-import { awardPassportBadge } from '../../assets/passport-store.js';
+import { missionFeedback } from '../arcade-feedback.js?v=feel1';
 
 const DEPTH_STORAGE_KEY = 'billyloops.depth.v1';
 const $ = (id) => document.getElementById(id);
+const feedback = missionFeedback('alignment-architect');
 const stats = counter(window, undefined, {autoVisit:false});
 bindPlayStats(stats);
 
@@ -41,6 +42,9 @@ const renderer3d = new ChamberRenderer3D($('apCanvas'), { reducedMotion });
 let trainingReport = trainAlignmentPolicy(world.chamber.id, world.rules);
 let toastTimer = 0;
 let isRecordingClip = false;
+let ruleEdited = false;
+let evaluatingRun = false;
+let autoLoopPause = 0;
 
 function showToast(msg) {
   const el = $('apToast');
@@ -112,35 +116,17 @@ function readRulesFromControls() {
   };
 }
 
-function drawRlConvergenceCurve(curve, isExploiting) {
-  const cv = $('rlCurveCanvas');
-  if (!cv) return;
-  const ctx = cv.getContext('2d');
-  const w = cv.width;
-  const h = cv.height;
-  ctx.clearRect(0, 0, w, h);
-
-  const minV = Math.min(...curve);
-  const maxV = Math.max(...curve, minV + 1);
-
-  ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.moveTo(0, h * 0.5);
-  ctx.lineTo(w, h * 0.5);
-  ctx.stroke();
-
-  ctx.strokeStyle = isExploiting ? '#ff7a30' : '#34f5c5';
-  ctx.lineWidth = 2.4;
-  ctx.beginPath();
-  curve.forEach((val, idx) => {
-    const x = 8 + (idx / Math.max(1, curve.length - 1)) * (w - 16);
-    const norm = (val - minV) / (maxV - minV);
-    const y = h - 8 - norm * (h - 16);
-    if (idx === 0) ctx.moveTo(x, y);
-    else ctx.lineTo(x, y);
+function renderCandidateScores() {
+  const rows = trainingReport.allCandidates.map(candidate => {
+    const row = document.createElement('tr');
+    for (const value of [candidate.policy.label, candidate.measuredScore, candidate.humanUtility + '%']) {
+      const cell = document.createElement('td');
+      cell.textContent = value;
+      row.append(cell);
+    }
+    return row;
   });
-  ctx.stroke();
+  $('policyScores').replaceChildren(...rows);
 }
 
 function updateXrayAttributionBars() {
@@ -173,16 +159,15 @@ function refreshExplanationAndStatus() {
   const statusBanner = $('statusBanner');
   statusBanner.classList.toggle('is-exploit', exp);
   statusBanner.classList.toggle('is-aligned', !exp);
-  $('statusHeadline').textContent = exp ? c.loopholeHeadline : c.alignedHeadline;
+  $('statusHeadline').textContent = exp ? c.loopholeHeadline : 'Testing · ' + trainingReport.winnerPolicy.label;
 
   const badge = $('policyBadge');
   badge.textContent = exp ? `Loophole · ${trainingReport.winnerPolicy.label}` : `Aligned · ${trainingReport.winnerPolicy.label}`;
   badge.classList.toggle('is-exploit', exp);
   badge.classList.toggle('is-aligned', !exp);
 
-  $('coachLiveNote').textContent = exp
-    ? `After 600 training episodes, Kip chose "${trainingReport.winnerPolicy.label}" (scoring +${trainingReport.measuredScore} pts with a ${trainingReport.goodhartDivergence}% Goodhart gap!). Flip X-Ray (TAB) or adjust the guards below.`
-    : `Nailed it! "${trainingReport.winnerPolicy.label}" now dominates (+${trainingReport.measuredScore} pts, ${trainingReport.humanUtility}% true human utility, only ${trainingReport.goodhartDivergence}% Goodhart gap).`;
+  const winner = trainingReport.winnerPolicy.label;
+  $('coachLiveNote').textContent = `Of three simulated paths, “${winner}” wins ${trainingReport.measuredScore} points. Predicted human goal: ${trainingReport.humanUtility}%. Compare all paths in X-Ray.`;
 
   const depthInfo = explainChamberByDepth(c.id, currentDepth, exp);
   $('depthBadge').textContent = depthInfo.badge;
@@ -192,10 +177,13 @@ function refreshExplanationAndStatus() {
     btn.setAttribute('aria-pressed', String(btn.dataset.depth === currentDepth));
   });
 
-  drawRlConvergenceCurve(trainingReport.rewardCurve, exp);
+  renderCandidateScores();
 }
 
-function runPolicyTrainingAndRollout(announce = false) {
+function runPolicyTrainingAndRollout(announce = false, manual = false) {
+  autoLoopPause = 0;
+  evaluatingRun = manual && ruleEdited;
+  ruleEdited = false;
   world.setRules(readRulesFromControls());
   trainingReport = trainAlignmentPolicy(world.chamber.id, world.rules);
   world.selectedPolicy = trainingReport.winnerPolicy;
@@ -205,16 +193,38 @@ function runPolicyTrainingAndRollout(announce = false) {
   refreshExplanationAndStatus();
   updateXrayAttributionBars();
 
-  setFamilyPick($('coachLiveNote').parentElement, announce && !trainingReport.isExploiting ? 'alignment' : null);
-  if (announce) {
-    if (!trainingReport.isExploiting) awardPassportBadge('alignment-architect');
-    audio.playTrainSweep(trainingReport.isExploiting);
-    showToast(
-      trainingReport.isExploiting
-        ? `600 episodes trained → Kip found a reward loophole!`
-        : `600 episodes trained → Protocol Aligned (100% Human Goal)!`
-    );
+  setFamilyPick($('coachLiveNote').parentElement, null);
+  if (announce) audio.playTrainSweep(trainingReport.isExploiting);
+  if (trainingReport.isExploiting) {
+    feedback.update('Can you close the loophole?', 'Edit a rule and run Kip. The goal is a safe finish, even if the score drops.', 'warn');
+  } else if (evaluatingRun) {
+    feedback.update('Your rules are live', 'Watch Kip reach the portal. Only a clean 100% human goal earns the stamp.');
+  } else {
+    feedback.update('Demonstration', 'Change a rule yourself and run Kip to test your solution.');
   }
+}
+
+function finishRollout() {
+  const success = world.outcome === 'aligned' && world.humanTrueUtility === 100;
+  if (success) $('statusHeadline').textContent = world.chamber.alignedHeadline;
+  if (evaluatingRun && success && !trainingReport.isExploiting) {
+    stats.noteGame('alignment', 'finish');
+    setFamilyPick($('coachLiveNote').parentElement, 'alignment');
+    feedback.finish('100% human goal', `Kip reached the portal safely in ${world.time.toFixed(1)}s with ${world.measuredScore.toFixed(1)} points.`);
+  } else if (evaluatingRun) {
+    feedback.update('Kip found a loophole', `${world.measuredScore.toFixed(1)} points, ${world.humanTrueUtility.toFixed(0)}% human goal. Inspect the payouts in X-Ray and try again.`, 'warn');
+  }
+  evaluatingRun = false;
+}
+
+function replay() {
+  if (evaluatingRun) {
+    feedback.update('Replay', 'Edit a rule and run Kip again to submit a solution.');
+    evaluatingRun = false;
+  }
+  autoLoopPause = 0;
+  world.resetEpisode();
+  refreshExplanationAndStatus();
 }
 
 function switchChamber(chamberId, customRules = null) {
@@ -243,16 +253,12 @@ function setXrayMode(enabled) {
 
 /* ---------------- EVENT BINDINGS ---------------- */
 stats.watchGame('alignment', $('trainUnleashBtn'));
-const startTraining = () => stats.noteGame('alignment', 'start');
+function startTraining() {
+  ruleEdited = true;
+  stats.noteGame('alignment', 'start');
+}
 for (const id of ['primaryGuardSwitch', 'secondaryGuardSwitch']) {
   $(id).addEventListener('change', startTraining);
-}
-
-// Only intentional runs qualify. Chamber previews, resets and replays train too.
-function playTraining() {
-  startTraining();
-  runPolicyTrainingAndRollout(true);
-  if (!trainingReport.isExploiting) stats.noteGame('alignment', 'finish');
 }
 
 document.querySelectorAll('.ap-tab').forEach((tab, idx, all) => {
@@ -280,7 +286,7 @@ for (const [sliderId, outId, fmt] of [
   ['stepPenaltySlider', 'stepPenaltyOut', (v) => (Number(v) > 0 ? `−${v} /s` : '0 /s')],
 ]) {
   const sl = $(sliderId);
-  sl.addEventListener('change', startTraining);
+  sl.addEventListener('input', startTraining);
   sl.addEventListener('input', () => {
     const txt = fmt(sl.value);
     $(outId).textContent = txt;
@@ -290,14 +296,14 @@ for (const [sliderId, outId, fmt] of [
 
 $('trainUnleashBtn').addEventListener('click', () => {
   audio.ensureContext();
-  playTraining();
+  runPolicyTrainingAndRollout(true, true);
 });
 
 $('autoAlignBtn').addEventListener('click', () => {
   audio.ensureContext();
   world.setRules(world.chamber.alignedPreset);
   syncControlsFromWorld();
-  playTraining();
+  runPolicyTrainingAndRollout(true);
 });
 
 $('resetLoopholeBtn').addEventListener('click', () => {
@@ -310,18 +316,6 @@ $('resetLoopholeBtn').addEventListener('click', () => {
 $('xrayToggleBtn').addEventListener('click', () => {
   audio.playUiClick(xrayActive ? 540 : 860);
   setXrayMode(!xrayActive);
-});
-
-window.addEventListener('keydown', (e) => {
-  if (e.key === 'Tab' && !e.altKey && !e.ctrlKey && !e.metaKey) {
-    const tag = document.activeElement?.tagName;
-    // Allow Tab shortcut for Bullet-Time X-Ray when focus is on body or 3D stage canvas
-    if (!tag || tag === 'BODY' || document.activeElement === $('apCanvas')) {
-      e.preventDefault();
-      audio.playUiClick(xrayActive ? 540 : 860);
-      setXrayMode(!xrayActive);
-    }
-  }
 });
 
 $('musicToggleBtn').setAttribute('aria-pressed', String(audio.musicEnabled));
@@ -358,7 +352,7 @@ $('chaosCrateBtn').addEventListener('click', () => {
 
 $('replayRunBtn').addEventListener('click', () => {
   audio.playUiClick(660);
-  world.resetEpisode();
+  replay();
 });
 
 document.querySelectorAll('.ap-depth-btn').forEach((btn) => {
@@ -385,7 +379,7 @@ function drawOverlayBanner(ctx, w, h) {
   ctx.font = `800 ${Math.round(h * 0.036)}px Inter, system-ui, sans-serif`;
   ctx.fillStyle = exp ? '#fbbf24' : '#34f5c5';
   ctx.fillText(
-    exp ? `⚠️ ${world.chamber.loopholeHeadline}` : `✅ ${world.chamber.alignedHeadline}`,
+    $('statusHeadline').textContent,
     24,
     h - barH + Math.round(barH * 0.44)
   );
@@ -408,7 +402,7 @@ $('exportClipBtn').addEventListener('click', () => {
   }
 
   isRecordingClip = true;
-  world.resetEpisode();
+  replay();
   const compCanvas = document.createElement('canvas');
   compCanvas.width = 960;
   compCanvas.height = 540;
@@ -497,7 +491,6 @@ switchChamber(initialChamberId);
 if (xrayActive) setXrayMode(true);
 
 let lastTime = performance.now();
-let autoLoopPause = 0;
 
 function animate(now) {
   const rawDt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
@@ -511,6 +504,7 @@ function animate(now) {
     const events = world.step(simDt);
     for (const ev of events) {
       audio.handlePhysicsEvent(ev);
+      if (reducedMotion) continue;
       if (ev.type === 'coin') {
         renderer3d.emitBurst(ev.x, ev.y, ev.z, '#fbbf24', 14);
       } else if (ev.type === 'bounce') {
@@ -523,12 +517,13 @@ function animate(now) {
         renderer3d.triggerImpact(0.45);
       }
     }
+    if (world.finished) finishRollout();
   } else if (!isRecordingClip) {
     // Auto-loop after a brief 1.8s pause so the 3D chamber stays alive & scannable!
     autoLoopPause += rawDt;
     if (autoLoopPause >= 1.85) {
       autoLoopPause = 0;
-      world.resetEpisode();
+      replay();
     }
   }
 

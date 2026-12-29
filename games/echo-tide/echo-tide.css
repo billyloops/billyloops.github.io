@@ -577,3 +577,13 @@ input[type="checkbox"].et-switch {
 @media (max-width: 380px) {
   .et-xray-text { display: none; }
 }
+
+.et-helm { display: flex; gap: 5px; }
+.et-helm button {
+  width: 44px;
+  height: 44px;
+  touch-action: none;
+  user-select: none;
+  font-size: 1.1rem;
+}
+.et-helm button:active { color: #001826; background: var(--et-cyan); }

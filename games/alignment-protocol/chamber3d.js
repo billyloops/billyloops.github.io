@@ -841,7 +841,7 @@ export class ChamberRenderer3D {
    * Sync 3D meshes with `AlignmentChamberWorld` physics state & render frame.
    */
   renderFrame(world, dt, isExploiting = false) {
-    this.clockTime += dt;
+    if (!this.reducedMotion) this.clockTime += dt;
     this.xrayBlend += (this.xrayTarget - this.xrayBlend) * Math.min(1, dt * 8.5);
     this.impactFlash = Math.max(0, this.impactFlash - dt * 2.6);
 
@@ -1004,7 +1004,9 @@ export class ChamberRenderer3D {
     this.xrayShaderPass.uniforms.uXray.value = this.xrayBlend;
     this.xrayShaderPass.uniforms.uImpact.value = this.impactFlash;
 
-    this.composer.render();
+    // Keep direct manipulation responsive on software WebGL.
+    if (this.isSoftwareGl) this.renderer.render(this.scene, this.camera);
+    else this.composer.render();
   }
 
   resize() {

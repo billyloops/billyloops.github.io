@@ -516,15 +516,15 @@ export function explainStageByDepth(depth = 'curious', ctx = {}) {
     title: {
       curious: {
         badge: '🌱 Everyday Lens · How AI Learns by Watching',
-        body: 'Instead of following hand-coded rules, your Wingman watches how you steer and builds an intuition from your examples. Press TAB anytime mid-flight to slow time into Neural X-Ray and peek inside its brain!',
+        body: 'Instead of following hand-coded rules, your Wingman watches how you steer and builds an intuition from your examples. Press X anytime mid-flight to slow time into Neural X-Ray and peek inside its brain!',
       },
       power: {
         badge: '🛠️ Heavy User Lens · Few-Shot & Edge Cases',
-        body: 'Think of Stage 1 as your happy-path prompt examples and Stage 2 crosswinds as real-world edge cases. Hit TAB in flight for Bullet-Time X-Ray to see confidence drop the moment inputs drift outside your examples.',
+        body: 'Think of Stage 1 as your happy-path prompt examples and Stage 2 crosswinds as real-world edge cases. Hit X in flight for Bullet-Time X-Ray to see confidence drop the moment inputs drift outside your examples.',
       },
       builder: {
         badge: '⚡ Builder Lens · Behavioral Cloning + DAgger',
-        body: 'Live 7→14→2 tanh MLP trained in-browser with Adam + prototype-distance OOD familiarity. Toggle TAB for 0.24× Bullet-Time X-Ray with 26-step forward trajectory rollouts and Jacobian Gradient×Input attribution.',
+        body: 'Live 7→14→2 tanh MLP trained in-browser with Adam + prototype-distance OOD familiarity. Toggle X for 0.24× Bullet-Time X-Ray with 26-step forward trajectory rollouts and Jacobian Gradient×Input attribution.',
       },
     },
     teach_done: {
@@ -558,7 +558,7 @@ export function explainStageByDepth(depth = 'curious', ctx = {}) {
     coach_done: {
       curious: {
         badge: '🌱 Everyday Lens · Blind Spot Patched!',
-        body: `Those ${coachSamples} wind-recovery moves taught your Wingman how to lean into strong gusts without panicking. Hit TAB during the race to see its future path stay laser-tight through the wind!`,
+        body: `Those ${coachSamples} wind-recovery moves taught your Wingman how to lean into strong gusts without panicking. Hit X during the race to see its future path stay laser-tight through the wind!`,
       },
       power: {
         badge: '🛠️ Heavy User Lens · High-Leverage Eval Loop',

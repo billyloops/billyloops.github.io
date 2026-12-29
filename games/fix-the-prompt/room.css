@@ -310,3 +310,12 @@ h1{word-spacing:.045em}
 @media(max-width:380px){#contribute{font-size:13px}}
 
 .note a{color:#71f7fb;text-underline-offset:4px}
+
+#markPhoto{display:inline-flex;padding:8px 12px;min-height:42px;margin-top:10px;align-items:center;gap:8px;background:#262046;border:1px solid #7562a0;border-radius:12px;color:#e0d2ff;font-size:14px}
+#markPhoto[aria-pressed=true]{color:var(--mint);border-color:var(--mint)}
+#spotTargets button{position:absolute;z-index:4;translate:-50% -50%;width:44px;height:44px;border-radius:50%;color:#fff;background:#39207fda;border:2px solid white;box-shadow:0 0 0 5px #bc9cff4d,0 2px 10px #131120;font-weight:800;font-size:18px}
+#spotTargets button:hover,#spotTargets button:focus-visible{background:#5c30e2;outline:3px solid var(--mint);outline-offset:4px}
+#spotTargets button[aria-disabled=true]{background:#451c41;color:#ffb5ad;border-color:#ffb5ad;cursor:default}
+[data-spot=plant]{left:89%;top:57%}
+[data-spot=rug]{left:53%;top:86%}
+[data-spot=window]{left:18%;top:31%}

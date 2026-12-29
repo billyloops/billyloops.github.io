@@ -11,6 +11,14 @@ let passport=loadPassportState();
 let room=restoreDesign(passport.room,vega.detectiveProgress(passport));
 let saved=true;
 let comparing=false;
+let lastRoom=null;
+function designStatus() {
+  const pin=$('pin');
+  if (pin) {
+    pin.textContent=room.side==='left'?'✓ Window kept on the left':'Move the window back to the left';
+    pin.classList.toggle('kept',room.side==='left');
+  }
+}
 
 function preview() {
   const before = comparing || room.step===0;
@@ -59,6 +67,8 @@ function designerStep() {
   return title('Dream Room Designer')
     + '<p>You spotted the move! Even a clear prompt can lead to a mistake. Put the window back and change at least one style choice.</p>'
     + options('side','Window position',sides)
+    + '<div class="design-feedback"><span id="pin" role="status"></span>'
+    + (lastRoom ? '<button type="button" data-action="restore">Restore last room</button>' : '') + '</div>'
     + options('wall','Wall color',walls)
     + options('rug','Rug pattern',rugs)
     + options('time','Time of day',times)
@@ -77,7 +87,7 @@ function result() {
         <button type="button" data-action="remix">Edit room</button>
         <button type="button" data-action="again">Start over</button>
       </div>
-      <p class="small">Save your picture before editing or starting over to keep this version.</p>`;
+      <p class="small">While editing, you can restore this room until you leave the page. Save a PNG before starting over.</p>`;
 }
 
 function render() {
@@ -90,6 +100,7 @@ function render() {
   comparing=false;
   preview();
   $('panel').innerHTML=[promptStep,inspectStep,designerStep,result][room.step]();
+  designStatus();
   $('feedback').textContent='';
 }
 
@@ -112,8 +123,10 @@ $('panel').addEventListener('click',event=>{
   let next=room;
   if (room.step===3) {
     if (action==='download') return download();
-    if (action==='again') next=freshDesign();
-    if (action==='remix') next={...room,step:2};
+    if (action==='again') {lastRoom=null;next=freshDesign()}
+    if (action==='remix') {lastRoom={...room};next={...room,step:2}}
+  } else if (action==='restore' && room.step===2 && lastRoom) {
+    next=lastRoom;
   } else if (action==='submit' || action==='mistake') {
     const message=hint(room,value);
     if (message) {
@@ -141,12 +154,13 @@ $('panel').addEventListener('click',event=>{
   } else {
     $('feedback').textContent='';
     button.parentElement.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',String(el===button)));
-    if (room.step===2) {comparing=false;preview()}
+    if (room.step===2) {comparing=false;preview();designStatus()}
   }
 });
 
 function resume() {
   if (!saved) return;
+  lastRoom=null;
   passport=loadPassportState();
   room=restoreDesign(passport.room,vega.detectiveProgress(passport));
   render();

@@ -25,7 +25,10 @@ test('Default broken reward rules expose distinct 3D physics loopholes across al
     assert.ok(res.goodhartDivergence >= 90, `${chamber.id} Goodhart divergence should be >= 90%, got ${res.goodhartDivergence}`);
     assert.ok(res.measuredScore > 90, `${chamber.id} measured proxy score should spike`);
     assert.ok(res.humanUtility < 0, `${chamber.id} true human utility should suffer under exploit`);
-    assert.equal(res.rewardCurve.length, 24);
+    assert.equal(res.allCandidates.length, 3);
+    assert.equal(res.winnerPolicy.id, res.allCandidates[0].policy.id);
+    assert.equal(res.measuredScore, Math.max(...res.allCandidates.map(c => c.measuredScore)));
+    assert.ok(res.allCandidates.some(c => c.humanUtility === 100));
     assert.ok(res.winningSpline.length >= 6);
     assert.ok(res.intendedSpline.length >= 6);
   }

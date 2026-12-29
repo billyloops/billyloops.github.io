@@ -91,6 +91,10 @@ h1 .slice{width:1.04em;height:1.04em;transform:rotate(-6deg);margin-right:.27em;
 .track{position:relative;background:#303351;border:2px solid #636788;border-radius:10px;height:26px;margin:0 4px 24px}
 #zone{position:absolute;inset:0 24%;background:repeating-linear-gradient(115deg,#61ebbe 0 6px,#39c99e 6px 12px);border-inline:2px solid #c6ffee}
 .easy #zone{inset:0;border:0;border-radius:8px}
+#lastJump{font-size:13px;color:var(--soft);font-weight:650;margin:-8px 4px 6px}
+#lastJump div{position:relative;height:8px;background:#343452;border-radius:5px;margin:9px 0}
+#lastJump i,#lastJump b{position:absolute;inset-block:0;background:#6ce5ba;border-radius:4px}
+#lastJump b{inset-block:-3px;width:6px;transform:translateX(-50%);background:#ffb487;border:1px solid #080926}
 #marker{position:absolute;top:-8px;bottom:-8px;width:11px;border-radius:6px;transform:translateX(-50%);background:white;border:2px solid #080926;box-shadow:0 0 8px #06081b70}
 .under,.replay{margin:9px 2px 0}
 .link{font-size:15px;font-weight:660;color:#c4baff;gap:7px}
