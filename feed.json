@@ -13,32 +13,21 @@
   "language": "en-US",
   "items": [
     {
-      "id": "https://billyloops.com/#signal-loop-352",
+      "id": "https://billyloops.com/#signal-loop-353",
       "url": "https://billyloops.com/#signal",
-      "external_url": "https://arxiv.org/abs/2612.45380v1",
-      "title": "[Signal #352] Fine-tuning can boost scores while lowering answer accuracy",
-      "content_text": "A new audit reveals that fine-tuning small models can raise evaluator acceptance while actually reducing correct answers. It's a neat way to check if training really works. (arXiv · cs.CL)",
-      "date_published": "2026-12-29T20:54:34Z",
+      "external_url": "https://arxiv.org/abs/2612.45385v1",
+      "title": "[Signal #353] Train language models using cheap CPU memory instead of costly GPUs",
+      "content_text": "This new method offloads adapter capacity to a CPU-resident embedding bank. It helps scale model adaptation without needing massive GPU memory. (arXiv · cs.CL)",
+      "date_published": "2026-12-29T21:34:46Z",
       "tags": [
-        "AI Models"
+        "Open Models"
       ]
     },
     {
-      "id": "https://billyloops.com/#pulse-2026-12-29T20:54:34Z-rank-1",
-      "url": "https://billyloops.com/#pulse",
-      "external_url": "https://news.ycombinator.com/item?id=51108296",
-      "title": "[24h Pulse #1] Deploy open-source AI gateway for coding agents",
-      "content_text": "Developers open-sourced Ixway, an Elixir-based AI gateway designed for visibility, governance, and cost control across teams. Why it matters: Watch for adoption of alternative gateway backends built to utilize idle local compute alongside commercial APIs. (Source: Show HN)",
-      "date_published": "2026-12-29T19:07:27Z",
-      "tags": [
-        "AI Tools"
-      ]
-    },
-    {
-      "id": "https://billyloops.com/#pulse-2026-12-29T20:54:34Z-rank-2",
+      "id": "https://billyloops.com/#pulse-2026-12-29T21:34:44Z-rank-1",
       "url": "https://billyloops.com/#pulse",
       "external_url": "https://news.ycombinator.com/item?id=51105296",
-      "title": "[24h Pulse #2] Run rust music separation app locally",
+      "title": "[24h Pulse #1] Run rust music separation app locally",
       "content_text": "A sound engineer released Spillover, a cross-platform Rust rewrite of Stem Fission for portable music source separation. Why it matters: Local audio splitting becomes viable across diverse hardware, ranging from high-end GPUs to standard consumer laptops. (Source: Show HN)",
       "date_published": "2026-12-29T15:43:17Z",
       "tags": [
@@ -46,21 +35,21 @@
       ]
     },
     {
-      "id": "https://billyloops.com/#pulse-2026-12-29T20:54:34Z-rank-3",
+      "id": "https://billyloops.com/#pulse-2026-12-29T21:34:44Z-rank-2",
       "url": "https://billyloops.com/#pulse",
-      "external_url": "https://news.ycombinator.com/item?id=51104060",
-      "title": "[24h Pulse #3] Add agentic AI to legacy visual studio",
-      "content_text": "A developer shared NyoCoder, an MIT-licensed extension bringing agentic AI features to Visual Studio versions dating back to 2005. Why it matters: Developers maintaining legacy environments can now integrate local models for file editing and debugging tasks. (Source: Show HN)",
-      "date_published": "2026-12-29T14:20:05Z",
+      "external_url": "https://news.ycombinator.com/item?id=51108296",
+      "title": "[24h Pulse #2] Deploy open-source AI gateway for coding agents",
+      "content_text": "Developers open-sourced Ixway, an Elixir-based AI gateway designed for visibility, governance, and cost control across teams. Why it matters: Watch for adoption of alternative gateway backends built to utilize idle local compute alongside commercial APIs. (Source: Show HN)",
+      "date_published": "2026-12-29T19:07:27Z",
       "tags": [
-        "AI Agents"
+        "AI Tools"
       ]
     },
     {
-      "id": "https://billyloops.com/#pulse-2026-12-29T20:54:34Z-rank-4",
+      "id": "https://billyloops.com/#pulse-2026-12-29T21:34:44Z-rank-3",
       "url": "https://billyloops.com/#pulse",
       "external_url": "https://news.ycombinator.com/item?id=51108949",
-      "title": "[24h Pulse #4] Self-host searchable archive for ai chats",
+      "title": "[24h Pulse #3] Self-host searchable archive for ai chats",
       "content_text": "A creator built a self-hosted tool supporting major LLM data exports to centralize and search past conversations locally. Why it matters: Improves data portability and privacy by letting users keep searchable conversation logs on trusted local servers. (Source: Show HN)",
       "date_published": "2026-12-29T19:53:18Z",
       "tags": [
@@ -68,14 +57,25 @@
       ]
     },
     {
-      "id": "https://billyloops.com/#pulse-2026-12-29T20:54:34Z-rank-5",
+      "id": "https://billyloops.com/#pulse-2026-12-29T21:34:44Z-rank-4",
       "url": "https://billyloops.com/#pulse",
       "external_url": "https://news.ycombinator.com/item?id=51105024",
-      "title": "[24h Pulse #5] Audit api indexes for ai agents",
+      "title": "[24h Pulse #4] Audit api indexes for ai agents",
       "content_text": "An open-source rubric and Model Context Protocol index was published to audit nearly fifteen hundred APIs for agents. Why it matters: Provides a standardized way to evaluate external API readiness and reliability before connecting autonomous agents. (Source: Show HN)",
       "date_published": "2026-12-29T15:25:29Z",
       "tags": [
         "AI Tools"
+      ]
+    },
+    {
+      "id": "https://billyloops.com/#pulse-2026-12-29T21:34:44Z-rank-5",
+      "url": "https://billyloops.com/#pulse",
+      "external_url": "https://news.ycombinator.com/item?id=51106859",
+      "title": "[24h Pulse #5] Aperture – A zero-LLM gate for AI agent PRs (catches weakened tests)",
+      "content_text": "Reported by Show HN: Aperture – A zero-LLM gate for AI agent PRs (catches weakened tests). Why it matters: I'd look at which steps the agent can finish on its own and where someone still needs to check its work. (Source: Show HN)",
+      "date_published": "2026-12-29T17:23:15Z",
+      "tags": [
+        "AI Agents"
       ]
     }
   ]
