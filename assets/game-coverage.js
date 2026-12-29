@@ -36,6 +36,7 @@ const otherPages = new Set([
   '/mcp-arcade/', // Interactive Model Context Protocol (MCP) & Least-Privilege Tool-Use sandbox.
   '/games/robo-kitchen/', // Interactive 3D Vision-Language-Action (VLA) robotics simulator; pending optional Worker roster update.
   '/protein-lab/', // Interactive AI Protein Folding & Drug Docking discovery lab.
+  '/context-lab/', // Interactive Context Window, Needle-in-a-Haystack & Compaction lab.
   '/passport/vega/', // Local design activity. Room choices stay on this device.
   '/passport/lumi/', // Local passport craft. No separate game or artwork tracking.
   '/game-night/weekly/', '/passport/', '/practice/', '/labs/', ...Object.values(LAB_PATHS),
