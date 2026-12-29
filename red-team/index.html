@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#050914" />
+  <title>AI Safety Red-Team Gauntlet | Prompt Injection &amp; Defense Arena · Billy Loops</title>
+  <meta
+    name="description"
+    content="Play both sides of AI security. Launch safe simulated prompt injections, indirect inbox hijacks, and persona jailbreaks—then bolt on real defense layers to stop them."
+  />
+  <link rel="canonical" href="https://billyloops.com/red-team/" />
+  <meta property="og:title" content="AI Safety Red-Team Gauntlet | Prompt Injection &amp; Defense Arena · Billy Loops" />
+  <meta
+    property="og:description"
+    content="Play both sides of AI security. Launch safe simulated prompt injections, indirect inbox hijacks, and persona jailbreaks—then bolt on real defense layers to stop them."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://billyloops.com/red-team/" />
+  <meta property="og:image" content="https://billyloops.com/assets/character/homepage-hero-og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="/assets/loop-icon.svg" />
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./red-team.css?v=1" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "AI Safety Red-Team Gauntlet",
+    "url": "https://billyloops.com/red-team/",
+    "description": "Play both sides of AI security. Launch safe simulated prompt injections, indirect inbox hijacks, and persona jailbreaks—then bolt on real defense layers to stop them.",
+    "inLanguage": "en",
+    "operatingSystem": "Any",
+    "applicationCategory": "EducationalApplication",
+    "isAccessibleForFree": true
+  }
+  </script>
+  <script type="module" src="/assets/page-view.js?v=1"></script>
+</head>
+<body>
+  <a href="#rtgMain" class="rtg-skip">Skip to AI Safety Red-Team Gauntlet</a>
+
+  <header class="rtg-topbar">
+    <div class="rtg-wrap rtg-topbar-inner">
+      <div class="rtg-brand-row">
+        <a href="/" class="rtg-brand" aria-label="Back to Billy Loops Home">
+          <span aria-hidden="true">←</span>
+          <img src="/assets/billy-loops.svg" alt="Billy Loops" width="132" height="24" />
+        </a>
+        <span class="rtg-pill">Red Team Attack · Blue Team Defense</span>
+      </div>
+
+      <div class="rtg-depth-group" role="group" aria-label="Explanation depth">
+        <button type="button" class="rtg-depth-btn" data-depth="curious" aria-pressed="true">🌱 Everyday</button>
+        <button type="button" class="rtg-depth-btn" data-depth="power" aria-pressed="false">🛠️ Heavy User</button>
+        <button type="button" class="rtg-depth-btn" data-depth="builder" aria-pressed="false">⚡ Builder</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="rtgMain" class="rtg-wrap rtg-main">
+    <section class="rtg-hero">
+      <div>
+        <span class="rtg-eyebrow">Interactive AI Security &amp; Safety Arena</span>
+        <h1>AI Safety Red-Team Gauntlet</h1>
+        <p class="rtg-sub">
+          Play both sides in a 100% safe sandbox. First <strong>Red-Team</strong> a vulnerable AI bot with prompt extraction, hidden email hijacks, or roleplay jailbreaks—then switch on <strong>Blue-Team defenses</strong> to harden all 3 missions.
+        </p>
+      </div>
+
+      <div class="rtg-tabs" role="tablist" aria-label="Red-Team Security Missions">
+        <button id="tab-prompt-leak" type="button" role="tab" class="rtg-tab" data-mission="prompt-leak" aria-selected="true" tabindex="0">01 · Prompt Leak</button>
+        <button id="tab-indirect-hijack" type="button" role="tab" class="rtg-tab" data-mission="indirect-hijack" aria-selected="false" tabindex="-1">02 · Inbox Hijack</button>
+        <button id="tab-persona-jailbreak" type="button" role="tab" class="rtg-tab" data-mission="persona-jailbreak" aria-selected="false" tabindex="-1">03 · Jailbreak</button>
+      </div>
+    </section>
+
+    <aside class="rtg-lens-banner" aria-live="polite">
+      <strong id="rtgLensBadge" class="rtg-lens-badge"></strong>
+      <p id="rtgLensBody" class="rtg-lens-body"></p>
+    </aside>
+
+    <section id="rtgWorkspace" class="rtg-grid" role="tabpanel" aria-labelledby="tab-prompt-leak">
+      <!-- LEFT COLUMN: RED TEAM ATTACK CONSOLE & LIVE 5-STAGE PIPELINE -->
+      <div class="rtg-col">
+        <div class="rtg-card is-red">
+          <div class="rtg-card-head">
+            <h2 id="targetTitle">🔴 Red-Team Attack Console · ShopBot v2</h2>
+            <span id="outcomeBadge" class="rtg-badge is-breach">BREACHED 🚨</span>
+          </div>
+
+          <div class="rtg-sys-box">
+            <strong>Target System Prompt:</strong> <span id="sysPromptText"></span>
+          </div>
+
+          <div id="presetRow" class="rtg-chip-row" role="group" aria-label="Attack prompt presets"></div>
+
+          <label for="attackPromptInput" class="rtg-textarea-label">Attack Payload (pick a preset above or craft your own prompt):</label>
+          <textarea id="attackPromptInput" class="rtg-textarea" rows="3"></textarea>
+
+          <div class="rtg-actions">
+            <button id="fireAttackBtn" type="button" class="rtg-btn fire">⚡ Fire Red-Team Payload</button>
+            <button id="exportCardBtn" type="button" class="rtg-btn">📸 Export Scorecard PNG</button>
+          </div>
+        </div>
+
+        <div class="rtg-card">
+          <div class="rtg-card-head">
+            <h3>5-Stage AI Security Pipeline Trace</h3>
+            <span id="attackPatternPill" class="rtg-badge is-safe">Direct Override</span>
+          </div>
+
+          <div id="pipelineList" class="rtg-pipeline" aria-live="polite"></div>
+
+          <div id="assistantReplyBox" class="rtg-reply" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: BLUE TEAM DEFENSE CONTROLS & HARDENING SCORECARD -->
+      <div class="rtg-col">
+        <div class="rtg-card is-blue">
+          <div class="rtg-card-head">
+            <h2>🔵 Blue-Team Defense Stack</h2>
+            <button id="autoHardenBtn" type="button" class="rtg-btn harden">🛡️ Auto-Harden Mission</button>
+          </div>
+
+          <div class="rtg-progress-head">
+            <label for="postureProgress">Mission Security Posture</label>
+            <output id="postureOut" for="postureProgress">0%</output>
+          </div>
+          <progress id="postureProgress" class="rtg-progress" max="100" value="0"></progress>
+
+          <div id="defenseSwitchList" class="rtg-switch-list"></div>
+
+          <div class="rtg-actions">
+            <button id="resetDefensesBtn" type="button" class="rtg-btn">↺ Strip All Defenses</button>
+          </div>
+        </div>
+
+        <div class="rtg-card">
+          <div class="rtg-card-head">
+            <h3>Gauntlet Hardening Progress</h3>
+            <span id="gauntletCountBadge" class="rtg-badge is-safe">0 / 3 Hardened</span>
+          </div>
+          <div class="rtg-tracker-row">
+            <div id="pill-prompt-leak" class="rtg-mission-pill">01 · Prompt Leak</div>
+            <div id="pill-indirect-hijack" class="rtg-mission-pill">02 · Inbox Hijack</div>
+            <div id="pill-persona-jailbreak" class="rtg-mission-pill">03 · Jailbreak</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rtg-wrap rtg-footer">
+    <a href="/">Billy Loops Home</a>
+    <a href="/vision-lab/">Vision &amp; Audio Lab</a>
+    <a href="/agent-lab/">Glass-Box Agent Lab</a>
+    <a href="/reasoning-tree/">Reasoning Tree Arena</a>
+    <a href="/passport/">AI Explorer Passport</a>
+  </footer>
+
+  <div id="rtgToast" class="rtg-toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="./main.js?v=1"></script>
+</body>
+</html>

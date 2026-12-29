@@ -19,6 +19,7 @@ export const gamePaths = {
 const otherPages = new Set([
   '/reasoning-tree/', // Interactive visualizer with no scored play or finish.
   '/vision-lab/', // Interactive multimodal visualizer; pending optional Worker roster update.
+  '/red-team/', // Interactive AI security sandbox; pending optional Worker roster update.
   '/games/latent-odyssey/', // Interactive 3D vector sandbox; pending optional Worker roster update.
   '/game-night/weekly/', '/passport/', '/practice/', '/labs/', ...Object.values(LAB_PATHS),
   '/games/', '/missions/', '/game-night/', '/family/', '/parents/', '/page-privacy/',
