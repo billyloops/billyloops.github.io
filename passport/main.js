@@ -11,7 +11,8 @@ import {
   awardPassportBadge,
   getDailyWorkout,
   formatPassportShareText,
-} from '../assets/passport-store.js';
+} from '../assets/passport-store.js?v=detective1';
+import {renderAdventure} from '../assets/scam-detective.js?v=1';
 
 const $ = (id) => document.getElementById(id);
 const todayKey = todayLocalDateKey();
@@ -59,21 +60,22 @@ function renderPassport() {
     })
     .join('');
 
-  // Render 8-Stamp Holographic Grid
+  renderAdventure($('scam-detective'), state);
+  // Only the three completed cases unlock Kaia's badge.
   $('badgesGrid').innerHTML = PASSPORT_BADGES.map((b) => {
     const earnedDate = state.earned[b.id];
     const earned = Boolean(earnedDate);
-    return `<article class="pp-badge-card ${earned ? 'is-earned' : ''}">
+    return `<article id="badge-${b.id}" class="pp-badge-card ${earned ? 'is-earned' : ''}">
       <div class="pp-badge-top">
         <span class="pp-badge-icon" aria-hidden="true">${b.icon}</span>
-        <span class="pp-stamp-tag">${earned ? `✓ ${earnedDate}` : 'Locked'}</span>
+        <span class="pp-stamp-tag">${earned ? `✓ ${escapeHtml(String(earnedDate))}` : 'Locked'}</span>
       </div>
       <h3>${escapeHtml(b.name)}</h3>
       <span class="pp-badge-src">${escapeHtml(b.source)}</span>
       <p class="pp-badge-desc">${escapeHtml(b.howToEarn)}</p>
       <div class="pp-badge-foot">
         <a class="pp-link-btn" href="${escapeHtml(b.url)}">${earned ? 'Replay →' : 'Earn Now →'}</a>
-        <button type="button" class="pp-mini-btn" data-stamp="${escapeHtml(b.id)}">${earned ? '✓' : 'Stamp'}</button>
+        ${b.id === 'scam-detective' ? '' : `<button type="button" class="pp-mini-btn" data-stamp="${escapeHtml(b.id)}">${earned ? '✓' : 'Stamp'}</button>`}
       </div>
     </article>`;
   }).join('');
@@ -135,29 +137,29 @@ function downloadPassportPng() {
   ctx.fillText(`🔥 ${streak}-Day Streak   ·   ${earnedCount} / ${PASSPORT_BADGES.length} Holographic Stamps Earned`, 56, 212);
 
   PASSPORT_BADGES.forEach((b, idx) => {
-    const col = idx % 4;
-    const row = Math.floor(idx / 4);
-    const x = 56 + col * 276;
-    const y = 258 + row * 140;
+    const col = idx % 3;
+    const row = Math.floor(idx / 3);
+    const x = 56 + col * 368;
+    const y = 236 + row * 104;
     const earned = Boolean(state.earned[b.id]);
 
     ctx.fillStyle = earned ? 'rgba(16, 185, 129, 0.22)' : 'rgba(30, 41, 59, 0.55)';
     ctx.strokeStyle = earned ? '#34f5c5' : 'rgba(148, 163, 184, 0.32)';
     ctx.lineWidth = 2;
-    ctx.fillRect(x, y, 256, 118);
-    ctx.strokeRect(x, y, 256, 118);
+    ctx.fillRect(x, y, 348, 93);
+    ctx.strokeRect(x, y, 348, 93);
 
     ctx.fillStyle = earned ? '#f8fafc' : '#94a3b8';
     ctx.font = '800 22px Inter, system-ui, sans-serif';
-    ctx.fillText(`${b.icon} ${b.name}`, x + 16, y + 48);
+    ctx.fillText(`${b.icon} ${b.name}`, x + 16, y + 39);
     ctx.font = '600 16px Inter, system-ui, sans-serif';
     ctx.fillStyle = earned ? '#34f5c5' : '#64748b';
-    ctx.fillText(earned ? `✓ EARNED ${state.earned[b.id]}` : 'LOCKED', x + 16, y + 86);
+    ctx.fillText(earned ? `✓ EARNED ${state.earned[b.id]}` : 'LOCKED', x + 16, y + 72);
   });
 
   ctx.fillStyle = '#94a3b8';
   ctx.font = '700 20px Inter, system-ui, sans-serif';
-  ctx.fillText('Collect all 8 AI Explorer badges free -> billyloops.com/passport/', 56, 578);
+  ctx.fillText('Collect all 9 AI Explorer badges free -> billyloops.com/passport/', 56, 578);
 
   const a = document.createElement('a');
   a.href = c.toDataURL('image/png');
@@ -176,3 +178,7 @@ $('resetPassportBtn').addEventListener('click', () => {
 });
 
 renderPassport();
+window.addEventListener('pageshow', event => { if (event.persisted) renderPassport(); });
+window.addEventListener('storage', event => {
+  if (!event.key || event.key === 'billyloops.passport.v1') renderPassport();
+});

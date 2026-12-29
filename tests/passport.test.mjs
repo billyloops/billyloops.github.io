@@ -22,7 +22,7 @@ function memoryStorage() {
 }
 
 test('Passport store awards badges, tracks multi-day streaks, and expires stale streaks', () => {
-  assert.equal(PASSPORT_BADGES.length, 8);
+  assert.equal(PASSPORT_BADGES.length, 9);
   const store = memoryStorage();
   awardPassportBadge('wingman-pilot', { dateKey: '2026-12-26', storage: store });
   awardPassportBadge('alignment-architect', { dateKey: '2026-12-27', storage: store });
@@ -45,7 +45,7 @@ test('Daily 3-Minute AI Workout returns 3 distinct daily steps and Wordle share 
     '2026-12-28'
   );
   assert.match(text, /AI Explorer Passport/);
-  assert.match(text, /2\/8 Badges/);
+  assert.match(text, /2\/9 Badges/);
   assert.match(text, /✈️🟩/);
   assert.match(text, /🎭🟩/);
   assert.match(text, /https:\/\/billyloops\.com\/passport\//);
@@ -57,4 +57,43 @@ test('Passport HTML exposes WebApplication schema, share preview, and local-only
   assert.match(html, /id="workoutGrid"/);
   assert.match(html, /id="badgesGrid"/);
   assert.match(html, /id="sharePreviewBox"/);
+});
+
+import {loadPassportState, savePassportState} from '../assets/passport-store.js';
+import {completeCase, detectiveProgress} from '../assets/scam-detective.js';
+
+test('Scam Detective resumes in order and only stamps once after all three cases', () => {
+  const storage = memoryStorage();
+  const id = 'scam-detective';
+  const progress = () => detectiveProgress(loadPassportState(storage));
+  assert.equal(awardPassportBadge(id,{storage}), null);
+  assert.equal(completeCase(2,storage), 0);
+  assert.equal(completeCase(0,storage), 1);
+  assert.equal(completeCase(0,storage), 1);
+  const previous = awardPassportBadge('wingman-pilot',{storage});
+  previous.workoutDone.today = true;
+  savePassportState(previous,storage);
+  assert.equal(progress(), 1);
+  assert.equal(completeCase(2,storage), 1);
+  assert.equal(completeCase(1,storage), 2);
+  assert.equal(loadPassportState(storage).earned[id], undefined);
+  assert.equal(completeCase(2,storage), 3);
+  const state = loadPassportState(storage);
+  assert.equal(state.earned[id], previous.earned['wingman-pilot']);
+  assert.deepEqual(state.activeDates, previous.activeDates);
+  assert.deepEqual(state.workoutDone, previous.workoutDone);
+  assert.match(formatPassportShareText(state), /🔎🟩/);
+  for (const index of [0,1,2]) assert.equal(completeCase(index,storage),3);
+  assert.deepEqual(loadPassportState(storage),state);
+  savePassportState({},storage);
+  assert.equal(progress(),0);
+});
+
+test('Invalid progress and failed writes cannot award a detective badge', () => {
+  const storage = memoryStorage();
+  savePassportState({detective:3},storage);
+  assert.equal(completeCase(2,storage),0);
+  storage.setItem = () => {throw new Error('storage denied')};
+  assert.equal(completeCase(0,storage),null);
+  assert.equal(detectiveProgress(loadPassportState(storage)),0);
 });

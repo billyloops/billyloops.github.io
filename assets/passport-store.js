@@ -81,6 +81,15 @@ export const PASSPORT_BADGES = [
     url: '/#rsi-telemetry',
     howToEarn: 'Inspect the 5 empirical RSI capability & intelligence-deflation dials.',
   },
+  {
+    id: 'scam-detective',
+    icon: '🔎',
+    name: 'Scam Detective',
+    category: 'Family Adventure',
+    source: 'Kaia’s three cases',
+    url: '/passport/#scam-detective',
+    howToEarn: 'Spot the delivery scam, secure the inbox and check the evidence behind a claim.',
+  },
 ];
 
 export function todayLocalDateKey(now = new Date()) {
@@ -122,20 +131,26 @@ export function computeStreakDays(activeDates = [], todayKey = todayLocalDateKey
   return streak;
 }
 
+function browserStore() {
+  try { return globalThis.localStorage; } catch { return null; }
+}
+
 export function loadPassportState(storage = null) {
-  const store = storage || (typeof localStorage !== 'undefined' ? localStorage : null);
+  const store = storage || browserStore();
   const base = { earned: {}, activeDates: [], workoutDone: {} };
   if (!store) return base;
   try {
     const raw = JSON.parse(store.getItem(PASSPORT_STORAGE_KEY) || '{}');
     const state = {
+      ...(raw?.detective === 1 || raw?.detective === 2 ? {detective:raw.detective} : {}),
       earned: raw && typeof raw.earned === 'object' && raw.earned ? { ...raw.earned } : {},
       activeDates: Array.isArray(raw?.activeDates) ? [...raw.activeDates] : [],
       workoutDone: raw && typeof raw.workoutDone === 'object' && raw.workoutDone ? { ...raw.workoutDone } : {},
     };
 
     // Auto-detect existing Blind Arena votes so returning visitors get instant credit!
-    const arenaVotes = JSON.parse(store.getItem('billyloops.arena.votes.v1') || '{}');
+    let arenaVotes;
+    try { arenaVotes = JSON.parse(store.getItem('billyloops.arena.votes.v1') || '{}'); } catch {}
     if (arenaVotes && Object.keys(arenaVotes).length > 0 && !state.earned['blind-judge']) {
       const today = todayLocalDateKey();
       state.earned['blind-judge'] = today;
@@ -148,11 +163,12 @@ export function loadPassportState(storage = null) {
 }
 
 export function savePassportState(state, storage = null) {
-  const store = storage || (typeof localStorage !== 'undefined' ? localStorage : null);
-  if (!store) return;
+  const store = storage || browserStore();
+  if (!store) return false;
   try {
     store.setItem(PASSPORT_STORAGE_KEY, JSON.stringify(state));
-  } catch {}
+    return true;
+  } catch { return false; }
 }
 
 /**
@@ -160,7 +176,7 @@ export function savePassportState(state, storage = null) {
  */
 export function awardPassportBadge(badgeId, { dateKey = todayLocalDateKey(), storage = null } = {}) {
   const valid = PASSPORT_BADGES.some((b) => b.id === badgeId);
-  if (!valid) return null;
+  if (!valid || badgeId === 'scam-detective') return null;
   const state = loadPassportState(storage);
   if (!state.earned[badgeId]) {
     state.earned[badgeId] = dateKey;
@@ -269,10 +285,10 @@ export function formatPassportShareText(state, dateKey = todayLocalDateKey()) {
   const rank = getExplorerRank(earnedCount);
   const streak = computeStreakDays(state?.activeDates || [], dateKey);
 
-  const row1 = PASSPORT_BADGES.slice(0, 4)
+  const row1 = PASSPORT_BADGES.slice(0, 3)
     .map((b) => `${b.icon}${state?.earned?.[b.id] ? '🟩' : '⬜'}`)
     .join(' ');
-  const row2 = PASSPORT_BADGES.slice(4, 8)
+  const row2 = PASSPORT_BADGES.slice(3, 6)
     .map((b) => `${b.icon}${state?.earned?.[b.id] ? '🟩' : '⬜'}`)
     .join(' ');
 
@@ -281,6 +297,7 @@ export function formatPassportShareText(state, dateKey = todayLocalDateKey()) {
     `🔥 Streak: ${streak} day${streak === 1 ? '' : 's'} · ${rank.icon} ${rank.title} · ${earnedCount}/${PASSPORT_BADGES.length} Badges`,
     row1,
     row2,
+    PASSPORT_BADGES.slice(6).map(b => `${b.icon}${state?.earned?.[b.id] ? '🟩' : '⬜'}`).join(' '),
     'Play free -> https://billyloops.com/passport/',
   ].join('\n');
 }
