@@ -80,6 +80,7 @@ export function initPalette({playEffect,openStats,visibility,openLab,openArchive
         {group:'Explore',label:'Open AI Economics & Token Energy Lab · Prompt Wh, GPU Breakeven & Jevons',tone:'signal',mark:'⚡',href:'/energy-lab/'},
         {group:'Explore',label:'Open Agentic MCP & Tool-Use Arcade · JSON-RPC & Least-Privilege Sandbox',tone:'swarm',mark:'🔌',href:'/mcp-arcade/'},
         {group:'Explore',label:'Open AI Protein & Drug Discovery Fold Lab · AlphaFold pLDDT & Docking',tone:'evolve',mark:'🧬',href:'/protein-lab/'},
+        {group:'Explore',label:'Open Context Window & Memory Palace Lab · Needle-in-a-Haystack & Compaction',tone:'llm',mark:'🏛️',href:'/context-lab/'},
         {group:'Explore',label:'AI Challenge Trail · Can I trust this?',tone:'signal',mark:'✧',href:'/#trust-trail'},
         {group:'Explore',label:'Play Echo Tide: Abyssal Swarm 3D · Arctic swarm rescue',tone:'swarm',mark:'★',href:'/games/echo-tide/'},
         {group:'Explore',label:'Jump to Visual Playbooks · Use It & Stay Safe',tone:'slam',mark:'▤',href:'/#playbooks'},
