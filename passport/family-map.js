@@ -1,4 +1,5 @@
 import {familyTrails} from '../assets/scam-detective.js?v=map1';
+import {championProgress} from './champion.js?v=1';
 
 // Derive everything from the same ordered cases and badges the games use.
 // Following a link must never create progress or require an earlier island.
@@ -31,9 +32,11 @@ function drawStop({trail,done,size,won},selected) {
     </a>`;
 }
 
-function suggestion(item) {
+function suggestion(item,state) {
+  if (!item && !championProgress(state).completed) return `<div><strong>Check your family badges</strong>
+    <span>A saved badge date is missing or invalid.</span></div><a href="#badge-scam-detective">See family badges →</a>`;
   if (!item) return `<div><strong>All five family badges earned!</strong>
-    <span>Revisit any island to play again.</span></div><a href="#badge-scam-detective">See family badges →</a>`;
+    <span>Your Family Champion certificate is ready.</span></div><a href="#family-champion">View certificate →</a>`;
   const {trail,done,next}=item;
   return `<div><strong>${done?'Continue with':'Start with'} ${trail.host}</strong>
     <span>${next.title} · Step ${done+1} of ${trail.cases.length}</span></div>
@@ -50,7 +53,7 @@ export function renderFamily(state) {
   if ($('map-totals').innerHTML!==totals) $('map-totals').innerHTML=totals;
   map.innerHTML=islands.map(item=>drawStop(item,item===selected)).join('');
   if (previous) [...map.children].find(link=>link.hash===previous)?.focus({preventScroll:true});
-  $('map-next').innerHTML=suggestion(selected.won?suggested:selected);
+  $('map-next').innerHTML=suggestion(selected.won?suggested:selected,state);
   if (resumeFocused) $('map-next').querySelector('a').focus({preventScroll:true});
   for (const island of islands) {
     const panel=$(island.trail.badge);
@@ -63,7 +66,7 @@ export function renderFamily(state) {
 // Revisit the target once visible, including for keyboard and history navigation.
 export function showDestination() {
   const target=$(location.hash.slice(1));
-  if (target && (target.id==='family-adventures' || target.classList.contains('detective-hub'))) {
+  if (target && (target.id==='family-adventures' || target.id==='family-champion' || target.classList.contains('detective-hub'))) {
     target.focus({preventScroll:true});
     target.scrollIntoView({block:'start'});
   }

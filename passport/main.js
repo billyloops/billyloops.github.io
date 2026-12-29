@@ -13,7 +13,8 @@ import {
   getDailyWorkout,
   formatPassportShareText,
 } from '../assets/passport-store.js?v=family5';
-import {renderFamily, showDestination} from './family-map.js?v=1';
+import {renderFamily, showDestination} from './family-map.js?v=champion1';
+import {renderChampion} from './champion.js?v=1';
 
 const $ = (id) => document.getElementById(id);
 const todayKey = todayLocalDateKey();
@@ -62,6 +63,7 @@ function renderPassport() {
     .join('');
 
   renderFamily(state);
+  const champion=renderChampion(state);
   // Family Adventure badges are earned through play.
   $('badgesGrid').innerHTML = PASSPORT_BADGES.map((b) => {
     const earnedDate = state.earned[b.id];
@@ -74,6 +76,7 @@ function renderPassport() {
       <h3>${escapeHtml(b.name)}</h3>
       <span class="pp-badge-src">${escapeHtml(b.source)}</span>
       <p class="pp-badge-desc">${escapeHtml(b.howToEarn)}</p>
+      ${champion && b.category==='Family Adventure' ? '<a class="champion-link" href="#family-champion">View your Family Champion certificate →</a>' : ''}
       <div class="pp-badge-foot">
         <a class="pp-link-btn" href="${escapeHtml(b.url)}">${earned ? 'Replay →' : 'Earn Now →'}</a>
         ${b.category === 'Family Adventure' ? '<a class="map-return" href="#family-adventures">Map ↑</a>' : `<button type="button" class="pp-mini-btn" data-stamp="${escapeHtml(b.id)}">${earned ? '✓' : 'Stamp'}</button>`}

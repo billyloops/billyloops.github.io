@@ -7,13 +7,13 @@
   <title>AI Explorer Passport &amp; Family Adventure Map · Billy Loops</title>
   <meta
     name="description"
-    content="Explore the Family Adventure Map with Billy, Kaia, Kip, Lumi and Vega. Track 15 challenges, collect five family badges and try a daily three-minute AI workout."
+    content="Play 15 challenges with Billy, Kaia, Kip, Lumi and Vega. Earn all five family badges to unlock your printable Billy Loops Family Champion certificate."
   />
   <link rel="canonical" href="https://billyloops.com/passport/" />
   <meta property="og:title" content="AI Explorer Passport &amp; Family Adventure Map · Billy Loops" />
   <meta
     property="og:description"
-    content="Explore the Family Adventure Map with Billy, Kaia, Kip, Lumi and Vega. Track 15 challenges, collect five family badges and try a daily three-minute AI workout."
+    content="Play 15 challenges with Billy, Kaia, Kip, Lumi and Vega. Earn all five family badges to unlock your printable Billy Loops Family Champion certificate."
   />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://billyloops.com/passport/" />
@@ -28,7 +28,7 @@
     "@type": "WebApplication",
     "name": "AI Explorer Passport",
     "url": "https://billyloops.com/passport/",
-    "description": "Explore the Family Adventure Map with Billy, Kaia, Kip, Lumi and Vega. Track 15 challenges, collect five family badges and try a daily three-minute AI workout.",
+    "description": "Play 15 challenges with Billy, Kaia, Kip, Lumi and Vega. Earn all five family badges to unlock your printable Billy Loops Family Champion certificate.",
     "inLanguage": "en",
     "operatingSystem": "Any",
     "applicationCategory": "EducationalApplication",
@@ -38,6 +38,7 @@
   <script type="module" src="/assets/page-view.js?v=1"></script>
   <link rel="stylesheet" href="/assets/scam-detective.css?v=map1">
   <link rel="stylesheet" href="./family-map.css?v=1">
+  <link rel="stylesheet" href="./champion.css?v=1">
 </head>
 <body>
   <a href="#ppMain" class="pp-skip">Skip to AI Explorer Passport</a>
@@ -98,6 +99,35 @@
         <noscript>Enable JavaScript to see your progress. You can also <a href="/family/">meet the family and choose a game</a>.</noscript>
       </nav>
       <div id="map-next"></div>
+    </section>
+    <section id="family-champion" aria-labelledby="champion-heading" tabindex="-1" hidden>
+      <div class="champion-intro">
+        <svg aria-hidden="true" viewBox="0 0 48 48" width="46" height="46" fill="none">
+          <path d="M14 10H5v5q0 10 14 11M34 10h9v5q0 10-14 11M24 27v10m-8 4h16" stroke="#e6a44c" stroke-width="4" stroke-linecap="round"/>
+          <path d="M11 5h26l-1 12a12 12 0 0 1-24 0Z" fill="#ffdc7b"/>
+          <path d="M24 8l2.4 5 5.6.7-4 4 1 5.5-5-2.6-5 2.6 1-5.5-4-4 5.6-.7z" fill="#9a531a"/>
+        </svg>
+        <div>
+          <h2 id="champion-heading">Family Champion certificate</h2>
+          <p id="champion-status" role="status"></p>
+          <a class="champion-map" href="#family-adventures">Open the Family Adventure Map ↑</a>
+        </div>
+      </div>
+      <div id="champion-editor" hidden>
+        <canvas id="champion-preview" width="300" height="210" role="img" aria-label="Family Champion certificate"></canvas>
+        <div class="champion-controls">
+          <label for="champion-nickname">Nickname <span>(optional)</span></label>
+          <input id="champion-nickname" type="text" placeholder="Leave blank to write by hand" maxlength="32" autocomplete="off" autocorrect="off" spellcheck="false" dir="auto" aria-describedby="champion-note">
+          <p id="champion-note">Use a nickname instead of your full name. It appears on your certificate. Billy Loops doesn’t store or send it.</p>
+          <button type="button" id="champion-download" disabled>Save certificate as PNG ↓</button>
+          <button type="button" id="champion-print" disabled>Print certificate</button>
+          <p id="champion-message" role="status"></p>
+          <div class="champion-links">
+            <a href="#badge-scam-detective">See family badges</a>
+            <a href="#family-adventures">Back to map ↑</a>
+          </div>
+        </div>
+      </div>
     </section>
     <section id="ai-design-master" class="detective-hub" tabindex="-1" hidden aria-labelledby="ai-design-master-title">
       <h2 id="ai-design-master-title">AI Design Master</h2>
@@ -166,6 +196,6 @@
   </main>
 
   <div id="ppToast" class="pp-toast" role="status" aria-live="polite" hidden></div>
-  <script type="module" src="./main.js?v=map1"></script>
+  <script type="module" src="./main.js?v=champion1"></script>
 </body>
 </html>
