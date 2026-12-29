@@ -9,7 +9,7 @@ import {
 } from './swarm-sim.js';
 import { EchoOceanRenderer3D } from './ocean3d.js';
 import { EchoAudioEngine } from './audio.js';
-import { counter } from '../../assets/engagement.js?v=pickstats1';
+import { counter, bindPlayStats } from '../../assets/engagement.js?v=stats34';
 import { awardPassportBadge } from '../../assets/passport-store.js';
 
 const DEPTH_KEY = 'billyloops.depth.v1';
@@ -86,6 +86,7 @@ function syncControls() {
 }
 
 const stats = counter(window, undefined, { autoVisit: false });
+bindPlayStats(stats);
 stats.watchGame('echoTide', $('sonarPingBtn'));
 
 // The swarm can finish an entire mission on its own. Require player input

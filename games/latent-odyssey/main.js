@@ -10,6 +10,7 @@ import {
 } from './latent-engine.js';
 import { LatentWorld3D } from './world3d.js';
 import { LatentAudioSynth } from './audio.js';
+import { counter, bindPlayStats } from '../../assets/engagement.js?v=stats34';
 
 const DEPTH_KEY = 'billyloops.depth.v1';
 const $ = (id) => document.getElementById(id);
@@ -27,6 +28,18 @@ let currentDepth = ['curious', 'power', 'builder'].includes(params.get('depth'))
     })();
 
 let vec = { ...mission.start };
+const stats = counter(window, undefined, {autoVisit:false});
+bindPlayStats(stats);
+stats.watchGame('latent', $('biomeSlider'));
+
+let playing = false;
+stats.onChange(() => { playing = false; });
+function startPlay() {
+  if (playing) return;
+  playing = true;
+  stats.noteGame('latent', 'start');
+}
+
 let wasLocked = false;
 let slerpAnim = null;
 let toastTimer = 0;
@@ -80,6 +93,7 @@ function updateHud() {
 
   if (res.locked && !wasLocked) {
     wasLocked = true;
+    if (playing) stats.noteGame('latent', 'finish');
     synth.playResonanceChord();
     showToast(`✨ Resonance Locked on ${mission.title}!`);
   } else if (!res.locked) {
@@ -106,6 +120,7 @@ function renderMissionInfo() {
 }
 
 function loadMission(id) {
+  playing = false;
   slerpAnim = null;
   mission = getLatentMission(id);
   vec = { ...mission.start };
@@ -129,6 +144,7 @@ for (const p of LATENT_PRESETS) {
   btn.className = 'lo-preset-btn';
   btn.textContent = p.label;
   btn.addEventListener('click', () => {
+    startPlay();
     slerpAnim = { from: { ...vec }, to: { ...p.vec }, t: 0 };
   });
   presetBox.appendChild(btn);
@@ -153,6 +169,7 @@ for (const [id, key] of [
 ]) {
   $(id).addEventListener('input', (e) => {
     slerpAnim = null;
+    startPlay();
     vec[key] = Number(e.target.value) / 100;
     syncSlidersFromVec();
     updateHud();
@@ -160,11 +177,14 @@ for (const [id, key] of [
 }
 
 $('slerpAutoBtn').addEventListener('click', () => {
+  // The walkthrough moves straight to the answer without player input.
+  playing = false;
   slerpAnim = { from: { ...vec }, to: { ...mission.target }, t: 0 };
   showToast('Running smooth SLERP interpolation toward target vector…');
 });
 
 $('randomizeBtn').addEventListener('click', () => {
+  startPlay();
   slerpAnim = {
     from: { ...vec },
     to: {

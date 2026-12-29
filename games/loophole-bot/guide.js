@@ -1,5 +1,5 @@
 import { setFamilyPick } from '../../assets/family-picks.js?v=pickstats1';
-import {initEngagement} from '../../assets/engagement.js?v=pickstats1';
+import {initEngagement} from '../../assets/engagement.js?v=stats34';
 import {run,rounds,x,y,coord} from './round.js';
 import {icon,compare,scenarioArt} from './art.js';
 import {visitorTrial} from './trial.js?v=arcade1';

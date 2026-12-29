@@ -2,7 +2,7 @@ import { setFamilyPick } from '../../assets/family-picks.js?v=pickstats1';
 /**
  * Alignment Protocol 3D — Main Interactive Orchestrator, Bullet-Time X-Ray & 5s WebM Clip Studio
  */
-import {counter} from '../../assets/engagement.js?v=pickstats1';
+import { counter, bindPlayStats } from '../../assets/engagement.js?v=stats34';
 import {
   CHAMBERS,
   getChamberById,
@@ -17,6 +17,7 @@ import { awardPassportBadge } from '../../assets/passport-store.js';
 const DEPTH_STORAGE_KEY = 'billyloops.depth.v1';
 const $ = (id) => document.getElementById(id);
 const stats = counter(window, undefined, {autoVisit:false});
+bindPlayStats(stats);
 
 const params = new URLSearchParams(window.location.search);
 const initialChamberId = getChamberById(params.get('chamber') || 'trampoline').id;

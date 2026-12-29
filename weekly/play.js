@@ -1,5 +1,5 @@
 import { setFamilyPick } from '../assets/family-picks.js?v=pickstats1';
-import {counter} from '../assets/engagement.js?v=pickstats1';
+import { counter, bindPlayStats } from '../assets/engagement.js?v=stats34';
 import { getWeek, formatDate } from './calendar.js?v=1';
 
 const by = id => document.getElementById(id);
@@ -11,6 +11,7 @@ const game = by('game');
 const picks = [];
 // Only a live edition can contribute, and only after site-wide opt-in.
 const stats = week.current && !location.search ? counter(window, undefined, {autoVisit:false}) : null;
+if (stats) bindPlayStats(stats);
 
 function el(tag, text, className) {
   const node = document.createElement(tag);

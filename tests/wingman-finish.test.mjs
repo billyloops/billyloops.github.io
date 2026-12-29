@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
-import {counter} from '../assets/engagement.js';
+import { counter, bindPlayStats } from '../assets/engagement.js';
 import {pickFor} from '../assets/family-picks.js';
 import * as course from '../games/wingman/course.js';
 import * as model from '../games/wingman/wingman-ai.js';
@@ -50,7 +50,7 @@ function simulate() {
   // Bind the controller's imports to the same modules used by the pure tests.
   const source = readFileSync(new URL('../games/wingman/main.js', import.meta.url), 'utf8');
   runInNewContext(source.replace(/^import [^;]+;/gm, ''), {
-    ...course, ...model, counter, window, document, setTimeout: noop, clearTimeout: noop,
+    ...course, ...model, counter, bindPlayStats, window, document, setTimeout: noop, clearTimeout: noop,
     setFamilyPick: (_, source) => { get('overlayActions').pick = pickFor(source); },
     WingmanWorld3D: class { constructor() { return stub(); } },
     WingmanAudio: class { constructor() { return stub({ playComms: key => calls.push(key) }); } },

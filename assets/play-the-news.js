@@ -5,7 +5,7 @@ const by = id => document.getElementById(id);
 const say = (id, value) => { by(id).textContent = value; };
 let edition, step, score, answered, stats, started;
 let roundVerdicts = [false, false];
-import('./engagement.js?v=pickstats1').then(({initEngagement}) => {
+import('./engagement.js?v=stats34').then(({initEngagement}) => {
   stats = initEngagement({autoVisit:false});
   observeChallenge();
   by('newsStats').hidden = false;

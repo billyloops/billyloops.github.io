@@ -2,7 +2,7 @@ import { setFamilyPick } from '../assets/family-picks.js?v=pickstats1';
 /**
  * X-Ray My Prompt & 3D RAG Laser Lab — Interactive Controller
  */
-import {counter} from '../assets/engagement.js?v=pickstats1';
+import { counter, bindPlayStats } from '../assets/engagement.js?v=stats34';
 import {
   PROMPT_PRESETS,
   RAG_PRESETS,
@@ -16,6 +16,7 @@ import { awardPassportBadge } from '../assets/passport-store.js';
 const DEPTH_KEY = 'billyloops.depth.v1';
 const $ = (id) => document.getElementById(id);
 const stats = counter(window, undefined, {autoVisit:false});
+bindPlayStats(stats);
 
 const params = new URLSearchParams(window.location.search);
 let currentMode = params.get('mode') === 'rag' ? 'rag' : 'prompt';

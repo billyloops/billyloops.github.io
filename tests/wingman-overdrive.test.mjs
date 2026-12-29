@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
-import { counter } from '../assets/engagement.js';
+import { counter, bindPlayStats } from '../assets/engagement.js';
 import * as courseMod from '../games/wingman/course.js';
 import * as aiMod from '../games/wingman/wingman-ai.js';
 
@@ -148,7 +148,7 @@ test('Bullet-Time Neural X-Ray (Tab) dilates flight simulation to 0.24x and popu
   runInNewContext(source.replace(/^import [^;]+;/gm, ''), {
     ...courseMod,
     ...aiMod,
-    counter,
+    counter, bindPlayStats,
     window,
     document,
     setTimeout: noop,

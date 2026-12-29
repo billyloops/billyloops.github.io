@@ -15,7 +15,7 @@
   <link rel="icon" href="/assets/loop-icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/base.css?v=ux1">
   <link rel="stylesheet" href="/assets/play-the-news.css?v=1">
-  <script type="module" src="/assets/play-the-news.js?v=pickstats1"></script>
+  <script type="module" src="/assets/play-the-news.js?v=stats34"></script>
   <meta property="og:type" content="website">
   <script type="application/ld+json">
   {
@@ -31,6 +31,7 @@
   </script>
   <script type="module" src="/assets/page-view.js?v=1"></script>
   <link rel="stylesheet" href="/assets/game-guide.css?v=picks1">
+  <link rel="stylesheet" href="/assets/play-stats.css?v=1">
 </head>
 <body class="news-game">
   <header>
@@ -40,6 +41,7 @@
         <path d="M3 16v-4a9 9 0 0 1 18 0v4"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/>
       </svg>AI briefing
     </a>
+    <button type="button" id="newsStats" data-play-stats="custom" aria-haspopup="dialog" hidden>Play stats &amp; privacy</button>
   </header>
   <main>
     <div class="masthead">
@@ -111,7 +113,6 @@
     </div>
   </main>
   <footer>
-    <button type="button" id="newsStats" aria-haspopup="dialog" hidden>Stats &amp; privacy</button>
     <a href="/#daily-challenge">Daily games</a>
     <a href="/games/">All AI games</a>
     <a href="/practice/">Practice</a>

@@ -68,7 +68,7 @@ test('Standalone games earn separate player-days and same-game returns', t=>{
     stats.noteGame(id,'start');
     stats.noteGame(id,'finish');
   };
-  const ids = ['alignment','xray','echoTide','agentLab','arena'];
+  const ids = ['alignment','xray','echoTide','agentLab','arena','latent','redTeam'];
   ids.forEach(play);
   assert.deepEqual(events(),[]);
   stats.setMode('share');
@@ -139,7 +139,8 @@ test('all game views, starts and finishes preserve original totals and share one
   for (const [id, name] of [
     ['alignment','Alignment Protocol'], ['xray','Prompt X-Ray'],
     ['echoTide','Echo Tide: Abyssal Swarm 3D'], ['agentLab','Glass-Box AI Agent Lab'],
-    ['arena','Blind Frontier Model Arena'],
+    ['arena','Blind Frontier Model Arena'], ['latent','Latent Odyssey 3D'],
+    ['redTeam','AI Safety Red-Team Gauntlet'],
   ]) {
     assert.equal(games[id],name);
     assert.ok(gamesCSV(data.days,id).includes(name+',2027-01-02,1,1,100,'));
