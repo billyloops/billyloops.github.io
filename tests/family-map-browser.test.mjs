@@ -76,6 +76,8 @@ test('Map navigation, live updates, resume, completion and storage fallback', {
     await p.waitForSelector('#family-choices .vega.won');
     assert.match(await totals.textContent(),/5\/5 badges\s+15\/15 steps/);
     await next.click();
+    await p.waitForURL('**/#family-champion');
+    await p.click('#family-champion a[href="#badge-scam-detective"]');
     await p.waitForURL('**/#badge-scam-detective');
     await p.click('#badge-creative-ai-explorer .map-return');
     await p.waitForURL(hub);
