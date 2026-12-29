@@ -121,31 +121,31 @@ export function initLab({motionAllowed, onVisibilityChange, onViewChange, playSo
       tab: id('llmTab'), panel: id('llmPanel'), canvas: id('llmCanvas'), title: 'How LLMs Think',
       help: 'Change the prompt to see which word could come next.',
       caption: 'Choose a token to trace its connections, or compare two endings from the same starting words.',
-      sim: lazySimulation('llm', () => import('./llm-lab.js?v=paired1').then(m => m.initLlmLab), '')
+      sim: lazySimulation('llm', () => import('./llm-lab.js?v=feel1').then(m => m.initLlmLab), '')
     },
     evolve: {
       tab: id('evolveTab'), panel: id('evolvePanel'), canvas: id('evolveCanvas'), title: 'LiDAR rover lab',
       help: 'Each rover gets five distance readings. The best drivers pass on their settings.',
       caption: 'Try adding a pylon on a bend. How many generations does it take to find another route?',
-      sim: lazySimulation('evolve', () => import('./evolve-lab.js').then(m => m.initEvolveLab), 'The amber rover leads this run.')
+      sim: lazySimulation('evolve', () => import('./evolve-lab.js?v=feel1').then(m => m.initEvolveLab), 'The amber rover leads this run.')
     },
     swarm: {
       tab: id('swarmTab'), panel: id('swarmPanel'), canvas: id('swarmCanvas'), title: 'Swarm playground',
       help: 'Watch each bot follow its neighbors and find a way around walls.',
       caption: 'Draw two walls to make a funnel, then change separation as the swarm passes through.',
-      sim: lazySimulation('swarm', () => import('./swarm-lab.js').then(m => m.initSwarmLab), 'Tap or drag to move the beacon.')
+      sim: lazySimulation('swarm', () => import('./swarm-lab.js?v=feel1').then(m => m.initSwarmLab), 'Tap or drag to move the beacon.')
     },
     slam: {
       tab: id('slamTab'), panel: id('slamPanel'), canvas: id('slamCanvas'), title: 'LiDAR room map',
       help: 'Each scan reveals more floor. The rover heads for the edge of its map.',
       caption: 'Block the rover’s route with a wall and watch it find a new path.',
-      sim: lazySimulation('slam', () => import('./slam-lab.js').then(m => m.initSlamLab), 'Tap mapped floor to set a waypoint.')
+      sim: lazySimulation('slam', () => import('./slam-lab.js?v=feel1').then(m => m.initSlamLab), 'Tap mapped floor to set a waypoint.')
     },
     arm: {
       tab: id('armTab'), panel: id('armPanel'), canvas: id('armCanvas'), title: 'Robotic arm lab',
       help: 'Move to aim. Click or tap to grab and drop.',
       caption: 'Try reaching the same cube from opposite sides of an obstacle.',
-      sim: lazySimulation('arm', () => import('./ik-lab.js').then(m => m.initArmLab), '')
+      sim: lazySimulation('arm', () => import('./ik-lab.js?v=feel1').then(m => m.initArmLab), '')
     }
   };
   const order = Object.keys(modes);

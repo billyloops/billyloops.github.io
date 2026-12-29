@@ -16,6 +16,7 @@ export function mount(root,api){
     goal:'Choose a subject and a color palette. Reveal the image in <b>32 steps</b> without washing out the highlights.',
     controls:`<div class="wa-row">${btn('play','▶  Denoise','primary')}${btn('step','Step +1')}</div>
     ${knob('time','Denoising step',0,steps,0)}
+    <div class="wa-row">${btn('mark','Mark step')}${btn('swap','Compare')}</div>
     <div class="wa-row compact">${subjects.map((v,i)=>btn('s'+i,v)).join('')}</div>
     <div class="wa-row compact">${styles.map((v,i)=>btn('p'+i,'<i style="background:linear-gradient(120deg,'+palettes[i].slice(0,3).join(',')+')"></i>'+v)).join('')}</div>
     ${knob('guide','Guidance',1,15,7,.5)}
@@ -91,7 +92,12 @@ export function mount(root,api){
     }
     ctx.restore();
   }
+  let marked=null;
+  el('mark').onclick=()=>{stop();marked=step;paint()};
+  el('swap').onclick=()=>{stop();[step,marked]=[marked,step];paint()};
   function paint(){
+    el('swap').disabled=marked===null||marked===step;
+    el('swap').textContent=marked===null?'Compare':'Go to step '+marked;
     render(c,true);setTime(step);
     const {noise:n}=mix(step,guide,curve);
     q('[data-phase]').textContent=subjects[kind]+' / '+styles[style];
@@ -139,7 +145,7 @@ export function mount(root,api){
   el('play').onclick=play;
   el('step').onclick=()=>{stop();step=Math.min(steps,step+1);paint()};
   el('home').onclick=()=>{x=480;y=295;update()};
-  el('noise').onclick=()=>{stop();seed=(seed*761+17)%99991;step=0;generate();update()};
+  el('noise').onclick=()=>{stop();marked=null;seed=(seed*761+17)%99991;step=0;generate();update()};
   q('#wa-curve').onchange=e=>{curve=e.target.value;paint()};
   function move(u,v){
     x=Math.min(706,Math.max(254,u));y=Math.min(359,Math.max(229,v));targetArt();paint();

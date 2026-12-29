@@ -205,7 +205,7 @@ export function mount(root, api) {
       actions.innerHTML = button('test', 'Test the robot →', true);
     } else if (phase === 1) {
       brief('02 / Teach it', 'You <em>fooled it.</em>',
-        `It chose <b>${choice(predict(original, current))}</b> because it followed the light. Which example would teach it to check for a gap?`);
+        `Robot chose <b>${choice(predict(original, current))}</b>. Correct action · <b>${choice(current.keep)}</b>. Which example would make the robot check for a gap instead of the light?`);
       work.innerHTML = options(current);
       guide.textContent = 'All the blue loops in practice were whole. All the gold ones were broken. Both clues looked perfect.';
       actions.innerHTML = '';
@@ -218,7 +218,7 @@ export function mount(root, api) {
       actions.innerHTML = button('yes', 'Keep', true) + button('no', 'Recycle');
     } else {
       brief('Mission complete', 'You <em>fixed it.</em>',
-        `The hand now checks for a gap. Across all four combinations, its score rose from <b>${original.score}/4</b> to <b>${model.score}/4</b>. Replay a case below.`);
+        `Your first test · ${name(run.mistake)}. <b>${choice(predict(original, run.mistake))} → ${choice(predict(model, run.mistake))}</b>. Checking for a gap raised the score from <b>${original.score}/4</b> to <b>${model.score}/4</b>.`);
       work.innerHTML = table(model, current, true);
       const result = predict(model, training.test);
       guide.textContent = `${run.guess === result ? 'You called it!' : 'You picked ' + choice(run.guess) + '.'} On the unseen loop the hand chose ${choice(result)}. Try Discover to see why.`;
@@ -276,6 +276,7 @@ export function mount(root, api) {
     if (run.phase === 0) {
       const wrong = predict(original, run.current) !== run.current.keep;
       run.phase = wrong ? 1 : 0;
+      if (wrong) run.mistake = run.current;
       run.review = !wrong;
     } else {
       run.guess = action === 'yes';

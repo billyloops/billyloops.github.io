@@ -9,7 +9,7 @@ export function mount(root,api){
     board:'<div class="fg-duo"><span>Forger</span><span>Collection</span></div><canvas width="960" height="324" aria-label="Example holographic stamps"></canvas>'+
       '<div class="fg-chart">'+symbols.map((s,i)=>'<div><span>'+s+'</span><div class="fg-bars"><i></i><i></i></div><small data-ratio="'+i+'"></small></div>').join('')+
       '</div><div class="wa-hud"><strong data-hud></strong><span data-round></span></div>',
-    tools:btn('train','Train','primary')+btn('step','Step')+btn('xray','X-Ray')+btn('reset','Reset'),
+    tools:btn('train','Train','primary')+btn('step','Step')+btn('xray','X-Ray')+btn('reset','Reset')+btn('rewind','Rewind'),
     goal:'Match <b>95%</b> of the collection. Train the orange Forger to copy the blue mix of stamps while the Detective tries to spot fakes.',
     controls:'<div class="wa-stats"><span>Match<strong data-match></strong></span><span>Top design<strong data-peak></strong></span></div>'+
       '<label class="wa-between">Collection<select data-fx="gallery">'+galleries.map(({name},i)=>'<option value="'+i+'">'+name+'</option>').join('')+'</select></label>'+
@@ -63,6 +63,7 @@ export function mount(root,api){
     q('[data-detail]').textContent='The Detective rates '+symbols[leader]+' as '+percent(d[leader])+' likely to be real. Boosting a design changes the orange mix immediately.';
   }
   function stop(){clearTimeout(timer);timer=null;el('train').textContent='Train'}
+  const history=[];
   function update(){
     const m=measure(state),{match,peak,leader,collapse}=m;
     const won=match>=.95;
@@ -78,19 +79,26 @@ export function mount(root,api){
     el('save').disabled=!state.n&&!collapse&&!won;
     pressed('steady',speed===2&&detective===2);pressed('risk',speed===20&&detective===5);
     pressed('xray',xray);
+    el('rewind').disabled=!history.length;
+    const first=history[1]||history[0];
+    const before=first?'Round '+first.n+' matched '+(measure(first).match*100).toFixed(1)+'%. ':'';
     say(won?'You matched the mix! Try Overdrive to see how training can go wrong.':
-      collapse?'Mode collapse! Over 86% of the copies use '+symbols[leader]+'. Choose Balanced for a fresh run with smaller updates.':
+      collapse?before+'Now '+percent(peak)+' of copies are '+symbols[leader]+'. Rewind and try a smaller step.':
       done?'Round limit reached. Try Balanced for a fresh run.':
       xray?'Each percentage is the Detective’s estimate that a stamp of that design is real. Watch it change as both rivals train.':
       speed===20&&detective===5?'The Forger is taking huge steps. Hit Train to see which design takes over.':
       'Compare the orange and blue bars. The samples above change each round. A perfect match has identical bars for all four designs.');
   }
-  function step(){clearPair();state=round(state,speed,detective);update()}
+  function advance(){history.push(state);state=round(state,speed,detective)}
+  el('rewind').onclick=()=>{
+    stop();clearPair();state=history.pop();api.clearPick?.();update();
+  };
+  function step(){clearPair();advance();update()}
   function run(){
     if(!api.motion()){
       clearPair();
       do{
-        state=round(state,speed,detective);
+        advance();
         const {match,collapse}=measure(state);
         if(match>=.95||collapse)break;
       }while(state.n<100);
@@ -99,7 +107,7 @@ export function mount(root,api){
     step();if(el('train').disabled)return;
     el('train').textContent='Pause';timer=setTimeout(run,220);
   }
-  function reset(){api.clearPick?.();stop();clearPair();state=start(gallery);update()}
+  function reset(){history.length=0;api.clearPick?.();stop();clearPair();state=start(gallery);update()}
   el('train').onclick=()=>timer?stop():run();el('step').onclick=()=>{stop();step()};
   el('gallery').onchange=()=>{gallery=+el('gallery').value;reset()};
   el('reset').onclick=reset;
@@ -109,7 +117,7 @@ export function mount(root,api){
   function preset(g,d){setG(speed=g);setD(detective=d);reset()}
   el('risk').onclick=()=>preset(20,5);
   el('steady').onclick=()=>preset(2,2);
-  symbols.forEach((_,i)=>el('add'+i).onclick=()=>{stop();clearPair();state=boost(state,i);update()});
+  symbols.forEach((_,i)=>el('add'+i).onclick=()=>{stop();clearPair();history.length=0;state=boost(state,i);update()});
   el('save').onclick=()=>api.save(galleries[gallery].name+' · '+(100*measure(state).match).toFixed(1)+'% match · '+state.n+' rounds'+(measure(state).collapse?' · Mode collapse':''));
   function view(v){
     challenge.hidden=v==='play';

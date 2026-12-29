@@ -2,9 +2,9 @@ import { setFamilyPick } from './family-picks.js?v=pickstats1';
 // Zero-rewrite inline runtime for standalone /missions/<slug>/ pages.
 // Mounts the existing mission ES module directly into #missionBody, persists to
 // billyloops.missions.v1, and wires 1-tap zero-spoiler emoji & PNG card sharing.
-import { initEngagement } from './engagement.js?v=stats34';
+import { initEngagement } from './engagement.js?v=feel1';
 import { ensureStyles } from './lazy-css.js?v=perf1';
-import { recentMissions } from './missions.js?v=pickstats1';
+import { recentMissions } from './missions.js?v=feel1';
 import { LAB_PATHS, MISSION_PATHS, missionUrl } from './routes.js';
 import { announceCopy, buildMissionEmojiShare } from './share-card.js';
 import { copyText } from './clipboard.js';
@@ -12,16 +12,16 @@ import { copyText } from './clipboard.js';
 const STORAGE_KEY = 'billyloops.missions.v1';
 
 const CATALOG = {
-  sculptor: { title: 'Static Sculptor', next: 'pixel', question: 'What will you pull out of static?', load: () => import('./sculptor.js?v=picks1') },
-  pixel: { title: 'Pixel Sabotage', next: 'mountain', question: 'Can you fool it in fewer edits?', load: () => import('./pixel.js?v=picks1') },
-  mountain: { title: 'Blind Mountain', next: 'compass', question: 'Can you reach the valley in fewer steps?', load: () => import('./mountain.js?v=picks1') },
-  compass: { title: 'Vector Compass', next: 'forger', question: 'Can you find the secret word in fewer guesses?', load: () => import('./compass.js?v=picks1') },
-  forger: { title: 'Forger vs. Detective', next: 'hand', question: 'Can you match the collection faster?', load: () => import('./forger.js?v=picks1') },
-  hand: { title: 'Fool the Hand', next: 'racing', question: 'Can you fool the hand?', load: () => import('./sorter.js?v=picks1') },
-  sketch: { title: 'Sketch Sense', next: 'walk', question: 'Can you fool the sketch model?', load: () => import('./sketch.js?v=picks1') },
-  walk: { title: 'Teach Billy to Walk', next: 'playground', question: 'Can you get Billy farther?', load: () => import('./walk.js?v=picks1') },
-  playground: { title: 'AI Playground', next: 'duel', question: 'Can you train a better model?', load: () => import('./playground.js?v=picks1') },
-  duel: { title: 'Human vs. AI', next: 'loophole', question: 'Can you outsmart the AI?', load: () => import('./duel.js?v=picks1') },
+  sculptor: { title: 'Static Sculptor', next: 'pixel', question: 'What will you pull out of static?', load: () => import('./sculptor.js?v=feel1') },
+  pixel: { title: 'Pixel Sabotage', next: 'mountain', question: 'Can you fool it in fewer edits?', load: () => import('./pixel.js?v=feel1') },
+  mountain: { title: 'Blind Mountain', next: 'compass', question: 'Can you reach the valley in fewer steps?', load: () => import('./mountain.js?v=feel1') },
+  compass: { title: 'Vector Compass', next: 'forger', question: 'Can you find the secret word in fewer guesses?', load: () => import('./compass.js?v=feel1') },
+  forger: { title: 'Forger vs. Detective', next: 'hand', question: 'Can you match the collection faster?', load: () => import('./forger.js?v=feel1') },
+  hand: { title: 'Fool the Hand', next: 'racing', question: 'Can you fool the hand?', load: () => import('./sorter.js?v=feel1') },
+  sketch: { title: 'Sketch Sense', next: 'walk', question: 'Can you fool the sketch model?', load: () => import('./sketch.js?v=feel1') },
+  walk: { title: 'Teach Billy to Walk', next: 'playground', question: 'Can you get Billy farther?', load: () => import('./walk.js?v=feel1') },
+  playground: { title: 'AI Playground', next: 'duel', question: 'Can you train a better model?', load: () => import('./playground.js?v=feel1') },
+  duel: { title: 'Human vs. AI', next: 'loophole', question: 'Can you outsmart the AI?', load: () => import('./duel.js?v=feel1') },
 };
 
 const by = (id) => document.getElementById(id);

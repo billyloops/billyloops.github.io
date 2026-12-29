@@ -73,3 +73,6 @@
   .duel .duel-trail{padding-block:9px}
 }
 @media(pointer:coarse),(max-width:500px){.duel-controls kbd{display:none}}
+.duel .duel-key{text-align:center;font:500 12px var(--duel-mono);color:#c9d8f7;padding-top:8px}
+.duel .duel-trail li{height:44px;line-height:1}
+.duel-trail li small{color:#d0ddfa;font-size:12px}

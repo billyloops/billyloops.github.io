@@ -13,6 +13,7 @@ export function mount(root,api){
     goal:'Change the AI’s answer in <b>12 pixels or fewer</b>. Keep the digit recognizable to a friend.',
     controls:`<div class="px-bars">${[0,1,2].map(()=>'<div><b></b><div><i></i></div><span></span></div>').join('')}</div>
     <div class="wa-row">${btn('daily','Daily digit')}${btn('another','Practice →','primary')}</div>
+    <small data-delta role="status"></small>
     <small data-best></small>
     <div data-expert class="wa-sub" hidden>${knob('power','Edit strength',20,100,85,5)}
     <div class="wa-small" data-margin></div>
@@ -27,7 +28,8 @@ export function mount(root,api){
   function move(i){
     buttons[focus].tabIndex=-1;focus=i;buttons[i].tabIndex=0;buttons[i].focus({preventScroll:true});
   }
-  function render(){
+  let gap;
+  function render(cell){
     const {id,input}=puzzle(day),pixels=edited(input,changes,power);
     const scores=predict(pixels),win=scores[0].id!==id;
     const rival=scores.find(o=>o.id!==id),origin=scores.find(o=>o.id===id);
@@ -60,6 +62,13 @@ export function mount(root,api){
     q('[data-budget]').textContent=changes.size+' / 12 edits';
     q('[data-date]').textContent=day===today?'Daily · '+new Date(today*86400000).toISOString().slice(5,10)+' UTC':'Practice '+(day-today);
     q('[data-best]').textContent='Best for '+id+' at 85% strength · '+(best[index]?best[index]+' edits':'No win yet');
+    const next=origin.score-rival.score;
+    if(cell!==undefined){
+      const direction=Math.abs(next-gap)<1e-6?'Same score gap':next<gap?'Closer to a flip':'Farther from a flip';
+      q('[data-delta]').textContent='Row '+(1+Math.floor(cell/8))+', column '+(1+cell%8)+' · '+
+        (win?'Now reads '+scores[0].id:done?'Original label restored':direction);
+    }else if(gap!==next)q('[data-delta]').textContent='';
+    gap=next;
     q('[data-margin]').textContent='Score gap · '+id+' vs '+rival.id+'  '+(origin.score-rival.score).toFixed(2);
     pressed('daily',day===today);pressed('xray',scan);
     el('undo').disabled=el('clear').disabled=!changes.size;
@@ -76,13 +85,13 @@ export function mount(root,api){
     if(done&&!win)api.clearPick?.();
     done=win;
   }
-  function reset(){changes.clear();hint=-1;render()}
+  function reset(){changes.clear();q('[data-delta]').textContent='';hint=-1;render()}
   grid.onclick=e=>{
     const b=e.target.closest('[data-cell]');if(!b)return;
     const i=+b.dataset.cell;
     if(changes.has(i))changes.delete(i);else if(changes.size<limit)changes.add(i);else return;
     buttons[focus].tabIndex=-1;b.tabIndex=0;focus=i;
-    hint=-1;render();
+    hint=-1;render(i);
   };
   grid.onkeydown=e=>{
     const d={ArrowUp:-8,ArrowDown:8,ArrowRight:1,ArrowLeft:-1}[e.key];
@@ -94,7 +103,7 @@ export function mount(root,api){
     render();
     if(hint>=0)move(hint);
   };
-  el('undo').onclick=()=>{changes.delete([...changes].at(-1));hint=-1;render()};
+  el('undo').onclick=()=>{const i=[...changes].at(-1);changes.delete(i);hint=-1;render(i)};
   el('clear').onclick=reset;
   el('another').onclick=()=>{day++;reset()};
   el('daily').onclick=()=>{day=today;reset()};

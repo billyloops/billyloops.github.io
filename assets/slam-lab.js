@@ -1,4 +1,4 @@
-import { COLS, ROWS, SIZE, RAYS, cellAt, center } from './slam-grid.js';
+import { COLS, ROWS, SIZE, RAYS, FREE, WALL, cellAt, center } from './slam-grid.js';
 import { SlamWorld, STEP } from './slam-sim.js';
 import { SlamView } from './slam-view.js';
 
@@ -44,7 +44,43 @@ export function initSlamLab({motionAllowed, playSound}) {
     manual.hidden = motionAllowed();
   }
 
-  function paint() { if (active) view.draw(world,peek,cursor); }
+  // Pin the planner's known route, never the hidden room. The robot still needs
+  // a fresh scan before it can detect a wall placed across this line.
+  let pinned = null;
+  const pin = document.createElement('button');
+  pin.id = 'slamPin';
+  pin.type = 'button';
+  pin.textContent = 'Pin path';
+  pin.setAttribute('aria-pressed', 'false');
+  id('slamReset').before(pin);
+  pin.addEventListener('click', () => {
+    if (!pinned && !world.path.length) {
+      feedback('Choose a waypoint or turn on Auto Explore to pin a path.');
+      return;
+    }
+    pinned = pinned ? null : [{...world.pose}, ...world.path.map(center)];
+    pin.setAttribute('aria-pressed', String(!!pinned));
+    pin.textContent = pinned ? 'Unpin path' : 'Pin path';
+    feedback(pinned ? 'Pink dashes mark the plan. Add a wall and watch the gold route after a scan.' : world.message);
+    paint();
+  });
+
+  function paint() {
+    if (!active) return;
+    view.draw(world,peek,cursor);
+    if (!pinned || !view.scale) return;
+    const ctx = view.ctx;
+    ctx.save();
+    view.transform(ctx);
+    ctx.strokeStyle = '#ff9baad9';
+    ctx.lineWidth = Math.max(0.12,1.3/view.scale);
+    ctx.setLineDash([0.33,0.25]);
+    ctx.beginPath();
+    ctx.moveTo(pinned[0].x, pinned[0].y);
+    for (let i=1; i<pinned.length; i++) ctx.lineTo(pinned[i].x,pinned[i].y);
+    ctx.stroke();
+    ctx.restore();
+  }
   function advance(steps) {
     const before = world.chimes;
     for (let i = 0; i < steps; i++) world.step();
@@ -106,6 +142,9 @@ export function initSlamLab({motionAllowed, playSound}) {
   function reset() {
     endPointer(); cursor = -1;
     world.reset(preset.value);
+    pinned = null;
+    pin.textContent = 'Pin path';
+    pin.setAttribute('aria-pressed', 'false');
     speed = 1; editing = peek = false;
     feedback(world.message);
     updateMotion();
@@ -135,13 +174,24 @@ export function initSlamLab({motionAllowed, playSound}) {
   });
 
   function navigate(target) {
+    const cell = world.map.cells[target];
+    if (cell !== FREE) {
+      feedback(cell === WALL ? 'Mapped wall. Choose open floor.' :
+        'Unscanned. Drive to nearby mapped floor to see what’s there.');
+      return;
+    }
     feedback(world.navigate(target));
     controls(); paint(); telemetry();
+  }
+  function edit(target, erase) {
+    if (world.editWall(target, erase)) {
+      feedback((erase ? 'Wall erased.' : 'Wall placed.') + ' The robot learns changes by scanning.');
+    }
   }
   function stroke(start, end, erase) {
     const a = center(start), b = center(end), dx = b.x-a.x, dy = b.y-a.y;
     const length = Math.max(Math.abs(dx), Math.abs(dy),1);
-    for (let i = 0; i <= length; i++) world.editWall(cellAt(a.x+i/length*dx,a.y+i/length*dy),erase);
+    for (let i = 0; i <= length; i++) edit(cellAt(a.x+i/length*dx,a.y+i/length*dy),erase);
   }
   canvas.addEventListener('pointerdown', e => {
     if (!active || !e.isPrimary || e.button !== 0) return;
@@ -152,7 +202,7 @@ export function initSlamLab({motionAllowed, playSound}) {
     canvas.setPointerCapture(e.pointerId);
     if (editing) {
       cursor = target;
-      world.editWall(target,pointer.erase);
+      edit(target,pointer.erase);
       if (!frame) paint();
     }
   });
@@ -161,7 +211,7 @@ export function initSlamLab({motionAllowed, playSound}) {
     const target = view.cell(e);
     if (target >= 0 && target !== pointer.last) {
       if (pointer.last >= 0) stroke(pointer.last,target,pointer.erase);
-      else world.editWall(target,pointer.erase);
+      else edit(target,pointer.erase);
     }
     cursor = pointer.last = target;
     if (!frame) paint();
@@ -188,7 +238,7 @@ export function initSlamLab({motionAllowed, playSound}) {
     if (cursor < 0) cursor = cellAt(world.pose.x,world.pose.y);
     if (e.key === 'Enter') {
       if (e.repeat) return;
-      if (editing) { world.editWall(cursor,Boolean(world.room.added[cursor])); paint(); }
+      if (editing) { edit(cursor,Boolean(world.room.added[cursor])); paint(); }
       else navigate(cursor);
     } else {
       const [dx,dy] = arrows[e.key], c = center(cursor), n = e.shiftKey ? 4 : 1;
