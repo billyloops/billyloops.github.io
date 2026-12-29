@@ -83,6 +83,12 @@ export function initLab({motionAllowed, onVisibilityChange, onViewChange, playSo
         }
         if (loading) return;
         const panel = id(name + 'Panel'), hint = id(name === 'arm' ? 'labHint' : name + 'Hint');
+        // The comparison button is visible before its click handler is installed.
+        const compare = name === 'llm' ? id('llmForkToggle') : null;
+        if (compare) {
+          compare.disabled = true;
+          compare.textContent = 'Loading…';
+        }
         panel.setAttribute('aria-busy', 'true');
         hint.textContent = 'Loading the lab…';
         loading = load().then(create => {
@@ -100,8 +106,13 @@ export function initLab({motionAllowed, onVisibilityChange, onViewChange, playSo
             hint.textContent = readyText;
           }
           if (running === name) sim.activate();
+          if (compare) {
+            compare.textContent = 'Compare endings';
+            compare.disabled = false;
+          }
         }).catch(() => {
           loading = null;
+          if (compare) compare.textContent = 'Unavailable';
           hint.textContent = 'The lab could not load. Refresh the page to try again.';
         }).finally(() => panel.removeAttribute('aria-busy'));
       },
