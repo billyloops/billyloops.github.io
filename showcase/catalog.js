@@ -123,7 +123,19 @@ export const SHOWCASE_ITEMS = [
     tags: ['3d', 'neural network', 'imitation learning', 'dagger', 'racing'],
   },
 
-  // 15 INTERACTIVE GLASS-BOX AI LABS
+  // 16 INTERACTIVE GLASS-BOX AI LABS
+  {
+    id: 'token-lab',
+    sprint: 34,
+    category: 'glassbox-labs',
+    icon: '🧱',
+    title: 'Why Can’t AI Count R’s in Strawberry? (Tokenizer Lab)',
+    url: '/token-lab/',
+    badge: 'BPE & Tokens',
+    depths: ['curious', 'power', 'builder'],
+    teaches: 'Slice words into live BPE subword IDs ([str][aw][berry]) and play the 3-round Letter-Blind Challenge.',
+    tags: ['strawberry', 'tokens', 'tokenizer', 'bpe', 'subword', '9.11', 'letter blind'],
+  },
   {
     id: 'bias-lab',
     sprint: 33,

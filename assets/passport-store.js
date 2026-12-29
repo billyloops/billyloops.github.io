@@ -208,6 +208,11 @@ export const PASSPORT_BADGES = [
     category: 'Interactive Lab', source: 'Green & Blue Mat Lab', url: '/bias-lab/',
     howToEarn: 'Reveal the swapped-mat failure and build a balanced training set that scores 8/8.',
   },
+  {
+    id: 'token-lab', icon: '🧱', name: 'Token Slicer',
+    category: 'Interactive Lab', source: 'Live Tokenizer Lab', url: '/token-lab/',
+    howToEarn: 'Solve all three Letter-Blind Tokenizer rounds (strawberry, 9.11 vs 9.9, and spaces).',
+  },
 ];
 
 export function todayLocalDateKey(now = new Date()) {
