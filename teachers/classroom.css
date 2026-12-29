@@ -138,6 +138,17 @@ article p.card-standards {padding-bottom:14px;font-size:.8rem;color:#9cc3e6;font
 .plan h3 {font-size:1.14rem;margin-top:14px;color:var(--lesson-color)}
 .plan .tag {margin-bottom:10px}
 .extension {margin-block:24px 12px}
+.embed-box {margin-block:24px 12px;padding:clamp(18px,2.8vw,28px);border-radius:18px;border:1px solid #35586d;background:#0e1d31;display:grid;gap:12px}
+.embed-head {display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 18px}
+.embed-box h2 {font-size:1.38rem;margin:6px 0 0}
+.embed-box p {margin:0;max-width:74ch}
+.embed-theme-group {display:flex;flex-wrap:wrap;gap:8px}
+.embed-theme-btn {min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #436182;background:#12223a;color:#d9e8fa;font:inherit;font-size:.88rem;font-weight:650;cursor:pointer}
+.embed-theme-btn:hover {border-color:var(--mint)}
+.embed-theme-btn[aria-pressed="true"] {background:var(--mint);color:#0a1b29;border-color:var(--mint)}
+.embed-code {display:block;padding:12px 14px;border-radius:10px;border:1px solid #2b425d;background:#091322;color:#b8f4e2;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.84rem;line-height:1.45;overflow-x:auto;white-space:pre-wrap;word-break:break-all}
+.embed-status {color:var(--mint);font-size:.9rem;font-weight:600;align-self:center}
+.embed-box button.primary {border:0;cursor:pointer;font:inherit}
 .extension p {max-width:77ch;margin-bottom:15px}
 .extension h2 {font-size:1.45rem;margin-bottom:10px}
 @media(max-width:800px) {.plan {grid-template-columns:1fr}}
