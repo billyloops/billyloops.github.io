@@ -64,10 +64,16 @@ function speaker(name,quote) {
     '<div><strong>'+name+'</strong><p>'+quote+'</p></div></div>';
 }
 
-function showBuild(count) {
+function showBuild(count,newPart) {
   by('model').innerHTML=robot(story,count);
+  // Only a fresh install moves. Loaded builds and the other layers stay still.
+  if (newPart) {
+    const layer=by('model').querySelector('use[href$="#'+newPart+'"]');
+    layer.dataset.install=stations[count-1].name;
+  }
+  const label=newPart?' · '+parts[newPart][0]:'';
   by('plate').hidden=false;
-  by('plate').innerHTML='<strong>'+story.name+'</strong><span>'+count+' of 3 fitted</span>';
+  by('plate').innerHTML='<strong>'+story.name+'</strong><span>'+count+' of 3 fitted'+label+'</span>';
   by('workshop').dataset.phase=phase;
   refreshShelf();
 }
@@ -165,9 +171,9 @@ function tryPart(button) {
   }
   step++;
   shelf.save(story.id,step);
-  if (step===3) return finish();
+  if (step===3) return finish(false,choice.part);
   phase='fitted';
-  showBuild(step);
+  showBuild(step,choice.part);
   controls.innerHTML='<p class="kicker">'+icon('check')+' Part '+step+' fitted</p>'+
     '<h2 tabindex="-1">'+parts[choice.part][0]+' installed!</h2>'+
     '<p class="result">'+(choice.agrees?'The AI got this one right. ':'You caught the AI’s mistake. ')+choice.tip+'</p>'+
@@ -176,9 +182,9 @@ function tryPart(button) {
   focusTitle();
 }
 
-function finish(initial=false) {
+function finish(initial=false,newPart) {
   phase='complete';
-  showBuild(3);
+  showBuild(3,newPart);
   const right=story.clues.filter(([key],i)=>story.suggestions[i]===key).length;
   const tool=story.clues[2][0];
   controls.innerHTML='<p class="kicker">'+icon('check')+' Mission complete</p>'+
