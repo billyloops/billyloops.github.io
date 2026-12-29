@@ -5,7 +5,7 @@ const by = id => document.getElementById(id);
 const say = (id, value) => { by(id).textContent = value; };
 let edition, step, score, answered, stats, started;
 let roundVerdicts = [false, false];
-import('./engagement.js?v=stats34').then(({initEngagement}) => {
+import('./engagement.js?v=invite1').then(({initEngagement}) => {
   stats = initEngagement({autoVisit:false});
   observeChallenge();
   by('newsStats').hidden = false;
@@ -123,6 +123,7 @@ function answer(index) {
 function finish() {
   by('play').hidden = true;
   by('finish').hidden = false;
+  if (!practice) stats?.inviteAfterFinish?.('news');
   setFamilyPick(by('finish'), 'news', undefined, !practice);
   say('duration', '60 seconds');
   say('score', score + ' of 2 correct');

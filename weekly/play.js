@@ -1,5 +1,5 @@
 import { setFamilyPick } from '../assets/family-picks.js?v=pickstats1';
-import { counter, bindPlayStats } from '../assets/engagement.js?v=stats34';
+import { counter, bindPlayStats } from '../assets/engagement.js?v=invite1';
 import { getWeek, formatDate } from './calendar.js?v=1';
 
 const by = id => document.getElementById(id);
@@ -79,6 +79,7 @@ function recap() {
   const rule = el('div', '', 'source');
   rule.append(el('h3', skill), el('p', takeaway));
   game.replaceChildren(heading, rule);
+  stats?.inviteAfterFinish?.('weekly');
   rounds.forEach((round, i) => {
     const card = el('section', '', 'review');
     card.append(el('h3', (i + 1) + '. ' + round.ask));

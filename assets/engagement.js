@@ -9,6 +9,7 @@ const COLLECTOR = globalThis.location?.origin === 'https://billyloops.com'
 const DATA = 'billyloops.activity.v1';
 const LEARNING = 'billyloops.learning.preference.v1';
 const PREF = 'billyloops.activity.preference.v1';
+const INVITED = 'billyloops.play.invitation.v1';
 const day = time => new Date(time).toISOString().slice(0, 10);
 const MAX_COUNT = 999999;
 export const TRIAL_KEY = 'billyloops.loophole.trial.v1';
@@ -143,8 +144,26 @@ export function counter(env, url = COLLECTOR, { autoVisit = true } = {}) {
     started.clear();
     for (const id of Object.keys(games)) if (id !== 'news') tracker(id).reset(clear);
   }
+  // Only invite a browser that has never explicitly chosen a preference.
+  // A finish stays local even when the player later chooses to share.
+  function inviteAfterFinish(id) {
+    const eligible = () => collector && env.location?.origin === 'https://billyloops.com' &&
+      env.top === env && env.document?.visibilityState === 'visible' && !env.document.prerendering &&
+      mode() === 'local' && read(PREF, '') === null && !temporary;
+    const show = () => eligible() && read(INVITED, '') === null &&
+      read('billyloops.pages.disabled.v1', '') === null && !temporary;
+    if (!show()) return;
+    import('./play-invitation.js?v=1')
+      .then(({offer}) => {
+        if (show()) offer(env, id, INVITED, eligible, () => showStats(api, 'privacy'));
+      })
+      .catch(() => {}); // Storage, module or UI failure must never block the result.
+  }
   function noteGame(id, step, startDay) {
-    if (mode() !== 'share' || typeof id !== 'string' || !Object.hasOwn(games,id) || id === 'news') return;
+    if (typeof id !== 'string' || !Object.hasOwn(games,id) || id === 'news') return;
+    // Weekly and Play the News have a separate recap after the last answer.
+    if (step === 'finish' && id !== 'weekly') inviteAfterFinish(id);
+    if (mode() !== 'share') return;
     picks.play(id, step);
     if (step === 'start') started.set(id, tracker(id).note(step));
     if (step === 'finish') {
@@ -181,8 +200,8 @@ export function counter(env, url = COLLECTOR, { autoVisit = true } = {}) {
     } catch { /* A failed measurement must not prevent play. */ }
   }
   if (autoVisit) record();
-  return {
-    learningEnabled,
+  const api = {
+    inviteAfterFinish, learningEnabled,
     setLearning(enabled) {
       write(LEARNING, enabled === true && mode() === 'share' ? collector : null);
       daily.cancelRetries();
@@ -254,6 +273,7 @@ export function counter(env, url = COLLECTOR, { autoVisit = true } = {}) {
       notify();
     },
   };
+  return api;
 }
 
 // Reuse the current game's counter so privacy changes take effect in this round.
