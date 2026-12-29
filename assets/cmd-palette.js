@@ -75,6 +75,7 @@ export function initPalette({playEffect,openStats,visibility,openLab,openArchive
         {group:'Explore',label:'Open Voice & Deepfake Acoustic Forensics Lab · 3-Sec Cloning & Safe-Word Shield',tone:'arm',mark:'🎙️',run:()=>explore(()=>location.assign('/voice-lab/'))},
         {group:'Explore',label:'Open RLHF & Constitutional AI Alignment Studio · PPO, GRPO & KL Penalty',tone:'evolve',mark:'⚖️',run:()=>explore(()=>location.assign('/rlhf-studio/'))},
         {group:'Explore',label:'Open AI Economics & Token Energy Lab · Prompt Wh, GPU Breakeven & Jevons',tone:'signal',mark:'⚡',run:()=>explore(()=>location.assign('/energy-lab/'))},
+        {group:'Explore',label:'Open Agentic MCP & Tool-Use Arcade · JSON-RPC & Least-Privilege Sandbox',tone:'swarm',mark:'🔌',run:()=>explore(()=>location.assign('/mcp-arcade/'))},
         {group:'Explore',label:'AI Challenge Trail · Can I trust this?',tone:'signal',mark:'✧',run:()=>explore(()=>jumpSection('trust-trail'))},
         {group:'Explore',label:'Play Echo Tide: Abyssal Swarm 3D · Arctic swarm rescue',tone:'swarm',mark:'★',run:()=>explore(()=>location.assign('/games/echo-tide/'))},
         {group:'Explore',label:'Jump to Visual Playbooks · Use It & Stay Safe',tone:'slam',mark:'▤',run:()=>explore(()=>jumpSection('playbooks'))},
