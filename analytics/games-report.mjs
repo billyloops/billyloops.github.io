@@ -1,4 +1,4 @@
-import {rooftopActions, games, labs, layouts, missions, dailyGames, checks, resources} from '../assets/engagement-schema.js';
+import {newsLabActions, rooftopActions, games, labs, layouts, missions, dailyGames, checks, resources} from '../assets/engagement-schema.js';
 import {guides} from '../assets/page-counts.js';
 
 // Retain the original event counters separately. Repeated attempts and views
@@ -55,12 +55,16 @@ export async function gamesReport(db) {
           ...entries(checks, result => count('checks/'+id+'/'+result)),
         })),
       };
-      if (day < firstView) return {games:results,events,insights};
+      // Total actions on their event date. Keep these separate from the daily
+      // game results, which credit overnight wins to the original start date.
+      const newslab = entries(Object.keys(newsLabActions), id =>
+        entries(newsLabActions[id], action => count('newslab/'+id+'/'+action)));
+      if (day < firstView) return {games:results,events,insights,newslab};
       const exposure = entries(Object.keys(games), id => {
         const prefix = id === 'news' ? 'news/' : 'games/'+id+'/';
         return {views:count(prefix+'view'), starts:count(prefix+'seenstart'), finishes:count(prefix+'seenfinish')};
       });
-      return {games:results,events,insights,exposure,rooftop:entries(rooftopActions, k=>count('arcade/rooftop/'+k))};
+      return {games:results,events,insights,exposure,newslab,rooftop:entries(rooftopActions, k=>count('arcade/rooftop/'+k))};
     }
     // Page loads are independent of opt-in events and have no width or visitor ID.
     const guideViews = Object.fromEntries(guides.map(([,code]) =>

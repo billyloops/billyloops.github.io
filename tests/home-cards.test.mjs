@@ -63,9 +63,11 @@ test('homepage cards and links fit from phone to desktop', {
           return { left, right, top, bottom, width, height };
         };
         const row = document.querySelector(grid);
+        const news = row.querySelector('#featured-game > #news-lab');
         const [roof, studio] = cards.map(id => row.querySelector(':scope > ' + id));
         return {
-          row: bounds(row), featured: bounds(row.querySelector('#featured-game')),
+          row: bounds(row), news: bounds(news),
+          newsLinks: [...news.querySelectorAll('a')].map(bounds), featured: bounds(row.querySelector('#featured-game')),
           roof: bounds(roof), studio: bounds(studio),
           urls: [...roof.querySelectorAll('a'), studio].map(el => el.getAttribute('href')),
           parts: [roof, studio].flatMap(card =>
@@ -74,6 +76,15 @@ test('homepage cards and links fit from phone to desktop', {
         };
       }, { grid, cards });
       const { row, featured, roof, studio, urls, parts } = result;
+      const { news, newsLinks } = result;
+      assert.equal(newsLinks.length, 3);
+      assert.ok(Math.abs(news.width - featured.width) <= 1 && news.bottom <= featured.bottom,
+        width + 'px: News Lab width and placement');
+      for (const box of newsLinks) {
+        assert.ok(box.width >= 44 && box.height >= 44 && box.left >= news.left &&
+          box.right <= news.right && box.bottom <= news.bottom && box.top >= news.top,
+          width + 'px: News Lab touch targets');
+      }
       assert.deepEqual(urls, links);
       assert.ok(featured.bottom <= roof.top && roof.bottom <= studio.top, width + 'px: stacked rows');
       for (const box of [roof, studio]) {

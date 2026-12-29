@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#040b1c">
+<script type="module" src="/assets/page-view.js?v=newslab1"></script>
+<link rel="canonical" href="https://billyloops.com/ai-news-lab/">
+<meta name="description" content="Play two AI News Lab episodes with Billy and Orbit. Manage an AI shopping trip, check a viral video and earn detective badges.">
+<meta property="og:image" content="https://billyloops.com/ai-news-lab/art/newsroom.webp">
+<title>AI News Lab with Billy &amp; Orbit · Billy Loops</title>
+<link rel="icon" href="art/loop-icon.svg">
+<link rel="preload" href="fonts/title.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="home.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="rain"><stop stop-color="#12caff"/><stop offset=".55" stop-color="#534fff"/><stop offset="1" stop-color="#ff13be"/></linearGradient>
+<symbol id="infinity" viewBox="0 0 56 28"><path stroke="url(#rain)" stroke-width="5" d="M28 14C20 5 17 3 12 3C-1 3-1 25 12 25C23 25 33 3 44 3C57 3 57 25 44 25C39 25 36 23 28 14Z"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><rect x="3.5" y="2" width="17" height="20" rx="3"/><circle cx="12" cy="10" r="4.5"/><path d="M7.5 10h9M9 18h6M12 5.5Q8 10 12 14.5Q16 10 12 5.5Z"/></symbol>
+<symbol id="soundOff" viewBox="0 0 24 24"><path d="M2 9v6h4l5 4V5L6 9zM16 10l5 5m-5 0 5-5"/></symbol>
+<symbol id="soundOn" viewBox="0 0 24 24"><path d="M2 9v6h4l5 4V5L6 9zM15 9q3 3 0 6M18 5q7 7 0 14"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M5 4Q5 2 7 3L21 11Q23 12 21 13L7 21Q5 22 5 20Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="again" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6" stroke-width="2.7"/></symbol>
+<symbol id="award" viewBox="0 0 24 24"><path d="m8 14-2 8 6-3 6 3-2-8"/><circle cx="12" cy="9" r="7"/><path d="m9 9 2 2 4-4"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="share" viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M5 10H3v11h18V10h-2"/></symbol>
+<symbol id="coin" viewBox="0 0 24 24"><path d="M16.5 6.5Q15 5 12 5C5 5 5 11 12 12S19 19 12 19Q9 19 7 17M12 2V22"/></symbol>
+<symbol id="detect" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="m15.5 15.5 6 6M6 10v1m2.7-3v5m2.6-7v8m2.7-5v2"/></symbol>
+</defs></svg>
+
+<div class="stage">
+ <picture><source media="(max-width:720px)" srcset="art/mobile.webp"><img src="art/newsroom.webp" alt="Billy and Orbit welcome you from their globe-lit newsroom." fetchpriority="high"></picture>
+ <div class="glint" aria-hidden="true"></div>
+</div>
+<header class="frame">
+ <a class="brand" href="/#news-lab" aria-label="Back to Billy Loops homepage"><svg aria-hidden="true"><use href="#infinity"/></svg>Billy Loops</a>
+ <button class="round" id="music" aria-label="Lab music" aria-pressed="false"><svg aria-hidden="true"><use href="#soundOff"/></svg></button>
+ <button id="passport" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#book"/></svg>My Passport</button>
+</header>
+
+<main class="frame">
+ <section class="hero" aria-label="Welcome">
+  <div class="kicker"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>With Billy &amp; Orbit</div>
+  <h1>AI NEWS <em>LAB</em></h1>
+  <p>Step into the story and put AI to the test.</p>
+ </section>
+ <section aria-labelledby="choose">
+  <div class="row"><h2 id="choose">Choose an episode</h2>
+   <div class="status"><span id="score" aria-live="polite">0 of 2 complete</span><div id="meter" aria-hidden="true"><i></i><i></i></div></div>
+  </div>
+  <div class="episodes">
+   <a class="episode gold" href="challenge/">
+    <img src="art/ep1.webp" alt="">
+    <div class="details">
+     <div class="episodeNumber">Episode 01 <svg class="badge" aria-label="Badge earned" role="img" hidden><use href="#award"/></svg></div>
+     <h3>The $20 AI<br> Challenge</h3>
+     <p>Can Orbit feed four friends and still save $5?</p>
+     <div class="cta"><svg aria-hidden="true"><use href="#play"/></svg><span>Play</span></div>
+    </div>
+   </a>
+   <a class="episode cyan" href="detective/">
+    <img src="art/ep2.webp" alt="">
+    <div class="details">
+     <div class="episodeNumber">Episode 02 <svg class="badge" aria-label="Badge earned" role="img" hidden><use href="#award"/></svg></div>
+     <h3>The Deepfake<br> Detective</h3>
+     <p>Can you trust this astronaut’s viral video?</p>
+     <div class="cta"><svg aria-hidden="true"><use href="#play"/></svg><span>Play</span></div>
+    </div>
+   </a>
+  </div>
+ </section>
+ <footer><svg aria-hidden="true"><use href="#lock"/></svg><span class="storage">Progress saves in this browser.</span><a class="privacy" href="/page-privacy/">Page privacy</a></footer>
+ <div id="notice" role="status"></div>
+</main>
+<dialog aria-labelledby="passTitle" id="sheet">
+ <div class="pass">
+  <form method="dialog"><button class="round" aria-label="Close passport"><svg aria-hidden="true"><use href="#close"/></svg></button></form>
+  <div class="kicker"><svg aria-hidden="true"><use href="#book"/></svg>AI News Lab</div>
+  <h2 id="passTitle">Detective Passport</h2>
+  <p id="passScore"></p>
+  <a class="stamp gold" href="challenge/">
+   <div class="medal"><svg aria-hidden="true"><use href="#coin"/></svg></div>
+   <div><div class="kicker">Episode 01</div><h3>Budget Boss</h3><p>Feed four friends and save $5.</p><b>Play episode</b></div>
+  </a>
+  <a class="stamp cyan" href="detective/">
+   <div class="medal"><svg aria-hidden="true"><use href="#detect"/></svg></div>
+   <div><div class="kicker">Episode 02</div><h3>Deepfake Detective</h3><p>Find three clues and solve the case.</p><b>Play episode</b></div>
+  </a>
+  <details><summary>My activity</summary><table>
+   <thead><tr><th>Episode</th><th>Starts</th><th>Wins</th><th>Replays</th></tr></thead>
+   <tbody><tr><th>01</th><td></td><td></td><td></td></tr><tr><th>02</th><td></td><td></td><td></td></tr></tbody>
+  </table><p id="visits"></p><p>Replays count starts after your first win. A return visit starts after 30 minutes away.</p></details>
+  <button id="shareResult" hidden><svg aria-hidden="true"><use href="#share"/></svg>View badge cards</button>
+  <p id="feedback" role="status"></p>
+  <footer><svg aria-hidden="true"><use href="#lock"/></svg><span class="storage"></span></footer>
+ </div>
+</dialog>
+<script type="module" src="home.mjs"></script>
+</body>
+</html>

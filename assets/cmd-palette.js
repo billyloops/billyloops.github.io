@@ -51,6 +51,7 @@ export function initPalette({playEffect,openStats,visibility,openLab,openArchive
         {group:'Explore',label:"Jump to Today's Loop Dock · Daily News & Jargon",tone:'signal',mark:'◈',run:()=>explore(()=>jumpSection('selector-dock'))},
         {group:'Explore',label:'Jump to Frontier Models Daily · Big 6 AI Labs',tone:'llm',mark:'◉',run:()=>explore(()=>jumpSection('frontier-models'))},
         {group:'Explore',label:'Jump to Singularity & RSI Telemetry · 5 Empirical Dials',tone:'signal',mark:'◎',run:()=>explore(()=>jumpSection('rsi-telemetry'))},
+        {group:'Explore',label:'AI News Lab · The $20 AI Challenge and The Deepfake Detective',tone:'signal',mark:'◉',run:()=>explore(()=>location.assign('/ai-news-lab/'))},
         {group:'Explore',label:'Play Wingman AI · 3D drone racing',tone:'swarm',mark:'★',run:()=>explore(()=>location.assign('games/wingman/'))},
         {group:'Explore',label:'Play Alignment Protocol 3D · 3D physics reward hacking',tone:'evolve',mark:'★',run:()=>explore(()=>location.assign('/games/alignment-protocol/'))},
         {group:'Explore',label:'Play Latent Odyssey 3D · 3D embedding world-morpher',tone:'llm',mark:'★',run:()=>explore(()=>location.assign('/games/latent-odyssey/'))},

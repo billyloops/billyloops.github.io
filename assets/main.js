@@ -1,9 +1,9 @@
-import { initEngagement } from './engagement.js?v=games32';
+import { initEngagement } from './engagement.js?v=newslab1';
 import { initMissions, readMission, watchMissionLinks } from './missions.js?v=picks1';
 import { initStudio } from './studio.js?v=perf1';
 import { initEverydayLoop } from './everyday-loop.js?v=picks1';
 import { initTrustTrail } from './trust-trail.js?v=picks1';
-import { initFeaturedGame } from './featured-game.js?v=1';
+import { initFeaturedGame } from './featured-game.js?v=newslab1';
 import { ensureStyles } from './lazy-css.js?v=perf1';
 
 const by = (name) => document.getElementById(name);
@@ -182,7 +182,7 @@ function ensurePalette() {
   if (!palettePromise) {
     palettePromise = Promise.all([
       ensureStyles(['assets/cmd-palette.css', 'assets/panel-finish.css']),
-      import('./cmd-palette.js?v=hero2'),
+      import('./cmd-palette.js?v=newslab1'),
     ])
       .then(([, { initPalette }]) => {
         palette = initPalette({

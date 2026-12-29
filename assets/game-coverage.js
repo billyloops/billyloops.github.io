@@ -4,6 +4,7 @@ import { ORIGIN, MISSION_PATHS, LAB_PATHS } from './routes.js';
 
 export const gamePaths = {
   ...MISSION_PATHS,
+  labmoney: '/ai-news-lab/challenge/', labdetective: '/ai-news-lab/detective/',
   guide: MISSION_PATHS.racing, bot: MISSION_PATHS.loophole,
   agentLab: '/agent-lab/', arena: '/arena/', echoTide: '/games/echo-tide/',
   alignment: '/games/alignment-protocol/', xray: '/prompt-xray/',
@@ -17,6 +18,7 @@ export const gamePaths = {
 // Reviewed exceptions. Family voting is deliberately tracker-free. Passport
 // badges, practice and open-ended lab visits are not separate game starts.
 const otherPages = new Set([
+  '/ai-news-lab/', // Episode selection and local passport only.
   '/reasoning-tree/', // Interactive visualizer with no scored play or finish.
   '/vision-lab/', // Interactive multimodal visualizer; pending optional Worker roster update.
   '/red-team/', // Interactive AI security sandbox; pending optional Worker roster update.

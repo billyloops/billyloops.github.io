@@ -17,6 +17,9 @@ export const guides = [
 export const paths = new Map([
   ['/', 'home'],
   ['/agent-lab/', 'agentlab'],
+  ['/ai-news-lab/', 'newslab'],
+  ['/ai-news-lab/challenge/', 'labmoney'],
+  ['/ai-news-lab/detective/', 'labdetective'],
   ['/arena/', 'arena'],
   ['/briefing/', 'briefing'],
   ['/creator-studio/', 'creator'],

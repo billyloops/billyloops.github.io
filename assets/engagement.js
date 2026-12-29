@@ -1,6 +1,6 @@
 import { newsTracker } from './news-stats.js?v=views1';
 import { dailyTracker } from './daily-stats.js?v=insights1';
-import { games, missions, encode, validCode, shareableCode } from './engagement-schema.js?v=games32';
+import { games, missions, encode, validCode, shareableCode } from './engagement-schema.js?v=newslab1';
 
 // Keep blank for a local-only build. Only the operator can configure a collector.
 const COLLECTOR = globalThis.location?.origin === 'https://billyloops.com'
@@ -135,10 +135,16 @@ export function counter(env, url = COLLECTOR, { autoVisit = true } = {}) {
     started.clear();
     for (const id of Object.keys(games)) if (id !== 'news') tracker(id).reset(clear);
   }
-  function noteGame(id, step) {
+  function noteGame(id, step, startDay) {
     if (mode() !== 'share' || typeof id !== 'string' || !Object.hasOwn(games,id) || id === 'news') return;
     if (step === 'start') started.set(id, tracker(id).note(step));
-    if (step === 'finish') tracker(id).note(step, started.get(id));
+    if (step === 'finish') {
+      // A resumed case has a fresh document and an empty started map. Use the
+      // original day only for the two resumable episodes. newsTracker requires
+      // an existing, unfinished start bucket for today or yesterday.
+      const resumed = (id === 'labmoney' || id === 'labdetective') && Number.isSafeInteger(startDay);
+      tracker(id).note(step, resumed ? startDay : started.get(id));
+    }
   }
   function gameView(id) {
     if (typeof id !== 'string' || !Object.hasOwn(games,id) ||
