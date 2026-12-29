@@ -1,4 +1,4 @@
-import {loadPassportState, savePassportState, todayLocalDateKey} from './passport-store.js?v=family2';
+import {loadPassportState, savePassportState, todayLocalDateKey} from './passport-store.js?v=family3';
 
 const kaiaCases = [
   {
@@ -45,6 +45,8 @@ const billyCases = [
 function adventure({host, badge, title, key, cases, intro}) {
   const home = '/passport/#' + badge;
   const slug = host.toLowerCase();
+  const unit = slug==='kip' ? 'Race' : 'Case';
+  const plural = slug==='kip' ? 'races' : 'cases';
   function detectiveProgress(state) {
     if (state.earned[badge]) return cases.length;
     return [1,2].includes(state[key]) ? state[key] : 0;
@@ -68,7 +70,7 @@ function adventure({host, badge, title, key, cases, intro}) {
   const icon = path => `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`;
   const award = `<span class="sd-medal" aria-hidden="true">${icon(cases[2].icon)}</span>`;
   function meter(done) {
-    return `<div class="sd-meter"><span>${done} of 3 cases complete</span><div aria-hidden="true">${cases.map((_,i)=>`<i class="${i<done?'sd-filled':''}"></i>`).join('')}</div></div>`;
+    return `<div class="sd-meter"><span>${done} of 3 ${plural} complete</span><div aria-hidden="true">${cases.map((_,i)=>`<i class="${i<done?'sd-filled':''}"></i>`).join('')}</div></div>`;
   }
   function nextLink(index) {
     if (index===3) return `<a class="sd-next" href="/passport/#badge-${badge}">See my badge →</a>`;
@@ -82,10 +84,10 @@ function adventure({host, badge, title, key, cases, intro}) {
     root.innerHTML = `<div class="sd-head">${portrait}
       <div><span class="sd-label">Family adventure · ${host}</span>
       <h2 id="${badge}-title">${title}</h2>
-      <p>${won?`Case closed! You earned the ${title} badge.`:done?'Welcome back! Let’s pick up where we left off.':intro}</p></div>
+      <p>${won?`${unit} complete! You earned the ${title} badge.`:done?'Welcome back! Let’s pick up where we left off.':intro}</p></div>
       ${award}</div>
       <ol>${cases.map(({title,task,icon:path},i)=>`<li class="${i<done?'sd-done':''}" ${i===done?'aria-current="step"':''}>
-        <div>${icon(path)}<span>Case 0${i+1} · ${i<done?'✓ Complete':i===done?'Up next':'Later'}</span></div>
+        <div>${icon(path)}<span>${unit} 0${i+1} · ${i<done?'✓ Complete':i===done?'Up next':'Later'}</span></div>
         <h3>${title}</h3><p>${task}</p></li>`).join('')}</ol>
       <div class="sd-foot">${meter(done)}${won?`<a class="sd-next" href="${cases[0].url}">Play again →</a>`:nextLink(done)}</div>
       <small>About 5 minutes · Progress saves on this browser when storage is available. No account needed.</small>`;
@@ -97,6 +99,7 @@ function adventure({host, badge, title, key, cases, intro}) {
     const params = new URLSearchParams(location.search);
     if (params.get('adventure')!==slug || params.has('edition') || params.has('practice') || params.has('round') || params.has('patched')) return;
     const item = cases[index];
+    if (slug==='kip' && params.get('race')!==String(index+1)) return;
     if (!item || location.pathname!==item.url.split('?')[0] || (slug==='kaia' && index===1 && params.get('mission')!=='inbox')) return;
     const bar = document.createElement('aside');
     bar.className = 'sd-bar ' + slug;
@@ -106,8 +109,8 @@ function adventure({host, badge, title, key, cases, intro}) {
     result.className = 'sd-result ' + slug;
     result.tabIndex = -1;
     function progress(done) {
-      bar.innerHTML = `${portrait}<div><a href="${home}">${title} · Case ${index+1} of 3</a>
-        <p>${done<index?'Finish the earlier cases first to unlock this one.':item.task}</p>
+      bar.innerHTML = `${portrait}<div><a href="${home}">${title} · ${unit} ${index+1} of 3</a>
+        <p>${done<index?`Finish the earlier ${plural} first to unlock this one.`:item.task}</p>
         ${done<index?nextLink(done):meter(done)}
         ${slug==='kaia' && index===1 && done>=index?'<a href="#surgeryHeading">Go to guardrails ↓</a>':''}</div>`;
     }
@@ -122,24 +125,24 @@ function adventure({host, badge, title, key, cases, intro}) {
     return function solved(panel) {
       const done = completeCase(index);
       if (done === null) {
-        result.innerHTML = `<p>Case solved! This browser couldn’t save your progress. Enable site storage to earn the badge.</p><a href="${home}">Back to ${host}</a>`;
+        result.innerHTML = `<p>${unit} complete! This browser couldn’t save your progress. Enable site storage to earn the badge.</p><a href="${home}">Back to ${host}</a>`;
       } else {
         progress(done);
         const ready = done>index;
         const won = ready && index===2;
         result.innerHTML = `<div class="sd-head">${won?award:portrait}<div>
-          <strong>${won?title + ' badge earned!':ready?host + ' · Case '+(index+1)+' complete':host + ' · One step at a time'}</strong>
-          <p>${ready?item.lesson:'Finish the earlier case, then come back to this one.'}</p></div></div>
+          <strong>${won?title + ' badge earned!':ready?host + ' · ' + unit + ' '+(index+1)+' complete':host + ' · One step at a time'}</strong>
+          <p>${ready?item.lesson:'Finish the earlier step, then come back to this one.'}</p></div></div>
           ${nextLink(ready?index+1:done)}`;
       }
       panel.append(result);
-      if (index===1 || (index===0 && slug==='kaia')) {
+      if (slug==='kip' || index===1 || (index===0 && slug==='kaia')) {
         result.focus({preventScroll:true});
         result.scrollIntoView({block:'nearest'});
       }
     };
   }
-  return {detectiveProgress, completeCase, renderAdventure, joinCase, badge, host, title, portrait};
+  return {detectiveProgress, completeCase, renderAdventure, joinCase, badge, host, title, portrait, plural};
 }
 
 const kaia = adventure({
@@ -150,10 +153,34 @@ export const billy = adventure({
   host:'Billy', badge:'ai-investigator', title:'AI Investigator', key:'investigator', cases:billyCases,
   intro:'A convincing photo, a bold headline and a confident AI. Which clues can we trust?',
 });
+export const kip = adventure({
+  host:'Kip', badge:'ai-racing-champion', title:'AI Racing Champion', key:'racing',
+  intro:'My fastest driver on the oval might crash on the bends. Help me pick a team for both tracks!',
+  cases:[
+    {
+      title:'S-curve test', url:'/games/neural-racing/?adventure=kip&race=1',
+      task:'Predict how the oval champion will handle the bends. Race the next generation and compare.',
+      lesson:'A new track can trip up a trained driver. Now let’s see what happens when a sensor goes dark.',
+      icon:'M5 21V3m0 1c5-5 9 5 15 0v10c-6 5-10-5-15 0',
+    },
+    {
+      title:'Sensor showdown', url:'/games/neural-racing/?adventure=kip&race=2',
+      task:'Switch off one sensor at a time. Which missing sensor costs us more gates?',
+      lesson:'Same car, same bends, one change. That’s how we isolated the effect of each sensor.',
+      icon:'M12 21V5m-7 5 7 11 7-11M3 6q9-8 18 0',
+    },
+    {
+      title:'Two-track final', url:'/games/neural-racing/?adventure=kip&race=3',
+      task:'Test two setups. Choose the one that clears at least 30 gates on each track.',
+      lesson:'You looked past the fastest single run and picked a driver that could handle both tracks. That’s a champion!',
+      icon:'M6 3h12v6a6 6 0 0 1-12 0z M6 5H2q0 7 5 7 M18 5h4q0 7-5 7 M12 15v6 M7 21h10',
+    },
+  ],
+});
 export const {detectiveProgress, completeCase, joinCase} = kaia;
 
 export function renderFamily(state) {
-  const trails = [billy, kaia];
+  const trails = [billy, kaia, kip];
   const selected = trails.find(t => location.hash === '#' + t.badge)
     || trails.find(t => [1,2].includes(t.detectiveProgress(state)))
     || trails.find(t => !t.detectiveProgress(state)) || billy;
@@ -164,6 +191,6 @@ export function renderFamily(state) {
     panel.hidden = !current;
     if (current) t.renderAdventure(panel,state);
     return `<a href="#${t.badge}" class="${t.host.toLowerCase()}" ${current?'aria-current="true"':''}>${t.portrait}
-      <span>${t.host}<strong>${t.title}</strong><small>${count===3?'✓ Badge earned':count?'Resume · '+count+'/3 complete':'Start · 3 cases'}</small></span></a>`;
+      <span>${t.host}<strong>${t.title}</strong><small>${count===3?'✓ Badge earned':count?'Resume · '+count+'/3 complete':'Start · 3 '+t.plural}</small></span></a>`;
   }).join('');
 }

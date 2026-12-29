@@ -11,8 +11,8 @@ import {
   awardPassportBadge,
   getDailyWorkout,
   formatPassportShareText,
-} from '../assets/passport-store.js?v=family2';
-import {renderFamily} from '../assets/scam-detective.js?v=family2';
+} from '../assets/passport-store.js?v=family3';
+import {renderFamily} from '../assets/scam-detective.js?v=family3';
 
 const $ = (id) => document.getElementById(id);
 const todayKey = todayLocalDateKey();
@@ -159,7 +159,7 @@ function downloadPassportPng() {
 
   ctx.fillStyle = '#94a3b8';
   ctx.font = '700 20px Inter, system-ui, sans-serif';
-  ctx.fillText('Collect all 10 AI Explorer badges free -> billyloops.com/passport/', 56, 680);
+  ctx.fillText('Collect all 11 AI Explorer badges free -> billyloops.com/passport/', 56, 680);
 
   const a = document.createElement('a');
   a.href = c.toDataURL('image/png');
