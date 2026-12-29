@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="46%" r="65%">
+      <stop offset="0%" stop-color="#132a52"/>
+      <stop offset="60%" stop-color="#071127"/>
+      <stop offset="100%" stop-color="#040814"/>
+    </radialGradient>
+    <linearGradient id="neon" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="55%" stop-color="#34f5c5"/>
+      <stop offset="100%" stop-color="#f472b6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <!-- Orbiting pedestal -->
+  <ellipse cx="640" cy="545" rx="340" ry="62" fill="none" stroke="#38bdf8" stroke-width="5" opacity="0.6"/>
+  <ellipse cx="640" cy="545" rx="220" ry="38" fill="none" stroke="#34f5c5" stroke-width="2.5" opacity="0.45"/>
+  <!-- Left noisy particle cloud (t=50) -->
+  <g fill="#f472b6" opacity="0.8">
+    <rect x="210" y="180" width="16" height="16" rx="3" transform="rotate(24 218 188)"/>
+    <rect x="275" y="295" width="14" height="14" rx="3" transform="rotate(-18 282 302)"/>
+    <rect x="195" y="385" width="18" height="18" rx="3" transform="rotate(40 204 394)"/>
+    <rect x="330" y="210" width="12" height="12" rx="3"/>
+    <rect x="305" y="420" width="16" height="16" rx="3" transform="rotate(15 313 428)"/>
+  </g>
+  <!-- Right crystallizing owl crystal sculpture (t=0) -->
+  <g stroke="url(#neon)" stroke-width="4" fill="rgba(56,189,248,0.18)">
+    <polygon points="640,145 735,235 765,425 640,490 515,425 545,235"/>
+    <polygon points="545,235 450,275 430,385 515,425"/>
+    <polygon points="735,235 830,275 850,385 765,425"/>
+  </g>
+  <!-- Twin emerald optics -->
+  <circle cx="595" cy="272" r="24" fill="#34f5c5"/>
+  <circle cx="685" cy="272" r="24" fill="#34f5c5"/>
+  <circle cx="595" cy="272" r="10" fill="#04101f"/>
+  <circle cx="685" cy="272" r="10" fill="#04101f"/>
+  <!-- Score vectors -->
+  <g stroke="#34f5c5" stroke-width="2.5" stroke-dasharray="8 6" opacity="0.7">
+    <line x1="230" y1="190" x2="520" y2="255"/>
+    <line x1="290" y1="305" x2="465" y2="330"/>
+    <line x1="220" y1="395" x2="490" y2="410"/>
+  </g>
+  <text x="640" y="646" text-anchor="middle" fill="#f8fafc" font-family="Inter,system-ui,sans-serif" font-size="44" font-weight="800" letter-spacing="1.5">3D DIFFUSION FORGE</text>
+  <text x="640" y="684" text-anchor="middle" fill="#38bdf8" font-family="Inter,system-ui,sans-serif" font-size="22" font-weight="700">TIMESTEPS t=50 → 0 · CFG GUIDANCE · 3D SCORE FIELD X-RAY</text>
+</svg>
