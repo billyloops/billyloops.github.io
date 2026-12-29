@@ -1,0 +1,49 @@
+/* 5 Captioned Episode Story Openings on /ai-news-lab/ */
+.story-openings { margin: 38px 0 28px; display: grid; gap: 16px; }
+.so-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 18px; }
+.so-top h2 { margin: 4px 0 0; font-size: clamp(1.35rem, 2.5vw, 1.8rem); color: #fff; }
+.so-top p { margin: 0; font-size: .92rem; color: #c3d6ef; max-width: 56ch; }
+.so-kicker { font: 700 .74rem/1.3 Inter, sans-serif; text-transform: uppercase; letter-spacing: .08em; color: #78f6d5; }
+.so-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 15px; }
+.so-card {
+  display: flex; flex-direction: column; gap: 11px; padding: 18px; border-radius: 18px;
+  border: 1px solid #2b4569; background: radial-gradient(circle at 96% 6%, color-mix(in srgb, var(--so-accent, #78f6d5) 16%, transparent), transparent 46%), #0b182e;
+}
+.so-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.so-num { font: 750 .72rem/1.3 Inter, sans-serif; text-transform: uppercase; letter-spacing: .08em; color: var(--so-accent, #78f6d5); }
+.so-play-btn {
+  min-height: 36px; padding: 5px 10px; border-radius: 9px; border: 1px solid #3c587a;
+  background: #132541; color: #e2efff; font: 650 .78rem/1.2 Inter, sans-serif; cursor: pointer;
+}
+.so-play-btn:hover, .so-play-btn[aria-pressed="true"] { border-color: var(--so-accent, #78f6d5); color: var(--so-accent, #78f6d5); }
+.so-card h3 { margin: 0; font-size: 1.2rem; color: #fff; line-height: 1.18; }
+.so-hook { margin: 0; font-size: .9rem; color: #cbdcf2; }
+.so-beats { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.so-beat {
+  display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 8px; align-items: start;
+  padding: 8px 10px; border-radius: 10px; background: #081223; border: 1px solid #203652;
+  font-size: .86rem; line-height: 1.38; color: #d5e4f7;
+}
+.so-beat.is-active { border-color: var(--so-accent, #78f6d5); background: #10243d; color: #fff; }
+.so-time { font: 750 .74rem/1.35 Inter, sans-serif; color: var(--so-accent, #78f6d5); }
+.so-actions { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-top: auto; padding-top: 4px; }
+.so-cta {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 14px;
+  border-radius: 11px; background: var(--so-accent, #78f6d5); color: #071926; font-weight: 750; font-size: .9rem; text-decoration: none;
+}
+.so-cta:hover { filter: brightness(1.07); }
+.so-alt { color: #9be9ff; font-size: .86rem; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; min-height: 36px; display: inline-flex; align-items: center; }
+.so-prompt-box { border-top: 1px solid #243b59; padding-top: 10px; }
+.so-prompt-box summary {
+  list-style: none; display: flex; align-items: center; gap: 6px; cursor: pointer;
+  font-size: .8rem; font-weight: 650; color: #a9c4e6; min-height: 34px;
+}
+.so-prompt-box summary::-webkit-details-marker { display: none; }
+.so-prompt-box summary::before { content: "▸"; display: inline-block; transition: transform .2s ease; }
+.so-prompt-box[open] summary::before { transform: rotate(90deg); }
+.so-prompt-text { margin: 8px 0; font-size: .82rem; line-height: 1.45; color: #dbe9fa; background: #07101f; padding: 10px; border-radius: 9px; border: 1px solid #243c5c; }
+.so-copy-btn {
+  min-height: 36px; padding: 5px 11px; border-radius: 8px; border: 1px solid #3c587a;
+  background: #142744; color: #eaf4ff; font: 650 .78rem/1.2 Inter, sans-serif; cursor: pointer;
+}
+.so-copy-btn:hover { border-color: #78f6d5; color: #78f6d5; }
