@@ -172,7 +172,8 @@ test('/pulse/ and agent beacons advertise the read-only Billy Loops MCP endpoint
   assert.equal(agent.endpoints.mcp_server, endpoint);
 
   const manifest = JSON.parse(read('mcp/server.json'));
-  assert.equal(manifest.name, 'io.github.billyloops/billy-loops');
+  assert.equal(manifest.name, 'com.billyloops/billy-loops');
   assert.equal(manifest.remotes[0].type, 'streamable-http');
   assert.equal(manifest.remotes[0].url, endpoint);
+  assert.match(read('.well-known/mcp-registry-auth'), /^v=MCPv1; k=ed25519; p=[A-Za-z0-9+/=]+/);
 });
