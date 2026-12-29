@@ -19,6 +19,8 @@
 <link rel="preload" href="fonts/title.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="art/invite.webp" as="image">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="/assets/play-stats.css?v=1">
+<style>.privacy:has(>button[data-play-stats]){display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:8px 4px max(10px,env(safe-area-inset-bottom))}.privacy button[data-play-stats]{margin:0;min-height:44px}.privacy>a.privacy{display:inline-flex;align-items:center}</style>
 </head>
 <body data-step="intro">
 <svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -87,7 +89,7 @@
  <div id="actions"></div>
 </section>
 </main>
-<footer class="privacy"><a class="privacy" href="/page-privacy/">Page privacy</a></footer>
+<footer class="privacy"><button type="button" data-play-stats aria-haspopup="dialog" hidden>Play stats &amp; privacy</button><a class="privacy" href="/page-privacy/">Page privacy</a></footer>
 <dialog id="sheet" aria-labelledby="sheetTitle"><button id="closeSheet" aria-label="Close"></button><div id="details"></div></dialog>
 <div id="notice" role="status" hidden></div><script type="module" src="game.js"></script>
 </body>

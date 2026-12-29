@@ -1,0 +1,103 @@
+/* Keep privacy in the game's own navigation, clear of play controls. */
+button[data-play-stats] {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  box-sizing:border-box;
+  flex:0 0 auto;
+  min-width:0;
+  min-height:40px;
+  height:auto;
+  width:auto;
+  padding:7px 13px;
+  font:650 13px/1.22 Inter,system-ui,sans-serif;
+  letter-spacing:0;
+  text-wrap:balance;
+  color:#e2faff;
+  background:#11233b;
+  border:1px solid #355875;
+  border-radius:24px;
+  cursor:pointer;
+  touch-action:manipulation;
+}
+button[data-play-stats]::before {
+  content:"";
+  width:14px;
+  height:15px;
+  flex:none;
+  color:#77e6f6;
+  background:linear-gradient(currentColor,currentColor) left bottom/3px 7px no-repeat,
+    linear-gradient(currentColor,currentColor) center bottom/3px 14px no-repeat,
+    linear-gradient(currentColor,currentColor) right bottom/3px 10px no-repeat;
+}
+button[data-play-stats]:hover {background:#193753;border-color:#77e6f6}
+button[data-play-stats]:focus-visible {outline:3px solid #77e6f6;outline-offset:3px}
+button[data-play-stats][hidden] {display:none}
+body:has(#playStats[open]) {overflow:hidden}
+.wm-privacy {display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap;margin-bottom:10px}
+.wm-privacy a {display:inline-flex;align-items:center;min-height:40px;color:inherit;font-size:.85rem}
+:is(.et-top-right,.ap-top-right,.lo-top-right) {flex-wrap:wrap}
+header:has(> #newsStats) {flex-wrap:wrap;gap:8px}
+header:has(> #library) button[data-play-stats] {position:static;margin-left:auto}
+header:has(> #library) #library {margin-left:0}
+#topbar button[data-play-stats] {font-size:12px;max-width:96px;padding:5px 9px}
+#topbar button[data-play-stats]::before {display:none}
+@media (pointer:coarse) {
+  button[data-play-stats] {min-height:44px}
+}
+@media (max-width:840px) {
+  header:has(> #library) {flex-wrap:wrap;gap:8px}
+  header:has(> #library) button[data-play-stats] {margin:0}
+  header :is(.tools,nav.wrap > div):has([data-play-stats]) {gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  header nav.wrap:has([data-play-stats]) {height:auto;min-height:62px;gap:8px;padding-block:6px}
+}
+@media (max-width:600px) {
+  button[data-play-stats] {font-size:12px;padding:7px 10px;gap:6px}
+  header :is(.tools,nav.wrap > div) button[data-play-stats] {max-width:90px;padding:4px 8px;border-radius:14px}
+  header :is(.tools,nav.wrap > div) button[data-play-stats]::before {display:none}
+  .sp-nav:has([data-play-stats]) {gap:5px 10px;padding-block:9px}
+  .sp-nav-links:has([data-play-stats]) {gap:3px 6px}
+  #topbar:has([data-play-stats]) {gap:5px;padding-inline:2%}
+  #topbar:has([data-play-stats]) :is(#garageBtn,#maker) {font-size:12px;padding-inline:8px}
+  #topbar:has([data-play-stats]) :is(#garageBtn,#maker) i {display:none}
+  #topbar button[data-play-stats] {max-width:84px;padding:4px 5px;border-radius:15px}
+}
+/* Keep the main action and privacy in reach on phone-sized game headers. */
+@media (max-width:720px) {
+  :is(.ag-brand-row,.ar-brand-row,.px-brand-row,.rtg-brand-row) {width:100%;justify-content:space-between;gap:6px}
+  :is(.ag-pill-tag,.ar-pill,.px-privacy-pill,.rtg-pill) {order:1}
+  :is(.ag-brand-row,.ar-brand-row,.px-brand-row,.rtg-brand-row) button[data-play-stats] {margin-left:auto}
+  :is(.et-top-right,.lo-top-right,.ap-top-right) button[data-play-stats] {max-width:98px;border-radius:14px;padding:4px 7px}
+  :is(.et-top-right,.lo-top-right,.ap-top-right) button[data-play-stats]::before {display:none}
+  header .nav.wrap:has(.tools button[data-play-stats]) {gap:5px}
+  header .nav.wrap .tools:has([data-play-stats]) {gap:4px;flex-wrap:nowrap}
+  header .nav.wrap:has([data-play-stats]) .logo {width:clamp(90px,31vw,138px)}
+  header .bar:has(.tools button[data-play-stats]) {gap:5px}
+  header .bar .tools:has([data-play-stats]) {flex-wrap:nowrap;gap:4px}
+  header .bar:has([data-play-stats]) .logo {width:clamp(85px,29vw,140px)}
+  header .bar .tools button[data-play-stats] {max-width:85px}
+}
+@media (max-width:540px) {
+  :is(.learn,.news-game) header:has(> button[data-play-stats]),header:has(> button[data-play-stats]:last-child) {column-gap:5px;padding-block:10px}
+  header:has(> button[data-play-stats]:last-child) a:first-child img {width:clamp(92px,33vw,145px)}
+  header:has(> button[data-play-stats]:last-child) a:nth-child(2) {font-size:12px;text-align:center;text-wrap:balance;max-width:80px;line-height:1.25}
+  header:has(> button[data-play-stats]:last-child) button[data-play-stats],
+  :is(.ag-brand-row,.ar-brand-row,.px-brand-row,.rtg-brand-row) button[data-play-stats] {font-size:12px;max-width:95px;padding:5px 6px;border-radius:14px}
+  header:has(> button[data-play-stats]:last-child) button[data-play-stats]::before,
+  :is(.ag-brand-row,.ar-brand-row,.px-brand-row,.rtg-brand-row) button[data-play-stats]::before {display:none}
+}
+@media (max-width:380px) {
+  header:has(> #newsStats) a.listen {gap:3px;max-width:66px}
+  .wm-privacy button[data-play-stats] {max-width:136px;border-radius:14px}
+  header .bar .tools:has([data-play-stats]) button.square {width:36px;min-width:36px}
+  header .bar:has([data-play-stats]) .logo {width:26vw}
+  #topbar:has([data-play-stats]) .icon {width:36px;flex-shrink:0}
+  #topbar:has([data-play-stats]) :is(#garageBtn,#maker) {padding-inline:6px}
+  header :is(nav.wrap,.nav.wrap):has([data-play-stats]) .home-games img {width:26vw}
+  header :is(nav.wrap,.nav.wrap):has([data-play-stats]) .home-games {gap:3px}
+  header :is(nav.wrap,.nav.wrap):has([data-play-stats]) :is(#gameStats,#lessonStats) {max-width:82px;padding-inline:3px}
+}
+@media print {
+  button[data-play-stats], #playStats {display:none !important}
+}

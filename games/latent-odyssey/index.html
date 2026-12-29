@@ -35,6 +35,7 @@
   }
   </script>
   <script type="module" src="/assets/page-view.js?v=1"></script>
+  <link rel="stylesheet" href="/assets/play-stats.css?v=1">
 </head>
 <body>
   <a href="#loConsole" class="lo-skip">Skip to Latent Vector Console</a>
@@ -58,6 +59,7 @@
     </div>
 
     <div class="lo-top-right">
+      <button type="button" data-play-stats aria-haspopup="dialog" hidden>Play stats &amp; privacy</button>
       <button id="xrayBtn" type="button" class="lo-xray-btn" aria-pressed="false" title="Show 3D Embedding Basis Axes (Tab)">
         <span aria-hidden="true">🧭</span>
         <span class="lo-xray-text">Axes</span>
@@ -177,6 +179,6 @@
     }
   }
   </script>
-  <script type="module" src="./main.js?v=1"></script>
+  <script type="module" src="./main.js?v=stats34"></script>
 </body>
 </html>

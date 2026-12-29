@@ -71,6 +71,9 @@ export function auditTracking(dir = root) {
       continue;
     }
     const page = read(index);
+    if (!/<button\b[^>]*\bdata-play-stats\b[^>]*>\s*Play stats\s+(?:&amp;|and|&)\s+privacy\s*<\/button>/i.test(page)) {
+      warnings.add(path+' is missing the Play stats & privacy button');
+    }
     if (Object.hasOwn(adapters,id)) {
       if (!page.includes(adapters[id])) warnings.add(path+' needs its '+id+' controller');
       if (path.startsWith('/missions/') && !page.includes('data-mission-page="'+id+'"')) {

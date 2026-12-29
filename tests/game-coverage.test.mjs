@@ -58,4 +58,5 @@ test('source audit flags an unlinked folder, rejected ID and lost finish hook', 
   assert.ok(issues.includes('Review game tracking for /games/brand-new/'));
   assert.ok(issues.includes('/arena/main.js uses unknown game ID arenaTypo'));
   assert.ok(issues.includes('/arena/ is missing arena finish tracking'));
+  assert.ok(issues.includes('/arena/ is missing the Play stats & privacy button'));
 });

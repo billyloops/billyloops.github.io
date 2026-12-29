@@ -79,6 +79,7 @@ export function arcadeTotals(count) {
 }
 // The two guided versions and full missions have independent finish lines.
 export const games = {
+  latent:'Latent Odyssey 3D', redTeam:'AI Safety Red-Team Gauntlet',
   labmoney:'AI News Lab · The $20 AI Challenge', labdetective:'AI News Lab · The Deepfake Detective',
   echoTide:'Echo Tide: Abyssal Swarm 3D', agentLab:'Glass-Box AI Agent Lab',
   arena:'Blind Frontier Model Arena',

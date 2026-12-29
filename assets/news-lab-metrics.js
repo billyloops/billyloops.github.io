@@ -10,7 +10,11 @@ function live() {
   } catch { return false }
 }
 const ready = live() ? import('./engagement.js?v=newslab1')
-  .then(({counter}) => counter(env, undefined, {autoVisit:false})).catch(()=>null) : null
+  .then(({counter,bindPlayStats}) => {
+    const stats=counter(env, undefined, {autoVisit:false})
+    if (env.document?.querySelector?.('button[data-play-stats=""]')) bindPlayStats(stats,env.document)
+    return stats
+  }).catch(()=>null) : null
 
 // A replay is also a start. The caller sends both for a new post-win attempt.
 // A resume is neither. startDay is the original integer UTC day, never sent.

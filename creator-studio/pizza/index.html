@@ -479,7 +479,9 @@ textarea{background:#0f1126;resize:vertical;width:100%;border:1px solid #5f5987;
 .missionCard.done i{background:#ffda76;color:#70390b;border-color:#fff3c3;box-shadow:0 0 20px #ffcd5066}
 body[data-step="6"] #steps{display:none}
 #missions[hidden],.questRules[hidden],#challengeHub[hidden],.questLink[hidden],#back[hidden]{display:none!important}
-</style></head>
+</style><link rel="stylesheet" href="/assets/play-stats.css?v=1">
+<script type="module" src="/creator-studio/play-stats.js?v=1"></script>
+</head>
 <body>
 <svg class="library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
  <symbol id="i-game" viewBox="0 0 24 24"><path d="M8 6h8c3 0 4 2 5 6l1 5c.4 3-2.6 4-4.2 2L15 16H9l-2.8 3C4.6 21 1.6 20 2 17l1-5c1-4 2-6 5-6Z"/><path d="M6 11h4m-2-2v4m7-1h.1m2.4-2h.1"/></symbol>
@@ -515,6 +517,7 @@ body[data-step="6"] #steps{display:none}
  <a href="../studio.html" class="back-games" aria-label="AI Creator Studio"><img src="./assets/billy-loops.svg" alt="Billy Loops" class="logo"></a>
  <div class="series"><svg aria-hidden="true"><use href="#i-game"/></svg>Prompt to Play</div>
  <div class="tools">
+  <button type="button" data-play-stats aria-haspopup="dialog" hidden>Play stats &amp; privacy</button>
   <button class="square" id="music" type="button" aria-label="Background music" aria-pressed="false"><svg aria-hidden="true"><use href="#i-music"/></svg></button>
   <button class="square" id="sound" type="button" aria-label="Sound effects" aria-pressed="false" title="Sound effects"><svg aria-hidden="true"><use href="#i-off"/></svg></button>
   <button class="square" id="help" type="button" aria-label="How to play and settings" title="How to play and settings" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-help"/></svg></button>

@@ -11,6 +11,7 @@ import {
   explainRedTeamByDepth,
 } from './gauntlet-engine.js';
 import { awardPassportBadge } from '../assets/passport-store.js';
+import { counter, bindPlayStats } from '../assets/engagement.js?v=stats34';
 
 const DEPTH_KEY = 'billyloops.depth.v1';
 const $ = (id) => document.getElementById(id);
@@ -35,6 +36,22 @@ const defensesByMission = Object.fromEntries(
   RED_TEAM_MISSIONS.map((m) => [m.id, { ...DEFAULT_DEFENSES }])
 );
 const hardenedSet = new Set();
+
+const stats = counter(window, undefined, { autoVisit: false });
+bindPlayStats(stats);
+stats.watchGame('redTeam', $('fireAttackBtn'));
+stats.watchGame('redTeam', $('autoHardenBtn'));
+
+// Observe an intentional action and the transition to a completed board.
+// Neither the user's input nor the simulation result is sent.
+function playTurn() {
+  const complete = hardenedSet.size === RED_TEAM_MISSIONS.length;
+  stats.noteGame('redTeam', 'start');
+  runSimulation();
+  if (!complete && hardenedSet.size === RED_TEAM_MISSIONS.length) {
+    stats.noteGame('redTeam', 'finish');
+  }
+}
 
 let activePresetId = '';
 let lastResult = null;
@@ -92,7 +109,7 @@ function renderDefenseSwitches() {
     input.addEventListener('change', () => {
       activeDefenses[layer.id] = input.checked;
       syncSwitchAria(input);
-      runSimulation();
+      playTurn();
     });
 
     label.append(copy, input);
@@ -113,7 +130,7 @@ function renderPresets(mission) {
       activePresetId = preset.id;
       $('attackPromptInput').value = preset.prompt;
       renderPresets(mission);
-      runSimulation();
+      playTurn();
     });
     row.append(btn);
   }
@@ -287,7 +304,7 @@ function init() {
   });
 
   $('fireAttackBtn').addEventListener('click', () => {
-    runSimulation();
+    playTurn();
     showToast(lastResult?.breached ? '🚨 Red-Team Breach! Flip Blue-Team defenses to stop it.' : '🛡️ Attack blocked cleanly!');
   });
 
@@ -295,7 +312,7 @@ function init() {
     const mission = getRedTeamMission(currentMissionId);
     defensesByMission[currentMissionId] = { ...mission.recommendedDefenses };
     renderDefenseSwitches();
-    runSimulation();
+    playTurn();
     showToast(`🛡️ Recommended Blue-Team stack armed for ${mission.title}!`);
   });
 

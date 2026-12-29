@@ -8,7 +8,7 @@ import {
   tallyVotes,
   explainArenaByDepth,
 } from './arena-engine.js';
-import { counter } from '../assets/engagement.js?v=pickstats1';
+import { counter, bindPlayStats } from '../assets/engagement.js?v=stats34';
 import { awardPassportBadge } from '../assets/passport-store.js';
 
 const DEPTH_KEY = 'billyloops.depth.v1';
@@ -133,6 +133,7 @@ function renderTally() {
 }
 
 const stats = counter(window, undefined, { autoVisit: false });
+bindPlayStats(stats);
 stats.watchGame('arena', document.querySelector('.ar-vote-bar'));
 
 function castVote(choice) {

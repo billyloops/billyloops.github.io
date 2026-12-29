@@ -4,6 +4,7 @@ import { ORIGIN, MISSION_PATHS, LAB_PATHS } from './routes.js';
 
 export const gamePaths = {
   ...MISSION_PATHS,
+  latent: '/games/latent-odyssey/', redTeam: '/red-team/',
   labmoney: '/ai-news-lab/challenge/', labdetective: '/ai-news-lab/detective/',
   guide: MISSION_PATHS.racing, bot: MISSION_PATHS.loophole,
   agentLab: '/agent-lab/', arena: '/arena/', echoTide: '/games/echo-tide/',
@@ -21,8 +22,6 @@ const otherPages = new Set([
   '/ai-news-lab/', // Episode selection and local passport only.
   '/reasoning-tree/', // Interactive visualizer with no scored play or finish.
   '/vision-lab/', // Interactive multimodal visualizer; pending optional Worker roster update.
-  '/red-team/', // Interactive AI security sandbox; pending optional Worker roster update.
-  '/games/latent-odyssey/', // Interactive 3D vector sandbox; pending optional Worker roster update.
   '/games/diffusion-forge/', // Interactive 3D diffusion sandbox; pending optional Worker roster update.
   '/game-night/weekly/', '/passport/', '/practice/', '/labs/', ...Object.values(LAB_PATHS),
   '/games/', '/missions/', '/game-night/', '/family/', '/parents/', '/page-privacy/',

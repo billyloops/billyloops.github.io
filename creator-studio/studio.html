@@ -178,9 +178,12 @@ body[data-step="0"] main{padding-top:25px}
 .missionCard.done i{background:#ffda76;color:#70390b;border-color:#fff3c3;box-shadow:0 0 20px #ffcd5066}
 body[data-step="6"] #steps{display:none}
 #missions[hidden],.questRules[hidden],#challengeHub[hidden],.questLink[hidden],#back[hidden]{display:none!important}
-</style></head>
+</style><link rel="stylesheet" href="/assets/play-stats.css?v=1">
+<script type="module" src="/creator-studio/play-stats.js?v=1"></script>
+</head>
 <body>
-<header><img src="assets/billy-loops.svg" alt="Billy Loops"><strong>AI Creator Studio</strong><button id="library" aria-label="My Creations"><svg viewBox="0 0 24 24"><path d="M2 6q0-2 2-2h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2z"/></svg><span>My Creations</span></button><button class="icon" aria-label="Settings and help" id="settings"><svg viewBox="0 0 24 24"><path d="M3 6h6m4 0h8M3 18h10m4 0h4M3 12h2m4 0h12"/><circle cx="11" cy="6" r="2"/><circle cx="7" cy="12" r="2"/><circle cx="15" cy="18" r="2"/></svg></button></header>
+<header><img src="assets/billy-loops.svg" alt="Billy Loops"><strong>AI Creator Studio</strong><button type="button" data-play-stats aria-haspopup="dialog" hidden>Play stats &amp; privacy</button>
+  <button id="library" aria-label="My Creations"><svg viewBox="0 0 24 24"><path d="M2 6q0-2 2-2h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2z"/></svg><span>My Creations</span></button><button class="icon" aria-label="Settings and help" id="settings"><svg viewBox="0 0 24 24"><path d="M3 6h6m4 0h8M3 18h10m4 0h4M3 12h2m4 0h12"/><circle cx="11" cy="6" r="2"/><circle cx="7" cy="12" r="2"/><circle cx="15" cy="18" r="2"/></svg></button></header>
 <main><section id="story"><div id="steps" aria-label="Progress"></div><h1 tabindex="-1">Pick a game</h1>
 <div class="coach"><img id="billy" alt="Billy" src="assets/character/friendly-wave.webp"><div id="hint" aria-live="polite"></div></div>
 <div id="lab" hidden><canvas width="400" height="140" id="live" aria-label="Live game preview"></canvas><span id="liveLabel">Live preview</span><b id="badge"></b></div>
@@ -1129,7 +1132,7 @@ window.onkeydown=e=>{
  if(!['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'].includes(k))return
  e.preventDefault();if(mode==='ready')fly();if(mode==='running')keys.add(k)
 }
-window.onkeyup=e=>keys.delete(e.key.toLowerCase())
+window.onkeyup=e=>{keys.delete(e.key.toLowerCase())}
 function burst(o,col){
  for(let i=0;i<(motion?3:14);i++){let a=i*2.4;fx.push({x:o.x,y:o.y,dx:Math.sin(a)*85,dy:Math.cos(a)*85,time:.35,col})}
 }
@@ -1190,7 +1193,7 @@ function loop(ms){
 }
 function show(html){pause();$('inside').innerHTML=html;$('box').showModal()}
 on('settings',()=>{
- show('<h2>Studio settings</h2><p>On BillyLoops.com, opt in through Play stats on the homepage to share anonymous challenge starts, wins and next-day returns. Prompts and creations stay on this device unless you share them.</p><button id="music"></button><button id="sound"></button><button id="motion"></button><p>In Coral Quest, drag to collect pearls and return to the buoy. Choose a yellow, mint or rose sub, calm, gentle or strong water, and jellyfish on or off.</p><p>In Rooftop Pizza Run, try “Cross 5 rooftops with drones.” In Star Collector, type a goal like “Collect 8 stars.” Use slow, normal or fast speed and add or remove asteroids.</p><p>Star Collector uses a built-in template. Choose a robot, rocket or alien. Fly through the galaxy, over Mars or under the aurora. Add a shield, magnet or boost. It reads only the supported options on your device and ignores other details. No AI service receives your prompt.</p><p>Drag, tap, or use the arrow keys to fly. Collect the stars before losing three hearts. Pause with the pause button or Escape.</p>')
+ show('<h2>Studio settings</h2><p>On BillyLoops.com, use Play stats &amp; privacy in the header to share anonymous challenge starts, wins and next-day returns. Prompts and creations stay on this device unless you share them.</p><button id="music"></button><button id="sound"></button><button id="motion"></button><p>In Coral Quest, drag to collect pearls and return to the buoy. Choose a yellow, mint or rose sub, calm, gentle or strong water, and jellyfish on or off.</p><p>In Rooftop Pizza Run, try “Cross 5 rooftops with drones.” In Star Collector, type a goal like “Collect 8 stars.” Use slow, normal or fast speed and add or remove asteroids.</p><p>Star Collector uses a built-in template. Choose a robot, rocket or alien. Fly through the galaxy, over Mars or under the aurora. Add a shield, magnet or boost. It reads only the supported options on your device and ignores other details. No AI service receives your prompt.</p><p>Drag, tap, or use the arrow keys to fly. Collect the stars before losing three hearts. Pause with the pause button or Escape.</p>')
  const labels=()=>{$('music').textContent='Music · '+(audio.music?'On':'Off');$('sound').textContent='Effects & victory · '+(audio.effects?'On':'Off');$('motion').textContent='Reduced motion · '+(motion?'On':'Off')}
  on('music',()=>{audio.toggle('music');labels();unlock()})
  on('sound',()=>{audio.toggle('effects');labels();unlock();sound(450)})

@@ -14,6 +14,8 @@
 <title>The $20 AI Challenge · Billy’s AI News Lab</title>
 <link rel="icon" href="./art/loop-icon.svg"><link rel="preload" as="image" href="./art/city.webp"><link rel="preload" href="./art/title.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="lab.css">
+<link rel="stylesheet" href="/assets/play-stats.css?v=1">
+<style>.privacy:has(>button[data-play-stats]){display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:8px 4px max(10px,env(safe-area-inset-bottom))}.privacy button[data-play-stats]{margin:0;min-height:44px}.privacy>a.privacy{display:inline-flex;align-items:center}</style>
 </head>
 <body>
 <header>
@@ -34,7 +36,7 @@
  <div id="play" tabindex="-1" aria-live="polite"></div>
 </section>
 <footer><span><i data-icon="lock"></i> Simulation only · No real money</span><button id="log"><i data-icon="history"></i> Run history</button></footer>
-<nav class="privacy"><a class="privacy" href="/page-privacy/">Page privacy</a></nav>
+<nav class="privacy"><button type="button" data-play-stats aria-haspopup="dialog" hidden>Play stats &amp; privacy</button><a class="privacy" href="/page-privacy/">Page privacy</a></nav>
 </main>
 <dialog id="sheet" aria-labelledby="sheetTitle"><form method="dialog"><button aria-label="Close" data-icon="close"></button></form><div id="details"></div></dialog>
 <script type="module" src="./play.js"></script>
