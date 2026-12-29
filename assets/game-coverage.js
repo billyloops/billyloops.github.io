@@ -31,6 +31,7 @@ const otherPages = new Set([
   '/games/moe-router/', // Interactive 3D Sparse Mixture-of-Experts router; pending optional Worker roster update.
   '/voice-lab/', // Interactive Voice & Deepfake Forensics Lab & local Safe-Word Card; zero-tracking family safety tool.
   '/rlhf-studio/', // Interactive RLHF & Constitutional AI Alignment Studio; pending optional Worker roster update.
+  '/games/attention-galaxy/', // Interactive 3D Transformer Self-Attention & RoPE Spiral game; pending optional Worker roster update.
   '/passport/vega/', // Local design activity. Room choices stay on this device.
   '/passport/lumi/', // Local passport craft. No separate game or artwork tracking.
   '/game-night/weekly/', '/passport/', '/practice/', '/labs/', ...Object.values(LAB_PATHS),
