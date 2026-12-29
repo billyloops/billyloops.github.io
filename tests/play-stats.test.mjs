@@ -55,9 +55,7 @@ catch(error) {
   if (error.code!=='MODULE_NOT_FOUND'||process.env.REQUIRE_LAYOUT_BROWSER) throw error;
 }
 
-test('a player can opt in on the game page, finish, then opt out without sharing the next game', {
-  skip:!chromium && 'Install Playwright to run interaction checks', timeout:90000
-}, async () => {
+async function withGamePage(run) {
   const browser = await chromium.launch({channel:process.env.LAYOUT_CHANNEL || undefined});
   try {
     const page = await browser.newPage({viewport:{width:375,height:800},serviceWorkers:'block'});
@@ -79,9 +77,16 @@ test('a player can opt in on the game page, finish, then opt out without sharing
         return route.fulfill({contentType:'text/javascript',body:'export class LatentAudioSynth {playResonanceChord(){} updateVector(){}}'});
       }
       const file=resolve('.'+url.pathname+(url.pathname.endsWith('/')?'index.html':''));
-      if (!file.startsWith(process.cwd()+sep)||!/\.(html|js|css|webp|woff2|svg)$/.test(file)) return route.abort();
+      if (!file.startsWith(process.cwd()+sep)||!/\.(html|js|css|webp|woff2|svg|json)$/.test(file)) return route.abort();
       return route.fulfill({path:file});
     });
+    await run(page,events,errors);
+  } finally { await browser.close(); }
+}
+
+test('a player can opt in on the game page, finish, then opt out without sharing the next game', {
+  skip:!chromium && 'Install Playwright to run interaction checks', timeout:90000
+}, ()=>withGamePage(async (page,events,errors) => {
     await page.goto(site+'/games/latent-odyssey/');
     const launch=page.locator('button[data-play-stats]'), modal=page.locator('#playStats');
     const share=modal.locator('[data-out]');
@@ -135,5 +140,94 @@ test('a player can opt in on the game page, finish, then opt out without sharing
     assert.equal(await share.isChecked(),false);
     assert.equal(actions().length,6);
     assert.deepEqual(errors,[]);
-  } finally { await browser.close(); }
-});
+}));
+
+test('the finish invitation is optional, once per browser, and never shares earlier rounds', {
+  skip:!chromium && 'Install Playwright to run interaction checks', timeout:90000
+}, ()=>withGamePage(async (page,events,errors) => {
+  const ask=page.locator('#playInvitation');
+  const pref='billyloops.activity.preference.v1';
+  const key='billyloops.play.invitation.v1';
+  const read=k=>page.evaluate(name=>localStorage.getItem(name),k);
+  const playNews=async()=>{
+    await page.goto(site+'/play-the-news/');
+    await page.locator('#newsStats').waitFor();
+    for (let i=0;i<2;i++) {
+      await page.locator('#choices button').first().click();
+      assert.equal(await ask.count(),0);
+      await page.locator('#next').click();
+    }
+    await page.locator('#score').waitFor();
+  };
+  await playNews();
+  await ask.waitFor();
+  assert.equal(await read(pref),null);
+  assert.equal(await read(key),'1');
+  assert.equal(await page.locator('#score').evaluate(el=>el===document.activeElement),true);
+  await ask.getByRole('button',{name:'No thanks'}).click();
+  assert.equal(await ask.count(),0);
+  assert.equal(await read(pref),null);
+  await page.locator('#again').click();
+  await page.locator('#choices button').first().waitFor();
+  await page.goto(site+'/arena/');
+  for (const tab of await page.locator('.ar-tab').all()) {
+    await tab.click();
+    await page.locator('#voteABtn').click();
+  }
+  assert.equal(await ask.count(),0);
+  assert.deepEqual(events,[]);
+
+  // A fresh browser chooses to review settings and then explicitly opts in.
+  await page.evaluate(()=>localStorage.clear());
+  await playNews();
+  await ask.getByRole('button',{name:'Review settings'}).click();
+  const share=page.locator('#playStats [data-out]');
+  assert.equal(await share.isChecked(),false);
+  assert.equal(await read(pref),null);
+  await share.check();
+  assert.equal(await read(pref),collector);
+  assert.equal(await page.locator('#playStats [data-learning]').isChecked(),false);
+  await page.keyboard.press('Escape');
+  await page.locator('#playStats').waitFor({state:'detached'});
+  assert.deepEqual(events,[]);
+  await page.goto(site+'/red-team/');
+  for (const tab of await page.locator('.rtg-tab').all()) {
+    await tab.click();
+    await page.locator('#autoHardenBtn').click();
+  }
+  await page.waitForFunction(()=>localStorage.getItem('billyloops.games.redTeam.stats.v1')?.includes('"finished":true'));
+  assert.equal(await ask.count(),0);
+  assert.ok(events.some(e=>e.endsWith('/redTeam/seenfinish')));
+  assert.ok(!events.some(e=>e.includes('/news/')));
+  assert.deepEqual(errors,[]);
+}));
+
+test('an existing privacy choice, preview or storage failure suppresses invitations', {
+  skip:!chromium && 'Install Playwright to run interaction checks', timeout:90000
+}, ()=>withGamePage(async (page, events, errors) => {
+  await page.goto(site+'/arena/');
+  const results=await page.evaluate(async collector=>{
+    const {counter}=await import('/assets/engagement.js');
+    const key='billyloops.activity.preference.v1';
+    const seen=[];
+    for (const scenario of ['off','local','share','page opt-out','GPC','DNT','preview','unavailable','full']) {
+      localStorage.clear();
+      if (scenario==='page opt-out') localStorage.setItem('billyloops.pages.disabled.v1','1');
+      if (['off','local','share'].includes(scenario)) localStorage.setItem(key,{off:'off',local:'',share:collector}[scenario]);
+      const env={document,location,navigator:{globalPrivacyControl:scenario==='GPC',doNotTrack:scenario==='DNT'?'1':'0'},
+        localStorage,addEventListener:window.addEventListener.bind(window)};
+      env.top=env;
+      if (scenario==='unavailable') env.localStorage={getItem(){throw Error()}};
+      if (scenario==='full') env.localStorage={getItem(){return null},setItem(){throw Error()}};
+      const stats=counter(env,scenario==='preview'?'':collector,{autoVisit:false});
+      stats.noteGame('arena','finish');
+      await import('/assets/play-invitation.js?v=1');
+      await new Promise(resolve=>setTimeout(resolve,0));
+      if (document.querySelector('#playInvitation') || localStorage.getItem('billyloops.play.invitation.v1')) seen.push(scenario);
+    }
+    return seen;
+  },collector);
+  assert.deepEqual(results,[]);
+  assert.deepEqual(events,[]);
+  assert.deepEqual(errors,[]);
+}));

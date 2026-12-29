@@ -38,6 +38,10 @@ Echo Tide (`echoTide`) counts intentional steering, manual sonar or a rule chang
 
 ### Play stats and privacy
 
+After a qualifying finish, a player who has never chosen a sharing preference may see a one-time invitation. Play the News and Weekly wait for the recap. Other games use the existing finish signal. Keep the result, replay and next actions usable. When a result has its own layout, add an inline anchor in `assets/play-invitation.js`.
+
+The invitation stores only `billyloops.play.invitation.v1=1` in this browser to prevent repeat prompts across games. No invitation impressions or responses are reported. **No thanks** leaves the existing preferences unchanged. **Review settings** opens the same privacy controls with sharing off. Only an explicit opt-in shares future actions. Keep the invitation out of previews, opt-outs and browsers with privacy signals or unusable storage.
+
 Give each game a visible `<button type="button" data-play-stats aria-haspopup="dialog" hidden>Play stats &amp; privacy</button>` near its controls and load `/assets/play-stats.css`. The shared `initEngagement()` activates it automatically. For standalone controllers call `bindPlayStats(stats)` with the game’s existing counter. Pages with their own opening behavior, such as pausing the news timer, use `data-play-stats="custom"` and call `stats.open()` themselves. Keep the tracker-free family and classroom modes independent.
 
 Latent Odyssey 3D (`latent`) counts its first intentional slider change, preset or randomized vector as play. A resonance lock during that mission counts as a finish. Changing tabs or watching Auto-SLERP never earns a play or finish. No coordinates, presets, images or mission choices are sent.
