@@ -55,7 +55,7 @@ class PublicPageTests(unittest.TestCase):
                        "teachers/ai-prompt-privacy", "teachers/ai-voice-scams", "teachers/check-ai-citations",
                        "teachers/write-clear-ai-prompts", "teachers/recommendation-algorithms",
                        "teachers/training-data-shortcuts", "teachers/ai-reward-loopholes",
-                       "teachers/ai-accuracy-and-errors", "teachers/family-adventures", "creator-studio", "family", "agent-lab", "game-night/weekly",
+                       "teachers/ai-accuracy-and-errors", "teachers/family-adventures", "teachers/ai-literacy-challenge", "creator-studio", "family", "agent-lab", "game-night/weekly",
                        "labs", "labs/how-llms-think", "labs/swarm-playground",
                        "labs/lidar-neuroevolution", "labs/lidar-room-mapping", "labs/robotic-arm-ik",
                        "missions", "missions/blind-mountain", "missions/fool-the-hand",
@@ -140,6 +140,12 @@ class PublicPageTests(unittest.TestCase):
         self.assertTrue(entities[packs]["isAccessibleForFree"])
         for src in ("teachers/", "family/", "passport/"):
             self.assertIn(packs, links[HOME + src])
+        week = HOME + "teachers/ai-literacy-challenge/"
+        self.assertEqual(entities[week]["@type"], "LearningResource")
+        self.assertTrue(entities[week]["isAccessibleForFree"])
+        self.assertEqual(entities[week]["timeRequired"], "PT50M")
+        for src in (HOME + "teachers/", packs):
+            self.assertIn(week, links[src])
         self.assertEqual(entities[HOME + "creator-studio/"]["@type"], "WebApplication")
         self.assertEqual(entities[HOME + "agent-lab/"]["@type"], "WebApplication")
         self.assertEqual(entities[HOME + "prompt-xray/"]["@type"], "WebApplication")
@@ -251,18 +257,42 @@ class PublicPageTests(unittest.TestCase):
 
     def test_lesson_guides_match_projector_and_handouts(self):
         from scripts.classroom_guides import GUIDES, render
+        from scripts.learning_week import WEEK, FAMILY
 
         lessons = json.loads((ROOT / "teachers/activities.json").read_text(encoding="utf-8"))
         self.assertEqual(GUIDES.keys(), lessons.keys())
+        self.assertEqual({guide["host"] for guide in GUIDES.values()}, set(WEEK))
         for key, lesson in lessons.items():
             path = ROOT / "teachers" / GUIDES[key]["slug"] / "index.html"
             page = path.read_text(encoding="utf-8")
             self.assertEqual(page, render(key, lesson), "Run python3 scripts/classroom_guides.py")
+            host = GUIDES[key]["host"]
+            self.assertIn(f'href="/teachers/ai-literacy-challenge/#{host}"', page)
+            self.assertIn(f'href="/passport/#{FAMILY[host]["badge"]}"', page)
+            self.assertIn(f'Teach day {list(WEEK).index(host) + 1}', page)
             self.assertIn(f'href="/teachers/present/?activity={key}"', page)
             for audience in ("student", "key"):
                 pdf = f"/teachers/{key}-{audience}.pdf"
                 self.assertIn(f'href="{pdf}"', page)
                 self.assert_local_file(pdf)
+
+    def test_classroom_week_is_printable_and_matches_the_adventures(self):
+        from scripts.learning_week import CHALLENGE, FAMILY, FINALE, WEEK, render_week
+
+        html = (CHALLENGE / "index.html").read_text(encoding="utf-8")
+        self.assertEqual(html, render_week(html), "Run python3 scripts/learning_week.py")
+        self.assertIn(FINALE, html)
+        self.assertEqual(list(WEEK), ["kaia", "billy", "kip", "lumi", "vega"])
+        self.assertEqual(set(WEEK), set(FAMILY))
+        for role in ("student", "teacher"):
+            self.assert_local_file(f"/teachers/ai-literacy-challenge/{role}-pack.pdf")
+        for day, host in enumerate(WEEK, 1):
+            article = html.split(f'<article class="case {host}"', 1)[1].split("</article>", 1)[0]
+            self.assertIn(f'id="{host}"', article)
+            self.assertIn(f'href="/teachers/present/?adventure={host}&amp;week=1"', article)
+            self.assertIn(f'href="/passport/#{FAMILY[host]["badge"]}"', article)
+            for role in ("student", "teacher"):
+                self.assertIn(f'href="./{role}-pack.pdf#page={day + 1}"', article)
 
     def test_practice_examples_match_photo_pack(self):
         pack = json.loads((ROOT / "assets/challenges.json").read_text(encoding="utf-8"))

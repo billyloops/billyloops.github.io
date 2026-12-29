@@ -195,7 +195,7 @@ function insights(game) {
     split.append(box);
   }
   daily.append(split,node('p','Accuracy uses only players who also opted into learning counts. Correct after hint counts successful retries out of retries attempted. A dash means too little or inconsistent data.'));
-  const classroom = panel('classroom','Classroom resources','Teacher page clicks and weekly print requests with learning counts enabled. These do not measure student attendance or completed downloads.');
+  const classroom = panel('classroom','Classroom resources','Includes Family Adventure and 5-day challenge links in the same totals as other classroom materials. Counts opted-in clicks and weekly print requests, including repeats. Attendance and successful downloads are unknown.');
   const resources = node('div','');
   resources.className = 'figures resources';
   for (const [key,n] of Object.entries(clicks(rows)).sort((a,b)=>b[1]-a[1])) metric(resources,materials[key],number(n),'');

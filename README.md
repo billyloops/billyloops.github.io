@@ -65,7 +65,23 @@ Like the parents guide, this page needs no analytics or stored visitor informati
 
 Open `/teachers/family-adventures/` for the five 10-minute lessons. Print the student set for learners and keep the teacher set separate. The projector runs the matching lesson at `/teachers/present/?adventure=billy` (or `kaia`, `kip`, `lumi`, `vega`). The projector does not save votes or award passport badges.
 
-Edit `teachers/family-adventures/lessons.json` and run `python3 scripts/family_printables.py` with ReportLab and the same Liberation Sans fonts used for the other classroom sheets. This refreshes the static lesson panels and all 12 PDFs. If you change the evidence, update the matching diagram in the script. Check both sets, the large-screen answer reveals and the links back to each adventure. Bump the lesson URL version in `teachers/present/project.js` and its script version in `teachers/present/index.html` when changing the catalog.
+The shared cases live in `teachers/family-adventures/lessons.json`. If you change the evidence, update the matching diagram in `scripts/family_printables.py`. Bump the lesson URL version in `teachers/present/project.js` and its script version in `teachers/present/index.html` when changing the catalog.
+
+### Five-day AI literacy challenge
+
+Open `/teachers/ai-literacy-challenge/` for a week of 10-minute activities. The AI voice scam guide leads to Kaia on day 1. Each of the 12 guides also links directly to the matching Passport adventure. The challenge brings the five family lessons together with a paper log, a daily reflection and a final poster check. The first page of each booklet is the overview. For day 1, print page 2. Keep the teacher booklet off the shared screen.
+
+A link like `/teachers/present/?adventure=kaia&week=1` returns teachers to that day when they exit the projector. The checklist stores only marked days in this browser. Reset week clears those marks. All lesson plans and printable links work with JavaScript disabled. Teachers who enable both play stats sharing and learning counts contribute to the existing pooled resource totals. The checklist and votes stay private.
+
+Edit guide pairings in `scripts/classroom_guides.py` and the schedule, log prompts and final case in `scripts/learning_week.py`. Keep the final case in the challenge HTML in sync. Run the following from the repository root with ReportLab and the same Liberation Sans fonts used for the other classroom sheets.
+
+```sh
+python3 scripts/classroom_guides.py
+python3 scripts/learning_week.py
+python3 scripts/family_printables.py
+```
+
+This rebuilds all 12 guide pages, both sets of lesson panels, the 12 Family Adventure PDFs and the two six-page challenge booklets. Check both sets, the large-screen answer reveals and the links back to each adventure.
 
 ## Family activities
 

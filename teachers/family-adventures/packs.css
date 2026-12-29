@@ -46,11 +46,6 @@ h1 em {display:block;color:#ffda88;font-style:normal}
 .fine {font-size:.86rem}
 #choose {scroll-margin:18px}
 .choices {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:10px 0 16px;scroll-margin-top:14px}
-.billy {--accent:#94d4ff;--wash:#173859;--size:393.85%;--pos:36.91% 3.15%}
-.kaia {--accent:#ffab9e;--wash:#502d40;--size:391.84%;--pos:61.71% 5.06%}
-.kip {--accent:#ffbd83;--wash:#482e27;--size:436.36%;--pos:22.89% 53.72%}
-.lumi {--accent:#d2b5ff;--wash:#382a60;--size:404.21%;--pos:52.08% 64.91%}
-.vega {--accent:#ffdc76;--wash:#403629;--size:419.67%;--pos:80.68% 53.50%}
 .choices a {
   display:flex;align-items:center;gap:12px;line-height:1.35;font-weight:700;padding:13px 11px 13px 16px;
   border-radius:16px;background:#101f39;border:1px solid #364968;color:#f0f5ff
@@ -59,10 +54,6 @@ h1 em {display:block;color:#ffda88;font-style:normal}
 .choices a[aria-current] {box-shadow:inset 0 -3px var(--accent)}
 .choices small {display:block;margin-top:3px;font-size:.8rem;font-weight:500;color:#d3e1f7}
 .choices .short {display:none}
-.face {
-  display:block;width:clamp(42px,4.5vw,54px);aspect-ratio:1;flex:none;border-radius:50%;
-  box-shadow:0 0 0 2px var(--accent);background:var(--wash) url(/assets/family-portrait-small-v1.webp) var(--pos) / var(--size) auto no-repeat
-}
 .lesson {
   display:grid;grid-template-columns:1fr 1.1fr;gap:22px clamp(20px,4vw,56px);align-items:start;
   padding:clamp(20px,3vw,38px);background:radial-gradient(ellipse at 0 0,var(--wash),transparent 62%),#101e36;
@@ -149,3 +140,4 @@ footer {padding:15px 0 28px;border-top:1px solid var(--line);justify-content:fle
   .plan li {grid-template-columns:58px 1fr}
   .plan li span {font-size:.76rem}
 }
+.challenge {color:var(--mint);display:inline-flex;min-height:44px;align-items:center;text-decoration:underline;text-underline-offset:4px}

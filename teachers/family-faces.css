@@ -1,0 +1,9 @@
+.billy {--accent:#94d4ff;--wash:#173859;--size:393.85%;--pos:36.91% 3.15%}
+.kaia {--accent:#ffab9e;--wash:#502d40;--size:391.84%;--pos:61.71% 5.06%}
+.kip {--accent:#ffbd83;--wash:#482e27;--size:436.36%;--pos:22.89% 53.72%}
+.lumi {--accent:#d2b5ff;--wash:#382a60;--size:404.21%;--pos:52.08% 64.91%}
+.vega {--accent:#ffdc76;--wash:#403629;--size:419.67%;--pos:80.68% 53.50%}
+.face {
+  display:block;width:clamp(42px,4.5vw,54px);aspect-ratio:1;flex:none;border-radius:50%;
+  box-shadow:0 0 0 2px var(--accent);background:var(--wash) url(/assets/family-portrait-small-v1.webp) var(--pos) / var(--size) auto no-repeat
+}
