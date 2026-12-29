@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Can You Trust This Image? | Offline SynthID &amp; C2PA Verification Lab · Billy Loops</title>
+  <link rel="canonical" href="https://billyloops.com/verify-lab/">
+  <meta name="description" content="Inspect 5 offline media verification cases using pre-run SynthID, Content Credentials (C2PA), and archive checks. Learn what each signal proves and what it cannot prove — zero uploads.">
+  <meta property="og:title" content="Can You Trust This Image? | Offline SynthID &amp; C2PA Verification Lab · Billy Loops">
+  <meta property="og:description" content="Inspect 5 offline media verification cases using pre-run SynthID, Content Credentials (C2PA), and archive checks. Learn what each signal proves and what it cannot prove — zero uploads.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://billyloops.com/verify-lab/">
+  <meta property="og:image" content="https://billyloops.com/assets/og/real-or-ai-og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/loop-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/base.css?v=ux1">
+  <link rel="stylesheet" href="/verify-lab/verify-lab.css?v=1">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Can You Trust This Image? (SynthID & C2PA Verification Lab)",
+    "url": "https://billyloops.com/verify-lab/",
+    "description": "Inspect 5 offline media verification cases using pre-run SynthID, Content Credentials (C2PA), and archive checks. Learn what each signal proves and what it cannot prove — zero uploads.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web browser",
+    "inLanguage": "en",
+    "isAccessibleForFree": true
+  }
+  </script>
+  <script type="module" src="/assets/page-view.js?v=1"></script>
+</head>
+<body class="verify-lab">
+  <header class="vl-top">
+    <a href="/"><img src="/assets/billy-loops.svg" alt="Billy Loops" width="152" height="28"></a>
+    <nav class="vl-nav" aria-label="Verification Lab navigation">
+      <a href="/real-or-ai/">Real or AI?</a>
+      <a href="/practice/">Practice Archive</a>
+      <a href="/games/">All AI Games</a>
+      <a href="/teachers/">For Teachers</a>
+    </nav>
+  </header>
+
+  <main class="vl-main">
+    <section class="vl-hero">
+      <div class="vl-pill-row">
+        <span class="vl-pill">Media Literacy · 5 Documented Cases</span>
+        <span class="vl-pill is-safe">100% Offline · Zero Student Uploads · Grades 6–8 Safe</span>
+      </div>
+      <h1>Can you trust this image?</h1>
+      <p>Choose which pre-run evidence checks to inspect — <strong>SynthID</strong>, <strong>Content Credentials (C2PA)</strong>, and <strong>Archive / Source</strong> — then explain what that evidence actually proves (and what it cannot).</p>
+    </section>
+
+    <div class="vl-case-bar">
+      <div id="vlTabs" class="vl-tabs" role="tablist" aria-label="Verification cases"></div>
+      <span id="vlScore" class="vl-score" role="status">0 / 5 cases verified</span>
+    </div>
+
+    <section class="vl-stage" aria-labelledby="vlCaseTitle">
+      <div class="vl-exhibit">
+        <div class="vl-card-frame">
+          <svg id="vlSvg" class="vl-svg" viewBox="0 0 640 360" role="img" aria-label="Case exhibit diagram"></svg>
+          <div class="vl-claim-box">
+            <span id="vlKind" class="vl-kicker">Case 01</span>
+            <h2 id="vlCaseTitle">Loading case…</h2>
+            <p id="vlPostClaim"></p>
+          </div>
+        </div>
+
+        <div class="vl-tools">
+          <p class="vl-tools-head">Step 1 · Run pre-saved offline checks</p>
+          <div class="vl-tool-btns" role="group" aria-label="Forensic verification checks">
+            <button type="button" class="vl-tool-btn" data-check="synthid" aria-pressed="false">SynthID Watermark</button>
+            <button type="button" class="vl-tool-btn" data-check="c2pa" aria-pressed="false">Content Credentials</button>
+            <button type="button" class="vl-tool-btn" data-check="archive" aria-pressed="false">Archive &amp; Source</button>
+          </div>
+          <div id="vlEvidenceLog" class="vl-evidence-log" aria-live="polite">
+            <p class="vl-ev-placeholder">Click any check above to inspect its pre-run readout before making your call.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="vl-decision">
+        <span class="vl-decision-kicker">Step 2 · Explain what the evidence proves</span>
+        <h3 id="vlQuestion">What does this evidence actually prove?</h3>
+        <div id="vlChoices" class="vl-choices"></div>
+        <div id="vlResult" class="vl-result" hidden>
+          <p id="vlFeedback"></p>
+          <p id="vlSkill" class="vl-skill"></p>
+          <div class="vl-depth-bar" role="group" aria-label="Explanation depth">
+            <button type="button" class="vl-depth-btn" data-depth="curious" aria-pressed="true">Everyday</button>
+            <button type="button" class="vl-depth-btn" data-depth="power" aria-pressed="false">Heavy User</button>
+            <button type="button" class="vl-depth-btn" data-depth="builder" aria-pressed="false">Builder</button>
+          </div>
+          <div id="vlDepthNote" class="vl-depth-box"></div>
+          <button type="button" id="vlNextBtn" class="vl-next-btn">Next case →</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="vl-guide" aria-labelledby="vlGuideHeading">
+      <h2 id="vlGuideHeading">What each verification signal can — and cannot — tell you</h2>
+      <div id="vlGuideGrid" class="vl-guide-grid">
+        <article class="vl-guide-card">
+          <h3>SynthID Watermark</h3>
+          <p><strong>Can show:</strong> A positive result can flag material generated or edited with Google AI tools.</p>
+          <p class="vl-limit"><strong>Cannot prove:</strong> A missing signal never proves a real camera captured the scene.</p>
+        </article>
+        <article class="vl-guide-card">
+          <h3>Content Credentials (C2PA)</h3>
+          <p><strong>Can show:</strong> When present, signed credentials describe camera origin and logged edits.</p>
+          <p class="vl-limit"><strong>Cannot prove:</strong> A genuine photo’s history still leaves its caption and date claim open to challenge.</p>
+        </article>
+        <article class="vl-guide-card">
+          <h3>Archive &amp; Primary Source</h3>
+          <p><strong>Can show:</strong> Earlier publication dates, uncut video context, and whether a cited page really exists.</p>
+          <p class="vl-limit"><strong>Cannot prove:</strong> One empty search does not prove fabrication — cross-check trusted records.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="vl-foot">
+    <a href="/">Billy Loops home</a>
+    <a href="/real-or-ai/">Real or AI?</a>
+    <a href="/ai-news-lab/detective/">The Deepfake Detective</a>
+    <a href="/teachers/photo-fact-checking/">Photo fact-checking lesson</a>
+    <a href="/page-privacy/">Page privacy</a>
+  </footer>
+
+  <script type="module" src="/verify-lab/verify-ui.js?v=1"></script>
+</body>
+</html>

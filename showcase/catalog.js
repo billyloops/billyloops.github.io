@@ -123,7 +123,19 @@ export const SHOWCASE_ITEMS = [
     tags: ['3d', 'neural network', 'imitation learning', 'dagger', 'racing'],
   },
 
-  // 13 INTERACTIVE GLASS-BOX AI LABS
+  // 14 INTERACTIVE GLASS-BOX AI LABS
+  {
+    id: 'verify-lab',
+    sprint: 32,
+    category: 'glassbox-labs',
+    icon: '🔍',
+    title: 'Can You Trust This Image? (SynthID & C2PA Lab)',
+    url: '/verify-lab/',
+    badge: 'Offline Verification',
+    depths: ['curious', 'power', 'builder'],
+    teaches: 'Inspect 5 offline cases with SynthID, Content Credentials (C2PA) & archive checks — zero uploads.',
+    tags: ['synthid', 'c2pa', 'content credentials', 'watermark', 'verify', 'media literacy'],
+  },
   {
     id: 'context-lab',
     sprint: 31,

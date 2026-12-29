@@ -93,6 +93,7 @@ DIRECTORIES = [
     ("60s AI Cinema Reel Studio", "/briefing/#cinemaReel", "News", "cinema reel video social clip export"),
     ("Billy Loops AI Universe", "/showcase/", "Explore", "showcase interactive learning map guided tracks games labs"),
     ("Context Window & Memory Palace Lab", "/context-lab/", "Lab", "long chat context window rot needle haystack memory compaction tokens"),
+    ("Can You Trust This Image? (SynthID & C2PA Verification Lab)", "/verify-lab/", "Lab", "synthid c2pa content credentials watermark verify image can you trust this image media literacy false caption"),
     ("AI Protein & Drug Discovery Fold Lab", "/protein-lab/", "Lab", "protein folding drug discovery alphafold plddt docking"),
     ("Agentic MCP & Tool-Use Arcade", "/mcp-arcade/", "Lab", "mcp model context protocol tool use json rpc sandbox agent"),
     ("AI Economics & Token Energy Lab", "/energy-lab/", "Lab", "economics token energy watt gpu breakeven jevons cost"),

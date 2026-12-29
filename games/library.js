@@ -1,5 +1,8 @@
 import { picks } from '../assets/picks.js?v=2';
 import { SHOWCASE_ITEMS } from '../showcase/catalog.js?v=sync1';
+import { mountGuidedTracks } from '../assets/learning-tracks.js?v=1';
+
+mountGuidedTracks(document.querySelector('#guidedTracks'));
 
 const library = document.querySelector('#df-library');
 const original = document.querySelector('#df-original');

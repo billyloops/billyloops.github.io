@@ -32,6 +32,7 @@ export const catalog = [
   {"label":"60s AI Cinema Reel Studio","href":"/briefing/#cinemaReel","kind":"News","terms":"cinema reel video social clip export"},
   {"label":"Billy Loops AI Universe","href":"/showcase/","kind":"Explore","terms":"showcase interactive learning map guided tracks games labs"},
   {"label":"Context Window & Memory Palace Lab","href":"/context-lab/","kind":"Lab","terms":"long chat context window rot needle haystack memory compaction tokens"},
+  {"label":"Can You Trust This Image? (SynthID & C2PA Verification Lab)","href":"/verify-lab/","kind":"Lab","terms":"synthid c2pa content credentials watermark verify image can you trust this image media literacy false caption"},
   {"label":"AI Protein & Drug Discovery Fold Lab","href":"/protein-lab/","kind":"Lab","terms":"protein folding drug discovery alphafold plddt docking"},
   {"label":"Agentic MCP & Tool-Use Arcade","href":"/mcp-arcade/","kind":"Lab","terms":"mcp model context protocol tool use json rpc sandbox agent"},
   {"label":"AI Economics & Token Energy Lab","href":"/energy-lab/","kind":"Lab","terms":"economics token energy watt gpu breakeven jevons cost"},
