@@ -34,6 +34,7 @@
   <script type="module" src="/assets/page-view.js?v=1"></script>
   <link rel="stylesheet" href="/assets/game-guide.css?v=picks1">
   <link rel="stylesheet" href="/assets/play-stats.css?v=1">
+  <link rel="stylesheet" href="/assets/game-welcome.css?v=1">
 </head>
 <body>
 <header><nav class="wrap"><a href="../../" aria-label="Billy Loops home"><img width="161" src="../../assets/billy-loops.svg" alt="Billy Loops"></a><div><a href="#tutorial">Guided round</a><a href="#lesson">For teachers</a><button id="lessonStats" type="button" data-play-stats="custom" aria-haspopup="dialog">Play stats &amp; privacy</button></div></nav></header>
@@ -43,8 +44,8 @@
 <div class="wrap"><div class="intro">
 <div class="label"><span class="flag"></span> AI Arcade <b>/</b> Neural networks</div>
 <h1>Neural <em>Racing</em></h1>
-<div class="game-guide" data-guide="kip"><span class="guide-face" aria-hidden="true"></span><div><a class="guide-name" href="/family/#kip" aria-label="Meet Kip">Kip</a>I trained my AI driver on an oval. Think it can last 19 seconds on the S-curves?</div></div>
-<div class="actions"><a class="btn primary" href="#tutorial"><span aria-hidden="true">▶</span> Guide me</a><a class="btn" href="../../#mission=racing">Play free ↗</a></div>
+<div class="game-guide" data-guide="kip" data-welcome="racing"><span class="guide-face" aria-hidden="true"></span><div><a class="guide-name" href="/family/#kip" aria-label="Meet Kip">Kip</a>I trained my AI driver on an oval. Think it can last 19 seconds on the S-curves?</div></div>
+<div class="actions"><a class="btn primary" href="#tutorial"><span aria-hidden="true">▶</span> Guide me</a><a class="btn" href="../../#mission=racing">Free play</a></div>
 <small>3 steps <b>·</b> 2 minutes <b>·</b> No sign-up</small>
 </div></div></section>
 <section class="wrap" id="tutorial">
@@ -95,4 +96,5 @@
 </div></section>
 </main>
 <footer class="wrap" style="flex-wrap:wrap"><a href="/teachers/ai-accuracy-and-errors/">Teach AI accuracy and errors in ten minutes</a><a href="/teachers/test-ai-captions/">AI caption experiment</a><a href="../../">← Billy Loops</a><a href="#tutorial">Back to the race ↑</a><a href="/page-privacy/">Page privacy</a></footer>
+<script type="module" src="/assets/game-welcome.js?v=1"></script>
 </body></html>
