@@ -5,13 +5,14 @@ import {
   VLA_TASKS,
   evaluateVlaPolicy,
   explainVlaByDepth,
-} from './vla-engine.js';
-import { RoboKitchen3D } from './kitchen3d.js';
+} from './vla-engine.js?v=feel1';
+import { RoboKitchen3D } from './kitchen3d.js?v=feel1';
 import { RoboAudioSynth } from './audio.js';
-import { awardPassportBadge } from '../../assets/passport-store.js';
+import { missionFeedback } from '../arcade-feedback.js?v=feel1';
 
 const DEPTH_KEY = 'billyloops.depth.v1';
 const $ = (id) => document.getElementById(id);
+const feedback = missionFeedback('robo-kitchen');
 
 const params = new URLSearchParams(window.location.search);
 let currentTaskId = VLA_TASKS.some((t) => t.id === params.get('task'))
@@ -36,7 +37,9 @@ let phase = 0;
 let ordersPlated = 0;
 let xrayActive = false;
 let sawFailure = false;
-let passportUnlocked = false;
+let grasp = null;
+let testingRepair = false;
+let plated = false;
 let toastTimer = 0;
 
 let policy = evaluateVlaPolicy({ taskId: currentTaskId, domainRandPct, chunkSize, realWorldShift });
@@ -98,17 +101,41 @@ function recomputePolicy() {
   $('randOut').textContent = `${domainRandPct}%`;
   syncSlider(sl, `${domainRandPct} percent domain randomization`);
 
-  if (policy.simToRealFailed) {
+  // Retest a missed pickup immediately when the player changes a setting.
+  if (grasp?.simToRealFailed && !policy.simToRealFailed) {
+    grasp = null;
+    phase = 0;
+    plated = false;
+  }
+  if (grasp && !plated) {
+    feedback.update('Next order queued', 'The gripper is committed. Your changes apply on the next reach.');
+  } else if (policy.simToRealFailed) {
+    feedback.update('Glare is shifting the pickup', 'Watch the gripper miss, then increase randomization.', 'warn');
+  } else if (!sawFailure) {
+    feedback.update('Can you recover a missed grasp?', 'Trigger a failure, then plate the order under glare. The score estimates reliability.');
+  } else if (!realWorldShift) {
+    feedback.update('Practice run', 'Enable glare again to prove the repair under kitchen conditions.');
+  } else if (!policy.graspReliable) {
+    feedback.update('Close the gap', 'Raise randomization to handle glare. Try a larger chunk to smooth the reach.', 'warn');
+  } else {
+    feedback.update('Ready to test', running ? 'Watch for a clean release onto the coaster.' : 'Resume the arm to test this grasp.');
+  }
+}
+
+function lockPickup() {
+  grasp = policy;
+  testingRepair = sawFailure && grasp.graspReliable && grasp.realWorldShift;
+  if (grasp.simToRealFailed) {
     sawFailure = true;
-  } else if (sawFailure && policy.graspReliable && !passportUnlocked) {
-    passportUnlocked = true;
-    showToast('🤖 Sim-to-Real Gap Bridged! Explorer Passport badge unlocked!');
-    try { awardPassportBadge('wingman-pilot'); } catch {}
+    feedback.update('Missed by ' + grasp.poseErrorCm + ' cm', 'Raise randomization and chunk size for the next pick.', 'warn');
   }
 }
 
 function selectTask(id) {
   currentTaskId = id;
+  sawFailure = false;
+  grasp = null;
+  plated = false;
   phase = 0;
   document.querySelectorAll('.rk-tab').forEach((tab) => {
     const active = tab.dataset.task === id;
@@ -142,7 +169,7 @@ function exportPngCard() {
   ctx.fillStyle = '#cbd5e1';
   ctx.font = '600 13px Inter, system-ui, sans-serif';
   ctx.fillText(
-    `Success: ${policy.successRatePct}% · Domain Rand: ${policy.domainRandPct}% · Chunk k=${policy.chunkSize} · Shift: ${policy.realWorldShift ? 'ON' : 'OFF'} · Plated: ${ordersPlated}`,
+    `Estimate: ${policy.successRatePct}% · Domain Rand: ${policy.domainRandPct}% · Chunk k=${policy.chunkSize} · Shift: ${policy.realWorldShift ? 'ON' : 'OFF'} · Plated: ${ordersPlated}`,
     36,
     434
   );
@@ -202,6 +229,7 @@ function init() {
 
   $('toggleRunBtn').addEventListener('click', () => {
     running = !running;
+    if (sawFailure && !grasp) recomputePolicy();
     $('toggleRunBtn').textContent = running ? '⏸ Pause Robot Arm' : '▶ Resume Robot Arm';
   });
 
@@ -211,9 +239,12 @@ function init() {
     realWorldShift = true;
     shiftSw.checked = true;
     syncSwitchAria(shiftSw);
-    phase = 0;
+    // Show the miss even if the robot is paused.
+    phase = 0.3;
+    grasp = null;
+    plated = false;
     recomputePolicy();
-    showToast('💥 Sim-to-Real Gap triggered! Slide Domain Randomization up to fix the grasp.');
+    lockPickup();
   });
 
   $('xrayBtn').addEventListener('click', toggleXray);
@@ -223,42 +254,41 @@ function init() {
   });
   $('exportPngBtn').addEventListener('click', exportPngCard);
 
-  window.addEventListener('keydown', (e) => {
-    if (e.key === 'Tab' && !e.ctrlKey && !e.metaKey && !e.altKey) {
-      if (document.activeElement === document.body || document.activeElement === $('rkCanvas')) {
-        e.preventDefault();
-        toggleXray();
-      }
-    }
-  });
-
   window.addEventListener('resize', () => scene3d.resize());
 
   selectTask(currentTaskId);
 
   let lastTs = performance.now();
-  let chimedCycle = false;
   const loop = (now) => {
     const dt = Math.min(0.05, (now - lastTs) / 1000);
     lastTs = now;
 
     if (running) {
       phase += dt * (reducedMotion ? 0.14 : 0.24);
-      if (phase >= 0.72 && !chimedCycle) {
-        chimedCycle = true;
-        if (!policy.simToRealFailed) {
+      // Lock the physical result at pickup, including through mid-air edits.
+      if (phase >= 0.28 && !grasp) lockPickup();
+      if (phase >= 0.72 && !plated) {
+        plated = true;
+        if (!grasp.simToRealFailed) {
           ordersPlated++;
           $('hudCyclesChip').textContent = `Orders Plated: ${ordersPlated}`;
+          if (testingRepair) {
+            sawFailure = false;
+            feedback.finish('Order plated under glare', `Chunk ${grasp.chunkSize} · ${grasp.domainRandPct}% randomization · ${grasp.poseErrorCm} cm error at pickup.`);
+          }
         }
-        audio.playCycleChime(!policy.simToRealFailed);
+        audio.playCycleChime(!grasp.simToRealFailed);
       }
       if (phase >= 1) {
         phase -= 1;
-        chimedCycle = false;
+        const changed = grasp !== policy;
+        grasp = null;
+        plated = false;
+        if (changed) recomputePolicy();
       }
     }
 
-    scene3d.renderFrame({ policy, phase }, dt);
+    scene3d.renderFrame({ policy: grasp ?? policy, phase }, dt);
     requestAnimationFrame(loop);
   };
   requestAnimationFrame(loop);

@@ -999,3 +999,7 @@ body {
     outline: 2px solid Highlight;
   }
 }
+
+.ag-patch-head { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+.ag-patch-head p { flex:1 1 140px; line-height:1.45; color:var(--ag-soft); }
+.ag-patch-head .ag-mini-btn[aria-pressed="true"] { color:#a5f3fc; border-color:var(--ag-cyan); }

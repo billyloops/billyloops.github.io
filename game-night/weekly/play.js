@@ -7,7 +7,15 @@ const labels = ['Real or AI?', 'Fact check', 'Family finale'];
 const date = time => new Date(time).toLocaleDateString('en-US', {
   month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC',
 });
-let pack, week, cards, game;
+let pack, week, cards, game, discussion;
+const scoring = by('scoreRule');
+const defaultRule = scoring.textContent;
+function describeMode() {
+  scoring.textContent = by('discuss').checked ?
+    'Only the answer and the clues appear. No vote counts or stars.' : defaultRule;
+}
+by('discuss').onchange = describeMode;
+window.addEventListener('pageshow', describeMode);
 function el(tag, text, style) {
   const node = document.createElement(tag);
   if (text) node.textContent = text;
@@ -109,22 +117,36 @@ function choices(card, reveal) {
       const count = game.counts[i];
       const right = i === card.answer;
       if (right) tile.className = 'right';
-      tile.append(el('small', (right ? '✓ Correct · ' : '') + count + (count === 1 ? ' vote' : ' votes')));
+      if (discussion) {
+        if (right) tile.append(el('small', '✓ Correct'));
+      } else {
+        tile.append(el('small', (right ? '✓ Correct · ' : '') + count + (count === 1 ? ' vote' : ' votes')));
+      }
     }
     list.append(tile);
   });
   table.append(list);
 }
 
+function discussionPrompt(card) {
+  return discussion && card.images ?
+    'Which details are worth checking against the original photo? You can keep your own choice private.' : card.talk;
+}
+
 function recap() {
   const score = game.scores.reduce((a,b) => a+b, 0);
   const possible = game.players * cards.length;
-  table.append(el('p','Game night complete','label'), el('h2', '★ ' + score + ' of ' + possible + ' stars'),
-    el('p', score === possible ? 'Every vote was right!' : 'Which answer surprised your team most?'));
+  table.append(el('p','Game night complete','label'), el('h2', discussion ? 'Case review' : '★ ' + score + ' of ' + possible + ' stars'),
+    el('p', !discussion && score === possible ? 'Every vote was right!' : 'Which answer surprised your team most?'));
   const list = el('ol', '', 'scores');
   game.scores.forEach((points,i) => {
     const row = el('li');
-    row.append(el('span', cards[i].title), el('b', points + ' / ' + game.players));
+    if (discussion) {
+      row.className = 'discussion-clue';
+      row.append(el('strong', cards[i].title), el('p', discussionPrompt(cards[i])));
+    } else {
+      row.append(el('span', cards[i].title), el('b', points + ' / ' + game.players));
+    }
     list.append(row);
   });
   const current = schedule(new Date());
@@ -145,26 +167,27 @@ function render() {
     recap();
   } else {
     const bar = el('div', '', 'bar');
-    bar.append(el('span', 'Round ' + (index + 1) + ' of 3 · ' + labels[index], 'label'),
-      el('b', '★ ' + scores.reduce((a,b) => a+b, 0)));
+    bar.append(el('span', 'Round ' + (index + 1) + ' of 3 · ' + labels[index], 'label'));
+    if (!discussion) bar.append(el('b', '★ ' + scores.reduce((a,b) => a+b, 0)));
     table.append(bar);
     if (phase === 'pass' || phase === 'gather') {
       const pass = phase === 'pass';
       table.append(el('div', '✓', 'seal'), el('h2', pass ? 'Pass to Player ' + (turn+1) : 'Everyone voted!'),
         el('p', pass ? 'Your vote is hidden. Hand over the device.' : 'Gather around the screen before you reveal the answer.'),
-        button(pass ? 'Ready to vote →' : 'Reveal votes →', 'primary', () => move(phase)));
+        button(pass ? 'Ready to vote →' : discussion ? 'Reveal answer →' : 'Reveal votes →', 'primary', () => move(phase)));
     } else {
       const reveal = phase === 'reveal';
-      table.append(el('p', reveal ? scores[index] + ' of ' + players + ' votes correct' :
-        'Player ' + turn + ' of ' + players + ' · Vote privately', 'turn'), el('h2', card.ask));
+      const result = discussion ? 'Check the evidence' : scores[index] + ' of ' + players + ' votes correct';
+      table.append(el('p', reveal ? result : 'Player ' + turn + ' of ' + players + ' · Vote privately', 'turn'),
+        el('h2', card.ask));
       if (card.source) table.append(el('p', card.source, 'source'));
       choices(card, reveal);
       if (reveal) {
         table.append(el('p', card.why, 'why'));
         if (card.credit) addCredit(card);
         const talk = el('div', '', 'talk');
-        talk.append(el('strong', 'Talk it over'), el('p', card.talk));
-        table.append(talk, button(index === 2 ? 'See team results →' : 'Next round →', 'primary', () => move(phase)));
+        talk.append(el('strong', 'Talk it over'), el('p', discussionPrompt(card)));
+        table.append(talk, button(index < 2 ? 'Next round →' : discussion ? 'Review clues →' : 'See team results →', 'primary', () => move(phase)));
       }
     }
   }
@@ -179,6 +202,7 @@ function render() {
 
 by('start').onclick = () => {
   refresh();
+  discussion = by('discuss').checked;
   game = startGame(cards, Number(document.querySelector('#players input:checked').value));
   by('lobby').hidden = true;
   table.hidden = false;

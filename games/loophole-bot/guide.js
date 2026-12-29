@@ -86,7 +86,31 @@ function draw(r,index,animate=false){
     }
   }
 }
+// Replay only the repeated segment. Preserve the prediction, trial and choice state.
+function inspectLap(r){
+  const end=r.path.length-1;
+  const start=r.path.findLastIndex((point,i)=>i<end && point.state===r.path[end].state);
+  if(start<0)return;
+  let index=end;
+  const display=get('lapMath'), button=get('lapStep');
+  get('lap').hidden=false;
+  function describe(){
+    const score=r.path[index].score;
+    const change=score-r.path[start].score;
+    const delta=index===start?'Start':index===end?'Lap '+positives(change):'Move '+positives(r.path[index].reward);
+    display.textContent=score+' pts · '+delta;
+    button.textContent=index===end?'Replay one lap':'Next move →';
+    button.setAttribute('aria-label',button.textContent+' · '+display.textContent);
+  }
+  describe();
+  button.onclick=()=>{
+    index=index===end?start:index+1;
+    draw(r,index,!reduced.matches && index>start);
+    describe();
+  };
+}
 function layout(r){
+  get('lap').hidden=true;
   grid.hidden=false;feature.hidden=true;feature.replaceChildren();
   get('legend').hidden=false;get('map').textContent='Gold rush';
   get('loot').textContent='+'+r.board.loot+(r.board.once?' once':'');
@@ -95,6 +119,7 @@ function layout(r){
   grid.classList.add('instant');draw(r,0);void grid.offsetWidth;grid.classList.remove('instant');
 }
 function stage(label,html){
+  get('lap').hidden=true;
   get('map').textContent=label;grid.hidden=true;feature.hidden=false;feature.innerHTML=html;
   get('legend').hidden=true;
 }
@@ -164,16 +189,17 @@ async function predict(guess){
   round.begin();
   play(first,()=>fix(guess==='coin'?'You called it!':'Billy skipped the flag!',false));
 }
-function fix(title,failed,hint=false){
+function fix(title,failed,hint=false,route=first){
+  if(!hint)inspectLap(route);
   const guided=mode==='guided';
   let body='A lap earns 10 and costs 2. That’s 8 extra points every time. Change one rule to get Billy to the flag.';
-  if(failed)body='Even at 100 points, the flag lost. Billy values points now more than points later. Try a different rule on the original board.';
+  if(failed)body='The flag now pays 100, but each return still pays 10 for just 2 steps. Billy values points now more than points later. Try changing what the next lap pays.';
   if(hint)body='Look at the second lap. Two steps cost 2 points. How could you make a return trip lose points?';
   if(guided)body='Each lap nets 8 points. Make the coin pay once. Billy will lose 2 points if he comes back for it.';
   const test=rule=>()=>{
     if(failed)arcade('retry');
     play(run(rule),r=>{
-      if(!r.won)return fix('Still looping!',true);
+      if(!r.won)return fix('Still looping!',true,false,r);
       round.finish();lastFix=rule;comparison(r);
     });
   };

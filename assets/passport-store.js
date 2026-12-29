@@ -16,7 +16,7 @@ export const PASSPORT_BADGES = [
     category: '3D Game',
     source: 'Wingman AI: Overdrive',
     url: '/games/wingman/',
-    howToEarn: 'Fly the 3D neon canyon and toggle Bullet-Time Neural X-Ray (TAB).',
+    howToEarn: 'Finish a Teach flight after steering through the canyon and opening X-Ray (X).',
   },
   {
     id: 'alignment-architect',
@@ -25,7 +25,7 @@ export const PASSPORT_BADGES = [
     category: '3D Game',
     source: 'Alignment Protocol 3D',
     url: '/games/alignment-protocol/',
-    howToEarn: 'Fix Kip’s broken reward rules in a 3D test chamber to hit 100% Human Goal.',
+    howToEarn: 'Edit a reward rule and run the chamber yourself to reach 100% Human Goal.',
   },
   {
     id: 'abyssal-commander',
@@ -34,7 +34,7 @@ export const PASSPORT_BADGES = [
     category: '3D Game',
     source: 'Echo Tide: Abyssal Swarm 3D',
     url: '/games/echo-tide/',
-    howToEarn: 'Fire a 3D Sonar Ping and coordinate the Arctic rescue swarm under radio blackout.',
+    howToEarn: 'Ping during a radio blackout and finish the rescue with blackout active.',
   },
   {
     id: 'agent-surgeon',
@@ -52,7 +52,7 @@ export const PASSPORT_BADGES = [
     category: 'Daily Utility',
     source: 'X-Ray My Prompt & 3D RAG Lab',
     url: '/prompt-xray/',
-    howToEarn: 'Inspect a prompt attention heatmap or fire 3D RAG retrieval laser beams.',
+    howToEarn: 'Find a matching passage in the RAG lab and check the supporting text.',
   },
   {
     id: 'blind-judge',
@@ -122,6 +122,81 @@ export const PASSPORT_BADGES = [
     source: 'Vega’s room studio',
     url: '/passport/#ai-design-master',
     howToEarn: 'Fix a prompt, spot a misplaced window and finish your own reading nook.',
+  },
+  {
+    id: 'robo-kitchen', icon: '🍽️', name: 'Steady Hand',
+    category: '3D Game', source: 'Robo-Kitchen', url: '/games/robo-kitchen/',
+    howToEarn: 'Plate an order after recovering from a failed grasp in glare.',
+  },
+  {
+    id: 'attention-galaxy', icon: '🌠', name: 'Star Reader',
+    category: '3D Game', source: 'Attention Galaxy', url: '/games/attention-galaxy/',
+    howToEarn: 'Compare three attention heads and switch RoPE off and back on.',
+  },
+  {
+    id: 'moe-router', icon: '🔀', name: 'Load Balancer',
+    category: '3D Game', source: 'MoE Switchboard', url: '/games/moe-router/',
+    howToEarn: 'Repair a routing collapse while keeping routing sparse.',
+  },
+  {
+    id: 'world-pulse', icon: '🚦', name: 'Horizon Driver',
+    category: '3D Game', source: 'World Pulse', url: '/games/world-pulse/',
+    howToEarn: 'Pass six gates after tuning memory or steering.',
+  },
+  {
+    id: 'diffusion-forge', icon: '🦉', name: 'Light Keeper',
+    category: '3D Game', source: 'Diffusion Forge', url: '/games/diffusion-forge/',
+    howToEarn: 'Recover a clean image after using too much or too little guidance.',
+  },
+  {
+    id: 'latent-odyssey', icon: '🪐', name: 'World Finder',
+    category: '3D Game', source: 'Latent Odyssey', url: '/games/latent-odyssey/',
+    howToEarn: 'Reach 94% resonance with the sliders yourself.',
+  },
+  {
+    id: 'party-prompt', icon: '🎭', name: 'Message Detective',
+    category: 'Party Game', source: 'AI Prompt Telephone', url: '/party-prompt/',
+    howToEarn: 'Identify the original message in Guess the Seed.',
+  },
+  {
+    id: 'context-lab', icon: '📌', name: 'Memory Keeper',
+    category: 'Interactive Lab', source: 'Context Window', url: '/context-lab/',
+    howToEarn: 'Compact the chat until the memory desk is healthy.',
+  },
+  {
+    id: 'vision-lab', icon: '👁️', name: 'Patch Explorer',
+    category: 'Interactive Lab', source: 'Vision & Audio', url: '/vision-lab/',
+    howToEarn: 'Inspect an image patch or change the prediction using a filter.',
+  },
+  {
+    id: 'compute-lab', icon: '🏁', name: 'Parallel Racer',
+    category: 'Interactive Lab', source: 'Compute Lab', url: '/compute-lab/',
+    howToEarn: 'Finish a matrix race and compare the two times.',
+  },
+  {
+    id: 'lora-studio', icon: '🧩', name: 'Skill Swapper',
+    category: 'Interactive Lab', source: 'LoRA Studio', url: '/lora-studio/',
+    howToEarn: 'Switch from the base model to a skill cartridge.',
+  },
+  {
+    id: 'rlhf-studio', icon: '⚖️', name: 'Careful Judge',
+    category: 'Interactive Lab', source: 'RLHF Studio', url: '/rlhf-studio/',
+    howToEarn: 'Vote on all four pairs and align at least three.',
+  },
+  {
+    id: 'mcp-arcade', icon: '🔌', name: 'Tool Planner',
+    category: 'Interactive Lab', source: 'MCP Arcade', url: '/mcp-arcade/',
+    howToEarn: 'Run all three missions with the required permissions.',
+  },
+  {
+    id: 'voice-lab', icon: '🎙️', name: 'Careful Listener',
+    category: 'Interactive Lab', source: 'Voice Forensics', url: '/voice-lab/',
+    howToEarn: 'Review all four simulated calls and classify at least three correctly.',
+  },
+  {
+    id: 'red-team', icon: '🛡️', name: 'Safety Checker',
+    category: 'Interactive Lab', source: 'Red-Team Gauntlet', url: '/red-team/',
+    howToEarn: 'Confirm a normal request works after hardening a mission.',
   },
 ];
 
@@ -223,8 +298,7 @@ export function awardPassportBadge(badgeId, { dateKey = todayLocalDateKey(), sto
   if (!state.activeDates.includes(dateKey)) {
     state.activeDates.push(dateKey);
   }
-  savePassportState(state, storage);
-  return state;
+  return savePassportState(state, storage) ? state : null;
 }
 
 /**
@@ -332,7 +406,12 @@ export function formatPassportShareText(state, dateKey = todayLocalDateKey()) {
     `🔥 Streak: ${streak} day${streak === 1 ? '' : 's'} · ${rank.icon} ${rank.title} · ${earnedCount}/${PASSPORT_BADGES.length} Badges`,
     stamps.slice(0, 4).join(' '),
     stamps.slice(4, 8).join(' '),
-    stamps.slice(8).join(' '),
+    stamps.slice(8, 13).join(' '),
+    ...stamps.slice(13).reduce((lines, stamp, i) => {
+      if (i % 4 === 0) lines.push([]);
+      lines.at(-1).push(stamp);
+      return lines;
+    }, []).map(line => line.join(' ')),
     'Play free -> https://billyloops.com/passport/',
   ].join('\n');
 }

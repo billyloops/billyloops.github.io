@@ -1,3 +1,4 @@
+import { comparison } from '../assets/lab-comparison.js?v=1';
 /**
  * RLHF & Constitutional AI Alignment Studio — Interactive Controller (`rlhf-studio/main.js`)
  */
@@ -9,9 +10,10 @@ import {
   runConstitutionalCritique,
   explainRlhfByDepth,
 } from './rlhf-engine.js';
-import { awardPassportBadge } from '../assets/passport-store.js';
+import { awardPassportBadge } from '../assets/passport-store.js?v=earned1';
 
 const DEPTH_KEY = 'billyloops.depth.v1';
+const compare = comparison('compareResult', "Try zero penalty. Can the score climb while the answer gets worse?");
 const $ = (id) => document.getElementById(id);
 
 const params = new URLSearchParams(window.location.search);
@@ -153,9 +155,8 @@ function castVote(side) {
 
   const stats = evaluatePreferenceDataset(votes);
   if (stats.mastered && !passportUnlocked) {
-    passportUnlocked = true;
-    showToast('⚖️ Reward Model Aligned! Explorer Passport badge unlocked!');
-    try { awardPassportBadge('alignment-guardian'); } catch {}
+    passportUnlocked = Boolean(awardPassportBadge('rlhf-studio'));
+    showToast('All four comparisons complete. ' + (passportUnlocked ? 'Passport stamp saved.' : 'Stamp could not be saved.'));
   }
 }
 
@@ -246,6 +247,13 @@ function renderKlModule() {
   $('statTrue').textContent = `${sim.finalTrueQuality}%`;
   $('statGap').textContent = `${sim.goodhartGap}%`;
 
+  compare({
+    Penalty: sim.klBeta.toFixed(2),
+    Steps: sim.steps,
+    Reward: sim.finalProxyReward + '%',
+    Quality: sim.finalTrueQuality + '%',
+    Gap: sim.goodhartGap + ' points'
+  });
   const badge = $('klRegimeBadge');
   badge.textContent = sim.regimeLabel;
   badge.className = 'rl-badge ' + (sim.regime === 'overoptimized' ? 'is-warn' : sim.regime === 'golden' ? 'is-good' : '');

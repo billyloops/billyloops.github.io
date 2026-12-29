@@ -1,6 +1,6 @@
 import { drawCover, oscilloscope } from './pulse-art.js?v=1';
 import { mediaViewer } from './pulse-media.js?v=1';
-import { openRally, paintRallyCover } from './rally.js?v=views1';
+import { openRally, paintRallyCover } from './rally.js?v=feel1';
 import { publicSource } from './signal-archive.js';
 import { experiments, storyExperiment } from './pulse-experiments.js?v=paired1';
 import { createVisit } from './pulse-visit.js';

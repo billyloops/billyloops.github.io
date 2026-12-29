@@ -6,12 +6,13 @@ import {
   evaluateAttention,
   explainAttentionByDepth,
 } from './attention-engine.js';
-import { AttentionGalaxy3D } from './galaxy3d.js';
+import { AttentionGalaxy3D } from './galaxy3d.js?v=feel1';
 import { GalaxyAudioSynth } from './audio.js';
-import { awardPassportBadge } from '../../assets/passport-store.js';
+import { missionFeedback } from '../arcade-feedback.js?v=feel1';
 
 const DEPTH_KEY = 'billyloops.depth.v1';
 const $ = (id) => document.getElementById(id);
+const feedback = missionFeedback('attention-galaxy');
 
 const params = new URLSearchParams(window.location.search);
 let currentSentenceId = GALAXY_SENTENCES.some((s) => s.id === params.get('sentence'))
@@ -127,6 +128,7 @@ function renderWeightBars() {
 }
 
 function recompute({ playSound = false } = {}) {
+  const before = state;
   state = evaluateAttention({ sentenceId: currentSentenceId, queryIdx, headId, temperature, ropeEnabled });
 
   $('statQuery').textContent = `"${state.queryToken}"`;
@@ -159,18 +161,32 @@ function recompute({ playSound = false } = {}) {
   $('tempOut').textContent = state.temperature.toFixed(2);
   syncSlider(sl, `Softmax temperature ${state.temperature.toFixed(2)}`);
 
-  renderTokenStrip();
+  if (before.sentence !== state.sentence || !$('tokenStrip').childElementCount) {
+    renderTokenStrip();
+  } else {
+    Array.from($('tokenStrip').children).forEach((button, index) => {
+      button.setAttribute('aria-pressed', String(index === queryIdx));
+    });
+  }
   renderWeightBars();
   if (playSound) synth.playAttentionChord(state.weights);
 
-  if (visitedHeads.size >= 3 && toggledRope && !passportUnlocked) {
+  const compared = before.sentence === state.sentence && before.queryIdx === queryIdx && (before.topKeyIdx !== state.topKeyIdx || before.topWeightPct !== state.topWeightPct);
+  const peak = item => `“${item.topKeyToken}” ${item.topWeightPct}%`;
+  const change = compared ? `${peak(before)} → ${peak(state)}` : peak(state);
+  const next = visitedHeads.size < 3 ? 'Try another head.' : !ropeEnabled ? 'Restore RoPE.' : !toggledRope ? 'Switch RoPE off, then on.' : 'Try a new sentence.';
+  if (visitedHeads.size === 3 && toggledRope && ropeEnabled && !passportUnlocked) {
     passportUnlocked = true;
-    showToast('🌌 Attention Galaxy Mastered! Explorer Passport badge unlocked!');
-    try { awardPassportBadge('prompt-xray'); } catch {}
+    feedback.finish('Three heads compared', `Order restored. Peak for “${state.queryToken}” · ${change}`);
+  } else {
+    feedback.update(`${visitedHeads.size}/3 heads · ${next}`, `Peak for “${state.queryToken}” · ${change}`);
   }
 }
 
 function selectSentence(id) {
+  visitedHeads = new Set([headId]);
+  toggledRope = !ropeEnabled;
+  passportUnlocked = false;
   currentSentenceId = id;
   const s = GALAXY_SENTENCES.find((item) => item.id === id) || GALAXY_SENTENCES[0];
   queryIdx = s.defaultQuery;
@@ -264,7 +280,7 @@ function init() {
     toggledRope = true;
     syncSwitchAria(ropeSw);
     recompute({ playSound: true });
-    showToast(ropeEnabled ? '🌀 3D RoPE Spiral ON — Word order locked!' : '⚠️ RoPE OFF — Tokens collapsed into order-blind ring!');
+
   });
 
   $('stepTokenBtn').addEventListener('click', () => {
@@ -279,15 +295,6 @@ function init() {
     if (on) synth.playAttentionChord(state.weights);
   });
   $('exportPngBtn').addEventListener('click', exportPngCard);
-
-  window.addEventListener('keydown', (e) => {
-    if (e.key === 'Tab' && !e.ctrlKey && !e.metaKey && !e.altKey) {
-      if (document.activeElement === document.body || document.activeElement === $('agCanvas')) {
-        e.preventDefault();
-        toggleXray();
-      }
-    }
-  });
 
   window.addEventListener('resize', () => galaxy3d.resize());
 

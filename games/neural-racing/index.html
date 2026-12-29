@@ -12,11 +12,11 @@
 <meta name="theme-color" content="#0b0c1a">
 <link rel="icon" href="../../assets/loop-icon.svg">
 <link rel="stylesheet" href="../loophole-bot/game.css?v=family2">
-<link rel="stylesheet" href="race.css">
+<link rel="stylesheet" href="race.css?v=split1">
 <link rel="stylesheet" href="../../assets/scorecard.css?v=1">
 <link rel="stylesheet" href="../../assets/bundle.css">
 <link rel="stylesheet" href="/assets/scam-detective.css?v=family3">
-<script type="module" src="guide.js?v=family3"></script>
+<script type="module" src="guide.js?v=split1"></script>
   <meta property="og:description" content="Predict whether a neural network trained on an oval can handle the S-curves. Race two generations and try a free printable classroom activity.">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
@@ -65,6 +65,17 @@
 <noscript>Enable JavaScript for the race or try the printable below.</noscript>
 </div></div>
 <div id="raceAward"></div>
+<details id="revisit" hidden>
+  <summary>Compare both drivers at the crash</summary>
+  <p>Drag time back to the approach. Watch the green sensor beams as each driver turns.</p>
+  <div class="duel">
+    <figure><figcaption>Generation 3</figcaption><canvas id="older" width="1280" height="720" aria-hidden="true"></canvas></figure>
+    <figure><figcaption>Generation 4</figcaption><canvas id="newer" width="1280" height="720" aria-hidden="true"></canvas></figure>
+  </div>
+  <label for="seek">Race time <output id="timestamp" for="seek"></output></label>
+  <input id="seek" type="range" step="0.01" aria-describedby="snapshot">
+  <p id="snapshot"></p>
+</details>
 <div id="table" hidden><h3>Race results</h3><div id="rows"></div></div>
 <details><summary>How does the car learn?</summary>
 <p>Five sensors measure the distance to the track edges. A neural network turns those readings into steering and throttle. The best drivers pass variations of their networks to the next generation. Training happens on the oval. The S-curves test how well those driving skills transfer.</p></details>

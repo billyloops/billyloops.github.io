@@ -16,6 +16,22 @@ export function initEvolveLab({motionAllowed, playSound}) {
   let active = false, editing = false, speed = 1, pointer = null, cursor = null, resolution;
   let frame = 0, previous = 0, carry = 0, frames = 0, interval = 0, fps = 0, hudAt = 0;
 
+  let firstPartial = false, mixedTrack = false;
+  const repeat = document.createElement('button');
+  repeat.id = 'evolveRepeat';
+  repeat.type = 'button';
+  repeat.textContent = 'Retry Gen';
+  repeat.title = 'Run these same rovers again with the current pylons';
+  id('evolveNext').after(repeat);
+  repeat.addEventListener('click', () => {
+    const score = Math.floor(world.generationBest);
+    world.start(world.rovers.map(rover => rover.genes));
+    carry = 0;
+    hint.textContent = 'Same rovers · previous attempt reached ' + score + ' checkpoints.';
+    paint();
+    telemetry();
+  });
+
   id('evolveMutation').textContent = Math.round(MUTATION_RATE * 100) + '%';
   function telemetry() {
     gen.textContent = world.generation;
@@ -23,8 +39,10 @@ export function initEvolveLab({motionAllowed, playSound}) {
     const gates = world.circuit.gates.length;
     best.textContent = Math.floor(world.record / gates) + ' / ' + String(world.record % gates).padStart(2, '0');
     fpsText.textContent = fps ? Math.round(fps) : '—';
-    baseline.textContent = world.firstScore === null ? gates + ' checkpoints per lap' :
-      'Gen 1 best · ' + Math.floor(world.firstScore) + ' checkpoints';
+    const comparison = world.firstScore === null ? gates + ' checkpoints per lap' :
+      'Gen 1' + (firstPartial ? ' (cut short)' : ' best') + ' · ' + Math.floor(world.firstScore) + ' checkpoints';
+    baseline.textContent = mixedTrack ? 'Pylons edited · scores span layouts' : comparison;
+
     const turn = Math.round(world.leader.outputs[0] * 100), drive = Math.round(world.leader.outputs[1] * 100);
     steer.value = (turn > 0 ? '+' : '') + turn + '%';
     throttle.value = drive + '%';
@@ -49,7 +67,11 @@ export function initEvolveLab({motionAllowed, playSound}) {
 
   function advance(steps) {
     const events = world.recordEvents;
+    const generation = world.generation;
     for (let i = 0; i < steps; i++) world.step();
+    if (generation !== world.generation && !editing) {
+      hint.textContent = 'Gen ' + generation + ' finished · ' + Math.floor(world.lastScore) + ' checkpoints.';
+    }
     if (world.recordEvents > events) playSound('record');
   }
 
@@ -130,6 +152,7 @@ export function initEvolveLab({motionAllowed, playSound}) {
   function reset() {
     cancelPointer();
     world.reset(track.value);
+    firstPartial = mixedTrack = false;
     editing = false;
     speed = 1;
     hint.textContent = 'Fresh rovers on ' + track.value + '.';
@@ -145,7 +168,13 @@ export function initEvolveLab({motionAllowed, playSound}) {
   track.addEventListener('change', reset);
   id('evolveReset').addEventListener('click', reset);
   id('evolveNext').addEventListener('click', () => {
+    const generation = world.generation;
+    const partial = world.alive > 0;
+    if (generation === 1) firstPartial = partial;
+    const elapsed = world.elapsed.toFixed(1);
     world.nextGeneration();
+    hint.textContent = 'Gen ' + generation + (partial ? ' cut short at ' + elapsed + 's' : ' finished') +
+      ' · ' + Math.floor(world.lastScore) + ' checkpoints.';
     carry = 0;
     paint();
     telemetry();
@@ -168,8 +197,10 @@ export function initEvolveLab({motionAllowed, playSound}) {
     const circuit = world.circuit;
     if (remove) {
       circuit.removePylon(index);
+      mixedTrack ||= world.tick > 0 || world.generation > 1;
       hint.textContent = 'Pylon removed.';
     } else if (circuit.placePylon(p.x, p.y, index)) {
+      mixedTrack ||= world.tick > 0 || world.generation > 1;
       hint.textContent = index < 0 ? 'Pylon placed.' : 'Pylon moved.';
     } else {
       hint.textContent = circuit.pylons.length >= 16 && index < 0 ?

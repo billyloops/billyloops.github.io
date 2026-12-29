@@ -153,7 +153,7 @@ export function counter(env, url = COLLECTOR, { autoVisit = true } = {}) {
     const show = () => eligible() && read(INVITED, '') === null &&
       read('billyloops.pages.disabled.v1', '') === null && !temporary;
     if (!show()) return;
-    import('./play-invitation.js?v=1')
+    import('./play-invitation.js?v=feel1')
       .then(({offer}) => {
         if (show()) offer(env, id, INVITED, eligible, () => showStats(api, 'privacy'));
       })

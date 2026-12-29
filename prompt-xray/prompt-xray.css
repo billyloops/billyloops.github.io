@@ -779,6 +779,16 @@ input[type="range"].px-range::-moz-range-thumb {
   background: rgba(16, 185, 129, 0.1);
 }
 
+.px-chunk-item .px-mini-btn {
+  min-height: 44px;
+  margin-top: 8px;
+}
+
+.px-chunk-item .px-mini-btn[aria-pressed="true"] {
+  background: #34f5c5;
+  color: #071829;
+}
+
 .px-chunk-head {
   display: flex;
   justify-content: space-between;

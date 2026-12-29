@@ -1,7 +1,7 @@
 import { setFamilyPick } from './family-picks.js?v=pickstats1';
 import { initFamilyBadges } from './family-badges.js?v=1';
-import { FOLLOW_KEY, followUps, followUpCase, skillFor } from './follow-ups.js?v=calendar1';
-import { findRound, roundKey, roundPath, createEvidenceCheck, showEvidence, roundQuestion, roundExplanation, revealDistance } from './rounds.js?v=calendar1';
+import { FOLLOW_KEY, followUps, followUpCase, skillFor, skillLabel } from './follow-ups.js?v=calendar1';
+import { findRound, roundKey, roundPath, createEvidenceCheck, showEvidence, roundQuestion, roundExplanation, revealDistance } from './rounds.js?v=feel1';
 import { copyText } from './clipboard.js';
 import { announceCopy, buildDailyEmojiShare } from './share-card.js';
 import { requestPlayback, releasePlayback } from './playback.js';
@@ -2324,7 +2324,16 @@ export function initChallenge({ detective, stats, motionAllowed, ping, notify, s
       note(game, answer.first ? 'check' : 'retry', answer.right === true, attempt);
       badges?.check(evidence, feedback, answer);
       if (detective && !practice && !answer.hint) detective(evidence);
-      if (answer.hint && reviews?.remember(skillFor(source))) showNextRound();
+      const skill = skillFor(source);
+      if (answer.hint && reviews?.remember(skill)) showNextRound();
+      // A skill is useful after the check, but can give away a first guess.
+      if (!answer.hint && !detective && skillLabel(skill)) {
+        const practiceLink = document.createElement('a');
+        practiceLink.className = 'practice-skill';
+        practiceLink.href = '/practice/#skill=' + encodeURIComponent(skill);
+        practiceLink.textContent = 'Practice · ' + skillLabel(skill);
+        evidence.append(practiceLink);
+      }
       feedback.focus({preventScroll:true});
       bringIntoView(feedback, false, evidence);
     });
@@ -2493,6 +2502,12 @@ export function initChallenge({ detective, stats, motionAllowed, ping, notify, s
         label.textContent = `Clue ${idx + 1} · ${tell.label}`;
         photoClue.hidden = false;
         photoClue.replaceChildren(label, tell.detail);
+        const source = photoSource?.querySelector('a');
+        if (source) {
+          const original = source.cloneNode(false);
+          original.textContent = 'Original photo (new tab)';
+          photoClue.append(' A detail alone can’t prove who made an image. ', original);
+        }
         bringIntoView(photoClue);
       });
       targetOverlay?.append(btn);
@@ -2772,9 +2787,10 @@ export function initScam({detective, stats, ping, setBillyPose = () => {}, notif
     pin.addEventListener('click', () => {
       const idx = Number(pin.dataset.scam);
       if (!foundScams.size) stats?.noteGame?.('scam','start');
+      if (!foundScams.has(idx)) ping?.(2);
       foundScams.add(idx);
       pin.classList.add('found');
-      ping?.(2);
+      pin.setAttribute('aria-pressed', 'true');
       if (scamFoundCount) scamFoundCount.textContent = `${foundScams.size} / 3 Found`;
       if (scamDetailBox) {
         scamDetailBox.innerHTML = `<strong style="color:#fda4af">${escapeHtml(SCAM_EXPLANATIONS[idx] || '')}</strong>`;
@@ -2783,14 +2799,12 @@ export function initScam({detective, stats, ping, setBillyPose = () => {}, notif
         stats?.noteGame?.('scam','finish');
         by('parcelCheck').hidden = false;
         if (scamFoundCount) scamFoundCount.className = 'el-pill emerald';
-        setBillyPose('excited');
-        ping?.(4, true);
-        notify('🛡️ You spotted all 3 AI phishing red flags!');
+        notify('Three clues found. How would you check the delivery?');
       }
     });
   });
 
-  let parcelSafe = null;
+  let parcelSafe = null, secured = false;
   const scamShareRow = by('scamShareRow');
   const shareScamBtn = by('shareScamBtn');
   const shareScamStatus = by('shareScamStatus');
@@ -2798,11 +2812,40 @@ export function initScam({detective, stats, ping, setBillyPose = () => {}, notif
   by('parcelCheck').querySelectorAll('button').forEach(button => {
     if (button.id === 'shareScamBtn') return;
     button.addEventListener('click', () => {
+      const firstSafeChoice = !secured && Boolean(button.dataset.safe);
       parcelSafe = Boolean(button.dataset.safe);
+      for (const option of by('parcelCheck').querySelectorAll(':scope > .el-hall-btn')) {
+        option.setAttribute('aria-pressed', String(option === button));
+      }
+      if (firstSafeChoice) {
+        secured = true;
+        setBillyPose('excited');
+        ping?.(4, true);
+      }
       by('parcelAnswer').textContent = (parcelSafe ? 'Exactly. ' : 'That could lead to a scam. ') +
         'Open the carrier’s official app yourself, or use a known phone number. Never use the contact details in the message.';
       if (scamShareRow) scamShareRow.hidden = false;
-      if (!detective) setFamilyPick(by('parcelCheck'), 'scam');
+      if (!detective) {
+        if (parcelSafe && !by('deliveryPractice')) {
+          const follow = document.createElement('div');
+          follow.id = 'deliveryPractice';
+          follow.className = 'evidence';
+          by('parcelAnswer').after(follow);
+          showEvidence(follow, {
+            id: 'parcel-pickup',
+            evidence: [
+              'You open the carrier’s app yourself. Your tracking number matches. It says pickup ends today. What next?',
+              'Check pickup times and location in that app.',
+              'Ignore the parcel because any deadline means a scam.',
+              'A real deadline is possible. Verify the details through a channel you chose independently.'
+            ],
+            evidence_distractor: 'Use the payment link from the original message.',
+            evidence_hint: 'Which channel did you open without relying on the message?'
+          }, feedback => feedback.focus({preventScroll:false}));
+          follow.querySelector('.evidence-heading strong').textContent = 'One more delivery';
+        }
+        setFamilyPick(by('parcelCheck'), 'scam');
+      }
       else if (parcelSafe && foundScams.size === 3) detective(by('parcelCheck'));
       else if (!parcelSafe) by('parcelAnswer').textContent += ' Try the safe choice to close this case.';
     });

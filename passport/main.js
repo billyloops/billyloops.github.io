@@ -12,7 +12,7 @@ import {
   awardPassportBadge,
   getDailyWorkout,
   formatPassportShareText,
-} from '../assets/passport-store.js?v=family5';
+} from '../assets/passport-store.js?v=earned1';
 import {renderFamily, showDestination} from './family-map.js?v=champion1';
 import {renderChampion} from './champion.js?v=1';
 
@@ -47,7 +47,7 @@ function renderPassport() {
   const workout = getDailyWorkout(todayKey);
   $('workoutGrid').innerHTML = workout
     .map((item) => {
-      const done = Boolean(state.earned[item.badgeId]);
+      const done = state.earned[item.badgeId] === todayKey || state.workoutDone[item.badgeId] === todayKey;
       return `<article class="pp-workout-card ${done ? 'is-done' : ''}">
         <div class="pp-wk-meta">
           <span>Step ${item.step} · ${escapeHtml(item.kind)}</span>
@@ -56,7 +56,7 @@ function renderPassport() {
         <h3>${escapeHtml(item.title)}</h3>
         <div class="pp-wk-actions">
           <a class="pp-link-btn" href="${escapeHtml(item.url)}">${done ? 'Play Again →' : 'Launch Now →'}</a>
-          <button type="button" class="pp-mini-btn" data-stamp="${escapeHtml(item.badgeId)}">${done ? 'Stamped ✓' : 'Mark Done'}</button>
+          <button type="button" class="pp-mini-btn" data-workout="${escapeHtml(item.badgeId)}" ${done ? 'disabled' : ''}>${done ? 'Done today ✓' : 'Mark practiced'}</button>
         </div>
       </article>`;
     })
@@ -64,7 +64,7 @@ function renderPassport() {
 
   renderFamily(state);
   const champion=renderChampion(state);
-  // Family Adventure badges are earned through play.
+  // Only the two reading activities still support self-reported stamps.
   $('badgesGrid').innerHTML = PASSPORT_BADGES.map((b) => {
     const earnedDate = state.earned[b.id];
     const earned = Boolean(earnedDate);
@@ -79,18 +79,29 @@ function renderPassport() {
       ${champion && b.category==='Family Adventure' ? '<a class="champion-link" href="#family-champion">View your Family Champion certificate →</a>' : ''}
       <div class="pp-badge-foot">
         <a class="pp-link-btn" href="${escapeHtml(b.url)}">${earned ? 'Replay →' : 'Earn Now →'}</a>
-        ${b.category === 'Family Adventure' ? '<a class="map-return" href="#family-adventures">Map ↑</a>' : `<button type="button" class="pp-mini-btn" data-stamp="${escapeHtml(b.id)}">${earned ? '✓' : 'Stamp'}</button>`}
+        ${b.category === 'Family Adventure' ? '<a class="map-return" href="#family-adventures">Map ↑</a>' : ['cinema-watcher', 'rsi-tracker'].includes(b.id) ? `<button type="button" class="pp-mini-btn" data-stamp="${escapeHtml(b.id)}">${earned ? '✓' : 'Mark read'}</button>` : ''}
       </div>
     </article>`;
   }).join('');
 
   $('sharePreviewBox').textContent = formatPassportShareText(state, todayKey);
 
+  // Daily practice and durable game achievements have different meanings.
+  document.querySelectorAll('[data-workout]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const latest = loadPassportState();
+      latest.workoutDone[btn.dataset.workout] = todayKey;
+      if (!savePassportState(latest)) return showToast('Practice could not be saved in this browser.');
+      renderPassport();
+      document.querySelector('[data-workout="' + btn.dataset.workout + '"]')?.previousElementSibling?.focus({preventScroll:true});
+      showToast('Practice saved for today. Earn game stamps by playing.');
+    });
+  });
   // Wire stamp buttons
   document.querySelectorAll('[data-stamp]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const id = btn.dataset.stamp;
-      awardPassportBadge(id, { dateKey: todayKey });
+      if (!awardPassportBadge(id, { dateKey: todayKey })) return showToast('Stamp could not be saved.');
       renderPassport();
       showToast('Passport stamp unlocked & streak updated!');
     });
@@ -177,7 +188,7 @@ $('copyEmojiBtn').addEventListener('click', copyShareGrid);
 $('copyEmojiBtn2').addEventListener('click', copyShareGrid);
 $('downloadPngBtn').addEventListener('click', downloadPassportPng);
 $('resetPassportBtn').addEventListener('click', () => {
-  savePassportState({ earned: {}, activeDates: [], workoutDone: {} });
+  if (!savePassportState({ earned: {}, activeDates: [], workoutDone: {} })) return showToast('Passport could not be reset.');
   renderPassport();
   showToast('Local Passport reset.');
 });

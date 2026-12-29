@@ -63,10 +63,13 @@ h1 {font-size:clamp(1.22rem,2.5vw,1.64rem);letter-spacing:-.045em;line-height:1.
 }
 @media(prefers-reduced-motion:no-preference) {
   [data-phase="intro"] #model .robot {animation:hover-bot 4.8s ease-in-out}
-  [data-phase="fitted"] #model .robot,[data-phase="complete"] #model .robot {animation:install .48s ease-out}
-  [data-phase="complete"] .beacon {animation:shine 3.6s ease-out}
+  #model [data-install] {animation:install .36s ease-out}
+  [data-install="Travel"] {--approach:translateY(36px)}
+  [data-install="Sensor"] {--approach:translateY(-36px)}
+  [data-install="Tool"] {--approach:translateX(42px)}
+  [data-phase="complete"]:has([data-install]) .beacon {animation:shine 3.6s ease-out}
   @keyframes hover-bot {50% {transform:translateY(-2%)}}
-  @keyframes install {0% {transform:translateY(3%) scale(.94)} 65% {transform:translateY(-2%) scale(1.02)}}
+  @keyframes install {from {transform:var(--approach);opacity:.35} to {transform:translate(0,0);opacity:1}}
   @keyframes shine {from {transform:translate(-50%,-50%) rotate(-36deg)}}
   .primary,.tools button {transition:transform .16s ease,background .16s ease}
   .primary:active,.tools button:active {transform:translateY(2px)}

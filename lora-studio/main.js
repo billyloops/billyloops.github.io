@@ -1,3 +1,4 @@
+import { comparison } from '../assets/lab-comparison.js?v=1';
 /**
  * Fine-Tuning & LoRA Rank Studio — Interactive Canvas & Cartridge Controller (`lora-studio/main.js`)
  */
@@ -9,9 +10,10 @@ import {
   simulateForgettingCurve,
   explainLoraByDepth,
 } from './lora-engine.js';
-import { awardPassportBadge } from '../assets/passport-store.js';
+import { awardPassportBadge } from '../assets/passport-store.js?v=earned1';
 
 const DEPTH_KEY = 'billyloops.depth.v1';
+const compare = comparison('compareResult', "Can you cut the adapter file size in half without changing the base model?");
 const $ = (id) => document.getElementById(id);
 
 const params = new URLSearchParams(window.location.search);
@@ -47,8 +49,8 @@ function showToast(msg) {
 
 function maybeAwardPassport() {
   if (badgeAwarded) return;
-  badgeAwarded = true;
-  try { awardPassportBadge('prompt-xray-master'); } catch {}
+  badgeAwarded = Boolean(awardPassportBadge('lora-studio'));
+  if (!badgeAwarded) showToast('Result complete. This browser could not save the stamp.');
 }
 
 function syncSlider(sl, valueText) {
@@ -173,6 +175,12 @@ function renderMatrixMode() {
   $('statTrainVram').textContent = `${cfg.trainingVramGb} GB`;
   $('statAdapterMb').textContent = cfg.adapterSizeMb >= 1000 ? `${(cfg.adapterSizeMb / 1000).toFixed(1)} GB` : `${cfg.adapterSizeMb} MB`;
 
+  compare({
+    Method: cfg.method.toUpperCase(),
+    Rank: cfg.method === 'full' ? 'Full' : r,
+    Memory: cfg.trainingVramGb + ' GB',
+    File: $('statAdapterMb').textContent
+  });
   const fit = $('matrixFitBadge');
   fit.textContent = cfg.hardwareFit;
   fit.className = 'ls-badge ' + (cfg.fitTier === 'cluster' ? 'is-danger' : cfg.fitTier === 'datacenter' ? 'is-warn' : 'is-good');
@@ -319,7 +327,8 @@ function renderHotswapMode() {
     btn.addEventListener('click', () => {
       activeCartridgeId = c.id;
       renderHotswapMode();
-      maybeAwardPassport();
+      grid.querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+      if (c.sizeMb > 0) maybeAwardPassport();
     });
     grid.append(btn);
   }
@@ -372,7 +381,6 @@ function exportSpecPng() {
   a.href = out.toDataURL('image/png');
   a.click();
   showToast('📸 LoRA Spec Card PNG downloaded!');
-  maybeAwardPassport();
 }
 
 function init() {
@@ -410,7 +418,6 @@ function init() {
   $('rankSlider').addEventListener('input', (e) => {
     rankIdx = Number(e.target.value);
     renderMatrixMode();
-    maybeAwardPassport();
   });
   $('exportLoraBtn').addEventListener('click', exportSpecPng);
 

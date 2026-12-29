@@ -4128,3 +4128,22 @@ button.badge-note::after { content: "›"; margin-left:auto; font-size: 1.35rem;
   .family-night strong {font-size:1.08rem}
   .family-night small,.family-night b {font-size:.875rem}
 }
+
+/* Match the next exercise to the skill the player just used. */
+.el-game .practice-skill, .photo-clue a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #93efe5;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#parcelCheck > .el-hall-btn[aria-pressed="true"] {
+  border-color: #ffd484;
+  background: #342a25;
+}
+#parcelCheck > [data-safe][aria-pressed="true"] {
+  border-color: #60ebc1;
+  background: #0b3835;
+}
+#deliveryPractice { margin: 12px 0; }

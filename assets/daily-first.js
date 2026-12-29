@@ -12,4 +12,3 @@ function checkReady() {
 }
 setTimeout(checkReady, 5500);
 new MutationObserver(checkReady).observe(document.getElementById('hallucinationList'), {childList:true});
-

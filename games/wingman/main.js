@@ -1,3 +1,4 @@
+import { awardPassportBadge, loadPassportState } from '../../assets/passport-store.js?v=earned1';
 import { setFamilyPick } from '../../assets/family-picks.js?v=pickstats1';
 /**
  * Wingman AI — Main Game Controller
@@ -16,7 +17,7 @@ import {
   computeFeatureAttribution,
   rolloutWingmanTrajectory,
   explainStageByDepth,
-} from './wingman-ai.js';
+} from './wingman-ai.js?v=flight1';
 import {
   createCourse,
   createDrone,
@@ -125,6 +126,7 @@ function setXrayActive(next, silent = false) {
   if (panel) panel.hidden = !xrayActive;
   $('brainHud')?.classList.toggle('xray-open', xrayActive);
   audio.setXrayMode?.(xrayActive, silent);
+  if (mode === 'teach' && xrayActive && !silent) inspected = true;
   if (!silent && canXray) {
     showToast(xrayActive ? '🧠 Bullet-Time Neural X-Ray ON (0.24×)' : '⚡ Real-Time Flight Speed Restored');
   }
@@ -196,7 +198,9 @@ function updateStagePills(activeStep) {
 /* ---------------- Controls Setup ---------------- */
 window.addEventListener('keydown', (e) => {
   const isFlight = mode === 'teach' || mode === 'solo' || mode === 'coach' || mode === 'race';
-  if ((e.key === 'Tab' || e.key === 'x' || e.key === 'X') && isFlight && !e.repeat) {
+  if (e.altKey || e.ctrlKey || e.metaKey || e.key === 'Tab') return;
+  if ((e.key === ' ' || e.code === 'Space') && e.target?.closest?.('button, a')) return;
+  if ((e.key === 'x' || e.key === 'X') && isFlight && !e.repeat) {
     e.preventDefault?.();
     audio.unlock();
     setXrayActive(!xrayActive);
@@ -205,8 +209,8 @@ window.addEventListener('keydown', (e) => {
   if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', ' '].includes(e.key)) {
     if (mode === 'teach' || mode === 'coach' || mode === 'race') e.preventDefault?.();
   }
-  if (e.key) keys.add(e.key.toLowerCase());
-  if (e.code === 'Space') keys.add('space');
+  if (isFlight && e.key) keys.add(e.key.toLowerCase());
+  if (isFlight && e.code === 'Space') keys.add('space');
 });
 
 window.addEventListener('keyup', (e) => {
@@ -275,6 +279,11 @@ boostBtn.addEventListener('pointerdown', (e) => {
   audio.unlock();
   touchBoost = true;
   boostBtn.classList.add('active');
+});
+window.addEventListener('blur', () => {
+  keys.clear();
+  if (stick.active) endStick({pointerId: stick.pointerId});
+  releaseBoost();
 });
 const releaseBoost = () => {
   touchBoost = false;
@@ -371,6 +380,7 @@ function drawBrainHud() {
 
   if (xrayActive) {
     lastAttribution = computeFeatureAttribution(policy, inputs);
+    const strongest = lastAttribution.scores.indexOf(Math.max(...lastAttribution.scores));
     const barsEl = $('brainAttrBars');
     if (barsEl) {
       barsEl.innerHTML = FEATURE_NAMES.map((name, idx) => {
@@ -378,7 +388,7 @@ function drawBrainHud() {
         const val = inputs[idx] || 0;
         const sign = val >= 0 ? '+' : '';
         const cls = idx === 5 ? ' wind' : idx === 3 || idx === 4 ? ' hazard' : '';
-        return `<div class="wm-attr-row"><span class="wm-attr-name">${name}</span><div class="wm-attr-track"><div class="wm-attr-fill${cls}" style="width:${pct}%"></div></div><span class="wm-attr-val">${sign}${val.toFixed(1)}</span></div>`;
+        return `<div class="wm-attr-row${idx === strongest ? ' strongest' : ''}"><span class="wm-attr-name">${name}</span><div class="wm-attr-track"><div class="wm-attr-fill${cls}" style="width:${pct}%"></div></div><span class="wm-attr-val">${sign}${val.toFixed(1)}</span></div>`;
       }).join('');
     }
     const noteEl = $('brainDecisionNote');
@@ -481,7 +491,11 @@ function openOverlay({ eyebrow, title, desc, stats, curve, showTips, depthCtx, p
 /* ---------------- Mission Flow ---------------- */
 const stats = counter(window, undefined, {autoVisit:false});
 bindPlayStats(stats, document);
-function startStage(stageId) {
+function startStage(stageId, demo = false) {
+  flightDebt = flightSteps = previousWind = 0;
+  demonstration = demo;
+  steered = inspected = false;
+  lastTs = performance.now();
   if (stageId === 'teach') stats.noteGame('wingman','start');
   mode = stageId;
   setXrayActive(false, true);
@@ -555,11 +569,18 @@ function finishTeachRun() {
   lastTrainStats = policy.train(dataset, { epochs: 105, lr: 0.028, warmStart: false });
   audio.playTrainComplete();
   audio.playComms('train_done');
+  let badge = '';
+  if (!demonstration && steered && inspected) {
+    awardPassportBadge('wingman-pilot');
+    badge = loadPassportState().earned['wingman-pilot']
+      ? ' Canyon Pilot is in your Passport.'
+      : ' Canyon Pilot earned for this session. Local saving is unavailable.';
+  }
 
   openOverlay({
     eyebrow: 'Neural Policy Trained in Browser',
     title: 'Wingman Learned Your Style!',
-    desc: `Your Wingman trained a real 7→14→2 neural network on ${teachSamples.length} flight moments you just flew. Now let go of the controls and watch it try a tougher canyon with surprise crosswinds!`,
+    desc: `Your Wingman trained a real 7→14→2 neural network on ${teachSamples.length} flight moments you just flew. Now let go of the controls and watch it try a tougher canyon with surprise crosswinds!${badge}`,
     stats: [
       { label: 'Gates You Cleared', value: `${player.gatesHit} / ${course.gates.length}`, highlight: true },
       { label: 'Training Samples', value: `${teachSamples.length}` },
@@ -757,6 +778,14 @@ function exportScoreCard(card) {
 /* ---------------- Main Animation Loop ---------------- */
 let lastTs = performance.now();
 let frameCount = 0;
+// Keep flight and training on the same clock, independent of display rate and X-Ray.
+const FLIGHT_STEP = 1 / 60;
+let flightDebt = 0;
+let flightSteps = 0;
+let previousWind = 0;
+let demonstration = false;
+let steered = false;
+let inspected = false;
 
 function onResize() {
   renderer.resize(window.innerWidth, window.innerHeight);
@@ -773,14 +802,14 @@ $('primaryBtn').onclick = () => {
 
 function tick(ts) {
   const dt = Math.min(0.05, Math.max(0.001, (ts - lastTs) / 1000));
-  const simDt = xrayActive ? dt * 0.24 : dt;
+  const flightTime = xrayActive ? dt * 0.24 : dt;
   lastTs = ts;
   const time = ts / 1000;
   frameCount++;
 
-  let windForce = 0;
-  let focusDrone = player || ai;
-  let showSensorRays = false;
+  let windForce = previousWind;
+  let focusDrone = mode === 'race' && player?.finished ? ai : player || ai;
+  let showSensorRays = mode !== 'paused' && countdownTimer <= 0 && !ai?.finished;
 
   const buildSpatialTelemetry = (pilot, includeAi) => {
     if (!pilot) return { altitude: 4.8, aiRel: null, gateRel: null, hazardRel: null };
@@ -832,195 +861,210 @@ function tick(ts) {
       cdEl.hidden = true;
       audio.playCountdown(true);
     }
-  } else if (mode === 'teach' || mode === 'coach') {
-    elapsed += simDt;
-    const input = readPlayerInput();
-    const ev = stepDrone(player, course, input, simDt, elapsed, false);
-    windForce = ev.windForce;
-
-    // Wingman flies in clean forward-echelon formation AHEAD & flanking outside — NEVER blocks camera or clips wings!
-    const flankSide = player.x > 2.8 ? -1 : 1;
-    const targetAiX = clamp(player.x + flankSide * 6.0, -8.4, 8.4);
-    const targetAiY = clamp(player.y + 0.95, 2.8, 8.6);
-    ai.z = player.z + 5.8;
-    ai.x += (targetAiX - ai.x) * Math.min(1, simDt * 3.8);
-    // Hard lateral safety separation whenever near player X
-    if (Math.abs(ai.x - player.x) < 4.8) {
-      ai.x = clamp(player.x + Math.sign(ai.x - player.x || flankSide) * 4.8, -8.6, 8.6);
+  } else if (mode !== 'paused') {
+    // dt is capped at 50 ms. Never run more than three catch-up steps.
+    flightDebt += flightTime;
+    while (flightDebt + 1e-10 >= FLIGHT_STEP && mode !== 'paused') {
+      flightDebt -= FLIGHT_STEP;
+      flightSteps++;
+      advanceFlight(FLIGHT_STEP);
     }
-    ai.y += (targetAiY - ai.y) * Math.min(1, simDt * 4.0);
-    ai.roll += (player.roll * 0.72 - ai.roll) * Math.min(1, simDt * 6.0);
-    ai.pitch = player.pitch * 0.7;
-    ai.boosting = player.boosting;
-    showSensorRays = true;
+    previousWind = windForce;
+  }
 
-    // Record live demonstration samples every 2nd frame
-    if (frameCount % 2 === 0 && ev.features) {
-      const sample = {
-        x: ev.features,
-        y: [input.steerX, input.steerY],
-        weight: mode === 'coach' ? 2.6 : 1.0,
-        isCoach: mode === 'coach',
-      };
-      if (mode === 'coach') coachSamples.push(sample);
-      else teachSamples.push(sample);
-      lastBrainSnap = {
-        inputs: ev.features,
-        hidden: policy.trained ? policy.predict(ev.features).hidden : ev.features.concat(ev.features),
-        out: [input.steerX, input.steerY],
-        confidence: 1.0,
-      };
-    }
+  function advanceFlight(simDt) {
+    if (mode === 'teach' || mode === 'coach') {
+      elapsed += simDt;
+      const input = readPlayerInput();
+      if (Math.hypot(input.steerX, input.steerY) > 0.1) steered = true;
+      const ev = stepDrone(player, course, input, simDt, elapsed, false);
+      windForce = ev.windForce;
 
-    if (ev.gateHit) {
-      audio.playGate(player.streak);
-      renderer.burstGate(ev.gateHit.x, ev.gateHit.y, ev.gateHit.z, [0.18, 0.92, 0.96]);
-    } else if (ev.gateMissed) {
-      audio.playMiss();
-    }
-    if (ev.obstacleHit) {
-      audio.playHit();
-      renderer.addShake(0.45);
-    }
-
-    const sampleCount = mode === 'coach' ? coachSamples.length : teachSamples.length;
-    $('hudGates').textContent = `${player.gatesHit} / ${course.gates.length}`;
-    $('hudTime').textContent = `${elapsed.toFixed(1)}s`;
-    $('brainMeterVal').textContent = `${sampleCount}`;
-    $('brainConfFill').style.width = `${Math.min(100, (sampleCount / 220) * 100)}%`;
-    $('brainConfFill').classList.remove('warn');
-    $('boostFill').style.width = `${Math.round(player.boost * 100)}%`;
-    audio.updateFlight(
-      true,
-      player.vz / course.boostSpeed,
-      player.boosting,
-      windForce / 8,
-      player.roll,
-      1.0,
-      buildSpatialTelemetry(player, true)
-    );
-
-    if (player.finished) {
-      if (mode === 'coach') finishCoachRun();
-      else finishTeachRun();
-    }
-  } else if (mode === 'solo') {
-    elapsed += simDt;
-    const nextG = getNextGate(course, ai.z);
-    const haz = getNearestObstacle(course, ai.z);
-    const wNow = getWindAt(course, ai.z);
-    const feat = extractFeatures(ai, nextG, haz, wNow);
-    const pred = policy.predict(feat);
-    ai.lastConfidence = pred.confidence;
-    if (pred.confidence < ai.minConfidence) ai.minConfidence = pred.confidence;
-    if (pred.confidence < 0.62) ai.lowConfidenceEvents++;
-
-    const ev = stepDrone(ai, course, { steerX: pred.steerX, steerY: pred.steerY, boost: pred.confidence > 0.8 }, simDt, elapsed, true);
-    windForce = ev.windForce;
-    focusDrone = ai;
-    showSensorRays = true;
-    lastBrainSnap = { inputs: feat, hidden: pred.hidden, out: [pred.steerX, pred.steerY], confidence: pred.confidence };
-
-    if (ev.gateHit) {
-      audio.playGate(ai.streak);
-      renderer.burstGate(ev.gateHit.x, ev.gateHit.y, ev.gateHit.z, [0.98, 0.72, 0.22]);
-    } else if (ev.gateMissed) {
-      audio.playMiss();
-    }
-    if (ev.obstacleHit) {
-      audio.playHit();
-      renderer.addShake(0.35);
-    }
-
-    const confPct = Math.round(pred.confidence * 100);
-    const isLow = confPct < 65;
-    $('hudGates').textContent = `${ai.gatesHit} / ${course.gates.length}`;
-    $('hudTime').textContent = `${elapsed.toFixed(1)}s`;
-    $('brainMeterVal').textContent = `${confPct}%`;
-    $('brainConfFill').style.width = `${confPct}%`;
-    $('brainConfFill').classList.toggle('warn', isLow);
-    $('brainBadge').textContent = isLow ? 'Unfamiliar' : 'Familiar';
-    $('brainBadge').classList.toggle('warn', isLow);
-    if (isLow && Math.abs(windForce) > 3) {
-      if (!soloWindCommsPlayed) {
-        setRadio('Wingman saw weaker winds in training. Watch its familiarity meter and gate count.');
-        soloWindCommsPlayed = true;
-        audio.playComms('solo_wind_dip');
+      // Wingman flies in clean forward-echelon formation AHEAD & flanking outside — NEVER blocks camera or clips wings!
+      const flankSide = player.x > 2.8 ? -1 : 1;
+      const targetAiX = clamp(player.x + flankSide * 6.0, -8.4, 8.4);
+      const targetAiY = clamp(player.y + 0.95, 2.8, 8.6);
+      ai.z = player.z + 5.8;
+      ai.x += (targetAiX - ai.x) * Math.min(1, simDt * 3.8);
+      // Hard lateral safety separation whenever near player X
+      if (Math.abs(ai.x - player.x) < 4.8) {
+        ai.x = clamp(player.x + Math.sign(ai.x - player.x || flankSide) * 4.8, -8.6, 8.6);
       }
-    }
-    audio.updateFlight(
-      true,
-      ai.vz / course.boostSpeed,
-      ai.boosting,
-      windForce / 8,
-      ai.roll,
-      pred.confidence,
-      buildSpatialTelemetry(ai, false)
-    );
-
-    if (ai.finished) finishSoloRun();
-  } else if (mode === 'race') {
-    elapsed += simDt;
-    // stepDrone keeps each finisher's time and gates fixed while the other pilot flies.
-    const input = readPlayerInput();
-    const pEv = stepDrone(player, course, input, simDt, elapsed, false);
-    windForce = pEv.windForce;
-
-    if (!ai.finished) {
-      const aGate = getNextGate(course, ai.z);
-      const aHaz = getNearestObstacle(course, ai.z);
-      const aWind = getWindAt(course, ai.z);
-      const aFeat = extractFeatures(ai, aGate, aHaz, aWind);
-      const pred = policy.predict(aFeat);
-      ai.lastConfidence = pred.confidence;
-      const aEv = stepDrone(ai, course, { steerX: pred.steerX, steerY: pred.steerY, boost: pred.confidence > 0.76 }, simDt, elapsed, true);
+      ai.y += (targetAiY - ai.y) * Math.min(1, simDt * 4.0);
+      ai.roll += (player.roll * 0.72 - ai.roll) * Math.min(1, simDt * 6.0);
+      ai.pitch = player.pitch * 0.7;
+      ai.boosting = player.boosting;
       showSensorRays = true;
-      lastBrainSnap = { inputs: aFeat, hidden: pred.hidden, out: [pred.steerX, pred.steerY], confidence: pred.confidence };
-      if (aEv.gateHit) {
-        renderer.burstGate(aEv.gateHit.x, aEv.gateHit.y, aEv.gateHit.z, [0.98, 0.72, 0.22]);
+
+      // Capture 30 examples per simulated second, restarting phase on each run.
+      if (flightSteps % 2 === 0 && ev.features) {
+        const sample = {
+          x: ev.features,
+          y: [input.steerX, input.steerY],
+          weight: mode === 'coach' ? 2.6 : 1.0,
+          isCoach: mode === 'coach',
+        };
+        if (mode === 'coach') coachSamples.push(sample);
+        else teachSamples.push(sample);
+        lastBrainSnap = {
+          inputs: ev.features,
+          hidden: policy.trained ? policy.predict(ev.features).hidden : ev.features.concat(ev.features),
+          out: [input.steerX, input.steerY],
+          confidence: 1.0,
+        };
       }
+
+      if (ev.gateHit) {
+        audio.playGate(player.streak);
+        renderer.burstGate(ev.gateHit.x, ev.gateHit.y, ev.gateHit.z, [0.18, 0.92, 0.96]);
+      } else if (ev.gateMissed) {
+        audio.playMiss();
+      }
+      if (ev.obstacleHit) {
+        audio.playHit();
+        if (!reducedMotion) renderer.addShake(0.45);
+      }
+
+      const sampleCount = mode === 'coach' ? coachSamples.length : teachSamples.length;
+      $('hudGates').textContent = `${player.gatesHit} / ${course.gates.length}`;
+      $('hudTime').textContent = `${elapsed.toFixed(1)}s`;
+      $('brainMeterVal').textContent = `${sampleCount}`;
+      $('brainConfFill').style.width = `${Math.min(100, (sampleCount / 220) * 100)}%`;
+      $('brainConfFill').classList.remove('warn');
+      $('boostFill').style.width = `${Math.round(player.boost * 100)}%`;
+      audio.updateFlight(
+        true,
+        player.vz / course.boostSpeed,
+        player.boosting,
+        windForce / 8,
+        player.roll,
+        1.0,
+        buildSpatialTelemetry(player, true)
+      );
+
       if (player.finished) {
-        focusDrone = ai;
-        windForce = aEv.windForce;
-        if (!$('controlsLayer').hidden) {
-          $('controlsLayer').hidden = true;
-          releaseBoost();
-          setRadio('You finished! Watching Wingman finish its run.');
+        if (mode === 'coach') finishCoachRun();
+        else finishTeachRun();
+      }
+    } else if (mode === 'solo') {
+      elapsed += simDt;
+      const nextG = getNextGate(course, ai.z);
+      const haz = getNearestObstacle(course, ai.z);
+      const wNow = getWindAt(course, ai.z);
+      const feat = extractFeatures(ai, nextG, haz, wNow);
+      const pred = policy.predict(feat);
+      ai.lastConfidence = pred.confidence;
+      if (pred.confidence < ai.minConfidence) ai.minConfidence = pred.confidence;
+      if (pred.confidence < 0.62) ai.lowConfidenceEvents++;
+
+      const ev = stepDrone(ai, course, { steerX: pred.steerX, steerY: pred.steerY, boost: pred.confidence > 0.8 }, simDt, elapsed, true);
+      windForce = ev.windForce;
+      focusDrone = ai;
+      showSensorRays = true;
+      lastBrainSnap = { inputs: feat, hidden: pred.hidden, out: [pred.steerX, pred.steerY], confidence: pred.confidence };
+
+      if (ev.gateHit) {
+        audio.playGate(ai.streak);
+        renderer.burstGate(ev.gateHit.x, ev.gateHit.y, ev.gateHit.z, [0.98, 0.72, 0.22]);
+      } else if (ev.gateMissed) {
+        audio.playMiss();
+      }
+      if (ev.obstacleHit) {
+        audio.playHit();
+        if (!reducedMotion) renderer.addShake(0.35);
+      }
+
+      const confPct = Math.round(pred.confidence * 100);
+      const isLow = confPct < 65;
+      $('hudGates').textContent = `${ai.gatesHit} / ${course.gates.length}`;
+      $('hudTime').textContent = `${elapsed.toFixed(1)}s`;
+      $('brainMeterVal').textContent = `${confPct}%`;
+      $('brainConfFill').style.width = `${confPct}%`;
+      $('brainConfFill').classList.toggle('warn', isLow);
+      $('brainBadge').textContent = isLow ? 'Unfamiliar' : 'Familiar';
+      $('brainBadge').classList.toggle('warn', isLow);
+      if (isLow && Math.abs(windForce) > 3) {
+        if (!soloWindCommsPlayed) {
+          setRadio('Wingman saw weaker winds in training. Watch its familiarity meter and gate count.');
+          soloWindCommsPlayed = true;
+          audio.playComms('solo_wind_dip');
         }
       }
+      audio.updateFlight(
+        true,
+        ai.vz / course.boostSpeed,
+        ai.boosting,
+        windForce / 8,
+        ai.roll,
+        pred.confidence,
+        buildSpatialTelemetry(ai, false)
+      );
+
+      if (ai.finished) finishSoloRun();
+    } else if (mode === 'race') {
+      elapsed += simDt;
+      // stepDrone keeps each finisher's time and gates fixed while the other pilot flies.
+      const input = readPlayerInput();
+      const pEv = stepDrone(player, course, input, simDt, elapsed, false);
+      windForce = pEv.windForce;
+
+      if (!ai.finished) {
+        const aGate = getNextGate(course, ai.z);
+        const aHaz = getNearestObstacle(course, ai.z);
+        const aWind = getWindAt(course, ai.z);
+        const aFeat = extractFeatures(ai, aGate, aHaz, aWind);
+        const pred = policy.predict(aFeat);
+        ai.lastConfidence = pred.confidence;
+        const aEv = stepDrone(ai, course, { steerX: pred.steerX, steerY: pred.steerY, boost: pred.confidence > 0.76 }, simDt, elapsed, true);
+        showSensorRays = true;
+        lastBrainSnap = { inputs: aFeat, hidden: pred.hidden, out: [pred.steerX, pred.steerY], confidence: pred.confidence };
+        if (aEv.gateHit) {
+          renderer.burstGate(aEv.gateHit.x, aEv.gateHit.y, aEv.gateHit.z, [0.98, 0.72, 0.22]);
+        }
+        if (player.finished) {
+          focusDrone = ai;
+          windForce = aEv.windForce;
+          if (!$('controlsLayer').hidden) {
+            $('controlsLayer').hidden = true;
+            releaseBoost();
+            setRadio('You finished! Watching Wingman finish its run.');
+          }
+        }
+      }
+
+      if (pEv.gateHit) {
+        audio.playGate(player.streak);
+        renderer.burstGate(pEv.gateHit.x, pEv.gateHit.y, pEv.gateHit.z, [0.18, 0.92, 0.96]);
+      } else if (pEv.gateMissed) {
+        audio.playMiss();
+      }
+      if (pEv.obstacleHit) {
+        audio.playHit();
+        if (!reducedMotion) renderer.addShake(0.45);
+      }
+
+      const confPct = Math.round(ai.lastConfidence * 100);
+      $('hudGates').textContent = `${player.gatesHit} / ${course.gates.length}`;
+      $('hudTime').textContent = `${(player.finished ? player.finishTime : elapsed).toFixed(1)}s`;
+      $('brainBadge').textContent = `${ai.gatesHit}/${course.gates.length} gates`;
+      $('brainMeterVal').textContent = `${confPct}%`;
+      $('brainConfFill').style.width = `${confPct}%`;
+      $('brainConfFill').classList.toggle('warn', confPct < 65);
+      $('boostFill').style.width = `${Math.round(player.boost * 100)}%`;
+      audio.updateFlight(
+        true,
+        focusDrone.vz / course.boostSpeed,
+        focusDrone.boosting,
+        windForce / 8,
+        focusDrone.roll,
+        ai.lastConfidence,
+        buildSpatialTelemetry(focusDrone, !(player.finished || ai.finished))
+      );
+
+      const result = getRaceResult(player, ai);
+      if (result) finishRace(result);
     }
 
-    if (pEv.gateHit) {
-      audio.playGate(player.streak);
-      renderer.burstGate(pEv.gateHit.x, pEv.gateHit.y, pEv.gateHit.z, [0.18, 0.92, 0.96]);
-    } else if (pEv.gateMissed) {
-      audio.playMiss();
-    }
-    if (pEv.obstacleHit) {
-      audio.playHit();
-      renderer.addShake(0.45);
-    }
-
-    const confPct = Math.round(ai.lastConfidence * 100);
-    $('hudGates').textContent = `${player.gatesHit} / ${course.gates.length}`;
-    $('hudTime').textContent = `${(player.finished ? player.finishTime : elapsed).toFixed(1)}s`;
-    $('brainBadge').textContent = `${ai.gatesHit}/${course.gates.length} gates`;
-    $('brainMeterVal').textContent = `${confPct}%`;
-    $('brainConfFill').style.width = `${confPct}%`;
-    $('brainConfFill').classList.toggle('warn', confPct < 65);
-    $('boostFill').style.width = `${Math.round(player.boost * 100)}%`;
-    audio.updateFlight(
-      true,
-      focusDrone.vz / course.boostSpeed,
-      focusDrone.boosting,
-      windForce / 8,
-      focusDrone.roll,
-      ai.lastConfidence,
-      buildSpatialTelemetry(focusDrone, !(player.finished || ai.finished))
-    );
-
-    const result = getRaceResult(player, ai);
-    if (result) finishRace(result);
   }
 
   // Update crosswind warning pill (+X is screen-left, -X is screen-right)
@@ -1032,7 +1076,7 @@ function tick(ts) {
     windEl.hidden = true;
   }
 
-  renderer.stepParticles(simDt);
+  renderer.stepParticles(flightTime);
   const focus = focusDrone || player || ai;
   const nextGate = focus ? getNextGate(course, focus.z) : null;
   const nearestObstacle = focus ? getNearestObstacle(course, focus.z) : null;
@@ -1074,7 +1118,7 @@ window.__wingmanDebug = {
     if ((id === 'solo' || id === 'race') && !policy.trained) {
       policy.train(buildBaselineSamples(64), { epochs: 95, lr: 0.028, warmStart: false });
     }
-    startStage(id);
+    startStage(id, true);
   },
   getState: () => ({
     mode,
@@ -1098,6 +1142,7 @@ window.__wingmanDebug = {
     },
   }),
   jumpToZ: (z, y = null) => {
+    demonstration = true;
     if (player) {
       player.z = z;
       if (y !== null) player.y = y;

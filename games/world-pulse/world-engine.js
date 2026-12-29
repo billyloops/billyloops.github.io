@@ -68,7 +68,7 @@ export const WORLD_SCENARIOS = [
     depthExplain: {
       curious: {
         badge: '🌱 Everyday Lens · Looking 10 Steps Ahead Without Getting Dizzy',
-        body: 'Every time the AI imagines the next frame based on its own previous guess, tiny mistakes add up like a photocopy of a photocopy. Press TAB (Memory X-Ray) to see the exact gap between imagined and real paths!',
+        body: 'Every time the AI imagines the next frame based on its own previous guess, tiny mistakes add up like a photocopy of a photocopy. Select Memory X-Ray to see the exact gap between imagined and real paths!',
       },
       power: {
         badge: '🛠️ Heavy User Lens · Measuring World-Model Coherence vs. Phantom Drift',

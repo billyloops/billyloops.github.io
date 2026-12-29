@@ -252,7 +252,7 @@ export function initLlmLab({motionAllowed, playSound, onStateChange}) {
     }
   }
 
-  function renderForkBranch(container, stem, tokens, divergeAt, isHigh) {
+  function renderForkBranch(container, stem, tokens, divergeAt) {
     container.replaceChildren();
     if (!stem) {
       container.textContent = 'Type a prompt to compare endings.';
@@ -264,17 +264,33 @@ export function initLlmLab({motionAllowed, playSound, onStateChange}) {
       const piece = tok.trimStart();
       if (!piece) return;
       let cls = 'llm-fork-tok';
-      if (isHigh && divergeAt >= 0 && idx >= divergeAt) {
-        cls += idx === divergeAt ? ' is-diverged is-first-diverge' : ' is-diverged';
-      }
+      if (idx === divergeAt) cls += ' is-diverged is-first-diverge';
       container.append(make('span', cls, piece));
     });
   }
 
+  // Let a player predict a frequency before revealing the paired trials.
+  // A reveal never draws new samples or changes a shared replay.
+  let revealedPrompt = null;
   function renderTrials(trial) {
     trials.hidden = !trial;
     trials.replaceChildren();
     if (!trial) return;
+    if (revealedPrompt !== state.fork.origin) {
+      const question = 'Which lane picks “' + trial.token.trim() + '” first more often?';
+      const reveal = make('button', 'llm-fork-use', 'Check ' + trial.count + ' draws');
+      reveal.type = 'button';
+      reveal.id = 'llmReveal';
+      reveal.addEventListener('click', () => {
+        revealedPrompt = state.fork.origin;
+        renderTrials(trial);
+        trials.tabIndex = -1;
+        trials.focus({preventScroll:true});
+        hint.textContent = 'Counted first picks from the same prompt. These counts tell us how often a word appears. They cannot tell us if it’s true.';
+      });
+      trials.append(make('strong', '', question), reveal);
+      return;
+    }
     const title = 'How often did “' + trial.token.trim() + '” come first in ' + trial.count + ' draws?';
     trials.append(make('strong', '', title));
     for (const [temp, hits] of [['0.20', trial.lowHits], ['1.40', trial.highHits]]) {
@@ -295,8 +311,8 @@ export function initLlmLab({motionAllowed, playSound, onStateChange}) {
     const {origin, lowTokens, highTokens, lowEntropy, highEntropy, divergeAt} = state.fork;
     forkLowEntropy.textContent = origin ? lowEntropy.toFixed(2) + ' bits' : '–';
     forkHighEntropy.textContent = origin ? highEntropy.toFixed(2) + ' bits' : '–';
-    renderForkBranch(forkLowOut, origin, lowTokens, divergeAt, false);
-    renderForkBranch(forkHighOut, origin, highTokens, divergeAt, true);
+    renderForkBranch(forkLowOut, origin, lowTokens, divergeAt);
+    renderForkBranch(forkHighOut, origin, highTokens, divergeAt);
     renderTrials(state.fork.trials);
     if (!origin) {
       forkSummary.textContent = 'Type a prompt to compare temperatures.';
@@ -698,7 +714,7 @@ export function initLlmLab({motionAllowed, playSound, onStateChange}) {
     playSound('focus');
     setForkOpen(!state.forkOpen, true);
     hint.textContent = state.forkOpen
-      ? 'Compare two temperatures. Reset replays the starting draw.'
+      ? 'Look for the first highlighted pair. Which lane will repeat its first choice more often?'
       : '';
   });
   el('ForkUseLow').addEventListener('click', () => inspectBranch('low'));

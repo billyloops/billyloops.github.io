@@ -1,7 +1,8 @@
 // One browser-wide flag, with no game, timestamp, identifier or reported event.
 const anchors = {
-  news: '#finish .actions', weekly: '#game .source', photo: '#realOrAiResult',
-  claim: '#hallucinationResult', scam: '#scamDetailBox', prompt: '#replay',
+  // Leave the explanation, its source and the optional exercise together.
+  news: '#finish .recap', weekly: '#game .extra-case, #game .review ~ button.action', photo: '#photoCheck',
+  claim: '#claimCheck', scam: '#parcelCheck', prompt: '#replay',
   latent: '#presetRow', alignment: '.ap-cta-row', echoTide: '.et-brief-card',
   agentLab: '#verdictBanner', bot: '#choices', guide: '#table',
   labmoney: '#play > div', labdetective: '#result',

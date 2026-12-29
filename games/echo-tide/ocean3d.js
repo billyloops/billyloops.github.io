@@ -202,7 +202,6 @@ export class EchoOceanRenderer3D {
     this.bergMeshes = [];
     this.survivorEntries = [];
     this.droneEntries = [];
-    this.sonarRingMeshes = [];
   }
 
   _setupPostProcessing() {
@@ -257,7 +256,11 @@ export class EchoOceanRenderer3D {
 
   loadMissionScene(world) {
     for (const grp of [this.bergGroup, this.survivorGroup, this.droneGroup]) {
-      while (grp.children.length > 0) grp.remove(grp.children[0]);
+      grp.traverse(obj => {
+        obj.geometry?.dispose();
+        obj.material?.dispose();
+      });
+      grp.clear();
     }
     this.bergMeshes = [];
     this.survivorEntries = [];
@@ -306,7 +309,7 @@ export class EchoOceanRenderer3D {
       g.add(raft, flareBeam);
       g.position.set(s.x, 0.3, s.z);
       this.survivorGroup.add(g);
-      this.survivorEntries.push({ group: g, flareBeam });
+      this.survivorEntries.push({ group: g, flareBeam, raft });
     }
 
     // 6 Autonomous Rescue Drones + Bioluminescent Wake Trails
@@ -343,10 +346,14 @@ export class EchoOceanRenderer3D {
   }
 
   renderFrame(world, dt) {
-    this.clock += dt;
+    if (!this.reducedMotion) this.clock += dt;
     this.xrayBlend += (this.xrayTarget - this.xrayBlend) * Math.min(1, dt * 8);
 
     const m = world.mission;
+    const rescued = world.survivors.filter(raft => raft.rescued).length;
+    if (rescued > this.previousRescued) this.arrival = 1;
+    this.previousRescued = rescued;
+    this.arrival = Math.max(0, (this.arrival || 0) - 2.5 * dt);
 
     // 1. Displace 3D Gerstner Storm Ocean Vertices
     const posAttr = this.oceanGeo.attributes.position;
@@ -375,7 +382,9 @@ export class EchoOceanRenderer3D {
     // 3. Bob Icebreaker & Icebergs
     const shipY = waveHeight(m.shipPos.x, m.shipPos.z, world.time, m.waveAmp * 0.65);
     this.shipGroup.position.set(m.shipPos.x, shipY, m.shipPos.z);
-    this.shipGroup.rotation.z = Math.sin(world.time * 1.4) * 0.05;
+    this.shipGroup.rotation.z = this.reducedMotion ? 0 : Math.sin(world.time * 1.4) * 0.05;
+    this.shipBeaconRing.material.color.set(rescued ? '#fef08a' : '#34f5c5');
+    this.shipBeaconRing.scale.setScalar(this.reducedMotion ? 1 : 1 + this.arrival * 0.38);
 
     for (let i = 0; i < world.icebergs.length; i++) {
       const b = world.icebergs[i];
@@ -393,7 +402,9 @@ export class EchoOceanRenderer3D {
       entry.group.visible = !s.rescued && (s.discovered || this.xrayBlend > 0.2);
       entry.group.position.set(s.x, s.y, s.z);
       entry.flareBeam.visible = s.discovered && s.escortedBy < 0;
-      entry.flareBeam.material.opacity = 0.36 + Math.sin(this.clock * 6 + i) * 0.16;
+      entry.raft.material.color.set(s.escortedBy < 0 ? '#f97316' : '#34f5c5');
+      entry.raft.material.emissive.set(s.escortedBy < 0 ? '#ea580c' : '#059669');
+      entry.flareBeam.material.opacity = this.reducedMotion ? 0.4 : 0.36 + Math.sin(this.clock * 6 + i) * 0.16;
     }
 
     // 5. Sync Autonomous Drones + Bioluminescent Wake Trails
@@ -414,40 +425,44 @@ export class EchoOceanRenderer3D {
       e.trailGeo.setFromPoints(e.trailPts);
     }
 
-    // 6. Render Expanding 3D Sonar Shockwave Rings
-    while (this.sonarGroup.children.length > 0) this.sonarGroup.remove(this.sonarGroup.children[0]);
-    for (const p of world.sonarPulses) {
-      const ring = new THREE.Mesh(
-        new THREE.RingGeometry(Math.max(0.1, p.radius - 0.22), p.radius, 36),
-        new THREE.MeshBasicMaterial({
-          color: '#34f5c5',
-          transparent: true,
-          opacity: p.alpha * 0.85,
-          side: THREE.DoubleSide,
-        })
-      );
-      ring.rotation.x = -Math.PI / 2;
-      ring.position.set(p.x, 0.35, p.z);
-      this.sonarGroup.add(ring);
-    }
-
-    // 7. Render Peer-to-Peer Acoustic Mesh Relay Links (Always subtle, vivid in Swarm X-Ray!)
-    while (this.meshLineGroup.children.length > 0) this.meshLineGroup.remove(this.meshLineGroup.children[0]);
-    const showLinks = this.xrayBlend > 0.05 || world.rules.radioBlackout;
-    if (showLinks) {
-      const lineOpacity = 0.22 + this.xrayBlend * 0.72;
-      for (const ln of world.meshLinks) {
-        const geo = new THREE.BufferGeometry().setFromPoints([
-          new THREE.Vector3(ln.ax, ln.ay, ln.az),
-          new THREE.Vector3(ln.bx, ln.by, ln.bz),
-        ]);
-        const mat = new THREE.LineBasicMaterial({
-          color: ln.isShipLink ? '#34f5c5' : '#38bdf8',
-          transparent: true,
-          opacity: lineOpacity,
-        });
-        this.meshLineGroup.add(new THREE.Line(geo, mat));
+    // Reuse the small number of simultaneous pulses and mesh links.
+    // Allocating fresh WebGL geometry on every frame exhausts mobile GPUs.
+    this.sonarGroup.children.forEach(ring => { ring.visible = false; });
+    world.sonarPulses.forEach((pulse, i) => {
+      let ring = this.sonarGroup.children[i];
+      if (!ring) {
+        ring = new THREE.Mesh(
+          new THREE.RingGeometry(0.97, 1, 36),
+          new THREE.MeshBasicMaterial({ color: '#34f5c5', transparent: true, side: THREE.DoubleSide })
+        );
+        ring.rotation.x = -Math.PI / 2;
+        this.sonarGroup.add(ring);
       }
+      ring.visible = true;
+      ring.scale.setScalar(pulse.radius);
+      ring.position.set(pulse.x, 0.35, pulse.z);
+      ring.material.opacity = pulse.alpha * 0.85;
+    });
+
+    this.meshLineGroup.children.forEach(line => { line.visible = false; });
+    if (this.xrayBlend > 0.05 || world.rules.radioBlackout) {
+      world.meshLinks.forEach((link, i) => {
+        let line = this.meshLineGroup.children[i];
+        if (!line) {
+          const geometry = new THREE.BufferGeometry();
+          geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(6), 3));
+          line = new THREE.Line(geometry, new THREE.LineBasicMaterial({ transparent: true }));
+          line.frustumCulled = false;
+          this.meshLineGroup.add(line);
+        }
+        const pos = line.geometry.attributes.position;
+        pos.setXYZ(0, link.ax, link.ay, link.az);
+        pos.setXYZ(1, link.bx, link.by, link.bz);
+        pos.needsUpdate = true;
+        line.material.color.set(link.isShipLink ? '#34f5c5' : '#38bdf8');
+        line.material.opacity = 0.22 + this.xrayBlend * 0.72;
+        line.visible = true;
+      });
     }
 
     // 8. Camera Framing
@@ -468,7 +483,9 @@ export class EchoOceanRenderer3D {
 
     this.sonarShaderPass.uniforms.uTime.value = this.clock;
     this.sonarShaderPass.uniforms.uXray.value = this.xrayBlend;
-    this.composer.render();
+    // Keep direct manipulation responsive on software WebGL.
+    if (this.isSoftwareGl) this.renderer.render(this.scene, this.camera);
+    else this.composer.render();
   }
 
   resize() {

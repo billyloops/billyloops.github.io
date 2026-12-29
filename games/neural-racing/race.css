@@ -27,3 +27,15 @@ button:disabled{opacity:.55}
 @media(min-width:921px){.scene{mask-image:linear-gradient(90deg,transparent,#000 28%),linear-gradient(transparent,#000 3%,#000 96%,transparent);mask-composite:intersect;width:min(60%,970px)}}
 @media(max-width:920px){.hero{background:#10122b}.scene{mask-image:linear-gradient(#000 83%,transparent)}}
 @media(max-width:850px){.coach{padding:19px}.arena{padding:14px 14px 4px}.steps{margin-bottom:14px}#tutorial{scroll-margin-top:5px}.bar{gap:6px}.coach p{margin:10px 0 15px}.by{gap:12px}.by img{width:42px}.lap{grid-template-columns:1fr auto;gap:7px;font-size:13px;margin-top:14px}.lap div{grid-row:2;grid-column:1/-1}#table{padding:16px}.intro{margin-top:-1vw}}
+
+#revisit{margin:16px 0 0;padding:16px 20px;border:1px solid #514985;border-radius:18px;background:var(--card)}
+#revisit summary{color:var(--cyan)}
+.duel{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.duel figure{margin:0;min-width:0}
+.duel figcaption{font-weight:700;color:var(--violet)}
+.duel figure:first-child figcaption{color:#ff9b79}
+.duel canvas{width:100%;height:auto;border-radius:10px;margin:6px 0}
+#seek{display:block;width:100%;min-height:44px;accent-color:var(--cyan)}
+#timestamp{font-variant-numeric:tabular-nums}
+#revisit #snapshot{margin:0;color:#fff}
+@media(max-width:600px){.duel{grid-template-columns:1fr}}

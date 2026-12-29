@@ -1,3 +1,4 @@
+import { comparison } from '../assets/lab-comparison.js?v=1';
 /**
  * Context Window & Memory Palace Lab — Interactive Controller (`context-lab/main.js`)
  */
@@ -10,9 +11,10 @@ import {
   simulateCompaction,
   explainContextByDepth,
 } from './context-engine.js';
-import { awardPassportBadge } from '../assets/passport-store.js';
+import { awardPassportBadge } from '../assets/passport-store.js?v=earned1';
 
 const DEPTH_KEY = 'billyloops.depth.v1';
+const compare = comparison('compareResult', "Keep the window size fixed. Does moving the fact to the front improve recall in this simulation?");
 const $ = (id) => document.getElementById(id);
 
 const params = new URLSearchParams(window.location.search);
@@ -189,6 +191,13 @@ function renderNeedleModule() {
   $('statPages').textContent = `${res.approxPages.toLocaleString()} pages`;
   $('statTtft').textContent = `${res.ttftSeconds.toFixed(2)}s`;
 
+  compare({
+    Window: ctxLabel,
+    Depth: needleDepthPct + '%',
+    Clutter: distractorPct + '%',
+    Pinned: pinEdges ? 'Yes' : 'No',
+    Recall: res.recallPct + '%'
+  });
   const badge = $('needleStatusBadge');
   badge.textContent = res.statusLabel;
   badge.className = 'cx-badge ' + (res.statusTone === 'good' ? 'is-good' : res.statusTone === 'warn' ? 'is-warn' : '');
@@ -321,9 +330,8 @@ function renderCompactionModule() {
   $('fidProgOut').textContent = `${comp.goalFidelityPct}%`;
 
   if (comp.healthy && !passportUnlocked) {
-    passportUnlocked = true;
-    showToast('✂️ Context Rot Eliminated! Explorer Passport badge unlocked!');
-    try { awardPassportBadge('prompt-xray'); } catch {}
+    passportUnlocked = Boolean(awardPassportBadge('context-lab'));
+    showToast('The chat fits again. Check which details survived. ' + (passportUnlocked ? 'Passport stamp saved.' : 'Stamp could not be saved.'));
   }
 }
 

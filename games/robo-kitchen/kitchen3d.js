@@ -13,6 +13,7 @@ export class RoboKitchen3D {
     this.canvas = canvas;
     this.reducedMotion = reducedMotion;
     this.clock = 0;
+    this.autoOrbit = !reducedMotion;
     this.orbitYaw = 0.0;
     this.orbitPitch = 0.36;
     this.orbitDist = 11.4;
@@ -207,6 +208,7 @@ export class RoboKitchen3D {
       const dx = e.clientX - this.lastPtr.x;
       const dy = e.clientY - this.lastPtr.y;
       this.lastPtr = { x: e.clientX, y: e.clientY };
+      this.autoOrbit = false;
       this.orbitYaw -= dx * 0.007;
       this.orbitPitch = Math.max(0.14, Math.min(0.92, this.orbitPitch + dy * 0.005));
     });
@@ -230,8 +232,8 @@ export class RoboKitchen3D {
   }
 
   renderFrame({ policy, phase }, dt = 0.016) {
-    this.clock += dt;
-    if (!this.isDragging && !this.reducedMotion) {
+    if (!this.reducedMotion) this.clock += dt;
+    if (this.autoOrbit && !this.isDragging) {
       this.orbitYaw = Math.sin(this.clock * 0.24) * 0.34;
     }
 
@@ -273,7 +275,8 @@ export class RoboKitchen3D {
 
     this.objGroup.position.set(traj.obj.x, traj.obj.y, traj.obj.z);
     this.plateMat.emissive.set(traj.placed ? '#34f5c5' : policy.simToRealFailed ? '#f43f5e' : '#38bdf8');
-    this.plateMat.emissiveIntensity = traj.placed ? 1.2 : 0.45;
+    const contact = traj.placed && !this.reducedMotion ? Math.max(0, 1 - (phase - 0.72) * 16) : 0;
+    this.plateMat.emissiveIntensity = traj.placed ? 1.05 + contact * 0.7 : 0.45;
 
     // Update predicted action-chunk arc
     const arcArr = this.arcGeo.attributes.position.array;

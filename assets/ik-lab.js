@@ -1,4 +1,4 @@
-import { ArmWorld, CUBE, GRIP_OFFSET, clamp, distance } from './ik-arm.js';
+import { ArmWorld, BASE_Y, LINKS, CUBE, GRIP_OFFSET, clamp, distance } from './ik-arm.js';
 import { ArmView } from './ik-view.js';
 
 export function initArmLab({ motionAllowed, playSound }) {
@@ -10,7 +10,7 @@ export function initArmLab({ motionAllowed, playSound }) {
   const tip = byId('labTip'), claw = byId('labClaw'), reach = byId('labReach');
   const world = new ArmWorld();
   let view, frame = 0, previous = 0, carryTime = 0;
-  let lastHUD = 0, lastServo = 0, lastLatch = 0, lastHeld = null, lastDemo = false;
+  let lastHUD = 0, lastServo = 0, lastHeld = null, lastDemo = false;
   let placing = false, pointer = null, dropAt = null, selectedCube = -1;
   const timestep = 1 / 120;
 
@@ -31,10 +31,7 @@ export function initArmLab({ motionAllowed, playSound }) {
   }
 
   function events(time) {
-    if (lastLatch !== world.latches) {
-      playSound('latch', 0);
-      lastLatch = world.latches;
-    }
+    if (world.held && lastHeld !== world.held) playSound('latch', 0);
     if (!world.demo && lastHeld !== world.held && !world.message.startsWith('Stack complete')) {
       world.message = world.held ? 'Carrying cube ' + (world.held.id + 1) + '.' : 'Cube released.';
       controls();
@@ -68,12 +65,43 @@ export function initArmLab({ motionAllowed, playSound }) {
     previous = time;
     while (carryTime >= timestep) { advance(timestep, false); carryTime -= timestep; }
     events(time);
-    view.draw(world, placing);
+    paint();
     if (time - lastHUD >= 75) { telemetry(); lastHUD = time; }
     const moving = world.demo || world.speed > .008 ||
       world.cubes.some(c => c !== world.held && (Math.abs(c.vy) > .1 || Math.abs(c.vx) > .1));
     if (moving) frame = requestAnimationFrame(animate);
     else { previous = carryTime = 0; telemetry(); }
+  }
+
+  function paint() {
+    view.draw(world, placing);
+    if (world.demo || !view.scale) return;
+    const ctx = view.ctx;
+    ctx.save();
+    if (!world.inRange && !placing) {
+      view.transform(ctx);
+      ctx.beginPath();
+      ctx.arc(0, BASE_Y, LINKS.reduce((a,b) => a+b, 0), 0, Math.PI);
+      ctx.lineWidth = 2 / view.scale;
+      ctx.strokeStyle = '#ffc378';
+      ctx.stroke();
+    }
+    const action = placing ? 'Tap · bumper' : world.held ? 'Tap · release' :
+      world.locked ? 'Tap · open' : world.inRange ? 'Tap · grip' : 'Out of reach';
+    ctx.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);
+    ctx.font = 'bold 12px sans-serif';
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'center';
+    const half = ctx.measureText(action).width / 2 + 9;
+    const point = placing ? world.target : world.tip;
+    const x = clamp(view.width / 2 + point.x * view.scale, half + 4, view.width - half - 4);
+    const y = view.floor - point.y * view.scale;
+    const labelY = y > 54 ? y - 38 : y + 38;
+    ctx.fillStyle = '#11151deb';
+    ctx.fillRect(x-half, labelY-11, 2*half, 22);
+    ctx.fillStyle = world.held && !placing ? '#99ffe0' : '#ffd89f';
+    ctx.fillText(action, x, labelY);
+    ctx.restore();
   }
 
   function refresh() {
@@ -85,7 +113,7 @@ export function initArmLab({ motionAllowed, playSound }) {
       advance(timestep, true);
       for (let i = 0; i < 170; i++) world.fall(timestep);
       events(performance.now());
-      view.draw(world, placing);
+      paint();
       telemetry();
     }
   }
@@ -93,7 +121,7 @@ export function initArmLab({ motionAllowed, playSound }) {
   function size() {
     if (!active || !view) return;
     view.resize();
-    view.draw(world, placing);
+    paint();
     refresh();
   }
   const observer = new ResizeObserver(size);
@@ -151,7 +179,8 @@ export function initArmLab({ motionAllowed, playSound }) {
       world.message = 'Moving to the drop point.';
     } else {
       world.toggleGrip(cube);
-      world.message = world.pending ? 'Moving to the cube.' : '';
+      world.message = world.pending ? 'Moving to the cube.' :
+        world.locked ? 'Empty grip. Tap to reopen, then tap a cube or use C and Space.' : '';
     }
     controls(); refresh();
   }
@@ -224,7 +253,7 @@ export function initArmLab({ motionAllowed, playSound }) {
   });
   byId('labReset').addEventListener('click', () => {
     world.reset(); placing = false; dropAt = pointer = lastHeld = null;
-    lastLatch = 0; lastDemo = false; selectedCube = -1;
+    lastDemo = false; selectedCube = -1;
     world.message = 'Playground reset.';
     controls(); telemetry(); refresh();
     canvas.focus({ preventScroll: true });

@@ -148,3 +148,10 @@ footer a {font-size:.85rem;color:var(--muted)}
   .samples button {font-size:.68rem}
   .actions .back {padding-inline:8px}
 }
+
+.sky-scale {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:.84rem}
+.sky-label {display:flex;align-items:center;gap:5px}
+.sky-label .swatch {width:1rem;height:1rem;flex:none}
+.scale-track {position:relative;flex:0 0 100%;height:4px;margin:12px 0 20px;background:var(--muted);border-radius:3px}
+.scale-track b {position:absolute;top:50%;transform:translate(-50%,-50%);background:var(--mint);color:var(--ink);padding:3px 8px;border-radius:50%}
+.insight .swap {margin-top:8px;padding:7px 12px;font-size:.85rem}

@@ -11,7 +11,7 @@ import {
   explainXrayByDepth,
 } from './xray-engine.js';
 import { RagVector3DViewer } from './rag3d.js';
-import { awardPassportBadge } from '../assets/passport-store.js';
+import { awardPassportBadge } from '../assets/passport-store.js?v=earned1';
 
 const DEPTH_KEY = 'billyloops.depth.v1';
 const $ = (id) => document.getElementById(id);
@@ -261,6 +261,31 @@ function updateRagLab() {
     })
     .join('');
 
+  const ready = $('ragQuestionInput').value.trim() && $('ragNotesInput').value.trim();
+  const hits = $('ragChunkList').querySelectorAll('.is-hit');
+  $('sourceCheck').textContent = ready && hits.length
+    ? 'Open a match. Which words support the answer? Similarity alone is not proof.'
+    : 'No matching passage to check. Try a different question or source.';
+  if (ready) hits.forEach(article => {
+    const inspect = document.createElement('button');
+    inspect.type = 'button';
+    inspect.className = 'px-mini-btn';
+    inspect.textContent = 'Check this passage';
+    inspect.setAttribute('aria-pressed', 'false');
+    inspect.addEventListener('click', () => {
+      hits.forEach(hit => {
+        const button = hit.querySelector('button');
+        button.setAttribute('aria-pressed', String(hit === article));
+        button.textContent = hit === article ? '✓ Selected for review' : 'Check this passage';
+      });
+      $('sourceCheck').textContent = article.querySelector('span').textContent.split(' · ')[0] +
+        ' selected. Compare its dates, amounts and conditions with the answer. What is missing?';
+      noteExperiment(true);
+      awardPassportBadge('prompt-xray-master');
+      setFamilyPick($('ragGroundedBox').closest('.px-card'), 'retrieval');
+    });
+    article.append(inspect);
+  });
   if (ragViewer) {
     ragViewer.updateRetrievalState(result);
   }
@@ -268,10 +293,10 @@ function updateRagLab() {
 }
 
 function playRetrieval() {
-  const matched = updateRagLab();
+  updateRagLab();
   const ready = $('ragQuestionInput').value.trim() && $('ragNotesInput').value.trim();
-  if (ready) noteExperiment(matched);
-  setFamilyPick($('ragGroundedBox').closest('.px-card'), ready && matched ? 'retrieval' : null);
+  if (ready) noteExperiment();
+  setFamilyPick($('ragGroundedBox').closest('.px-card'), null);
 }
 
 function switchMode(mode) {
@@ -287,7 +312,6 @@ function switchMode(mode) {
 
   renderLensBanner();
   if (currentMode === 'rag') {
-    awardPassportBadge('prompt-xray-master');
     ensureRagViewer();
     updateRagLab();
   } else {

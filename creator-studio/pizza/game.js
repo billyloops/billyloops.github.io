@@ -243,6 +243,7 @@ function startRun(kind){
  guide('wave',!s.assisted&&s.air?intro[s.design.hazard]:heading+(s.assisted?'Tap Jump once for each gap.':'Tap Jump when the marker hits green.'));
  panel('<div class="meter-title"><b id="hint"></b><span id="distance"></span></div>'+
   '<div class="track" aria-hidden="true"><div id="zone"></div><i id="marker"></i></div>'+
+  '<div id="lastJump" hidden role="status"><span></span><div aria-hidden="true"><i></i><b></b></div></div>'+
   button('jump','Jump','jump')+'<div class="under">'+button('assist','Jump assist','check','link')+
   (creator?(shared?button('fork','Remix course','wand','link'):button('edit','Edit game','wand','link')):'<span class="key"><kbd>Space</kbd> to jump</span>')+'</div>'+
   (s.physics?.blocked?button('repair','Tune jump','wand','link tune'):''));
@@ -305,6 +306,10 @@ function jump(e){
  const ok=creator?outcome==='land':canJump(pos,s.misses,s.assisted);
  if(touch&&!assistOn())$('#marker').style.left=touch.pos*100+'%';
  if(creator)$('.view').classList.add('in-flight');
+ // Freeze the actual takeoff window. The live meter may move with the wind.
+ const receipt=$('#lastJump')
+ receipt.hidden=true
+ s.takeoff={pos,center:s.air?.center??.5,radius:s.air?.radius??(creator?s.physics.window/100:.26)}
  s.flight={f:0,ok,fail,hit:outcome==='gate'};sound(ok?'jump':'miss');
  $('#hint').textContent=ok?'In the air…':s.flight.hit?'Gate ahead…':fail==='wind'?'Blown back…':fail==='drone'?'Drone ahead…':fail==='lift'?'Lift missed…':'Short jump…';
  $('[data-do="jump"]').setAttribute('aria-disabled','true');
@@ -320,6 +325,14 @@ function land(){
  if(s.kind==='recheck'){finish();return;}
  if(!ok){
    misses++;s.misses++;
+   const {pos,center,radius}=s.takeoff
+   const receipt=$('#lastJump')
+   receipt.hidden=false
+   receipt.querySelector('span').textContent='Last jump · '+(pos<center?'left':'right')+' of the target'
+   const target=receipt.querySelector('i')
+   target.style.left=(center-radius)*100+'%'
+   target.style.width=radius*200+'%'
+   receipt.querySelector('b').style.left=pos*100+'%'
    guide('think',s.misses>=2?'I’ll steady the next jump. Tap when you’re ready!':recovery[fail]||'A bit short! Tap when the white marker crosses the green stripes.');
    ready();return;
  }

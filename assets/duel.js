@@ -17,6 +17,7 @@ const template = `
         <span><b data-d="ai">0</b> AI</span>
       </div>
       <canvas width="1000" height="420" aria-hidden="true"></canvas>
+      <div class="duel-key">Top · You &nbsp; / &nbsp; Bottom · Scanner</div>
       <ol data-d="trail" class="duel-trail" aria-label="Moves in order"></ol>
       <div data-d="controls" class="duel-controls">
         ${button('left','← Left <kbd>A</kbd>')}${button('right','<kbd>D</kbd> Right →')}
@@ -103,10 +104,10 @@ export function mount(root,api) {
     set('you',human);set('ai',n-human);
     set('round',play?(done?'Final score':'Round '+(n+1)+' / '+ROUNDS):prefix+' '+n+' / '+moves.length);
     el('trail').innerHTML=Array.from({length:ROUNDS},(_,i)=>{
-      const m=moves[i];
-      const label=m?side(m.pick)+(m.escaped?', you scored':', AI scored'):'unplayed';
+      const m=i<n?moves[i]:null;
+      const label=m?'you '+side(m.pick)+', scanner '+side(m.guess)+(m.escaped?', you scored':', AI scored'):'unplayed';
       return '<li aria-label="Round '+(i+1)+', '+label+'" class="'+(m?(m.escaped?'escape':'caught'):'')+
-        '"'+(i===n-1?' aria-current="step"':'')+'>'+(m?m.pick:'·')+'</li>';
+        '"'+(i===n-1?' aria-current="step"':'')+'>'+(m?'<span>'+m.pick+'</span><small>'+m.guess+'</small>':'·')+'</li>';
     }).join('');
     paint(move,animate);
     if(play){

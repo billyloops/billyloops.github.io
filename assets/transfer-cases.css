@@ -1,0 +1,39 @@
+.extra-case {
+  margin-block:16px;
+  color:#e7f5ff;
+  background:#0b2935;
+  border:1px solid #3c797e;
+  border-radius:15px;
+  padding:0 16px;
+}
+.extra-case summary {
+  cursor:pointer;
+  color:#86f2d9;
+  font-weight:700;
+  padding-block:14px;
+  line-height:1.45;
+}
+.extra-case summary:focus-visible,
+.extra-case button:focus-visible {outline:3px solid #ffdc84;outline-offset:3px}
+#extraCase {padding-bottom:16px}
+#extraCase .evidence-heading {display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;color:#a7c8db;font-size:.87rem}
+#extraCase p {margin:8px 0;line-height:1.45}
+#extraCase button {
+  display:block;
+  width:100%;
+  min-height:46px;
+  border:1px solid #476581;
+  border-radius:12px;
+  padding:12px;
+  margin-top:8px;
+  line-height:1.4;
+  background:#132438;
+  text-align:left;
+  font-size:1rem;
+}
+#extraCase button:hover {border-color:#9ae4ff;background:#173250}
+#extraCase .evidence-feedback:not(:empty) {border-top:1px solid #50818d;margin-top:12px;padding-top:12px;line-height:1.48;scroll-margin:12px}
+#extraCase .evidence-feedback strong, #extraCase .evidence-feedback span {display:block;margin-bottom:4px}
+#extraCase .evidence-feedback strong {color:#93ecf9}
+#extraCase .evidence-feedback[data-state=hint] strong {color:#ffdf9a}
+#extraCase .evidence-feedback[data-state=correct] strong {color:#82f4cc}

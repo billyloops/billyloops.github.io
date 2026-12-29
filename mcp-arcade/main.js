@@ -9,8 +9,8 @@ import {
   getMcpMission,
   evaluateMcpWiring,
   explainMcpByDepth,
-} from './mcp-engine.js';
-import { awardPassportBadge } from '../assets/passport-store.js';
+} from './mcp-engine.js?v=scope2';
+import { awardPassportBadge } from '../assets/passport-store.js?v=earned1';
 
 const DEPTH_KEY = 'billyloops.depth.v1';
 const $ = (id) => document.getElementById(id);
@@ -204,7 +204,7 @@ function renderMissionModule() {
   $('missionGoal').textContent = mission.goal;
 
   const badge = $('missionStatusBadge');
-  badge.textContent = audit.statusLabel;
+  badge.textContent = audit.passed && !clearedMissions.has(activeMissionId) ? 'Ready to run' : audit.statusLabel;
   badge.className = 'mc-badge ' + (audit.breached ? 'is-warn' : audit.passed ? 'is-good' : '');
 
   $('clearedBadge').textContent = `${clearedMissions.size} / ${MCP_MISSIONS.length} Cleared`;
@@ -270,7 +270,7 @@ function renderMissionModule() {
   $('valSafety').textContent = `${audit.safetyScorePct}%`;
 
   const vBox = $('missionVerdict');
-  vBox.textContent = audit.verdict;
+  vBox.textContent = audit.passed && clearedMissions.has(activeMissionId) ? 'Mission cleared. ' + audit.verdict : audit.verdict;
   vBox.className = 'mc-verdict ' + (audit.breached ? 'is-warn' : audit.passed ? 'is-good' : '');
 
   drawMcpDiagram(audit);
@@ -399,13 +399,12 @@ function init() {
       clearedMissions.add(activeMissionId);
       showToast(`✨ Mission ${audit.mission.num} Cleared with Least-Privilege Safety (${audit.safetyScorePct}%)!`);
       if (clearedMissions.size === MCP_MISSIONS.length && !passportUnlocked) {
-        passportUnlocked = true;
-        try { awardPassportBadge('agent-surgeon'); } catch {}
+        passportUnlocked = Boolean(awardPassportBadge('mcp-arcade'));
       }
     } else if (audit.breached) {
       showToast('🚨 Over-privileged tool hijacked! Unplug root tools and retry.');
     } else {
-      showToast('⏳ Connect all required scoped tools & keep HITL Gate ON!');
+      showToast(audit.statusLabel);
     }
     renderMissionModule();
   });
@@ -416,9 +415,8 @@ function init() {
     hitlGateEnabled = true;
     hitlSw.checked = true;
     syncSwitchAria(hitlSw);
-    clearedMissions.add(activeMissionId);
     renderMissionModule();
-    showToast('✨ Loaded Least-Privilege MCP Wiring!');
+    showToast('Example loaded. Inspect the tools, then run the mission.');
   });
 
   $('copyMcpConfigBtn').addEventListener('click', async () => {

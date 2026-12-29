@@ -66,7 +66,7 @@
         <span class="ar-eyebrow">Community Taste-Test &amp; Daily News Engine</span>
         <h1>Blind Frontier Model Arena</h1>
         <p class="ar-sub">
-          Read two real AI answers side-by-side <strong>without knowing which lab wrote them</strong>. Pick the winner to unlock model names, latency, token cost, and your personal taste-test card.
+          Read two example answers side-by-side <strong>without knowing which lab wrote them</strong>. Pick the winner to unlock model names, latency, token cost, and your personal taste-test card.
         </p>
       </div>
 
@@ -100,7 +100,7 @@
           </div>
           <pre id="responseA" class="ar-response"></pre>
           <div id="priorBarA" class="ar-prior-wrap" hidden>
-            <div class="ar-prior-top"><span>Baseline Community Split</span><strong id="priorPctA">50%</strong></div>
+            <div class="ar-prior-top"><span>Illustrative split</span><strong id="priorPctA">50%</strong></div>
             <div class="ar-bar-track"><div id="priorFillA" class="ar-bar-fill"></div></div>
           </div>
         </article>
@@ -112,12 +112,14 @@
           </div>
           <pre id="responseB" class="ar-response"></pre>
           <div id="priorBarB" class="ar-prior-wrap" hidden>
-            <div class="ar-prior-top"><span>Baseline Community Split</span><strong id="priorPctB">50%</strong></div>
+            <div class="ar-prior-top"><span>Illustrative split</span><strong id="priorPctB">50%</strong></div>
             <div class="ar-bar-track"><div id="priorFillB" class="ar-bar-fill"></div></div>
           </div>
         </article>
       </div>
 
+      <p id="reasonPrompt" class="ar-status-note">Which answer would you use? Think of one reason before voting.</p>
+      <button type="button" id="compareSplit" class="ar-mini-btn" aria-expanded="false" aria-controls="priorBarA priorBarB" hidden>Compare sample votes</button>
       <div class="ar-vote-bar">
         <button id="voteABtn" type="button" class="ar-vote-btn primary">👈 Model A Wins</button>
         <button id="voteTieBtn" type="button" class="ar-vote-btn">🤝 Too Close / Tie</button>
@@ -163,6 +165,6 @@
   </main>
 
   <div id="arToast" class="ar-toast" role="status" aria-live="polite" hidden></div>
-  <script type="module" src="./main.js?v=stats34"></script>
+  <script type="module" src="./main.js?v=feel1"></script>
 </body>
 </html>

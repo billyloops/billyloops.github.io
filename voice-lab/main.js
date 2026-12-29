@@ -13,7 +13,7 @@ import {
   explainVoiceByDepth,
 } from './voice-engine.js';
 import { VoiceForensicsSynth } from './audio-synth.js';
-import { awardPassportBadge } from '../assets/passport-store.js';
+import { awardPassportBadge } from '../assets/passport-store.js?v=earned1';
 
 const DEPTH_KEY = 'billyloops.depth.v1';
 const $ = (id) => document.getElementById(id);
@@ -299,9 +299,12 @@ function renderForensicsModule() {
     btn.textContent = `Case ${item.num}${mark}`;
     btn.setAttribute('aria-pressed', String(item.id === activeCaseId));
     btn.addEventListener('click', () => {
+      $('callbackAdvice').textContent = '';
+      $('playSigBtn').textContent = '🔊 Play Acoustic Signature';
       activeCaseId = item.id;
       synth.stop();
       renderForensicsModule();
+      pills.querySelector('[aria-pressed="true"]').focus({preventScroll:true});
     });
     pills.append(btn);
   });
@@ -337,14 +340,15 @@ function renderForensicsModule() {
 function handleGuess(guessIsClone) {
   const res = evaluateForensicsVerdict(activeCaseId, guessIsClone);
   verdicts[activeCaseId] = res;
-  synth.playVerdictChime(res.correct);
+  synth.stop();
+  $('playSigBtn').textContent = '🔊 Play Acoustic Signature';
+  $('callbackAdvice').textContent = 'For an unexpected request, hang up and call a number you already trust.';
   renderForensicsModule();
 
   const score = scoreForensicsSession(verdicts);
   if (score.mastered && !passportAwarded) {
-    passportAwarded = true;
-    showToast('🛡️ Voice Forensics Mastered! Passport badge unlocked!');
-    try { awardPassportBadge('scam-shield'); } catch {}
+    passportAwarded = Boolean(awardPassportBadge('voice-lab'));
+    showToast('All four calls reviewed. ' + (passportAwarded ? 'Passport stamp saved.' : 'Stamp could not be saved.'));
   }
 }
 
@@ -486,6 +490,11 @@ function init() {
     showToast('⚡ Loaded 3-Second Voicemail Scam Profile!');
   });
 
+  $('verifyCallBtn').addEventListener('click', () => {
+    synth.stop();
+    $('playSigBtn').textContent = '🔊 Play Acoustic Signature';
+    $('callbackAdvice').textContent = 'Good call. Hang up and use a saved number to verify the request before acting. There is no need to guess.';
+  });
   $('playSigBtn').addEventListener('click', () => {
     const c = getForensicsCase(activeCaseId);
     $('playSigBtn').textContent = '🔊 Playing Acoustic Signature…';

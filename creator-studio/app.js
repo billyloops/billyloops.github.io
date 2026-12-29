@@ -27,7 +27,7 @@ presets.forEach((p,i)=>{
 })
 function describe(a){return a.goal+(a.goal===1?' star':' stars')+' · Asteroids '+(a.rocks?'on':'off')+' · '+speeds[a.speed]}
 const l=$('live').getContext('2d'),craft=['bot','ship','alien'],maps=['','mars','aurora']
-const powers=['Fly without a power-up. Every hit costs one heart.','Your shield absorbs the first hit. Then dodge!','The magnet pulls nearby stars toward you.','Boost makes you fly 50% faster. Rocks stay at their usual speed.']
+const powers=['Fly without a power-up. Every hit costs one heart.','Your shield absorbs the first hit. Then dodge!','The pink ring shows your magnet’s reach. Stars inside it slide toward you.','Boost makes you fly 50% faster. Rocks stay at their usual speed.']
 const powerIcon=['M4 12a8 8 0 1 0 16 0a8 8 0 1 0-16 0M6 18L18 6','M12 2L3 5v6q0 6 9 11q9-5 9-11V5z','M3 4h6v9a3 3 0 0 0 6 0V4h6v9a9 9 0 0 1-18 0zM3 8h6m6 0h6','M14 2L4 14h7l-1 8 10-13h-7z']
 for(const [key,list] of Object.entries(choices)){
  const row=document.createElement('div');row.id=key;row.className='group';row.setAttribute('role','group');row.setAttribute('aria-label',key==='power'?'Power-up':key)
@@ -83,18 +83,28 @@ function robot(ctx,x,y,size,t,dx,dy){
  ctx.fillRect(x+Math.cos(a)*v-Math.sin(a)*w-4,y+Math.sin(a)*v+Math.cos(a)*w-4,Math.ceil((17-i)*size/82),Math.ceil((17-i)*size/82))}
  ctx.globalAlpha=1;sprite(ctx,craft[r.pilot],x,y,size)
 }
+// Replay the same three offsets in the rule preview. Use the gameplay pull radius.
+function previewStar(index, time, x, y) {
+ const star={x:x+[81,153,60][index],y:y+[-28,0,33][index]}
+ if(r.power===2){
+   const origin={...star}
+   pull(star,{x,y},motion?.12:Math.min(.26,(time%1.6)*.33))
+   if(star.x!==origin.x){
+     l.save();l.strokeStyle='#ffd0ff';l.lineWidth=2;l.setLineDash([3,4])
+     l.beginPath();l.moveTo(origin.x,origin.y);l.lineTo(star.x,star.y);l.stroke();l.restore()
+   }
+ }
+ sprite(l,'star',star.x,star.y,26)
+}
 function lab(t){
  l.clearRect(0,0,400,140)
  let time=motion?0:t,phase=time*(r.power===3?2.25:1.5),x=170+Math.sin(phase)*24,y=72+Math.cos(phase)*12
  let rate=[.55,.95,1.55][r.speed]
  for(let i=0;i<Math.min(3,r.goal);i++){
- let q=(time*rate*.45+i/3)%1
- let sx=372-105*q,sy=35+i*36+Math.sin(q*6)*9
- if(r.power===2){sx+=(x-sx)*q;sy+=(y-sy)*q}
- sprite(l,'star',sx,sy,26)
+ previewStar(i,time,x,y)
  }
  if(r.rocks)for(let i=0;i<r.speed+2;i++)sprite(l,'rock',47+99*i,68+Math.sin(time*rate*2+3*i)*48,27,time*.45)
- if(r.power===1||r.power===2){l.strokeStyle=r.power===1?'#66fcff':'#fe89ff';l.beginPath();l.arc(x,y,r.power===1?38:37+(time%1)*22,0,7);l.lineWidth=2;l.stroke()}
+ if(r.power===1||r.power===2){l.strokeStyle=r.power===1?'#66fcff':'#fe89ff';l.beginPath();l.arc(x,y,r.power===1?38:100,0,7);l.lineWidth=2;l.stroke()}
  if(r.power===3){l.fillStyle='#72faff';for(let i=0;i<4;i++)l.fillRect(x-60-i*9,y-14+i*10,36,3)}
  robot(l,x,y,64,time,1,-.25)
 }
@@ -176,7 +186,8 @@ window.onkeydown=e=>{
 }
 window.onkeyup=e=>keys.delete(e.key.toLowerCase())
 function burst(o,col){
- for(let i=0;i<(motion?3:14);i++){let a=i*2.4;fx.push({x:o.x,y:o.y,dx:Math.sin(a)*85,dy:Math.cos(a)*85,time:.35,col})}
+ if(motion)return
+ for(let i=0;i<14;i++){let a=i*2.4;fx.push({x:o.x,y:o.y,dx:Math.sin(a)*85,dy:Math.cos(a)*85,time:.35,col})}
 }
 function tick(dt){
  elapsed+=dt;immune=Math.max(0,immune-dt)
@@ -203,11 +214,19 @@ function tick(dt){
 }
 function render(){
  c.clearRect(0,0,400,400)
- for(let o of items)sprite(c,o.type,o.x,o.y,o.type==='star'?31+2*Math.sin(clock*4+o.phase):37,o.type==='rock'&&!motion?clock*.45+o.phase:0)
- if(r.power===2){c.strokeStyle='#fe8dff88';c.beginPath();c.arc(player.x,player.y,99,0,7);c.stroke()}
+ for(let o of items)sprite(c,o.type,o.x,o.y,o.type==='star'?31+(motion?0:2*Math.sin(clock*4+o.phase)):37,o.type==='rock'&&!motion?clock*.45+o.phase:0)
+ if(r.power===2){
+  c.save()
+  c.strokeStyle='#fe8dffb3';c.lineWidth=1.5;c.beginPath();c.arc(player.x,player.y,100,0,7);c.stroke()
+  c.setLineDash([3,5])
+  for(const star of items)if(star.type==='star'&&dist(star,player)<100){
+   c.beginPath();c.moveTo(star.x,star.y);c.lineTo(player.x,player.y);c.stroke()
+  }
+  c.restore()
+ }
  if(r.power===3){c.fillStyle='#67f4ff';for(let i=0;i<3;i++)c.fillRect(player.x-34-i*5,player.y-7+7*i,20,2)}
  if(immune||shield){c.strokeStyle='#63efff';c.lineWidth=2;c.beginPath();c.arc(player.x,player.y,26,0,7);c.stroke()}
- robot(c,player.x,player.y,46,clock,player.dx,player.dy)
+ robot(c,player.x,player.y,46,motion?0:clock,player.dx,player.dy)
  if(immune&&!motion&&Math.sin(clock*19)>0){c.fillStyle='#64ffff55';c.beginPath();c.arc(player.x,player.y,26,0,7);c.fill()}
  if(mode==='ready'){c.fillStyle='#091333e6';c.beginPath();c.roundRect(103,342,194,40,18);c.fill();c.fillStyle='white';c.textAlign='center';c.font='bold 17px Inter, sans-serif';c.fillText('Tap or drag to fly',200,368)}
  for(let f of fx){c.fillStyle=f.col;c.fillRect(f.x,f.y,4,4)}

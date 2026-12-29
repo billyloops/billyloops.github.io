@@ -1,5 +1,5 @@
 /**
- * Latent Odyssey 3D — Deterministic 3D Embedding Vector Math, Vector Arithmetic & SLERP Engine
+ * Latent Odyssey 3D — Deterministic 3D Embedding Vector Math, Vector Arithmetic & Blend Engine
  *
  * Pure ES module with zero DOM dependencies so it runs identically in 3D WebGL and Node tests.
  * Maps a 3D latent vector v = (biome, structure, gravity) ∈ [-1, 1]^3 into:
@@ -63,25 +63,25 @@ export const LATENT_MISSIONS = [
   {
     id: 'slerp-voyage',
     num: '03',
-    title: 'SLERP Polarity Blend',
-    tag: 'SLERP Interpolation',
+    title: 'Polarity Blend',
+    tag: 'Smooth interpolation',
     briefing:
       'Explore the exact balanced midpoint between an Arctic Crystal Temple (-0.8, +0.8, -0.6) and a Cyberpunk Megacity (+0.8, +0.8, +0.6). Hit 94%+ resonance at the golden hybrid equilibrium!',
     start: { biome: -0.85, structure: 0.8, gravity: -0.65 },
-    target: { biome: 0.0, structure: 0.82, gravity: 0.0 },
-    equation: 'SLERP(Arctic Temple, Cyberpunk Megacity, t = 0.50) = Twilight Equilibrium',
+    target: { biome: 0.0, structure: 0.80, gravity: 0.0 },
+    equation: 'Blend(Arctic Temple, Cyberpunk Megacity, t = 0.50) = Twilight Equilibrium',
     depthExplain: {
       curious: {
         badge: '🌱 Everyday Lens · Smoothly Blending Two Worlds Without Muddy Colors',
-        body: 'When AI blends two photos or songs, it travels along a curved arc through the map so every halfway stop still looks vivid and realistic instead of washing out into gray mush!',
+        body: 'The two worlds have equal crystal order. Their opposite colors and gravity meet in the middle, while the order stays the same.',
       },
       power: {
         badge: '🛠️ Heavy User Lens · Keyframe Morphing in Generative Video & Audio',
         body: 'Modern video and music models interpolate latent keyframes smoothly along high-density manifolds—giving you seamless scene morphs and adaptive musical transitions.',
       },
       builder: {
-        badge: '⚡ Builder Lens · Spherical Linear Interpolation (SLERP) on Hyperspheres',
-        body: 'High-dimensional Gaussian latents concentrate on a thin hyperspherical shell. SLERP(z_0, z_1, t) = [sin((1−t)Ω)z_0 + sin(tΩ)z_1]/sin(Ω) preserves norm density better than naive linear interpolation.',
+        badge: '⚡ Builder Lens · Eased linear interpolation',
+        body: 'The preview travels in a straight line using smoothstep, s = t²(3 − 2t). Each coordinate changes by s times the gap. Spherical interpolation (SLERP) would trace an arc between directions.',
       },
     },
   },
@@ -106,9 +106,9 @@ export function clampLatent(vec) {
 /**
  * Vector arithmetic helper: `a + scale * (b - a)` or general interpolation.
  */
-export function slerpLatent(a, b, t) {
+export function blendLatent(a, b, t) {
   const k = Math.max(0, Math.min(1, Number(t) || 0));
-  // Smooth cubic Hermite arc preserving latent energy cleanly in 3D
+  // Ease timing along the segment connecting the two vectors
   const s = k * k * (3 - 2 * k);
   return clampLatent({
     biome: a.biome + (b.biome - a.biome) * s,

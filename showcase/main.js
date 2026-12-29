@@ -8,7 +8,7 @@ import {
   filterShowcaseItems,
   pickRandomShowcaseItem,
 } from './catalog.js';
-import { PASSPORT_BADGES, loadPassportState } from '../assets/passport-store.js';
+import { PASSPORT_BADGES, loadPassportState } from '../assets/passport-store.js?v=earned1';
 
 const $ = (id) => document.getElementById(id);
 
@@ -17,13 +17,17 @@ let activeTrackId = '';
 let searchQuery = '';
 
 function syncPassportMeter() {
-  const state = loadPassportState();
-  const earned = PASSPORT_BADGES.filter(({ id }) => state.earned[id]).length;
-  const total = PASSPORT_BADGES.length;
-  $('passportProgress').max = total;
-  $('passportProgress').value = earned;
-  $('passportOut').textContent = `${earned} / ${total}`;
-  $('passportCard').hidden = false;
+  try {
+    const state = loadPassportState();
+    const earned = PASSPORT_BADGES.filter(({ id }) => state.earned[id]).length;
+    const total = PASSPORT_BADGES.length;
+    $('passportProgress').max = total;
+    $('passportProgress').value = earned;
+    $('passportOut').textContent = `${earned} / ${total}`;
+    $('passportCard').hidden = false;
+  } catch {
+    $('passportCard').hidden = true;
+  }
 }
 
 function renderTracks() {
@@ -151,6 +155,8 @@ function renderCatalog() {
 }
 
 function init() {
+  window.addEventListener('pageshow', syncPassportMeter);
+  window.addEventListener('storage', syncPassportMeter);
   renderTracks();
   renderTabs();
   renderCatalog();

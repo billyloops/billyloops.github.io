@@ -979,7 +979,7 @@ presets.forEach((p,i)=>{
 })
 function describe(a){return a.goal+(a.goal===1?' star':' stars')+' · Asteroids '+(a.rocks?'on':'off')+' · '+speeds[a.speed]}
 const l=$('live').getContext('2d'),craft=['bot','ship','alien'],maps=['','mars','aurora']
-const powers=['Fly without a power-up. Every hit costs one heart.','Your shield absorbs the first hit. Then dodge!','The magnet pulls nearby stars toward you.','Boost makes you fly 50% faster. Rocks stay at their usual speed.']
+const powers=['Fly without a power-up. Every hit costs one heart.','Your shield absorbs the first hit. Then dodge!','The pink ring shows your magnet’s reach. Stars inside it slide toward you.','Boost makes you fly 50% faster. Rocks stay at their usual speed.']
 const powerIcon=['M4 12a8 8 0 1 0 16 0a8 8 0 1 0-16 0M6 18L18 6','M12 2L3 5v6q0 6 9 11q9-5 9-11V5z','M3 4h6v9a3 3 0 0 0 6 0V4h6v9a9 9 0 0 1-18 0zM3 8h6m6 0h6','M14 2L4 14h7l-1 8 10-13h-7z']
 for(const [key,list] of Object.entries(choices)){
  const row=document.createElement('div');row.id=key;row.className='group';row.setAttribute('role','group');row.setAttribute('aria-label',key==='power'?'Power-up':key)
@@ -1036,18 +1036,28 @@ function robot(ctx,x,y,size,t,dx,dy){
  ctx.fillRect(x+Math.cos(a)*v-Math.sin(a)*w-4,y+Math.sin(a)*v+Math.cos(a)*w-4,Math.ceil((17-i)*size/82),Math.ceil((17-i)*size/82))}
  ctx.globalAlpha=1;sprite(ctx,craft[r.pilot],x,y,size)
 }
+// Replay the same three offsets in the rule preview. Use the gameplay pull radius.
+function previewStar(index, time, x, y) {
+ const star={x:x+[81,153,60][index],y:y+[-28,0,33][index]}
+ if(r.power===2){
+   const origin={...star}
+   pull(star,{x,y},motion?.12:Math.min(.26,(time%1.6)*.33))
+   if(star.x!==origin.x){
+     l.save();l.strokeStyle='#ffd0ff';l.lineWidth=2;l.setLineDash([3,4])
+     l.beginPath();l.moveTo(origin.x,origin.y);l.lineTo(star.x,star.y);l.stroke();l.restore()
+   }
+ }
+ sprite(l,'star',star.x,star.y,26)
+}
 function lab(t){
  l.clearRect(0,0,400,140)
  let time=motion?0:t,phase=time*(r.power===3?2.25:1.5),x=170+Math.sin(phase)*24,y=72+Math.cos(phase)*12
  let rate=[.55,.95,1.55][r.speed]
  for(let i=0;i<Math.min(3,r.goal);i++){
- let q=(time*rate*.45+i/3)%1
- let sx=372-105*q,sy=35+i*36+Math.sin(q*6)*9
- if(r.power===2){sx+=(x-sx)*q;sy+=(y-sy)*q}
- sprite(l,'star',sx,sy,26)
+ previewStar(i,time,x,y)
  }
  if(r.rocks)for(let i=0;i<r.speed+2;i++)sprite(l,'rock',47+99*i,68+Math.sin(time*rate*2+3*i)*48,27,time*.45)
- if(r.power===1||r.power===2){l.strokeStyle=r.power===1?'#66fcff':'#fe89ff';l.beginPath();l.arc(x,y,r.power===1?38:37+(time%1)*22,0,7);l.lineWidth=2;l.stroke()}
+ if(r.power===1||r.power===2){l.strokeStyle=r.power===1?'#66fcff':'#fe89ff';l.beginPath();l.arc(x,y,r.power===1?38:100,0,7);l.lineWidth=2;l.stroke()}
  if(r.power===3){l.fillStyle='#72faff';for(let i=0;i<4;i++)l.fillRect(x-60-i*9,y-14+i*10,36,3)}
  robot(l,x,y,64,time,1,-.25)
 }
@@ -1134,7 +1144,8 @@ window.onkeydown=e=>{
 }
 window.onkeyup=e=>{keys.delete(e.key.toLowerCase())}
 function burst(o,col){
- for(let i=0;i<(motion?3:14);i++){let a=i*2.4;fx.push({x:o.x,y:o.y,dx:Math.sin(a)*85,dy:Math.cos(a)*85,time:.35,col})}
+ if(motion)return
+ for(let i=0;i<14;i++){let a=i*2.4;fx.push({x:o.x,y:o.y,dx:Math.sin(a)*85,dy:Math.cos(a)*85,time:.35,col})}
 }
 function tick(dt){
  elapsed+=dt;immune=Math.max(0,immune-dt)
@@ -1161,11 +1172,19 @@ function tick(dt){
 }
 function render(){
  c.clearRect(0,0,400,400)
- for(let o of items)sprite(c,o.type,o.x,o.y,o.type==='star'?31+2*Math.sin(clock*4+o.phase):37,o.type==='rock'&&!motion?clock*.45+o.phase:0)
- if(r.power===2){c.strokeStyle='#fe8dff88';c.beginPath();c.arc(player.x,player.y,99,0,7);c.stroke()}
+ for(let o of items)sprite(c,o.type,o.x,o.y,o.type==='star'?31+(motion?0:2*Math.sin(clock*4+o.phase)):37,o.type==='rock'&&!motion?clock*.45+o.phase:0)
+ if(r.power===2){
+  c.save()
+  c.strokeStyle='#fe8dffb3';c.lineWidth=1.5;c.beginPath();c.arc(player.x,player.y,100,0,7);c.stroke()
+  c.setLineDash([3,5])
+  for(const star of items)if(star.type==='star'&&dist(star,player)<100){
+   c.beginPath();c.moveTo(star.x,star.y);c.lineTo(player.x,player.y);c.stroke()
+  }
+  c.restore()
+ }
  if(r.power===3){c.fillStyle='#67f4ff';for(let i=0;i<3;i++)c.fillRect(player.x-34-i*5,player.y-7+7*i,20,2)}
  if(immune||shield){c.strokeStyle='#63efff';c.lineWidth=2;c.beginPath();c.arc(player.x,player.y,26,0,7);c.stroke()}
- robot(c,player.x,player.y,46,clock,player.dx,player.dy)
+ robot(c,player.x,player.y,46,motion?0:clock,player.dx,player.dy)
  if(immune&&!motion&&Math.sin(clock*19)>0){c.fillStyle='#64ffff55';c.beginPath();c.arc(player.x,player.y,26,0,7);c.fill()}
  if(mode==='ready'){c.fillStyle='#091333e6';c.beginPath();c.roundRect(103,342,194,40,18);c.fill();c.fillStyle='white';c.textAlign='center';c.font='bold 17px Inter, sans-serif';c.fillText('Tap or drag to fly',200,368)}
  for(let f of fx){c.fillStyle=f.col;c.fillRect(f.x,f.y,4,4)}
@@ -1300,7 +1319,7 @@ function updateDive(change={},typed=false,error=''){
  $('dive').disabled=$('keepDive').disabled=!!error
  if(quest==='reef')$('dive').disabled=!checklist($('reefRules'),quest,d)||!!error
  for(let [key,id] of [['color','hulls'],['flow','flows']])[...$(id).children].forEach((b,i)=>b.setAttribute('aria-pressed',i===d[key]))
- if(old.flow!==d.flow)guide(1,d.flow?'The current pushes sideways. Aim a little against the flow.':'Calm water lets your sub stay still when you lift your finger.')
+ if(old.flow!==d.flow)guide(1,d.flow?'The blue arrow shows which way the water pushes. Steer against it.':'Calm water lets your sub stay still when you lift your finger.')
  else if(old.jelly!==d.jelly)guide(1,d.jelly?'Touching a jellyfish costs one heart.':'No jellyfish! Practice collecting pearls and returning home.')
  else if(old.goal!==d.goal)guide(1,'After '+d.goal+(d.goal===1?' pearl':' pearls')+', head back to the orange buoy.')
  else if(old.color!==d.color)guide(0,'New paint, same speed! Change the current to see how it affects steering.')
@@ -1344,7 +1363,7 @@ function beginDive(){
  seaHud();moveJellies();drawSea()
 }
 function seaHud(){
- $('pearls').textContent='Pearls '+sea.held+' / '+diveRules.goal
+ $('pearls').textContent=sea.loot.length?'Pearls '+sea.held+' / '+diveRules.goal:'Return to buoy'
  $('hearts').textContent='♥'.repeat(sea.hp)+'♡'.repeat(3-sea.hp)
  $('hearts').setAttribute('aria-label',sea.hp+' hearts left')
 }
@@ -1400,7 +1419,7 @@ function reefFrame(dt){
  if(reefKeys.size){s.tx=s.x+60*(key('Right')-key('Left'));s.ty=s.y+60*(key('Down')-key('Up'))}
  const dx=s.tx-s.x,dy=s.ty-s.y,f=Math.min(1,dt*(reefKeys.size?180:290)/Math.max(.1,Math.hypot(dx,dy)))
  if(Math.abs(dx)>2)s.dir=Math.sign(dx)
- const flow=diveRules.flow*34*Math.sin(1.65*s.t)*dt
+ const flow=currentSpeed(s.t)*dt
  s.x=clamp(s.x+dx*f+flow,21,379);s.y=clamp(s.y+dy*f,68,380)
  if(reefKeys.size){s.tx=s.x;s.ty=s.y}
  else if(finger===null)s.tx=clamp(s.tx+flow,21,379)
@@ -1408,7 +1427,7 @@ function reefFrame(dt){
  for(const q of s.loot.slice())if(dist(s,q)<27){
   s.held++;s.loot.splice(s.loot.indexOf(q),1);sound(640+18*s.held)
   if(s.loot.length<diveRules.goal-s.held)addPearl()
-  seaHud();if(!s.loot.length)guide(2,'All pearls aboard! Return to the orange buoy inside the gold ring.')
+  seaHud();if(!s.loot.length)guide(2,'All pearls aboard! Follow the gold arrow back to the buoy.')
  }
  if(!s.loot.length&&dist(s,{x:200,y:83})<32){drawSea();dock(true);return}
  if(!s.grace&&s.hazards.some(h=>dist(h,s)<27)){
@@ -1417,12 +1436,34 @@ function reefFrame(dt){
  }
  drawSea()
 }
+function currentSpeed(t){return diveRules.flow*34*Math.sin(1.65*t)}
+function navigation(s){
+ // Chevron length tracks the actual current. Never use pearl-like dots for it.
+ const speed=currentSpeed(s.t),length=Math.abs(speed)
+ o.save();o.lineCap='round';o.lineJoin='round'
+ if(!s.loot.length){
+   const angle=Math.atan2(83-s.y,200-s.x)
+   o.translate(s.x,s.y);o.rotate(angle)
+   o.strokeStyle='#ffdb79';o.lineWidth=4
+   o.beginPath();o.moveTo(29,-7);o.lineTo(37,0);o.lineTo(29,7);o.stroke()
+ }else if(length>5){
+   o.strokeStyle='#b8f9ff';o.lineWidth=2;o.globalAlpha=.72
+   o.translate(s.x,s.y<121?s.y+30:s.y-30)
+   o.scale(Math.sign(speed),1)
+   const width=7+length*.23
+   o.beginPath();o.moveTo(-width,0);o.lineTo(width,0)
+   o.moveTo(width-5,-4);o.lineTo(width,0);o.lineTo(width-5,4);o.stroke()
+ }
+ o.restore()
+}
 function drawSea(){
  const s=sea,t=motion?0:s.t
  o.clearRect(0,0,400,400)
  o.globalAlpha=s.loot.length?.56:1;buoy(o,t);o.globalAlpha=1
- if(!motion)for(let i=0;i<18;i++){
- o.strokeStyle='#abffff99';o.beginPath();o.arc(15+i*43%365+7*Math.sin(i+t),400-(i*91+t*(15+i%7))%400,1+i%4,0,7);o.stroke()
+ if(seaMode==='swimming')navigation(s)
+ if(!motion)for(let i=0;i<12;i++){
+ const drift=diveRules.flow*34*(1-Math.cos(1.65*t))/1.65
+ o.strokeStyle='#abffff80';o.beginPath();o.arc((15+i*43%365+drift)%400,400-(i*91+t*(15+i%7))%400,1+i%3,0,7);o.stroke()
  }
  for(const q of s.loot)pearl(o,q.x,q.y,t)
  for(const h of s.hazards)jelly(o,h.x,h.y,t)

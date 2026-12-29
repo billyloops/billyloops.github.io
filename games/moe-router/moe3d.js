@@ -13,6 +13,7 @@ export class MoeSwitchboard3D {
     this.canvas = canvas;
     this.reducedMotion = reducedMotion;
     this.clock = 0;
+    this.autoOrbit = !reducedMotion;
     this.orbitYaw = 0.0;
     this.orbitPitch = 0.42;
     this.orbitDist = 14.5;
@@ -168,6 +169,7 @@ export class MoeSwitchboard3D {
       const dx = e.clientX - this.lastPtr.x;
       const dy = e.clientY - this.lastPtr.y;
       this.lastPtr = { x: e.clientX, y: e.clientY };
+      this.autoOrbit = false;
       this.orbitYaw -= dx * 0.007;
       this.orbitPitch = Math.max(0.12, Math.min(0.95, this.orbitPitch + dy * 0.005));
     });
@@ -191,8 +193,8 @@ export class MoeSwitchboard3D {
   }
 
   renderFrame({ routing, activeTokenIdx, pulseFrac }, dt = 0.016) {
-    this.clock += dt;
-    if (!this.isDragging && !this.reducedMotion) {
+    if (!this.reducedMotion) this.clock += dt;
+    if (this.autoOrbit && !this.isDragging) {
       this.orbitYaw = Math.sin(this.clock * 0.25) * 0.32;
     }
 
@@ -218,7 +220,7 @@ export class MoeSwitchboard3D {
       const t = this.towers[i];
       const load = routing.expertLoads[i] || 0;
       const targetH = Math.max(0.85, 0.85 + load * 0.72);
-      t.height += (targetH - t.height) * Math.min(1, dt * 7);
+      t.height += (targetH - t.height) * (this.reducedMotion ? 1 : Math.min(1, dt * 7));
       t.mesh.scale.y = t.height;
       t.mesh.position.y = t.height * 0.5;
       t.cap.position.y = t.height + 0.55 + Math.sin(this.clock * 3 + i) * 0.1;
@@ -249,7 +251,7 @@ export class MoeSwitchboard3D {
         b.mat.color.copy(beamCol);
         b.line.visible = true;
 
-        const p = Math.max(0, Math.min(1, pulseFrac));
+        const p = this.reducedMotion ? 1 : Math.max(0, Math.min(1, pulseFrac));
         o.orb.position.set(
           origin.x + (tower.x - origin.x) * p,
           origin.y + (tower.height + 0.4 - origin.y) * p + Math.sin(p * Math.PI) * 1.1,

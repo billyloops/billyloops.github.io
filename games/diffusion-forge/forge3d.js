@@ -13,6 +13,7 @@ export class DiffusionForge3D {
     this.canvas = canvas;
     this.reducedMotion = reducedMotion;
     this.clock = 0;
+    this.autoOrbit = !reducedMotion;
     this.orbitYaw = 0.45;
     this.orbitPitch = 0.26;
     this.orbitDist = 11.4;
@@ -151,6 +152,7 @@ export class DiffusionForge3D {
       const dx = e.clientX - this.lastPtr.x;
       const dy = e.clientY - this.lastPtr.y;
       this.lastPtr = { x: e.clientX, y: e.clientY };
+      this.autoOrbit = false;
       this.orbitYaw -= dx * 0.008;
       this.orbitPitch = Math.max(-0.35, Math.min(0.85, this.orbitPitch + dy * 0.006));
     });
@@ -175,8 +177,8 @@ export class DiffusionForge3D {
   }
 
   renderFrame(state, dt = 0.016) {
-    this.clock += dt;
-    if (!this.isDragging && !this.reducedMotion) {
+    if (!this.reducedMotion) this.clock += dt;
+    if (this.autoOrbit && !this.isDragging) {
       this.orbitYaw += dt * 0.24;
     }
 

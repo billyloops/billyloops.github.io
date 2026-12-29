@@ -92,7 +92,7 @@ export function initStudio({ onQuick, onQuickClose, openFull, openFullBook, open
     if (!quickPromise) {
       quickPromise = Promise.all([
         ensureStyles(['assets/studio.css?v=pocket-gesture1', 'assets/quick-labs.css?v=cobalt1']),
-        import('./quick-labs.js?v=missions4'),
+        import('./quick-labs.js?v=feel1'),
       ])
         .then(([, { initQuickLabs }]) => {
           quickInst = initQuickLabs({
