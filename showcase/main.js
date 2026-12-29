@@ -3,11 +3,12 @@
  */
 import {
   SHOWCASE_CATEGORIES,
+  SHOWCASE_ITEMS,
   LEARNING_TRACKS,
   filterShowcaseItems,
   pickRandomShowcaseItem,
 } from './catalog.js';
-import { PASSPORT_BADGES, readPassportState } from '../assets/passport-store.js';
+import { PASSPORT_BADGES, loadPassportState } from '../assets/passport-store.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -16,20 +17,19 @@ let activeTrackId = '';
 let searchQuery = '';
 
 function syncPassportMeter() {
-  try {
-    const state = readPassportState();
-    const earned = Array.isArray(state.badges) ? state.badges.length : 0;
-    const total = PASSPORT_BADGES.length;
-    $('passportProgress').max = total;
-    $('passportProgress').value = earned;
-    $('passportOut').textContent = `${earned} / ${total}`;
-  } catch {}
+  const state = loadPassportState();
+  const earned = PASSPORT_BADGES.filter(({ id }) => state.earned[id]).length;
+  const total = PASSPORT_BADGES.length;
+  $('passportProgress').max = total;
+  $('passportProgress').value = earned;
+  $('passportOut').textContent = `${earned} / ${total}`;
+  $('passportCard').hidden = false;
 }
 
 function renderTracks() {
   const grid = $('trackGrid');
   grid.replaceChildren();
-  for (const t of LEARNING_TRACKS) {
+  for (const [idx, t] of LEARNING_TRACKS.entries()) {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'sh-track-btn';
@@ -45,6 +45,7 @@ function renderTracks() {
       renderTracks();
       renderTabs();
       renderCatalog();
+      grid.children[idx]?.focus({ preventScroll: true });
     });
     grid.append(btn);
   }
@@ -58,7 +59,8 @@ function renderTabs() {
     btn.type = 'button';
     btn.role = 'tab';
     btn.className = 'sh-tab';
-    btn.textContent = cat.label;
+    const size = filterShowcaseItems({ category: cat.id }).length;
+    btn.textContent = cat.label.replace(/\(\d+\)$/, `(${size})`);
     const active = cat.id === activeCategory;
     btn.setAttribute('aria-selected', String(active));
     btn.tabIndex = active ? 0 : -1;
@@ -68,6 +70,7 @@ function renderTabs() {
       renderTracks();
       renderTabs();
       renderCatalog();
+      list.children[idx]?.focus();
     });
     btn.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
@@ -99,8 +102,8 @@ function renderCatalog() {
   $('clearFiltersBtn').hidden = !hasFilter;
   const trackObj = activeTrackId ? LEARNING_TRACKS.find((t) => t.id === activeTrackId) : null;
   $('resultCountText').textContent = trackObj
-    ? `Guided Track: ${trackObj.label} · ${items.length} curated experiences`
-    : `Showing ${items.length} of 18 interactive AI experiences`;
+    ? `${trackObj.label} · Showing ${items.length} of ${trackObj.itemIds.length}`
+    : `Showing ${items.length} of ${SHOWCASE_ITEMS.length} interactive AI experiences`;
 
   if (!items.length) {
     const empty = document.createElement('p');
@@ -148,10 +151,10 @@ function renderCatalog() {
 }
 
 function init() {
-  syncPassportMeter();
   renderTracks();
   renderTabs();
   renderCatalog();
+  $('showcaseControls').hidden = false;
 
   $('shSearchInput').addEventListener('input', (e) => {
     searchQuery = e.target.value;
@@ -166,12 +169,14 @@ function init() {
     renderTracks();
     renderTabs();
     renderCatalog();
+    $('shSearchInput').focus();
   });
 
   $('surpriseBtn').addEventListener('click', () => {
     const pick = pickRandomShowcaseItem();
     window.location.assign(pick.url);
   });
+  syncPassportMeter();
 }
 
 init();

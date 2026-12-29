@@ -20,6 +20,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html, body {
   margin: 0; padding: 0; min-height: 100%;
   background: radial-gradient(circle at 18% 0%, #162552 0%, #09132b 42%, var(--sh-bg) 80%);
@@ -179,7 +180,17 @@ progress.sh-progress::-moz-progress-bar { background: var(--progress-bar-fill); 
   padding: 18px 0 32px;
   display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; font-size: 0.8rem;
 }
-.sh-footer a { color: var(--sh-muted); text-decoration: none; }
+.sh-footer a, .sh-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+.sh-footer a { color: var(--sh-muted); }
+.sh-tab, .sh-search, .sh-btn, .sh-brand, .sh-clear-btn { min-height: 44px; }
+.sh-search { font-size: 1rem; }
+.sh-search::placeholder { color: #a8b9d3; }
+html { scroll-padding-block-start: 84px; }
 .sh-footer a:hover { color: var(--sh-cyan); }
 
 :focus-visible { outline: 2px solid var(--sh-focus); outline-offset: 3px; }
@@ -190,10 +201,22 @@ progress.sh-progress::-moz-progress-bar { background: var(--progress-bar-fill); 
 }
 
 @media (max-width: 600px) {
-  .sh-wrap { padding: 0 10px; }
+  .sh-wrap { padding-inline: 10px; }
   .sh-brand img { width: 92px; height: auto; }
   .sh-pill { display: none; }
   .sh-grid { grid-template-columns: minmax(0, 1fr); }
   .sh-passport-card { width: 100%; }
   .sh-search-row { max-width: none; width: 100%; }
+  .sh-tabs { flex-wrap: wrap; }
+  .sh-tab { padding-inline: 8px; }
+  .sh-brand { font-size: .78rem; padding-inline: 7px; }
+  .sh-brand-row { min-width: 0; }
+  .sh-search-row { flex-wrap: wrap; }
+  .sh-search { flex-basis: 136px; }
+  html { scroll-padding-block-start: 126px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sh-card, .sh-track-btn { transition: none; }
+  .sh-card:hover, .sh-track-btn:hover { transform: none; }
 }

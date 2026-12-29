@@ -21,7 +21,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="/assets/loop-icon.svg" />
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="./showcase.css?v=1" />
+  <link rel="stylesheet" href="./showcase.css?v=catalog2" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -47,7 +47,7 @@
           <span aria-hidden="true">←</span>
           <img src="/assets/billy-loops.svg" alt="Billy Loops" width="132" height="24" />
         </a>
-        <span class="sh-pill">32-Sprint Showcase · 27 Interactive AI Experiences</span>
+        <a class="sh-pill" href="/games/">All games</a>
       </div>
       <a href="/passport/" class="sh-brand">🛂 Open AI Passport →</a>
     </div>
@@ -63,12 +63,12 @@
         </p>
       </div>
 
-      <div class="sh-passport-card">
+      <div class="sh-passport-card" id="passportCard" hidden>
         <div class="sh-prog-head">
           <label for="passportProgress">Your Local Passport Stamps</label>
-          <output id="passportOut" for="passportProgress">0 / 8</output>
+          <output id="passportOut" for="passportProgress"></output>
         </div>
-        <progress id="passportProgress" class="sh-progress" max="8" value="0"></progress>
+        <progress id="passportProgress" class="sh-progress"></progress>
       </div>
     </section>
 
@@ -76,22 +76,24 @@
       <div id="trackGrid" class="sh-tracks"></div>
     </section>
 
-    <section class="sh-controls" aria-label="Filter AI Experiences">
+    <section class="sh-controls" id="showcaseControls" aria-label="Filter AI Experiences" hidden>
       <div id="catTablist" class="sh-tabs" role="tablist" aria-label="Experience Categories"></div>
 
       <div class="sh-search-row">
         <label for="shSearchInput" class="sh-skip">Search AI games and labs</label>
-        <input id="shSearchInput" class="sh-search" type="search" placeholder="Search 3D, VLA, AlphaFold, Context, MCP, MoE..." />
+        <input id="shSearchInput" class="sh-search" type="search" placeholder="Search games &amp; labs" />
         <button id="surpriseBtn" type="button" class="sh-btn">🎲 Surprise Me!</button>
       </div>
     </section>
 
     <div class="sh-result-meta" aria-live="polite">
-      <span id="resultCountText">Showing 27 experiences</span>
+      <span id="resultCountText"></span>
       <button id="clearFiltersBtn" type="button" class="sh-clear-btn" hidden>✕ Reset Filters</button>
     </div>
 
-    <section id="showcaseGrid" class="sh-grid" aria-label="Billy Loops Interactive Catalog"></section>
+    <section id="showcaseGrid" class="sh-grid" aria-label="Billy Loops Interactive Catalog">
+      <a class="sh-card" href="/games/">Browse all games without the interactive map →</a>
+    </section>
   </main>
 
   <footer class="sh-wrap sh-footer">
@@ -102,6 +104,6 @@
     <a href="/page-privacy/">Page Privacy</a>
   </footer>
 
-  <script type="module" src="./main.js?v=1"></script>
+  <script type="module" src="./main.js?v=catalog2"></script>
 </body>
 </html>
