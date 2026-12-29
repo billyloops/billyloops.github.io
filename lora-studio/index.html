@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#050a16" />
+  <title>Fine-Tuning &amp; LoRA Rank Studio | Visual W + B·A Matrix Lab · Billy Loops</title>
+  <meta
+    name="description"
+    content="See how LoRA and QLoRA fine-tune giant AI models on a single GPU. Slide LoRA Rank r, prevent Catastrophic Forgetting, and hot-swap 34 MB skill cartridges."
+  />
+  <link rel="canonical" href="https://billyloops.com/lora-studio/" />
+  <meta property="og:title" content="Fine-Tuning &amp; LoRA Rank Studio | Visual W + B·A Matrix Lab · Billy Loops" />
+  <meta
+    property="og:description"
+    content="See how LoRA and QLoRA fine-tune giant AI models on a single GPU. Slide LoRA Rank r, prevent Catastrophic Forgetting, and hot-swap 34 MB skill cartridges."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://billyloops.com/lora-studio/" />
+  <meta property="og:image" content="https://billyloops.com/assets/character/homepage-hero-og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="/assets/loop-icon.svg" />
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./lora-studio.css?v=1" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Fine-Tuning & LoRA Rank Studio",
+    "url": "https://billyloops.com/lora-studio/",
+    "description": "See how LoRA and QLoRA fine-tune giant AI models on a single GPU. Slide LoRA Rank r, prevent Catastrophic Forgetting, and hot-swap 34 MB skill cartridges.",
+    "inLanguage": "en",
+    "operatingSystem": "Any",
+    "applicationCategory": "EducationalApplication",
+    "isAccessibleForFree": true
+  }
+  </script>
+  <script type="module" src="/assets/page-view.js?v=1"></script>
+</head>
+<body>
+  <a href="#lsMain" class="ls-skip">Skip to Fine-Tuning &amp; LoRA Rank Studio</a>
+
+  <header class="ls-topbar">
+    <div class="ls-wrap ls-topbar-inner">
+      <div class="ls-brand-row">
+        <a href="/" class="ls-brand" aria-label="Back to Billy Loops Home">
+          <span aria-hidden="true">←</span>
+          <img src="/assets/billy-loops.svg" alt="Billy Loops" width="132" height="24" />
+        </a>
+        <span class="ls-pill">W₀ + B·A Adapters · QLoRA · Hot-Swap</span>
+      </div>
+
+      <div class="ls-depth-group" role="group" aria-label="Explanation depth">
+        <button type="button" class="ls-depth-btn" data-depth="curious" aria-pressed="true">🌱 Everyday</button>
+        <button type="button" class="ls-depth-btn" data-depth="power" aria-pressed="false">🛠️ Heavy User</button>
+        <button type="button" class="ls-depth-btn" data-depth="builder" aria-pressed="false">⚡ Builder</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="lsMain" class="ls-wrap ls-main">
+    <section class="ls-hero">
+      <div>
+        <span class="ls-eyebrow">Interactive AI Training &amp; Adaptation Lab</span>
+        <h1>Fine-Tuning &amp; LoRA Rank Studio</h1>
+        <p class="ls-sub">
+          Explore how <strong>LoRA &amp; QLoRA</strong> freeze giant base weights and train tiny <code>B · A</code> adapter matrices—cutting training VRAM by <strong>90%+</strong> while preventing <strong>Catastrophic Forgetting</strong>.
+        </p>
+      </div>
+
+      <div class="ls-tabs" role="tablist" aria-label="LoRA Studio Modes">
+        <button id="tab-matrix" type="button" role="tab" class="ls-tab" data-mode="matrix" aria-selected="true" tabindex="0">🧊 W + B·A Matrix</button>
+        <button id="tab-forgetting" type="button" role="tab" class="ls-tab" data-mode="forgetting" aria-selected="false" tabindex="-1">📈 Forgetting Lab</button>
+        <button id="tab-hotswap" type="button" role="tab" class="ls-tab" data-mode="hotswap" aria-selected="false" tabindex="-1">🧩 Hot-Swap Cartridges</button>
+      </div>
+    </section>
+
+    <aside class="ls-lens-banner" aria-live="polite">
+      <strong id="lsLensBadge" class="ls-lens-badge"></strong>
+      <p id="lsLensBody" class="ls-lens-body"></p>
+    </aside>
+
+    <!-- PANEL 1: MATRIX DECOMPOSITION -->
+    <section id="panel-matrix" role="tabpanel" aria-labelledby="tab-matrix">
+      <div class="ls-panel-grid">
+        <div class="ls-col">
+          <div class="ls-card">
+            <div class="ls-card-head">
+              <h2>Visual Matrix Adapter (Frozen W₀ + Skinny B · A)</h2>
+              <span id="matrixFitBadge" class="ls-badge is-good">Trains on Single 12–16 GB GPU!</span>
+            </div>
+
+            <div class="ls-chip-row" role="group" aria-label="Choose fine-tuning method">
+              <button type="button" class="ls-chip" data-method="full" aria-pressed="false">🔥 Full Fine-Tuning</button>
+              <button type="button" class="ls-chip" data-method="lora" aria-pressed="false">🧊 LoRA (FP16)</button>
+              <button type="button" class="ls-chip" data-method="qlora" aria-pressed="true">⚡ QLoRA (4-bit)</button>
+            </div>
+
+            <div class="ls-canvas-wrap">
+              <canvas id="matrixCanvas" class="ls-canvas" width="640" height="360" aria-label="Visual comparison of Full Fine-Tuning matrix vs frozen base W0 plus low-rank B and A matrices."></canvas>
+            </div>
+
+            <div class="ls-stat-grid">
+              <div class="ls-stat"><span>Trainable %</span><strong id="statTrainPct">0.21%</strong></div>
+              <div class="ls-stat"><span>Training VRAM</span><strong id="statTrainVram">7.1 GB</strong></div>
+              <div class="ls-stat"><span>Saved File</span><strong id="statAdapterMb">32 MB</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ls-col">
+          <div class="ls-card">
+            <div class="ls-card-head">
+              <h3>LoRA Rank &amp; Base Scale</h3>
+              <button id="exportLoraBtn" type="button" class="ls-btn">📸 Export Spec PNG</button>
+            </div>
+
+            <div class="ls-chip-row" role="group" aria-label="Choose base model scale">
+              <button type="button" class="ls-chip" data-bmodel="8b" aria-pressed="true">8B Model (d=4096)</button>
+              <button type="button" class="ls-chip" data-bmodel="70b" aria-pressed="false">70B Model (d=8192)</button>
+            </div>
+
+            <div class="ls-slider-box">
+              <div class="ls-slider-top">
+                <label for="rankSlider">LoRA Adapter Rank (r)</label>
+                <output id="rankOut" for="rankSlider">r = 16 (Balanced Sweet Spot)</output>
+              </div>
+              <input id="rankSlider" class="ls-range" type="range" min="0" max="5" step="1" value="3" />
+            </div>
+
+            <div class="ls-callout" aria-live="polite">
+              <strong id="matrixSummaryTitle">QLoRA r=16 · Frozen 4-bit Base + Tiny FP16 Adapter</strong>
+              <p id="matrixSummaryBody" style="margin:4px 0 0"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 2: CATASTROPHIC FORGETTING SIMULATOR -->
+    <section id="panel-forgetting" role="tabpanel" aria-labelledby="tab-forgetting" hidden="until-found">
+      <div class="ls-panel-grid">
+        <div class="ls-col">
+          <div class="ls-card">
+            <div class="ls-card-head">
+              <h2>📈 Domain Mastery vs. General Knowledge Retention</h2>
+              <span id="forgetStatusBadge" class="ls-badge is-danger">🚨 Catastrophic Forgetting!</span>
+            </div>
+
+            <div class="ls-chip-row" role="group" aria-label="Compare forgetting by method">
+              <button type="button" class="ls-chip" data-fmethod="full" aria-pressed="true">🔥 Full Fine-Tuning</button>
+              <button type="button" class="ls-chip" data-fmethod="lora" aria-pressed="false">🧊 LoRA (Frozen Base)</button>
+            </div>
+
+            <div class="ls-canvas-wrap">
+              <canvas id="forgetCanvas" class="ls-canvas" width="640" height="360" aria-label="Dual-line chart showing domain mastery climbing while general knowledge either drops or stays preserved."></canvas>
+            </div>
+
+            <div class="ls-stat-grid">
+              <div class="ls-stat"><span>Epoch</span><strong id="statEpoch">8 / 12</strong></div>
+              <div class="ls-stat"><span>Domain Skill</span><strong id="statMastery">97%</strong></div>
+              <div class="ls-stat"><span>General Memory</span><strong id="statRetention">52%</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ls-col">
+          <div class="ls-card">
+            <div class="ls-card-head">
+              <h3>Training Epoch Scrubber</h3>
+              <span id="forgetVerdictPill" class="ls-badge is-danger">Memory Wiped</span>
+            </div>
+
+            <div class="ls-slider-box">
+              <div class="ls-slider-top">
+                <label for="epochSlider">Training Epochs (More = Deeper Specialization)</label>
+                <output id="epochOut" for="epochSlider">8 epochs</output>
+              </div>
+              <input id="epochSlider" class="ls-range" type="range" min="1" max="12" step="1" value="8" />
+            </div>
+
+            <div class="ls-callout" aria-live="polite">
+              <strong id="forgetCalloutTitle">Watch What Happens When Base Weights Aren’t Frozen</strong>
+              <p id="forgetCalloutBody" style="margin:4px 0 0"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 3: HOT-SWAP ADAPTER CARTRIDGES -->
+    <section id="panel-hotswap" role="tabpanel" aria-labelledby="tab-hotswap" hidden="until-found">
+      <div class="ls-panel-grid">
+        <div class="ls-col">
+          <div class="ls-card">
+            <div class="ls-card-head">
+              <h2>🧩 Snap a 34 MB LoRA Cartridge onto 1 Frozen 8B Brain</h2>
+              <span id="cartSizeBadge" class="ls-badge is-good">+0 MB Adapter</span>
+            </div>
+
+            <div id="cartridgeGrid" class="ls-cart-grid" role="group" aria-label="Select LoRA skill cartridge"></div>
+          </div>
+        </div>
+
+        <div class="ls-col">
+          <div class="ls-card">
+            <div class="ls-card-head">
+              <h3>Live Prompt Output Comparison</h3>
+              <span id="cartStyleBadge" class="ls-badge is-good">Generic · Broad Knowledge</span>
+            </div>
+
+            <div class="ls-callout">
+              <strong>Same User Prompt:</strong>
+              <p id="cartPromptText" style="margin:4px 0 0"></p>
+            </div>
+
+            <div class="ls-callout" aria-live="polite" style="border-color:rgba(52,245,197,0.45)">
+              <strong id="cartModelHeading">🧠 Base Model Only (4.5 GB Frozen Base)</strong>
+              <p id="cartReplyText" style="margin:6px 0 0"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ls-wrap ls-footer">
+    <a href="/">Billy Loops Home</a>
+    <a href="/compute-lab/">GPU Compute Lab</a>
+    <a href="/party-prompt/">AI Prompt Telephone</a>
+    <a href="/games/world-pulse/">World Pulse 3D</a>
+    <a href="/passport/">AI Explorer Passport</a>
+  </footer>
+
+  <div id="lsToast" class="ls-toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="./main.js?v=1"></script>
+</body>
+</html>

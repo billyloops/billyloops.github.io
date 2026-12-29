@@ -26,6 +26,7 @@ const otherPages = new Set([
   '/compute-lab/', // Interactive AI hardware visualizer; pending optional Worker roster update.
   '/games/world-pulse/', // Interactive 3D world-model simulator; pending optional Worker roster update.
   '/party-prompt/', // Pass-and-play semantic drift party game; pending optional Worker roster update.
+  '/lora-studio/', // Interactive LoRA & fine-tuning visualizer; pending optional Worker roster update.
   '/game-night/weekly/', '/passport/', '/practice/', '/labs/', ...Object.values(LAB_PATHS),
   '/games/', '/missions/', '/game-night/', '/family/', '/parents/', '/page-privacy/',
   '/creator-studio/trailer.html', '/creator-studio/studio.html', '/play-the-news/dashboard/',
