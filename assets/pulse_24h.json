@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-29T21:34:44Z",
-  "last_checked_at": "2026-12-29T21:34:44Z",
-  "next_scan_at": "2026-12-29T22:00:00Z",
+  "updated_at": "2026-12-29T22:24:45Z",
+  "last_checked_at": "2026-12-29T22:24:45Z",
+  "next_scan_at": "2026-12-29T23:00:00Z",
   "distinct_domains": 1,
-  "edition_theme": "Open source developers share new tools for audio separation, coding gateways, and chat archiving.",
+  "edition_theme": "Today's scan covers new open-source developer tools for music separation, AI routing, firewalls, and chat archiving.",
   "stories": [
     {
       "rank": 1,
@@ -18,7 +18,7 @@
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51105296",
       "published_at": "2026-12-29T15:43:17Z",
-      "age_hours": 5.8575,
+      "age_hours": 6.6911,
       "zero_hype": {
         "evidence_tag": "Builder Project",
         "shipped": "A sound engineer released Spillover, a cross-platform Rust rewrite of Stem Fission for portable music source separation.",
@@ -45,7 +45,7 @@
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51108296",
       "published_at": "2026-12-29T19:07:27Z",
-      "age_hours": 2.4547,
+      "age_hours": 3.2883,
       "zero_hype": {
         "evidence_tag": "Builder Project",
         "shipped": "Developers open-sourced Ixway, an Elixir-based AI gateway designed for visibility, governance, and cost control across teams.",
@@ -69,6 +69,33 @@
     },
     {
       "rank": 3,
+      "headline": "Block agent loops with open-source firewalls",
+      "what_happened": "A developer published AegisAgent, an open-source firewall designed specifically for AI agents with a loop breaker running in under five milliseconds.",
+      "why_it_matters": "Watch for sub-millisecond loop breakers becoming a standard safety layer for autonomous agent execution loops.",
+      "category": "AI Tools",
+      "impact_score": 70,
+      "lab_prompt": "Implement a fast firewall loop breaker in an agent framework to intercept and halt runaway executions by",
+      "accent": "emerald",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51109812",
+      "published_at": "2026-12-29T20:54:42Z",
+      "age_hours": 1.5008,
+      "zero_hype": {
+        "evidence_tag": "Builder Project",
+        "shipped": "A developer published AegisAgent, an open-source firewall designed specifically for AI agents with a loop breaker running in under five milliseconds.",
+        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+      },
+      "depth_notes": {
+        "curious": "Watch for sub-millisecond loop breakers becoming a standard safety layer for autonomous agent execution loops.",
+        "power": "Watch for sub-millisecond loop breakers becoming a standard safety layer for autonomous agent execution loops. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "A developer published AegisAgent, an open-source firewall designed specifically for AI agents with a loop breaker running in under five milliseconds. [Builder Project] Test prompt: Implement a fast firewall loop breaker in an agent framework to intercept and halt runaway executions by."
+      },
+      "cover_image": "assets/pulse-thumbs/c1621a2f82c7-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 4,
       "headline": "Self-host searchable archive for ai chats",
       "what_happened": "A creator built a self-hosted tool supporting major LLM data exports to centralize and search past conversations locally.",
       "why_it_matters": "Improves data portability and privacy by letting users keep searchable conversation logs on trusted local servers.",
@@ -80,7 +107,7 @@
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51108949",
       "published_at": "2026-12-29T19:53:18Z",
-      "age_hours": 1.6905,
+      "age_hours": 2.5241,
       "zero_hype": {
         "evidence_tag": "Builder Project",
         "shipped": "A creator built a self-hosted tool supporting major LLM data exports to centralize and search past conversations locally.",
@@ -106,102 +133,36 @@
       "cover_kind": "editorial"
     },
     {
-      "rank": 4,
-      "headline": "Audit api indexes for ai agents",
-      "what_happened": "An open-source rubric and Model Context Protocol index was published to audit nearly fifteen hundred APIs for agents.",
-      "why_it_matters": "Provides a standardized way to evaluate external API readiness and reliability before connecting autonomous agents.",
-      "category": "AI Tools",
-      "impact_score": 66,
-      "lab_prompt": "Evaluate a set of developer APIs using an open-source auditing rubric to ensure compatibility with",
-      "accent": "emerald",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51105024",
-      "published_at": "2026-12-29T15:25:29Z",
-      "age_hours": 6.1541,
-      "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "An open-source rubric and Model Context Protocol index was published to audit nearly fifteen hundred APIs for agents.",
-        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
-      },
-      "depth_notes": {
-        "curious": "Provides a standardized way to evaluate external API readiness and reliability before connecting autonomous agents.",
-        "power": "Provides a standardized way to evaluate external API readiness and reliability before connecting autonomous agents. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "An open-source rubric and Model Context Protocol index was published to audit nearly fifteen hundred APIs for agents. [Builder Project] Test prompt: Evaluate a set of developer APIs using an open-source auditing rubric to ensure compatibility with."
-      },
-      "cover_image": "assets/pulse-thumbs/18d5f13eaf51-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
       "rank": 5,
-      "category": "AI Agents",
-      "headline": "Aperture – A zero-LLM gate for AI agent PRs (catches weakened tests)",
-      "what_happened": "Reported by Show HN: Aperture – A zero-LLM gate for AI agent PRs (catches weakened tests).",
-      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-      "impact_score": 69,
-      "lab_prompt": "When an AI agent works on Aperture – A zero-LLM gate for AI agent PRs (catches weakened tests), it still needs",
-      "accent": "cyan",
+      "category": "AI Industry",
+      "headline": "An AI plays the wizard in Wizard of Oz UX prototyping",
+      "what_happened": "Reported by Show HN: An AI plays the wizard in Wizard of Oz UX prototyping.",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "impact_score": 66,
+      "lab_prompt": "As teams respond to an AI plays the wizard in Wizard of Oz UX prototyping, developers watch",
+      "accent": "amber",
       "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51106859",
-      "published_at": "2026-12-29T17:23:15Z",
-      "age_hours": 4.1913,
+      "source_url": "https://news.ycombinator.com/item?id=51106691",
+      "published_at": "2026-12-29T17:12:42Z",
+      "age_hours": 5.2008,
       "zero_hype": {
         "evidence_tag": "Builder Project",
-        "shipped": "Reported by Show HN: Aperture – A zero-LLM gate for AI agent PRs (catches weakened tests).",
-        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
+        "shipped": "Reported by Show HN: An AI plays the wizard in Wizard of Oz UX prototyping.",
+        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
       },
       "depth_notes": {
-        "curious": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-        "power": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
-        "builder": "Reported by Show HN: Aperture – A zero-LLM gate for AI agent PRs (catches weakened tests). [Builder Project] Test prompt: When an AI agent works on Aperture – A zero-LLM gate for AI agent PRs (catches weakened tests), it still needs."
+        "curious": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+        "power": "I'm watching for what changes for people paying for, building with, or relying on these tools. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
+        "builder": "Reported by Show HN: An AI plays the wizard in Wizard of Oz UX prototyping. [Builder Project] Test prompt: As teams respond to an AI plays the wizard in Wizard of Oz UX prototyping, developers watch."
       },
-      "media": {
-        "page": "https://github.com/Hankaws/aperture",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/Hankaws/aperture/HEAD/docs/demo.gif"
-          }
-        ]
-      },
-      "cover_image": "assets/pulse-thumbs/3b991bbb95a8-ai.webp",
+      "cover_image": "assets/pulse-thumbs/23cd8252cfa2-ai.webp",
       "cover_kind": "editorial"
     }
   ],
   "buzz_stories": [
     {
       "rank": 1,
-      "category": "AI Industry",
-      "headline": "Policy Feed – Zero-JS, zero-AI CPSC/FDA recall screener (7,477 recalls)",
-      "what_happened": "Reported by Show HN: Policy Feed – Zero-JS, zero-AI CPSC/FDA recall screener (7,477 recalls).",
-      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 83,
-      "lab_prompt": "As teams respond to Policy Feed – Zero-JS, zero-AI CPSC/FDA recall screener (7,477 recalls), developers watch",
-      "accent": "amber",
-      "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51105051",
-      "published_at": "2026-12-29T15:27:32Z",
-      "age_hours": 6.12,
-      "is_buzz": true,
-      "buzz_meta": {
-        "confidence_badge": "Builder Project",
-        "excitement_angle": "Why builders are talking: Policy Feed – Zero-JS, zero-AI CPSC/FDA recall screener (7,477 recalls) points toward faster ai industry workflows if real-world tests hold up.",
-        "reality_check": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
-      },
-      "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "Reported by Show HN: Policy Feed – Zero-JS, zero-AI CPSC/FDA recall screener (7,477 recalls).",
-        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
-      },
-      "depth_notes": {
-        "curious": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-        "power": "I'm watching for what changes for people paying for, building with, or relying on these tools. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
-        "builder": "Reported by Show HN: Policy Feed – Zero-JS, zero-AI CPSC/FDA recall screener (7,477 recalls). [Builder Project] Test prompt: As teams respond to Policy Feed – Zero-JS, zero-AI CPSC/FDA recall screener (7,477 recalls), developers watch."
-      }
-    },
-    {
-      "rank": 2,
       "category": "AI Agents",
       "headline": "Ixway – OSS AI gateway for coding agents, apps and teams in Elixir",
       "what_happened": "Reported by Show HN: Ixway – OSS AI gateway for coding agents, apps and teams in Elixir.",
@@ -213,7 +174,7 @@
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51108296",
       "published_at": "2026-12-29T19:07:27Z",
-      "age_hours": 2.4547,
+      "age_hours": 3.2883,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Builder Project",
@@ -232,6 +193,37 @@
       }
     },
     {
+      "rank": 2,
+      "category": "AI Agents",
+      "headline": "Aperture – A zero-LLM gate for AI agent PRs (catches weakened tests)",
+      "what_happened": "Reported by Show HN: Aperture – A zero-LLM gate for AI agent PRs (catches weakened tests).",
+      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+      "impact_score": 78,
+      "lab_prompt": "When an AI agent works on Aperture – A zero-LLM gate for AI agent PRs (catches weakened tests), it still needs",
+      "accent": "cyan",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51106859",
+      "published_at": "2026-12-29T17:23:15Z",
+      "age_hours": 5.025,
+      "is_buzz": true,
+      "buzz_meta": {
+        "confidence_badge": "Builder Project",
+        "excitement_angle": "Why builders are talking: Aperture – A zero-LLM gate for AI agent PRs (catches weakened tests) points toward faster ai agents workflows if real-world tests hold up.",
+        "reality_check": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
+      },
+      "zero_hype": {
+        "evidence_tag": "Builder Project",
+        "shipped": "Reported by Show HN: Aperture – A zero-LLM gate for AI agent PRs (catches weakened tests).",
+        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
+      },
+      "depth_notes": {
+        "curious": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+        "power": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
+        "builder": "Reported by Show HN: Aperture – A zero-LLM gate for AI agent PRs (catches weakened tests). [Builder Project] Test prompt: When an AI agent works on Aperture – A zero-LLM gate for AI agent PRs (catches weakened tests), it still needs."
+      }
+    },
+    {
       "rank": 3,
       "category": "AI Models",
       "headline": "Small, quirky, needy: building language models from scratch (CCC talk)",
@@ -244,7 +236,7 @@
       "source_name": "Lobsters AI",
       "source_url": "https://media.ccc.de/v/40c3-3594-small-quirky-needy-building-language-models-from-scratch",
       "published_at": "2026-12-29T18:32:36Z",
-      "age_hours": 3.0355,
+      "age_hours": 3.8691,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Community Buzz",
@@ -264,37 +256,6 @@
     },
     {
       "rank": 4,
-      "category": "AI Agents",
-      "headline": "Aperture – A zero-LLM gate for AI agent PRs (catches weakened tests)",
-      "what_happened": "Reported by Show HN: Aperture – A zero-LLM gate for AI agent PRs (catches weakened tests).",
-      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-      "impact_score": 78,
-      "lab_prompt": "When an AI agent works on Aperture – A zero-LLM gate for AI agent PRs (catches weakened tests), it still needs",
-      "accent": "cyan",
-      "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51106859",
-      "published_at": "2026-12-29T17:23:15Z",
-      "age_hours": 4.1913,
-      "is_buzz": true,
-      "buzz_meta": {
-        "confidence_badge": "Builder Project",
-        "excitement_angle": "Why builders are talking: Aperture – A zero-LLM gate for AI agent PRs (catches weakened tests) points toward faster ai agents workflows if real-world tests hold up.",
-        "reality_check": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
-      },
-      "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "Reported by Show HN: Aperture – A zero-LLM gate for AI agent PRs (catches weakened tests).",
-        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
-      },
-      "depth_notes": {
-        "curious": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-        "power": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
-        "builder": "Reported by Show HN: Aperture – A zero-LLM gate for AI agent PRs (catches weakened tests). [Builder Project] Test prompt: When an AI agent works on Aperture – A zero-LLM gate for AI agent PRs (catches weakened tests), it still needs."
-      }
-    },
-    {
-      "rank": 5,
       "category": "AI Tools",
       "headline": "Inzuapp – AI assistant for restaurant pricing and profitability",
       "what_happened": "Hi HN: I'm Israel Cauich, I've been working with AI since 2015 and have founded 2 startups.",
@@ -306,7 +267,7 @@
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51110139",
       "published_at": "2026-12-29T21:16:45Z",
-      "age_hours": 0.2997,
+      "age_hours": 1.1333,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Builder Project",
@@ -323,9 +284,40 @@
         "power": "I'd compare the cost on the same task to see whose monthly bill actually changes. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
         "builder": "Hi HN: I'm Israel Cauich, I've been working with AI since 2015 and have founded 2 startups. [Builder Project] Test prompt: To put an AI tool to work on Inzuapp – AI assistant for restaurant pricing and profitability, a developer checks."
       }
+    },
+    {
+      "rank": 5,
+      "category": "AI Industry",
+      "headline": "Spillover, an app for music source separation based on Stem Fission",
+      "what_happened": "I'm a recently-graduated sound engineer.",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "impact_score": 76,
+      "lab_prompt": "As teams respond to Spillover, an app for music source separation based on Stem Fission, developers watch",
+      "accent": "amber",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51105296",
+      "published_at": "2026-12-29T15:43:17Z",
+      "age_hours": 6.6911,
+      "is_buzz": true,
+      "buzz_meta": {
+        "confidence_badge": "Builder Project",
+        "excitement_angle": "Why builders are talking: Spillover, an app for music source separation based on Stem Fission points toward faster ai industry workflows if real-world tests hold up.",
+        "reality_check": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+      },
+      "zero_hype": {
+        "evidence_tag": "Builder Project",
+        "shipped": "I'm a recently-graduated sound engineer.",
+        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+      },
+      "depth_notes": {
+        "curious": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+        "power": "I'm watching for what changes for people paying for, building with, or relying on these tools. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
+        "builder": "I'm a recently-graduated sound engineer. [Builder Project] Test prompt: As teams respond to Spillover, an app for music source separation based on Stem Fission, developers watch."
+      }
     }
   ],
   "meta": {
-    "source_hash": "89afe071b1d116bc1f2dcf88ef6558112cddbe41329206dfef02b2d1cb50336d"
+    "source_hash": "228d955479d961c6b76c0057f18329f0875c4d9986d44b90973148ef8773a035"
   }
 }
