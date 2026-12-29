@@ -19,6 +19,7 @@
   <script type="module" src="/assets/page-view.js?v=1"></script>
   <link rel="stylesheet" href="/assets/game-guide.css?v=picks1">
   <link rel="stylesheet" href="/assets/play-stats.css?v=1">
+  <link rel="stylesheet" href="/assets/game-welcome.css?v=1">
 </head>
 <body>
   <header>
@@ -29,7 +30,7 @@
   <main>
     <p class="label">Weekly challenge <span id="date"></span></p>
     <h1 id="title">Check an AI claim</h1>
-    <div class="game-guide" data-guide="lumi"><span class="guide-face" aria-hidden="true"></span><div><a class="guide-name" href="/family/#lumi" aria-label="Meet Lumi">Lumi</a><span id="intro">I’ve got two puzzles for you. Find a clue in each story before you pick an answer.</span></div></div>
+    <div class="game-guide" data-guide="lumi" data-welcome="weekly"><span class="guide-face" aria-hidden="true"></span><div><a class="guide-name" href="/family/#lumi" aria-label="Meet Lumi">Lumi</a><span id="intro">I’ve got two puzzles for you. Find a clue in each story before you pick an answer.</span></div></div>
     <p id="notice" hidden></p>
     <section id="game" aria-label="Weekly quiz">
       <p>This quiz needs JavaScript. If it doesn’t open, try reloading or <a href="/teachers/student-pack.pdf">use the printable activities</a>.</p>
@@ -60,5 +61,6 @@
     <a href="/page-privacy/">Page privacy</a>
   </footer>
   <div id="paper"></div>
+<script type="module" src="/assets/game-welcome.js?v=1"></script>
 </body>
 </html>

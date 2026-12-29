@@ -28,7 +28,8 @@ let remaining, since, ticker, paused = false;
 function updateClock() {
   const now = performance.now();
   if (since != null) remaining = Math.max(0, remaining - (now - since));
-  const choosing = !answered && remaining > 0;
+  const reading = by('newsGuide').dataset.reading === 'true' && step === 0;
+  const choosing = !reading && !answered && remaining > 0;
   const running = choosing && !paused && !document.hidden;
   since = running ? now : null;
   if (running && ticker == null) ticker = setInterval(updateClock, 250);
@@ -43,7 +44,8 @@ function updateClock() {
   by('timer').setAttribute('aria-label', (paused ? 'Resume' : 'Pause') + ' the 60-second timer');
   if (by('seconds').textContent !== time) say('seconds', time);
   by('duration').hidden = choosing;
-  if (!choosing) say('duration', seconds ? time + ' left' : 'Keep going');
+  if (reading) say('duration', seconds === 60 ? '60 seconds' : time + ' left');
+  else if (!choosing) say('duration', seconds ? time + ' left' : 'Keep going');
 }
 
 function showRound(focus) {
@@ -198,6 +200,9 @@ async function load() {
   observeChallenge();
 }
 
+by('newsGuide').addEventListener('welcomechange', () => {
+  if (edition && !answered) updateClock();
+});
 by('retry').addEventListener('click', load);
 by('timer').addEventListener('click', () => {
   paused = !paused;
