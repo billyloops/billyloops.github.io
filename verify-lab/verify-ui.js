@@ -1,5 +1,6 @@
 import { VERIFY_CASES, evaluateCaseAnswer, getDepthExplanation } from './verify-engine.js?v=1';
 import { getActiveDepth, setActiveDepth } from '../assets/depth-dial.js?v=1';
+import { awardPassportBadge } from '../assets/passport-store.js?v=earned1';
 
 const by = (id) => document.getElementById(id);
 
@@ -107,7 +108,17 @@ function renderCase() {
 
   const verifiedCount = [...state.answers.values()].filter((r) => r.correct).length;
   const scoreEl = by('vlScore');
-  if (scoreEl) scoreEl.textContent = `${verifiedCount} / ${VERIFY_CASES.length} cases verified`;
+  if (verifiedCount === VERIFY_CASES.length && !state.badgeAwarded) {
+    state.badgeAwarded = true;
+    awardPassportBadge('verify-lab');
+  }
+  if (scoreEl) {
+    if (verifiedCount === VERIFY_CASES.length) {
+      scoreEl.innerHTML = `${verifiedCount} / ${VERIFY_CASES.length} cases verified · 🔍 Media Verifier stamp unlocked (<a href="/passport/#badge-verify-lab" style="color:inherit">View Passport →</a>)`;
+    } else {
+      scoreEl.textContent = `${verifiedCount} / ${VERIFY_CASES.length} cases verified`;
+    }
+  }
 
   by('vlKind').textContent = `Case ${caseItem.number} · ${caseItem.kind}`;
   by('vlCaseTitle').textContent = caseItem.title;
