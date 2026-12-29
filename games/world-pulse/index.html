@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#050a18" />
+  <title>World Pulse 3D | AI World-Model Rollout &amp; Object Permanence Game · Billy Loops</title>
+  <meta
+    name="description"
+    content="Drive a 3D neon cyber-rover inside a live AI World Model simulator. Slide Memory Horizon to compare coherent physics rollouts against hallucinated phantom obstacles."
+  />
+  <link rel="canonical" href="https://billyloops.com/games/world-pulse/" />
+  <meta property="og:title" content="World Pulse 3D | AI World-Model Rollout &amp; Object Permanence Game · Billy Loops" />
+  <meta
+    property="og:description"
+    content="Drive a 3D neon cyber-rover inside a live AI World Model simulator. Slide Memory Horizon to compare coherent physics rollouts against hallucinated phantom obstacles."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://billyloops.com/games/world-pulse/" />
+  <meta property="og:image" content="https://billyloops.com/assets/character/homepage-hero-og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="/assets/loop-icon.svg" />
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./world-pulse.css?v=1" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "World Pulse 3D",
+    "url": "https://billyloops.com/games/world-pulse/",
+    "description": "Drive a 3D neon cyber-rover inside a live AI World Model simulator. Slide Memory Horizon to compare coherent physics rollouts against hallucinated phantom obstacles.",
+    "inLanguage": "en",
+    "isAccessibleForFree": true,
+    "gamePlatform": "Web browser"
+  }
+  </script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "../wingman/vendor/three.module.js"
+    }
+  }
+  </script>
+  <script type="module" src="/assets/page-view.js?v=1"></script>
+</head>
+<body>
+  <a href="#wpConsole" class="wp-skip">Skip to World Pulse Controls</a>
+
+  <header class="wp-topbar">
+    <div class="wp-top-left">
+      <a href="/games/" class="wp-back" aria-label="Back to Billy Loops AI Games">
+        <span aria-hidden="true">←</span>
+        <img src="/assets/billy-loops.svg" alt="Billy Loops" width="120" height="22" />
+      </a>
+      <div>
+        <span class="wp-eyebrow">3D AI World-Model Simulator</span>
+        <h1>World Pulse 3D</h1>
+      </div>
+    </div>
+
+    <div class="wp-tabs" role="tablist" aria-label="World-Model Scenarios">
+      <button id="tab-neon-highway" type="button" role="tab" class="wp-tab" data-scenario="neon-highway" aria-selected="true" tabindex="0">01 · Neon Highway</button>
+      <button id="tab-gravity-canyon" type="button" role="tab" class="wp-tab" data-scenario="gravity-canyon" aria-selected="false" tabindex="-1">02 · Gravity Canyon</button>
+      <button id="tab-mirror-maze" type="button" role="tab" class="wp-tab" data-scenario="mirror-maze" aria-selected="false" tabindex="-1">03 · Mirror Maze</button>
+    </div>
+
+    <div class="wp-top-right">
+      <button id="xrayBtn" type="button" class="wp-pill-btn" aria-pressed="false" title="Show Real vs. Imagined Trajectory & Wireframe Cages (Tab)">🧠 Memory X-Ray</button>
+      <button id="audioBtn" type="button" class="wp-pill-btn" aria-pressed="false" title="Toggle Synthwave World-Model Audio">🎵 Sound</button>
+    </div>
+  </header>
+
+  <main id="wpStage" class="wp-stage" role="tabpanel" aria-labelledby="tab-neon-highway">
+    <section class="wp-viewport" aria-label="3D World Pulse Simulation Viewport">
+      <canvas id="wpCanvas" aria-label="3D World Pulse cyber-rover track with live ghost world-model trajectory. Use Left/Right arrows or lane buttons to steer."></canvas>
+
+      <div class="wp-hud-top">
+        <span id="hudRegimeChip" class="wp-hud-chip is-good">✨ Coherent Physics Model (95%)</span>
+        <span id="hudScoreChip" class="wp-hud-chip">Gates Cleared: 0 · Hits: 0</span>
+      </div>
+
+      <div class="wp-hud-bottom">
+        <button id="toggleDriveBtn" type="button" class="wp-btn primary">▶ Launch Rover Run</button>
+        <button id="resetTrackBtn" type="button" class="wp-btn">↺ Reset Track</button>
+        <button id="exportPngBtn" type="button" class="wp-btn">📸 Export Card PNG</button>
+      </div>
+    </section>
+
+    <aside id="wpConsole" class="wp-console" aria-label="World-Model Parameters & Depth Lens">
+      <div class="wp-card">
+        <h2>Live World-Model Telemetry</h2>
+        <div class="wp-stat-grid">
+          <div class="wp-stat"><span>Coherence</span><strong id="statCoherence">95%</strong></div>
+          <div class="wp-stat"><span>Drift Error</span><strong id="statDrift">5%</strong></div>
+          <div class="wp-stat"><span>Gates</span><strong id="statGates">0 / 6</strong></div>
+        </div>
+      </div>
+
+      <div class="wp-card">
+        <h2>Steer Rover &amp; Memory Horizon</h2>
+        <div class="wp-lane-row" role="group" aria-label="Steer rover lane">
+          <button type="button" class="wp-btn" data-lane="0" aria-pressed="false">◀ Left</button>
+          <button type="button" class="wp-btn" data-lane="1" aria-pressed="true">● Center</button>
+          <button type="button" class="wp-btn" data-lane="2" aria-pressed="false">Right ▶</button>
+        </div>
+
+        <div class="wp-slider-row">
+          <div class="wp-slider-top">
+            <label for="horizonSlider">World Memory Horizon (Short = Hallucinations)</label>
+            <output id="horizonOut" for="horizonSlider">48 frames</output>
+          </div>
+          <input id="horizonSlider" class="wp-range" type="range" min="4" max="64" step="2" value="48" />
+        </div>
+
+        <label class="wp-switch-row">
+          <span>🤖 World-Model Autopilot (MPC Planning)</span>
+          <input id="autopilotSwitch" class="wp-switch" type="checkbox" switch checked />
+        </label>
+      </div>
+
+      <div class="wp-card" aria-live="polite">
+        <div class="wp-depth-row" role="group" aria-label="Explanation depth">
+          <button type="button" class="wp-depth-btn" data-depth="curious" aria-pressed="true">🌱 Everyday</button>
+          <button type="button" class="wp-depth-btn" data-depth="power" aria-pressed="false">🛠️ Heavy User</button>
+          <button type="button" class="wp-depth-btn" data-depth="builder" aria-pressed="false">⚡ Builder</button>
+        </div>
+        <strong id="wpLensBadge" class="wp-lens-badge"></strong>
+        <p id="wpLensBody" class="wp-lens-body"></p>
+      </div>
+    </aside>
+  </main>
+
+  <div id="wpToast" class="wp-toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="./main.js?v=1"></script>
+</body>
+</html>

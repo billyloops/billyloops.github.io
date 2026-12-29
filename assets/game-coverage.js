@@ -24,6 +24,7 @@ const otherPages = new Set([
   '/vision-lab/', // Interactive multimodal visualizer; pending optional Worker roster update.
   '/games/diffusion-forge/', // Interactive 3D diffusion sandbox; pending optional Worker roster update.
   '/compute-lab/', // Interactive AI hardware visualizer; pending optional Worker roster update.
+  '/games/world-pulse/', // Interactive 3D world-model simulator; pending optional Worker roster update.
   '/game-night/weekly/', '/passport/', '/practice/', '/labs/', ...Object.values(LAB_PATHS),
   '/games/', '/missions/', '/game-night/', '/family/', '/parents/', '/page-privacy/',
   '/creator-studio/trailer.html', '/creator-studio/studio.html', '/play-the-news/dashboard/',
