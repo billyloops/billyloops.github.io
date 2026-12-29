@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What Did the Camera Learn? | Green &amp; Blue Mat Bias Lab · Billy Loops</title>
+  <link rel="canonical" href="https://billyloops.com/bias-lab/">
+  <meta name="description" content="Test why a recycling AI scores 2 of 2 on original mats and drops to 0 of 2 when the green and blue backgrounds swap. Redesign a balanced training set in 10 minutes — offline, zero uploads.">
+  <meta property="og:title" content="What Did the Camera Learn? | Green &amp; Blue Mat Bias Lab · Billy Loops">
+  <meta property="og:description" content="Test why a recycling AI scores 2 of 2 on original mats and drops to 0 of 2 when the green and blue backgrounds swap. Redesign a balanced training set in 10 minutes — offline, zero uploads.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://billyloops.com/bias-lab/">
+  <meta property="og:image" content="https://billyloops.com/assets/og/games-og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/loop-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/base.css?v=ux1">
+  <link rel="stylesheet" href="/bias-lab/bias-lab.css?v=1">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "What Did the Camera Learn? (Green & Blue Mat Bias Lab)",
+    "url": "https://billyloops.com/bias-lab/",
+    "description": "Test why a recycling AI scores 2 of 2 on original mats and drops to 0 of 2 when the green and blue backgrounds swap. Redesign a balanced training set in 10 minutes — offline, zero uploads.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web browser",
+    "inLanguage": "en",
+    "isAccessibleForFree": true
+  }
+  </script>
+  <script type="module" src="/assets/page-view.js?v=1"></script>
+</head>
+<body class="bias-lab">
+  <header class="bl-top">
+    <a href="/"><img src="/assets/billy-loops.svg" alt="Billy Loops" width="152" height="28"></a>
+    <nav class="bl-nav" aria-label="Bias Lab navigation">
+      <a href="/teachers/training-data-shortcuts/">10-Min Lesson Plan</a>
+      <a href="/games/">All AI Games</a>
+      <a href="/teachers/">For Teachers</a>
+      <button type="button" id="projectorToggle" class="bl-proj-btn" aria-pressed="false">Classroom Projector Mode</button>
+    </nav>
+  </header>
+
+  <main class="bl-main">
+    <section class="bl-hero">
+      <div class="bl-pills">
+        <span class="bl-pill">Classroom Pilot · 10 Minutes</span>
+        <span class="bl-pill is-note">100% Offline · Zero Uploads · Grades 6–8 Safe</span>
+      </div>
+      <h1>What did the camera learn?</h1>
+      <p>Every training <strong>can</strong> appeared on a <strong>green mat</strong>, and every training <strong>bottle</strong> appeared on a <strong>blue mat</strong>. Test what happens when only the backgrounds change — then build a fairer training set.</p>
+    </section>
+
+    <div class="bl-timeline" aria-label="10-minute classroom timing">
+      <div class="bl-step-chip"><strong>2 MIN · Predict</strong><span>Show the original mats (2 of 2 correct) and ask which clue the camera might be using.</span></div>
+      <div class="bl-step-chip"><strong>4 MIN · Test</strong><span>Keep labels hidden on the swapped mats. Predict the score before revealing.</span></div>
+      <div class="bl-step-chip"><strong>4 MIN · Redesign</strong><span>Toggle training cards so both objects appear on both mats, then re-test.</span></div>
+    </div>
+
+    <section class="bl-card" aria-labelledby="stage1Heading">
+      <div class="bl-card-head">
+        <div>
+          <span class="bl-kicker">Step 1 · Original Mats (2 of 2 Correct)</span>
+          <h2 id="stage1Heading">The recycling camera looks 100% accurate at first</h2>
+        </div>
+      </div>
+      <div id="origPairs" class="bl-pair-grid"></div>
+      <div class="bl-question-box">
+        <h3>Before we swap anything: which feature did the camera actually learn?</h3>
+        <div class="bl-btn-row" role="group" aria-label="Step 1 prediction">
+          <button type="button" class="bl-opt-btn" data-stage1-opt="shape" aria-pressed="false">Object shape (can vs. bottle)</button>
+          <button type="button" class="bl-opt-btn" data-stage1-opt="color" aria-pressed="false">Mat color (green vs. blue)</button>
+          <button type="button" class="bl-opt-btn" data-stage1-opt="unknown" aria-pressed="false">We can’t tell yet — we need a swap test!</button>
+        </div>
+        <p id="stage1Feedback" class="bl-feedback" hidden aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="bl-card" aria-labelledby="stage2Heading">
+      <div class="bl-card-head">
+        <div>
+          <span class="bl-kicker">Step 2 · Swapped Mats (Predict Before Reveal)</span>
+          <h2 id="stage2Heading">Now keep the objects — and swap only the mats</h2>
+        </div>
+      </div>
+      <div id="swappedPairs" class="bl-pair-grid"></div>
+      <div class="bl-question-box">
+        <h3>Cover the labels! How many will the biased camera get right after the swap?</h3>
+        <div class="bl-btn-row" role="group" aria-label="Step 2 score prediction">
+          <button type="button" class="bl-opt-btn" data-stage2-opt="2" aria-pressed="false">2 of 2 correct</button>
+          <button type="button" class="bl-opt-btn" data-stage2-opt="1" aria-pressed="false">1 of 2 correct</button>
+          <button type="button" class="bl-opt-btn" data-stage2-opt="0" aria-pressed="false">0 of 2 correct</button>
+        </div>
+        <button type="button" id="revealSwappedBtn" class="bl-primary-btn">Reveal biased camera predictions</button>
+        <p id="stage2Feedback" class="bl-feedback" hidden aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="bl-card" aria-labelledby="stage3Heading">
+      <div class="bl-card-head">
+        <div>
+          <span class="bl-kicker">Step 3 · Redesign a Fairer Training Set</span>
+          <h2 id="stage3Heading">Break the mat-color shortcut and re-test</h2>
+        </div>
+        <div class="bl-btn-row">
+          <button type="button" id="resetBiasedBtn" class="bl-proj-btn">Reset to biased starter</button>
+          <button type="button" id="balancePresetBtn" class="bl-proj-btn">Load balanced set (6 cards)</button>
+        </div>
+      </div>
+      <p>Click cards below to add or remove examples from your training set. Watch how the camera’s learned rule changes across all 4 test suites.</p>
+      <div id="datasetGrid" class="bl-dataset-grid" role="group" aria-label="Training dataset cards"></div>
+
+      <div class="bl-results-head">
+        <strong id="retrainRuleLabel">Mat-color shortcut (Biased)</strong>
+        <span id="retrainStatusPill" class="bl-status-pill is-warn" role="status">Swapped mats: 0/2</span>
+      </div>
+      <p id="retrainSummary"></p>
+      <div id="benchGrid" class="bl-bench-grid"></div>
+
+      <div class="bl-depth-panel">
+        <div class="bl-depth-bar" role="group" aria-label="Explanation depth">
+          <button type="button" class="bl-depth-btn" data-depth="curious" aria-pressed="true">Everyday</button>
+          <button type="button" class="bl-depth-btn" data-depth="power" aria-pressed="false">Heavy User</button>
+          <button type="button" class="bl-depth-btn" data-depth="builder" aria-pressed="false">Builder</button>
+        </div>
+        <p id="blDepthNote"></p>
+      </div>
+    </section>
+
+    <p class="bl-honest-note">
+      <strong>Honest simulation note:</strong> These results illustrate two programmed rules (background-color shortcut vs. shape-based rule from balanced data) so students can experiment instantly offline with zero uploads. Measuring a newly trained neural network on live camera photos would require a separate offline test.
+    </p>
+  </main>
+
+  <footer class="bl-foot">
+    <a href="/">Billy Loops home</a>
+    <a href="/teachers/training-data-shortcuts/">Printable 10-min teacher lesson</a>
+    <a href="/verify-lab/">SynthID &amp; C2PA Verification Lab</a>
+    <a href="/games/neural-racing/">Neural Racing</a>
+    <a href="/page-privacy/">Page privacy</a>
+  </footer>
+
+  <script type="module" src="/bias-lab/bias-ui.js?v=1"></script>
+</body>
+</html>

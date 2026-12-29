@@ -123,7 +123,19 @@ export const SHOWCASE_ITEMS = [
     tags: ['3d', 'neural network', 'imitation learning', 'dagger', 'racing'],
   },
 
-  // 14 INTERACTIVE GLASS-BOX AI LABS
+  // 15 INTERACTIVE GLASS-BOX AI LABS
+  {
+    id: 'bias-lab',
+    sprint: 33,
+    category: 'glassbox-labs',
+    icon: '🧪',
+    title: 'What Did the Camera Learn? (Bias Lab)',
+    url: '/bias-lab/',
+    badge: 'Shortcut Learning',
+    depths: ['curious', 'power', 'builder'],
+    teaches: 'Swap green and blue mats to expose a 2/2 -> 0/2 AI shortcut, then balance the training set.',
+    tags: ['bias', 'shortcut', 'training data', 'green mat', 'blue mat', 'recycling', 'camera'],
+  },
   {
     id: 'verify-lab',
     sprint: 32,
