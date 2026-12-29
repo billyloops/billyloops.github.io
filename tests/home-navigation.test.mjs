@@ -36,10 +36,14 @@ test('the full edition, Search and Settings fit inside the header at responsive 
         if (url.origin !== origin) return route.abort();
         if (url.pathname === '/') return route.fulfill({ contentType: 'text/html', body: html });
         const file = resolve(root, '.' + url.pathname);
+        if (url.pathname === '/assets/daily-first.js') return route.fulfill({ path: file });
         if (file.startsWith(root + sep) && /\.(css|woff2|svg)$/.test(file)) return route.fulfill({ path: file });
         return route.abort();
       });
       await page.goto(origin + '/');
+      assert.equal(await page.locator('.df-progress #dailyStats').count(), 1);
+      assert.equal(await page.locator('.df-progress #dailyHost').count(), 1);
+      assert.equal(await page.locator('.el-challenge-head #dailyStats').count(), 0);
       await page.evaluate(async () => {
         document.getElementById('navLoopPillText').textContent = 'Loop #1234 · 2026-12-29';
         await document.fonts.ready;
