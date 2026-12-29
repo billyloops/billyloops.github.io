@@ -1,19 +1,31 @@
 /**
- * Billy Loops AI Universe Showcase — Complete 24-Sprint Interactive Catalog & Guided Learning Tracks
+ * Billy Loops AI Universe Showcase — Complete 28-Sprint Interactive Catalog & Guided Learning Tracks
  *
  * Pure ES module with zero DOM dependencies so it runs identically in browser UI and Node tests.
  */
 
 export const SHOWCASE_CATEGORIES = [
-  { id: 'all', label: '🌌 All (21)' },
-  { id: '3d-games', label: '🎮 3D Games (7)' },
-  { id: 'glassbox-labs', label: '🔬 Glass-Box Labs (9)' },
+  { id: 'all', label: '🌌 All (24)' },
+  { id: '3d-games', label: '🎮 3D Games (8)' },
+  { id: 'glassbox-labs', label: '🔬 Glass-Box Labs (11)' },
   { id: 'party-arenas', label: '🎭 Party & Arenas (3)' },
   { id: 'daily-news', label: '📡 News & RSI (2)' },
 ];
 
 export const SHOWCASE_ITEMS = [
-  // 7 FLAGSHIP 3D GAMES
+  // 8 FLAGSHIP 3D GAMES
+  {
+    id: 'attention-galaxy',
+    sprint: 25,
+    category: '3d-games',
+    icon: '🌌',
+    title: 'Attention Galaxy 3D',
+    url: '/games/attention-galaxy/',
+    badge: '3D Self-Attention',
+    depths: ['curious', 'power', 'builder'],
+    teaches: 'Fire Q·K·V softmax laser arcs across 3 Multi-Head prisms, tune Temperature & toggle the 3D RoPE Spiral.',
+    tags: ['3d', 'attention', 'transformer', 'rope', 'softmax', 'multi-head'],
+  },
   {
     id: 'moe-router',
     sprint: 21,
@@ -99,7 +111,31 @@ export const SHOWCASE_ITEMS = [
     tags: ['3d', 'neural network', 'imitation learning', 'dagger', 'racing'],
   },
 
-  // 9 INTERACTIVE GLASS-BOX AI LABS
+  // 11 INTERACTIVE GLASS-BOX AI LABS
+  {
+    id: 'mcp-arcade',
+    sprint: 27,
+    category: 'glassbox-labs',
+    icon: '🔌',
+    title: 'Agentic MCP & Tool-Use Arcade',
+    url: '/mcp-arcade/',
+    badge: 'MCP · JSON-RPC · HITL',
+    depths: ['curious', 'power', 'builder'],
+    teaches: 'Wire AI agents to Model Context Protocol tools across 3 Least-Privilege missions & stop tool hijacks.',
+    tags: ['mcp', 'agent', 'json-rpc', 'tool use', 'permissions', 'least privilege'],
+  },
+  {
+    id: 'energy-lab',
+    sprint: 26,
+    category: 'glassbox-labs',
+    icon: '⚡',
+    title: 'AI Economics & Token Energy Lab',
+    url: '/energy-lab/',
+    badge: 'Wh · GPU Breakeven · Jevons',
+    depths: ['curious', 'power', 'builder'],
+    teaches: 'Compare prompt Wh & water vs. daily life, calculate Cloud API vs. Local GPU breakeven & model Jevons Paradox.',
+    tags: ['energy', 'water', 'cost', 'economics', 'jevons', 'breakeven', 'tokens'],
+  },
   {
     id: 'rlhf-studio',
     sprint: 23,
@@ -278,20 +314,20 @@ export const LEARNING_TRACKS = [
   {
     id: 'everyday',
     label: '🌱 Everyday Starter Track',
-    desc: 'Zero jargon! 5 playful stops covering AI voice-scam defense, vision, drift, world models & passport.',
-    itemIds: ['voice-lab', 'party-prompt', 'vision-lab', 'world-pulse', 'passport'],
+    desc: 'Zero jargon! 6 playful stops covering voice-scam defense, prompt energy, vision, drift, world models & passport.',
+    itemIds: ['voice-lab', 'energy-lab', 'party-prompt', 'vision-lab', 'world-pulse', 'passport'],
   },
   {
     id: 'arcade-3d',
     label: '🎮 3D Web-AAA Arcade Track',
-    desc: 'Tour all 7 native Three.js 3D AI originals—from canyon drones & diffusion to world models & MoE.',
-    itemIds: ['wingman-ai', 'alignment-protocol', 'echo-tide', 'latent-odyssey', 'diffusion-forge', 'world-pulse', 'moe-router'],
+    desc: 'Tour all 8 native Three.js 3D AI originals—from canyon drones & attention galaxies to MoE & world models.',
+    itemIds: ['wingman-ai', 'alignment-protocol', 'echo-tide', 'latent-odyssey', 'diffusion-forge', 'world-pulse', 'moe-router', 'attention-galaxy'],
   },
   {
     id: 'builder',
     label: '⚡ AI Engineer & Safety Track',
-    desc: 'Deep systems path covering RAG, test-time compute, red-teaming, GPUs, LoRA, Sparse MoE & RLHF.',
-    itemIds: ['prompt-xray', 'reasoning-tree', 'red-team', 'compute-lab', 'lora-studio', 'moe-router', 'rlhf-studio'],
+    desc: 'Deep systems path covering Attention, RAG, test-time compute, red-teaming, GPUs, LoRA, MoE, RLHF & MCP.',
+    itemIds: ['attention-galaxy', 'prompt-xray', 'reasoning-tree', 'red-team', 'compute-lab', 'lora-studio', 'moe-router', 'rlhf-studio', 'mcp-arcade'],
   },
 ];
 
