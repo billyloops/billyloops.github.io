@@ -9,6 +9,30 @@
 export const CONTEXT_TIERS_K = [4, 32, 128, 512, 1000, 2000];
 
 /**
+ * Map a token count (in K) to its continuous column index [0 .. CONTEXT_TIERS_K.length - 1]
+ * using piecewise log2 interpolation so every discrete tier lands on the exact center of its labeled column.
+ */
+export function contextTierColumnPosition(contextTokensK = 128, tiers = CONTEXT_TIERS_K) {
+  if (!Array.isArray(tiers) || tiers.length === 0) return 0;
+  if (tiers.length === 1) return 0;
+  const minK = tiers[0];
+  const maxK = tiers[tiers.length - 1];
+  const k = Math.max(minK, Math.min(maxK, Number(contextTokensK) || 128));
+  if (k <= minK) return 0;
+  if (k >= maxK) return tiers.length - 1;
+  for (let i = 0; i < tiers.length - 1; i++) {
+    const lo = tiers[i];
+    const hi = tiers[i + 1];
+    if (k >= lo && k <= hi) {
+      if (hi <= lo) return i;
+      const t = Math.log2(k / lo) / Math.log2(hi / lo);
+      return i + t;
+    }
+  }
+  return tiers.length - 1;
+}
+
+/**
  * Evaluate Needle-in-a-Haystack recall probability, Context Rot severity, and TTFT latency.
  */
 export function evaluateNeedleRecall({

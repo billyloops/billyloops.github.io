@@ -493,12 +493,25 @@ export function initEverydayLoop({ stats, motionAllowed, toggleSfx, sfxOn, ping,
   })();
 
   const heroSection = by('top-anchor');
+  const billyPortraitTarget = heroBillyVideo?.parentElement || heroBillyCanvas || heroBillyVideo;
   let heroInView = true;
+  let billyInView = !('IntersectionObserver' in window && billyPortraitTarget);
   let billyUnlocked = false;
   let ambientUnlocked = false;
+  let manualMotionUnlock = false;
 
   const isConstrainedNetwork = () =>
     Boolean(navigator.connection?.saveData || /^(?:slow-)?2g$/.test(navigator.connection?.effectiveType || ''));
+  const isCompactViewport = () =>
+    Boolean(window.matchMedia?.('(max-width: 760px)').matches);
+  const canRunBilly = () =>
+    motionAllowed() && !document.hidden && billyInView && !navigator.connection?.saveData;
+  const canRunAmbient = () =>
+    motionAllowed() &&
+    !document.hidden &&
+    heroInView &&
+    !isConstrainedNetwork() &&
+    (!isCompactViewport() || manualMotionUnlock);
 
   function syncLoopingVideo(videoEl, active, allowLoad) {
     if (!videoEl) return;
@@ -525,23 +538,17 @@ export function initEverydayLoop({ stats, motionAllowed, toggleSfx, sfxOn, ping,
   }
 
   function syncHeroVideo() {
-    const canRun = motionAllowed() && !document.hidden && heroInView;
     if (motionIcon) motionIcon.textContent = motionAllowed() ? '✨' : '⏸';
     if (motionToggleBtn) {
       motionToggleBtn.setAttribute('aria-pressed', String(!motionAllowed()));
       motionToggleBtn.title = motionAllowed() ? 'Pause ambient hero motion' : 'Resume ambient hero motion';
     }
-    syncLoopingVideo(heroBillyVideo, canRun && !navigator.connection?.saveData, billyUnlocked);
-    syncLoopingVideo(heroVideo, canRun && !isConstrainedNetwork(), ambientUnlocked);
+    syncLoopingVideo(heroBillyVideo, canRunBilly(), billyUnlocked);
+    syncLoopingVideo(heroVideo, canRunAmbient(), ambientUnlocked);
   }
 
   [heroVideo, heroBillyVideo].forEach((videoEl) => {
-    const canPlayEl = () =>
-      motionAllowed() &&
-      !document.hidden &&
-      heroInView &&
-      !navigator.connection?.saveData &&
-      (videoEl !== heroVideo || !isConstrainedNetwork());
+    const canPlayEl = () => (videoEl === heroBillyVideo ? canRunBilly() : canRunAmbient());
     videoEl?.addEventListener('loadeddata', () => {
       if (canPlayEl() && videoEl.paused) {
         videoEl.play().then(() => {
@@ -575,12 +582,24 @@ export function initEverydayLoop({ stats, motionAllowed, toggleSfx, sfxOn, ping,
     ).observe(heroSection);
   }
 
+  if ('IntersectionObserver' in window && billyPortraitTarget) {
+    new IntersectionObserver(
+      (entries) => {
+        const entry = entries[entries.length - 1];
+        billyInView = Boolean(entry?.isIntersecting);
+        syncHeroVideo();
+      },
+      { rootMargin: '200px 0px' }
+    ).observe(billyPortraitTarget);
+  }
+
   if (motionToggleBtn && prefsMotion) {
     motionToggleBtn.addEventListener('click', () => {
       prefsMotion.click();
       if (motionAllowed()) {
         billyUnlocked = true;
         ambientUnlocked = true;
+        manualMotionUnlock = true;
       }
       syncHeroVideo();
       notify(motionAllowed() ? 'Ambient hero motion active' : 'Ambient hero motion paused');
@@ -589,6 +608,7 @@ export function initEverydayLoop({ stats, motionAllowed, toggleSfx, sfxOn, ping,
       if (motionAllowed()) {
         billyUnlocked = true;
         ambientUnlocked = true;
+        manualMotionUnlock = true;
       }
       syncHeroVideo();
     });
@@ -1227,10 +1247,11 @@ export function initEverydayLoop({ stats, motionAllowed, toggleSfx, sfxOn, ping,
     const overBtn = by('hypeVoteOverBtn');
     if (pollWrap && hvr?.poll_id) {
       const userVote = readPollVote(hvr.poll_id);
-      const { realPct, hypePct } = computeCommunityTallies(hvr.hype_score, userVote);
+      const base = computeCommunityTallies(hvr.hype_score, null);
       if (voteStatus) {
-        voteStatus.textContent =
-          `Community Call: ${realPct}% Real Leap · ${hypePct}% Overhyped` + (userVote ? ' (Voted)' : '');
+        voteStatus.textContent = userVote
+          ? `Your call: ${userVote === 'real' ? 'Real Leap' : 'Overhyped'} (saved locally) · Billy’s preset split: ${base.realPct}% / ${base.hypePct}%`
+          : `Billy’s preset split: ${base.realPct}% Real Leap · ${base.hypePct}% Overhyped · Your call: Not voted yet`;
       }
       if (realBtn) realBtn.setAttribute('aria-pressed', String(userVote === 'real'));
       if (overBtn) overBtn.setAttribute('aria-pressed', String(userVote === 'hype'));

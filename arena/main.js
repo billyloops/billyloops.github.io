@@ -11,7 +11,7 @@ import {
 import { counter, bindPlayStats } from '../assets/engagement.js?v=stats34';
 import { awardPassportBadge } from '../assets/passport-store.js?v=earned1';
 
-const DEPTH_KEY = 'billyloops.depth.v1';
+const DEPTH_KEY = 'billyloops.depth_lens.v1';
 const VOTES_KEY = 'billyloops.arena.votes.v1';
 const SEED_KEY = 'billyloops.arena.seed.v1';
 const $ = (id) => document.getElementById(id);

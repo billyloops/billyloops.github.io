@@ -12,7 +12,7 @@ import {
 } from './lora-engine.js';
 import { awardPassportBadge } from '../assets/passport-store.js?v=earned1';
 
-const DEPTH_KEY = 'billyloops.depth.v1';
+const DEPTH_KEY = 'billyloops.depth_lens.v1';
 const compare = comparison('compareResult', "Can you cut the adapter file size in half without changing the base model?");
 const $ = (id) => document.getElementById(id);
 

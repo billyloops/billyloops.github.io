@@ -12,7 +12,7 @@ import {
 } from './rlhf-engine.js';
 import { awardPassportBadge } from '../assets/passport-store.js?v=earned1';
 
-const DEPTH_KEY = 'billyloops.depth.v1';
+const DEPTH_KEY = 'billyloops.depth_lens.v1';
 const compare = comparison('compareResult', "Try zero penalty. Can the score climb while the answer gets worse?");
 const $ = (id) => document.getElementById(id);
 

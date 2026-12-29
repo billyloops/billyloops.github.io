@@ -12,6 +12,7 @@ import { counter, bindPlayStats } from '../assets/engagement.js?v=stats34';
 
 const $ = (id) => document.getElementById(id);
 const DEPTH_STORAGE_KEY = 'billyloops.depth_lens.v1';
+const LEGACY_DEPTH_STORAGE_KEY = 'billyloops.depth.v1';
 const SFX_STORAGE_KEY = 'billyloops.agentlab.sfx.v1';
 
 const stats = counter(window, undefined, { autoVisit: false });
@@ -121,9 +122,13 @@ if (detective) activeMissionId = 'inbox';
 
 try {
   const params = new URLSearchParams(window.location?.search || '');
-  const qsDepth = params.get('depth') || window.localStorage?.getItem(DEPTH_STORAGE_KEY);
-  if (qsDepth === 'curious' || qsDepth === 'power' || qsDepth === 'builder') {
-    depthTier = qsDepth;
+  const urlDepth = params.get('depth');
+  const storedDepth =
+    window.localStorage?.getItem(DEPTH_STORAGE_KEY) ||
+    window.localStorage?.getItem(LEGACY_DEPTH_STORAGE_KEY);
+  const chosenDepth = ['curious', 'power', 'builder'].includes(urlDepth) ? urlDepth : storedDepth;
+  if (chosenDepth === 'curious' || chosenDepth === 'power' || chosenDepth === 'builder') {
+    depthTier = chosenDepth;
   }
   const qsMission = params.get('mission');
   if (MISSIONS.some((m) => m.id === qsMission)) {
@@ -172,6 +177,7 @@ function setDepth(next) {
   depthTier = next;
   try {
     window.localStorage?.setItem(DEPTH_STORAGE_KEY, depthTier);
+    window.localStorage?.setItem(LEGACY_DEPTH_STORAGE_KEY, depthTier);
   } catch {}
   renderAll();
 }

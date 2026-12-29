@@ -10,7 +10,7 @@ import {
   explainProteinByDepth,
 } from './protein-engine.js';
 
-const DEPTH_KEY = 'billyloops.depth.v1';
+const DEPTH_KEY = 'billyloops.depth_lens.v1';
 const $ = (id) => document.getElementById(id);
 
 const params = new URLSearchParams(window.location.search);

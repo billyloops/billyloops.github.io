@@ -10,7 +10,7 @@ import { AttentionGalaxy3D } from './galaxy3d.js?v=feel1';
 import { GalaxyAudioSynth } from './audio.js';
 import { missionFeedback } from '../arcade-feedback.js?v=feel1';
 
-const DEPTH_KEY = 'billyloops.depth.v1';
+const DEPTH_KEY = 'billyloops.depth_lens.v1';
 const $ = (id) => document.getElementById(id);
 const feedback = missionFeedback('attention-galaxy');
 

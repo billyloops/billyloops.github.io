@@ -13,7 +13,7 @@ import {
 import { RagVector3DViewer } from './rag3d.js';
 import { awardPassportBadge } from '../assets/passport-store.js?v=earned1';
 
-const DEPTH_KEY = 'billyloops.depth.v1';
+const DEPTH_KEY = 'billyloops.depth_lens.v1';
 const $ = (id) => document.getElementById(id);
 const stats = counter(window, undefined, {autoVisit:false});
 bindPlayStats(stats);

@@ -12,7 +12,7 @@ import {
 } from './mcp-engine.js?v=scope2';
 import { awardPassportBadge } from '../assets/passport-store.js?v=earned1';
 
-const DEPTH_KEY = 'billyloops.depth.v1';
+const DEPTH_KEY = 'billyloops.depth_lens.v1';
 const $ = (id) => document.getElementById(id);
 
 const BILLY_MCP_CONFIG = JSON.stringify(

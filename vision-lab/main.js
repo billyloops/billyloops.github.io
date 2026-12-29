@@ -11,7 +11,7 @@ import {
 import { SpectrogramAudioPlayer } from './audio-synth.js';
 import { awardPassportBadge } from '../assets/passport-store.js?v=earned1';
 
-const DEPTH_KEY = 'billyloops.depth.v1';
+const DEPTH_KEY = 'billyloops.depth_lens.v1';
 const GRID_STEPS = [4, 8, 16];
 const MAX_ATTACK_PATCHES = 6;
 const compare = comparison('compareResult', "Which sounds survive the filter? Compare the prediction before and after lowering the cutoff.");

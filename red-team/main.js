@@ -13,7 +13,7 @@ import {
 import { awardPassportBadge } from '../assets/passport-store.js?v=earned1';
 import { counter, bindPlayStats } from '../assets/engagement.js?v=stats34';
 
-const DEPTH_KEY = 'billyloops.depth.v1';
+const DEPTH_KEY = 'billyloops.depth_lens.v1';
 const $ = (id) => document.getElementById(id);
 
 const params = new URLSearchParams(window.location.search);
