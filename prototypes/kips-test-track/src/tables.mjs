@@ -36,6 +36,7 @@ export function installTables({
   wake,
   sound,
   canSave,
+  trophyTable,
 }) {
   const studio = $("studio"),
     board = $("tabletop"),
@@ -577,13 +578,15 @@ export function installTables({
     const layouts = puzzles.flatMap((l, i) =>
       progress.cleared[i] ? [[l.name, () => replace(l)]] : [],
     );
+    if (trophyTable())
+      layouts.unshift(["Pip’s First Big Trick", () => replace(trophyTable())]);
     menu(
       "Your workbench",
       (canSave()
         ? "Edits save automatically. "
         : "Edits last for this visit. ") +
         (layouts.length
-          ? "Remix a solved puzzle or return to the starter layout. Undo restores the previous design."
+          ? "Choose a layout to remix. Undo restores the previous design."
           : "Solve Lumi’s puzzles to unlock layouts you can remix."),
       [
         ["Keep editing", () => board.focus(), true],

@@ -1,5 +1,32 @@
 # Billy’s Workshop · Play and systems
 
+## V4 · Pip’s First Big Trick
+
+**Pull and release a bank shot → earn a successful demonstration → let Pip reuse it → move the gem and teach a correction.**
+
+The player controls angle and power before release. Dots, a rear chevron, power ticks and Pip’s eyes respond while dragging. Pull back to the press point to cancel. A successful bank lights up the impact point, sends a bright trail across the table and triggers a short servo chirp. A miss keeps the earlier orange trace visible. The gold button always offers the next action.
+
+| Beat | Choice | What changes |
+| --- | --- | --- |
+| First bank | Go over or under the bumper. Aim by feel or ask Billy for a guide. | The first bank determines which way the gem moves. A failed shot earns nothing and costs nothing. |
+| Move the gem | Adjust the old angle, change sides or use a guide. | A second launch teaches a different response. The original example stays in memory. |
+| Final test | Predict what will happen, then run Pip. Compare or demonstrate again if needed. | The position sits between the two lessons. Pip blends similar routes or copies the closer one. A successful test unlocks the trophy and Vega template. |
+| Return | Move the gem up or down, test new positions, or start over. | The player can replace one extra practice example after a miss. The original trophy remains reproducible. |
+
+The target is a five-minute first mission inside a 5–15 minute visit. A practiced player or someone using hints can finish faster. No minimum time, streak, daily expiry or grinding gate applies. The meaningful power gain is the range of gem positions Pip can reach with the player’s examples. New options include comparing paths, watching the trophy projector, testing freely and editing the final table. Practice successes outside the originally trained range are useful even after completion.
+
+### Mission data and build order
+
+1. **Inputs and physics.** src/trick.mjs passes a pair of angle in radians and integer launch power to the existing src/sim.mjs at 120 Hz. Both the demonstration and test must touch exactly one long edge, avoid the central bumper and reach the gem. The optional player guide calculates a reflected aim. Predictions never read the guide or simulate candidate shots.
+2. **Memory.** A demonstration holds only `{ a, power, y }`. The pad, blocker and gem x coordinate are fixed. Select the nearest two stored heights, newest first on ties. Copy an exact match or an opposite-wall nearest shot. Otherwise mix the two same-wall launches with normalized inverse-distance weights. This can miss. Display rounded contributions alongside numbered physical marks.
+3. **Session.** src/mission.mjs advances through intro, attempt, aim, player flight, ready, robot flight and comparison. A win advances one lesson. The third win opens free testing. src/trick-view.mjs draws the same sampled positions that determined the outcome. Comparison normalizes the two clips to their respective durations. Keyboard, touch and mouse use these same transitions.
+4. **Persistence.** `billyloops.first-trick.v4` stores a draft with index and demos, a medal with two or three verified demonstrations, and one optional practice example. Re-simulate every saved example and the final action at load. A bad draft does not invalidate a valid medal. A successful retraining replaces the old medal and retires the extra practice example. The older track and workshop keys remain independent.
+5. **Room and payoff.** tools/workshop.py supplies the new head bearing, ears, LED shapes, and trophy. src/hop.mjs samples two parabolic jumps and a spring without deforming the hard shell. src/projector.mjs builds a miniature track in Three.js from the exact winning trajectory. The same final layout becomes a Vega template. The camera moves toward the selected toy. Reduced motion skips travel and the hop.
+
+### Balance checks
+
+Practice launches are free and never accumulate. The two required memories have different targets, and the practice slot trades breadth for a new correction. The star is a persistent interactive unlock, with no duplicate payout. A player can repeatedly choose hints and finish with little experimentation. Watch whether first-time players can explain a miss and then hit a new bank without a hint. Avoid adding a shot currency or time grind to compensate for fast completion.
+
 ## Core loop
 
 **Pull and release** Pip into a bank shot → collect gems and teach a launch → spend the energy or reuse the example → take on a changed target or a new arrangement of bumpers.

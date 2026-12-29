@@ -10,6 +10,7 @@
   "scripts": {
     "build": "node build.mjs",
     "test": "node --test test/*.test.mjs",
-    "browser": "node test/play.mjs && node test/touch.mjs && node test/lesson.mjs && node test/workshop.mjs && node test/workshop-touch.mjs && node test/workshop-fallback.mjs && node test/workshop-motion.mjs"
+    "browser": "node test/play.mjs && node test/touch.mjs && node test/lesson.mjs && node test/workshop.mjs && node test/workshop-touch.mjs && node test/workshop-fallback.mjs && node test/workshop-motion.mjs && npm run mission",
+    "mission": "node test/mission.mjs && node test/mission-touch.mjs && node test/mission-fallback.mjs"
   }
 }

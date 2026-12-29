@@ -8,6 +8,8 @@ import {
 } from "./workshop-rules.mjs";
 import { installTables } from "./tables.mjs";
 import { installBench } from "./bench.mjs";
+import { installMission } from "./mission.mjs";
+import { readBook, goal, tableFor } from "./trick.mjs";
 const $ = (id) => document.getElementById(id);
 function portrait(target, id) {
   const read = (k) => Number($(id).style.getPropertyValue("--" + k));
@@ -24,6 +26,7 @@ function portrait(target, id) {
 export function installWorkshop({
   track,
   wake,
+  chirp,
   sound,
   profile,
   save,
@@ -40,6 +43,23 @@ export function installWorkshop({
     storage = window.localStorage;
   } catch {}
   const progress = loadProgress(storage);
+  const book = readBook(storage);
+  let gaze = null,
+    lastTouch = 0,
+    welcome = -10,
+    proud = -10,
+    curious = null;
+  let welcomeBack = !!book.medal,
+    showReward = false,
+    greetingTimer = 0;
+  const greeting = $("greeting");
+  function greet(text) {
+    if (!text || hub.hidden || panel.open || transition) return;
+    greeting.textContent = text;
+    greeting.hidden = false;
+    clearTimeout(greetingTimer);
+    greetingTimer = setTimeout(() => (greeting.hidden = true), 3700);
+  }
   if (profile.clears > 0) progress.lights.kip = true;
   let canSave = !!storage,
     activity = "home",
@@ -135,13 +155,41 @@ export function installWorkshop({
     portrait,
     reduce,
     wake,
+    chirp,
     sound,
     memories,
     canSave: () => canSave,
+    trophyTable: () => (book.medal ? tableFor(goal(2, book.medal)) : null),
   };
   const tables = installTables(kit),
-    bench = installBench(kit);
+    bench = installBench(kit),
+    mission = installMission({
+      ...kit,
+      book,
+      storage,
+      onChange(saved, earned) {
+        if (!saved) canSave = false;
+        if (earned) {
+          showReward = true;
+          award = null;
+        }
+        update();
+      },
+    });
   function update() {
+    const missionName = book.draft
+      ? "Continue mission"
+      : book.medal
+        ? "Mission complete"
+        : "Billy’s mission";
+    $("questKicker").textContent = missionName;
+    $("trick").setAttribute(
+      "aria-label",
+      missionName + " • Pip’s First Big Trick",
+    );
+    $("dockTrick").textContent = missionName + " · Pip’s First Big Trick";
+    $("trophy").hidden = !book.medal;
+    hub.classList.toggle("gold", !!book.medal);
     for (const id of Object.keys(stations)) {
       for (const o of [$(id), $("go-" + id)]) {
         o?.classList.toggle("done", progress.lights[id]);
@@ -189,6 +237,10 @@ export function installWorkshop({
     panel.close();
     travel("bonus");
   };
+  $("dockTrick").onclick = () => {
+    panel.close();
+    travel("trick");
+  };
   $("mute").onclick = () => {
     wake();
     profile.sound = !profile.sound;
@@ -207,19 +259,28 @@ export function installWorkshop({
   }
   function home() {
     if (activity === "home") return;
-    const seat = activity === "bonus" ? "dock" : activity;
+    const seat =
+      activity === "bonus"
+        ? "dock"
+        : activity === "medal"
+          ? "trophy"
+          : activity;
     activity = "home";
     hub.hidden = false;
     hot = null;
     last = 0;
-    document.title = "Billy’s Workshop V3 · Billy Loops";
+    document.title = "Billy’s Workshop V4 · Billy Loops";
+    gaze = null;
+    lastTouch = clock;
+    welcome = clock;
+    if (showReward) proud = clock + 0.36;
     update();
     if (room && !reduce) {
       transition = {
         seat,
         back: true,
         started: performance.now(),
-        duration: 340,
+        duration: 530,
       };
       hub.classList.add("moving");
       hub.inert = true;
@@ -232,6 +293,11 @@ export function installWorkshop({
     hub.inert = false;
     $(seat).focus({ preventScroll: true });
     if (!$(seat).matches(":focus-visible")) highlight(null);
+    if (showReward) {
+      showReward = false;
+      greet("You taught me that!");
+      chirp("proud");
+    }
     if (award) {
       const toast = $("toast");
       toast.textContent = award;
@@ -252,6 +318,11 @@ export function installWorkshop({
     activity = id;
     hub.hidden = true;
     highlight(null);
+    if (id === "trick" || id === "medal") {
+      document.title = "Pip’s First Big Trick · Billy’s Workshop";
+      mission(id === "medal");
+      return;
+    }
     document.title =
       (id === "bonus" ? puzzles[3].name : stations[id][0]) +
       " · Billy’s Workshop";
@@ -261,6 +332,8 @@ export function installWorkshop({
   }
   function travel(id) {
     if (activity !== "home" || transition || panel.open) return;
+    greeting.hidden = true;
+    welcomeBack = false;
     turn = 0;
     spin = null;
     turningBack = false;
@@ -277,7 +350,7 @@ export function installWorkshop({
       id,
       back: false,
       started: performance.now(),
-      duration: 420,
+      duration: id === "medal" ? 1010 : id === "trick" ? 850 : 630,
     };
     hub.classList.add("moving");
     hub.inert = true;
@@ -320,14 +393,36 @@ export function installWorkshop({
       : "Pip’s dock · Drag to turn";
     if (robot.firstElementChild.textContent !== caption)
       robot.firstElementChild.textContent = caption;
+    // When left alone, Pip takes an interest in each working toy in turn.
+    const idle = clock - lastTouch;
+    curious =
+      !reduce &&
+      !entry &&
+      !turn &&
+      !spin &&
+      idle > 7 &&
+      !hot &&
+      (idle - 7) % 11 < 3.9
+        ? ["kip", "kaia", "lumi", "vega"][Math.floor((idle - 7) / 11) % 4]
+        : null;
+    if (curious) hub.dataset.curious = curious;
+    else if (hub.dataset.curious) delete hub.dataset.curious;
     room.frame(
       clock,
       dt,
-      hot,
+      hot || curious,
       entry?.seat,
       entry?.back ? 1 - amount : amount,
       progress.lights,
       turn,
+      {
+        gaze: idle < 5 && !reduce ? gaze : null,
+        curious,
+        medal: book.medal,
+        welcome: clock - welcome,
+        proud: clock - proud,
+        engaged: !!spin,
+      },
     );
     if (stage.classList.contains("facsimile"))
       stage.classList.remove("facsimile");
@@ -339,11 +434,28 @@ export function installWorkshop({
     hot = id;
     for (const b of buttons)
       b.classList.toggle("hot", id !== null && b.id === id);
+    if (id === "medal" || id === "dock") greeting.hidden = true;
     if (id) hub.dataset.over = id;
     else delete hub.dataset.over;
     canvas.style.cursor = id ? "pointer" : "default";
     repaint();
   }
+  hub.addEventListener("pointermove", (e) => {
+    if (transition || spin || reduce || e.pointerType === "touch") return;
+    const r = canvas.getBoundingClientRect();
+    gaze = [
+      (e.clientX - r.left) / r.width - 0.5,
+      (e.clientY - r.top) / r.height - 0.5,
+    ];
+    lastTouch = clock;
+  });
+  hub.addEventListener("pointerleave", () => {
+    gaze = null;
+  });
+  hub.addEventListener("pointerdown", () => {
+    lastTouch = clock;
+    welcome = clock;
+  });
   for (const b of buttons) {
     const id = b.dataset.seat;
     b.onclick = (e) => {
@@ -417,9 +529,14 @@ export function installWorkshop({
       e.metaKey
     )
       return;
-    const station = { 1: "kip", 2: "vega", 3: "lumi", 4: "kaia", d: "dock" }[
-      e.key.toLowerCase()
-    ];
+    const station = {
+      1: "kip",
+      2: "vega",
+      3: "lumi",
+      4: "kaia",
+      d: "dock",
+      t: "trick",
+    }[e.key.toLowerCase()];
     if (station) travel(station);
   });
   update();
@@ -427,6 +544,7 @@ export function installWorkshop({
     .then((view) => {
       room = view;
       stage.dataset.renderer = room ? "three" : "poster";
+      if (welcomeBack) greet("I remember our trick!");
       if (!room) robot.firstElementChild.textContent = "Pip’s dock";
       repaint();
     })

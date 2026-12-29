@@ -5,6 +5,8 @@ import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js
 import { W, H, clamp } from "./sim.mjs";
 import data from "../assets/Workshop.glb";
 import { buildCircuit } from "./circuit.mjs";
+import { hopPose } from "./hop.mjs";
+import { mountProjector } from "./projector.mjs";
 import sunset from "../assets/workshop.webp";
 
 // Project each fragment through the fixed Blender camera. The live camera can
@@ -62,6 +64,9 @@ const seats = {
   lumi: [325, 663],
   kaia: [1355, 634],
   dock: [833, 480],
+  trick: [833, 468],
+  trophy: [953, 474],
+  medal: [913, 275],
 };
 export async function createRoom(canvas, reduce) {
   const gl = canvas.getContext("webgl2", { antialias: true, alpha: false });
@@ -217,8 +222,37 @@ export async function createRoom(canvas, reduce) {
     return s;
   }
   const pip = part("Pip"),
+    neck = part("Neck"),
+    neckZ = neck.position.z,
+    x0 = pip.position.x,
     z0 = pip.position.z,
-    iris = [part("IrisL"), part("IrisR")];
+    iris = [part("IrisL"), part("IrisR")],
+    laugh = [part("LaughL"), part("LaughR")],
+    ears = [part("ReceiverL"), part("ReceiverR")],
+    cheeks = [part("BlushL"), part("BlushR")];
+  const prize = part("Trophy"),
+    medal = part("Medallion"),
+    unit = prize.scale.x;
+  const prizeShade = contactShadow(prize.position, 0.89, 0.53, 0.78);
+  let project;
+  const medalGlow = spot(
+    prize,
+    new T.Vector3(0, 0, 72),
+    156,
+    137,
+    0xffa21a,
+    0.55,
+  );
+  const shine = spot(
+    medal,
+    new T.Vector3(-14, -15, 23),
+    39,
+    41,
+    0xffefac,
+    0.82,
+  );
+  const pipShadow = contactShadow(pip.position, 2.28, 1.68, 0.96);
+  const footShadow = contactShadow(pip.position, 1.66, 1.34, 0.83);
   const ports = [0, 1, 2, 3].map((i) => {
     const dot = part("Port" + i);
     dot.material = new T.MeshBasicMaterial({
@@ -227,12 +261,10 @@ export async function createRoom(canvas, reduce) {
     });
     return dot;
   });
-  contactShadow(pip.position, 2.28, 1.68, 0.96);
-  contactShadow(pip.position, 1.66, 1.34, 0.83);
   const halo = spot(scene, pixel(834, 529, 2050), 2.92, 0.62, 0x00bbff, 0.36);
   const eyes = iris.map((eye) =>
     spot(
-      pip,
+      neck,
       eye.position.clone().add(new T.Vector3(0, -7, 0)),
       41,
       54,
@@ -308,6 +340,9 @@ export async function createRoom(canvas, reduce) {
     pointer = new T.Vector2();
   let lastSize = 0,
     look = 0.267,
+    pitch = 0,
+    slide = 0,
+    bob = 0,
     roll = 0,
     carTime = 0,
     prev = null;
@@ -318,7 +353,7 @@ export async function createRoom(canvas, reduce) {
     while (o && !o.userData.station) o = o.parent;
     return o?.userData.station ?? null;
   };
-  function frame(t, dt, hot, active, amount, lights, turn = 0) {
+  function frame(t, dt, hot, active, amount, lights, turn = 0, state = {}) {
     const width = clamp(
       Math.round(
         canvas.clientWidth *
@@ -334,32 +369,123 @@ export async function createRoom(canvas, reduce) {
     const [u, v] = seats[active] || seats.dock;
     camera.position.copy(reference.position);
     if (amount > 0) {
-      const zoom = 1 + amount * (active === "dock" ? 0.38 : 0.64);
-      camera.position.x += ((u - W / 2) / W) * amount * 0.46;
-      camera.position.z -= ((v - H / 2) / H) * amount * 0.33;
+      const hero = ["trick", "medal", "trophy"].includes(active);
+      const zoom =
+        1 +
+        amount *
+          (active === "medal"
+            ? 3.23
+            : hero
+              ? 1.45
+              : active === "dock"
+                ? 0.51
+                : 1.01);
+      camera.position.x +=
+        ((u - W / 2) / W) * amount * 0.55 + Math.sin(amount * Math.PI) * 0.072;
+      camera.position.z -= ((v - H / 2) / H) * amount * 0.36;
+      // Ease toward the center of interest without exposing the back of the set.
       camera.setViewOffset(
         W,
         H,
-        ((W - W / zoom) * u) / W,
-        ((H - H / zoom) * v) / H,
+        clamp(((W - W / zoom) * (u + (u - W / 2) * 0.52)) / W, 0, W - W / zoom),
+        clamp(((H - H / zoom) * (v + (v - H / 2) * 0.52)) / H, 0, H - H / zoom),
         W / zoom,
         H / zoom,
       );
     } else if (camera.view?.enabled) camera.clearViewOffset();
-    const side = hot ? (seats[hot][0] - 833) / 510 : 0;
-    const target = hot ? side * 0.39 : 0.267;
-    look += (target - look) * (reduce ? 1 : 1 - Math.exp(-dt * 8));
-    roll +=
-      ((hot === "dock" ? -0.109 : side * 0.06) - roll) *
-      (reduce ? 1 : 1 - Math.exp(-dt * 6));
+    const { gaze, curious, engaged, welcome = 10, proud = 10 } = state;
+    const inspect = !!turn || engaged;
+    const side = inspect
+      ? 0
+      : hot === "medal"
+        ? 1
+        : hot === "trick"
+          ? 0.18
+          : gaze
+            ? clamp(gaze[0] * 2.25, -1, 1)
+            : hot
+              ? (seats[hot][0] - 833) / 510
+              : 0;
+    const dy = inspect
+      ? 0
+      : gaze
+        ? clamp(gaze[1] * 2.7, -1, 1)
+        : hot
+          ? (seats[hot][1] - 480) / 280
+          : 0;
+    const target = inspect
+      ? 0
+      : hot || gaze
+        ? side * 0.53
+        : 0.175 + 0.086 * Math.sin(t * 1.2);
+    const smooth = (k) => (reduce ? 1 : 1 - Math.exp(-dt * k));
+    const dance = hopPose(proud, reduce);
+    const hop =
+      dance.height +
+      (reduce || inspect || proud < 2.1
+        ? 0
+        : Math.max(0, Math.sin(Math.PI * Math.min(1, welcome / 0.49))) * 0.07);
+    const glad =
+      !inspect &&
+      ((!reduce && proud < 2.4) ||
+        hot === "trick" ||
+        hot === "medal" ||
+        active === "trick");
+    look += (target - look) * smooth(8);
+    pitch += (dy * 0.152 - (glad ? 0.076 : 0) - pitch) * smooth(6.4);
+    roll += ((hot === "dock" ? -0.139 : side * 0.089) - roll) * smooth(6.1);
+    slide +=
+      ((curious && !state.medal ? 0.128 * side : 0) - slide) * smooth(4.8);
+    bob += ((hot === "dock" ? 0.036 : 0) - bob) * smooth(6);
     const blink = !reduce && t % 5.15 > 5.01;
-    pip.rotation.set(0.012 * Math.sin(t * 2.4), roll, look + turn);
-    pip.position.z =
-      z0 +
-      (reduce ? 0 : Math.sin(t * 2.4) * 0.015 + (hot === "dock" ? 0.045 : 0));
+    pip.rotation.set(0, 0, turn + look * 0.31);
+    neck.position.z = neckZ + dance.neck;
+    neck.rotation.set(
+      pitch + 0.018 * Math.sin(t * 2.4),
+      roll + dance.tilt,
+      look * 0.69,
+    );
+    pip.position.x = x0 + slide;
+    pip.position.z = z0 + (reduce ? 0 : hop + Math.sin(t * 2.36) * 0.014 + bob);
+    pipShadow.position.x = footShadow.position.x = pip.position.x;
+    footShadow.material.opacity = 0.83 - hop * 1.91;
+    prize.visible = prizeShade.visible = !!state.medal;
+    const preview = hot === "medal" || hot === "trophy" || active === "medal";
+    if (preview && state.medal && !project)
+      project = mountProjector({
+        scene,
+        camera: reference,
+        pixel,
+        spot,
+        reduce,
+      });
+    project?.(t, preview, state.medal);
+    if (state.medal) {
+      const r = reduce ? 1 : clamp(proud / 0.55, 0, 1);
+      prize.scale.setScalar(
+        unit *
+          (0.05 + 0.95 * r + 0.19 * Math.sin(r * Math.PI)) *
+          (hot === "medal" ? 1.08 : 1),
+      );
+      medal.rotation.z = reduce
+        ? 0
+        : 0.24 * Math.sin(t * 2) + (1 - r) * Math.PI * 2;
+      shine.material.opacity = 0.4 + 0.55 * Math.max(0, Math.cos(t * 3.7)) ** 6;
+      medalGlow.material.opacity =
+        (hot === "medal" ? 0.65 : 0.28) + 0.11 * Math.sin(t * 4.1);
+    }
+    part("Grin").visible = glad || hot === "dock" || !!curious;
     for (let i = 0; i < iris.length; i++) {
+      ears[i].rotation.x = reduce
+        ? 0
+        : (glad ? 0.24 : 0.076) * Math.sin(t * (glad ? 12 : 4) + i * 2);
+      cheeks[i].visible = glad || hot === "dock";
+      laugh[i].visible = glad;
+      iris[i].visible = !glad;
       iris[i].scale.z = blink ? 1.8 : hot === "dock" ? 10.5 : 12.5;
       iris[i].position.x = (i ? 20 : -20) + side * 3;
+      iris[i].position.z = 46 - dy * 2.9;
+      iris[i].position.y = -73.1 - dy * 0.8 + side * (i ? 0.84 : -0.84);
       eyes[i].material.opacity = blink ? 0.17 : 0.54 + Math.sin(t * 4) * 0.06;
     }
     const lit = Object.values(lights).filter(Boolean).length;

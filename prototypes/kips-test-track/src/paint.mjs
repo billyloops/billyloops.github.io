@@ -53,9 +53,11 @@ export function paint({
   impact,
   blocked,
   face,
+  inlay,
 }) {
   const c = ctx;
   c.clearRect(0, 0, W, H);
+  inlay?.(c);
   const arcPath = (points, color) => {
     c.save();
     c.beginPath();

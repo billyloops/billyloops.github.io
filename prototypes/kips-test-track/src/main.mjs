@@ -53,6 +53,59 @@ function sound(hz, end, t = 0.115, gain = 0.085) {
   o.start();
   o.stop(now + t);
 }
+// Short non-verbal servo chirps. Each inflection follows a continuous
+// frequency contour, and sound-off uses the same switch as the tabletop.
+const chirps = {
+  ask: [
+    [0, 380],
+    [0.055, 315],
+    [0.122, 454],
+    [0.17, 867],
+  ],
+  confused: [
+    [0, 566],
+    [0.044, 663],
+    [0.125, 322],
+    [0.174, 258],
+    [0.243, 216],
+  ],
+  remember: [
+    [0, 393],
+    [0.04, 780],
+    [0.092, 580],
+    [0.173, 698],
+    [0.219, 965],
+  ],
+  proud: [
+    [0, 416],
+    [0.062, 740],
+    [0.105, 631],
+    [0.145, 552],
+    [0.275, 995],
+    [0.355, 1118],
+  ],
+};
+function chirp(name) {
+  if (!audio || !profile.sound || !chirps[name]) return;
+  const shape = chirps[name],
+    now = audio.currentTime + 0.012;
+  const voice = audio.createOscillator(),
+    gain = audio.createGain();
+  voice.type = "triangle";
+  for (const [i, [seconds, hz]] of shape.entries()) {
+    if (!i) voice.frequency.setValueAtTime(hz, now);
+    else voice.frequency.exponentialRampToValueAtTime(hz, now + seconds);
+  }
+  const total = shape.at(-1)[0];
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.exponentialRampToValueAtTime(0.062, now + 0.011);
+  gain.gain.exponentialRampToValueAtTime(0.017, now + total * 0.39);
+  gain.gain.exponentialRampToValueAtTime(0.053, now + total * 0.6);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + total + 0.038);
+  voice.connect(gain).connect(audio.destination);
+  voice.start(now);
+  voice.stop(now + total + 0.048);
+}
 let level,
   index,
   p,
@@ -1084,6 +1137,7 @@ const memories = () => ({
 const workshop = installWorkshop({
   track,
   wake,
+  chirp,
   sound,
   profile,
   save,

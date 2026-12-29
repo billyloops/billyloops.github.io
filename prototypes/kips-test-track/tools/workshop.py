@@ -330,7 +330,7 @@ profile=[(63,26),(71,28),(75,33),(77.5,41),(78.5,53),(78.4,62),(77,72),
          (74,82),(69,92),(61.5,101),(52,109),(40,115),(28,119.5),(12,122),(3,122.5)]
 lathe(pip,'Helmet',pearl,profile,.926,n=96)
 for s in (-1,1):
-    ear=group('Receiver',pip,(s*72,-3,52))
+    ear=group('Receiver'+('L' if s<0 else 'R'),pip,(s*72,-3,52))
     ear.rotation_euler.y=s*m.pi/2
     ear.rotation_euler.z=-s*.19
     lathe(ear,'Foam',seal,[(23,-5),(26,0),(25,6)],.86)
@@ -398,6 +398,75 @@ for side in [-1,1]:
     orb(pip,'Panel screw',gold,(side*43,73,64),(2.4,2.3,2.4),16)
 for z in [43,48]:
     orb(pip,'Vent',seal,(0,71.5,z),(20,2.3,1.3),28)
+
+# The upper shell articulates on the bearing above the independent drive.
+# Build true round LED tubes on the curved visor for a smile and happy eyes.
+rose=material('Rose light','ff807c',.03,.32,.65)
+def led(name,centers,w):
+    pts=[]; faces=[]
+    n=10
+    for j,(x,z) in enumerate(centers):
+        y=-.926*m.sqrt(max(0,(radius(z)+4.9)**2-x*x))-.6
+        a=centers[min(j+1,len(centers)-1)]
+        c=centers[max(0,j-1)]
+        normal=m.atan2(a[1]-c[1],a[0]-c[0])+m.pi/2
+        r=w*min(1,.34+.52*min(j,len(centers)-1-j))
+        for i in range(n):
+            t=m.tau*i/n
+            pts.append((x+r*m.sin(t)*m.cos(normal),y+r*m.cos(t),z+r*m.sin(t)*m.sin(normal)))
+            k=j*n+i;l=j*n+(i+1)%n
+            if j:faces.append((k-n,l-n,l,k))
+    faces+=[tuple(reversed(range(n))),tuple(range(len(pts)-n,len(pts)))]
+    mesh(pip,name,pts,faces,arctic,True)
+led('Grin',[(i,57.8+.07*i*i) for i in range(-9,10)],1.6)
+for side,suffix in [(-1,'L'),(1,'R')]:
+    orb(pip,'Blush'+suffix,rose,(side*33,-69.7,61.8),(5.3,2.1,1.85),20)
+    led('Laugh'+suffix,[(side*20+i,78-.085*i*i) for i in range(-9,10)],2.9)
+    # Keep the alternate display off in Blender's default portrait.
+    b.data.objects['Laugh'+suffix].hide_render=True
+    b.data.objects['Laugh'+suffix].hide_set(True)
+neck=group('Neck',pip,(0,0,26))
+for part in list(pip.children):
+    if part.name not in {'Foot','Drive','Skirt','Piping','Neck'}:
+        part.parent=neck
+        part.location.z-=26
+
+# A collectible trophy lives on the right-hand edge of the charging ring.
+# Both its star and plinth are mesh assets. The game reveals the trophy when
+# the locally remembered demonstrations reproduce the final shot.
+prize=toy(dock,'Trophy',963,522,2042)
+lathe(prize,'Velvet bottom',seal,[(31,0),(33,3),(32,6)],.78)
+lathe(prize,'Gold plinth',gold,[(32,3),(34,5),(34,8),(32,10),(27,11)],.78)
+lathe(prize,'Lapis base',blue,[(28,10),(28,15),(26,22),(23,24)],.79)
+lathe(prize,'Engraved rim',trim,[(25,21),(26,23),(24,26),(17,27)],.8)
+lathe(prize,'Baluster',gold,[(18,26),(17,28),(10,32),(8,43),(13,49),(14,51)],.8)
+orb(prize,'Cabochon',arctic,(0,-21,16),(6,2,3.3),18)
+medallion=group('Medallion',prize,(0,0,72))
+medallion.rotation_euler.x=-.2
+def starface(name,rad,depth,cy,mat):
+    ring=[]
+    for i in range(10):
+        angle=m.pi/2+m.tau*i/10
+        r=rad*(1 if i%2==0 else .54)
+        ring.append((m.cos(angle)*r,cy,m.sin(angle)*r))
+    pts=[(0,cy-depth,0),(0,cy+depth,0),*ring]
+    faces=[]
+    for i in range(10):
+        j=(i+1)%10
+        faces.extend([(0,2+i,2+j),(1,2+j,2+i)])
+    return mesh(medallion,name,pts,faces,mat)
+starface('Star back',46,13,1,gold)
+starface('Star bezel',44,12,-2.4,trim)
+faceted=starface('Five star crystal',39,15,-5,amber[0])
+for mat in amber[1:]:faceted.data.materials.append(mat)
+for i,f in enumerate(faceted.data.polygons):
+    f.material_index=[3,5,1,2,5,1,2,0,1,3][(i//2)%10]
+orb(medallion,'Star heart',trim,(0,-20,0),(6,2,6),20)
+for side in [-1,1]:
+    for i in range(3):
+        plume=orb(prize,'Crown wing',gold if i!=1 else trim,
+                  (side*(22+i*6),2,41+i*6),(9+i*2,4,3.2),14)
+        plume.rotation_euler.y=-side*(.38+i*.08)
 
 # Hand held scale racers. The wheels can spin without rotating the body.
 car=toy(kip,'Racer',434,404,2100)

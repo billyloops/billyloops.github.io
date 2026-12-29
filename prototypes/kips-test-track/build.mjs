@@ -6,8 +6,10 @@ const data = (f, type) =>
 const css = (
   read("src/page.css") +
   read("src/lab.css") +
-  read("src/workshop.css")
+  read("src/workshop.css") +
+  read("src/mission.css")
 )
+  .replace("COACHDATA", data("assets/coach.webp", "image/webp"))
   .replace("BADGEDATA", data("assets/badges.webp", "image/webp"))
   .replace("TABLEDATA", data("assets/table.webp", "image/webp"))
   .replace("REFDATA", data("assets/reference.webp", "image/webp"))
@@ -34,6 +36,7 @@ const license = ["three", "@fontsource/outfit"]
   .join("\n");
 const html = read("src/page.html.in")
   .replace("<!--WORKSHOP-->", () => read("src/workshop.html.in"))
+  .replace("<!--MISSION-->", () => read("src/mission.html.in"))
   .replace("/*STYLE*/", () => css)
   .replace("/*APP*/", () => js.replace(/<\/script/gi, "<\\/script"))
   .replace(

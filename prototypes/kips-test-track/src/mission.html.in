@@ -1,0 +1,49 @@
+<section id="mission" hidden aria-label="Pip’s First Big Trick">
+  <div id="missionDesk">
+    <div id="missionHead">
+      <button id="backTrick" class="home navy"><span>Workshop</span></button>
+      <h1>Pip’s First Big Trick</h1>
+      <button id="trickNotes" class="navy">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 1v12"/></svg>
+        <span>Trick book</span>
+      </button>
+    </div>
+    <div id="brief">
+      <div id="billyPose" role="img" aria-label="Billy, your coach"><b>Billy</b></div>
+      <div id="bubble" role="status" aria-live="polite" aria-atomic="true">
+        <h2 id="speechTitle"></h2><p id="speech"></p>
+      </div>
+    </div>
+    <div id="beats" aria-label="Mission progress">
+      <span><i>1</i> First bank</span>
+      <span><i>2</i> Move the gem</span>
+      <span><i>3</i> Final test</span>
+    </div>
+    <div id="field">
+      <div id="trickBoard" tabindex="0" role="application" aria-label="Bank shot practice. Pull back anywhere and release, or tap to aim and press Launch. Use arrows to aim, then Space to launch.">
+        <canvas id="trickBack" width="1672" height="941"></canvas>
+        <canvas id="trickModels"></canvas>
+        <canvas id="trickFX" width="1672" height="941"></canvas>
+      </div>
+      <div id="tableReading" aria-hidden="true"></div>
+      <div id="quip" aria-hidden="true" hidden></div>
+      <div id="traceLabel" aria-hidden="true"></div>
+    </div>
+    <div id="provenance"><span id="sourceLabel"></span><div id="samplesUsed"></div></div>
+    <div id="missionControls">
+      <div id="trickAdjust" hidden>
+        <label for="trickRange"></label>
+        <input type="range" min="0" max="1000" id="trickRange">
+      </div>
+      <div id="trickActions"></div>
+    </div>
+  </div>
+  <dialog id="book" aria-labelledby="bookTitle">
+    <div class="dockIntro"><div><small>Billy’s Workshop</small><h2 id="bookTitle">Pip’s trick book</h2></div>
+      <button id="closeBook" aria-label="Close book">×</button></div>
+    <p id="bookText"></p>
+    <div id="bookRecords"></div>
+    <p id="bookNote"></p>
+    <div id="bookActions"></div>
+  </dialog>
+</section>

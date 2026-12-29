@@ -1,0 +1,1108 @@
+/* The mission lives at the foot of Pip’s dock. */
+#trick {
+  --line: #ffcf5a;
+  position: absolute;
+  left: 36.45%;
+  width: 27.1%;
+  bottom: 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 0.19cqw solid #ffeb96;
+  border-radius: 8cqw;
+  padding: 0.55cqw 0.64cqw 0.63cqw 0.33cqw;
+  background: linear-gradient(176deg, #fff58a 0%, #ffca31 39%, #ff9f0e 100%);
+  color: #12203e;
+  text-shadow: 0 0.09cqw #fff7b7;
+  box-shadow:
+    0 0.28cqw #c26907,
+    0 0.42cqw #87320b,
+    0 0.72cqw 1.2cqw #4013099e,
+    inset 0 0.17cqw #fffadb,
+    inset 0 -0.2cqw 0.23cqw #ff8117;
+  font-size: 1.84cqw;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  white-space: nowrap;
+  transition:
+    translate 0.18s,
+    filter 0.16s;
+}
+#trick small {
+  display: block;
+  font-size: 0.51em;
+  text-transform: uppercase;
+  letter-spacing: 0.108em;
+  color: #85430a;
+  margin-bottom: 0.17em;
+}
+#trick > span {
+  flex: 1;
+  margin-left: -0.46cqw;
+}
+#trick > b {
+  display: grid;
+  place-items: center;
+  width: 3.38cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow:
+    0 0.11em #ffe985,
+    inset 0 0.1em 0.17em #010b25;
+  background: linear-gradient(150deg, #23447b, #071534);
+}
+#trick > b:before {
+  content: "";
+  display: block;
+  width: 38%;
+  height: 46%;
+  margin-left: 8%;
+  background: #ffe992;
+  clip-path: polygon(0 1%, 100% 50%, 0 99%);
+  border-radius: 0.14em;
+}
+.missionStar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 4.8cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 0.11em solid #ffec97;
+  background: radial-gradient(circle at 40% 35%, #276abb, #102150 68%);
+  box-shadow: 0 0.14cqw 0.19cqw #58250070;
+}
+.missionStar svg {
+  width: 93%;
+  height: 93%;
+  transform: rotate(-11deg);
+  filter: drop-shadow(0 0.12em 0.05em #0005);
+}
+.missionStar:after {
+  position: absolute;
+  content: "";
+  right: 6%;
+  top: 4%;
+  width: 28%;
+  aspect-ratio: 1;
+  clip-path: polygon(
+    50% 0,
+    63% 37%,
+    100% 50%,
+    63% 63%,
+    50% 100%,
+    37% 63%,
+    0 50%,
+    37% 37%
+  );
+  background: #fffddb;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .missionStar:after {
+    animation: glitter 3.7s infinite;
+  }
+  #trick:hover {
+    translate: 0 -0.22em;
+  }
+  @keyframes glitter {
+    0%,
+    60%,
+    100% {
+      scale: 0.54;
+    }
+    70% {
+      scale: 1.24;
+      rotate: 90deg;
+    }
+    85% {
+      scale: 0.9;
+      rotate: 180deg;
+    }
+  }
+}
+#dockTrick {
+  margin-bottom: 0.86em;
+  font-size: 0.96em;
+}
+#trophy {
+  position: absolute;
+  left: 54.9%;
+  top: 42.5%;
+  height: 14.5%;
+  width: 6%;
+  border-radius: 44%;
+}
+#trophy span {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  translate: -50%;
+  white-space: nowrap;
+  background: #0c203e;
+  padding: 0.46em 0.9em;
+  border: 0.12em solid #ffcf5b;
+  border-radius: 4em;
+  font-size: 1.45cqw;
+  color: #ffeecd;
+  opacity: 0;
+  pointer-events: none;
+}
+#trophy:hover span,
+#trophy:focus-visible span {
+  opacity: 1;
+}
+#scene:not(.facsimile) #trophy span {
+  bottom: 104%;
+  font-size: 1.28cqw;
+  padding: 0.38em 0.88em;
+}
+@media (max-aspect-ratio: 1/1) {
+  #scene:not(.facsimile) #trophy span {
+    display: none;
+  }
+}
+#greeting {
+  position: absolute;
+  left: 50%;
+  bottom: 62%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  pointer-events: none;
+  background: linear-gradient(#f5ffff, #b8ffff);
+  box-shadow: 0 0.22em 0.56em #16072869;
+  font-size: 1.58cqw;
+  letter-spacing: -0.018em;
+  color: #09223c;
+  padding: 0.49em 1.04em;
+  border-radius: 2em;
+}
+#greeting:after {
+  content: "";
+  position: absolute;
+  top: 98%;
+  left: 44%;
+  border-top: 0.54em solid #b8ffff;
+  border-left: 0.55em solid transparent;
+  border-right: 0.52em solid transparent;
+}
+#workshop.moving #greeting {
+  opacity: 0;
+}
+@media (max-aspect-ratio: 1/1) {
+  #greeting {
+    font-size: 3.03cqw;
+    bottom: 61%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #greeting:not([hidden]) {
+    animation: talk 0.27s cubic-bezier(0.23, 1.39, 0.62, 1);
+  }
+}
+#workshop.moving :is(#trick, #trophy, #toast) {
+  opacity: 0;
+  transition: opacity 0.16s;
+}
+#workshop.gold #trick {
+  background: linear-gradient(171deg, #fff7b7, #ffcb35 62%, #ff9613);
+}
+#workshop #toast {
+  bottom: 26%;
+  font-size: 1.32cqw;
+}
+#workshop:not([data-over]) #kip {
+  filter: drop-shadow(0 0.23cqw 0.18cqw #08030da3);
+}
+#scene.facsimile #trophy:after {
+  content: "★";
+  font-size: 6cqw;
+  color: #ffd24f;
+  text-shadow:
+    0 0.08em #a03d00,
+    0 0 0.24em #ffbf36;
+}
+@media (max-aspect-ratio: 1/1) {
+  #workshop {
+    gap: min(2.4cqw, 1.55dvh);
+    max-height: 100dvh;
+  }
+  #trick {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    flex-shrink: 0;
+    width: 88%;
+    font-size: 5.44cqw;
+    min-height: 44px;
+    padding: 0.96cqw 2.1cqw 1.2cqw 1.4cqw;
+    border-width: 0.45cqw;
+    border-radius: 15cqw;
+    box-shadow:
+      0 0.5cqw #c26907,
+      0 0.93cqw #87320b,
+      0 1cqw 3.2cqw #020a209e,
+      inset 0 0.46cqw #fff7cb;
+  }
+  #trick > span {
+    margin-left: -3cqw;
+  }
+  #trick > b {
+    width: 10.6cqw;
+  }
+  .missionStar {
+    width: 13.74cqw;
+  }
+  #stationSigns {
+    gap: min(2.38cqw, 1.53dvh);
+  }
+  #stationSigns .portraitSign {
+    height: clamp(44px, 15.9cqw, 10dvh);
+  }
+  #workshop #toast {
+    bottom: auto;
+    top: 24%;
+    font-size: 3.66cqw;
+  }
+  #trophy {
+    width: 11%;
+    height: 22%;
+    left: 55.8%;
+    top: 38%;
+  }
+  #trophy span {
+    font-size: 3.2cqw;
+  }
+  #workshop.gold #dock {
+    left: 39.4%;
+    width: 16.5%;
+  }
+  #scene {
+    flex-shrink: 0;
+  }
+  #pocketDock {
+    flex-shrink: 0;
+  }
+}
+@media (max-aspect-ratio: 1/1) and (max-height: 590px) {
+  #workshop {
+    gap: 1dvh;
+    width: min(100vw, 60dvh);
+  }
+  #stationSigns {
+    gap: 1.12dvh;
+  }
+  #stationSigns .portraitSign {
+    height: clamp(41px, 14cqw, 9.2dvh);
+  }
+}
+
+/* Raised tabletop, inset memory display and illustrated coaching card. */
+#mission {
+  position: fixed;
+  inset: 0;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  background: #0b1433;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+#mission:before,
+#mission:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+#mission:before {
+  background: var(--room) 50% 40% / cover;
+  filter: blur(min(1.38vw, 23px));
+}
+#mission:after {
+  background:
+    radial-gradient(
+      ellipse at 52% 48%,
+      #441d1040 20%,
+      #20143285 68%,
+      #09132fc7 100%
+    ),
+    linear-gradient(
+      180deg,
+      #040e28ce,
+      transparent 23%,
+      #190b161c 65%,
+      #090f2dc4
+    );
+}
+#missionDesk {
+  position: relative;
+  width: min(100vw, 181dvh);
+  aspect-ratio: 1.81;
+  container-type: inline-size;
+  font-size: 1.61vw;
+}
+#missionHead {
+  position: absolute;
+  inset: 0 2.9cqw auto;
+  height: 8cqw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+#missionHead h1 {
+  margin: 0;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  line-height: 1.1;
+  white-space: nowrap;
+  font-size: 3.55cqw;
+  letter-spacing: -0.035em;
+  color: #fff2cb;
+  text-shadow:
+    0 0.075em #985417,
+    0 0.13em #16172c,
+    0 0.17em 0.3em #130912cc;
+}
+#missionHead button {
+  font-size: 1.48cqw;
+  padding: 0.66em 1.16em;
+  min-height: 36px;
+}
+#trickNotes {
+  display: flex;
+  align-items: center;
+  gap: 0.48em;
+}
+#trickNotes svg {
+  width: 1.26em;
+  height: 1.26em;
+  fill: none;
+  stroke: #ffda7d;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+#brief {
+  position: absolute;
+  left: 2.88cqw;
+  top: 9.43cqw;
+  width: 24.05cqw;
+  min-height: 35.78cqw;
+  background: linear-gradient(147deg, #ffeca3, #ce6827 70%, #ffb546);
+  padding: 0.27cqw;
+  border-radius: 2.26cqw;
+  box-shadow:
+    inset 0 0.14cqw 0.2cqw #fff9af,
+    0 0.35cqw #73361c,
+    0 0.98cqw 1.91cqw #1d0f1b8a;
+  display: flex;
+  flex-direction: column;
+}
+#billyPose {
+  position: relative;
+  aspect-ratio: 1.5;
+  background-image: url(COACHDATA);
+  background-size: 201% 201%;
+  background-position: 0 0;
+  border-radius: 2.02cqw 2.02cqw 0 0;
+  box-shadow: inset 0 0.23cqw 0.81cqw #281229b8;
+}
+#billyPose[data-pose="point"] {
+  background-position: 100% 0;
+}
+#billyPose[data-pose="think"] {
+  background-position: 0 100%;
+}
+#billyPose[data-pose="proud"] {
+  background-position: 100% 100%;
+}
+#billyPose b {
+  position: absolute;
+  left: 1.5cqw;
+  bottom: -1.22cqw;
+  font-size: 1.52cqw;
+  color: #ffebbd;
+  border: 0.15cqw solid #ffdc87;
+  box-shadow: 0 0.25cqw 0.38cqw #51231561;
+  background: linear-gradient(#1f4478, #091737);
+  padding: 0.21em 1.13em 0.28em;
+  border-radius: 2em;
+  rotate: -3deg;
+}
+#bubble {
+  padding: 2.6cqw 1.72cqw 1.88cqw;
+  background: linear-gradient(134deg, #fff9e7 12%, #ffe5ba);
+  border: 0.14cqw solid #fff9ea;
+  border-radius: 0 0 2cqw 2cqw;
+  flex: 1;
+}
+#bubble h2 {
+  margin: 0;
+  font-size: 2.21cqw;
+  letter-spacing: -0.043em;
+  line-height: 1.08;
+  color: #0c2345;
+}
+#bubble p {
+  margin: 0.62em 0 0;
+  font:
+    620 1.49cqw/1.39 system-ui,
+    sans-serif;
+  letter-spacing: -0.02em;
+  color: #344361;
+}
+#beats {
+  position: absolute;
+  left: 30.5cqw;
+  top: 8.44cqw;
+  width: 65.06cqw;
+  height: 3.03cqw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.26cqw;
+  color: #f7f1d6;
+  font-size: 1.52cqw;
+  text-shadow: 0 0.1em 0.28em #1a0827;
+}
+#beats span {
+  display: flex;
+  align-items: center;
+  gap: 0.54em;
+  white-space: nowrap;
+  text-shadow: 0 0.11em 0.28em #261126;
+}
+#beats span:not(:first-child):before {
+  content: "";
+  width: 3.14cqw;
+  height: 0.17cqw;
+  background: repeating-linear-gradient(
+    90deg,
+    #ffe6ae 0 0.52cqw,
+    transparent 0.53cqw 0.89cqw
+  );
+  margin-right: 0.32em;
+}
+#beats i {
+  display: grid;
+  place-items: center;
+  width: 1.84em;
+  height: 1.84em;
+  border-radius: 50%;
+  font-style: normal;
+  border: 0.09em solid #e0b67a;
+  background: #15335b;
+  box-shadow: 0 0.12em 0.21em #10091c9c;
+}
+#beats .current {
+  color: #ffdc71;
+}
+#beats .current i {
+  color: #2b1f27;
+  background: linear-gradient(#ffeb89, #ffae05);
+  border-color: #fff4be;
+  text-shadow: none;
+  box-shadow:
+    0 0.09em #b9530e,
+    0 0 0.53em #ffad047a;
+}
+#beats .checked i {
+  background: #4cffee;
+  color: #08364f;
+  text-shadow: none;
+  border-color: #c6fffa;
+}
+#field {
+  position: absolute;
+  width: 68.45cqw;
+  aspect-ratio: 1672/941;
+  left: 28.72cqw;
+  top: 12.93cqw;
+  box-shadow:
+    0 0.09cqw 0 0.16cqw #ffd69a,
+    0 0.46cqw 0 0.22cqw #914525,
+    0 1.3cqw 1.9cqw #140a208f;
+  border-radius: 2.4cqw;
+  isolation: isolate;
+  overflow: hidden;
+}
+#trickBoard {
+  position: absolute;
+  inset: 0;
+  outline: 0;
+  touch-action: none;
+}
+#trickBoard:focus-visible {
+  outline: 0.18cqw solid #46fbff;
+  outline-offset: -0.21cqw;
+  border-radius: 2.4cqw;
+}
+#tableReading,
+#quip,
+#traceLabel {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  font-size: 1.36cqw;
+  line-height: 1;
+  white-space: nowrap;
+}
+#tableReading {
+  top: 2.22%;
+  color: #142645;
+  padding: 0.46em 1.44em 0.52em;
+  background: linear-gradient(#fff9e4, #ffd28f);
+  border-radius: 2em;
+  box-shadow:
+    0 0.13em #9e4816,
+    0 0.27em 0.33em #532308ac,
+    inset 0 0.1em #fffbe7;
+}
+#tableReading.canHit {
+  background: linear-gradient(#cffffb, #7af8e9);
+}
+#traceLabel {
+  bottom: 2%;
+  display: flex;
+  align-items: center;
+  gap: 0.84em;
+  padding: 0.48em 1em;
+  background: linear-gradient(145deg, #183558, #061939);
+  border-radius: 3em;
+  color: #fff2cf;
+  box-shadow:
+    0 0.18em 0.35em #370d068f,
+    inset 0 0.09em #d5eaff8f;
+  font-size: 1.14cqw;
+}
+#traceLabel:empty {
+  display: none;
+}
+#traceLabel i {
+  display: flex;
+  align-items: center;
+  gap: 0.52em;
+  font-style: normal;
+}
+#traceLabel i:before {
+  content: "";
+  width: 1.82em;
+  border-top: 0.18em dashed #ff946c;
+}
+#traceLabel .new:before {
+  border-color: #53fffb;
+  border-top-style: solid;
+}
+#traceLabel .demo:before {
+  border-color: #ffc738;
+  border-top-style: solid;
+}
+#quip {
+  color: #092145;
+  background: linear-gradient(145deg, #fff, #c5ffff);
+  padding: 0.54em 0.96em;
+  border-radius: 1.24em;
+  transform: translate(-50%, -100%);
+  box-shadow: 0 0.18em 0.26em #00102a69;
+}
+#quip:after {
+  position: absolute;
+  bottom: -0.4em;
+  left: 43%;
+  content: "";
+  width: 0.99em;
+  height: 0.52em;
+  background: #d1ffff;
+  clip-path: polygon(0 0, 100% 0, 25% 100%);
+}
+#provenance {
+  position: absolute;
+  top: 46.73cqw;
+  left: 2.9cqw;
+  color: #fff0c6;
+  width: 24.02cqw;
+  display: grid;
+  gap: 0.43cqw;
+  justify-items: center;
+  font-size: 1.34cqw;
+  text-shadow: 0 0.13em 0.29em #100b24;
+}
+#samplesUsed {
+  display: flex;
+  gap: 0.6cqw;
+}
+.memoryChip {
+  font-size: 1.28cqw;
+  display: inline-flex;
+  padding: 0.38em 0.83em 0.38em 0.44em;
+  align-items: center;
+  border-radius: 3em;
+  gap: 0.44em;
+  background: linear-gradient(#243f65, #081337);
+  box-shadow: 0 0.15em 0.3em #12072080;
+  color: #ffeed6;
+  border: 0.11em solid #af96a6;
+  min-width: 6.4em;
+}
+.memoryChip.empty {
+  border-style: dashed;
+  background: #0d1b39aa;
+}
+.memoryChip b {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 1.65em;
+  height: 1.65em;
+  color: #102852;
+  background: #ffe4ad;
+  text-shadow: none;
+}
+.memoryChip.selected {
+  border-color: #48feff;
+  box-shadow: 0 0 0.57em #2df4ff62;
+  color: #6affff;
+}
+.memoryChip.selected b {
+  background: #57f5ed;
+}
+#missionControls {
+  position: absolute;
+  bottom: 4.92cqw;
+  left: 29.14cqw;
+  right: 3.43cqw;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 1.15cqw;
+  pointer-events: none;
+}
+#missionControls > * {
+  pointer-events: auto;
+}
+#trickActions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1cqw;
+}
+#trickActions button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: auto;
+  min-height: 0;
+  white-space: nowrap;
+  padding: 0.52em 1.36em 0.62em;
+  font-size: 1.53cqw;
+  box-shadow:
+    0 0.16em #03132e,
+    0 0.31em 0.52em #1a081587,
+    inset 0 0.06em #ffffff61;
+}
+#trickActions .goldButton {
+  font-size: 1.75cqw;
+  min-width: 10.7em;
+  background: linear-gradient(175deg, #ffef80, #ffc22f 50%, #ff9910);
+  color: #112349;
+  box-shadow:
+    0 0.16em #c1640a,
+    0 0.24em #7e3710,
+    0 0.37em 0.53em #400e0e9c,
+    inset 0 0.1em #ffffbc;
+}
+#trickActions .goldButton:after {
+  content: "";
+  width: 0.59em;
+  height: 0.7em;
+  margin-left: 0.62em;
+  background: #112349;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+#trickAdjust {
+  font-size: 1.31cqw;
+  display: flex;
+  gap: 0.75em;
+  align-items: center;
+  white-space: nowrap;
+  border-radius: 1.8em;
+  padding: 0.46em 0.92em;
+  color: #ffeaba;
+  background: #0a1c3c;
+  box-shadow: 0 0.19em 0.3em #220618a8;
+}
+#trickAdjust input {
+  width: 13cqw;
+  accent-color: #45fffa;
+}
+#bookRecords > div,
+#bookActions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.58em;
+  font-size: 0.95em;
+  margin: 0.68em 0;
+  flex-wrap: wrap;
+}
+#bookRecords .inkButton {
+  width: auto;
+  padding: 0.45em 0.96em;
+}
+#bookRecords [aria-pressed="true"] {
+  background: #195475;
+  color: #affffd;
+  outline: 0.13em solid #52fcee;
+}
+#bookRecords canvas {
+  display: block;
+  position: relative;
+  height: auto;
+  width: 100%;
+  aspect-ratio: 1000/460;
+  border-radius: 1.4em;
+  background: #0d2244;
+}
+#bookRecords input {
+  display: block;
+  width: 94%;
+  margin: 0.33em auto;
+  height: 2.31em;
+  accent-color: #0b4773;
+}
+#bookActions {
+  flex-wrap: wrap;
+}
+#bookActions button {
+  width: auto;
+  padding: 0.65em 1.08em;
+}
+#bookNote {
+  font-size: 0.88em;
+}
+@media (min-aspect-ratio: 1.19) {
+  #traceLabel {
+    top: 2.34%;
+    bottom: auto;
+    left: auto;
+    right: 1.95%;
+    transform: none;
+    font-size: 1.17cqw;
+  }
+  #samplesUsed:has(:nth-child(3)) .memoryChip {
+    padding: 0.3em 0.5em 0.3em 0.3em;
+    min-width: 5.1em;
+    font-size: 1.21cqw;
+  }
+  #samplesUsed:has(:nth-child(4)) .memoryChip {
+    min-width: 4.9em;
+    font-size: 1cqw;
+  }
+}
+@media (max-aspect-ratio: 1.19) {
+  #mission {
+    overflow-x: hidden;
+  }
+  #missionDesk {
+    width: min(98vw, 66dvh);
+    aspect-ratio: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3.25cqw;
+    padding: 1.5cqw 0;
+  }
+  #missionHead,
+  #beats,
+  #brief,
+  #field,
+  #provenance,
+  #missionControls {
+    position: relative;
+    inset: auto;
+    width: 96%;
+    flex: none;
+  }
+  #missionHead {
+    order: 0;
+    height: max(11.4cqw, 40px);
+  }
+  #missionHead h1 {
+    font-size: 6.23cqw;
+  }
+  #missionHead button {
+    padding: 0;
+    width: max(11cqw, 40px);
+    height: max(11cqw, 40px);
+    font-size: 4.9cqw;
+    justify-content: center;
+  }
+  #missionHead button span {
+    font-size: 0;
+    position: absolute;
+  }
+  #beats {
+    order: 1;
+    font-size: 3.42cqw;
+    gap: 1.73cqw;
+    height: 7cqw;
+  }
+  #beats span:not(:first-child):before {
+    height: 0.43cqw;
+    width: 3cqw;
+    background: linear-gradient(#ffe29d, #ffe29d);
+  }
+  #brief {
+    order: 2;
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    min-height: 28.2cqw;
+    border-radius: 4.3cqw;
+    padding: 0.5cqw;
+    box-shadow:
+      0 0.56cqw #b36a24,
+      0 0.92cqw 2cqw #060d2070;
+  }
+  #billyPose {
+    aspect-ratio: auto;
+    width: 31.5%;
+    border-radius: 3.85cqw 0 0 3.85cqw;
+    background-size: 297% 202%;
+    background-position: 17% top;
+  }
+  #billyPose[data-pose="think"] {
+    background-position: 13% bottom;
+  }
+  #billyPose[data-pose="proud"] {
+    background-position: 90% bottom;
+  }
+  #billyPose[data-pose="point"] {
+    background-position: 90% top;
+  }
+  #billyPose b {
+    font-size: 3.29cqw;
+    bottom: -0.85cqw;
+    left: 2.54cqw;
+  }
+  #bubble {
+    padding: 2.7cqw 2.6cqw 2.75cqw 3cqw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-radius: 0 3.72cqw 3.72cqw 0;
+  }
+  #bubble h2 {
+    font-size: 4.71cqw;
+  }
+  #bubble p {
+    font-size: 3.55cqw;
+    margin-top: 0.34em;
+    line-height: 1.27;
+  }
+  #field {
+    order: 3;
+    width: 98.4%;
+    border-radius: 4cqw;
+    box-shadow:
+      0 0.3cqw #ffd298,
+      0 0.86cqw #954217,
+      0 1.66cqw 2.65cqw #0d051d87;
+  }
+  #tableReading {
+    font-size: 2.97cqw;
+    top: 0.66%;
+    padding: 0.44em 1.18em;
+  }
+  #traceLabel {
+    font-size: 2.67cqw;
+    bottom: 0.66%;
+    padding: 0.4em 1.18em;
+  }
+  #quip {
+    font-size: 2.94cqw;
+  }
+  #provenance {
+    order: 4;
+    min-height: 10.2cqw;
+    font-size: 3.47cqw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2.43cqw;
+    flex-wrap: wrap;
+  }
+  #samplesUsed {
+    gap: 1.45cqw;
+  }
+  .memoryChip {
+    font-size: 3.34cqw;
+    min-width: 5.37em;
+  }
+  #samplesUsed:has(:nth-child(4)) .memoryChip {
+    font-size: 2.96cqw;
+    min-width: 4em;
+  }
+  #missionControls {
+    order: 5;
+    min-height: 13.4cqw;
+    flex-wrap: wrap;
+    gap: 2.5cqw;
+  }
+  #trickActions {
+    gap: 2.1cqw;
+    flex-wrap: wrap;
+    min-height: 12.5cqw;
+    row-gap: 3.1cqw;
+  }
+  #trickActions button {
+    font-size: 3.75cqw;
+    min-height: 43px;
+    padding: 0.74em 1.13em 0.8em;
+  }
+  #trickActions .goldButton {
+    font-size: 4.42cqw;
+    min-width: 7.5em;
+  }
+  #trickActions:has(:nth-child(3)) .goldButton {
+    font-size: 3.86cqw;
+  }
+  #trickActions:has(:nth-child(3)) button {
+    font-size: 3.56cqw;
+    padding: 0.74em 0.91em 0.84em;
+  }
+  #trickAdjust {
+    font-size: 3.54cqw;
+    gap: 3cqw;
+  }
+  #trickAdjust input {
+    width: 43cqw;
+    min-height: 7.12cqw;
+  }
+}
+@media (max-aspect-ratio: 0.66) and (min-height: 650px) {
+  #missionDesk {
+    gap: 4.6cqw;
+  }
+  #missionHead h1 {
+    font-size: 6.95cqw;
+  }
+  #beats {
+    font-size: 3.52cqw;
+  }
+  #brief {
+    min-height: 32cqw;
+  }
+  #bubble p {
+    font-size: 3.9cqw;
+  }
+  #bubble h2 {
+    font-size: 5.15cqw;
+  }
+  #billyPose {
+    background-size: 334% 201%;
+  }
+  #billyPose[data-pose="proud"],
+  #billyPose[data-pose="point"] {
+    background-position-x: 87%;
+  }
+  #trickActions button {
+    font-size: 4cqw;
+  }
+  #trickActions:has(:nth-child(3)) button {
+    font-size: 3.94cqw;
+  }
+  #provenance {
+    display: grid;
+    font-size: 4cqw;
+  }
+  .memoryChip {
+    font-size: 3.9cqw;
+  }
+}
+@media (min-aspect-ratio: 0.61) and (max-aspect-ratio: 1.19) {
+  #missionDesk {
+    width: min(97vw, 59dvh);
+    gap: 1.57dvh;
+    padding: 1dvh 0;
+  }
+  #trickAdjust {
+    padding: 0.23em 0.85em;
+  }
+  #trickAdjust input {
+    min-height: 6.17cqw;
+  }
+}
+@media (max-aspect-ratio: 1.19) and (max-height: 720px) {
+  #missionDesk {
+    width: min(97vw, 57dvh);
+    gap: 1.32dvh;
+    padding: 0.66dvh 0;
+  }
+  #trickAdjust {
+    padding: 0.2em 0.76em;
+    font-size: 3.72cqw;
+  }
+  #trickAdjust input {
+    min-height: 6.4cqw;
+  }
+}
+@media (min-aspect-ratio: 1.19) and (max-height: 520px) {
+  #missionHead button {
+    font-size: 1.74cqw;
+    min-height: 32px;
+  }
+  #trickActions button {
+    min-height: 35px;
+    font-size: 1.77cqw;
+  }
+  #trickActions .goldButton {
+    font-size: 1.9cqw;
+  }
+  #trickAdjust {
+    font-size: 1.55cqw;
+  }
+  #bubble p {
+    font-size: 1.62cqw;
+  }
+  #tableReading {
+    font-size: 1.7cqw;
+  }
+  #traceLabel {
+    font-size: 1.45cqw;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #mission:not([hidden]) #missionDesk {
+    animation: comeIn 0.36s ease-out both;
+  }
+  @keyframes comeIn {
+    from {
+      opacity: 0.27;
+      transform: scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  #quip:not([hidden]) {
+    animation: talk 0.24s cubic-bezier(0.22, 1.4, 0.55, 1);
+  }
+  @keyframes talk {
+    from {
+      opacity: 0;
+      translate: 0 0.6em;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+}

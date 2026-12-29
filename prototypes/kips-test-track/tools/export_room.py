@@ -6,6 +6,8 @@ def export(path):
     scene = b.context.scene
     names = {o.name for o in scene.objects}
     required = {'ReferenceCamera', 'Racer', 'Pip', 'IrisL', 'IrisR', 'ScopeTrace'}
+    required |= {'Neck', 'Grin', 'BlushL', 'BlushR', 'LaughL', 'LaughR',
+                 'ReceiverL', 'ReceiverR', 'Trophy', 'Medallion'}
     required |= {'Gem'+str(i) for i in range(4)}
     required |= {'Port'+str(i) for i in range(4)}
     if not required <= names:

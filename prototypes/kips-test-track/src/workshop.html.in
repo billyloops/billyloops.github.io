@@ -3,7 +3,19 @@
   <canvas id="world" width="1672" height="941" aria-hidden="true"></canvas>
   <button id="billy" class="portraitSign" data-seat="dock" aria-label="Billy’s Workshop guide" style="--x:567;--y:23;--w:600;--h:93;--px:505;--py:9;--d:126"><i></i><span>Billy’s Workshop</span></button>
   <button id="dock" data-seat="dock" aria-label="Pip’s dock and workshop progress. Use the left or right arrow to turn Pip."><span>Pip’s dock · Drag to turn</span></button>
+  <button id="trophy" data-seat="medal" aria-label="Replay Pip’s saved trick" hidden><span>Watch my trick!</span></button>
+  <div id="greeting" hidden role="status"></div>
  </div>
+ <button id="trick" data-seat="trick" aria-label="Billy’s mission • Pip’s First Big Trick">
+  <i class="missionStar" aria-hidden="true"><svg viewBox="0 0 90 90"><defs>
+   <linearGradient id="foil" x2=".23" y2="1"><stop stop-color="#fffeb7"/><stop offset=".42" stop-color="#ffda3e"/><stop offset="1" stop-color="#ff8900"/></linearGradient>
+   <path id="shape" d="M40 10 Q45 1 50 10 L60 29 80 32 Q90 34 83 42 L68 56 71 76 Q72 86 63 81 L45 72 27 81 Q18 86 19 76 L22 56 7 42 Q0 34 10 32 L30 29Z"/>
+  </defs><use href="#shape" fill="#b55409" transform="translate(0,4)" stroke="#6e3004" stroke-width="3"/><use href="#shape" fill="url(#foil)" stroke="#fff29a" stroke-width="3"/>
+   <path fill="#fff9c0" d="M45 12L35 34 12 37 37 40Z"/><path fill="#ff9000" d="M44 46 L66 76 62 54 78 39Z" opacity=".68"/><path fill="#ffbe14" d="M44 46L24 76 45 65 66 76Z"/>
+  </svg></i>
+  <span><small id="questKicker">Billy’s mission</small>Pip’s First Big Trick</span>
+  <b aria-hidden="true"></b>
+ </button>
  <nav id="stationSigns" aria-label="Choose a station">
   <button id="kip" class="portraitSign" data-seat="kip" style="--x:143;--y:176;--w:368;--h:63;--px:77;--py:142;--d:131"><i></i><span>Kip’s Test Track<small>Launch Pip and collect gems</small></span></button>
   <button id="vega" class="portraitSign" data-seat="vega" style="--x:1202;--y:178;--w:400;--h:62;--px:1142;--py:150;--d:124"><i></i><span>Vega’s Design Lab<small>Build a track and try it out</small></span></button>
@@ -20,6 +32,7 @@
   <button class="exitDock" aria-label="Close dock">×</button>
  </div>
  <p id="progressReport"></p>
+ <button id="dockTrick" class="goldButton">Pip’s First Big Trick</button>
  <div id="dockList"></div>
  <button id="bonus" class="goldButton" disabled>Billy’s bonus</button>
  <div class="dockFooter"><button id="mute"></button><span id="storage"></span></div>

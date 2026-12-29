@@ -1,8 +1,20 @@
-# Billy’s Workshop V3
+# Billy’s Workshop V4
 
-Open **Billys-Workshop-V3.html** in Chrome or Edge, or open **dist/index.html** in the source bundle. Both are the same self-contained game. Once built, it works offline. No sign-in or service key is needed.
+Open **Billys-Workshop-V4.html** in Chrome or Edge, or open **dist/index.html** in the source bundle. Both contain the same self-contained game. It works offline. There is no sign-in or service key.
 
-## First visit
+## Pip’s First Big Trick
+
+1. Choose the gold star at the bottom of the workshop or press **T**. Select **Watch Pip**. With no examples, Pip aims at the gem and hits the bumper.
+2. Drag back anywhere on the felt and release. Pulling down and left launches up and right. Bounce off the top or bottom edge once to reach the gem. You can also tap to aim and choose **Launch**. **Show a bank** lines up one possible shot. **Other edge** switches sides. You still launch the shot.
+3. Let Pip copy your bank. **Compare** shows his earlier attempt in dashed orange and his new path in cyan. Move the slider to inspect the paths at the same fraction of their journeys.
+4. Move the gem. Let him try the first bank again and teach a correction. For the final test, watch him use your examples to reach a position you have never shown him. The two numbers on the table mark the earlier gem positions.
+5. Return to the dock. Hover over the star or reach it with Tab to see the projector. Tap it for a full replay. Open the gold mission button to move the gem yourself. If Pip misses, **Teach Pip** lets you save a practice correction. The next successful practice correction replaces that extra shot. His original trophy replay stays intact.
+
+**Trick book** or **M** opens the saved examples and their replays. **Teach again** starts another attempt. The last complete trick stays on the dock until the new final test succeeds. Completing a mission unlocks its final table in **Vega → Designs**. The four original station lights are separate.
+
+Keyboard controls in the mission use Left and Right to aim, Shift for smaller adjustments, Up and Down for power, and Space for the main action. Use Tab to focus other controls and arrow keys on the sliders. Escape exits comparison or returns to the workshop. Tap Pip in the workshop to switch sound off or on.
+
+## Other stations
 
 Tap Pip in the center to see the four goals, mute the game or open a station. Drag him sideways to turn him on the dock. His back has one light per station. You can also tap Billy’s sign for the guide.
 
@@ -27,11 +39,15 @@ Four lights open **Billy’s bonus** at the dock. Its five-gem layout also becom
 
 ## Teaching Pip
 
+The mission learns from examples on this device. Each successful bank stores its angle, power and gem height. Pip compares the current gem height to the nearest two remembered heights. A match copies the shot exactly. Examples on the same wall mix in inverse proportion to their distances. Opposite banks use only the nearer example. The percentages show influence, never odds of success. The prediction runs before simulation. A miss is possible, especially beyond the positions you showed him. All movements use the same fixed-step puck physics. Gemini contributed development guidance on example selection and animation. Gameplay uses local JavaScript with no network calls.
+
 On Kip’s track, open **Pip’s memory**, choose **Try this shot**, wait for Pip to stop, then reopen memory. Choose **Test my robot**. Look at **Why this shot?** and demonstrate a correction after a miss. Compare the replays or move the gem. Testing preserves the current shot count, energy and placement. Finishing a test unlocks Robot aim.
 
 Pip stores the first gem displacement per successful launch. To choose an example, Pip compares the desired displacement to each stored displacement by Euclidean distance. The latest demonstration wins an exact tie. The bot copies angle, power and brake tick. Robot aim suggests only the angle and power. The player controls braking. A different starting pad or bumper can cause a miss even with a small gap. All choices and simulations run locally.
 
 ## Saves
+
+The mission saves the current successful lessons, confirmed steps, winning trick and up to one extra practice example. The game replays the saved inputs to check that they work before awarding the trophy on a later visit. Closing the tab during a flight returns you to the most recent decision. Open the same file at the same location in the same browser profile to find your progress. Private browsing, a different file path or blocked browser storage can start a fresh game. The game keeps progress for this visit if the browser refuses a save.
 
 The workshop saves four lights, puzzle clears, and one editable layout in local browser storage. Editing auto-saves. Undo keeps up to 32 previous layouts for this visit. The track saves best run, wins, sound and Robot aim. A browser must grant this file or site access to the same storage for a previous save to appear. A moved file, a new browser or private mode may start fresh. If storage is disabled, the dock says **This visit only**.
 
@@ -48,6 +64,8 @@ npm test
 npm run browser
 ```
 
+Run `npm run mission` for just the new browser checks. A compatible local Chrome executable is required. These tests cover real mouse, touch and keyboard events, resume after page close, mixed routes, replay comparisons, nine viewports, accessible motion, blocked storage, no WebGL and a correction after the final test.
+
 The build embeds the fonts, models, artwork, scripts and license notices in dist/index.html. Browser tests use Playwright with a fresh, isolated Chrome context, including touch emulation, reduced motion, a full unlock journey and a run without WebGL or storage. They write local diagnostic screenshots to the prototype directory. The source lives under prototypes/kips-test-track and adds no public site route or analytics.
 
 ## Blender and Three.js
@@ -55,6 +73,8 @@ The build embeds the fonts, models, artwork, scripts and license notices in dist
 Open **assets/Workshop.blend** with Blender 5.2. Use the reference camera and render a still to see the room without buttons. The room illustration is packed in the file. The browser overlays actual controls using the illustrated signs. The room has physical surfaces for the walls, floor, tables, loop, cabinets and dock. A fixed projector maps the sunset artwork onto those surfaces. The short approach to each station stays close to the source view. A free orbit would expose incomplete rear surfaces.
 
 Pip, his eyes and indicator lights, the racer, its wheels and the four gems are separate meshes. Keep their object names, origins, the ReferenceCamera and the five station properties when editing. The oscilloscope trace in Blender is a reference. Three.js draws the live waveform. A poster and Canvas 2D tabletop renderer keep the game playable without WebGL 2.
+
+V4 adds the articulated Neck, separate receivers, curved LED expressions, Trophy and Medallion objects. The Blender scene shows the trophy so you can edit it. The game reveals it after the final test. Three.js drives the joints, hop and miniature replay from game state. The four illustrated coaching poses are stored in assets/coach.webp. The source prompt is in tools/coach-art.json.
 
 After editing the existing blend, export it and rebuild with these commands. The export updates assets/Workshop.glb and leaves the blend intact.
 
