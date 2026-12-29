@@ -95,6 +95,7 @@ function adventure({host, badge, title, key, cases, intro, unit='Case', plural='
         <div>${icon(path)}<span>${unit} 0${i+1} · ${i<done?'✓ Complete':i===done?'Up next':'Later'}</span></div>
         <h3>${title}</h3><p>${task}</p></li>`).join('')}</ol>
       <div class="sd-foot">${meter(done)}${won?`<a class="sd-next" href="${cases[0].url}">${reopen || 'Play again'} →</a>`:nextLink(done)}</div>
+      <a class="map-return" href="#family-adventures">↑ Back to the map</a>
       <small>About 5 minutes · Progress saves on this browser when storage is available. No account needed.</small>`;
   }
 
@@ -147,7 +148,7 @@ function adventure({host, badge, title, key, cases, intro, unit='Case', plural='
       }
     };
   }
-  return {detectiveProgress, advance, completeCase, renderAdventure, joinCase, badge, host, title, portrait, plural};
+  return {detectiveProgress, advance, completeCase, renderAdventure, joinCase, badge, host, title, portrait, plural, cases};
 }
 
 const kaia = adventure({
@@ -228,18 +229,4 @@ export const vega = adventure({
 });
 export const {detectiveProgress, completeCase, joinCase} = kaia;
 
-export function renderFamily(state) {
-  const trails = [billy, kaia, kip, lumi, vega];
-  const selected = trails.find(t => location.hash === '#' + t.badge)
-    || trails.find(t => [1,2].includes(t.detectiveProgress(state)))
-    || trails.find(t => !t.detectiveProgress(state)) || billy;
-  document.getElementById('family-choices').innerHTML = trails.map(t => {
-    const count = t.detectiveProgress(state);
-    const current = selected === t;
-    const panel = document.getElementById(t.badge);
-    panel.hidden = !current;
-    if (current) t.renderAdventure(panel,state);
-    return `<a href="#${t.badge}" class="${t.host.toLowerCase()}" ${current?'aria-current="true"':''}>${t.portrait}
-      <span>${t.host}<strong>${t.title}</strong><small>${count===3?'✓ Badge earned':count?'Resume · '+count+'/3 complete':'Start · 3 '+t.plural}</small></span></a>`;
-  }).join('');
-}
+export const familyTrails = [billy, kaia, kip, lumi, vega];

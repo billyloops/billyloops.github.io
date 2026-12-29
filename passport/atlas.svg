@@ -1,0 +1,207 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100%" height="100%">
+  <title>The five islands of the Billy Loops family</title>
+  <style>
+    .portrait {display:none}
+    @media (max-width:719px) {.portrait {display:inline} .wide {display:none}}
+  </style>
+  <defs>
+    <linearGradient id="water" x2="0" y2="1">
+      <stop stop-color="#66e5da"/><stop offset=".18" stop-color="#209bc3"/>
+      <stop offset=".54" stop-color="#1665a1"/><stop offset="1" stop-color="#11366b"/>
+    </linearGradient>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#353479"/><stop offset=".38" stop-color="#9d649c"/>
+      <stop offset=".68" stop-color="#fb9080"/><stop offset="1" stop-color="#ffdb8e"/>
+    </linearGradient>
+    <linearGradient id="rock" x2=".18" y2="1">
+      <stop stop-color="#cc6f56"/><stop offset=".53" stop-color="#985060"/><stop offset="1" stop-color="#402f5a"/>
+    </linearGradient>
+    <linearGradient id="grass" x2="0" y2="1">
+      <stop stop-color="#ffdf79"/><stop offset=".48" stop-color="#8bcc67"/><stop offset="1" stop-color="#26ad87"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#fff29c"/><stop offset="1" stop-color="#ffbe6a" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="ripples" width="258" height="97" patternUnits="userSpaceOnUse">
+      <path d="M16 14h36m7 0h6M156 52h25m7 0h40M88 79h22M45 45h4m8 0h8m25-19h29m-4 7h12M230 86h7" fill="none" stroke="#7ff4ff" opacity=".25" stroke-width="2.3" stroke-linecap="round"/>
+      <path d="M108 2q8 5 16 0q8 5 16 0M12 69q6 4 12 0q6 4 12 0" fill="none" stroke="#87fbff" opacity=".31" stroke-width="2"/>
+    </pattern>
+    <path id="spark" fill="#fff8b2" d="M0-8Q1-1 6 0Q1 1 0 8Q-1 1-6 0Q-1-1 0-8"/>
+    <path id="gull" d="M0 0Q7-3 13 4Q16-4 25-5Q17-3 14 8Q9 2 0 0" fill="#412965"/>
+    <g id="horizon">
+      <path fill="url(#sky)" d="M0 0h1200v136H0z"/>
+      <ellipse cx="749" cy="94" rx="201" ry="125" fill="url(#glow)"/>
+      <circle cx="750" cy="88" r="52" fill="#ffdb86" opacity=".4"/>
+      <circle cx="750" cy="88" r="43" fill="#fff4aa"/>
+      <path fill="#ffdda7" opacity=".65" d="M113 61h220q-17-9-38-8-15-29-56-16-24-7-40 13-39-7-86 11M827 74h215q-25-11-73-9-17-30-59-9-19-2-28 7-38 0-55 11M606 86h134q-21-9-34-7-19-16-41 0-28-2-59 7"/>
+      <path fill="#ab6698" d="M0 75l91-27 101 44 90-20 54 22 100-68 125 80 41-18 53 24 44-23 69 22 88-61 96 44 90-64 158 34v72H0z"/>
+      <path fill="#74568f" d="M0 51l132 67 65-41 54 21 121-73 100 55 46-22 85 49 154 14 95-51 66 25 121-82 104 72 57-23v73H0z"/>
+      <path fill="#ffd39a" d="M312 61l60-36 73 40-50-14-3 10-25-22-10 15-11-3zM977 55l62-42 65 45-56-25-8 10-16-11-10 14-8-3z"/>
+      <path fill="#4e487e" d="M0 65l94 36 83-14 97 31 48-19 99-31 132 49 48-8 89 18 115-11 98-38 137 35 83-59 77 29v52H0z"/>
+      <path fill="#273f70" d="M0 60q57 47 139 47t97 28H0M1200 42q-57 50-118 61t-101 29h219M282 134q90-51 162-19t119 17"/>
+      <path stroke="#ffebaf" stroke-width="3" opacity=".65" d="M235 134h753"/>
+      <use xlink:href="#gull" x="664" y="53"/><use xlink:href="#gull" x="690" y="37"/>
+      <use xlink:href="#spark" x="90" y="35"/><use xlink:href="#spark" x="539" y="30"/>
+      <use xlink:href="#spark" x="859" y="22"/><use xlink:href="#spark" x="1144" y="31"/>
+    </g>
+    <g id="pine">
+      <path fill="#753751" d="M-4 0v-37h8V0z"/>
+      <path fill="#166768" d="M0-66l-15 28h7l-12 17h9L-26-5h52L12-21h8L9-38h6z"/>
+      <path fill="#3bbc86" d="M0-66l-15 28h7l-12 17h9L-26-5l25-8-4-7 6-5-6-10 7-8z"/>
+      <path fill="#c7e278" d="M0-66l-15 28 8-4z"/>
+    </g>
+    <g id="grove">
+      <use xlink:href="#pine" transform="translate(-16 1) scale(.6)"/>
+      <use xlink:href="#pine" transform="translate(12 0) scale(.87)"/>
+      <use xlink:href="#pine" transform="translate(-4 6) scale(.46)"/>
+    </g>
+    <g id="island">
+      <ellipse cy="35" rx="133" ry="33" fill="#0a3264" opacity=".48"/>
+      <ellipse cy="27" rx="129" ry="32" fill="#51e9db" opacity=".7"/>
+      <ellipse cy="28" rx="123" ry="28" fill="#eaffcf"/>
+      <path fill="url(#rock)" d="M-119-1l17-15 172-3 44 17 5 29-24 11-13 5-130 9-51-13-16-12z"/>
+      <path fill="#ff9960" d="M-118 0l16 3 9 36-22-12zM99 1l14-4 6 30-17 8z"/>
+      <path fill="#733958" d="M-90 3l17 4 2 34-16-3zM90 7l-3 35-10 4-9-36z"/>
+      <path fill="#ffc66f" d="M-119-4l28-21 31-2 23-8 42 2 56-4 33 12 22 21-5 17-34 10-23 3-28 7-56-4-38-2-37-11z"/>
+      <path fill="url(#grass)" d="M-119-4l28-21 31-2 23-8 42 2 56-4 33 12 22 21-10 11-32 7-45 10-62-4-32 1-45-13z"/>
+      <path fill="none" stroke="#fcf68f" stroke-width="3" stroke-linecap="round" d="M-105-7l12 2m-3-12 3 3M98 2l9-3M70 5h8"/>
+    </g>
+    <g id="billy">
+      <use xlink:href="#island"/>
+      <use xlink:href="#grove" transform="translate(-80 -7)"/>
+      <g transform="translate(77 -13)">
+        <path fill="#ffeaac" stroke="#513654" stroke-width="3" d="M-28 4v-33h56V4Z"/>
+        <path fill="#445fa0" d="M-28-30a28 28 0 0 1 56 0z"/>
+        <path fill="#7bd6ff" d="M-28-31a28 28 0 0 1 28-27q-17 10-13 27z"/>
+        <path stroke="#393265" stroke-width="6" d="M-32-29h64"/>
+        <path fill="#433371" d="M-8 4v-13a8 8 0 0 1 16 0V4z"/>
+        <path fill="#efb951" d="M-24-19h8v12h-8zM16-19h8v12h-8z"/>
+        <g transform="rotate(-32 2 -53)">
+          <rect x="2" y="-60" width="39" height="14" rx="3" fill="#456797" stroke="#242d5d" stroke-width="3"/>
+          <rect x="35" y="-65" width="9" height="24" rx="3" fill="#ffd477"/>
+        </g>
+      </g>
+    </g>
+    <g id="kaia">
+      <use xlink:href="#island"/>
+      <use xlink:href="#grove" transform="translate(74 -12)"/>
+      <g transform="translate(-78 -7)">
+        <path fill="#fffed2" opacity=".44" d="M-1-84l-88-25v42z"/>
+        <path fill="#fff5d1" d="M-22 0l11-72h22L22 0Z"/>
+        <path fill="#eb5449" d="M-13-64h26l3 17h-32zM-18-32h36l2 17h-40z"/>
+        <path stroke="#432954" stroke-width="5" stroke-linecap="round" d="M-18-73h36M-23 0h46"/>
+        <path fill="#ffda5c" stroke="#57264c" stroke-width="3" d="M-11-75v-17h22v17Z"/>
+        <path fill="#ff5644" stroke="#57264c" stroke-width="2" d="M-18-93L0-107l18 14Z"/>
+        <circle cy="-84" r="18" fill="url(#glow)"/>
+        <path fill="#62355a" d="M-5-4v-10h10v10zM-4-37v-7h8v7z"/>
+      </g>
+    </g>
+    <g id="kip">
+      <use xlink:href="#island"/>
+      <use xlink:href="#pine" transform="translate(91 -14) scale(.92)"/>
+      <path d="M-83-8c-53 32 196 36 171-4-18-26-153-19-171 4Z" fill="none" stroke="#353654" stroke-width="18"/>
+      <path d="M-83-8c-53 32 196 36 171-4-18-26-153-19-171 4Z" fill="none" stroke="white" stroke-width="2" stroke-dasharray="7 6"/>
+      <g transform="translate(-65 -18) rotate(-12)">
+        <path stroke="#292d57" stroke-width="5" d="M0 0V-74"/>
+        <path fill="#fff" d="M0-72h-42v30H0Z"/>
+        <path fill="#27243d" d="M0-72h-10v10H0zM-20-72h-11v10h11zM-10-62h-10v10h10zM-31-62h-11v10h11zM0-52h-10v10H0zM-20-52h-11v10h11z"/>
+      </g>
+      <path fill="#ff5b25" stroke="#751947" stroke-width="2" d="M61 0l2-13 9-2 6-9h18l7 9 9 2 2 13Z"/>
+      <path fill="#cdeffc" d="M75-14l6-8h13l6 8Z"/>
+      <g fill="#222846" stroke="#f8ad58" stroke-width="2"><circle cx="74" r="6"/><circle cx="101" r="6"/></g>
+    </g>
+    <g id="lumi">
+      <use xlink:href="#island"/>
+      <use xlink:href="#grove" transform="translate(-81 -9)"/>
+      <use xlink:href="#pine" transform="translate(58 -21) scale(.54)"/>
+      <g transform="translate(86 -67) rotate(9)">
+        <path fill="none" stroke="#631d4d" stroke-width="2" d="M-10 25l4 12h12l4-12"/>
+        <path fill="#ff9842" d="M-10 34h20L8 46H-8z"/>
+        <path fill="#fb577b" stroke="#c24071" stroke-width="2" d="M-12 27C-34 2-34-32 0-33C34-32 34 2 12 27Z"/>
+        <path fill="#fff09c" d="M-11 27C-31 1-18-32 0-33C18-32 31 1 11 27Z"/>
+        <path fill="#aa4eca" d="M-4 27Q-18-11 0-33Q18-11 4 27Z"/>
+        <path d="M-11 27H11" stroke="#693067" stroke-width="4" stroke-linecap="round"/>
+      </g>
+      <use xlink:href="#spark" x="53" y="-90"/>
+      <use xlink:href="#spark" x="122" y="-48"/>
+    </g>
+    <g id="vega">
+      <use xlink:href="#island"/>
+      <use xlink:href="#grove" transform="translate(83 -9)"/>
+      <g transform="translate(-76 -8)">
+        <path fill="#ffd47a" stroke="#763844" stroke-width="3" d="M-28 0v-41L0-65l29 24V0Z"/>
+        <path fill="#a84943" d="M13-49v-22h10v28z"/>
+        <path fill="#cf3f46" d="M-36-40L0-76l37 36h-8L0-62l-29 22Z"/>
+        <path d="M-37-40L0-77l38 37" stroke="#ff8761" stroke-width="5" fill="none"/>
+        <path fill="#65305b" d="M-21 0v-19a9 9 0 0 1 18 0V0Z"/>
+        <circle cy="-41" r="8" fill="#7edfe3" stroke="#783451" stroke-width="4"/>
+        <path fill="#fff7c3" stroke="#98395a" stroke-width="2" d="M5-25h17v16H5zM13-25v16M5-17h17"/>
+      </g>
+    </g>
+    <g id="boat">
+      <ellipse cy="9" rx="36" ry="5" fill="#1e4470"/>
+      <path d="M-33 0h68L20 10h-40Z" fill="#fb724c"/>
+      <path d="M-3-51v47h-26Z" fill="#fff5cf"/>
+      <path d="M3-41v37h26Z" fill="#ffc458"/>
+      <path d="M-3-51h20l-20 9Z" fill="#ff6e70"/>
+      <path stroke-width="2" stroke="#89edee" d="M-41 13h60m4 0h7"/>
+    </g>
+    <g id="compass" fill="#fada82" stroke="#fada82" stroke-width="1.5">
+      <circle r="32" fill="#0e365e"/><circle r="26" fill="none" stroke-dasharray="1 4"/>
+      <path d="M0-44L7-7 39 0 7 7 0 44-7 7-39 0-7-7Z" fill="#f9b457"/>
+      <path d="M0 0V-44L-7-7ZM0 0V44L7 7ZM0 0H39L7-7ZM0 0H-39L-7 7Z" fill="#fff4cc"/>
+      <circle r="5" fill="#15476c"/>
+    </g>
+    <g id="shoal">
+      <ellipse rx="55" ry="12" fill="#2aa8a9"/>
+      <path fill="#243661" d="M-41 1l20-27L1-12l11-29L42 2Z"/>
+      <path fill="#53788b" d="M-41 1l20-27 11 7-8-2-6 20ZM-6 2l18-43 13 17-12-8-3 18Z"/>
+      <path d="M-52 6h15m6 4h11M25 6h20" stroke="#66efd6" stroke-width="3"/>
+    </g>
+    <path id="route" d="M138 178C122 374 195 282 287 350S525 383 600 178C766 144 710 308 831 335S1032 420 1062 178"/>
+    <path id="routeSmall" d="M106 121C147 83 260 83 314 121S448 329 210 295S10 506 106 462S258 408 314 462"/>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#water)"/>
+  <rect width="100%" height="100%" fill="url(#ripples)"/>
+  <svg class="wide" width="100%" height="100%" viewBox="0 0 1200 464" preserveAspectRatio="none">
+    <use xlink:href="#horizon"/>
+    <path fill="#ffe699" opacity=".56" d="M658 138h167l-35 5h-93zM703 151h92l-21 5h-52zM737 166h40l-23 5z"/>
+    <use xlink:href="#shoal" transform="translate(46 344) scale(.68)"/>
+    <use xlink:href="#shoal" transform="translate(1141 317) scale(.7)"/>
+    <use xlink:href="#boat" transform="translate(192 385) rotate(-6)"/>
+    <use xlink:href="#boat" transform="translate(442 181) scale(-.58 .58)"/>
+    <use xlink:href="#compass" transform="translate(1120 395) rotate(14)"/>
+    <g fill="none" stroke-linecap="round">
+      <use xlink:href="#route" stroke="#0a3d66" opacity=".75" stroke-width="11"/>
+      <use xlink:href="#route" stroke="#ffe993" stroke-width="5" stroke-dasharray="7 13"/>
+    </g>
+    <use xlink:href="#billy" x="138" y="178"/>
+    <use xlink:href="#kip" x="600" y="178"/>
+    <use xlink:href="#vega" x="1062" y="178"/>
+    <use xlink:href="#kaia" x="369" y="312"/>
+    <use xlink:href="#lumi" x="831" y="312"/>
+    <use xlink:href="#spark" x="89" y="295"/><use xlink:href="#spark" x="675" y="349"/>
+    <use xlink:href="#spark" x="484" y="428"/><use xlink:href="#spark" x="992" y="420"/>
+    <use xlink:href="#spark" x="164" y="400"/><use xlink:href="#spark" x="125" y="407"/>
+    <use xlink:href="#spark" x="953" y="151"/><use xlink:href="#spark" x="284" y="166"/>
+  </svg>
+  <svg class="portrait" width="100%" height="100%" viewBox="0 0 420 576" preserveAspectRatio="none">
+    <use xlink:href="#horizon" transform="translate(-248 0) scale(.61 .63)"/>
+    <use xlink:href="#boat" transform="translate(63 381) scale(.75)"/>
+    <use xlink:href="#compass" transform="translate(361 355) scale(.78) rotate(14)"/>
+    <use xlink:href="#shoal" transform="translate(39 231) scale(.6)"/>
+    <use xlink:href="#shoal" transform="translate(389 256) scale(.38)"/>
+    <g fill="none" stroke-linecap="round">
+      <use xlink:href="#routeSmall" stroke="#0a3d66" opacity=".75" stroke-width="9"/>
+      <use xlink:href="#routeSmall" stroke="#ffe993" stroke-width="4" stroke-dasharray="5 10"/>
+    </g>
+    <use xlink:href="#billy" transform="translate(106 122) scale(.75)"/>
+    <use xlink:href="#kaia" transform="translate(314 122) scale(.75)"/>
+    <use xlink:href="#kip" transform="translate(210 295) scale(.8)"/>
+    <use xlink:href="#lumi" transform="translate(106 471) scale(.70)"/>
+    <use xlink:href="#vega" transform="translate(314 471) scale(.70)"/>
+    <use xlink:href="#spark" x="201" y="160"/><use xlink:href="#spark" x="360" y="300"/>
+    <use xlink:href="#spark" x="76" y="248"/><use xlink:href="#spark" x="28" y="400"/>
+    <use xlink:href="#spark" x="216" y="490"/><use xlink:href="#spark" x="279" y="376"/>
+  </svg>
+</svg>

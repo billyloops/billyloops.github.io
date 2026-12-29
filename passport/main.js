@@ -3,6 +3,7 @@
  */
 import {
   PASSPORT_BADGES,
+  PASSPORT_STORAGE_KEY,
   todayLocalDateKey,
   getExplorerRank,
   computeStreakDays,
@@ -12,7 +13,7 @@ import {
   getDailyWorkout,
   formatPassportShareText,
 } from '../assets/passport-store.js?v=family5';
-import {renderFamily} from '../assets/scam-detective.js?v=family5';
+import {renderFamily, showDestination} from './family-map.js?v=1';
 
 const $ = (id) => document.getElementById(id);
 const todayKey = todayLocalDateKey();
@@ -75,7 +76,7 @@ function renderPassport() {
       <p class="pp-badge-desc">${escapeHtml(b.howToEarn)}</p>
       <div class="pp-badge-foot">
         <a class="pp-link-btn" href="${escapeHtml(b.url)}">${earned ? 'Replay →' : 'Earn Now →'}</a>
-        ${b.category === 'Family Adventure' ? '' : `<button type="button" class="pp-mini-btn" data-stamp="${escapeHtml(b.id)}">${earned ? '✓' : 'Stamp'}</button>`}
+        ${b.category === 'Family Adventure' ? '<a class="map-return" href="#family-adventures">Map ↑</a>' : `<button type="button" class="pp-mini-btn" data-stamp="${escapeHtml(b.id)}">${earned ? '✓' : 'Stamp'}</button>`}
       </div>
     </article>`;
   }).join('');
@@ -178,13 +179,20 @@ $('resetPassportBtn').addEventListener('click', () => {
   showToast('Local Passport reset.');
 });
 
+try {
+  // Check read access only. Viewing the map should never change a passport.
+  localStorage.getItem(PASSPORT_STORAGE_KEY);
+} catch {
+  $('map-storage').hidden=false;
+  $('storage-label').textContent='Local storage unavailable';
+}
+
 renderPassport();
 window.addEventListener('hashchange', () => {
   renderFamily(loadPassportState());
-  const panel = document.querySelector('.detective-hub:not([hidden])');
-  if (location.hash === '#' + panel.id) panel.scrollIntoView();
+  showDestination();
 });
 window.addEventListener('pageshow', event => { if (event.persisted) renderPassport(); });
 window.addEventListener('storage', event => {
-  if (!event.key || event.key === 'billyloops.passport.v1') renderPassport();
+  if (!event.key || event.key === PASSPORT_STORAGE_KEY) renderPassport();
 });

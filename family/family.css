@@ -28,6 +28,7 @@ h1 em {display:block;color:var(--mint);font-style:normal}
 h1 span {display:inline-block;position:relative}
 h1 svg {position:absolute;bottom:-.16em;left:1%;width:98%;height:.18em;fill:#ffce74}
 .intro p {max-width:36ch;margin-top:32px;font-size:clamp(1rem,1.45vw,1.15rem);text-wrap:pretty}
+.map-link {display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font-weight:750;color:var(--mint)}
 .portrait {
   width:66%;height:auto;display:block;position:absolute;right:-3%;top:50%;transform:translateY(-50%);z-index:-1;
   mask-image:linear-gradient(to right,transparent,#000 17%,#000 94%,transparent),

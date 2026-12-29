@@ -1,0 +1,116 @@
+#family-adventures {
+  margin-top:28px;scroll-margin-top:78px;container:atlas / inline-size;
+  border-radius:22px;border:1px solid #355072;background:#0f2139;overflow:hidden;
+  box-shadow:0 16px 42px #0107184a
+}
+.map-heading,#map-next,#map-totals,#map-totals span,.map-return {display:flex;align-items:center}
+.map-heading,#map-next {justify-content:space-between;padding:18px 24px;gap:14px}
+.map-heading {background:linear-gradient(100deg,#172e50,#0d1d35);border-bottom:1px solid #a2d8ff33}
+#family-heading {font-size:clamp(1.4rem,3vw,1.95rem);line-height:1.16;letter-spacing:-.04em;margin:0}
+.map-heading p,#map-next span {margin:5px 0 0;font-size:.93rem;color:#c9d9f2;line-height:1.4}
+#map-totals {gap:22px;font-size:.92rem;font-weight:650;color:#dcecff}
+#map-totals span {gap:7px}
+#map-totals strong {font-size:1.28rem;color:#ffdf80;font-variant-numeric:tabular-nums}
+#map-totals span+span strong {color:#7cf2d2}
+#family-choices {
+  position:relative;width:100%;aspect-ratio:1200/464;min-height:365px;isolation:isolate;
+  background:#116690 url('./atlas.svg?v=1') center/100% 100% no-repeat
+}
+#map-storage {margin:0;background:#382e2c;padding:12px 16px;color:#ffe2a1;font-size:.92rem;line-height:1.5}
+#family-choices noscript {display:block;margin:16px;padding:14px;background:#0a1c36}
+#family-choices noscript a {color:white}
+.map-stop {
+  --ring:clamp(60px,7.6cqi,88px);--tint:#9ed8ff;
+  position:absolute;top:34%;left:11.5%;width:18%;max-width:196px;
+  transform:translate(-50%,calc(var(--ring) / -2));
+  display:flex;align-items:center;flex-direction:column;text-align:center;text-decoration:none;
+  color:white;line-height:1.16;font-size:.86rem;font-weight:600;
+  border-radius:16px;scroll-margin-block:120px
+}
+.map-stop.kaia {--tint:#ffb398;left:30.75%;top:63%}
+.map-stop.kip {--tint:#ffb56a;left:50%}
+.map-stop.lumi {--tint:#e2bdff;left:69.25%;top:63%}
+.map-stop.vega {--tint:#ffe180;left:88.5%}
+.map-stop.won {--tint:#70f9c8}
+.map-marker {
+  position:relative;z-index:1;display:grid;place-items:center;
+  width:var(--ring);height:var(--ring);background:var(--tint);border-radius:50%;
+  box-shadow:0 0 0 3px #0f2239,0 5px 9px #02132966
+}
+.map-marker .sd-portrait {height:calc(100% - 8px);width:calc(100% - 8px);box-shadow:inset 0 0 0 2px #0d213a}
+.map-marker b {
+  position:absolute;right:-5px;bottom:1px;display:grid;place-items:center;
+  background:#71fed2;color:#102849;font-size:1rem;font-weight:900;width:28px;height:28px;
+  border-radius:50%;border:2px solid #071d35
+}
+.map-name {
+  display:flex;flex-direction:column;align-items:center;gap:3px;width:100%;
+  border:1px solid #aacfee91;border-radius:14px;padding:13px 4px 9px;margin-top:-8px;
+  background:linear-gradient(#182e50,#07182e);box-shadow:0 4px 0 #05132488,0 8px 12px #05193344
+}
+.map-name strong {font-size:1.13rem;letter-spacing:-.02em;color:var(--tint)}
+.map-name small {display:flex;align-items:center;gap:8px;min-height:16px;font-size:.78rem;color:#d4deee;font-weight:650;margin-top:3px}
+.won .map-name small {color:var(--tint)}
+.map-stamps {display:flex;gap:5px}
+.map-stamps i {width:9px;height:9px;transform:rotate(45deg);border-radius:2px;background:#364964;border:1px solid #91accd}
+.map-stamps .filled {background:#ffdd7c;border-color:#fff3af;box-shadow:0 0 6px #ffdc4e55}
+.map-stop[aria-current] .map-name {border-color:var(--tint);box-shadow:0 0 0 2px var(--tint),0 7px 16px #06112c88}
+.map-stop:hover .map-name,.map-stop:focus-visible .map-name {background:#243d60;border-color:#fff}
+.map-stop:focus-visible {outline:3px solid white;outline-offset:4px;box-shadow:0 0 0 9px #03172f}
+@media(prefers-reduced-motion:no-preference) {
+  .map-marker {transition:transform .16s ease}
+  .map-stop:is(:hover,:focus-visible) .map-marker {transform:translateY(-4px) scale(1.05)}
+}
+#map-next {border-top:1px solid #477e98;background:#0d2039}
+#map-next:empty {display:none}
+#map-next strong {display:block;font-size:1.08rem}
+#map-next span {display:block}
+#map-next a {
+  display:inline-flex;align-items:center;justify-content:center;text-align:center;
+  min-height:46px;border-radius:12px;font-size:1rem;font-weight:800;text-decoration:none;
+  padding:10px 22px;background:#81efd2;color:#0c2135
+}
+#map-next a:hover {background:#b6ffed}
+.map-return {
+  color:#ace9ff;text-underline-offset:4px;min-height:44px;justify-content:center;
+  font-size:.88rem;font-weight:700;white-space:nowrap;width:fit-content
+}
+.map-return:hover {color:#fff}
+.pp-badge-foot .map-return {margin-left:auto;padding:0 10px}
+.detective-hub {scroll-margin-top:78px}
+.detective-hub .map-return {margin-top:8px}
+@media(max-width:760px) {
+  .detective-hub .map-return {order:4}
+  /* Give the whole map room on narrow screens, especially with enlarged type. */
+  .pp-topbar {position:static}
+  #family-adventures,.detective-hub,.pp-badge-card[id^="badge-"] {scroll-margin-top:12px}
+}
+@container atlas (max-width:959px) {
+  .map-stop {font-size:.76rem;width:18.5%}
+  .map-name strong {font-size:1rem}
+}
+/* The portrait arrangement mirrors the alternate path in atlas.svg. */
+@container atlas (max-width:719px) {
+  .map-heading {flex-direction:column;align-items:start;gap:9px;padding:15px 16px}
+  #map-totals {gap:20px;font-size:.84rem}
+  #map-totals strong {font-size:1rem}
+  #family-choices {aspect-ratio:420/576;min-height:500px;max-height:684px}
+  .map-stop {--ring:clamp(52px,15cqi,72px);top:18.75%;left:25.24%;width:43%;font-size:.79rem}
+  .map-stop.kaia {top:18.75%;left:74.76%}
+  .map-stop.kip {top:48.78%;left:50%}
+  .map-stop.lumi {top:78.82%;left:25.24%}
+  .map-stop.vega {top:78.82%;left:74.76%}
+  .map-name {padding:11px 3px 7px;gap:2px}
+  .map-name small {margin-top:1px;font-size:.75rem}
+  #map-next {padding:13px 16px}
+  #map-next a {font-size:.88rem;padding:9px 14px;flex:none;max-width:44%}
+  #map-next strong {font-size:.95rem}
+  #map-next span,.map-heading p {font-size:.86rem}
+}
+@container atlas (max-width:365px) {
+  .map-stop {font-size:.73rem;width:45%}
+  .map-name strong {font-size:.96rem}
+  .map-heading,#map-next {padding:12px;gap:8px}
+  #family-heading {font-size:1.24rem}
+  #map-next a {padding:8px 10px}
+}
