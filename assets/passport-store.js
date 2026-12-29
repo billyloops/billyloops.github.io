@@ -198,6 +198,16 @@ export const PASSPORT_BADGES = [
     category: 'Interactive Lab', source: 'Red-Team Gauntlet', url: '/red-team/',
     howToEarn: 'Confirm a normal request works after hardening a mission.',
   },
+  {
+    id: 'verify-lab', icon: '🔍', name: 'Media Verifier',
+    category: 'Interactive Lab', source: 'SynthID & C2PA Lab', url: '/verify-lab/',
+    howToEarn: 'Verify all five offline cases using SynthID, Content Credentials and archive checks.',
+  },
+  {
+    id: 'bias-lab', icon: '🧪', name: 'Bias Breaker',
+    category: 'Interactive Lab', source: 'Green & Blue Mat Lab', url: '/bias-lab/',
+    howToEarn: 'Reveal the swapped-mat failure and build a balanced training set that scores 8/8.',
+  },
 ];
 
 export function todayLocalDateKey(now = new Date()) {

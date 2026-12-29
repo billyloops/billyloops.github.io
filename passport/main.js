@@ -15,6 +15,7 @@ import {
 } from '../assets/passport-store.js?v=earned1';
 import {renderFamily, showDestination} from './family-map.js?v=champion1';
 import {renderChampion} from './champion.js?v=1';
+import {mountGuidedTracks} from '../assets/learning-tracks.js?v=1';
 
 const $ = (id) => document.getElementById(id);
 const todayKey = todayLocalDateKey();
@@ -64,6 +65,7 @@ function renderPassport() {
 
   renderFamily(state);
   const champion=renderChampion(state);
+  mountGuidedTracks($('guidedTracks'));
   // Only the two reading activities still support self-reported stamps.
   $('badgesGrid').innerHTML = PASSPORT_BADGES.map((b) => {
     const earnedDate = state.earned[b.id];
