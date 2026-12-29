@@ -99,6 +99,12 @@ export const PASSPORT_BADGES = [
     url: '/passport/#ai-investigator',
     howToEarn: 'Check a photo, investigate a headline and test an AI claim with Billy.',
   },
+  {
+    id:'ai-racing-champion', icon:'🏁', name:'AI Racing Champion',
+    category:'Family Adventure', source:'Kip’s three races',
+    url:'/passport/#ai-racing-champion',
+    howToEarn:'Compare drivers, test two sensors and pick the setup that handles both tracks.',
+  },
 ];
 
 export function todayLocalDateKey(now = new Date()) {
@@ -151,6 +157,7 @@ export function loadPassportState(storage = null) {
   try {
     const raw = JSON.parse(store.getItem(PASSPORT_STORAGE_KEY) || '{}');
     const state = {
+      ...([1,2].includes(raw?.racing) ? {racing:raw.racing} : {}),
       ...([1,2].includes(raw?.investigator) ? {investigator:raw.investigator} : {}),
       ...(raw?.detective === 1 || raw?.detective === 2 ? {detective:raw.detective} : {}),
       earned: raw && typeof raw.earned === 'object' && raw.earned ? { ...raw.earned } : {},
@@ -185,8 +192,8 @@ export function savePassportState(state, storage = null) {
  * Award a badge from any BillyLoops game, lab, or news page (safe no-op if storage disabled).
  */
 export function awardPassportBadge(badgeId, { dateKey = todayLocalDateKey(), storage = null } = {}) {
-  const valid = PASSPORT_BADGES.some((b) => b.id === badgeId);
-  if (!valid || badgeId === 'scam-detective' || badgeId === 'ai-investigator') return null;
+  const valid = PASSPORT_BADGES.some((b) => b.id === badgeId && b.category !== 'Family Adventure');
+  if (!valid) return null;
   const state = loadPassportState(storage);
   if (!state.earned[badgeId]) {
     state.earned[badgeId] = dateKey;

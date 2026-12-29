@@ -29,7 +29,7 @@
 .detective-hub li p,.sd-bar p,.sd-result p {font-size:.93rem}
 .sd-meter {font-size:.85rem;font-weight:650;flex-wrap:wrap;gap:6px 14px}
 .sd-meter div {display:flex;gap:4px;width:136px;max-width:100%}
-.sd-meter i {background:#495570;height:7px;border-radius:8px;flex:1}
+.sd-meter i {border:0;box-shadow:none;background:#495570;height:7px;border-radius:8px;flex:1}
 .sd-meter .sd-filled {background:var(--mint)}
 .sd-foot {justify-content:space-between;flex-wrap:wrap}
 .detective-hub small {display:block;color:#afbed5;margin-top:14px}
@@ -85,3 +85,24 @@ main:has(.sd-bar) #surgeryHeading {scroll-margin-top:215px}
   #family-choices strong {font-size:.95rem}
   #family-choices .sd-portrait {width:42px}
 }
+.sd-portrait.sd-kip {background-position:22.89% 53.72%;background-size:436.36% auto}
+:is(.detective-hub,.sd-bar,.sd-result,#family-choices a).kip {
+  --peach:#ffb06b;background:radial-gradient(ellipse at 6% -15%,#553323,transparent 60%),#111c32
+}
+#badge-ai-racing-champion {scroll-margin-top:120px}
+#family-choices {grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:850px){
+  #family-choices a {flex-direction:column;text-align:center;gap:10px;padding:14px 5px}
+  #family-choices strong {font-size:.93rem}
+}
+@media(max-width:480px){
+  #family-choices {grid-template-columns:1fr;gap:7px}
+  #family-choices a {flex-direction:row;text-align:left;gap:15px;padding:10px 14px}
+  #family-choices strong {display:inline;margin-left:8px}
+  #family-choices small {display:block;margin-top:3px}
+}
+main:has(>.sd-bar.kip) .hero {display:none}
+main>.sd-bar.kip {width:min(94%,1120px);margin:16px auto 0}
+main:has(>.sd-bar.kip) #tutorial {padding-top:12px}
+#raceAward:empty {display:none}
+#raceAward .sd-next {white-space:normal}

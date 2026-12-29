@@ -24,3 +24,14 @@ test('racing offers the free worksheet and game alongside the paid lab',()=>{
   assert.equal(read('Neural-Racing-Preview.pdf').toString('ascii',0,5),'%PDF-');
   for(const f of ['sheet.webp','hero.webp'])assert.equal(read(f).toString('ascii',8,12),'WEBP');
 });
+
+test('Kip’s sensor and two-track challenges have unambiguous results',()=>{
+  const training=train();
+  let r;do{r=training.next()}while(!r.done);
+  const [, ,third,fourth]=r.value;
+  const score=(genes,track,beam)=>drive(genes,track,beam).last.checkpoints;
+  assert.ok(score(fourth,'S-curves',1)<score(fourth,'S-curves',2));
+  assert.ok(score(third,'Loop',4)>score(fourth,'Loop'));
+  assert.ok(score(third,'S-curves',4)<30);
+  for(const track of ['Loop','S-curves'])assert.ok(score(fourth,track)>=30);
+});
