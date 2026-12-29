@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#050a16" />
+  <title>GPU &amp; Quantization Compute Lab | How AI Hardware Works · Billy Loops</title>
+  <meta
+    name="description"
+    content="Race a CPU vs. AI GPU on parallel matrix tiles, shrink models from FP16 to INT4 quantization, and test KV-Cache VRAM limits with Grouped-Query Attention."
+  />
+  <link rel="canonical" href="https://billyloops.com/compute-lab/" />
+  <meta property="og:title" content="GPU &amp; Quantization Compute Lab | How AI Hardware Works · Billy Loops" />
+  <meta
+    property="og:description"
+    content="Race a CPU vs. AI GPU on parallel matrix tiles, shrink models from FP16 to INT4 quantization, and test KV-Cache VRAM limits with Grouped-Query Attention."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://billyloops.com/compute-lab/" />
+  <meta property="og:image" content="https://billyloops.com/assets/character/homepage-hero-og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="/assets/loop-icon.svg" />
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./compute-lab.css?v=1" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "GPU & Quantization Compute Lab",
+    "url": "https://billyloops.com/compute-lab/",
+    "description": "Race a CPU vs. AI GPU on parallel matrix tiles, shrink models from FP16 to INT4 quantization, and test KV-Cache VRAM limits with Grouped-Query Attention.",
+    "inLanguage": "en",
+    "operatingSystem": "Any",
+    "applicationCategory": "EducationalApplication",
+    "isAccessibleForFree": true
+  }
+  </script>
+  <script type="module" src="/assets/page-view.js?v=1"></script>
+</head>
+<body>
+  <a href="#clMain" class="cl-skip">Skip to GPU &amp; Quantization Compute Lab</a>
+
+  <header class="cl-topbar">
+    <div class="cl-wrap cl-topbar-inner">
+      <div class="cl-brand-row">
+        <a href="/" class="cl-brand" aria-label="Back to Billy Loops Home">
+          <span aria-hidden="true">←</span>
+          <img src="/assets/billy-loops.svg" alt="Billy Loops" width="132" height="24" />
+        </a>
+        <span class="cl-pill">Tensor Cores · Quantization · KV-Cache VRAM</span>
+      </div>
+
+      <div class="cl-depth-group" role="group" aria-label="Explanation depth">
+        <button type="button" class="cl-depth-btn" data-depth="curious" aria-pressed="true">🌱 Everyday</button>
+        <button type="button" class="cl-depth-btn" data-depth="power" aria-pressed="false">🛠️ Heavy User</button>
+        <button type="button" class="cl-depth-btn" data-depth="builder" aria-pressed="false">⚡ Builder</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="clMain" class="cl-wrap cl-main">
+    <section class="cl-hero">
+      <div>
+        <span class="cl-eyebrow">Interactive AI Hardware &amp; Systems Lab</span>
+        <h1>GPU &amp; Quantization Compute Lab</h1>
+        <p class="cl-sub">
+          See <strong>why GPUs crush CPUs</strong> in parallel matrix races, shrink giant LLMs with <strong>FP16 → INT4 Quantization</strong>, and explore how <strong>KV-Cache &amp; GQA</strong> control GPU VRAM limits.
+        </p>
+      </div>
+
+      <div class="cl-tabs" role="tablist" aria-label="Compute Lab Modes">
+        <button id="tab-race" type="button" role="tab" class="cl-tab" data-mode="race" aria-selected="true" tabindex="0">⚡ CPU vs. GPU Race</button>
+        <button id="tab-quant" type="button" role="tab" class="cl-tab" data-mode="quant" aria-selected="false" tabindex="-1">🗜️ Quantization</button>
+        <button id="tab-kvcache" type="button" role="tab" class="cl-tab" data-mode="kvcache" aria-selected="false" tabindex="-1">🧠 KV-Cache VRAM</button>
+      </div>
+    </section>
+
+    <aside class="cl-lens-banner" aria-live="polite">
+      <strong id="clLensBadge" class="cl-lens-badge"></strong>
+      <p id="clLensBody" class="cl-lens-body"></p>
+    </aside>
+
+    <!-- PANEL 1: CPU VS GPU MATRIX RACE -->
+    <section id="panel-race" role="tabpanel" aria-labelledby="tab-race">
+      <div class="cl-panel-grid">
+        <div class="cl-col">
+          <div class="cl-card">
+            <div class="cl-card-head">
+              <h2>Parallel Matrix-Tile Race (Attention GEMM)</h2>
+              <span id="raceSpeedupBadge" class="cl-badge is-good">15.3× GPU Speedup</span>
+            </div>
+
+            <div class="cl-chip-row" role="group" aria-label="Matrix workload size">
+              <button type="button" class="cl-chip" data-dim="8" aria-pressed="false">8×8 (64 Tiles)</button>
+              <button type="button" class="cl-chip" data-dim="12" aria-pressed="true">12×12 (144 Tiles)</button>
+              <button type="button" class="cl-chip" data-dim="16" aria-pressed="false">16×16 (256 Tiles)</button>
+            </div>
+
+            <div class="cl-canvas-wrap">
+              <canvas id="raceCanvas" class="cl-canvas" width="640" height="360" aria-label="Side-by-side CPU sequential vs GPU parallel matrix tile race visualization."></canvas>
+            </div>
+
+            <div class="cl-actions">
+              <button id="launchRaceBtn" type="button" class="cl-btn primary">▶ Launch Matrix Race</button>
+              <button id="exportSpecBtn" type="button" class="cl-btn">📸 Export Hardware Card PNG</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="cl-col">
+          <div class="cl-card">
+            <div class="cl-card-head">
+              <h3>Live Hardware Telemetry</h3>
+              <span id="raceStatusPill" class="cl-badge is-good">Ready to Race</span>
+            </div>
+
+            <div class="cl-stat-grid">
+              <div class="cl-stat"><span>CPU Latency</span><strong id="statCpuMs">133.2 ms</strong></div>
+              <div class="cl-stat"><span>GPU Latency</span><strong id="statGpuMs">8.7 ms</strong></div>
+              <div class="cl-stat"><span>GPU Speedup</span><strong id="statSpeedup">15.3×</strong></div>
+            </div>
+
+            <div class="cl-callout" aria-live="polite">
+              <strong id="raceCalloutTitle">Massive Parallelism Wins AI Math</strong>
+              <p id="raceCalloutBody" style="margin:4px 0 0">A 4-core CPU processes just 2 matrix tiles per tick, while the GPU Tensor Core array fires 24 tiles simultaneously—finishing the entire 144-tile attention layer in 6 waves instead of 72!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 2: QUANTIZATION SANDBOX -->
+    <section id="panel-quant" role="tabpanel" aria-labelledby="tab-quant" hidden="until-found">
+      <div class="cl-panel-grid">
+        <div class="cl-col">
+          <div class="cl-card">
+            <div class="cl-card-head">
+              <h2>🗜️ Weight Quantization Curve (Continuous vs. Rounded)</h2>
+              <span id="quantFitBadge" class="cl-badge is-good">Fits on 80 GB GPU</span>
+            </div>
+
+            <div class="cl-chip-row" role="group" aria-label="Choose model size">
+              <button type="button" class="cl-chip" data-qmodel="8b" aria-pressed="false">8B Laptop</button>
+              <button type="button" class="cl-chip" data-qmodel="70b" aria-pressed="true">70B Workstation</button>
+              <button type="button" class="cl-chip" data-qmodel="405b" aria-pressed="false">405B Frontier</button>
+            </div>
+
+            <div class="cl-canvas-wrap">
+              <canvas id="quantCanvas" class="cl-canvas" width="640" height="360" aria-label="Weight quantization curve comparing smooth FP16 values with quantized discrete buckets."></canvas>
+            </div>
+
+            <div class="cl-stat-grid">
+              <div class="cl-stat"><span>Weights VRAM</span><strong id="statQuantGb">39.2 GB</strong></div>
+              <div class="cl-stat"><span>Memory Saved</span><strong id="statSavedPct">74%</strong></div>
+              <div class="cl-stat"><span>Quality Kept</span><strong id="statQualityPct">96.4%</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cl-col">
+          <div class="cl-card">
+            <div class="cl-card-head">
+              <h3>Bit-Precision Controls</h3>
+              <span id="quantSpeedPill" class="cl-badge is-good">2.9× Bandwidth Speed</span>
+            </div>
+
+            <div class="cl-slider-box">
+              <div class="cl-slider-top">
+                <label for="quantSlider">Quantization Precision Level</label>
+                <output id="quantOut" for="quantSlider">INT4 (4-bit)</output>
+              </div>
+              <input id="quantSlider" class="cl-range" type="range" min="0" max="3" step="1" value="2" />
+            </div>
+
+            <div class="cl-callout" aria-live="polite">
+              <strong id="quantNoteTitle">INT4 (4-bit) · 16 Discrete Levels per Weight</strong>
+              <p id="quantNoteBody" style="margin:4px 0 0"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 3: KV-CACHE & CONTEXT VRAM -->
+    <section id="panel-kvcache" role="tabpanel" aria-labelledby="tab-kvcache" hidden="until-found">
+      <div class="cl-panel-grid">
+        <div class="cl-col">
+          <div class="cl-card">
+            <div class="cl-card-head">
+              <h2>🧠 Live GPU VRAM Budget (Weights + KV-Cache)</h2>
+              <span id="kvStatusBadge" class="cl-badge is-good">✅ FITS IN 24 GB VRAM</span>
+            </div>
+
+            <div class="cl-chip-row" role="group" aria-label="Choose GPU hardware cap">
+              <button type="button" class="cl-chip" data-gpu="16" aria-pressed="false">16 GB Laptop GPU</button>
+              <button type="button" class="cl-chip" data-gpu="24" aria-pressed="true">24 GB Consumer GPU</button>
+              <button type="button" class="cl-chip" data-gpu="80" aria-pressed="false">80 GB H100 GPU</button>
+            </div>
+
+            <div class="cl-prog-head">
+              <label for="vramProgress">Total GPU Memory Used</label>
+              <output id="vramOut" for="vramProgress">0 GB / 24 GB</output>
+            </div>
+            <progress id="vramProgress" class="cl-progress" max="100" value="40"></progress>
+
+            <div class="cl-stat-grid">
+              <div class="cl-stat"><span>Model Weights</span><strong id="statWeightsGb">4.48 GB</strong></div>
+              <div class="cl-stat"><span>KV-Cache</span><strong id="statKvGb">16.00 GB</strong></div>
+              <div class="cl-stat"><span>Total VRAM</span><strong id="statTotalGb">20.48 GB</strong></div>
+            </div>
+
+            <div class="cl-callout" aria-live="polite">
+              <strong id="kvCalloutTitle">KV-Cache Scales Linearly With Context × Users</strong>
+              <p id="kvCalloutBody" style="margin:4px 0 0"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="cl-col">
+          <div class="cl-card">
+            <div class="cl-card-head">
+              <h3>Context &amp; Concurrency Controls</h3>
+              <span id="kvGqaRatioPill" class="cl-badge is-good">4.0× GQA Cache Savings</span>
+            </div>
+
+            <div class="cl-chip-row" role="group" aria-label="Choose KV model scale">
+              <button type="button" class="cl-chip" data-kvmodel="8b" aria-pressed="true">8B Model (INT4)</button>
+              <button type="button" class="cl-chip" data-kvmodel="70b" aria-pressed="false">70B Model (INT4)</button>
+            </div>
+
+            <div class="cl-slider-box">
+              <div class="cl-slider-top">
+                <label for="ctxSlider">Context Window Length</label>
+                <output id="ctxOut" for="ctxSlider">32K tokens</output>
+              </div>
+              <input id="ctxSlider" class="cl-range" type="range" min="2" max="128" step="2" value="32" />
+            </div>
+
+            <div class="cl-slider-box">
+              <div class="cl-slider-top">
+                <label for="batchSlider">Concurrent Users (Batch Size)</label>
+                <output id="batchOut" for="batchSlider">4 users</output>
+              </div>
+              <input id="batchSlider" class="cl-range" type="range" min="1" max="16" step="1" value="4" />
+            </div>
+
+            <label class="cl-switch-row">
+              <span>⚡ Enable Grouped-Query Attention (GQA)</span>
+              <input id="gqaSwitch" class="cl-switch" type="checkbox" switch checked />
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="cl-wrap cl-footer">
+    <a href="/">Billy Loops Home</a>
+    <a href="/games/diffusion-forge/">3D Diffusion Forge</a>
+    <a href="/vision-lab/">Vision &amp; Audio Lab</a>
+    <a href="/red-team/">AI Red-Team Gauntlet</a>
+    <a href="/passport/">AI Explorer Passport</a>
+  </footer>
+
+  <div id="clToast" class="cl-toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="./main.js?v=1"></script>
+</body>
+</html>
