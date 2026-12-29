@@ -1,6 +1,5 @@
 """Rebuild the Family Adventure lesson panels, worksheets, keys and class sets."""
 from html import escape
-import json
 import os
 from pathlib import Path
 
@@ -11,8 +10,12 @@ from reportlab.pdfbase.pdfmetrics import registerFont, stringWidth
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
 
+if __package__:
+    from .learning_week import CHALLENGE, FAMILY as LESSONS, FINALE, WEEK
+else:
+    from learning_week import CHALLENGE, FAMILY as LESSONS, FINALE, WEEK
+
 HERE = Path(__file__).resolve().parents[1] / "teachers" / "family-adventures"
-LESSONS = json.loads((HERE / "lessons.json").read_text(encoding="utf-8"))
 BLUE, INK, SOFT, RULE = "#142957", "#192b40", "#3f526a", "#aabacb"
 COLORS = {
     "billy": ("#17588a", "#eff6fe"), "kaia": ("#993e45", "#fff3ee"),
@@ -28,19 +31,8 @@ for font in (FONT, BOLD):
     registerFont(TTFont(font, str(FONTS / (font + ".ttf"))))
 
 
-class Sheet:
+class Paper:
     """Top-down coordinates in points. Stop the build on unexpected text growth."""
-
-    def __init__(self, pdf, slug, lesson, number, teacher):
-        self.pdf, self.slug, self.lesson = pdf, slug, lesson
-        self.accent, self.wash = COLORS[slug]
-        self.header(number, teacher)
-        if teacher:
-            self.key()
-        else:
-            self.student()
-        self.footer(teacher)
-        pdf.showPage()
 
     def text(self, x, y, words, size=12, color=INK, bold=False, width=None):
         face = BOLD if bold else FONT
@@ -69,7 +61,7 @@ class Sheet:
         self.pdf.setLineWidth(weight)
         self.pdf.line(x, H - y, x2, H - y2)
 
-    def header(self, number, teacher):
+    def banner(self, label):
         self.pdf.setLineCap(1)
         self.pdf.setLineJoin(1)
         self.box(40, 33, 17, 14, stroke="#1763bb", r=7, weight=3)
@@ -77,9 +69,26 @@ class Sheet:
         self.text(83, 45, "Billy Loops", 15, BLUE, True)
         self.text(175, 44, "FAMILY ADVENTURES", 10, SOFT, True)
         self.box(407, 27, 165, 26, self.wash)
-        kind = "TEACHER KEY" if teacher else "STUDENT SHEET"
-        self.text(418, 44, f"{kind}   /   {number:02d} OF 05", 10, self.accent, True)
+        self.text(418, 44, label, 10, self.accent, True)
         self.line(LEFT, 63, RIGHT, 63, self.accent, 1.6)
+
+
+class Sheet(Paper):
+    def __init__(self, pdf, slug, lesson, number, teacher, week=False):
+        self.week = week
+        self.pdf, self.slug, self.lesson = pdf, slug, lesson
+        self.accent, self.wash = COLORS[slug]
+        self.header(number, teacher)
+        if teacher:
+            self.key()
+        else:
+            self.student()
+        self.footer(teacher)
+        pdf.showPage()
+
+    def header(self, number, teacher):
+        kind = "TEACHER KEY" if teacher else "STUDENT SHEET"
+        self.banner(f"{kind}   /   DAY {number}" if self.week else f"{kind}   /   {number:02d} OF 05")
         a = self.lesson
         self.text(LEFT, 84, f"{a['host']}   /   {a['adventure']}".upper(), 11, self.accent, True)
         self.text(438, 84, "GRADES 6-8    /    10 MIN", 10.5, SOFT, True)
@@ -201,12 +210,13 @@ class Sheet:
 
     def footer(self, teacher):
         self.line(40, 746, RIGHT, 746)
-        self.text(40, 764, "BILLYLOOPS.COM   /   FAMILY ADVENTURES", 9, SOFT, True)
+        label = f"5-DAY CHALLENGE   /   PAGE {self.pdf.getPageNumber()} OF 6" if self.week else "FAMILY ADVENTURES"
+        self.text(40, 764, "BILLYLOOPS.COM   /   " + label, 9, SOFT, True)
         if teacher:
             self.text(323, 764, "Project lesson", 10, self.accent, True)
             self.text(427, 764, "Play the online adventure", 10, self.accent, True)
             for x, right, url in [
-                (323, 391, f"https://billyloops.com/teachers/present/?adventure={self.slug}"),
+                (323, 391, f"https://billyloops.com/teachers/present/?adventure={self.slug}" + ("&week=1" if self.week else "")),
                 (427, 548, "https://billyloops.com/passport/#" + self.lesson["badge"]),
             ]:
                 self.line(x, 766, right, 766, self.accent)
@@ -225,6 +235,75 @@ def build(path, slugs, teacher):
         pdf.bookmarkPage(slug)
         pdf.addOutlineEntry(a["host"] + " - " + a["adventure"], slug)
         Sheet(pdf, slug, a, list(LESSONS).index(slug) + 1, teacher)
+    pdf.save()
+
+
+class WeekCover(Paper):
+    def __init__(self, pdf, teacher):
+        self.pdf, self.slug = pdf, "week"
+        self.accent, self.wash = COLORS["billy"]
+        self.banner("TEACHER PLAN   /   1 OF 6" if teacher else "STUDENT LOG   /   1 OF 6")
+        self.text(40, 101, "5-day AI literacy challenge", 26, BLUE, True)
+        self.text(426, 100, "GRADES 6-8   /   10 MIN A DAY", 10, SOFT, True)
+        note = ("Give students the log and project one case a day, or print their whole booklet. Keep the keys "
+                "separate. Save the last minute for one sentence on the log." if teacher else
+                "Work through one case a day. Check the box and write one sentence about what you learned. "
+                "Use the fictional details in the story. Keep personal information private.")
+        self.wrap(40, 127, note, WIDTH, 149, 12, 16)
+        for i, (slug, details) in enumerate(WEEK.items()):
+            color, wash = COLORS[slug]
+            y = 168 + 79 * i
+            self.box(40, y, 114, 66, wash, r=8)
+            self.text(52, y+20, f"DAY {i+1}   /   P. {i+2}", 10, color, True)
+            self.text(52, y+45, LESSONS[slug]["host"], 17, color, True)
+            self.box(122, y+33, 15, 15, "#ffffff", color, 3, 1.2)
+            self.text(170, y+16, details["skill"], 13.5, BLUE, True)
+            line = details["look" if teacher else "note"]
+            self.wrap(170, y+35, line, 400, y+51 if teacher else y+36, 11.6, 14)
+            if teacher:
+                self.text(170, y+63, "Project day " + str(i+1), 10.6, color, True)
+                self.line(170, y+65, 235, y+65, color)
+                url = "https://billyloops.com/teachers/present/?adventure=" + slug + "&week=1"
+                pdf.linkURL(url, (170, H-y-69, 235, H-y-51))
+            else:
+                self.line(170, y+64, 571, y+64)
+        self.line(40, 570, RIGHT, 570, self.accent, 1.4)
+        self.text(40, 595, "Final case   /   Would you share the poster?", 16, BLUE, True)
+        self.wrap(40, 616, FINALE, WIDTH, 650, 12, 16)
+        if teacher:
+            self.box(40, 652, WIDTH, 79, self.wash, r=8)
+            self.text(53, 672, "Look for two checks before sharing", 12.4, self.accent, True)
+            self.wrap(53, 691, "Check the date on the original notice. Ask the organizer about the prize in person. "
+                      "Keep the kite, restore the correct date and remove the unverified link.", WIDTH-26, 722, 11.5, 14)
+        else:
+            self.text(40, 663, "Use two ideas from this week. Explain what you would do first and why.", 12, BLUE, True)
+            for y in (694, 724):
+                self.line(40, y, RIGHT, y)
+        self.line(40, 746, RIGHT, 746)
+        self.text(40, 764, "BILLYLOOPS.COM   /   5-DAY CHALLENGE", 9, SOFT, True)
+        if teacher:
+            self.text(447, 764, "Open the class checklist", 10, self.accent, True)
+            self.line(447, 766, 563, 766, self.accent)
+            pdf.linkURL("https://billyloops.com/teachers/ai-literacy-challenge/", (447, 22, 568, 42))
+        else:
+            self.text(382, 764, "Use another sheet if you need more room.", 9.6, SOFT)
+        pdf.showPage()
+
+
+def build_week(teacher):
+    path = CHALLENGE / ("teacher-pack.pdf" if teacher else "student-pack.pdf")
+    pdf = Canvas(str(path), pagesize=letter, invariant=1, pageCompression=1)
+    label = "Teacher plan and keys" if teacher else "Student booklet"
+    pdf.setAuthor("Billy Loops")
+    pdf.setTitle("Billy Loops - 5-day AI literacy challenge - " + label)
+    pdf.bookmarkPage("week")
+    pdf.addOutlineEntry("Teacher plan" if teacher else "Challenge log", "week")
+    WeekCover(pdf, teacher)
+    for i, slug in enumerate(WEEK, start=1):
+        lesson = LESSONS[slug]
+        pdf.bookmarkPage(slug)
+        pdf.addOutlineEntry(f"Day {i} - {lesson['host']} - {lesson['adventure']}", slug)
+        Sheet(pdf, slug, lesson, i, teacher, week=True)
     pdf.save()
 
 
@@ -278,6 +357,7 @@ def update_lesson_panels():
 if __name__ == "__main__":
     update_lesson_panels()
     for is_key in [False, True]:
+        build_week(is_key)
         build(HERE / ("teacher-pack.pdf" if is_key else "student-pack.pdf"), list(LESSONS), is_key)
         for name in LESSONS:
             build(HERE / (name + ("-key.pdf" if is_key else "-student.pdf")), [name], is_key)

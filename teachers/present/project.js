@@ -7,6 +7,9 @@ const actions = ['Discuss in pairs', 'Reveal answer', 'Try a new case', 'Show sa
 
 const params = new URLSearchParams(location.search);
 const familyMode = params.has('adventure');
+const weekMode = familyMode && params.get('week') === '1';
+const teacherHome = weekMode ? '/teachers/ai-literacy-challenge/'
+  : familyMode ? '/teachers/family-adventures/' : '/teachers/';
 // The four timed parts in the printable guide. The last slide is the debrief.
 const familyMinutes = [2, 3, 3, 2, 1];
 const requestedId = params.get(familyMode ? 'adventure' : 'activity');
@@ -216,7 +219,7 @@ function selectLesson(nextKey) {
   step = 0;
   clearTally();
   document.title = activity.title + ' · Billy Loops';
-  by('exit').href = (familyMode ? '/teachers/family-adventures/#' : '/teachers/#') + currentId;
+  by('exit').href = teacherHome + '#' + currentId;
   if (by('nextBell')) by('nextBell').hidden = !isQotdMode;
   render(false);
   return true;
@@ -274,8 +277,8 @@ async function load() {
     by('activity').hidden = by('controls').hidden = false;
   } catch {
     const pdf = element('a', 'Open the printable student sheets');
-    if (familyMode) by('exit').href = '/teachers/family-adventures/';
-    pdf.href = familyMode ? '/teachers/family-adventures/student-pack.pdf' : '/teachers/student-pack.pdf';
+    by('exit').href = teacherHome;
+    pdf.href = teacherHome + 'student-pack.pdf';
     by('loading').replaceChildren('This activity could not open. Choose an activity on the teacher page or use paper. ', pdf);
   }
 }

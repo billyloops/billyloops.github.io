@@ -3,9 +3,16 @@ from html import escape
 import json
 from pathlib import Path
 
+if __package__:
+    from .learning_week import guide_card
+else:
+    from learning_week import guide_card
+
 ROOT = Path(__file__).resolve().parents[1] / "teachers"
 GUIDES = {
     "summary": {
+        "host": "billy",
+        "bridge": "A summary can leave out a time limit. Can a photo caption add a date that the evidence rules out?",
         "slug": "check-ai-summaries",
         "heading": "How to check an AI summary",
         "description": "Compare a library notice with an AI summary in this five-minute lesson for grades 6–8. Students find a missing time limit and rewrite the announcement.",
@@ -19,6 +26,8 @@ GUIDES = {
         "iste": "ISTE 1.3.b Evaluate Accuracy",
     },
     "caption": {
+        "host": "billy",
+        "bridge": "Put two posts about a robot on a timeline. Decide which part of the prize announcement needs its own evidence.",
         "slug": "photo-fact-checking",
         "heading": "Fact-check a photo caption",
         "description": "Teach photo verification in five minutes. Students in grades 6–8 compare a group chat with an archive date and decide what a genuine photo can prove.",
@@ -32,6 +41,8 @@ GUIDES = {
         "iste": "ISTE 1.3.b Evaluate Accuracy",
     },
     "poll": {
+        "host": "kip",
+        "bridge": "A poll can hide who voted. A race total can hide a bad turn. Check each track before picking a driver.",
         "slug": "poll-percentages",
         "heading": "Spot misleading poll percentages",
         "description": "Use a lunch poll to teach sampling and percentages in grades 6–8. Students check an AI headline, calculate a percentage and identify who answered.",
@@ -45,6 +56,8 @@ GUIDES = {
         "iste": "ISTE 1.5.b Data Analysis",
     },
     "sound": {
+        "host": "kip",
+        "bridge": "Take the fair test from the lunchroom to a racetrack. Switch off one sensor at a time and compare the results.",
         "slug": "test-ai-captions",
         "heading": "Design a fair test for AI captions",
         "description": "Plan an experiment on background noise and AI speech recognition in grades 6–8. This ten-minute activity uses paper and requires no recordings.",
@@ -58,6 +71,8 @@ GUIDES = {
         "iste": "ISTE 1.5.c Break Down Tests",
     },
     "privacy": {
+        "host": "kaia",
+        "bridge": "A prize message tells an AI helper to share a sign-in code. Decide what must stay private, even when someone claims to have permission.",
         "slug": "ai-prompt-privacy",
         "heading": "Protect privacy in AI prompts",
         "description": "Help middle school students rewrite a comic prompt in five minutes. Keep useful story details and leave out names, schools and travel routines.",
@@ -71,6 +86,8 @@ GUIDES = {
         "iste": "ISTE 1.2.d Digital Privacy",
     },
     "voice": {
+        "host": "kaia",
+        "bridge": "Would the same pressure work in a text? Help Kaia check a prize message without giving away a sign-in code.",
         "slug": "ai-voice-scams",
         "heading": "Check an urgent voice message",
         "description": "Practice spotting pressure tactics in a possible AI voice scam. In five minutes, students choose an independent way to check a request for money.",
@@ -84,6 +101,8 @@ GUIDES = {
         "iste": "ISTE 1.2.b Online Safety",
     },
     "sources": {
+        "host": "billy",
+        "bridge": "Swap the planting record for a club archive. Which part of a robot’s story can a dated photo actually support?",
         "slug": "check-ai-citations",
         "heading": "Check an AI citation against the source",
         "description": "Trace an AI claim about tree survival to a planting record. In seven minutes, students check the arithmetic and decide which evidence is missing.",
@@ -97,6 +116,8 @@ GUIDES = {
         "iste": "ISTE 1.3.b Evaluate Accuracy",
     },
     "prompt": {
+        "host": "vega",
+        "bridge": "Test three instructions against a room design. Write a follow-up that repairs one mistake and keeps the good parts.",
         "slug": "write-clear-ai-prompts",
         "heading": "Write and test a clear AI prompt",
         "description": "Use a seed swap notice to practice prompt writing in grades 6–8. Check a word limit, write for an audience and handle missing facts on paper.",
@@ -110,6 +131,8 @@ GUIDES = {
         "iste": "ISTE 1.6.a Clear Communication",
     },
     "feed": {
+        "host": "lumi",
+        "bridge": "A feed uses watch time. A postcard model uses star counts. Which change would make it pick a different sky?",
         "slug": "recommendation-algorithms",
         "heading": "How recommendation algorithms shape a feed",
         "description": "Model a video recommendation algorithm using watch time. In seven minutes, students predict a feed and explore why a homework topic keeps appearing.",
@@ -123,6 +146,8 @@ GUIDES = {
         "iste": "ISTE 1.2.c Algorithmic Feeds",
     },
     "training": {
+        "host": "lumi",
+        "bridge": "Trade the recycling camera for a postcard model. Change one detail at a time to find the clue it uses to choose a color.",
         "slug": "training-data-shortcuts",
         "heading": "Spot shortcuts in AI training data",
         "description": "Plan a classroom experiment with cans, bottles and colored mats. Test whether an AI recycling camera learned a background shortcut from its training data.",
@@ -136,6 +161,8 @@ GUIDES = {
         "iste": "ISTE 1.5.a Problem Definitions",
     },
     "reward": {
+        "host": "kip",
+        "bridge": "A driver can clear the most gates and still miss the goal. Decide which rule rewards steady driving on both tracks.",
         "slug": "ai-reward-loopholes",
         "heading": "Find a loophole in a robot’s reward",
         "description": "Model an AI reward rule with a toy cleanup contest. Students score two robots, explain an unexpected winner and design a rule that rewards the real goal.",
@@ -149,6 +176,8 @@ GUIDES = {
         "iste": "ISTE 1.5.d Algorithmic Systems",
     },
     "errors": {
+        "host": "kip",
+        "bridge": "Two totals can hide very different results. Look at each track to find the mistake a race score might hide.",
         "slug": "ai-accuracy-and-errors",
         "heading": "Look beyond an AI accuracy score",
         "description": "Compare two library scanners with 95% accuracy. Students distinguish false alarms from missed cases and choose a human check to prevent unfair notices.",
@@ -219,8 +248,9 @@ def render(key, lesson):
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/loop-icon.svg">
   <link rel="stylesheet" href="/assets/base.css?v=ux1">
-  <link rel="stylesheet" href="/teachers/classroom.css?v=3">
-  <script type="module" src="/teachers/resources.js?v=1"></script>
+  <link rel="stylesheet" href="/teachers/classroom.css?v=paths1">
+  <link rel="stylesheet" href="/teachers/family-faces.css?v=1">
+  <script type="module" src="/teachers/resources.js?v=paths1"></script>
   <script type="application/ld+json">
   {schema}
   </script>
@@ -275,6 +305,7 @@ def render(key, lesson):
         <p><a href="/teachers/district-privacy-sheet.pdf"> Zero-PII District &amp; IT Privacy Sheet (PDF) ↓</a></p>
       </article>
     </div>
+{guide_card(guide["host"], guide["bridge"])}
     <aside class="extension">
       <h2>Have a few more minutes?</h2>
       <p>{g['tip']}</p>
