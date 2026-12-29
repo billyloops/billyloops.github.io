@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="48%" r="68%">
+      <stop offset="0%" stop-color="#122854"/>
+      <stop offset="65%" stop-color="#071127"/>
+      <stop offset="100%" stop-color="#040814"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <!-- 8 Expert Towers in arc -->
+  <g stroke-width="3" opacity="0.9">
+    <rect x="170" y="250" width="64" height="190" rx="8" fill="rgba(56,189,248,0.28)" stroke="#38bdf8"/>
+    <rect x="295" y="190" width="64" height="250" rx="8" fill="rgba(52,245,197,0.34)" stroke="#34f5c5"/>
+    <rect x="425" y="275" width="64" height="165" rx="8" fill="rgba(129,140,248,0.24)" stroke="#818cf8"/>
+    <rect x="555" y="220" width="64" height="220" rx="8" fill="rgba(34,211,238,0.26)" stroke="#22d3ee"/>
+    <rect x="685" y="175" width="64" height="265" rx="8" fill="rgba(244,114,182,0.36)" stroke="#f472b6"/>
+    <rect x="815" y="260" width="64" height="180" rx="8" fill="rgba(251,191,36,0.24)" stroke="#fbbf24"/>
+    <rect x="945" y="235" width="64" height="205" rx="8" fill="rgba(251,113,133,0.25)" stroke="#fb7185"/>
+    <rect x="1065" y="280" width="64" height="160" rx="8" fill="rgba(167,139,250,0.24)" stroke="#a78bfa"/>
+  </g>
+  <!-- Laser routing beams from Central Prism to Top-2 active experts -->
+  <line x1="640" y1="530" x2="327" y2="215" stroke="#34f5c5" stroke-width="6" stroke-linecap="round"/>
+  <line x1="640" y1="530" x2="717" y2="200" stroke="#f472b6" stroke-width="6" stroke-linecap="round"/>
+  <!-- Central Gating Router Prism -->
+  <polygon points="640,468 698,528 640,588 582,528" fill="#34f5c5" stroke="#e0f2fe" stroke-width="4"/>
+  <text x="640" y="646" text-anchor="middle" fill="#f8fafc" font-family="Inter,system-ui,sans-serif" font-size="44" font-weight="800" letter-spacing="1.5">MoE SWITCHBOARD 3D</text>
+  <text x="640" y="684" text-anchor="middle" fill="#38bdf8" font-family="Inter,system-ui,sans-serif" font-size="22" font-weight="700">SPARSE TOP-K ROUTING · 8 EXPERT TOWERS · LOAD-BALANCE X-RAY</text>
+</svg>
