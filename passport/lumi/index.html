@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a1024">
+  <title>Creative AI Explorer | Lumi’s Postcard Studio · Billy Loops</title>
+  <meta name="description" content="Make an illustrated postcard with Lumi. Build a picture prompt, teach a tiny AI model to match sky colors and download your artwork for free. No account needed.">
+  <link rel="canonical" href="https://billyloops.com/passport/lumi/">
+  <meta property="og:title" content="Creative AI Explorer | Lumi’s Postcard Studio · Billy Loops">
+  <meta property="og:description" content="Make an illustrated postcard with Lumi. Build a picture prompt, teach a tiny AI model to match sky colors and download your artwork for free. No account needed.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://billyloops.com/passport/lumi/">
+  <meta property="og:image" content="https://billyloops.com/assets/family-portrait-v1.jpg">
+  <link rel="icon" href="/assets/loop-icon.svg">
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./studio.css?v=1">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Creative AI Explorer",
+    "url": "https://billyloops.com/passport/lumi/",
+    "description": "Make an illustrated postcard with Lumi. Build a picture prompt, teach a tiny AI model to match sky colors and download your artwork for free. No account needed.",
+    "inLanguage": "en", "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Any", "isAccessibleForFree": true
+  }
+  </script>
+  <script type="module" src="./studio.js?v=1"></script>
+</head>
+<body>
+  <header><nav aria-label="Site">
+    <a href="/" aria-label="Billy Loops home"><img src="/assets/billy-loops.svg" alt="Billy Loops" width="152" height="27"></a>
+    <a href="/passport/#creative-ai-explorer">← Family Adventures</a>
+  </nav></header>
+  <main>
+    <div class="heading">
+      <div class="guide">
+        <span class="portrait" aria-hidden="true"></span>
+        <div><p class="kicker">Lumi’s postcard studio</p><h1>Creative AI Explorer</h1></div>
+      </div>
+      <ol id="steps" aria-label="Adventure progress">
+        <li><b>1</b> Prompt</li><li><b>2</b> Teach</li><li><b>3</b> Remix</li>
+      </ol>
+    </div>
+    <noscript>This postcard studio runs in your browser. Enable JavaScript to play and save your design.</noscript>
+    <div class="workspace" hidden>
+      <figure>
+        <canvas id="card" width="1800" height="1200" role="img" aria-label="Your postcard"></canvas>
+        <figcaption><span class="kicker" id="caption"></span><span id="prompt"></span></figcaption>
+      </figure>
+      <section id="workbench" aria-labelledby="question">
+        <div id="tools"></div>
+        <p id="feedback" role="status" aria-atomic="true"></p>
+      </section>
+    </div>
+    <div class="notes">
+      <details>
+        <summary>How does the AI work?</summary>
+        <p>You arrange drawings of objects and landscapes. A small model learns a color rule from two examples you label. It counts the stars, finds the closest example and uses its color. This is called <strong>nearest neighbor</strong>. The model only sees the number of stars, so changing a rocket to a kite won’t affect its answer.</p>
+        <p>Try swapping the colors you teach it. Will it still pick the same sky for four stars?</p>
+      </details>
+      <p id="storage" role="status">Your latest postcard saves in this browser. No account needed.</p>
+    </div>
+  </main>
+  <footer><a href="/family/#lumi">Meet Lumi</a><a href="/games/">All games</a><a href="/page-privacy/">Page privacy</a></footer>
+</body>
+</html>

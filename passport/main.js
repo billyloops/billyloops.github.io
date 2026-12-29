@@ -11,8 +11,8 @@ import {
   awardPassportBadge,
   getDailyWorkout,
   formatPassportShareText,
-} from '../assets/passport-store.js?v=family3';
-import {renderFamily} from '../assets/scam-detective.js?v=family3';
+} from '../assets/passport-store.js?v=family4';
+import {renderFamily} from '../assets/scam-detective.js?v=family4';
 
 const $ = (id) => document.getElementById(id);
 const todayKey = todayLocalDateKey();
@@ -61,7 +61,7 @@ function renderPassport() {
     .join('');
 
   renderFamily(state);
-  // Only the three completed cases unlock Kaia's badge.
+  // Family Adventure badges are earned through play.
   $('badgesGrid').innerHTML = PASSPORT_BADGES.map((b) => {
     const earnedDate = state.earned[b.id];
     const earned = Boolean(earnedDate);
@@ -159,7 +159,7 @@ function downloadPassportPng() {
 
   ctx.fillStyle = '#94a3b8';
   ctx.font = '700 20px Inter, system-ui, sans-serif';
-  ctx.fillText('Collect all 11 AI Explorer badges free -> billyloops.com/passport/', 56, 680);
+  ctx.fillText('Collect all 12 AI Explorer badges free -> billyloops.com/passport/', 56, 680);
 
   const a = document.createElement('a');
   a.href = c.toDataURL('image/png');

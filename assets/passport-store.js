@@ -105,6 +105,15 @@ export const PASSPORT_BADGES = [
     url:'/passport/#ai-racing-champion',
     howToEarn:'Compare drivers, test two sensors and pick the setup that handles both tracks.',
   },
+  {
+    id: 'creative-ai-explorer',
+    icon: '🎨',
+    name: 'Creative AI Explorer',
+    category: 'Family Adventure',
+    source: 'Lumi’s postcard studio',
+    url: '/passport/#creative-ai-explorer',
+    howToEarn: 'Build a picture prompt, teach a color model and remix your postcard with Lumi.',
+  },
 ];
 
 export function todayLocalDateKey(now = new Date()) {
@@ -157,6 +166,8 @@ export function loadPassportState(storage = null) {
   try {
     const raw = JSON.parse(store.getItem(PASSPORT_STORAGE_KEY) || '{}');
     const state = {
+      ...([1,2].includes(raw?.creative) ? {creative:raw.creative} : {}),
+      ...(raw?.postcard && typeof raw.postcard === 'object' ? {postcard:raw.postcard} : {}),
       ...([1,2].includes(raw?.racing) ? {racing:raw.racing} : {}),
       ...([1,2].includes(raw?.investigator) ? {investigator:raw.investigator} : {}),
       ...(raw?.detective === 1 || raw?.detective === 2 ? {detective:raw.detective} : {}),
@@ -302,10 +313,10 @@ export function formatPassportShareText(state, dateKey = todayLocalDateKey()) {
   const rank = getExplorerRank(earnedCount);
   const streak = computeStreakDays(state?.activeDates || [], dateKey);
 
-  const row1 = PASSPORT_BADGES.slice(0, 5)
+  const row1 = PASSPORT_BADGES.slice(0, 6)
     .map((b) => `${b.icon}${state?.earned?.[b.id] ? '🟩' : '⬜'}`)
     .join(' ');
-  const row2 = PASSPORT_BADGES.slice(5)
+  const row2 = PASSPORT_BADGES.slice(6)
     .map((b) => `${b.icon}${state?.earned?.[b.id] ? '🟩' : '⬜'}`)
     .join(' ');
 

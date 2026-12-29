@@ -62,7 +62,7 @@ class PublicPageTests(unittest.TestCase):
                        "missions/sketch-sense", "missions/teach-billy-to-walk", "missions/ai-playground",
                        "missions/human-vs-ai", "missions/static-sculptor", "missions/pixel-sabotage",
                        "missions/vector-compass", "missions/forger-vs-detective", "pulse",
-                       "games/alignment-protocol", "prompt-xray", "games/echo-tide", "arena", "passport", "reasoning-tree", "games/latent-odyssey", "vision-lab", "red-team", "games/diffusion-forge", "compute-lab", "games/world-pulse", "party-prompt", "lora-studio", "showcase"]
+                       "games/alignment-protocol", "prompt-xray", "games/echo-tide", "arena", "passport", "passport/lumi", "reasoning-tree", "games/latent-odyssey", "vision-lab", "red-team", "games/diffusion-forge", "compute-lab", "games/world-pulse", "party-prompt", "lora-studio", "showcase"]
         directories.extend(["ai-news-lab", "ai-news-lab/challenge", "ai-news-lab/detective"])
         directories.append("briefing/archive")
         directories.extend(sorted((p.parent.relative_to(ROOT).as_posix()
@@ -140,6 +140,7 @@ class PublicPageTests(unittest.TestCase):
         self.assertEqual(entities[HOME + "prompt-xray/"]["@type"], "WebApplication")
         self.assertEqual(entities[HOME + "arena/"]["@type"], "WebApplication")
         self.assertEqual(entities[HOME + "passport/"]["@type"], "WebApplication")
+        self.assertEqual(entities[HOME + "passport/lumi/"]["@type"], "WebApplication")
         self.assertEqual(entities[HOME + "reasoning-tree/"]["@type"], "WebApplication")
         self.assertEqual(entities[HOME + "vision-lab/"]["@type"], "WebApplication")
         self.assertEqual(entities[HOME + "red-team/"]["@type"], "WebApplication")
