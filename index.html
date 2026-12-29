@@ -81,7 +81,8 @@
       <link rel="stylesheet" href="assets/panel-finish.css" />
     </noscript>
     <link rel="stylesheet" href="assets/everyday-loop.css?v=feel1" />
-    <link rel="stylesheet" href="assets/echo-tide.css?v=ux2" />
+    <link rel="stylesheet" href="assets/echo-tide.css?v=ux2" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="assets/echo-tide.css?v=ux2" /></noscript>
     <link rel="stylesheet" href="assets/trust-trail.css?v=1" media="print" onload="this.media='all'" />
     <link rel="stylesheet" href="assets/scorecard.css?v=1" media="print" onload="this.media='all'" />
     <script type="module" src="/assets/page-view.js?v=newslab3"></script>
@@ -90,8 +91,9 @@
     <link rel="stylesheet" href="/ai-news-lab/feature.css?v=3" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="/ai-news-lab/feature.css?v=3" /></noscript>
     <script type="module" src="assets/news-lab-feature.js?v=newslab3"></script>
+    <link rel="stylesheet" href="/assets/daily-first.css?v=2" />
   </head>
-  <body class="el-rebrand">
+  <body class="el-rebrand df-home">
     <svg aria-hidden="true" width="0" height="0" style="position: absolute">
       <symbol id="experimentIcon" viewBox="0 0 24 24">
         <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
@@ -139,7 +141,10 @@
 
         <nav class="el-nav-links" aria-label="Primary sections">
           <a href="#top-anchor">Today</a>
-          <a href="#featured-game">Games</a>
+          <a href="/games/">Games</a>
+          <a href="/briefing/">AI news</a>
+          <a href="/teachers/">Teachers</a>
+          <a href="/parents/">Families</a>
           <a href="#trust-trail">AI Trail</a>
           <a href="#selector-dock">Daily Dock</a>
           <a href="#frontier-models">Models</a>
@@ -149,7 +154,8 @@
         </nav>
 
         <div class="el-nav-controls">
-          <a class="games-jump" href="#featured-game">Games</a>
+          <a class="games-jump" href="/games/">Games</a>
+          <a class="df-teachers" href="/teachers/">Teachers</a>
           <button
             id="motionToggleBtn"
             type="button"
@@ -248,18 +254,21 @@
         </div>
 
         <div class="el-hero-grid">
+          <p id="df-fallback" hidden>Challenge still loading? <a href="/practice/">Try practice</a> or <a href="/games/">browse games</a>.</p>
           <!-- TODAY'S 60-SECOND CHALLENGE -->
           <div id="daily-challenge" class="el-card el-neon-ring el-game">
             <div class="el-challenge-head" id="real-or-ai">
               <div>
                 <div class="el-challenge-eyebrow">
                   <span class="el-challenge-kicker" id="roundLabel">Daily challenge<span class="round-duration"> · 1 min</span></span>
+                  <a class="df-news-door" href="/briefing/">What changed in AI? →</a>
                   <button id="dailyStats" class="el-streak-pill" type="button" aria-haspopup="dialog" title="View your week, play stats and privacy">
                     <span id="streakPill">🔥 Streak: 0</span>
-                    <span class="el-stats-label">Stats</span>
+                    <span class="el-stats-label">My day</span>
                   </button>
                 </div>
                 <h1 id="heroTitle" class="daily-title" tabindex="-1">Can you spot the fake?</h1>
+                <p class="df-billy-intro"><strong>Hey, I’m Billy.</strong> I’m a dad figuring out AI. Let’s play a round together.</p>
                 <div class="round-guide">
                   <a id="dailyHost" hidden>
                     <span class="host-face" aria-hidden="true"></span>
@@ -280,7 +289,7 @@
                   Real or AI?
                 </button>
                 <button id="modeHallucinationBtn" type="button" class="el-mode-btn" aria-pressed="false">
-                  Hallucination Hunter
+                  False claim
                 </button>
               </div>
             </div>
@@ -362,7 +371,10 @@
               </button>
               <div id="tomorrow" hidden>
                 <strong>Tomorrow’s challenge</strong>
-                <p id="tomorrowTitle"></p>
+                <div class="df-tomorrow-row">
+                  <img id="tomorrowThumb" class="df-tomorrow-thumb" alt="" width="76" height="56" loading="lazy" hidden />
+                  <p id="tomorrowTitle"></p>
+                </div>
               </div>
               <p id="followNotice" role="status"></p>
               <div id="followPrivacy" hidden>
@@ -370,6 +382,10 @@
                 <button type="button" id="forgetFollow" class="round-jump">Clear follow-ups</button>
               </div>
             </section>
+            <div class="df-progress">
+              <button type="button" id="dfHintBtn" class="df-hint-btn" aria-expanded="false" aria-controls="dfHintBox">💡 Ask Billy for a hint</button>
+              <p id="dfHintBox" class="df-hint-box" role="status" hidden></p>
+            </div>
             <nav class="round-links" aria-label="After the challenge">
               <a href="#news-lab" class="nl-jump">AI News Lab</a>
               <a href="#audioCard">Listen</a>
@@ -382,6 +398,27 @@
               <a href="/parents/">For parents</a>
             </nav>
           </div>
+
+          <section id="df-more" aria-labelledby="df-next">
+            <div class="df-heading">
+              <h2 id="df-next">More ways to play</h2>
+              <a href="/games/">All games →</a>
+            </div>
+            <div class="df-picks">
+              <a href="/play-the-news/" class="df-pick"><img src="/ai-news-lab/art/newsroom.webp" width="400" height="240" loading="lazy" alt="" /><strong>Play the News</strong><span>Make two calls about the latest AI story.</span></a>
+              <a href="/games/neural-racing/" class="df-pick"><img src="/games/neural-racing/hero.webp" width="400" height="240" loading="lazy" alt="" /><strong>Neural Racing</strong><span>Predict how an AI driver handles a new track.</span></a>
+              <a href="/ai-news-lab/challenge/" class="df-pick"><img src="/ai-news-lab/art/ep1.webp" width="400" height="240" loading="lazy" alt="" /><strong>The $20 AI Challenge</strong><span>Give a shopping bot a budget for movie night.</span></a>
+              <a href="/game-night/weekly/" class="df-pick"><img src="/assets/family-game-night-v1.webp" width="400" height="240" loading="lazy" alt="" /><strong>Family Game Night</strong><span>Share a screen and vote in secret across three rounds.</span></a>
+            </div>
+            <div class="df-shortcuts">
+              <a href="/family/mission/">Weekly mission</a>
+              <a href="/labs/">Explore labs</a>
+              <a href="/practice/">Practice</a>
+              <a href="/showcase/">AI Universe</a>
+              <a href="#audioCard">Listen to the briefing</a>
+              <a href="/passport/">My passport</a>
+            </div>
+          </section>
 
           <section id="featured-game" aria-labelledby="featured-title">
             <div class="games-heading">
@@ -2054,6 +2091,17 @@
         <button class="x" aria-label="Close settings" data-dismiss>×</button>
       </div>
       <div class="navbox">
+        <button type="button" id="df-support">Support Billy Loops</button>
+        <a href="/briefing/">AI news</a>
+        <a href="/teachers/">Teachers</a>
+        <a href="/parents/">Families</a>
+        <a href="/games/">All games</a>
+        <a href="/labs/">AI Labs</a>
+        <a href="/showcase/">AI Universe</a>
+        <a href="/practice/">Practice</a>
+        <a href="/passport/">Passport</a>
+        <a href="#audioCard">Listen</a>
+        <button type="button" data-depth-reset>Reset detail level</button>
         <a href="#top-anchor">Today</a><a href="#trust-trail">AI Trail</a>
           <a href="#selector-dock">Daily Dock</a><a href="#frontier-models">Models</a><a href="#rsi-telemetry">Singularity</a><a href="#labs">Arcade</a><a href="#playbooks">Playbooks</a><a href="#pulse">AI Pulse</a><button id="prefSignal">Current Signal</button><button id="prefBounce">Hidden bounce</button><button id="prefBook">My notebook</button><button id="prefStats">Play stats &amp; privacy</button><button id="prefSearch">Search Billy Loops</button>
       </div>
@@ -2769,5 +2817,6 @@
       <a class="bot-play" href="games/loophole-bot/#featured"><svg width="18" height="18" aria-hidden="true"><use href="#play"/></svg>Play Loophole Bot</a>
     </dialog>
     <script type="module" src="assets/main.js?v=feel2"></script>
+    <script src="/assets/daily-first.js?v=2" defer></script>
   </body>
 </html>

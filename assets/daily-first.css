@@ -1,0 +1,188 @@
+/* Daily play, library and classroom share the existing page shells. */
+:root { --df-mint:#78f6d5; --df-slate:#101c33; --df-paper:#f2f5fc; --df-edge:#314462 }
+dialog:modal { overscroll-behavior:contain }
+dialog::backdrop { overflow:hidden; overscroll-behavior:contain }
+.df-home #top {background:#080e1d;backdrop-filter:none}
+#top .el-nav-inner {min-height:60px;gap:16px}
+#top .el-nav-avatar,#top .el-loop-pill,#top .el-nav-links a:nth-child(n+6),#top #sfxToggleBtn,#top #musicToggleBtn {display:none}
+#top .el-nav-links {display:flex;flex:1;justify-content:center;gap:20px}
+#top .el-nav-links a,#top .df-teachers,#top .games-jump {font-size:.94rem;font-weight:650;color:#e1ecff;text-decoration:none;padding:10px 4px}
+#top .df-teachers,#top .games-jump {display:none}
+#top .el-nav-links a:hover,#top .df-teachers:hover,#top .games-jump:hover {color:var(--df-mint)}
+#top .el-nav-controls {gap:8px}
+#top #settings,#top #cmdPill {height:42px;width:42px;border:0;background:transparent}
+#top #settings:hover,#top #cmdPill:hover {background:#21324c}
+#main .el-hero-grid {display:grid;grid-template-columns:minmax(0,1fr);gap:22px;position:relative}
+#main .el-hero-grid > * {grid-column:1/-1;grid-row:auto;min-width:0}
+#main .el-hero-grid > .el-briefing {grid-area:auto/1/auto/-1}
+#main #featured-game {grid-row:auto}
+#main .el-hero {padding:0;overflow:visible}
+#main .el-hero-backdrop {max-height:540px;overflow:hidden;border-radius:26px;opacity:.3;mask-image:linear-gradient(black 40%,transparent)}
+#daily-challenge.el-game {padding:0;gap:0;display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);border:1px solid #304669;border-radius:25px;overflow:clip;background:radial-gradient(ellipse at 14% 90%,#334897,transparent 46%),linear-gradient(135deg,#113058,#10162d 65%);box-shadow:0 16px 48px #03071945}
+#daily-challenge.el-game::before,#daily-challenge.el-game::after {display:none}
+#daily-challenge .el-challenge-head {display:contents}
+#daily-challenge .el-challenge-head > div:first-child {grid-column:1;grid-row:1/4;min-height:410px;padding:34px 8% 210px;background:url('/assets/character/curious.webp') center bottom / auto 205px no-repeat}
+#daily-challenge .el-challenge-eyebrow {margin:0;display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
+#daily-challenge #roundLabel {font-size:.82rem;color:var(--df-mint);letter-spacing:.065em;font-weight:760}
+.df-news-door {display:inline-flex;align-items:center;gap:4px;font-size:.82rem;font-weight:700;color:#dffbf4;text-decoration:none;border-bottom:1px solid #78f6d570;padding:2px 0;line-height:1.25}
+.df-news-door:hover {color:var(--df-mint);border-bottom-color:var(--df-mint)}
+#daily-challenge #heroTitle {font-size:clamp(2.4rem,1.4rem + 2.4vw,4rem);line-height:1.02;letter-spacing:-.055em;margin:12px 0 0;text-wrap:balance;color:white}
+.df-billy-intro {margin:10px 0 0;font-size:.95rem;line-height:1.38;color:#c9dcf5;max-width:30ch}
+.df-billy-intro strong {color:#fff}
+#daily-challenge .el-mode-switch {grid-column:2;grid-row:1;width:auto;display:flex;gap:4px;background:#e1e8f4;border:0;border-radius:13px;padding:5px;margin:22px 22px 0}
+#daily-challenge .el-mode-btn {flex:1;min-height:44px;color:#354868;font-size:.96rem;background:transparent;border:0;border-radius:10px;font-weight:700}
+#daily-challenge .el-mode-btn[aria-pressed=true] {color:#fff;background:var(--df-slate);box-shadow:0 2px 5px #0b13272b}
+#daily-challenge .el-mode-btn:focus-visible,#hallucinationList button:focus-visible,.df-hint-btn:focus-visible {outline:3px solid #0973ce;outline-offset:1px}
+#daily-challenge .el-engine {grid-column:2;grid-row:2;gap:12px;padding:18px 22px 20px}
+#engineHallucination:not([hidden]) {background:var(--df-paper);border-radius:18px;margin:12px 22px 0;color:var(--df-slate)}
+#daily-challenge #hallucinationPrompt {font-size:1.26rem;font-weight:750;letter-spacing:-.025em;line-height:1.23;margin:0;color:var(--df-slate)}
+#daily-challenge #claimScenario {font-size:1rem;line-height:1.39;background:none;color:#20395c;border:0;padding:0;margin:8px 0 0}
+#claimScenario strong {color:#0a6055!important}
+#daily-challenge #hallucinationList {gap:8px;margin:0}
+#daily-challenge .el-hall-btn {background:white;color:#101f3b;border:1px solid #c9d5e8;min-height:56px;line-height:1.32;font-size:1rem;font-weight:560;padding:10px 13px;gap:6px 12px;box-shadow:0 2px 2px #18264b07}
+#daily-challenge .claim-number {background:#e8effa;color:#193465;border:0;border-radius:7px}
+#daily-challenge .el-hall-btn:hover:enabled {border-color:#176f72;background:#e7faf6}
+#daily-challenge .el-hall-btn.is-lie {background:#cbf6e8;border-color:#127766}
+#daily-challenge .el-hall-btn.is-wrong-pick {background:#ffedda;border-color:#96501b}
+#daily-challenge .el-hall-btn.is-dim {opacity:1;color:#465879;background:#f5f7fc}
+#daily-challenge .claim-label {color:#142f48}
+#daily-challenge .el-result-box {background:#13243a;color:#fff}
+#daily-challenge .el-result-box a {color:#93f2ea}
+#daily-challenge .el-action-row button {color:#0b2541;background:#dfebfc;border-color:#95aac9}
+#daily-challenge .el-action-row button:hover {background:#a8ecdf}
+#daily-challenge > :is(.next-round,.df-progress,.round-links) {grid-column:1/-1}
+#daily-challenge .round-links {display:none}
+#daily-challenge .df-progress {padding:12px 20px;display:flex;align-items:center;gap:12px 16px;background:#0b162d;flex-wrap:wrap}
+#daily-challenge .round-guide {margin:0;flex:1}
+.df-hint-btn {display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:7px 13px;border-radius:10px;border:1px solid #35547a;background:#142642;color:#dffbf4;font:650 .88rem/1.2 Inter,system-ui;cursor:pointer}
+.df-hint-btn:hover,.df-hint-btn[aria-expanded=true] {border-color:var(--df-mint);background:#173552;color:var(--df-mint)}
+.df-hint-box {flex:1 0 100%;margin:0;padding:10px 13px;border-radius:11px;background:#132947;border-left:3px solid var(--df-mint);color:#e9f4ff;font-size:.93rem;line-height:1.4}
+.df-hint-box strong {color:var(--df-mint)}
+#daily-challenge .next-round:not([hidden]) {margin:12px}
+#daily-challenge .evidence {color:#eef6ff}
+.df-tomorrow-row {display:flex;align-items:center;gap:12px;margin-top:6px}
+.df-tomorrow-thumb {width:76px;height:56px;aspect-ratio:4/3;object-fit:cover;border-radius:10px;border:1px solid #314462;flex-shrink:0}
+#df-fallback {padding:16px;background:#1b3152;border-radius:14px}
+#df-fallback a,.df-heading a,.df-pack-link {color:var(--df-mint);font-weight:670}
+.df-heading {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#df-next {margin:0;color:white;font-size:clamp(1.35rem,1rem + 1.2vw,1.75rem);letter-spacing:-.04em}
+.df-heading a {display:inline-flex;align-items:center;min-height:44px}
+.df-picks {margin-top:10px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.df-pick {display:block;text-decoration:none;color:white}
+.df-pick img {width:100%;height:auto;object-fit:cover;aspect-ratio:1.72;border-radius:15px;display:block}
+.df-pick strong,.df-pick span {display:block;margin-top:8px;line-height:1.32}
+.df-pick strong {font-size:1.09rem}
+.df-pick span {font-size:.93rem;color:#b9cbe4;margin-top:4px}
+.df-pick:hover strong {color:var(--df-mint)}
+.df-shortcuts,.df-scopes:not([hidden]),#df-types {display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:16px 0}
+.df-shortcuts a,.df-scopes button,#df-library button {text-decoration:none;background:#14223a;color:#ecf3ff;min-height:44px;border:1px solid #384d6b;border-radius:12px;display:inline-flex;align-items:center;padding:8px 14px;cursor:pointer;font:600 .9rem/1.2 Inter,system-ui}
+.df-scopes button[aria-pressed=true],#df-types button[aria-pressed=true],.df-shortcuts a:first-child {background:var(--df-mint);color:#091b28;border-color:transparent}
+.df-shortcuts a:hover,#df-types button:hover,.df-scopes button:hover {border-color:#85f4d7}
+
+/* Searchable /games/ directory */
+.df-games .welcome {padding:4px 0;margin:0;min-height:0}
+.df-games .welcome h1 {font-size:clamp(1.65rem,1rem + 2.2vw,3.1rem);line-height:1.05;margin:9px 0}
+.df-games .welcome img {max-height:165px;object-fit:contain}
+.df-games .welcome p {font-size:.95rem;margin:8px 0}
+.df-games #df-library {margin:20px 0}
+#df-library label {display:block;font-size:1.15rem;font-weight:700;margin:10px 0}
+#df-query {width:100%;height:54px;background:#111f38;border:1px solid #587191;color:white;border-radius:14px;padding:0 16px;font:inherit}
+#df-query::placeholder {color:#bdcde1}
+#df-count {font-size:.95rem;color:#d0def1}
+#df-clear {font-size:.84rem!important}
+#df-results {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,312px),1fr));gap:13px;margin:14px 0}
+#df-results a {display:flex;gap:13px;align-items:center;text-decoration:none;color:white;background:linear-gradient(120deg,#142943,#0e192e);border:1px solid #253d5b;border-radius:16px;padding:14px;overflow-wrap:anywhere}
+#df-results a:hover {border-color:var(--df-mint)}
+#df-results img {width:26%;aspect-ratio:1;object-fit:cover;border-radius:10px}
+#df-results small {color:var(--df-mint);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.065em}
+#df-results strong,#df-results span {display:block;line-height:1.35}
+#df-results span {font-size:.92rem;color:#cbdaeb;margin-top:4px}
+
+/* Projector-first /teachers/, shared-play /parents/, dated-lead /briefing/ */
+.df-teachers main>.intro:first-child {display:block;margin-block:8px;padding:0}
+.df-teachers main>.intro h1 {font-size:clamp(1.65rem,1rem + 2.1vw,3.1rem);margin:6px 0;line-height:1.05}
+.df-teachers main>.intro p {margin:6px 0;font-size:.91rem}
+.df-teachers #bell-ringer {background:linear-gradient(112deg,#172c53,#10213e);border-radius:22px;margin:12px 0;padding:20px}
+.df-teachers #qotdProjectLink {background:var(--df-mint);color:#102039}
+.df-teachers .df-pack-link {display:inline-block;padding:8px 0}
+.df-teachers #resources {scroll-margin-top:20px}
+.df-family {display:grid;grid-template-columns:45% 1fr;align-items:center;gap:24px;padding:20px;background:#122440;border-radius:24px;margin:22px 0}
+.df-family img {width:100%;height:auto;aspect-ratio:600/355;object-fit:cover;border-radius:15px}
+.df-family small,.df-family em {color:var(--df-mint)}
+.df-family h1 {font-size:clamp(2rem,1.2rem + 2.4vw,3.5rem);line-height:1.06;margin:12px 0;letter-spacing:-.04em}
+.df-family .df-shortcuts {margin-bottom:0}
+.df-news #story {border-radius:22px;background:linear-gradient(115deg,#132342,#0b162b)}
+.df-news #headline {color:white;font-size:clamp(1.6rem,1rem + 1.8vw,2.4rem);line-height:1.12;text-wrap:balance;letter-spacing:-.04em}
+.df-news #edition {color:var(--df-mint)}
+
+@media(max-width:1040px){
+  #top .el-nav-links,#top #openSupportBtn,#top #motionToggleBtn,#top #soundToggle {display:none}
+  #top .df-teachers,#top .games-jump {display:flex;align-items:center;justify-content:center;min-height:42px;background:none;border:0}
+  #top .el-nav-inner {justify-content:space-between;flex-wrap:wrap;height:auto;min-height:54px}
+  #top .el-nav-controls {flex-wrap:wrap;max-width:100%}
+  #top .el-brand {flex-shrink:1}
+  #daily-challenge.el-game {grid-template-columns:minmax(0,1fr)}
+  #daily-challenge .el-challenge-head > div:first-child {grid-row:auto;min-height:0;padding:16px 28% 14px 16px;background-size:auto 95%;background-position:right bottom}
+  #daily-challenge #heroTitle {font-size:clamp(1.6rem,1rem + 3vw,2.4rem);margin:4px 0 0}
+  .df-billy-intro {display:none}
+  #daily-challenge .el-mode-switch {grid-column:1;grid-row:auto;margin:0 12px}
+  #daily-challenge .el-engine {grid-column:1;grid-row:auto}
+  #daily-challenge #engineHallucination {margin:8px 10px 10px;padding:13px}
+  #daily-challenge .df-progress {padding:10px;gap:8px}
+  #daily-challenge .round-guide {flex-basis:auto}
+  #daily-challenge .df-progress #roundHint {font-size:.86rem}
+  .df-picks {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+  #main.el-main {padding-top:12px;width:calc(100% - 24px)}
+  #main .el-hero-grid {gap:14px}
+  #top .el-nav-inner {min-height:54px;gap:4px;width:calc(100% - 20px);padding:0}
+  #top .el-nav-controls {gap:4px;flex-wrap:nowrap}
+  #top .el-wordmark {width:clamp(84px,26vw,113px);height:auto}
+  #top .games-jump,#top .df-teachers {font-size:.88rem;letter-spacing:-.03em;padding-inline:4px}
+  #top #settings,#top #cmdPill {width:36px;min-width:36px;padding:6px}
+  #daily-challenge.el-game {border-radius:18px}
+  #daily-challenge .el-challenge-head > div:first-child {padding:12px 26% 12px 12px;background-size:auto min(100%,25vw)}
+  #daily-challenge #roundLabel {font-size:.685rem;letter-spacing:.035em}
+  .df-news-door {font-size:.75rem}
+  #daily-challenge .el-mode-switch {padding:4px;margin:0 9px}
+  #daily-challenge .el-mode-btn {font-size:.9rem;min-height:40px}
+  #daily-challenge #hallucinationPrompt {font-size:1.04rem}
+  #daily-challenge #claimScenario {font-size:.93rem;line-height:1.27}
+  #daily-challenge #engineHallucination {padding:11px 9px;gap:10px;margin:6px}
+  #daily-challenge .el-hall-btn {min-height:48px;font-size:.95rem;line-height:1.23;padding:7px 8px;gap:5px 9px}
+  #daily-challenge #hallucinationList {gap:6px}
+  #daily-challenge .el-engine {padding:12px}
+  #daily-challenge .df-progress {display:grid;grid-template-columns:auto 1fr;gap:8px;padding:10px}
+  #daily-challenge .round-guide {display:contents}
+  #daily-challenge #roundHint {grid-column:1/-1}
+  #daily-challenge #familyBadges {grid-column:2;grid-row:1;justify-self:end}
+  #daily-challenge #dailyHost {grid-column:1/-1}
+  #daily-challenge #dailyHost:not([hidden]) {display:flex;gap:10px;align-items:center}
+  #daily-challenge #dailyHost .host-face {position:static;width:36px;margin:2px}
+  #daily-challenge .df-hint-btn {grid-column:1/-1;justify-self:start}
+  #daily-challenge .df-hint-box {grid-column:1/-1}
+  .df-picks {gap:14px 10px}
+  .df-pick strong {font-size:.98rem}
+  .df-pick span {font-size:.85rem}
+  .df-games .welcome img,.df-games .welcome .primary {display:none}
+  .df-games .welcome h1 {font-size:1.45rem}
+  .df-games .welcome p {font-size:.875rem}
+  .df-family {display:flex;flex-direction:column;gap:16px;padding:14px}
+  .df-family img {max-height:180px;object-fit:cover}
+  .df-teachers main>.intro:first-child h1 {font-size:1.5rem}
+  .df-teachers main>.intro:first-child p:not(.note) {display:none}
+  .df-teachers #bell-ringer {padding:15px;gap:10px}
+  .df-teachers #qotdHeading {font-size:1.3rem;margin:8px 0}
+  .df-teachers #qotdDesc {font-size:.94rem;line-height:1.35}
+  #df-types {gap:5px}
+  #df-library button {font-size:.83rem;padding:7px 10px}
+}
+@media(max-width:360px){
+  #top .el-nav-controls {gap:1px}
+  #top .games-jump,#top .df-teachers {font-size:.81rem}
+  #main.el-main {width:calc(100% - 16px);padding-top:8px}
+  #daily-challenge .el-challenge-head > div:first-child {padding:9px 22% 10px 10px;background-size:22% auto}
+  #daily-challenge #heroTitle {font-size:1.38rem}
+  #daily-challenge #claimScenario,#daily-challenge .el-hall-btn {font-size:.88rem}
+}
