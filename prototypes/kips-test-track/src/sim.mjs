@@ -125,10 +125,13 @@ export function step(p, rails, bounce, drag = 490, e = 0.935) {
 export function contact(p, g) {
   return Math.hypot(p.x - g[0], p.y - g[1]) < R + 32;
 }
-export function trace(pos, angle, rails, gems, limit = 1) {
+export function pullPower(distance) {
+  return Math.round(50 + 50 * clamp((distance - 16) / 134, 0, 1));
+}
+export function trace(pos, angle, rails, gems, limit = 1, power = 100) {
   let count = 0,
     dist = 0;
-  const p = disc(pos.x, pos.y, angle),
+  const p = disc(pos.x, pos.y, angle, SPEED * (power / 100)),
     points = [],
     hits = [];
   for (let i = 0; i < 400; i++) {

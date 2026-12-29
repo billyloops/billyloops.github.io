@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Kip’s Test Track · Billy Loops</title>
+<title>Kip’s Test Track V2 · Billy Loops</title>
 <style>/*STYLE*/</style></head>
 <body>
 <main id="app">
@@ -11,13 +11,21 @@
  </div>
  <header>
   <button class="name navy" id="help" aria-label="How to play"><i class="billy"></i><strong>Kip’s Test Track</strong><span id="level">Chamber 1 of 3</span></button>
+  <button class="navy" id="memory" aria-label="Pip’s memory"><i class="visor"><i></i><i></i></i><span>Pip’s memory</span><b id="count">0</b></button>
   <div id="status" class="navy"><span id="shots">5 shots</span><button id="power" aria-label="Energy and abilities"><svg viewBox="0 0 32 44"><path fill="#14f7ff" d="M20 1Q24 -1 23 4L20 17H30Q33 17 30 21L11 43Q7 45 8 40L11 26H2Q-1 25 2 21Z"/></svg><span id="energy">3/5</span></button></div>
   <button id="pause" class="navy" aria-label="Pause and options"><i></i><i></i></button>
  </header>
- <div id="tips"><button id="tip" class="cream" aria-label="How to play">Drag back to aim</button></div>
+ <div id="tips"><span id="tip" class="cream">Drag back to aim</span></div>
  <div id="note" role="status" aria-live="polite"></div>
  <div id="veil" hidden><section id="modal" role="dialog" aria-modal="true" aria-labelledby="title">
-  <div id="kicker"></div><h1 id="title"></h1><div id="copy"></div><div id="buttons"></div>
+  <div id="lab" hidden>
+   <div class="labtop"><span id="diagram"></span><span id="time"></span></div>
+   <canvas id="map" width="1200" height="545" role="img" aria-label="Recorded shot path on the test track"></canvas>
+   <div id="legend"></div>
+   <div class="player"><button id="watch">Replay</button><input id="scrub" type="range" min="0" max="1000" aria-label="Shot playback"></div>
+   <div id="samples"></div>
+  </div>
+  <div id="text"><div id="kicker"></div><h1 id="title"></h1><div id="copy"></div><div id="buttons"></div></div>
  </section></div>
 </main>
 <script>/*APP*/</script></body></html>

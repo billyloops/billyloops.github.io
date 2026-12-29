@@ -3,7 +3,7 @@ import { build } from "esbuild";
 const read = (f) => fs.readFileSync(f, "utf8");
 const data = (f, type) =>
   "data:" + type + ";base64," + fs.readFileSync(f).toString("base64");
-const css = read("src/page.css")
+const css = (read("src/page.css") + read("src/lab.css"))
   .replace("TABLEDATA", data("assets/table.webp", "image/webp"))
   .replace("REFDATA", data("assets/reference.webp", "image/webp"))
   .replace(

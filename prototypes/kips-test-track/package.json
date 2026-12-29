@@ -9,7 +9,7 @@
   "private": true,
   "scripts": {
     "build": "node build.mjs",
-    "test": "node --test test/physics.test.mjs",
-    "browser": "node test/play.mjs && node test/touch.mjs"
+    "test": "node --test test/physics.test.mjs test/memory.test.mjs",
+    "browser": "node test/play.mjs && node test/touch.mjs && node test/lesson.mjs"
   }
 }

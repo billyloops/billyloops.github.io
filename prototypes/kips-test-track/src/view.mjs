@@ -69,10 +69,13 @@ export async function createView(canvas) {
   const [puck] = make("Puck", 1),
     coins = make("Beacon", 6),
     rails = make("Bumper", 4);
-  const eyelids = [];
-  puck.traverse((o) => {
-    if (o.material?.name === "LED") eyelids.push(o);
-  });
+  const part = (name) => puck.getObjectByName(name);
+  const LED = part("EyeL").material;
+  const eyes = ["L", "R"].map((s) => ({
+    eye: part("Eye" + s),
+    happy: part("Joy" + s),
+    cheek: part("Cheek" + s),
+  }));
   function resize() {
     const w = clamp(
       Math.round(canvas.clientWidth * Math.max(1.38, devicePixelRatio)),
@@ -83,7 +86,7 @@ export async function createView(canvas) {
   }
   resize();
   let state = "";
-  return (p, level, gems, time, flash, lean, reduced) => {
+  return (p, level, gems, time, flash, lean, reduced, face, gaze, impact) => {
     resize();
     const blink = !reduced && time % 5.4 < 0.11;
     const key = [
@@ -91,6 +94,9 @@ export async function createView(canvas) {
       p.y,
       lean,
       blink,
+      face,
+      gaze,
+      impact,
       level.rails.length,
       gems.join(),
       flash.join(),
@@ -99,8 +105,33 @@ export async function createView(canvas) {
     if (state === key) return;
     state = key;
     puck.position.set(p.x, H - p.y, 110);
-    puck.rotation.z = 0.14 + lean;
-    for (const o of eyelids) o.scale.y = blink ? 0.13 : 1;
+    const joy = face === "joy",
+      unsure = face === "puzzled" || face === "guess",
+      squint = face === "rush" || face === "focus",
+      braking = face === "brake";
+    puck.rotation.z = 0.14 + lean + (unsure ? -0.32 : joy ? 0.09 : 0);
+    const squash = impact * 0.12;
+    puck.scale.set(1 + squash, 1 - squash, 1);
+    const tint = unsure ? 0xffb531 : braking ? 0xff815f : 0x18ecff;
+    LED.color.setHex(tint);
+    LED.emissive.setHex(tint);
+    part("Pout").visible = unsure || braking;
+    part("Smile").visible = !unsure && !braking;
+    for (const [i, { eye, happy, cheek }] of eyes.entries()) {
+      const s = i ? 1 : -1;
+      happy.visible = joy;
+      cheek.visible = joy || face === "idle" || unsure;
+      cheek.scale.setScalar(joy ? 1.26 : 0.8);
+      eye.visible = !joy;
+      eye.scale.y =
+        blink || braking ? 0.17 : squint ? 0.68 : unsure && i ? 0.54 : 1;
+      eye.rotation.z = squint ? s * -0.34 : 0;
+      eye.position.set(
+        s * 19 + Math.cos(gaze) * 4,
+        -7 - Math.sin(gaze) * 4 + (unsure && i ? 2 : 0),
+        90,
+      );
+    }
     for (const [i, rail] of rails.entries()) {
       rail.visible = i < level.rails.length;
       if (rail.visible) {

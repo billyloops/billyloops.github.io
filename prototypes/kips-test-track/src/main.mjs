@@ -1,5 +1,7 @@
 import {
   W,
+  SPEED,
+  pullPower,
   H,
   DT,
   disc,
@@ -12,6 +14,7 @@ import {
   clamp,
 } from "./sim.mjs";
 import { createView } from "./view.mjs";
+import { remember, choose, playback, matchMap } from "./memory.mjs";
 const $ = (id) => document.getElementById(id);
 const board = $("board"),
   ctx = $("under").getContext("2d"),
@@ -75,11 +78,44 @@ let trail = [],
   training = null,
   loading = true;
 const modal = () => !$("veil").hidden;
+let stopPlayback,
+  lesson,
+  reaction = "",
+  reactionEnd = 0,
+  impact = 0,
+  settled,
+  delay = 0,
+  rings = [],
+  queuedBrake = false;
+let strength = 100;
+function react(name, seconds) {
+  reaction = name;
+  reactionEnd = clock + seconds;
+}
+function mood() {
+  if (clock < reactionEnd) return reaction;
+  if (mode === "bot") return training.pick.exact ? "focus" : "guess";
+  if (mode === "flight") return "rush";
+  return drag ? "focus" : "idle";
+}
+function finishAfter(action, seconds = 0.62) {
+  mode = "settle";
+  settled = action;
+  delay = reduce ? 0 : seconds;
+  sync();
+}
+function pulse(x, y, color, size) {
+  if (!reduce) rings.push({ x, y, color, size, t: 0 });
+}
 function say(msg, duration = 1.55) {
   $("note").textContent = msg;
   noteEnd = clock + duration;
 }
 function dialog(kicker, title, copy, ...options) {
+  stopPlayback?.();
+  $("modal").classList.remove("openLab");
+  $("lab").hidden = true;
+  $("modal").scrollTop = 0;
   drag = null;
   $("veil").hidden = false;
   $("title").textContent = title;
@@ -102,17 +138,23 @@ function dialog(kicker, title, copy, ...options) {
   $("buttons").firstElementChild.focus({ preventScroll: true });
 }
 function close() {
+  stopPlayback?.();
+  stopPlayback = null;
   $("veil").hidden = true;
   $("app").querySelector("header").inert = board.inert = false;
   board.focus({ preventScroll: true });
 }
 function sync() {
+  $("count").textContent = history.length;
+  $("memory").hidden = practice;
+  $("memory").dataset.guess = String(!!training && !training.pick.exact);
+  $("memory").dataset.lit = String(!training && history.length > 0);
   board.dataset.state = mode;
   $("shots").textContent = practice
     ? "Free play"
     : training
-      ? mode === "bot"
-        ? "Robot"
+      ? !training.teacher
+        ? "Pip"
         : "Coach"
       : shots + " shot" + (shots === 1 ? "" : "s");
   $("energy").textContent = energy + "/5";
@@ -123,19 +165,32 @@ function sync() {
       : "Chamber " + (index + 1) + " of 3";
   $("tip").hidden =
     mode !== "aim" ||
-    !!drag ||
-    (!portrait.matches && p.y > 661 && p.x > 480 && p.x < 1192);
-  $("tip").textContent = practice
-    ? "Free play · Drag to aim"
-    : training
-      ? "Show a better shot"
-      : guide
-        ? "Full path active"
-        : recall
-          ? "Drag to aim · Tap ⚡ for tools"
-          : "Drag back to aim";
+    (!drag && !portrait.matches && p.y > 661 && p.x > 480 && p.x < 1192);
+  $("tip").classList.toggle("tension", !!drag || strength !== 100);
+  $("tips").classList.toggle(
+    "high",
+    portrait.matches ? p.x > 1180 : p.y > 661 && p.x > 480 && p.x < 1192,
+  );
+  $("tip").style.setProperty("--pull", strength + "%");
+  $("tip").textContent =
+    drag || strength !== 100
+      ? strength + "% power"
+      : practice
+        ? "Free play · Drag to aim"
+        : training
+          ? "Show Pip a better shot"
+          : guide
+            ? "Full path active"
+            : recall
+              ? "Drag to aim · Tap ⚡ for tools"
+              : "Drag back to aim";
 }
 function resetPiece(pos, a) {
+  strength = 100;
+  reactionEnd = impact = 0;
+  settled = null;
+  rings = [];
+  queuedBrake = false;
   p = disc(...pos, a, 0);
   angle = a;
   mode = "aim";
@@ -151,6 +206,7 @@ function resetPiece(pos, a) {
   sync();
 }
 function begin(i = 0, free = false, startEnergy = 3, score = 0) {
+  lesson = null;
   index = i;
   level = levels[i];
   practice = free;
@@ -168,7 +224,7 @@ function help() {
   dialog(
     "Billy Loops  /  How to play",
     "Light up every gem",
-    "Pull back anywhere on the board and release. The dotted line shows the first bounce. Tap during a shot to brake.<br><br>Each gem gives <b>1 energy</b>. Tap the lightning bolt between shots to spend it. Clear a board to try a robot test.<br><br>Keyboard · ← → aim, Space launches or brakes, E opens tools, Esc pauses.",
+    "Pull farther for more power. Release to launch or drag back to your starting point to cancel. Tap in flight to brake. Each gem earns <b>1 energy</b> up to 5. Tap ⚡ to spend it.<br><br>Pip remembers the first gem you hit per shot. Open <b>Pip’s memory</b> for free tests.<br><br>← → aim · ↑ ↓ power · Space launch or brake · M memory · E tools · Esc pause",
     ["Got it", () => {}],
   );
 }
@@ -251,10 +307,12 @@ function power() {
       "Robot aim · 1 ⚡",
       () => {
         const target = gems.reduce((a, b) => (dist(a) < dist(b) ? a : b));
-        angle = nearest(history, [p.x, p.y], target).a;
+        const choice = nearest(history, [p.x, p.y], target);
+        angle = choice.a;
+        strength = choice.power;
         energy--;
         sync();
-        say("Copied the closest example");
+        say("Pip suggests shot " + choice.id + " · You brake");
       },
       !energy || !history.length,
     ]);
@@ -275,31 +333,51 @@ function launch(bot = false) {
   if (mode !== "aim" || modal() || loading) return;
   wake();
   drag = null;
+  queuedBrake = false;
   shot = {
+    power: strength,
+    points: [[p.x, p.y]],
+    contacts: [],
     x: p.x,
     y: p.y,
     a: angle,
     count: 0,
     ticks: 0,
-    brake: bot ? training.example.brake : 0,
+    brake: bot ? training.pick.example.brake : 0,
   };
   recall = null;
   if (!practice && !training) {
     shots--;
     run++;
   }
-  p = disc(p.x, p.y, angle);
+  p = disc(p.x, p.y, angle, SPEED * (strength / 100));
   mode = bot ? "bot" : "flight";
   guide = false;
   sync();
-  say(bot ? "Robot replay" : training ? "" : "Tap to brake", bot ? 3 : 0.82);
-  sound(320, 76, 0.16);
+  pulse(p.x, p.y, "#7affff", 112);
+  react(bot && !training.pick.exact ? "guess" : "rush", 0.27);
+  say(
+    bot
+      ? "Pip copied shot " + training.pick.example.id
+      : training
+        ? ""
+        : "Tap to brake",
+    bot ? 2 : 0.82,
+  );
+  sound(160 + strength * 1.9, 76, 0.16);
+  sound(135, 45, 0.12, 0.05);
 }
 function brake() {
+  if (mode === "flight" && shot.ticks <= 3) {
+    queuedBrake = true;
+    return;
+  }
   if (mode === "flight" && shot.ticks > 3) {
     shot.brake = shot.ticks;
     p.vx = p.vy = 0;
     sound(230, 64, 0.09);
+    pulse(p.x, p.y, "#ff9473", 122);
+    react("brake", 0.32);
     finish();
   }
 }
@@ -322,47 +400,54 @@ function tick() {
   shot.ticks++;
   step(p, level.rails, (x, y, i, v) => {
     if (v < 65) return;
-    if (i >= 0) flash[i] = 1;
+    if (i >= 0 && !reduce) flash[i] = 1;
+    impact = reduce ? 0 : Math.min(1, v / 980);
+    pulse(x, y, "#72fbff", 42 + impact * 47);
     sparkle(x, y, "#6ff7ff", 6);
-    sound(i < 0 ? 330 : 490, 120, 0.068, 0.04);
+    sound(i < 0 ? 300 : 535, 120, 0.073, 0.021 + impact * 0.035);
+    sound(125, 52, 0.092, 0.052 * impact + 0.004);
   });
+  shot.points.push([p.x, p.y]);
   if (shot.ticks % 2 === 0 && !reduce) trail.push([p.x, p.y, 0.25]);
-  if (shot.brake && shot.ticks >= shot.brake) p.vx = p.vy = 0;
+  if (shot.brake && shot.ticks >= shot.brake) {
+    p.vx = p.vy = 0;
+    pulse(p.x, p.y, "#ff9473", 120);
+  }
   for (let i = gems.length - 1; i >= 0; i--) {
     const g = gems[i];
     if (!contact(p, g)) continue;
     shot.count++;
+    shot.contacts.push({ gem: g, tick: shot.ticks });
     gems.splice(i, 1);
     if (!practice && !training) {
       energy = Math.min(5, energy + 1);
-      history.push({
-        dx: g[0] - shot.x,
-        dy: g[1] - shot.y,
-        a: shot.a,
-        brake: 0,
-        id: run,
-      });
+      shot.demo ??= remember(history, shot, g);
       sync();
     }
     sparkle(...g, "#ffda55", 25);
+    react("joy", 0.61);
+    pulse(...g, "#ffd051", 129);
     sound(610 + 150 * shot.count, 1060 + 175 * shot.count, 0.26);
     if (shot.count > 1) say(shot.count + " gems in one shot!");
+    else if (shot.demo) say("Pip saved shot " + shot.demo.id + "!", 1.1);
   }
   if ((!p.vx && !p.vy) || !gems.length) {
     p.vx = p.vy = 0;
     finish();
-  }
+  } else if (queuedBrake && shot.ticks > 3) brake();
 }
 function finish() {
+  strength = 100;
   mode = "aim";
   lean = 0;
   recall = shot;
+  if (!shot.count) react("puzzled", 1.05);
+  if (shot.demo) shot.demo.brake = shot.brake;
   say("");
   if (training) {
     resolveTest();
     return;
   }
-  for (const s of history) if (s.id === run) s.brake = shot.brake;
   if (practice) {
     if (!gems.length) {
       gems = level.gems.slice();
@@ -372,9 +457,12 @@ function finish() {
     return;
   }
   if (!gems.length) {
-    cleared();
+    finishAfter(cleared);
     return;
   }
+  if (history.length === 1 && shot.demo)
+    say("Tap Pip’s memory to test that shot", 2.55);
+  if (!shot.count && !shot.brake) say("Try a different angle", 1.05);
   if (!shots) {
     const options = [];
     if (energy >= 4)
@@ -427,98 +515,291 @@ function cleared() {
   dialog(
     "Chamber " + (index + 1) + " of 3",
     "All gems collected!",
-    "Your robot learned from " +
-      new Set(history.map((h) => h.id)).size +
-      " successful shots. Test it on a new target." +
+    "Pip saved " +
+      history.length +
+      (history.length === 1 ? " example." : " examples.") +
+      " Test a new target or inspect the paths." +
       (profile.mentor
         ? ""
         : "<br><b>Unlock Robot aim</b> by completing a test."),
-    ["Test my robot", testRobot],
+    ["Test my robot", () => testRobot()],
+    ["Pip’s memory", () => notebook()],
     [index === 2 ? "Finish run" : "Next chamber", next],
   );
 }
-function testRobot() {
-  // Pick a reachable target from an unseen starting situation. The predictor sees only examples.
+function replayPanel(title, clip, prior, tabs = []) {
+  document.querySelector(".player").hidden = false;
+  $("modal").classList.add("openLab");
+  $("lab").hidden = false;
+  $("diagram").textContent = title;
+  $("map").setAttribute(
+    "aria-label",
+    title +
+      ". " +
+      (prior ? "Dashed orange shows the previous miss. " : "") +
+      "The gold circle is the target.",
+  );
+  $("legend").innerHTML =
+    (prior ? '<span class="old">First try</span>' : "") +
+    '<span class="' +
+    (clip.hit === false ? "miss" : "") +
+    '">' +
+    (clip.hit === false ? "Miss" : prior ? "New shot" : "Shot path") +
+    '</span><span class="gold">Target</span>';
+  const samples = $("samples");
+  samples.replaceChildren();
+  for (const [text, fn, active] of tabs) {
+    const b = document.createElement("button");
+    b.textContent = text;
+    b.setAttribute("aria-pressed", String(active));
+    b.onclick = fn;
+    samples.append(b);
+  }
+  stopPlayback = playback($("map"), level.rails, clip, prior);
+}
+function sampleClip(ex) {
+  return {
+    points: ex.shot.points,
+    contacts: ex.shot.contacts,
+    brake: ex.brake,
+    target: [ex.x + ex.dx, ex.y + ex.dy],
+    hit: true,
+  };
+}
+function details(ex) {
+  const dir = ((Math.round((ex.a * 180) / Math.PI) % 360) + 360) % 360;
+  return (
+    '<span class="stat">Shot ' +
+    ex.id +
+    " · " +
+    dir +
+    "° · " +
+    ex.power +
+    "% power<br>" +
+    (ex.brake ? "Braked at " + (ex.brake * DT).toFixed(2) + " s" : "No brake") +
+    " · " +
+    ex.shot.count +
+    (ex.shot.count === 1 ? " gem" : " gems") +
+    "</span>"
+  );
+}
+function notebook(ex = history.at(-1)) {
+  if (loading || practice) return;
+  if (mode !== "aim" || training) {
+    say(training ? "Finish the test first" : "Watch the shot finish");
+    return;
+  }
+  if (!ex) {
+    dialog(
+      "Pip’s memory",
+      "Teach me a trick!",
+      "Hit a gem and I’ll remember the angle, power and when you braked. If you hit several gems, I use the first one as my target.",
+      ["Try this shot", () => launch()],
+      ["Aim myself", () => {}],
+    );
+    return;
+  }
+  const more = gems.length > 0;
+  const chosen = choose(history, level.start, testTargets[index]).example;
+  dialog(
+    "Pip’s memory  /  Chamber " + (index + 1),
+    "I saved your shot!",
+    "I use the first gem you hit to remember its distance and direction from the start. For my next test, <b>shot " +
+      chosen.id +
+      "</b> is the closest match." +
+      details(ex),
+    ["Test my robot", () => testRobot()],
+    [
+      more ? "Back to track" : "Back to results",
+      () => {
+        if (!more) cleared();
+      },
+    ],
+  );
+  replayPanel(
+    "Your shot " + ex.id,
+    sampleClip(ex),
+    null,
+    history.map((h) => ["Shot " + h.id, () => notebook(h), ex === h]),
+  );
+}
+$("memory").onclick = () => notebook();
+function leaveLesson() {
+  const stored = lesson;
+  lesson = training = null;
+  if (stored.gems.length) {
+    gems = stored.gems;
+    resetPiece(stored.pos, stored.angle);
+    recall = stored.recall;
+    guide = stored.guide;
+    strength = stored.strength;
+    sync();
+    say("Back to your shot");
+  } else next();
+}
+function testRobot(shift = false) {
+  if (!lesson)
+    lesson = { pos: [p.x, p.y], angle, recall, guide, gems, strength };
   const start = level.start;
-  const target = testTargets[index];
-  const example = nearest(history, start, target);
-  training = { start, target, example, teacher: false };
-  gems = [target];
-  resetPiece(start, example.a);
-  launch(true);
+  const target = shift
+    ? [
+        [665, 519],
+        [856, 310],
+        [602, 608],
+      ][index]
+    : testTargets[index];
+  training = {
+    start,
+    target,
+    teacher: false,
+    shift,
+    pick: choose(history, start, target),
+  };
+  tryExample();
+}
+function tryExample() {
+  const t = training;
+  gems = [t.target];
+  resetPiece(t.start, t.pick.example.a);
+  strength = t.pick.example.power;
+  react(t.pick.exact ? "focus" : "guess", 0.8);
+  say(
+    t.pick.exact
+      ? "Same target · shot " + t.pick.example.id
+      : "Closest match · shot " + t.pick.example.id,
+    0.8,
+  );
+  finishAfter(() => {
+    mode = "aim";
+    launch(true);
+  }, 0.78);
 }
 function resolveTest() {
   const t = training;
   if (t.teacher && gems.length) {
     resetPiece(t.start, shot.a);
-    say("Try again · hit the gold gem");
+    react("puzzled", 0.9);
+    say("Try again · aim for gold");
     return;
   }
   if (t.teacher) {
-    const ex = {
-      dx: t.target[0] - t.start[0],
-      dy: t.target[1] - t.start[1],
-      a: shot.a,
-      brake: shot.brake,
-    };
-    history.push(ex);
-    t.example = nearest(history, t.start, t.target);
+    remember(history, shot, t.target);
+    t.pick = choose(history, t.start, t.target);
     t.teacher = false;
-    gems = [t.target];
-    resetPiece(t.start, t.example.a);
-    launch(true);
+    finishAfter(tryExample, 0.48);
     return;
   }
-  if (gems.length) {
-    const direction = (dx, dy) => {
-      const a = Math.atan2(dy, dx) + (portrait.matches ? Math.PI / 2 : 0);
-      return [
-        "right",
-        "lower right",
-        "bottom",
-        "lower left",
-        "left",
-        "upper left",
-        "top",
-        "upper right",
-      ][(8 + Math.round((a * 4) / Math.PI)) % 8];
-    };
-    const dir = direction(t.example.dx, t.example.dy),
-      goal = direction(t.target[0] - t.start[0], t.target[1] - t.start[1]);
-    dialog(
-      "Robot replay  /  Miss",
-      "Why did it miss?",
-      "The closest example reached a gem to the <b>" +
-        dir +
-        "</b>. " +
-        (goal === dir
-          ? "The new gem is a different distance away."
-          : "This gem is toward the <b>" + goal + "</b>.") +
-        " The robot reused the old angle. Show it a shot from here.",
-      [
-        "Teach a shot",
-        () => {
-          t.teacher = true;
-          resetPiece(t.start, level.aim);
-        },
-      ],
-      ["Skip test", next],
-    );
+  t.result = {
+    points: shot.points,
+    brake: shot.brake,
+    target: t.target,
+    hit: !gems.length,
+  };
+  if (!t.result.hit) {
+    react("puzzled", 1.5);
+    sound(340, 165, 0.22, 0.065);
   } else {
-    const first = !profile.mentor;
+    t.unlocked = !profile.mentor;
     profile.mentor = true;
     save();
-    dialog(
-      "Robot replay  /  Hit",
-      "Your robot got it!",
-      "It copied the shot with the closest target offset." +
-        (first
-          ? "<br><b>Robot aim unlocked.</b> Use ⚡ to copy a successful shot on future boards."
-          : ""),
-      [index === 2 ? "Finish run" : "Next chamber", next],
+    react("joy", 1.5);
+  }
+  finishAfter(() => review(), 0.83);
+}
+function review(which = "result") {
+  const t = training,
+    ex = t.pick.example,
+    success = t.result.hit;
+  const back = lesson.gems.length
+    ? "Back to track"
+    : index === 2
+      ? "Finish run"
+      : "Next chamber";
+  const copy =
+    "I copied the angle, power and braking of <b>shot " + ex.id + "</b>. ";
+  const explanation =
+    t.pick.exact && t.pick.sameStart
+      ? "I repeated your shot from the same spot to the same target. Move the gem to test what I can do somewhere new."
+      : "I picked <b>shot " +
+        ex.id +
+        "</b> because its gem was closest in distance and direction. I reused the launch without adjusting it.";
+  const title = !success
+    ? "Why did it miss?"
+    : t.before
+      ? "Your fix worked!"
+      : "Your robot got it!";
+  const summary = success
+    ? t.before
+      ? "Your new shot replaced my guess for this target. This is an <b>exact replay</b> of your correction."
+      : explanation
+    : copy +
+      "I matched the gem’s position relative to me. I didn’t check the bumpers or change my aim.";
+  const addon = t.unlocked
+    ? "<br><b>Robot aim unlocked</b> · Tap ⚡ between shots."
+    : "";
+  const choices = [];
+  if (!success)
+    choices.push([
+      "Teach a shot",
+      () => {
+        t.teacher = true;
+        t.before = t.result;
+        gems = [t.target];
+        resetPiece(t.start, ex.a);
+        say("Your turn · try another angle", 1.35);
+      },
+    ]);
+  if (success && !t.shift)
+    choices.push(["Move the gem", () => testRobot(true)]);
+  choices.push([back, leaveLesson]);
+  const compare = which === "why",
+    sample = which === "sample";
+  const gap = t.pick.gap / 128;
+  const nearestText = t.pick.exact
+    ? "The targets line up exactly."
+    : "The gap is " + gap.toFixed(2) + " puck widths.";
+  const why =
+    "I line up all the starting points. Each number shows where that shot’s first gem was. <b>Shot " +
+    ex.id +
+    "</b> is closest to the gold target. " +
+    nearestText +
+    "<br><br>I copy the shot without checking for bumpers.";
+  dialog(
+    "Robot test  /  " + (t.pick.exact ? "Same offset" : "Closest example"),
+    compare ? "Why this shot?" : title,
+    compare ? why : summary + addon + details(ex),
+    ...choices,
+  );
+  const tabs = [
+    ["Shot " + ex.id, () => review("sample"), sample],
+    ["Pip’s try", () => review("result"), which === "result"],
+    ["Why this shot?", () => review("why"), compare],
+  ];
+  replayPanel(
+    sample ? "Your example" : t.before ? "Before and after" : "Pip’s test",
+    sample ? sampleClip(ex) : t.result,
+    sample ? null : t.before,
+    tabs,
+  );
+  if (compare) {
+    stopPlayback();
+    document.querySelector(".player").hidden = true;
+    $("diagram").textContent = "Matching targets";
+    $("time").textContent = "Picked " + ex.id;
+    $("legend").innerHTML =
+      '<span>Closest example</span><span class="gold">New target</span>' +
+      (t.pick.exact ? "" : '<span class="old">Gap</span>');
+    $("map").setAttribute(
+      "aria-label",
+      "Gem positions from a shared starting point. Closest is shot " +
+        ex.id +
+        ". " +
+        nearestText,
     );
+    matchMap($("map"), history, t);
   }
 }
+
 function coords(e) {
   const b = board.getBoundingClientRect(),
     x = (e.clientX - b.left) / b.width,
@@ -535,7 +816,14 @@ board.onpointerdown = (e) => {
   }
   if (mode !== "aim") return;
   const [x, y] = coords(e);
-  drag = { x, y, id: e.pointerId, old: angle, moved: false };
+  drag = {
+    x,
+    y,
+    id: e.pointerId,
+    old: angle,
+    oldStrength: strength,
+    moved: false,
+  };
   if (e.isTrusted) board.setPointerCapture(e.pointerId);
   sync();
 };
@@ -545,7 +833,17 @@ board.onpointermove = (e) => {
     dx = drag.x - x,
     dy = drag.y - y;
   drag.moved = Math.hypot(dx, dy) > 16;
-  if (drag.moved) angle = Math.atan2(dy, dx);
+  drag.pulled ||= drag.moved;
+  if (drag.moved) {
+    angle = Math.atan2(dy, dx);
+    const next = pullPower(Math.hypot(dx, dy));
+    if (next === 100 && strength < 100) sound(710, 890, 0.043, 0.033);
+    strength = next;
+  } else {
+    angle = drag.old;
+    strength = drag.oldStrength;
+  }
+  sync();
 };
 board.onpointerup = (e) => {
   if (drag?.id !== e.pointerId) return;
@@ -553,6 +851,12 @@ board.onpointerup = (e) => {
   drag = null;
   if (d.moved) {
     launch();
+    return;
+  }
+  if (d.pulled) {
+    angle = d.old;
+    strength = d.oldStrength;
+    sync();
     return;
   }
   if (Math.hypot(d.x - p.x, d.y - p.y) < 90) {
@@ -566,6 +870,7 @@ board.onpointerup = (e) => {
 board.onpointercancel = board.onlostpointercapture = () => {
   if (drag) {
     angle = drag.old;
+    strength = drag.oldStrength;
     drag = null;
     sync();
   }
@@ -576,6 +881,11 @@ $("help").onclick = help;
 addEventListener("keydown", (e) => {
   if (loading) return;
   if (modal()) {
+    if (e.key === "Escape" && $("modal").classList.contains("openLab")) {
+      e.preventDefault();
+      $("buttons").lastElementChild.click();
+      return;
+    }
     if (
       e.key === "Escape" &&
       [
@@ -593,6 +903,10 @@ addEventListener("keydown", (e) => {
     pause();
     return;
   }
+  if (e.key.toLowerCase() === "m" && !e.repeat) {
+    notebook();
+    return;
+  }
   if (e.key.toLowerCase() === "e" && !e.repeat) {
     power();
     return;
@@ -604,8 +918,13 @@ addEventListener("keydown", (e) => {
     mode === "flight" ? brake() : launch();
     return;
   }
-  if (mode === "aim" && e.key.startsWith("Arrow")) {
+  if (mode === "aim" && !drag && e.key.startsWith("Arrow")) {
     e.preventDefault();
+    if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+      strength = clamp(strength + (e.key === "ArrowUp" ? 5 : -5), 50, 100);
+      sync();
+      return;
+    }
     angle +=
       (e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 1) *
       (e.shiftKey ? 0.006 : 0.036);
@@ -645,9 +964,21 @@ function local(c, x, y, a, fn) {
 function drawBoard() {
   const c = ctx;
   c.clearRect(0, 0, W, H);
+  const arcPath = (points, color) => {
+    c.save();
+    c.beginPath();
+    c.setLineDash([13, 16]);
+    c.lineWidth = 5;
+    c.strokeStyle = color;
+    points.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y)));
+    c.stroke();
+    c.restore();
+  };
+  if (training?.before) arcPath(training.before.points, "#ffa16999");
+  if (training && !training.teacher && shot) arcPath(shot.points, "#50f9ffd9");
   const aim =
     mode === "aim" && !modal() && gems.length
-      ? trace(p, angle, level.rails, gems, guide ? 25 : 1)
+      ? trace(p, angle, level.rails, gems, guide ? 25 : 1, strength)
       : null;
   for (const [x, y, a] of level.rails) {
     local(c, x, y, a, () => {
@@ -714,6 +1045,16 @@ function drawBoard() {
           "#72ffff",
         );
     }
+    if (drag) {
+      c.strokeStyle = "#65faff99";
+      c.lineWidth = 5;
+      c.beginPath();
+      c.arc(p.x, p.y, 83, angle - 0.47, angle + 0.47);
+      c.stroke();
+      c.beginPath();
+      c.arc(p.x, p.y, 87, angle + Math.PI - 0.95, angle + Math.PI + 0.95);
+      c.stroke();
+    }
     local(c, p.x, p.y, angle, () => {
       c.fillStyle = "#4edae7a8";
       c.beginPath();
@@ -729,8 +1070,21 @@ function drawBoard() {
       c.fillRect(-186, -12, 7, 24);
     });
   }
-  for (const [x, y, life] of trail)
-    glow(c, x, y, life * 180, "rgba(0,248,255," + life * 2.3 + ")");
+  c.save();
+  c.globalCompositeOperation = "lighter";
+  for (let i = 1; i < trail.length; i++) {
+    const [x, y, life] = trail[i],
+      [a, b] = trail[i - 1];
+    const intensity = life * 4;
+    c.globalAlpha = intensity * 0.49;
+    const tone = shot?.count ? "#ffad32" : "#11dbff";
+    line(c, a, b, x, y, 19 * intensity, tone);
+    c.globalAlpha = intensity * 0.83;
+    line(c, a, b, x, y, 5 * intensity, "#ffffe3");
+    c.globalAlpha = 0.25;
+    glow(c, x, y, life * 190, tone);
+  }
+  c.restore();
   local(c, p.x, p.y, 0, () => {
     c.shadowColor = "#000e";
     c.shadowOffsetY = 21;
@@ -751,6 +1105,15 @@ function drawBoard() {
     });
   }
   fx.clearRect(0, 0, W, H);
+  for (const r of rings) {
+    fx.globalAlpha = (1 - r.t) ** 1.4;
+    fx.strokeStyle = r.color;
+    fx.lineWidth = 7 * (1 - r.t) + 1;
+    fx.beginPath();
+    fx.arc(r.x, r.y, r.size * (1 - (1 - r.t) ** 3), 0, Math.PI * 2);
+    fx.stroke();
+  }
+  fx.globalAlpha = 1;
   for (const [x, y] of gems) {
     fx.globalCompositeOperation = "lighter";
     glow(fx, x, y + 15, 36, "#ff6a0085");
@@ -763,11 +1126,35 @@ function drawBoard() {
   }
   fx.globalAlpha = 1;
   const rot = portrait.matches ? -Math.PI / 2 : 0;
-  for (const x of [-17, 17])
+  const face = mood();
+  board.dataset.face = face;
+  const gaze =
+    (mode === "flight" || mode === "bot" ? Math.atan2(p.vy, p.vx) : angle) -
+    rot +
+    0.14 +
+    lean;
+  for (const x of [-19, 19])
     local(fx, p.x, p.y, rot - 0.14 - lean, () =>
-      glow(fx, x, 10, 19, "#11faff65"),
+      glow(
+        fx,
+        x + Math.cos(gaze) * 4,
+        7 + Math.sin(gaze) * 4,
+        19,
+        ["puzzled", "guess"].includes(face) ? "#ff922562" : "#11faff4d",
+      ),
     );
-  render?.(p, level, gems, clock, flash, lean - rot, reduce);
+  render?.(
+    p,
+    level,
+    gems,
+    clock,
+    flash,
+    lean - rot,
+    reduce,
+    face,
+    gaze,
+    impact,
+  );
 }
 let last = 0,
   acc = 0,
@@ -776,8 +1163,15 @@ function frame(t) {
   const dt = Math.min(0.09, (t - last) / 1000);
   last = t;
   if (!modal()) {
-    acc += dt;
     clock += dt;
+    if (settled && (delay -= dt) <= 0) {
+      const fn = settled;
+      settled = null;
+      mode = "aim";
+      fn();
+    }
+    impact = Math.max(0, impact - dt * 6.8);
+    acc += dt;
     while (acc >= DT && !modal()) {
       acc -= DT;
       tick();
@@ -791,6 +1185,8 @@ function frame(t) {
       b.life -= dt;
     }
     for (const tr of trail) tr[2] -= dt;
+    for (const r of rings) r.t += dt * 2.6;
+    rings = rings.filter((r) => r.t < 1);
     bursts = bursts.filter((b) => b.life > 0);
     trail = trail.filter((tr) => tr[2] > 0);
     lean = reduce ? 0 : clamp(p.vx * 0.0002, -0.22, 0.22);
@@ -800,6 +1196,10 @@ function frame(t) {
     p.x,
     p.y,
     angle,
+    mood(),
+    impact,
+    !!drag,
+    strength,
     mode,
     guide,
     gems.join(),
@@ -809,9 +1209,9 @@ function frame(t) {
     clock % 5.4 < 0.11,
     flash.join(),
   ].join("|");
-  if (dirty !== stamp || bursts.length || trail.length) {
+  if (dirty !== stamp || bursts.length || trail.length || rings.length) {
     drawBoard();
-    dirty = bursts.length || trail.length ? "" : stamp;
+    dirty = bursts.length || trail.length || rings.length ? "" : stamp;
   }
   requestAnimationFrame(frame);
 }

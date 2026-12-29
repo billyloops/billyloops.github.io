@@ -13,7 +13,7 @@ try {
   });
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  page.setDefaultTimeout(18000);
+  page.setDefaultTimeout(35000);
   await page.goto(pathToFileURL("dist/index.html").href);
   await page.waitForFunction(() => document.activeElement.id === "board");
   const ready = () =>
@@ -67,16 +67,44 @@ try {
   ]) {
     for (const a of list) await shoot(a);
     assert.equal(await title(), "All gems collected!");
+    if (teach === -80) {
+      await page.locator("#buttons").getByText("Pip’s memory").click();
+      assert.equal(await page.locator("#count").innerText(), "2");
+      await click("Shot 1");
+      await page.screenshot({ path: "memory.png" });
+      await click("Replay path");
+      await page.waitForTimeout(200);
+      await page.locator("#scrub").fill("550");
+      assert.equal(await page.locator("#scrub").inputValue(), "550");
+    }
     await click("Test my robot");
     await ready();
     console.log(list, await title());
     if (teach === -80) assert.equal(await title(), "Why did it miss?");
     if ((await title()) === "Why did it miss?") {
+      await page.screenshot({ path: "miss.png" });
+      await click("Why this shot?");
+      assert.equal(await title(), "Why this shot?");
+      await page.screenshot({ path: "why.png" });
+      await click("Pip’s try");
       await click("Teach a shot");
       await shoot(teach);
+      assert.equal(await title(), "Your fix worked!");
+      await page.screenshot({ path: "learned.png" });
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.screenshot({ path: "learned-mobile.png" });
+      await page.setViewportSize({ width: 1080, height: 640 });
+      await click("Move the gem");
+      await ready();
+      if ((await title()) === "Why did it miss?") {
+        await click("Teach a shot");
+        await shoot(0);
+      }
+      assert.match(await page.locator("#kicker").innerText(), /ROBOT TEST/i);
+    } else {
+      assert.equal(await title(), "Your robot got it!");
     }
-    assert.equal(await title(), "Your robot got it!");
-    await page.click("#buttons button.main");
+    await click(teach === 51 ? "Finish run" : "Next chamber");
   }
   assert.equal(await title(), "Track complete!");
   console.log(await page.locator("#copy").innerText());
