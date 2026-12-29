@@ -9,7 +9,7 @@ function live() {
     return !['preview','mode','print','edition','test'].some(k=>params.has(k))
   } catch { return false }
 }
-const ready = live() ? import('../assets/engagement.js?v=newslab1')
+const ready = live() ? import('./engagement.js?v=newslab1')
   .then(({counter}) => counter(env, undefined, {autoVisit:false})).catch(()=>null) : null
 
 // A replay is also a start. The caller sends both for a new post-win attempt.

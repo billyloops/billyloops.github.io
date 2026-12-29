@@ -1,4 +1,4 @@
-import {fire} from './metrics.mjs'
+import {fire} from '../assets/news-lab-metrics.js'
 // All three pages share one origin. Separate keys avoid overwriting the other
 // episode when switching tabs. The counter receives only fixed event codes.
 const prefix = 'billy.newslab.v1.'

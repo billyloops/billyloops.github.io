@@ -1,5 +1,5 @@
 // The card never includes private URLs, names, IDs or device history.
-import {fire} from './metrics.mjs'
+import {fire} from '../assets/news-lab-metrics.js'
 import {read} from './progress.mjs'
 
 const badges = {

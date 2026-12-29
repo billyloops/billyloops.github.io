@@ -1,4 +1,4 @@
-import {fire,watch} from '../metrics.mjs'
+import {fire,watch} from '../../assets/news-lab-metrics.js'
 import {begin,save,finish,read} from '../progress.mjs'
 import {tools,evidence,files,verdicts,solve,nextTool} from './case.mjs'
 import {makeNova} from './nova.js'

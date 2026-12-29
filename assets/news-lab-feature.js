@@ -1,4 +1,4 @@
-import {fire, watch} from './metrics.mjs'
+import {fire, watch} from './news-lab-metrics.js'
 const section=document.getElementById('news-lab')
 const links=Array.from(section.querySelectorAll('[data-episode]'))
 function update(){

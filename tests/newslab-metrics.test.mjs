@@ -38,7 +38,7 @@ const env={
 }
 env.top=env
 const old={window:globalThis.window,location:globalThis.location}
-const fresh=s=>import('../ai-news-lab/metrics.mjs?test='+s)
+const fresh=s=>import('../assets/news-lab-metrics.js?test='+s)
 const codes=()=>sent.map(m=>m.body)
 const n=code=>codes().filter(x=>x===code).length
 async function collect(body,headers={}) {

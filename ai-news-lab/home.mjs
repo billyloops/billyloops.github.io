@@ -1,4 +1,4 @@
-import {watch,fire} from './metrics.mjs'
+import {watch,fire} from '../assets/news-lab-metrics.js'
 import {read,visitCount,mode} from './progress.mjs'
 const $=id=>document.getElementById(id)
 const cards=[...document.querySelectorAll('.episode')]

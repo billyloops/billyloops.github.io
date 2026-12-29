@@ -1,4 +1,4 @@
-import {fire,watch} from '../metrics.mjs'
+import {fire,watch} from '../../assets/news-lab-metrics.js'
 import {begin,save,finish as completeEpisode,read} from '../progress.mjs'
 import {rules,carts,receipt,record,quizzes,localDate} from './engine.mjs'
 const $=id=>document.getElementById(id)
