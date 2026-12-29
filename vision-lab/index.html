@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#050a16" />
+  <title>Multimodal Vision &amp; Audio Patch Lab | How AI Sees &amp; Hears · Billy Loops</title>
+  <meta
+    name="description"
+    content="See how multimodal AI slices photos into ViT patch tokens, turns sound into Mel-Spectrograms, and gets fooled by adversarial stickers in this free interactive lab."
+  />
+  <link rel="canonical" href="https://billyloops.com/vision-lab/" />
+  <meta property="og:title" content="Multimodal Vision &amp; Audio Patch Lab | How AI Sees &amp; Hears · Billy Loops" />
+  <meta
+    property="og:description"
+    content="See how multimodal AI slices photos into ViT patch tokens, turns sound into Mel-Spectrograms, and gets fooled by adversarial stickers in this free interactive lab."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://billyloops.com/vision-lab/" />
+  <meta property="og:image" content="https://billyloops.com/assets/character/homepage-hero-og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="/assets/loop-icon.svg" />
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./vision-lab.css?v=1" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Multimodal Vision & Audio Patch Lab",
+    "url": "https://billyloops.com/vision-lab/",
+    "description": "See how multimodal AI slices photos into ViT patch tokens, turns sound into Mel-Spectrograms, and gets fooled by adversarial stickers in this free interactive lab.",
+    "inLanguage": "en",
+    "operatingSystem": "Any",
+    "applicationCategory": "EducationalApplication",
+    "isAccessibleForFree": true
+  }
+  </script>
+  <script type="module" src="/assets/page-view.js?v=1"></script>
+</head>
+<body>
+  <a href="#vlMain" class="vl-skip">Skip to Multimodal Vision &amp; Audio Lab</a>
+
+  <header class="vl-topbar">
+    <div class="vl-wrap vl-topbar-inner">
+      <div class="vl-brand-row">
+        <a href="/" class="vl-brand" aria-label="Back to Billy Loops Home">
+          <span aria-hidden="true">←</span>
+          <img src="/assets/billy-loops.svg" alt="Billy Loops" width="132" height="24" />
+        </a>
+        <span class="vl-pill">ViT Vision Patches · Audio Spectrograms</span>
+      </div>
+
+      <div class="vl-depth-group" role="group" aria-label="Explanation depth">
+        <button type="button" class="vl-depth-btn" data-depth="curious" aria-pressed="true">🌱 Everyday</button>
+        <button type="button" class="vl-depth-btn" data-depth="power" aria-pressed="false">🛠️ Heavy User</button>
+        <button type="button" class="vl-depth-btn" data-depth="builder" aria-pressed="false">⚡ Builder</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="vlMain" class="vl-wrap vl-main">
+    <section class="vl-hero">
+      <div>
+        <span class="vl-eyebrow">Glass-Box Multimodal AI Lab</span>
+        <h1>Multimodal Vision &amp; Audio Patch Lab</h1>
+        <p class="vl-sub">
+          Discover how AI actually <strong>sees photos</strong> (ViT patch grids &amp; attention heatmaps), try to <strong>fool the vision encoder</strong> with adversarial stickers, and hear how AI converts <strong>sound into spectrogram tokens</strong>.
+        </p>
+      </div>
+
+      <div class="vl-tabs" role="tablist" aria-label="Multimodal Lab Modes">
+        <button id="tab-vision" type="button" role="tab" class="vl-tab" data-mode="vision" aria-selected="true" tabindex="0">👁️ Vision Patches</button>
+        <button id="tab-adversarial" type="button" role="tab" class="vl-tab" data-mode="adversarial" aria-selected="false" tabindex="-1">🎯 Fool the Encoder</button>
+        <button id="tab-audio" type="button" role="tab" class="vl-tab" data-mode="audio" aria-selected="false" tabindex="-1">🔊 Audio Spectrogram</button>
+      </div>
+    </section>
+
+    <aside class="vl-lens-banner" aria-live="polite">
+      <strong id="vlLensBadge" class="vl-lens-badge"></strong>
+      <p id="vlLensBody" class="vl-lens-body"></p>
+    </aside>
+
+    <!-- PANEL 1: VISION ENCODER (ViT PATCH GRID + ATTENTION HEATMAP) -->
+    <section id="panel-vision" role="tabpanel" aria-labelledby="tab-vision">
+      <div class="vl-panel-inner">
+        <div class="vl-col">
+          <div class="vl-card">
+            <div class="vl-card-head">
+              <h2>ViT Patch Grid &amp; Self-Attention Canvas</h2>
+              <span id="visionTokenBadge" class="vl-status-badge is-good">64 Vision Tokens</span>
+            </div>
+
+            <div class="vl-chip-row" role="group" aria-label="Choose visual scene">
+              <button type="button" class="vl-chip" data-scene="stop-sign" aria-pressed="true">🛑 STOP Sign</button>
+              <button type="button" class="vl-chip" data-scene="golden-cat" aria-pressed="false">🐱 Tabby Cat</button>
+              <button type="button" class="vl-chip" data-scene="circuit-drone" aria-pressed="false">🛸 Neon Drone</button>
+            </div>
+
+            <div class="vl-canvas-wrap">
+              <canvas id="visionCanvas" class="vl-canvas" width="320" height="320" aria-label="Interactive Vision Transformer patch grid. Click any tile to inspect its embedding vector and attention score."></canvas>
+            </div>
+
+            <div class="vl-stat-row">
+              <div class="vl-stat"><span>Grid</span><strong id="statGrid">8 × 8</strong></div>
+              <div class="vl-stat"><span>Vision Tokens</span><strong id="statTokens">64</strong></div>
+              <div class="vl-stat"><span>Patch Size</span><strong id="statPatchPx">40 px</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="vl-col">
+          <div class="vl-card">
+            <div class="vl-card-head">
+              <h3>Patch Resolution &amp; Attention Controls</h3>
+              <button id="exportVisionPngBtn" type="button" class="vl-btn">📸 Export PNG Card</button>
+            </div>
+
+            <div class="vl-slider-box">
+              <div class="vl-slider-top">
+                <label for="gridResSlider">Patch Grid Resolution (Token Cost)</label>
+                <output id="gridResOut" for="gridResSlider">8×8 · 64 tokens</output>
+              </div>
+              <input id="gridResSlider" class="vl-range" type="range" min="0" max="2" step="1" value="1" />
+            </div>
+
+            <label class="vl-switch-row">
+              <span>🔥 Show CLS Self-Attention Heatmap</span>
+              <input id="heatmapSwitch" class="vl-switch" type="checkbox" switch checked />
+            </label>
+
+            <label class="vl-switch-row">
+              <span>#️⃣ Show Patch Token IDs on Grid</span>
+              <input id="tokenIdSwitch" class="vl-switch" type="checkbox" switch checked />
+            </label>
+
+            <div class="vl-inspector" aria-live="polite">
+              <strong id="patchInspectTitle">Click any square patch to inspect its Vision Token</strong>
+              <p id="patchInspectDesc">Every image tile becomes a numeric embedding vector fed into the AI transformer.</p>
+              <code id="patchInspectVec" class="vl-embed-vec">z = [0.00, 0.00, 0.00, 0.00, 0.00]</code>
+            </div>
+          </div>
+
+          <div class="vl-card">
+            <div class="vl-card-head">
+              <h3>Vision Encoder Class Probabilities</h3>
+              <span id="visionTopBadge" class="vl-status-badge is-good">STOP Sign</span>
+            </div>
+            <div id="visionProbList" class="vl-prob-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 2: FOOL THE VISION ENCODER (ADVERSARIAL PATCH GAME) -->
+    <section id="panel-adversarial" role="tabpanel" aria-labelledby="tab-adversarial" hidden="until-found">
+      <div class="vl-panel-inner">
+        <div class="vl-col">
+          <div class="vl-card">
+            <div class="vl-card-head">
+              <h2>🎯 Click Patches to Attack the Vision Encoder</h2>
+              <span id="advStatusBadge" class="vl-status-badge is-good">Model Confident</span>
+            </div>
+
+            <div class="vl-chip-row" role="group" aria-label="Choose target scene to fool">
+              <button type="button" class="vl-chip" data-adv-scene="stop-sign" aria-pressed="true">🛑 STOP Sign</button>
+              <button type="button" class="vl-chip" data-adv-scene="golden-cat" aria-pressed="false">🐱 Tabby Cat</button>
+              <button type="button" class="vl-chip" data-adv-scene="circuit-drone" aria-pressed="false">🛸 Neon Drone</button>
+            </div>
+
+            <div class="vl-canvas-wrap">
+              <canvas id="advCanvas" class="vl-canvas" width="320" height="320" aria-label="Adversarial patch attack grid. Click up to 6 tiles to place noise patches and flip the AI classification."></canvas>
+            </div>
+
+            <div class="vl-actions">
+              <button id="autoAttackBtn" type="button" class="vl-btn danger">⚡ Auto-Demo Attack</button>
+              <button id="resetAttackBtn" type="button" class="vl-btn">↺ Reset Clean Image</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="vl-col">
+          <div class="vl-card">
+            <div class="vl-card-head">
+              <h3>Adversarial Controls</h3>
+              <span id="advBudgetPill" class="vl-status-badge is-warn">0 / 6 Patches Used</span>
+            </div>
+
+            <label class="vl-switch-row">
+              <span id="typoLabelText">🏷️ Drop Typographic Sticker ("SPEED 65")</span>
+              <input id="typoSwitch" class="vl-switch" type="checkbox" switch />
+            </label>
+
+            <div class="vl-inspector" aria-live="polite">
+              <strong id="advDiagnosisTitle">Mission: Flip the AI’s Top Guess!</strong>
+              <p id="advDiagnosisBody">Click high-attention glowing squares on the image—or flip the Typographic Sticker switch—to see how easily vision shortcuts break.</p>
+            </div>
+          </div>
+
+          <div class="vl-card">
+            <div class="vl-card-head">
+              <h3>Live Softmax Classifier Shift</h3>
+              <span id="advDisruptPct" class="vl-status-badge is-warn">0% Salience Hit</span>
+            </div>
+            <div id="advProbList" class="vl-prob-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 3: AUDIO SPECTROGRAM TOKENIZER -->
+    <section id="panel-audio" role="tabpanel" aria-labelledby="tab-audio" hidden="until-found">
+      <div class="vl-panel-inner">
+        <div class="vl-col">
+          <div class="vl-card">
+            <div class="vl-card-head">
+              <h2>🔊 Live Mel-Spectrogram Audio Tokens</h2>
+              <span id="audioTokenBadge" class="vl-status-badge is-good">64 Audio Patches</span>
+            </div>
+
+            <div class="vl-chip-row" role="group" aria-label="Choose audio sample">
+              <button type="button" class="vl-chip" data-sound="voice-formant" aria-pressed="true">🗣️ Voice Formants</button>
+              <button type="button" class="vl-chip" data-sound="bird-chirp" aria-pressed="false">🐦 Songbird Trill</button>
+              <button type="button" class="vl-chip" data-sound="siren-alert" aria-pressed="false">🚨 Dual-Tone Siren</button>
+            </div>
+
+            <div class="vl-canvas-wrap wide">
+              <canvas id="audioCanvas" class="vl-canvas wide" width="560" height="315" aria-label="Mel-Spectrogram time-frequency patch visualization."></canvas>
+            </div>
+
+            <div class="vl-actions">
+              <button id="playAudioBtn" type="button" class="vl-btn primary">▶ Play Sound &amp; Scan Tokens</button>
+              <button id="stopAudioBtn" type="button" class="vl-btn">⏹ Stop</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="vl-col">
+          <div class="vl-card">
+            <div class="vl-card-head">
+              <h3>Low-Pass Frequency Cutoff (Muffle Test)</h3>
+              <span id="audioRetentionBadge" class="vl-status-badge is-good">100% Energy Kept</span>
+            </div>
+
+            <div class="vl-slider-box">
+              <div class="vl-slider-top">
+                <label for="cutoffSlider">High-Frequency Cutoff Filter</label>
+                <output id="cutoffOut" for="cutoffSlider">8,000 Hz (Full Spectrum)</output>
+              </div>
+              <input id="cutoffSlider" class="vl-range" type="range" min="500" max="8000" step="100" value="8000" />
+            </div>
+
+            <div class="vl-inspector" aria-live="polite">
+              <strong id="audioInfoTitle">Human Speech · 3 Harmonic Formant Bands</strong>
+              <p id="audioInfoBody">Drag the Frequency Cutoff slider down below 2,000 Hz to watch upper Mel-Spectrogram patches go dark—and see the AI lose track of what it’s hearing.</p>
+            </div>
+          </div>
+
+          <div class="vl-card">
+            <div class="vl-card-head">
+              <h3>Audio Transformer Classification</h3>
+              <span id="audioTopBadge" class="vl-status-badge is-good">Human Speech</span>
+            </div>
+            <div id="audioProbList" class="vl-prob-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="vl-wrap vl-footer">
+    <a href="/">Billy Loops Home</a>
+    <a href="/games/latent-odyssey/">Latent Odyssey 3D</a>
+    <a href="/reasoning-tree/">Reasoning Tree Arena</a>
+    <a href="/prompt-xray/">Prompt X-Ray Lab</a>
+    <a href="/passport/">AI Explorer Passport</a>
+  </footer>
+
+  <div id="vlToast" class="vl-toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="./main.js?v=1"></script>
+</body>
+</html>
