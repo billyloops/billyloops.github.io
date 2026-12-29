@@ -1,6 +1,8 @@
-// Hydrates the "AI Question of the Day (Bell-Ringer)" spotlight on /teachers/
+// Hydrates the "AI Question of the Day (Bell-Ringer)" spotlight and 1-click embed generator on /teachers/
 // directly from the static lesson cards—zero extra network requests or storage.
 import { pickBellRinger } from '/teachers/qotd.js';
+import { buildEmbedSnippet } from '/teachers/embed/snippet.js';
+import { copyText } from '/assets/clipboard.js';
 
 const banner = document.getElementById('bell-ringer');
 if (banner) {
@@ -46,4 +48,41 @@ if (banner) {
   });
 
   renderSpotlight();
+}
+
+const embedBox = document.getElementById('embed-bell-ringer');
+if (embedBox) {
+  let theme = 'light';
+  let lastMsg = '';
+  const codeEl = document.getElementById('embedCodeSnippet');
+  const previewEl = document.getElementById('previewEmbedLink');
+  const copyBtn = document.getElementById('copyEmbedBtn');
+  const statusEl = document.getElementById('copyEmbedStatus');
+  const themeBtns = [...embedBox.querySelectorAll('[data-embed-theme]')];
+
+  function updateEmbed() {
+    const snippet = buildEmbedSnippet(theme);
+    if (codeEl) codeEl.textContent = snippet;
+    if (previewEl) previewEl.href = `/teachers/embed/?theme=${theme}`;
+    for (const btn of themeBtns) {
+      btn.setAttribute('aria-pressed', String(btn.dataset.embedTheme === theme));
+    }
+  }
+
+  for (const btn of themeBtns) {
+    btn.addEventListener('click', () => {
+      theme = btn.dataset.embedTheme === 'dark' ? 'dark' : 'light';
+      updateEmbed();
+    });
+  }
+
+  copyBtn?.addEventListener('click', async () => {
+    const ok = await copyText(buildEmbedSnippet(theme));
+    let msg = ok ? 'Embed code copied' : 'Select and copy the snippet above';
+    if (msg === lastMsg) msg += '\u00A0';
+    lastMsg = msg;
+    if (statusEl) statusEl.textContent = msg;
+  });
+
+  updateEmbed();
 }
