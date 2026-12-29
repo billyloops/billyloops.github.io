@@ -40,9 +40,9 @@
   "hype_vs_reality": {
     "poll_id": "loop-339-2026-12-28",
     "buzz_label": "Viral Take",
-    "the_buzz": "Online buzz frames 'Running autonomous AI agents with a budget and no assigned task' as an instant leap that could automate whole ai tools workflows overnight with almost zero human setup.",
-    "evidence_badge": "Live Demo",
-    "the_receipt": "An engineer gave two AI agents a computer, a daily budget, and no specific task for a week to observe their behavior and self-directed spending. Boundary check: Confirm license terms, local hardware needs, and whether core features require ",
+    "the_buzz": "Online buzz frames 'Running autonomous AI agents with a budget and no assigned task' as an instant leap that could automate whole AI tools workflows overnight with almost zero human setup.",
+    "evidence_badge": "Builder Project",
+    "the_receipt": "An engineer gave two AI agents a computer, a daily budget, and no specific task for a week to observe their behavior and self-directed spending. Boundary check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
     "hype_score": 56,
     "source_name": "Show HN"
   },
@@ -56,14 +56,31 @@
     "power": {
       "headline": "Running autonomous AI agents with a budget and no assigned task — Workflow & Trade-Offs",
       "summary": "An engineer gave two AI agents a computer, a daily budget, and no specific task for a week to observe their behavior and self-directed spending. Best daily use: pair with 'Test a small budget sandbox' and keep private data scrubbed.",
-      "why_care": "It shows how unconstrained helpers might manage funds and choose projects, but we are a long way from needing this at home. Guardrail: Confirm license terms, local hardware needs, and whether core features requ",
+      "why_care": "It shows how unconstrained helpers might manage funds and choose projects, but we are a long way from needing this at home. Guardrail: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
       "mode_hint": "Daily heavy-user workflow & limits"
     },
     "builder": {
-      "headline": "[Live Demo] Running autonomous AI agents with a budget and no assigned task",
+      "headline": "[Builder Project] Running autonomous AI agents with a budget and no assigned task",
       "summary": "Source (Show HN · AI Tools): An engineer gave two AI agents a computer, a daily budget, and no specific task for a week to observe their behavior and self-directed spending. Verify failure modes before wiring into automated pipelines.",
-      "why_care": "Engineering check: Confirm license terms, local hardware needs, and whether core features require a paid tier. Safety invariant: Always set a hard, non-negotiable financial limit in your account settings before letting a",
+      "why_care": "Engineering check: Confirm license terms, local hardware needs, and whether core features require a paid tier. Safety invariant: Always set a hard, non-negotiable financial limit in your account settings before letting any helper run experiments.",
       "mode_hint": "Architecture, evidence & boundary check"
+    }
+  },
+  "play_the_news": {
+    "date": "2026-12-28",
+    "headline": "Running autonomous AI agents with a budget and no assigned task",
+    "fact": {
+      "question": "What limit did the engineer give the agents?",
+      "answer": "a daily budget",
+      "other": "a list of approved purchases",
+      "why": "The briefing names a daily budget. It never says the engineer approved specific purchases."
+    },
+    "apply": {
+      "scene": "Movie night costs come from $20. Save $5. Popcorn for four costs $8, drinks cost $6 and glow sticks cost $5. The bot wants all three.",
+      "question": "Which rule feeds everyone and protects the $5?",
+      "answer": "Buy popcorn and drinks. Stop at $15.",
+      "other": "Buy everything if the bill is under $20.",
+      "why": "Popcorn and drinks cost $14, leaving $6. Adding glow sticks brings the bill to $19 and leaves only $1."
     }
   },
   "dialogue_turns": [

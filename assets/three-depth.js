@@ -106,6 +106,13 @@ export function matchStoryLab(story = {}) {
       href: '/games/alignment-protocol/',
     };
   }
+  if (/\b(self[- ]directed spending|movie night|twenty dollars|\$20|daily budget)\b/i.test(blob)) {
+    return {
+      title: 'The $20 AI Challenge — Budget Guardrail Game',
+      reason: 'Give a shopping agent a fixed $20 movie-night budget and test which spending rule protects your reserve.',
+      href: '/ai-news-lab/challenge/',
+    };
+  }
   if (/\b(agent\w*|autonom\w*|budget\w*|reward\w*|loophole\w*|approval\w*|guardrail\w*)\b/i.test(blob)) {
     return {
       title: 'Loophole Bot — Agent Rules & Reward Guardrails',
