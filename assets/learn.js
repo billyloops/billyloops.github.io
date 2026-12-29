@@ -4,6 +4,7 @@ import {joinCase, billy} from './scam-detective.js?v=family2';
 import { skillFor, skillLabel } from './follow-ups.js?v=calendar1';
 import { roundPath, createEvidenceCheck } from './rounds.js?v=feel1';
 import { SKILL_PAIRS, photoPracticeHref, claimPracticeHref } from './skill-pairs.js?v=1';
+import { mountGuidedTracks } from './learning-tracks.js?v=1';
 import { publicSource } from './signal-archive.js';
 import { copyWithFeedback, matchStoryLab, wireDepthTabs } from './three-depth.js';
 import { getActiveDepth, getActiveNewsMode, initDepthAndNewsControls } from './depth-dial.js';
@@ -75,6 +76,7 @@ async function practice() {
     pairsGrid.replaceChildren(frag);
     pairsWrap.hidden = false;
   }
+  mountGuidedTracks(by('guidedTracks'));
   const search = by('practiceSearch'), game = by('practiceGame');
   if (!search || !game) return;
   const skill = by('practiceSkill');
