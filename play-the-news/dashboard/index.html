@@ -9,7 +9,8 @@
   <title>Games · Owner dashboard · Billy Loops</title>
   <link rel="icon" href="/assets/loop-icon.svg">
   <link rel="stylesheet" href="dashboard.css?v=newslab3">
-  <script type="module" src="dashboard.js?v=newslab3"></script>
+  <link rel="stylesheet" href="launch.css?v=1">
+  <script type="module" src="dashboard.js?v=release1"></script>
 </head>
 <body>
 <header>
@@ -62,9 +63,10 @@
     </details>
   </section>
   <nav id="jump" aria-label="Dashboard sections">
-    <a href="#comparison">Games</a><a href="#picks">Family picks</a><a href="#screens">Screen sizes</a><a href="#newsLab">AI News Lab</a><a href="#learning">Daily challenges</a>
+    <a href="#launch">Release review</a><a href="#comparison">Games</a><a href="#picks">Family picks</a><a href="#screens">Screen sizes</a><a href="#newsLab">AI News Lab</a><a href="#learning">Daily challenges</a>
     <a href="#classroom">Classroom</a><a href="#trend">Daily trends</a>
   </nav>
+  <section id="launch" class="panel" aria-label="Release review" hidden></section>
   <section id="insights"></section>
   <section id="picks" class="panel" aria-labelledby="picksHeading" hidden></section>
   <section id="comparison" class="panel detail">
@@ -83,11 +85,11 @@
     </div>
     <details>
       <summary>What counts as a play and a finish?</summary>
-      <p><strong>Echo Tide</strong> starts with a sonar ping, steering input or change to swarm rules. Rescuing every survivor in that mission counts as a finish. Watching the automatic rescue alone does not count.</p>
+      <p><strong>Echo Tide</strong> starts with a player launch or an intentional input during an active rescue. Rescuing every survivor in that mission counts as a finish. Watching the automatic rescue alone does not count.</p>
       <p><strong>Glass-Box AI Agent Lab</strong> starts when someone changes a guardrail, applies a recommended fix or runs a trace. Patching all three missions counts as a finish.</p>
       <p><strong>Blind Frontier Model Arena</strong> starts with a vote and finishes when all three matchups have a vote. Ties count. Vote choices stay in the browser.</p>
-      <p>Alignment Protocol starts when someone changes a reward or guard, trains Kip or uses Auto-Align. A finish means their training produced an aligned policy, including with Auto-Align.</p>
-      <p>Prompt X-Ray starts with a nonempty edit, a sample selection or a retrieval experiment. Copying an upgrade, exporting a card or getting a match in the retrieval lab counts as a finish. A direct copy or export also starts a play. Both modes count as one game. Prompts, questions and notes stay in the browser.</p>
+      <p><strong>Alignment Protocol</strong> starts with a reward or guard edit. To finish, run Kip with the edited rules and reach the portal with 100% of the human goal and no exploit. Demonstrations do not count.</p>
+      <p><strong>Prompt X-Ray</strong> starts with a nonempty edit, a sample selection or a retrieval experiment. Copying an upgrade, exporting a card or selecting a matching passage for review in the retrieval lab counts as a finish. A direct copy or export also starts a play. Both modes count as one game. Prompts, questions and notes stay in the browser.</p>
     </details>
     <p>Choose a game for daily results. Compare rates alongside the number of eligible player-days. Small samples can swing sharply.</p>
     <p class="hint">Scroll sideways for more stats →</p>
@@ -114,8 +116,8 @@
   </section>
   <section class="panel detail" id="labs">
     <h2>Lab activity</h2>
-    <p>Opens can repeat. These experiments have no finish line and are excluded from game totals.</p>
-    <div class="scroll"><table><thead><tr><th>Lab</th><th>Full opens</th><th>Quick opens</th></tr></thead><tbody id="labRows"></tbody></table></div>
+    <p>Full lab views and quick launches can repeat, including some state changes. These experiments have no finish line and are excluded from game totals.</p>
+    <div class="scroll"><table><thead><tr><th>Lab</th><th>Full views</th><th>Quick launches</th></tr></thead><tbody id="labRows"></tbody></table></div>
   </section>
   <p id="status" role="status"></p>
   <details>
