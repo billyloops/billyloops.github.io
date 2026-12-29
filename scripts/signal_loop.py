@@ -771,6 +771,8 @@ def build_llms_txt(signal: dict, pulse: dict | None = None) -> str:
 - [X-Ray My Prompt & 3D RAG Laser Lab](https://billyloops.com/prompt-xray/) — Inspect token costs, Lost-in-the-Middle attention heatmaps, and 3D cosine-similarity RAG retrieval locally in-browser.
 - [Reasoning Tree & Test-Time Compute Arena](https://billyloops.com/reasoning-tree/) — Compare 1-shot answers against branching search trees, verifiers, and compute budgets.
 - [Alignment Protocol 3D](https://billyloops.com/games/alignment-protocol/) — 3D physics reward-hacking chambers teaching Goodhart's Law and specification gaming.
+- [Latent Odyssey 3D](https://billyloops.com/games/latent-odyssey/) — Interactive 3D AI embedding vector terrain, monolith, and synth interpolation sandbox.
+- [Multimodal Vision & Audio Lab](https://billyloops.com/vision-lab/) — Inspect ViT image patches, convolutional filters, and Mel-spectrogram audio transformers in-browser.
 - [24h Builder Pulse & Frontier Signal Hub](https://billyloops.com/pulse/) — Searchable archive of daily AI papers, MCP tools, and open-weight releases with 3-Depth Story Toggles.
 - [Try the swarm challenge](https://billyloops.com/#challenge=swarm-v1.0.46). Change spacing and see how many bots cross the gap in four seconds. Saved results stay in this browser.
 

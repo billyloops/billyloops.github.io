@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.billyloops/billy-loops",
+  "title": "Billy Loops AI Signal & Daily Pulse",
+  "description": "Zero-auth, read-only AI engineering news, hourly arXiv/Hugging Face Frontier Signal, 90s plain-English daily briefings, and major frontier model snapshots.",
+  "version": "1.0.0",
+  "websiteUrl": "https://billyloops.com/pulse/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://billyloops-mcp.billy-loops.workers.dev/mcp"
+    }
+  ]
+}

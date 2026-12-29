@@ -25,6 +25,7 @@ export const paths = new Map([
   ['/games/alignment-protocol/', 'alignment'],
   ['/games/echo-tide/', 'echotide'],
   ['/games/fix-the-prompt/', 'prompt'],
+  ['/games/latent-odyssey/', 'latent'],
   ['/games/loophole-bot/', 'bot'],
   ['/games/neural-racing/', 'racing'],
   ['/games/wingman/', 'wingman'],
@@ -56,6 +57,7 @@ export const paths = new Map([
   ['/spot-the-scam/', 'scam'],
   ['/teachers/', 'teachers'],
   ...guides.map(([slug,code]) => ['/teachers/'+slug+'/', code]),
+  ['/vision-lab/', 'visionlab'],
   ['/weekly/', 'weekly'],
 ]);
 const hosts = {
