@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#050a16" />
+  <title>AI Protein &amp; Drug Discovery Fold Lab | AlphaFold pLDDT &amp; Docking · Billy Loops</title>
+  <meta
+    name="description"
+    content="Watch 1D amino-acid strings fold into 3D proteins with AlphaFold pLDDT confidence, test point mutations, and dock candidate drug molecules in a lock-and-key sandbox."
+  />
+  <link rel="canonical" href="https://billyloops.com/protein-lab/" />
+  <meta property="og:title" content="AI Protein &amp; Drug Discovery Fold Lab | AlphaFold pLDDT &amp; Docking · Billy Loops" />
+  <meta
+    property="og:description"
+    content="Watch 1D amino-acid strings fold into 3D proteins with AlphaFold pLDDT confidence, test point mutations, and dock candidate drug molecules in a lock-and-key sandbox."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://billyloops.com/protein-lab/" />
+  <meta property="og:image" content="https://billyloops.com/assets/character/homepage-hero-og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="/assets/loop-icon.svg" />
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./protein-lab.css?v=1" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "AI Protein & Drug Discovery Fold Lab",
+    "url": "https://billyloops.com/protein-lab/",
+    "description": "Watch 1D amino-acid strings fold into 3D proteins with AlphaFold pLDDT confidence, test point mutations, and dock candidate drug molecules in a lock-and-key sandbox.",
+    "inLanguage": "en",
+    "operatingSystem": "Any",
+    "applicationCategory": "EducationalApplication",
+    "isAccessibleForFree": true
+  }
+  </script>
+  <script type="module" src="/assets/page-view.js?v=1"></script>
+</head>
+<body>
+  <a href="#prMain" class="pr-skip">Skip to AI Protein &amp; Drug Discovery Fold Lab</a>
+
+  <header class="pr-topbar">
+    <div class="pr-wrap pr-topbar-inner">
+      <div class="pr-brand-row">
+        <a href="/" class="pr-brand" aria-label="Back to Billy Loops Home">
+          <span aria-hidden="true">←</span>
+          <img src="/assets/billy-loops.svg" alt="Billy Loops" width="132" height="24" />
+        </a>
+        <span class="pr-pill">AlphaFold pLDDT · Point Mutations · Lock-and-Key Docking</span>
+      </div>
+
+      <div class="pr-depth-group" role="group" aria-label="Explanation depth">
+        <button type="button" class="pr-depth-btn" data-depth="curious" aria-pressed="true">🌱 Everyday</button>
+        <button type="button" class="pr-depth-btn" data-depth="power" aria-pressed="false">🛠️ Heavy User</button>
+        <button type="button" class="pr-depth-btn" data-depth="builder" aria-pressed="false">⚡ Builder</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="prMain" class="pr-wrap pr-main">
+    <section class="pr-hero">
+      <div>
+        <span class="pr-eyebrow">Interactive Bio-AI &amp; Nobel Science Lab</span>
+        <h1>AI Protein &amp; Drug Discovery Fold Lab</h1>
+        <p class="pr-sub">
+          Discover how AI solves real medicine beyond chatbots—fold <strong>1D amino-acid sequences into 3D ribbons</strong>, inspect <strong>pLDDT confidence</strong>, and design a precision <strong>lock-and-key drug binder</strong>!
+        </p>
+      </div>
+
+      <div class="pr-tabs" role="tablist" aria-label="Protein Lab Modes">
+        <button id="tab-fold" type="button" role="tab" class="pr-tab" data-mode="fold" aria-selected="true" tabindex="0">🧬 Fold Sandbox</button>
+        <button id="tab-docking" type="button" role="tab" class="pr-tab" data-mode="docking" aria-selected="false" tabindex="-1">🔑 Drug Docking Game</button>
+        <button id="tab-impact" type="button" role="tab" class="pr-tab" data-mode="impact" aria-selected="false" tabindex="-1">⏱️ Years → Minutes</button>
+      </div>
+    </section>
+
+    <aside class="pr-lens-banner" aria-live="polite">
+      <strong id="prLensBadge" class="pr-lens-badge"></strong>
+      <p id="prLensBody" class="pr-lens-body"></p>
+    </aside>
+
+    <!-- PANEL 1: PROTEIN FOLD SANDBOX -->
+    <section id="panel-fold" class="pr-panel" role="tabpanel" aria-labelledby="tab-fold">
+      <div class="pr-panel-grid">
+        <div class="pr-col">
+          <div class="pr-card">
+            <div class="pr-card-head">
+              <h2 id="proteinNameHeading">Human Insulin Hormone</h2>
+              <span id="foldConfBadge" class="pr-badge is-good">✨ Very High Confidence Fold</span>
+            </div>
+
+            <div id="proteinChips" class="pr-chip-row" role="group" aria-label="Choose protein target"></div>
+            <div id="seqStrip" class="pr-seq-strip" aria-label="1D Amino acid sequence"></div>
+
+            <div class="pr-canvas-wrap">
+              <canvas id="foldCanvas" class="pr-canvas" width="640" height="280" aria-label="Animated protein ribbon folding from 1D amino-acid chain into 3D folded structure colored by AlphaFold pLDDT confidence."></canvas>
+            </div>
+
+            <div class="pr-btn-row" style="margin-bottom: 0;">
+              <button id="animateFoldBtn" type="button" class="pr-btn primary">▶ Animate Unfold → Fold</button>
+              <button id="exportBioBtn" type="button" class="pr-btn">📸 Export Discovery PNG</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pr-col">
+          <div class="pr-card">
+            <div class="pr-card-head">
+              <h3>Evoformer Folding Controls</h3>
+            </div>
+
+            <div class="pr-stat-grid">
+              <div class="pr-stat"><span>Avg pLDDT</span><strong id="statPlddt">94</strong></div>
+              <div class="pr-stat"><span>Stability ΔG</span><strong id="statStability">-18.9 kcal</strong></div>
+              <div class="pr-stat"><span>MSA Homologs</span><strong id="statMsa">250</strong></div>
+            </div>
+
+            <div class="pr-slider-row">
+              <div class="pr-slider-top">
+                <label for="foldSlider">Folding Convergence (0% Chain → 100% Native)</label>
+                <output id="foldOut" for="foldSlider">100%</output>
+              </div>
+              <input id="foldSlider" class="pr-range" type="range" min="0" max="100" step="2" value="100" />
+            </div>
+
+            <div class="pr-slider-row">
+              <div class="pr-slider-top">
+                <label for="msaSlider">Evolutionary MSA Depth (Homolog Sequences)</label>
+                <output id="msaOut" for="msaSlider">250 seqs</output>
+              </div>
+              <input id="msaSlider" class="pr-range" type="range" min="1" max="500" step="10" value="250" />
+            </div>
+
+            <label class="pr-switch-row">
+              <span>🧬 Introduce Point Mutation at Residue #14 (Local Misfold)</span>
+              <input id="mutationSwitch" class="pr-switch" type="checkbox" switch />
+            </label>
+
+            <p id="proteinSummary" style="margin: 0; font-size: 0.8rem; color: #cbd5e1; line-height: 1.46;"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 2: LOCK-AND-KEY DRUG DOCKING GAME -->
+    <section id="panel-docking" class="pr-panel" role="tabpanel" aria-labelledby="tab-docking" hidden="until-found">
+      <div class="pr-panel-grid">
+        <div class="pr-col">
+          <div class="pr-card">
+            <div class="pr-card-head">
+              <h2>Lock-and-Key Binding Pocket Simulator</h2>
+              <span id="dockBadge" class="pr-badge">🔬 Tune Pocket Fit</span>
+            </div>
+
+            <div class="pr-canvas-wrap">
+              <canvas id="dockCanvas" class="pr-canvas" width="640" height="270" aria-label="Visual lock-and-key docking diagram showing a candidate drug molecule snapping into a target protein binding pocket."></canvas>
+            </div>
+
+            <div class="pr-stat-grid" style="margin-bottom: 0;">
+              <div class="pr-stat"><span>Pocket Fit</span><strong id="statFit">74%</strong></div>
+              <div class="pr-stat"><span>Binding ΔG</span><strong id="statDeltaG">-10.3 kcal</strong></div>
+              <div class="pr-stat"><span>Selectivity</span><strong id="statSelect">74%</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pr-col">
+          <div class="pr-card">
+            <div class="pr-card-head">
+              <h3>Synthesize Candidate Molecule (Goal: ≥ 88%)</h3>
+              <button id="aiOptimizeBtn" type="button" class="pr-btn primary">✨ Run AI Virtual Screen</button>
+            </div>
+
+            <div class="pr-slider-row">
+              <div class="pr-slider-top">
+                <label for="stericSlider">Molecule Size / Steric Shape</label>
+                <output id="stericOut" for="stericSlider">50</output>
+              </div>
+              <input id="stericSlider" class="pr-range" type="range" min="0" max="100" step="2" value="50" />
+            </div>
+
+            <div class="pr-slider-row">
+              <div class="pr-slider-top">
+                <label for="chargeSlider">Electrostatic Charge Polarity</label>
+                <output id="chargeOut" for="chargeSlider">50</output>
+              </div>
+              <input id="chargeSlider" class="pr-range" type="range" min="0" max="100" step="2" value="50" />
+            </div>
+
+            <div class="pr-slider-row">
+              <div class="pr-slider-top">
+                <label for="hydroSlider">Hydrophobic Core Balance</label>
+                <output id="hydroOut" for="hydroSlider">50</output>
+              </div>
+              <input id="hydroSlider" class="pr-range" type="range" min="0" max="100" step="2" value="50" />
+            </div>
+
+            <div class="pr-meter-row" style="margin-bottom: 0;">
+              <div class="pr-meter-top"><label for="dockProg">Target Binding Lock</label><span id="dockProgOut">74%</span></div>
+              <progress id="dockProg" class="pr-prog" max="100" value="74"></progress>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 3: LAB YEARS -> AI MINUTES -->
+    <section id="panel-impact" class="pr-panel" role="tabpanel" aria-labelledby="tab-impact" hidden="until-found">
+      <div class="pr-card">
+        <div class="pr-card-head">
+          <h2>From Lab Years to AI Minutes (Grounded Reality Check)</h2>
+          <span class="pr-badge is-good">2024 Nobel Chemistry Breakthrough</span>
+        </div>
+        <div id="impactGrid" class="pr-impact-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="prToast" class="pr-toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="./main.js?v=1"></script>
+</body>
+</html>

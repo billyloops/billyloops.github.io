@@ -62,8 +62,9 @@ class PublicPageTests(unittest.TestCase):
                        "missions/sketch-sense", "missions/teach-billy-to-walk", "missions/ai-playground",
                        "missions/human-vs-ai", "missions/static-sculptor", "missions/pixel-sabotage",
                        "missions/vector-compass", "missions/forger-vs-detective", "pulse",
-                       "games/alignment-protocol", "prompt-xray", "games/echo-tide", "arena", "passport", "passport/lumi", "passport/vega", "reasoning-tree", "games/latent-odyssey", "vision-lab", "red-team", "games/diffusion-forge", "compute-lab", "games/world-pulse", "party-prompt", "lora-studio", "showcase", "games/moe-router", "voice-lab", "rlhf-studio", "games/attention-galaxy", "energy-lab", "mcp-arcade", "games/robo-kitchen"]
-        directories.extend(["ai-news-lab", "ai-news-lab/challenge", "ai-news-lab/detective", "ai-news-lab/agent"])
+                       "games/alignment-protocol", "prompt-xray", "games/echo-tide", "arena", "passport", "passport/lumi", "passport/vega", "reasoning-tree", "games/latent-odyssey", "vision-lab", "red-team", "games/diffusion-forge", "compute-lab", "games/world-pulse", "party-prompt", "lora-studio", "showcase", "games/moe-router", "voice-lab", "rlhf-studio", "games/attention-galaxy", "energy-lab", "mcp-arcade", "games/robo-kitchen", "protein-lab"]
+        directories.extend(["ai-news-lab", "ai-news-lab/challenge", "ai-news-lab/detective"])
+        directories.append("ai-news-lab/agent")
         directories.append("briefing/archive")
         directories.extend(sorted((p.parent.relative_to(ROOT).as_posix()
                                    for p in (ROOT / "briefing/archive").glob("*/edition.json")), reverse=True))
@@ -164,6 +165,7 @@ class PublicPageTests(unittest.TestCase):
         self.assertEqual(entities[HOME + "rlhf-studio/"]["@type"], "WebApplication")
         self.assertEqual(entities[HOME + "energy-lab/"]["@type"], "WebApplication")
         self.assertEqual(entities[HOME + "mcp-arcade/"]["@type"], "WebApplication")
+        self.assertEqual(entities[HOME + "protein-lab/"]["@type"], "WebApplication")
         reachable = {HOME}
         for _ in range(2):
             reachable.update(set().union(*(links[url] for url in reachable)) & set(urls))
