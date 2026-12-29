@@ -41,7 +41,7 @@
 .sd-result a.sd-next,.sd-bar a.sd-next {margin-top:12px}
 :is(.detective-hub,.sd-bar,.sd-result) a:hover {filter:brightness(1.1)}
 :is(.detective-hub,.sd-bar,.sd-result) a:focus-visible,.sd-result:focus-visible {outline:3px solid #fff;outline-offset:4px}
-#badge-scam-detective,#badge-ai-investigator,#family-adventures {scroll-margin-top:120px}
+#badge-creative-ai-explorer,#badge-scam-detective,#badge-ai-investigator,#family-adventures {scroll-margin-top:120px}
 main:has(.sd-bar) :is(#heroSub,.welcome-panel,[data-welcome=scam]) {display:none!important}
 @media(max-width:760px){
   .detective-hub {display:flex;flex-direction:column}
@@ -70,7 +70,7 @@ main:has(.sd-bar) #surgeryHeading {scroll-margin-top:215px}
 .detective-hub.billy li[aria-current] {background:#152e4c}
 #family-adventures {margin-top:30px}
 #family-heading {font-size:1.5rem;margin:0 0 14px}
-#family-choices {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#family-choices {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 #family-choices a {
   --peach:#ffab94;display:flex;align-items:center;gap:18px;
   background:#241e30;border-radius:16px;border:1px solid #46526a;padding:20px;
@@ -90,9 +90,16 @@ main:has(.sd-bar) #surgeryHeading {scroll-margin-top:215px}
   --peach:#ffb06b;background:radial-gradient(ellipse at 6% -15%,#553323,transparent 60%),#111c32
 }
 #badge-ai-racing-champion {scroll-margin-top:120px}
-#family-choices {grid-template-columns:repeat(3,minmax(0,1fr))}
-@media(max-width:850px){
-  #family-choices a {flex-direction:column;text-align:center;gap:10px;padding:14px 5px}
+.sd-portrait.sd-lumi {background-position:52.08% 64.91%;background-size:404.21% auto}
+:is(.detective-hub,#family-choices a).lumi {
+  --peach:#d0afff;background:radial-gradient(ellipse at 6% -15%,#493066,transparent 60%),#111c32
+}
+.detective-hub.lumi li[aria-current] {background:#2b2145}
+@media(max-width:1080px){
+  #family-choices {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+  #family-choices a {padding:14px;gap:12px}
   #family-choices strong {font-size:.93rem}
 }
 @media(max-width:480px){
