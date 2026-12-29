@@ -1,4 +1,4 @@
-import { setFamilyPick } from '../../assets/family-picks.js?v=1';
+import { setFamilyPick } from '../../assets/family-picks.js?v=pickstats1';
 /**
  * Wingman AI — Main Game Controller
  *

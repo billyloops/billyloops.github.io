@@ -1,4 +1,4 @@
-import { setFamilyPick } from '../../assets/family-picks.js?v=1';
+import { setFamilyPick } from '../../assets/family-picks.js?v=pickstats1';
 /**
  * Alignment Protocol 3D — Main Interactive Orchestrator, Bullet-Time X-Ray & 5s WebM Clip Studio
  */

@@ -1,4 +1,4 @@
-import { setFamilyPick } from '../../assets/family-picks.js?v=1';
+import { setFamilyPick } from '../../assets/family-picks.js?v=pickstats1';
 import {drive,train,LENGTH} from '../../assets/racing-engine.js';
 import {trackPainter} from '../../assets/racing-view.js';
 import {initEngagement} from '../../assets/engagement.js?v=stats34';

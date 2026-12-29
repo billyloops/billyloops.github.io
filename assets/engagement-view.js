@@ -157,6 +157,7 @@ export function privacyOptions({setting, collector, temporary}, learning = false
     <details><summary>What gets shared?</summary>
       <p>We send an activity, an action and a screen size group to <span data-host></span>. Counts include views of game controls and launch cards, featured starts, retries, replays, next-day returns and which sample prompt was copied. Your prompt text, votes and Agent Lab settings stay here.</p>
       <p>Your browser keeps today and yesterday’s game activity for daily counts. For daily challenges it can also share the number of days since your first finish within a week. Loophole Bot includes the coaching version and progress through the first round.</p>
+      <p>For family picks, we count when a recommendation appears, when it’s clicked and whether the suggested game starts and finishes. This tab remembers the selected card for up to 30 minutes. No player ID or tracking code is added to links.</p>
       <p>Cloudflare processes network details including your IP address. Billy Loops keeps daily totals for 30 days. Switching off sharing stops future contributions.</p>
     </details>` : `<p>${reason}</p>`;
   const extra = sharing && canShare ?

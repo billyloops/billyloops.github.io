@@ -1,4 +1,4 @@
-import { setFamilyPick } from '../assets/family-picks.js?v=1';
+import { setFamilyPick } from '../assets/family-picks.js?v=pickstats1';
 import { counter, bindPlayStats } from '../assets/engagement.js?v=stats34';
 import { getWeek, formatDate } from './calendar.js?v=1';
 
@@ -93,7 +93,7 @@ function recap() {
     game.scrollIntoView({block:'start'});
     focus(game.firstElementChild);
   }));
-  setFamilyPick(game, 'weekly');
+  setFamilyPick(game, 'weekly', undefined, !!stats);
   game.scrollIntoView({ block: 'start' });
   focus(heading);
 }

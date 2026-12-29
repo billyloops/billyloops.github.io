@@ -1,4 +1,4 @@
-import { setFamilyPick } from '../assets/family-picks.js?v=1';
+import { setFamilyPick } from '../assets/family-picks.js?v=pickstats1';
 /**
  * Blind Frontier Model Arena & Daily News-to-Game UI Controller (`arena/main.js`)
  */

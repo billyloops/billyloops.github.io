@@ -1,4 +1,4 @@
-import { setFamilyPick } from '../../assets/family-picks.js?v=1';
+import { setFamilyPick } from '../../assets/family-picks.js?v=pickstats1';
 /**
  * Echo Tide: Abyssal Swarm 3D — Interactive Cockpit Orchestrator & 5s WebM Replay Studio
  */

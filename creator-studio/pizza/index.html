@@ -616,7 +616,7 @@ body[data-step="6"] #steps{display:none}
  <span id="copy-msg" role="status"></span>
 </dialog>
 <script type="module">
-import { setFamilyPick } from '../../assets/family-picks.js?v=1';
+import { setFamilyPick } from '../../assets/family-picks.js?v=pickstats1';
 const module0=(()=>{
 // Only challenge views, real plays and validated victories. No prompt or save data.
 const ids={star:'studioStar',pizza:'studioPizza',reef:'studioReef'}
@@ -634,7 +634,7 @@ function challengeStats(load){
 }
 const noteChallenge=challengeStats(async()=>{
  if(globalThis.location?.origin!=='https://billyloops.com')return
- const {counter}=await import('/assets/engagement.js?v=views1')
+ const {counter}=await import('/assets/engagement.js?v=pickstats1')
  return counter(window,undefined,{autoVisit:false})
 })
 

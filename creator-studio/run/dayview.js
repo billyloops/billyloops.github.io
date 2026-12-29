@@ -1,4 +1,4 @@
-import { setFamilyPick } from '/assets/family-picks.js?v=1'
+import { setFamilyPick } from '/assets/family-picks.js?v=pickstats1'
 import {mission,streak,localDay,dateText,dailyKey} from './daily.js?v=19'
 import {milestones,collections} from './rewards.js?v=19'
 const $=id=>document.getElementById(id)

@@ -1,4 +1,5 @@
 import {rooftopActions, games, labs, layouts, missions, dailyGames, checks, resources} from '../assets/engagement-schema.js';
+import {pickCards, pickSteps} from '../assets/pick-catalog.js';
 import {guides} from '../assets/page-counts.js';
 
 // Retain the original event counters separately. Repeated attempts and views
@@ -55,12 +56,21 @@ export async function gamesReport(db) {
           ...entries(checks, result => count('checks/'+id+'/'+result)),
         })),
       };
-      if (day < firstView) return {games:results,events,insights};
+      const summary = {games:results,events,insights};
+      // Missing means no coverage, an empty object means no shared displays.
+      if (day >= '2026-12-29') {
+        summary.picks = {};
+        for (const key of Object.keys(pickCards)) {
+          const row = entries(pickSteps, step => count('pick/'+key+'/'+step));
+          if (Object.values(row).some(Boolean)) summary.picks[key] = row;
+        }
+      }
+      if (day < firstView) return summary;
       const exposure = entries(Object.keys(games), id => {
         const prefix = id === 'news' ? 'news/' : 'games/'+id+'/';
         return {views:count(prefix+'view'), starts:count(prefix+'seenstart'), finishes:count(prefix+'seenfinish')};
       });
-      return {games:results,events,insights,exposure,rooftop:entries(rooftopActions, k=>count('arcade/rooftop/'+k))};
+      return {...summary,exposure,rooftop:entries(rooftopActions, k=>count('arcade/rooftop/'+k))};
     }
     // Page loads are independent of opt-in events and have no width or visitor ID.
     const guideViews = Object.fromEntries(guides.map(([,code]) =>

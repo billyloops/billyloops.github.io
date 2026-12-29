@@ -14,6 +14,14 @@ Open the [private dashboard](https://billyloops.com/play-the-news/dashboard/) an
 
 The public static files contain only the sign-in screen and rendering code. The Worker checks a dedicated high-entropy `NEWS_DASHBOARD_KEY` on each request to /games-report or the original /news-report. The report includes only aggregate game, lab, daily challenge and classroom counters. Select a title for daily detail or download all game rows at once. Game starts and finishes count once per opted-in browser, game and UTC day. The browser checks yesterday locally for a same-game return. Raw starts and views are separate and can include repeats. The dashboard never uses the wider `REPORT_TOKEN`. Provision a different random 32-byte key per environment through Wrangler secrets. Keep keys out of URLs, source files and logs. Rotate the secret to revoke future requests or remove it to disable the dashboard. No database migration is needed.
 
+### Family picks
+
+In **All games → Family picks**, the four counts measure individual recommendation cards. Shown requires half the card in view in a foreground tab or a direct activation. A click includes keyboard activation and opening in a new tab. The first matching game start and finish must be in the same tab within 30 minutes of the click. A different game start, another selection, clearing stats or withdrawing sharing cancels the handoff. Replays can show fresh cards but never earn multiple starts from the same click. These measures are separate from unique game player-days.
+
+Only opted-in game activity is eligible. Practice, archived rounds, forced coaching trials and weekly family voting are excluded. The fixed catalog supplies the source, host, destination and allowed game IDs. The browser holds the pending card in session storage with its screen group, UTC day, expiration and started game. No link parameter or player ID is used. Only a fixed action code crosses the wire. UTC rollover events are folded into the previous display day. Use the period and screen controls above the panel. The CSV lists daily rows with activity for that selection. Missing dates before launch have no recommendation coverage.
+
+Deploy the collector before the site. The authenticated games report uses the existing daily table and retention policy. The first UTC date is partial. No prior totals are reconstructed.
+
 ### Game views, starts and finishes
 
 **From view to finish** counts a game once per opted-in browser and UTC day. A visible launch card for a full mission, visible game controls, or the ready screen of an opened challenge counts as a view. A direct start in a visible tab also qualifies. Loading a page alone does not qualify. Timing, missing requests and blocked storage can affect totals. Archive practice in Play the News and old weekly quizzes are excluded.

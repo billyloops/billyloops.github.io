@@ -1,4 +1,4 @@
-import { setFamilyPick } from '../../assets/family-picks.js?v=1';
+import { setFamilyPick } from '../../assets/family-picks.js?v=pickstats1';
 import {initEngagement} from '../../assets/engagement.js?v=stats34';
 import { rounds, prompts, checkRemix, order } from './rounds.js?v=intro1';
 
