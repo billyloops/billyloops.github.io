@@ -316,11 +316,8 @@ header#top.el-nav {
   }
 }
 
-.el-nav-controls #cmdPill {
-  display: none;
-}
-
 #top.el-nav #cmdPill {
+  display: inline-flex;
   position: static;
   right: auto;
   bottom: auto;
@@ -338,12 +335,6 @@ header#top.el-nav {
   background: rgba(255, 255, 255, 0.11);
   border-color: rgba(255, 255, 255, 0.22);
   color: #ffffff;
-}
-
-@media (min-width: 520px) {
-  .el-nav-controls #cmdPill {
-    display: inline-flex;
-  }
 }
 
 .el-nav-label {
@@ -544,11 +535,16 @@ header#top.el-nav {
   .el-nav-controls #openSupportBtn, .el-nav-controls #soundToggle { width: 40px; padding: 0; }
   .el-nav-controls #openSupportBtn { font-size: 1rem; }
 }
-@media (min-width: 380px) and (max-width: 1000px) {
-  #top.el-nav #cmdPill { display: inline-flex; }
+@media (max-width: 639px) {
+  #top.el-nav #cmdPill { width: 44px; height: 44px; }
+}
+@media (max-width: 379px) {
+  .el-nav-inner { width: calc(100% - 12px); gap: 4px; }
+  .el-nav .el-wordmark { height: 14px; }
 }
 @media (max-width: 354px) {
   .el-nav .el-wordmark { height: 13px; }
+  .el-nav .el-nav-controls .games-jump { font-size: 12px; padding-inline: 4px; }
   .el-nav .el-nav-avatar { width: 24px; height: 24px; }
   .el-nav-controls .el-icon-btn { width: 38px; min-width: 38px; }
   .el-nav-controls { gap: 3px; }
@@ -3318,12 +3314,18 @@ html:has(.el-game :focus-visible) { scroll-behavior: auto; }
 @media (max-width: 420px) {
   .el-nav-controls .games-jump { padding-inline: 7px; }
 }
-@media (max-width: 364px), (min-width: 380px) and (max-width: 397px) { .el-brand .el-nav-avatar { display: none; } }
-@media (min-width: 640px) and (max-width: 793px) {
+@media (max-width: 379px) {
+  .el-nav-controls .games-jump { padding-inline: 5px; }
+}
+@media (max-width: 397px) { .el-brand .el-nav-avatar { display: none; } }
+@media (min-width: 640px) and (max-width: 793px), (min-width: 1180px) and (max-width: 1269px) {
   .el-nav-controls .el-nav-label, .el-nav-controls #openSupportBtn span:last-child { display: none; }
 }
+@media (min-width: 1180px) {
+  .el-nav-inner { width: min(1420px, calc(100% - 48px)); }
+}
 @media (min-width: 640px) and (max-width: 999px) { .el-brand .el-loop-pill { display: none; } }
-@media (min-width: 1180px) and (max-width: 1380px) { .el-brand .el-loop-pill { display: none; } }
+@media (min-width: 1180px) and (max-width: 1439px) { .el-brand .el-loop-pill { display: none; } }
 #featured-game { scroll-margin-top: 64px; grid-column: 1 / -1; min-width: 0; padding-top: 5px; }
 .games-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
 #featured-title {

@@ -57,7 +57,7 @@
     <link rel="icon" type="image/svg+xml" href="assets/loop-icon.svg" />
     <meta name="theme-color" content="#070910" />
     <link rel="preload" href="assets/fonts/fraunces-italic-subset.ttf?v=play1" as="font" type="font/ttf" crossorigin />
-    <link rel="modulepreload" href="assets/main.js?v=stats34" />
+    <link rel="modulepreload" href="assets/main.js?v=search1" />
     <link rel="modulepreload" href="assets/studio.js?v=studio3" />
     <link rel="modulepreload" href="assets/loop-art.js?v=cobalt1" />
     <link rel="modulepreload" href="assets/palm-loop.js?v=palm1" />
@@ -67,7 +67,7 @@
     <link rel="stylesheet" href="assets/base.css?v=prism-hoodie1" />
     <link rel="stylesheet" href="assets/studio.css?v=pocket-gesture1" />
     <link rel="stylesheet" href="assets/signal-archive.css" />
-    <link rel="stylesheet" href="assets/cmd-palette.css" />
+    <link rel="stylesheet" href="assets/cmd-palette.css?v=search1" />
     <link rel="stylesheet" href="assets/ai-pulse.css?v=edition1" />
     <link rel="stylesheet" href="assets/pulse-archive.css?v=edition1" />
     <link rel="stylesheet" href="assets/quick-labs.css?v=cobalt1" />
@@ -143,8 +143,8 @@
         <button
           class="tool shortcut"
           id="cmdPill"
-          aria-label="Open command palette"
-          title="Search commands (Ctrl or ⌘ K)"
+          aria-label="Search Billy Loops"
+          title="Search Billy Loops (Ctrl or ⌘ K)"
           aria-keyshortcuts="Meta+K Control+K /"
           aria-haspopup="dialog"
           aria-controls="cmdPalette"
@@ -417,7 +417,7 @@
         <a id="xDockLink" href="https://x.com/billyloopsdev" target="_blank" rel="noopener">@billyloopsdev</a
         ><a id="openMailLink" href="mailto:billy@billyloops.com">billy@billyloops.com</a
         ><a href="/family/">Meet the family</a>
-        <a href="/page-privacy/">Page privacy</a><button id="copyEmailBtn">Copy email</button><button id="command">Search commands</button>
+        <a href="/page-privacy/">Page privacy</a><button id="copyEmailBtn">Copy email</button><button id="command">Search Billy Loops</button>
       </div>
     </footer>
     <dialog id="mission" aria-labelledby="missionTitle">
@@ -475,7 +475,7 @@
       </div>
       <div class="navbox">
         <a href="#labs">Experiments</a><a href="#pulse">AI Pulse</a><button id="prefSignal">Current Signal</button><button id="prefBounce">Hidden bounce</button
-        ><button id="prefBook">My notebook</button><button id="prefStats">Play stats &amp; privacy</button><button id="prefSearch">Search commands</button>
+        ><button id="prefBook">My notebook</button><button id="prefStats">Play stats &amp; privacy</button><button id="prefSearch">Search Billy Loops</button>
       </div>
       <label class="menuLine">Music <small>Pocket Mix · 116 BPM</small><input type="checkbox" id="music" /></label>
       <label class="menuLine">Sound effects<input type="checkbox" id="effects" /></label>
@@ -1129,8 +1129,8 @@
 
     <dialog id="cmdPalette" class="cmd-palette" aria-labelledby="cmdTitle">
       <header class="cmd-head">
-        <h2 id="cmdTitle">Command palette</h2>
-        <button id="cmdClose" type="button" aria-label="Close command palette">Close</button>
+        <h2 id="cmdTitle">Search Billy Loops</h2>
+        <button id="cmdClose" type="button" aria-label="Close search">Close</button>
       </header>
       <div id="cmdBrowse">
         <label class="cmd-search-wrap">
@@ -1138,17 +1138,27 @@
           <input
             id="cmdSearch"
             role="combobox"
-            aria-label="Search commands"
+            aria-label="Search games, characters, lessons and commands"
             aria-autocomplete="list"
             aria-expanded="true"
             aria-controls="cmdList"
-            placeholder="Search commands…"
+            type="search"
+            enterkeyhint="go"
+            maxlength="100"
+            placeholder="Games, names, lessons…"
             autocomplete="off"
             spellcheck="false"
           />
         </label>
-        <div id="cmdList" role="listbox" aria-label="Commands"></div>
-        <p id="cmdEmpty" role="status" hidden>No matching commands.</p>
+        <div id="cmdSuggestions" role="group" aria-label="Suggested searches">
+          <button type="button">Scams</button>
+          <button type="button">Worksheets</button>
+          <button type="button">Kaia</button>
+          <button type="button">Lumi</button>
+        </div>
+        <div id="cmdMatches" role="status" aria-atomic="true"></div>
+        <div id="cmdList" role="listbox" aria-label="Search results"></div>
+        <p id="cmdEmpty" hidden>Try a shorter phrase or <a href="/teachers/ai-games-and-worksheets/">browse games and worksheets by topic</a>.</p>
       </div>
       <div id="cmdInspector" hidden>
         <div class="cmd-inspector-bar">
@@ -1164,6 +1174,6 @@
     </dialog>
 
     <div id="toast" role="status" aria-live="polite" class="toast"></div>
-    <script type="module" src="assets/main.js?v=stats34"></script>
+    <script type="module" src="assets/main.js?v=search1"></script>
   </body>
 </html>
