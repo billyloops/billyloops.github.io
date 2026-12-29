@@ -1,12 +1,17 @@
 // The card never includes private URLs, names, IDs or device history.
-import {fire} from '../assets/news-lab-metrics.js'
-import {read} from './progress.mjs'
+import {fire} from '../assets/news-lab-metrics.js?v=newslab3'
+import {read} from './progress.mjs?v=newslab3'
 
 const badges = {
-  1: {lines:['Budget','Boss'], tone:'#ffd14c', high:'#ffffbe', low:'#e97412',
+  1: {lines:['Budget','Boss'], tone:'#ffd14c', high:'#ffffbe', low:'#e97412',art:'ep1',
+    icon:'M34 -32C-15 -71 -76 -6 -3 0C70 6 15 69 -34 32M0 -63V63',
     result:'I fed four friends and saved at least $5.'},
-  2: {lines:['Deepfake','Detective'], tone:'#50f5f0', high:'#ecffff', low:'#1674ed',
-    result:'I found all three clues and solved the case.'}
+  2: {lines:['Deepfake','Detective'], tone:'#50f5f0', high:'#ecffff', low:'#1674ed',art:'ep2',
+    icon:'M26 26L58 58M-35 -9V2M-19 -26V17M-3 -34V25M13 -17V6M33 -10A43 43 0 1 1 -53 -10A43 43 0 1 1 33 -10',
+    result:'I found all three clues and solved the case.'},
+  3: {lines:['Agent','Guardian'],tone:'#ff986e',high:'#fff3d6',low:'#e74562',art:'agent',
+    icon:'M0 -58Q24 -42 51 -37V-8Q51 34 0 62Q-51 34 -51 -8V-37Q-24 -42 0 -58ZM-24 0L-7 18L25 -16',
+    result:'I kept the trip on budget and required approval.'}
 }
 
 function poster(n, art) {
@@ -24,7 +29,8 @@ function poster(n, art) {
   const navy='#050d20'
   g.fillStyle=navy
   g.fillRect(0,0,1080,1350)
-  g.drawImage(art,0,111,1080,673)
+  const cropHeight=art.naturalWidth*673/1080
+  g.drawImage(art,0,(art.naturalHeight-cropHeight)/2,art.naturalWidth,cropHeight,0,111,1080,673)
   g.fillStyle=gradient(g.createLinearGradient(0,480,0,785),[0,'#050d2000'],[.5,'#050d2059'],[1,navy])
   g.fillRect(0,480,1080,306)
   g.fillStyle=gradient(g.createRadialGradient(540,750,0,540,750,720),[0,tone+'5a'],[.6,low+'1f'],[1,'#050d2000'])
@@ -72,9 +78,7 @@ function poster(n, art) {
   g.lineCap=g.lineJoin='round'
   g.lineWidth=n===1?14:11
   g.strokeStyle=metal
-  g.stroke(new Path2D(n===1?
-    'M34 -32C-15 -71 -76 -6 -3 0C70 6 15 69 -34 32M0 -63V63':
-    'M26 26L58 58M-35 -9V2M-19 -26V17M-3 -34V25M13 -17V6M33 -10A43 43 0 1 1 -53 -10A43 43 0 1 1 33 -10'))
+  g.stroke(new Path2D(badges[n].icon))
   g.restore()
   g.textAlign='center'
   g.fillStyle=tone+'90'
@@ -94,7 +98,7 @@ function poster(n, art) {
 
 async function render(n) {
   const art=new Image()
-  art.src=new URL('./art/ep'+n+'.webp',import.meta.url).href
+  art.src=new URL('./art/'+badges[n].art+'.webp',import.meta.url).href
   await Promise.all([art.decode(),document.fonts.load('italic 700 143px Display'),document.fonts.load('700 43px Inter')])
   const canvas=poster(n,art)
   const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'))
@@ -118,7 +122,7 @@ const view=`
   button:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:2px}
   header button{flex:0 0 44px;border-radius:100%;min-height:44px;font-size:25px}
   nav{margin-top:9px}
-  nav button{font-size:14px;line-height:1.2}
+  nav button{min-width:0;overflow-wrap:anywhere;font-size:clamp(12px,3.5vw,14px);line-height:1.2}
   nav button[aria-pressed=true]{color:var(--tone);border-color:var(--tone)}
   section button{background:var(--tone);color:var(--ink);border:0}
   img{display:block;width:auto;max-width:100%;height:auto;max-height:max(200px,calc(94dvh - 245px));margin:13px auto;border-radius:14px;box-shadow:0 8px 22px #0004}
@@ -128,7 +132,7 @@ const view=`
 </style>
 <dialog aria-labelledby="cardTitle">
   <header><h2 id="cardTitle">My badge card</h2><button aria-label="Close badge card" autofocus>×</button></header>
-  <nav aria-label="Earned badges"><button>Budget Boss</button><button>Deepfake Detective</button></nav>
+  <nav aria-label="Earned badges">${Object.values(badges).map(b=>'<button>'+b.lines.join(' ')+'</button>').join('')}</nav>
   <img hidden>
   <p id="plain" hidden></p>
   <section><a hidden>Save image</a><button disabled>Share card</button></section>
@@ -137,7 +141,7 @@ const view=`
 
 let opened=false
 export async function openCard(n) {
-  if(opened||![1,2].includes(n)||!read(n).done)return
+  if(opened||!Number.isInteger(n)||!badges[n]||!read(n).done)return
   const host=document.createElement('div')
   const root=host.attachShadow({mode:'open'})
   root.innerHTML=view
@@ -165,8 +169,11 @@ export async function openCard(n) {
   document.body.append(host)
   dialog.showModal()
   opened=true
-  el('nav').hidden=!(read(1).done&&read(2).done)
-  tabs.forEach((tab,i)=>tab.onclick=()=>select(i+1))
+  tabs.forEach((tab,i)=>{
+    tab.hidden=!read(i+1).done
+    tab.onclick=()=>select(i+1)
+  })
+  el('nav').hidden=tabs.filter(tab=>!tab.hidden).length<2
   async function select(ep){
     if(!read(ep).done)return
     const token=++revision

@@ -35,6 +35,32 @@ assert.equal(store.finish(1,1).active,true)
 assert.equal(store.finish(1,2).earnedAt,firstWin.earnedAt)
 assert.equal(store.read(1).finishes,2)
 assert.equal(store.finish(2).done,true)
+const legacyKeys=['billy.newslab.v1.1','billy.newslab.v1.2']
+const oldBadges=legacyKeys.map(key=>localStorage.getItem(key))
+const thirdCase={step:'limits',budget:2000,ask:true,up:false}
+const attempt=store.begin(3).starts
+store.save(3,thirdCase,'Set the limits',attempt)
+assert.deepEqual(back.read(3).checkpoint,thirdCase)
+assert.equal(back.read(3).bestScore,0)
+const firstAgentWin=back.finish(3,attempt,90)
+assert.equal(firstAgentWin.bestScore,90)
+assert.equal(store.read(3).done,true)
+assert.equal(store.read(3).checkpoint,null)
+assert.deepEqual(store.finish(3,attempt,100),firstAgentWin)
+const next=store.begin(3)
+assert.equal(next.replays,1)
+assert.equal(next.bestScore,90)
+assert.equal(back.finish(3,attempt,100).active,true)
+assert.equal(back.finish(3,next.starts,100).bestScore,100)
+assert.equal(store.finish(3,store.begin(3).starts,90).bestScore,100)
+assert.equal(store.read(3).earnedAt,firstAgentWin.earnedAt)
+assert.deepEqual(legacyKeys.map(key=>localStorage.getItem(key)),oldBadges)
+assert.ok(existsSync('ai-news-lab/art/agent.webp'))
+for(const bad of [101,-1,0.5,'100',null,{},true]){
+ localStorage.setItem('billy.newslab.v1.3',JSON.stringify({...firstAgentWin,bestScore:bad}))
+ assert.equal(back.read(3).bestScore,0)
+ assert.equal(back.finish(3,back.begin(3).starts,bad).bestScore,0)
+}
 localStorage.setItem('billy.newslab.v1.2','{')
 assert.equal(store.read(2).starts,0)
 globalThis.localStorage={setItem(){throw Error('blocked')}}
@@ -42,13 +68,16 @@ globalThis.sessionStorage=fake()
 const tab=await import('../ai-news-lab/progress.mjs?tab')
 assert.equal(tab.mode,'sessionStorage')
 tab.begin(1);tab.save(1,partial,'purchase')
+tab.finish(3,tab.begin(3).starts,100)
 const tab2=await import('../ai-news-lab/progress.mjs?tabagain')
 assert.deepEqual(tab2.read(1).checkpoint,partial)
+assert.equal(tab2.read(3).bestScore,100)
 delete globalThis.sessionStorage
 const memory=await import('../ai-news-lab/progress.mjs?memory')
 assert.equal(memory.mode,'memory')
 memory.begin(2);assert.equal(memory.finish(2).finishes,1)
-for(const path of ['ai-news-lab/','ai-news-lab/challenge/','ai-news-lab/detective/']){
+assert.equal(memory.finish(3,memory.begin(3).starts,90).bestScore,90)
+for(const path of ['ai-news-lab/','ai-news-lab/challenge/','ai-news-lab/detective/','ai-news-lab/agent/']){
  const html=load(path+'index.html','utf8')
  assert.match(html,/rel="canonical"/)
  for(const [,url] of html.matchAll(/(?:src|srcset|href)="([^"#]+)"/g)){
@@ -60,4 +89,4 @@ for(const path of ['ai-news-lab/','ai-news-lab/challenge/','ai-news-lab/detectiv
 }
 assert.ok(load('ai-news-lab/challenge/play.js','utf8').includes('../detective/'))
 assert.ok(load('ai-news-lab/detective/game.js','utf8').includes('../challenge/'))
-console.log('Checkpoint recovery, two badges, stale attempts, replay, return visits, storage fallbacks and internal links passed.')
+console.log('Checkpoint recovery, three badges, scores, stale attempts, replay, return visits, storage fallbacks and internal links passed.')

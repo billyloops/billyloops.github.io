@@ -1,7 +1,7 @@
 import {guides} from '../../assets/page-counts.js?v=2';
 import { percent, summary } from './metrics.js';
-import { series } from './games.js?v=games34';
-import { dailyGames, layouts, checks, resources } from '../../assets/engagement-schema.js?v=games34';
+import { series } from './games.js?v=newslab3';
+import { agentScores, dailyGames, layouts, checks, resources } from '../../assets/engagement-schema.js?v=newslab3';
 
 export const formats = {all:'All screens',compact:'Compact',wide:'Wide'};
 export const materials = {
@@ -26,6 +26,20 @@ export function validInsights(days, validateGames, updated) {
 }
 
 const sum = (rows, get) => rows.reduce((n,row)=>n+get(row),0);
+// Deliberately separate event totals from deduplicated player-days.
+export function labTotals(days,id) {
+  if (!['labmoney','labdetective','labagent'].includes(id)) return null;
+  const keys=['home','start','finish','replay','resume','download'];
+  if(id==='labagent')keys.push('run','retry',...agentScores);
+  if (!days.length || !days.every(d=>keys.every(k=>count(d.newslab?.[id]?.[k])))) return null;
+  const totals=Object.fromEntries(keys.map(k=>[k,sum(days,d=>d.newslab[id][k])]));
+  if (id==='labagent') {
+    totals.samples=agentScores.reduce((n,k)=>n+totals[k],0);
+    totals.average=totals.samples ? Math.round(agentScores.reduce((n,k,i)=>n+5*i*totals[k],0)/totals.samples*10)/10 : null;
+  }
+  return totals;
+}
+
 export function unfinished(plays, finishes) {
   const open = finishes <= plays ? plays-finishes : null;
   return {open, rate:open === null ? null : percent(open,plays)};

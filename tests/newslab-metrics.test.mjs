@@ -5,6 +5,7 @@ import {readFileSync as read} from 'node:fs'
 import worker from '../analytics/worker.mjs'
 import {gamesReport} from '../analytics/games-report.mjs'
 import {paths, countPage} from '../assets/page-counts.js'
+import {labTotals} from '../play-the-news/dashboard/insights.js'
 import {games, newsLabActions, encode} from '../assets/engagement-schema.js'
 
 const iso='2027-01-04', dayMillis=86400000
@@ -63,6 +64,40 @@ try {
     await countPage(env)
   }
   assert.deepEqual([sent.length,pages.length,seen.length],[0,0,0])
+  const tab=new Map(), localOrigin='https://localhost'
+  env.sessionStorage={getItem:k=>tab.get(k)??null,setItem:(k,v)=>tab.set(k,v)}
+  Object.assign(env.location,{origin:localOrigin,search:''})
+  // Simulate all five private routes with copied consent, including the
+  // independent homepage activity tracker. A preview has no collector.
+  const {counter}=await import('../assets/engagement.js?test=preview')
+  saved.set('billyloops.agent.score.preference.v1',endpoint)
+  for(const pathname of ['/','/ai-news-lab/','/ai-news-lab/challenge/','/ai-news-lab/detective/','/ai-news-lab/agent/']){
+    env.location.pathname=pathname
+    const stats=counter(env)
+    assert.equal(stats.snapshot().collector,'')
+    stats.track('page','home')
+    stats.agentScore(100)
+    await countPage(env)
+    const p=await fresh('route='+pathname)
+    await p.watch(3,{})
+    await p.fire(3,'home')
+  }
+  saved.delete('billyloops.agent.score.preference.v1')
+  const preview=await fresh('private-review')
+  for(const action of ['start','run','retry','finish','replay','unknown'])await preview.fire(3,action)
+  await preview.score(3,40)
+  await preview.score(3,95)
+  await preview.score(3,36)
+  await preview.fire(1,'start')
+  await preview.fire(2,'start')
+  await countPage(env)
+  env.navigator={globalPrivacyControl:true}
+  await preview.fire(3,'start')
+  env.navigator={}
+  assert.deepEqual(JSON.parse(tab.get('billy.newslab.preview.counts.v3')),{
+    1:{start:1},2:{start:1},3:{start:1,run:1,retry:1,finish:1,replay:1,scores:2,total:135},
+  })
+  assert.deepEqual([sent.length,pages.length,seen.length],[0,0,0])
   Object.assign(env.location,{origin,search:''})
   const a=await fresh('initial')
   for(const value of [null,'','off','invalid']) {
@@ -76,19 +111,19 @@ try {
     await a.fire(2,'start');await a.fire(1,'share');await countPage(env)
   }
   env.navigator={}
-  for(const pair of [[0,'start'],[1,'unknown'],[3,'open'],['1','start'],[2,'download/extra']])await a.fire(...pair)
+  for(const pair of [[0,'start'],[1,'unknown'],[4,'open'],['1','start'],[2,'download/extra']])await a.fire(...pair)
   assert.equal(sent.length,0)
   assert.equal(pages.length,0)
   assert.equal(encode('compact','newslab','hub','start'),null)
   assert.equal(encode('compact','newslab','labmoney','free text'),null)
   assert.match(games.labmoney,/Challenge/)
   assert.match(games.labdetective,/Detective/)
-  for(const [slug,id] of [['','newslab'],['challenge/','labmoney'],['detective/','labdetective']]) {
+  for(const [slug,id] of [['','newslab'],['challenge/','labmoney'],['detective/','labdetective'],['agent/','labagent']]) {
     env.location.pathname='/ai-news-lab/'+slug
     assert.equal(paths.get(env.location.pathname),id)
     await countPage(env)
   }
-  assert.deepEqual(pages,['newslab/direct','labmoney/direct','labdetective/direct'])
+  assert.deepEqual(pages,['newslab/direct','labmoney/direct','labdetective/direct','labagent/direct'])
   await a.fire(0,'home');await a.fire(0,'open')
   await a.watch(1,{card:'money'});await a.watch(1,{card:'money again'})
   await a.fire(1,'start')
@@ -117,6 +152,20 @@ try {
     }
     return sent.length
   }
+  const scorePref='billyloops.agent.score.preference.v1'
+  await a.watch(3,{card:'agent'})
+  for(const action of ['home','open','start','run','stop','revise','retry','run','card','share','download'])await a.fire(3,action)
+  await a.fire(3,'finish',today)
+  const beforeScores=sent.length
+  await a.score(3,100)
+  await a.fire(3,'scoreu')
+  await a.fire(3,'approve')
+  assert.equal(sent.length,beforeScores)
+  saved.set(scorePref,endpoint)
+  for(const pair of [[3,54],[3,-5],[3,105],[1,100],[3,'75'],[3,80],[3,100]])await a.score(...pair)
+  saved.delete(scorePref)
+  await a.score(3,15)
+  assert.deepEqual(codes().slice(beforeScores),['compact/newslab/labagent/scoreq','compact/newslab/labagent/scoreu'])
   let index=await run(0,iso)
   now-=dayMillis
   env.innerWidth=1240
@@ -130,12 +179,24 @@ try {
   await c.fire(2,'start')
   assert.equal(n('wide/games/labdetective/return'),1)
   await run(index,iso)
-  assert.equal(await collect('compact/newslab/labdetective/arbitrary'),400)
+  for(const bad of ['labagent/approve','labagent/scorev','labmoney/scorea','labdetective/arbitrary'])
+    assert.equal(await collect('compact/newslab/'+bad),400)
   assert.equal(await collect('compact/newslab/hub/open',{'Sec-GPC':'1'}),403)
   assert.equal(await collect('compact/newslab/hub/open',{Origin:'https://private.example'}),403)
   const {days}=await gamesReport(adapter)
   const [d,y]=days
   assert.equal(d.day,iso)
+  assert.equal(d.games.labagent.players,1)
+  assert.equal(d.games.labagent.finishes,1)
+  assert.equal(d.exposure.labagent.finishes,1)
+  const aggregate=labTotals([d,y],'labagent')
+  assert.equal(aggregate.run,2)
+  assert.equal(aggregate.retry,1)
+  assert.equal(aggregate.samples,2)
+  assert.equal(aggregate.average,90)
+  assert.equal(labTotals([d.widths.wide],'labagent').average,null)
+  assert.equal(labTotals([d.widths.compact],'labagent').average,90)
+  assert.equal(labTotals([d,{}],'labagent'),null)
   assert.equal(d.games.labmoney.players,1)
   assert.equal(d.games.labmoney.finishes,1)
   assert.equal(d.newslab.labmoney.start,2)

@@ -65,6 +65,7 @@ class PublicPageTests(unittest.TestCase):
                        "missions/vector-compass", "missions/forger-vs-detective", "pulse",
                        "games/alignment-protocol", "prompt-xray", "games/echo-tide", "arena", "passport", "passport/lumi", "passport/vega", "reasoning-tree", "games/latent-odyssey", "vision-lab", "red-team", "games/diffusion-forge", "compute-lab", "games/world-pulse", "party-prompt", "lora-studio", "showcase", "games/moe-router", "voice-lab", "rlhf-studio", "games/attention-galaxy", "energy-lab", "mcp-arcade", "games/robo-kitchen", "protein-lab", "context-lab"]
         directories.extend(["ai-news-lab", "ai-news-lab/challenge", "ai-news-lab/detective"])
+        directories.append("ai-news-lab/agent")
         directories.append("briefing/archive")
         directories.extend(sorted((p.parent.relative_to(ROOT).as_posix()
                                    for p in (ROOT / "briefing/archive").glob("*/edition.json")), reverse=True))

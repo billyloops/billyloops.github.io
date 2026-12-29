@@ -1,8 +1,8 @@
 import {renderPicks} from './picks.js';
 import {summary} from './metrics.js';
-import {checkPublishedGames} from '../../assets/game-coverage.js?v=newslab1';
-import {games, labs, series, compare, validGames, gamesCSV, gameFlow} from './games.js?v=newslab1';
-import {validInsights,widths,formats,unfinished,screenComparison,clicks,materials,recentReturns,funnel,rankGuides} from './insights.js?v=newslab1';
+import {checkPublishedGames} from '../../assets/game-coverage.js?v=newslab3';
+import {games, labs, series, compare, validGames, gamesCSV, gameFlow} from './games.js?v=newslab3';
+import {labTotals,validInsights,widths,formats,unfinished,screenComparison,clicks,materials,recentReturns,funnel,rankGuides} from './insights.js?v=newslab3';
 
 const endpoint = 'https://billyloops-counts.billy-loops.workers.dev/games-report';
 const by = id => document.getElementById(id);
@@ -162,6 +162,25 @@ function insights(game) {
     bars.append(item);
   }
   screens.append(bars);
+  if (['all','labmoney','labdetective','labagent'].includes(game)) {
+    const lab = panel('newsLab','AI News Lab','Opted-in episode actions, including repeat attempts. A replay also counts as a start. Wins can occur after the start date.');
+    for (const id of (game==='all'?['labmoney','labdetective','labagent']:[game])) {
+      const totals=labTotals(rows,id);
+      lab.append(node('h3',games[id].split(' · ').at(-1)));
+      if(!totals){lab.append(node('p','No coverage for this selection.'));continue;}
+      const group=node('div','');
+      group.className='figures';
+      metric(group,'Starts',number(totals.start),number(totals.home)+' homepage taps');
+      metric(group,'Wins',number(totals.finish),number(totals.download)+' save requests');
+      metric(group,'Replays',number(totals.replay),number(totals.resume)+' resumes');
+      lab.append(group);
+      if(id==='labagent'){
+        lab.append(node('p',number(totals.run)+' simulations · '+number(totals.retry)+' retries · '+
+          (totals.samples ? 'Mean safety score '+number(totals.average)+'/100 from '+number(totals.samples)+' shared results.' : 'No shared scores.')));
+        lab.append(node('small','Scores require a separate opt-in and include retries and stopped simulations. Only dates after each episode launched have coverage.'));
+      }
+    }
+  }
   // Keep the ranking and chart near the top. Other panels follow the comparison.
   if (game !== 'all') return;
   const daily = panel('learning','Daily challenges','From a playable view to an answer and an optional evidence check. Practice is excluded.');

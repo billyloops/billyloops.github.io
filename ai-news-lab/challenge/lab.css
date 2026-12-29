@@ -177,6 +177,9 @@ nav.privacy{text-align:center}
 a.privacy{display:inline-flex;align-items:center;min-height:44px;font-size:13px;color:#aaceed}
 button.badge-card{align-items:center;color:#ffda69;font-size:16px;font-weight:700;margin:8px auto 0;min-height:46px;padding-inline:14px}
 button.badge-card svg{width:19px;height:19px}
+.routes{flex-wrap:wrap}
+.routes a:not(:first-child){flex:1 1 180px;flex-direction:column;gap:3px;text-align:center}
+@media(max-width:580px){.routes a:first-child{width:100%}.routes a:not(:first-child){flex:1 1 100px;font-size:14px}}
 
 .last-run{margin-top:12px;padding-top:10px;border-top:1px dashed #48617b;color:#cad7e9;font-size:.91rem;line-height:1.5}
 .cap-test{margin-top:10px;background:#10243b;border-radius:15px;color:#cddcef;padding:0 16px;line-height:1.42}

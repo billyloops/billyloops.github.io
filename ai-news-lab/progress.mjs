@@ -1,6 +1,6 @@
-import {fire} from '../assets/news-lab-metrics.js'
-// All three pages share one origin. Separate keys avoid overwriting the other
-// episode when switching tabs. The counter receives only fixed event codes.
+import {fire} from '../assets/news-lab-metrics.js?v=newslab3'
+// Keep the original per-episode keys so previously earned badges survive
+// adding episodes. The counter receives only fixed event codes.
 const prefix = 'billy.newslab.v1.'
 let storage
 export let mode = 'memory'
@@ -30,12 +30,14 @@ function put(id,obj) {
   return obj
 }
 const count=v=>Number.isSafeInteger(v)&&v>0?v:0
+const validScore=v=>Number.isInteger(v)&&v>=0&&v<=100?v:0
 const string=v=>typeof v==='string'?v.slice(0,80):''
 export function read(n) {
   const data=get(n)
   const starts=count(data.starts),finishes=Math.min(starts,count(data.finishes))
   const active=starts>finishes && data.active===true
   return {starts,finishes,active,startDay:count(data.startDay),done:finishes>0,earnedAt:count(data.earnedAt),
+    ...(n===3?{bestScore:finishes?validScore(data.bestScore):0}:{}),
     replays:Math.min(starts,count(data.replays)),updatedAt:count(data.updatedAt),
     checkpoint:active&&data.checkpoint&&typeof data.checkpoint==='object'?data.checkpoint:null,
     label:active?string(data.label):''}
@@ -52,10 +54,11 @@ export function save(n,checkpoint,label,attempt) {
   if(!d.active||(attempt!=null&&attempt!==d.starts))return d
   return put(n,{...d,checkpoint,label:string(label),updatedAt:Date.now()})
 }
-export function finish(n,attempt) {
+export function finish(n,attempt,score) {
   const d=read(n)
   if(!d.active||(attempt!=null&&attempt!==d.starts))return d
   const now=Date.now()
+  if(n===3)d.bestScore=Math.max(d.bestScore,validScore(score))
   fire(n,'finish',d.startDay)
   return put(n,{...d,active:false,done:true,finishes:d.finishes+1,
     checkpoint:null,label:'',earnedAt:d.earnedAt||now,updatedAt:now})
