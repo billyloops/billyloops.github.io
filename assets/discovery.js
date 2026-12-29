@@ -12,9 +12,10 @@ const aliases = new Map([
   ['plans','plan'], ['resources','resource'], ['students','student'], ['characters','character'],
   ['apps','app'], ['videos','video'], ['references','reference'], ['sources','source'],
   ['ringers','ringer'], ['challenges','challenge'], ['labs','lab'], ['missions','mission'],
-  ['robots','robot'],
+  ['robots','robot'], ['beginners','beginner'], ['models','model'], ['chats','chat'],
+  ['players','player'], ['two','2'], ['tools','tool'], ['agents','agent'], ['updates','update'],
 ]);
-const skip = new Set(['a','an','the','for','and','to','in','on','of','with','how','do','i','is','can','find']);
+const skip = new Set(['a','an','the','for','and','to','in','on','of','with','how','do','i','is','can','find','my']);
 function tokens(value) {
   const words = value.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'')
     .replace(/\bartificial intelligence\b/g,'ai').replace(/\bwork[ -]sheets?\b/g,'worksheet')
@@ -46,7 +47,13 @@ const shortcuts = new Map([
   ['robot','/family/mission/'],
   ['character','/family/'], ['lesson plan','/teachers/'], ['ai lesson','/teachers/'],
   ['printable worksheet','/teachers/student-pack.pdf'], ['teacher resource','/teachers/'],
-  ['ai','/games/'], ['play','/games/'], ['prompt','/games/fix-the-prompt/']
+  ['ai','/games/'], ['play','/games/'], ['prompt','/games/fix-the-prompt/'],
+  ['fix prompt','/games/fix-the-prompt/'], ['better prompt','/games/fix-the-prompt/'],
+  ['ai news','/briefing/'], ['what changed','/briefing/'], ['builder pulse','/pulse/'],
+  ['latest model','/#frontier-models'], ['compare model','/arena/'], ['long chat','/context-lab/'],
+  ['context window','/context-lab/'], ['2 player','/game-night/weekly/'],
+  ['ai beginner','/labs/how-llms-think/'], ['what ai','/labs/how-llms-think/'],
+  ['does ai work','/labs/how-llms-think/'], ['ai tool','/agent-lab/'], ['agent','/agent-lab/']
 ]);
 
 function indexItem(item) {
