@@ -80,3 +80,52 @@
   .cmd-inspector-bar { gap: 6px; padding-inline: 9px; }
   #cmdPath { font-size: 10px; }
 }
+
+/* Search opens on demand. Keep the results scrollable above a phone keyboard. */
+#top.studio #cmdPill {display:inline-flex;align-items:center;width:44px;height:44px;padding:0}
+@media(max-width:490px) {
+  #top.studio .tools .tone {width:44px}
+  #top.studio .tone span:last-child {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+#cmdPalette {max-height:min(665px,78dvh,calc(var(--search-height,100dvh) - 10dvh))}
+#cmdPalette .cmd-head h2 {font-size:18px;font-weight:680}
+#cmdPalette .cmd-search-wrap {flex:none}
+#cmdPalette #cmdSearch {appearance:none;min-height:44px}
+#cmdSearch::-webkit-search-cancel-button {cursor:pointer;width:20px;height:20px}
+#cmdSuggestions {display:flex;flex:none;gap:6px;margin:6px 14px 0}
+#cmdSuggestions button {
+  min-height:44px;flex:auto;padding:4px 8px;border:1px solid #37495e;border-radius:12px;
+  background:#182536;color:#d8eaff;font:600 13px/1.25 Inter,sans-serif;touch-action:manipulation;
+}
+#cmdSuggestions button:hover {border-color:#92b8eb;background:#20314b}
+#cmdMatches:not(.cmd-note) {position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+#cmdMatches.cmd-note {padding:10px 16px 0;font-size:14px;color:#98efd7;overflow-wrap:anywhere}
+#cmdEmpty {color:#d4dfef;padding-top:5px;line-height:1.55}
+#cmdEmpty a {color:#a3dfff;text-decoration:underline;text-underline-offset:3px}
+#cmdList {min-height:0}
+#cmdList:empty {padding:0}
+#cmdList .cmd-group-label {font-size:11px;padding-block:14px 6px;color:#b4c2d7}
+#cmdList .cmd-option {
+  display:flex;min-height:52px;font-size:14px;font-weight:550;line-height:1.35;gap:12px;
+  padding:9px 11px;text-decoration:none;touch-action:manipulation;overflow-wrap:anywhere;
+}
+#cmdList .face {width:28px}
+#cmdList .cmd-glyph {color:#a8d6fc;background:#1a2c41;border-radius:50%;width:28px;height:28px;font-size:14px}
+#cmdList .cmd-kind {flex:none;color:#b1c6db;font:550 12px/1.4 Inter,sans-serif}
+#cmdList .cmd-option[aria-selected=true] {background:#1a3048;border-color:#41688c;box-shadow:inset 3px 0 #83dccd}
+#cmdList [aria-selected=true] .cmd-kind {color:#8debd8}
+@media(max-width:650px),(max-height:560px) {
+  #cmdPalette {max-height:calc(var(--search-height,100dvh) - 24px);margin-top:max(8px,env(safe-area-inset-top))}
+  #cmdPalette .cmd-head {padding-block:5px}
+  #cmdList .cmd-option {gap:10px;padding-inline:8px}
+  #cmdList .cmd-kind {font-size:11px}
+  #cmdSuggestions {gap:4px}
+  #cmdSuggestions button {font-size:12px;padding-inline:6px}
+  #cmdPalette .cmd-foot:has(#cmdStatus:empty) {display:none}
+}
+@media(max-width:365px) {
+  #cmdPalette {width:calc(100vw - 14px)}
+  #cmdSuggestions {margin-inline:8px}
+  #cmdSuggestions button {padding-inline:4px}
+  #cmdList .cmd-option {font-size:13px}
+}
