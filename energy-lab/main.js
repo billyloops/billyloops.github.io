@@ -1,3 +1,4 @@
+import { comparison } from '../assets/lab-comparison.js?v=1';
 /**
  * AI Economics & Token Energy Lab — Interactive Controller (`energy-lab/main.js`)
  */
@@ -14,6 +15,7 @@ import {
 } from './energy-engine.js';
 
 const DEPTH_KEY = 'billyloops.depth.v1';
+const compare = comparison('compareResult', "Change the task but keep the number of requests. How far apart are these daily estimates?");
 const $ = (id) => document.getElementById(id);
 
 const params = new URLSearchParams(window.location.search);
@@ -155,6 +157,12 @@ function renderFootprintModule() {
   $('statDailyWater').textContent = `${fp.dailyWaterMl} mL`;
   $('statMonthlyUsd').textContent = `$${fp.monthlyApiUsd.toFixed(2)}`;
 
+  compare({
+    Task: fp.workload.title,
+    Requests: fp.dailyRuns,
+    Energy: fp.dailyWh + ' Wh',
+    Water: fp.dailyWaterMl + ' mL'
+  });
   const badge = $('footprintTierBadge');
   badge.textContent = fp.scaleTier.label;
   badge.className = `en-badge ${fp.scaleTier.cls}`;
@@ -376,7 +384,7 @@ function renderJevonsModule() {
   $('statTotalEnergy').textContent = `${jev.totalEnergyMultiplier}×`;
 
   const badge = $('jevonsBadge');
-  badge.textContent = jev.jevonsTriggered ? '🔥 Jevons Paradox Active' : '🌱 Net Energy Savings';
+  badge.textContent = jev.totalEnergyMultiplier === 1 ? 'Same total energy' : jev.jevonsTriggered ? '🔥 Jevons Paradox Active' : '🌱 Net Energy Savings';
   badge.className = 'en-badge ' + (jev.jevonsTriggered ? 'is-warn' : 'is-good');
 
   const box = $('jevonsNarrative');

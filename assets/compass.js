@@ -26,7 +26,7 @@ export function mount(root,api){
       '<div data-math class="wa-sub" hidden>'+knob('weight','Place weight',.25,4,1,.25)+'<small data-vectors></small></div>'
   });
   const c=q('canvas').getContext('2d'),nodes=[...root.querySelectorAll('[data-word]')];
-  let snap=false,xray=false,mode,won=false,history=[],target=Math.floor(Math.random()*12),pi=0,chain=0,weight=1,hint=false;
+  let snap=false,xray=false,mode,won=false,history=[],target=Math.floor(Math.random()*12),pi=0,chain=0,weight=1,hint=0;
   const puzzle=()=>puzzles[pi],last=()=>history.at(-1);
   const score=i=>cosine(words[i].vec,words[target].vec,weight);
   function draw(){
@@ -74,7 +74,8 @@ export function mount(root,api){
     q('[data-trail]').textContent=snap?[a,b,d,target].map((i,k)=>k<chain?name(i):'○').join(' → '):history.slice(-3).map(i=>name(i)+' '+pc(score(i))).join(' · ')||'Cold 0%  →  Match 100%';
     q('[data-hud]').textContent=won?'Found '+name(target):snap?'Tap '+(chain<3?name(puzzle()[chain]):'the answer'):history.length?(n?'Warm · ':'Cold · ')+pc(n):'Find the secret word';
     q('[data-moves]').textContent=history.length+' taps';
-    el('new').textContent=snap?'Next puzzle':'New hunt';el('save').disabled=!won;el('hint').disabled=won;
+    el('new').textContent=snap?'Next puzzle':'New hunt';el('save').disabled=!won;el('hint').disabled=won||hint===(snap?1:2);
+    el('hint').textContent=hint&&!snap?'First letter':'Clue';
     el('weight').parentElement.hidden=snap;
     const format=i=>name(i)+' ['+words[i].vec.join(' ')+']';
     q('[data-vectors]').textContent=snap?[a,b,d,...(won?[target]:[])].map(format).join(' · '):
@@ -86,7 +87,8 @@ export function mount(root,api){
       node.classList.toggle('found',won&&i===target);node.setAttribute('aria-disabled',String(won));
     });
     say(won?(snap?'That arrow fits! The place changed and the category stayed the same.':'Found '+name(target)+' in '+history.length+' taps. Try the arrow puzzles in Vector Snap.'):
-      hint?(snap?'Start at '+name(d)+' and move the same way as '+name(b)+' → '+name(a)+'.':'Look for a '+['country','capital','food'][target%3]+' starting with '+name(target)[0]+'.'):
+      hint?(snap?'Start at '+name(d)+' and move the same way as '+name(b)+' → '+name(a)+'.':hint===1?['Find a country. Each has a capital and a food on this map.','Find a capital. Follow the same relationship as Japan → Tokyo.','Find a food. Look for the food neighbor of a country.'][target%3]:
+        'Look for a '+['country','capital','food'][target%3]+' starting with '+name(target)[0]+'.'):
       snap?(chain<3?'Tap '+name(puzzle()[chain])+' next. '+(chain===2?'Carry the gold arrow to a new country.':'Build the gold arrow from country to '+(a%3===1?'capital.':'food.')):'Drag from '+name(d)+' to your answer, or tap the matching word.'):
       !history.length?'Every word has a place and a category. Try one to get a reading.':
       n>0?'You share a place or a category. Try a related word.':'No shared features. Change both the place and the category.');
@@ -94,7 +96,7 @@ export function mount(root,api){
   }
   function choose(i){
     if(won)return;
-    hint=false;history.push(i);
+    hint=0;history.push(i);
     const wrong=snap&&i!==(chain<3?puzzle()[chain]:target);
     if(snap&&!wrong)chain++;
     won=snap?chain===4:i===target;
@@ -128,14 +130,14 @@ export function mount(root,api){
   });
   function reset(){
     api.clearPick?.();
-    history=[];hint=false;won=false;chain=0;
+    history=[];hint=0;won=false;chain=0;
     target=snap?answer(puzzle()):(target+1+Math.floor(Math.random()*11))%12;update();
   }
   el('radar').onclick=()=>{if(snap){snap=false;reset()}};
   el('snap').onclick=()=>{if(!snap){snap=true;reset()}};
   el('new').onclick=()=>{if(snap)pi=(pi+1)%puzzles.length;reset()};
   el('xray').onclick=()=>{xray=!xray;update()};
-  el('hint').onclick=()=>{hint=true;update()};
+  el('hint').onclick=()=>{hint++;update()};
   range('weight',v=>{weight=v;update()},v=>v.toFixed(2)+'×');
   el('save').onclick=()=>{
     const [a,b,d]=puzzle().map(name);

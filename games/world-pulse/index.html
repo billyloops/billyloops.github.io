@@ -21,7 +21,8 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="/assets/loop-icon.svg" />
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="./world-pulse.css?v=1" />
+  <link rel="stylesheet" href="./world-pulse.css?v=feel1" />
+  <link rel="stylesheet" href="../arcade-feedback.css?v=feel1" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -65,7 +66,7 @@
     </div>
 
     <div class="wp-top-right">
-      <button id="xrayBtn" type="button" class="wp-pill-btn" aria-pressed="false" title="Show Real vs. Imagined Trajectory & Wireframe Cages (Tab)">🧠 Memory X-Ray</button>
+      <button id="xrayBtn" type="button" class="wp-pill-btn" aria-pressed="false" title="Show Real vs. Imagined Trajectory & Wireframe Cages">🧠 Memory X-Ray</button>
       <button id="audioBtn" type="button" class="wp-pill-btn" aria-pressed="false" title="Toggle Synthwave World-Model Audio">🎵 Sound</button>
     </div>
   </header>
@@ -87,12 +88,13 @@
     </section>
 
     <aside id="wpConsole" class="wp-console" aria-label="World-Model Parameters & Depth Lens">
+      <p id="missionFeedback"><strong></strong><span></span></p>
       <div class="wp-card">
         <h2>Live World-Model Telemetry</h2>
         <div class="wp-stat-grid">
           <div class="wp-stat"><span>Coherence</span><strong id="statCoherence">95%</strong></div>
           <div class="wp-stat"><span>Drift Error</span><strong id="statDrift">5%</strong></div>
-          <div class="wp-stat"><span>Gates</span><strong id="statGates">0 / 6</strong></div>
+          <div class="wp-stat"><span>Mission gates</span><strong id="statGates">0 / 6</strong></div>
         </div>
       </div>
 
@@ -131,6 +133,6 @@
   </main>
 
   <div id="wpToast" class="wp-toast" role="status" aria-live="polite" hidden></div>
-  <script type="module" src="./main.js?v=1"></script>
+  <script type="module" src="./main.js?v=feel1"></script>
 </body>
 </html>

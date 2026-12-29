@@ -1,8 +1,8 @@
 import { initEngagement } from './engagement.js?v=newslab3';
-import { initMissions, readMission, watchMissionLinks } from './missions.js?v=pickstats1';
-import { initStudio } from './studio.js?v=perf1';
-import { initEverydayLoop } from './everyday-loop.js?v=pickstats1';
-import { initTrustTrail } from './trust-trail.js?v=pickstats1';
+import { initMissions, readMission, watchMissionLinks } from './missions.js?v=feel1';
+import { initStudio } from './studio.js?v=feel1';
+import { initEverydayLoop } from './everyday-loop.js?v=feel1';
+import { initTrustTrail } from './trust-trail.js?v=feel1';
 import { initFeaturedGame } from './featured-game.js?v=newslab1';
 import { ensureStyles } from './lazy-css.js?v=perf1';
 
@@ -90,7 +90,7 @@ function ensureLab() {
   if (!labPromise) {
     labPromise = Promise.all([
       ensureStyles(LAB_STYLES),
-      import('./lab.js?v=paired1'),
+      import('./lab.js?v=feel1'),
       import('./lab-share.js?v=paired1'),
       import('./discovery-link.js?v=paired1'),
     ])
@@ -125,7 +125,7 @@ function ensurePulse() {
   if (!pulsePromise) {
     pulsePromise = Promise.all([
       ensureStyles(['assets/ai-pulse.css?v=covers1', 'assets/pulse-archive.css?v=edition1']),
-      import('./ai-pulse.js?v=views1'),
+      import('./ai-pulse.js?v=feel1'),
     ])
       .then(([, { initPulse }]) => {
         pulse = initPulse({
@@ -183,7 +183,7 @@ function ensurePalette() {
   if (palette) return Promise.resolve(palette);
   if (!palettePromise) {
     palettePromise = Promise.all([
-      ensureStyles(['assets/cmd-palette.css', 'assets/panel-finish.css']),
+      ensureStyles(['assets/cmd-palette.css?v=search1', '/teachers/family-faces.css?v=1', 'assets/panel-finish.css']),
       import('./cmd-palette.js?v=newslab3'),
     ])
       .then(([, { initPalette }]) => {

@@ -6,13 +6,14 @@ import {
   MOE_STREAMS,
   evaluateMoeRouting,
   explainMoeByDepth,
-} from './moe-engine.js';
-import { MoeSwitchboard3D } from './moe3d.js';
+} from './moe-engine.js?v=feel1';
+import { MoeSwitchboard3D } from './moe3d.js?v=feel1';
 import { MoeAudioHarp } from './audio.js';
-import { awardPassportBadge } from '../../assets/passport-store.js';
+import { missionFeedback } from '../arcade-feedback.js?v=feel1';
 
 const DEPTH_KEY = 'billyloops.depth.v1';
 const $ = (id) => document.getElementById(id);
+const feedback = missionFeedback('moe-router');
 
 const params = new URLSearchParams(window.location.search);
 let currentStreamId = MOE_STREAMS.some((s) => s.id === params.get('stream'))
@@ -36,8 +37,7 @@ let activeTokenIdx = 0;
 let pulseFrac = 0;
 let xrayActive = false;
 let toastTimer = 0;
-let sawCollapse = false;
-let passportUnlocked = false;
+let collapseSnapshot = null;
 let routing = evaluateMoeRouting({ streamId: currentStreamId, topK, balanceLossPct });
 
 const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false;
@@ -112,6 +112,8 @@ function renderTokenStrip() {
     btn.textContent = tr.text;
     btn.setAttribute('aria-pressed', String(idx === activeTokenIdx));
     btn.addEventListener('click', () => {
+      streaming = false;
+      $('toggleStreamBtn').textContent = '▶ Stream Tokens';
       activeTokenIdx = idx;
       pulseFrac = 0;
       const route = routing.tokenRoutes[activeTokenIdx];
@@ -137,7 +139,7 @@ function updateHud() {
     statusChip.textContent = `🚨 Expert Collapse! E0 Overloaded (${routing.balanceScorePct}% Health)`;
     statusChip.className = 'moe-hud-chip is-collapse';
   } else {
-    statusChip.textContent = `✨ Balanced Sparse Routing · ${routing.flopSavingsPct}% FLOPs Saved`;
+    statusChip.textContent = `${routing.balancedLock ? 'Balanced routing' : 'Active routing'} · ${routing.flopSavingsPct}% estimated savings`;
     statusChip.className = 'moe-hud-chip is-good';
   }
 
@@ -184,19 +186,35 @@ function updateHud() {
 function recomputeRouting({ announce = false } = {}) {
   routing = evaluateMoeRouting({ streamId: currentStreamId, topK, balanceLossPct });
   if (routing.collapsed) {
-    sawCollapse = true;
-  } else if (sawCollapse && routing.balancedLock && !passportUnlocked) {
-    passportUnlocked = true;
-    showToast('✨ Expert Collapse Fixed! Sparse MoE Balanced Lock Achieved!');
-    try { awardPassportBadge('wingman-pilot'); } catch {}
-  } else if (announce && routing.collapsed) {
-    showToast('💥 Expert Collapse triggered! Slide Load-Balance Loss up to rescue the cluster.');
+    if (!collapseSnapshot || announce) collapseSnapshot = routing;
+    feedback.update('Redistribute the queue', `One tower has ${routing.maxLoad} assignments. Raise balancing and keep Top-1 or Top-2.`, 'warn');
+  } else if (collapseSnapshot && routing.balancedLock) {
+    const shift = routing.tokenRoutes.findIndex((route, i) =>
+      route.experts[0] !== collapseSnapshot.tokenRoutes[i].experts[0]);
+    const route = routing.tokenRoutes[shift];
+    const moved = route ? `“${route.text}” moved from E${collapseSnapshot.tokenRoutes[shift].experts[0]} to E${route.experts[0]}.` : '';
+    if (route) {
+      activeTokenIdx = shift;
+      pulseFrac = 1;
+      streaming = false;
+      $('toggleStreamBtn').textContent = '▶ Stream Tokens';
+    }
+    const message = `Peak load ${collapseSnapshot.maxLoad} → ${routing.maxLoad}. ${moved}`;
+    feedback.finish('Routing repaired', message);
+    collapseSnapshot = null;
+  } else if (collapseSnapshot || !routing.balancedLock || $('missionFeedback').dataset.state !== 'done') {
+    feedback.update('Balance eight towers', collapseSnapshot
+      ? 'Aim for at least 75% health with Top-1 or Top-2.'
+      : 'Trigger a collapse and repair it with sparse routing. Select a token to inspect its path.');
   }
-  renderTokenStrip();
+  if (!$('tokenStrip').childElementCount) renderTokenStrip();
   updateHud();
 }
 
 function selectStream(id) {
+  collapseSnapshot = null;
+  feedback.update('Balance eight towers', 'Select a token to inspect its path.');
+  $('tokenStrip').replaceChildren();
   currentStreamId = id;
   activeTokenIdx = 0;
   pulseFrac = 0;
@@ -309,15 +327,6 @@ function init() {
     }
   });
   $('exportPngBtn').addEventListener('click', exportPngCard);
-
-  window.addEventListener('keydown', (e) => {
-    if (e.key === 'Tab' && !e.ctrlKey && !e.metaKey && !e.altKey) {
-      if (document.activeElement === document.body || document.activeElement === $('moeCanvas')) {
-        e.preventDefault();
-        toggleXray();
-      }
-    }
-  });
 
   window.addEventListener('resize', () => scene3d.resize());
 

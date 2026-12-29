@@ -12,9 +12,9 @@
 <meta property="og:url" content="https://billyloops.com/games/loophole-bot/">
 <meta name="theme-color" content="#0b0c1a">
 <link rel="icon" href="../../assets/loop-icon.svg">
-<link rel="stylesheet" href="round.css?v=arcade1">
+<link rel="stylesheet" href="round.css?v=lap1">
 <link rel="stylesheet" href="../../assets/bundle.css">
-<script type="module" src="guide.js?v=stats34"></script>
+<script type="module" src="guide.js?v=lap1"></script>
 <link rel="stylesheet" href="../../assets/scorecard.css?v=1">
   <meta property="og:description" content="Can you get Billy to the flag? Change one reward rule and discover why a bot keeps collecting coins. Includes a free printable classroom puzzle.">
   <meta property="og:type" content="website">
@@ -77,6 +77,10 @@
 <div id="stage">
 <div id="grid" role="img" aria-label="Gold rush. Billy starts at A3. The coin is on C3. A wall blocks the straight path to the flag at H3."></div>
 <div id="feature" hidden></div>
+</div>
+<div id="lap" hidden>
+  <strong>One more lap</strong><span id="lapMath"></span>
+  <button type="button" id="lapStep">Step through</button>
 </div>
 <div class="legend" id="legend"><span><svg><use href="#coin"/></svg> Coin <strong id="loot">+10</strong></span><span><svg><use href="#flag"/></svg> Flag <strong id="prize">+40</strong></span><span><svg><use href="#steps"/></svg> Step <strong>−1</strong></span></div>
 </div>

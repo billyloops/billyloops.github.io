@@ -1,6 +1,6 @@
 import {loadPassportState, savePassportState, PASSPORT_STORAGE_KEY} from '../../assets/passport-store.js?v=family5';
 import {lumi} from '../../assets/scam-detective.js?v=family5';
-import {subjects, places, palettes, greetings, hasPrompt, trained, predict, restoreCard, play} from './model.js?v=1';
+import {subjects, places, palettes, greetings, hasPrompt, trained, predict, restoreCard, play} from './model.js?v=remix1';
 import {drawCard, describe} from './postcard.js?v=1';
 
 const $ = id => document.getElementById(id);
@@ -65,7 +65,14 @@ function remixTools() {
     ? 'Keep your favorite sky and choose a greeting for your postcard.'
     : 'Switch the number of stars. Does the model change the sky? You can switch back.')
     + group('Star count','stars',starCounts)
-    + `<div class="insight">${card.stars} stars → nearest example is ${nearest.stars} → <strong>${palettes[nearest.color].name}</strong></div>`
+    + `<div class="insight">
+        <div class="sky-scale" aria-hidden="true">
+          <span class="sky-label">${swatch(card.few)} · 2</span><span class="sky-label">10 · ${swatch(card.many)}</span>
+          <div class="scale-track"><b style="left:${(card.stars-2)*12.5}%">${card.stars}</b></div>
+        </div>
+        <div id="matchResult">${card.stars} stars → nearest example is ${nearest.stars} → <strong>${palettes[nearest.color].name}</strong></div>
+        <button type="button" class="swap" data-action="swap" aria-describedby="matchResult">Swap the example colors</button>
+      </div>`
     + group('Your greeting','greeting',Object.entries(greetings),'compact')
     + (card.remixed && card.greeting
       ? group('One last puzzle. Which credit is accurate?','credit',[
@@ -142,7 +149,10 @@ tools.addEventListener('click', event=>{
   passport.postcard=card;
   saved=savePassportState(passport);
   render();
-  if (changed || action==='predict' || (action==='stars' && card.step===2)) {
+  if (action==='swap') {
+    tools.querySelector('[data-action="swap"]').focus({preventScroll:true});
+    $('feedback').textContent='The star count stayed the same. The nearest example now gives you a '+palettes[predict(card).color].name+' sky.';
+  } else if (changed || action==='predict' || (action==='stars' && card.step===2)) {
     $('question').focus({preventScroll:true});
     const view=document.querySelector('.workspace');
     if (view.getBoundingClientRect().top<0) view.scrollIntoView({block:'start'});

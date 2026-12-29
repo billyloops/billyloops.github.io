@@ -48,6 +48,7 @@ const markup = `
         <div><span class="sk-tag">Top guess</span><strong data-guess></strong></div>
         <div><span class="sk-tag">Model score</span><strong data-pct></strong></div>
       </div>
+      <small data-finalists role="status"></small>
       <div class="sk-glass">
         <canvas width="960" height="480" role="img" aria-label="Sketch pixels, hidden units and six output scores" data-net></canvas>
         <div class="sk-empty">Draw to light up the network</div>
@@ -226,6 +227,10 @@ export function mount(root, api) {
       removed===rank.length?'It kept its guess. Other outputs changed too, and the biases still count.':
       'Still '+labels[trace.winner]+'. Try another. Each neuron can affect all six labels.';
   }
+  function finalists(t){
+    return t.order.slice(0,2).map(i=>labels[i]+' '+percent(t.scores[i])).join(' / ');
+  }
+  let beforeStroke='';
   function compute(speak) {
     dirty=false;
     current=prefix(clock,fraction);
@@ -238,6 +243,10 @@ export function mount(root, api) {
     ui.phone.textContent=trace?output(trace):'';
     ui.guess.textContent=trace?labels[trace.winner]:'Waiting';
     ui.pct.textContent=trace?percent(trace.scores[trace.winner]):'—';
+    if(active===null&&!playing){
+      const comparison=beforeStroke&&!sample&&mode==='play'?'Before · '+beforeStroke+' → ':'';
+      $('[data-finalists]').textContent=trace&&fraction===1?comparison+finalists(trace):'';
+    }
     scan.style.visibility=trace?'visible':'hidden';
     $('.sk-empty').hidden=!!trace;
     scan.setAttribute('aria-label',trace?'Six model scores. '+trace.order.map(i=>labels[i]+' '+percent(trace.scores[i])).join(', '):'No drawing yet');
@@ -295,6 +304,7 @@ export function mount(root, api) {
   pad.onpointerdown=e=>{
     if(active!==null || e.button!==0 || e.isPrimary===false) return;
     e.preventDefault();
+    beforeStroke=!replace&&base&&fraction===1?finalists(base):'';
     if(replace)paths=[];
     if(paths.length>=48){
       ui.live.textContent=ui.hint.textContent='48 strokes · Undo or clear to continue';
@@ -327,7 +337,7 @@ export function mount(root, api) {
   for (const node of shapes) node.onclick=()=>choose(node.dataset.shape);
   button('trick').onclick=()=>choose(sample==='Spark'?'Star':'Spark');
   for(const action of ['undo','clear']) button(action).onclick=()=>{
-    release();
+    release();beforeStroke='';
     if(action==='clear')paths=[];
     else paths.pop();
     if(!paths.length)api.clearPick?.();

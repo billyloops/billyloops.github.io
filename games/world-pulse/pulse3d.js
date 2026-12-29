@@ -215,15 +215,16 @@ export class WorldPulse3D {
   }
 
   renderFrame({ roverX, roverTilt, segments, metrics, speed, running }, dt = 0.016) {
-    this.clock += dt;
+    if (!this.reducedMotion) this.clock += dt;
 
     // Rover motion + camera follow
     this.rover.position.x = roverX;
-    this.rover.rotation.z = roverTilt;
+    this.rover.rotation.z = this.reducedMotion ? 0 : roverTilt;
     this.roverLight.position.set(roverX, 1.8, 0.6);
 
-    this.camera.position.x += (roverX * 0.42 - this.camera.position.x) * Math.min(1, dt * 6);
-    this.camera.lookAt(roverX * 0.25, 0.9, -16);
+    const follow = this.reducedMotion ? 0 : roverX;
+    this.camera.position.x += (follow * 0.36 - this.camera.position.x) * (1 - Math.exp(-6 * dt));
+    this.camera.lookAt(follow * 0.2, 0.9, -16);
 
     if (running && !this.reducedMotion) {
       this.grid.position.z = ((this.grid.position.z + dt * speed) % 2) - 40;
@@ -258,8 +259,9 @@ export class WorldPulse3D {
 
       pool.gate.position.x = LANES[seg.safeLane];
       pool.gate.rotation.z = this.clock * 1.4 + i;
-      pool.gateMat.color.copy(seg.passed ? new THREE.Color('#34f5c5') : accentCol);
-      pool.gateMat.emissive.copy(seg.passed ? new THREE.Color('#34f5c5') : accentCol);
+      // Mark the opening itself when the rover misses it.
+      pool.gateMat.color.set(seg.collided ? '#fb7185' : seg.passed ? '#34f5c5' : accentCol);
+      pool.gateMat.emissive.copy(pool.gateMat.color);
 
       // Show glowing pink phantom obstacle inside the SAFE lane when hallucinating!
       pool.phantom.position.x = LANES[seg.safeLane];

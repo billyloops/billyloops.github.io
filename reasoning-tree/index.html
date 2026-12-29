@@ -36,6 +36,7 @@
   }
   </script>
   <script type="module" src="/assets/page-view.js?v=1"></script>
+  <link rel="stylesheet" href="/assets/lab-comparison.css?v=1" />
 </head>
 <body>
   <a href="#rtMain" class="rt-skip">Skip to Reasoning Tree Arena</a>
@@ -130,6 +131,7 @@
             <span>Process Verifier Pruning (Catch &amp; Cut Wrong Branches)</span>
             <input id="verifierSwitch" class="rt-switch" type="checkbox" switch role="switch" checked />
           </label>
+            <div class="lab-comparison" id="compareResult"></div>
 
           <div class="rt-kpis">
             <div class="rt-kpi"><span class="rt-kpi-label">Accuracy</span><strong id="kpiAcc" class="rt-kpi-val is-good">96%</strong></div>
@@ -177,6 +179,6 @@
   </main>
 
   <div id="rtToast" class="rt-toast" role="status" aria-live="polite" hidden></div>
-  <script type="module" src="./main.js?v=pickstats1"></script>
+  <script type="module" src="./main.js?v=feel1"></script>
 </body>
 </html>

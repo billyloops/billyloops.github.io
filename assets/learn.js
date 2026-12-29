@@ -1,7 +1,8 @@
-import { initEngagement } from './engagement.js?v=stats34';
+import { initEngagement } from './engagement.js?v=feel1';
 import { initChallenge, initScam, pickDailyChallenges } from './everyday-loop.js?v=family2';
 import {joinCase, billy} from './scam-detective.js?v=family2';
-import { roundPath } from './rounds.js?v=calendar1';
+import { skillFor, skillLabel } from './follow-ups.js?v=calendar1';
+import { roundPath, createEvidenceCheck } from './rounds.js?v=feel1';
 import { publicSource } from './signal-archive.js';
 import { copyWithFeedback, matchStoryLab, wireDepthTabs } from './three-depth.js';
 import { getActiveDepth, getActiveNewsMode, initDepthAndNewsControls } from './depth-dial.js';
@@ -34,7 +35,8 @@ async function practice() {
       label.textContent = item === realChallenge ? 'Real or AI?' : 'Hallucination Hunter';
       a.href = roundPath(item) + '&practice=1';
       a.append(label, item.title);
-      archive.push({link:a, title:normalize(item.title), game:item.type});
+      const skill = skillFor(createEvidenceCheck(item).source);
+      archive.push({link:a, title:normalize(item.title), game:item.type, skill});
       items.append(a);
     }
   }
@@ -42,19 +44,32 @@ async function practice() {
   by('practiceCount').textContent = seen.size + ' practice rounds';
   const search = by('practiceSearch'), game = by('practiceGame');
   if (!search || !game) return;
+  const skill = by('practiceSkill');
+  if (skill) {
+    const topics = [...new Set(archive.map(row => row.skill))].filter(skillLabel);
+    topics.sort((a,b) => skillLabel(a).localeCompare(skillLabel(b)));
+    for (const key of topics) skill.add(new Option(skillLabel(key), key));
+    const requested = new URLSearchParams(location.hash.slice(1)).get('skill');
+    if (topics.includes(requested)) skill.value = requested;
+  }
   function filter() {
     const term = normalize(search.value.trim());
     let count = 0;
     for (const row of archive) {
-      row.link.hidden = Boolean(game.value && row.game !== game.value) || !row.title.includes(term);
+      row.link.hidden = Boolean(game.value && row.game !== game.value) ||
+        Boolean(skill?.value && row.skill !== skill.value) || !row.title.includes(term);
       if (!row.link.hidden) count++;
     }
     by('matches').textContent = count ? count + (count === 1 ? ' round' : ' rounds') + ' shown' :
-      'No matches. Try a different title or choose All games.';
+      'No matches. Try another title, All games or All skills.';
   }
   by('practiceFilters').hidden = false;
   search.addEventListener('input',filter);
   game.addEventListener('change',filter);
+  skill?.addEventListener('change', () => {
+    history.replaceState(null, '', location.pathname + location.search + (skill.value ? '#skill=' + encodeURIComponent(skill.value) : ''));
+    filter();
+  });
   window.addEventListener('pageshow',filter);
   filter();
 }

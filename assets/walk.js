@@ -102,7 +102,11 @@ export function mount(root,api){
       run.won?'Billy made it! Now try the same stride with a gust of wind.':
       'Train again to test 12 new strides. Drag the generation slider to replay an earlier winner.';
     q('.walk-tip').textContent=tip;
-    q('.walk-footer p').textContent=(custom()?'Your stride':'Gen '+gen.value)+' · '+run.pace.toFixed(2)+' m/s target · '+run.gain.toFixed(2)+' s correction';
+    const previous=history[+gen.value-1];
+    const comparison=mode==='play'?
+      (previous?'Gen '+(gen.value-1)+' · '+previous.distance.toFixed(2)+' m → '+total:''):
+      'Same stride · calm '+trial(run,false).distance.toFixed(2)+' m · gust '+trial(run,true).distance.toFixed(2)+' m';
+    q('.walk-footer p').textContent=(comparison?comparison+' · ':'')+(custom()?'Your stride':'Gen '+gen.value)+' · '+run.pace.toFixed(2)+' m/s target · '+run.gain.toFixed(2)+' s correction';
     el('save').disabled=!acted;
     if(run.won && acted)api.complete?.();
     else api.clearPick?.();

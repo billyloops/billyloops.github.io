@@ -8,7 +8,7 @@ const headings = {
 };
 const boards = [
   ['Training oval', 'New S-curves'],
-  ['All sensors', 'One sensor off'],
+  ['All sensors', 'One stuck at zero'],
 ];
 const sign = n => Math.round(n * 100);
 const direction = n => sign(n) === 0 ? 'Straight' : Math.abs(sign(n)) + '% ' + (n < 0 ? 'left' : 'right');
@@ -143,11 +143,11 @@ export function mount(root, api) {
 
   function inspect(frame) {
     const broken = engineer();
-    refs.target.textContent = broken ? 'S-curves · ' + BEAMS[beam] + ' off' : 'S-curves · sensor range';
+    refs.target.textContent = broken ? 'S-curves · ' + BEAMS[beam] + ' stuck at zero' : 'S-curves · sensor range';
     refs.instant.textContent = frame.alive ? 'Live readings' : 'Last reading before impact';
     frame.inputs.forEach((v, i) => {
       refs['bar' + i].style.transform = 'scaleX(' + v + ')';
-      refs['range' + i].textContent = broken && i === beam ? 'Off' : sign(v) + '%';
+      refs['range' + i].textContent = broken && i === beam ? '0%' : sign(v) + '%';
     });
     frame.hidden.forEach((v, i) => {
       const el = refs['unit' + i];

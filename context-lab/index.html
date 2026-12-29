@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#050a16" />
+  <title>Context Window &amp; Memory Palace Lab | Needle-in-a-Haystack &amp; Context Rot · Billy Loops</title>
+  <meta
+    name="description"
+    content="Test AI memory from 4K to 2M tokens on a live Needle-in-a-Haystack heatmap, fight Context Rot, compare Long Context vs. RAG vs. Compaction, and shrink bloated chats."
+  />
+  <link rel="canonical" href="https://billyloops.com/context-lab/" />
+  <meta property="og:title" content="Context Window &amp; Memory Palace Lab | Needle-in-a-Haystack &amp; Context Rot · Billy Loops" />
+  <meta
+    property="og:description"
+    content="Test AI memory from 4K to 2M tokens on a live Needle-in-a-Haystack heatmap, fight Context Rot, compare Long Context vs. RAG vs. Compaction, and shrink bloated chats."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://billyloops.com/context-lab/" />
+  <meta property="og:image" content="https://billyloops.com/assets/character/homepage-hero-og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="/assets/loop-icon.svg" />
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./context-lab.css?v=1" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Context Window & Memory Palace Lab",
+    "url": "https://billyloops.com/context-lab/",
+    "description": "Test AI memory from 4K to 2M tokens on a live Needle-in-a-Haystack heatmap, fight Context Rot, compare Long Context vs. RAG vs. Compaction, and shrink bloated chats.",
+    "inLanguage": "en",
+    "operatingSystem": "Any",
+    "applicationCategory": "EducationalApplication",
+    "isAccessibleForFree": true
+  }
+  </script>
+  <script type="module" src="/assets/page-view.js?v=1"></script>
+  <link rel="stylesheet" href="/assets/lab-comparison.css?v=1" />
+</head>
+<body>
+  <a href="#cxMain" class="cx-skip">Skip to Context Window &amp; Memory Palace Lab</a>
+
+  <header class="cx-topbar">
+    <div class="cx-wrap cx-topbar-inner">
+      <div class="cx-brand-row">
+        <a href="/" class="cx-brand" aria-label="Back to Billy Loops Home">
+          <span aria-hidden="true">←</span>
+          <img src="/assets/billy-loops.svg" alt="Billy Loops" width="132" height="24" />
+        </a>
+        <span class="cx-pill">4K → 2M Tokens · Needle-in-a-Haystack · RAG vs. Compaction</span>
+      </div>
+
+      <div class="cx-depth-group" role="group" aria-label="Explanation depth">
+        <button type="button" class="cx-depth-btn" data-depth="curious" aria-pressed="true">🌱 Everyday</button>
+        <button type="button" class="cx-depth-btn" data-depth="power" aria-pressed="false">🛠️ Heavy User</button>
+        <button type="button" class="cx-depth-btn" data-depth="builder" aria-pressed="false">⚡ Builder</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="cxMain" class="cx-wrap cx-main">
+    <section class="cx-hero">
+      <div>
+        <span class="cx-eyebrow">Interactive AI Memory &amp; Attention Span Lab</span>
+        <h1>Context Window &amp; Memory Palace Lab</h1>
+        <p class="cx-sub">
+          See why AI forgets instructions buried halfway through long chats—explore a live <strong>4K → 2M Needle-in-a-Haystack heatmap</strong>, compare <strong>Long Context vs. RAG vs. Compaction</strong>, and rescue a bloated session from <strong>Context Rot</strong>!
+        </p>
+      </div>
+
+      <div class="cx-tabs" role="tablist" aria-label="Context Lab Modes">
+        <button id="tab-needle" type="button" role="tab" class="cx-tab" data-mode="needle" aria-selected="true" tabindex="0">🪡 Needle &amp; Context Rot</button>
+        <button id="tab-arena" type="button" role="tab" class="cx-tab" data-mode="arena" aria-selected="false" tabindex="-1">🏛️ Memory Strategy Arena</button>
+        <button id="tab-compact" type="button" role="tab" class="cx-tab" data-mode="compact" aria-selected="false" tabindex="-1">✂️ Context Compaction</button>
+      </div>
+    </section>
+
+    <aside class="cx-lens-banner" aria-live="polite">
+      <strong id="cxLensBadge" class="cx-lens-badge"></strong>
+      <p id="cxLensBody" class="cx-lens-body"></p>
+    </aside>
+
+    <!-- PANEL 1: NEEDLE IN A HAYSTACK & CONTEXT ROT -->
+    <section id="panel-needle" class="cx-panel" role="tabpanel" aria-labelledby="tab-needle">
+      <div class="cx-panel-grid">
+        <div class="cx-col">
+          <div class="cx-card">
+            <div class="cx-card-head">
+              <h2>Needle-in-a-Haystack Recall Heatmap (4K → 2M)</h2>
+              <span id="needleStatusBadge" class="cx-badge is-good">✨ Crisp Recall</span>
+            </div>
+
+            <div class="cx-canvas-wrap">
+              <canvas id="needleCanvas" class="cx-canvas" width="640" height="270" aria-label="2D Needle-in-a-Haystack heatmap showing high recall at top and bottom edges and Lost-in-the-Middle decay as tokens and distractors grow."></canvas>
+            </div>
+
+            <div class="cx-stat-grid" style="margin-bottom: 0;">
+              <div class="cx-stat"><span>Needle Recall</span><strong id="statRecall">76%</strong></div>
+              <div class="cx-stat"><span>Book Scale</span><strong id="statPages">256 pages</strong></div>
+              <div class="cx-stat"><span>TTFT Latency</span><strong id="statTtft">1.50s</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cx-col">
+          <div class="cx-card">
+            <div class="cx-card-head">
+              <h3>Tune Window Depth &amp; Clutter</h3>
+              <button id="exportCtxBtn" type="button" class="cx-btn">📸 Export Blueprint PNG</button>
+            </div>
+
+            <div class="cx-slider-row">
+              <div class="cx-slider-top">
+                <label for="ctxSlider">Context Window Fill (K Tokens)</label>
+                <output id="ctxOut" for="ctxSlider">128K tokens</output>
+              </div>
+              <input id="ctxSlider" class="cx-range" type="range" min="4" max="2000" step="4" value="128" />
+            </div>
+
+            <div class="cx-slider-row">
+              <div class="cx-slider-top">
+                <label for="depthSlider">Needle Depth (0% Top · 50% Middle · 100% End)</label>
+                <output id="depthOut" for="depthSlider">50% (Middle)</output>
+              </div>
+              <input id="depthSlider" class="cx-range" type="range" min="0" max="100" step="5" value="50" />
+            </div>
+
+            <div class="cx-slider-row">
+              <div class="cx-slider-top">
+                <label for="clutterSlider">Conflicting Chat Clutter / Distractors</label>
+                <output id="clutterOut" for="clutterSlider">35%</output>
+              </div>
+              <input id="clutterSlider" class="cx-range" type="range" min="0" max="100" step="5" value="35" />
+            </div>
+
+            <label class="cx-switch-row" style="margin-bottom: 10px;">
+              <span class="cx-switch-copy">
+                <strong>📌 Pin Critical Facts at Start &amp; End of Prompt</strong>
+                <span>Try repeating one key detail near both ends.</span>
+              </span>
+              <input id="pinSwitch" class="cx-switch" type="checkbox" switch />
+            </label>
+            <div class="lab-comparison" id="compareResult"></div>
+
+            <div class="cx-meter-row" style="margin-bottom: 0;">
+              <div class="cx-meter-top"><label for="rotProg">Context Rot Risk</label><span id="rotOut">24%</span></div>
+              <progress id="rotProg" class="cx-prog" max="100" value="24"></progress>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 2: MEMORY STRATEGY ARENA -->
+    <section id="panel-arena" class="cx-panel" role="tabpanel" aria-labelledby="tab-arena" hidden="until-found">
+      <div class="cx-card">
+        <div class="cx-card-head">
+          <h2>Pick the Right AI Memory Architecture</h2>
+          <span id="arenaWinBadge" class="cx-badge is-good">Recommended: Full Long Context</span>
+        </div>
+
+        <div id="scenarioPills" class="cx-chip-row" role="group" aria-label="Choose real-world memory scenario"></div>
+        <p id="scenarioSummary" style="margin: 0 0 8px; font-size: 0.84rem; color: #cbd5e1; line-height: 1.48;"></p>
+        <div id="strategyGrid" class="cx-strat-grid"></div>
+      </div>
+    </section>
+
+    <!-- PANEL 3: LIVE CONTEXT COMPACTION SIMULATOR -->
+    <section id="panel-compact" class="cx-panel" role="tabpanel" aria-labelledby="tab-compact" hidden="until-found">
+      <div class="cx-panel-grid">
+        <div class="cx-col">
+          <div class="cx-card">
+            <div class="cx-card-head">
+              <h2>Compact a Bloated 112K-Token Session</h2>
+              <span id="compactBadge" class="cx-badge is-warn">88% Full — Context Rot!</span>
+            </div>
+
+            <div id="compactionSwitches"></div>
+
+            <div class="cx-btn-row" style="margin-bottom: 0; margin-top: 8px;">
+              <button id="compactAllBtn" type="button" class="cx-btn primary">✂️ Run Full /compact</button>
+              <button id="resetCompactBtn" type="button" class="cx-btn">↺ Restore Bloated Chat</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="cx-col">
+          <div class="cx-card">
+            <div class="cx-card-head">
+              <h3>Live Memory Desk Health</h3>
+            </div>
+
+            <div class="cx-stat-grid">
+              <div class="cx-stat"><span>Active Tokens</span><strong id="statCompTokens">112K</strong></div>
+              <div class="cx-stat"><span>Tokens Freed</span><strong id="statCompSaved">0%</strong></div>
+              <div class="cx-stat"><span>Goal Fidelity</span><strong id="statCompFidelity">60%</strong></div>
+            </div>
+
+            <div class="cx-meter-row">
+              <div class="cx-meter-top"><label for="fillProg">Context Window Fill (Keep &le; 35%)</label><span id="fillProgOut">88%</span></div>
+              <progress id="fillProg" class="cx-prog" max="100" value="88"></progress>
+            </div>
+            <div class="cx-meter-row" style="margin-bottom: 0;">
+              <div class="cx-meter-top"><label for="fidProg">Active Goal &amp; Constraint Fidelity</label><span id="fidProgOut">60%</span></div>
+              <progress id="fidProg" class="cx-prog" max="100" value="60"></progress>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="cxToast" class="cx-toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="./main.js?v=feel1"></script>
+</body>
+</html>

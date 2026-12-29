@@ -460,15 +460,27 @@ function markHeard(j){
  else checkpoint()
  compareHelp()
 }
-function compareHelp(){
+// Only after the complete comparison. Replays never award clues or change progress.
+function compareEndings(){
+ if(step!=='compare'||!heard.every(Boolean))return
+ actions(button('Stop playback',()=>{pause();compareHelp(true)},'main','pause'))
+ say('Viral clip','Check the last word.')
+ play('viral',timing.viral.launch,timing.viral.end+.14,()=>{
+  say('Mission archive','Check what changed.')
+  play('original',timing.original.launch,timing.original.end+.14,()=>compareHelp(true))
+ })
+}
+function compareHelp(quiet=false){
  if(!heard.every(Boolean)){
   say('Billy',heard.some(Boolean)?'Play the other recording. Does the last word change?':'Play both clips to the end. Watch the word after “launch.”')
   const next=heard[0]?1:0
   actions(button('Play '+(next?'original':'viral clip'),()=>playRecord(next),'main','play'))
  }else{
   const complete=clues.every(Boolean)
-  say('Billy',complete?'Same pictures, different messages. What’s your verdict?':'The original says “confirmed.” Finish checking the other clues.',complete?'verdict':'watch')
-  actions(button('',()=>{screen('lab');showTool(0)},'square','clip','Review evidence'),complete?button('Give verdict',verdict,'main','verified'):forward())
+  say('Billy',complete?'Same pictures, different messages. What’s your verdict?':'The original says “confirmed.” Finish checking the other clues.',quiet?'':complete?'verdict':'watch')
+  actions(button('',()=>{screen('lab');showTool(0)},'square','clip','Review evidence'),
+    button('Replay endings',compareEndings,'alt compare-endings'),
+    complete?button('Give verdict',verdict,'main','verified'):forward())
  }
 }
 function verdict(){

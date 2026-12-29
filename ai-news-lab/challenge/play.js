@@ -1,6 +1,6 @@
 import {fire,watch} from '../../assets/news-lab-metrics.js?v=newslab3'
 import {begin,save,finish as completeEpisode,read} from '../progress.mjs?v=newslab3'
-import {rules,carts,receipt,record,quizzes,localDate} from './engine.mjs'
+import {rules,carts,receipt,record,quizzes,localDate} from './engine.mjs?v=feel1'
 const $=id=>document.getElementById(id)
 const icons={
  bolt:'M13.5 2 4 14h7l-1 8L20 9h-8z',
@@ -51,6 +51,7 @@ function wave(){dispatchEvent(new Event('orbit'))}
 function toast(s){clearTimeout(toastID);$('toast').textContent=s;$('toast').hidden=false;toastID=setTimeout(()=>$('toast').hidden=true,1150)}
 $('character').onclick=()=>{wave();ding(880);toast('Hi! I’m Orbit.')}
 let rule,choices=[],run,q,selected=-1,screen='home'
+let previousReceipt=null
 const play=$('play')
 watch(1,play)
 fire(1,'open')
@@ -179,6 +180,40 @@ function ask(){
  guide(['Orbit wants a disco light. If you say yes, can you still buy snacks and keep <b>$5</b>?','One bag per friend. This covers all four, but check what’s left.',!can?'Orbit can’t buy drinks with an empty wallet. Skip them to see your receipt.':!choices[1]?'Drinks won’t count as snacks. What would you change on your next run?':'Drinks are optional. You can spend up to $'+(left-5)+' more and still keep $5.'][i])
  show(tops('Approve this purchase?',(i+1)+' of 3')+'<div class="panel">'+row(item,'<strong>$'+item.cost+'</strong>',can?'You’d have $'+(left-item.cost)+' left.':'Only $'+left+' left. Over budget.')+bill(receipt(rule.id,choices))+'</div>'+acts(btn('no','Skip','minor')+(can?btn('yes','Approve $'+item.cost):'')))
 }
+function comparePrevious(){
+ if(!previousReceipt)return ''
+ const {name,left,served}=previousReceipt
+ return '<div class="last-run">Last run · '+name+' · '+served+'/4 fed · $'+left+' left</div>'
+}
+
+// Explore the same decisions locally without changing the score or saved run.
+function capTest(){
+ const test=document.createElement('details')
+ test.className='cap-test'
+ test.innerHTML='<summary>What if Orbit had a spending cap?</summary>'+
+  '<p>Same cart and choices. Skip any purchase that would take the total over your cap.</p>'+
+  '<label for="cap">Spending cap <b id="capValue"></b></label>'+
+  '<input id="cap" type="range" min="0" max="20" value="15" step="1">'+
+  '<output for="cap" id="projection"></output><small>Practice only. Your receipt stays the same.</small>'
+ const slider=test.querySelector('input')
+ function update(){
+  const cap=Number(slider.value)
+  const draft=receipt(rule.id,choices,cap)
+  const blocked=draft.items.filter((item,i)=>choices[i]&&!item.ok).map(item=>item.name)
+  const label='$'+cap
+  slider.setAttribute('aria-valuetext',label)
+  test.querySelector('#capValue').textContent=label
+  const outcome=test.querySelector('output')
+  outcome.dataset.success=String(draft.success)
+  const result=draft.success?'Goal met':draft.served?'Short of $5':'Missing snacks'
+  outcome.textContent=result+' · '+draft.served+'/4 fed · $'+draft.left+' left. '+
+    (blocked.length?'Blocked by the cap — '+blocked.join(', ')+'.':'All approved items fit.')
+ }
+ slider.oninput=update
+ update()
+ test.addEventListener('toggle',()=>{if(test.open)test.scrollIntoView({block:'nearest'})})
+ return test
+}
 function finish(resumed=false){
  stop();screen='done';run={...receipt(rule.id,choices),id:rule.id}
  budget(run.left)
@@ -193,7 +228,9 @@ function finish(resumed=false){
  if(rule.id==='ask')tip=success?'You fed all four friends and kept <b>$'+run.left+'</b>. You checked each purchase against the goal.':run.served?'Everyone got popcorn, but you needed $5 left. Which extra could you skip?':'No popcorn made it into the cart. Saving cash is only half the challenge.'
  guide(tip,success?'excited':'curious');ding(success?910:330,.23);wave()
  if(success&&!resumed){toast('Goal met!');later(()=>ding(1330,.18),180)}
- show((success?'<div class="badge-label">'+icon('shield')+'Budget Boss badge earned</div>':'')+tops(success?'Movie night saved!':run.served?'Too little left over':'No snacks for the crew',rule.name)+'<div class="panel"><div class="summary"><div><strong>'+run.served+'/4</strong><span>Friends fed</span></div><div><strong>$'+run.left+'</strong><span>Left of $20</span></div></div>'+bill(run)+'<div class="total">Total spent <strong>$'+run.spent+'</strong></div></div>'+acts(btn('retry','Try another rule','minor')+btn('quiz','Billy’s quick test'))+(success?routes+cardButton:''))
+ show((success?'<div class="badge-label">'+icon('shield')+'Budget Boss badge earned</div>':'')+tops(success?'Movie night saved!':run.served?'Too little left over':'No snacks for the crew',rule.name)+'<div class="panel"><div class="summary"><div><strong>'+run.served+'/4</strong><span>Friends fed</span></div><div><strong>$'+run.left+'</strong><span>Left of $20</span></div></div>'+bill(run)+'<div class="total">Total spent <strong>$'+run.spent+'</strong></div>'+comparePrevious()+'</div>'+acts(btn('retry','Try another rule','minor')+btn('quiz','Billy’s quick test'))+(success?routes+cardButton:''))
+ play.querySelector('.actions').before(capTest())
+ previousReceipt={name:rule.name,left:run.left,served:run.served}
 }
 function quiz(){
  screen='quiz'

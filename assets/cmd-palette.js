@@ -1,3 +1,5 @@
+import { createSearch } from './discovery.js?v=mission36';
+import { LAB_PATHS, MISSION_PATHS } from './routes.js';
 import { copyText } from './clipboard.js';
 import { copyViewLink, downloadLabSnapshot, recordLabClip } from './lab-share.js?v=paired1';
 
@@ -43,44 +45,45 @@ export function initPalette({playEffect,openStats,visibility,openLab,openArchive
   const status=id('cmdStatus'), help=id('cmdHelp'), back=id('cmdBack');
   let visible=[], selected=0, opener=null, request=null, raw=null;
   function labCommand(mode,label,options) {
-    return {group:'Explore',label,mode,run:()=>explore(()=>openLab(mode,opener,options))};
+    return {group:'Explore',label,mode,href:options ? undefined : LAB_PATHS[mode],run:()=>explore(()=>openLab(mode,opener,options))};
   }
   const sectionCommands = jumpSection
     ? [
-        {group:'Explore',label:"Jump to Today's 60-Second Challenge",tone:'signal',mark:'⚡',run:()=>explore(()=>jumpSection('daily-challenge'))},
-        {group:'Explore',label:"Jump to Today's Loop Dock · Daily News & Jargon",tone:'signal',mark:'◈',run:()=>explore(()=>jumpSection('selector-dock'))},
-        {group:'Explore',label:'Jump to Frontier Models Daily · Big 6 AI Labs',tone:'llm',mark:'◉',run:()=>explore(()=>jumpSection('frontier-models'))},
-        {group:'Explore',label:'Jump to Singularity & RSI Telemetry · 5 Empirical Dials',tone:'signal',mark:'◎',run:()=>explore(()=>jumpSection('rsi-telemetry'))},
-        {group:'Explore',label:'AI News Lab · AI Agent Gone Rogue, The $20 AI Challenge, The Deepfake Detective',tone:'signal',mark:'◉',run:()=>explore(()=>location.assign('/ai-news-lab/'))},
-        {group:'Explore',label:'Play Wingman AI · 3D drone racing',tone:'swarm',mark:'★',run:()=>explore(()=>location.assign('games/wingman/'))},
-        {group:'Explore',label:'Play Alignment Protocol 3D · 3D physics reward hacking',tone:'evolve',mark:'★',run:()=>explore(()=>location.assign('/games/alignment-protocol/'))},
-        {group:'Explore',label:'Play Latent Odyssey 3D · 3D embedding world-morpher',tone:'llm',mark:'★',run:()=>explore(()=>location.assign('/games/latent-odyssey/'))},
-        {group:'Explore',label:'Play 3D Diffusion Forge · 3D step-by-step denoising & CFG',tone:'llm',mark:'★',run:()=>explore(()=>location.assign('/games/diffusion-forge/'))},
-        {group:'Explore',label:'Play World Pulse 3D · AI world-model rollouts & object permanence',tone:'swarm',mark:'★',run:()=>explore(()=>location.assign('/games/world-pulse/'))},
-        {group:'Explore',label:'Play MoE Switchboard 3D · Sparse Top-K routing & 8 experts',tone:'llm',mark:'★',run:()=>explore(()=>location.assign('/games/moe-router/'))},
-        {group:'Explore',label:'Play Attention Galaxy 3D · Transformer Q·K·V softmax arcs & RoPE spiral',tone:'llm',mark:'★',run:()=>explore(()=>location.assign('/games/attention-galaxy/'))},
-        {group:'Explore',label:'Play Robo-Kitchen 3D · Embodied VLA robotics & Sim-to-Real arm',tone:'arm',mark:'★',run:()=>explore(()=>location.assign('/games/robo-kitchen/'))},
-        {group:'Explore',label:'Open Glass-Box AI Agent Lab · Prompt Surgery',tone:'llm',mark:'◈',run:()=>explore(()=>location.assign('/agent-lab/'))},
-        {group:'Explore',label:'Open X-Ray My Prompt & 3D RAG Laser Lab',tone:'llm',mark:'◎',run:()=>explore(()=>location.assign('/prompt-xray/'))},
-        {group:'Explore',label:'Watch 60s AI Cinema Reel · Export Social Clip',tone:'signal',mark:'▶',run:()=>explore(()=>location.assign('/briefing/#cinemaReel'))},
-        {group:'Explore',label:'Open Blind Frontier Model Arena & News-to-Game Seeds',tone:'llm',mark:'🎭',run:()=>explore(()=>location.assign('/arena/'))},
-        {group:'Explore',label:'Family Adventure Map · Billy, Kaia, Kip, Lumi and Vega',tone:'signal',mark:'🗺️',run:()=>explore(()=>location.assign('/passport/#family-adventures'))},
-        {group:'Explore',label:'Open AI Explorer Passport & Daily 3-Min Workout',tone:'signal',mark:'🧭',run:()=>explore(()=>location.assign('/passport/'))},
-        {group:'Explore',label:'Open Reasoning Tree & Test-Time Compute Arena',tone:'llm',mark:'🌳',run:()=>explore(()=>location.assign('/reasoning-tree/'))},
-        {group:'Explore',label:'Open Multimodal Vision & Audio Patch Lab · ViT & Spectrograms',tone:'llm',mark:'👁️',run:()=>explore(()=>location.assign('/vision-lab/'))},
-        {group:'Explore',label:'Enter AI Safety Red-Team Gauntlet · Prompt Injection & Defense',tone:'arm',mark:'🛡️',run:()=>explore(()=>location.assign('/red-team/'))},
-        {group:'Explore',label:'Open GPU & Quantization Compute Lab · Tensor Cores & KV-Cache',tone:'signal',mark:'⚡',run:()=>explore(()=>location.assign('/compute-lab/'))},
-        {group:'Explore',label:'Play AI Prompt Telephone · Party Semantic Drift Game',tone:'evolve',mark:'🎉',run:()=>explore(()=>location.assign('/party-prompt/'))},
-        {group:'Explore',label:'Open Fine-Tuning & LoRA Rank Studio · W + B·A Adapters',tone:'llm',mark:'🧊',run:()=>explore(()=>location.assign('/lora-studio/'))},
-        {group:'Explore',label:'Open Billy Loops AI Universe Showcase · All 24 Games & Labs',tone:'signal',mark:'🌌',run:()=>explore(()=>location.assign('/showcase/'))},
-        {group:'Explore',label:'Open Voice & Deepfake Acoustic Forensics Lab · 3-Sec Cloning & Safe-Word Shield',tone:'arm',mark:'🎙️',run:()=>explore(()=>location.assign('/voice-lab/'))},
-        {group:'Explore',label:'Open RLHF & Constitutional AI Alignment Studio · PPO, GRPO & KL Penalty',tone:'evolve',mark:'⚖️',run:()=>explore(()=>location.assign('/rlhf-studio/'))},
-        {group:'Explore',label:'Open AI Economics & Token Energy Lab · Prompt Wh, GPU Breakeven & Jevons',tone:'signal',mark:'⚡',run:()=>explore(()=>location.assign('/energy-lab/'))},
-        {group:'Explore',label:'Open Agentic MCP & Tool-Use Arcade · JSON-RPC & Least-Privilege Sandbox',tone:'swarm',mark:'🔌',run:()=>explore(()=>location.assign('/mcp-arcade/'))},
-        {group:'Explore',label:'Open AI Protein & Drug Discovery Fold Lab · AlphaFold pLDDT & Docking',tone:'evolve',mark:'🧬',run:()=>explore(()=>location.assign('/protein-lab/'))},
-        {group:'Explore',label:'AI Challenge Trail · Can I trust this?',tone:'signal',mark:'✧',run:()=>explore(()=>jumpSection('trust-trail'))},
-        {group:'Explore',label:'Play Echo Tide: Abyssal Swarm 3D · Arctic swarm rescue',tone:'swarm',mark:'★',run:()=>explore(()=>location.assign('/games/echo-tide/'))},
-        {group:'Explore',label:'Jump to Visual Playbooks · Use It & Stay Safe',tone:'slam',mark:'▤',run:()=>explore(()=>jumpSection('playbooks'))},
+        {group:'Explore',label:"Jump to Today's 60-Second Challenge",tone:'signal',mark:'⚡',href:'/#daily-challenge'},
+        {group:'Explore',label:"Jump to Today's Loop Dock · Daily News & Jargon",tone:'signal',mark:'◈',href:'/#selector-dock'},
+        {group:'Explore',label:'Jump to Frontier Models Daily · Big 6 AI Labs',tone:'llm',mark:'◉',href:'/#frontier-models'},
+        {group:'Explore',label:'Jump to Singularity & RSI Telemetry · 5 Empirical Dials',tone:'signal',mark:'◎',href:'/#rsi-telemetry'},
+        {group:'Explore',label:'AI News Lab · AI Agent Gone Rogue, The $20 AI Challenge, The Deepfake Detective',tone:'signal',mark:'◉',href:'/ai-news-lab/'},
+        {group:'Explore',label:'Play Wingman AI · 3D drone racing',tone:'swarm',mark:'★',href:'/games/wingman/'},
+        {group:'Explore',label:'Play Alignment Protocol 3D · 3D physics reward hacking',tone:'evolve',mark:'★',href:'/games/alignment-protocol/'},
+        {group:'Explore',label:'Play Latent Odyssey 3D · 3D embedding world-morpher',tone:'llm',mark:'★',href:'/games/latent-odyssey/'},
+        {group:'Explore',label:'Play 3D Diffusion Forge · 3D step-by-step denoising & CFG',tone:'llm',mark:'★',href:'/games/diffusion-forge/'},
+        {group:'Explore',label:'Play World Pulse 3D · AI world-model rollouts & object permanence',tone:'swarm',mark:'★',href:'/games/world-pulse/'},
+        {group:'Explore',label:'Play MoE Switchboard 3D · Sparse Top-K routing & 8 experts',tone:'llm',mark:'★',href:'/games/moe-router/'},
+        {group:'Explore',label:'Play Attention Galaxy 3D · Transformer Q·K·V softmax arcs & RoPE spiral',tone:'llm',mark:'★',href:'/games/attention-galaxy/'},
+        {group:'Explore',label:'Play Robo-Kitchen 3D · Embodied VLA robotics & Sim-to-Real arm',tone:'arm',mark:'★',href:'/games/robo-kitchen/'},
+        {group:'Explore',label:'Open Glass-Box AI Agent Lab · Prompt Surgery',tone:'llm',mark:'◈',href:'/agent-lab/'},
+        {group:'Explore',label:'Open X-Ray My Prompt & 3D RAG Laser Lab',tone:'llm',mark:'◎',href:'/prompt-xray/'},
+        {group:'Explore',label:'Watch 60s AI Cinema Reel · Export Social Clip',tone:'signal',mark:'▶',href:'/briefing/#cinemaReel'},
+        {group:'Explore',label:'Open Blind Frontier Model Arena & News-to-Game Seeds',tone:'llm',mark:'🎭',href:'/arena/'},
+        {group:'Explore',label:'Family Adventure Map · Billy, Kaia, Kip, Lumi and Vega',tone:'signal',mark:'🗺️',href:'/passport/#family-adventures'},
+        {group:'Explore',label:'Open AI Explorer Passport & Daily 3-Min Workout',tone:'signal',mark:'🧭',href:'/passport/'},
+        {group:'Explore',label:'Open Reasoning Tree & Test-Time Compute Arena',tone:'llm',mark:'🌳',href:'/reasoning-tree/'},
+        {group:'Explore',label:'Open Multimodal Vision & Audio Patch Lab · ViT & Spectrograms',tone:'llm',mark:'👁️',href:'/vision-lab/'},
+        {group:'Explore',label:'Enter AI Safety Red-Team Gauntlet · Prompt Injection & Defense',tone:'arm',mark:'🛡️',href:'/red-team/'},
+        {group:'Explore',label:'Open GPU & Quantization Compute Lab · Tensor Cores & KV-Cache',tone:'signal',mark:'⚡',href:'/compute-lab/'},
+        {group:'Explore',label:'Play AI Prompt Telephone · Party Semantic Drift Game',tone:'evolve',mark:'🎉',href:'/party-prompt/'},
+        {group:'Explore',label:'Open Fine-Tuning & LoRA Rank Studio · W + B·A Adapters',tone:'llm',mark:'🧊',href:'/lora-studio/'},
+        {group:'Explore',label:'Open Billy Loops AI Universe Showcase · All 27 Games & Labs',tone:'signal',mark:'🌌',href:'/showcase/'},
+        {group:'Explore',label:'Open Voice & Deepfake Acoustic Forensics Lab · 3-Sec Cloning & Safe-Word Shield',tone:'arm',mark:'🎙️',href:'/voice-lab/'},
+        {group:'Explore',label:'Open RLHF & Constitutional AI Alignment Studio · PPO, GRPO & KL Penalty',tone:'evolve',mark:'⚖️',href:'/rlhf-studio/'},
+        {group:'Explore',label:'Open AI Economics & Token Energy Lab · Prompt Wh, GPU Breakeven & Jevons',tone:'signal',mark:'⚡',href:'/energy-lab/'},
+        {group:'Explore',label:'Open Agentic MCP & Tool-Use Arcade · JSON-RPC & Least-Privilege Sandbox',tone:'swarm',mark:'🔌',href:'/mcp-arcade/'},
+        {group:'Explore',label:'Open AI Protein & Drug Discovery Fold Lab · AlphaFold pLDDT & Docking',tone:'evolve',mark:'🧬',href:'/protein-lab/'},
+        {group:'Explore',label:'Open Context Window & Memory Palace Lab · Needle-in-a-Haystack & Compaction',tone:'llm',mark:'🏛️',href:'/context-lab/'},
+        {group:'Explore',label:'AI Challenge Trail · Can I trust this?',tone:'signal',mark:'✧',href:'/#trust-trail'},
+        {group:'Explore',label:'Play Echo Tide: Abyssal Swarm 3D · Arctic swarm rescue',tone:'swarm',mark:'★',href:'/games/echo-tide/'},
+        {group:'Explore',label:'Jump to Visual Playbooks · Use It & Stay Safe',tone:'slam',mark:'▤',href:'/#playbooks'},
       ]
     : [];
   const commands=[
@@ -144,6 +147,18 @@ export function initPalette({playEffect,openStats,visibility,openLab,openArchive
     }}
   ];
 
+  for (const command of commands) {
+    if (command.launch) command.href=MISSION_PATHS[command.launch];
+    // Game Night shares the palette but some of these sections only exist on the homepage.
+    if (command.href?.startsWith('/#')) {
+      const section=command.href.slice(2);
+      if (id(section)) command.run=()=>explore(()=>jumpSection(section));
+    }
+  }
+  const search=createSearch(commands);
+  const suggestions=id('cmdSuggestions'), matches=id('cmdMatches');
+  const symbols={Play:'▶',Game:'▶',Teach:'▤',Guide:'☷',Lesson:'▤',PDF:'↓',Slides:'▣',Adventures:'✧',Create:'✎',News:'◈'};
+
   function message(text) {
     status.textContent=text;
     help.hidden=!!text || !inspector.hidden;
@@ -157,26 +172,42 @@ export function initPalette({playEffect,openStats,visibility,openLab,openArchive
     if (scroll) active.scrollIntoView({block:'nearest'});
   }
   function render() {
-    const words=input.value.trim().toLowerCase().split(/\s+/);
-    visible=commands.filter(c=>words.every(w=>(c.label+' '+c.group).toLowerCase().includes(w)));
+    const searching=!!input.value.trim();
+    const {items,correction}=search(input.value);
+    visible=items;
+    suggestions.hidden=searching && visible.length>0;
+    matches.classList.toggle('cmd-note',!!correction || !visible.length);
+    matches.textContent=!searching ? '' : !visible.length ? 'No matches found.' :
+      correction ? 'Showing results for “'+correction+'”' :
+      visible.length+(visible.length===1?' result':' results');
     const fragment=document.createDocumentFragment();
     let group,previous;
     visible.forEach((c,i)=>{
-      if (previous!==c.group) {
-        group=document.createElement('div');group.setAttribute('role','group');group.setAttribute('aria-label',c.group);
-        const title=document.createElement('div');title.className='cmd-group-label';title.textContent=c.group;
-        group.append(title);fragment.append(group);previous=c.group;
+      const heading=searching ? 'Results' : c.group;
+      if (previous!==heading) {
+        group=document.createElement('div');group.setAttribute('role','group');group.setAttribute('aria-label',heading);
+        const title=document.createElement('div');title.className='cmd-group-label';title.textContent=heading;
+        title.setAttribute('aria-hidden','true');
+        group.append(title);fragment.append(group);previous=heading;
       }
-      const row=document.createElement('div');row.id='cmdOption'+i;row.dataset.index=i;
+      const link=c.href && !c.run;
+      const row=document.createElement(link?'a':'div');row.id='cmdOption'+i;row.dataset.index=i;
+      if (link) {row.href=c.href;row.tabIndex=-1;}
       if(c.launch)row.dataset.launch=c.launch;
       if(c.mixer)row.dataset.mixer=String(true);
-      row.className='cmd-option';row.setAttribute('role','option');row.setAttribute('aria-label',c.label);
+      row.className='cmd-option';row.setAttribute('role','option');
+      row.setAttribute('aria-label',c.kind ? c.label+', '+c.kind : c.label);
       const mark=document.createElement('span');mark.className='cmd-glyph';mark.setAttribute('aria-hidden','true');
-      if (c.mode) {
+      if (c.host && (!searching || c.kind==='Adventure' || c.kind==='Character' || c.kind==='Game' || c.kind==='Create')) {
+        mark.className='face '+c.host;
+      } else if (c.mode) {
         const icon=document.createElement('i');icon.className='tab-'+c.mode;mark.append(icon);
-      } else mark.textContent=c.mark;
+      } else mark.textContent=symbols[c.kind] || c.mark || '↗';
       if (c.mode || c.tone) row.dataset.tone=c.mode || c.tone;
       const label=document.createElement('span');label.textContent=c.label;row.append(mark,label);
+      if (c.kind) {
+        const kind=document.createElement('small');kind.className='cmd-kind';kind.textContent=c.kind;row.append(kind);
+      }
       if (c.state) {
         const value=document.createElement('small');value.textContent=c.state()?'On':'Off';row.append(value);
       }
@@ -190,14 +221,22 @@ export function initPalette({playEffect,openStats,visibility,openLab,openArchive
     abort();inspector.hidden=true;browse.hidden=false;copy.textContent='Copy';
     code.replaceChildren();message('');render();input.focus({preventScroll:true});
   }
+  function fitKeyboard() {
+    // Mobile browsers can leave the layout viewport full-height above an open keyboard.
+    const viewport=window.visualViewport;
+    if (viewport && viewport.scale===1) dialog.style.setProperty('--search-height',viewport.height+'px');
+  }
   function open() {
     if (dialog.open) return;
     opener=document.activeElement instanceof HTMLElement && document.activeElement!==document.body ? document.activeElement : pill;
     input.value='';selected=0;
+    fitKeyboard();
+    window.visualViewport?.addEventListener('resize',fitKeyboard);
     dialog.showModal();pill.setAttribute('aria-expanded','true');visibility(true);showList();list.scrollTop=0;
   }
   function close(restore=true) {
     if (!dialog.open) return;
+    window.visualViewport?.removeEventListener('resize',fitKeyboard);
     abort();dialog.close();pill.setAttribute('aria-expanded','false');visibility(false);
     if (restore && opener?.isConnected) opener.focus({preventScroll:true});
   }
@@ -236,17 +275,30 @@ export function initPalette({playEffect,openStats,visibility,openLab,openArchive
     if (backdrop && e.target===dialog && outside(e)) close();
     backdrop=false;
   });
-  input.addEventListener('input',()=>{selected=0;message('');render();list.scrollTop=0;});
+  function update() {selected=0;message('');render();list.scrollTop=0;}
+  input.addEventListener('input',update);
+  suggestions.addEventListener('click',e=>{
+    const button=e.target.closest('button');
+    if (!button) return;
+    input.value=button.textContent;update();input.focus({preventScroll:true});input.select();
+  });
   input.addEventListener('keydown',e=>{
     if (e.isComposing) return;
     if (e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();choose(selected+(e.key==='ArrowDown'?1:-1),true);}
-    if(e.key==='Enter'&&visible.length){e.preventDefault();visible[selected].run();}
+    if(e.key==='Enter'&&visible.length){e.preventDefault();id('cmdOption'+selected).click();}
+    if(e.key==='Escape'){e.preventDefault();close();}
   });
   list.addEventListener('pointermove',e=>{
     const row=e.target.closest('[role=option]');
     if(e.pointerType==='mouse'&&row&&+row.dataset.index!==selected)choose(+row.dataset.index);
   });
-  list.addEventListener('click',e=>{const row=e.target.closest('[role=option]');if(row)visible[+row.dataset.index].run();});
+  list.addEventListener('click',e=>{
+    const row=e.target.closest('[role=option]');
+    if (!row) return;
+    const action=visible[+row.dataset.index];
+    if (action.run) action.run();
+    else if (!e.metaKey && !e.ctrlKey && !e.shiftKey) close(false);
+  });
   document.addEventListener('keydown',e=>{
     if (!paletteShortcut(e) || document.querySelector('dialog[open]:not(#cmdPalette):not(#ikLab)')) return;
     e.preventDefault();e.stopPropagation();

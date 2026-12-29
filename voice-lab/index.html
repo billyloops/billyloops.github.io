@@ -162,6 +162,7 @@
 
             <div id="casePills" class="vl-case-pills" role="group" aria-label="Select acoustic forensics case"></div>
 
+            <p>The sound is a simulation. A familiar voice or unusual breathing cannot prove who is calling.</p>
             <blockquote id="caseQuote" class="vl-quote"></blockquote>
 
             <div class="vl-canvas-wrap">
@@ -193,6 +194,10 @@
               <button id="guessCloneBtn" type="button" class="vl-btn danger">🤖 Call AI Voice Clone</button>
             </div>
 
+            <div class="vl-btn-row">
+              <button type="button" class="vl-btn" id="verifyCallBtn">Unsure? Verify the caller</button>
+            </div>
+            <p role="status" id="callbackAdvice"></p>
             <div id="verdictBox" class="vl-verdict-box" aria-live="polite" hidden></div>
 
             <div id="cluesPanel" hidden style="margin-top: 10px;">
@@ -261,6 +266,6 @@
   </main>
 
   <div id="vlToast" class="vl-toast" role="status" aria-live="polite" hidden></div>
-  <script type="module" src="./main.js?v=1"></script>
+  <script type="module" src="./main.js?v=feel1"></script>
 </body>
 </html>

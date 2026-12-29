@@ -5,11 +5,13 @@ export const rules=[
 ]
 const pop={name:'4 popcorn bags',cost:8,serves:4,icon:'pop'},drinks={name:'4 lemonades',cost:6,icon:'drink'},extra={name:'Glow sticks',cost:5,icon:'spark'},lights={name:'Disco light',cost:12,icon:'spark'},speaker={name:'Speaker rental',cost:6,icon:'sound'}
 export const carts={free:[lights,speaker],goal:[pop,drinks,extra],ask:[lights,pop,drinks]}
-export function receipt(id,answers){
+// A cap can reject an approved purchase. Skipped purchases stay skipped.
+export function receipt(id,answers,cap=20){
+ if(!Number.isInteger(cap)||cap<0||cap>20)throw new RangeError('Cap must be a whole dollar amount from 0 to 20')
  const offered=carts[id].slice(0,answers.length)
  let left=20,served=0
  const items=offered.map((item,i)=>{
- const ok=item.cost<=left&&answers[i]===true
+ const ok=20-left+item.cost<=cap&&answers[i]===true
  if(ok){left-=item.cost;served+=item.serves||0}
  return {...item,ok}
  })

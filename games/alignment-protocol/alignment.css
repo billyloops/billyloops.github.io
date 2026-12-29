@@ -403,23 +403,17 @@ body {
   transition: width 0.18s ease;
 }
 
-.ap-curve-wrap {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.ap-curve-label {
-  font-size: 0.66rem;
-  color: var(--ap-muted);
-}
-
-#rlCurveCanvas {
+.ap-paths {
   width: 100%;
-  height: 54px;
-  border-radius: 8px;
-  background: rgba(2, 8, 20, 0.7);
+  border-collapse: collapse;
+  font-size: .68rem;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
 }
+.ap-paths caption { text-align: left; color: var(--ap-muted); }
+.ap-paths th, .ap-paths td { padding: 3px 4px; text-align: right; }
+.ap-paths :is(th,td):first-child { text-align: left; }
+.ap-paths tbody tr:first-child { color: #7dd3fc; background: #112845; }
 
 /* BOTTOM CAMERA & SANDBOX TOOLBAR */
 .ap-stage-toolbar {

@@ -55,14 +55,15 @@ class PublicPageTests(unittest.TestCase):
                        "teachers/ai-prompt-privacy", "teachers/ai-voice-scams", "teachers/check-ai-citations",
                        "teachers/write-clear-ai-prompts", "teachers/recommendation-algorithms",
                        "teachers/training-data-shortcuts", "teachers/ai-reward-loopholes",
-                       "teachers/ai-accuracy-and-errors", "teachers/family-adventures", "teachers/ai-literacy-challenge", "creator-studio", "family", "agent-lab", "game-night/weekly",
+                       "teachers/ai-accuracy-and-errors", "teachers/family-adventures", "teachers/ai-literacy-challenge",
+                       "teachers/ai-games-and-worksheets", "creator-studio", "family", "family/mission", "agent-lab", "game-night/weekly",
                        "labs", "labs/how-llms-think", "labs/swarm-playground",
                        "labs/lidar-neuroevolution", "labs/lidar-room-mapping", "labs/robotic-arm-ik",
                        "missions", "missions/blind-mountain", "missions/fool-the-hand",
                        "missions/sketch-sense", "missions/teach-billy-to-walk", "missions/ai-playground",
                        "missions/human-vs-ai", "missions/static-sculptor", "missions/pixel-sabotage",
                        "missions/vector-compass", "missions/forger-vs-detective", "pulse",
-                       "games/alignment-protocol", "prompt-xray", "games/echo-tide", "arena", "passport", "passport/lumi", "passport/vega", "reasoning-tree", "games/latent-odyssey", "vision-lab", "red-team", "games/diffusion-forge", "compute-lab", "games/world-pulse", "party-prompt", "lora-studio", "showcase", "games/moe-router", "voice-lab", "rlhf-studio", "games/attention-galaxy", "energy-lab", "mcp-arcade", "games/robo-kitchen", "protein-lab"]
+                       "games/alignment-protocol", "prompt-xray", "games/echo-tide", "arena", "passport", "passport/lumi", "passport/vega", "reasoning-tree", "games/latent-odyssey", "vision-lab", "red-team", "games/diffusion-forge", "compute-lab", "games/world-pulse", "party-prompt", "lora-studio", "showcase", "games/moe-router", "voice-lab", "rlhf-studio", "games/attention-galaxy", "energy-lab", "mcp-arcade", "games/robo-kitchen", "protein-lab", "context-lab"]
         directories.extend(["ai-news-lab", "ai-news-lab/challenge", "ai-news-lab/detective"])
         directories.append("ai-news-lab/agent")
         directories.append("briefing/archive")
@@ -166,6 +167,7 @@ class PublicPageTests(unittest.TestCase):
         self.assertEqual(entities[HOME + "energy-lab/"]["@type"], "WebApplication")
         self.assertEqual(entities[HOME + "mcp-arcade/"]["@type"], "WebApplication")
         self.assertEqual(entities[HOME + "protein-lab/"]["@type"], "WebApplication")
+        self.assertEqual(entities[HOME + "context-lab/"]["@type"], "WebApplication")
         reachable = {HOME}
         for _ in range(2):
             reachable.update(set().union(*(links[url] for url in reachable)) & set(urls))

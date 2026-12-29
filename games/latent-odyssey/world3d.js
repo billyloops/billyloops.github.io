@@ -20,6 +20,7 @@ export class LatentWorld3D {
     this.canvas = canvas;
     this.reducedMotion = reducedMotion;
     this.clock = 0;
+    this.autoOrbit = !reducedMotion;
     this.orbitYaw = 0.35;
     this.orbitPitch = 0.42;
     this.orbitDist = 16.5;
@@ -219,6 +220,7 @@ export class LatentWorld3D {
       const dy = e.clientY - this.lastPtr.y;
       this.lastPtr.x = e.clientX;
       this.lastPtr.y = e.clientY;
+      this.autoOrbit = false;
       this.orbitYaw -= dx * 0.007;
       this.orbitPitch = Math.max(0.18, Math.min(1.18, this.orbitPitch + dy * 0.005));
     });
@@ -234,7 +236,7 @@ export class LatentWorld3D {
   }
 
   renderFrame(vec, resonanceLocked, dt) {
-    this.clock += dt;
+    if (!this.reducedMotion) this.clock += dt;
     const p = deriveWorldParams(vec);
 
     // Smoothly morph sky, fog, lights & emissives
@@ -304,7 +306,7 @@ export class LatentWorld3D {
       ]);
     }
 
-    if (!this.reducedMotion && !this.isDragging) {
+    if (this.autoOrbit && !this.isDragging) {
       this.orbitYaw += dt * 0.14;
     }
 
@@ -314,7 +316,9 @@ export class LatentWorld3D {
     this.camera.position.set(cx, cy, cz);
     this.camera.lookAt(0, 1.4, 0);
 
-    this.composer.render();
+    // Keep direct manipulation responsive on software WebGL.
+    if (this.isSoftwareGl) this.renderer.render(this.scene, this.camera);
+    else this.composer.render();
   }
 
   resize() {

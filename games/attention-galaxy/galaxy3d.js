@@ -12,6 +12,7 @@ export class AttentionGalaxy3D {
     this.canvas = canvas;
     this.reducedMotion = reducedMotion;
     this.clock = 0;
+    this.autoOrbit = !reducedMotion;
     this.orbitYaw = 0.0;
     this.orbitPitch = 0.28;
     this.orbitDist = 13.8;
@@ -156,6 +157,7 @@ export class AttentionGalaxy3D {
       const dx = e.clientX - this.lastPtr.x;
       const dy = e.clientY - this.lastPtr.y;
       this.lastPtr = { x: e.clientX, y: e.clientY };
+      this.autoOrbit = false;
       this.orbitYaw -= dx * 0.007;
       this.orbitPitch = Math.max(-0.55, Math.min(0.85, this.orbitPitch + dy * 0.005));
     });
@@ -179,8 +181,8 @@ export class AttentionGalaxy3D {
   }
 
   renderFrame(state, dt = 0.016) {
-    this.clock += dt;
-    if (!this.isDragging && !this.reducedMotion) {
+    if (!this.reducedMotion) this.clock += dt;
+    if (this.autoOrbit && !this.isDragging) {
       this.orbitYaw += dt * 0.16;
     }
 
@@ -202,9 +204,9 @@ export class AttentionGalaxy3D {
     for (let i = 0; i < this.stars.length; i++) {
       const s = this.stars[i];
       const target = state.positions[i] || { x: 0, y: 0, z: 0 };
-      s.pos.x += (target.x - s.pos.x) * Math.min(1, dt * 6);
-      s.pos.y += (target.y - s.pos.y) * Math.min(1, dt * 6);
-      s.pos.z += (target.z - s.pos.z) * Math.min(1, dt * 6);
+      s.pos.x += (target.x - s.pos.x) * (this.reducedMotion ? 1 : Math.min(1, dt * 6));
+      s.pos.y += (target.y - s.pos.y) * (this.reducedMotion ? 1 : Math.min(1, dt * 6));
+      s.pos.z += (target.z - s.pos.z) * (this.reducedMotion ? 1 : Math.min(1, dt * 6));
 
       s.mesh.position.copy(s.pos);
       s.mesh.rotation.y = this.clock * 0.8 + i;
@@ -263,7 +265,7 @@ export class AttentionGalaxy3D {
       }
       a.geo.attributes.position.needsUpdate = true;
       a.mat.color.copy(headColor);
-      a.mat.opacity = Math.min(1, 0.18 + w * 1.5);
+      a.mat.opacity = i === state.topKeyIdx ? 1 : Math.min(0.65, 0.14 + w);
       a.line.visible = true;
 
       const p = (this.clock * (0.45 + w * 1.2) + i * 0.17) % 1;
@@ -275,7 +277,7 @@ export class AttentionGalaxy3D {
       );
       a.orb.scale.setScalar(0.55 + w * 1.4);
       a.oMat.emissive.copy(headColor);
-      a.orb.visible = w >= 0.09;
+      a.orb.visible = !this.reducedMotion && i === state.topKeyIdx;
     }
 
     if (this.isSoftwareGl) {

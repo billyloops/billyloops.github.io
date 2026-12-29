@@ -21,7 +21,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="/assets/loop-icon.svg" />
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="./agent-lab.css?v=1" />
+  <link rel="stylesheet" href="./agent-lab.css?v=trace2" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -167,6 +167,10 @@
           </div>
 
           <div id="detectiveResult"></div>
+          <div class="ag-patch-head">
+            <button id="challengeBtn" type="button" class="ag-mini-btn" aria-pressed="false">Hide fix hints</button>
+            <p id="patchNote" class="ag-micro-hint" role="status"></p>
+          </div>
           <div id="switchList" class="ag-switch-list" role="group" aria-label="Prompt surgery guardrails"></div>
 
           <!-- VISUAL CONTEXT WINDOW SIGNAL-TO-NOISE METER -->
@@ -201,6 +205,7 @@
 
         <!-- RIGHT COLUMN: LIVE 6-NODE GLASS-BOX CIRCUIT & OUTPUT COMPARISON -->
         <section class="ag-col ag-panel" aria-labelledby="circuitHeading">
+          <p class="ag-micro-hint">Simulation scores reflect the safeguards in this mission. Real agents can still make mistakes.</p>
           <div class="ag-telemetry-row">
             <div class="ag-gauge">
               <div class="ag-gauge-top">
@@ -284,6 +289,6 @@
   <p id="liveAnnounce" class="ag-sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
   <div id="agToast" class="ag-toast" aria-hidden="true"></div>
 
-  <script type="module" src="./main.js?v=detective1"></script>
+  <script type="module" src="./main.js?v=trace2"></script>
 </body>
 </html>

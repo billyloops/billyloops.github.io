@@ -7,7 +7,7 @@ import {
   filterShowcaseItems,
   pickRandomShowcaseItem,
 } from './catalog.js';
-import { PASSPORT_BADGES, readPassportState } from '../assets/passport-store.js';
+import { PASSPORT_BADGES, loadPassportState } from '../assets/passport-store.js?v=earned1';
 
 const $ = (id) => document.getElementById(id);
 
@@ -17,8 +17,8 @@ let searchQuery = '';
 
 function syncPassportMeter() {
   try {
-    const state = readPassportState();
-    const earned = Array.isArray(state.badges) ? state.badges.length : 0;
+    const state = loadPassportState();
+    const earned = PASSPORT_BADGES.filter(b => state.earned[b.id]).length;
     const total = PASSPORT_BADGES.length;
     $('passportProgress').max = total;
     $('passportProgress').value = earned;
@@ -100,7 +100,7 @@ function renderCatalog() {
   const trackObj = activeTrackId ? LEARNING_TRACKS.find((t) => t.id === activeTrackId) : null;
   $('resultCountText').textContent = trackObj
     ? `Guided Track: ${trackObj.label} · ${items.length} curated experiences`
-    : `Showing ${items.length} of 18 interactive AI experiences`;
+    : `Showing ${items.length} of ${filterShowcaseItems().length} interactive AI experiences`;
 
   if (!items.length) {
     const empty = document.createElement('p');
@@ -149,6 +149,8 @@ function renderCatalog() {
 
 function init() {
   syncPassportMeter();
+  window.addEventListener('pageshow', syncPassportMeter);
+  window.addEventListener('storage', syncPassportMeter);
   renderTracks();
   renderTabs();
   renderCatalog();

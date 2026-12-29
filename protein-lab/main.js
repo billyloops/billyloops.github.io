@@ -9,7 +9,6 @@ import {
   evaluateLigandDocking,
   explainProteinByDepth,
 } from './protein-engine.js';
-import { awardPassportBadge } from '../assets/passport-store.js';
 
 const DEPTH_KEY = 'billyloops.depth.v1';
 const $ = (id) => document.getElementById(id);
@@ -341,8 +340,7 @@ function renderDockingModule() {
 
   if (dock.locked && !passportUnlocked) {
     passportUnlocked = true;
-    showToast('🧬 Breakthrough Drug Candidate Locked! Passport badge unlocked!');
-    try { awardPassportBadge('vision-detective'); } catch {}
+    showToast('Puzzle complete in this illustration.');
   }
 }
 

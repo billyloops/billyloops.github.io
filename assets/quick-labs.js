@@ -84,7 +84,7 @@ function text(c, label, x, y, color, size = 23, align = 'left') {
   c.fillText(label, x, y);
 }
 
-function drawSwarm(c, sim, counter = true, phase = 1) {
+function drawSwarm(c, sim, counter = true, phase = 1, finished = false) {
   base(c, 0);
   const { units, gap, radius } = sim;
   const lower = gap - radius - 6,
@@ -115,6 +115,13 @@ function drawSwarm(c, sim, counter = true, phase = 1) {
   c.restore();
   units.forEach((a, i) => {
     if (phase === 1) {
+      if (finished && !a.crossed && sim.score >= 47) {
+        c.beginPath();
+        c.arc(a.x, a.y, 11, 0, TAU);
+        c.strokeStyle = '#ffd38d';
+        c.lineWidth = 2;
+        c.stroke();
+      }
       ship(c, a.x, a.y, Math.atan2(a.vy, a.vx), 1.12, a.crossed ? '#85fbd3' : colors[0]);
     } else {
       const q = (i / 52) * TAU + 0.32 * phase;
@@ -127,11 +134,15 @@ function drawSwarm(c, sim, counter = true, phase = 1) {
   });
 }
 
-function drawWords(c, v, sample = false) {
+function drawWords(c, v, picks = null) {
   const names = ['walk', 'turn', 'dance', 'wave', 'whistle'];
   const p = odds(v);
   let n = Math.random();
-  const selected = sample ? p.findIndex((x) => (n -= x) < 0) : -1;
+  const selected = picks ? p.findIndex((x) => (n -= x) < 0) : -1;
+  if (selected >= 0) {
+    picks.total++;
+    if (selected === 0) picks.walk++;
+  }
   const pct = (i) => (p[i] * 100).toFixed(1) + '%';
   const oddsBar = c.createLinearGradient(164, 0, 505, 0);
   oddsBar.addColorStop(0, '#4c75ff');
@@ -146,13 +157,14 @@ function drawWords(c, v, sample = false) {
     if (selected === i) dot(c, 16, y, 5, highlight);
   }
   const goal = Number((p[0] * 100).toFixed(1)) < 35;
-  if (goal && !sample) return 'You did it! “Walk” is still the favorite at ' + pct(0) + ', but the other words now have a better chance.';
+  if (goal && !picks) return 'You did it! “Walk” is still the favorite at ' + pct(0) + ', but the other words now have a better chance.';
   return selected >= 0
-    ? 'Sampled “' + names[selected] + '” at ' + pct(selected) + ' odds.'
+    ? 'Sampled “' + names[selected] + '” at ' + pct(selected) + ' odds. “Walk” came up ' +
+      picks.walk + ' of ' + picks.total + ' times at this temperature.'
     : '“Walk” leads at ' + pct(0) + '.';
 }
 
-function drawRace(c, sim) {
+function drawRace(c, sim, previous = null) {
   const path = (pair) => Array.from({ length: 81 }, (_, k) => [32 + k * 7.2, curve(k / 80, ...pair)]);
   const mid = path(target);
   stroke(c, mid, '#534774', 65);
@@ -162,15 +174,21 @@ function drawRace(c, sim) {
   c.setLineDash([]);
   for (const d of sim.drivers.slice(1)) stroke(c, path(d), colors[1] + '46', 1.6);
   const lead = sim.drivers[0];
+  if (previous && previous !== lead) {
+    c.setLineDash([5, 6]);
+    stroke(c, path(previous), '#ffd991', 2.5);
+    c.setLineDash([]);
+  }
   stroke(c, path(lead), colors[2] + '33', 10);
   stroke(c, path(lead), colors[2], 4);
   dot(c, 32, 144, 8, 'white');
   dot(c, 608, 144, 8, colors[2]);
   text(c, 'Gen ' + sim.generation, 25, 28, colors[2]);
   text(c, '16 drivers', 613, 28, '#c7d2eb', 22, 'right');
-  return (
-    'Gen ' + sim.generation + ' · Best average miss across 24 checkpoints was ' + lead.error.toFixed(1) + ' units.'
-  );
+  const score = 'Gen ' + sim.generation + ' · Best average miss across 24 checkpoints was ' + lead.error.toFixed(1) + ' units.';
+  if (!previous) return score;
+  return score + (previous === lead ? ' The champion held the lead.' :
+    ' Gold dashes show the previous best at ' + previous.error.toFixed(1) + ' units.');
 }
 
 function drawScan(c, v) {
@@ -279,7 +297,7 @@ function portrait(card, v, total, layout) {
   const d = temp.getContext('2d'),
     w = swarm(v, layout);
   w.advance(126);
-  drawSwarm(d, w, false);
+  drawSwarm(d, w, false, 1, true);
   c.drawImage(temp, 0, 614, 1080, 486);
   label('MY RESULT', 76, 1235, 34, colors[1], 'normal', 0.09);
   label(total + ' / 52', 62, 1455, 229, cool, 'bold', -0.072);
@@ -328,6 +346,8 @@ export function initQuickLabs({ onQuick, openFull, save, motion, ping, notify, o
       <button type="button" class="q-primary" id="blQRun"></button>
       <button type="button" id="blQSave">Save result</button>
       <button type="button" id="blQCard" hidden>Result card</button>
+      <button type="button" id="blQTighter" hidden></button>
+      <button type="button" id="blQWider" hidden></button>
       <button type="button" id="blQFull">Open full lab</button>
     </div>
     <p class="quick-note"><strong>Billy’s note</strong> <span></span></p>`;
@@ -384,6 +404,19 @@ export function initQuickLabs({ onQuick, openFull, save, motion, ping, notify, o
     openFull(labs[id][1], document.activeElement, options);
   };
 
+  let picks = null;
+  const neighbors = [find('#blQTighter'), find('#blQWider')];
+  let comparison = null;
+  neighbors.forEach((button, i) => {
+    button.onclick = () => {
+      if (!done || id !== 0) return;
+      const prior = {score: sim.score, spacing: Number(knob.value)};
+      knob.value = String(prior.spacing + (i ? 5 : -5));
+      run.focus({preventScroll:true});
+      runSwarm(prior);
+    };
+  });
+
   function paintBest() {
     const best = readBest(layout);
     bestLabel.textContent = best ? 'Best ' + best.score + '/52 · ' + best.spacing + '%' : 'No runs yet';
@@ -397,6 +430,8 @@ export function initQuickLabs({ onQuick, openFull, save, motion, ping, notify, o
   function reset() {
     halt();
     done = false;
+    comparison = null;
+    for (const button of neighbors) button.hidden = true;
     showCard.hidden = true;
     const v = Number(knob.value);
     run.textContent = labs[id][6];
@@ -415,7 +450,10 @@ export function initQuickLabs({ onQuick, openFull, save, motion, ping, notify, o
       );
       store.disabled = true;
     }
-    if (id === 1) report(drawWords(ctx, v));
+    if (id === 1) {
+      picks = {walk: 0, total: 0};
+      report(drawWords(ctx, v));
+    }
     if (id === 2) {
       sim = evolution(v);
       report(drawRace(ctx, sim));
@@ -450,6 +488,18 @@ export function initQuickLabs({ onQuick, openFull, save, motion, ping, notify, o
       if (best && improved) message += 'New best! ';
       message += current.score === 52 ? 'Try wider spacing.' : 'Try tighter spacing.';
     }
+    if (comparison) {
+      const delta = current.score - comparison.score;
+      message += ' ' + (delta ? (delta > 0 ? '+' : '') + delta + ' crossed' :
+        current.spacing > comparison.spacing ? 'Tie · wider wins' : 'Tie · previous was wider') +
+        ' vs ' + comparison.spacing + '%.';
+    }
+    if (current.score >= 47 && current.score < 52) message += ' Gold rings mark the bots left behind.';
+    neighbors.forEach((button, i) => {
+      const spacing = current.spacing + (i ? 5 : -5);
+      button.hidden = spacing < 0 || spacing > 100;
+      button.textContent = 'Run at ' + spacing + '%';
+    });
     if (motion() && typeof canvas.animate === 'function' && (current.score === 52 || (best && improved))) {
       canvas.animate(
         [
@@ -465,8 +515,9 @@ export function initQuickLabs({ onQuick, openFull, save, motion, ping, notify, o
     run.disabled = false;
     ping(0, true);
   }
-  function runSwarm() {
+  function runSwarm(prior = null) {
     reset();
+    comparison = prior;
     run.disabled = true;
     status.textContent = 'Watch the opening…';
     const startTime = performance.now();
@@ -474,7 +525,7 @@ export function initQuickLabs({ onQuick, openFull, save, motion, ping, notify, o
       if (!quick.open) return;
       const tick = motion() ? Math.floor((time - startTime) * 0.06) : frames;
       sim.advance(tick);
-      drawSwarm(ctx, sim);
+      drawSwarm(ctx, sim, true, 1, tick >= frames);
       if (tick < frames) anim = requestAnimationFrame(frame);
       else finish();
     }
@@ -484,14 +535,35 @@ export function initQuickLabs({ onQuick, openFull, save, motion, ping, notify, o
     ping(id);
     if (id === 0) return runSwarm();
     base(ctx, id);
-    if (id === 1) report(drawWords(ctx, Number(knob.value), true));
+    if (id === 1) report(drawWords(ctx, Number(knob.value), picks));
     if (id === 2) {
+      const champion = sim.drivers[0];
       sim.next();
-      report(drawRace(ctx, sim));
+      report(drawRace(ctx, sim, champion));
     }
     if (id === 3 || id === 4) {
+      const before = Number(knob.value);
       knob.value = id === 3 ? 50 : limit;
       reset();
+      if (Number(knob.value) === before) return;
+      // Leave a small outline where the player put the scanner or the cube.
+      ctx.save();
+      ctx.setLineDash([4, 3]);
+      ctx.strokeStyle = '#ffd991';
+      ctx.lineWidth = 2;
+      if (id === 3) {
+        const {x, y, count} = scan(before);
+        ctx.beginPath();
+        ctx.arc(x, y, 12, 0, TAU);
+        ctx.stroke();
+        report(status.textContent + ' At the gold ring, ' + count + ' rays got through.');
+      } else {
+        const {x, y, margin} = arm(before);
+        ctx.strokeRect(x - 14, y + 19, 28, 28);
+        report(status.textContent + ' At the gold outline, the cube was ' +
+          Math.abs(margin).toFixed(1) + ' units ' + (margin < 0 ? 'beyond' : 'inside') + ' the limit.');
+      }
+      ctx.restore();
     }
   };
   store.onclick = () => {

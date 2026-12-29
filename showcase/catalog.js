@@ -1,19 +1,31 @@
 /**
- * Billy Loops AI Universe Showcase — Complete 28-Sprint Interactive Catalog & Guided Learning Tracks
+ * Billy Loops AI Universe Showcase — Complete 32-Sprint Interactive Catalog & Guided Learning Tracks
  *
  * Pure ES module with zero DOM dependencies so it runs identically in browser UI and Node tests.
  */
 
 export const SHOWCASE_CATEGORIES = [
-  { id: 'all', label: '🌌 All (24)' },
-  { id: '3d-games', label: '🎮 3D Games (8)' },
-  { id: 'glassbox-labs', label: '🔬 Glass-Box Labs (11)' },
+  { id: 'all', label: '🌌 All (27)' },
+  { id: '3d-games', label: '🎮 3D Games (9)' },
+  { id: 'glassbox-labs', label: '🔬 Glass-Box Labs (13)' },
   { id: 'party-arenas', label: '🎭 Party & Arenas (3)' },
   { id: 'daily-news', label: '📡 News & RSI (2)' },
 ];
 
 export const SHOWCASE_ITEMS = [
-  // 8 FLAGSHIP 3D GAMES
+  // 9 FLAGSHIP 3D GAMES
+  {
+    id: 'robo-kitchen',
+    sprint: 29,
+    category: '3d-games',
+    icon: '🤖',
+    title: 'Robo-Kitchen 3D',
+    url: '/games/robo-kitchen/',
+    badge: '3D VLA Robotics',
+    depths: ['curious', 'power', 'builder'],
+    teaches: 'Command an articulated 4-DOF VLA robot arm, beat Sim-to-Real glare shift & tune Action Chunking.',
+    tags: ['3d', 'robotics', 'vla', 'sim-to-real', 'domain randomization', 'action chunking'],
+  },
   {
     id: 'attention-galaxy',
     sprint: 25,
@@ -111,7 +123,31 @@ export const SHOWCASE_ITEMS = [
     tags: ['3d', 'neural network', 'imitation learning', 'dagger', 'racing'],
   },
 
-  // 11 INTERACTIVE GLASS-BOX AI LABS
+  // 13 INTERACTIVE GLASS-BOX AI LABS
+  {
+    id: 'context-lab',
+    sprint: 31,
+    category: 'glassbox-labs',
+    icon: '🏛️',
+    title: 'Context Window & Memory Palace Lab',
+    url: '/context-lab/',
+    badge: '4K→2M · Context Rot',
+    depths: ['curious', 'power', 'builder'],
+    teaches: 'Explore 4K→2M Needle-in-a-Haystack heatmaps, RAG vs. Long Context & live /compact pruning.',
+    tags: ['context', 'memory', 'haystack', 'context rot', 'rag', 'compaction'],
+  },
+  {
+    id: 'protein-lab',
+    sprint: 30,
+    category: 'glassbox-labs',
+    icon: '🧬',
+    title: 'AI Protein & Drug Discovery Fold Lab',
+    url: '/protein-lab/',
+    badge: 'AlphaFold & Docking',
+    depths: ['curious', 'power', 'builder'],
+    teaches: 'Fold 1D sequences into 3D ribbons with pLDDT confidence, test point mutations & dock drug ligands.',
+    tags: ['protein', 'alphafold', 'plddt', 'drug discovery', 'docking', 'biotech'],
+  },
   {
     id: 'mcp-arcade',
     sprint: 27,
@@ -314,20 +350,20 @@ export const LEARNING_TRACKS = [
   {
     id: 'everyday',
     label: '🌱 Everyday Starter Track',
-    desc: 'Zero jargon! 6 playful stops covering voice-scam defense, prompt energy, vision, drift, world models & passport.',
-    itemIds: ['voice-lab', 'energy-lab', 'party-prompt', 'vision-lab', 'world-pulse', 'passport'],
+    desc: 'Zero jargon! 7 playful stops covering voice-scam defense, prompt energy, AI medicine, memory & drift.',
+    itemIds: ['voice-lab', 'energy-lab', 'protein-lab', 'context-lab', 'party-prompt', 'world-pulse', 'passport'],
   },
   {
     id: 'arcade-3d',
     label: '🎮 3D Web-AAA Arcade Track',
-    desc: 'Tour all 8 native Three.js 3D AI originals—from canyon drones & attention galaxies to MoE & world models.',
-    itemIds: ['wingman-ai', 'alignment-protocol', 'echo-tide', 'latent-odyssey', 'diffusion-forge', 'world-pulse', 'moe-router', 'attention-galaxy'],
+    desc: 'Tour all 9 native Three.js 3D AI originals—from canyon drones & attention galaxies to VLA robotics.',
+    itemIds: ['wingman-ai', 'alignment-protocol', 'echo-tide', 'latent-odyssey', 'diffusion-forge', 'world-pulse', 'moe-router', 'attention-galaxy', 'robo-kitchen'],
   },
   {
     id: 'builder',
     label: '⚡ AI Engineer & Safety Track',
-    desc: 'Deep systems path covering Attention, RAG, test-time compute, red-teaming, GPUs, LoRA, MoE, RLHF & MCP.',
-    itemIds: ['attention-galaxy', 'prompt-xray', 'reasoning-tree', 'red-team', 'compute-lab', 'lora-studio', 'moe-router', 'rlhf-studio', 'mcp-arcade'],
+    desc: 'Deep systems path covering Attention, Context Rot, RAG, Compute, LoRA, MoE, RLHF, MCP & VLA.',
+    itemIds: ['attention-galaxy', 'context-lab', 'prompt-xray', 'reasoning-tree', 'red-team', 'compute-lab', 'lora-studio', 'moe-router', 'rlhf-studio', 'mcp-arcade'],
   },
 ];
 

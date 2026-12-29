@@ -77,7 +77,23 @@ function split(value, touched=true) {
   range.setAttribute('aria-valuetext',n+'% '+initial[scene][1]+', '+(100-n)+'% '+initial[previous][1]);
   views.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.view===(n===100||n===0?n:50))));
 }
+// Pointing is opt-in so dragging the existing comparison always stays predictable.
+function targeting(on) {
+  $('spotTargets').hidden=!on;
+  range.disabled=on;
+  if ($('markPhoto')) {
+    $('markPhoto').setAttribute('aria-pressed',String(on));
+    $('markPhoto').textContent=on?'Return to the slider':'Choose on the photo';
+  }
+}
+for (const pin of query('[data-spot]')) pin.onclick=()=>{
+  const answer=board.querySelector('[data-id="'+pin.dataset.spot+'"]');
+  if (!answer || solved || step!==0) return;
+  if(fullscreen.open) fullscreen.close();
+  answer.click();
+};
 function showRoom(next,original,value) {
+  targeting(false);
   scene=next; previous=original;
   for(const [side,id,tag,button] of [['left',scene,'new-tag',views[0]],['right',previous,'ref-tag',views[2]]]){
     const [file,name,alt]=initial[id];
@@ -88,7 +104,7 @@ function showRoom(next,original,value) {
   split(value,false);
 }
 range.oninput=()=>split(range.value);
-views.forEach(b=>b.onclick=()=>split(b.dataset.view));
+views.forEach(b=>b.onclick=()=>{targeting(false);split(b.dataset.view)});
 const gallery=document.querySelector('.gallery'), panel=$('compare-panel'), fullscreen=$('fullscreen');
 $('zoom').onclick=()=>{
   fullscreen.append(panel);
@@ -146,12 +162,29 @@ const hintButton='<button class="subtle" id="hint">'+icon('bulb')+'Get a hint</b
 function showQuestion(focus=true){
   const r=rounds[step];
   guide(r.speech,step===1?'friendly-wave':'curious');progress();
-  const question='<h2 tabindex="-1" id="question">'+r.question+'</h2>';
+  const question='<h2 tabindex="-1" id="question">'+r.question+'</h2>'+
+    (step===0?'<button type="button" id="markPhoto" aria-controls="spotTargets" aria-pressed="false">Choose on the photo</button>':'');
   if(step<2){
     const choices=order(r.options,turn);
     board.innerHTML=question+'<div class="answers">'+choices.map((o,i)=>
       '<button class="answer" data-id="'+o.id+'"><span class="choice-icon '+o.id+'">'+
       (step===0?icon(o.id):'ABC'[i])+'</span><span>'+o.label+'</span><i aria-hidden="true"></i></button>').join('')+'</div>'+hintButton;
+    if(step===0) {
+      query('[data-spot]').forEach((pin,i)=>{
+        pin.removeAttribute('aria-disabled');
+        pin.textContent=i+1;
+      });
+      $('markPhoto').onclick=()=>{
+        const on=$('spotTargets').hidden;
+        targeting(on);
+        split(on?100:53);
+        if(on) {
+          $('spotTargets').querySelector('button:not([aria-disabled])')?.focus({preventScroll:true});
+          photo.scrollIntoView({block:'nearest'});
+          say('Select the change that goes beyond decor. Use Compare to return to the slider.');
+        } else range.focus();
+      };
+    }
     for(const btn of query('.answer')){
       btn.onclick=()=>{
         const item=choices.find(o=>o.id===btn.dataset.id);
@@ -160,6 +193,11 @@ function showQuestion(focus=true){
         if(item.yes){ win();return; }
         pendingRetry=true;misses.add(step);
         btn.classList.add('miss');btn.setAttribute('aria-disabled','true');
+        if (step===0) {
+          const pin=photo.querySelector('[data-spot="'+item.id+'"]');
+          pin.setAttribute('aria-disabled','true');
+          pin.textContent='×';
+        }
         btn.querySelector('i').innerHTML=icon('close');
         guide(item.note,'curious','retry');effect(186);announceGuide(item.note);
       };
@@ -222,7 +260,7 @@ function win(){
     if(step===2)showRoom('cozy','original',100);
     showQuestion();
   };
-  celebrate();moveFocus('reward');say(r.why);
+  moveFocus('reward');say(r.why);
 }
 function finish(){
   finished=true;log('finish');progress();

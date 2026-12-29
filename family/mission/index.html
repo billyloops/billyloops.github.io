@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weekly Family Mission | Build a Rescue Robot · Billy Loops</title>
+  <meta name="description" content="Build a rescue robot together. Take turns solving three clues, check the AI’s suggestions and collect a robot each week. Free, with no account needed.">
+  <link rel="canonical" href="https://billyloops.com/family/mission/">
+  <meta property="og:title" content="Weekly Family Mission | Build a Rescue Robot · Billy Loops">
+  <meta property="og:description" content="Build a rescue robot together. Take turns solving three clues, check the AI’s suggestions and collect a robot each week. Free, with no account needed.">
+  <meta property="og:url" content="https://billyloops.com/family/mission/">
+  <meta property="og:image" content="https://billyloops.com/assets/family-portrait-v1.jpg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/loop-icon.svg">
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/base.css?v=ux1">
+  <link rel="stylesheet" href="/teachers/family-faces.css?v=1">
+  <link rel="stylesheet" href="./mission.css?v=feel1">
+  <script type="module" src="./play.js?v=feel1"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Game",
+    "name": "Weekly Family Mission",
+    "url": "https://billyloops.com/family/mission/",
+    "description": "Build a rescue robot together. Take turns solving three clues, check the AI’s suggestions and collect a robot each week. Free, with no account needed.",
+    "numberOfPlayers": {"@type": "QuantitativeValue", "minValue": 1},
+    "inLanguage": "en",
+    "isAccessibleForFree": true
+  }
+  </script>
+</head>
+<body>
+  <svg id="robot-parts" aria-hidden="true" width="0" height="0"></svg>
+  <header>
+    <a href="/"><img src="/assets/billy-loops.svg" alt="Billy Loops home" width="155" height="27"></a>
+    <nav aria-label="Family games">
+      <a href="/passport/#family-adventures">Adventure map</a>
+      <button type="button" id="shelf" hidden aria-haspopup="dialog" aria-controls="garage">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="13" rx="5"/><path d="M12 3v4M2 11v5m20-5v5M9 12v2m6-2v2M9 3h6"/></svg>
+        Your robots <span id="total">0</span>
+      </button>
+    </nav>
+  </header>
+  <main>
+    <div class="heading">
+      <h1>Weekly Family Mission</h1>
+      <span id="date">New every Monday</span>
+    </div>
+    <section id="workshop" aria-label="Robot workshop">
+      <div class="scene">
+        <div class="beacon"></div>
+        <div class="pad"></div>
+        <div id="model"><img src="./rover.svg?v=1" width="400" height="410" alt="A small smiling rescue robot"></div>
+        <div id="plate" hidden></div>
+      </div>
+      <div id="controls">
+        <h2>Build a rescue robot</h2>
+        <p>Work together on one device or play solo. Read three clues and decide when to trust the robot’s AI helper.</p>
+        <noscript>
+          <p>Turn on JavaScript to fit the parts. Or try this clue together on paper.</p>
+          <p>The road ends at the water. The AI suggests wheels to cross a deep bay. Would floats work better? Draw your robot and explain your choice.</p>
+          <details><summary>Check your idea</summary><p>Wheels need a road to roll on. Floats let the robot stay on top of the water.</p></details>
+        </noscript>
+      </div>
+    </section>
+    <aside id="next" aria-label="More missions" hidden></aside>
+    <p id="storage" role="status"></p>
+  </main>
+  <footer>
+    <a href="/family/">Meet the family</a>
+    <a href="/game-night/weekly/">Family Game Night</a>
+    <a href="/passport/#family-adventures">Adventure map</a>
+    <a href="/#daily-challenge">Daily challenge</a>
+  </footer>
+  <dialog id="garage" aria-labelledby="shelf-title">
+    <div class="shelf-head">
+      <h2 id="shelf-title">Your robots</h2>
+      <button id="close" type="button" autofocus>Close</button>
+    </div>
+    <p id="shelf-summary"></p>
+    <div id="collection"></div>
+  </dialog>
+</body>
+</html>

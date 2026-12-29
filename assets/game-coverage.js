@@ -28,7 +28,7 @@ const otherPages = new Set([
   '/games/world-pulse/', // Interactive 3D world-model simulator; pending optional Worker roster update.
   '/party-prompt/', // Pass-and-play semantic drift party game; pending optional Worker roster update.
   '/lora-studio/', // Interactive LoRA & fine-tuning visualizer; pending optional Worker roster update.
-  '/showcase/', // Unified 28-sprint AI universe showcase directory (24 flagship experiences).
+  '/showcase/', // Unified 32-sprint AI universe showcase directory (27 flagship experiences).
   '/games/moe-router/', // Interactive 3D Sparse Mixture-of-Experts router; pending optional Worker roster update.
   '/voice-lab/', // Interactive Voice & Deepfake Forensics Lab & local Safe-Word Card; zero-tracking family safety tool.
   '/rlhf-studio/', // Interactive RLHF & Constitutional AI Alignment Studio; pending optional Worker roster update.
@@ -37,8 +37,10 @@ const otherPages = new Set([
   '/mcp-arcade/', // Interactive Model Context Protocol (MCP) & Least-Privilege Tool-Use sandbox.
   '/games/robo-kitchen/', // Interactive 3D Vision-Language-Action (VLA) robotics simulator; pending optional Worker roster update.
   '/protein-lab/', // Interactive AI Protein Folding & Drug Docking discovery lab.
+  '/context-lab/', // Interactive Context Window, Needle-in-a-Haystack & Compaction lab.
   '/passport/vega/', // Local design activity. Room choices stay on this device.
   '/passport/lumi/', // Local passport craft. No separate game or artwork tracking.
+  '/family/mission/', // Cooperative robot builds stay in this browser.
   '/game-night/weekly/', '/passport/', '/practice/', '/labs/', ...Object.values(LAB_PATHS),
   '/games/', '/missions/', '/game-night/', '/family/', '/parents/', '/page-privacy/',
   '/creator-studio/trailer.html', '/creator-studio/studio.html', '/play-the-news/dashboard/',

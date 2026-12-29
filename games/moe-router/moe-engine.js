@@ -105,7 +105,7 @@ export const MOE_STREAMS = [
       },
       power: {
         badge: '🛠️ Heavy User Lens · Token-Level Specialization Across Domains',
-        body: 'Press TAB (Routing X-Ray) to inspect exact Top-K probability splits on every token—seeing how MoE merges two specialist outputs into one smooth final token prediction.',
+        body: 'Select Routing X-Ray to inspect exact Top-K probability splits on every token—seeing how MoE merges two specialist outputs into one smooth final token prediction.',
       },
       builder: {
         badge: '⚡ Builder Lens · Per-Token Sparse Routing & Weighted Output Combination',

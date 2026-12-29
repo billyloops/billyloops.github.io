@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 410" color="#35d9e3">
+  <defs>
+    <linearGradient id="shell" x2=".24" y2="1">
+      <stop stop-color="#fff"/><stop offset=".38" stop-color="#f6fcff"/><stop offset=".72" stop-color="#c4dff6"/><stop offset=".9" stop-color="#91b8e1"/><stop offset="1" stop-color="#5c81b5"/>
+    </linearGradient>
+    <linearGradient id="metal" x2="0" y2="1">
+      <stop stop-color="#a5cee9"/><stop offset=".19" stop-color="#426487"/><stop offset=".5" stop-color="#264067"/><stop offset="1" stop-color="#101e40"/>
+    </linearGradient>
+    <radialGradient id="screen" cx=".4" cy=".15" r=".9">
+      <stop stop-color="#274c70"/><stop offset=".55" stop-color="#0a213e"/><stop offset="1" stop-color="#061026"/>
+    </radialGradient>
+    <linearGradient id="shine" x1=".25" y1="0" x2=".55" y2="1">
+      <stop stop-color="white" stop-opacity=".85"/><stop offset=".4" stop-color="white" stop-opacity=".08"/>
+      <stop offset=".72" stop-color="#09194c" stop-opacity=".15"/><stop offset="1" stop-color="#062557" stop-opacity=".6"/>
+    </linearGradient>
+    <linearGradient id="gold" x2=".2" y2="1">
+      <stop stop-color="#fff3a8"/><stop offset=".42" stop-color="#ffc343"/><stop offset=".86" stop-color="#f37e21"/><stop offset="1" stop-color="#91412c"/>
+    </linearGradient>
+    <radialGradient id="lens" cx=".42" cy=".35" r=".6">
+      <stop stop-color="white"/><stop offset=".35" stop-color="#a7ffff"/><stop offset=".65" stop-color="#17e2ff"/><stop offset="1" stop-color="#007acb"/>
+    </radialGradient>
+    <linearGradient id="loop"><stop stop-color="#0fcaff"/><stop offset=".46" stop-color="#a38aff"/><stop offset="1" stop-color="#ff709c"/></linearGradient>
+    <g id="bolt">
+      <circle r="7" fill="#193361" stroke="#e3f9ff" stroke-width="1.6"/>
+      <circle r="4.5" fill="url(#shell)"/><path d="m-2 2 4-4" stroke="#2c517f" stroke-width="2"/>
+    </g>
+    <g id="eye">
+      <ellipse rx="23" ry="30" fill="#00deff" opacity=".08"/>
+      <ellipse rx="14" ry="21" fill="url(#lens)"/>
+      <ellipse rx="9" ry="16" fill="#aaffff"/><circle cx="-4" cy="-9" r="5" fill="#fff"/>
+    </g>
+    <g id="ear">
+      <rect x="-18" y="-33" width="36" height="66" rx="15" fill="url(#metal)" stroke="#061437" stroke-width="5"/>
+      <rect x="-25" y="-25" width="30" height="50" rx="11" fill="currentColor" stroke="#061437" stroke-width="4"/>
+      <rect x="-24" y="-24" width="28" height="48" rx="10" fill="url(#shine)"/>
+      <rect x="-19" y="-15" width="6" height="25" rx="3" fill="#f3fcff" opacity=".7"/>
+    </g>
+    <g id="joint">
+      <circle r="19" fill="url(#shell)" stroke="#071733" stroke-width="5"/>
+      <circle r="12" fill="url(#metal)" stroke="#426488" stroke-width="2"/>
+      <circle r="6" fill="#94eaff"/>
+    </g>
+    <g id="core" stroke-linejoin="round" stroke-linecap="round">
+      <!-- Articulated arms and insulated shoulder joints. -->
+      <path d="M132 255Q82 245 74 294M231 255Q286 318 316 258" fill="none" stroke="#07132f" stroke-width="38"/>
+      <path d="M132 255Q82 245 74 294M231 255Q286 318 316 258" fill="none" stroke="url(#metal)" stroke-width="27"/>
+      <path d="M122 250Q84 244 74 286M241 255Q280 302 310 261" fill="none" stroke="#90b4d6" stroke-width="4"/>
+      <use href="#joint" x="275" y="287"/><use href="#joint" x="91" y="256"/>
+      <g transform="translate(71 291) rotate(15)" stroke="#071632">
+        <path d="M-16 7Q-35 20-21 42L-10 34Q-17 24-6 21H6Q17 24 10 34L21 42Q35 20 16 7Z" fill="url(#shell)" stroke-width="4"/>
+        <rect x="-22" y="-16" width="44" height="30" rx="11" fill="url(#gold)" stroke-width="4"/>
+        <path d="M-15-6H14" stroke="#fff4ae" stroke-width="4"/>
+      </g>
+      <g transform="translate(312 263) rotate(23)">
+        <rect x="-21" y="-15" width="42" height="30" rx="10" fill="url(#gold)" stroke="#071632" stroke-width="4"/>
+        <rect x="-14" y="-17" width="28" height="9" rx="4" fill="#224269" stroke="#071632" stroke-width="3"/>
+        <path d="M-8-13H8" stroke="#9cffff" stroke-width="3"/>
+      </g>
+      <!-- Chest and badge. -->
+      <rect x="125" y="203" width="103" height="47" rx="13" fill="url(#metal)" stroke="#061733" stroke-width="5"/>
+      <path id="torso" d="M125 231Q175 222 227 231Q258 237 250 272L240 309Q237 327 211 329H139Q113 327 110 309L101 272Q93 237 125 231Z" fill="url(#shell)" stroke="#071734" stroke-width="5"/>
+      <path d="M119 240Q175 229 234 240L227 287Q223 304 205 304H145Q126 304 123 286Z" fill="currentColor" stroke="#416997" stroke-width="3"/>
+      <path d="M119 240Q175 229 234 240L227 287Q223 304 205 304H145Q126 304 123 286Z" fill="url(#shine)"/>
+      <rect x="136" y="249" width="79" height="43" rx="19" fill="url(#screen)" stroke="#e0fbff" stroke-width="2"/>
+      <path d="M175 271C165 255 150 257 150 271S166 287 175 271S200 255 200 271S186 287 175 271Z" fill="none" stroke="url(#loop)" stroke-width="6.4"/>
+      <path d="m175 262 3 6 6 3-6 3-3 6-3-6-6-3 6-3Z" fill="#ffda6c"/>
+      <use href="#bolt" x="126" y="309"/><use href="#bolt" x="225" y="309"/>
+      <path d="M157 316H194" stroke="#32577a" stroke-width="5"/><path d="M158 315H182" stroke="#81fff6" stroke-width="3"/>
+      <!-- Head, face glass and sensor socket. -->
+      <use href="#ear" x="64" y="156"/><use href="#ear" transform="translate(286 156) scale(-1 1)"/>
+      <rect x="147" y="66" width="56" height="23" rx="10" fill="url(#gold)" stroke="#081938" stroke-width="5"/>
+      <rect x="157" y="63" width="36" height="10" rx="5" fill="#254261" stroke="#081938" stroke-width="3"/>
+      <path d="M64 146Q65 88 123 81Q174 74 225 81Q283 89 286 146L284 172Q280 221 227 226Q172 233 123 226Q69 221 66 177Z" fill="url(#shell)" stroke="#071633" stroke-width="5"/>
+      <path d="M83 116Q99 85 165 87" stroke="#fff" stroke-width="6" fill="none"/>
+      <path d="M83 148Q84 112 122 108Q175 102 232 108Q268 112 269 148V167Q268 202 231 207Q175 213 122 207Q84 202 83 167Z" fill="url(#screen)" stroke="#466184" stroke-width="5"/>
+      <path d="M95 142Q100 115 128 115Q178 110 221 116Q166 123 113 141Z" fill="#b1eaff" opacity=".18"/>
+      <use href="#eye" x="132" y="151"/><use href="#eye" x="218" y="151"/>
+      <path d="M159 178Q175 195 191 178" fill="none" stroke="#7ef9ff" stroke-width="6"/>
+      <path d="M107 178H122M228 178H243" stroke="#ff92a5" stroke-width="6" opacity=".88"/>
+      <path d="M152 93H198" stroke="#52779d" stroke-width="7"/><path d="M154 92H192" stroke="currentColor" stroke-width="4"/>
+      <path d="M111 216Q176 230 242 214" stroke="#d5f3ff" stroke-width="3" fill="none"/>
+    </g>
+    <!-- Travel gear. -->
+    <g id="wheel">
+      <rect x="-35" y="-34" width="70" height="69" rx="27" fill="url(#metal)" stroke="#071633" stroke-width="5"/>
+      <circle r="23" fill="currentColor" stroke="#081a37" stroke-width="4"/>
+      <circle r="19" fill="url(#shine)"/><use href="#bolt"/>
+    </g>
+    <g id="wheels">
+      <rect x="97" y="310" width="154" height="60" rx="18" fill="url(#metal)" stroke="#071633" stroke-width="5"/>
+      <use href="#wheel" x="104" y="351"/><use href="#wheel" x="246" y="351"/>
+    </g>
+    <g id="leg">
+      <path d="M122 307L113 372" stroke="#071633" stroke-width="36"/>
+      <path d="M122 307L113 372" stroke="url(#metal)" stroke-width="27"/>
+      <use href="#joint" x="118" y="339"/>
+      <path d="M89 355Q98 350 132 354Q146 357 145 381H65Q66 364 89 355Z" fill="currentColor" stroke="#071633" stroke-width="5"/>
+      <path d="M89 355Q98 350 132 354Q146 357 145 381H65Q66 364 89 355Z" fill="url(#shine)"/>
+      <rect x="62" y="376" width="85" height="12" rx="6" fill="url(#metal)" stroke="#071633" stroke-width="4"/>
+    </g>
+    <g id="legs"><use href="#leg"/><use href="#leg" transform="translate(350 0) scale(-1 1)"/></g>
+    <g id="tracks">
+      <rect x="86" y="313" width="177" height="47" rx="10" fill="currentColor" stroke="#061632" stroke-width="5"/>
+      <rect x="58" y="334" width="234" height="51" rx="25" fill="url(#metal)" stroke="#081633" stroke-width="9"/>
+      <rect x="57" y="333" width="236" height="53" rx="26" fill="none" stroke="#3d618b" stroke-width="7" stroke-dasharray="8 6"/>
+      <use href="#joint" x="89" y="359"/><use href="#joint" x="132" y="359"/><use href="#joint" x="175" y="359"/><use href="#joint" x="218" y="359"/><use href="#joint" x="261" y="359"/>
+    </g>
+    <g id="floats">
+      <rect x="98" y="299" width="154" height="59" rx="18" fill="url(#metal)" stroke="#071633" stroke-width="5"/>
+      <path d="M54 330Q175 347 296 330L268 380H82Z" fill="currentColor" stroke="#071633" stroke-width="6"/>
+      <path d="M54 330Q175 347 296 330L268 380H82Z" fill="url(#shine)"/>
+      <path d="M94 352Q175 367 256 352" stroke="#fff" stroke-width="5" fill="none"/>
+      <g id="pontoons" stroke="#071633" stroke-width="4">
+        <rect x="42" y="321" width="66" height="61" rx="26" fill="url(#gold)"/>
+        <rect x="242" y="321" width="66" height="61" rx="26" fill="url(#gold)"/>
+      </g>
+      <path d="M45 353H106M244 353H306" stroke="#fff5d8" stroke-width="12"/>
+      <path d="M56 336q12-13 31-7M255 336q12-13 31-7" stroke="#fff9ce" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <use href="#bolt" x="175" y="354"/>
+    </g>
+    <!-- Sensor heads. -->
+    <g id="mast">
+      <rect x="166" y="32" width="18" height="38" rx="6" fill="url(#metal)" stroke="#071633" stroke-width="4"/>
+    </g>
+    <g id="radio" fill="none" stroke-linecap="round">
+      <use href="#mast"/>
+      <circle cx="175" cy="35" r="15" fill="url(#gold)" stroke="#071633" stroke-width="4"/>
+      <circle cx="170" cy="30" r="5" fill="#fff7bb"/>
+      <path d="M153 21q-12 14 0 28M142 12q-20 23 0 46M197 21q12 14 0 28M208 12q20 23 0 46" stroke="#8afffe" stroke-width="5"/>
+    </g>
+    <g id="mic">
+      <use href="#mast"/>
+      <rect x="157" y="5" width="36" height="46" rx="17" fill="url(#shell)" stroke="#08152d" stroke-width="4"/>
+      <path d="M166 16H184M166 25H184M166 34H184" stroke="#214265" stroke-width="4" stroke-linecap="round"/>
+      <path d="M147 25V32Q147 58 175 58T203 32V25" stroke="currentColor" stroke-width="6" stroke-linecap="round" fill="none"/>
+    </g>
+    <g id="camera">
+      <use href="#mast"/>
+      <rect x="132" y="12" width="86" height="48" rx="16" fill="url(#shell)" stroke="#071633" stroke-width="4"/>
+      <circle cx="175" cy="36" r="20" fill="url(#lens)" stroke="#142d51" stroke-width="6"/>
+      <circle cx="175" cy="36" r="9" fill="#132041"/><circle cx="168" cy="29" r="5" fill="#fff"/>
+      <circle cx="205" cy="28" r="5" fill="#ee6454"/>
+    </g>
+    <g id="heat">
+      <use href="#mast"/>
+      <rect x="133" y="12" width="84" height="46" rx="15" fill="url(#screen)" stroke="url(#shell)" stroke-width="6"/>
+      <path d="M157 47Q164 40 157 34T157 22M175 47Q182 40 175 34T175 22M193 47Q200 40 193 34T193 22" stroke="#ff9e66" stroke-width="5" stroke-linecap="round" fill="none"/>
+    </g>
+    <!-- Hand tools. -->
+    <g id="lamp" transform="translate(317 248) rotate(22)">
+      <path d="M-16 1V-29L-33-56V-70H33V-56L16-29V1Z" fill="url(#metal)" stroke="#071633" stroke-width="5"/>
+      <path d="M-24-49H24L17-34H-17Z" fill="currentColor"/>
+      <rect x="-36" y="-75" width="72" height="20" rx="8" fill="url(#gold)" stroke="#071633" stroke-width="4"/>
+      <ellipse cy="-74" rx="31" ry="7" fill="#fffcdd"/>
+      <path d="M0-92V-116M-22-91L-33-110M23-90L33-111" stroke="#ffe693" stroke-width="6" stroke-linecap="round"/>
+      <circle cy="-15" r="6" fill="#a0feff"/>
+    </g>
+    <g id="grip" transform="translate(317 249) rotate(22)">
+      <path d="M0 0V-32" stroke="#10203d" stroke-width="24"/>
+      <path d="M-9-17Q-51-42-24-84L-10-73Q-23-47 0-43Q23-47 10-73L24-84Q51-42 9-17Z" fill="url(#shell)" stroke="#071633" stroke-width="5"/>
+      <use href="#joint" y="-17"/>
+    </g>
+    <g id="magnet" transform="translate(317 249) rotate(22)">
+      <path d="M-25-88V-38C-25-5 25-5 25-38V-88" stroke="#071633" stroke-width="30" fill="none"/>
+      <path d="M-25-88V-38C-25-5 25-5 25-38V-88" stroke="#f3576b" stroke-width="20" fill="none"/>
+      <path d="M-25-88V-65M25-88V-65" stroke="url(#shell)" stroke-width="20"/>
+      <path d="M-7-109H6L-2-97H8L-9-78L-3-92H-12Z" fill="#ffdc69"/>
+      <use href="#bolt" y="-15"/>
+    </g>
+    <g id="fan" transform="translate(338 191)">
+      <path d="M-20 57L0 0" stroke="#112849" stroke-width="23"/>
+      <circle r="44" fill="url(#screen)" stroke="#071633" stroke-width="12"/>
+      <circle r="44" fill="none" stroke="url(#shell)" stroke-width="6"/>
+      <path id="blade" d="M-6 3Q-34-29-3-36Q17-34 5 3Z" fill="currentColor"/>
+      <use href="#blade" transform="rotate(120)"/><use href="#blade" transform="rotate(240)"/>
+      <circle r="10" fill="url(#gold)" stroke="#192b43" stroke-width="4"/>
+    </g>
+  </defs>
+  <!-- The standalone thumbnail has its own build. The game installs parts as you play. -->
+  <use href="#wheels"/><use href="#core"/><use href="#radio"/><use href="#grip"/>
+</svg>

@@ -1,3 +1,4 @@
+import { comparison } from '../assets/lab-comparison.js?v=1';
 /**
  * GPU & Quantization Compute Lab — Interactive Canvas & Telemetry Controller (`compute-lab/main.js`)
  */
@@ -8,9 +9,10 @@ import {
   evaluateKvCache,
   explainComputeByDepth,
 } from './compute-engine.js';
-import { awardPassportBadge } from '../assets/passport-store.js';
+import { awardPassportBadge } from '../assets/passport-store.js?v=earned1';
 
 const DEPTH_KEY = 'billyloops.depth.v1';
+const compare = comparison('compareResult', "Can you fit the same context and users in memory by switching on GQA?");
 const $ = (id) => document.getElementById(id);
 
 const params = new URLSearchParams(window.location.search);
@@ -56,8 +58,8 @@ function showToast(msg) {
 
 function maybeAwardPassport() {
   if (badgeAwarded) return;
-  badgeAwarded = true;
-  try { awardPassportBadge('rsi-tracker'); } catch {}
+  badgeAwarded = Boolean(awardPassportBadge('compute-lab'));
+  if (!badgeAwarded) showToast('Result complete. This browser could not save the stamp.');
 }
 
 function syncSlider(sl, valueText) {
@@ -153,11 +155,12 @@ function launchMatrixRace() {
   $('raceStatusPill').textContent = 'Racing...';
   $('raceStatusPill').className = 'cl-badge is-warn';
 
-  const gpuDuration = 420;
-  const cpuDuration = 2200;
+  // Scale both clocks equally. Keep the labels in simulated milliseconds.
+  const cpuDuration = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 2200;
+  const gpuDuration = cpuDuration * m.gpuMs / m.cpuMs;
 
   const tick = (now) => {
-    const elapsed = now - raceStart;
+    const elapsed = Math.max(0, now - raceStart);
     gpuDone = Math.min(m.totalTiles, Math.round((elapsed / gpuDuration) * m.totalTiles));
     cpuDone = Math.min(m.totalTiles, Math.round((elapsed / cpuDuration) * m.totalTiles));
     drawRaceCanvas(m);
@@ -272,6 +275,13 @@ function renderKvMode() {
   $('statTotalGb').textContent = `${res.totalGb} GB`;
   $('kvGqaRatioPill').textContent = `${res.mhaRatio}× GQA Cache Savings`;
 
+  compare({
+    Context: res.contextK + 'K',
+    Users: res.batchSize,
+    GQA: res.useGqa ? 'On' : 'Off',
+    Cache: res.kvCacheGb + ' GB',
+    Total: res.totalGb + ' / ' + res.gpuVramGb + ' GB'
+  });
   const badge = $('kvStatusBadge');
   if (res.oom) {
     badge.className = 'cl-badge is-oom';
@@ -302,6 +312,7 @@ function renderKvMode() {
 
 /* ---------------- TABS & PNG EXPORT ---------------- */
 function setMode(mode) {
+  if (mode !== 'race') cancelAnimationFrame(raceRaf);
   currentMode = mode;
   document.querySelectorAll('.cl-tab').forEach((tab) => {
     const active = tab.dataset.mode === mode;
@@ -315,7 +326,14 @@ function setMode(mode) {
     else p.setAttribute('hidden', 'until-found');
   }
   renderLens();
-  if (mode === 'race') renderRaceMode();
+  if (mode === 'race') {
+    if (cpuDone < evaluateMatrixRace(raceDim).totalTiles) {
+      cancelAnimationFrame(raceRaf);
+      cpuDone = gpuDone = 0;
+      $('raceStatusPill').textContent = 'Ready to Race';
+    }
+    renderRaceMode();
+  }
   else if (mode === 'quant') renderQuantMode();
   else renderKvMode();
 }
@@ -340,7 +358,6 @@ function exportHardwareCardPng() {
   a.href = out.toDataURL('image/png');
   a.click();
   showToast('📸 Hardware Spec Card PNG downloaded!');
-  maybeAwardPassport();
 }
 
 function init() {
@@ -393,7 +410,6 @@ function init() {
   $('quantSlider').addEventListener('input', (e) => {
     quantIndex = Number(e.target.value);
     renderQuantMode();
-    maybeAwardPassport();
   });
 
   // Mode 3: KV-Cache
@@ -423,7 +439,6 @@ function init() {
     kvUseGqa = gqaSw.checked;
     syncSwitchAria(gqaSw);
     renderKvMode();
-    maybeAwardPassport();
   });
 
   setMode(currentMode);

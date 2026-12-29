@@ -18,6 +18,7 @@ export function mount(root,api) {
           <div class="pg-toolbar">
             <button data-pg="sun"><span aria-hidden="true">☀</span> Sun</button>
             <button data-pg="moon"><span aria-hidden="true">☾</span> Moon</button>
+            <button data-pg="hint">Hint</button>
             <button data-pg="undo">Undo</button>
             <button data-pg="clear">Clear</button>
           </div>
@@ -95,7 +96,12 @@ export function mount(root,api) {
   function render(){
     const map=maps[index];
     const {examples,k,stretch,focus,brush}=state;
+    const previous=state.results;
     results=score(map,examples,k,stretch);
+    state.results=results;
+    const changed=previous?results.filter((r,i)=>r.hit!==previous[i].hit):[];
+    const feedback=changed.map(r=>coords(r.star)+(r.hit?' ✓':' ✗')).join(' · ');
+    if(changed.length)state.hint=false;
     const count=results.filter(s=>s.hit).length;
     const win=count===6;
     const n=examples.length;
@@ -124,9 +130,10 @@ export function mount(root,api) {
     const guidance=win?'Sky complete! Try fewer examples or switch maps.':
       !n?'Place your first '+names[brush].toLowerCase()+' on a plus sign.':
       show?'Change one example and watch the vote.':
-      index===0 && !examples.some(p=>p[2]===1)?map.hint:
-      !examples.some(p=>p[2]!==examples[0][2])?'Add the other symbol near a mismatch.':map.hint;
-    $('.pg-score p').textContent=count+' of 6 correct. '+guidance;
+      'Place a matching symbol near a star marked ✗.';
+    btn('hint').disabled=win;
+    press('hint',!!state.hint);
+    $('.pg-score p').textContent=(feedback?feedback+' · ':'')+count+' of 6 correct. '+(state.hint?map.hint:guidance);
     const {star,votes,suns,moons,label}=active;
     $('.pg-read p').textContent=!show?
       (k===1?'The nearest example colors each square. ':'The nearest examples vote on each square. ')+
@@ -169,6 +176,7 @@ export function mount(root,api) {
     const hits=results.filter(r=>r.hit).length;
     switch(action){
       case 'sun':case 'moon':state.brush=Number(action==='moon');break;
+      case 'hint':state.hint=!state.hint;break;
       case 'undo':if(state.undo.length)state.examples=state.undo.pop();break;
       case 'clear':edit([]);break;
       case 'inspect':return inspect(mode==='play'?state.focus:(state.focus+1)%6);

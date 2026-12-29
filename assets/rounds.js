@@ -188,7 +188,7 @@ export function showEvidence(root, round, onCheck, followUp = false) {
         feedback.replaceChildren(label, result.hint);
       } else {
         options.replaceChildren();
-        label.textContent = result.right ? (result.first ? 'Correct!' : 'You got it!') : 'The correct answer';
+        label.textContent = result.right ? (result.first ? 'Correct!' : 'You used the clue and got it!') : 'The correct answer';
         if (followUp && result.right) {
           label.textContent = result.first ? 'You got it without a hint!' : 'You used the clue and got it!';
         }
