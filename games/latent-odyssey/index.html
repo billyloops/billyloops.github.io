@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#060e20" />
+  <title>Latent Odyssey 3D | AI embedding vector world-morpher · Billy Loops</title>
+  <meta
+    name="description"
+    content="Drag 3D AI embedding vector sliders to morph terrain, crystal monoliths, gravity, and adaptive synth music live. Explore latent space interpolation in 3D."
+  />
+  <link rel="canonical" href="https://billyloops.com/games/latent-odyssey/" />
+  <meta property="og:title" content="Latent Odyssey 3D | AI embedding vector world-morpher · Billy Loops" />
+  <meta
+    property="og:description"
+    content="Drag 3D AI embedding vector sliders to morph terrain, crystal monoliths, gravity, and adaptive synth music live. Explore latent space interpolation in 3D."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://billyloops.com/games/latent-odyssey/" />
+  <meta property="og:image" content="https://billyloops.com/assets/character/homepage-hero-og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="/assets/loop-icon.svg" />
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./latent.css?v=1" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "Latent Odyssey 3D",
+    "url": "https://billyloops.com/games/latent-odyssey/",
+    "description": "Drag 3D AI embedding vector sliders to morph terrain, crystal monoliths, gravity, and adaptive synth music live. Explore latent space interpolation in 3D.",
+    "inLanguage": "en",
+    "isAccessibleForFree": true,
+    "gamePlatform": "Web browser"
+  }
+  </script>
+</head>
+<body>
+  <a href="#loConsole" class="lo-skip">Skip to Latent Vector Console</a>
+
+  <header class="lo-topbar">
+    <div class="lo-top-left">
+      <a href="/games/" class="lo-back" aria-label="Back to Billy Loops AI Games">
+        <span aria-hidden="true">←</span>
+        <img src="/assets/billy-loops.svg" alt="Billy Loops" width="124" height="22" />
+      </a>
+      <div class="lo-title-group">
+        <span class="lo-eyebrow">3D Embedding Vector World-Morpher</span>
+        <h1>Latent Odyssey 3D</h1>
+      </div>
+    </div>
+
+    <div class="lo-tabs" role="tablist" aria-label="Latent Odyssey Missions">
+      <button id="tab-neon-oasis" type="button" role="tab" class="lo-tab" data-mission="neon-oasis" aria-selected="true" aria-controls="loStage" tabindex="0">01 · Neon Oasis</button>
+      <button id="tab-entropy-bridge" type="button" role="tab" class="lo-tab" data-mission="entropy-bridge" aria-selected="false" aria-controls="loStage" tabindex="-1">02 · Entropy</button>
+      <button id="tab-slerp-voyage" type="button" role="tab" class="lo-tab" data-mission="slerp-voyage" aria-selected="false" aria-controls="loStage" tabindex="-1">03 · SLERP Blend</button>
+    </div>
+
+    <div class="lo-top-right">
+      <button id="xrayBtn" type="button" class="lo-xray-btn" aria-pressed="false" title="Show 3D Embedding Basis Axes (Tab)">
+        <span aria-hidden="true">🧭</span>
+        <span class="lo-xray-text">Axes</span>
+        <kbd class="lo-kbd" aria-hidden="true">TAB</kbd>
+      </button>
+      <button id="musicBtn" type="button" class="lo-icon-btn" aria-pressed="false" aria-label="Toggle morphing synth music">🎵</button>
+    </div>
+  </header>
+
+  <main class="lo-workspace">
+    <!-- 3D MORPHING WORLD STAGE -->
+    <section id="loStage" class="lo-stage" role="tabpanel" aria-labelledby="tab-neon-oasis">
+      <canvas id="loCanvas" class="lo-canvas" aria-label="3D morphing latent world driven by embedding vector sliders"></canvas>
+
+      <div class="lo-hud-top">
+        <div id="resBanner" class="lo-banner" role="status" aria-live="polite">
+          <span class="lo-dot" aria-hidden="true"></span>
+          <strong id="resText">Navigating Latent Manifold · Drag Sliders to Match Target World</strong>
+        </div>
+
+        <div class="lo-chips">
+          <div class="lo-chip"><span class="lo-chip-label">Resonance</span><strong id="hudResonance" class="lo-chip-val">18%</strong></div>
+          <div class="lo-chip"><span class="lo-chip-label">Vector z = (X, Y, Z)</span><strong id="hudVector" class="lo-chip-val">(-0.75, -0.65, +0.55)</strong></div>
+          <div class="lo-chip"><span class="lo-chip-label">L2 Distance</span><strong id="hudDist" class="lo-chip-val">2.28</strong></div>
+        </div>
+      </div>
+
+      <div class="lo-stage-bar">
+        <button id="slerpAutoBtn" type="button" class="lo-action-btn primary">✨ Auto-SLERP to Target</button>
+        <button id="randomizeBtn" type="button" class="lo-action-btn">🎲 Random World</button>
+        <span class="lo-hint">Drag canvas to orbit · Scroll to zoom</span>
+      </div>
+    </section>
+
+    <!-- LATENT VECTOR CONSOLE -->
+    <aside id="loConsole" class="lo-console" aria-label="3D Embedding Vector Console">
+      <div class="lo-brief">
+        <div class="lo-brief-head">
+          <strong>Mission <span id="mNum">01</span> · <span id="mTitle">Find the Neon Oasis</span></strong>
+          <span id="mTag" class="lo-tag">Latent Navigation</span>
+        </div>
+        <p id="mBrief" class="lo-brief-copy"></p>
+        <code id="mEq" class="lo-eq"></code>
+      </div>
+
+      <section class="lo-card" aria-labelledby="vecHeading">
+        <div class="lo-card-head">
+          <h2 id="vecHeading">1. Drag 3D Embedding Vector Sliders</h2>
+        </div>
+
+        <div class="lo-sliders">
+          <div class="lo-slider-row">
+            <div class="lo-slider-top">
+              <label for="biomeSlider">X · ❄️ Arctic (−1) ↔ 🌆 Cyberpunk (+1)</label>
+              <output id="biomeOut" for="biomeSlider">-0.75</output>
+            </div>
+            <input id="biomeSlider" class="lo-range" type="range" min="-100" max="100" step="1" value="-75" />
+          </div>
+
+          <div class="lo-slider-row">
+            <div class="lo-slider-top">
+              <label for="structSlider">Y · 🌀 Chaos (−1) ↔ 📐 Crystal Order (+1)</label>
+              <output id="structOut" for="structSlider">-0.65</output>
+            </div>
+            <input id="structSlider" class="lo-range" type="range" min="-100" max="100" step="1" value="-65" />
+          </div>
+
+          <div class="lo-slider-row">
+            <div class="lo-slider-top">
+              <label for="gravSlider">Z · 🪐 Zero-G (−1) ↔ ⚡ Gravity (+1)</label>
+              <output id="gravOut" for="gravSlider">+0.55</output>
+            </div>
+            <input id="gravSlider" class="lo-range" type="range" min="-100" max="100" step="1" value="55" />
+          </div>
+        </div>
+
+        <div id="presetRow" class="lo-presets" aria-label="Quick world presets"></div>
+      </section>
+
+      <section class="lo-card" aria-labelledby="loDepthHeading">
+        <div class="lo-card-head">
+          <h2 id="loDepthHeading">2. How AI Latent Space Works</h2>
+          <div class="lo-depth-bar" role="group" aria-label="Explanation Depth">
+            <button type="button" class="lo-depth-btn" data-depth="curious" aria-pressed="true">🌱 Everyday</button>
+            <button type="button" class="lo-depth-btn" data-depth="power" aria-pressed="false">🛠️ Heavy User</button>
+            <button type="button" class="lo-depth-btn" data-depth="builder" aria-pressed="false">⚡ Builder</button>
+          </div>
+        </div>
+        <div class="lo-depth-panel">
+          <span id="loDepthBadge" class="lo-depth-badge"></span>
+          <p id="loDepthBody" class="lo-depth-body"></p>
+        </div>
+      </section>
+
+      <section class="lo-card" aria-labelledby="loShareHeading">
+        <div class="lo-card-head">
+          <h2 id="loShareHeading">3. Export Morphed World</h2>
+          <button id="exportWorldPngBtn" type="button" class="lo-btn primary">🖼️ Save World Card (.png)</button>
+        </div>
+      </section>
+
+      <footer class="lo-footer">
+        <a href="/games/">All AI games</a>
+        <a href="/games/wingman/">Wingman AI 3D</a>
+        <a href="/games/alignment-protocol/">Alignment Protocol 3D</a>
+        <a href="/games/echo-tide/">Echo Tide 3D</a>
+        <a href="/page-privacy/">Page privacy</a>
+      </footer>
+    </aside>
+  </main>
+
+  <div id="loToast" class="lo-toast" role="status" aria-live="polite" hidden></div>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "../wingman/vendor/three.module.js"
+    }
+  }
+  </script>
+  <script type="module" src="./main.js?v=1"></script>
+</body>
+</html>
