@@ -15,7 +15,7 @@
   <link rel="icon" href="/assets/loop-icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/base.css?v=ux1">
   <link rel="stylesheet" href="/assets/play-the-news.css?v=1">
-  <script type="module" src="/assets/play-the-news.js?v=stats34"></script>
+  <script type="module" src="/assets/play-the-news.js?v=welcome1"></script>
   <meta property="og:type" content="website">
   <script type="application/ld+json">
   {
@@ -32,6 +32,7 @@
   <script type="module" src="/assets/page-view.js?v=1"></script>
   <link rel="stylesheet" href="/assets/game-guide.css?v=picks1">
   <link rel="stylesheet" href="/assets/play-stats.css?v=1">
+  <link rel="stylesheet" href="/assets/game-welcome.css?v=1">
 </head>
 <body class="news-game">
   <header>
@@ -70,7 +71,7 @@
           <span class="track" aria-hidden="true"><i></i><i></i></span>
           <button type="button" id="restart">Restart</button>
         </div>
-        <div class="game-guide" data-guide="billy" id="newsGuide"><span class="guide-face" aria-hidden="true"></span><div><strong class="guide-name">Billy</strong>I like to play reporter. What can you prove from the evidence?</div></div>
+        <div class="game-guide" data-guide="billy" id="newsGuide" data-welcome="news"><span class="guide-face" aria-hidden="true"></span><div><strong class="guide-name">Billy</strong>I like to play reporter. What can you prove from the evidence?</div></div>
         <div class="evidence">
           <div class="illustration"><img id="art" alt="" width="164" height="136"></div>
           <div class="clue">
@@ -120,5 +121,6 @@
     <a href="/briefing/archive/">AI news archive</a>
     <a href="/page-privacy/">Page privacy</a>
   </footer>
+<script type="module" src="/assets/game-welcome.js?v=1"></script>
 </body>
 </html>

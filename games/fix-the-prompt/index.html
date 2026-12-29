@@ -31,6 +31,7 @@
   <script type="module" src="/assets/page-view.js?v=1"></script>
   <link rel="stylesheet" href="/assets/game-guide.css?v=picks1">
   <link rel="stylesheet" href="/assets/play-stats.css?v=1">
+  <link rel="stylesheet" href="/assets/game-welcome.css?v=1">
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
@@ -95,7 +96,7 @@
         </div>
       </section>
       <section class="play" id="play" aria-label="Challenge with Vega and Billy">
-        <div class="guide">
+        <div class="guide" data-welcome="room">
           <div class="portrait"><span id="vega" class="guide-face" data-guide="vega" aria-hidden="true"></span><img id="billy" hidden width="309" height="360" src="../../assets/character/curious.webp" alt="Billy"><svg><use href="#spark"/></svg><svg><use href="#spark"/></svg></div>
           <div class="bubble"><strong id="speaker">Vega</strong><p id="speech"></p></div>
         </div>
@@ -124,5 +125,6 @@
     <button class="subtle" id="restart"><svg><use href="#again"/></svg>Restart challenge</button>
   </dialog>
   <script type="module" src="room.js?v=stats34"></script>
+<script type="module" src="/assets/game-welcome.js?v=1"></script>
 </body>
 </html>
