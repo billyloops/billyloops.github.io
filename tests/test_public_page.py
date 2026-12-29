@@ -62,7 +62,7 @@ class PublicPageTests(unittest.TestCase):
                        "missions/sketch-sense", "missions/teach-billy-to-walk", "missions/ai-playground",
                        "missions/human-vs-ai", "missions/static-sculptor", "missions/pixel-sabotage",
                        "missions/vector-compass", "missions/forger-vs-detective", "pulse",
-                       "games/alignment-protocol", "prompt-xray", "games/echo-tide", "arena", "passport", "reasoning-tree", "games/latent-odyssey", "vision-lab", "red-team"]
+                       "games/alignment-protocol", "prompt-xray", "games/echo-tide", "arena", "passport", "reasoning-tree", "games/latent-odyssey", "vision-lab", "red-team", "games/diffusion-forge"]
         directories.append("briefing/archive")
         directories.extend(sorted((p.parent.relative_to(ROOT).as_posix()
                                    for p in (ROOT / "briefing/archive").glob("*/edition.json")), reverse=True))
@@ -146,7 +146,7 @@ class PublicPageTests(unittest.TestCase):
         for _ in range(2):
             reachable.update(set().union(*(links[url] for url in reachable)) & set(urls))
         self.assertEqual(set(urls), reachable)
-        for directory, kind, count in [("games/", "VideoGame", 11), ("teachers/", "LearningResource", 12),
+        for directory, kind, count in [("games/", "VideoGame", 12), ("teachers/", "LearningResource", 12),
                                        ("labs/", "LearningResource", 5), ("missions/", "LearningResource", 10)]:
             hub = HOME + directory
             parts = entities[hub]["hasPart"]

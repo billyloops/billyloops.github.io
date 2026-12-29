@@ -55,6 +55,7 @@ export function initPalette({playEffect,openStats,visibility,openLab,openArchive
         {group:'Explore',label:'Play Wingman AI · 3D drone racing',tone:'swarm',mark:'★',run:()=>explore(()=>location.assign('games/wingman/'))},
         {group:'Explore',label:'Play Alignment Protocol 3D · 3D physics reward hacking',tone:'evolve',mark:'★',run:()=>explore(()=>location.assign('/games/alignment-protocol/'))},
         {group:'Explore',label:'Play Latent Odyssey 3D · 3D embedding world-morpher',tone:'llm',mark:'★',run:()=>explore(()=>location.assign('/games/latent-odyssey/'))},
+        {group:'Explore',label:'Play 3D Diffusion Forge · 3D step-by-step denoising & CFG',tone:'llm',mark:'★',run:()=>explore(()=>location.assign('/games/diffusion-forge/'))},
         {group:'Explore',label:'Open Glass-Box AI Agent Lab · Prompt Surgery',tone:'llm',mark:'◈',run:()=>explore(()=>location.assign('/agent-lab/'))},
         {group:'Explore',label:'Open X-Ray My Prompt & 3D RAG Laser Lab',tone:'llm',mark:'◎',run:()=>explore(()=>location.assign('/prompt-xray/'))},
         {group:'Explore',label:'Watch 60s AI Cinema Reel · Export Social Clip',tone:'signal',mark:'▶',run:()=>explore(()=>location.assign('/briefing/#cinemaReel'))},
