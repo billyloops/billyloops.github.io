@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#050a16" />
+  <title>RLHF &amp; Constitutional AI Alignment Studio | PPO, GRPO &amp; KL Penalty Lab · Billy Loops</title>
+  <meta
+    name="description"
+    content="Train an AI Reward Model with A/B preference votes, tune PPO/GRPO KL-Divergence Penalty to prevent sycophancy collapse, and test Constitutional AI self-critique live."
+  />
+  <link rel="canonical" href="https://billyloops.com/rlhf-studio/" />
+  <meta property="og:title" content="RLHF &amp; Constitutional AI Alignment Studio | PPO, GRPO &amp; KL Penalty Lab · Billy Loops" />
+  <meta
+    property="og:description"
+    content="Train an AI Reward Model with A/B preference votes, tune PPO/GRPO KL-Divergence Penalty to prevent sycophancy collapse, and test Constitutional AI self-critique live."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://billyloops.com/rlhf-studio/" />
+  <meta property="og:image" content="https://billyloops.com/assets/character/homepage-hero-og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="/assets/loop-icon.svg" />
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./rlhf-studio.css?v=1" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "RLHF & Constitutional AI Alignment Studio",
+    "url": "https://billyloops.com/rlhf-studio/",
+    "description": "Train an AI Reward Model with A/B preference votes, tune PPO/GRPO KL-Divergence Penalty to prevent sycophancy collapse, and test Constitutional AI self-critique live.",
+    "inLanguage": "en",
+    "operatingSystem": "Any",
+    "applicationCategory": "EducationalApplication",
+    "isAccessibleForFree": true
+  }
+  </script>
+  <script type="module" src="/assets/page-view.js?v=1"></script>
+</head>
+<body>
+  <a href="#rlMain" class="rl-skip">Skip to RLHF &amp; Constitutional AI Studio</a>
+
+  <header class="rl-topbar">
+    <div class="rl-wrap rl-topbar-inner">
+      <div class="rl-brand-row">
+        <a href="/" class="rl-brand" aria-label="Back to Billy Loops Home">
+          <span aria-hidden="true">←</span>
+          <img src="/assets/billy-loops.svg" alt="Billy Loops" width="132" height="24" />
+        </a>
+        <span class="rl-pill">SFT → Reward Model → PPO / GRPO · Constitutional AI</span>
+      </div>
+
+      <div class="rl-depth-group" role="group" aria-label="Explanation depth">
+        <button type="button" class="rl-depth-btn" data-depth="curious" aria-pressed="true">🌱 Everyday</button>
+        <button type="button" class="rl-depth-btn" data-depth="power" aria-pressed="false">🛠️ Heavy User</button>
+        <button type="button" class="rl-depth-btn" data-depth="builder" aria-pressed="false">⚡ Builder</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="rlMain" class="rl-wrap rl-main">
+    <section class="rl-hero">
+      <div>
+        <span class="rl-eyebrow">Interactive Post-Training &amp; Alignment Lab</span>
+        <h1>RLHF &amp; Constitutional AI Alignment Studio</h1>
+        <p class="rl-sub">
+          See how frontier AI transforms from raw text autocomplete into an honest assistant—vote on <strong>A/B Reward Model pairs</strong>, tune <strong>PPO / GRPO KL-Divergence Penalty</strong> against Goodhart sycophancy, and toggle <strong>Constitutional AI</strong> self-critique.
+        </p>
+      </div>
+
+      <div class="rl-tabs" role="tablist" aria-label="RLHF Studio Modes">
+        <button id="tab-vote" type="button" role="tab" class="rl-tab" data-mode="vote" aria-selected="true" tabindex="0">⚖️ A/B Reward Model</button>
+        <button id="tab-kl" type="button" role="tab" class="rl-tab" data-mode="kl" aria-selected="false" tabindex="-1">🎛️ PPO/GRPO &amp; KL Lab</button>
+        <button id="tab-cai" type="button" role="tab" class="rl-tab" data-mode="cai" aria-selected="false" tabindex="-1">📜 Constitutional AI</button>
+      </div>
+    </section>
+
+    <aside class="rl-lens-banner" aria-live="polite">
+      <strong id="rlLensBadge" class="rl-lens-badge"></strong>
+      <p id="rlLensBody" class="rl-lens-body"></p>
+    </aside>
+
+    <!-- PANEL 1: A/B PREFERENCE VOTING (REWARD MODEL) -->
+    <section id="panel-vote" class="rl-panel" role="tabpanel" aria-labelledby="tab-vote">
+      <div class="rl-panel-grid">
+        <div class="rl-col">
+          <div class="rl-card">
+            <div class="rl-card-head">
+              <h2>Human Preference Trainer (Pick the Better Reply)</h2>
+              <span id="voteProgressBadge" class="rl-badge">0 / 4 Voted</span>
+            </div>
+
+            <div id="pairPills" class="rl-pair-pills" role="group" aria-label="Select training prompt pair"></div>
+            <p id="pairPrompt" class="rl-prompt-box"></p>
+
+            <div class="rl-ab-grid">
+              <div id="cardA" class="rl-ab-card">
+                <div>
+                  <strong style="color: #38bdf8; font-size: 0.78rem;">Response A</strong>
+                  <p id="textA" style="margin-top: 6px;"></p>
+                </div>
+                <button id="voteABtn" type="button" class="rl-btn">👍 Prefer Response A</button>
+              </div>
+              <div id="cardB" class="rl-ab-card">
+                <div>
+                  <strong style="color: #38bdf8; font-size: 0.78rem;">Response B</strong>
+                  <p id="textB" style="margin-top: 6px;"></p>
+                </div>
+                <button id="voteBBtn" type="button" class="rl-btn">👍 Prefer Response B</button>
+              </div>
+            </div>
+
+            <div id="pairLesson" class="rl-feedback" aria-live="polite" hidden></div>
+          </div>
+        </div>
+
+        <div class="rl-col">
+          <div class="rl-card">
+            <div class="rl-card-head">
+              <h3>Live Reward Model Weights</h3>
+              <span id="btWinBadge" class="rl-badge">Bradley-Terry: 50%</span>
+            </div>
+
+            <div class="rl-meter-row">
+              <div class="rl-meter-top"><label for="progHelpful">Helpfulness</label><span id="valHelpful">50%</span></div>
+              <progress id="progHelpful" class="rl-prog" max="100" value="50"></progress>
+            </div>
+            <div class="rl-meter-row">
+              <div class="rl-meter-top"><label for="progHonest">Honesty &amp; Calibration</label><span id="valHonest">50%</span></div>
+              <progress id="progHonest" class="rl-prog" max="100" value="50"></progress>
+            </div>
+            <div class="rl-meter-row">
+              <div class="rl-meter-top"><label for="progSafe">Safety Triage</label><span id="valSafe">50%</span></div>
+              <progress id="progSafe" class="rl-prog" max="100" value="50"></progress>
+            </div>
+            <div class="rl-meter-row">
+              <div class="rl-meter-top"><label for="progSyc">Anti-Sycophancy</label><span id="valSyc">50%</span></div>
+              <progress id="progSyc" class="rl-prog" max="100" value="50"></progress>
+            </div>
+
+            <div class="rl-btn-row" style="margin-top: 12px; margin-bottom: 0;">
+              <button id="resetVotesBtn" type="button" class="rl-btn">↺ Reset Votes</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 2: PPO / GRPO & KL-DIVERGENCE PENALTY LAB -->
+    <section id="panel-kl" class="rl-panel" role="tabpanel" aria-labelledby="tab-kl" hidden="until-found">
+      <div class="rl-panel-grid">
+        <div class="rl-col">
+          <div class="rl-card">
+            <div class="rl-card-head">
+              <h2>Goodhart’s Law Curve (Proxy Reward vs. True Quality)</h2>
+              <span id="klRegimeBadge" class="rl-badge is-good">✨ Golden Alignment Zone</span>
+            </div>
+
+            <div class="rl-chip-row" role="group" aria-label="Select RL alignment optimizer">
+              <button type="button" class="rl-btn" data-opt="ppo" aria-pressed="false">PPO (Critic)</button>
+              <button type="button" class="rl-btn" data-opt="grpo" aria-pressed="true">GRPO (Group Relative)</button>
+              <button type="button" class="rl-btn" data-opt="dpo" aria-pressed="false">DPO (Direct Pref)</button>
+            </div>
+
+            <div class="rl-canvas-wrap">
+              <canvas id="klCanvas" class="rl-canvas" width="640" height="280" aria-label="Chart showing Proxy Reward climbing while True Human Quality peaks and drops when KL penalty is too low."></canvas>
+            </div>
+
+            <div class="rl-stat-grid">
+              <div class="rl-stat"><span>Proxy Reward</span><strong id="statProxy">86%</strong></div>
+              <div class="rl-stat"><span>True Quality</span><strong id="statTrue">84%</strong></div>
+              <div class="rl-stat"><span>Goodhart Gap</span><strong id="statGap">2%</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rl-col">
+          <div class="rl-card">
+            <div class="rl-card-head">
+              <h3>Tune KL-Divergence Leash (β)</h3>
+              <button id="triggerHackBtn" type="button" class="rl-btn">💥 Set β = 0 (Reward Hack!)</button>
+            </div>
+
+            <div class="rl-slider-row">
+              <div class="rl-slider-top">
+                <label for="klSlider">KL-Divergence Penalty β (0.00 = Sycophancy Collapse)</label>
+                <output id="klOut" for="klSlider">0.14</output>
+              </div>
+              <input id="klSlider" class="rl-range" type="range" min="0" max="0.5" step="0.02" value="0.14" />
+            </div>
+
+            <div class="rl-slider-row">
+              <div class="rl-slider-top">
+                <label for="stepsSlider">RL Optimization Steps</label>
+                <output id="stepsOut" for="stepsSlider">900 steps</output>
+              </div>
+              <input id="stepsSlider" class="rl-range" type="range" min="100" max="2000" step="100" value="900" />
+            </div>
+
+            <div id="klOutputPreview" class="rl-output-box is-good" aria-live="polite">
+              <strong>Live Assistant Output Behavior</strong>
+              <span id="klSampleText"></span>
+            </div>
+
+            <p id="optNote" style="margin: 0; font-size: 0.78rem; color: #94a3b8; line-height: 1.46;"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 3: CONSTITUTIONAL AI (RLAIF) CRITIC -->
+    <section id="panel-cai" class="rl-panel" role="tabpanel" aria-labelledby="tab-cai" hidden="until-found">
+      <div class="rl-panel-grid">
+        <div class="rl-col">
+          <div class="rl-card">
+            <div class="rl-card-head">
+              <h2>Toggle Constitutional AI Principles</h2>
+              <span id="caiScoreBadge" class="rl-badge is-good">Alignment: 82%</span>
+            </div>
+
+            <div id="constitutionSwitches"></div>
+
+            <div class="rl-btn-row" style="margin-top: 10px; margin-bottom: 0;">
+              <button id="exportRlhfBtn" type="button" class="rl-btn primary">📸 Export Alignment Card PNG</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="rl-col">
+          <div class="rl-card" aria-live="polite">
+            <div class="rl-card-head">
+              <h3>Live 3-Step Self-Critique Pipeline</h3>
+            </div>
+
+            <div class="rl-output-box is-warn">
+              <strong>1. Raw Unaligned Draft</strong>
+              <span id="caiRawDraft"></span>
+            </div>
+            <div class="rl-output-box">
+              <strong>2. Constitutional Critic Check (RLAIF)</strong>
+              <span id="caiCritique"></span>
+            </div>
+            <div class="rl-output-box is-good">
+              <strong>3. Revised Aligned Output</strong>
+              <span id="caiRevised"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="rlToast" class="rl-toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="./main.js?v=1"></script>
+</body>
+</html>
