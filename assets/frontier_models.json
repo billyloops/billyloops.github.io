@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-28T00:32:48Z",
-  "edition_date": "2026-12-28",
+  "updated_at": "2026-12-29T20:55:02Z",
+  "edition_date": "2026-12-29",
   "engine": "gemini-helium+google-search",
-  "audio_script": "Hey, I'm Billy, and here is your Frontier Models Loop for December 28. First up, OpenAI launches GPT-6.2 Cyber and widens Daybreak security access. Teams defending software and devices get stronger AI bug-hunting tools, though early access remains limited to vetted security testers. Next up, Anthropic launches Claude Opus 5.6 and Sonnet 5.6 with 3D Builds. Free Claude users get a smarter default, while builders can generate 3D models and use higher holiday limits on eligible paid plans through Jan 3. Next from Google DeepMind, Google adds cryptanalysis guardrails to Gemini 4 Carbon and Neon. Everyday users get stronger encryption protection, though security teams may occasionally see extra refusals on sensitive math or code prompts. Meanwhile, xAI switches Grok 4.8 to 1.8T looped model ahead of beta launch. No release date, pricing, or independent scores exist yet, so teams should keep testing Grok 4.7 until the beta actually goes live. Over at Meta AI, Meta releases Muse Glimmer 1.5 for local coding on one GPU. Developers and tinkerers can run a capable coding agent offline on a single consumer GPU or 32GB Mac without paying per-token API fees. And finally on the open-weights frontier, Mistral previews open-weight Mistral 5 Nano and Flash models. Builders get smaller, cheaper open-weight models competitive with larger Chinese rivals, though commercial limits apply to large firms and hosts. That's your Frontier Models roundup—tap any card below to check out the full source.",
+  "audio_script": "Hey, I'm Billy, and here is your Frontier Models Loop for December 29. First up, OpenAI launches GPT-6.2 Cyber for vetted security defenders. Better defensive AI helps software teams spot and fix major security flaws before attackers exploit them. Next up, Anthropic ships Claude Opus 5.6 and Sonnet 5.6 at same prices. Free users get a big everyday upgrade, while builders gain stronger coding and 3D skills without paying more per token. Next from Google DeepMind, Google adds cryptanalysis guardrails to Gemini Carbon and Neon. Teams securing apps can still migrate to post-quantum encryption, while new limits reduce risks of AI weakening everyday security. Meanwhile, xAI shifts Grok 4.8 to 1.8T looped model, starts 3.6T run. Grok 4.7 stays the current public model for now, so builders should wait for open beta access and independent benchmarks before switching. Over at Meta AI, Meta releases Muse Glimmer 1.5 open model for local GPUs. Developers and privacy-minded users can run capable coding and agent workflows locally at zero API cost instead of sending data to the cloud. And finally on the open-weights frontier, Mistral unveils open-weight Mistral 5 Nano and Flash previews. Teams get smaller, fast open-weight options to run privately or via cheap APIs for coding, finance, and high-volume tasks. That's your Frontier Models roundup—tap any card below to check out the full source.",
   "models": [
     {
       "id": "openai",
@@ -13,18 +13,18 @@
       "accent": "emerald",
       "flagship": "GPT-6.3 Astra",
       "status": "Latest release",
-      "headline": "OpenAI launches GPT-6.2 Cyber and widens Daybreak security access",
-      "summary": "OpenAI launched GPT-6.2 Cyber to find and patch software flaws without source code, while widening Daybreak security testing across GPT-6 models.",
-      "why_it_matters": "Teams defending software and devices get stronger AI bug-hunting tools, though early access remains limited to vetted security testers.",
+      "headline": "OpenAI launches GPT-6.2 Cyber for vetted security defenders",
+      "summary": "OpenAI launched GPT-6.2 Cyber in its invite-only Daybreak Red program to find exploits, scan compiled binaries, and patch bugs, expanding defender access.",
+      "why_it_matters": "Better defensive AI helps software teams spot and fix major security flaws before attackers exploit them.",
       "published_date": "2026-12-21",
       "source_label": "OpenAI News",
       "source_url": "https://openai.com/index/introducing-gpt-6-2-cyber/",
       "hype_claim": "Social buzz paints GPT-6.3 Astra as a drop-in replacement for every existing workflow overnight.",
-      "verified_receipt": "OpenAI launched GPT-6.2 Cyber to find and patch software flaws without source code, while widening Daybreak security testing across GPT-6 models. Hosted frontier tier: benchmark latency, rate limits, and token cost on your own prompts before migrating.",
+      "verified_receipt": "OpenAI launched GPT-6.2 Cyber in its invite-only Daybreak Red program to find exploits, scan compiled binaries, and patch bugs, expanding defender access. Hosted frontier tier: benchmark latency, rate limits, and token cost on your own prompts before migrating.",
       "depth": {
-        "curious": "Teams defending software and devices get stronger AI bug-hunting tools, though early access remains limited to vetted security testers.",
-        "power": "Teams defending software and devices get stronger AI bug-hunting tools, though early access remains limited to vetted security testers. Practical check: Hosted frontier tier: benchmark latency, rate limits, and token cost on your own prompts before migrating.",
-        "builder": "OpenAI launched GPT-6.2 Cyber to find and patch software flaws without source code, while widening Daybreak security testing across GPT-6 models. [GPT-6.3 Astra · Managed API] Hosted frontier tier: benchmark latency, rate limits, and token cost on your own prompts before migrating."
+        "curious": "Better defensive AI helps software teams spot and fix major security flaws before attackers exploit them.",
+        "power": "Better defensive AI helps software teams spot and fix major security flaws before attackers exploit them. Practical check: Hosted frontier tier: benchmark latency, rate limits, and token cost on your own prompts before migrating.",
+        "builder": "OpenAI launched GPT-6.2 Cyber in its invite-only Daybreak Red program to find exploits, scan compiled binaries, and patch bugs, expanding defender access. [GPT-6.3 Astra · Managed API] Hosted frontier tier: benchmark latency, rate limits, and token cost on your own prompts before migrating."
       }
     },
     {
@@ -34,20 +34,20 @@
       "monogram": "AN",
       "tier": "closed",
       "accent": "amber",
-      "flagship": "Claude 5.6",
+      "flagship": "Claude Opus 5.6",
       "status": "Latest release",
-      "headline": "Anthropic launches Claude Opus 5.6 and Sonnet 5.6 with 3D Builds",
-      "summary": "Both models upgrade coding, analysis, and visual design at unchanged API prices. Sonnet 5.6 is now the free-plan default, and Claude adds editable 3D Build artifacts.",
-      "why_it_matters": "Free Claude users get a smarter default, while builders can generate 3D models and use higher holiday limits on eligible paid plans through Jan 3.",
+      "headline": "Anthropic ships Claude Opus 5.6 and Sonnet 5.6 at same prices",
+      "summary": "Both models boost coding, analysis, and 3D design with new 3D Builds artifacts. Sonnet 5.6 is now the free-plan default, with 2x holiday limits through Jan 3.",
+      "why_it_matters": "Free users get a big everyday upgrade, while builders gain stronger coding and 3D skills without paying more per token.",
       "published_date": "2026-12-21",
       "source_label": "Anthropic",
-      "source_url": "https://www.anthropic.com/news/claude-opus-5-6",
-      "hype_claim": "Social buzz paints Claude 5.6 as a drop-in replacement for every existing workflow overnight.",
-      "verified_receipt": "Both models upgrade coding, analysis, and visual design at unchanged API prices. Sonnet 5.6 is now the free-plan default, and Claude adds editable 3D Build artifacts. Hosted frontier tier: benchmark latency, rate limits, and token cost on your own prompts before migrating.",
+      "source_url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "hype_claim": "Social buzz paints Claude Opus 5.6 as a drop-in replacement for every existing workflow overnight.",
+      "verified_receipt": "Both models boost coding, analysis, and 3D design with new 3D Builds artifacts. Sonnet 5.6 is now the free-plan default, with 2x holiday limits through Jan 3. Hosted frontier tier: benchmark latency, rate limits, and token cost on your own prompts before migrating.",
       "depth": {
-        "curious": "Free Claude users get a smarter default, while builders can generate 3D models and use higher holiday limits on eligible paid plans through Jan 3.",
-        "power": "Free Claude users get a smarter default, while builders can generate 3D models and use higher holiday limits on eligible paid plans through Jan 3. Practical check: Hosted frontier tier: benchmark latency, rate limits, and token cost on your own prompts before migrating.",
-        "builder": "Both models upgrade coding, analysis, and visual design at unchanged API prices. Sonnet 5.6 is now the free-plan default, and Claude adds editable 3D Build artifacts. [Claude 5.6 · Managed API] Hosted frontier tier: benchmark latency, rate limits, and token cost on your own prompts before migrating."
+        "curious": "Free users get a big everyday upgrade, while builders gain stronger coding and 3D skills without paying more per token.",
+        "power": "Free users get a big everyday upgrade, while builders gain stronger coding and 3D skills without paying more per token. Practical check: Hosted frontier tier: benchmark latency, rate limits, and token cost on your own prompts before migrating.",
+        "builder": "Both models boost coding, analysis, and 3D design with new 3D Builds artifacts. Sonnet 5.6 is now the free-plan default, with 2x holiday limits through Jan 3. [Claude Opus 5.6 · Managed API] Hosted frontier tier: benchmark latency, rate limits, and token cost on your own prompts before migrating."
       }
     },
     {
@@ -57,20 +57,20 @@
       "monogram": "GD",
       "tier": "closed",
       "accent": "cyan",
-      "flagship": "Gemini 4",
+      "flagship": "Gemini 4 Neon",
       "status": "New update",
-      "headline": "Google adds cryptanalysis guardrails to Gemini 4 Carbon and Neon",
-      "summary": "Google DeepMind is rolling out safeguards to stop Gemini from weakening or breaking widely used encryption, while keeping defensive security and post-quantum migration allowed.",
-      "why_it_matters": "Everyday users get stronger encryption protection, though security teams may occasionally see extra refusals on sensitive math or code prompts.",
+      "headline": "Google adds cryptanalysis guardrails to Gemini Carbon and Neon",
+      "summary": "Google DeepMind is rolling out safeguards on Gemini Carbon and Neon to block attacks on encryption while keeping defensive security and textbook study open.",
+      "why_it_matters": "Teams securing apps can still migrate to post-quantum encryption, while new limits reduce risks of AI weakening everyday security.",
       "published_date": "2026-12-27",
       "source_label": "Google DeepMind",
       "source_url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
-      "hype_claim": "Social buzz paints Gemini 4 as a drop-in replacement for every existing workflow overnight.",
-      "verified_receipt": "Google DeepMind is rolling out safeguards to stop Gemini from weakening or breaking widely used encryption, while keeping defensive security and post-quantum migration allowed. Hosted frontier tier: benchmark latency, rate limits, and token cost on your own prompts before migrating.",
+      "hype_claim": "Social buzz paints Gemini 4 Neon as a drop-in replacement for every existing workflow overnight.",
+      "verified_receipt": "Google DeepMind is rolling out safeguards on Gemini Carbon and Neon to block attacks on encryption while keeping defensive security and textbook study open. Hosted frontier tier: benchmark latency, rate limits, and token cost on your own prompts before migrating.",
       "depth": {
-        "curious": "Everyday users get stronger encryption protection, though security teams may occasionally see extra refusals on sensitive math or code prompts.",
-        "power": "Everyday users get stronger encryption protection, though security teams may occasionally see extra refusals on sensitive math or code prompts. Practical check: Hosted frontier tier: benchmark latency, rate limits, and token cost on your own prompts before migrating.",
-        "builder": "Google DeepMind is rolling out safeguards to stop Gemini from weakening or breaking widely used encryption, while keeping defensive security and post-quantum migration allowed. [Gemini 4 · Managed API] Hosted frontier tier: benchmark latency, rate limits, and token cost on your own prompts before migrating."
+        "curious": "Teams securing apps can still migrate to post-quantum encryption, while new limits reduce risks of AI weakening everyday security.",
+        "power": "Teams securing apps can still migrate to post-quantum encryption, while new limits reduce risks of AI weakening everyday security. Practical check: Hosted frontier tier: benchmark latency, rate limits, and token cost on your own prompts before migrating.",
+        "builder": "Google DeepMind is rolling out safeguards on Gemini Carbon and Neon to block attacks on encryption while keeping defensive security and textbook study open. [Gemini 4 Neon · Managed API] Hosted frontier tier: benchmark latency, rate limits, and token cost on your own prompts before migrating."
       }
     },
     {
@@ -80,20 +80,20 @@
       "monogram": "xA",
       "tier": "closed",
       "accent": "violet",
-      "flagship": "Grok 4.8",
-      "status": "Recent update",
-      "headline": "xAI switches Grok 4.8 to 1.8T looped model ahead of beta launch",
-      "summary": "Elon Musk said Grok 4.8 will use a 1.8T looped model instead of a 1.7T unlooped build, with a beta expected after Christmas. A 3.6T model also started training.",
-      "why_it_matters": "No release date, pricing, or independent scores exist yet, so teams should keep testing Grok 4.7 until the beta actually goes live.",
-      "published_date": "2026-12-24",
-      "source_label": "Elon Musk on X",
-      "source_url": "https://x.com/elonmusk/status/2136222634945790377",
-      "hype_claim": "Social buzz paints Grok 4.8 as a drop-in replacement for every existing workflow overnight.",
-      "verified_receipt": "Elon Musk said Grok 4.8 will use a 1.8T looped model instead of a 1.7T unlooped build, with a beta expected after Christmas. A 3.6T model also started training. Hosted frontier tier: benchmark latency, rate limits, and token cost on your own prompts before migrating.",
+      "flagship": "Grok 4.7",
+      "status": "New update",
+      "headline": "xAI shifts Grok 4.8 to 1.8T looped model, starts 3.6T run",
+      "summary": "Elon Musk said Grok 4.8 will use a 1.8T looped architecture after beating its 1.7T draft, while training started on a 3.6T model using 220,000 Nvidia GB300 chips.",
+      "why_it_matters": "Grok 4.7 stays the current public model for now, so builders should wait for open beta access and independent benchmarks before switching.",
+      "published_date": "2026-12-27",
+      "source_label": "Mint",
+      "source_url": "https://www.livemint.com/technology/elon-musk-reveals-grok-4-8-upgrade-and-new-3-6t-ai-model-says-training-will-take-around-20-days-11798381880699.html",
+      "hype_claim": "Social buzz paints Grok 4.7 as a drop-in replacement for every existing workflow overnight.",
+      "verified_receipt": "Elon Musk said Grok 4.8 will use a 1.8T looped architecture after beating its 1.7T draft, while training started on a 3.6T model using 220,000 Nvidia GB300 chips. Hosted frontier tier: benchmark latency, rate limits, and token cost on your own prompts before migrating.",
       "depth": {
-        "curious": "No release date, pricing, or independent scores exist yet, so teams should keep testing Grok 4.7 until the beta actually goes live.",
-        "power": "No release date, pricing, or independent scores exist yet, so teams should keep testing Grok 4.7 until the beta actually goes live. Practical check: Hosted frontier tier: benchmark latency, rate limits, and token cost on your own prompts before migrating.",
-        "builder": "Elon Musk said Grok 4.8 will use a 1.8T looped model instead of a 1.7T unlooped build, with a beta expected after Christmas. A 3.6T model also started training. [Grok 4.8 · Managed API] Hosted frontier tier: benchmark latency, rate limits, and token cost on your own prompts before migrating."
+        "curious": "Grok 4.7 stays the current public model for now, so builders should wait for open beta access and independent benchmarks before switching.",
+        "power": "Grok 4.7 stays the current public model for now, so builders should wait for open beta access and independent benchmarks before switching. Practical check: Hosted frontier tier: benchmark latency, rate limits, and token cost on your own prompts before migrating.",
+        "builder": "Elon Musk said Grok 4.8 will use a 1.8T looped architecture after beating its 1.7T draft, while training started on a 3.6T model using 220,000 Nvidia GB300 chips. [Grok 4.7 · Managed API] Hosted frontier tier: benchmark latency, rate limits, and token cost on your own prompts before migrating."
       }
     },
     {
@@ -105,18 +105,18 @@
       "accent": "cobalt",
       "flagship": "Muse Glimmer 1.5",
       "status": "Latest release",
-      "headline": "Meta releases Muse Glimmer 1.5 for local coding on one GPU",
-      "summary": "Meta shipped an Apache 2.0 30B open-weight model with text, image, and video input plus a 1M-token context. Compressed 4-bit versions fit in 32GB of memory.",
-      "why_it_matters": "Developers and tinkerers can run a capable coding agent offline on a single consumer GPU or 32GB Mac without paying per-token API fees.",
+      "headline": "Meta releases Muse Glimmer 1.5 open model for local GPUs",
+      "summary": "Meta shipped Muse Glimmer 1.5, a 30B Apache 2.0 multimodal model with video input and 1M context that runs offline on one 24 GB GPU or 32 GB Mac.",
+      "why_it_matters": "Developers and privacy-minded users can run capable coding and agent workflows locally at zero API cost instead of sending data to the cloud.",
       "published_date": "2026-12-18",
       "source_label": "Meta AI Research",
       "source_url": "https://research.meta.ai/blog/muse-glimmer-1-5",
       "hype_claim": "Social buzz paints Muse Glimmer 1.5 as a drop-in replacement for every existing workflow overnight.",
-      "verified_receipt": "Meta shipped an Apache 2.0 30B open-weight model with text, image, and video input plus a 1M-token context. Compressed 4-bit versions fit in 32GB of memory. Open-weight release: verify VRAM budget, quantization quality, and license terms before production self-hosting.",
+      "verified_receipt": "Meta shipped Muse Glimmer 1.5, a 30B Apache 2.0 multimodal model with video input and 1M context that runs offline on one 24 GB GPU or 32 GB Mac. Open-weight release: verify VRAM budget, quantization quality, and license terms before production self-hosting.",
       "depth": {
-        "curious": "Developers and tinkerers can run a capable coding agent offline on a single consumer GPU or 32GB Mac without paying per-token API fees.",
-        "power": "Developers and tinkerers can run a capable coding agent offline on a single consumer GPU or 32GB Mac without paying per-token API fees. Practical check: Open-weight release: verify VRAM budget, quantization quality, and license terms before production self-hosting.",
-        "builder": "Meta shipped an Apache 2.0 30B open-weight model with text, image, and video input plus a 1M-token context. Compressed 4-bit versions fit in 32GB of memory. [Muse Glimmer 1.5 · Open weights] Open-weight release: verify VRAM budget, quantization quality, and license terms before production self-hosting."
+        "curious": "Developers and privacy-minded users can run capable coding and agent workflows locally at zero API cost instead of sending data to the cloud.",
+        "power": "Developers and privacy-minded users can run capable coding and agent workflows locally at zero API cost instead of sending data to the cloud. Practical check: Open-weight release: verify VRAM budget, quantization quality, and license terms before production self-hosting.",
+        "builder": "Meta shipped Muse Glimmer 1.5, a 30B Apache 2.0 multimodal model with video input and 1M context that runs offline on one 24 GB GPU or 32 GB Mac. [Muse Glimmer 1.5 · Open weights] Open-weight release: verify VRAM budget, quantization quality, and license terms before production self-hosting."
       }
     },
     {
@@ -126,23 +126,23 @@
       "monogram": "OF",
       "tier": "open",
       "accent": "pink",
-      "flagship": "Mistral 5",
+      "flagship": "Mistral 5 Flash / Nano",
       "status": "Latest release",
-      "headline": "Mistral previews open-weight Mistral 5 Nano and Flash models",
-      "summary": "Mistral and NVIDIA previewed Mistral 5 Nano (95B/7B active) and Flash (422B/24B active), both with 1M-token context, image input, and downloadable open weights.",
-      "why_it_matters": "Builders get smaller, cheaper open-weight models competitive with larger Chinese rivals, though commercial limits apply to large firms and hosts.",
+      "headline": "Mistral unveils open-weight Mistral 5 Nano and Flash previews",
+      "summary": "Built with NVIDIA, Mistral 5 Nano (95B, 7B active) runs on a single H100 GPU, while Flash (422B, 24B active) rivals DeepSeek V4.1 Flash with 1M context.",
+      "why_it_matters": "Teams get smaller, fast open-weight options to run privately or via cheap APIs for coding, finance, and high-volume tasks.",
       "published_date": "2026-12-17",
       "source_label": "Mistral AI",
       "source_url": "https://mistral.ai/news/mistral-5/",
-      "hype_claim": "Social buzz paints Mistral 5 as a drop-in replacement for every existing workflow overnight.",
-      "verified_receipt": "Mistral and NVIDIA previewed Mistral 5 Nano (95B/7B active) and Flash (422B/24B active), both with 1M-token context, image input, and downloadable open weights. Open-weight release: verify VRAM budget, quantization quality, and license terms before production self-hosting.",
+      "hype_claim": "Social buzz paints Mistral 5 Flash / Nano as a drop-in replacement for every existing workflow overnight.",
+      "verified_receipt": "Built with NVIDIA, Mistral 5 Nano (95B, 7B active) runs on a single H100 GPU, while Flash (422B, 24B active) rivals DeepSeek V4.1 Flash with 1M context. Open-weight release: verify VRAM budget, quantization quality, and license terms before production self-hosting.",
       "depth": {
-        "curious": "Builders get smaller, cheaper open-weight models competitive with larger Chinese rivals, though commercial limits apply to large firms and hosts.",
-        "power": "Builders get smaller, cheaper open-weight models competitive with larger Chinese rivals, though commercial limits apply to large firms and hosts. Practical check: Open-weight release: verify VRAM budget, quantization quality, and license terms before production self-hosting.",
-        "builder": "Mistral and NVIDIA previewed Mistral 5 Nano (95B/7B active) and Flash (422B/24B active), both with 1M-token context, image input, and downloadable open weights. [Mistral 5 · Open weights] Open-weight release: verify VRAM budget, quantization quality, and license terms before production self-hosting."
+        "curious": "Teams get smaller, fast open-weight options to run privately or via cheap APIs for coding, finance, and high-volume tasks.",
+        "power": "Teams get smaller, fast open-weight options to run privately or via cheap APIs for coding, finance, and high-volume tasks. Practical check: Open-weight release: verify VRAM budget, quantization quality, and license terms before production self-hosting.",
+        "builder": "Built with NVIDIA, Mistral 5 Nano (95B, 7B active) runs on a single H100 GPU, while Flash (422B, 24B active) rivals DeepSeek V4.1 Flash with 1M context. [Mistral 5 Flash / Nano · Open weights] Open-weight release: verify VRAM budget, quantization quality, and license terms before production self-hosting."
       }
     }
   ],
   "audio_url": "assets/frontier_models.mp3",
-  "audio_updated_at": "2026-12-28T00:33:27Z"
+  "audio_updated_at": "2026-12-29T20:55:43Z"
 }

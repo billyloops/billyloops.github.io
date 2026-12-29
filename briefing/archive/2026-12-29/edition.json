@@ -1,0 +1,39 @@
+{
+  "game": {
+    "date": "2026-12-29",
+    "bus": false,
+    "rounds": [
+      {
+        "label": "From the briefing",
+        "evidence": "A sound engineer released a cross-platform app for portable music source separation, making local audio splitting viable across standard consumer laptops.",
+        "question": "Where does this music separation app run according to the summary?",
+        "why": "The summary notes that local audio splitting is now viable across standard consumer laptops.",
+        "correct": 0,
+        "choices": [
+          "standard consumer laptops",
+          "massive cloud server farms"
+        ]
+      },
+      {
+        "label": "Fictional situation",
+        "evidence": "You want to test a new local audio splitting app on your home computer without risking your private files.",
+        "question": "What is the best way to test a new local audio tool safely?",
+        "why": "Testing with a low-stakes, non-sensitive file keeps your personal data safe while you learn how the tool works.",
+        "correct": 0,
+        "choices": [
+          "Use a simple voice recording",
+          "Upload your whole family photo album"
+        ]
+      }
+    ],
+    "headline": "Run music separation app locally on your laptop",
+    "summary": "A sound engineer released a cross-platform app for portable music source separation, making local audio splitting viable across standard consumer laptops.",
+    "source": "https://news.ycombinator.com/item?id=51105296",
+    "limits": ""
+  },
+  "why": "You can now split vocals and instruments right on your own device without needing expensive hardware or sending files to the cloud.",
+  "activity": "Download a lightweight local audio separation utility and test it on a simple, non-sensitive voice recording on your computer.",
+  "prompt": "Split this audio file into vocal and instrument tracks locally.",
+  "tip": "Only run downloaded audio tools in a dedicated folder and verify permissions before processing personal files.",
+  "coverage": ""
+}

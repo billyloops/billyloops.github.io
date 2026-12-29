@@ -1,141 +1,176 @@
 {
-  "updated_at": "2026-12-28T22:28:37Z",
-  "next_scan_at": "2026-12-28T23:00:00Z",
-  "edition_theme": "Explore new developer projects featuring AI agents managing backends, trading systems, and desktop tools.",
+  "updated_at": "2026-12-29T20:54:34Z",
+  "last_checked_at": "2026-12-29T20:54:34Z",
+  "next_scan_at": "2026-12-29T21:00:00Z",
+  "distinct_domains": 1,
+  "edition_theme": "Today's scan covers new open-source developer gateways, audio utilities, legacy IDE agents, chat archives, and API indexes.",
   "stories": [
     {
       "rank": 1,
-      "headline": "Train full 5v5 League of Legends game agents",
-      "what_happened": "A developer showcased a project aiming to build superhuman League of Legends AI on modest compute using a custom method. The work targets full 5v5 matches from patch 16.19.",
-      "why_it_matters": "See if modest compute methods can successfully scale complex multi-agent game training without massive enterprise clusters.",
-      "category": "AI Research",
-      "impact_score": 68,
-      "lab_prompt": "Design a reinforcement learning reward function for an AI agent playing a five-versus-five multiplayer online battle arena game where",
-      "accent": "violet",
+      "headline": "Deploy open-source AI gateway for coding agents",
+      "what_happened": "Developers open-sourced Ixway, an Elixir-based AI gateway designed for visibility, governance, and cost control across teams.",
+      "why_it_matters": "Watch for adoption of alternative gateway backends built to utilize idle local compute alongside commercial APIs.",
+      "category": "AI Tools",
+      "impact_score": 72,
+      "lab_prompt": "Configure an open-source AI gateway in Elixir to route agent traffic and control local hardware costs by",
+      "accent": "emerald",
       "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51095107",
-      "published_at": "2026-12-28T22:00:11Z",
-      "age_hours": 0.4738,
+      "source_url": "https://news.ycombinator.com/item?id=51108296",
+      "published_at": "2026-12-29T19:07:27Z",
+      "age_hours": 1.7852,
       "zero_hype": {
-        "evidence_tag": "Live Demo",
-        "shipped": "A developer showcased a project aiming to build superhuman League of Legends AI on modest compute using a custom method. The work targets full 5v5 matches from patch 16.19.",
-        "caveat": "Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
+        "evidence_tag": "Builder Project",
+        "shipped": "Developers open-sourced Ixway, an Elixir-based AI gateway designed for visibility, governance, and cost control across teams.",
+        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "depth_notes": {
-        "curious": "See if modest compute methods can successfully scale complex multi-agent game training without massive enterprise clusters.",
-        "power": "See if modest compute methods can successfully scale complex multi-agent game training without massive enterprise clusters. Practical check: Preprint or lab benchmark result; check whether code and weights are publicly r",
-        "builder": "A developer showcased a project aiming to build superhuman League of Legends AI on modest compute using a custom method. The work targets full 5v5 matches from patch 16.19. [Live Demo] Test prompt: Design a reinforcement learning reward fun"
+        "curious": "Watch for adoption of alternative gateway backends built to utilize idle local compute alongside commercial APIs.",
+        "power": "Watch for adoption of alternative gateway backends built to utilize idle local compute alongside commercial APIs. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "Developers open-sourced Ixway, an Elixir-based AI gateway designed for visibility, governance, and cost control across teams. [Builder Project] Test prompt: Configure an open-source AI gateway in Elixir to route agent traffic and control local hardware costs by."
       },
-      "cover_image": "assets/pulse-thumbs/e6d970fcc0d8-ai.webp",
+      "media": {
+        "page": "https://github.com/Ixway-Labs/ixway",
+        "slides": [
+          {
+            "url": "https://raw.githubusercontent.com/Ixway-Labs/ixway/HEAD/docs/site/images/session-replay-multi-agent-light.webp"
+          }
+        ]
+      },
+      "cover_image": "assets/pulse-thumbs/4829e25d0c36-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 2,
-      "headline": "Run HTTP backends directly through AI agents",
-      "what_happened": "A developer shared rHTTP, a backend project where every request goes to an AI model that evaluates visitor behavior, queries databases, and handles defense decisions.",
-      "why_it_matters": "Watch how dynamic model-driven security handles automated traffic compared to static rate limits.",
+      "headline": "Run rust music separation app locally",
+      "what_happened": "A sound engineer released Spillover, a cross-platform Rust rewrite of Stem Fission for portable music source separation.",
+      "why_it_matters": "Local audio splitting becomes viable across diverse hardware, ranging from high-end GPUs to standard consumer laptops.",
       "category": "AI Tools",
-      "impact_score": 75,
-      "lab_prompt": "Write a security rule for an AI-powered HTTP backend that handles incoming requests by",
+      "impact_score": 68,
+      "lab_prompt": "Process a three minute audio track using a local Rust inference engine configured to run on",
       "accent": "emerald",
-      "status": "holding",
+      "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51092200",
-      "published_at": "2026-12-28T18:46:56Z",
-      "age_hours": 3.6947,
+      "source_url": "https://news.ycombinator.com/item?id=51105296",
+      "published_at": "2026-12-29T15:43:17Z",
+      "age_hours": 5.188,
       "zero_hype": {
-        "evidence_tag": "Live Demo",
-        "shipped": "A developer shared rHTTP, a backend project where every request goes to an AI model that evaluates visitor behavior, queries databases, and handles defense decisions.",
+        "evidence_tag": "Builder Project",
+        "shipped": "A sound engineer released Spillover, a cross-platform Rust rewrite of Stem Fission for portable music source separation.",
         "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "depth_notes": {
-        "curious": "Watch how dynamic model-driven security handles automated traffic compared to static rate limits.",
-        "power": "Watch how dynamic model-driven security handles automated traffic compared to static rate limits. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "A developer shared rHTTP, a backend project where every request goes to an AI model that evaluates visitor behavior, queries databases, and handles defense decisions. [Live Demo] Test prompt: Write a security rule for an AI-powered HTTP bac"
+        "curious": "Local audio splitting becomes viable across diverse hardware, ranging from high-end GPUs to standard consumer laptops.",
+        "power": "Local audio splitting becomes viable across diverse hardware, ranging from high-end GPUs to standard consumer laptops. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "A sound engineer released Spillover, a cross-platform Rust rewrite of Stem Fission for portable music source separation. [Builder Project] Test prompt: Process a three minute audio track using a local Rust inference engine configured to run on."
       },
-      "cover_image": "assets/pulse-thumbs/7101162c1f28-ai.webp",
+      "cover_image": "assets/pulse-thumbs/8eceb6222ca5-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 3,
-      "headline": "Prune language models using agent weight-space editing",
-      "what_happened": "A developer shared a project called weight-space pruning, which involves LLM agents directly pruning language models by editing their weights.",
-      "why_it_matters": "Watch how automated weight editing techniques perform compared to traditional pruning methods for optimizing model sizes.",
-      "category": "AI Research",
-      "impact_score": 70,
-      "lab_prompt": "Explain how an AI agent can analyze a neural network's weight matrices to determine which parameters to prune without",
-      "accent": "violet",
-      "status": "holding",
+      "headline": "Add agentic AI to legacy visual studio",
+      "what_happened": "A developer shared NyoCoder, an MIT-licensed extension bringing agentic AI features to Visual Studio versions dating back to 2005.",
+      "why_it_matters": "Developers maintaining legacy environments can now integrate local models for file editing and debugging tasks.",
+      "category": "AI Agents",
+      "impact_score": 65,
+      "lab_prompt": "Connect a local OpenAI-compatible endpoint to a vintage IDE extension in order to automate",
+      "accent": "cyan",
+      "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51093726",
-      "published_at": "2026-12-28T20:29:28Z",
-      "age_hours": 1.9858,
+      "source_url": "https://news.ycombinator.com/item?id=51104060",
+      "published_at": "2026-12-29T14:20:05Z",
+      "age_hours": 6.5747,
       "zero_hype": {
-        "evidence_tag": "Live Demo",
-        "shipped": "A developer shared a project called weight-space pruning, which involves LLM agents directly pruning language models by editing their weights.",
-        "caveat": "Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
+        "evidence_tag": "Builder Project",
+        "shipped": "A developer shared NyoCoder, an MIT-licensed extension bringing agentic AI features to Visual Studio versions dating back to 2005.",
+        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
       },
       "depth_notes": {
-        "curious": "Watch how automated weight editing techniques perform compared to traditional pruning methods for optimizing model sizes.",
-        "power": "Watch how automated weight editing techniques perform compared to traditional pruning methods for optimizing model sizes. Practical check: Preprint or lab benchmark result; check whether code and weights are publicly rep",
-        "builder": "A developer shared a project called weight-space pruning, which involves LLM agents directly pruning language models by editing their weights. [Live Demo] Test prompt: Explain how an AI agent can analyze a neural network's weight matrices t"
+        "curious": "Developers maintaining legacy environments can now integrate local models for file editing and debugging tasks.",
+        "power": "Developers maintaining legacy environments can now integrate local models for file editing and debugging tasks. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
+        "builder": "A developer shared NyoCoder, an MIT-licensed extension bringing agentic AI features to Visual Studio versions dating back to 2005. [Builder Project] Test prompt: Connect a local OpenAI-compatible endpoint to a vintage IDE extension in order to automate."
       },
-      "cover_image": "assets/pulse-thumbs/e8e00f615b62-ai.webp",
+      "media": {
+        "page": "https://github.com/randomNinja64/NyoCoder",
+        "slides": [
+          {
+            "url": "https://raw.githubusercontent.com/randomNinja64/NyoCoder/HEAD/screenshots/vs2005.png"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/randomNinja64/NyoCoder/HEAD/screenshots/vs2010.png"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/randomNinja64/NyoCoder/HEAD/screenshots/vs2022.png"
+          }
+        ]
+      },
+      "cover_image": "assets/pulse-thumbs/db8fef0f5211-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 4,
-      "headline": "Build floating AI desktop assistants for Windows",
-      "what_happened": "An independent developer released Kivwick, a floating Windows assistant that stays hidden during screen sharing while integrating ChatGPT, Gemini, and Claude.",
-      "why_it_matters": "Watch how multi-model desktop overlays manage focus and transparency during live tasks.",
+      "headline": "Self-host searchable archive for ai chats",
+      "what_happened": "A creator built a self-hosted tool supporting major LLM data exports to centralize and search past conversations locally.",
+      "why_it_matters": "Improves data portability and privacy by letting users keep searchable conversation logs on trusted local servers.",
       "category": "AI Tools",
-      "impact_score": 68,
-      "lab_prompt": "Configure a floating desktop assistant interface that integrates multiple model APIs by",
+      "impact_score": 70,
+      "lab_prompt": "Import chat history exports from multiple LLM providers into a self-hosted Docker container designed to",
       "accent": "emerald",
-      "status": "holding",
+      "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51091520",
-      "published_at": "2026-12-28T18:05:29Z",
-      "age_hours": 4.3855,
+      "source_url": "https://news.ycombinator.com/item?id=51108949",
+      "published_at": "2026-12-29T19:53:18Z",
+      "age_hours": 1.0211,
       "zero_hype": {
-        "evidence_tag": "Live Demo",
-        "shipped": "An independent developer released Kivwick, a floating Windows assistant that stays hidden during screen sharing while integrating ChatGPT, Gemini, and Claude.",
+        "evidence_tag": "Builder Project",
+        "shipped": "A creator built a self-hosted tool supporting major LLM data exports to centralize and search past conversations locally.",
         "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "depth_notes": {
-        "curious": "Watch how multi-model desktop overlays manage focus and transparency during live tasks.",
-        "power": "Watch how multi-model desktop overlays manage focus and transparency during live tasks. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "An independent developer released Kivwick, a floating Windows assistant that stays hidden during screen sharing while integrating ChatGPT, Gemini, and Claude. [Live Demo] Test prompt: Configure a floating desktop assistant interface that in"
+        "curious": "Improves data portability and privacy by letting users keep searchable conversation logs on trusted local servers.",
+        "power": "Improves data portability and privacy by letting users keep searchable conversation logs on trusted local servers. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "A creator built a self-hosted tool supporting major LLM data exports to centralize and search past conversations locally. [Builder Project] Test prompt: Import chat history exports from multiple LLM providers into a self-hosted Docker container designed to."
       },
-      "cover_image": "assets/pulse-thumbs/9bcf67a9746b-ai.webp",
+      "media": {
+        "page": "https://github.com/ameesme/fiche",
+        "slides": [
+          {
+            "url": "https://raw.githubusercontent.com/ameesme/fiche/HEAD/docs/screenshot.png"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/ameesme/fiche/HEAD/docs/search.png"
+          }
+        ]
+      },
+      "cover_image": "assets/pulse-thumbs/20a28a9926c1-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 5,
-      "headline": "Build 7MEX trading system for AI agents in Zig",
-      "what_happened": "A developer shared 7MEX, a trading system built specifically for AI agents using the Zig programming language.",
-      "why_it_matters": "Watch whether systems languages like Zig gain traction for building high-performance infrastructure tailored to autonomous agents.",
-      "category": "AI Agents",
-      "impact_score": 65,
-      "lab_prompt": "Write the core execution loop in Zig for an agent-based trading system that validates and executes incoming orders by",
-      "accent": "cyan",
+      "headline": "Audit api indexes for ai agents",
+      "what_happened": "An open-source rubric and Model Context Protocol index was published to audit nearly fifteen hundred APIs for agents.",
+      "why_it_matters": "Provides a standardized way to evaluate external API readiness and reliability before connecting autonomous agents.",
+      "category": "AI Tools",
+      "impact_score": 66,
+      "lab_prompt": "Evaluate a set of developer APIs using an open-source auditing rubric to ensure compatibility with",
+      "accent": "emerald",
       "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51091177",
-      "published_at": "2026-12-28T17:48:34Z",
-      "age_hours": 4.6675,
+      "source_url": "https://news.ycombinator.com/item?id=51105024",
+      "published_at": "2026-12-29T15:25:29Z",
+      "age_hours": 5.4847,
       "zero_hype": {
-        "evidence_tag": "Live Demo",
-        "shipped": "A developer shared 7MEX, a trading system built specifically for AI agents using the Zig programming language.",
-        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
+        "evidence_tag": "Builder Project",
+        "shipped": "An open-source rubric and Model Context Protocol index was published to audit nearly fifteen hundred APIs for agents.",
+        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "depth_notes": {
-        "curious": "Watch whether systems languages like Zig gain traction for building high-performance infrastructure tailored to autonomous agents.",
-        "power": "Watch whether systems languages like Zig gain traction for building high-performance infrastructure tailored to autonomous agents. Practical check: Verify failure recovery, tool permissions, and hard spending caps before",
-        "builder": "A developer shared 7MEX, a trading system built specifically for AI agents using the Zig programming language. [Live Demo] Test prompt: Write the core execution loop in Zig for an agent-based trading system that validates and executes incom"
+        "curious": "Provides a standardized way to evaluate external API readiness and reliability before connecting autonomous agents.",
+        "power": "Provides a standardized way to evaluate external API readiness and reliability before connecting autonomous agents. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "An open-source rubric and Model Context Protocol index was published to audit nearly fifteen hundred APIs for agents. [Builder Project] Test prompt: Evaluate a set of developer APIs using an open-source auditing rubric to ensure compatibility with."
       },
-      "cover_image": "assets/pulse-thumbs/50446a50aa27-ai.webp",
+      "cover_image": "assets/pulse-thumbs/18d5f13eaf51-ai.webp",
       "cover_kind": "editorial"
     }
   ],
@@ -143,160 +178,160 @@
     {
       "rank": 1,
       "category": "AI Industry",
-      "headline": "I built an MCP that finds jobs before Google and LinkedIn",
-      "what_happened": "After I was laid off in feb 2023, I struggled to find a job.",
+      "headline": "Policy Feed – Zero-JS, zero-AI CPSC/FDA recall screener (7,477 recalls)",
+      "what_happened": "Reported by Show HN: Policy Feed – Zero-JS, zero-AI CPSC/FDA recall screener (7,477 recalls).",
       "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 87,
-      "lab_prompt": "As teams respond to I built an MCP that finds jobs before Google and LinkedIn, developers watch",
+      "impact_score": 83,
+      "lab_prompt": "As teams respond to Policy Feed – Zero-JS, zero-AI CPSC/FDA recall screener (7,477 recalls), developers watch",
       "accent": "amber",
       "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51089748",
-      "published_at": "2026-12-28T16:13:32Z",
-      "age_hours": 6.2513,
+      "source_url": "https://news.ycombinator.com/item?id=51105051",
+      "published_at": "2026-12-29T15:27:32Z",
+      "age_hours": 5.4505,
       "is_buzz": true,
       "buzz_meta": {
-        "confidence_badge": "Live Demo",
-        "excitement_angle": "Why builders are talking: I built an MCP that finds jobs before Google and LinkedIn points toward faster ai industry workflows if real-world tests hold up.",
+        "confidence_badge": "Builder Project",
+        "excitement_angle": "Why builders are talking: Policy Feed – Zero-JS, zero-AI CPSC/FDA recall screener (7,477 recalls) points toward faster ai industry workflows if real-world tests hold up.",
         "reality_check": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
       },
       "zero_hype": {
-        "evidence_tag": "Live Demo",
-        "shipped": "After I was laid off in feb 2023, I struggled to find a job.",
+        "evidence_tag": "Builder Project",
+        "shipped": "Reported by Show HN: Policy Feed – Zero-JS, zero-AI CPSC/FDA recall screener (7,477 recalls).",
         "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
       },
       "depth_notes": {
         "curious": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
         "power": "I'm watching for what changes for people paying for, building with, or relying on these tools. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
-        "builder": "After I was laid off in feb 2023, I struggled to find a job. [Live Demo] Test prompt: As teams respond to I built an MCP that finds jobs before Google and LinkedIn, developers watch."
+        "builder": "Reported by Show HN: Policy Feed – Zero-JS, zero-AI CPSC/FDA recall screener (7,477 recalls). [Builder Project] Test prompt: As teams respond to Policy Feed – Zero-JS, zero-AI CPSC/FDA recall screener (7,477 recalls), developers watch."
       }
     },
     {
       "rank": 2,
-      "category": "AI Industry",
-      "headline": "An HTTP back end with no app code in the request path",
-      "what_happened": "If a swarm of AI agents attack static backend around the clock, I think it is only a matter of time before it finds a weak spot.",
-      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 81,
-      "lab_prompt": "As teams respond to an HTTP back end with no app code in the request path, developers watch",
-      "accent": "amber",
-      "status": "holding",
+      "headline": "Deploy open-source AI gateway for coding agents",
+      "what_happened": "Developers open-sourced Ixway, an Elixir-based AI gateway designed for visibility, governance, and cost control across teams.",
+      "why_it_matters": "Watch for adoption of alternative gateway backends built to utilize idle local compute alongside commercial APIs.",
+      "category": "AI Tools",
+      "impact_score": 78,
+      "lab_prompt": "Configure an open-source AI gateway in Elixir to route agent traffic and control local hardware costs by",
+      "accent": "emerald",
+      "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51092200",
-      "published_at": "2026-12-28T18:46:56Z",
-      "age_hours": 3.6947,
+      "source_url": "https://news.ycombinator.com/item?id=51108296",
+      "published_at": "2026-12-29T19:07:27Z",
+      "age_hours": 1.7852,
       "is_buzz": true,
       "buzz_meta": {
-        "confidence_badge": "Live Demo",
-        "excitement_angle": "Why builders are talking: An HTTP back end with no app code in the request path points toward faster ai industry workflows if real-world tests hold up.",
-        "reality_check": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+        "confidence_badge": "Builder Project",
+        "excitement_angle": "Why builders are talking: Deploy open-source AI gateway for coding agents points toward faster ai tools workflows if real-world tests hold up.",
+        "reality_check": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "zero_hype": {
-        "evidence_tag": "Live Demo",
-        "shipped": "If a swarm of AI agents attack static backend around the clock, I think it is only a matter of time before it finds a weak spot.",
-        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+        "evidence_tag": "Builder Project",
+        "shipped": "Developers open-sourced Ixway, an Elixir-based AI gateway designed for visibility, governance, and cost control across teams.",
+        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "depth_notes": {
-        "curious": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-        "power": "I'm watching for what changes for people paying for, building with, or relying on these tools. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
-        "builder": "If a swarm of AI agents attack static backend around the clock, I think it is only a matter of time before it finds a weak spot. [Live Demo] Test prompt: As teams respond to an HTTP back end with no app code in the request path, developers "
+        "curious": "Watch for adoption of alternative gateway backends built to utilize idle local compute alongside commercial APIs.",
+        "power": "Watch for adoption of alternative gateway backends built to utilize idle local compute alongside commercial APIs. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "Developers open-sourced Ixway, an Elixir-based AI gateway designed for visibility, governance, and cost control across teams. [Builder Project] Test prompt: Configure an open-source AI gateway in Elixir to route agent traffic and control local hardware costs by."
       }
     },
     {
       "rank": 3,
-      "headline": "Train full 5v5 League of Legends game agents",
-      "what_happened": "A developer showcased a project aiming to build superhuman League of Legends AI on modest compute using a custom method. The work targets full 5v5 matches from patch 16.19.",
-      "why_it_matters": "See if modest compute methods can successfully scale complex multi-agent game training without massive enterprise clusters.",
-      "category": "AI Research",
-      "impact_score": 78,
-      "lab_prompt": "Design a reinforcement learning reward function for an AI agent playing a five-versus-five multiplayer online battle arena game where",
-      "accent": "violet",
+      "category": "AI Models",
+      "headline": "Small, quirky, needy: building language models from scratch (CCC talk)",
+      "what_happened": "Reported by Lobsters AI: Small, quirky, needy: building language models from scratch (CCC talk).",
+      "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
+      "impact_score": 66,
+      "lab_prompt": "When a language model handles Small, quirky, needy: building language models from scratch (CCC talk), the next token depends on",
+      "accent": "cobalt",
       "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51095107",
-      "published_at": "2026-12-28T22:00:11Z",
-      "age_hours": 0.4738,
+      "source_name": "Lobsters AI",
+      "source_url": "https://media.ccc.de/v/40c3-3594-small-quirky-needy-building-language-models-from-scratch",
+      "published_at": "2026-12-29T18:32:36Z",
+      "age_hours": 2.3661,
       "is_buzz": true,
       "buzz_meta": {
-        "confidence_badge": "Live Demo",
-        "excitement_angle": "Why builders are talking: Train full 5v5 League of Legends game agents points toward faster ai research workflows if real-world tests hold up.",
-        "reality_check": "Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
+        "confidence_badge": "Community Buzz",
+        "excitement_angle": "Why builders are talking: Small, quirky, needy: building language models from scratch (CCC talk) points toward faster ai models workflows if real-world tests hold up.",
+        "reality_check": "Check independent evals, context pricing, and rate limits on your own tasks."
       },
       "zero_hype": {
-        "evidence_tag": "Live Demo",
-        "shipped": "A developer showcased a project aiming to build superhuman League of Legends AI on modest compute using a custom method. The work targets full 5v5 matches from patch 16.19.",
-        "caveat": "Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
+        "evidence_tag": "Community Buzz",
+        "shipped": "Reported by Lobsters AI: Small, quirky, needy: building language models from scratch (CCC talk).",
+        "caveat": "Check independent evals, context pricing, and rate limits on your own tasks."
       },
       "depth_notes": {
-        "curious": "See if modest compute methods can successfully scale complex multi-agent game training without massive enterprise clusters.",
-        "power": "See if modest compute methods can successfully scale complex multi-agent game training without massive enterprise clusters. Practical check: Preprint or lab benchmark result; check whether code and weights are publicly r",
-        "builder": "A developer showcased a project aiming to build superhuman League of Legends AI on modest compute using a custom method. The work targets full 5v5 matches from patch 16.19. [Live Demo] Test prompt: Design a reinforcement learning reward fun"
+        "curious": "I'm curious how this changes which model I'd pick for an everyday task.",
+        "power": "I'm curious how this changes which model I'd pick for an everyday task. Practical check: Check independent evals, context pricing, and rate limits on your own tasks.",
+        "builder": "Reported by Lobsters AI: Small, quirky, needy: building language models from scratch (CCC talk). [Community Buzz] Test prompt: When a language model handles Small, quirky, needy: building language models from scratch (CCC talk), the next token depends on."
       }
     },
     {
       "rank": 4,
       "category": "AI Agents",
-      "headline": "Run DeepSeek Harness (AI agent) locally in a browser tab",
-      "what_happened": "Reported by Show HN: Run DeepSeek Harness (AI agent) locally in a browser tab.",
+      "headline": "Aperture – A zero-LLM gate for AI agent PRs (catches weakened tests)",
+      "what_happened": "Reported by Show HN: Aperture – A zero-LLM gate for AI agent PRs (catches weakened tests).",
       "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
       "impact_score": 78,
-      "lab_prompt": "When an AI agent works on Run DeepSeek Harness (AI agent) locally in a browser tab, it still needs",
+      "lab_prompt": "When an AI agent works on Aperture – A zero-LLM gate for AI agent PRs (catches weakened tests), it still needs",
       "accent": "cyan",
       "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51092221",
-      "published_at": "2026-12-28T18:48:26Z",
-      "age_hours": 3.6697,
+      "source_url": "https://news.ycombinator.com/item?id=51106859",
+      "published_at": "2026-12-29T17:23:15Z",
+      "age_hours": 3.5219,
       "is_buzz": true,
       "buzz_meta": {
-        "confidence_badge": "Live Demo",
-        "excitement_angle": "Why builders are talking: Run DeepSeek Harness (AI agent) locally in a browser tab points toward faster ai agents workflows if real-world tests hold up.",
+        "confidence_badge": "Builder Project",
+        "excitement_angle": "Why builders are talking: Aperture – A zero-LLM gate for AI agent PRs (catches weakened tests) points toward faster ai agents workflows if real-world tests hold up.",
         "reality_check": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
       },
       "zero_hype": {
-        "evidence_tag": "Live Demo",
-        "shipped": "Reported by Show HN: Run DeepSeek Harness (AI agent) locally in a browser tab.",
+        "evidence_tag": "Builder Project",
+        "shipped": "Reported by Show HN: Aperture – A zero-LLM gate for AI agent PRs (catches weakened tests).",
         "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
       },
       "depth_notes": {
         "curious": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
         "power": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
-        "builder": "Reported by Show HN: Run DeepSeek Harness (AI agent) locally in a browser tab. [Live Demo] Test prompt: When an AI agent works on Run DeepSeek Harness (AI agent) locally in a browser tab, it still needs."
+        "builder": "Reported by Show HN: Aperture – A zero-LLM gate for AI agent PRs (catches weakened tests). [Builder Project] Test prompt: When an AI agent works on Aperture – A zero-LLM gate for AI agent PRs (catches weakened tests), it still needs."
       }
     },
     {
       "rank": 5,
-      "headline": "Prune language models using agent weight-space editing",
-      "what_happened": "A developer shared a project called weight-space pruning, which involves LLM agents directly pruning language models by editing their weights.",
-      "why_it_matters": "Watch how automated weight editing techniques perform compared to traditional pruning methods for optimizing model sizes.",
-      "category": "AI Research",
-      "impact_score": 76,
-      "lab_prompt": "Explain how an AI agent can analyze a neural network's weight matrices to determine which parameters to prune without",
-      "accent": "violet",
-      "status": "holding",
+      "headline": "Add agentic AI to legacy visual studio",
+      "what_happened": "A developer shared NyoCoder, an MIT-licensed extension bringing agentic AI features to Visual Studio versions dating back to 2005.",
+      "why_it_matters": "Developers maintaining legacy environments can now integrate local models for file editing and debugging tasks.",
+      "category": "AI Agents",
+      "impact_score": 77,
+      "lab_prompt": "Connect a local OpenAI-compatible endpoint to a vintage IDE extension in order to automate",
+      "accent": "cyan",
+      "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51093726",
-      "published_at": "2026-12-28T20:29:28Z",
-      "age_hours": 1.9858,
+      "source_url": "https://news.ycombinator.com/item?id=51104060",
+      "published_at": "2026-12-29T14:20:05Z",
+      "age_hours": 6.5747,
       "is_buzz": true,
       "buzz_meta": {
-        "confidence_badge": "Live Demo",
-        "excitement_angle": "Why builders are talking: Prune language models using agent weight-space editing points toward faster ai research workflows if real-world tests hold up.",
-        "reality_check": "Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
+        "confidence_badge": "Builder Project",
+        "excitement_angle": "Why builders are talking: Add agentic AI to legacy visual studio points toward faster ai agents workflows if real-world tests hold up.",
+        "reality_check": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
       },
       "zero_hype": {
-        "evidence_tag": "Live Demo",
-        "shipped": "A developer shared a project called weight-space pruning, which involves LLM agents directly pruning language models by editing their weights.",
-        "caveat": "Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
+        "evidence_tag": "Builder Project",
+        "shipped": "A developer shared NyoCoder, an MIT-licensed extension bringing agentic AI features to Visual Studio versions dating back to 2005.",
+        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
       },
       "depth_notes": {
-        "curious": "Watch how automated weight editing techniques perform compared to traditional pruning methods for optimizing model sizes.",
-        "power": "Watch how automated weight editing techniques perform compared to traditional pruning methods for optimizing model sizes. Practical check: Preprint or lab benchmark result; check whether code and weights are publicly rep",
-        "builder": "A developer shared a project called weight-space pruning, which involves LLM agents directly pruning language models by editing their weights. [Live Demo] Test prompt: Explain how an AI agent can analyze a neural network's weight matrices t"
+        "curious": "Developers maintaining legacy environments can now integrate local models for file editing and debugging tasks.",
+        "power": "Developers maintaining legacy environments can now integrate local models for file editing and debugging tasks. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
+        "builder": "A developer shared NyoCoder, an MIT-licensed extension bringing agentic AI features to Visual Studio versions dating back to 2005. [Builder Project] Test prompt: Connect a local OpenAI-compatible endpoint to a vintage IDE extension in order to automate."
       }
     }
   ],
   "meta": {
-    "source_hash": "878cb89e0eb6fca31a189a31f249b9151b24dff58732ef7c6b32e7152234dc0f"
+    "source_hash": "04a973d497f8125f94afe625be96363c2605615edcea7b34e3411f8e3cd96c86"
   }
 }
