@@ -30,6 +30,7 @@
   </script>
   <script type="module" src="/assets/page-view.js?v=1"></script>
   <link rel="stylesheet" href="/assets/game-guide.css?v=picks1">
+  <link rel="stylesheet" href="/assets/play-stats.css?v=1">
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
@@ -57,7 +58,7 @@
       <a class="home-games" href="../../#featured-game" aria-label="Back to Billy Loops featured challenges"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10h-6v-7H9v7H3z"/></svg><img class="logo" src="../../assets/billy-loops.svg" alt="Billy Loops" width="155" height="27"></a>
       <span class="scene-name"><svg><use href="#sofa"/></svg> Living room challenge</span>
       <div class="tools">
-        <button id="gameStats" class="icon-button" aria-haspopup="dialog" aria-label="Play stats and privacy" title="Play stats and privacy"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 20v-7m7 7V4m7 16V9"/></svg></button>
+        <button id="gameStats" type="button" data-play-stats="custom" aria-haspopup="dialog">Play stats &amp; privacy</button>
         <button id="audio" class="icon-button" aria-label="Sound effects" aria-pressed="false" title="Sound effects"><svg><use href="#quiet"/></svg></button>
         <button id="info" aria-haspopup="dialog" aria-label="How to play"><svg><use href="#help"/></svg><span>How to play</span></button>
       </div>
@@ -122,6 +123,6 @@
     <button class="primary" data-close>Got it</button>
     <button class="subtle" id="restart"><svg><use href="#again"/></svg>Restart challenge</button>
   </dialog>
-  <script type="module" src="room.js?v=picks1"></script>
+  <script type="module" src="room.js?v=stats34"></script>
 </body>
 </html>

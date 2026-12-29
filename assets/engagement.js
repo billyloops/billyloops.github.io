@@ -1,6 +1,6 @@
 import { newsTracker } from './news-stats.js?v=views1';
 import { dailyTracker } from './daily-stats.js?v=insights1';
-import { games, missions, encode, validCode, shareableCode } from './engagement-schema.js?v=games32';
+import { games, missions, encode, validCode, shareableCode } from './engagement-schema.js?v=games34';
 
 // Keep blank for a local-only build. Only the operator can configure a collector.
 const COLLECTOR = globalThis.location?.origin === 'https://billyloops.com'
@@ -236,8 +236,23 @@ export function counter(env, url = COLLECTOR, { autoVisit = true } = {}) {
   };
 }
 
+// Reuse the current game's counter so privacy changes take effect in this round.
+// Games with timers and existing controls handle their own opening behavior.
+async function showStats(counts, section, dailyContext) {
+  const { openStats } = await import('./engagement-view.js?v=stats34');
+  openStats(counts, section, dailyContext);
+}
+
+export function bindPlayStats(counts, root = document) {
+  for (const button of root.querySelectorAll('button[data-play-stats=""]')) {
+    button.onclick = () => showStats(counts, 'privacy');
+    button.hidden = false;
+  }
+}
+
 export function initEngagement({localOnly=false, autoVisit=true}={}) {
   const counts = counter(window, localOnly ? '' : COLLECTOR, {autoVisit});
+  bindPlayStats(counts);
   function noteLink(event) {
     if (event.defaultPrevented || event.button !== (event.type === 'click' ? 0 : 1)) return;
     if (event.target.closest?.('a[href*="/flight?play="]')) return counts.track('echo','launch');
@@ -257,9 +272,6 @@ export function initEngagement({localOnly=false, autoVisit=true}={}) {
         counts.noteGame(id === 'loophole' ? 'bot' : id,detail);
       }
     },
-    async open(section, dailyContext) {
-      const { openStats } = await import('./engagement-view.js?v=games32');
-      openStats(counts, section, dailyContext);
-    },
+    open: (section, dailyContext) => showStats(counts, section, dailyContext),
   };
 }

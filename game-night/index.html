@@ -57,7 +57,7 @@
     <link rel="icon" type="image/svg+xml" href="assets/loop-icon.svg" />
     <meta name="theme-color" content="#070910" />
     <link rel="preload" href="assets/fonts/fraunces-italic-subset.ttf?v=play1" as="font" type="font/ttf" crossorigin />
-    <link rel="modulepreload" href="assets/main.js?v=picks32" />
+    <link rel="modulepreload" href="assets/main.js?v=stats34" />
     <link rel="modulepreload" href="assets/studio.js?v=studio3" />
     <link rel="modulepreload" href="assets/loop-art.js?v=cobalt1" />
     <link rel="modulepreload" href="assets/palm-loop.js?v=palm1" />
@@ -97,7 +97,8 @@
     <link rel="stylesheet" href="assets/family.css?v=2" />
     <script type="module" src="/assets/page-view.js?v=1"></script>
     <link rel="stylesheet" href="/assets/game-guide.css?v=picks1" media="print" onload="this.media='all'" />
-  </head>
+  <link rel="stylesheet" href="/assets/play-stats.css?v=1">
+</head>
   <body>
     <svg aria-hidden="true" width="0" height="0" style="position: absolute">
       <symbol id="experimentIcon" viewBox="0 0 24 24">
@@ -178,6 +179,7 @@
                 <svg aria-hidden="true"><use href="#play" /></svg>Play for free</a>
               <a class="pill bare" href="/game-night/weekly/">Weekly Family Game Night →</a>
               <a class="pill bare" href="#teach">For teachers <span aria-hidden="true">↓</span></a>
+              <button type="button" data-play-stats aria-haspopup="dialog" hidden>Play stats &amp; privacy</button>
             </div>
           </div>
           <div class="family-stage">
@@ -1162,6 +1164,6 @@
     </dialog>
 
     <div id="toast" role="status" aria-live="polite" class="toast"></div>
-    <script type="module" src="assets/main.js?v=picks32"></script>
+    <script type="module" src="assets/main.js?v=stats34"></script>
   </body>
 </html>

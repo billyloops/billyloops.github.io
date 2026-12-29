@@ -1,5 +1,5 @@
 import { renderWeek, weekStyle } from './week-view.js?v=week1';
-import { missions, labs, stages, channels, bundleTotals, loopholeTotals, comparisonTotals, dailyTotals, arcadeTotals, summarize } from './engagement-schema.js?v=games1';
+import { games, missions, labs, stages, channels, bundleTotals, loopholeTotals, comparisonTotals, dailyTotals, arcadeTotals, summarize } from './engagement-schema.js?v=games34';
 
 const style = `
 #playStats {color:#f0f5ff;background:radial-gradient(ellipse at 85% 0%,#162857,transparent 42%),#0a101e;
@@ -49,6 +49,29 @@ const style = `
 #playStats .daily-table :is(th,td) {padding-block:9px}
 #playStats .daily-table p {margin-block:8px 0}
 @media(max-width:530px){#playStats .tiles{grid-template-columns:1fr 1fr}}
+#playStats {box-sizing:border-box;position:fixed;inset:0;margin:auto;height:fit-content;max-height:92vh;max-height:92dvh;letter-spacing:normal;text-align:left;user-select:text;touch-action:pan-y}
+#playStats :is(h2,h3,p,select,button,span,label,summary,details,section) {text-transform:none}
+#playStats .stats-head {z-index:2}
+#playStats .stats-head h2 {font-size:clamp(19px,4.5vw,26px);line-height:1.25}
+#playStats .privacy-card {background:#101f38;border:1px solid #314b72;margin:13px 0 20px;padding:clamp(13px,2.8vw,20px);border-radius:16px}
+#playStats .privacy-card > .line {font-size:16px;margin-bottom:9px}
+#playStats [data-sharing] {border:1px solid #415575;color:#dce7ff;background:#172943;padding:4px 11px;border-radius:25px;font-size:12px;font-weight:650}
+#playStats [data-sharing="on"] {color:#94ffe0;border-color:#327567;background:#103331}
+#playStats [data-host] {overflow-wrap:anywhere}
+#playStats .privacy-card label {font-size:15px;font-weight:650;line-height:1.3;gap:11px;cursor:pointer;border-top:1px solid #304565;padding-top:8px;margin-top:10px}
+#playStats .privacy-card label + p {margin-top:2px}
+#playStats .privacy-card input {flex:0 0 20px;display:block;position:static;opacity:1;appearance:auto;width:20px;height:20px;padding:0;margin:0;cursor:pointer}
+#playStats .privacy-card details {border:0;color:#89edff}
+#playStats .privacy-card summary {min-height:38px}
+#playStats .page-choice {border-top:1px solid #304565;padding-top:13px;margin:14px 0 0}
+#playStats .page-choice a {color:#89edff;display:inline-block;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+#playStats .game-days :is(th,td) {padding:7px 2px;font-size:13px}
+#playStats .game-days tr>:first-child {width:37%}
+#playStats .game-days tr>:nth-child(3) {width:22%}
+#playStats :focus-visible {outline:3px solid #77e6f6;outline-offset:3px}
+#playStats [data-close] {min-height:42px;min-width:62px;width:auto}
+@media(max-width:420px){#playStats .game-days :is(th,td){font-size:11px}#playStats .stats-head{flex-wrap:nowrap}}
+
 `;
 
 function renderDaily(count) {
@@ -118,6 +141,58 @@ function renderArcade(count) {
   </section>`;
 }
 
+// Reuse the same choices across every game. Local saving, play sharing and
+// learning results are separate preferences. A browser signal takes priority.
+export function privacyOptions({setting, collector, temporary}, learning = false) {
+  const saving = setting === 'share' || setting === 'local';
+  const sharing = setting === 'share';
+  const canShare = saving && collector && !temporary;
+  const reason = setting === 'blocked' ? 'Your browser’s privacy settings have paused play stats. You can still play every game.'
+    : temporary ? 'Browser storage is unavailable. Only this session can keep stats.'
+    : !collector ? 'This version keeps play stats on this device.'
+    : !saving ? 'Saving is off. Turn on local stats to make sharing available.' : '';
+  const pitch = canShare ?
+    `<label><input type="checkbox" data-out ${sharing ? 'checked' : ''}>Share future play activity</label>
+    <p>Optional across Billy Loops. Help us improve the games by sharing counts of views, starts, finishes and returns. Play either way. Earlier activity stays on this device.</p>
+    <details><summary>What gets shared?</summary>
+      <p>We send an activity, an action and a screen size group to <span data-host></span>. Counts include views of game controls and launch cards, featured starts, retries, replays, next-day returns and which sample prompt was copied. Your prompt text, votes and Agent Lab settings stay here.</p>
+      <p>Your browser keeps today and yesterday’s game activity for daily counts. For daily challenges it can also share the number of days since your first finish within a week. Loophole Bot includes the coaching version and progress through the first round.</p>
+      <p>Cloudflare processes network details including your IP address. Billy Loops keeps daily totals for 30 days. Switching off sharing stops future contributions.</p>
+    </details>` : `<p>${reason}</p>`;
+  const extra = sharing && canShare ?
+    `<label><input type="checkbox" data-learning ${learning ? 'checked' : ''}>Also share learning counts</label>
+    <p>Optional. Counts correct and missed evidence checks, retries and clicks to open or print classroom resources. Answers, names and follow-up results stay private.</p>` : '';
+  const local = setting === 'blocked' ? '' :
+    `<label><input type="checkbox" data-local ${saving ? 'checked' : ''}>Save play stats on this browser</label>
+    <p>${temporary ? 'Session only.' : 'Keep activity totals, the last active minute, daily progress and your Loophole Bot version and start day here for up to 30 days. Weekly follow-up results stay here for seven days.'}</p>`;
+  return `<section class="privacy-card" aria-label="Play preferences">
+    <div class="line"><b>Game activity</b><span data-sharing="${sharing ? 'on' : 'off'}">Sharing ${sharing ? 'on' : 'off'}</span></div>
+    ${pitch}${extra}${local}
+    <p class="page-choice">Page views have a separate setting. <a href="/page-privacy/" target="_blank" rel="noopener noreferrer" aria-label="Page privacy (opens in a new tab)">Page privacy</a></p>
+  </section>`;
+}
+
+function renderGameDays(total) {
+  const rows = Object.entries(games).map(([id,title]) => {
+    const prefix = id === 'news' ? 'news/' : 'games/'+id+'/';
+    const plays = total(prefix+'start');
+    const finishes = total(prefix+'finish') + total(prefix+'late');
+    const returns = total(prefix+'return');
+    if (!plays && !finishes && !returns) return '';
+    return `<tr><th scope="row">${title}</th><td>${plays}</td><td>${finishes}</td><td>${returns}</td></tr>`;
+  }).join('');
+  if (!rows) return '<p>No game days saved for this screen size yet. Most games only record days played when sharing is on.</p>';
+  return `<section class="compare game-days" aria-label="Game days">
+    <h3>Game days</h3>
+    <table aria-label="Games recorded in this browser">
+      <thead><tr><th scope="col">Game</th><th scope="col">Played</th><th scope="col">Finished</th><th scope="col">Back next day</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+    <p>Each game counts once per UTC day. Most of these totals only cover days when sharing was on. A next-day return means playing the same game again the following day.</p>
+  </section>`;
+}
+
+
 export function renderStats(days, layout, section) {
   const total = summarize(days, layout);
   const quantity = (n, label) => n+' '+label+(n===1?'':'s');
@@ -174,16 +249,17 @@ export function openStats(counter, section, dailyContext) {
   el.id = 'playStats';
   el.setAttribute('aria-labelledby', 'playStatsTitle');
   el.innerHTML = `<style>${style}${weekStyle}</style>
-    <div class="line stats-head"><div><span class="caps">This browser</span><h2 id="playStatsTitle">My play stats</h2></div>
+    <div class="line stats-head"><div><span class="caps">This browser</span><h2 id="playStatsTitle">Play stats &amp; privacy</h2></div>
     <button autofocus data-close>Close</button></div>
     <div data-week></div>
-    <div class="caps">Last 30 days · UTC</div>
+    <div data-controls></div>
+    <div class="line"><b>My play stats</b><span class="caps">Last 30 days · UTC</span></div>
     <p>A visit starts after 30 minutes away. Return visits count this browser coming back within 30 days.</p>
     <div class="line"><span>Screen width</span><select aria-label="Screen width"><option value="all">All sizes</option>
     <option value="compact">Up to 760 px</option><option value="wide">Above 760 px</option></select></div>
     <div data-featured></div>
-    <div data-controls></div>
-    <div data-body></div>
+    <div data-games></div>
+    <details data-history><summary>More activity stats</summary><div data-body></div></details>
     <div class="bottom"><button data-export>Export JSON</button><button data-clear>Clear stats</button></div>
     <p role="status"></p>`;
   const get = selector => el.querySelector(selector);
@@ -201,24 +277,14 @@ export function openStats(counter, section, dailyContext) {
         context.followUp();
       };
     }
+    get('[data-games]').innerHTML = renderGameDays(summarize(days, get('select').value));
     get('[data-body]').innerHTML = renderStats(days, get('select').value, section);
     if (section === 'daily') get('[data-featured]').replaceChildren(get('[data-body] .daily-table'));
     if (section === 'news') get('[data-featured]').replaceChildren(get('[data-body] .news-table'));
     if (section === 'arcade') get('[data-featured]').replaceChildren(get('[data-body] .arcade-table'));
-    const opt = setting==='local' || setting==='share';
     const controls = get('[data-controls]');
-    controls.innerHTML = setting==='blocked' ? '<p>Stats paused by your browser privacy settings.</p>' :
-      `<label><input type="checkbox" data-local ${opt?'checked':''}>Count my plays and lesson actions here</label>
-      <p>${temporary?'Session only. Browser storage is unavailable.':'This browser saves totals, the last active minute, daily progress and your Loophole Bot version and start day for up to 30 days.'}
-      Weekly follow-up skills and results stay here for seven days. No drawings, prompts, point scores or player IDs.</p>` +
-      (collector && opt && !temporary ?
-        `<label><input type="checkbox" data-out ${setting==='share'?'checked':''}>Contribute future actions to site totals</label>
-        <p>Sharing applies across Billy Loops. It sends the activity, action and screen width group to <span></span>. This includes featured game starts from the homepage, retries, finishes, replays and which prompt was copied. Your choices and prompt text stay here. This browser remembers the first finish date to report a return on another day within a week. Games share daily views of play controls or launch cards, starts, finishes and next-day returns per game. This includes the current Weekly Challenge. Echo Tide counts active rescue missions. Arena votes and Agent Lab settings stay on this device. Each game remembers today and yesterday on this browser to count returns. Earlier actions stay here.</p>
-        ${setting==='share' && counter.learningEnabled ? `<label><input type="checkbox" data-learning ${counter.learningEnabled()?'checked':''}>Also share evidence results and classroom resource clicks</label>
-        <p>Optional. Counts correct and missed first checks and retries, plus clicks to open or print classroom materials. Only the activity category, outcome and screen width group are sent. No answer text, student names or follow-up results.</p>` : ''}
-        <details><summary>How site totals work</summary><p>A return sends the number of UTC days since that first finish. Loophole Bot sends the coaching version, start, flag, first try right or wrong, eventual solve and replay for your first round. No answer text is sent. Cloudflare receives your IP address as part of the request. Billy Loops keeps daily totals for 30 days. Turning sharing off stops future contributions.</p></details>` :
-        '<p>These stats stay on this device.</p>');
-    if (get('[data-out]')) controls.querySelector('span').textContent = new URL(collector).hostname;
+    controls.innerHTML = privacyOptions({setting, collector, temporary}, counter.learningEnabled?.());
+    if (get('[data-host]')) get('[data-host]').textContent = new URL(collector).hostname;
     get('[data-export]').disabled = !Object.keys(days).length && !Object.keys(counter.weekly()?.days || {}).length;
     get('[data-clear]').textContent = 'Clear stats';
   }
@@ -258,7 +324,20 @@ export function openStats(counter, section, dailyContext) {
     setTimeout(()=>URL.revokeObjectURL(file), 5000);
     status('Export includes all screen widths.');
   };
-  el.onclose = () => el.remove();
+  // Prevent global game shortcuts from treating keyboard navigation as play.
+  el.addEventListener('keydown', event => event.stopPropagation());
+  const sync = event => {
+    if (event.key && !['billyloops.activity.preference.v1','billyloops.learning.preference.v1'].includes(event.key)) return;
+    const focus = document.activeElement;
+    const attr = ['data-out','data-local','data-learning'].find(key => focus?.hasAttribute(key));
+    refresh();
+    if (attr) (get('['+attr+']') || get('[data-close]')).focus();
+  };
+  window.addEventListener('storage', sync);
+  el.onclose = () => {
+    window.removeEventListener('storage', sync);
+    el.remove();
+  };
   refresh();
   document.body.append(el);
   el.showModal();

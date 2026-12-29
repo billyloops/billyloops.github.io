@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080e24"><title>Rooftop Pizza Run 3D · AI Creator Studio</title>
-<link rel="icon" href="../assets/loop-icon.svg"><link rel="stylesheet" href="run.css?v=19"><link rel="stylesheet" href="garage.css?v=19"><link rel="stylesheet" href="daily.css?v=19"><link rel="stylesheet" href="guide.css?v=20"><link rel="modulepreload" href="play.min.js?v=picks1"></head>
+<link rel="icon" href="../assets/loop-icon.svg"><link rel="stylesheet" href="run.css?v=19"><link rel="stylesheet" href="garage.css?v=19"><link rel="stylesheet" href="daily.css?v=19"><link rel="stylesheet" href="guide.css?v=20"><link rel="modulepreload" href="play.min.js?v=picks1"><link rel="stylesheet" href="/assets/play-stats.css?v=1">
+<script type="module" src="/creator-studio/play-stats.js?v=1"></script>
+</head>
 <body>
 <main id="app" class="mapping">
 <section id="garage" aria-label="Robot Garage" hidden>
@@ -21,7 +23,7 @@
  </div>
 </section>
 <section id="atlas" aria-label="City map">
- <div id="topbar"><a class="icon glass" href="../" aria-label="Back to Creator Studio" data-i="back"></a><button id="garageBtn" class="glass" aria-label="Robot Garage"><i data-i="bot"></i>Garage</button><button id="maker" class="glass"><i data-i="layers"></i>Course editor</button><button class="icon glass" id="sound" aria-label="Sound" data-i="note"></button></div>
+ <div id="topbar"><a class="icon glass" href="../" aria-label="Back to Creator Studio" data-i="back"></a><button id="garageBtn" class="glass" aria-label="Robot Garage"><i data-i="bot"></i>Garage</button><button id="maker" class="glass"><i data-i="layers"></i>Course editor</button><button type="button" data-play-stats aria-haspopup="dialog" hidden>Play stats &amp; privacy</button><button class="icon glass" id="sound" aria-label="Sound" data-i="note"></button></div>
  <div id="mapTitle"><h1>Rooftop <em>Pizza Run</em></h1><div><div id="zones" role="group" aria-label="Map area"><button id="harbor">Harbor</button><button id="heights">Highlands</button></div><b id="total"></b></div></div>
  <div id="bay">
   <button id="dailyBtn" aria-label="Daily Delivery" disabled><i data-i="calendar"></i><span>Daily<br>Delivery</span></button>

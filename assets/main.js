@@ -1,4 +1,4 @@
-import { initEngagement } from './engagement.js?v=games32';
+import { initEngagement } from './engagement.js?v=stats34';
 import { initMissions, readMission, watchMissionLinks } from './missions.js?v=picks1';
 import { initStudio } from './studio.js?v=perf1';
 import { initEverydayLoop } from './everyday-loop.js?v=picks1';

@@ -71,6 +71,7 @@ export function arcadeTotals(count) {
 }
 // The two guided versions and full missions have independent finish lines.
 export const games = {
+  latent:'Latent Odyssey 3D', redTeam:'AI Safety Red-Team Gauntlet',
   echoTide:'Echo Tide: Abyssal Swarm 3D', agentLab:'Glass-Box AI Agent Lab',
   arena:'Blind Frontier Model Arena',
   alignment:'Alignment Protocol', xray:'Prompt X-Ray',

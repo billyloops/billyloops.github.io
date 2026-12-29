@@ -28,6 +28,14 @@ Prompt X-Ray and the retrieval lab share `xray`. Editing a nonempty prompt, sele
 
 Echo Tide (`echoTide`) counts intentional steering, manual sonar or a rule change, then a rescue of all survivors on that run. Keep historical `echo/launch` clicks separate. Agent Lab (`agentLab`) starts with a guardrail change, recommended fix or trace and finishes when all three missions are patched. Arena (`arena`) counts the first vote and the vote that completes all matchups. Votes, settings and saved progress stay local. Restoring progress cannot create a play.
 
+### Play stats and privacy
+
+Give each game a visible `<button type="button" data-play-stats aria-haspopup="dialog" hidden>Play stats &amp; privacy</button>` near its controls and load `/assets/play-stats.css`. The shared `initEngagement()` activates it automatically. For standalone controllers call `bindPlayStats(stats)` with the game’s existing counter. Pages with their own opening behavior, such as pausing the news timer, use `data-play-stats="custom"` and call `stats.open()` themselves. Keep the tracker-free family and classroom modes independent.
+
+Latent Odyssey 3D (`latent`) counts its first intentional slider change, preset or randomized vector as play. A resonance lock during that mission counts as a finish. Changing tabs or watching Auto-SLERP never earns a play or finish. No coordinates, presets, images or mission choices are sent.
+
+AI Safety Red-Team Gauntlet (`redTeam`) starts with a simulation requested by the player, a preset choice or a defense change, including Auto-Harden. The first transition to all three missions hardened finishes it. Opening a tab, changing the explanation depth or resetting the defenses does neither. No prompts, settings or simulation results are sent.
+
 ### Checking coverage
 
 1. Register new titles in `assets/engagement-schema.js` and their paths in `assets/game-coverage.js`. Use a separate ID per independently ranked mode. Add a reviewed exception for an intentional non-game page. Weekly Family Game Night must remain tracker-free.
@@ -47,7 +55,7 @@ Echo Tide (`echoTide`) counts intentional steering, manual sonar or a rule chang
 
 ### Optional evidence and resource counts
 
-Under **Stats → Contribute future actions to site totals**, the separate **Also share evidence results and classroom resource clicks** preference starts off. Existing contributors must also enable it. Clearing stats or turning off site sharing resets it. Earlier outcomes are never backfilled. The first daily view must be eligible for site sharing. An eligible retry is linked to the original miss only in the current page's memory. The collector stores daily counts by width, activity and outcome without a question, answer choice, lesson ID or individual record.
+In **Play stats & privacy**, the separate **Also share learning counts** preference starts off. Existing contributors must also enable it. Clearing stats or turning off site sharing resets it. Earlier outcomes are never backfilled. The first daily view must be eligible for site sharing. An eligible retry is linked to the original miss only in the current page's memory. The collector stores daily counts by width, activity and outcome without a question, answer choice, lesson ID or individual record.
 
 ## Play the News
 

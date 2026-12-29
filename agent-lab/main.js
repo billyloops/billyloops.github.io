@@ -6,13 +6,14 @@ import {
   buildReusableTemplate,
   getMissionById,
 } from './agent-engine.js';
-import { counter } from '../assets/engagement.js?v=games32';
+import { counter, bindPlayStats } from '../assets/engagement.js?v=stats34';
 
 const $ = (id) => document.getElementById(id);
 const DEPTH_STORAGE_KEY = 'billyloops.depth_lens.v1';
 const SFX_STORAGE_KEY = 'billyloops.agentlab.sfx.v1';
 
 const stats = counter(window, undefined, { autoVisit: false });
+bindPlayStats(stats);
 const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || false;
 
 /* ---------------- Optional Opt-In Web Audio Tactile Synth ---------------- */

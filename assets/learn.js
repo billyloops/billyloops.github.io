@@ -1,4 +1,4 @@
-import { initEngagement } from './engagement.js?v=views1';
+import { initEngagement } from './engagement.js?v=stats34';
 import { initChallenge, initScam, pickDailyChallenges } from './everyday-loop.js?v=picks1';
 import { roundPath } from './rounds.js?v=calendar1';
 import { publicSource } from './signal-archive.js';

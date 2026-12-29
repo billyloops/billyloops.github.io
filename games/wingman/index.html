@@ -31,7 +31,8 @@
     }
     </script>
     <script type="module" src="/assets/page-view.js?v=1"></script>
-  </head>
+  <link rel="stylesheet" href="/assets/play-stats.css?v=1">
+</head>
   <body>
     <main class="wm-shell" id="wmShell">
       <canvas id="wmCanvas" class="wm-canvas" aria-label="Wingman AI 3D neon canyon flight view"></canvas>
@@ -199,8 +200,12 @@
             </div>
           </div>
 
+          <div class="wm-privacy">
+            <button type="button" data-play-stats aria-haspopup="dialog" hidden>Play stats &amp; privacy</button>
+            <a href="/page-privacy/">Page privacy</a>
+          </div>
+
           <!-- Dynamic Phase Content (Training Curve, Solo Report, or Race Verdict) -->
-          <a href="/page-privacy/" style="color:inherit;font-size:.85rem">Page privacy</a>
           <div id="overlayStats" class="wm-stats" hidden></div>
           <canvas id="lossCanvas" class="wm-loss-canvas" width="380" height="84" hidden aria-label="Neural training loss curve"></canvas>
 
@@ -226,6 +231,6 @@
         }
       }
     </script>
-    <script type="module" src="./main.js?v=picks1"></script>
+    <script type="module" src="./main.js?v=stats34"></script>
   </body>
 </html>
