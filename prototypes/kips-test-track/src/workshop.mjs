@@ -1,0 +1,438 @@
+import { createRoom } from "./room.mjs";
+import {
+  stations,
+  allLit,
+  loadProgress,
+  saveProgress,
+  puzzles,
+} from "./workshop-rules.mjs";
+import { installTables } from "./tables.mjs";
+import { installBench } from "./bench.mjs";
+const $ = (id) => document.getElementById(id);
+function portrait(target, id) {
+  const read = (k) => Number($(id).style.getPropertyValue("--" + k));
+  const d = read("d");
+  target.style.setProperty(
+    "--portrait-at",
+    (read("px") / (1672 - d)) * 100 +
+      "% " +
+      (read("py") / (941 - d)) * 100 +
+      "%",
+  );
+  target.style.setProperty("--portrait-scale", (1672 / d) * 100 + "%");
+}
+export function installWorkshop({
+  track,
+  wake,
+  sound,
+  profile,
+  save,
+  reduce,
+  memories,
+}) {
+  const hub = $("workshop"),
+    stage = $("scene"),
+    canvas = $("world"),
+    panel = $("dockPanel"),
+    buttons = [...hub.querySelectorAll("[data-seat]")];
+  let storage;
+  try {
+    storage = window.localStorage;
+  } catch {}
+  const progress = loadProgress(storage);
+  if (profile.clears > 0) progress.lights.kip = true;
+  let canSave = !!storage,
+    activity = "home",
+    hot = null,
+    room = null,
+    transition = null,
+    last = 0,
+    frameId = 0,
+    clock = 0,
+    down = null,
+    timer = 0,
+    award;
+  const count = () => Object.values(progress.lights).filter(Boolean).length;
+  const robot = $("dock");
+  let spin = null,
+    turn = 0,
+    returnTimer = 0,
+    turningBack = false,
+    swallow = false;
+  function releasePip() {
+    clearTimeout(returnTimer);
+    returnTimer = setTimeout(() => {
+      turningBack = true;
+      if (reduce) turn = 0;
+      repaint();
+    }, 1600);
+  }
+  function turnTo(angle) {
+    clearTimeout(returnTimer);
+    turn = Math.atan2(Math.sin(angle), Math.cos(angle));
+    turningBack = false;
+    repaint();
+  }
+  robot.onpointerdown = (e) => {
+    if (!room || spin || e.button !== 0) return;
+    clearTimeout(returnTimer);
+    spin = {
+      id: e.pointerId,
+      x: e.clientX,
+      y: e.clientY,
+      angle: turn,
+      width: robot.getBoundingClientRect().width,
+    };
+    swallow = false;
+    turningBack = false;
+    robot.setPointerCapture(e.pointerId);
+    wake();
+  };
+  robot.onpointermove = (e) => {
+    if (spin?.id !== e.pointerId) return;
+    const dx = e.clientX - spin.x;
+    if (!swallow && Math.hypot(dx, e.clientY - spin.y) > 7) {
+      swallow = true;
+      sound(200, 560, 0.12, 0.026);
+    }
+    if (swallow) turnTo(spin.angle + (dx / spin.width) * Math.PI);
+  };
+  robot.onpointerup =
+    robot.onpointercancel =
+    robot.onlostpointercapture =
+      (e) => {
+        if (e.pointerId !== spin?.id) return;
+        spin = null;
+        if (swallow) releasePip();
+      };
+  robot.onkeydown = (e) => {
+    if (!room || !["ArrowLeft", "ArrowRight"].includes(e.key)) return;
+    e.preventDefault();
+    turnTo(
+      (turningBack ? 0 : turn) +
+        ((e.key === "ArrowRight" ? 1 : -1) * Math.PI) / 2,
+    );
+    releasePip();
+  };
+  const persist = () => {
+    canSave = saveProgress(progress, storage);
+    update();
+  };
+  function light(id) {
+    if (progress.lights[id]) return false;
+    progress.lights[id] = true;
+    award = allLit(progress)
+      ? "All four lights! Tap Pip for Billy’s bonus."
+      : stations[id][0].split(" ")[0] + " light  ·  " + count() + " of 4";
+    persist();
+    return true;
+  }
+  const kit = {
+    progress,
+    light,
+    persist,
+    home,
+    portrait,
+    reduce,
+    wake,
+    sound,
+    memories,
+    canSave: () => canSave,
+  };
+  const tables = installTables(kit),
+    bench = installBench(kit);
+  function update() {
+    for (const id of Object.keys(stations)) {
+      for (const o of [$(id), $("go-" + id)]) {
+        o?.classList.toggle("done", progress.lights[id]);
+        o?.setAttribute(
+          "aria-label",
+          stations[id][0] + (progress.lights[id] ? ", light earned" : ""),
+        );
+      }
+    }
+    $("pocketDock").querySelector("b").textContent = count() + " / 4";
+    $("progressReport").textContent = allLit(progress)
+      ? progress.cleared[3]
+        ? "All four lights and Billy’s bonus! Try building a new track."
+        : "All four lights are on! Billy has one last puzzle for you."
+      : "Light up all four stations to unlock Billy’s bonus puzzle. You have " +
+        count() +
+        " of 4 lights.";
+    $("bonus").disabled = !allLit(progress);
+    $("bonus").textContent = progress.cleared[3]
+      ? "Play Billy’s bonus again"
+      : allLit(progress)
+        ? "Play Billy’s bonus"
+        : "Billy’s bonus  ·  " + count() + " / 4 lights";
+    $("mute").textContent = "Sound " + (profile.sound ? "on" : "off");
+    $("mute").setAttribute("aria-pressed", String(profile.sound));
+    $("storage").textContent = canSave
+      ? "Saved on this device"
+      : "This visit only";
+  }
+  for (const [id, [name, goal]] of Object.entries(stations)) {
+    const row = document.createElement("button");
+    row.id = "go-" + id;
+    row.className = "dockRow";
+    row.innerHTML = "<i></i><span>" + name + "<span>" + goal + "</span></span>";
+    row.onclick = () => {
+      panel.close();
+      travel(id);
+    };
+    $("dockList").append(row);
+    portrait(row, id);
+    portrait($(id), id);
+  }
+  $("bonus").onclick = () => {
+    if (!allLit(progress)) return;
+    panel.close();
+    travel("bonus");
+  };
+  $("mute").onclick = () => {
+    wake();
+    profile.sound = !profile.sound;
+    save();
+    update();
+    sound(550, 690);
+  };
+  panel.querySelector(".exitDock").onclick = () => panel.close();
+  panel.onclose = () => {
+    if (!transition && activity === "home") repaint();
+  };
+  function dock() {
+    update();
+    panel.showModal();
+    panel.scrollTop = 0;
+  }
+  function home() {
+    if (activity === "home") return;
+    const seat = activity === "bonus" ? "dock" : activity;
+    activity = "home";
+    hub.hidden = false;
+    hot = null;
+    last = 0;
+    document.title = "Billy’s Workshop V3 · Billy Loops";
+    update();
+    if (room && !reduce) {
+      transition = {
+        seat,
+        back: true,
+        started: performance.now(),
+        duration: 340,
+      };
+      hub.classList.add("moving");
+      hub.inert = true;
+    } else returned(seat);
+    repaint();
+  }
+  function returned(seat) {
+    transition = null;
+    hub.classList.remove("moving");
+    hub.inert = false;
+    $(seat).focus({ preventScroll: true });
+    if (!$(seat).matches(":focus-visible")) highlight(null);
+    if (award) {
+      const toast = $("toast");
+      toast.textContent = award;
+      toast.hidden = false;
+      award = null;
+      clearTimeout(timer);
+      timer = setTimeout(() => (toast.hidden = true), 3400);
+    }
+  }
+  function arrive(id) {
+    transition = null;
+    hub.classList.remove("moving");
+    hub.inert = false;
+    if (id === "dock") {
+      dock();
+      return;
+    }
+    activity = id;
+    hub.hidden = true;
+    highlight(null);
+    document.title =
+      (id === "bonus" ? puzzles[3].name : stations[id][0]) +
+      " · Billy’s Workshop";
+    if (id === "kip") track();
+    else if (id === "kaia") bench();
+    else tables(id);
+  }
+  function travel(id) {
+    if (activity !== "home" || transition || panel.open) return;
+    turn = 0;
+    spin = null;
+    turningBack = false;
+    clearTimeout(returnTimer);
+    wake();
+    sound(318, 622, 0.12, 0.042);
+    $("toast").hidden = true;
+    if (id === "dock" || !room || reduce) {
+      arrive(id);
+      return;
+    }
+    transition = {
+      seat: id === "bonus" ? "dock" : id,
+      id,
+      back: false,
+      started: performance.now(),
+      duration: 420,
+    };
+    hub.classList.add("moving");
+    hub.inert = true;
+    repaint();
+  }
+  function repaint() {
+    if (!frameId && !hub.hidden && !document.hidden && !panel.open)
+      frameId = requestAnimationFrame(tick);
+  }
+  function tick(now) {
+    frameId = 0;
+    if (hub.hidden || document.hidden || panel.open) return;
+    if (!room) {
+      if (transition)
+        transition.back ? returned(transition.seat) : arrive(transition.id);
+      return;
+    }
+    if (!transition && !reduce && now - last < 1000 / 33) {
+      repaint();
+      return;
+    }
+    const dt = last ? Math.max(0, Math.min((now - last) / 1000, 0.1)) : 0.033;
+    last = now;
+    if (!reduce) clock += dt;
+    const entry = transition;
+    const p = entry
+      ? Math.max(0, Math.min(1, (now - entry.started) / entry.duration))
+      : 0;
+    const amount = p * p * (3 - 2 * p);
+    if (turningBack) {
+      turn *= Math.exp(-dt * 6.5);
+      if (Math.abs(turn) < 0.008) {
+        turn = 0;
+        turningBack = false;
+      }
+    }
+    const readout = Math.abs(turn) > 1.7;
+    const caption = readout
+      ? count() + " of 4 lights"
+      : "Pip’s dock · Drag to turn";
+    if (robot.firstElementChild.textContent !== caption)
+      robot.firstElementChild.textContent = caption;
+    room.frame(
+      clock,
+      dt,
+      hot,
+      entry?.seat,
+      entry?.back ? 1 - amount : amount,
+      progress.lights,
+      turn,
+    );
+    if (stage.classList.contains("facsimile"))
+      stage.classList.remove("facsimile");
+    if (entry && p >= 1) entry.back ? returned(entry.seat) : arrive(entry.id);
+    if (!reduce || transition) repaint();
+  }
+  function highlight(id) {
+    if (transition || hot === id) return;
+    hot = id;
+    for (const b of buttons)
+      b.classList.toggle("hot", id !== null && b.id === id);
+    if (id) hub.dataset.over = id;
+    else delete hub.dataset.over;
+    canvas.style.cursor = id ? "pointer" : "default";
+    repaint();
+  }
+  for (const b of buttons) {
+    const id = b.dataset.seat;
+    b.onclick = (e) => {
+      if (b === robot && swallow && e.detail) {
+        swallow = false;
+        return;
+      }
+      travel(id);
+    };
+    b.onpointerenter = (e) => {
+      if (e.pointerType !== "touch") highlight(id);
+    };
+    b.onpointerleave = () => highlight(null);
+    b.onfocus = () => {
+      if (b.matches(":focus-visible")) highlight(id);
+    };
+    b.onblur = () => highlight(null);
+  }
+  function at(e) {
+    const r = canvas.getBoundingClientRect(),
+      u = (e.clientX - r.left) / r.width,
+      v = (e.clientY - r.top) / r.height;
+    if (u < 0 || u > 1 || v < 0 || v > 1) return null;
+    if (room) return room.pick(u, v);
+    if (u > 0.375 && u < 0.615 && v > 0.42 && v < 0.718) return "dock";
+    if (u < 0.35 && v > 0.24 && v < 0.56) return "kip";
+    if (u > 0.64 && v > 0.25 && v < 0.53) return "vega";
+    if (u < 0.35 && v >= 0.57 && v < 0.89) return "lumi";
+    if (u > 0.646 && v >= 0.53 && v < 0.9) return "kaia";
+    return null;
+  }
+  canvas.onpointerdown = (e) => {
+    if (e.button !== 0 || e.isPrimary === false) return;
+    const id = at(e);
+    if (id) {
+      down = { id, x: e.clientX, y: e.clientY, pointer: e.pointerId };
+      if (canvas.isConnected) canvas.setPointerCapture(e.pointerId);
+      highlight(id);
+    }
+  };
+  canvas.onpointermove = (e) => {
+    if (e.pointerType !== "touch" && !transition) highlight(at(e));
+  };
+  canvas.onpointerup = (e) => {
+    if (!down || e.pointerId !== down.pointer) return;
+    const { id, x, y } = down;
+    down = null;
+    if (Math.hypot(e.clientX - x, e.clientY - y) <= 10 && at(e) === id)
+      travel(id);
+    if (e.pointerType === "touch") highlight(null);
+  };
+  canvas.onpointercancel = canvas.onlostpointercapture = () => {
+    down = null;
+  };
+  canvas.onpointerleave = () => highlight(null);
+  canvas.onwebglcontextlost = () => {
+    room = null;
+    stage.classList.add("facsimile");
+    repaint();
+  };
+  addEventListener("resize", repaint);
+  document.addEventListener("visibilitychange", repaint);
+  addEventListener("keydown", (e) => {
+    if (
+      hub.hidden ||
+      panel.open ||
+      transition ||
+      e.repeat ||
+      e.ctrlKey ||
+      e.altKey ||
+      e.metaKey
+    )
+      return;
+    const station = { 1: "kip", 2: "vega", 3: "lumi", 4: "kaia", d: "dock" }[
+      e.key.toLowerCase()
+    ];
+    if (station) travel(station);
+  });
+  update();
+  createRoom(canvas, reduce)
+    .then((view) => {
+      room = view;
+      stage.dataset.renderer = room ? "three" : "poster";
+      if (!room) robot.firstElementChild.textContent = "Pip’s dock";
+      repaint();
+    })
+    .catch((e) => {
+      console.warn("Workshop artwork mode", e);
+      stage.dataset.renderer = "poster";
+    });
+  return { home, light };
+}

@@ -97,7 +97,7 @@ export async function createView(canvas) {
       face,
       gaze,
       impact,
-      level.rails.length,
+      level.rails.join(),
       gems.join(),
       flash.join(),
       canvas.width,

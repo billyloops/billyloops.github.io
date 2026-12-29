@@ -13,6 +13,7 @@ try {
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto(pathToFileURL("dist/index.html").href);
+  await page.locator("#kip").click();
   await page.waitForFunction(() => document.activeElement.id === "board");
   const click = (label) =>
     page.getByRole("button", { name: label, exact: true }).click();

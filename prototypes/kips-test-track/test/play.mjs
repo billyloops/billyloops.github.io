@@ -15,6 +15,7 @@ try {
   page.on("pageerror", (e) => errors.push(e.message));
   page.setDefaultTimeout(35000);
   await page.goto(pathToFileURL("dist/index.html").href);
+  await page.locator("#kip").click();
   await page.waitForFunction(() => document.activeElement.id === "board");
   const ready = () =>
     page.waitForFunction(
@@ -110,6 +111,7 @@ try {
   console.log(await page.locator("#copy").innerText());
   await click("Play again");
   await page.reload();
+  await page.locator("#kip").click();
   await page.waitForFunction(() => document.activeElement.id === "board");
   await page.click("#power");
   assert.ok(await page.getByText("Robot aim · 1 ⚡").isVisible());

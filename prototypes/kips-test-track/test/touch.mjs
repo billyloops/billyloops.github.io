@@ -14,6 +14,7 @@ try {
     deviceScaleFactor: 2,
   });
   await page.goto(pathToFileURL("dist/index.html").href);
+  await page.locator("#kip").tap();
   await page.waitForFunction(() => document.activeElement.id === "board");
   await page.screenshot({ path: "portrait.png" });
   const touch = await page.context().newCDPSession(page);

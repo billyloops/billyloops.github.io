@@ -3,7 +3,12 @@ import { build } from "esbuild";
 const read = (f) => fs.readFileSync(f, "utf8");
 const data = (f, type) =>
   "data:" + type + ";base64," + fs.readFileSync(f).toString("base64");
-const css = (read("src/page.css") + read("src/lab.css"))
+const css = (
+  read("src/page.css") +
+  read("src/lab.css") +
+  read("src/workshop.css")
+)
+  .replace("BADGEDATA", data("assets/badges.webp", "image/webp"))
   .replace("TABLEDATA", data("assets/table.webp", "image/webp"))
   .replace("REFDATA", data("assets/reference.webp", "image/webp"))
   .replace(
@@ -19,7 +24,7 @@ const js = (
     write: false,
     bundle: true,
     minify: true,
-    loader: { ".glb": "binary" },
+    loader: { ".glb": "binary", ".webp": "dataurl" },
     legalComments: "none",
     target: "es2020",
   })
@@ -28,6 +33,7 @@ const license = ["three", "@fontsource/outfit"]
   .map((n) => read("node_modules/" + n + "/LICENSE"))
   .join("\n");
 const html = read("src/page.html.in")
+  .replace("<!--WORKSHOP-->", () => read("src/workshop.html.in"))
   .replace("/*STYLE*/", () => css)
   .replace("/*APP*/", () => js.replace(/<\/script/gi, "<\\/script"))
   .replace(

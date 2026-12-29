@@ -12,6 +12,7 @@ try {
   page.on("console", (m) => console.log(m.text().slice(0, 250)));
   page.on("pageerror", (e) => console.log(e));
   await page.goto(pathToFileURL("dist/index.html").href);
+  await page.locator("#kip").click();
   await page.waitForTimeout(1900);
   await page.screenshot({ path: "desktop.png" });
   console.log(
@@ -26,6 +27,7 @@ try {
   await page.screenshot({ path: "modal.png" });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.reload();
+  await page.locator("#kip").click();
   await page.waitForTimeout(1100);
   await page.screenshot({ path: "phone.png" });
 } finally {
