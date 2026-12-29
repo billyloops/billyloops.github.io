@@ -1,4 +1,4 @@
-import {games, labs} from '../../assets/engagement-schema.js?v=games34';
+import {games, labs} from '../../assets/engagement-schema.js?v=newslab1';
 import {percent, summary, validReport} from './metrics.js';
 export {games, labs};
 export const ids = Object.keys(games);

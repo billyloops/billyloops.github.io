@@ -62,6 +62,12 @@ export function dailyTotals(count) {
 }
 const roundActions = ['start','finish','retry','replay','home'];
 export const rooftopActions = ['start','finish','retry','restart','timeout','daily','delivered','dayone','daythree','dayfive','dayseven','tutorial','guided','skip','equipped','card','download','share'];
+// Detail events count every attempt. The separate games buckets deduplicate
+// daily starts and wins, including an attempt resumed on another page.
+const episodeActions = ['home','open','start','finish','resume','replay','card','share','download'];
+export const newsLabActions = {
+  hub:['home','open'], labmoney:episodeActions, labdetective:episodeActions,
+};
 const arcadeActions = {
   loophole:roundActions,
   prompt:[...roundActions,'copycozy','copymovie'],
@@ -74,6 +80,7 @@ export function arcadeTotals(count) {
 // The two guided versions and full missions have independent finish lines.
 export const games = {
   latent:'Latent Odyssey 3D', redTeam:'AI Safety Red-Team Gauntlet',
+  labmoney:'AI News Lab · The $20 AI Challenge', labdetective:'AI News Lab · The Deepfake Detective',
   echoTide:'Echo Tide: Abyssal Swarm 3D', agentLab:'Glass-Box AI Agent Lab',
   arena:'Blind Frontier Model Arena',
   alignment:'Alignment Protocol', xray:'Prompt X-Ray',
@@ -102,6 +109,9 @@ for (const width of layouts) {
   }
 }
 for (const layout of layouts) {
+  for (const [id, actions] of Object.entries(newsLabActions)) {
+    for (const action of actions) allowed.add([layout,'newslab',id,action].join('/'));
+  }
   // Preserve the two-game arcade_daily SQL view. Rooftop has separate report totals.
   for (const action of rooftopActions) allowed.add([layout,'arcade','rooftop',action].join('/'));
   for (const [game, actions] of Object.entries(arcadeActions)) {

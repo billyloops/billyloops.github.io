@@ -1,8 +1,8 @@
 import {renderPicks} from './picks.js';
 import {summary} from './metrics.js';
-import {checkPublishedGames} from '../../assets/game-coverage.js?v=games34';
-import {games, labs, series, compare, validGames, gamesCSV, gameFlow} from './games.js?v=games34';
-import {validInsights,widths,formats,unfinished,screenComparison,clicks,materials,recentReturns,funnel,rankGuides} from './insights.js?v=games34';
+import {checkPublishedGames} from '../../assets/game-coverage.js?v=newslab1';
+import {games, labs, series, compare, validGames, gamesCSV, gameFlow} from './games.js?v=newslab1';
+import {validInsights,widths,formats,unfinished,screenComparison,clicks,materials,recentReturns,funnel,rankGuides} from './insights.js?v=newslab1';
 
 const endpoint = 'https://billyloops-counts.billy-loops.workers.dev/games-report';
 const by = id => document.getElementById(id);

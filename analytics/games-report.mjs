@@ -1,4 +1,4 @@
-import {rooftopActions, games, labs, layouts, missions, dailyGames, checks, resources} from '../assets/engagement-schema.js';
+import {newsLabActions, rooftopActions, games, labs, layouts, missions, dailyGames, checks, resources} from '../assets/engagement-schema.js';
 import {pickCards, pickSteps} from '../assets/pick-catalog.js';
 import {guides} from '../assets/page-counts.js';
 
@@ -56,7 +56,9 @@ export async function gamesReport(db) {
           ...entries(checks, result => count('checks/'+id+'/'+result)),
         })),
       };
-      const summary = {games:results,events,insights};
+      const newslab = entries(Object.keys(newsLabActions), id =>
+        entries(newsLabActions[id], action => count('newslab/'+id+'/'+action)));
+      const summary = {games:results,events,insights,newslab};
       // Missing means no coverage, an empty object means no shared displays.
       if (day >= '2026-12-29') {
         summary.picks = {};

@@ -5,11 +5,12 @@ export function initFeaturedGame(motionAllowed) {
   if (!watch || !dialog?.showModal) return;
   // Deep links and the games’ back buttons land below a dynamic daily puzzle.
   // Keep the heading visible as the puzzle loads, until the reader takes over.
-  if (location.hash === '#featured-game' && 'ResizeObserver' in window) {
-    const section = document.getElementById('featured-game');
+  const anchor = location.hash;
+  if (['#featured-game', '#news-lab'].includes(anchor) && 'ResizeObserver' in window) {
+    const section = document.getElementById(anchor.slice(1));
     const input = new AbortController();
     const align = () => {
-      if (!input.signal.aborted && location.hash === '#featured-game')
+      if (section && !input.signal.aborted && location.hash === anchor)
         section.scrollIntoView({block: 'start', behavior: 'instant'});
     };
     const observer = new ResizeObserver(align);
