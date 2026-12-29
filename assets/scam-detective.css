@@ -1,0 +1,63 @@
+:is(.detective-hub,.sd-bar,.sd-result) {
+  --peach:#ffab94;--mint:#76eed0;--ink:#0c1426;
+  font:500 1rem/1.5 Inter,system-ui,sans-serif;text-align:left;letter-spacing:normal;
+  color:#f5f7ff;border:1px solid #414961;border-radius:20px;
+  background:radial-gradient(ellipse at 6% -15%,#432939,transparent 57%),#111c32;
+  box-sizing:border-box;min-width:0;scroll-margin-top:110px;
+}
+.detective-hub {margin:20px 0 26px;padding:clamp(16px,3vw,32px)}
+.sd-head,.sd-bar,.sd-foot,.sd-meter,.detective-hub li div {display:flex;align-items:center;gap:14px}
+.sd-head>div,.sd-bar>div {min-width:0;flex:1}
+.sd-portrait {
+  display:block;width:52px;aspect-ratio:1;flex:none;border-radius:50%;
+  background:#152343 url(/assets/family-portrait-small-v1.webp) 61.71% 5.06% / 391.84% auto no-repeat;
+  box-shadow:0 0 0 2px var(--peach),0 0 0 7px #ffab9410
+}
+.detective-hub .sd-portrait {width:clamp(62px,8vw,96px);margin-inline:5px 10px}
+.sd-label,.detective-hub li span {color:var(--peach);font-size:.78rem;font-weight:750;text-transform:uppercase;letter-spacing:.095em}
+.detective-hub #detective-title {font-size:clamp(1.65rem,4vw,2.6rem);letter-spacing:-.05em;line-height:1.13;margin:4px 0 6px}
+:is(.detective-hub,.sd-bar,.sd-result) p {font:inherit;margin:4px 0;color:#d8e1f1;max-width:68ch}
+.sd-medal {display:grid;place-items:center;flex:none;width:64px;aspect-ratio:1;border-radius:50%;color:#3b2439;background:linear-gradient(125deg,#fff3a9,#ffad66);box-shadow:inset 0 0 0 4px #ffde91,inset 0 0 0 6px #c78541,0 6px 22px #ffac5422}
+.sd-medal svg {width:60%;height:auto}
+.detective-hub ol {list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0;padding:0}
+.detective-hub li {border:1px solid #30415b;padding:18px;border-radius:15px;background:#0c162b}
+.detective-hub li[aria-current] {border-color:var(--peach);background:#292131}
+.detective-hub li div {gap:10px;color:var(--peach)}
+.detective-hub li:not([aria-current]) :is(span,svg) {color:#aec5df}
+.detective-hub li.sd-done :is(span,svg) {color:var(--mint)}
+.detective-hub h3 {margin:12px 0 4px;font-size:1.15rem}
+.detective-hub li p,.sd-bar p,.sd-result p {font-size:.93rem}
+.sd-meter {font-size:.85rem;font-weight:650;flex-wrap:wrap;gap:6px 14px}
+.sd-meter div {display:flex;gap:4px;width:136px;max-width:100%}
+.sd-meter i {background:#495570;height:7px;border-radius:8px;flex:1}
+.sd-meter .sd-filled {background:var(--mint)}
+.sd-foot {justify-content:space-between;flex-wrap:wrap}
+.detective-hub small {display:block;color:#afbed5;margin-top:14px}
+.sd-bar,.sd-result {padding:16px;margin:0 0 16px;font-size:.95rem;grid-column:1/-1}
+.sd-result {margin:16px 0 0;width:100%;border-color:#55bca5;background:#112635;scroll-margin-top:100px}
+.sd-result strong,.sd-bar a,.sd-result a {color:var(--peach);font-size:1rem;font-weight:750;text-decoration:underline;text-underline-offset:3px}
+.sd-result strong {color:var(--mint);text-decoration:none}
+:is(.detective-hub,.sd-bar,.sd-result) a.sd-next {display:inline-flex;justify-content:center;align-items:center;min-height:46px;box-sizing:border-box;padding:10px 18px;border-radius:12px;background:var(--peach);color:var(--ink);font-size:.98rem;font-weight:750;text-decoration:none;text-align:center}
+.sd-result a.sd-next,.sd-bar a.sd-next {margin-top:12px}
+:is(.detective-hub,.sd-bar,.sd-result) a:hover {filter:brightness(1.1)}
+:is(.detective-hub,.sd-bar,.sd-result) a:focus-visible,.sd-result:focus-visible {outline:3px solid #fff;outline-offset:4px}
+#badge-scam-detective {scroll-margin-top:120px}
+main:has(.sd-bar) :is(#heroSub,.welcome-panel,[data-welcome=scam]) {display:none!important}
+@media(max-width:760px){
+  .detective-hub {display:flex;flex-direction:column}
+  .detective-hub .sd-foot {order:1;margin-top:14px}
+  .detective-hub ol {order:2;grid-template-columns:1fr;gap:8px;margin:16px 0}
+  .detective-hub small {order:3;margin-top:0}
+  .detective-hub li {padding:12px 14px}
+  .detective-hub li div {gap:7px}
+  .detective-hub h3 {margin:4px 0}
+  .detective-hub li p {font-size:.87rem}
+  .sd-head,.sd-bar {align-items:flex-start;gap:12px}
+  .detective-hub .sd-portrait {width:52px;margin:4px 0}
+  .detective-hub .sd-medal {display:none}
+  .sd-bar .sd-portrait,.sd-result .sd-portrait {width:40px;margin-top:4px}
+  .sd-foot,.sd-foot .sd-meter {gap:10px}
+  :is(.detective-hub,.sd-bar,.sd-result) a.sd-next {width:100%}
+}
+main:has(.sd-bar) #surgeryHeading {scroll-margin-top:215px}
+#detectiveResult:empty {display:none}

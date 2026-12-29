@@ -1,3 +1,4 @@
+import {joinCase} from '../assets/scam-detective.js?v=1';
 import { setFamilyPick } from '../assets/family-picks.js?v=pickstats1';
 import {
   MISSIONS,
@@ -101,6 +102,8 @@ const switchStates = {
   research: { role: false, grounding: false, firewall: false, context: false, verifier: false },
 };
 const solvedMissions = new Set();
+const detective = joinCase(1);
+if (detective) activeMissionId = 'inbox';
 
 try {
   const params = new URLSearchParams(window.location?.search || '');
@@ -220,11 +223,12 @@ function toggleSwitch(swId) {
   const nodeMap = { role: 1, grounding: 2, firewall: 3, context: 0, verifier: 4 };
   if (nodeMap[swId] !== undefined) selectedNodeIdx = nodeMap[swId];
 
-  checkMissionSolved(res);
+  checkMissionSolved(res, true);
   renderAll(res);
 }
 
-function checkMissionSolved(res) {
+function checkMissionSolved(res, played = false) {
+  if (played && activeMissionId === 'inbox' && res.metrics.passed) detective?.($('detectiveResult'));
   if (res.metrics.passed && !solvedMissions.has(activeMissionId)) {
     solvedMissions.add(activeMissionId);
     sfx.playSolved();
@@ -253,7 +257,7 @@ $('autoFixBtn')?.addEventListener('click', () => {
   switchStates[activeMissionId] = next;
   const res = simulateAgentRun(activeMissionId, next, depthTier);
   selectedNodeIdx = 5;
-  checkMissionSolved(res);
+  checkMissionSolved(res, true);
   renderAll(res);
 });
 
@@ -478,7 +482,7 @@ function renderAll(precomputed = null, tracingIdx = -1) {
 
   // Verdict & Before/After Output Comparison
   const vBanner = $('verdictBanner');
-  setFamilyPick(vBanner.parentElement, metrics.passed && solvedMissions.size === MISSIONS.length ? 'agent' : null);
+  if (!detective) setFamilyPick(vBanner.parentElement, metrics.passed && solvedMissions.size === MISSIONS.length ? 'agent' : null);
   vBanner.className = `ag-verdict ${metrics.verdictTone}`;
   $('verdictTitle').textContent = metrics.verdictTitle;
   $('verdictHint').textContent = outputComparison.fixHint;

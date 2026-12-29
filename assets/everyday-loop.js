@@ -1976,7 +1976,7 @@ function hydrateLazyMedia(panel) {
   });
 }
 
-export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose = () => {} }) {
+export function initChallenge({ detective, stats, motionAllowed, ping, notify, setBillyPose = () => {} }) {
   const by = id => document.getElementById(id);
   if (!by('daily-challenge')) return;
   function openWeek() {
@@ -2306,12 +2306,15 @@ export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose
       }
       note(game, answer.first ? 'check' : 'retry', answer.right === true, attempt);
       badges?.check(evidence, feedback, answer);
+      if (detective && !photo && !answer.hint) detective(evidence);
       if (answer.hint && reviews?.remember(skillFor(source))) showNextRound();
       feedback.focus({preventScroll:true});
       bringIntoView(feedback, false, evidence);
     });
     badges?.offer(evidence);
-    setFamilyPick(photo ? realOrAiActions : hallActionsEl, game, host?.name, dailyMode && !practice);
+    const label = evidence?.querySelector('.optional-check');
+    if (detective && !photo && label) label.textContent = 'Case 3 · Finish to earn your badge';
+    if (!detective || photo) setFamilyPick(photo ? realOrAiActions : hallActionsEl, game, host?.name, dailyMode && !practice);
     bumpStreak();
     showNextRound();
     updateQuestion();
@@ -2740,7 +2743,7 @@ export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose
   void loadChallenges();
 }
 
-export function initScam({stats, ping, setBillyPose = () => {}, notify = () => {}} = {}) {
+export function initScam({detective, stats, ping, setBillyPose = () => {}, notify = () => {}} = {}) {
   const by = id => document.getElementById(id);
   // --- TAB 4: SAFETY WATCH SCAM INSPECTOR ---
   stats?.watchGame?.('scam', document.querySelector('.el-scam-email'));
@@ -2782,7 +2785,9 @@ export function initScam({stats, ping, setBillyPose = () => {}, notify = () => {
       by('parcelAnswer').textContent = (parcelSafe ? 'Exactly. ' : 'That could lead to a scam. ') +
         'Open the carrier’s official app yourself, or use a known phone number. Never use the contact details in the message.';
       if (scamShareRow) scamShareRow.hidden = false;
-      setFamilyPick(by('parcelCheck'), 'scam');
+      if (!detective) setFamilyPick(by('parcelCheck'), 'scam');
+      else if (parcelSafe && foundScams.size === 3) detective(by('parcelCheck'));
+      else if (!parcelSafe) by('parcelAnswer').textContent += ' Try the safe choice to close this case.';
     });
   });
 
