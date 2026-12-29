@@ -139,31 +139,21 @@
     }
   ],
   "current_signal": {
-    "loop_number": 354,
-    "updated_at": "2026-12-29T22:24:47Z",
-    "category": "Open Models",
-    "headline": "Testing if Chinese open models leak data or hide security risks",
-    "builder_note": "A massive test compares Chinese and US open models in sealed agent sessions. It checks if security or data risks actually show up in practice.",
-    "source_label": "Hugging Face Papers",
-    "source_url": "https://huggingface.co/papers/2612.45073"
+    "loop_number": 355,
+    "updated_at": "2026-12-29T23:23:53Z",
+    "category": "AI Models",
+    "headline": "Unscrambling AI model checkpoints to see what was really rewarded",
+    "builder_note": "Researchers found a way to separate saved model weights and see the exact responses that got rewarded during training. It is a neat way to check what an AI actually learned.",
+    "source_label": "arXiv · cs.LG",
+    "source_url": "https://arxiv.org/abs/2612.45376v1"
   },
   "pulse_24h": {
-    "updated_at": "2026-12-29T22:24:45Z",
-    "next_scan_at": "2026-12-29T23:00:00Z",
-    "edition_theme": "Today's scan covers new open-source developer tools for music separation, AI routing, firewalls, and chat archiving.",
+    "updated_at": "2026-12-29T23:23:52Z",
+    "next_scan_at": "2026-12-30T00:00:00Z",
+    "edition_theme": "Open source tools emerge to secure, route, and archive AI workflows.",
     "stories": [
       {
         "rank": 1,
-        "category": "AI Tools",
-        "headline": "Run rust music separation app locally",
-        "why_it_matters": "Local audio splitting becomes viable across diverse hardware, ranging from high-end GPUs to standard consumer laptops.",
-        "impact_score": 68,
-        "source_name": "Show HN",
-        "source_url": "https://news.ycombinator.com/item?id=51105296",
-        "published_at": "2026-12-29T15:43:17Z"
-      },
-      {
-        "rank": 2,
         "category": "AI Tools",
         "headline": "Deploy open-source AI gateway for coding agents",
         "why_it_matters": "Watch for adoption of alternative gateway backends built to utilize idle local compute alongside commercial APIs.",
@@ -171,6 +161,16 @@
         "source_name": "Show HN",
         "source_url": "https://news.ycombinator.com/item?id=51108296",
         "published_at": "2026-12-29T19:07:27Z"
+      },
+      {
+        "rank": 2,
+        "category": "AI Tools",
+        "headline": "Self-host searchable archive for ai chats",
+        "why_it_matters": "Improves data portability and privacy by letting users keep searchable conversation logs on trusted local servers.",
+        "impact_score": 70,
+        "source_name": "Show HN",
+        "source_url": "https://news.ycombinator.com/item?id=51108949",
+        "published_at": "2026-12-29T19:53:18Z"
       },
       {
         "rank": 3,
@@ -184,13 +184,13 @@
       },
       {
         "rank": 4,
-        "category": "AI Tools",
-        "headline": "Self-host searchable archive for ai chats",
-        "why_it_matters": "Improves data portability and privacy by letting users keep searchable conversation logs on trusted local servers.",
-        "impact_score": 70,
+        "category": "AI Agents",
+        "headline": "Aperture – A zero-LLM gate for AI agent PRs (catches weakened tests)",
+        "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+        "impact_score": 69,
         "source_name": "Show HN",
-        "source_url": "https://news.ycombinator.com/item?id=51108949",
-        "published_at": "2026-12-29T19:53:18Z"
+        "source_url": "https://news.ycombinator.com/item?id=51106859",
+        "published_at": "2026-12-29T17:23:15Z"
       },
       {
         "rank": 5,
