@@ -24,8 +24,9 @@
   <style>
     #story:not([hidden]) + #briefing-preview { display: none; }
   </style>
+  <link rel="stylesheet" href="/assets/daily-first.css?v=1">
 </head>
-<body class="learn el-rebrand" data-game="">
+<body class="learn el-rebrand df-news" data-game="">
   <header>
     <a href="/"><img src="/assets/billy-loops.svg" alt="Billy Loops" width="156" height="28"></a>
     <a href="/pulse/">24h Builder Pulse →</a>
@@ -34,7 +35,12 @@
     <span id="edition" class="tag">Daily briefing</span>
     <h1>AI news in plain English</h1>
     <section class="panel" id="story" hidden>
-      <div class="el-tuner-bar" style="margin-bottom: 16px">
+      <span id="realityBadge" class="reality-pill" hidden></span>
+      <h2 id="headline"></h2>
+      <audio id="audio" controls hidden preload="none" aria-label="Listen to the daily briefing"></audio>
+      <details><summary>Read the transcript</summary><p id="script"></p></details>
+
+      <nav class="df-shortcuts" aria-label="Explore the news"><a href="/play-the-news/">Play the News →</a><a href="/briefing/archive/">Past editions</a><a href="/pulse/">AI Pulse</a></nav><div class="el-tuner-bar" style="margin-bottom: 16px">
         <div class="el-tuner-group">
           <span class="el-tuner-label">Mode</span>
           <div class="el-segmented" role="group" aria-label="Briefing signal mode">
@@ -52,11 +58,6 @@
           </div>
         </div>
       </div>
-      <span id="realityBadge" class="reality-pill" hidden></span>
-      <h2 id="headline"></h2>
-      <audio id="audio" controls hidden preload="none" aria-label="Listen to the daily briefing"></audio>
-      <details><summary>Read the transcript</summary><p id="script"></p></details>
-
       <div id="briefingDepthShell" class="depth-shell">
         <div class="depth-tabs" role="tablist" aria-label="Choose explanation depth">
           <button type="button" role="tab" id="tab-depth-plain" aria-selected="true" aria-controls="panel-depth-plain" data-depth-tab="plain">1. Plain English</button>
