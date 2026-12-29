@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#050a16" />
+  <title>Agentic MCP &amp; Tool-Use Arcade | JSON-RPC &amp; Least-Privilege Sandbox · Billy Loops</title>
+  <meta
+    name="description"
+    content="Wire AI agents to real Model Context Protocol (MCP) tools safely. Beat 3 Least-Privilege wiring missions, inspect JSON-RPC 2.0 packets, and stop prompt-injection tool hijacks."
+  />
+  <link rel="canonical" href="https://billyloops.com/mcp-arcade/" />
+  <meta property="og:title" content="Agentic MCP &amp; Tool-Use Arcade | JSON-RPC &amp; Least-Privilege Sandbox · Billy Loops" />
+  <meta
+    property="og:description"
+    content="Wire AI agents to real Model Context Protocol (MCP) tools safely. Beat 3 Least-Privilege wiring missions, inspect JSON-RPC 2.0 packets, and stop prompt-injection tool hijacks."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://billyloops.com/mcp-arcade/" />
+  <meta property="og:image" content="https://billyloops.com/assets/character/homepage-hero-og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="/assets/loop-icon.svg" />
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./mcp-arcade.css?v=1" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Agentic MCP & Tool-Use Arcade",
+    "url": "https://billyloops.com/mcp-arcade/",
+    "description": "Wire AI agents to real Model Context Protocol (MCP) tools safely. Beat 3 Least-Privilege wiring missions, inspect JSON-RPC 2.0 packets, and stop prompt-injection tool hijacks.",
+    "inLanguage": "en",
+    "operatingSystem": "Any",
+    "applicationCategory": "EducationalApplication",
+    "isAccessibleForFree": true
+  }
+  </script>
+  <script type="module" src="/assets/page-view.js?v=1"></script>
+</head>
+<body>
+  <a href="#mcMain" class="mc-skip">Skip to Agentic MCP &amp; Tool-Use Arcade</a>
+
+  <header class="mc-topbar">
+    <div class="mc-wrap mc-topbar-inner">
+      <div class="mc-brand-row">
+        <a href="/" class="mc-brand" aria-label="Back to Billy Loops Home">
+          <span aria-hidden="true">←</span>
+          <img src="/assets/billy-loops.svg" alt="Billy Loops" width="132" height="24" />
+        </a>
+        <span class="mc-pill">Model Context Protocol · JSON-RPC 2.0 · Least-Privilege</span>
+      </div>
+
+      <div class="mc-depth-group" role="group" aria-label="Explanation depth">
+        <button type="button" class="mc-depth-btn" data-depth="curious" aria-pressed="true">🌱 Everyday</button>
+        <button type="button" class="mc-depth-btn" data-depth="power" aria-pressed="false">🛠️ Heavy User</button>
+        <button type="button" class="mc-depth-btn" data-depth="builder" aria-pressed="false">⚡ Builder</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="mcMain" class="mc-wrap mc-main">
+    <section class="mc-hero">
+      <div>
+        <span class="mc-eyebrow">Interactive AI Agent Tooling &amp; Security Sandbox</span>
+        <h1>Agentic MCP &amp; Tool-Use Arcade</h1>
+        <p class="mc-sub">
+          Connect AI agents to external tools using the <strong>Model Context Protocol (MCP)</strong>—plug in the exact minimum tools to beat <strong>3 missions</strong>, inspect live <strong>JSON-RPC 2.0</strong> messages, and block over-privileged tool hijacks!
+        </p>
+      </div>
+
+      <div class="mc-tabs" role="tablist" aria-label="MCP Arcade Modes">
+        <button id="tab-missions" type="button" role="tab" class="mc-tab" data-mode="missions" aria-selected="true" tabindex="0">🔌 MCP Wiring Missions</button>
+        <button id="tab-protocol" type="button" role="tab" class="mc-tab" data-mode="protocol" aria-selected="false" tabindex="-1">📡 JSON-RPC Inspector</button>
+        <button id="tab-matrix" type="button" role="tab" class="mc-tab" data-mode="matrix" aria-selected="false" tabindex="-1">🛡️ Permission Matrix</button>
+      </div>
+    </section>
+
+    <aside class="mc-lens-banner" aria-live="polite">
+      <strong id="mcLensBadge" class="mc-lens-badge"></strong>
+      <p id="mcLensBody" class="mc-lens-body"></p>
+    </aside>
+
+    <!-- PANEL 1: MCP WIRING MISSIONS -->
+    <section id="panel-missions" class="mc-panel" role="tabpanel" aria-labelledby="tab-missions">
+      <div class="mc-panel-grid">
+        <div class="mc-col">
+          <div class="mc-card">
+            <div class="mc-card-head">
+              <h2 id="missionHeading">Mission 01 · Family Trip Planner</h2>
+              <span id="missionStatusBadge" class="mc-badge">🔧 Wire Required Tools</span>
+            </div>
+
+            <div id="missionPills" class="mc-chip-row" role="group" aria-label="Select MCP wiring mission"></div>
+            <p id="missionGoal" class="mc-goal-box"></p>
+
+            <div class="mc-canvas-wrap">
+              <canvas id="mcpCanvas" class="mc-canvas" width="640" height="270" aria-label="Live MCP network diagram animating JSON-RPC packets between Host LLM, MCP Client Approval Gate, and wired tool servers."></canvas>
+            </div>
+
+            <div class="mc-btn-row" style="margin-bottom: 0;">
+              <button id="runMissionBtn" type="button" class="mc-btn primary">▶ Run Agent Mission</button>
+              <button id="bestPracticeBtn" type="button" class="mc-btn">✨ Load Least-Privilege Solution</button>
+              <button id="exportMcpBtn" type="button" class="mc-btn">📸 Export MCP Spec PNG</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="mc-col">
+          <div class="mc-card">
+            <div class="mc-card-head">
+              <h3>Plug In MCP Tool Servers</h3>
+              <span id="clearedBadge" class="mc-badge">0 / 3 Cleared</span>
+            </div>
+
+            <div id="toolSwitches"></div>
+
+            <label class="mc-switch-row" style="border-color: rgba(56, 189, 248, 0.45);">
+              <span class="mc-switch-copy">
+                <strong>🛡️ Human-in-the-Loop (HITL) Approval Gate</strong>
+                <span>Pause write/publish tool calls until a human confirms</span>
+              </span>
+              <input id="hitlSwitch" class="mc-switch" type="checkbox" switch checked />
+            </label>
+
+            <div class="mc-meter-row">
+              <div class="mc-meter-top"><label for="progComplete">Mission Completion</label><span id="valComplete">0%</span></div>
+              <progress id="progComplete" class="mc-prog" max="100" value="0"></progress>
+            </div>
+            <div class="mc-meter-row">
+              <div class="mc-meter-top"><label for="progSafety">Least-Privilege Safety</label><span id="valSafety">95%</span></div>
+              <progress id="progSafety" class="mc-prog" max="100" value="95"></progress>
+            </div>
+
+            <div id="missionVerdict" class="mc-verdict" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 2: JSON-RPC 2.0 PROTOCOL INSPECTOR -->
+    <section id="panel-protocol" class="mc-panel" role="tabpanel" aria-labelledby="tab-protocol" hidden="until-found">
+      <div class="mc-panel-grid">
+        <div class="mc-col">
+          <div class="mc-card">
+            <div class="mc-card-head">
+              <h2>4-Step MCP Handshake (JSON-RPC 2.0)</h2>
+              <span id="rpcDirBadge" class="mc-badge">Host App → MCP Server</span>
+            </div>
+
+            <div id="rpcStepPills" class="mc-chip-row" role="group" aria-label="Select MCP handshake step"></div>
+            <p id="rpcSummary" class="mc-goal-box"></p>
+            <pre id="rpcPayload" class="mc-code"></pre>
+          </div>
+        </div>
+
+        <div class="mc-col">
+          <div class="mc-card">
+            <div class="mc-card-head">
+              <h3>Connect Billy Loops Real MCP Server</h3>
+              <button id="copyMcpConfigBtn" type="button" class="mc-btn primary">📋 Copy MCP Config</button>
+            </div>
+            <p style="margin: 0 0 10px; font-size: 0.82rem; color: #cbd5e1; line-height: 1.5;">
+              Billy Loops exposes a real read-only Model Context Protocol endpoint so AI assistants can inspect today’s verified AI Pulse and signal feeds safely:
+            </p>
+            <pre id="billyMcpSnippet" class="mc-code"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 3: LEAST-PRIVILEGE PERMISSION MATRIX -->
+    <section id="panel-matrix" class="mc-panel" role="tabpanel" aria-labelledby="tab-matrix" hidden="until-found">
+      <div class="mc-card">
+        <div class="mc-card-head">
+          <h2>Agent Tool Permission Matrix (Blast-Radius Guide)</h2>
+          <span class="mc-badge is-good">Zero-Trust Agent Hygiene</span>
+        </div>
+        <div id="matrixGrid" class="mc-matrix-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="mcToast" class="mc-toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="./main.js?v=1"></script>
+</body>
+</html>
