@@ -1,0 +1,42 @@
+import fs from "node:fs";
+import { build } from "esbuild";
+const read = (f) => fs.readFileSync(f, "utf8");
+const data = (f, type) =>
+  "data:" + type + ";base64," + fs.readFileSync(f).toString("base64");
+const css = read("src/page.css")
+  .replace("TABLEDATA", data("assets/table.webp", "image/webp"))
+  .replace("REFDATA", data("assets/reference.webp", "image/webp"))
+  .replace(
+    "FONTDATA",
+    data(
+      "node_modules/@fontsource/outfit/files/outfit-latin-800-normal.woff2",
+      "font/woff2",
+    ),
+  );
+const js = (
+  await build({
+    entryPoints: ["src/main.mjs"],
+    write: false,
+    bundle: true,
+    minify: true,
+    loader: { ".glb": "binary" },
+    legalComments: "none",
+    target: "es2020",
+  })
+).outputFiles[0].text;
+const license = ["three", "@fontsource/outfit"]
+  .map((n) => read("node_modules/" + n + "/LICENSE"))
+  .join("\n");
+const html = read("src/page.html.in")
+  .replace("/*STYLE*/", () => css)
+  .replace("/*APP*/", () => js.replace(/<\/script/gi, "<\\/script"))
+  .replace(
+    "</body>",
+    () =>
+      '<template id="licenses">' +
+      license.replaceAll("&", "&amp;").replaceAll("<", "&lt;") +
+      "</template></body>",
+  );
+fs.mkdirSync("dist", { recursive: true });
+fs.writeFileSync("dist/index.html", html);
+console.log(html.length + " bytes, offline");

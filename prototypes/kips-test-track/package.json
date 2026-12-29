@@ -1,0 +1,15 @@
+{
+  "dependencies": {
+    "@fontsource/outfit": "^5.2.8",
+    "esbuild": "^0.25.12",
+    "playwright-core": "^1.56.1",
+    "three": "^0.180.0"
+  },
+  "name": "kips-test-track",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test/physics.test.mjs",
+    "browser": "node test/play.mjs && node test/touch.mjs"
+  }
+}
