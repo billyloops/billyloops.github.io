@@ -1,15 +1,15 @@
 /**
- * Billy Loops AI Universe Showcase — Complete 32-Sprint Interactive Catalog & Guided Learning Tracks
+ * Billy Loops AI Universe Showcase — Interactive Catalog & Guided Learning Tracks
  *
  * Pure ES module with zero DOM dependencies so it runs identically in browser UI and Node tests.
  */
 
-export const SHOWCASE_CATEGORIES = [
-  { id: 'all', label: '🌌 All (27)' },
-  { id: '3d-games', label: '🎮 3D Games (9)' },
-  { id: 'glassbox-labs', label: '🔬 Glass-Box Labs (13)' },
-  { id: 'party-arenas', label: '🎭 Party & Arenas (3)' },
-  { id: 'daily-news', label: '📡 News & RSI (2)' },
+const categories = [
+  { id: 'all', label: '🌌 All' },
+  { id: '3d-games', label: '🎮 3D Games' },
+  { id: 'glassbox-labs', label: '🔬 Glass-Box Labs' },
+  { id: 'party-arenas', label: '🎭 Party & Arenas' },
+  { id: 'daily-news', label: '📡 News & RSI' },
 ];
 
 export const SHOWCASE_ITEMS = [
@@ -350,14 +350,17 @@ export const LEARNING_TRACKS = [
   {
     id: 'everyday',
     label: '🌱 Everyday Starter Track',
-    desc: 'Zero jargon! 7 playful stops covering voice-scam defense, prompt energy, AI medicine, memory & drift.',
+    desc: 'Spot voice scams, compare prompt energy use and explore how AI remembers information.',
     itemIds: ['voice-lab', 'energy-lab', 'protein-lab', 'context-lab', 'party-prompt', 'world-pulse', 'passport'],
   },
   {
     id: 'arcade-3d',
     label: '🎮 3D Web-AAA Arcade Track',
-    desc: 'Tour all 9 native Three.js 3D AI originals—from canyon drones & attention galaxies to VLA robotics.',
-    itemIds: ['wingman-ai', 'alignment-protocol', 'echo-tide', 'latent-odyssey', 'diffusion-forge', 'world-pulse', 'moe-router', 'attention-galaxy', 'robo-kitchen'],
+    desc: 'Teach a drone to fly, explore Attention Galaxy and guide a robot through a kitchen.',
+    // Keep the guided tour in release order while the main grid shows newest first.
+    itemIds: SHOWCASE_ITEMS.filter(item => item.category === '3d-games')
+      .sort((a, b) => a.sprint - b.sprint)
+      .map(item => item.id),
   },
   {
     id: 'builder',
@@ -367,17 +370,26 @@ export const LEARNING_TRACKS = [
   },
 ];
 
-export function filterShowcaseItems({ category = 'all', query = '', trackId = '' } = {}) {
-  const q = String(query || '').trim().toLowerCase();
-  const track = trackId ? LEARNING_TRACKS.find((t) => t.id === trackId) : null;
-  const trackSet = track ? new Set(track.itemIds) : null;
+const itemsById = new Map(SHOWCASE_ITEMS.map(item => [item.id, item]));
 
-  return SHOWCASE_ITEMS.filter((item) => {
-    if (trackSet && !trackSet.has(item.id)) return false;
+export const SHOWCASE_CATEGORIES = categories.map(({ id, label }) => ({
+  id,
+  label: `${label} (${filterShowcaseItems({ category: id }).length})`,
+}));
+
+function searchText(value) {
+  return String(value || '').trim().toLowerCase().replace(/[-\s]+/g, ' ');
+}
+
+export function filterShowcaseItems({ category = 'all', query = '', trackId = '' } = {}) {
+  const q = searchText(query);
+  const track = trackId ? LEARNING_TRACKS.find(t => t.id === trackId) : null;
+  const items = track ? track.itemIds.map(id => itemsById.get(id)).filter(Boolean) : SHOWCASE_ITEMS;
+
+  return items.filter(item => {
     if (category && category !== 'all' && item.category !== category) return false;
     if (!q) return true;
-    const hay = `${item.title} ${item.badge} ${item.teaches} ${item.tags.join(' ')}`.toLowerCase();
-    return hay.includes(q);
+    return searchText([item.id, item.title, item.badge, item.teaches, ...item.tags].join(' ')).includes(q);
   });
 }
 
