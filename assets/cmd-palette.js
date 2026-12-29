@@ -62,6 +62,7 @@ export function initPalette({playEffect,openStats,visibility,openLab,openArchive
         {group:'Explore',label:'Open X-Ray My Prompt & 3D RAG Laser Lab',tone:'llm',mark:'◎',run:()=>explore(()=>location.assign('/prompt-xray/'))},
         {group:'Explore',label:'Watch 60s AI Cinema Reel · Export Social Clip',tone:'signal',mark:'▶',run:()=>explore(()=>location.assign('/briefing/#cinemaReel'))},
         {group:'Explore',label:'Open Blind Frontier Model Arena & News-to-Game Seeds',tone:'llm',mark:'🎭',run:()=>explore(()=>location.assign('/arena/'))},
+        {group:'Explore',label:'Family Adventure Map · Billy, Kaia, Kip, Lumi and Vega',tone:'signal',mark:'🗺️',run:()=>explore(()=>location.assign('/passport/#family-adventures'))},
         {group:'Explore',label:'Open AI Explorer Passport & Daily 3-Min Workout',tone:'signal',mark:'🧭',run:()=>explore(()=>location.assign('/passport/'))},
         {group:'Explore',label:'Open Reasoning Tree & Test-Time Compute Arena',tone:'llm',mark:'🌳',run:()=>explore(()=>location.assign('/reasoning-tree/'))},
         {group:'Explore',label:'Open Multimodal Vision & Audio Patch Lab · ViT & Spectrograms',tone:'llm',mark:'👁️',run:()=>explore(()=>location.assign('/vision-lab/'))},

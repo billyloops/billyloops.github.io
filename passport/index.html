@@ -4,16 +4,16 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#060b17" />
-  <title>AI Explorer Passport &amp; Daily 3-Minute AI Workout · Billy Loops</title>
+  <title>AI Explorer Passport &amp; Family Adventure Map · Billy Loops</title>
   <meta
     name="description"
-    content="Play Family Adventures with Billy, Kaia, Kip, Lumi and Vega, earn AI Explorer badges and try the daily three-minute workout. Progress saves on this browser without a login."
+    content="Explore the Family Adventure Map with Billy, Kaia, Kip, Lumi and Vega. Track 15 challenges, collect five family badges and try a daily three-minute AI workout."
   />
   <link rel="canonical" href="https://billyloops.com/passport/" />
-  <meta property="og:title" content="AI Explorer Passport &amp; Daily 3-Minute AI Workout · Billy Loops" />
+  <meta property="og:title" content="AI Explorer Passport &amp; Family Adventure Map · Billy Loops" />
   <meta
     property="og:description"
-    content="Play Family Adventures with Billy, Kaia, Kip, Lumi and Vega, earn AI Explorer badges and try the daily three-minute workout. Progress saves on this browser without a login."
+    content="Explore the Family Adventure Map with Billy, Kaia, Kip, Lumi and Vega. Track 15 challenges, collect five family badges and try a daily three-minute AI workout."
   />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://billyloops.com/passport/" />
@@ -28,7 +28,7 @@
     "@type": "WebApplication",
     "name": "AI Explorer Passport",
     "url": "https://billyloops.com/passport/",
-    "description": "Play Family Adventures with Billy, Kaia, Kip, Lumi and Vega, earn AI Explorer badges and try the daily three-minute workout. Progress saves on this browser without a login.",
+    "description": "Explore the Family Adventure Map with Billy, Kaia, Kip, Lumi and Vega. Track 15 challenges, collect five family badges and try a daily three-minute AI workout.",
     "inLanguage": "en",
     "operatingSystem": "Any",
     "applicationCategory": "EducationalApplication",
@@ -36,7 +36,8 @@
   }
   </script>
   <script type="module" src="/assets/page-view.js?v=1"></script>
-  <link rel="stylesheet" href="/assets/scam-detective.css?v=family5">
+  <link rel="stylesheet" href="/assets/scam-detective.css?v=map1">
+  <link rel="stylesheet" href="./family-map.css?v=1">
 </head>
 <body>
   <a href="#ppMain" class="pp-skip">Skip to AI Explorer Passport</a>
@@ -48,7 +49,7 @@
           <span aria-hidden="true">←</span>
           <img src="/assets/billy-loops.svg" alt="Billy Loops" width="132" height="24" />
         </a>
-        <span class="pp-pill">🔒 Zero-Login · Stored Locally</span>
+        <span class="pp-pill" id="storage-label">🔒 No login · Saved locally</span>
       </div>
       <div class="pp-top-actions">
         <button id="copyEmojiBtn" type="button" class="pp-btn primary">📋 Copy Share Grid</button>
@@ -84,25 +85,35 @@
       </div>
     </section>
 
-    <section id="family-adventures" aria-labelledby="family-heading">
-      <h2 id="family-heading">Family Adventures</h2>
-      <nav id="family-choices" aria-label="Choose an adventure"></nav>
+    <section id="family-adventures" aria-labelledby="family-heading" tabindex="-1">
+      <div class="map-heading">
+        <div>
+          <h2 id="family-heading">Family Adventure Map</h2>
+          <p>Pick a character. Play in any order.</p>
+        </div>
+        <div id="map-totals" role="status" aria-atomic="true"></div>
+      </div>
+      <p id="map-storage" hidden>This browser has blocked local storage. Allow site storage to save completed steps, earn badges and resume adventures.</p>
+      <nav id="family-choices" aria-label="Choose a family adventure">
+        <noscript>Enable JavaScript to see your progress. You can also <a href="/family/">meet the family and choose a game</a>.</noscript>
+      </nav>
+      <div id="map-next"></div>
     </section>
-    <section id="ai-design-master" class="detective-hub" hidden aria-labelledby="ai-design-master-title">
+    <section id="ai-design-master" class="detective-hub" tabindex="-1" hidden aria-labelledby="ai-design-master-title">
       <h2 id="ai-design-master-title">AI Design Master</h2>
       <a href="/passport/vega/">Open Vega’s room studio</a>
     </section>
-    <section id="creative-ai-explorer" class="detective-hub" hidden aria-labelledby="creative-ai-explorer-title">
+    <section id="creative-ai-explorer" class="detective-hub" tabindex="-1" hidden aria-labelledby="creative-ai-explorer-title">
       <h2 id="creative-ai-explorer-title">Creative AI Explorer</h2>
       <a href="/passport/lumi/">Open Lumi’s postcard studio</a>
     </section>
-    <section id="ai-racing-champion" class="detective-hub" hidden aria-labelledby="ai-racing-champion-title">
+    <section id="ai-racing-champion" class="detective-hub" tabindex="-1" hidden aria-labelledby="ai-racing-champion-title">
       <h2 id="ai-racing-champion-title">AI Racing Champion</h2>
     </section>
-    <section id="ai-investigator" class="detective-hub" hidden aria-labelledby="ai-investigator-title">
+    <section id="ai-investigator" class="detective-hub" tabindex="-1" hidden aria-labelledby="ai-investigator-title">
       <h2 id="ai-investigator-title">AI Investigator</h2>
     </section>
-    <section id="scam-detective" class="detective-hub" aria-labelledby="scam-detective-title">
+    <section id="scam-detective" class="detective-hub" tabindex="-1" aria-labelledby="scam-detective-title">
       <h2 id="scam-detective-title">Scam Detective</h2>
       <p>Join Kaia for three cases. Enable JavaScript to save your progress and earn a badge.</p>
     </section>
@@ -155,6 +166,6 @@
   </main>
 
   <div id="ppToast" class="pp-toast" role="status" aria-live="polite" hidden></div>
-  <script type="module" src="./main.js?v=family5"></script>
+  <script type="module" src="./main.js?v=map1"></script>
 </body>
 </html>
