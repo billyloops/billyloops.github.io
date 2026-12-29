@@ -19,6 +19,7 @@
   <script type="module" src="/teachers/resources.js?v=paths1"></script>
   <script type="module" src="/teachers/filter.js?v=2"></script>
   <script type="module" src="/teachers/bell-ringer.js?v=1"></script>
+  <script type="module" src="/teachers/worksheet-previews.js?v=1"></script>
   <meta property="og:type" content="website">
   <script type="application/ld+json">
   {
@@ -323,6 +324,7 @@
           <p class="card-standards" data-card-subject="cs">CS &amp; Science · AI4K12 Big Idea 3 · CSTA 2-IC-21</p>
           <div class="actions">
             <a class="primary" href="/teachers/present/?activity=training" aria-label="Project activity on Training data">Project activity <span>→</span></a>
+            <a href="/bias-lab/" aria-label="Interactive Green and Blue Mat Bias Lab">Interactive mat lab</a>
             <a href="/teachers/training-student.pdf" aria-label="Student sheet for Training data, PDF">Student sheet</a>
             <a href="/teachers/training-key.pdf" aria-label="Teacher key for Training data, PDF">Teacher key</a>
           </div>
@@ -478,16 +480,52 @@
         </article>
       </div>
     </section>
-    <aside class="lessons">
+    <aside class="lessons" id="lesson-kits">
       <span class="tag">Optional full lessons · 20 printable pages</span>
-      <h2>Two ready-to-teach lessons</h2>
-      <p>Teach Loophole Bot in 25 or 40 minutes and Neural Racing in 45 minutes. Includes student sheets, worked answers and paper-only options. The games stay free.</p>
+      <h2>Two ready-to-teach lessons + 1-page worksheet previews</h2>
+      <p>Peek at the actual student worksheet before buying or printing. Teacher answer keys stay hidden behind a separate toggle so they never leak onto your classroom projector. All games stay free.</p>
+      <div class="ws-preview-strip" role="group" aria-label="1-page printable worksheet previews">
+        <button type="button" class="secondary ws-trigger" data-worksheet-preview="loophole-bot">Preview Loophole Bot sheet</button>
+        <button type="button" class="secondary ws-trigger" data-worksheet-preview="neural-racing">Preview Neural Racing sheet</button>
+        <button type="button" class="secondary ws-trigger" data-worksheet-preview="movie-night">Preview 5-min $20 sheet</button>
+        <button type="button" class="secondary ws-trigger" data-worksheet-preview="media-detective">Preview Media Detective sheet</button>
+        <button type="button" class="secondary ws-trigger" data-worksheet-preview="algorithmic-bias">Preview Algorithmic Bias sheet</button>
+        <button type="button" class="secondary ws-trigger" data-worksheet-preview="safety-scam">Preview AI Safety &amp; Scam sheet</button>
+      </div>
       <div class="actions">
         <a href="https://classful.com/product/ai-games-bundle-loophole-bot-neural-racing-2-printable-stem-lessons-for-grades-6-8/">Both lessons on Classful · $9.99 ↗</a>
         <a href="/games/loophole-bot/#lesson">Loophole Bot · $5.99</a>
         <a href="/games/neural-racing/#lesson">Neural Racing · $5.99</a>
       </div>
     </aside>
+    <dialog id="worksheetPreviewDialog" class="ws-dialog" closedby="any" aria-labelledby="wsPreviewTitle">
+      <div class="ws-shell">
+        <div class="ws-top">
+          <div>
+            <span class="tag" data-ws-badge>1-Page Preview</span>
+            <h2 id="wsPreviewTitle">Worksheet preview</h2>
+            <p class="ws-meta" data-ws-standards></p>
+          </div>
+          <form method="dialog">
+            <button type="submit" value="close" class="ws-close" autofocus aria-label="Close worksheet preview">Close ✕</button>
+          </form>
+        </div>
+        <div class="ws-paper">
+          <p class="ws-paper-head"><strong>Student Sheet (Projector-Safe)</strong> · Name: ______________________ · Date: ___________</p>
+          <p class="ws-scenario" data-ws-scenario></p>
+          <ol class="ws-prompts" data-ws-prompts></ol>
+        </div>
+        <details class="ws-key">
+          <summary data-ws-key-summary>Worked Teacher Key (keep off shared classroom screen)</summary>
+          <ul class="ws-key-list" data-ws-key-list></ul>
+        </details>
+        <div class="ws-foot">
+          <button type="button" class="primary ws-print-btn" data-ws-print>Print 1-page preview</button>
+          <a class="secondary" data-ws-game href="/games/loophole-bot/#tutorial">Play free game →</a>
+          <a class="secondary" data-ws-kit href="/games/loophole-bot/#lesson">See full lesson →</a>
+        </div>
+      </div>
+    </dialog>
   </main>
   <footer>
     <a href="/parents/">For parents</a>

@@ -84,12 +84,12 @@ article p.card-standards {padding-bottom:14px;font-size:.8rem;color:#9cc3e6;font
   min-height:40px;border-radius:10px;padding:6px 12px;font:600 .86rem/1.2 Inter,sans-serif;cursor:pointer;
 }
 .qotd-cycle:hover {border-color:var(--mint);color:#ffffff}
-.standards-matrix {margin-block:34px 18px;border:1px solid var(--edge);background:var(--surface);padding:clamp(18px,2.5vw,28px);border-radius:20px}
+.standards-matrix {margin-block:34px 18px;border:1px solid var(--edge);background:var(--surface);padding:clamp(18px,2.5vw,28px);border-radius:20px;min-width:0;max-width:100%;overflow:hidden}
 .standards-matrix h2 {margin-bottom:10px;font-size:1.5rem}
 .standards-matrix > p {max-width:74ch;margin-bottom:16px}
 .compliance-pills {display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 .compliance-pills span {font-size:.8rem;font-weight:600;padding:5px 11px;border-radius:999px;background:#132d3b;border:1px solid #36666d;color:#aef5df}
-.table-wrap {overflow-x:auto;margin-bottom:16px;border-radius:12px;border:1px solid #2b425e}
+.table-wrap {display:block;width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin-bottom:16px;border-radius:12px;border:1px solid #2b425e}
 .matrix-table {width:100%;border-collapse:collapse;font-size:.88rem;min-width:620px}
 .matrix-table th,.matrix-table td {text-align:left;padding:10px 13px;border-bottom:1px solid #22364f}
 .matrix-table th {background:#13253d;color:#9be9ff;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
@@ -207,3 +207,37 @@ article p.card-standards {padding-bottom:14px;font-size:.8rem;color:#9cc3e6;font
 }
 .learning-path .tag span {white-space:nowrap}
 .extension a + h2 {margin-top:20px}
+
+/* 1-Page Printable Worksheet Preview Dialog */
+.ws-preview-strip {display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 16px}
+.ws-trigger {border:1px solid #486580;cursor:pointer;font:inherit;font-size:.9rem;font-weight:650}
+.ws-dialog {width:min(94vw,760px);max-height:90vh;padding:0;border:1px solid #3c587a;border-radius:20px;background:#0d1a2e;color:#f3f8ff;box-shadow:0 24px 64px #020611b0}
+.ws-dialog:modal {overscroll-behavior:contain}
+.ws-dialog::backdrop {background:#040a15cc;backdrop-filter:blur(4px);overflow:hidden;overscroll-behavior:contain}
+.ws-shell {padding:clamp(18px,3vw,28px);display:grid;gap:16px}
+.ws-top {display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.ws-top h2 {margin:5px 0 4px;font-size:clamp(1.22rem,2.3vw,1.55rem)}
+.ws-meta {margin:0;font-size:.82rem;color:#9cc3e6;font-weight:600}
+.ws-close {min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid #486580;background:#172840;color:#ecf7ff;font:650 .88rem/1.2 Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.ws-close:hover {border-color:var(--mint);color:#fff}
+.ws-paper {background:#f6f9ff;color:#112038;border-radius:14px;padding:18px 20px;border:1px solid #cbd9ee;display:grid;gap:12px}
+.ws-paper-head {margin:0;font-size:.82rem;color:#354e73;border-bottom:1px dashed #b2c5df;padding-bottom:8px}
+.ws-scenario {margin:0;color:#10203a;font-size:.98rem;line-height:1.48;font-weight:560}
+.ws-prompts {margin:0;padding-left:1.35rem;display:grid;gap:10px;color:#162945;font-size:.94rem;line-height:1.45}
+.ws-key {border:1px solid #355072;border-radius:12px;background:#102036;padding:12px 14px}
+.ws-key summary {list-style:none;display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:700;font-size:.92rem;color:#ffdf98;min-height:36px}
+.ws-key summary::-webkit-details-marker {display:none}
+.ws-key summary::before {content:"▸";display:inline-block;transition:transform .2s ease}
+.ws-key[open] summary::before {transform:rotate(90deg)}
+.ws-key-list {margin:10px 0 0;padding-left:1.25rem;display:grid;gap:8px;color:#d6e6fa;font-size:.9rem;line-height:1.45}
+.ws-foot {display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ws-print-btn {border:0;cursor:pointer;font:inherit}
+@media print {
+  body:has(#worksheetPreviewDialog[open]) > :not(main),
+  body:has(#worksheetPreviewDialog[open]) main > :not(#worksheetPreviewDialog) {display:none!important}
+  #worksheetPreviewDialog[open] {position:static;width:100%;max-height:none;border:0;box-shadow:none;background:#fff;color:#000}
+  #worksheetPreviewDialog .ws-top form,
+  #worksheetPreviewDialog .ws-foot,
+  #worksheetPreviewDialog .ws-key:not([open]) {display:none!important}
+  #worksheetPreviewDialog .ws-paper {border:1px solid #999;background:#fff;color:#000}
+}

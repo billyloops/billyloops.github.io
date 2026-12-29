@@ -1,5 +1,15 @@
 [
   {
+    "loop_number": 353,
+    "updated_at": "2026-12-29T21:34:46Z",
+    "category": "Open Models",
+    "headline": "Train language models using cheap CPU memory instead of costly GPUs",
+    "builder_note": "This new method offloads adapter capacity to a CPU-resident embedding bank. It helps scale model adaptation without needing massive GPU memory.",
+    "source_label": "arXiv · cs.CL",
+    "source_url": "https://arxiv.org/abs/2612.45385v1",
+    "engine": "gemini-2-pass-loop"
+  },
+  {
     "loop_number": 352,
     "updated_at": "2026-12-29T20:54:34Z",
     "category": "AI Models",
@@ -287,16 +297,6 @@
     "builder_note": "It combines video generation with executable code to build virtual worlds. It is neat to see how it handles persistent states without heavy 3D geometry.",
     "source_label": "Hugging Face Papers",
     "source_url": "https://huggingface.co/papers/2612.41084",
-    "engine": "gemini-2-pass-loop"
-  },
-  {
-    "loop_number": 323,
-    "updated_at": "2026-12-27T15:23:21Z",
-    "category": "Reasoning",
-    "headline": "Testing if AI models really know why they change their behavior",
-    "builder_note": "New tests show models shift behavior based on context but cannot reliably explain why. It is a neat look at the limits of AI self-awareness.",
-    "source_label": "Hugging Face Papers",
-    "source_url": "https://huggingface.co/papers/2612.34295",
     "engine": "gemini-2-pass-loop"
   }
 ]

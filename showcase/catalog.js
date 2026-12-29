@@ -123,7 +123,31 @@ export const SHOWCASE_ITEMS = [
     tags: ['3d', 'neural network', 'imitation learning', 'dagger', 'racing'],
   },
 
-  // 13 INTERACTIVE GLASS-BOX AI LABS
+  // 15 INTERACTIVE GLASS-BOX AI LABS
+  {
+    id: 'bias-lab',
+    sprint: 33,
+    category: 'glassbox-labs',
+    icon: '🧪',
+    title: 'What Did the Camera Learn? (Bias Lab)',
+    url: '/bias-lab/',
+    badge: 'Shortcut Learning',
+    depths: ['curious', 'power', 'builder'],
+    teaches: 'Swap green and blue mats to expose a 2/2 -> 0/2 AI shortcut, then balance the training set.',
+    tags: ['bias', 'shortcut', 'training data', 'green mat', 'blue mat', 'recycling', 'camera'],
+  },
+  {
+    id: 'verify-lab',
+    sprint: 32,
+    category: 'glassbox-labs',
+    icon: '🔍',
+    title: 'Can You Trust This Image? (SynthID & C2PA Lab)',
+    url: '/verify-lab/',
+    badge: 'Offline Verification',
+    depths: ['curious', 'power', 'builder'],
+    teaches: 'Inspect 5 offline cases with SynthID, Content Credentials (C2PA) & archive checks — zero uploads.',
+    tags: ['synthid', 'c2pa', 'content credentials', 'watermark', 'verify', 'media literacy'],
+  },
   {
     id: 'context-lab',
     sprint: 31,
