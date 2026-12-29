@@ -39,6 +39,7 @@ const otherPages = new Set([
   '/context-lab/', // Interactive Context Window, Needle-in-a-Haystack & Compaction lab.
   '/passport/vega/', // Local design activity. Room choices stay on this device.
   '/passport/lumi/', // Local passport craft. No separate game or artwork tracking.
+  '/family/mission/', // Cooperative robot builds stay in this browser.
   '/game-night/weekly/', '/passport/', '/practice/', '/labs/', ...Object.values(LAB_PATHS),
   '/games/', '/missions/', '/game-night/', '/family/', '/parents/', '/page-privacy/',
   '/creator-studio/trailer.html', '/creator-studio/studio.html', '/play-the-news/dashboard/',

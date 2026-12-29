@@ -1,4 +1,4 @@
-import { catalog } from './search-catalog.js?v=1';
+import { catalog } from './search-catalog.js?v=mission36';
 
 // Only loaded when someone opens search. Neither queries nor matches leave this page.
 const aliases = new Map([
@@ -12,6 +12,7 @@ const aliases = new Map([
   ['plans','plan'], ['resources','resource'], ['students','student'], ['characters','character'],
   ['apps','app'], ['videos','video'], ['references','reference'], ['sources','source'],
   ['ringers','ringer'], ['challenges','challenge'], ['labs','lab'], ['missions','mission'],
+  ['robots','robot'],
 ]);
 const skip = new Set(['a','an','the','for','and','to','in','on','of','with','how','do','i','is','can','find']);
 function tokens(value) {
@@ -42,6 +43,7 @@ const shortcuts = new Map([
   ['printable','/teachers/student-pack.pdf'], ['answer key','/teachers/teacher-pack.pdf'],
   ['scam','/spot-the-scam/'], ['ai literacy','/teachers/ai-literacy-challenge/'],
   ['family','/family/'], ['adventure','/passport/#family-adventures'], ['daily','/#daily-challenge'],
+  ['robot','/family/mission/'],
   ['character','/family/'], ['lesson plan','/teachers/'], ['ai lesson','/teachers/'],
   ['printable worksheet','/teachers/student-pack.pdf'], ['teacher resource','/teachers/'],
   ['ai','/games/'], ['play','/games/'], ['prompt','/games/fix-the-prompt/']

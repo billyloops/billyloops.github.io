@@ -17,6 +17,7 @@ export const catalog = [
   {"label":"Practice spotting AI images and false claims","href":"/practice/","kind":"Play","terms":"practice games photo quiz"},
   {"label":"Family Game Night","href":"/game-night/","kind":"Play","terms":"together"},
   {"label":"Weekly Game Night","href":"/game-night/weekly/","kind":"Play","terms":"family together"},
+  {"label":"Weekly Family Mission","href":"/family/mission/","kind":"Play","terms":"build a rescue robot AI clues cooperative co-op game together teamwork solo kids Pip"},
   {"label":"Creator Studio","href":"/creator-studio/","kind":"Create","terms":"create build make games coding Star Collector Coral Quest reef"},
   {"label":"Rooftop Pizza Run","href":"/creator-studio/pizza/","kind":"Game","terms":"creator studio prompt to play"},
   {"label":"Rooftop Pizza Run 3D","href":"/creator-studio/run/","kind":"Game","terms":"creator studio racing"},

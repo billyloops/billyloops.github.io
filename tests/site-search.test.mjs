@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {catalog} from '../assets/search-catalog.js?v=1';
-import {createSearch} from '../assets/discovery.js?v=1';
+import {catalog} from '../assets/search-catalog.js?v=mission36';
+import {createSearch} from '../assets/discovery.js?v=mission36';
 import {MISSION_PATHS, LAB_PATHS} from '../assets/routes.js';
 
 const search=createSearch();
@@ -23,6 +23,9 @@ test('Search ranks the requested destination and resource type ahead of related 
     ['/spot-the-scam/',['voice scam game','scam','Scams']],
     ['/games/',['artificial intelligence games','AI games for kids']],
     ['/games/robo-kitchen/',['Robo-Kitchen 3D','kitchen robot']],
+    ['/family/mission/',['robot','robots','family mission','build a robot','rescue robot','weekly family mission','teamwork','co-op','Pip']],
+    ['/weekly/',['weekly','weekly challenge']],
+    ['/game-night/weekly/',['weekly game night']],
     ['/passport/#scam-detective',['Scam Detective','Káia’s scam detective']],
     ['/passport/lumi/',['Lumi postcard']],
     ['/passport/vega/',['Vega room']],

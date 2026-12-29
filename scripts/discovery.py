@@ -74,6 +74,7 @@ DIRECTORIES = [
     ("Practice spotting AI images and false claims", "/practice/", "Play", "practice games photo quiz"),
     ("Family Game Night", "/game-night/", "Play", "together"),
     ("Weekly Game Night", "/game-night/weekly/", "Play", "family together"),
+    ("Weekly Family Mission", "/family/mission/", "Play", "build a rescue robot AI clues cooperative co-op game together teamwork solo kids Pip"),
     ("Creator Studio", "/creator-studio/", "Create", "create build make games coding Star Collector Coral Quest reef"),
     ("Rooftop Pizza Run", "/creator-studio/pizza/", "Game", "creator studio prompt to play"),
     ("Rooftop Pizza Run 3D", "/creator-studio/run/", "Game", "creator studio racing"),
