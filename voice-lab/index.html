@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#050a16" />
+  <title>Voice &amp; Deepfake Acoustic Forensics Lab | 3-Sec Cloning &amp; Safe-Word Shield · Billy Loops</title>
+  <meta
+    name="description"
+    content="See how 3-second AI voice cloning works, play Real vs. AI Clone acoustic spectrogram forensics, and build a private Family Safe-Word Protocol Card in your browser."
+  />
+  <link rel="canonical" href="https://billyloops.com/voice-lab/" />
+  <meta property="og:title" content="Voice &amp; Deepfake Acoustic Forensics Lab | 3-Sec Cloning &amp; Safe-Word Shield · Billy Loops" />
+  <meta
+    property="og:description"
+    content="See how 3-second AI voice cloning works, play Real vs. AI Clone acoustic spectrogram forensics, and build a private Family Safe-Word Protocol Card in your browser."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://billyloops.com/voice-lab/" />
+  <meta property="og:image" content="https://billyloops.com/assets/character/homepage-hero-og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="/assets/loop-icon.svg" />
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./voice-lab.css?v=1" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Voice & Deepfake Acoustic Forensics Lab",
+    "url": "https://billyloops.com/voice-lab/",
+    "description": "See how 3-second AI voice cloning works, play Real vs. AI Clone acoustic spectrogram forensics, and build a private Family Safe-Word Protocol Card in your browser.",
+    "inLanguage": "en",
+    "operatingSystem": "Any",
+    "applicationCategory": "EducationalApplication",
+    "isAccessibleForFree": true
+  }
+  </script>
+  <script type="module" src="/assets/page-view.js?v=1"></script>
+</head>
+<body>
+  <a href="#vlMain" class="vl-skip">Skip to Voice &amp; Deepfake Forensics Lab</a>
+
+  <header class="vl-topbar">
+    <div class="vl-wrap vl-topbar-inner">
+      <div class="vl-brand-row">
+        <a href="/" class="vl-brand" aria-label="Back to Billy Loops Home">
+          <span aria-hidden="true">←</span>
+          <img src="/assets/billy-loops.svg" alt="Billy Loops" width="132" height="24" />
+        </a>
+        <span class="vl-pill">3-Sec Cloning · Acoustic Spectrogram · Safe-Word Card</span>
+      </div>
+
+      <div class="vl-depth-group" role="group" aria-label="Explanation depth">
+        <button type="button" class="vl-depth-btn" data-depth="curious" aria-pressed="true">🌱 Everyday</button>
+        <button type="button" class="vl-depth-btn" data-depth="power" aria-pressed="false">🛠️ Heavy User</button>
+        <button type="button" class="vl-depth-btn" data-depth="builder" aria-pressed="false">⚡ Builder</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="vlMain" class="vl-wrap vl-main">
+    <section class="vl-hero">
+      <div>
+        <span class="vl-eyebrow">Interactive Audio AI &amp; Family Safety Lab</span>
+        <h1>Voice &amp; Deepfake Acoustic Forensics Lab</h1>
+        <p class="vl-sub">
+          Inspect how <strong>3-second zero-shot voice cloning</strong> steals speaker timbre, hunt vocoder artifacts in <strong>4 playable Real vs. AI audio cases</strong>, and generate a private <strong>Family Safe-Word Protocol Card</strong>.
+        </p>
+      </div>
+
+      <div class="vl-tabs" role="tablist" aria-label="Voice Forensics Lab Modes">
+        <button id="tab-clone" type="button" role="tab" class="vl-tab" data-mode="clone" aria-selected="true" tabindex="0">🎙️ 3-Sec Clone Anatomy</button>
+        <button id="tab-forensics" type="button" role="tab" class="vl-tab" data-mode="forensics" aria-selected="false" tabindex="-1">🔍 Real vs. AI Forensics</button>
+        <button id="tab-safeword" type="button" role="tab" class="vl-tab" data-mode="safeword" aria-selected="false" tabindex="-1">🛡️ Family Safe-Word Card</button>
+      </div>
+    </section>
+
+    <aside class="vl-lens-banner" aria-live="polite">
+      <strong id="vlLensBadge" class="vl-lens-badge"></strong>
+      <p id="vlLensBody" class="vl-lens-body"></p>
+    </aside>
+
+    <!-- PANEL 1: 3-SECOND VOICE CLONING ANATOMY -->
+    <section id="panel-clone" class="vl-panel" role="tabpanel" aria-labelledby="tab-clone">
+      <div class="vl-panel-grid">
+        <div class="vl-col">
+          <div class="vl-card">
+            <div class="vl-card-head">
+              <h2>Zero-Shot Cloning Pipeline &amp; Vocoder Spectrum</h2>
+              <span id="cloneDiffBadge" class="vl-badge is-warn">Medium Detection</span>
+            </div>
+
+            <div id="cloneStagesGrid" class="vl-stage-grid"></div>
+
+            <div class="vl-canvas-wrap">
+              <canvas id="cloneCanvas" class="vl-canvas" width="640" height="260" aria-label="Visual comparison of original human harmonic spectrum vs neural vocoder cloned audio above 8 kilohertz."></canvas>
+            </div>
+
+            <div class="vl-stat-grid">
+              <div class="vl-stat"><span>Timbre Match</span><strong id="statSimilarity">78%</strong></div>
+              <div class="vl-stat"><span>&gt;8 kHz Smearing</span><strong id="statSmear">52%</strong></div>
+              <div class="vl-stat"><span>Breath Realism</span><strong id="statBreath">56%</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="vl-col">
+          <div class="vl-card">
+            <div class="vl-card-head">
+              <h3>Tune Cloning Inputs</h3>
+              <button id="presetScamBtn" type="button" class="vl-btn">⚡ 3-Sec Voicemail Preset</button>
+            </div>
+
+            <div class="vl-slider-row">
+              <div class="vl-slider-top">
+                <label for="sampleSecSlider">Reference Audio Length (Seconds)</label>
+                <output id="sampleSecOut" for="sampleSecSlider">3 sec</output>
+              </div>
+              <input id="sampleSecSlider" class="vl-range" type="range" min="1" max="30" step="1" value="3" />
+            </div>
+
+            <div class="vl-slider-row">
+              <div class="vl-slider-top">
+                <label for="bitrateSlider">Neural Codec Bitrate (kbps)</label>
+                <output id="bitrateOut" for="bitrateSlider">24 kbps</output>
+              </div>
+              <input id="bitrateSlider" class="vl-range" type="range" min="6" max="64" step="2" value="24" />
+            </div>
+
+            <div class="vl-slider-row">
+              <div class="vl-slider-top">
+                <label for="noiseSlider">Background Noise in Source Clip</label>
+                <output id="noiseOut" for="noiseSlider">10%</output>
+              </div>
+              <input id="noiseSlider" class="vl-range" type="range" min="0" max="80" step="5" value="10" />
+            </div>
+
+            <div class="vl-meter-row">
+              <div class="vl-meter-top">
+                <label for="simProg">Human Ear Fooling Risk</label>
+                <span id="simProgOut">78%</span>
+              </div>
+              <progress id="simProg" class="vl-prog" max="100" value="78"></progress>
+            </div>
+
+            <h3>Detected Forensic Artifacts</h3>
+            <ul id="artifactList" class="vl-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 2: REAL VS. AI CLONE FORENSICS GAME -->
+    <section id="panel-forensics" class="vl-panel" role="tabpanel" aria-labelledby="tab-forensics" hidden="until-found">
+      <div class="vl-panel-grid">
+        <div class="vl-col">
+          <div class="vl-card">
+            <div class="vl-card-head">
+              <h2 id="caseTitle">Case 01 · Urgent Late-Night Car Trouble Call</h2>
+              <span id="forensicsRankBadge" class="vl-badge">🎧 Ready to Analyze</span>
+            </div>
+
+            <div id="casePills" class="vl-case-pills" role="group" aria-label="Select acoustic forensics case"></div>
+
+            <blockquote id="caseQuote" class="vl-quote"></blockquote>
+
+            <div class="vl-canvas-wrap">
+              <canvas id="specCanvas" class="vl-canvas" width="640" height="270" aria-label="Interactive acoustic spectrogram showing pitch contour, micro-breath gaps, and high-frequency harmonic energy."></canvas>
+            </div>
+
+            <div class="vl-btn-row">
+              <button id="playSigBtn" type="button" class="vl-btn primary">🔊 Play Acoustic Signature</button>
+              <button id="toggleXrayBtn" type="button" class="vl-btn" aria-pressed="false">🔬 Spectrogram X-Ray Clues</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="vl-col">
+          <div class="vl-card">
+            <div class="vl-card-head">
+              <h3>Acoustic Telemetry &amp; Verdict</h3>
+              <span id="scoreBadge" class="vl-badge">0 / 4 Solved</span>
+            </div>
+
+            <div class="vl-stat-grid" style="margin-bottom: 12px;">
+              <div class="vl-stat"><span>Pitch Jitter</span><strong id="statJitter">0.14%</strong></div>
+              <div class="vl-stat"><span>&gt;8 kHz Energy</span><strong id="statHighFreq">24%</strong></div>
+              <div class="vl-stat"><span>Micro-Breaths</span><strong id="statBreaths">0</strong></div>
+            </div>
+
+            <div class="vl-btn-row">
+              <button id="guessRealBtn" type="button" class="vl-btn">🎙️ Call Real Human</button>
+              <button id="guessCloneBtn" type="button" class="vl-btn danger">🤖 Call AI Voice Clone</button>
+            </div>
+
+            <div id="verdictBox" class="vl-verdict-box" aria-live="polite" hidden></div>
+
+            <div id="cluesPanel" hidden style="margin-top: 10px;">
+              <h3>Spectrogram X-Ray Findings</h3>
+              <ul id="cluesList" class="vl-list"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 3: FAMILY SAFE-WORD PROTOCOL GENERATOR -->
+    <section id="panel-safeword" class="vl-panel" role="tabpanel" aria-labelledby="tab-safeword" hidden="until-found">
+      <div class="vl-panel-grid">
+        <div class="vl-col">
+          <div class="vl-card">
+            <div class="vl-card-head">
+              <h2>Build Your Private Family Safe-Word Card</h2>
+              <button id="shuffleWordBtn" type="button" class="vl-btn">🎲 Roll Safe-Word</button>
+            </div>
+
+            <div class="vl-field">
+              <label for="familyNameInput">Family or Team Name</label>
+              <input id="familyNameInput" class="vl-input" type="text" maxlength="40" value="Our Family" />
+            </div>
+
+            <div class="vl-field">
+              <label for="safeWordInput">Offline Secret Safe-Word Phrase</label>
+              <input id="safeWordInput" class="vl-input" type="text" maxlength="48" value="Blue Pancake Compass" />
+            </div>
+
+            <div class="vl-field">
+              <label for="backupInput">Secondary Callback Person</label>
+              <input id="backupInput" class="vl-input" type="text" maxlength="48" value="Trusted Family Member / Parent" />
+            </div>
+
+            <div class="vl-field">
+              <label for="callbackRuleInput">Golden Callback Rule</label>
+              <input id="callbackRuleInput" class="vl-input" type="text" maxlength="140" value="Hang up immediately and call back using our saved contact number." />
+            </div>
+
+            <div class="vl-btn-row">
+              <button id="exportSafeCardBtn" type="button" class="vl-btn primary">📸 Download Safe-Word Card PNG</button>
+            </div>
+            <p class="vl-privacy-note">🔒 100% local in your browser — nothing you type is ever sent to a server or stored remotely.</p>
+          </div>
+        </div>
+
+        <div class="vl-col">
+          <div class="vl-safety-preview" aria-live="polite">
+            <span class="vl-eyebrow">Official Offline Defense Protocol</span>
+            <h2 id="previewFamilyHeading" style="margin: 2px 0 6px; font-size: 1.15rem;">Our Family · AI Voice Shield</h2>
+            <div id="previewSafeWord" class="vl-safety-word">Blue Pancake Compass</div>
+            <p style="margin: 0 0 8px; font-size: 0.84rem; line-height: 1.48;">
+              <strong>Callback Rule:</strong> <span id="previewCallback"></span>
+            </p>
+            <p style="margin: 0 0 10px; font-size: 0.84rem;">
+              <strong>Verify With:</strong> <span id="previewBackup"></span>
+            </p>
+            <strong style="font-size: 0.8rem; color: #fda4af;">🚨 Instant Hang-Up Red Flags:</strong>
+            <ul id="previewRedFlags" class="vl-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="vlToast" class="vl-toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="./main.js?v=1"></script>
+</body>
+</html>
