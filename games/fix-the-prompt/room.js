@@ -1,5 +1,5 @@
-import { setFamilyPick } from '../../assets/family-picks.js?v=1';
-import {initEngagement} from '../../assets/engagement.js?v=views1';
+import { setFamilyPick } from '../../assets/family-picks.js?v=pickstats1';
+import {initEngagement} from '../../assets/engagement.js?v=pickstats1';
 import { rounds, prompts, checkRemix, order } from './rounds.js?v=intro1';
 
 const $=id=>document.getElementById(id);

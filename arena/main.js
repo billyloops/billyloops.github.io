@@ -1,4 +1,4 @@
-import { setFamilyPick } from '../assets/family-picks.js?v=1';
+import { setFamilyPick } from '../assets/family-picks.js?v=pickstats1';
 /**
  * Blind Frontier Model Arena & Daily News-to-Game UI Controller (`arena/main.js`)
  */
@@ -8,7 +8,7 @@ import {
   tallyVotes,
   explainArenaByDepth,
 } from './arena-engine.js';
-import { counter } from '../assets/engagement.js?v=games32';
+import { counter } from '../assets/engagement.js?v=pickstats1';
 import { awardPassportBadge } from '../assets/passport-store.js';
 
 const DEPTH_KEY = 'billyloops.depth.v1';

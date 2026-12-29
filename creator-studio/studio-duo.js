@@ -1,5 +1,5 @@
-import { setFamilyPick } from '../assets/family-picks.js?v=1'
-import {noteChallenge} from './challenge-stats.js'
+import { setFamilyPick } from '../assets/family-picks.js?v=pickstats1'
+import {noteChallenge} from './challenge-stats.js?v=pickstats1'
 import {colors,flows,starter,encodeReef,decodeReef,brief,interpret,drawSub,pearl,jelly,buoy} from './reef.js'
 import {courier,pizzaRow} from './duo.js'
 import {read,save} from './games-library.js'

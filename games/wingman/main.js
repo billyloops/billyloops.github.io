@@ -1,4 +1,4 @@
-import { setFamilyPick } from '../../assets/family-picks.js?v=1';
+import { setFamilyPick } from '../../assets/family-picks.js?v=pickstats1';
 /**
  * Wingman AI — Main Game Controller
  *
@@ -26,7 +26,7 @@ import {
   getNearestObstacle,
   getRaceResult,
 } from './course.js?v=6';
-import {counter} from '../../assets/engagement.js?v=views1';
+import {counter} from '../../assets/engagement.js?v=pickstats1';
 import { WingmanWorld3D } from './world3d.js?v=7';
 import { WingmanAudio } from './audio.js?v=6';
 

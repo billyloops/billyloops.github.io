@@ -1,4 +1,4 @@
-import { setFamilyPick } from '../assets/family-picks.js?v=1';
+import { setFamilyPick } from '../assets/family-picks.js?v=pickstats1';
 /**
  * Reasoning Tree & Test-Time Compute Arena — Interactive SVG Tree & Scaling Curve UI (`reasoning-tree/main.js`)
  */

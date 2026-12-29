@@ -1,4 +1,4 @@
-import { setFamilyPick } from '../../assets/family-picks.js?v=1';
+import { pickMarkup } from '../../assets/pick-catalog.js';
 import { advance, rounds, schedule, startGame } from './night.js?v=1';
 
 const by = id => document.getElementById(id);
@@ -133,7 +133,7 @@ function recap() {
   preview.append(el('strong', rolled ? 'A new game night is ready' : 'Next Monday · ' + date(week.next)),
     el('p', 'Family finale · ' + (rolled ? current.finale : week.upcoming).title));
   table.append(list, preview, button(rolled ? 'See this week’s game' : 'Play again', 'primary', lobby));
-  setFamilyPick(table, 'night');
+  table.insertAdjacentHTML('beforeend', pickMarkup('night'));
 }
 
 function render() {

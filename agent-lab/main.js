@@ -1,4 +1,4 @@
-import { setFamilyPick } from '../assets/family-picks.js?v=1';
+import { setFamilyPick } from '../assets/family-picks.js?v=pickstats1';
 import {
   MISSIONS,
   SURGERY_SWITCHES,
@@ -6,7 +6,7 @@ import {
   buildReusableTemplate,
   getMissionById,
 } from './agent-engine.js';
-import { counter } from '../assets/engagement.js?v=games32';
+import { counter } from '../assets/engagement.js?v=pickstats1';
 
 const $ = (id) => document.getElementById(id);
 const DEPTH_STORAGE_KEY = 'billyloops.depth_lens.v1';

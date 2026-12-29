@@ -1,4 +1,4 @@
-import { setFamilyPick } from '../../assets/family-picks.js?v=1';
+import { setFamilyPick } from '../../assets/family-picks.js?v=pickstats1';
 /**
  * Echo Tide: Abyssal Swarm 3D — Interactive Cockpit Orchestrator & 5s WebM Replay Studio
  */
@@ -9,7 +9,7 @@ import {
 } from './swarm-sim.js';
 import { EchoOceanRenderer3D } from './ocean3d.js';
 import { EchoAudioEngine } from './audio.js';
-import { counter } from '../../assets/engagement.js?v=games32';
+import { counter } from '../../assets/engagement.js?v=pickstats1';
 import { awardPassportBadge } from '../../assets/passport-store.js';
 
 const DEPTH_KEY = 'billyloops.depth.v1';

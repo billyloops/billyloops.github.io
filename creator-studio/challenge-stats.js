@@ -14,6 +14,6 @@ export function challengeStats(load){
 }
 export const noteChallenge=challengeStats(async()=>{
  if(globalThis.location?.origin!=='https://billyloops.com')return
- const {counter}=await import('/assets/engagement.js?v=views1')
+ const {counter}=await import('/assets/engagement.js?v=pickstats1')
  return counter(window,undefined,{autoVisit:false})
 })
