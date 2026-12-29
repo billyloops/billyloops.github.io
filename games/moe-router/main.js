@@ -11,7 +11,7 @@ import { MoeSwitchboard3D } from './moe3d.js?v=feel1';
 import { MoeAudioHarp } from './audio.js';
 import { missionFeedback } from '../arcade-feedback.js?v=feel1';
 
-const DEPTH_KEY = 'billyloops.depth.v1';
+const DEPTH_KEY = 'billyloops.depth_lens.v1';
 const $ = (id) => document.getElementById(id);
 const feedback = missionFeedback('moe-router');
 

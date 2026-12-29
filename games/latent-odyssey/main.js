@@ -13,7 +13,7 @@ import { LatentAudioSynth } from './audio.js';
 import { missionFeedback } from '../arcade-feedback.js?v=feel1';
 import { counter, bindPlayStats } from '../../assets/engagement.js?v=stats34';
 
-const DEPTH_KEY = 'billyloops.depth.v1';
+const DEPTH_KEY = 'billyloops.depth_lens.v1';
 const $ = (id) => document.getElementById(id);
 const feedback = missionFeedback('latent-odyssey');
 

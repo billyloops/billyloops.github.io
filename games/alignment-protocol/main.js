@@ -14,7 +14,7 @@ import { ChamberRenderer3D } from './chamber3d.js?v=feel1';
 import { AlignmentAudioEngine } from './audio.js';
 import { missionFeedback } from '../arcade-feedback.js?v=feel1';
 
-const DEPTH_STORAGE_KEY = 'billyloops.depth.v1';
+const DEPTH_STORAGE_KEY = 'billyloops.depth_lens.v1';
 const $ = (id) => document.getElementById(id);
 const feedback = missionFeedback('alignment-architect');
 const stats = counter(window, undefined, {autoVisit:false});

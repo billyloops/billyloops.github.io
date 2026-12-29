@@ -14,7 +14,7 @@ import {
   explainEnergyByDepth,
 } from './energy-engine.js';
 
-const DEPTH_KEY = 'billyloops.depth.v1';
+const DEPTH_KEY = 'billyloops.depth_lens.v1';
 const compare = comparison('compareResult', "Change the task but keep the number of requests. How far apart are these daily estimates?");
 const $ = (id) => document.getElementById(id);
 

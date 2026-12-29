@@ -9,7 +9,7 @@ import {
   explainReasoningByDepth,
 } from './tree-engine.js';
 
-const DEPTH_KEY = 'billyloops.depth.v1';
+const DEPTH_KEY = 'billyloops.depth_lens.v1';
 const compare = comparison('compareResult', "Keep the same budget. Which branches survive without a verifier?");
 const $ = (id) => document.getElementById(id);
 

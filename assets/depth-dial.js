@@ -3,6 +3,7 @@
 
 export const DEPTH_LEVELS = ['curious', 'power', 'builder'];
 export const DEPTH_STORAGE_KEY = 'billyloops.depth_lens.v1';
+export const LEGACY_DEPTH_STORAGE_KEY = 'billyloops.depth.v1';
 export const NEWS_MODES = ['split', 'nohype', 'buzz'];
 export const NEWS_MODE_STORAGE_KEY = 'billyloops.news_mode.v1';
 export const HYPE_VOTE_STORAGE_KEY = 'billyloops.hype_votes.v1';
@@ -56,15 +57,23 @@ function safeStorageSet(key, value) {
   }
 }
 
+function safeStorageRemove(key) {
+  try {
+    globalThis.localStorage?.removeItem(key);
+  } catch {
+    // Ignore blocked storage.
+  }
+}
+
 export function getActiveDepth() {
   if (typeof globalThis.window !== 'undefined') {
     const fromUrl = parseDepthFromSearch(globalThis.window.location?.search || '');
     if (fromUrl) {
-      memoryDepth = fromUrl;
+      // Shared links override the current view temporarily without overwriting saved local preferences.
       return fromUrl;
     }
   }
-  const stored = safeStorageGet(DEPTH_STORAGE_KEY);
+  const stored = safeStorageGet(DEPTH_STORAGE_KEY) || safeStorageGet(LEGACY_DEPTH_STORAGE_KEY);
   if (stored && DEPTH_LEVELS.includes(stored)) {
     memoryDepth = stored;
     return stored;
@@ -103,7 +112,10 @@ function syncNewsModeButtons(mode) {
 export function setActiveDepth(nextDepth, { syncUrl = true, persist = true } = {}) {
   const depth = normalizeDepth(nextDepth);
   memoryDepth = depth;
-  if (persist) safeStorageSet(DEPTH_STORAGE_KEY, depth);
+  if (persist) {
+    safeStorageSet(DEPTH_STORAGE_KEY, depth);
+    safeStorageSet(LEGACY_DEPTH_STORAGE_KEY, depth);
+  }
 
   if (syncUrl && typeof globalThis.window !== 'undefined' && globalThis.window.history?.replaceState) {
     try {
@@ -117,10 +129,30 @@ export function setActiveDepth(nextDepth, { syncUrl = true, persist = true } = {
   }
 
   syncDepthButtons(depth);
-  if (typeof globalThis.window !== 'undefined' && typeof globalThis.CustomEvent === 'function') {
+  if (typeof globalThis.window?.dispatchEvent === 'function' && typeof globalThis.CustomEvent === 'function') {
     globalThis.window.dispatchEvent(new CustomEvent('billyloops:depthchange', { detail: { depth } }));
   }
   return depth;
+}
+
+export function resetActiveDepth({ syncUrl = true } = {}) {
+  memoryDepth = 'curious';
+  safeStorageRemove(DEPTH_STORAGE_KEY);
+  safeStorageRemove(LEGACY_DEPTH_STORAGE_KEY);
+  if (syncUrl && typeof globalThis.window !== 'undefined' && globalThis.window.history?.replaceState) {
+    try {
+      const url = new URL(globalThis.window.location.href);
+      url.searchParams.delete('depth');
+      globalThis.window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+    } catch {
+      // Ignore malformed location environments in tests.
+    }
+  }
+  syncDepthButtons('curious');
+  if (typeof globalThis.window?.dispatchEvent === 'function' && typeof globalThis.CustomEvent === 'function') {
+    globalThis.window.dispatchEvent(new CustomEvent('billyloops:depthchange', { detail: { depth: 'curious', reset: true } }));
+  }
+  return 'curious';
 }
 
 export function setActiveNewsMode(nextMode, { persist = true } = {}) {
@@ -128,7 +160,7 @@ export function setActiveNewsMode(nextMode, { persist = true } = {}) {
   memoryNewsMode = mode;
   if (persist) safeStorageSet(NEWS_MODE_STORAGE_KEY, mode);
   syncNewsModeButtons(mode);
-  if (typeof globalThis.window !== 'undefined' && typeof globalThis.CustomEvent === 'function') {
+  if (typeof globalThis.window?.dispatchEvent === 'function' && typeof globalThis.CustomEvent === 'function') {
     globalThis.window.dispatchEvent(new CustomEvent('billyloops:newsmode', { detail: { mode } }));
   }
   return mode;
@@ -193,6 +225,13 @@ export function initDepthAndNewsControls({ ping } = {}) {
     btn.addEventListener('click', () => {
       const next = btn.getAttribute('data-news-mode');
       setActiveNewsMode(next);
+      ping?.(0);
+    });
+  });
+
+  globalThis.document.querySelectorAll('[data-depth-reset]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      resetActiveDepth();
       ping?.(0);
     });
   });

@@ -12,7 +12,7 @@ import { EchoAudioEngine } from './audio.js';
 import { counter, bindPlayStats } from '../../assets/engagement.js?v=stats34';
 import { missionFeedback } from '../arcade-feedback.js?v=feel1';
 
-const DEPTH_KEY = 'billyloops.depth.v1';
+const DEPTH_KEY = 'billyloops.depth_lens.v1';
 const $ = (id) => document.getElementById(id);
 const feedback = missionFeedback('abyssal-commander');
 

@@ -4,6 +4,7 @@ import { comparison } from '../assets/lab-comparison.js?v=1';
  */
 import {
   CONTEXT_TIERS_K,
+  contextTierColumnPosition,
   MEMORY_SCENARIOS,
   COMPACTION_RULES,
   evaluateNeedleRecall,
@@ -13,7 +14,8 @@ import {
 } from './context-engine.js';
 import { awardPassportBadge } from '../assets/passport-store.js?v=earned1';
 
-const DEPTH_KEY = 'billyloops.depth.v1';
+const DEPTH_KEY = 'billyloops.depth_lens.v1';
+const LEGACY_DEPTH_KEY = 'billyloops.depth.v1';
 const compare = comparison('compareResult', "Keep the window size fixed. Does moving the fact to the front improve recall in this simulation?");
 const $ = (id) => document.getElementById(id);
 
@@ -26,7 +28,7 @@ let currentDepth = ['curious', 'power', 'builder'].includes(params.get('depth'))
   ? params.get('depth')
   : (() => {
       try {
-        const s = localStorage.getItem(DEPTH_KEY);
+        const s = localStorage.getItem(DEPTH_KEY) || localStorage.getItem(LEGACY_DEPTH_KEY);
         if (['curious', 'power', 'builder'].includes(s)) return s;
       } catch {}
       return 'curious';
@@ -139,18 +141,21 @@ function drawNeedleHeatmap(cur) {
 
       ctx.fillStyle = '#04101f';
       ctx.font = '800 10px Inter, system-ui, sans-serif';
-      ctx.fillText(`${cell.recallPct}%`, padL + c * cw + cw * 0.34, padT + r * rh + rh * 0.68);
+      ctx.textAlign = 'center';
+      ctx.fillText(`${cell.recallPct}%`, padL + (c + 0.5) * cw, padT + r * rh + rh * 0.68);
     }
 
     ctx.fillStyle = '#94a3b8';
     ctx.font = '700 11px Inter, system-ui, sans-serif';
+    ctx.textAlign = 'center';
     const lbl = tk >= 1000 ? `${tk / 1000}M` : `${tk}K`;
-    ctx.fillText(lbl, padL + c * cw + cw * 0.35, h - 12);
+    ctx.fillText(lbl, padL + (c + 0.5) * cw, h - 12);
   }
+  ctx.textAlign = 'start';
 
-  // Crosshair for current user selection
-  const xFrac = Math.log2(cur.contextTokensK / 4) / Math.log2(2000 / 4);
-  const px = padL + Math.max(0.03, Math.min(0.97, xFrac)) * plotW;
+  // Crosshair for current user selection — aligned with discrete tier columns
+  const colPos = contextTierColumnPosition(cur.contextTokensK, CONTEXT_TIERS_K);
+  const px = padL + (colPos + 0.5) * cw;
   const py = padT + (cur.needleDepthPct / 100) * plotH;
 
   ctx.strokeStyle = '#ffffff';
