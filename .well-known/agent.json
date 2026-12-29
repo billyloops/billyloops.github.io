@@ -139,18 +139,18 @@
     }
   ],
   "current_signal": {
-    "loop_number": 353,
-    "updated_at": "2026-12-29T21:34:46Z",
+    "loop_number": 354,
+    "updated_at": "2026-12-29T22:24:47Z",
     "category": "Open Models",
-    "headline": "Train language models using cheap CPU memory instead of costly GPUs",
-    "builder_note": "This new method offloads adapter capacity to a CPU-resident embedding bank. It helps scale model adaptation without needing massive GPU memory.",
-    "source_label": "arXiv · cs.CL",
-    "source_url": "https://arxiv.org/abs/2612.45385v1"
+    "headline": "Testing if Chinese open models leak data or hide security risks",
+    "builder_note": "A massive test compares Chinese and US open models in sealed agent sessions. It checks if security or data risks actually show up in practice.",
+    "source_label": "Hugging Face Papers",
+    "source_url": "https://huggingface.co/papers/2612.45073"
   },
   "pulse_24h": {
-    "updated_at": "2026-12-29T21:34:44Z",
-    "next_scan_at": "2026-12-29T22:00:00Z",
-    "edition_theme": "Open source developers share new tools for audio separation, coding gateways, and chat archiving.",
+    "updated_at": "2026-12-29T22:24:45Z",
+    "next_scan_at": "2026-12-29T23:00:00Z",
+    "edition_theme": "Today's scan covers new open-source developer tools for music separation, AI routing, firewalls, and chat archiving.",
     "stories": [
       {
         "rank": 1,
@@ -175,6 +175,16 @@
       {
         "rank": 3,
         "category": "AI Tools",
+        "headline": "Block agent loops with open-source firewalls",
+        "why_it_matters": "Watch for sub-millisecond loop breakers becoming a standard safety layer for autonomous agent execution loops.",
+        "impact_score": 70,
+        "source_name": "Show HN",
+        "source_url": "https://news.ycombinator.com/item?id=51109812",
+        "published_at": "2026-12-29T20:54:42Z"
+      },
+      {
+        "rank": 4,
+        "category": "AI Tools",
         "headline": "Self-host searchable archive for ai chats",
         "why_it_matters": "Improves data portability and privacy by letting users keep searchable conversation logs on trusted local servers.",
         "impact_score": 70,
@@ -183,24 +193,14 @@
         "published_at": "2026-12-29T19:53:18Z"
       },
       {
-        "rank": 4,
-        "category": "AI Tools",
-        "headline": "Audit api indexes for ai agents",
-        "why_it_matters": "Provides a standardized way to evaluate external API readiness and reliability before connecting autonomous agents.",
+        "rank": 5,
+        "category": "AI Industry",
+        "headline": "An AI plays the wizard in Wizard of Oz UX prototyping",
+        "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
         "impact_score": 66,
         "source_name": "Show HN",
-        "source_url": "https://news.ycombinator.com/item?id=51105024",
-        "published_at": "2026-12-29T15:25:29Z"
-      },
-      {
-        "rank": 5,
-        "category": "AI Agents",
-        "headline": "Aperture – A zero-LLM gate for AI agent PRs (catches weakened tests)",
-        "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-        "impact_score": 69,
-        "source_name": "Show HN",
-        "source_url": "https://news.ycombinator.com/item?id=51106859",
-        "published_at": "2026-12-29T17:23:15Z"
+        "source_url": "https://news.ycombinator.com/item?id=51106691",
+        "published_at": "2026-12-29T17:12:42Z"
       }
     ]
   }
