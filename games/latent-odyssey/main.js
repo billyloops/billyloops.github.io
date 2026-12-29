@@ -89,7 +89,7 @@ function updateHud() {
   ban.classList.toggle('is-locked', res.locked);
   $('resText').textContent = res.locked
     ? `✨ RESONANCE LOCKED (${res.resonancePct}%) · Target Latent World Reached!`
-    : `Navigating Latent Manifold · Reach 94%+ Resonance for ${mission.title}`;
+    : `Navigating Latent Manifold · Reach 94%+ Resonance · ${mission.title}`;
 
   if (res.locked && !wasLocked) {
     wasLocked = true;

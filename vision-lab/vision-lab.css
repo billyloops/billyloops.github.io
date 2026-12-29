@@ -92,7 +92,9 @@ html, body {
   padding: 4px; border-radius: 14px; max-width: 100%;
   background: rgba(15, 23, 42, 0.92); border: 1px solid rgba(56, 189, 248, 0.3);
   scroll-snap-type: inline proximity;
+  scrollbar-width: none;
 }
+.vl-tabs::-webkit-scrollbar { display: none; }
 .vl-tab {
   position: relative; flex: none; scroll-snap-align: start;
   padding: 9px 13px; border: 0; border-radius: 10px; background: transparent;
