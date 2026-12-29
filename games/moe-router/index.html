@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#050a18" />
+  <title>MoE Switchboard 3D | Sparse Top-K Mixture-of-Experts Router Game · Billy Loops</title>
+  <meta
+    name="description"
+    content="Direct live prompt tokens through 8 glowing 3D Mixture-of-Experts neural towers. Tune Top-K sparsity and Load-Balancing Loss to save 75% compute and stop Expert Collapse."
+  />
+  <link rel="canonical" href="https://billyloops.com/games/moe-router/" />
+  <meta property="og:title" content="MoE Switchboard 3D | Sparse Top-K Mixture-of-Experts Router Game · Billy Loops" />
+  <meta
+    property="og:description"
+    content="Direct live prompt tokens through 8 glowing 3D Mixture-of-Experts neural towers. Tune Top-K sparsity and Load-Balancing Loss to save 75% compute and stop Expert Collapse."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://billyloops.com/games/moe-router/" />
+  <meta property="og:image" content="https://billyloops.com/assets/character/homepage-hero-og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="/assets/loop-icon.svg" />
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./moe-router.css?v=1" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "MoE Switchboard 3D",
+    "url": "https://billyloops.com/games/moe-router/",
+    "description": "Direct live prompt tokens through 8 glowing 3D Mixture-of-Experts neural towers. Tune Top-K sparsity and Load-Balancing Loss to save 75% compute and stop Expert Collapse.",
+    "inLanguage": "en",
+    "isAccessibleForFree": true,
+    "gamePlatform": "Web browser"
+  }
+  </script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "../wingman/vendor/three.module.js"
+    }
+  }
+  </script>
+  <script type="module" src="/assets/page-view.js?v=1"></script>
+</head>
+<body>
+  <a href="#moeConsole" class="moe-skip">Skip to MoE Router Controls</a>
+
+  <header class="moe-topbar">
+    <div class="moe-top-left">
+      <a href="/games/" class="moe-back" aria-label="Back to Billy Loops AI Games">
+        <span aria-hidden="true">←</span>
+        <img src="/assets/billy-loops.svg" alt="Billy Loops" width="120" height="22" />
+      </a>
+      <div>
+        <span class="moe-eyebrow">3D Sparse Mixture-of-Experts</span>
+        <h1>MoE Switchboard 3D</h1>
+      </div>
+    </div>
+
+    <div class="moe-tabs" role="tablist" aria-label="Prompt Token Streams">
+      <button id="tab-mixed-frontier" type="button" role="tab" class="moe-tab" data-stream="mixed-frontier" aria-selected="true" tabindex="0">01 · Mixed Prompt</button>
+      <button id="tab-code-security" type="button" role="tab" class="moe-tab" data-stream="code-security" aria-selected="false" tabindex="-1">02 · Code Audit</button>
+      <button id="tab-creative-science" type="button" role="tab" class="moe-tab" data-stream="creative-science" aria-selected="false" tabindex="-1">03 · Sci-Fi World</button>
+    </div>
+
+    <div class="moe-top-right">
+      <button id="xrayBtn" type="button" class="moe-pill-btn" aria-pressed="false" title="Highlight active Top-K towers & wireframe dormant weights (Tab)">🧭 Routing X-Ray</button>
+      <button id="audioBtn" type="button" class="moe-pill-btn" aria-pressed="false" title="Toggle Polyphonic Expert Routing Harp">🎵 Harp</button>
+    </div>
+  </header>
+
+  <main id="moeStage" class="moe-stage" role="tabpanel" aria-labelledby="tab-mixed-frontier">
+    <section class="moe-viewport" aria-label="3D MoE Neural Switchboard Viewport">
+      <canvas id="moeCanvas" aria-label="3D Mixture-of-Experts neural switchboard with 8 specialist towers and live Top-K routing lasers. Drag to orbit."></canvas>
+
+      <div class="moe-hud-top">
+        <span id="hudStatusChip" class="moe-hud-chip is-good">✨ Balanced Sparse Routing · 75% FLOPs Saved</span>
+        <span id="hudTokenChip" class="moe-hud-chip">Token: "Prove" → E0 (64%) + E2 (36%)</span>
+      </div>
+
+      <div id="tokenStrip" class="moe-token-strip" role="group" aria-label="Select active prompt token"></div>
+
+      <div class="moe-hud-bottom">
+        <button id="toggleStreamBtn" type="button" class="moe-btn primary">⏸ Pause Token Stream</button>
+        <button id="collapseBtn" type="button" class="moe-btn danger">💥 Trigger Expert Collapse</button>
+        <button id="exportPngBtn" type="button" class="moe-btn">📸 Export Card PNG</button>
+      </div>
+    </section>
+
+    <aside id="moeConsole" class="moe-console" aria-label="Sparse Top-K Parameters & Expert Load Telemetry">
+      <div class="moe-card">
+        <h2>Active vs. Total Compute Telemetry</h2>
+        <p id="promptQuote" class="moe-prompt-quote"></p>
+        <div class="moe-stat-grid">
+          <div class="moe-stat"><span>Active / Total</span><strong id="statParams">160B / 640B</strong></div>
+          <div class="moe-stat"><span>FLOPs Saved</span><strong id="statFlops">75%</strong></div>
+          <div class="moe-stat"><span>Speedup</span><strong id="statSpeed">4.0×</strong></div>
+        </div>
+      </div>
+
+      <div class="moe-card">
+        <h2>Sparse Top-K &amp; Load-Balancing Loss</h2>
+        <div class="moe-topk-row" role="group" aria-label="Active experts per token (Top-K)">
+          <button type="button" class="moe-btn" data-topk="1" aria-pressed="false">Top-1 (80B)</button>
+          <button type="button" class="moe-btn" data-topk="2" aria-pressed="true">Top-2 (160B)</button>
+          <button type="button" class="moe-btn" data-topk="4" aria-pressed="false">Top-4 (320B)</button>
+        </div>
+
+        <div class="moe-slider-row">
+          <div class="moe-slider-top">
+            <label for="balanceSlider">Load-Balancing Aux Loss (0% = Collapse)</label>
+            <output id="balanceOut" for="balanceSlider">75%</output>
+          </div>
+          <input id="balanceSlider" class="moe-range" type="range" min="0" max="100" step="5" value="75" />
+        </div>
+      </div>
+
+      <div class="moe-card">
+        <h2>8 Specialist Expert Towers (Load Health: <span id="balanceScoreOut">88%</span>)</h2>
+        <div id="expertList" class="moe-expert-list"></div>
+      </div>
+
+      <div class="moe-card" aria-live="polite">
+        <div class="moe-depth-row" role="group" aria-label="Explanation depth">
+          <button type="button" class="moe-depth-btn" data-depth="curious" aria-pressed="true">🌱 Everyday</button>
+          <button type="button" class="moe-depth-btn" data-depth="power" aria-pressed="false">🛠️ Heavy User</button>
+          <button type="button" class="moe-depth-btn" data-depth="builder" aria-pressed="false">⚡ Builder</button>
+        </div>
+        <strong id="moeLensBadge" class="moe-lens-badge"></strong>
+        <p id="moeLensBody" class="moe-lens-body"></p>
+      </div>
+    </aside>
+  </main>
+
+  <div id="moeToast" class="moe-toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="./main.js?v=1"></script>
+</body>
+</html>

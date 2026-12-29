@@ -62,7 +62,7 @@ class PublicPageTests(unittest.TestCase):
                        "missions/sketch-sense", "missions/teach-billy-to-walk", "missions/ai-playground",
                        "missions/human-vs-ai", "missions/static-sculptor", "missions/pixel-sabotage",
                        "missions/vector-compass", "missions/forger-vs-detective", "pulse",
-                       "games/alignment-protocol", "prompt-xray", "games/echo-tide", "arena", "passport", "reasoning-tree", "games/latent-odyssey", "vision-lab", "red-team", "games/diffusion-forge", "compute-lab", "games/world-pulse", "party-prompt", "lora-studio", "showcase"]
+                       "games/alignment-protocol", "prompt-xray", "games/echo-tide", "arena", "passport", "reasoning-tree", "games/latent-odyssey", "vision-lab", "red-team", "games/diffusion-forge", "compute-lab", "games/world-pulse", "party-prompt", "lora-studio", "showcase", "games/moe-router"]
         directories.extend(["ai-news-lab", "ai-news-lab/challenge", "ai-news-lab/detective"])
         directories.append("briefing/archive")
         directories.extend(sorted((p.parent.relative_to(ROOT).as_posix()
@@ -151,7 +151,7 @@ class PublicPageTests(unittest.TestCase):
         for _ in range(2):
             reachable.update(set().union(*(links[url] for url in reachable)) & set(urls))
         self.assertEqual(set(urls), reachable)
-        for directory, kind, count in [("games/", "VideoGame", 15), ("teachers/", "LearningResource", 12),
+        for directory, kind, count in [("games/", "VideoGame", 16), ("teachers/", "LearningResource", 12),
                                        ("labs/", "LearningResource", 5), ("missions/", "LearningResource", 10)]:
             hub = HOME + directory
             parts = entities[hub]["hasPart"]
