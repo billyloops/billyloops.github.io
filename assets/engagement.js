@@ -1,12 +1,13 @@
 import { pickTracker } from './pick-activity.js';
 import { newsTracker } from './news-stats.js?v=views1';
 import { dailyTracker } from './daily-stats.js?v=insights1';
-import { games, missions, encode, validCode, shareableCode } from './engagement-schema.js?v=newslab1';
+import { games, agentScores, missions, encode, validCode, shareableCode } from './engagement-schema.js?v=newslab3';
 
 // Keep blank for a local-only build. Only the operator can configure a collector.
 const COLLECTOR = globalThis.location?.origin === 'https://billyloops.com'
   ? 'https://billyloops-counts.billy-loops.workers.dev/event' : '';
 const DATA = 'billyloops.activity.v1';
+const SCORES = 'billyloops.agent.score.preference.v1';
 const LEARNING = 'billyloops.learning.preference.v1';
 const PREF = 'billyloops.activity.preference.v1';
 const INVITED = 'billyloops.play.invitation.v1';
@@ -82,6 +83,7 @@ export function counter(env, url = COLLECTOR, { autoVisit = true } = {}) {
     if (setting === 'off') return 'off';
     return collector && setting === collector && !temporary ? 'share' : 'local';
   }
+  const scoresEnabled = () => mode() === 'share' && read(SCORES, '') === collector && !temporary;
   const learningEnabled = () => mode() === 'share' && read(LEARNING, '') === collector && !temporary;
   const changes = new Set();
   const notify = () => changes.forEach(f => f());
@@ -153,7 +155,7 @@ export function counter(env, url = COLLECTOR, { autoVisit = true } = {}) {
     const show = () => eligible() && read(INVITED, '') === null &&
       read('billyloops.pages.disabled.v1', '') === null && !temporary;
     if (!show()) return;
-    import('./play-invitation.js?v=1')
+    import('./play-invitation.js?v=newslab3')
       .then(({offer}) => {
         if (show()) offer(env, id, INVITED, eligible, () => showStats(api, 'privacy'));
       })
@@ -168,9 +170,9 @@ export function counter(env, url = COLLECTOR, { autoVisit = true } = {}) {
     if (step === 'start') started.set(id, tracker(id).note(step));
     if (step === 'finish') {
       // A resumed case has a fresh document and an empty started map. Use the
-      // original day only for the two resumable episodes. newsTracker requires
+      // original day only for the resumable episodes. newsTracker requires
       // an existing, unfinished start bucket for today or yesterday.
-      const resumed = (id === 'labmoney' || id === 'labdetective') && Number.isSafeInteger(startDay);
+      const resumed = (id === 'labmoney' || id === 'labdetective' || id === 'labagent') && Number.isSafeInteger(startDay);
       tracker(id).note(step, resumed ? startDay : started.get(id));
     }
   }
@@ -201,7 +203,17 @@ export function counter(env, url = COLLECTOR, { autoVisit = true } = {}) {
   }
   if (autoVisit) record();
   const api = {
-    inviteAfterFinish, learningEnabled,
+    inviteAfterFinish, scoresEnabled,
+    setScores(enabled) {
+      write(SCORES, enabled === true && mode() === 'share' ? collector : null);
+      notify();
+    },
+    agentScore(points) {
+      if (!Number.isInteger(points) || points<0 || points>100 || points%5 || !scoresEnabled()) return;
+      const code = encode(layout(), 'newslab', 'labagent', agentScores[points/5]);
+      if (code) send(code);
+    },
+    learningEnabled,
     setLearning(enabled) {
       write(LEARNING, enabled === true && mode() === 'share' ? collector : null);
       daily.cancelRetries();
@@ -230,11 +242,12 @@ export function counter(env, url = COLLECTOR, { autoVisit = true } = {}) {
     },
     onChange(fn) {
       changes.add(fn);
-      const changed = e => { if ([null,PREF,LEARNING,TRIAL_KEY].includes(e.key)) fn(e.key === PREF || e.key === null) };
+      const changed = e => { if ([null,PREF,LEARNING,SCORES,TRIAL_KEY].includes(e.key)) fn(e.key === PREF || e.key === null) };
       env.addEventListener?.('storage', changed);
       return () => { changes.delete(fn);env.removeEventListener?.('storage',changed) };
     },
     track(event, id, detail) {
+      if(event === 'newslab' && agentScores.includes(detail)) return;
       if(event === 'pick' || event === 'resources' || event === 'checks' || event === 'games' || event === 'news' || event === 'bottrial' || event === 'daily') return;
       const code = encode(layout(), event, id, detail);
       if (code && event !== 'visit') record(code);
@@ -255,7 +268,7 @@ export function counter(env, url = COLLECTOR, { autoVisit = true } = {}) {
     setMode(next) {
       if (blocked() || !['off', 'local', 'share'].includes(next)) return;
       const before = mode();
-      if (before === 'share' && next !== 'share') { picks.reset(); write(LEARNING, null); daily.reset(false); news.reset(false); resetGames(false); }
+      if (before === 'share' && next !== 'share') { picks.reset(); write(SCORES, null); write(LEARNING, null); daily.reset(false); news.reset(false); resetGames(false); }
       preference = next === 'share' && collector && !temporary ? collector : next === 'off' ? 'off' : '';
       write(PREF, preference);
       if (before === 'off' && next !== 'off') record();
@@ -264,6 +277,7 @@ export function counter(env, url = COLLECTOR, { autoVisit = true } = {}) {
     clear() {
       memory = {};
       write(DATA, null);
+      write(SCORES, null);
       write(LEARNING, null);
       write(TRIAL_KEY, null);
       daily.reset(true);
@@ -279,7 +293,7 @@ export function counter(env, url = COLLECTOR, { autoVisit = true } = {}) {
 // Reuse the current game's counter so privacy changes take effect in this round.
 // Games with timers and existing controls handle their own opening behavior.
 async function showStats(counts, section, dailyContext) {
-  const { openStats } = await import('./engagement-view.js?v=stats34');
+  const { openStats } = await import('./engagement-view.js?v=newslab3');
   openStats(counts, section, dailyContext);
 }
 

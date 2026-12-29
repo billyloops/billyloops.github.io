@@ -1,5 +1,5 @@
-import {fire,watch} from '../../assets/news-lab-metrics.js'
-import {begin,save,finish as completeEpisode,read} from '../progress.mjs'
+import {fire,watch} from '../../assets/news-lab-metrics.js?v=newslab3'
+import {begin,save,finish as completeEpisode,read} from '../progress.mjs?v=newslab3'
 import {rules,carts,receipt,record,quizzes,localDate} from './engine.mjs'
 const $=id=>document.getElementById(id)
 const icons={
@@ -56,7 +56,7 @@ watch(1,play)
 fire(1,'open')
 const optionalQuiz='billy.newslab.v1.optional'
 const cardButton='<button class="badge-card" data-act="card">'+icon('share')+'View badge card</button>'
-const routes='<nav class="routes" aria-label="More episodes"><a href="../">Back to lab</a><a href="../detective/"><small>Episode 02</small>The Deepfake Detective</a></nav>'
+const routes='<nav class="routes" aria-label="More episodes"><a href="../">Back to lab</a><a href="../detective/"><small>Episode 02</small>The Deepfake Detective</a><a href="../agent/"><small>Episode 03</small>AI Agent Gone Rogue</a></nav>'
 let restoring=false,attempt=read(1).starts
 function clearQuiz(){try{sessionStorage.removeItem(optionalQuiz)}catch{}}
 function snapshot(){
@@ -227,7 +227,7 @@ play.onclick=e=>{
  else if(screen==='quiz'&&['q0','q1'].includes(act))reveal(+act[1])
  else if(act==='results')results()
  else if(act==='retry')home(true)
- else if(act==='card'&&read(1).done)import('../achievement.mjs').then(m=>m.openCard(1)).catch(()=>toast('Card unavailable'))
+ else if(act==='card'&&read(1).done)import('../achievement.mjs?v=newslab3').then(m=>m.openCard(1)).catch(()=>toast('Card unavailable'))
  else if(act==='share')share()
 }
 if(!resume())home()

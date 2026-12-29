@@ -65,8 +65,12 @@ export const rooftopActions = ['start','finish','retry','restart','timeout','dai
 // Detail events count every attempt. The separate games buckets deduplicate
 // daily starts and wins, including an attempt resumed on another page.
 const episodeActions = ['home','open','start','finish','resume','replay','card','share','download'];
+// Agent Safety Scores have 21 possible five-point values. The score
+// opt-in is separate from general gameplay. Never accept free-form text.
+export const agentScores = Array.from({length:21}, (_,i) => 'score'+String.fromCharCode(97+i));
 export const newsLabActions = {
   hub:['home','open'], labmoney:episodeActions, labdetective:episodeActions,
+  labagent:[...episodeActions,'run','retry','stop','revise',...agentScores],
 };
 const arcadeActions = {
   loophole:roundActions,
@@ -81,6 +85,7 @@ export function arcadeTotals(count) {
 export const games = {
   latent:'Latent Odyssey 3D', redTeam:'AI Safety Red-Team Gauntlet',
   labmoney:'AI News Lab · The $20 AI Challenge', labdetective:'AI News Lab · The Deepfake Detective',
+  labagent:'AI News Lab · AI Agent Gone Rogue',
   echoTide:'Echo Tide: Abyssal Swarm 3D', agentLab:'Glass-Box AI Agent Lab',
   arena:'Blind Frontier Model Arena',
   alignment:'Alignment Protocol', xray:'Prompt X-Ray',

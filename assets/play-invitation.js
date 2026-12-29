@@ -4,7 +4,7 @@ const anchors = {
   claim: '#hallucinationResult', scam: '#scamDetailBox', prompt: '#replay',
   latent: '#presetRow', alignment: '.ap-cta-row', echoTide: '.et-brief-card',
   agentLab: '#verdictBanner', bot: '#choices', guide: '#table',
-  labmoney: '#play > div', labdetective: '#result',
+  labmoney: '#play > div', labdetective: '#result', labagent: '#game[data-step=result] footer',
   xray: '.px-btn-group:has(#copyUpgradedBtn), #ragGroundedBox',
   arena: '.ar-vote-bar', redTeam: '#postureProgress', wingman: '#overlayTips',
 };
@@ -62,7 +62,7 @@ export function offer(env, id, shown, eligible, review) {
   const anchor = Array.from(host.querySelectorAll(anchors[id] || '#missionShareBar'))
     .find(node => node.getClientRects().length);
   // Don't interrupt a replay if the player already left the recap.
-  if (!anchor && (id === 'news' || id === 'weekly')) return;
+  if (!anchor && (id === 'news' || id === 'weekly' || id === 'labagent')) return;
   const listeners = new AbortController();
   const options = {signal:listeners.signal};
   const close = () => {

@@ -14,6 +14,14 @@ Open the [private dashboard](https://billyloops.com/play-the-news/dashboard/) an
 
 The public static files contain only the sign-in screen and rendering code. The Worker checks a dedicated high-entropy `NEWS_DASHBOARD_KEY` on each request to /games-report or the original /news-report. The report includes only aggregate game, lab, daily challenge and classroom counters. Select a title for daily detail or download all game rows at once. Game starts and finishes count once per opted-in browser, game and UTC day. The browser checks yesterday locally for a same-game return. Raw starts and views are separate and can include repeats. The dashboard never uses the wider `REPORT_TOKEN`. Provision a different random 32-byte key per environment through Wrangler secrets. Keep keys out of URLs, source files and logs. Rotate the secret to revoke future requests or remove it to disable the dashboard. No database migration is needed.
 
+### AI News Lab
+
+The dashboard’s AI News Lab section uses the screen-width and date filters. Anonymous episode events are under `days[].newslab` and `days[].widths[width].newslab`. A post-win replay counts as both a start and a replay. A resume counts separately. A finish earns the episode badge. Each run of the agent simulation, including retries, can produce a score, even if the player stopped early. Repeated attempts count here. The existing player-day, exposure and return measures still use one eligible browser per game per UTC day. Homepage taps, card opens and save requests can repeat. Save requests do not establish a successful download.
+
+Agent Safety Scores require both general sharing and a separate explicit score opt-in. The 21 fixed score codes `scorea` to `scoreu` correspond to 0 to 100 in five-point intervals. A weighted mean uses the submitted scores as its denominator. The collector never receives nicknames, card content, budgets, itinerary details or specific purchase decisions. There is no backfill. Preview counters stay in the current tab.
+
+Before public release, deploy both the activity and page-count Workers and refresh the private weekly reader from the same source. Verify with synthetic data before shipping the frontend. The existing schema needs no migration. Exclude each partial launch day and older dates from comparisons.
+
 ### Family picks
 
 In **All games → Family picks**, the four counts measure individual recommendation cards. Shown requires half the card in view in a foreground tab or a direct activation. A click includes keyboard activation and opening in a new tab. The first matching game start and finish must be in the same tab within 30 minutes of the click. A different game start, another selection, clearing stats or withdrawing sharing cancels the handoff. Replays can show fresh cards but never earn multiple starts from the same click. These measures are separate from unique game player-days.

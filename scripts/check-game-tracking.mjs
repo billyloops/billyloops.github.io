@@ -9,7 +9,7 @@ import { games as dashboardGames } from '../play-the-news/dashboard/games.js';
 // These modes use shared controllers instead of per-game main.js modules.
 // New standalone games must demonstrate all three hooks by default.
 const adapters = {
-  labmoney:'play.js', labdetective:'game.js',
+  labmoney:'play.js', labdetective:'game.js', labagent:'game.js',
   ...Object.fromEntries(Object.keys(MISSION_PATHS).map(id=>[id,'mission-standalone.js'])),
   racing:'guide.js', guide:'guide.js', loophole:'guide.js', bot:'guide.js', prompt:'room.js',
   photo:'learn.js', claim:'learn.js', scam:'learn.js', news:'play-the-news.js',

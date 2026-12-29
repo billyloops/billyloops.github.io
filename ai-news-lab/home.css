@@ -180,3 +180,46 @@ main footer{flex-wrap:wrap;gap:4px 7px;padding-block:10px calc(12px + env(safe-a
 .privacy{min-height:44px;display:inline-flex;align-items:center;color:#a8ddec;text-decoration:underline;text-underline-offset:3px}
 .brand{min-height:44px}
 .stamp b:after{content:none}
+
+/* The newest story leads the shelf. Passport stamps stay in episode order. */
+.coral{--tone:#ffac80;--rgb:255,145,87}
+#meter i:first-child.done{background:#ffac80}
+#meter i:nth-child(2).done{background:var(--gold)}
+.premiere{font-size:.88em;font-weight:850;letter-spacing:.08em;line-height:1.65;border-radius:4px;padding:0 .6em;background:var(--tone);color:#22122a}
+.episode.coral img{object-position:60% 38%;width:85%;right:-7%}
+.episode.coral:before{background:linear-gradient(90deg,#17112a 8%,#221433f5 22%,#231538d6 39%,transparent 74%),linear-gradient(0deg,#0b0d31b3,transparent 56%)}
+.episode .checkpoint{overflow-wrap:anywhere}
+#news-preview-stats>div{font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+#news-preview-stats table{font-size:12px}
+@media(min-width:970px){
+ .episodes{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,1.55vw,22px)}
+ .episode{min-height:clamp(241px,21vw,290px)}
+ .details{padding:clamp(16px,1.7vw,26px)}
+ .episode h3{font-size:clamp(22px,2.12vw,31px)}
+ .episode p{font-size:clamp(13px,1.03vw,15px);max-width:12em;text-wrap:pretty}
+ .episode img,.episode.gold img{right:-17%;width:81%;object-position:54% center}
+ .episode.gold img{object-position:57% center}
+ .episode:before{background:linear-gradient(90deg,#061024 23%,#08132aff 36%,#07122bc4 48%,transparent 73%),linear-gradient(0deg,#04091f99,transparent 48%)}
+ .episode.gold:before{background:linear-gradient(90deg,#1d1420 21%,#251826 36%,#211522bd 50%,transparent 73%),linear-gradient(0deg,#16091b99,transparent 50%)}
+ .episode.coral:before{background:linear-gradient(90deg,#17112a 17%,#201332 30%,#221333d4 47%,transparent 76%),linear-gradient(0deg,#0b0d31b3,transparent 56%)}
+ .episode.coral img{object-position:53% center;right:-15%}
+}
+@media(min-width:721px) and (max-width:969px){
+ .episode.coral{grid-column:1/-1;min-height:205px}
+ .episode.coral img{width:78%;right:0;object-position:50% 34%}
+ .episode.coral .details{padding:22px 25px}
+ .episode.coral h3{font-size:28px}
+ .episode.coral p{font-size:15px;max-width:18em}
+ .episode.coral h3 br{display:none}
+}
+@media(max-width:720px){
+ .episode.coral p{display:block;font-size:clamp(12px,3.12vw,15px);max-width:15em;margin:-3px 0 12px;text-wrap:pretty}
+ .episode.coral .details{padding-block:clamp(14px,4vw,20px)}
+ .episode.coral img{width:81%;object-position:57% center;right:-13%}
+ .episode.coral:before{background:linear-gradient(90deg,#17112a 15%,#221433 32%,#231538d1 49%,transparent 78%),linear-gradient(0deg,#0b0d3199,transparent 56%)}
+ .episode .cta{min-height:40px}
+ .row{flex-wrap:wrap}
+ .status{white-space:nowrap}
+}
+@media(max-width:400px){.episode.coral p{max-width:13em}.episodeNumber{gap:6px}}
+@media(max-width:370px){.episode.coral p{max-width:12em}.row{gap:6px}.status{font-size:11px}h2#choose{font-size:17px}}

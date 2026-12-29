@@ -20,6 +20,7 @@ export const paths = new Map([
   ['/ai-news-lab/', 'newslab'],
   ['/ai-news-lab/challenge/', 'labmoney'],
   ['/ai-news-lab/detective/', 'labdetective'],
+  ['/ai-news-lab/agent/', 'labagent'],
   ['/arena/', 'arena'],
   ['/briefing/', 'briefing'],
   ['/creator-studio/', 'creator'],
