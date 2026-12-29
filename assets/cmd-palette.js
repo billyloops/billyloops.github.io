@@ -74,7 +74,7 @@ export function initPalette({playEffect,openStats,visibility,openLab,openArchive
         {group:'Explore',label:'Open GPU & Quantization Compute Lab · Tensor Cores & KV-Cache',tone:'signal',mark:'⚡',href:'/compute-lab/'},
         {group:'Explore',label:'Play AI Prompt Telephone · Party Semantic Drift Game',tone:'evolve',mark:'🎉',href:'/party-prompt/'},
         {group:'Explore',label:'Open Fine-Tuning & LoRA Rank Studio · W + B·A Adapters',tone:'llm',mark:'🧊',href:'/lora-studio/'},
-        {group:'Explore',label:'Open Billy Loops AI Universe Showcase · All 24 Games & Labs',tone:'signal',mark:'🌌',href:'/showcase/'},
+        {group:'Explore',label:'Open Billy Loops AI Universe Showcase · All 27 Games & Labs',tone:'signal',mark:'🌌',href:'/showcase/'},
         {group:'Explore',label:'Open Voice & Deepfake Acoustic Forensics Lab · 3-Sec Cloning & Safe-Word Shield',tone:'arm',mark:'🎙️',href:'/voice-lab/'},
         {group:'Explore',label:'Open RLHF & Constitutional AI Alignment Studio · PPO, GRPO & KL Penalty',tone:'evolve',mark:'⚖️',href:'/rlhf-studio/'},
         {group:'Explore',label:'Open AI Economics & Token Energy Lab · Prompt Wh, GPU Breakeven & Jevons',tone:'signal',mark:'⚡',href:'/energy-lab/'},
