@@ -1,3 +1,5 @@
+import { SHOWCASE_ITEMS } from './showcase-items.js';
+import { picks } from './picks.js';
 import { catalog } from './search-catalog.js?v=mission36';
 
 // Only loaded when someone opens search. Neither queries nor matches leave this page.
@@ -88,7 +90,22 @@ export function createSearch(commands=[]) {
     return action ? {...action,...entry,terms:entry.terms+' '+action.label} : entry;
   });
   const byPath = new Map(content.map(item => [item.href,item]));
-  const index = [...content,...commands.filter(c => !byPath.has(c.href))].map(indexItem);
+  const entries = [...content, ...commands.filter(c => !byPath.has(c.href))];
+  const destinations = new Map(entries.filter(c => c.href).map(c => [c.href,c]));
+  const aliases = new Map();
+  for (const {url,title,tags,category} of SHOWCASE_ITEMS) {
+    if (!destinations.has(url)) {
+      entries.push({href:url,label:title,kind:category==='glassbox-labs'?'Lab':'Activity'});
+    }
+    aliases.set(url,[title,...tags].join(' '));
+  }
+  const index = entries.map(item => {
+    const extra = aliases.get(item.href);
+    return indexItem(extra ? {...item,terms:[item.terms,extra].join(' ')} : item);
+  });
+  // Descriptions are a fallback so broad words don't displace precise title matches.
+  const descriptions = Object.entries(picks).map(([href,[label,,description,,tags]]) =>
+    indexItem({href,label,kind:'Activity',terms:description+' '+tags}));
   const dictionary = [...new Set(index.filter(row => row.item.href).flatMap(row => row.words))];
   const initial = [
     ...featured.map(href => ({...byPath.get(href),group:'Start here'})),
@@ -109,6 +126,8 @@ export function createSearch(commands=[]) {
     if (!query.length) return {items:[]};
     const items = rank(query);
     if (items.length) return {items};
+    const described = descriptions.filter(row => score(row,query,query.join(' '))>0);
+    if (described.length) return {items:described.map(row=>row.item)};
     // Only offer typo matches on known destinations. Never fuzzy-match a control or a file command.
     const fixed = query.map(word => dictionary.includes(word) ? word : dictionary.find(t => nearby(word,t)) || word);
     if (fixed.join(' ')===query.join(' ')) return {items:[]};

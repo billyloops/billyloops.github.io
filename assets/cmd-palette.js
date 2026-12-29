@@ -1,4 +1,4 @@
-import { createSearch } from './discovery.js?v=mission36';
+import { createSearch } from './discovery.js?v=dailyfirst1';
 import { LAB_PATHS, MISSION_PATHS } from './routes.js';
 import { copyText } from './clipboard.js';
 import { copyViewLink, downloadLabSnapshot, recordLabClip } from './lab-share.js?v=paired1';
@@ -171,13 +171,36 @@ export function initPalette({playEffect,openStats,visibility,openLab,openArchive
     input.setAttribute('aria-activedescendant',active.id);
     if (scroll) active.scrollIntoView({block:'nearest'});
   }
+  let scope='All';
+  const filters=document.createElement('div');
+  filters.className='df-scopes';
+  filters.setAttribute('role','group');
+  filters.setAttribute('aria-label','Search within');
+  matches.before(filters);
+  const types={
+    All:()=>true,
+    Games:item=>['Game','Activity','Adventure','Mission','Create','Play','Lab'].includes(item.kind) ||
+      /^(?:\/games\/|\/[^/]+-lab\/)/.test(item.href||''),
+    Lessons:item=>['Teach','Lesson','Guide'].includes(item.kind),
+    Files:item=>['PDF','Slides'].includes(item.kind)
+  };
+  for(const name of Object.keys(types)){
+    const button=document.createElement('button');
+    button.type='button';
+    button.textContent=name;
+    button.addEventListener('click',()=>{scope=name;update();input.focus({preventScroll:true});});
+    filters.append(button);
+  }
   function render() {
     const searching=!!input.value.trim();
     const {items,correction}=search(input.value);
-    visible=items;
+    if (!searching) scope='All';
+    filters.hidden=!searching;
+    for(const button of filters.children) button.setAttribute('aria-pressed',String(button.textContent===scope));
+    visible=items.filter(types[scope]);
     suggestions.hidden=searching && visible.length>0;
     matches.classList.toggle('cmd-note',!!correction || !visible.length);
-    matches.textContent=!searching ? '' : !visible.length ? 'No matches found.' :
+    matches.textContent=!searching ? '' : !visible.length ? (items.length?'Try All to include other types.':'No matches found.') :
       correction ? 'Showing results for “'+correction+'”' :
       visible.length+(visible.length===1?' result':' results');
     const fragment=document.createDocumentFragment();

@@ -129,3 +129,11 @@
   #cmdSuggestions button {padding-inline:4px}
   #cmdList .cmd-option {font-size:13px}
 }
+
+#cmdPalette .df-scopes:not([hidden]) {display:flex;gap:4px;margin:5px 8px;flex:none}
+#cmdPalette .df-scopes button {flex:auto;min-width:0;padding:5px 2px;min-height:40px;background:#14223a;color:#ecf3ff;font:600 13px/1.2 Inter,system-ui;cursor:pointer;border:1px solid #384d6b;border-radius:10px}
+#cmdPalette .df-scopes button[aria-pressed=true] {background:#85f4d7;color:#091b28}
+@media(max-height:420px){
+  #cmdPalette .df-scopes button {min-height:32px}
+  #cmdPalette .cmd-head {padding-block:0}
+}
