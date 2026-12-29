@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#050a16" />
+  <title>AI Economics &amp; Token Energy Lab | Prompt Wh, Local GPU Breakeven &amp; Jevons Paradox · Billy Loops</title>
+  <meta
+    name="description"
+    content="Compare AI prompt energy and cooling water against everyday tasks, calculate Cloud API vs. Local GPU breakeven month, and simulate Jevons Paradox as token prices collapse."
+  />
+  <link rel="canonical" href="https://billyloops.com/energy-lab/" />
+  <meta property="og:title" content="AI Economics &amp; Token Energy Lab | Prompt Wh, Local GPU Breakeven &amp; Jevons Paradox · Billy Loops" />
+  <meta
+    property="og:description"
+    content="Compare AI prompt energy and cooling water against everyday tasks, calculate Cloud API vs. Local GPU breakeven month, and simulate Jevons Paradox as token prices collapse."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://billyloops.com/energy-lab/" />
+  <meta property="og:image" content="https://billyloops.com/assets/character/homepage-hero-og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="/assets/loop-icon.svg" />
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./energy-lab.css?v=1" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "AI Economics & Token Energy Lab",
+    "url": "https://billyloops.com/energy-lab/",
+    "description": "Compare AI prompt energy and cooling water against everyday tasks, calculate Cloud API vs. Local GPU breakeven month, and simulate Jevons Paradox as token prices collapse.",
+    "inLanguage": "en",
+    "operatingSystem": "Any",
+    "applicationCategory": "EducationalApplication",
+    "isAccessibleForFree": true
+  }
+  </script>
+  <script type="module" src="/assets/page-view.js?v=1"></script>
+</head>
+<body>
+  <a href="#enMain" class="en-skip">Skip to AI Economics &amp; Token Energy Lab</a>
+
+  <header class="en-topbar">
+    <div class="en-wrap en-topbar-inner">
+      <div class="en-brand-row">
+        <a href="/" class="en-brand" aria-label="Back to Billy Loops Home">
+          <span aria-hidden="true">←</span>
+          <img src="/assets/billy-loops.svg" alt="Billy Loops" width="132" height="24" />
+        </a>
+        <span class="en-pill">Prompt Wh &amp; Water · API vs. Local GPU · Jevons Paradox</span>
+      </div>
+
+      <div class="en-depth-group" role="group" aria-label="Explanation depth">
+        <button type="button" class="en-depth-btn" data-depth="curious" aria-pressed="true">🌱 Everyday</button>
+        <button type="button" class="en-depth-btn" data-depth="power" aria-pressed="false">🛠️ Heavy User</button>
+        <button type="button" class="en-depth-btn" data-depth="builder" aria-pressed="false">⚡ Builder</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="enMain" class="en-wrap en-main">
+    <section class="en-hero">
+      <div>
+        <span class="en-eyebrow">Empirical AI Cost &amp; Sustainability Lab</span>
+        <h1>AI Economics &amp; Token Energy Lab</h1>
+        <p class="en-sub">
+          Ground the hype and doom in real numbers—compare <strong>AI energy &amp; cooling water</strong> against everyday appliances, calculate <strong>Cloud API vs. Local GPU breakeven</strong>, and model <strong>Jevons Paradox</strong>.
+        </p>
+      </div>
+
+      <div class="en-tabs" role="tablist" aria-label="AI Economics Lab Modes">
+        <button id="tab-footprint" type="button" role="tab" class="en-tab" data-mode="footprint" aria-selected="true" tabindex="0">⚡ Prompt Energy &amp; Water</button>
+        <button id="tab-breakeven" type="button" role="tab" class="en-tab" data-mode="breakeven" aria-selected="false" tabindex="-1">💸 API vs. Local GPU</button>
+        <button id="tab-jevons" type="button" role="tab" class="en-tab" data-mode="jevons" aria-selected="false" tabindex="-1">📉 Cost Collapse &amp; Jevons</button>
+      </div>
+    </section>
+
+    <aside class="en-lens-banner" aria-live="polite">
+      <strong id="enLensBadge" class="en-lens-badge"></strong>
+      <p id="enLensBody" class="en-lens-body"></p>
+    </aside>
+
+    <!-- PANEL 1: PROMPT ENERGY & WATER REALITY CHECK -->
+    <section id="panel-footprint" class="en-panel" role="tabpanel" aria-labelledby="tab-footprint">
+      <div class="en-panel-grid">
+        <div class="en-col">
+          <div class="en-card">
+            <div class="en-card-head">
+              <h2>Your Daily AI Footprint vs. Everyday Life</h2>
+              <span id="footprintTierBadge" class="en-badge is-good">🌱 Light</span>
+            </div>
+
+            <div id="workloadChips" class="en-chip-row" role="group" aria-label="Choose AI workload type"></div>
+
+            <div class="en-stat-grid">
+              <div class="en-stat"><span>Daily Energy</span><strong id="statDailyWh">7.5 Wh</strong></div>
+              <div class="en-stat"><span>Cooling Water</span><strong id="statDailyWater">11.3 mL</strong></div>
+              <div class="en-stat"><span>Monthly API Est.</span><strong id="statMonthlyUsd">$0.14</strong></div>
+            </div>
+
+            <div id="benchmarkMeters"></div>
+          </div>
+        </div>
+
+        <div class="en-col">
+          <div class="en-card">
+            <div class="en-card-head">
+              <h3>Tune Your Daily Usage</h3>
+              <button id="exportSpecBtn" type="button" class="en-btn">📸 Export Report PNG</button>
+            </div>
+
+            <div class="en-slider-row">
+              <div class="en-slider-top">
+                <label for="runsSlider">AI Requests Per Day</label>
+                <output id="runsOut" for="runsSlider">25 / day</output>
+              </div>
+              <input id="runsSlider" class="en-range" type="range" min="1" max="200" step="1" value="25" />
+            </div>
+
+            <label class="en-switch-row">
+              <span>⚡ Enable Prompt Caching (Reuse System Context)</span>
+              <input id="cacheSwitch" class="en-switch" type="checkbox" switch checked />
+            </label>
+
+            <div id="equivCallout" class="en-callout is-good" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 2: CLOUD API VS. LOCAL GPU BREAKEVEN -->
+    <section id="panel-breakeven" class="en-panel" role="tabpanel" aria-labelledby="tab-breakeven" hidden="until-found">
+      <div class="en-panel-grid">
+        <div class="en-col">
+          <div class="en-card">
+            <div class="en-card-head">
+              <h2>24-Month Cumulative Cost (Cloud API vs. Local Rig)</h2>
+              <span id="breakevenBadge" class="en-badge is-good">Breakeven: Month 13</span>
+            </div>
+
+            <div class="en-canvas-wrap">
+              <canvas id="breakevenCanvas" class="en-canvas" width="640" height="270" aria-label="24-month cumulative cost comparison chart between Cloud API pay-per-token and buying a local GPU workstation."></canvas>
+            </div>
+
+            <div class="en-stat-grid">
+              <div class="en-stat"><span>24-Mo Cloud API</span><strong id="statApi24">$3,840</strong></div>
+              <div class="en-stat"><span>24-Mo Local Rig</span><strong id="statLocal24">$2,085</strong></div>
+              <div class="en-stat"><span>2-Year Savings</span><strong id="statSavings24">$1,755</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="en-col">
+          <div class="en-card">
+            <div class="en-card-head">
+              <h3>Choose Hardware &amp; API Tier</h3>
+            </div>
+
+            <div id="rigChips" class="en-chip-row" role="group" aria-label="Choose local GPU hardware"></div>
+            <div id="tierChips" class="en-chip-row" role="group" aria-label="Choose cloud API tier"></div>
+
+            <div class="en-slider-row">
+              <div class="en-slider-top">
+                <label for="mtokSlider">Monthly Token Volume (Millions)</label>
+                <output id="mtokOut" for="mtokSlider">40M tokens/mo</output>
+              </div>
+              <input id="mtokSlider" class="en-range" type="range" min="5" max="500" step="5" value="40" />
+            </div>
+
+            <div class="en-slider-row">
+              <div class="en-slider-top">
+                <label for="kwhSlider">Local Electricity Price ($/kWh)</label>
+                <output id="kwhOut" for="kwhSlider">$0.16 / kWh</output>
+              </div>
+              <input id="kwhSlider" class="en-range" type="range" min="0.06" max="0.45" step="0.02" value="0.16" />
+            </div>
+
+            <div id="breakevenNote" class="en-callout" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 3: COST COLLAPSE & JEVONS PARADOX -->
+    <section id="panel-jevons" class="en-panel" role="tabpanel" aria-labelledby="tab-jevons" hidden="until-found">
+      <div class="en-panel-grid">
+        <div class="en-col">
+          <div class="en-card">
+            <div class="en-card-head">
+              <h2>Frontier Inference Price Collapse (2023 → 2026)</h2>
+              <span id="jevonsBadge" class="en-badge is-warn">🔥 Jevons Paradox Active</span>
+            </div>
+
+            <div class="en-canvas-wrap">
+              <canvas id="jevonsCanvas" class="en-canvas" width="640" height="260" aria-label="Historical frontier inference price drop from $30 per million tokens down to $0.18 and Jevons Paradox total compute expansion."></canvas>
+            </div>
+
+            <div class="en-stat-grid">
+              <div class="en-stat"><span>Unit Token Cost</span><strong id="statUnitCost">10.0%</strong></div>
+              <div class="en-stat"><span>Token Volume</span><strong id="statVolMult">22.4×</strong></div>
+              <div class="en-stat"><span>Total Energy</span><strong id="statTotalEnergy">2.24×</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="en-col">
+          <div class="en-card">
+            <div class="en-card-head">
+              <h3>Simulate Efficiency &amp; Demand Elasticity</h3>
+            </div>
+
+            <div class="en-slider-row">
+              <div class="en-slider-top">
+                <label for="gainSlider">Hardware / Model Efficiency Gain (× Cheaper)</label>
+                <output id="gainOut" for="gainSlider">10× cheaper</output>
+              </div>
+              <input id="gainSlider" class="en-range" type="range" min="1" max="100" step="1" value="10" />
+            </div>
+
+            <div class="en-slider-row">
+              <div class="en-slider-top">
+                <label for="elastSlider">Demand Elasticity e (&gt;1.0 = Jevons Paradox!)</label>
+                <output id="elastOut" for="elastSlider">1.35</output>
+              </div>
+              <input id="elastSlider" class="en-range" type="range" min="0.4" max="2.0" step="0.05" value="1.35" />
+            </div>
+
+            <div id="jevonsNarrative" class="en-callout is-warn" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="enToast" class="en-toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="./main.js?v=1"></script>
+</body>
+</html>

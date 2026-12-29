@@ -32,6 +32,7 @@ const otherPages = new Set([
   '/voice-lab/', // Interactive Voice & Deepfake Forensics Lab & local Safe-Word Card; zero-tracking family safety tool.
   '/rlhf-studio/', // Interactive RLHF & Constitutional AI Alignment Studio; pending optional Worker roster update.
   '/games/attention-galaxy/', // Interactive 3D Transformer Self-Attention & RoPE Spiral game; pending optional Worker roster update.
+  '/energy-lab/', // Interactive AI Economics, Token Energy & Local GPU Breakeven calculator.
   '/passport/vega/', // Local design activity. Room choices stay on this device.
   '/passport/lumi/', // Local passport craft. No separate game or artwork tracking.
   '/game-night/weekly/', '/passport/', '/practice/', '/labs/', ...Object.values(LAB_PATHS),
