@@ -36,6 +36,7 @@
   }
   </script>
   <script type="module" src="/assets/page-view.js?v=1"></script>
+  <link rel="stylesheet" href="/assets/lab-comparison.css?v=1" />
 </head>
 <body>
   <a href="#cxMain" class="cx-skip">Skip to Context Window &amp; Memory Palace Lab</a>
@@ -136,10 +137,11 @@
             <label class="cx-switch-row" style="margin-bottom: 10px;">
               <span class="cx-switch-copy">
                 <strong>📌 Pin Critical Facts at Start &amp; End of Prompt</strong>
-                <span>Defeats the Lost-in-the-Middle valley automatically!</span>
+                <span>Try repeating one key detail near both ends.</span>
               </span>
               <input id="pinSwitch" class="cx-switch" type="checkbox" switch />
             </label>
+            <div class="lab-comparison" id="compareResult"></div>
 
             <div class="cx-meter-row" style="margin-bottom: 0;">
               <div class="cx-meter-top"><label for="rotProg">Context Rot Risk</label><span id="rotOut">24%</span></div>
@@ -210,6 +212,6 @@
   </main>
 
   <div id="cxToast" class="cx-toast" role="status" aria-live="polite" hidden></div>
-  <script type="module" src="./main.js?v=1"></script>
+  <script type="module" src="./main.js?v=feel1"></script>
 </body>
 </html>

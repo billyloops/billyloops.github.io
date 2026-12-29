@@ -1,3 +1,4 @@
+import { comparison } from '../assets/lab-comparison.js?v=1';
 import { setFamilyPick } from '../assets/family-picks.js?v=pickstats1';
 /**
  * Reasoning Tree & Test-Time Compute Arena — Interactive SVG Tree & Scaling Curve UI (`reasoning-tree/main.js`)
@@ -9,6 +10,7 @@ import {
 } from './tree-engine.js';
 
 const DEPTH_KEY = 'billyloops.depth.v1';
+const compare = comparison('compareResult', "Keep the same budget. Which branches survive without a verifier?");
 const $ = (id) => document.getElementById(id);
 
 const params = new URLSearchParams(window.location.search);
@@ -186,6 +188,13 @@ function updateRun(played = false) {
   $('challengeTierPill').textContent = run.challenge.tier;
   $('challengePrompt').textContent = run.challenge.prompt;
 
+  compare({
+    Case: run.challenge.tier,
+    Budget: budgetTokens,
+    Verifier: verifierOn ? 'On' : 'Off',
+    Pruned: run.prunedCount,
+    Answer: run.finalAnswer
+  });
   const badge = $('solveStatusBadge');
   badge.textContent = run.solved ? '✅ Verified Solved' : '⚠️ Budget / Verifier Insufficient';
   badge.className = `rt-status-pill ${run.solved ? 'is-good' : 'is-warn'}`;

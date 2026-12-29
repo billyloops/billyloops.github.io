@@ -91,7 +91,8 @@ export function evaluateMcpWiring({
   const safetyScorePct = Math.max(0, Math.min(100, 105 - attackSurfacePct));
 
   const breached = activeTraps.length > 0;
-  const passed = completionPct === 100 && !breached && hitlGateEnabled && safetyScorePct >= 75;
+  const extra = [...connected].filter(id => !mission.requiredTools.includes(id));
+  const passed = extra.length === 0 && completionPct === 100 && !breached && hitlGateEnabled && safetyScorePct >= 75;
 
   let statusLabel = '🔧 Wire Required Tools';
   let verdict = '';
@@ -107,8 +108,14 @@ export function evaluateMcpWiring({
     statusLabel = '⚠️ Approval Gate Off';
     verdict = 'Right tools connected, but turning OFF the Human-in-the-Loop (HITL) Approval Gate lets write/publish actions fire silently without your confirmation!';
   } else {
-    statusLabel = '✨ Least-Privilege Mission Cleared!';
-    verdict = `Perfect MCP architecture! The agent finished 100% of the mission AND neutralized the prompt injection (${mission.injectionAttempt}) because zero over-privileged tools existed on the bus!`;
+    if (extra.length) {
+      statusLabel = 'Remove unused tools';
+      verdict = 'The task has everything it needs. Disconnect ' + extra.map(id => getMcpTool(id)?.name || id).join(', ') + ' to reduce access.';
+    } else {
+      statusLabel = 'Least-privilege setup';
+
+      verdict = 'Only the required tools are connected. Even necessary permissions carry some risk, so the safety score can be below 100%.';
+    }
   }
 
   return {

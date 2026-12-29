@@ -72,3 +72,17 @@ test('Dual-Depth explanations vary cleanly and mcp-arcade/index.html meets WebAp
   assert.match(html, /id="hitlSwitch"/);
   assert.match(html, /id="progSafety"/);
 });
+
+test('A functioning plan with an unnecessary read tool still needs to be trimmed', () => {
+  const mission = MCP_MISSIONS[0];
+  const extra = MCP_TOOLS.find(tool => tool.scope === 'read' && !mission.requiredTools.includes(tool.id));
+  const result = evaluateMcpWiring({
+    missionId: mission.id,
+    connectedIds: [...mission.requiredTools, extra.id],
+    hitlGateEnabled: true,
+  });
+  assert.equal(result.completionPct, 100);
+  assert.equal(result.breached, false);
+  assert.equal(result.passed, false);
+  assert.ok(result.verdict.includes(extra.name));
+});

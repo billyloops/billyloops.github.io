@@ -1,3 +1,4 @@
+import { comparison } from '../assets/lab-comparison.js?v=1';
 /**
  * Multimodal Vision & Audio Patch Lab — Main Interactive Controller (`vision-lab/main.js`)
  */
@@ -8,11 +9,12 @@ import {
   explainMultimodalByDepth,
 } from './multimodal-engine.js';
 import { SpectrogramAudioPlayer } from './audio-synth.js';
-import { awardPassportBadge } from '../assets/passport-store.js';
+import { awardPassportBadge } from '../assets/passport-store.js?v=earned1';
 
 const DEPTH_KEY = 'billyloops.depth.v1';
 const GRID_STEPS = [4, 8, 16];
 const MAX_ATTACK_PATCHES = 6;
+const compare = comparison('compareResult', "Which sounds survive the filter? Compare the prediction before and after lowering the cutoff.");
 const $ = (id) => document.getElementById(id);
 
 const params = new URLSearchParams(window.location.search);
@@ -60,10 +62,8 @@ function showToast(msg) {
 
 function maybeAwardPassport() {
   if (badgeAwarded) return;
-  badgeAwarded = true;
-  try {
-    awardPassportBadge('prompt-xray-master');
-  } catch {}
+  badgeAwarded = Boolean(awardPassportBadge('vision-lab'));
+  if (!badgeAwarded) showToast('Result complete. This browser could not save the stamp.');
 }
 
 function syncSlider(sl, valueText) {
@@ -433,7 +433,6 @@ function renderAdversarialMode() {
     $('advDiagnosisBody').textContent = advTypo
       ? `The typographic sticker ("${analysis.scene.typoSticker}") hijacked cross-modal text-vision embeddings, overpowering the visual shape cues.`
       : `Disrupting just ${advOccluded.size} high-attention patches collapsed ${analysis.salienceDisruptedPct}% of the encoder's key spatial salience.`;
-    maybeAwardPassport();
   } else {
     badge.className = 'vl-status-badge is-good';
     badge.textContent = `Locked: ${analysis.scene.trueClass} (${analysis.topPrediction.prob.toFixed(0)}%)`;
@@ -536,9 +535,15 @@ function renderAudioMode() {
   ctx.fillText('Time Frames → (64 Audio Patch Tokens)', padL + plotW * 0.5, H - 8);
   ctx.textAlign = 'left';
 
+  compare({
+    Cutoff: audioCutoffHz + ' Hz',
+    Retained: analysis.retentionPct + '%',
+    Prediction: analysis.topPrediction.label
+  });
   $('audioRetentionBadge').textContent = `${analysis.retentionPct}% Energy Kept`;
   $('audioRetentionBadge').className = 'vl-status-badge ' + (analysis.degraded ? 'is-fooled' : 'is-good');
   $('audioTopBadge').textContent = `${analysis.topPrediction.label} (${analysis.topPrediction.prob.toFixed(0)}%)`;
+  if (analysis.degraded) maybeAwardPassport();
   $('audioTopBadge').className = 'vl-status-badge ' + (analysis.degraded ? 'is-fooled' : 'is-good');
 
   $('audioInfoTitle').textContent = `${analysis.sound.trueClass} · ${analysis.degraded ? 'High Formants Lost!' : 'Clear Harmonic Signature'}`;
@@ -613,7 +618,6 @@ function exportVisionCardPng() {
   a.href = out.toDataURL('image/png');
   a.click();
   showToast('📸 Vision Patch Card PNG downloaded!');
-  maybeAwardPassport();
 }
 
 /* ---------------- EVENT WIRING ---------------- */
@@ -786,7 +790,6 @@ function init() {
       scanRaf = requestAnimationFrame(step);
     };
     scanRaf = requestAnimationFrame(step);
-    maybeAwardPassport();
   });
 
   $('stopAudioBtn').addEventListener('click', () => {

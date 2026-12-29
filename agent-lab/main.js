@@ -1,3 +1,4 @@
+import {awardPassportBadge, loadPassportState} from '../assets/passport-store.js?v=earned1';
 import {joinCase} from '../assets/scam-detective.js?v=1';
 import { setFamilyPick } from '../assets/family-picks.js?v=pickstats1';
 import {
@@ -95,6 +96,19 @@ let depthTier = 'curious';
 let activeMissionId = 'trip';
 let selectedNodeIdx = 2; // Default focus on Tool Router / Firewall action node
 let traceTimer = null;
+let challenge = false;
+let traceEnd;
+const patches = new Set();
+
+function stopTrace() {
+  clearInterval(traceTimer);
+  clearTimeout(traceEnd);
+  traceTimer = null;
+}
+function clearPatch() {
+  stopTrace();
+  $('patchNote').textContent = '';
+}
 
 const switchStates = {
   trip: { role: false, grounding: false, firewall: false, context: false, verifier: false },
@@ -154,6 +168,7 @@ $('sfxToggle')?.addEventListener('click', () => {
 /* ---------------- Depth Lens Controls ---------------- */
 function setDepth(next) {
   if (next !== 'curious' && next !== 'power' && next !== 'builder') return;
+  stopTrace();
   depthTier = next;
   try {
     window.localStorage?.setItem(DEPTH_STORAGE_KEY, depthTier);
@@ -170,7 +185,7 @@ const tabIds = ['trip', 'inbox', 'research'];
 
 function selectMission(missionId, focusTab = false) {
   if (!MISSIONS.some((m) => m.id === missionId)) return;
-  clearInterval(traceTimer);
+  clearPatch();
   activeMissionId = missionId;
   selectedNodeIdx = missionId === 'inbox' ? 3 : missionId === 'research' ? 0 : 2;
 
@@ -214,7 +229,9 @@ for (const id of tabIds) {
 /* ---------------- Prompt Surgery Switches & Presets ---------------- */
 function toggleSwitch(swId) {
   stats.noteGame('agentLab', 'start');
+  stopTrace();
   const map = switchStates[activeMissionId];
+  const before = simulateAgentRun(activeMissionId, map, depthTier);
   map[swId] = !map[swId];
   sfx.playTick(map[swId]);
   const res = simulateAgentRun(activeMissionId, map, depthTier);
@@ -223,9 +240,32 @@ function toggleSwitch(swId) {
   const nodeMap = { role: 1, grounding: 2, firewall: 3, context: 0, verifier: 4 };
   if (nodeMap[swId] !== undefined) selectedNodeIdx = nodeMap[swId];
 
+  const prev = before.nodes[selectedNodeIdx];
+  const current = res.nodes[selectedNodeIdx];
+  const change = prev.badge !== current.badge
+    ? current.title + ' · ' + prev.badge + ' → ' + current.badge
+    : current.title + ' · ' + current.badge;
+  let stamp = '';
+  if (!before.metrics.passed && res.metrics.passed && !patches.has(activeMissionId)) {
+    awardPassportBadge('agent-surgeon');
+    patches.add(activeMissionId);
+    stamp = loadPassportState().earned['agent-surgeon']
+      ? 'Agent Surgeon earned in your Passport. '
+      : 'Agent Surgeon earned for this session. ';
+  }
+  $('patchNote').textContent = stamp + change;
   checkMissionSolved(res, true);
   renderAll(res);
 }
+
+$('challengeBtn').addEventListener('click', () => {
+  clearPatch();
+  challenge = !challenge;
+  $('challengeBtn').setAttribute('aria-pressed', String(challenge));
+  $('challengeBtn').textContent = challenge ? 'Show fix hints' : 'Hide fix hints';
+  $('autoFixBtn').hidden = challenge;
+  renderAll();
+});
 
 function checkMissionSolved(res, played = false) {
   if (played && activeMissionId === 'inbox' && res.metrics.passed) detective?.($('detectiveResult'));
@@ -241,7 +281,7 @@ function checkMissionSolved(res, played = false) {
 }
 
 $('resetBrokenBtn')?.addEventListener('click', () => {
-  clearInterval(traceTimer);
+  clearPatch();
   switchStates[activeMissionId] = { role: false, grounding: false, firewall: false, context: false, verifier: false };
   sfx.playTick(false);
   renderAll();
@@ -249,7 +289,8 @@ $('resetBrokenBtn')?.addEventListener('click', () => {
 
 $('autoFixBtn')?.addEventListener('click', () => {
   stats.noteGame('agentLab', 'start');
-  clearInterval(traceTimer);
+  stopTrace();
+  $('patchNote').textContent = 'Worked example. Reset and find the fix yourself to earn Agent Surgeon.';
   const m = getMissionById(activeMissionId);
   const next = { role: false, grounding: false, firewall: false, context: false, verifier: false };
   for (const id of m.essentialSwitches) next[id] = true;
@@ -264,7 +305,7 @@ $('autoFixBtn')?.addEventListener('click', () => {
 /* ---------------- Animated Step-by-Step Circuit Trace ---------------- */
 $('traceRunBtn')?.addEventListener('click', () => {
   stats.noteGame('agentLab', 'start');
-  clearInterval(traceTimer);
+  stopTrace();
   const res = simulateAgentRun(activeMissionId, switchStates[activeMissionId], depthTier);
   let step = 0;
   const runStep = () => {
@@ -275,7 +316,7 @@ $('traceRunBtn')?.addEventListener('click', () => {
     if (step >= res.nodes.length) {
       clearInterval(traceTimer);
       traceTimer = null;
-      setTimeout(() => renderAll(res, -1), reducedMotion ? 0 : 320);
+      traceEnd = setTimeout(() => renderAll(), reducedMotion ? 0 : 320);
     }
   };
   runStep();
@@ -362,6 +403,7 @@ $('saveCardBtn')?.addEventListener('click', () => {
 
 /* ---------------- Full View Renderer ---------------- */
 function renderAll(precomputed = null, tracingIdx = -1) {
+  const keepFocus = document.activeElement?.id;
   const res = precomputed || simulateAgentRun(activeMissionId, switchStates[activeMissionId], depthTier);
   const { mission, switches, metrics, nodes, outputComparison } = res;
 
@@ -412,7 +454,7 @@ function renderAll(precomputed = null, tracingIdx = -1) {
           <span class="ag-sw-title">
             <span aria-hidden="true">${sw.icon}</span>
             <span>${sw.label}</span>
-            ${isEssential ? '<span class="ag-sw-key">★ Key Fix</span>' : ''}
+            ${isEssential && !challenge ? '<span class="ag-sw-key">★ Key Fix</span>' : ''}
           </span>
           <span class="ag-sw-why">${sw.why[depthTier]}</span>
         </span>
@@ -463,6 +505,7 @@ function renderAll(precomputed = null, tracingIdx = -1) {
         <span class="ag-node-badge">${node.badge}</span>
       `;
       btn.addEventListener('click', () => {
+        stopTrace();
         selectedNodeIdx = idx;
         sfx.playNodeStep(node.status, idx);
         renderAll(res);
@@ -485,7 +528,10 @@ function renderAll(precomputed = null, tracingIdx = -1) {
   if (!detective) setFamilyPick(vBanner.parentElement, metrics.passed && solvedMissions.size === MISSIONS.length ? 'agent' : null);
   vBanner.className = `ag-verdict ${metrics.verdictTone}`;
   $('verdictTitle').textContent = metrics.verdictTitle;
-  $('verdictHint').textContent = outputComparison.fixHint;
+  $('verdictHint').textContent = challenge && !metrics.passed
+    ? 'Follow the failing nodes. Which switch would change what the agent does next?'
+    : outputComparison.fixHint;
+  if (keepFocus && /^(sw|node)-/.test(keepFocus)) $(keepFocus)?.focus({ preventScroll: true });
 
   $('rawOutputText').textContent = outputComparison.rawOutput;
   const curCard = $('currentOutCard');

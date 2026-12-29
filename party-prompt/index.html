@@ -21,7 +21,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="/assets/loop-icon.svg" />
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="./party-prompt.css?v=1" />
+  <link rel="stylesheet" href="./party-prompt.css?v=feel1" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -97,8 +97,9 @@
             <div id="personaSlotGrid" class="pp-persona-slots"></div>
 
             <div class="pp-actions">
-              <button id="runChainBtn" type="button" class="pp-btn primary">▶ Run 4-Hop Telephone Chain</button>
-              <button id="exportStripBtn" type="button" class="pp-btn">📸 Export Drift Strip PNG</button>
+              <button id="runChainBtn" type="button" class="pp-btn primary">Reveal first hop →</button>
+              <button id="allHopsBtn" type="button" class="pp-btn">Show all four</button>
+              <button disabled id="exportStripBtn" type="button" class="pp-btn">📸 Export Drift Strip PNG</button>
             </div>
           </div>
         </div>
@@ -106,17 +107,19 @@
         <div class="pp-col">
           <div class="pp-card">
             <div class="pp-card-head">
-              <h2>2. Live 4-Hop Semantic Mutation</h2>
-              <span id="driftBadge" class="pp-badge is-wild">Semantic Drift: 0%</span>
+              <h2>2. Pass it along</h2>
+              <span id="driftBadge" class="pp-badge is-wild">0 of 4 hops</span>
             </div>
 
             <div class="pp-prog-head">
-              <label for="driftProgress">Cumulative Semantic Drift</label>
-              <output id="driftOut" for="driftProgress">0% drifted</output>
+              <label for="driftProgress">Estimated wording change</label>
+              <output id="driftOut" for="driftProgress">Waiting for a message</output>
             </div>
             <progress id="driftProgress" class="pp-progress" max="100" value="0"></progress>
 
+            <p class="pp-hop-bias" id="chainCue" role="status">What detail will survive all four rewrites? Read each one aloud, or reveal them all.</p>
             <div id="hopList" class="pp-hop-list" aria-live="polite"></div>
+            <button type="button" id="nextHopBtn" class="pp-btn primary" hidden>Next hop →</button>
           </div>
         </div>
       </div>
@@ -137,6 +140,7 @@
 
             <p class="pp-label">Which normal everyday sentence started this chain?</p>
             <div id="partyChoiceList" class="pp-choice-list"></div>
+            <p id="partyResult" class="pp-hop-text" role="status" tabindex="-1"></p>
 
             <div class="pp-actions">
               <button id="nextRoundBtn" type="button" class="pp-btn primary">⏭ Next Party Round</button>
@@ -166,6 +170,6 @@
   </footer>
 
   <div id="ppToast" class="pp-toast" role="status" aria-live="polite" hidden></div>
-  <script type="module" src="./main.js?v=1"></script>
+  <script type="module" src="./main.js?v=feel1"></script>
 </body>
 </html>
