@@ -494,6 +494,10 @@ export function initEverydayLoop({ stats, motionAllowed, toggleSfx, sfxOn, ping,
 
   const heroSection = by('top-anchor');
   let heroInView = true;
+  const portrait = by('heroBillyStage');
+  const compactScreen = window.matchMedia('(max-width: 760px)');
+  let portraitVisible = !('IntersectionObserver' in window);
+  let motionRequested = false;
   let billyUnlocked = false;
   let ambientUnlocked = false;
 
@@ -531,8 +535,8 @@ export function initEverydayLoop({ stats, motionAllowed, toggleSfx, sfxOn, ping,
       motionToggleBtn.setAttribute('aria-pressed', String(!motionAllowed()));
       motionToggleBtn.title = motionAllowed() ? 'Pause ambient hero motion' : 'Resume ambient hero motion';
     }
-    syncLoopingVideo(heroBillyVideo, canRun && !navigator.connection?.saveData, billyUnlocked);
-    syncLoopingVideo(heroVideo, canRun && !isConstrainedNetwork(), ambientUnlocked);
+    syncLoopingVideo(heroBillyVideo, canRun && portraitVisible && !isConstrainedNetwork(), billyUnlocked);
+    syncLoopingVideo(heroVideo, canRun && (!compactScreen.matches || motionRequested) && !isConstrainedNetwork(), ambientUnlocked);
   }
 
   [heroVideo, heroBillyVideo].forEach((videoEl) => {
@@ -541,7 +545,8 @@ export function initEverydayLoop({ stats, motionAllowed, toggleSfx, sfxOn, ping,
       !document.hidden &&
       heroInView &&
       !navigator.connection?.saveData &&
-      (videoEl !== heroVideo || !isConstrainedNetwork());
+      !isConstrainedNetwork() &&
+      (videoEl === heroVideo ? (!compactScreen.matches || motionRequested) : portraitVisible);
     videoEl?.addEventListener('loadeddata', () => {
       if (canPlayEl() && videoEl.paused) {
         videoEl.play().then(() => {
@@ -574,6 +579,18 @@ export function initEverydayLoop({ stats, motionAllowed, toggleSfx, sfxOn, ping,
       { rootMargin: '200px 0px' }
     ).observe(heroSection);
   }
+
+  if (portrait && 'IntersectionObserver' in window) {
+    new IntersectionObserver(entries => {
+      portraitVisible = entries.at(-1).isIntersecting;
+      syncHeroVideo();
+    }).observe(portrait);
+  }
+  compactScreen.addEventListener?.('change', syncHeroVideo);
+  prefsMotion?.addEventListener('change', () => {
+    motionRequested = motionAllowed();
+    syncHeroVideo();
+  });
 
   if (motionToggleBtn && prefsMotion) {
     motionToggleBtn.addEventListener('click', () => {

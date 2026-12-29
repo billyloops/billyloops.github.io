@@ -58,9 +58,9 @@
     <link rel="icon" type="image/svg+xml" href="assets/loop-icon.svg" />
     <meta name="theme-color" content="#0b0d12" />
     <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="modulepreload" href="assets/main.js?v=mission36" />
+    <link rel="modulepreload" href="assets/main.js?v=dailyfirst1" />
     <link rel="modulepreload" href="assets/studio.js?v=perf1" />
-    <link rel="modulepreload" href="assets/everyday-loop.js?v=pickstats1" />
+    <link rel="modulepreload" href="assets/everyday-loop.js?v=dailyfirst1" />
     <link rel="modulepreload" href="assets/rounds.js?v=calendar1" />
     <link rel="modulepreload" href="assets/missions.js?v=pickstats1" />
     <link rel="modulepreload" href="assets/score.js?v=wave2" />
@@ -81,7 +81,7 @@
       <link rel="stylesheet" href="assets/panel-finish.css" />
     </noscript>
     <link rel="stylesheet" href="assets/everyday-loop.css?v=mission36" />
-    <link rel="stylesheet" href="assets/echo-tide.css?v=ux2" />
+    <link rel="stylesheet" href="assets/echo-tide.css?v=ux2" media="print" onload="this.media='all'" />
     <link rel="stylesheet" href="assets/trust-trail.css?v=1" media="print" onload="this.media='all'" />
     <link rel="stylesheet" href="assets/scorecard.css?v=1" media="print" onload="this.media='all'" />
     <script type="module" src="/assets/page-view.js?v=1"></script>
@@ -90,8 +90,9 @@
     <link rel="stylesheet" href="/ai-news-lab/feature.css?v=1" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="/ai-news-lab/feature.css?v=1" /></noscript>
     <script type="module" src="assets/news-lab-feature.js?v=newslab1"></script>
-  </head>
-  <body class="el-rebrand">
+    <link rel="stylesheet" href="/assets/daily-first.css?v=1">
+</head>
+  <body class="el-rebrand df-home">
     <svg aria-hidden="true" width="0" height="0" style="position: absolute">
       <symbol id="experimentIcon" viewBox="0 0 24 24">
         <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
@@ -139,7 +140,8 @@
 
         <nav class="el-nav-links" aria-label="Primary sections">
           <a href="#top-anchor">Today</a>
-          <a href="#featured-game">Games</a>
+          <a href="/games/">Games</a>
+          <a href="/briefing/">AI news</a><a href="/teachers/">Teachers</a><a href="/parents/">Families</a>
           <a href="#trust-trail">AI Trail</a>
           <a href="#selector-dock">Daily Dock</a>
           <a href="#frontier-models">Models</a>
@@ -149,7 +151,7 @@
         </nav>
 
         <div class="el-nav-controls">
-          <a class="games-jump" href="#featured-game">Games</a>
+          <a class="games-jump" href="/games/">Games</a><a class="df-teachers" href="/teachers/">Teachers</a>
           <button
             id="motionToggleBtn"
             type="button"
@@ -248,6 +250,7 @@
         </div>
 
         <div class="el-hero-grid">
+          <p id="df-fallback" hidden>Challenge still loading? <a href="/practice/">Try practice</a> or <a href="/games/">browse games</a>.</p>
           <!-- TODAY'S 60-SECOND CHALLENGE -->
           <div id="daily-challenge" class="el-card el-neon-ring el-game">
             <div class="el-challenge-head" id="real-or-ai">
@@ -256,8 +259,9 @@
                   <span class="el-challenge-kicker" id="roundLabel">Daily challenge<span class="round-duration"> · 1 min</span></span>
                   <button id="dailyStats" class="el-streak-pill" type="button" aria-haspopup="dialog" title="View your week, play stats and privacy">
                     <span id="streakPill">🔥 Streak: 0</span>
-                    <span class="el-stats-label">Stats</span>
+                    <span class="el-stats-label">My day</span>
                   </button>
+
                 </div>
                 <h1 id="heroTitle" class="daily-title" tabindex="-1">Can you spot the fake?</h1>
                 <div class="round-guide">
@@ -280,7 +284,7 @@
                   Real or AI?
                 </button>
                 <button id="modeHallucinationBtn" type="button" class="el-mode-btn" aria-pressed="false">
-                  Hallucination Hunter
+                  False claim
                 </button>
               </div>
             </div>
@@ -370,6 +374,7 @@
                 <button type="button" id="forgetFollow" class="round-jump">Clear follow-ups</button>
               </div>
             </section>
+            <div class="df-progress"></div>
             <nav class="round-links" aria-label="After the challenge">
               <a href="#news-lab" class="nl-jump">AI News Lab</a>
               <a href="#audioCard">Listen</a>
@@ -383,6 +388,13 @@
             </nav>
           </div>
 
+          <section id="df-more" aria-labelledby="df-next"><div class="df-heading"><h2 id="df-next">More ways to play</h2><a href="/games/">All games →</a></div>
+            <div class="df-picks"><a href="/play-the-news/" class="df-pick"><img src="/ai-news-lab/art/newsroom.webp" width="400" height="240" loading="lazy" alt=""><strong>Play the News</strong><span>Make two calls about the latest AI story.</span></a>
+<a href="/games/neural-racing/" class="df-pick"><img src="/games/neural-racing/hero.webp" width="400" height="240" loading="lazy" alt=""><strong>Neural Racing</strong><span>Predict how an AI driver handles a new track.</span></a>
+<a href="/ai-news-lab/challenge/" class="df-pick"><img src="/ai-news-lab/art/ep1.webp" width="400" height="240" loading="lazy" alt=""><strong>The $20 AI Challenge</strong><span>Give a shopping bot a budget for movie night.</span></a>
+<a href="/game-night/weekly/" class="df-pick"><img src="/assets/family-game-night-v1.webp" width="400" height="240" loading="lazy" alt=""><strong>Family Game Night</strong><span>Share a screen and vote in secret across three rounds.</span></a></div>
+            <div class="df-shortcuts"><a href="/family/mission/">Weekly mission</a><a href="/practice/">Practice</a><a href="/showcase/">AI Universe</a><a href="#audioCard">Listen to the briefing</a><a href="/passport/">My passport</a></div>
+          </section>
           <section id="featured-game" aria-labelledby="featured-title">
             <div class="games-heading">
               <h2 id="featured-title">Featured challenges</h2>
@@ -1867,9 +1879,9 @@
           style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:16px 18px;margin:14px 0;border-radius:18px;border:1px solid rgba(52,245,197,0.55);background:linear-gradient(110deg,rgba(14,42,68,0.94),rgba(32,18,58,0.94));color:#f8fafc;text-decoration:none"
         >
           <span style="display:grid;gap:4px;max-width:66ch">
-            <span style="font-size:11px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#34f5c5">★ Complete 20-Sprint Showcase · 18 Flagship AI Experiences</span>
-            <strong style="font-size:1.15rem">Explore the Full Billy Loops AI Universe</strong>
-            <span style="font-size:13.5px;color:#cbd5e1">Browse all 6 native 3D AI games, 7 Glass-Box labs, party mode, blind frontier arena &amp; daily reels—with Guided Learning Tracks, instant search, and Surprise Me launcher.</span>
+            <span style="font-size:11px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#34f5c5">★ Guided learning map</span>
+            <strong style="font-size:1.15rem">Explore the Billy Loops AI Universe</strong>
+            <span style="font-size:13.5px;color:#cbd5e1">Follow a learning track, search for a game or lab, or choose Surprise Me to try something new.</span>
           </span>
           <span class="el-btn el-btn-cyan" style="pointer-events:none">Open AI Universe Map →</span>
         </a>
@@ -2047,7 +2059,7 @@
         <h2 id="prefTitle">Menu &amp; settings</h2>
         <button class="x" aria-label="Close settings" data-dismiss>×</button>
       </div>
-      <div class="navbox">
+      <div class="navbox"><button type="button" id="df-support">Support Billy Loops</button><a href="/briefing/">AI news</a><a href="/teachers/">Teachers</a><a href="/parents/">Families</a><a href="/games/">All games</a><a href="/showcase/">AI Universe</a><a href="/practice/">Practice</a><a href="/passport/">Passport</a><a href="#audioCard">Listen</a>
         <a href="#top-anchor">Today</a><a href="#trust-trail">AI Trail</a>
           <a href="#selector-dock">Daily Dock</a><a href="#frontier-models">Models</a><a href="#rsi-telemetry">Singularity</a><a href="#labs">Arcade</a><a href="#playbooks">Playbooks</a><a href="#pulse">AI Pulse</a><button id="prefSignal">Current Signal</button><button id="prefBounce">Hidden bounce</button><button id="prefBook">My notebook</button><button id="prefStats">Play stats &amp; privacy</button><button id="prefSearch">Search Billy Loops</button>
       </div>
@@ -2762,6 +2774,7 @@
       <p id="bot-description" class="skip">Billy keeps collecting the same coin. Even when the flag is worth 100 points, Billy scores 24 points without reaching it. Can you change the rule?</p>
       <a class="bot-play" href="games/loophole-bot/#featured"><svg width="18" height="18" aria-hidden="true"><use href="#play"/></svg>Play Loophole Bot</a>
     </dialog>
-    <script type="module" src="assets/main.js?v=mission36"></script>
+    <script type="module" src="assets/main.js?v=dailyfirst1"></script>
+    <script src="/assets/daily-first.js" defer></script>
   </body>
 </html>
