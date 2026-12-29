@@ -1,7 +1,8 @@
+import {renderPicks} from './picks.js';
 import {summary} from './metrics.js';
-import {checkPublishedGames} from '../../assets/game-coverage.js?v=games32';
-import {games, labs, series, compare, validGames, gamesCSV, gameFlow} from './games.js?v=games32';
-import {validInsights,widths,formats,unfinished,screenComparison,clicks,materials,recentReturns,funnel,rankGuides} from './insights.js?v=games32';
+import {checkPublishedGames} from '../../assets/game-coverage.js?v=pickstats1';
+import {games, labs, series, compare, validGames, gamesCSV, gameFlow} from './games.js?v=pickstats1';
+import {validInsights,widths,formats,unfinished,screenComparison,clicks,materials,recentReturns,funnel,rankGuides} from './insights.js?v=pickstats1';
 
 const endpoint = 'https://billyloops-counts.billy-loops.workers.dev/games-report';
 const by = id => document.getElementById(id);
@@ -260,6 +261,7 @@ function render() {
   renderFlow(rows, game);
   comparison(rows, all);
   insights(game);
+  renderPicks(by('picks'), all ? rows : null, width(), {node,number,pct,short,download});
   const first = days.at(-1).day, last = days[0].day;
   by('range').textContent = (first === last ? short(last) : short(first)+' – '+short(last)) +
     ', '+last.slice(0,4)+' · UTC · '+formats[width()]+' · Opted-in game stats';
@@ -326,7 +328,7 @@ function lock(message='') {
   by('key').value = '';
   by('report').hidden = by('lock').hidden = true;
   by('gate').hidden = false;
-  for (const id of ['stages','flowNote','additional','insights','cards','rows','status','chart','note','range','ranking','external','labRows','heading']) by(id).replaceChildren();
+  for (const id of ['stages','flowNote','additional','insights','picks','cards','rows','status','chart','note','range','ranking','external','labRows','heading']) by(id).replaceChildren();
   by('game').value = by('width').value = 'all';
   by('order').value = 'plays';
   by('error').textContent = message;
@@ -371,6 +373,7 @@ async function load(candidate) {
     render();
     void showCoverage(data);
     by('heading').focus();
+    if (location.hash === '#picks' && !by('picks').hidden) by('picks').scrollIntoView();
   } catch {
     if (request === controller) lock('Could not load the report. Check your connection and sign in again.');
   } finally {
@@ -405,13 +408,16 @@ by('order').onchange = () => {
 by('game').onchange = () => chooseGame(by('game').value);
 by('downloadAll').onclick = by('export').onclick = () => {
   const days = period(), game = by('game').value;
-  const url = URL.createObjectURL(new Blob([gamesCSV(days,game)],{type:'text/csv;charset=utf-8'}));
+  download(gamesCSV(days,game),game,days.at(-1).day,days[0].day);
+};
+function download(csv, game, since, through) {
+  const url = URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
   const a = document.createElement('a');
-  a.download = 'billyloops-'+game+'-'+width()+'-'+days.at(-1).day+'-to-'+days[0].day+'.csv';
+  a.download = 'billyloops-'+game+'-'+width()+'-'+since+'-to-'+through+'.csv';
   a.href = url;
   a.click();
   setTimeout(()=>URL.revokeObjectURL(url),1000);
-};
+}
 new ResizeObserver(()=>{ if (report) chart(selection()); }).observe(by('chart'));
 for (const event of ['pointerdown','keydown','wheel','touchstart']) {
   document.addEventListener(event,activity,{passive:true});

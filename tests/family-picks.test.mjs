@@ -64,6 +64,25 @@ catch (error) {
   if (error.code !== 'MODULE_NOT_FOUND' || process.env.REQUIRE_LAYOUT_BROWSER) throw error;
 }
 
+// All requests either use local fixtures, return an empty response or abort.
+// The production origin exercises consent checks without contacting the site.
+const endpoint = 'https://billyloops-counts.billy-loops.workers.dev/event';
+async function localSite(page, site, events) {
+  await page.route('**/*', route => {
+    const request = route.request(), url = new URL(request.url());
+    if (request.url() === endpoint && request.method() === 'POST') {
+      if (request.postData()?.includes('/pick/')) events.push(request.postData());
+      return route.fulfill({status:204, headers:{'Access-Control-Allow-Origin':site}});
+    }
+    const file = resolve('.' + url.pathname + (url.pathname.endsWith('/') ? 'index.html' : ''));
+    if (url.origin === site && request.method() === 'GET' && file.startsWith(process.cwd() + sep)
+        && /\.(html|js|css|webp|woff2|json|svg)$/.test(file) && !file.endsWith('page-view.js')) {
+      return route.fulfill({ path: file });
+    }
+    return route.abort();
+  });
+}
+
 test('a pick follows the result, survives evidence feedback and clears on replay', {
   skip: !chromium && 'Install Playwright to run the interaction check',
   timeout: 45000,
@@ -73,15 +92,7 @@ test('a pick follows the result, survives evidence feedback and clears on replay
     const page = await browser.newPage({ viewport: { width: 320, height: 720 }, reducedMotion: 'reduce' });
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
-    await page.route('**/*', route => {
-      const request = route.request(), url = new URL(request.url());
-      const file = resolve('.' + url.pathname + (url.pathname.endsWith('/') ? 'index.html' : ''));
-      if (url.origin === origin && request.method() === 'GET' && file.startsWith(process.cwd() + sep)
-          && /\.(html|js|css|webp|woff2|json|svg)$/.test(file) && !file.endsWith('page-view.js')) {
-        return route.fulfill({ path: file });
-      }
-      return route.abort();
-    });
+    await localSite(page, origin, []);
     await page.goto(origin + '/real-or-ai/');
     const card = page.locator('.family-pick:visible');
     await page.locator('#dailyHost').waitFor();
@@ -109,6 +120,41 @@ test('a pick follows the result, survives evidence feedback and clears on replay
     await card.press('Enter');
     await page.locator('#tab-inbox[aria-selected="true"]').waitFor();
     assert.deepEqual(errors, []);
+  } finally {
+    await browser.close();
+  }
+});
+
+test('opted-in keyboard navigation links a real result to intentional play and completion', {
+  skip: !chromium && 'Install Playwright to run the interaction check',
+  timeout: 45000,
+}, async () => {
+  const browser = await chromium.launch({ channel: process.env.LAYOUT_CHANNEL || undefined });
+  try {
+    const site = 'https://billyloops.com', events = [];
+    const page = await browser.newPage({viewport:{width:390,height:760}, reducedMotion:'reduce', serviceWorkers:'block'});
+    await localSite(page,site,events);
+    await page.addInitScript(value=>localStorage.setItem('billyloops.activity.preference.v1',value),endpoint);
+    await page.goto(site+'/spot-the-scam/');
+    for (const n of [0,1,2]) await page.locator('[data-scam="'+n+'"]').click();
+    assert.deepEqual(events,[]);
+    await page.locator('#parcelCheck [data-safe]').click();
+    const card = page.locator('.family-pick:visible');
+    await card.scrollIntoViewIfNeeded();
+    await card.press('Enter');
+    await page.locator('#tab-inbox[aria-selected="true"]').waitFor();
+    const steps = () => events.filter(s=>s.includes('/scam/')).map(s=>s.split('/').at(-1));
+    assert.equal(page.url(),site+'/agent-lab/?mission=inbox');
+    assert.deepEqual(steps(),['shown','clicked']);
+    await page.setViewportSize({width:1100,height:800});
+    const done = page.waitForRequest(r=>r.url()===endpoint && r.postData()==='compact/pick/scam/completed');
+    for (const i of [0,1,2]) {
+      await page.locator('#missionTabs [role=tab]').nth(i).click();
+      await page.locator('#autoFixBtn').click();
+    }
+    await done;
+    assert.deepEqual(steps(),['shown','clicked','started','completed']);
+    assert.equal(await page.evaluate(()=>sessionStorage.getItem('billyloops.pick.v1')),null);
   } finally {
     await browser.close();
   }

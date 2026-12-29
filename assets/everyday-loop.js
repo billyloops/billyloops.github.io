@@ -1,4 +1,4 @@
-import { setFamilyPick } from './family-picks.js?v=1';
+import { setFamilyPick } from './family-picks.js?v=pickstats1';
 import { initFamilyBadges } from './family-badges.js?v=1';
 import { FOLLOW_KEY, followUps, followUpCase, skillFor } from './follow-ups.js?v=calendar1';
 import { findRound, roundKey, roundPath, createEvidenceCheck, showEvidence, roundQuestion, roundExplanation, revealDistance } from './rounds.js?v=calendar1';
@@ -2311,7 +2311,7 @@ export function initChallenge({ stats, motionAllowed, ping, notify, setBillyPose
       bringIntoView(feedback, false, evidence);
     });
     badges?.offer(evidence);
-    setFamilyPick(photo ? realOrAiActions : hallActionsEl, game, host?.name);
+    setFamilyPick(photo ? realOrAiActions : hallActionsEl, game, host?.name, dailyMode && !practice);
     bumpStreak();
     showNextRound();
     updateQuestion();

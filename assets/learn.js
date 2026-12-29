@@ -1,5 +1,5 @@
-import { initEngagement } from './engagement.js?v=views1';
-import { initChallenge, initScam, pickDailyChallenges } from './everyday-loop.js?v=picks1';
+import { initEngagement } from './engagement.js?v=pickstats1';
+import { initChallenge, initScam, pickDailyChallenges } from './everyday-loop.js?v=pickstats1';
 import { roundPath } from './rounds.js?v=calendar1';
 import { publicSource } from './signal-archive.js';
 import { copyWithFeedback, matchStoryLab, wireDepthTabs } from './three-depth.js';
