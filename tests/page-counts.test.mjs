@@ -47,7 +47,7 @@ test('opt-out, explicit local stats, privacy signals, inaccessible storage and p
   }
 });
 test('one include and privacy link per eligible document, excludes sensitive surfaces',()=>{
-  assert.equal(paths.size,53);
+  assert.equal(paths.size,55);
   for(const path of paths.keys()){
     const html=read(path+'index.html');
     assert.equal(html.split('/assets/page-view.js').length,2,path);
