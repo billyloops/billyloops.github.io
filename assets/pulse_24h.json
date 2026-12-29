@@ -1,39 +1,12 @@
 {
-  "updated_at": "2026-12-29T22:24:45Z",
-  "last_checked_at": "2026-12-29T22:24:45Z",
-  "next_scan_at": "2026-12-29T23:00:00Z",
+  "updated_at": "2026-12-29T23:23:52Z",
+  "last_checked_at": "2026-12-29T23:23:52Z",
+  "next_scan_at": "2026-12-30T00:00:00Z",
   "distinct_domains": 1,
-  "edition_theme": "Today's scan covers new open-source developer tools for music separation, AI routing, firewalls, and chat archiving.",
+  "edition_theme": "Open source tools emerge to secure, route, and archive AI workflows.",
   "stories": [
     {
       "rank": 1,
-      "headline": "Run rust music separation app locally",
-      "what_happened": "A sound engineer released Spillover, a cross-platform Rust rewrite of Stem Fission for portable music source separation.",
-      "why_it_matters": "Local audio splitting becomes viable across diverse hardware, ranging from high-end GPUs to standard consumer laptops.",
-      "category": "AI Tools",
-      "impact_score": 68,
-      "lab_prompt": "Process a three minute audio track using a local Rust inference engine configured to run on",
-      "accent": "emerald",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51105296",
-      "published_at": "2026-12-29T15:43:17Z",
-      "age_hours": 6.6911,
-      "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "A sound engineer released Spillover, a cross-platform Rust rewrite of Stem Fission for portable music source separation.",
-        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
-      },
-      "depth_notes": {
-        "curious": "Local audio splitting becomes viable across diverse hardware, ranging from high-end GPUs to standard consumer laptops.",
-        "power": "Local audio splitting becomes viable across diverse hardware, ranging from high-end GPUs to standard consumer laptops. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "A sound engineer released Spillover, a cross-platform Rust rewrite of Stem Fission for portable music source separation. [Builder Project] Test prompt: Process a three minute audio track using a local Rust inference engine configured to run on."
-      },
-      "cover_image": "assets/pulse-thumbs/8eceb6222ca5-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
-      "rank": 2,
       "headline": "Deploy open-source AI gateway for coding agents",
       "what_happened": "Developers open-sourced Ixway, an Elixir-based AI gateway designed for visibility, governance, and cost control across teams.",
       "why_it_matters": "Watch for adoption of alternative gateway backends built to utilize idle local compute alongside commercial APIs.",
@@ -45,7 +18,7 @@
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51108296",
       "published_at": "2026-12-29T19:07:27Z",
-      "age_hours": 3.2883,
+      "age_hours": 4.2736,
       "zero_hype": {
         "evidence_tag": "Builder Project",
         "shipped": "Developers open-sourced Ixway, an Elixir-based AI gateway designed for visibility, governance, and cost control across teams.",
@@ -68,34 +41,7 @@
       "cover_kind": "editorial"
     },
     {
-      "rank": 3,
-      "headline": "Block agent loops with open-source firewalls",
-      "what_happened": "A developer published AegisAgent, an open-source firewall designed specifically for AI agents with a loop breaker running in under five milliseconds.",
-      "why_it_matters": "Watch for sub-millisecond loop breakers becoming a standard safety layer for autonomous agent execution loops.",
-      "category": "AI Tools",
-      "impact_score": 70,
-      "lab_prompt": "Implement a fast firewall loop breaker in an agent framework to intercept and halt runaway executions by",
-      "accent": "emerald",
-      "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51109812",
-      "published_at": "2026-12-29T20:54:42Z",
-      "age_hours": 1.5008,
-      "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "A developer published AegisAgent, an open-source firewall designed specifically for AI agents with a loop breaker running in under five milliseconds.",
-        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
-      },
-      "depth_notes": {
-        "curious": "Watch for sub-millisecond loop breakers becoming a standard safety layer for autonomous agent execution loops.",
-        "power": "Watch for sub-millisecond loop breakers becoming a standard safety layer for autonomous agent execution loops. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "A developer published AegisAgent, an open-source firewall designed specifically for AI agents with a loop breaker running in under five milliseconds. [Builder Project] Test prompt: Implement a fast firewall loop breaker in an agent framework to intercept and halt runaway executions by."
-      },
-      "cover_image": "assets/pulse-thumbs/c1621a2f82c7-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
-      "rank": 4,
+      "rank": 2,
       "headline": "Self-host searchable archive for ai chats",
       "what_happened": "A creator built a self-hosted tool supporting major LLM data exports to centralize and search past conversations locally.",
       "why_it_matters": "Improves data portability and privacy by letting users keep searchable conversation logs on trusted local servers.",
@@ -107,7 +53,7 @@
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51108949",
       "published_at": "2026-12-29T19:53:18Z",
-      "age_hours": 2.5241,
+      "age_hours": 3.5094,
       "zero_hype": {
         "evidence_tag": "Builder Project",
         "shipped": "A creator built a self-hosted tool supporting major LLM data exports to centralize and search past conversations locally.",
@@ -133,6 +79,68 @@
       "cover_kind": "editorial"
     },
     {
+      "rank": 3,
+      "headline": "Block agent loops with open-source firewalls",
+      "what_happened": "A developer published AegisAgent, an open-source firewall designed specifically for AI agents with a loop breaker running in under five milliseconds.",
+      "why_it_matters": "Watch for sub-millisecond loop breakers becoming a standard safety layer for autonomous agent execution loops.",
+      "category": "AI Tools",
+      "impact_score": 70,
+      "lab_prompt": "Implement a fast firewall loop breaker in an agent framework to intercept and halt runaway executions by",
+      "accent": "emerald",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51109812",
+      "published_at": "2026-12-29T20:54:42Z",
+      "age_hours": 2.4861,
+      "zero_hype": {
+        "evidence_tag": "Builder Project",
+        "shipped": "A developer published AegisAgent, an open-source firewall designed specifically for AI agents with a loop breaker running in under five milliseconds.",
+        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+      },
+      "depth_notes": {
+        "curious": "Watch for sub-millisecond loop breakers becoming a standard safety layer for autonomous agent execution loops.",
+        "power": "Watch for sub-millisecond loop breakers becoming a standard safety layer for autonomous agent execution loops. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "A developer published AegisAgent, an open-source firewall designed specifically for AI agents with a loop breaker running in under five milliseconds. [Builder Project] Test prompt: Implement a fast firewall loop breaker in an agent framework to intercept and halt runaway executions by."
+      },
+      "cover_image": "assets/pulse-thumbs/c1621a2f82c7-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 4,
+      "category": "AI Agents",
+      "headline": "Aperture – A zero-LLM gate for AI agent PRs (catches weakened tests)",
+      "what_happened": "Reported by Show HN: Aperture – A zero-LLM gate for AI agent PRs (catches weakened tests).",
+      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+      "impact_score": 69,
+      "lab_prompt": "When an AI agent works on Aperture – A zero-LLM gate for AI agent PRs (catches weakened tests), it still needs",
+      "accent": "cyan",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51106859",
+      "published_at": "2026-12-29T17:23:15Z",
+      "age_hours": 6.0102,
+      "zero_hype": {
+        "evidence_tag": "Builder Project",
+        "shipped": "Reported by Show HN: Aperture – A zero-LLM gate for AI agent PRs (catches weakened tests).",
+        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
+      },
+      "depth_notes": {
+        "curious": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+        "power": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
+        "builder": "Reported by Show HN: Aperture – A zero-LLM gate for AI agent PRs (catches weakened tests). [Builder Project] Test prompt: When an AI agent works on Aperture – A zero-LLM gate for AI agent PRs (catches weakened tests), it still needs."
+      },
+      "media": {
+        "page": "https://github.com/Hankaws/aperture",
+        "slides": [
+          {
+            "url": "https://raw.githubusercontent.com/Hankaws/aperture/HEAD/docs/demo.gif"
+          }
+        ]
+      },
+      "cover_image": "assets/pulse-thumbs/3b991bbb95a8-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
       "rank": 5,
       "category": "AI Industry",
       "headline": "An AI plays the wizard in Wizard of Oz UX prototyping",
@@ -141,11 +149,11 @@
       "impact_score": 66,
       "lab_prompt": "As teams respond to an AI plays the wizard in Wizard of Oz UX prototyping, developers watch",
       "accent": "amber",
-      "status": "new",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51106691",
       "published_at": "2026-12-29T17:12:42Z",
-      "age_hours": 5.2008,
+      "age_hours": 6.1861,
       "zero_hype": {
         "evidence_tag": "Builder Project",
         "shipped": "Reported by Show HN: An AI plays the wizard in Wizard of Oz UX prototyping.",
@@ -174,7 +182,7 @@
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51108296",
       "published_at": "2026-12-29T19:07:27Z",
-      "age_hours": 3.2883,
+      "age_hours": 4.2736,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Builder Project",
@@ -201,11 +209,11 @@
       "impact_score": 78,
       "lab_prompt": "When an AI agent works on Aperture – A zero-LLM gate for AI agent PRs (catches weakened tests), it still needs",
       "accent": "cyan",
-      "status": "holding",
+      "status": "new",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51106859",
       "published_at": "2026-12-29T17:23:15Z",
-      "age_hours": 5.025,
+      "age_hours": 6.0102,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Builder Project",
@@ -236,7 +244,7 @@
       "source_name": "Lobsters AI",
       "source_url": "https://media.ccc.de/v/40c3-3594-small-quirky-needy-building-language-models-from-scratch",
       "published_at": "2026-12-29T18:32:36Z",
-      "age_hours": 3.8691,
+      "age_hours": 4.8544,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Community Buzz",
@@ -267,7 +275,7 @@
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51110139",
       "published_at": "2026-12-29T21:16:45Z",
-      "age_hours": 1.1333,
+      "age_hours": 2.1186,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Builder Project",
@@ -287,37 +295,37 @@
     },
     {
       "rank": 5,
-      "category": "AI Industry",
-      "headline": "Spillover, an app for music source separation based on Stem Fission",
-      "what_happened": "I'm a recently-graduated sound engineer.",
-      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 76,
-      "lab_prompt": "As teams respond to Spillover, an app for music source separation based on Stem Fission, developers watch",
-      "accent": "amber",
-      "status": "holding",
+      "category": "AI Agents",
+      "headline": "CursorMesh – Visible multi-agent AI cursors for real Chrome and Edge",
+      "what_happened": "Reported by Show HN: CursorMesh – Visible multi-agent AI cursors for real Chrome and Edge.",
+      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+      "impact_score": 75,
+      "lab_prompt": "When an AI agent works on CursorMesh – Visible multi-agent AI cursors for real Chrome and Edge, it still needs",
+      "accent": "cyan",
+      "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51105296",
-      "published_at": "2026-12-29T15:43:17Z",
-      "age_hours": 6.6911,
+      "source_url": "https://news.ycombinator.com/item?id=51111655",
+      "published_at": "2026-12-29T23:09:46Z",
+      "age_hours": 0.235,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Builder Project",
-        "excitement_angle": "Why builders are talking: Spillover, an app for music source separation based on Stem Fission points toward faster ai industry workflows if real-world tests hold up.",
-        "reality_check": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+        "excitement_angle": "Why builders are talking: CursorMesh – Visible multi-agent AI cursors for real Chrome and Edge points toward faster ai agents workflows if real-world tests hold up.",
+        "reality_check": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
       },
       "zero_hype": {
         "evidence_tag": "Builder Project",
-        "shipped": "I'm a recently-graduated sound engineer.",
-        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+        "shipped": "Reported by Show HN: CursorMesh – Visible multi-agent AI cursors for real Chrome and Edge.",
+        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
       },
       "depth_notes": {
-        "curious": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-        "power": "I'm watching for what changes for people paying for, building with, or relying on these tools. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
-        "builder": "I'm a recently-graduated sound engineer. [Builder Project] Test prompt: As teams respond to Spillover, an app for music source separation based on Stem Fission, developers watch."
+        "curious": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+        "power": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
+        "builder": "Reported by Show HN: CursorMesh – Visible multi-agent AI cursors for real Chrome and Edge. [Builder Project] Test prompt: When an AI agent works on CursorMesh – Visible multi-agent AI cursors for real Chrome and Edge, it still needs."
       }
     }
   ],
   "meta": {
-    "source_hash": "228d955479d961c6b76c0057f18329f0875c4d9986d44b90973148ef8773a035"
+    "source_hash": "641e5da9bfc0d7a6a7c7d12582cf54b36f7aead14bcbf29d8a304cc759fd8e4b"
   }
 }

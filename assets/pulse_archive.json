@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-29T23:23:52Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Deploy open-source AI gateway for coding agents",
+          "what_happened": "Developers open-sourced Ixway, an Elixir-based AI gateway designed for visibility, governance, and cost control across teams.",
+          "why_it_matters": "Watch for adoption of alternative gateway backends built to utilize idle local compute alongside commercial APIs.",
+          "source_name": "Show HN",
+          "lab_prompt": "Configure an open-source AI gateway in Elixir to route agent traffic and control local hardware costs by",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=51108296",
+          "published_at": "2026-12-29T19:07:27Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Self-host searchable archive for ai chats",
+          "what_happened": "A creator built a self-hosted tool supporting major LLM data exports to centralize and search past conversations locally.",
+          "why_it_matters": "Improves data portability and privacy by letting users keep searchable conversation logs on trusted local servers.",
+          "source_name": "Show HN",
+          "lab_prompt": "Import chat history exports from multiple LLM providers into a self-hosted Docker container designed to",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=51108949",
+          "published_at": "2026-12-29T19:53:18Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Block agent loops with open-source firewalls",
+          "what_happened": "A developer published AegisAgent, an open-source firewall designed specifically for AI agents with a loop breaker running in under five milliseconds.",
+          "why_it_matters": "Watch for sub-millisecond loop breakers becoming a standard safety layer for autonomous agent execution loops.",
+          "source_name": "Show HN",
+          "lab_prompt": "Implement a fast firewall loop breaker in an agent framework to intercept and halt runaway executions by",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=51109812",
+          "published_at": "2026-12-29T20:54:42Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Aperture – A zero-LLM gate for AI agent PRs (catches weakened tests)",
+          "what_happened": "Reported by Show HN: Aperture – A zero-LLM gate for AI agent PRs (catches weakened tests).",
+          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+          "source_name": "Show HN",
+          "lab_prompt": "When an AI agent works on Aperture – A zero-LLM gate for AI agent PRs (catches weakened tests), it still needs",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 69,
+          "source_url": "https://news.ycombinator.com/item?id=51106859",
+          "published_at": "2026-12-29T17:23:15Z"
+        },
+        {
+          "rank": 5,
+          "headline": "An AI plays the wizard in Wizard of Oz UX prototyping",
+          "what_happened": "Reported by Show HN: An AI plays the wizard in Wizard of Oz UX prototyping.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Show HN",
+          "lab_prompt": "As teams respond to an AI plays the wizard in Wizard of Oz UX prototyping, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 66,
+          "source_url": "https://news.ycombinator.com/item?id=51106691",
+          "published_at": "2026-12-29T17:12:42Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-29T22:24:45Z",
       "stories": [
         {
@@ -23,6 +93,14 @@
           "why_it_matters": "Watch for adoption of alternative gateway backends built to utilize idle local compute alongside commercial APIs.",
           "source_name": "Show HN",
           "lab_prompt": "Configure an open-source AI gateway in Elixir to route agent traffic and control local hardware costs by",
+          "media": {
+            "page": "https://github.com/Ixway-Labs/ixway",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/Ixway-Labs/ixway/HEAD/docs/site/images/session-replay-multi-agent-light.webp"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 72,
@@ -49,6 +127,17 @@
           "why_it_matters": "Improves data portability and privacy by letting users keep searchable conversation logs on trusted local servers.",
           "source_name": "Show HN",
           "lab_prompt": "Import chat history exports from multiple LLM providers into a self-hosted Docker container designed to",
+          "media": {
+            "page": "https://github.com/ameesme/fiche",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/ameesme/fiche/HEAD/docs/screenshot.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/ameesme/fiche/HEAD/docs/search.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 70,
@@ -10599,76 +10688,6 @@
           "impact_score": 72,
           "source_url": "https://news.ycombinator.com/item?id=51014305",
           "published_at": "2026-12-22T21:50:47Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Investigating Pangram's false positives and building my own AI detector",
-          "what_happened": "Comments.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "As teams respond to investigating Pangram's false positives and building my own AI detector, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 76,
-          "source_url": "https://www.xda-developers.com/spent-three-months-investigating-pangram-building-own-ai-detector/",
-          "published_at": "2026-12-22T10:13:44Z"
-        },
-        {
-          "rank": 4,
-          "headline": "tufazip: Learning to Compress a Billion Bytes of Wikipedia",
-          "what_happened": "Comments.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "As teams respond to tufazip: Learning to Compress a Billion Bytes of Wikipedia, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://tufalabs.ai/research/tufazip/",
-          "published_at": "2026-12-22T22:25:31Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Proofs and Prompts",
-          "what_happened": "Comments.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "As teams respond to proofs and Prompts, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://proofsandprompts.com/",
-          "published_at": "2026-12-22T16:44:21Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-23T08:43:47Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Build local chrome scam detectors using gemini nano",
-          "what_happened": "A developer shared a chrome extension that warns users about online scams. It runs entirely on the local machine using chrome's built-in gemini nano to preserve user privacy.",
-          "why_it_matters": "Watch for more browser tools leveraging local models to protect users without sending private data to servers.",
-          "source_name": "Show HN",
-          "lab_prompt": "write a javascript function that checks browser storage limits before initializing a local gemini nano",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 72,
-          "source_url": "https://news.ycombinator.com/item?id=51014305",
-          "published_at": "2026-12-22T21:50:47Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Show HN: Truediff – give your AI agent the full diff of a dependency update",
-          "what_happened": "Hi HN, I'm Medad.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on give your AI agent the full diff of a dependency update, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 80,
-          "source_url": "https://news.ycombinator.com/item?id=51014124",
-          "published_at": "2026-12-22T21:40:07Z"
         },
         {
           "rank": 3,
