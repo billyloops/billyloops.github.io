@@ -6,6 +6,7 @@ export const gamePaths = {
   ...MISSION_PATHS,
   latent: '/games/latent-odyssey/', redTeam: '/red-team/',
   labmoney: '/ai-news-lab/challenge/', labdetective: '/ai-news-lab/detective/',
+  labagent: '/ai-news-lab/agent/',
   guide: MISSION_PATHS.racing, bot: MISSION_PATHS.loophole,
   agentLab: '/agent-lab/', arena: '/arena/', echoTide: '/games/echo-tide/',
   alignment: '/games/alignment-protocol/', xray: '/prompt-xray/',

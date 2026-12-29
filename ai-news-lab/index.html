@@ -4,21 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#040b1c">
-<script type="module" src="/assets/page-view.js?v=newslab1"></script>
+<script type="module" src="/assets/page-view.js?v=newslab3"></script>
 <link rel="canonical" href="https://billyloops.com/ai-news-lab/">
-<meta name="description" content="Play two AI News Lab episodes with Billy and Orbit. Manage an AI shopping trip, check a viral video and earn detective badges.">
+<meta name="description" content="Play three AI News Lab episodes with Billy and Orbit. Investigate an $8,000 vacation bill, test a shopping bot and check a viral video.">
 <meta property="og:image" content="https://billyloops.com/ai-news-lab/art/newsroom.webp">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AI News Lab with Billy &amp; Orbit · Billy Loops">
-<meta property="og:description" content="Play two AI News Lab episodes with Billy and Orbit. Manage an AI shopping trip, check a viral video and earn detective badges.">
+<meta property="og:description" content="Play three AI News Lab episodes with Billy and Orbit. Investigate an $8,000 vacation bill, test a shopping bot and check a viral video.">
 <meta property="og:url" content="https://billyloops.com/ai-news-lab/">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"AI News Lab","description":"Play two AI News Lab episodes with Billy and Orbit. Manage an AI shopping trip, check a viral video and earn detective badges.","url":"https://billyloops.com/ai-news-lab/","image":"https://billyloops.com/ai-news-lab/art/newsroom.webp","inLanguage":"en","isAccessibleForFree":true,"hasPart":[{"@type":"VideoGame","name":"The $20 AI Challenge","url":"https://billyloops.com/ai-news-lab/challenge/"},{"@type":"VideoGame","name":"The Deepfake Detective","url":"https://billyloops.com/ai-news-lab/detective/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"AI News Lab","description":"Play three AI News Lab episodes with Billy and Orbit. Investigate an $8,000 vacation bill, test a shopping bot and check a viral video.","url":"https://billyloops.com/ai-news-lab/","image":"https://billyloops.com/ai-news-lab/art/newsroom.webp","inLanguage":"en","isAccessibleForFree":true,"hasPart":[{"@type":"VideoGame","name":"The $20 AI Challenge","url":"https://billyloops.com/ai-news-lab/challenge/"},{"@type":"VideoGame","name":"The Deepfake Detective","url":"https://billyloops.com/ai-news-lab/detective/"},{"@type":"VideoGame","name":"AI Agent Gone Rogue","url":"https://billyloops.com/ai-news-lab/agent/"}]}</script>
 <title>AI News Lab with Billy &amp; Orbit · Billy Loops</title>
 <link rel="icon" href="art/loop-icon.svg">
 <link rel="preload" href="fonts/title.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="home.css?v=newslab3">
+<link rel="stylesheet" href="/assets/play-stats.css?v=1">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -35,6 +36,7 @@
 <symbol id="share" viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M5 10H3v11h18V10h-2"/></symbol>
 <symbol id="coin" viewBox="0 0 24 24"><path d="M16.5 6.5Q15 5 12 5C5 5 5 11 12 12S19 19 12 19Q9 19 7 17M12 2V22"/></symbol>
 <symbol id="detect" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="m15.5 15.5 6 6M6 10v1m2.7-3v5m2.6-7v8m2.7-5v2"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3 6v5c0 5 5 9.5 9 11 4-1.5 9-6 9-11V6L12 2Zm-4 9 3 3 5-5"/></symbol>
 </defs></svg>
 
 <div class="stage">
@@ -55,10 +57,19 @@
  </section>
  <section aria-labelledby="choose">
   <div class="row"><h2 id="choose">Choose an episode</h2>
-   <div class="status"><span id="score" aria-live="polite">0 of 2 complete</span><div id="meter" aria-hidden="true"><i></i><i></i></div></div>
+   <div class="status"><span id="score" aria-live="polite">0 of 3 complete</span><div id="meter" aria-hidden="true"><i></i><i></i><i></i></div></div>
   </div>
   <div class="episodes">
-   <a class="episode gold" href="challenge/">
+   <a class="episode coral" href="agent/" data-episode="3">
+    <img src="art/agent.webp" alt="" width="900" height="600">
+    <div class="details">
+     <div class="episodeNumber">Episode 03 <span class="premiere">New</span><svg class="badge" aria-label="Badge earned" role="img" hidden><use href="#award"/></svg></div>
+     <h3>AI Agent<br> Gone Rogue</h3>
+     <p>Billy’s AI spent $8,000 on a vacation. Can you take back control?</p>
+     <div class="cta"><svg aria-hidden="true"><use href="#play"/></svg><span>Play</span></div>
+    </div>
+   </a>
+   <a class="episode gold" href="challenge/" data-episode="1">
     <img src="art/ep1.webp" alt="">
     <div class="details">
      <div class="episodeNumber">Episode 01 <svg class="badge" aria-label="Badge earned" role="img" hidden><use href="#award"/></svg></div>
@@ -67,7 +78,7 @@
      <div class="cta"><svg aria-hidden="true"><use href="#play"/></svg><span>Play</span></div>
     </div>
    </a>
-   <a class="episode cyan" href="detective/">
+   <a class="episode cyan" href="detective/" data-episode="2">
     <img src="art/ep2.webp" alt="">
     <div class="details">
      <div class="episodeNumber">Episode 02 <svg class="badge" aria-label="Badge earned" role="img" hidden><use href="#award"/></svg></div>
@@ -78,7 +89,7 @@
    </a>
   </div>
  </section>
- <footer><svg aria-hidden="true"><use href="#lock"/></svg><span class="storage">Progress saves in this browser.</span><a class="privacy" href="/page-privacy/">Page privacy</a></footer>
+ <footer><svg aria-hidden="true"><use href="#lock"/></svg><span class="storage">Progress saves in this browser.</span><button type="button" data-play-stats aria-haspopup="dialog" hidden>Play stats &amp; privacy</button><a class="privacy" href="/page-privacy/">Page privacy</a></footer>
  <div id="notice" role="status"></div>
 </main>
 <dialog aria-labelledby="passTitle" id="sheet">
@@ -95,15 +106,20 @@
    <div class="medal"><svg aria-hidden="true"><use href="#detect"/></svg></div>
    <div><div class="kicker">Episode 02</div><h3>Deepfake Detective</h3><p>Find three clues and solve the case.</p><b>Play episode</b></div>
   </a>
+  <a class="stamp coral" href="agent/">
+   <div class="medal"><svg aria-hidden="true"><use href="#shield"/></svg></div>
+   <div><div class="kicker">Episode 03</div><h3>Agent Guardian</h3><p>Set a safe limit and approve the trip.</p><b>Play episode</b></div>
+  </a>
   <details><summary>My activity</summary><table>
    <thead><tr><th>Episode</th><th>Starts</th><th>Wins</th><th>Replays</th></tr></thead>
-   <tbody><tr><th>01</th><td></td><td></td><td></td></tr><tr><th>02</th><td></td><td></td><td></td></tr></tbody>
+   <tbody><tr><th>01</th><td></td><td></td><td></td></tr><tr><th>02</th><td></td><td></td><td></td></tr><tr><th>03</th><td></td><td></td><td></td></tr></tbody>
   </table><p id="visits"></p><p>Replays count starts after your first win. A return visit starts after 30 minutes away.</p></details>
+  <details id="news-preview-stats" hidden><summary>Preview stats on this device</summary><div></div></details>
   <button id="shareResult" hidden><svg aria-hidden="true"><use href="#share"/></svg>View badge cards</button>
   <p id="feedback" role="status"></p>
   <footer><svg aria-hidden="true"><use href="#lock"/></svg><span class="storage"></span></footer>
  </div>
 </dialog>
-<script type="module" src="home.mjs"></script>
+<script type="module" src="home.mjs?v=newslab3"></script>
 </body>
 </html>

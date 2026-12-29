@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {counter, clean} from '../assets/engagement.js';
 import {encode, summarize, loopholeTotals} from '../assets/engagement-schema.js';
-import {renderStats} from '../assets/engagement-view.js';
+import {renderStats, privacyOptions} from '../assets/engagement-view.js';
 import worker from '../analytics/worker.mjs';
 
 const endpoint = 'https://counts.example.org/event';
@@ -321,4 +321,32 @@ test('both cards link to the featured games, share one local stats panel and pre
     assert.ok(panel.includes('Starts</th><td>'+counts[0]+'</td><td>'+counts[1]+'</td>'));
     assert.ok(panel.includes('Prompt copies</th><td>—</td><td>'+(2*counts[1])+'</td>'));
   }
+});
+
+test('Agent Safety Scores require distinct revocable permission and cannot enter local play stats', () => {
+  const env=browser(), stats=counter(env,endpoint,{autoVisit:false});
+  const controls=()=>privacyOptions(stats.snapshot(),stats.learningEnabled(),stats.scoresEnabled());
+  stats.setScores(true);
+  assert.doesNotMatch(controls(), /data-agent-scores/);
+  stats.setMode('share');
+  assert.match(controls(), /data-agent-scores >/);
+  stats.agentScore(80);
+  stats.track('newslab','labagent','scoreq');
+  assert.equal(env.sent.length,0);
+  stats.setScores(true);
+  assert.match(controls(), /data-agent-scores checked/);
+  stats.agentScore(100);
+  assert.deepEqual(env.sent.map(([,opts])=>opts.body),['compact/newslab/labagent/scoreu']);
+  assert.deepEqual(stats.snapshot().days,{});
+  env.navigator={doNotTrack:'1'};
+  stats.agentScore(95);
+  env.navigator={};
+  stats.setMode('local');
+  stats.setMode('share');
+  assert.equal(stats.scoresEnabled(),false);
+  stats.agentScore(90);
+  stats.setScores(true);
+  stats.clear();
+  assert.equal(stats.scoresEnabled(),false);
+  assert.equal(env.sent.length,1);
 });

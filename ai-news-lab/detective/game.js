@@ -1,5 +1,5 @@
-import {fire,watch} from '../../assets/news-lab-metrics.js'
-import {begin,save,finish,read} from '../progress.mjs'
+import {fire,watch} from '../../assets/news-lab-metrics.js?v=newslab3'
+import {begin,save,finish,read} from '../progress.mjs?v=newslab3'
 import {tools,evidence,files,verdicts,solve,nextTool} from './case.mjs'
 import {makeNova} from './nova.js'
 import {lens} from './lens.js'
@@ -502,7 +502,7 @@ function solveCase(){
  if(run.active&&run.starts===attempt)finish(2,attempt)
  screen('solved');makePair('result')
  say('Billy','Case solved! You caught the audio swap by checking the source.','solved',1250)
- actions(link('Back to lab','../'),button('Badge card',()=>import('../achievement.mjs').then(m=>m.openCard(2)).catch(()=>notify('Card unavailable')),'alt','share'),button('',lesson,'square','clip','Case notes and share'))
+ actions(link('Back to lab','../'),button('Badge card',()=>import('../achievement.mjs?v=newslab3').then(m=>m.openCard(2)).catch(()=>notify('Card unavailable')),'alt','share'),button('',lesson,'square','clip','Case notes and share'))
  $('solved').querySelector('h2').focus({preventScroll:true})
  if(!reduced.matches){
    for(let i=0;i<30;i++){
@@ -526,7 +526,7 @@ function lesson(){
  const s=sheet('Deepfake Detective')
  deck.speak('share','Billy')
  s.insertAdjacentHTML('beforeend','<p>3/3 clues · Case solved</p><p>A deepfake uses AI to imitate someone’s voice or appearance. Even a convincing clip can mislead.</p><p>In this fictional case, the two recordings show that the sound changed. They can’t tell us which tool made the edit.</p><p>Before sharing, find the earliest trusted recording and compare it in context.</p><p id="feedback" role="status"></p>')
- s.append(button('Share result',share,'main','share'),link('Episode 1 · The $20 AI Challenge','../challenge/','alt'),button('Replay case',()=>{dismiss();open()},'alt','again'),button('Close notes',dismiss,'alt'))
+ s.append(button('Share result',share,'main','share'),link('Episode 3 · AI Agent Gone Rogue','../agent/','alt'),link('Episode 1 · The $20 AI Challenge','../challenge/','alt'),button('Replay case',()=>{dismiss();open()},'alt','again'),button('Close notes',dismiss,'alt'))
 }
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden){pause();if(step==='compare')compareHelp();deck.ctx?.suspend().catch(()=>{})}

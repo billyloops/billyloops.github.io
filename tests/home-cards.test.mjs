@@ -77,7 +77,7 @@ test('homepage cards and links fit from phone to desktop', {
       }, { grid, cards });
       const { row, featured, roof, studio, urls, parts } = result;
       const { news, newsLinks } = result;
-      assert.equal(newsLinks.length, 3);
+      assert.equal(newsLinks.length, 4);
       assert.ok(Math.abs(news.width - featured.width) <= 1 && news.bottom <= featured.bottom,
         width + 'px: News Lab width and placement');
       for (const box of newsLinks) {

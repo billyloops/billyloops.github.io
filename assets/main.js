@@ -1,4 +1,4 @@
-import { initEngagement } from './engagement.js?v=feel1';
+import { initEngagement } from './engagement.js?v=newslab3';
 import { initMissions, readMission, watchMissionLinks } from './missions.js?v=feel1';
 import { initStudio } from './studio.js?v=feel1';
 import { initEverydayLoop } from './everyday-loop.js?v=feel1';
@@ -57,7 +57,9 @@ function updateMotionUI() {
   syncFeatured?.();
 }
 
-const stats = initEngagement();
+const pageParams = new URLSearchParams(location.search);
+const localOnly = ['preview','mode','print','edition','test'].some(key=>pageParams.has(key));
+const stats = initEngagement({localOnly});
 const rooftopCard = document.getElementById('roof-feature');
 if (rooftopCard) stats.watchGame('rooftop', rooftopCard);
 watchMissionLinks(document.querySelectorAll('a[data-mission][href]'), stats.watchGame);
@@ -182,7 +184,7 @@ function ensurePalette() {
   if (!palettePromise) {
     palettePromise = Promise.all([
       ensureStyles(['assets/cmd-palette.css?v=search1', '/teachers/family-faces.css?v=1', 'assets/panel-finish.css']),
-      import('./cmd-palette.js?v=mission36'),
+      import('./cmd-palette.js?v=newslab3'),
     ])
       .then(([, { initPalette }]) => {
         palette = initPalette({

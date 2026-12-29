@@ -3,13 +3,13 @@ import assert from 'node:assert/strict'
 import {readFileSync as read, existsSync} from 'node:fs'
 import {gamePaths} from '../assets/game-coverage.js'
 const home=read('index.html','utf8')
-test('Homepage offers the lab and both playable episodes without losing the other challenges',()=>{
-  const routes=['/ai-news-lab/',gamePaths.labmoney,gamePaths.labdetective]
-  assert.deepEqual(routes,['/ai-news-lab/','/ai-news-lab/challenge/','/ai-news-lab/detective/'])
+test('Homepage offers the lab and three playable episodes without losing the other challenges',()=>{
+  const routes=['/ai-news-lab/',gamePaths.labagent,gamePaths.labmoney,gamePaths.labdetective]
+  assert.deepEqual(routes,['/ai-news-lab/','/ai-news-lab/agent/','/ai-news-lab/challenge/','/ai-news-lab/detective/'])
   assert.equal(gamePaths.news,'/play-the-news/')
   assert.equal(home.split('id="news-lab"').length,2)
   const feature=home.split('id="news-lab"')[1].split('</section>')[0]
-  assert.deepEqual([...feature.matchAll(/<a [^>]*href="([^"]+)"[^>]*data-episode="(\d)"/g)].map(m=>[m[1],Number(m[2])]),routes.map((s,i)=>[s,i]))
+  assert.deepEqual([...feature.matchAll(/<a [^>]*href="([^"]+)"[^>]*data-episode="(\d)"/g)].map(m=>[m[1],Number(m[2])]),routes.map((s,i)=>[s,[0,3,1,2][i]]))
   for(const [,src] of feature.matchAll(/src(?:set)?="([^"]+)"/g))assert.ok(existsSync(src.slice(1)),src)
   for(const url of routes){
     const html=read(url.slice(1)+'index.html','utf8')

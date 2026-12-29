@@ -1,5 +1,5 @@
 import { renderWeek, weekStyle } from './week-view.js?v=week1';
-import { games, missions, labs, stages, channels, bundleTotals, loopholeTotals, comparisonTotals, dailyTotals, arcadeTotals, summarize } from './engagement-schema.js?v=games34';
+import { games, missions, labs, stages, channels, bundleTotals, loopholeTotals, comparisonTotals, dailyTotals, arcadeTotals, summarize } from './engagement-schema.js?v=newslab3';
 
 const style = `
 #playStats {color:#f0f5ff;background:radial-gradient(ellipse at 85% 0%,#162857,transparent 42%),#0a101e;
@@ -142,8 +142,8 @@ function renderArcade(count) {
 }
 
 // Reuse the same choices across every game. Local saving, play sharing and
-// learning results are separate preferences. A browser signal takes priority.
-export function privacyOptions({setting, collector, temporary}, learning = false) {
+// optional learning and score results are separate preferences. A browser signal takes priority.
+export function privacyOptions({setting, collector, temporary}, learning = false, scores = false) {
   const saving = setting === 'share' || setting === 'local';
   const sharing = setting === 'share';
   const canShare = saving && collector && !temporary;
@@ -155,14 +155,16 @@ export function privacyOptions({setting, collector, temporary}, learning = false
     `<label><input type="checkbox" data-out ${sharing ? 'checked' : ''}>Share future play activity</label>
     <p>Optional across Billy Loops. Help us improve the games by sharing counts of views, starts, finishes and returns. Play either way. Earlier activity stays on this device.</p>
     <details><summary>What gets shared?</summary>
-      <p>We send an activity, an action and a screen size group to <span data-host></span>. Counts include views of game controls and launch cards, featured starts, retries, replays, next-day returns and which sample prompt was copied. Your prompt text, votes and Agent Lab settings stay here.</p>
+      <p>We send an activity, an action and a screen size group to <span data-host></span>. Counts include views of game controls and launch cards, featured starts, retries, replays, next-day returns and which sample prompt was copied. AI News Lab counts episode opens, resumes, simulation runs, stops, revisions and badge actions. Your prompt text, votes and Agent Lab settings stay here.</p>
       <p>Your browser keeps today and yesterday’s game activity for daily counts. For daily challenges it can also share the number of days since your first finish within a week. Loophole Bot includes the coaching version and progress through the first round.</p>
       <p>For family picks, we count when a recommendation appears, when it’s clicked and whether the suggested game starts and finishes. This tab remembers the selected card for up to 30 minutes. No player ID or tracking code is added to links.</p>
       <p>Cloudflare processes network details including your IP address. Billy Loops keeps daily totals for 30 days. Switching off sharing stops future contributions.</p>
     </details>` : `<p>${reason}</p>`;
   const extra = sharing && canShare ?
     `<label><input type="checkbox" data-learning ${learning ? 'checked' : ''}>Also share learning counts</label>
-    <p>Optional. Counts correct and missed evidence checks, retries and clicks to open or print classroom resources. Answers, names and follow-up results stay private.</p>` : '';
+    <p>Optional. Counts correct and missed evidence checks, retries and clicks to open or print classroom resources. Answers, names and follow-up results stay private.</p>
+    <label><input type="checkbox" data-agent-scores ${scores ? 'checked' : ''}>Also share future Agent Safety Scores</label>
+    <p>Optional. Counts final scores from AI Agent Gone Rogue by screen width group, including retries. Your nickname, budget, choices and scorecard stay here.</p>` : '';
   const local = setting === 'blocked' ? '' :
     `<label><input type="checkbox" data-local ${saving ? 'checked' : ''}>Save play stats on this browser</label>
     <p>${temporary ? 'Session only.' : 'Keep activity totals, the last active minute, daily progress and your Loophole Bot version and start day here for up to 30 days. Weekly follow-up results stay here for seven days.'}</p>`;
@@ -284,12 +286,19 @@ export function openStats(counter, section, dailyContext) {
     if (section === 'news') get('[data-featured]').replaceChildren(get('[data-body] .news-table'));
     if (section === 'arcade') get('[data-featured]').replaceChildren(get('[data-body] .arcade-table'));
     const controls = get('[data-controls]');
-    controls.innerHTML = privacyOptions({setting, collector, temporary}, counter.learningEnabled?.());
+    controls.innerHTML = privacyOptions({setting, collector, temporary}, counter.learningEnabled?.(), counter.scoresEnabled?.());
     if (get('[data-host]')) get('[data-host]').textContent = new URL(collector).hostname;
     get('[data-export]').disabled = !Object.keys(days).length && !Object.keys(counter.weekly()?.days || {}).length;
     get('[data-clear]').textContent = 'Clear stats';
   }
   get('[data-controls]').onchange = ({target}) => {
+    if (target.hasAttribute('data-agent-scores')) {
+      counter.setScores(target.checked);
+      refresh();
+      get('[data-agent-scores]')?.focus();
+      status('Preference updated.');
+      return;
+    }
     if (target.hasAttribute('data-learning')) {
       counter.setLearning(target.checked);
       refresh();
@@ -328,9 +337,9 @@ export function openStats(counter, section, dailyContext) {
   // Prevent global game shortcuts from treating keyboard navigation as play.
   el.addEventListener('keydown', event => event.stopPropagation());
   const sync = event => {
-    if (event.key && !['billyloops.activity.preference.v1','billyloops.learning.preference.v1'].includes(event.key)) return;
+    if (event.key && !['billyloops.activity.preference.v1','billyloops.learning.preference.v1','billyloops.agent.score.preference.v1'].includes(event.key)) return;
     const focus = document.activeElement;
-    const attr = ['data-out','data-local','data-learning'].find(key => focus?.hasAttribute(key));
+    const attr = ['data-out','data-local','data-learning','data-agent-scores'].find(key => focus?.hasAttribute(key));
     refresh();
     if (attr) (get('['+attr+']') || get('[data-close]')).focus();
   };
