@@ -167,9 +167,10 @@ async function handle(request, env) {
     const offset = step === 'seenlate' ? '-1 day' : '0 days';
     await db.prepare("INSERT INTO daily(day,code,n) VALUES(date('now',?),?,1),(date('now',?),?,1) ON CONFLICT(day,code) DO UPDATE SET n=n+1")
       .bind(offset, prefix+action, offset, prefix+'seen'+action).run();
-  } else if (step === 'return' || step === 'late') {
-    // Credit returns and midnight-spanning finishes to the original start day.
-    const credited = step === 'late' ? code.slice(0,-4)+'finish' : code;
+  } else if (step === 'return' || step === 'late' || (category === 'pick' && delay.startsWith('late'))) {
+    // Credit returns and finishes to their start day, picks to their display day.
+    const credited = category === 'pick' ? code.slice(0,-delay.length)+delay.slice(4) :
+      step === 'late' ? code.slice(0,-4)+'finish' : code;
     await db.prepare("INSERT INTO daily(day,code,n) VALUES(date('now','-1 day'),?,1) ON CONFLICT(day,code) DO UPDATE SET n=n+1")
       .bind(credited).run();
   } else if (offset >= 0) {

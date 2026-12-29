@@ -1,5 +1,5 @@
 import { renderWeek, weekStyle } from './week-view.js?v=week1';
-import { missions, labs, stages, channels, bundleTotals, loopholeTotals, comparisonTotals, dailyTotals, arcadeTotals, summarize } from './engagement-schema.js?v=games1';
+import { missions, labs, stages, channels, bundleTotals, loopholeTotals, comparisonTotals, dailyTotals, arcadeTotals, summarize } from './engagement-schema.js?v=pickstats1';
 
 const style = `
 #playStats {color:#f0f5ff;background:radial-gradient(ellipse at 85% 0%,#162857,transparent 42%),#0a101e;
@@ -214,6 +214,7 @@ export function openStats(counter, section, dailyContext) {
       (collector && opt && !temporary ?
         `<label><input type="checkbox" data-out ${setting==='share'?'checked':''}>Contribute future actions to site totals</label>
         <p>Sharing applies across Billy Loops. It sends the activity, action and screen width group to <span></span>. This includes featured game starts from the homepage, retries, finishes, replays and which prompt was copied. Your choices and prompt text stay here. This browser remembers the first finish date to report a return on another day within a week. Games share daily views of play controls or launch cards, starts, finishes and next-day returns per game. This includes the current Weekly Challenge. Echo Tide counts active rescue missions. Arena votes and Agent Lab settings stay on this device. Each game remembers today and yesterday on this browser to count returns. Earlier actions stay here.</p>
+        <p>For family picks, we count when a recommendation appears, when it’s clicked and whether the suggested game starts and finishes. This tab remembers the selected card for up to 30 minutes. No player ID or tracking code is added to links.</p>
         ${setting==='share' && counter.learningEnabled ? `<label><input type="checkbox" data-learning ${counter.learningEnabled()?'checked':''}>Also share evidence results and classroom resource clicks</label>
         <p>Optional. Counts correct and missed first checks and retries, plus clicks to open or print classroom materials. Only the activity category, outcome and screen width group are sent. No answer text, student names or follow-up results.</p>` : ''}
         <details><summary>How site totals work</summary><p>A return sends the number of UTC days since that first finish. Loophole Bot sends the coaching version, start, flag, first try right or wrong, eventual solve and replay for your first round. No answer text is sent. Cloudflare receives your IP address as part of the request. Billy Loops keeps daily totals for 30 days. Turning sharing off stops future contributions.</p></details>` :

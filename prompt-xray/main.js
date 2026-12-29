@@ -1,8 +1,8 @@
-import { setFamilyPick } from '../assets/family-picks.js?v=1';
+import { setFamilyPick } from '../assets/family-picks.js?v=pickstats1';
 /**
  * X-Ray My Prompt & 3D RAG Laser Lab — Interactive Controller
  */
-import {counter} from '../assets/engagement.js?v=games29';
+import {counter} from '../assets/engagement.js?v=pickstats1';
 import {
   PROMPT_PRESETS,
   RAG_PRESETS,

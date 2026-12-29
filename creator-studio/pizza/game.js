@@ -1,5 +1,5 @@
-import { setFamilyPick } from '../../assets/family-picks.js?v=1';
-import {noteChallenge} from '../challenge-stats.js'
+import { setFamilyPick } from '../../assets/family-picks.js?v=pickstats1';
+import {noteChallenge} from '../challenge-stats.js?v=pickstats1'
 import {connect} from './bridge.js';
 import {titles,stages,intro,conditions,recovery} from './hazards.mjs';
 import {setupMusic} from './music.js';

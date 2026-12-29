@@ -1,4 +1,4 @@
-import { setFamilyPick } from './family-picks.js?v=1';
+import { setFamilyPick } from './family-picks.js?v=pickstats1';
 import { copyText } from './clipboard.js';
 import { ensureStyles } from './lazy-css.js?v=perf1';
 import { missionUrl, missionFromPath } from './routes.js';

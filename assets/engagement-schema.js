@@ -1,3 +1,5 @@
+import {pickCards, pickSteps} from './pick-catalog.js';
+
 // The browser also stores a small set of local-only lesson counters.
 export const missions = {
   hand: 'Fool the Hand', racing: 'Neural Racing', sketch: 'Sketch Sense',
@@ -93,6 +95,10 @@ export const resources = ['project','sheet','key','preview','printsheet','printk
 export const checks = ['right','wrong','recovered','missed'];
 const allowed = new Set();
 for (const width of layouts) {
+  for (const key of Object.keys(pickCards)) for (const step of pickSteps) {
+    allowed.add(width+'/pick/'+key+'/'+step);
+    if (step !== 'shown') allowed.add(width+'/pick/'+key+'/late'+step);
+  }
   allowed.add(width+'/echo/launch');
   for (const type of resources) allowed.add(width+'/resources/'+type);
   for (const game of dailyGames) for (const result of checks) allowed.add(width+'/checks/'+game+'/'+result);

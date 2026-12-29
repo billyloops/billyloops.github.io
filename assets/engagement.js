@@ -1,3 +1,4 @@
+import { pickTracker } from './pick-activity.js';
 import { newsTracker } from './news-stats.js?v=views1';
 import { dailyTracker } from './daily-stats.js?v=insights1';
 import { games, missions, encode, validCode, shareableCode } from './engagement-schema.js?v=newslab1';
@@ -121,6 +122,13 @@ export function counter(env, url = COLLECTOR, { autoVisit = true } = {}) {
   const daily = dailyTracker(env, {read, write, mode, record, send, layout,
     learningEnabled, canShare: () => mode() === 'share' && !temporary,
   });
+  const picks = pickTracker(env, {mode, layout, send});
+  // sessionStorage belongs to this tab. Clear its pending card when the
+  // player revokes consent or clears stats from another open tab too.
+  if (collector) env.addEventListener?.('storage', event => {
+    if (event.key === null || (event.key === PREF && event.newValue !== collector) ||
+        (event.key === DATA && event.newValue === null)) picks.reset();
+  });
   const news = newsTracker(env, {read, write, mode, layout, record});
   // Keep just two UTC buckets per game on opted-in browsers. Replays do
   // not produce another player or finish. No cross-game identifier is sent.
@@ -137,6 +145,7 @@ export function counter(env, url = COLLECTOR, { autoVisit = true } = {}) {
   }
   function noteGame(id, step, startDay) {
     if (mode() !== 'share' || typeof id !== 'string' || !Object.hasOwn(games,id) || id === 'news') return;
+    picks.play(id, step);
     if (step === 'start') started.set(id, tracker(id).note(step));
     if (step === 'finish') {
       // A resumed case has a fresh document and an empty started map. Use the
@@ -184,7 +193,11 @@ export function counter(env, url = COLLECTOR, { autoVisit = true } = {}) {
       if (code && learningEnabled()) send(code);
     },
     noteGame, gameView, watchGame,
-    noteNews: news.note,
+    watchPick: picks.watch,
+    noteNews(step, ...args) {
+      picks.play('news', step);
+      return news.note(step, ...args);
+    },
     noteDaily: daily.note,
     weekly: daily.weekly,
     noteReview: daily.noteReview,
@@ -203,7 +216,7 @@ export function counter(env, url = COLLECTOR, { autoVisit = true } = {}) {
       return () => { changes.delete(fn);env.removeEventListener?.('storage',changed) };
     },
     track(event, id, detail) {
-      if(event === 'resources' || event === 'checks' || event === 'games' || event === 'news' || event === 'bottrial' || event === 'daily') return;
+      if(event === 'pick' || event === 'resources' || event === 'checks' || event === 'games' || event === 'news' || event === 'bottrial' || event === 'daily') return;
       const code = encode(layout(), event, id, detail);
       if (code && event !== 'visit') record(code);
       if (fromFeature && event === 'arcade' && id === fromFeature && detail === 'start') {
@@ -223,7 +236,7 @@ export function counter(env, url = COLLECTOR, { autoVisit = true } = {}) {
     setMode(next) {
       if (blocked() || !['off', 'local', 'share'].includes(next)) return;
       const before = mode();
-      if (before === 'share' && next !== 'share') { write(LEARNING, null); daily.reset(false); news.reset(false); resetGames(false); }
+      if (before === 'share' && next !== 'share') { picks.reset(); write(LEARNING, null); daily.reset(false); news.reset(false); resetGames(false); }
       preference = next === 'share' && collector && !temporary ? collector : next === 'off' ? 'off' : '';
       write(PREF, preference);
       if (before === 'off' && next !== 'off') record();
@@ -237,6 +250,7 @@ export function counter(env, url = COLLECTOR, { autoVisit = true } = {}) {
       daily.reset(true);
       news.reset(true);
       resetGames(true);
+      picks.reset();
       notify();
     },
   };
@@ -264,7 +278,7 @@ export function initEngagement({localOnly=false, autoVisit=true}={}) {
       }
     },
     async open(section, dailyContext) {
-      const { openStats } = await import('./engagement-view.js?v=games32');
+      const { openStats } = await import('./engagement-view.js?v=pickstats1');
       openStats(counts, section, dailyContext);
     },
   };

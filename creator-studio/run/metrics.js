@@ -11,7 +11,7 @@ export function loadCounts(store){
  return Object.fromEntries([...Object.keys(labels),'lastDay'].map(k=>[k,Number.isSafeInteger(result[k])&&result[k]>0?result[k]:0]))
 }
 export function recorder({store=()=>localStorage,privateMode=demo,day=()=>Math.floor(Date.now()/86400000),load=async()=>{
- const {counter}=await import('/assets/engagement.js?v=roof20')
+ const {counter}=await import('/assets/engagement.js?v=pickstats1')
  return counter(window,undefined,{autoVisit:false})
 }}={}){
  let playing=false,guided=false,daily=false,stats,queue=Promise.resolve(),memory=null
