@@ -1,4 +1,4 @@
-import {loadPassportState, savePassportState, todayLocalDateKey} from './passport-store.js?v=family4';
+import {loadPassportState, savePassportState, todayLocalDateKey} from './passport-store.js?v=family5';
 
 const kaiaCases = [
   {
@@ -204,10 +204,32 @@ export const lumi = adventure({
     },
   ],
 });
+export const vega = adventure({
+  host:'Vega', badge:'ai-design-master', title:'AI Design Master', key:'design',
+  unit:'Step', plural:'steps', reopen:'Open room studio',
+  intro:'I asked for a cozy reading nook. Can you help me tell AI what to change and what to keep?',
+  cases:[
+    {
+      title:'Fix the Prompt', url:'/passport/vega/',
+      task:'Turn “make it cozy” into a clear request with one rule for the room.',
+      icon:'M4 4h10 M4 9h6 M4 14h3 M9 20l1-5L19 6l4 4-9 9z M16 9l4 4',
+    },
+    {
+      title:'Spot the Design Mistake', url:'/passport/vega/',
+      task:'Compare the original room with a sample edit. What changed without permission?',
+      icon:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6 M7 10l2 2 4-4',
+    },
+    {
+      title:'Dream Room Designer', url:'/passport/vega/',
+      task:'Fix the mistake, style your own reading nook and save a picture.',
+      icon:'M2 11l10-9 10 9 M5 9v12h14V9 M10 21v-7h4v7',
+    },
+  ],
+});
 export const {detectiveProgress, completeCase, joinCase} = kaia;
 
 export function renderFamily(state) {
-  const trails = [billy, kaia, kip, lumi];
+  const trails = [billy, kaia, kip, lumi, vega];
   const selected = trails.find(t => location.hash === '#' + t.badge)
     || trails.find(t => [1,2].includes(t.detectiveProgress(state)))
     || trails.find(t => !t.detectiveProgress(state)) || billy;

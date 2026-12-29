@@ -22,7 +22,7 @@ function memoryStorage() {
 }
 
 test('Passport store awards badges, tracks multi-day streaks, and expires stale streaks', () => {
-  assert.equal(PASSPORT_BADGES.length, 12);
+  assert.equal(PASSPORT_BADGES.length, 13);
   const store = memoryStorage();
   awardPassportBadge('wingman-pilot', { dateKey: '2026-12-26', storage: store });
   awardPassportBadge('alignment-architect', { dateKey: '2026-12-27', storage: store });
@@ -45,7 +45,7 @@ test('Daily 3-Minute AI Workout returns 3 distinct daily steps and Wordle share 
     '2026-12-28'
   );
   assert.match(text, /AI Explorer Passport/);
-  assert.match(text, /2\/12 Badges/);
+  assert.match(text, /2\/13 Badges/);
   assert.match(text, /✈️🟩/);
   assert.match(text, /🎭🟩/);
   assert.match(text, /https:\/\/billyloops\.com\/passport\//);

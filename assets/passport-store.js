@@ -114,6 +114,15 @@ export const PASSPORT_BADGES = [
     url: '/passport/#creative-ai-explorer',
     howToEarn: 'Build a picture prompt, teach a color model and remix your postcard with Lumi.',
   },
+  {
+    id: 'ai-design-master',
+    icon: '🏡',
+    name: 'AI Design Master',
+    category: 'Family Adventure',
+    source: 'Vega’s room studio',
+    url: '/passport/#ai-design-master',
+    howToEarn: 'Fix a prompt, spot a misplaced window and finish your own reading nook.',
+  },
 ];
 
 export function todayLocalDateKey(now = new Date()) {
@@ -166,6 +175,8 @@ export function loadPassportState(storage = null) {
   try {
     const raw = JSON.parse(store.getItem(PASSPORT_STORAGE_KEY) || '{}');
     const state = {
+      ...([1,2].includes(raw?.design) ? {design:raw.design} : {}),
+      ...(raw?.room && typeof raw.room === 'object' ? {room:raw.room} : {}),
       ...([1,2].includes(raw?.creative) ? {creative:raw.creative} : {}),
       ...(raw?.postcard && typeof raw.postcard === 'object' ? {postcard:raw.postcard} : {}),
       ...([1,2].includes(raw?.racing) ? {racing:raw.racing} : {}),
@@ -313,18 +324,15 @@ export function formatPassportShareText(state, dateKey = todayLocalDateKey()) {
   const rank = getExplorerRank(earnedCount);
   const streak = computeStreakDays(state?.activeDates || [], dateKey);
 
-  const row1 = PASSPORT_BADGES.slice(0, 6)
-    .map((b) => `${b.icon}${state?.earned?.[b.id] ? '🟩' : '⬜'}`)
-    .join(' ');
-  const row2 = PASSPORT_BADGES.slice(6)
-    .map((b) => `${b.icon}${state?.earned?.[b.id] ? '🟩' : '⬜'}`)
-    .join(' ');
+  // Keep the five Family Adventure stamps together on narrow screens.
+  const stamps = PASSPORT_BADGES.map((b) => `${b.icon}${state?.earned?.[b.id] ? '🟩' : '⬜'}`);
 
   return [
     `Billy Loops · AI Explorer Passport 🧭 (${dateKey})`,
     `🔥 Streak: ${streak} day${streak === 1 ? '' : 's'} · ${rank.icon} ${rank.title} · ${earnedCount}/${PASSPORT_BADGES.length} Badges`,
-    row1,
-    row2,
+    stamps.slice(0, 4).join(' '),
+    stamps.slice(4, 8).join(' '),
+    stamps.slice(8).join(' '),
     'Play free -> https://billyloops.com/passport/',
   ].join('\n');
 }

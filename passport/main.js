@@ -11,8 +11,8 @@ import {
   awardPassportBadge,
   getDailyWorkout,
   formatPassportShareText,
-} from '../assets/passport-store.js?v=family4';
-import {renderFamily} from '../assets/scam-detective.js?v=family4';
+} from '../assets/passport-store.js?v=family5';
+import {renderFamily} from '../assets/scam-detective.js?v=family5';
 
 const $ = (id) => document.getElementById(id);
 const todayKey = todayLocalDateKey();
@@ -111,18 +111,18 @@ function downloadPassportPng() {
 
   const c = document.createElement('canvas');
   c.width = 1200;
-  c.height = 720;
+  c.height = 304 + Math.ceil(PASSPORT_BADGES.length / 3) * 104;
   const ctx = c.getContext('2d');
 
-  const g = ctx.createLinearGradient(0, 0, 1200, 630);
+  const g = ctx.createLinearGradient(0, 0, 1200, c.height);
   g.addColorStop(0, '#061124');
   g.addColorStop(1, '#0b223e');
   ctx.fillStyle = g;
-  ctx.fillRect(0, 0, 1200, 630);
+  ctx.fillRect(0, 0, 1200, c.height);
 
   ctx.strokeStyle = '#34f5c5';
   ctx.lineWidth = 4;
-  ctx.strokeRect(24, 24, 1152, 582);
+  ctx.strokeRect(24, 24, 1152, c.height - 48);
 
   ctx.fillStyle = '#38bdf8';
   ctx.font = '800 24px Inter, system-ui, sans-serif';
@@ -139,7 +139,8 @@ function downloadPassportPng() {
   PASSPORT_BADGES.forEach((b, idx) => {
     const col = idx % 3;
     const row = Math.floor(idx / 3);
-    const x = 56 + col * 368;
+    const rowSize = Math.min(3, PASSPORT_BADGES.length - row * 3);
+    const x = 58 + (3 - rowSize) * 184 + col * 368;
     const y = 236 + row * 104;
     const earned = Boolean(state.earned[b.id]);
 
@@ -151,7 +152,7 @@ function downloadPassportPng() {
 
     ctx.fillStyle = earned ? '#f8fafc' : '#94a3b8';
     ctx.font = '800 22px Inter, system-ui, sans-serif';
-    ctx.fillText(`${b.icon} ${b.name}`, x + 16, y + 39);
+    ctx.fillText(`${b.icon} ${b.name}`, x + 16, y + 39, 316);
     ctx.font = '600 16px Inter, system-ui, sans-serif';
     ctx.fillStyle = earned ? '#34f5c5' : '#64748b';
     ctx.fillText(earned ? `✓ EARNED ${state.earned[b.id]}` : 'LOCKED', x + 16, y + 72);
@@ -159,7 +160,7 @@ function downloadPassportPng() {
 
   ctx.fillStyle = '#94a3b8';
   ctx.font = '700 20px Inter, system-ui, sans-serif';
-  ctx.fillText('Collect all 12 AI Explorer badges free -> billyloops.com/passport/', 56, 680);
+  ctx.fillText(`Collect all ${PASSPORT_BADGES.length} AI Explorer badges at billyloops.com/passport/`, 56, c.height - 46);
 
   const a = document.createElement('a');
   a.href = c.toDataURL('image/png');
