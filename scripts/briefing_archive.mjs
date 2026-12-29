@@ -147,6 +147,25 @@ function save(path, contents) {
   if (!existsSync(path) || read(path) !== contents) writeFileSync(path, contents);
 }
 
+// The live page follows same-day corrections even when the archive stays frozen.
+export function updatePreview(root, feed, today = new Date().toISOString().slice(0, 10)) {
+  const entry = snapshot(feed, today);
+  if (!entry) return;
+  const { game } = entry;
+  const path = join(root, 'briefing', 'index.html');
+  const html = read(path);
+  const block = /<!-- daily preview -->[\s\S]*?<!-- end daily preview -->/g;
+  const matches = html.match(block);
+  if (matches?.length !== 1) throw Error('Expected one daily preview in briefing/index.html');
+  const previous = matches[0].match(/<time datetime="([\d-]+)"/)?.[1];
+  if (previous && game.date < previous) return;
+  save(path, html.replace(block, () => `<!-- daily preview -->
+      ${time(game.date)}
+      <h2>${escape(headline(game))}</h2>
+      <p>${escape(game.summary)}</p>
+      <!-- end daily preview -->`));
+}
+
 export function buildArchive(root, feed, today = new Date().toISOString().slice(0, 10)) {
   const dir = join(root, 'briefing', 'archive');
   mkdirSync(dir, { recursive: true });
@@ -184,6 +203,8 @@ ${urls}
 }
 
 if (resolve(process.argv[1] || '') === fileURLToPath(import.meta.url)) {
-  const added = buildArchive(process.cwd(), JSON.parse(read('assets/daily_loop.json')));
+  const feed = JSON.parse(read('assets/daily_loop.json'));
+  const added = buildArchive(process.cwd(), feed);
+  updatePreview(process.cwd(), feed);
   console.log(added ? 'Archived daily briefing.' : 'No new eligible briefing.');
 }

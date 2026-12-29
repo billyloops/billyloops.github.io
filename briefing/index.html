@@ -21,6 +21,9 @@
   <script type="module" src="/assets/learn.js?v=depth1"></script>
   <script type="module" src="/assets/cinema-reel.js?v=1"></script>
   <script type="module" src="/assets/page-view.js?v=1"></script>
+  <style>
+    #story:not([hidden]) + #briefing-preview { display: none; }
+  </style>
 </head>
 <body class="learn el-rebrand" data-game="">
   <header>
@@ -115,6 +118,14 @@
         </div>
       </div>
     </section>
+    <article class="panel" id="briefing-preview">
+      <!-- daily preview -->
+      <time datetime="2026-12-28">December 28, 2026</time>
+      <h2>Running autonomous AI agents with a budget and no assigned task</h2>
+      <p>An engineer gave two AI agents a computer, a daily budget, and no specific task for a week to observe their behavior and self-directed spending.</p>
+      <!-- end daily preview -->
+      <a href="/play-the-news/">Take the 60-second AI news quiz →</a>
+    </article>
     <a href="/#selector-dock">Explore the Daily Dock →</a>
     <section class="panel cr-shell" id="cinemaReel" aria-labelledby="cinemaHeading" hidden>
       <div class="cr-head">

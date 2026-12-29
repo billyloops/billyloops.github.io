@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { buildArchive } from '../scripts/briefing_archive.mjs';
+import { buildArchive, updatePreview } from '../scripts/briefing_archive.mjs';
 import { loadEdition, newsEdition } from '../assets/news-rounds.js';
 
 function fixture(t) {
@@ -29,6 +29,31 @@ function fixture(t) {
   };
   return { root, feed, read, path: 'briefing/archive/' + feed.date + '/' };
 }
+
+test('briefing HTML follows corrections and new days, keeping the last good story on bad feeds', t => {
+  const { root, feed, read } = fixture(t);
+  buildArchive(root, feed);
+  const page = 'briefing/index.html';
+  writeFileSync(join(root, page), 'before<!-- daily preview --><!-- end daily preview -->after');
+  const story = feed.news_cards.big_story;
+  story.headline += ' $& <img src=x>';
+  story.summary += ' Books & maps.';
+  updatePreview(root, feed);
+  const first = read(page);
+  assert.match(first, /\$&amp; &lt;img src=x&gt;/);
+  assert.ok(first.includes('Books &amp; maps.'));
+  assert.ok(first.includes('March 1, 2025'));
+  updatePreview(root, feed);
+  assert.equal(read(page), first);
+  story.headline = 'A corrected library search headline';
+  updatePreview(root, feed);
+  assert.ok(read(page).includes(story.headline));
+  updatePreview(root, { ...feed, date: '2025-03-02' });
+  const next = read(page);
+  assert.match(next, /^before[\s\S]*March 2, 2025[\s\S]*after$/);
+  for (const bad of [feed, {}, { ...feed, date: '2099-01-01' }]) updatePreview(root, bad);
+  assert.equal(read(page), next);
+});
 
 test('archives a safe, readable article, preserves existing sitemap entries and freezes the first edition', t => {
   const { root, feed, read, path } = fixture(t);
