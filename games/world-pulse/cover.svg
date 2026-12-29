@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#050b1c"/>
+      <stop offset="55%" stop-color="#0f2347"/>
+      <stop offset="100%" stop-color="#040814"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#34f5c5" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.25"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#sky)"/>
+  <!-- Perspective cyber highway -->
+  <polygon points="560,260 720,260 1120,640 160,640" fill="#0b162c" stroke="#38bdf8" stroke-width="4"/>
+  <line x1="613" y1="260" x2="480" y2="640" stroke="#38bdf8" stroke-width="3" stroke-dasharray="14 10" opacity="0.7"/>
+  <line x1="667" y1="260" x2="800" y2="640" stroke="#38bdf8" stroke-width="3" stroke-dasharray="14 10" opacity="0.7"/>
+  <!-- Glowing energy gate -->
+  <ellipse cx="640" cy="340" rx="95" ry="95" fill="none" stroke="#34f5c5" stroke-width="10"/>
+  <!-- Pink hallucinated phantom wireframe -->
+  <polygon points="840,290 910,360 840,430 770,360" fill="none" stroke="#f43fa8" stroke-width="5" stroke-dasharray="10 6"/>
+  <!-- Ghost rollout prediction trajectory -->
+  <path d="M 640 540 Q 645 430 640 340" fill="none" stroke="url(#beam)" stroke-width="8" stroke-linecap="round"/>
+  <!-- Cyber Rover -->
+  <rect x="575" y="510" width="130" height="58" rx="14" fill="#e2e8f0" stroke="#38bdf8" stroke-width="4"/>
+  <rect x="602" y="522" width="76" height="24" rx="8" fill="#34f5c5"/>
+  <text x="640" y="646" text-anchor="middle" fill="#f8fafc" font-family="Inter,system-ui,sans-serif" font-size="44" font-weight="800" letter-spacing="1.5">WORLD PULSE 3D</text>
+  <text x="640" y="684" text-anchor="middle" fill="#34f5c5" font-family="Inter,system-ui,sans-serif" font-size="22" font-weight="700">AI WORLD-MODEL ROLLOUTS · OBJECT PERMANENCE · MEMORY X-RAY</text>
+</svg>
