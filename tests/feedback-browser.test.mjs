@@ -60,3 +60,39 @@ test('Showcase discovery, practice credit and Telephone reveals survive mobile n
     await browser.close();
   }
 });
+
+test('Compare endings waits for the LLM module on a cold visit and accepts the first enabled click', {
+  timeout: 60000, skip: !chromium && 'Install Playwright to run the interaction check',
+}, async () => {
+  const browser = await chromium.launch({channel:process.env.LAYOUT_CHANNEL || undefined});
+  const origin = 'https://example.invalid';
+  const download = Promise.withResolvers();
+  try {
+    const page = await browser.newPage({reducedMotion:'reduce'});
+    page.setDefaultTimeout(15000);
+    await page.route('**/*', async route => {
+      const req = route.request(), url = new URL(req.url());
+      const file = resolve('.'+url.pathname+(url.pathname.endsWith('/')?'index.html':''));
+      if (req.method()!=='GET' || url.origin!==origin || !file.startsWith(process.cwd()+sep)
+          || req.resourceType()==='media') return route.abort();
+      if (url.pathname==='/assets/llm-lab.js') await download.promise;
+      return route.fulfill({path:file});
+    });
+    await page.goto(origin+'/#lab=llm',{waitUntil:'domcontentloaded'});
+    const toggle = page.locator('#llmForkToggle');
+    await page.waitForSelector('#llmPanel[aria-busy=true]');
+    assert.equal(await toggle.isDisabled(),true);
+    assert.match(await toggle.innerText(),/Loading/);
+    download.resolve();
+    await page.waitForSelector('#llmTokens button');
+    assert.equal(await toggle.isEnabled(),true);
+    assert.equal(await toggle.innerText(),'Compare endings');
+    await toggle.click();
+    await page.click('#llmReveal');
+    assert.equal(await toggle.getAttribute('aria-pressed'),'true');
+    assert.equal(await page.locator('#llmForkView .is-first-diverge').count(),2);
+  } finally {
+    download.resolve();
+    await browser.close();
+  }
+});

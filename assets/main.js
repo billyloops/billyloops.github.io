@@ -90,7 +90,7 @@ function ensureLab() {
   if (!labPromise) {
     labPromise = Promise.all([
       ensureStyles(LAB_STYLES),
-      import('./lab.js?v=feel1'),
+      import('./lab.js?v=feel2'),
       import('./lab-share.js?v=paired1'),
       import('./discovery-link.js?v=paired1'),
     ])
