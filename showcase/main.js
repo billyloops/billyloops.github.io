@@ -3,10 +3,11 @@
  */
 import {
   SHOWCASE_CATEGORIES,
+  SHOWCASE_ITEMS,
   LEARNING_TRACKS,
   filterShowcaseItems,
   pickRandomShowcaseItem,
-} from './catalog.js';
+} from './catalog.js?v=sync1';
 import { PASSPORT_BADGES, loadPassportState } from '../assets/passport-store.js?v=earned1';
 
 const $ = (id) => document.getElementById(id);
@@ -23,7 +24,10 @@ function syncPassportMeter() {
     $('passportProgress').max = total;
     $('passportProgress').value = earned;
     $('passportOut').textContent = `${earned} / ${total}`;
-  } catch {}
+    $('passportCard').hidden = false;
+  } catch {
+    $('passportCard').hidden = true;
+  }
 }
 
 function renderTracks() {
@@ -99,8 +103,8 @@ function renderCatalog() {
   $('clearFiltersBtn').hidden = !hasFilter;
   const trackObj = activeTrackId ? LEARNING_TRACKS.find((t) => t.id === activeTrackId) : null;
   $('resultCountText').textContent = trackObj
-    ? `Guided Track: ${trackObj.label} · ${items.length} curated experiences`
-    : `Showing ${items.length} of ${filterShowcaseItems().length} interactive AI experiences`;
+    ? `${trackObj.label} · Showing ${items.length} of ${trackObj.itemIds.length}`
+    : `Showing ${items.length} of ${SHOWCASE_ITEMS.length} interactive AI experiences`;
 
   if (!items.length) {
     const empty = document.createElement('p');

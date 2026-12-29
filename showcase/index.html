@@ -4,16 +4,16 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#050915" />
-  <title>Billy Loops AI Universe | 32-Sprint Showcase &amp; Learning Map · Billy Loops</title>
+  <title>AI Universe | Interactive Games &amp; Learning Map · Billy Loops</title>
   <meta
     name="description"
-    content="Explore all 9 native 3D AI games, 13 Glass-Box AI labs, party games, blind model arena, and daily multimedia briefings in one interactive AI learning map."
+    content="Play Attention Galaxy 3D, explore Glass-Box AI labs and find party games, daily briefings and guided learning tracks in the Billy Loops AI Universe."
   />
   <link rel="canonical" href="https://billyloops.com/showcase/" />
-  <meta property="og:title" content="Billy Loops AI Universe | 32-Sprint Showcase &amp; Learning Map · Billy Loops" />
+  <meta property="og:title" content="AI Universe | Interactive Games &amp; Learning Map · Billy Loops" />
   <meta
     property="og:description"
-    content="Explore all 9 native 3D AI games, 13 Glass-Box AI labs, party games, blind model arena, and daily multimedia briefings in one interactive AI learning map."
+    content="Play Attention Galaxy 3D, explore Glass-Box AI labs and find party games, daily briefings and guided learning tracks in the Billy Loops AI Universe."
   />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://billyloops.com/showcase/" />
@@ -21,14 +21,14 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="/assets/loop-icon.svg" />
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="./showcase.css?v=1" />
+  <link rel="stylesheet" href="./showcase.css?v=catalog2" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Billy Loops AI Universe Showcase",
     "url": "https://billyloops.com/showcase/",
-    "description": "Explore all 9 native 3D AI games, 13 Glass-Box AI labs, party games, blind model arena, and daily multimedia briefings in one interactive AI learning map.",
+    "description": "Play Attention Galaxy 3D, explore Glass-Box AI labs and find party games, daily briefings and guided learning tracks in the Billy Loops AI Universe.",
     "inLanguage": "en",
     "operatingSystem": "Any",
     "applicationCategory": "EducationalApplication",
@@ -47,7 +47,7 @@
           <span aria-hidden="true">←</span>
           <img src="/assets/billy-loops.svg" alt="Billy Loops" width="132" height="24" />
         </a>
-        <span class="sh-pill">32-Sprint Showcase · 27 Interactive AI Experiences</span>
+        <a class="sh-pill" href="/games/">All games</a>
       </div>
       <a href="/passport/" class="sh-brand">🛂 Open AI Passport →</a>
     </div>
@@ -63,12 +63,12 @@
         </p>
       </div>
 
-      <div class="sh-passport-card">
+      <div class="sh-passport-card" id="passportCard" hidden>
         <div class="sh-prog-head">
           <label for="passportProgress">Your Local Passport Stamps</label>
-          <output id="passportOut" for="passportProgress">0 / 28</output>
+          <output id="passportOut" for="passportProgress"></output>
         </div>
-        <progress id="passportProgress" class="sh-progress" max="28" value="0"></progress>
+        <progress id="passportProgress" class="sh-progress"></progress>
       </div>
     </section>
 
@@ -81,13 +81,13 @@
 
       <div class="sh-search-row">
         <label for="shSearchInput" class="sh-skip">Search AI games and labs</label>
-        <input id="shSearchInput" class="sh-search" type="search" placeholder="Search 3D, VLA, AlphaFold, Context, MCP, MoE..." />
+        <input id="shSearchInput" class="sh-search" type="search" placeholder="Search games &amp; labs" />
         <button id="surpriseBtn" type="button" class="sh-btn">🎲 Surprise Me!</button>
       </div>
     </section>
 
     <div class="sh-result-meta" aria-live="polite">
-      <span id="resultCountText">Showing 27 experiences</span>
+      <span id="resultCountText"></span>
       <button id="clearFiltersBtn" type="button" class="sh-clear-btn" hidden>✕ Reset Filters</button>
     </div>
 
@@ -102,6 +102,6 @@
     <a href="/page-privacy/">Page Privacy</a>
   </footer>
 
-  <script type="module" src="./main.js?v=feel1"></script>
+  <script type="module" src="./main.js?v=catalog2"></script>
 </body>
 </html>
