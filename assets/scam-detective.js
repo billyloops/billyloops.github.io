@@ -1,8 +1,6 @@
-import {loadPassportState, savePassportState, todayLocalDateKey} from './passport-store.js?v=detective1';
+import {loadPassportState, savePassportState, todayLocalDateKey} from './passport-store.js?v=family2';
 
-const home = '/passport/#scam-detective';
-const badge = 'scam-detective';
-const cases = [
+const kaiaCases = [
   {
     title:'Spot the Scam', url:'/spot-the-scam/?adventure=kaia',
     task:'Find the three warning signs in a delivery message. Then choose a safe way to check the parcel.',
@@ -22,96 +20,150 @@ const cases = [
     icon:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6 M7 10l2 2 4-4',
   },
 ];
-export function detectiveProgress(state) {
-  if (state.earned[badge]) return cases.length;
-  return [1,2].includes(state.detective) ? state.detective : 0;
-}
 
-// Only the next unfinished case can advance. A replay keeps the original stamp.
-export function completeCase(index, storage) {
-  const state = loadPassportState(storage);
-  const done = detectiveProgress(state);
-  if (index !== done || !cases[index]) return done;
-  if (index === cases.length - 1) {
-    const today = todayLocalDateKey();
-    state.earned[badge] = today;
-    if (!state.activeDates.includes(today)) state.activeDates.push(today);
-    delete state.detective;
-  } else state.detective = index + 1;
-  return savePassportState(state, storage) ? index + 1 : null;
-}
+const billyCases = [
+  {
+    title:'Real or AI?', url:'/real-or-ai/?adventure=billy',
+    task:'Pick the AI image, then answer the evidence question. What would help you verify the photo?',
+    lesson:'A strange detail is a clue. The original photo is stronger evidence. Let’s see what backs up a headline.',
+    icon:'M3 4h18v16H3z M3 16l5-5 4 4 3-3 6 6 M15 8h2',
+  },
+  {
+    title:'Play the News', url:'/play-the-news/?adventure=billy',
+    task:'Read the briefing, answer both questions and choose “See results” to compare your answers.',
+    lesson:'A headline only tells part of the story. Now let’s see if we can catch a confident mistake in an AI answer.',
+    icon:'M5 3h16v18H5z M2 7v11q0 3 3 3 M8 7h10 M8 11h4v5H8z M15 11h3 M15 15h3',
+  },
+  {
+    title:'Hallucination Hunter', url:'/hallucination-hunter/?adventure=billy',
+    task:'Find the claim you think is false. Finish “Before you share” to check the evidence.',
+    lesson:'You checked a photo, a headline and an AI answer. Next time a claim surprises you, ask what evidence would settle it.',
+    icon:kaiaCases[2].icon,
+  },
+];
 
-const portrait = '<span class="sd-portrait" aria-hidden="true"></span>';
-const icon = path => `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`;
-const award = `<span class="sd-medal" aria-hidden="true">${icon(cases[2].icon)}</span>`;
-function meter(done) {
-  return `<div class="sd-meter"><span>${done} of 3 cases solved</span><div aria-hidden="true">${cases.map((_,i)=>`<i class="${i<done?'sd-filled':''}"></i>`).join('')}</div></div>`;
-}
-function nextLink(index) {
-  if (index===3) return '<a class="sd-next" href="/passport/#badge-scam-detective">See my badge →</a>';
-  return `<a class="sd-next" href="${cases[index].url}">${index?'Continue to':'Start with'} ${cases[index].title} →</a>`;
-}
-
-export function renderAdventure(root,state) {
-  const done = detectiveProgress(state);
-  const won = done===3;
-  root.innerHTML = `<div class="sd-head">${portrait}
-    <div><span class="sd-label">Family adventure · Kaia</span>
-    <h2 id="detective-title">Scam Detective</h2>
-    <p>${won?'Case closed! You earned the Scam Detective badge.':done?'Welcome back, detective. Let’s pick up where we left off.':'A parcel notice, a hidden request and a shaky claim. Can you help me solve all three?'}</p></div>
-    ${award}</div>
-    <ol>${cases.map(({title,task,icon:path},i)=>`<li class="${i<done?'sd-done':''}" ${i===done?'aria-current="step"':''}>
-      <div>${icon(path)}<span>Case 0${i+1} · ${i<done?'✓ Solved':i===done?'Up next':'Later'}</span></div>
-      <h3>${title}</h3><p>${task}</p></li>`).join('')}</ol>
-    <div class="sd-foot">${meter(done)}${won?`<a class="sd-next" href="${cases[0].url}">Play again →</a>`:nextLink(done)}</div>
-    <small>About 5 minutes · Progress saves on this browser when storage is available. No account needed.</small>`;
-}
-
-// Explicit adventure links keep ordinary games and shared practice links independent.
-export function joinCase(index) {
-  if (typeof location === "undefined") return;
-  const params = new URLSearchParams(location.search);
-  if (params.get('adventure')!=='kaia' || params.has('practice') || params.has('round') || params.has('patched')) return;
-  const item = cases[index];
-  if (!item || location.pathname!==item.url.split('?')[0] || (index===1 && params.get('mission')!=='inbox')) return;
-  const bar = document.createElement('aside');
-  bar.className = 'sd-bar';
-  bar.setAttribute('aria-label','Scam Detective adventure');
-  document.querySelector('main').prepend(bar);
-  const result = document.createElement('div');
-  result.className = 'sd-result';
-  result.tabIndex = -1;
-  function progress(done) {
-    bar.innerHTML = `${portrait}<div><a href="${home}">Scam Detective · Case ${index+1} of 3</a>
-      <p>${done<index?'Finish the earlier cases first to unlock this one.':item.task}</p>
-      ${done<index?nextLink(done):meter(done)}
-      ${index===1 && done>=index?'<a href="#surgeryHeading">Go to guardrails ↓</a>':''}</div>`;
+function adventure({host, badge, title, key, cases, intro}) {
+  const home = '/passport/#' + badge;
+  const slug = host.toLowerCase();
+  function detectiveProgress(state) {
+    if (state.earned[badge]) return cases.length;
+    return [1,2].includes(state[key]) ? state[key] : 0;
   }
-  progress(detectiveProgress(loadPassportState()));
-  window.addEventListener('pageshow', e => {
-    if (e.persisted) {
-      const done = detectiveProgress(loadPassportState());
-      if (done <= index) result.remove();
-      progress(done);
+
+  // Only the next unfinished case can advance. A replay keeps the original stamp.
+  function completeCase(index, storage) {
+    const state = loadPassportState(storage);
+    const done = detectiveProgress(state);
+    if (index !== done || !cases[index]) return done;
+    if (index === cases.length - 1) {
+      const today = todayLocalDateKey();
+      state.earned[badge] = today;
+      if (!state.activeDates.includes(today)) state.activeDates.push(today);
+      delete state[key];
+    } else state[key] = index + 1;
+    return savePassportState(state, storage) ? index + 1 : null;
+  }
+
+  const portrait = `<span class="sd-portrait sd-${slug}" aria-hidden="true"></span>`;
+  const icon = path => `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`;
+  const award = `<span class="sd-medal" aria-hidden="true">${icon(cases[2].icon)}</span>`;
+  function meter(done) {
+    return `<div class="sd-meter"><span>${done} of 3 cases complete</span><div aria-hidden="true">${cases.map((_,i)=>`<i class="${i<done?'sd-filled':''}"></i>`).join('')}</div></div>`;
+  }
+  function nextLink(index) {
+    if (index===3) return `<a class="sd-next" href="/passport/#badge-${badge}">See my badge →</a>`;
+    return `<a class="sd-next" href="${cases[index].url}">${index?'Continue to':'Start with'} ${cases[index].title} →</a>`;
+  }
+
+  function renderAdventure(root,state) {
+    root.classList.add(slug);
+    const done = detectiveProgress(state);
+    const won = done===3;
+    root.innerHTML = `<div class="sd-head">${portrait}
+      <div><span class="sd-label">Family adventure · ${host}</span>
+      <h2 id="${badge}-title">${title}</h2>
+      <p>${won?`Case closed! You earned the ${title} badge.`:done?'Welcome back! Let’s pick up where we left off.':intro}</p></div>
+      ${award}</div>
+      <ol>${cases.map(({title,task,icon:path},i)=>`<li class="${i<done?'sd-done':''}" ${i===done?'aria-current="step"':''}>
+        <div>${icon(path)}<span>Case 0${i+1} · ${i<done?'✓ Complete':i===done?'Up next':'Later'}</span></div>
+        <h3>${title}</h3><p>${task}</p></li>`).join('')}</ol>
+      <div class="sd-foot">${meter(done)}${won?`<a class="sd-next" href="${cases[0].url}">Play again →</a>`:nextLink(done)}</div>
+      <small>About 5 minutes · Progress saves on this browser when storage is available. No account needed.</small>`;
+  }
+
+  // Explicit adventure links keep ordinary games and shared practice links independent.
+  function joinCase(index) {
+    if (typeof location === "undefined") return;
+    const params = new URLSearchParams(location.search);
+    if (params.get('adventure')!==slug || params.has('edition') || params.has('practice') || params.has('round') || params.has('patched')) return;
+    const item = cases[index];
+    if (!item || location.pathname!==item.url.split('?')[0] || (slug==='kaia' && index===1 && params.get('mission')!=='inbox')) return;
+    const bar = document.createElement('aside');
+    bar.className = 'sd-bar ' + slug;
+    bar.setAttribute('aria-label',title + ' adventure');
+    document.querySelector('main').prepend(bar);
+    const result = document.createElement('div');
+    result.className = 'sd-result ' + slug;
+    result.tabIndex = -1;
+    function progress(done) {
+      bar.innerHTML = `${portrait}<div><a href="${home}">${title} · Case ${index+1} of 3</a>
+        <p>${done<index?'Finish the earlier cases first to unlock this one.':item.task}</p>
+        ${done<index?nextLink(done):meter(done)}
+        ${slug==='kaia' && index===1 && done>=index?'<a href="#surgeryHeading">Go to guardrails ↓</a>':''}</div>`;
     }
-  });
-  return function solved(panel) {
-    const done = completeCase(index);
-    if (done === null) {
-      result.innerHTML = `<p>Case solved! This browser couldn’t save your progress. Enable site storage to earn the badge.</p><a href="${home}">Back to Kaia</a>`;
-    } else {
-      progress(done);
-      const ready = done>index;
-      const won = ready && index===2;
-      result.innerHTML = `<div class="sd-head">${won?award:portrait}<div>
-        <strong>${won?'Scam Detective badge earned!':ready?'Kaia · Case '+(index+1)+' solved':'Kaia · One step at a time'}</strong>
-        <p>${ready?item.lesson:'Finish the earlier case, then come back to this one.'}</p></div></div>
-        ${nextLink(ready?index+1:done)}`;
-    }
-    panel.append(result);
-    if (index!==2) {
-      result.focus({preventScroll:true});
-      result.scrollIntoView({block:'nearest'});
-    }
-  };
+    progress(detectiveProgress(loadPassportState()));
+    window.addEventListener('pageshow', e => {
+      if (e.persisted) {
+        const done = detectiveProgress(loadPassportState());
+        if (done <= index) result.remove();
+        progress(done);
+      }
+    });
+    return function solved(panel) {
+      const done = completeCase(index);
+      if (done === null) {
+        result.innerHTML = `<p>Case solved! This browser couldn’t save your progress. Enable site storage to earn the badge.</p><a href="${home}">Back to ${host}</a>`;
+      } else {
+        progress(done);
+        const ready = done>index;
+        const won = ready && index===2;
+        result.innerHTML = `<div class="sd-head">${won?award:portrait}<div>
+          <strong>${won?title + ' badge earned!':ready?host + ' · Case '+(index+1)+' complete':host + ' · One step at a time'}</strong>
+          <p>${ready?item.lesson:'Finish the earlier case, then come back to this one.'}</p></div></div>
+          ${nextLink(ready?index+1:done)}`;
+      }
+      panel.append(result);
+      if (index===1 || (index===0 && slug==='kaia')) {
+        result.focus({preventScroll:true});
+        result.scrollIntoView({block:'nearest'});
+      }
+    };
+  }
+  return {detectiveProgress, completeCase, renderAdventure, joinCase, badge, host, title, portrait};
+}
+
+const kaia = adventure({
+  host:'Kaia', badge:'scam-detective', title:'Scam Detective', key:'detective', cases:kaiaCases,
+  intro:'A parcel notice, a hidden request and a shaky claim. Can you help me solve all three?',
+});
+export const billy = adventure({
+  host:'Billy', badge:'ai-investigator', title:'AI Investigator', key:'investigator', cases:billyCases,
+  intro:'A convincing photo, a bold headline and a confident AI. Which clues can we trust?',
+});
+export const {detectiveProgress, completeCase, joinCase} = kaia;
+
+export function renderFamily(state) {
+  const trails = [billy, kaia];
+  const selected = trails.find(t => location.hash === '#' + t.badge)
+    || trails.find(t => [1,2].includes(t.detectiveProgress(state)))
+    || trails.find(t => !t.detectiveProgress(state)) || billy;
+  document.getElementById('family-choices').innerHTML = trails.map(t => {
+    const count = t.detectiveProgress(state);
+    const current = selected === t;
+    const panel = document.getElementById(t.badge);
+    panel.hidden = !current;
+    if (current) t.renderAdventure(panel,state);
+    return `<a href="#${t.badge}" class="${t.host.toLowerCase()}" ${current?'aria-current="true"':''}>${t.portrait}
+      <span>${t.host}<strong>${t.title}</strong><small>${count===3?'✓ Badge earned':count?'Resume · '+count+'/3 complete':'Start · 3 cases'}</small></span></a>`;
+  }).join('');
 }

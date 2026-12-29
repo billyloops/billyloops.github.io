@@ -11,8 +11,8 @@ import {
   awardPassportBadge,
   getDailyWorkout,
   formatPassportShareText,
-} from '../assets/passport-store.js?v=detective1';
-import {renderAdventure} from '../assets/scam-detective.js?v=1';
+} from '../assets/passport-store.js?v=family2';
+import {renderFamily} from '../assets/scam-detective.js?v=family2';
 
 const $ = (id) => document.getElementById(id);
 const todayKey = todayLocalDateKey();
@@ -60,7 +60,7 @@ function renderPassport() {
     })
     .join('');
 
-  renderAdventure($('scam-detective'), state);
+  renderFamily(state);
   // Only the three completed cases unlock Kaia's badge.
   $('badgesGrid').innerHTML = PASSPORT_BADGES.map((b) => {
     const earnedDate = state.earned[b.id];
@@ -75,7 +75,7 @@ function renderPassport() {
       <p class="pp-badge-desc">${escapeHtml(b.howToEarn)}</p>
       <div class="pp-badge-foot">
         <a class="pp-link-btn" href="${escapeHtml(b.url)}">${earned ? 'Replay →' : 'Earn Now →'}</a>
-        ${b.id === 'scam-detective' ? '' : `<button type="button" class="pp-mini-btn" data-stamp="${escapeHtml(b.id)}">${earned ? '✓' : 'Stamp'}</button>`}
+        ${b.category === 'Family Adventure' ? '' : `<button type="button" class="pp-mini-btn" data-stamp="${escapeHtml(b.id)}">${earned ? '✓' : 'Stamp'}</button>`}
       </div>
     </article>`;
   }).join('');
@@ -111,7 +111,7 @@ function downloadPassportPng() {
 
   const c = document.createElement('canvas');
   c.width = 1200;
-  c.height = 630;
+  c.height = 720;
   const ctx = c.getContext('2d');
 
   const g = ctx.createLinearGradient(0, 0, 1200, 630);
@@ -159,7 +159,7 @@ function downloadPassportPng() {
 
   ctx.fillStyle = '#94a3b8';
   ctx.font = '700 20px Inter, system-ui, sans-serif';
-  ctx.fillText('Collect all 9 AI Explorer badges free -> billyloops.com/passport/', 56, 578);
+  ctx.fillText('Collect all 10 AI Explorer badges free -> billyloops.com/passport/', 56, 680);
 
   const a = document.createElement('a');
   a.href = c.toDataURL('image/png');
@@ -178,6 +178,11 @@ $('resetPassportBtn').addEventListener('click', () => {
 });
 
 renderPassport();
+window.addEventListener('hashchange', () => {
+  renderFamily(loadPassportState());
+  const panel = document.querySelector('.detective-hub:not([hidden])');
+  if (location.hash === '#' + panel.id) panel.scrollIntoView();
+});
 window.addEventListener('pageshow', event => { if (event.persisted) renderPassport(); });
 window.addEventListener('storage', event => {
   if (!event.key || event.key === 'billyloops.passport.v1') renderPassport();

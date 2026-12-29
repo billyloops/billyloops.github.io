@@ -22,7 +22,7 @@ function memoryStorage() {
 }
 
 test('Passport store awards badges, tracks multi-day streaks, and expires stale streaks', () => {
-  assert.equal(PASSPORT_BADGES.length, 9);
+  assert.equal(PASSPORT_BADGES.length, 10);
   const store = memoryStorage();
   awardPassportBadge('wingman-pilot', { dateKey: '2026-12-26', storage: store });
   awardPassportBadge('alignment-architect', { dateKey: '2026-12-27', storage: store });
@@ -45,7 +45,7 @@ test('Daily 3-Minute AI Workout returns 3 distinct daily steps and Wordle share 
     '2026-12-28'
   );
   assert.match(text, /AI Explorer Passport/);
-  assert.match(text, /2\/9 Badges/);
+  assert.match(text, /2\/10 Badges/);
   assert.match(text, /✈️🟩/);
   assert.match(text, /🎭🟩/);
   assert.match(text, /https:\/\/billyloops\.com\/passport\//);
@@ -60,7 +60,7 @@ test('Passport HTML exposes WebApplication schema, share preview, and local-only
 });
 
 import {loadPassportState, savePassportState} from '../assets/passport-store.js';
-import {completeCase, detectiveProgress} from '../assets/scam-detective.js';
+import {completeCase, detectiveProgress, billy} from '../assets/scam-detective.js';
 
 test('Scam Detective resumes in order and only stamps once after all three cases', () => {
   const storage = memoryStorage();
@@ -96,4 +96,26 @@ test('Invalid progress and failed writes cannot award a detective badge', () => 
   storage.setItem = () => {throw new Error('storage denied')};
   assert.equal(completeCase(0,storage),null);
   assert.equal(detectiveProgress(loadPassportState(storage)),0);
+});
+
+test('Billy and Kaia keep separate progress and earn independent, play-only stamps', () => {
+  const storage = memoryStorage();
+  const read = () => loadPassportState(storage);
+  assert.equal(awardPassportBadge('ai-investigator', {storage}), null);
+  assert.equal(completeCase(0,storage),1);
+  assert.equal(billy.completeCase(1,storage),0);
+  assert.equal(billy.completeCase(0,storage),1);
+  assert.equal(billy.completeCase(2,storage),1);
+  assert.equal(billy.completeCase(1,storage),2);
+  assert.equal(completeCase(2,storage),1);
+  assert.equal(billy.completeCase(2,storage),3);
+  assert.equal(detectiveProgress(read()),1);
+  assert.equal(completeCase(1,storage),2);
+  assert.equal(completeCase(2,storage),3);
+  assert.equal(billy.detectiveProgress(read()),3);
+  assert.equal(read().activeDates.length,1);
+  assert.match(formatPassportShareText(read()), /🔎🟩 🕵️🟩/);
+  assert.equal(billy.completeCase(0,storage),3);
+  savePassportState({},storage);
+  assert.equal(billy.detectiveProgress(read()),0);
 });

@@ -1,8 +1,10 @@
+import {billy} from './scam-detective.js?v=family2';
 import { setFamilyPick } from './family-picks.js?v=pickstats1';
 import { loadEdition, shareNews } from './news-rounds.js?v=2';
 
 const by = id => document.getElementById(id);
 const say = (id, value) => { by(id).textContent = value; };
+const investigator = billy.joinCase(1);
 let edition, step, score, answered, stats, started;
 let roundVerdicts = [false, false];
 import('./engagement.js?v=invite1').then(({initEngagement}) => {
@@ -124,7 +126,7 @@ function finish() {
   by('play').hidden = true;
   by('finish').hidden = false;
   if (!practice) stats?.inviteAfterFinish?.('news');
-  setFamilyPick(by('finish'), 'news', undefined, !practice);
+  if (!investigator) setFamilyPick(by('finish'), 'news', undefined, !practice);
   say('duration', '60 seconds');
   say('score', score + ' of 2 correct');
   say('takeaway', edition.bus ? 'Look for new evidence when an AI changes its answer.' :
@@ -137,6 +139,7 @@ function finish() {
   }
   by('score').focus({ preventScroll: true });
   window.scrollTo(0, 0);
+  if (!practice) investigator?.(by('finish'));
 }
 
 async function share() {

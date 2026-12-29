@@ -90,6 +90,15 @@ export const PASSPORT_BADGES = [
     url: '/passport/#scam-detective',
     howToEarn: 'Spot the delivery scam, secure the inbox and check the evidence behind a claim.',
   },
+  {
+    id: 'ai-investigator',
+    icon: '🕵️',
+    name: 'AI Investigator',
+    category: 'Family Adventure',
+    source: 'Billy’s three cases',
+    url: '/passport/#ai-investigator',
+    howToEarn: 'Check a photo, investigate a headline and test an AI claim with Billy.',
+  },
 ];
 
 export function todayLocalDateKey(now = new Date()) {
@@ -142,6 +151,7 @@ export function loadPassportState(storage = null) {
   try {
     const raw = JSON.parse(store.getItem(PASSPORT_STORAGE_KEY) || '{}');
     const state = {
+      ...([1,2].includes(raw?.investigator) ? {investigator:raw.investigator} : {}),
       ...(raw?.detective === 1 || raw?.detective === 2 ? {detective:raw.detective} : {}),
       earned: raw && typeof raw.earned === 'object' && raw.earned ? { ...raw.earned } : {},
       activeDates: Array.isArray(raw?.activeDates) ? [...raw.activeDates] : [],
@@ -176,7 +186,7 @@ export function savePassportState(state, storage = null) {
  */
 export function awardPassportBadge(badgeId, { dateKey = todayLocalDateKey(), storage = null } = {}) {
   const valid = PASSPORT_BADGES.some((b) => b.id === badgeId);
-  if (!valid || badgeId === 'scam-detective') return null;
+  if (!valid || badgeId === 'scam-detective' || badgeId === 'ai-investigator') return null;
   const state = loadPassportState(storage);
   if (!state.earned[badgeId]) {
     state.earned[badgeId] = dateKey;
@@ -285,10 +295,10 @@ export function formatPassportShareText(state, dateKey = todayLocalDateKey()) {
   const rank = getExplorerRank(earnedCount);
   const streak = computeStreakDays(state?.activeDates || [], dateKey);
 
-  const row1 = PASSPORT_BADGES.slice(0, 3)
+  const row1 = PASSPORT_BADGES.slice(0, 5)
     .map((b) => `${b.icon}${state?.earned?.[b.id] ? '🟩' : '⬜'}`)
     .join(' ');
-  const row2 = PASSPORT_BADGES.slice(3, 6)
+  const row2 = PASSPORT_BADGES.slice(5)
     .map((b) => `${b.icon}${state?.earned?.[b.id] ? '🟩' : '⬜'}`)
     .join(' ');
 
@@ -297,7 +307,6 @@ export function formatPassportShareText(state, dateKey = todayLocalDateKey()) {
     `🔥 Streak: ${streak} day${streak === 1 ? '' : 's'} · ${rank.icon} ${rank.title} · ${earnedCount}/${PASSPORT_BADGES.length} Badges`,
     row1,
     row2,
-    PASSPORT_BADGES.slice(6).map(b => `${b.icon}${state?.earned?.[b.id] ? '🟩' : '⬜'}`).join(' '),
     'Play free -> https://billyloops.com/passport/',
   ].join('\n');
 }

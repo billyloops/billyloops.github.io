@@ -2021,7 +2021,7 @@ export function initChallenge({ detective, stats, motionAllowed, ping, notify, s
   function setHost(now) {
     const link = by('dailyHost');
     if (!link) return;
-    host = dailyMode && !practice ? dailyHost(now) : null;
+    host = dailyMode && !practice && !detective ? dailyHost(now) : null;
     badges?.setHost(host);
     link.hidden = !host;
     const game = by('daily-challenge');
@@ -2306,15 +2306,15 @@ export function initChallenge({ detective, stats, motionAllowed, ping, notify, s
       }
       note(game, answer.first ? 'check' : 'retry', answer.right === true, attempt);
       badges?.check(evidence, feedback, answer);
-      if (detective && !photo && !answer.hint) detective(evidence);
+      if (detective && !practice && !answer.hint) detective(evidence);
       if (answer.hint && reviews?.remember(skillFor(source))) showNextRound();
       feedback.focus({preventScroll:true});
       bringIntoView(feedback, false, evidence);
     });
     badges?.offer(evidence);
     const label = evidence?.querySelector('.optional-check');
-    if (detective && !photo && label) label.textContent = 'Case 3 · Finish to earn your badge';
-    if (!detective || photo) setFamilyPick(photo ? realOrAiActions : hallActionsEl, game, host?.name, dailyMode && !practice);
+    if (detective && label) label.textContent = photo ? 'Case 1 · Finish this check to continue' : 'Case 3 · Finish to earn your badge';
+    if (!detective) setFamilyPick(photo ? realOrAiActions : hallActionsEl, game, host?.name, dailyMode && !practice);
     bumpStreak();
     showNextRound();
     updateQuestion();
