@@ -119,8 +119,9 @@
   }
   </script>
   <script type="module" src="/assets/page-view.js?v=1"></script>
+  <link rel="stylesheet" href="/assets/daily-first.css?v=2">
 </head>
-<body>
+<body class="df-games">
   <header class="top">
     <a href="/"><img src="/assets/billy-loops.svg" alt="Billy Loops" width="156" height="28"></a>
     <a href="/teachers/">For teachers →</a>
@@ -130,12 +131,19 @@
       <div>
         <span class="tag">Billy Loops Arcade</span>
         <h1>Free AI games and quizzes</h1>
-        <p>Pick a quick quiz or teach an AI a new trick. These games run in your browser without an account. <a href="/teachers/ai-games-and-worksheets/">Pair a game with a printable worksheet</a>.</p>
+        <p>No account needed. <a href="/teachers/ai-games-and-worksheets/">Pair a game with a printable worksheet</a>.</p>
         <a class="primary" href="/#daily-challenge">Play today’s challenge <span>→</span></a>
       </div>
       <img src="/assets/character/curious.webp" alt="">
     </div>
-    <aside><a class="game" href="/passport/#family-adventures">
+    <section id="df-library" hidden aria-label="Find an activity">
+      <label for="df-query">What do you want to try?</label>
+      <input type="search" id="df-query" autocomplete="off" placeholder="Try robot, photo, mug or racing" maxlength="100">
+      <div id="df-types" role="group" aria-label="Activity type"></div>
+      <div class="df-heading"><span id="df-count" role="status"></span><button id="df-clear" type="button">Clear filters</button></div>
+      <div id="df-results"></div>
+    </section>
+    <div id="df-original"><aside><a class="game" href="/passport/#family-adventures">
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6 M7 10l2 2 4-4"/></svg>
       <div><strong>Family Adventure Map →</strong><p>Choose any of the five family members. Earn all five badges across 15 challenges to unlock a printable Family Champion certificate.</p></div>
     </a></aside>
@@ -344,12 +352,12 @@
       <p>Playing as a family? <a href="/parents/">Try four parent and child activities</a> on AI answers, photos, privacy and voice scams.</p>
       <p>Teaching grades 6–8? <a href="/teachers/">Get free AI literacy activities</a> with printable worksheets, answer keys and slides.</p>
     </aside>
-  </main>
+  </div></main>
   <footer>
     <a href="/">Billy Loops home</a>
     <a href="/#labs">Interactive labs</a>
     <a href="/briefing/">AI news briefing</a>
     <a href="/page-privacy/">Page privacy</a>
   </footer>
-</body>
+<script type="module" src="/games/library.js?v=2"></script></body>
 </html>

@@ -2213,15 +2213,25 @@ export function initChallenge({ detective, stats, motionAllowed, ping, notify, s
     if (!nextRound) return;
     reviews = null;
     by('tomorrowTitle').textContent = '';
+    const tomorrowThumb = by('tomorrowThumb');
+    if (tomorrowThumb) {
+      tomorrowThumb.hidden = true;
+      tomorrowThumb.removeAttribute('src');
+    }
     if (dailyMode && !practice) {
       const next = pickDailyChallenges(challengePack.challenges, {
         now:midnight, additionalPhotos:challengePack.additional_photos,
       });
       const photo = next.defaultMode === 'real_or_ai';
-      const title = (photo ? next.realChallenge : next.hallChallenge)?.title;
+      const nextRoundObj = photo ? next.realChallenge : next.hallChallenge;
+      const title = nextRoundObj?.title;
       if (title) {
-        const game = photo ? 'Real or AI?' : 'Hallucination Hunter';
+        const game = photo ? 'Real or AI?' : 'False claim';
         by('tomorrowTitle').textContent = game + (host ? ' with ' + dailyHost(midnight).name : '') + ' · ' + title;
+      }
+      if (tomorrowThumb && photo && nextRoundObj?.assets?.photo_a?.src && /^(CC0|Public domain)/i.test(nextRoundObj.source?.license || '')) {
+        tomorrowThumb.src = nextRoundObj.assets.photo_a.src;
+        tomorrowThumb.hidden = false;
       }
       try { reviews = followUps(window.localStorage, renderedDay); } catch {}
     }
@@ -2257,11 +2267,45 @@ export function initChallenge({ detective, stats, motionAllowed, ping, notify, s
     else showNextRound();
   });
 
+  const hintBtn = by('dfHintBtn');
+  const hintBox = by('dfHintBox');
+
+  function setBillyHint(open) {
+    if (!hintBtn || !hintBox) return;
+    const photo = !engineReal.hidden;
+    const active = photo ? activeRealChallenge : activeHallChallenge;
+    const expanded = Boolean(open && active);
+    hintBtn.setAttribute('aria-expanded', String(expanded));
+    hintBtn.textContent = expanded ? '💡 Hide Billy’s hint' : '💡 Ask Billy for a hint';
+    hintBox.hidden = !expanded;
+    if (!expanded) {
+      hintBox.replaceChildren();
+      return;
+    }
+    const tip = photo
+      ? active.tells?.[0]?.detail || 'Look closely at the lighting, edges, and small details in both photos.'
+      : 'Find one detail you can prove wrong — check numbers, dates, and absolutes like “always.”';
+    const label = document.createElement('strong');
+    label.textContent = 'Billy’s hint: ';
+    hintBox.replaceChildren(label, document.createTextNode(tip));
+  }
+
+  hintBtn?.addEventListener('click', () => {
+    if (refreshCalendar()) return;
+    const nextOpen = hintBtn.getAttribute('aria-expanded') !== 'true';
+    setBillyHint(nextOpen);
+    if (nextOpen) {
+      setBillyPose('curious');
+      ping?.(1);
+    }
+  });
+
   function updateQuestion() {
     const photo = !engineReal.hidden;
     const active = photo ? activeRealChallenge : activeHallChallenge;
     if (!active) return;
     question.textContent = roundQuestion(active).question;
+    setBillyHint(false);
     updateProgress();
     if (!jump) return;
     jump.hidden = !(photo ? realSolved : hallSolved);
