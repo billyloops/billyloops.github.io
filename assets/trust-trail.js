@@ -64,6 +64,7 @@ export function initTrustTrail(root = document.getElementById('trust-trail'), st
   let step = 0;
   let score = 0;
   let answered = false;
+  const missed = [];
 
   function showStep() {
     answered = false;
@@ -91,14 +92,17 @@ export function initTrustTrail(root = document.getElementById('trust-trail'), st
     answered = true;
     const hit = index === stop.correct;
     if (hit) score++;
+    else missed.push(stop.lesson);
     const end = step === stops.length - 1;
     if (end) stats?.noteGame('trail','finish');
     root.querySelector('.trail-prompt').innerHTML = `
       <div tabindex="-1" class="trail-feedback">
         <p class="trail-tag" data-correct="${hit}">${hit ? 'Correct' : 'Missed this one'}</p>
         <h2>${stop.lesson}</h2>
+        ${hit ? '' : `<p>You chose “${stop.choices[index]}”. A better check is “${stop.choices[stop.correct]}”.</p>`}
         <p>${stop.why}</p>
         ${end ? `<strong>Trail complete · ${score} of ${stops.length} correct</strong>` : ''}
+        ${end && missed.length ? `<p>On your next try, remember these checks. ${missed.join(' ')}</p>` : ''}
       </div>
       <div class="trail-actions">
         ${end ? `<button type="button" class="trail-quiet" data-trail="start">Play again</button>`
@@ -116,6 +120,7 @@ export function initTrustTrail(root = document.getElementById('trust-trail'), st
       case 'start':
         stats?.noteGame('trail','start');
         step = score = 0;
+        missed.length = 0;
         showStep();
         break;
       case 'pick':

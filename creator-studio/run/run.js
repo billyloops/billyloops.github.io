@@ -409,7 +409,7 @@ function edit(){
 function pause(){
  if(!s.playing||won||paused)return
  if(s.i===2&&landTime){finish(true);stop();return}
- paused=true;stop(true);resetKeys()
+ paused=true;queued=false;stop(true);resetKeys()
  popup('Run paused','Delivery '+(s.i+1)+' of 3 · '+Math.ceil(seconds)+' seconds left',[
  ['Resume',resume],[$('fps').hidden?'Show FPS':'Hide FPS',()=>{$('fps').hidden=!$('fps').hidden;resume()}],...(three?[[low?'Try 3D':'Use Lite',()=>{graphics(!low,true);resume()}]]:[]),['Restart run',()=>{metrics.restart();start()}],...(dailyRun?[["Daily challenge",()=>{openMap();daily.open()}]]:[]),...(gearRun?[['Back to garage',returnGarage]]:[]),['City map',()=>openMap()],...(inCampaign?[[song||effects?'Mute audio':'Enable audio',()=>{$('sound').click();resume()}]]:[['Edit course',edit],['Classic game',()=>location.assign('../pizza/?mode=creator')]])])
 }
@@ -417,11 +417,17 @@ function resume(){$('modal').close();paused=false;tick=frames=0;prev=performance
 $('test').onclick=start;$('pause').onclick=pause
 function jump(){
  if(!s.playing||paused||won||s.air)return
- if(landTime){if(!inCampaign&&s.i<2&&landTime<.23)queued=true;return}
+ if(landTime){
+  if(s.i<2){
+   if(!inCampaign&&landTime<.23){queued=true;toast('Next jump queued',350)}
+   else toast(inCampaign?'Wait for GO':'Wait for landing',500)
+  }
+  return
+ }
  if(inCampaign&&!signalNow()){
    if(effects)foley?.bump()
    const danger=hazards(d,s.i,t,s.x)
-   metrics.retry();misses++;seconds-=1;toast((danger.wind?'Strong gust':danger.lift?'Lift too high':'Drone crossing')+' · +1 s',950);return
+   metrics.retry();misses++;seconds-=1;toast((danger.wind?'Strong gust':danger.lift?'Lift too high':'Drone crossing')+' · Wait for GO · +1 s',1200);return
  }
  if(firstTap){firstTap=false;prev=performance.now();clock()}
  if(effects)foley?.jump(d)
@@ -521,7 +527,7 @@ function finish(success){
  if(stats){const b=document.createElement('small');b.className='report';b.textContent=stats;$('desc').append(b)}
 }
 function miss(reason){
- if(effects)foley?.bump();metrics.retry();misses++;checkpoint();guideStep();seconds-=1;toast(reason+' · Try again',1250)
+ if(effects)foley?.bump();metrics.retry();misses++;checkpoint();guideStep();seconds-=1;toast(reason+(reason==='Drone contact'?' · Wait for the drone to pass':' · Aim for the striped edge'),1400)
 }
 function step(delta){
  if(s.playing&&!firstTap&&!(landTime&&s.i===2)){seconds-=delta;if(seconds<=0)return finish(false)}
@@ -697,7 +703,7 @@ $('scene').addEventListener('webglcontextlost',e=>{
 })
 async function upgrade(){
  try{
-  const {city}=await import('./engine.mjs?v=20')
+  const {city}=await import('./engine.min.js?v=21')
   const render=await city($('scene'),d)
   if(lost)return
   three=render

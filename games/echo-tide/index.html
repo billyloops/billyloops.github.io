@@ -21,7 +21,8 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="/assets/loop-icon.svg" />
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="./echo-tide.css?v=1" />
+  <link rel="stylesheet" href="./echo-tide.css?v=feel1" />
+  <link rel="stylesheet" href="../arcade-feedback.css?v=feel1" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -66,10 +67,9 @@
 
     <div class="et-top-right">
       <button type="button" data-play-stats aria-haspopup="dialog" hidden>Play stats &amp; privacy</button>
-      <button id="xrayBtn" type="button" class="et-xray-btn" aria-pressed="false" title="Bullet-Time Swarm X-Ray (Tab)">
+      <button id="xrayBtn" type="button" class="et-xray-btn" aria-pressed="false" title="Bullet-Time Swarm X-Ray">
         <span aria-hidden="true">🧠</span>
         <span class="et-xray-text">X-Ray</span>
-        <kbd class="et-kbd" aria-hidden="true">TAB</kbd>
       </button>
       <button id="musicBtn" type="button" class="et-icon-btn" aria-pressed="false" aria-label="Toggle Arctic synth music">🎵</button>
       <button id="sfxBtn" type="button" class="et-icon-btn" aria-pressed="true" aria-label="Toggle 3D HRTF sonar SFX">🔊</button>
@@ -112,7 +112,14 @@
         <div class="et-btn-row">
           <button id="sonarPingBtn" type="button" class="et-action-btn primary">🔊 Sonar Ping (Space)</button>
           <button id="camToggleBtn" type="button" class="et-action-btn" aria-pressed="false">🎥 Chase Skiff</button>
+          <button id="demoBtn" type="button" class="et-action-btn">Watch demo</button>
           <button id="restartBtn" type="button" class="et-action-btn">↺ Reset Storm</button>
+        </div>
+        <div class="et-helm" role="group" aria-label="Hold to steer the lead skiff">
+          <button class="et-action-btn" data-steer="ArrowLeft" aria-label="Steer left">←</button>
+          <button class="et-action-btn" data-steer="ArrowUp" aria-label="Steer forward">↑</button>
+          <button class="et-action-btn" data-steer="ArrowDown" aria-label="Steer back">↓</button>
+          <button class="et-action-btn" data-steer="ArrowRight" aria-label="Steer right">→</button>
         </div>
         <span class="et-steer-hint">Steer Lead Skiff: <strong>WASD / Arrows</strong> · Drag ocean to orbit</span>
       </div>
@@ -120,6 +127,7 @@
 
     <!-- SWARM COMMAND CONSOLE -->
     <aside id="etConsole" class="et-console" aria-label="Swarm Command & AI Explanation Console">
+      <p id="missionFeedback"><strong></strong><span></span></p>
       <div class="et-brief-card">
         <div class="et-brief-head">
           <strong>Mission <span id="missionNum">01</span> · <span id="missionTitle">Whiteout Beacon</span></strong>
@@ -217,6 +225,6 @@
     }
   }
   </script>
-  <script type="module" src="./main.js?v=stats34"></script>
+  <script type="module" src="./main.js?v=feel1"></script>
 </body>
 </html>

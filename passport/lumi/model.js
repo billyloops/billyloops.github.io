@@ -77,6 +77,7 @@ export function play(c, action, value) {
     if (action === 'next' && c.matched) return {...c, step:2};
   }
   if (c.step === 2) {
+    if (action === 'swap' && trained(c)) return {...c, few:c.many, many:c.few};
     if (action === 'back') return {...c, step:1, remixed:false, greeting:null};
     if (action === 'stars' && [4,8].includes(value) && value !== c.stars) {
       return {...c, stars:value, remixed:true};

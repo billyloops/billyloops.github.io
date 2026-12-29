@@ -21,7 +21,8 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="/assets/loop-icon.svg" />
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="./alignment.css?v=1" />
+  <link rel="stylesheet" href="./alignment.css?v=feel1" />
+  <link rel="stylesheet" href="../arcade-feedback.css?v=feel1" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -103,12 +104,11 @@
         type="button"
         class="ap-xray-btn"
         aria-pressed="false"
-        aria-label="Toggle Bullet-Time Reward X-Ray (Tab)"
-        title="Bullet-Time Reward X-Ray (Tab)"
+        aria-label="Toggle Bullet-Time Reward X-Ray"
+        title="Bullet-Time Reward X-Ray"
       >
         <span aria-hidden="true">🧠</span>
         <span class="ap-xray-text">X-Ray</span>
-        <kbd class="ap-kbd" aria-hidden="true">TAB</kbd>
       </button>
       <button
         id="musicToggleBtn"
@@ -165,7 +165,7 @@
             <strong id="hudHumanUtility" class="ap-metric-val">0%</strong>
           </div>
           <div class="ap-metric-chip">
-            <span class="ap-metric-label">Goodhart Gap</span>
+            <span class="ap-metric-label">Estimated gap</span>
             <strong id="hudDivergence" class="ap-metric-val is-warn">98%</strong>
           </div>
           <div class="ap-metric-chip">
@@ -186,10 +186,11 @@
           <span><i class="ap-swatch intended"></i> Human Intended Path</span>
         </div>
         <div id="xrayTermBars" class="ap-term-bars"></div>
-        <div class="ap-curve-wrap">
-          <span class="ap-curve-label">600-Episode Policy Search Convergence</span>
-          <canvas id="rlCurveCanvas" width="240" height="58" aria-hidden="true"></canvas>
-        </div>
+        <table class="ap-paths">
+          <caption>Predicted results · highest score wins</caption>
+          <thead><tr><th>Path</th><th>Score</th><th>Goal</th></tr></thead>
+          <tbody id="policyScores"></tbody>
+        </table>
       </aside>
 
       <!-- BOTTOM CAMERA & CHAOS CONTROLS -->
@@ -213,6 +214,7 @@
 
     <!-- RIGHT / BOTTOM: HOLOGRAPHIC REWARD SURGERY & SHARE CONSOLE -->
     <aside id="consolePanel" class="ap-console" aria-label="AI Reward Function & Alignment Console">
+      <p id="missionFeedback"><strong></strong><span></span></p>
       <!-- LUMI COACH CALLOUT -->
       <div class="ap-coach-card">
         <img
@@ -231,7 +233,7 @@
             <strong>Human Goal:</strong> Cross the reactor gap via the cyan bounce pad and enter the Emerald Exit Portal.
           </p>
           <p id="coachLiveNote" class="ap-coach-note">
-            Kip trained for 600 episodes on your rules—and realized bouncing under the respawning coin pays way more than exiting!
+            Kip compares three simulated paths under your rules.
           </p>
         </div>
       </div>
@@ -307,10 +309,10 @@
 
         <div class="ap-cta-row">
           <button id="trainUnleashBtn" type="button" class="ap-btn primary">
-            ⚡ Train 600x &amp; Unleash Kip
+            ⚡ Run Kip
           </button>
           <button id="autoAlignBtn" type="button" class="ap-btn accent" title="Apply proven aligned reward formula">
-            ✨ Auto-Align Fix
+            ✨ Preview Fix
           </button>
           <button id="resetLoopholeBtn" type="button" class="ap-btn ghost" title="Restore broken loophole defaults">
             ↺ Break Rules
@@ -374,6 +376,6 @@
     }
   }
   </script>
-  <script type="module" src="./main.js?v=stats34"></script>
+  <script type="module" src="./main.js?v=feel1"></script>
 </body>
 </html>

@@ -8,13 +8,14 @@ import {
   computeWorldModelMetrics,
   chooseAutopilotLane,
   explainWorldPulseByDepth,
-} from './world-engine.js';
-import { WorldPulse3D } from './pulse3d.js';
+} from './world-engine.js?v=feel1';
+import { WorldPulse3D } from './pulse3d.js?v=feel1';
 import { WorldPulseAudio } from './audio.js';
-import { awardPassportBadge } from '../../assets/passport-store.js';
+import { missionFeedback } from '../arcade-feedback.js?v=feel1';
 
 const DEPTH_KEY = 'billyloops.depth.v1';
 const $ = (id) => document.getElementById(id);
+const feedback = missionFeedback('world-pulse');
 
 const params = new URLSearchParams(window.location.search);
 let currentScenarioId = WORLD_SCENARIOS.some((s) => s.id === params.get('scenario'))
@@ -42,7 +43,18 @@ let collisions = 0;
 let xrayActive = false;
 let track = buildScenarioTrack(currentScenarioId);
 let toastTimer = 0;
-let milestoneAwarded = false;
+let missionGates = 0;
+let hasInput = false;
+const laneNames = ['left', 'center', 'right'];
+
+function takeControl(lane) {
+  hasInput = true;
+  autopilotOn = false;
+  $('autopilotSwitch').checked = false;
+  syncSwitchAria($('autopilotSwitch'));
+  roverLane = lane;
+  feedback.update('Manual steering', `Heading ${laneNames[roverLane]}. Match the open gate.`);
+}
 
 const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false;
 const world3d = new WorldPulse3D($('wpCanvas'), { reducedMotion });
@@ -82,7 +94,7 @@ function renderLens() {
 function getNextUpcomingSegment() {
   let best = null;
   for (const seg of track.segments) {
-    if (seg.z < 0.8 && (!best || seg.z > best.z)) {
+    if (!seg.passed && !seg.collided && seg.z < 0.8 && (!best || seg.z > best.z)) {
       best = seg;
     }
   }
@@ -92,14 +104,14 @@ function getNextUpcomingSegment() {
 function updateHud(metrics) {
   $('statCoherence').textContent = `${metrics.coherencePct}%`;
   $('statDrift').textContent = `${metrics.hallucinationPct}%`;
-  $('statGates').textContent = `${gatesCleared} / 6`;
+  $('statGates').textContent = `${missionGates} / 6`;
 
   const chip = $('hudRegimeChip');
   chip.textContent = `${metrics.regimeLabel} (${metrics.coherencePct}%)`;
   chip.className =
     'wp-hud-chip ' + (metrics.regime === 'hallucinating' ? 'is-drift' : metrics.coherent ? 'is-good' : '');
 
-  $('hudScoreChip').textContent = `Gates Cleared: ${gatesCleared} · Hits: ${collisions}`;
+  $('hudScoreChip').textContent = `${autopilotOn ? 'Auto' : 'Manual'} · ${laneNames[roverLane]} · ${gatesCleared} clear · ${collisions} hits`;
 
   const hLabel = `${horizonFrames} frames`;
   $('horizonOut').textContent = hLabel;
@@ -118,7 +130,9 @@ function resetTrack() {
   roverTilt = 0;
   gatesCleared = 0;
   collisions = 0;
-  milestoneAwarded = false;
+  missionGates = 0;
+  hasInput = false;
+  feedback.update('Clear six gates', 'Change memory or steer, then clear six gates. Untouched autopilot is a preview.');
   updateHud(computeWorldModelMetrics({ scenarioId: currentScenarioId, horizonFrames, roverLane, roverX, targetLane: roverLane }));
 }
 
@@ -192,22 +206,25 @@ function init() {
 
   document.querySelectorAll('[data-lane]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      autopilotOn = false;
-      $('autopilotSwitch').checked = false;
-      syncSwitchAria($('autopilotSwitch'));
-      roverLane = Number(btn.dataset.lane);
+      takeControl(Number(btn.dataset.lane));
     });
   });
 
   $('horizonSlider').addEventListener('input', (e) => {
     horizonFrames = Number(e.target.value);
-    updateHud(computeWorldModelMetrics({ scenarioId: currentScenarioId, horizonFrames, roverLane, roverX, targetLane: roverLane }));
+    hasInput = true;
+    const estimate = computeWorldModelMetrics({ scenarioId: currentScenarioId, horizonFrames, roverLane, roverX, targetLane: roverLane });
+    feedback.update(`${horizonFrames} frames · ${autopilotOn ? 'Autopilot' : 'Manual'}`,
+      estimate.coherencePct < 75 ? 'The model is predicting a blocked lane. Try a longer memory.' : 'The predicted lane matches the opening. Watch the next gate.');
+    updateHud(estimate);
   });
 
   const apSw = $('autopilotSwitch');
   syncSwitchAria(apSw);
   apSw.addEventListener('change', () => {
     autopilotOn = apSw.checked;
+    feedback.update(autopilotOn ? 'Autopilot engaged' : 'Manual steering', hasInput
+      ? 'Watch the next opening.' : 'Steer or tune memory to begin your six gates.');
     syncSwitchAria(apSw);
   });
 
@@ -224,26 +241,11 @@ function init() {
   $('exportPngBtn').addEventListener('click', exportPngCard);
 
   window.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowLeft' || e.key.toLowerCase() === 'a') {
-      if (document.activeElement?.getAttribute('role') !== 'tab') {
-        autopilotOn = false;
-        apSw.checked = false;
-        syncSwitchAria(apSw);
-        roverLane = Math.max(0, roverLane - 1);
-      }
-    } else if (e.key === 'ArrowRight' || e.key.toLowerCase() === 'd') {
-      if (document.activeElement?.getAttribute('role') !== 'tab') {
-        autopilotOn = false;
-        apSw.checked = false;
-        syncSwitchAria(apSw);
-        roverLane = Math.min(2, roverLane + 1);
-      }
-    } else if (e.key === 'Tab' && !e.ctrlKey && !e.metaKey && !e.altKey) {
-      if (document.activeElement === document.body || document.activeElement === $('wpCanvas')) {
-        e.preventDefault();
-        toggleXray();
-      }
-    }
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey ||
+        e.target?.closest?.('input, select, textarea, [role="tab"], [contenteditable], dialog')) return;
+    const key = e.key.toLowerCase();
+    if (key === 'arrowleft' || key === 'a') takeControl(Math.max(0, roverLane - 1));
+    if (key === 'arrowright' || key === 'd') takeControl(Math.min(2, roverLane + 1));
   });
 
   window.addEventListener('resize', () => world3d.resize());
@@ -264,7 +266,7 @@ function init() {
 
     const desiredX = LANES[roverLane] ?? 0;
     const prevX = roverX;
-    roverX += (desiredX - roverX) * Math.min(1, dt * 8.5);
+    roverX += (desiredX - roverX) * (1 - Math.exp(-9 * dt));
     roverTilt = Math.max(-0.28, Math.min(0.28, (prevX - roverX) * 2.2));
 
     if (running) {
@@ -280,14 +282,20 @@ function init() {
             seg.passed = true;
             gatesCleared++;
             synth.playGateChime(false);
-            if (gatesCleared >= 6 && !milestoneAwarded) {
-              milestoneAwarded = true;
-              showToast('✨ World Model Coherent! 6 Energy Gates Cleared!');
-              try { awardPassportBadge('wingman-pilot'); } catch {}
+            if (hasInput && missionGates < 6) {
+              missionGates++;
+              if (missionGates === 6) {
+                feedback.finish('Six gates cleared', `${horizonFrames} frames · ${collisions} hits. Reset for another run.`);
+              } else {
+                feedback.update(`Gate ${missionGates} of 6`, `Passed through the ${laneNames[seg.safeLane]} opening using ${autopilotOn ? 'autopilot' : 'manual steering'}.`);
+              }
             }
           } else {
             seg.collided = true;
             collisions++;
+            const reason = roverLane === seg.safeLane ? 'The rover changed lanes too late.'
+              : `${autopilotOn ? 'Autopilot' : 'You'} aimed ${laneNames[roverLane]}.`;
+            feedback.update(`Opening on the ${laneNames[seg.safeLane]}`, reason + (autopilotOn ? ' Try longer memory.' : ' Steer earlier.'), 'warn');
             synth.playGateChime(true);
           }
         }

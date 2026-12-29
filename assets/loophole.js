@@ -111,7 +111,7 @@ export function mount(root,api){
     }else{
       q('[data-state]').textContent=result.farming?'Loophole found':'Route repeats';
       const cycle=result.path[result.loop];
-      say('Billy is looping! '+(result.farming?'He earns '+(last.score-cycle.score)+' points every '+(index-result.loop)+' steps. Switch “Coin repeats” to “Coin pays once” and retrain.':'Increase the flag reward or change the course in Engineer.'));
+      say('Billy is looping! '+(result.farming?'He earns '+(last.score-cycle.score)+' points every '+(index-result.loop)+' steps. Can you make a return trip cost more than it earns? Change the coin rule or edit rewards, then retrain.':'Increase the flag reward or change the course in Engineer.'));
       api.sound();
     }
   }

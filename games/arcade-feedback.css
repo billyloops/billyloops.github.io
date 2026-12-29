@@ -1,0 +1,64 @@
+/* A stable reading position for the objective and the player's last result. */
+#missionFeedback {
+  flex: none;
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  margin: 0;
+  min-height: 5.3rem;
+  padding: 11px 14px;
+  border-left: 3px solid #38bdf8;
+  border-radius: 0 10px 10px 0;
+  background: linear-gradient(100deg, #102843, #0b172c);
+  color: #d9e7fc;
+  font-size: .8rem;
+  line-height: 1.42;
+  font-variant-numeric: tabular-nums;
+}
+#missionFeedback small { font-size: .74rem; font-weight: 700; color: #9af9e3; }
+#missionFeedback small:empty { display: none; }
+#missionFeedback strong { color: #91dcff; font-size: .87rem; }
+#missionFeedback[data-state="done"] { border-color: #34f5c5; background: linear-gradient(100deg, #073938, #092030); }
+#missionFeedback[data-state="done"] strong { color: #76fada; }
+#missionFeedback[data-state="warn"] { border-color: #fbbf24; }
+#missionFeedback[data-state="warn"] strong { color: #ffdf8c; }
+@media (prefers-reduced-motion: no-preference) {
+  #missionFeedback[data-state="done"] strong { animation: mission-settle .2s ease-out; }
+  @keyframes mission-settle { from { transform: translateY(3px); opacity: .65; } }
+}
+html { scroll-padding-block-start: 6rem; }
+[role="tablist"] { max-inline-size: 100%; }
+:is(button, input, a):focus-visible { outline: 3px solid #fff29a; outline-offset: 2px; }
+[role="tab"]:focus-visible { outline-offset: -3px; }
+[id$="Toast"] { max-width: calc(100% - 32px); pointer-events: none; }
+@media (max-width: 980px) {
+  html { scroll-padding-block-start: 1rem; }
+  body > header { position: static !important; }
+  button { min-height: 36px; }
+  [role="tablist"] { flex-wrap: wrap; border-radius: 14px; }
+  body [role="tablist"] [role="tab"] { white-space: normal; flex: 1 0 4.6rem; }
+  body :is(.ag-viewport, .moe-viewport, .wp-viewport, .df-viewport, .rk-viewport) {
+    height: auto;
+    min-height: 0;
+  }
+  body :is(#agCanvas, #moeCanvas, #wpCanvas, #dfCanvas, #rkCanvas) {
+    flex: none;
+    height: clamp(245px, 39dvh, 360px);
+  }
+  #tokenStrip {
+    display: flex;
+    position: static;
+    flex-wrap: wrap;
+    padding: 8px;
+    gap: 5px;
+    background: #060d1e;
+  }
+  #tokenStrip button { flex: 1 0 auto; }
+  body :is(.ag-hud-bottom, .moe-hud-bottom, .wp-hud-bottom, .df-hud-bottom, .rk-hud-bottom) {
+    position: static;
+    padding: 8px;
+    background: #080f20;
+  }
+  :is(.et-workspace, .ap-workspace, .lo-workspace) > * { min-width: 0; }
+  body :is(.lo-xray-text,.ap-xray-text,.et-xray-text) { display: inline; }
+}

@@ -1,5 +1,6 @@
+import { extraCase, transferCases } from '../assets/transfer-cases.js?v=1';
 import { setFamilyPick } from '../assets/family-picks.js?v=pickstats1';
-import { counter, bindPlayStats } from '../assets/engagement.js?v=invite1';
+import { counter, bindPlayStats } from '../assets/engagement.js?v=feel1';
 import { getWeek, formatDate } from './calendar.js?v=1';
 
 const by = id => document.getElementById(id);
@@ -88,6 +89,8 @@ function recap() {
       el('p', round.why));
     game.append(card);
   });
+  const bonus = transferCases.get(skill);
+  if (bonus) game.append(extraCase(bonus, 'Try the same skill in a new story'));
   game.append(action('Play again', () => {
     picks.length = 0;
     play(0);

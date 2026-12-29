@@ -11,6 +11,36 @@ export function initSwarmLab({ motionAllowed, playSound }) {
   let pointer=null, anchor=null, cursor=null, keyboard=false, extended=false, resolution;
   const observer=new ResizeObserver(resize);
 
+  // Snapshot one stroke (or a clear), independent of pointer event frequency and resizing.
+  const edits = [];
+  const undo = document.createElement('button');
+  undo.id = 'swarmUndo';
+  undo.type = 'button';
+  undo.textContent = 'Undo';
+  undo.title = 'Undo a wall edit (Ctrl or ⌘ + Z)';
+  undo.disabled = true;
+  id('swarmClear').after(undo);
+  function remember(walls) {
+    edits.push({walls, width:world.width, height:world.height});
+    if (edits.length > 24) edits.shift();
+    undo.disabled = false;
+  }
+  function undoEdit() {
+    if (pointer || !edits.length) return;
+    const prior = edits.pop();
+    const sx = world.width / prior.width, sy = world.height / prior.height;
+    world.clearWalls();
+    for (const {ax,ay,bx,by} of prior.walls) {
+      world.addWall({x:ax*sx,y:ay*sy}, {x:bx*sx,y:by*sy});
+    }
+    anchor = cursor = null;
+    undo.disabled = !edits.length;
+    hint.textContent = 'Wall edit undone. Bot positions kept.';
+    paint();
+    telemetry();
+  }
+  undo.addEventListener('click', undoEdit);
+
   function telemetry() {
     const r=world.readings();
     id('swarmAgents').textContent=world.bots.length;
@@ -95,7 +125,11 @@ export function initSwarmLab({ motionAllowed, playSound }) {
     if (!frame) { paint(); telemetry(); }
   }
   function segment(a,b,extend) {
-    if (world.addWall(a,b,extend)) { telemetry(); paint(); return true; }
+    const prior = extend ? null : world.walls.slice();
+    if (world.addWall(a,b,extend)) {
+      if (prior) remember(prior);
+      telemetry(); paint(); return true;
+    }
     if (world.walls.length>=WALL_LIMIT) hint.textContent='Wall limit reached. Clear walls to start a new sketch.';
     return false;
   }
@@ -108,6 +142,7 @@ export function initSwarmLab({ motionAllowed, playSound }) {
     controls(); playSound('tick'); hint.textContent=world.roam ? 'The beacon is finding open paths.' : 'Auto Roam paused.';
   });
   id('swarmClear').addEventListener('click',()=>{
+    if (world.walls.length) remember(world.walls.slice());
     world.clearWalls(); anchor=cursor=null; hint.textContent='Walls cleared.'; paint(); telemetry();
   });
   function showWeight(input) {
@@ -119,6 +154,7 @@ export function initSwarmLab({ motionAllowed, playSound }) {
     input.addEventListener('input',()=>{ world.weights[input.dataset.weight]=Number(input.value)/100; showWeight(input); });
   }
   id('swarmReset').addEventListener('click',()=>{
+    edits.length=0; undo.disabled=true;
     world.reset(); pointer=null; selectTool('goal'); sliders.forEach(showWeight);
     hint.textContent='Starting layout restored.'; paint(); telemetry();
   });
@@ -163,6 +199,11 @@ export function initSwarmLab({ motionAllowed, playSound }) {
   canvas.addEventListener('pointercancel',()=>{pointer=anchor=cursor=null;paint();});
   canvas.addEventListener('keydown',e=>{
     if (!active) return;
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase()==='z' && !e.shiftKey) {
+      e.preventDefault();
+      undoEdit();
+      return;
+    }
     const directions={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
     if (directions[e.key]) {
       e.preventDefault(); keyboard=true;

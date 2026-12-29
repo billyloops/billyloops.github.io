@@ -12,7 +12,7 @@
   <meta name="description" content="Give a living room a cozy makeover without remodeling it. Compare before and after photos, fix the AI prompt and try a movie-night remix.">
   <link rel="icon" href="../../assets/loop-icon.svg">
   <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="room.css?v=arcade2">
+  <link rel="stylesheet" href="room.css?v=spots1">
   <meta property="og:description" content="Give a living room a cozy makeover without remodeling it. Compare before and after photos, fix the AI prompt and try a movie-night remix.">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
@@ -82,6 +82,11 @@
             </div>
             <div class="split" aria-hidden="true"><div class="grip"><svg viewBox="0 0 32 24"><path d="m11 6-6 6 6 6m10-12 6 6-6 6"/></svg></div></div>
             <span class="drag-label" aria-hidden="true">Drag to compare</span>
+            <div id="spotTargets" role="group" aria-label="Choose the change beyond decor" hidden>
+              <button type="button" data-spot="plant" aria-label="Leafy plant">1</button>
+              <button type="button" data-spot="rug" aria-label="Woven rug">2</button>
+              <button type="button" data-spot="window" aria-label="Windows">3</button>
+            </div>
             <input type="range" aria-label="Compare room photos" aria-describedby="slider-help" id="slide" min="0" max="100" value="53">
           </div>
           <div class="controls">
@@ -124,7 +129,7 @@
     <button class="primary" data-close>Got it</button>
     <button class="subtle" id="restart"><svg><use href="#again"/></svg>Restart challenge</button>
   </dialog>
-  <script type="module" src="room.js?v=stats34"></script>
+  <script type="module" src="room.js?v=spots1"></script>
 <script type="module" src="/assets/game-welcome.js?v=1"></script>
 </body>
 </html>

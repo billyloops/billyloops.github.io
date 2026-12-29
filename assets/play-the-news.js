@@ -1,3 +1,4 @@
+import { extraCase, newsroomCase } from './transfer-cases.js?v=1';
 import {billy} from './scam-detective.js?v=family2';
 import { setFamilyPick } from './family-picks.js?v=pickstats1';
 import { loadEdition, shareNews } from './news-rounds.js?v=2';
@@ -7,7 +8,7 @@ const say = (id, value) => { by(id).textContent = value; };
 const investigator = billy.joinCase(1);
 let edition, step, score, answered, stats, started;
 let roundVerdicts = [false, false];
-import('./engagement.js?v=invite1').then(({initEngagement}) => {
+import('./engagement.js?v=feel1').then(({initEngagement}) => {
   stats = initEngagement({autoVisit:false});
   observeChallenge();
   by('newsStats').hidden = false;
@@ -115,7 +116,16 @@ function answer(index) {
     }
   });
   say('verdict', correct ? 'That’s right!' : 'The better answer is ' + (row.correct ? 'B.' : 'A.'));
-  say('why', row.why);
+  // For restored briefing lines, highlight the exact gap, even if the word repeats.
+  const gap = row.evidence.indexOf('____');
+  const word = row.choices[row.correct];
+  if (gap >= 0 && row.evidence.replace('____', word) === row.why) {
+    const restored = document.createElement('mark');
+    restored.textContent = word;
+    by('why').replaceChildren(row.why.slice(0, gap), restored, row.why.slice(gap + word.length));
+  } else {
+    say('why', row.why);
+  }
   say('next', step ? 'See results' : 'Next round');
   by('response').hidden = false;
   by('response').focus({ preventScroll: true });
@@ -133,6 +143,12 @@ function finish() {
     ['Try again with the original story in mind.', 'One clue down. Check the story and try again.', 'You caught both clues.'][score]);
   say('summary', edition.summary);
   say('limits', edition.limits);
+  // Preserve the two published questions and shared score. Offer an optional
+  // inference challenge when the fallback edition only asked for missing words.
+  by('finish').querySelector('.extra-case')?.remove();
+  if (edition.rounds.every(row => row.evidence.includes('____'))) {
+    by('finish').querySelector('.recap').append(extraCase(newsroomCase(edition), 'Try a reporter’s fact check'));
+  }
   if (edition.source) {
     by('source').href = edition.source;
     by('source').hidden = false;

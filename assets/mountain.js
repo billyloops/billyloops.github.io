@@ -27,7 +27,7 @@ export function mount(root,api){
   const {q,el,range,pressed,say,reward,...shell}=stage(root,api,{
     id:'mountain',number:'10',topic:'Optimization',headline:'Find the hidden valley.',badge:'Trail finder',next:'Vector Compass',
     board:'<canvas tabindex="0" width="960" height="600" aria-label="Probe map. Tap to drop, or use arrow keys to move the start and Enter to step."></canvas><div class="wa-hud"><strong data-hud></strong><span data-count></span></div>',
-    tools:btn('run','Run probe','primary')+btn('step','Step')+btn('xray','X-Ray')+btn('reset','Restart'),
+    tools:btn('run','Run probe','primary')+btn('step','Step')+btn('xray','X-Ray')+btn('reset','Restart')+btn('ghost','Last path'),
     goal:'Follow the slope to reach <b>loss ≤ 0.035</b> in 24 steps. Tap the map to choose a new start.',
     controls:'<div class="wa-stats"><span>Loss<strong data-loss></strong></span><span>Steps<strong data-steps></strong></span><span>Best<strong data-best></strong></span></div>'+
       '<label class="wa-between">Terrain<select data-fx="map">'+maps.map((m,i)=>'<option value="'+i+'">'+m.name+'</option>').join('')+'</select></label>'+
@@ -36,6 +36,7 @@ export function mount(root,api){
   });
   const canvas=q('canvas'),c=canvas.getContext('2d'),fog=layer(960,600);
   let map=maps[0],image=terrain(map),path=[],other=[],mode,rate=.42,momentum=.35,timer,adam=false,xray=false;
+  let ghost=false,previous=[];
   const best=new Map(),last=()=>path.at(-1);
   function draw(){
     c.drawImage(image,0,0,960,600);
@@ -56,6 +57,10 @@ export function mount(root,api){
     if(mode==='engineer'){
       c.setLineDash([10,9]);line(c,other.map(xy),'#ffbdeb',5);c.setLineDash([]);
       ring(c,...xy(other.at(-1)),13,'#ffbdeb',5);
+    }
+    if(ghost){
+      c.setLineDash([4,10]);line(c,previous.map(xy),'#ffdc92',5);c.setLineDash([]);
+      ring(c,...xy(previous.at(-1)),12,'#ffdc92',3);
     }
     line(c,path.map(xy),'#06172c',9);line(c,path.map(xy),'#76ffe4',4);
     for(const v of path)dot(c,...xy(v),6,'#ebffff');
@@ -80,7 +85,11 @@ export function mount(root,api){
     q('[data-hud]').textContent=hit?'Valley reached':done?'Out of steps':xray?'Terrain exposed':p.n?'Tracking slope':'Probe ready';
     q('[data-peer]').textContent='Pink trail · '+(adam?'Gradient descent':'Adam')+' loss '+other.at(-1).loss.toFixed(4);
     el('run').disabled=el('step').disabled=done;el('save').disabled=!p.n;
-    say(hit?(p.n?'Valley reached! Try a different terrain or beat your step count.':'You landed on the goal. Drop farther away to train the probe.'):
+    el('ghost').hidden=!previous.length;
+    pressed('ghost',ghost);
+    const prior=previous.at(-1);
+    el('ghost').textContent=ghost?'Last path · '+prior.n+' steps · '+prior.loss.toFixed(4):'Last path';
+    say(hit?(p.n?'Valley reached at loss ≤ 0.035. Restart to compare paths from the same spot.':'You landed on the goal. Drop farther away to train the probe.'):
       Math.hypot(p.gx,p.gy)<.08?'A shallow valley trapped you. Turn on X-Ray and try a new starting point.':
       done?'Try a smaller step size or less momentum, then restart.':
       p.n&&p.loss>path.at(-2).loss?'Loss rose. Momentum can carry you past the bottom. Try a shorter step.':
@@ -88,6 +97,9 @@ export function mount(root,api){
     draw();
   }
   function reset(pos=path.length?[path[0].x,path[0].y]:map.start){
+    if(path[0]?.x!==pos[0]||path[0]?.y!==pos[1])previous=[];
+    else if(path.length>1)previous=path;
+    ghost=false;
     stop();path=[drop(map,pos)];other=[path[0]];update();
   }
   function advance(){
@@ -105,9 +117,10 @@ export function mount(root,api){
   }
   el('run').onclick=()=>timer?stop():run();
   el('step').onclick=()=>{stop();advance();update()};
+  el('ghost').onclick=()=>{ghost=!ghost;update()};
   el('reset').onclick=()=>reset();
   el('xray').onclick=()=>{pressed('xray',xray=!xray);update()};
-  el('map').onchange=()=>{map=maps[+el('map').value];image=terrain(map);reset(map.start)};
+  el('map').onchange=()=>{path=[];map=maps[+el('map').value];image=terrain(map);reset(map.start)};
   range('rate',v=>{rate=v},v=>v.toFixed(2));range('momentum',v=>{momentum=v},v=>v.toFixed(2));
   function place(x,y){reset([clamp(x,3.85),clamp(y,2.35)])}
   canvas.onclick=e=>{

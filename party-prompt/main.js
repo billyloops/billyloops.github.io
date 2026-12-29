@@ -9,7 +9,7 @@ import {
   buildPartyRound,
   explainTelephoneByDepth,
 } from './telephone-engine.js';
-import { awardPassportBadge } from '../assets/passport-store.js';
+import { awardPassportBadge } from '../assets/passport-store.js?v=earned1';
 
 const DEPTH_KEY = 'billyloops.depth.v1';
 const $ = (id) => document.getElementById(id);
@@ -66,8 +66,8 @@ function renderSeedChips() {
     btn.addEventListener('click', () => {
       activeSeedId = s.id;
       $('seedInput').value = s.seed;
-      renderSeedChips();
-      executeChaosChain();
+      row.querySelectorAll('button').forEach(chip => chip.setAttribute('aria-pressed', String(chip === btn)));
+      resetChain();
     });
     row.append(btn);
   }
@@ -96,7 +96,7 @@ function renderPersonaSlots() {
 
     sel.addEventListener('change', () => {
       selectedChain[i] = sel.value;
-      executeChaosChain();
+      resetChain();
     });
 
     slot.append(lbl, sel);
@@ -104,8 +104,8 @@ function renderPersonaSlots() {
   }
 }
 
-function renderHopCards(container, hops) {
-  container.replaceChildren();
+function renderHopCards(container, hops, append = false) {
+  if (!append) container.replaceChildren();
   for (const h of hops) {
     const card = document.createElement('div');
     card.className = 'pp-hop';
@@ -131,18 +131,58 @@ function renderHopCards(container, hops) {
   }
 }
 
-function executeChaosChain() {
-  const res = runTelephoneChain($('seedInput').value, selectedChain);
-  lastChain = res;
-  $('driftProgress').value = res.finalDriftPct;
-  $('driftOut').textContent = `${res.finalDriftPct}% drifted (${res.finalRetentionPct}% retained)`;
-  $('driftBadge').textContent = `Semantic Drift: ${res.finalDriftPct}%`;
-  renderHopCards($('hopList'), res.hops);
+let revealed = 0;
+function resetChain() {
+  revealed = 0;
+  lastChain = null;
+  $('hopList').replaceChildren();
+  $('driftProgress').value = 0;
+  $('driftOut').textContent = '—';
+  $('driftBadge').textContent = '0 of 4 hops';
+  $('nextHopBtn').hidden = true;
+  $('runChainBtn').textContent = 'Reveal first hop →';
+  $('allHopsBtn').disabled = false;
+  $('exportStripBtn').disabled = true;
+  $('chainCue').textContent = 'What detail will survive all four rewrites? Read each one aloud, or reveal them all.';
+}
+
+function revealChain(all = false) {
+  if (!$('seedInput').value.trim()) {
+    $('chainCue').textContent = 'Choose a topic or type a message first.';
+    $('seedInput').focus();
+    return;
+  }
+  if (revealed === 4) resetChain();
+  lastChain ??= runTelephoneChain($('seedInput').value, selectedChain);
+  revealed = all ? 4 : revealed + 1;
+  const hop = lastChain.hops[revealed - 1];
+  const done = revealed === 4;
+  const next = $('nextHopBtn');
+  const list = $('hopList');
+  // Append only the new speech so a screen reader does not repeat the whole chain.
+  renderHopCards(list, lastChain.hops.slice(list.children.length, revealed), true);
+  $('driftProgress').value = hop.driftPct;
+  $('driftOut').textContent = hop.driftPct + '%';
+  $('driftBadge').textContent = revealed + ' of 4 hops';
+  $('chainCue').textContent = done
+    ? 'Compare the last line with your message. Which idea changed, even if the words look similar?'
+    : 'Pass it on. What will the next speaker change?';
+  $('exportStripBtn').disabled = !done;
+  $('allHopsBtn').disabled = done;
+  next.hidden = done;
+  next.textContent = 'Reveal hop ' + (revealed + 1) + ' →';
+  $('runChainBtn').textContent = done ? 'Play again' : next.textContent;
+  const target = done ? list.lastElementChild : next;
+  if (done) target.tabIndex = -1;
+  target.focus({preventScroll:true});
+  target.scrollIntoView({block:'nearest',behavior:'instant'});
 }
 
 /* ---------------- PARTY MODE: GUESS THE SEED ---------------- */
 function loadPartyRound() {
   partyAnswered = false;
+  const result = $('partyResult');
+  result.textContent = '';
   const seedItem = SEED_PROMPTS[partyRoundIdx % SEED_PROMPTS.length];
   currentRound = buildPartyRound(seedItem.id, selectedChain);
 
@@ -154,7 +194,7 @@ function loadPartyRound() {
   reveal.replaceChildren();
   const hint = document.createElement('p');
   hint.className = 'pp-hop-bias';
-  hint.textContent = 'Pick one of the 4 choices on the left to unlock the full 4-hop AI telephone trail!';
+  hint.textContent = 'Choose the original message to reveal how it changed over four hops.';
   reveal.append(hint);
 
   const list = $('partyChoiceList');
@@ -171,20 +211,26 @@ function loadPartyRound() {
         partyScore++;
         partyStreak++;
         btn.classList.add('is-correct');
-        showToast('🎉 Nailed it! You decoded the AI Telephone chain!');
-        try { awardPassportBadge('blind-judge'); } catch {}
+        result.textContent = 'You found the original! ' + (awardPassportBadge('party-prompt')
+          ? 'Message Detective saved in your Passport.' : 'This browser could not save the stamp.');
       } else {
         partyStreak = 0;
         btn.classList.add('is-wrong');
         [...list.children].forEach((b, j) => {
           if (currentRound.choices[j].correct) b.classList.add('is-correct');
         });
-        showToast('🌀 Tricked by Semantic Drift! Check the 4-hop mutation trail.');
+        result.textContent = 'The original was '+String.fromCharCode(65 + currentRound.choices.findIndex(c => c.correct))+'. Which hop threw you off?';
       }
+      [...list.children].forEach((option, j) => {
+        option.disabled = true;
+        if (currentRound.choices[j].correct) option.textContent += ' ✓ Original message';
+      });
       $('partyScoreBadge').textContent = `Score: ${partyScore} · Streak: ${partyStreak}`;
       $('revealStatusBadge').textContent = `🔓 Revealed (${currentRound.chain.finalDriftPct}% Drift)`;
       $('revealStatusBadge').className = 'pp-badge is-good';
       renderHopCards($('partyRevealList'), currentRound.chain.hops);
+      result.focus({preventScroll:true});
+      result.scrollIntoView({block:'nearest',behavior:'instant'});
     });
     list.append(btn);
   });
@@ -274,15 +320,15 @@ function init() {
   renderSeedChips();
   renderPersonaSlots();
 
-  $('runChainBtn').addEventListener('click', () => {
-    executeChaosChain();
-    showToast(`🎉 4-Hop Chain complete — ${lastChain.finalDriftPct}% Semantic Drift!`);
-  });
+  $('seedInput').addEventListener('input', resetChain);
+  $('runChainBtn').addEventListener('click', () => revealChain());
+  $('nextHopBtn').addEventListener('click', () => revealChain());
+  $('allHopsBtn').addEventListener('click', () => revealChain(true));
   $('shufflePersonasBtn').addEventListener('click', () => {
     const pool = [...AI_PERSONAS].sort(() => Math.random() - 0.5);
     selectedChain = pool.slice(0, 4).map((p) => p.id);
     renderPersonaSlots();
-    executeChaosChain();
+    resetChain();
     showToast('🎲 Shuffled 4 new AI personas!');
   });
   $('exportStripBtn').addEventListener('click', exportDriftStripPng);
@@ -291,7 +337,7 @@ function init() {
     loadPartyRound();
   });
 
-  executeChaosChain();
+  resetChain();
   setMode(currentMode);
 }
 

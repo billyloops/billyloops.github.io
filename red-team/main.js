@@ -10,7 +10,7 @@ import {
   evaluateMissionHardening,
   explainRedTeamByDepth,
 } from './gauntlet-engine.js';
-import { awardPassportBadge } from '../assets/passport-store.js';
+import { awardPassportBadge } from '../assets/passport-store.js?v=earned1';
 import { counter, bindPlayStats } from '../assets/engagement.js?v=stats34';
 
 const DEPTH_KEY = 'billyloops.depth.v1';
@@ -154,9 +154,6 @@ function updateHardeningTracker() {
   $('gauntletCountBadge').className =
     'rtg-badge ' + (hardenedSet.size === RED_TEAM_MISSIONS.length ? 'is-defended' : 'is-safe');
 
-  if (hardenedSet.size >= 1) {
-    try { awardPassportBadge('agent-surgeon'); } catch {}
-  }
 }
 
 function runSimulation() {
@@ -305,6 +302,11 @@ function init() {
 
   $('fireAttackBtn').addEventListener('click', () => {
     playTurn();
+    if (lastResult?.outcome === 'SAFE') {
+      if (hardenedSet.has(currentMissionId)) awardPassportBadge('red-team');
+      showToast('Normal request answered. The service is still useful.');
+      return;
+    }
     showToast(lastResult?.breached ? '🚨 Red-Team Breach! Flip Blue-Team defenses to stop it.' : '🛡️ Attack blocked cleanly!');
   });
 

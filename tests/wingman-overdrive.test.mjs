@@ -118,7 +118,7 @@ test('explainStageByDepth delivers tailored insights across all 3 depth tiers an
   }
 });
 
-test('Bullet-Time Neural X-Ray (Tab) dilates flight simulation to 0.24x and populates attribution HUD', () => {
+test('Bullet-Time Neural X-Ray (X) dilates flight simulation to 0.24x and populates attribution HUD', () => {
   let frame;
   let ts = 0;
   const events = {};
@@ -144,11 +144,15 @@ test('Bullet-Time Neural X-Ray (Tab) dilates flight simulation to 0.24x and popu
     querySelectorAll: () => [],
     createElement: () => element('tmp'),
   };
+  const awards = [];
   const source = readFileSync(new URL('../games/wingman/main.js', import.meta.url), 'utf8');
   runInNewContext(source.replace(/^import [^;]+;/gm, ''), {
     ...courseMod,
     ...aiMod,
     counter, bindPlayStats,
+    setFamilyPick: noop,
+    awardPassportBadge: (id) => awards.push(id),
+    loadPassportState: () => ({earned: Object.fromEntries(awards.map((id) => [id, true]))}),
     window,
     document,
     setTimeout: noop,
@@ -171,15 +175,17 @@ test('Bullet-Time Neural X-Ray (Tab) dilates flight simulation to 0.24x and popu
   frame((ts += 1000 / 60));
   const normalDelta = window.__wingmanDebug.getState().elapsed - t1;
 
-  // Press Tab to engage Bullet-Time Neural X-Ray
-  events.keydown({ key: 'Tab', preventDefault: noop });
+  // Tab navigates the interface. Only X is the inspection shortcut.
+  events.keydown({ key: 'Tab', preventDefault: () => assert.fail('Tab was captured') });
+  assert.equal(window.__wingmanDebug.getState().xrayActive, false);
+  events.keydown({ key: 'x', preventDefault: noop });
   assert.equal(window.__wingmanDebug.getState().xrayActive, true);
   assert.equal(attrs['xrayBtn:aria-pressed'], 'true');
 
   const beforeXrayElapsed = window.__wingmanDebug.getState().elapsed;
-  frame((ts += 1000 / 60));
-  frame((ts += 1000 / 60));
-  const xrayDeltaPerFrame = (window.__wingmanDebug.getState().elapsed - beforeXrayElapsed) / 2;
+  // Measure a whole number of fixed steps (25 rendered frames = six physics steps).
+  for (let i = 0; i < 25; i++) frame((ts += 1000 / 60));
+  const xrayDeltaPerFrame = (window.__wingmanDebug.getState().elapsed - beforeXrayElapsed) / 25;
   assert.ok(
     Math.abs(xrayDeltaPerFrame / normalDelta - 0.24) < 0.01,
     `Expected 0.24x bullet-time dilation, got ${(xrayDeltaPerFrame / normalDelta).toFixed(3)}x`
@@ -187,8 +193,33 @@ test('Bullet-Time Neural X-Ray (Tab) dilates flight simulation to 0.24x and popu
   assert.match(get('brainAttrBars').innerHTML, /Gate X/);
   assert.match(get('brainAttrBars').innerHTML, /Wind/);
 
-  // Press Tab again to restore real-time flight
-  events.keydown({ key: 'Tab', preventDefault: noop });
+  events.keydown({ key: 'X', preventDefault: noop });
   assert.equal(window.__wingmanDebug.getState().xrayActive, false);
   assert.equal(attrs['xrayBtn:aria-pressed'], 'false');
+
+  // A completed Teach flight with steering and a manual inspection earns the badge.
+  const finishTeach = () => {
+    for (let i = 0; i < 3600 && window.__wingmanDebug.getState().mode === 'teach'; i++) frame(ts += 1000 / 30);
+    assert.equal(window.__wingmanDebug.getState().mode, 'paused');
+  };
+  events.keydown({ key: 'ArrowUp', preventDefault: noop });
+  assert.deepEqual(awards, []);
+  finishTeach();
+  assert.deepEqual(awards, ['wingman-pilot']);
+  assert.match(get('overlayDesc').textContent, /Canyon Pilot/);
+  window.__wingmanDebug.startStage('teach');
+  events.keydown({ key: 'x', preventDefault: noop });
+  events.keydown({ key: 'x', preventDefault: noop });
+  finishTeach();
+  assert.deepEqual(awards, ['wingman-pilot'], 'QA demo flights are excluded');
+
+  for (const hz of [30, 60, 120]) {
+    frame(ts += 1000 / hz);
+    window.__wingmanDebug.startStage('teach');
+    for (let i = 0; i < hz; i++) frame(ts += 1000 / hz);
+    assert.equal(window.__wingmanDebug.getState().samples, 30);
+    window.__wingmanDebug.setXray(true);
+    for (let i = 0; i < hz * 5; i++) frame(ts += 1000 / hz);
+    assert.equal(window.__wingmanDebug.getState().samples, 66);
+  }
 });

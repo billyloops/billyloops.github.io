@@ -237,3 +237,12 @@ progress.pp-progress::-moz-progress-bar { background: var(--progress-bar-fill); 
   .pp-card { padding: 11px; }
   .pp-persona-slots { grid-template-columns: minmax(0, 1fr); }
 }
+
+#nextHopBtn { margin-top: 12px; }
+#nextHopBtn[hidden] { display: none; }
+.pp-btn:disabled { opacity: .55; cursor: default; }
+.pp-hop-text, .pp-mystery-box { overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: no-preference) {
+  #hopList .pp-hop { animation: pass-message 160ms ease-out; }
+  @keyframes pass-message { from { opacity: .6; transform: translateY(4px); } }
+}

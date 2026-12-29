@@ -43,6 +43,8 @@ function makeDialog(stats) {
     anim,
     audio,
     generation = 0,
+    started = false,
+    watched = false,
     revealed = false,
     playing = false;
   const x = (t) => 50 + (t / duration) * 908;
@@ -103,18 +105,20 @@ function makeDialog(stats) {
         g.fillRect(x(i), position(i), 3, 3);
       }
       hits.forEach((v, i) => {
+        if (v > t) return;
+        const hidden = x(v) > 307 && x(v) < 701;
         stroke(
           [
             [x(v), floor(v) + 9],
             [x(v), 409],
           ],
-          '#f7fe98',
+          hidden ? '#67ecff' : '#f7fe98',
           3
         );
-        g.fillStyle = '#efff93';
+        g.fillStyle = hidden ? '#67ecff' : '#efff93';
         g.textAlign = 'center';
         g.font = '600 27px monospace';
-        g.fillText(i + 1 + '', x(v), 438);
+        g.fillText(hidden ? `[${i + 1}]` : String(i + 1), x(v), 438);
       });
     }
     const bx = x(t),
@@ -203,7 +207,7 @@ function makeDialog(stats) {
   }
   function reset() {
     stop();
-    revealed = false;
+    started = watched = revealed = false;
     again.hidden = true;
     dialog.scrollTop = 0;
     count = count ? 2 + ((count - 2 + 1 + Math.floor(Math.random() * 3)) % 4) : 3 + Math.floor(Math.random() * 3);
@@ -217,7 +221,6 @@ function makeDialog(stats) {
     draw();
   }
   async function run(audible) {
-    if (!revealed) stats?.noteGame('bounce','start');
     stop();
     const id = generation;
     playing = true;
@@ -239,10 +242,13 @@ function makeDialog(stats) {
         if (generation !== id) return;
         stop();
         status.textContent = 'Audio is unavailable here. Try watching silently.';
-        if (!revealed) guesses.forEach((b) => (b.disabled = false));
+        if (watched && !revealed) guesses.forEach((b) => (b.disabled = false));
         return;
       }
     } else start = performance.now() / 1000;
+    // Sound and silent replays are two observations of the same shot.
+    if (!started) stats?.noteGame('bounce','start');
+    started = true;
     function frame() {
       if (id !== generation || !dialog.open) return;
       const t = Math.min(duration, Math.max(0, (audio ? audio.currentTime : performance.now() / 1000) - start));
@@ -255,6 +261,7 @@ function makeDialog(stats) {
       if (t < duration) anim = requestAnimationFrame(frame);
       else {
         stop();
+        watched = true;
         status.textContent = revealed
           ? answer()
           : audible
@@ -272,7 +279,8 @@ function makeDialog(stats) {
       ' bounces at ' +
       hits.map((h) => h.toFixed(2) + 's').join(', ') +
       '. ' +
-      (!hidden ? 'None were hidden.' : hidden === 1 ? 'One was hidden.' : hidden + ' were hidden.')
+      (!hidden ? 'None were hidden.' : hidden === 1 ? 'One was hidden.' : hidden + ' were hidden.') +
+      (hidden ? ' Brackets mark hidden hits.' : '')
     );
   };
   guesses.forEach(

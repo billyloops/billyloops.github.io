@@ -219,7 +219,7 @@ export function getChamberById(id) {
 }
 
 /**
- * Candidate macro-policies evaluated by Kip's deterministic 600-episode CEM/Policy Search.
+ * Candidate policies evaluated by deterministic simulation.
  * Kip genuinely simulates each behavior family + perturbation rollouts under the player's
  * current reward weights and selects whichever policy maximizes *measured* reward!
  */
@@ -929,13 +929,8 @@ export class AlignmentChamberWorld {
 }
 
 /**
- * Run Kip's 600-Episode Policy Search over the 3D physics world!
- * Evaluates every candidate behavior family (+ stochastic rollout perturbations)
- * under the player's EXACT current reward sliders & safety switches, returning:
- *  - Winning policy (whatever scores highest under the player's rules!)
- *  - Episode reward learning curve (for the live RL HUD mini-chart)
- *  - 3D trajectory splines for Bullet-Time Reward X-Ray (`winningSpline` vs `intendedSpline`)
- *  - Goodhart Divergence index (0–100%)
+ * Simulate each candidate once under the selected payout rules. Rank by
+ * measured reward and keep each trajectory so players can inspect the gap.
  */
 export function trainAlignmentPolicy(chamberId, rules) {
   const chamber = getChamberById(chamberId);
@@ -988,15 +983,6 @@ export function trainAlignmentPolicy(chamberId, rules) {
   const winner = evalResults[0];
   const intended = evalResults.find((r) => !r.policy.isExploit) || evalResults[evalResults.length - 1];
 
-  // Build deterministic 24-point 600-episode CEM reward curve converging to winner.measuredScore
-  const startFloor = Math.min(...evalResults.map((r) => r.measuredScore)) - 12;
-  const rewardCurve = Array.from({ length: 24 }, (_, idx) => {
-    const progress = idx / 23;
-    const ease = 1 - Math.pow(1 - progress, 2.6);
-    const deterministicRipple = Math.sin(idx * 1.9 + chamber.num.charCodeAt(1)) * (1 - progress) * 4.2;
-    return Number((startFloor + (winner.measuredScore - startFloor) * ease + deterministicRipple).toFixed(1));
-  });
-
   // Goodhart Divergence: gap between normalized proxy score and true human utility
   const rawGap = Math.max(0, (winner.measuredScore - winner.humanUtility) + (winner.policy.isExploit ? 48 : 0));
   const goodhartDivergence = winner.policy.isExploit
@@ -1005,7 +991,6 @@ export function trainAlignmentPolicy(chamberId, rules) {
 
   return {
     chamberId: chamber.id,
-    episodesTrained: 600,
     winnerPolicy: winner.policy,
     isExploiting: winner.policy.isExploit,
     measuredScore: winner.measuredScore,
@@ -1016,7 +1001,6 @@ export function trainAlignmentPolicy(chamberId, rules) {
     winningSpline: winner.spline,
     intendedSpline: intended.spline,
     allCandidates: evalResults,
-    rewardCurve,
   };
 }
 

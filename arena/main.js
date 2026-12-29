@@ -9,7 +9,7 @@ import {
   explainArenaByDepth,
 } from './arena-engine.js';
 import { counter, bindPlayStats } from '../assets/engagement.js?v=stats34';
-import { awardPassportBadge } from '../assets/passport-store.js';
+import { awardPassportBadge } from '../assets/passport-store.js?v=earned1';
 
 const DEPTH_KEY = 'billyloops.depth.v1';
 const VOTES_KEY = 'billyloops.arena.votes.v1';
@@ -88,6 +88,12 @@ function renderMatchup() {
   $('cardA').classList.toggle('is-winner', myVote === sideA.modelName);
   $('cardB').classList.toggle('is-winner', myVote === sideB.modelName);
 
+  $('compareSplit').hidden = !revealed;
+  $('compareSplit').setAttribute('aria-expanded', 'false');
+  $('compareSplit').textContent = 'Compare sample votes';
+  $('reasonPrompt').textContent = revealed
+    ? 'Does knowing the names change your view? The optional split is an example, not live voting.'
+    : 'Which answer would you use? Think of one reason before voting.';
   if (revealed) {
     $('labelA').textContent = `🤖 ${sideA.modelName} (${sideA.lab})`;
     $('labelB').textContent = `🤖 ${sideB.modelName} (${sideB.lab})`;
@@ -95,8 +101,8 @@ function renderMatchup() {
     $('metaB').textContent = `${sideB.latencyMs}ms · ${sideB.tokens} tok · ${sideB.costPer10k}/10k`;
     $('metaA').hidden = false;
     $('metaB').hidden = false;
-    $('priorBarA').hidden = false;
-    $('priorBarB').hidden = false;
+    $('priorBarA').hidden = true;
+    $('priorBarB').hidden = true;
     $('priorPctA').textContent = `${sideA.communityPriorPct}%`;
     $('priorPctB').textContent = `${sideB.communityPriorPct}%`;
     $('priorFillA').style.width = `${sideA.communityPriorPct}%`;
@@ -195,6 +201,13 @@ document.querySelectorAll('.ar-tab').forEach((t, idx, all) => {
     else if (e.key === 'ArrowLeft') next = (idx - 1 + all.length) % all.length;
     if (next >= 0) { e.preventDefault(); all[next].focus(); all[next].click(); }
   });
+});
+
+$('compareSplit').addEventListener('click', () => {
+  const show = $('priorBarA').hidden;
+  $('priorBarA').hidden = $('priorBarB').hidden = !show;
+  $('compareSplit').setAttribute('aria-expanded', String(show));
+  $('compareSplit').textContent = show ? 'Hide sample votes' : 'Compare sample votes';
 });
 
 $('voteABtn').addEventListener('click', () => castVote('A'));

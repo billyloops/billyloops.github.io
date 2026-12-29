@@ -53,7 +53,7 @@ export const DIFFUSION_PROMPTS = [
       },
       power: {
         badge: '🛠️ Heavy User Lens · Reproducible Seeds & Score-Field Guidance',
-        body: 'Press TAB (Score Field X-Ray) to see the invisible magnetic pull vectors steering every noisy block into orbit. Changing the Seed changes initial entropy while keeping your prompt structure intact.',
+        body: 'Select Score Field X-Ray to see the invisible magnetic pull vectors steering every noisy block into orbit. Changing the Seed changes initial entropy while keeping your prompt structure intact.',
       },
       builder: {
         badge: '⚡ Builder Lens · Stochastic Reverse SDE vs. Deterministic DDIM Trajectories',

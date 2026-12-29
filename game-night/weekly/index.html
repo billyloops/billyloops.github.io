@@ -14,7 +14,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/loop-icon.svg">
   <link rel="stylesheet" href="/assets/base.css?v=ux1">
-  <link rel="stylesheet" href="night.css?v=1">
+  <link rel="stylesheet" href="night.css?v=feel1">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -27,7 +27,7 @@
       "image": "https://billyloops.com/assets/family-game-night-v1.jpg"
     }
   </script>
-  <script type="module" src="play.js?v=pickstats1"></script>
+  <script type="module" src="play.js?v=feel1"></script>
   <link rel="stylesheet" href="/assets/game-guide.css?v=picks1">
 </head>
 <body>
@@ -45,11 +45,13 @@
         <div class="setup">
           <p class="label" id="week">New each Monday</p>
           <h1>Weekly Family <br><em>Game Night</em></h1>
-          <div class="game-guide" data-guide="billy"><span class="guide-face" aria-hidden="true"></span><div><a class="guide-name" href="/family/#billy" aria-label="Meet Billy">Billy</a>I’ll keep score! Number yourselves, then pass one device for secret votes. Reveal your picks together. Each right answer earns a team star.</div></div>
+          <div class="game-guide" data-guide="billy"><span class="guide-face" aria-hidden="true"></span><div><a class="guide-name" href="/family/#billy" aria-label="Meet Billy">Billy</a>Number yourselves, then pass one device to vote privately. Reveal the answer together and talk through the clues.</div></div>
           <fieldset hidden>
             <legend>How many players?</legend>
             <div id="players"></div>
           </fieldset>
+          <label class="discuss"><input type="checkbox" id="discuss" aria-describedby="scoreRule"> Discuss without scores</label>
+          <p id="scoreRule">Each right vote earns a team star. Vote totals can give away individual picks in a small group.</p>
           <button class="primary" id="start" type="button" hidden>Start game night →</button>
           <p id="notice" role="status">Turn on JavaScript to play, or try the <a href="/parents/">family activities</a>.</p>
         </div>

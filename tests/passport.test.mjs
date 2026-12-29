@@ -22,7 +22,7 @@ function memoryStorage() {
 }
 
 test('Passport store awards badges, tracks multi-day streaks, and expires stale streaks', () => {
-  assert.equal(PASSPORT_BADGES.length, 13);
+  assert.equal(PASSPORT_BADGES.length, 28);
   const store = memoryStorage();
   awardPassportBadge('wingman-pilot', { dateKey: '2026-12-26', storage: store });
   awardPassportBadge('alignment-architect', { dateKey: '2026-12-27', storage: store });
@@ -45,7 +45,7 @@ test('Daily 3-Minute AI Workout returns 3 distinct daily steps and Wordle share 
     '2026-12-28'
   );
   assert.match(text, /AI Explorer Passport/);
-  assert.match(text, /2\/13 Badges/);
+  assert.match(text, /2\/28 Badges/);
   assert.match(text, /✈️🟩/);
   assert.match(text, /🎭🟩/);
   assert.match(text, /https:\/\/billyloops\.com\/passport\//);
@@ -137,4 +137,37 @@ test('Kip requires three ordered races and preserves other family progress', () 
   assert.match(formatPassportShareText(state),/🏁🟩/);
   assert.equal(kip.completeCase(0,storage),3);
   assert.deepEqual(loadPassportState(storage),state);
+});
+
+test('Passport stamps have unique IDs, local destinations and survive an upgrade from the original set', () => {
+  const store = memoryStorage();
+  const original = {
+    earned: {'wingman-pilot':'2026-11-01','ai-design-master':'2026-11-02'},
+    activeDates: ['2026-11-01','2026-11-02'], design: 2, room: {window: 1},
+  };
+  store.setItem('billyloops.passport.v1', JSON.stringify(original));
+  const ids = PASSPORT_BADGES.map(b => b.id);
+  assert.equal(new Set(ids).size, ids.length);
+  for (const badge of PASSPORT_BADGES) {
+    const path = new URL(badge.url, 'https://billyloops.com').pathname;
+    assert.ok(read(path+'index.html').length > 0, badge.id);
+    if (badge.category !== 'Family Adventure') {
+      assert.ok(awardPassportBadge(badge.id, { storage:store, dateKey:'2026-12-29' }), badge.id);
+    }
+  }
+  const state = JSON.parse(store.getItem('billyloops.passport.v1'));
+  assert.equal(state.earned['wingman-pilot'], original.earned['wingman-pilot']);
+  assert.deepEqual(state.room, original.room);
+  assert.equal(state.design, 2);
+  assert.equal(state.activeDates.length, 3);
+  const share = formatPassportShareText(state, '2026-12-29');
+  assert.equal(share.match(/🟩|⬜/gu).length, ids.length);
+  assert.equal(share.match(/⬜/gu).length, 4);
+});
+
+test('An unknown stamp or failed write cannot report a successful award', () => {
+  const storage = memoryStorage();
+  assert.equal(awardPassportBadge('imaginary', {storage}), null);
+  storage.setItem = () => { throw Error('quota'); };
+  assert.equal(awardPassportBadge('context-lab', {storage}), null);
 });

@@ -7,7 +7,7 @@ import {
   LATENT_PRESETS,
   getLatentMission,
   clampLatent,
-  slerpLatent,
+  blendLatent,
   computeResonance,
   deriveWorldParams,
 } from '../games/latent-odyssey/latent-engine.js';
@@ -35,15 +35,16 @@ test('clampLatent restricts all 3 vector dimensions to [-1, 1]', () => {
   });
 });
 
-test('slerpLatent smoothly interpolates endpoints and midpoint', () => {
+test('blendLatent smoothly interpolates endpoints and midpoint', () => {
   const a = { biome: -0.8, structure: 0.8, gravity: -0.6 };
   const b = { biome: 0.8, structure: 0.8, gravity: 0.6 };
-  assert.deepEqual(slerpLatent(a, b, 0), a);
-  assert.deepEqual(slerpLatent(a, b, 1), b);
-  const mid = slerpLatent(a, b, 0.5);
+  assert.deepEqual(blendLatent(a, b, 0), a);
+  assert.deepEqual(blendLatent(a, b, 1), b);
+  const mid = blendLatent(a, b, 0.5);
   assert.equal(mid.biome, 0);
   assert.equal(mid.structure, 0.8);
   assert.equal(mid.gravity, 0);
+  assert.deepEqual(mid, getLatentMission('slerp-voyage').target);
 });
 
 test('computeResonance locks at >= 94% on target match and stays unlocked at start', () => {

@@ -1,0 +1,28 @@
+.lab-comparison {
+  margin-block: 14px;
+  border-inline-start: 3px solid #64d8ff;
+  background: #0e203a;
+  padding: 12px 14px;
+  border-radius: 0 12px 12px 0;
+  color: #e0efff;
+  font: 500 14px/1.5 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+.lab-comparison p { margin: 0; color: inherit; }
+.lab-comparison button {
+  padding: 8px 13px;
+  min-height: 44px;
+  margin-top: 8px;
+  border-radius: 9px;
+  border: 1px solid #65c5f1;
+  background: #142f50;
+  color: #e9f7ff;
+  font: inherit;
+  cursor: pointer;
+}
+.lab-comparison button:focus-visible { outline: 3px solid #ffdd83; outline-offset: 3px; }
+.lab-comparison button[aria-pressed=true] { background: #163a43; border-color: #5eead4; }
+.lab-comparison div:not(:empty) { margin-top: 10px; }
+.lab-comparison div p { display:flex; flex-wrap:wrap; justify-content: space-between; gap: 2px 10px; }
+.lab-comparison strong { font-variant-numeric: tabular-nums; }
+.lab-comparison .changed { color: #77f4d3; }

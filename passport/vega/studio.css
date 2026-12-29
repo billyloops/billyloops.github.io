@@ -142,3 +142,7 @@ footer a {font-size:.85rem;color:var(--muted)}
   .workspace:has(#compare:not([hidden])) canvas {width:min(100%,45svh);margin:auto}
   html:has(#compare:not([hidden])) {scroll-padding-top:calc(min(62vw,30svh) + 78px)}
 }
+
+.design-feedback {display:flex;align-items:center;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-top:8px;font-size:.85rem;color:var(--gold)}
+.design-feedback button {padding:6px 10px;font-size:.84rem}
+#pin.kept {color:var(--teal)}

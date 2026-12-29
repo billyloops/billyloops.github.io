@@ -268,3 +268,6 @@ a.privacy{font-size:13px;min-height:44px;color:#add9eb;text-decoration:underline
 [data-step=solved] #actions .main,[data-step=solved] #actions .alt{font-size:clamp(1rem,4.1vw,1.3rem);padding:.33em;gap:5px}
 [data-step=solved] #actions .alt svg{width:1.05em;height:1.05em}
 @media(max-width:365px){[data-step=solved] #actions .alt svg{display:none}}
+
+#actions:has(.compare-endings) :is(.main,.alt){font-size:clamp(.94rem,3.95 * var(--u),1.15rem);min-width:0}
+@media(max-width:380px){#actions .compare-endings+.main svg{display:none}}
