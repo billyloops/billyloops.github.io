@@ -1,3 +1,4 @@
+import {renderLaunch} from './launch-view.js';
 import {renderPicks} from './picks.js';
 import {summary} from './metrics.js';
 import {checkPublishedGames} from '../../assets/game-coverage.js?v=newslab3';
@@ -281,6 +282,14 @@ function render() {
   comparison(rows, all);
   insights(game);
   renderPicks(by('picks'), all ? rows : null, width(), {node,number,pct,short,download});
+  const release = by('launch');
+  try {
+    renderLaunch(release,report,games,{game,width:width(),download,expanded:location.hash==='#launch'});
+  } catch {
+    // An inconsistent date in the release comparison must not hide the daily report.
+    release.replaceChildren(node('p','Release review unavailable. Check the report dates and refresh.'));
+    release.hidden = false;
+  }
   const first = days.at(-1).day, last = days[0].day;
   by('range').textContent = (first === last ? short(last) : short(first)+' – '+short(last)) +
     ', '+last.slice(0,4)+' · UTC · '+formats[width()]+' · Opted-in game stats';
@@ -344,6 +353,8 @@ function lock(message='') {
   request = key = report = null;
   by('coverage').hidden = true;
   by('coverage').replaceChildren();
+  by('launch').hidden = true;
+  by('launch').replaceChildren();
   by('key').value = '';
   by('report').hidden = by('lock').hidden = true;
   by('gate').hidden = false;
@@ -392,6 +403,7 @@ async function load(candidate) {
     render();
     void showCoverage(data);
     by('heading').focus();
+    if (location.hash === '#launch') by('launch').scrollIntoView();
     if (location.hash === '#picks' && !by('picks').hidden) by('picks').scrollIntoView();
   } catch {
     if (request === controller) lock('Could not load the report. Check your connection and sign in again.');
@@ -414,6 +426,10 @@ by('login').onsubmit = e => {
   const candidate = by('key').value.trim();
   by('key').value = '';
   if (candidate) load(candidate);
+};
+document.querySelector('#jump a[href="#launch"]').onclick = () => {
+  const details = by('launch').querySelector('details');
+  if (details) details.open = true;
 };
 by('lock').onclick = () => lock();
 by('refresh').onclick = () => load(key);
