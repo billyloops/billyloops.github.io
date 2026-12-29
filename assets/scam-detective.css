@@ -41,7 +41,7 @@
 .sd-result a.sd-next,.sd-bar a.sd-next {margin-top:12px}
 :is(.detective-hub,.sd-bar,.sd-result) a:hover {filter:brightness(1.1)}
 :is(.detective-hub,.sd-bar,.sd-result) a:focus-visible,.sd-result:focus-visible {outline:3px solid #fff;outline-offset:4px}
-#badge-creative-ai-explorer,#badge-scam-detective,#badge-ai-investigator,#family-adventures {scroll-margin-top:120px}
+#badge-ai-design-master,#badge-creative-ai-explorer,#badge-scam-detective,#badge-ai-investigator,#family-adventures {scroll-margin-top:120px}
 main:has(.sd-bar) :is(#heroSub,.welcome-panel,[data-welcome=scam]) {display:none!important}
 @media(max-width:760px){
   .detective-hub {display:flex;flex-direction:column}
@@ -70,10 +70,10 @@ main:has(.sd-bar) #surgeryHeading {scroll-margin-top:215px}
 .detective-hub.billy li[aria-current] {background:#152e4c}
 #family-adventures {margin-top:30px}
 #family-heading {font-size:1.5rem;margin:0 0 14px}
-#family-choices {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#family-choices {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 #family-choices a {
-  --peach:#ffab94;display:flex;align-items:center;gap:18px;
-  background:#241e30;border-radius:16px;border:1px solid #46526a;padding:20px;
+  --peach:#ffab94;display:flex;align-items:center;gap:14px;
+  background:#241e30;border-radius:16px;border:1px solid #46526a;padding:16px 14px;
   color:var(--peach);font-weight:700;font-size:.87rem;text-decoration:none
 }
 #family-choices a:is(:hover,[aria-current]) {border-color:var(--peach);box-shadow:inset 0 0 0 1px var(--peach)}
@@ -95,8 +95,19 @@ main:has(.sd-bar) #surgeryHeading {scroll-margin-top:215px}
   --peach:#d0afff;background:radial-gradient(ellipse at 6% -15%,#493066,transparent 60%),#111c32
 }
 .detective-hub.lumi li[aria-current] {background:#2b2145}
-@media(max-width:1080px){
+.sd-portrait.sd-vega {background-position:80.68% 53.50%;background-size:419.67% auto}
+:is(.detective-hub,#family-choices a).vega {
+  --peach:#ffdc66;background:radial-gradient(ellipse at 6% -15%,#51402a,transparent 60%),#111c32
+}
+.detective-hub.vega li[aria-current] {background:#322c23}
+@media(min-width:801px){
+  #family-choices a {flex-direction:column;text-align:center;gap:10px}
+  #family-choices strong {font-size:.98rem}
+}
+@media(min-width:481px) and (max-width:800px){
   #family-choices {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #family-choices a:last-child {grid-column:1/-1;flex-direction:row;text-align:left;justify-content:center}
+
 }
 @media(max-width:700px){
   #family-choices a {padding:14px;gap:12px}

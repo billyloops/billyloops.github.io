@@ -30,6 +30,7 @@ const otherPages = new Set([
   '/showcase/', // Unified 20-sprint AI universe showcase directory.
   '/games/moe-router/', // Interactive 3D Sparse Mixture-of-Experts router; pending optional Worker roster update.
   '/voice-lab/', // Interactive Voice & Deepfake Forensics Lab & local Safe-Word Card; zero-tracking family safety tool.
+  '/passport/vega/', // Local design activity. Room choices stay on this device.
   '/passport/lumi/', // Local passport craft. No separate game or artwork tracking.
   '/game-night/weekly/', '/passport/', '/practice/', '/labs/', ...Object.values(LAB_PATHS),
   '/games/', '/missions/', '/game-night/', '/family/', '/parents/', '/page-privacy/',

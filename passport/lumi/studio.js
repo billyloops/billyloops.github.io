@@ -1,5 +1,5 @@
-import {loadPassportState, savePassportState, PASSPORT_STORAGE_KEY} from '../../assets/passport-store.js?v=family4';
-import {lumi} from '../../assets/scam-detective.js?v=family4';
+import {loadPassportState, savePassportState, PASSPORT_STORAGE_KEY} from '../../assets/passport-store.js?v=family5';
+import {lumi} from '../../assets/scam-detective.js?v=family5';
 import {subjects, places, palettes, greetings, hasPrompt, trained, predict, restoreCard, play} from './model.js?v=1';
 import {drawCard, describe} from './postcard.js?v=1';
 
