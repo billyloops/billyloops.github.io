@@ -1,6 +1,6 @@
 import { initEngagement } from './engagement.js?v=stats34';
-import { initChallenge, initScam, pickDailyChallenges } from './everyday-loop.js?v=detective1';
-import {joinCase} from './scam-detective.js?v=1';
+import { initChallenge, initScam, pickDailyChallenges } from './everyday-loop.js?v=family2';
+import {joinCase, billy} from './scam-detective.js?v=family2';
 import { roundPath } from './rounds.js?v=calendar1';
 import { publicSource } from './signal-archive.js';
 import { copyWithFeedback, matchStoryLab, wireDepthTabs } from './three-depth.js';
@@ -156,7 +156,7 @@ async function briefing() {
   by('story').hidden = false;
 }
 if (document.body.dataset.game) {
-  initChallenge({ detective:joinCase(2), stats: initEngagement({ autoVisit: false }), notify, motionAllowed: () => !matchMedia('(prefers-reduced-motion: reduce)').matches });
+  initChallenge({ detective:document.body.dataset.game === 'real_or_ai' ? billy.joinCase(0) : billy.joinCase(2) || joinCase(2), stats: initEngagement({ autoVisit: false }), notify, motionAllowed: () => !matchMedia('(prefers-reduced-motion: reduce)').matches });
 }
 if (by('parcelCheck')) initScam({detective:joinCase(0), stats:initEngagement({autoVisit:false})});
 if (by('archive')) practice().catch(() => { by('archive').textContent = 'Practice is unavailable. Try the daily challenge instead.'; });

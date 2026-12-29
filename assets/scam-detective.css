@@ -15,7 +15,7 @@
 }
 .detective-hub .sd-portrait {width:clamp(62px,8vw,96px);margin-inline:5px 10px}
 .sd-label,.detective-hub li span {color:var(--peach);font-size:.78rem;font-weight:750;text-transform:uppercase;letter-spacing:.095em}
-.detective-hub #detective-title {font-size:clamp(1.65rem,4vw,2.6rem);letter-spacing:-.05em;line-height:1.13;margin:4px 0 6px}
+.detective-hub h2 {font-size:clamp(1.65rem,4vw,2.6rem);letter-spacing:-.05em;line-height:1.13;margin:4px 0 6px}
 :is(.detective-hub,.sd-bar,.sd-result) p {font:inherit;margin:4px 0;color:#d8e1f1;max-width:68ch}
 .sd-medal {display:grid;place-items:center;flex:none;width:64px;aspect-ratio:1;border-radius:50%;color:#3b2439;background:linear-gradient(125deg,#fff3a9,#ffad66);box-shadow:inset 0 0 0 4px #ffde91,inset 0 0 0 6px #c78541,0 6px 22px #ffac5422}
 .sd-medal svg {width:60%;height:auto}
@@ -41,7 +41,7 @@
 .sd-result a.sd-next,.sd-bar a.sd-next {margin-top:12px}
 :is(.detective-hub,.sd-bar,.sd-result) a:hover {filter:brightness(1.1)}
 :is(.detective-hub,.sd-bar,.sd-result) a:focus-visible,.sd-result:focus-visible {outline:3px solid #fff;outline-offset:4px}
-#badge-scam-detective {scroll-margin-top:120px}
+#badge-scam-detective,#badge-ai-investigator,#family-adventures {scroll-margin-top:120px}
 main:has(.sd-bar) :is(#heroSub,.welcome-panel,[data-welcome=scam]) {display:none!important}
 @media(max-width:760px){
   .detective-hub {display:flex;flex-direction:column}
@@ -61,3 +61,27 @@ main:has(.sd-bar) :is(#heroSub,.welcome-panel,[data-welcome=scam]) {display:none
 }
 main:has(.sd-bar) #surgeryHeading {scroll-margin-top:215px}
 #detectiveResult:empty {display:none}
+.detective-hub[hidden] {display:none}
+.sd-portrait.sd-billy {background-position:36.91% 3.15%;background-size:393.85% auto}
+:is(.detective-hub,.sd-result,.sd-bar,#family-choices a).billy {
+  --peach:#94d6ff;
+  background:radial-gradient(ellipse at 6% -15%,#193d66,transparent 57%),#111c32
+}
+.detective-hub.billy li[aria-current] {background:#152e4c}
+#family-adventures {margin-top:30px}
+#family-heading {font-size:1.5rem;margin:0 0 14px}
+#family-choices {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#family-choices a {
+  --peach:#ffab94;display:flex;align-items:center;gap:18px;
+  background:#241e30;border-radius:16px;border:1px solid #46526a;padding:20px;
+  color:var(--peach);font-weight:700;font-size:.87rem;text-decoration:none
+}
+#family-choices a:is(:hover,[aria-current]) {border-color:var(--peach);box-shadow:inset 0 0 0 1px var(--peach)}
+#family-choices strong {display:block;color:white;font-size:1.1rem;margin:4px 0}
+#family-choices small {font-size:.82rem;color:#c6e2fa}
+@media(max-width:600px){
+  #family-choices {gap:8px}
+  #family-choices a {flex-direction:column;text-align:center;gap:10px;padding:14px 6px}
+  #family-choices strong {font-size:.95rem}
+  #family-choices .sd-portrait {width:42px}
+}
