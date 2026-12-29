@@ -331,6 +331,22 @@ def strip_hype_adjectives(text: str) -> str:
     return " ".join(cleaned.split())
 
 
+def _clip_complete(text: str, limit: int) -> str:
+    clean = " ".join(str(text or "").split())
+    if len(clean) <= limit:
+        return clean
+    window = clean[:limit].rstrip()
+    for punct in (". ", "! ", "? "):
+        idx = window.rfind(punct)
+        if idx >= limit // 2:
+            return window[: idx + 1]
+    if window.endswith((".", "!", "?")):
+        return window
+    space = window.rfind(" ")
+    trimmed = (window[:space] if space > 0 else window).rstrip(" ,;:-")
+    return f"{trimmed}." if trimmed and not trimmed.endswith((".", "!", "?")) else trimmed
+
+
 def classify_confidence_badge(item: dict) -> str:
     source = words(item.get("source_name")).lower()
     title = words(item.get("title") or item.get("headline")).lower()
@@ -338,8 +354,10 @@ def classify_confidence_badge(item: dict) -> str:
         return "Research Preprint"
     if source in {"openai", "anthropic", "google ai", "hugging face blog"} or "releases" in source:
         return "Confirmed Release"
-    if is_show_hn(item) or "spaces" in source or "demo" in title or "preview" in title:
+    if "spaces" in source or "live demo" in title or "interactive demo" in title:
         return "Live Demo"
+    if is_show_hn(item) or "demo" in title or "preview" in title:
+        return "Builder Project"
     return "Community Buzz"
 
 
@@ -357,7 +375,7 @@ def build_story_zero_hype(story: dict, item: dict | None = None) -> dict:
     }
     return {
         "evidence_tag": badge,
-        "shipped": shipped[:180],
+        "shipped": _clip_complete(shipped, 220),
         "caveat": caveat_by_cat.get(cat, caveat_by_cat["AI Tools"]),
     }
 
@@ -367,9 +385,9 @@ def build_story_depth_notes(story: dict, zero_hype: dict) -> dict:
     what = strip_hype_adjectives(story.get("what_happened") or "")
     prompt = words(story.get("lab_prompt") or "")
     return {
-        "curious": why[:160],
-        "power": f"{why} Practical check: {zero_hype['caveat']}"[:220],
-        "builder": f"{what} [{zero_hype['evidence_tag']}] Test prompt: {prompt}."[:240],
+        "curious": _clip_complete(why, 220),
+        "power": _clip_complete(f"{why} Practical check: {zero_hype['caveat']}", 320),
+        "builder": _clip_complete(f"{what} [{zero_hype['evidence_tag']}] Test prompt: {prompt}.", 360),
     }
 
 

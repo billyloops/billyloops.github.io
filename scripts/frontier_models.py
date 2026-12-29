@@ -465,6 +465,23 @@ def _normalize_entry(raw: dict, lab: dict, rss_entries: list[dict], today_iso: s
     }
 
 
+def _clip_complete(text: str, limit: int) -> str:
+    """Keep complete sentences or word boundaries without mid-word truncation."""
+    clean = " ".join(str(text or "").split())
+    if len(clean) <= limit:
+        return clean
+    window = clean[:limit].rstrip()
+    for punct in (". ", "! ", "? "):
+        idx = window.rfind(punct)
+        if idx >= limit // 2:
+            return window[: idx + 1]
+    if window.endswith((".", "!", "?")):
+        return window
+    space = window.rfind(" ")
+    trimmed = (window[:space] if space > 0 else window).rstrip(" ,;:-")
+    return f"{trimmed}." if trimmed and not trimmed.endswith((".", "!", "?")) else trimmed
+
+
 def enrich_frontier_entry(entry: dict) -> dict:
     """Attach additive zero-hype receipt and 3-tier audience depth copy to a frontier model card."""
     out = dict(entry)
@@ -481,13 +498,16 @@ def enrich_frontier_entry(entry: dict) -> dict:
         "hype_claim",
         f"Social buzz paints {flagship} as a drop-in replacement for every existing workflow overnight.",
     )
-    out.setdefault("verified_receipt", f"{summary} {tier_note}"[:260])
+    out.setdefault("verified_receipt", _clip_complete(f"{summary} {tier_note}", 420))
     out.setdefault(
         "depth",
         {
             "curious": why or summary,
-            "power": f"{why} Practical check: {tier_note}"[:230],
-            "builder": f"{summary} [{flagship} · {'Open weights' if tier == 'open' else 'Managed API'}] {tier_note}"[:260],
+            "power": _clip_complete(f"{why} Practical check: {tier_note}", 380),
+            "builder": _clip_complete(
+                f"{summary} [{flagship} · {'Open weights' if tier == 'open' else 'Managed API'}] {tier_note}",
+                420,
+            ),
         },
     )
     return out
