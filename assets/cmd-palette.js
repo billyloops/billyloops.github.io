@@ -67,6 +67,7 @@ export function initPalette({playEffect,openStats,visibility,openLab,openArchive
         {group:'Explore',label:'Enter AI Safety Red-Team Gauntlet · Prompt Injection & Defense',tone:'arm',mark:'🛡️',run:()=>explore(()=>location.assign('/red-team/'))},
         {group:'Explore',label:'Open GPU & Quantization Compute Lab · Tensor Cores & KV-Cache',tone:'signal',mark:'⚡',run:()=>explore(()=>location.assign('/compute-lab/'))},
         {group:'Explore',label:'Play AI Prompt Telephone · Party Semantic Drift Game',tone:'evolve',mark:'🎉',run:()=>explore(()=>location.assign('/party-prompt/'))},
+        {group:'Explore',label:'Open Fine-Tuning & LoRA Rank Studio · W + B·A Adapters',tone:'llm',mark:'🧊',run:()=>explore(()=>location.assign('/lora-studio/'))},
         {group:'Explore',label:'AI Challenge Trail · Can I trust this?',tone:'signal',mark:'✧',run:()=>explore(()=>jumpSection('trust-trail'))},
         {group:'Explore',label:'Play Echo Tide: Abyssal Swarm 3D · Arctic swarm rescue',tone:'swarm',mark:'★',run:()=>explore(()=>location.assign('/games/echo-tide/'))},
         {group:'Explore',label:'Jump to Visual Playbooks · Use It & Stay Safe',tone:'slam',mark:'▤',run:()=>explore(()=>jumpSection('playbooks'))},
