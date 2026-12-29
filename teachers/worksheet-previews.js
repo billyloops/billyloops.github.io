@@ -74,6 +74,75 @@ export const WORKSHEET_PREVIEWS = {
     kitLabel: 'See all 12 free classroom lessons →',
     kitHref: '/teachers/#lessons',
   },
+  'media-detective': {
+    id: 'media-detective',
+    badge: '1-Page Preview · Media Literacy Kit · Grades 6–8',
+    title: 'Media Literacy Detective: Source Log, Timeline & Watermarks',
+    standards: 'AI4K12 Big Idea 5 · CSTA 2-IC-20 · Pairs with Verify Lab & Real or AI?',
+    scenario:
+      'A viral social post shares a dramatic coastal storm photo claiming it was captured 20 minutes ago. A pre-run check finds no SynthID watermark, valid 2019 camera Content Credentials, and a matching local news archive entry from seven years ago.',
+    prompts: [
+      'Log the signals: Record what SynthID, Content Credentials (C2PA), and the news archive each reported.',
+      'Separate image from caption: Explain in two sentences how a real camera photo can still power a false social-media claim.',
+      'Check the missing-watermark rule: If a different photo shows “no watermark found,” does that prove a camera took it? Why or why not?',
+    ],
+    keyTitle: 'Worked Teacher Key (keep off shared classroom screen)',
+    keyPoints: [
+      'Prompt 1: SynthID = none; C2PA = valid 2019 DSLR capture (no AI edits); Archive = published Sept 2019.',
+      'Prompt 2: Provenance credentials verify how and when the image was captured, not whether a later repost wrote an honest caption.',
+      'Prompt 3: No — a missing watermark leaves origin unresolved because other AI models do not embed SynthID and social apps strip metadata.',
+    ],
+    gameLabel: 'Open offline SynthID & C2PA Lab →',
+    gameHref: '/verify-lab/',
+    kitLabel: 'Open Photo Fact-Checking Lesson →',
+    kitHref: '/teachers/photo-fact-checking/',
+  },
+  'algorithmic-bias': {
+    id: 'algorithmic-bias',
+    badge: '1-Page Preview · Algorithmic Bias Kit · Grades 6–8',
+    title: 'Algorithmic Bias: The Green & Blue Recycling Mat Test',
+    standards: 'AI4K12 Big Idea 3 · CSTA 2-IC-21 · Pairs with Green/Blue Mat Bias Lab',
+    scenario:
+      'A recycling camera trained on cans placed only on green mats and bottles placed only on blue mats scores 2 of 2 on the original table. When you keep the exact same items and swap the mats, its score drops to 0 of 2.',
+    prompts: [
+      'Diagnose the shortcut: Which background clue did the camera memorize instead of aluminum-can vs. plastic-bottle shape?',
+      'Design a balanced grid: Sketch or list at least 4 training pairs (and 2 neutral-table pairs) that break the color shortcut.',
+      'Plan an unseen test: Describe one new test condition (lighting, tilt, or desk color) that proves the retrained camera generalizes.',
+    ],
+    keyTitle: 'Worked Teacher Key (keep off shared classroom screen)',
+    keyPoints: [
+      'Prompt 1: Mat color (green = can, blue = bottle) had 100% correlation with the label in the biased training set.',
+      'Prompt 2: Can on green, bottle on blue, can on blue, bottle on green (plus both objects on a neutral gray surface).',
+      'Prompt 3: Held-out neutral surfaces, rotated objects, or dimmer lighting test shape recognition without background hints.',
+    ],
+    gameLabel: 'Open Green/Blue Mat Bias Lab →',
+    gameHref: '/bias-lab/',
+    kitLabel: 'Open Training Data Lesson →',
+    kitHref: '/teachers/training-data-shortcuts/',
+  },
+  'safety-scam': {
+    id: 'safety-scam',
+    badge: '1-Page Preview · AI Safety & Citizenship Kit · Grades 6–8',
+    title: 'AI Safety & Digital Citizenship: 3-Clue Scam & Voice Check',
+    standards: 'AI4K12 Big Idea 5 · CSTA 2-IC-23 · Pairs with Spot the Scam & Voice Lab',
+    scenario:
+      'An urgent text claims a family package is held at customs and demands a $2.95 fee within 15 minutes through a shortened link. Five minutes later, an unfamiliar number leaves a rushed 8-second voicemail that sounds like a relative asking for gift-card codes.',
+    prompts: [
+      'Spot 3 red flags: Underline three warning signs shared across the fictional text and voicemail (urgency, unknown channel, payment request).',
+      'Verify safely: Write the two-step out-of-band check you should run before clicking a link or sending money.',
+      'Create a family rule: Draft one private safe-word or callback habit a family can agree on in under two minutes.',
+    ],
+    keyTitle: 'Worked Teacher Key (keep off shared classroom screen)',
+    keyPoints: [
+      'Prompt 1: Artificial countdown urgency (“15 minutes”), unfamiliar sender/shortened URL, and unusual payment/gift-card pressure.',
+      'Prompt 2: Never click the link or reply directly; hang up and call the person or official carrier back using a known saved number.',
+      'Prompt 3: A memorable offline family safe-word or “hang up and call back on our saved contact” beats 3-second AI voice clones every time.',
+    ],
+    gameLabel: 'Play Spot the Scam →',
+    gameHref: '/spot-the-scam/',
+    kitLabel: 'Open Voice Scam Lesson →',
+    kitHref: '/teachers/ai-voice-scams/',
+  },
 };
 
 export function renderWorksheetContent(dialog, key) {
