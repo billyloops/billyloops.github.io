@@ -58,6 +58,7 @@ export function initPalette({playEffect,openStats,visibility,openLab,openArchive
         {group:'Explore',label:'Play 3D Diffusion Forge · 3D step-by-step denoising & CFG',tone:'llm',mark:'★',run:()=>explore(()=>location.assign('/games/diffusion-forge/'))},
         {group:'Explore',label:'Play World Pulse 3D · AI world-model rollouts & object permanence',tone:'swarm',mark:'★',run:()=>explore(()=>location.assign('/games/world-pulse/'))},
         {group:'Explore',label:'Play MoE Switchboard 3D · Sparse Top-K routing & 8 experts',tone:'llm',mark:'★',run:()=>explore(()=>location.assign('/games/moe-router/'))},
+        {group:'Explore',label:'Play Attention Galaxy 3D · Transformer Q·K·V softmax arcs & RoPE spiral',tone:'llm',mark:'★',run:()=>explore(()=>location.assign('/games/attention-galaxy/'))},
         {group:'Explore',label:'Open Glass-Box AI Agent Lab · Prompt Surgery',tone:'llm',mark:'◈',run:()=>explore(()=>location.assign('/agent-lab/'))},
         {group:'Explore',label:'Open X-Ray My Prompt & 3D RAG Laser Lab',tone:'llm',mark:'◎',run:()=>explore(()=>location.assign('/prompt-xray/'))},
         {group:'Explore',label:'Watch 60s AI Cinema Reel · Export Social Clip',tone:'signal',mark:'▶',run:()=>explore(()=>location.assign('/briefing/#cinemaReel'))},

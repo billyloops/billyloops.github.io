@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="70%">
+      <stop offset="0%" stop-color="#14234a"/>
+      <stop offset="100%" stop-color="#040816"/>
+    </radialGradient>
+    <linearGradient id="arc1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="arc2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#34f5c5"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <!-- RoPE 3D Spiral -->
+  <path d="M 190 500 C 360 440, 440 240, 640 260 C 840 280, 920 430, 1090 220" fill="none" stroke="#f472b6" stroke-width="4" stroke-dasharray="10 8" opacity="0.55"/>
+  <!-- Q->K Softmax Attention Arcs -->
+  <path d="M 880 390 Q 610 110 340 430" fill="none" stroke="url(#arc1)" stroke-width="9" opacity="0.92"/>
+  <path d="M 880 390 Q 980 180 1070 230" fill="none" stroke="url(#arc2)" stroke-width="7" opacity="0.88"/>
+  <path d="M 880 390 Q 760 220 640 265" fill="none" stroke="#38bdf8" stroke-width="4" opacity="0.55"/>
+  <!-- Token Stars -->
+  <circle cx="340" cy="430" r="32" fill="#38bdf8"/>
+  <circle cx="340" cy="430" r="48" fill="none" stroke="#38bdf8" stroke-width="3" opacity="0.6"/>
+  <circle cx="640" cy="265" r="22" fill="#38bdf8" opacity="0.8"/>
+  <circle cx="880" cy="390" r="38" fill="#fbbf24"/>
+  <circle cx="880" cy="390" r="56" fill="none" stroke="#fbbf24" stroke-width="4"/>
+  <circle cx="1070" cy="230" r="30" fill="#34f5c5"/>
+  <circle cx="1070" cy="230" r="46" fill="none" stroke="#34f5c5" stroke-width="3" opacity="0.6"/>
+  <!-- Labels -->
+  <text x="640" y="96" fill="#34f5c5" font-family="Inter, system-ui, sans-serif" font-size="24" font-weight="800" text-anchor="middle" letter-spacing="4">BILLY LOOPS 3D ORIGINAL · TRANSFORMER SELF-ATTENTION</text>
+  <text x="640" y="612" fill="#f8fafc" font-family="Inter, system-ui, sans-serif" font-size="60" font-weight="800" text-anchor="middle">ATTENTION GALAXY 3D</text>
+  <text x="640" y="662" fill="#94a3b8" font-family="Inter, system-ui, sans-serif" font-size="24" font-weight="600" text-anchor="middle">Q · K · V Softmax Arcs · 3 Multi-Head Prisms · RoPE 3D Spiral</text>
+</svg>

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#040816" />
+  <title>Attention Galaxy 3D | Transformer Self-Attention &amp; RoPE Spiral Game · Billy Loops</title>
+  <meta
+    name="description"
+    content="Fly through a 3D Transformer Attention Galaxy. Fire Q·K·V softmax laser arcs across 3 specialized Multi-Head prisms, tune Temperature, and toggle the 3D RoPE Spiral."
+  />
+  <link rel="canonical" href="https://billyloops.com/games/attention-galaxy/" />
+  <meta property="og:title" content="Attention Galaxy 3D | Transformer Self-Attention &amp; RoPE Spiral Game · Billy Loops" />
+  <meta
+    property="og:description"
+    content="Fly through a 3D Transformer Attention Galaxy. Fire Q·K·V softmax laser arcs across 3 specialized Multi-Head prisms, tune Temperature, and toggle the 3D RoPE Spiral."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://billyloops.com/games/attention-galaxy/" />
+  <meta property="og:image" content="https://billyloops.com/assets/character/homepage-hero-og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="/assets/loop-icon.svg" />
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./attention-galaxy.css?v=1" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "Attention Galaxy 3D",
+    "url": "https://billyloops.com/games/attention-galaxy/",
+    "description": "Fly through a 3D Transformer Attention Galaxy. Fire Q·K·V softmax laser arcs across 3 specialized Multi-Head prisms, tune Temperature, and toggle the 3D RoPE Spiral.",
+    "inLanguage": "en",
+    "isAccessibleForFree": true,
+    "gamePlatform": "Web browser"
+  }
+  </script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "../wingman/vendor/three.module.js"
+    }
+  }
+  </script>
+  <script type="module" src="/assets/page-view.js?v=1"></script>
+</head>
+<body>
+  <a href="#agConsole" class="ag-skip">Skip to Attention Galaxy Controls</a>
+
+  <header class="ag-topbar">
+    <div class="ag-top-left">
+      <a href="/games/" class="ag-back" aria-label="Back to Billy Loops AI Games">
+        <span aria-hidden="true">←</span>
+        <img src="/assets/billy-loops.svg" alt="Billy Loops" width="120" height="22" />
+      </a>
+      <div>
+        <span class="ag-eyebrow">3D Transformer Self-Attention</span>
+        <h1>Attention Galaxy 3D</h1>
+      </div>
+    </div>
+
+    <div class="ag-tabs" role="tablist" aria-label="Transformer Attention Sentences">
+      <button id="tab-tired-animal" type="button" role="tab" class="ag-tab" data-sentence="tired-animal" aria-selected="true" tabindex="0">01 · "It" Pronoun</button>
+      <button id="tab-river-bank" type="button" role="tab" class="ag-tab" data-sentence="river-bank" aria-selected="false" tabindex="-1">02 · River Bank</button>
+      <button id="tab-dog-bites-man" type="button" role="tab" class="ag-tab" data-sentence="dog-bites-man" aria-selected="false" tabindex="-1">03 · Dog Bites Man</button>
+    </div>
+
+    <div class="ag-top-right">
+      <button id="xrayBtn" type="button" class="ag-pill-btn" aria-pressed="false" title="Wireframe low-weight stars & isolate dominant Q·K arcs (Tab)">✨ Matrix X-Ray</button>
+      <button id="audioBtn" type="button" class="ag-pill-btn" aria-pressed="false" title="Toggle Cosmic Attention Synth">🎵 Synth</button>
+    </div>
+  </header>
+
+  <main id="agStage" class="ag-stage" role="tabpanel" aria-labelledby="tab-tired-animal">
+    <section class="ag-viewport" aria-label="3D Attention Galaxy Constellation Viewport">
+      <canvas id="agCanvas" aria-label="3D Transformer Attention Galaxy with 8 token stars on a RoPE spiral and glowing softmax attention arcs. Drag to orbit."></canvas>
+
+      <div class="ag-hud-top">
+        <span id="hudFocusChip" class="ag-hud-chip is-good">✨ Laser-Locked Attention</span>
+        <span id="hudPairChip" class="ag-hud-chip">Query "it" → Peak Key "animal" (46%)</span>
+      </div>
+
+      <div id="tokenStrip" class="ag-token-strip" role="group" aria-label="Choose active Query token star"></div>
+
+      <div class="ag-hud-bottom">
+        <button id="stepTokenBtn" type="button" class="ag-btn primary">⏭ Next Query Star</button>
+        <button id="exportPngBtn" type="button" class="ag-btn">📸 Export Galaxy PNG</button>
+      </div>
+    </section>
+
+    <aside id="agConsole" class="ag-console" aria-label="Multi-Head Attention, Temperature & RoPE Controls">
+      <div class="ag-card">
+        <h2>Live Q · K · V Softmax Telemetry</h2>
+        <div class="ag-stat-grid">
+          <div class="ag-stat"><span>Query Star</span><strong id="statQuery">"it"</strong></div>
+          <div class="ag-stat"><span>Top Attended</span><strong id="statTopKey">"animal"</strong></div>
+          <div class="ag-stat"><span>Entropy</span><strong id="statEntropy">62%</strong></div>
+        </div>
+      </div>
+
+      <div class="ag-card">
+        <h2>Multi-Head Prism, Temperature &amp; RoPE</h2>
+        <div class="ag-head-row" role="group" aria-label="Select attention head">
+          <button type="button" class="ag-btn" data-head="grammar" aria-pressed="true">H1 Grammar</button>
+          <button type="button" class="ag-btn" data-head="context" aria-pressed="false">H2 Meaning</button>
+          <button type="button" class="ag-btn" data-head="rope" aria-pressed="false">H3 Position</button>
+        </div>
+
+        <div class="ag-slider-row">
+          <div class="ag-slider-top">
+            <label for="tempSlider">Softmax Temperature τ (Low = Laser Focus)</label>
+            <output id="tempOut" for="tempSlider">0.75</output>
+          </div>
+          <input id="tempSlider" class="ag-range" type="range" min="0.2" max="2" step="0.05" value="0.75" />
+        </div>
+
+        <label class="ag-switch-row">
+          <span>🌀 3D RoPE Positional Spiral (Off = Order-Blind Ring!)</span>
+          <input id="ropeSwitch" class="ag-switch" type="checkbox" switch checked />
+        </label>
+      </div>
+
+      <div class="ag-card">
+        <h2>Token Attention Distribution (Sums to 100%)</h2>
+        <div id="weightList" class="ag-weight-list"></div>
+      </div>
+
+      <div class="ag-card" aria-live="polite">
+        <div class="ag-depth-row" role="group" aria-label="Explanation depth">
+          <button type="button" class="ag-depth-btn" data-depth="curious" aria-pressed="true">🌱 Everyday</button>
+          <button type="button" class="ag-depth-btn" data-depth="power" aria-pressed="false">🛠️ Heavy User</button>
+          <button type="button" class="ag-depth-btn" data-depth="builder" aria-pressed="false">⚡ Builder</button>
+        </div>
+        <strong id="agLensBadge" class="ag-lens-badge"></strong>
+        <p id="agLensBody" class="ag-lens-body"></p>
+      </div>
+    </aside>
+  </main>
+
+  <div id="agToast" class="ag-toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="./main.js?v=1"></script>
+</body>
+</html>
