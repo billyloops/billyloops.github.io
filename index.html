@@ -58,9 +58,10 @@
     <link rel="icon" type="image/svg+xml" href="assets/loop-icon.svg" />
     <meta name="theme-color" content="#0b0d12" />
     <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="modulepreload" href="assets/main.js?v=mission36" />
+    <link rel="modulepreload" href="assets/main.js?v=home1" />
+    <link rel="modulepreload" href="assets/compact-home.js?v=1" />
     <link rel="modulepreload" href="assets/studio.js?v=perf1" />
-    <link rel="modulepreload" href="assets/everyday-loop.js?v=pickstats1" />
+    <link rel="modulepreload" href="assets/everyday-loop.js?v=home1" />
     <link rel="modulepreload" href="assets/rounds.js?v=calendar1" />
     <link rel="modulepreload" href="assets/missions.js?v=pickstats1" />
     <link rel="modulepreload" href="assets/score.js?v=wave2" />
@@ -81,7 +82,17 @@
       <link rel="stylesheet" href="assets/panel-finish.css" />
     </noscript>
     <link rel="stylesheet" href="assets/everyday-loop.css?v=mission36" />
-    <link rel="stylesheet" href="assets/echo-tide.css?v=ux2" />
+    <link rel="stylesheet" href="assets/compact-home.css?v=1" />
+    <script>
+      // Avoid flashing the full directory while the home modules download.
+      // If a module fails, fall back to the original, navigable document.
+      if (!location.hash && !['view', 'round', 'practice'].some(key => new URLSearchParams(location.search).has(key))) {
+        document.documentElement.classList.add('home-starting');
+        document.addEventListener('DOMContentLoaded', () => document.documentElement.classList.remove('home-starting'));
+      }
+    </script>
+    <link rel="stylesheet" href="assets/echo-tide.css?v=ux2" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="assets/echo-tide.css?v=ux2" /></noscript>
     <link rel="stylesheet" href="assets/trust-trail.css?v=1" media="print" onload="this.media='all'" />
     <link rel="stylesheet" href="assets/scorecard.css?v=1" media="print" onload="this.media='all'" />
     <script type="module" src="/assets/page-view.js?v=1"></script>
@@ -218,6 +229,76 @@
     </header>
 
     <main id="main" class="el-wrap el-main">
+      <!-- One daily game controller supplies both layouts. Without JS the existing directory stays available. -->
+      <div id="compactHome" hidden>
+        <header class="homeHead">
+          <a href="/" aria-label="Billy Loops home"><img src="assets/billy-loops.svg" alt="" width="144" height="25" /></a>
+          <div class="homeAudience">
+            <a href="/parents/">For parents</a>
+            <a href="/teachers/">For teachers</a>
+          </div>
+          <button id="homeMenu" type="button" aria-haspopup="dialog" aria-controls="homeDirectory">
+            Menu <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
+          </button>
+        </header>
+        <div class="homeGrid">
+          <div class="homeIntro">
+            <div class="homeHello" aria-live="polite">
+              <p id="homeGreeting">Hey, I’m <span>Billy.</span></p>
+              <p id="homeLine">I’m a dad figuring out AI.<br />Let’s play a round together.</p>
+            </div>
+            <svg class="homeOrbit" viewBox="0 0 230 160" aria-hidden="true">
+              <defs><linearGradient id="homeGlow"><stop stop-color="#59fff1"/><stop offset=".43" stop-color="#58bbff"/><stop offset=".73" stop-color="#9870ff"/><stop offset="1" stop-color="#ff88de"/></linearGradient></defs>
+              <path d="M6 129C51 170 153 12 207 52C258 90 141 165 66 100Q31 70 61 48C99 21 178 152 237 107" stroke="url(#homeGlow)" stroke-width="2.3" opacity=".6"/>
+              <path d="M89 13q0 9 8 9-8 0-8 9 0-9-8-9 8 0 8-9" fill="#7df9ff"/><path d="M210 111q0 8 7 8-7 0-7 8 0-8-7-8 7 0 7-8" fill="#dea1ff"/>
+              <circle cx="207" cy="52" r="2.8" fill="#ef98ff"/><circle cx="54" cy="51" r="1.8" fill="#66f4ff"/><circle cx="183" cy="19" r="1.4" fill="#c5aeff"/>
+            </svg>
+            <button type="button" id="hint" aria-label="Ask Billy for a hint" disabled>
+              <img id="homeBilly" src="assets/character/friendly-wave.webp" width="160" height="160" alt="" />
+            </button>
+          </div>
+
+          <div class="homeStage">
+            <section id="homeRound" class="homeCard" aria-label="Daily challenge">
+              <div class="homeBar">
+                <span class="homeTag"><svg viewBox="0 0 40 24" aria-hidden="true"><path d="M20 12C14 4 12 4 9 4C0 4 0 20 9 20C16 20 24 4 31 4C40 4 40 20 31 20C29 20 28 19.5 26 18" stroke="url(#homeGlow)" stroke-width="4"/></svg><span id="homeRoundName">Daily challenge</span></span>
+                <span class="homeTime"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>1 min</span>
+              </div>
+              <div id="homeGame">Loading today’s challenge…</div>
+              <div class="homeActions">
+                <button type="button" id="clue" disabled aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zM10 21h4"/></svg><span>Get a hint</span></button>
+                <a href="/practice/">More challenges <span aria-hidden="true">→</span></a>
+              </div>
+            </section>
+            <section id="loopComplete" class="homeCard" hidden aria-labelledby="homeStreak">
+              <span class="homeTag"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m7 12 3 3 7-7"/></svg>Daily challenge complete</span>
+              <div class="homeWin">
+                <svg class="closedLoop" viewBox="0 0 128 86" aria-hidden="true">
+                  <path pathLength="1" d="M64 43C24 7 14 20 12 46C9 78 35 75 64 43C97 8 114 6 114 38C114 80 88 66 64 43" stroke="url(#homeGlow)" stroke-width="15"/>
+                </svg>
+                <div><h2 id="homeStreak" tabindex="-1"></h2><button id="homeWeek" type="button">See your week →</button></div>
+              </div>
+              <div class="homeNext" id="homeNext">
+                <img alt="" width="54" height="48" hidden />
+                <div><b></b><p></p></div>
+              </div>
+              <div class="homeActions">
+                <button id="revisit" type="button">See the answer</button>
+                <a href="/practice/">Keep playing <span aria-hidden="true">→</span></a>
+              </div>
+            </section>
+          </div>
+          <nav id="homeLinks" aria-label="Explore Billy Loops">
+            <a href="/games/"><span class="homeArt" aria-hidden="true"></span><span><b>Games</b><small>Teach a drone to fly.</small></span></a>
+            <a href="/briefing/"><span class="homeArt" aria-hidden="true"></span><span><b>AI News</b><small>Read or hear today’s top story.</small></span></a>
+            <a href="/labs/"><span class="homeArt" aria-hidden="true"></span><span><b>AI Labs</b><small>See how AI picks its next word.</small></span></a>
+          </nav>
+          <footer class="homeAudience">
+            <a href="/parents/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="7" r="3.4"/><path d="M1.5 20v-1a6.5 6.5 0 0 1 13 0v1M16 4a3.4 3.4 0 0 1 0 6.5M17 13.2a6.5 6.5 0 0 1 5.5 6.8"/></svg>For parents</a>
+            <a href="/teachers/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m1 9 11-5 11 5-11 5zM5 11v6q7 5 14 0v-6M22 10v6"/></svg>For teachers</a>
+          </footer>
+        </div>
+      </div>
       <noscript>
         <p class="el-card" style="padding: 16px">
           Turn on JavaScript to play today's challenge and interactive games. You can still
@@ -2762,6 +2843,29 @@
       <p id="bot-description" class="skip">Billy keeps collecting the same coin. Even when the flag is worth 100 points, Billy scores 24 points without reaching it. Can you change the rule?</p>
       <a class="bot-play" href="games/loophole-bot/#featured"><svg width="18" height="18" aria-hidden="true"><use href="#play"/></svg>Play Loophole Bot</a>
     </dialog>
-    <script type="module" src="assets/main.js?v=mission36"></script>
+    <dialog id="homeAnswer" class="homeModal" aria-label="Challenge explanation">
+      <form method="dialog"><button id="closeLoop" type="submit">Close today’s loop <span aria-hidden="true">✓</span></button></form>
+      <div id="homeDetails"></div>
+    </dialog>
+    <dialog id="homeDirectory" class="homeModal" aria-labelledby="homeDirectoryTitle">
+      <form method="dialog"><h2 id="homeDirectoryTitle">Explore Billy Loops</h2><button aria-label="Close menu">×</button></form>
+      <nav aria-label="All sections">
+        <a href="/?game=photo">Real or AI?</a>
+        <a href="/?game=claim">Hallucination Hunter</a>
+        <a href="/practice/">Practice challenges</a>
+        <a href="/games/">Games</a>
+        <a href="/briefing/">AI News</a>
+        <a href="/ai-news-lab/">AI News Lab</a>
+        <a href="/labs/">AI Labs</a>
+        <a href="/family/mission/">Weekly family mission</a>
+        <a href="/teachers/">For teachers</a>
+        <a href="/parents/">For parents</a>
+        <a href="/showcase/">AI Universe</a>
+        <a href="/?view=full">Full homepage</a>
+        <button id="homeStats" type="button">My week &amp; play stats</button>
+        <button id="homeSettings" type="button">Settings &amp; privacy</button>
+      </nav>
+    </dialog>
+    <script type="module" src="assets/main.js?v=home1"></script>
   </body>
 </html>

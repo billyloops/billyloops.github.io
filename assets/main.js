@@ -1,7 +1,8 @@
 import { initEngagement } from './engagement.js?v=newslab1';
 import { initMissions, readMission, watchMissionLinks } from './missions.js?v=pickstats1';
 import { initStudio } from './studio.js?v=perf1';
-import { initEverydayLoop } from './everyday-loop.js?v=pickstats1';
+import { initEverydayLoop, initChallenge } from './everyday-loop.js?v=home1';
+import { mountCompactHome } from './compact-home.js?v=1';
 import { initTrustTrail } from './trust-trail.js?v=pickstats1';
 import { initFeaturedGame } from './featured-game.js?v=newslab1';
 import { ensureStyles } from './lazy-css.js?v=perf1';
@@ -58,6 +59,7 @@ function updateMotionUI() {
 }
 
 const stats = initEngagement();
+const home = mountCompactHome(stats);
 const rooftopCard = document.getElementById('roof-feature');
 if (rooftopCard) stats.watchGame('rooftop', rooftopCard);
 watchMissionLinks(document.querySelectorAll('a[data-mission][href]'), stats.watchGame);
@@ -290,17 +292,20 @@ window.BL = {
   openRally: lazyOpenRally,
 };
 
-everyday = initEverydayLoop({
-  stats, motionAllowed,
-  toggleSfx: studio.toggleSfx,
-  sfxOn: () => by('effects').checked && Number(by('volume').value) > 0,
-  ping: studio.ping,
-  duck: studio.duck,
-  notify: showToast,
-});
-
-syncFeatured = initFeaturedGame(motionAllowed);
-initTrustTrail(undefined, stats);
+if (home) {
+  initChallenge({ home, stats, motionAllowed, ping: studio.ping, notify: showToast });
+} else {
+  everyday = initEverydayLoop({
+    stats, motionAllowed,
+    toggleSfx: studio.toggleSfx,
+    sfxOn: () => by('effects').checked && Number(by('volume').value) > 0,
+    ping: studio.ping,
+    duck: studio.duck,
+    notify: showToast,
+  });
+  syncFeatured = initFeaturedGame(motionAllowed);
+  initTrustTrail(undefined, stats);
+}
 
 by('supportLesson')?.addEventListener('click', () => by('supportModal').close());
 const playSound = (type) => studio.ping({ focus: 1, radar: 3, tick: 2, chime: 4 }[type] ?? 0, type === 'chime');

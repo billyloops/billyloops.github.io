@@ -1,0 +1,235 @@
+/* The full directory remains available at /?view=full and existing section links. */
+:is(.home-starting body, body.loop-home) { background: #070e20; color: #f8faff; }
+.home-starting #compactHome[hidden] { display: block !important; }
+.home-starting #homeGame { min-height: 158px; padding-top: 14px; }
+:is(.home-starting,.loop-home) :is(#top,.el-footer), :is(.home-starting,.loop-home) #main > :not(#compactHome),
+#compactHome [hidden], #homeAnswer [hidden] { display: none !important; }
+:is(.home-starting,.loop-home) #main {
+  padding: 0 4.4% env(safe-area-inset-bottom);
+  margin: auto;
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  min-height: 100svh;
+  background: radial-gradient(ellipse 46% 24% at 95% 22%, #38257585, transparent),
+    radial-gradient(ellipse 64% 28% at 49% 18%, #10396880, transparent),
+    linear-gradient(155deg, #0b172e, #080f23 60%, #070e20);
+}
+#compactHome, .homeModal { font: 15px/1.4 Inter, system-ui, sans-serif; }
+#compactHome :is(p,h1,h2), .homeModal form { margin: 0; }
+#compactHome :is(a,button), .homeModal :is(a,button) { touch-action: manipulation; cursor: pointer; }
+#compactHome :is(a,button):focus-visible, .homeModal :is(a,button):focus-visible {
+  outline: 3px solid white; outline-offset: 2px;
+}
+#compactHome svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#compactHome :is(.homeHead, .homeIntro, .homeBar, .homeActions, .homeWin, .homeNext, .homeAudience),
+#homeLinks a, .homeModal form { display: flex; align-items: center; }
+.homeHead { height: 55px; gap: 6px; }
+.homeHead > a, #homeMenu, .homeAudience a, .homeActions :is(a,button) {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 44px;
+}
+.homeHead > a { margin-right: auto; }
+#compactHome #cmdPill {
+  display: grid; place-items: center; width: 44px; height: 44px; min-width: 44px;
+  background: transparent; border: none; padding: 0; color: #dae9ff;
+}
+#compactHome #cmdPill svg, #homeMenu svg { width: 21px; height: 21px; }
+#homeMenu { font-weight: 650; font-size: 14px; padding: 0; color: #e6edff; }
+#compactHome .homeHead .homeAudience { display: none; }
+.homeAudience { justify-content: center; min-height: 55px; gap: 20px; }
+.homeAudience a { font-size: 13px; font-weight: 550; color: #c4cfe4; }
+.homeAudience svg { width: 18px; color: #a6b9db; }
+.homeAudience a + a::before { content:''; height: 16px; width: 1px; background:#37445e; margin-right:12px; }
+.homeIntro {
+  position: relative; isolation: isolate; min-height: clamp(136px, 37.5vw, 174px);
+  padding: 12px 0 17px 3px;
+}
+.homeHello { width: 61%; }
+#homeGreeting {
+  font-size: clamp(25px, 8.55vw, 41px); font-weight: 800; line-height: 1.1; letter-spacing: -.057em;
+}
+#homeGreeting span {
+  background: linear-gradient(96deg,#8cffff,#67e8ff 28%,#8aaeff 69%,#d7abff);
+  color: transparent; background-clip: text; -webkit-background-clip: text;
+}
+#compactHome #homeLine {
+  font-size: clamp(13px, 3.74vw, 17px); letter-spacing: -.02em; font-weight: 450;
+  line-height: 1.46; color: #d5e0f5; margin-top: 9px; text-wrap: balance; max-width: 96%;
+}
+#compactHome .homeOrbit {
+  position: absolute; z-index: -1; width: 65%; height: auto; bottom: -2%; right: -4%;
+  mask-image: linear-gradient(90deg, transparent 18%, black 53%);
+  stroke: none; pointer-events: none;
+}
+#hint {
+  position: absolute; bottom: 0; right: -2%; width: 41%; height: 104%;
+  transform-origin: bottom center; transition: transform .22s ease; padding: 0;
+}
+#homeBilly { display: block; width: 100%; height: 100%; object-fit: contain; object-position: bottom; }
+.homeStage { position: relative; min-width: 0; }
+.homeCard {
+  padding: 15px 14px 0; border: 1px solid transparent; border-radius: 22px;
+  background: radial-gradient(ellipse 55% 100% at 9% -3%, #10567650, transparent),
+    linear-gradient(149deg, #10233d 4%, #101c32 60%, #191d39) padding-box,
+    linear-gradient(120deg, #57eaffd6, #4979ae8c 50%, #9667ffb3) border-box;
+  box-shadow: inset 0 1px #ffffff14, 0 10px 18px #02081861;
+}
+.homeBar, .homeActions { justify-content: space-between; }
+.homeTag, .homeTime { display: flex; align-items: center; gap: 7px; }
+.homeTag { color: #70edff; font-size: 11.4px; font-weight: 700; text-transform: uppercase; letter-spacing: .09em; }
+.homeTag svg { width: 26px; height: 18px; }
+.homeTime { color: #c3d1e9; font-size: 12.5px; font-weight: 550; gap: 5px; }
+.homeTime svg { width: 15px; }
+.homeActions { min-height: 45px; font-size: clamp(12px, 3.4vw, 14px); }
+.homeActions :is(a,button) { padding: 0; color: #c6d7f2; font-weight: 600; letter-spacing: -.015em; }
+.homeActions a { color: #7ce5f4; }
+.homeActions a span { font-size: 18px; }
+#clue svg { width: 16px; height: 16px; }
+
+/* Keep the shared round controls and explanation markup intact. */
+.loop-home #daily-challenge {
+  display: block; border: 0; margin: 0; padding: 0; border-radius: 0;
+  background: none; box-shadow: none; overflow: visible; min-height: 0;
+}
+.loop-home #daily-challenge::before, .loop-home #daily-challenge::after,
+.loop-home .el-game :is(.el-challenge-eyebrow,.el-mode-switch,.round-guide,.round-links,#viewExplanation),
+#homeGame :is(.photo-heading,#nextRound,#hallucinationPrompt),
+#homeAnswer :is(.el-challenge-head,#tomorrow,#hallucinationPrompt,#realOrAiPrompt) { display: none; }
+#homeGame .el-challenge-head { display: block; padding: 0; margin: 0; }
+#homeGame #heroTitle {
+  font-size: clamp(21px, 6.05vw, 28px); font-weight: 700; letter-spacing: -.04em;
+  line-height: 1.16; margin: 8px 0 12px; color: white;
+}
+#homeGame .el-engine { display: block; }
+#homeGame .el-photo-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 11px; }
+#homeGame .el-photo-btn {
+  display: block; position: relative; padding: 0; border: 0; border-radius: 13px;
+  box-shadow: 0 0 0 1px #dcfaff57, 0 2px 10px #02071880;
+}
+#homeGame .el-photo-frame { aspect-ratio: 4/3; border-radius: inherit; }
+#homeGame .el-photo-tag {
+  position: absolute; inset: auto auto 9px 9px; display: grid; place-items: center;
+  width: 29px; height: 29px; min-height: 0; background: #0a1025e3; border: 1px solid #f8fcffdf;
+  border-radius: 50%; font-size: 14px; color: white; padding: 0;
+}
+#homeGame .el-hall-list { gap: 7px; }
+#homeGame .el-hall-btn { min-height: 44px; text-align: left; padding: 7px 10px; font-size: .94em; line-height: 1.35; }
+#homeGame #claimScenario { margin-bottom: 8px; }
+#compactHome #loopComplete { display: flex; flex-direction: column; min-height: var(--round-height, 249px); }
+#loopComplete .homeTag svg { width: 18px; }
+.homeWin { flex: 1; gap: 18px; margin: 12px 0; padding-left: 4px; }
+#homeStreak { font-size: clamp(18px,5.38vw,27px); line-height: 1.2; letter-spacing: -.04em; }
+#homeWeek { display: block; padding: 0; min-height: 44px; font-size: 14px; color: #9be8ff; }
+#compactHome .closedLoop { width: 30%; height: auto; filter: drop-shadow(0 0 10px #208bf677); }
+#loopComplete.sealed .closedLoop path { stroke-dasharray: 1; animation: close-loop 1s ease both; }
+@keyframes close-loop { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+#homeNext { gap: 11px; padding: 10px 12px; background: #080f249e; border: 1px solid #a8b7ff2e; border-radius: 15px; }
+#homeNext b { font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; color: #c8b4ff; }
+#homeNext img { flex: none; object-fit: cover; border-radius: 9px; }
+#homeNext p { font-size: clamp(14px,3.6vw,16px); font-weight: 600; letter-spacing: -.02em; }
+
+#homeLinks { display: grid; gap: 10px; margin-top: 17px; }
+#homeLinks a {
+  --accent: #c19cff;
+  gap: 12px; padding: 7px 16px 7px 10px; min-height: 74px; border-radius: 18px;
+  border: 1px solid #2e3955; background: #101b32;
+  background: radial-gradient(ellipse 36% 145% at 1% 85%, color-mix(in srgb, var(--accent) 17%, transparent), transparent),
+    linear-gradient(110deg, color-mix(in srgb, var(--accent) 8%, #0a162e), #101b32 86%);
+  border-color: color-mix(in srgb,var(--accent) 19%,#0d1a31);
+  box-shadow: inset 0 1px #ffffff06, 0 6px 12px #03081b33;
+}
+#homeLinks a:nth-child(2) { --accent: #60e5fb; }
+#homeLinks a:nth-child(3) { --accent: #ffbc72; }
+#homeLinks a::after {
+  content: ''; flex: none; width: 9px; height: 9px; margin-left: auto;
+  transform: rotate(45deg); border: solid var(--accent); border-width: 1.6px 1.6px 0 0;
+}
+.homeArt {
+  flex: none; width: 61px; height: 61px; background: url(home-sections.webp) 0 center/300% 100%;
+  filter: drop-shadow(0 5px 6px #03072166); transition: transform .25s ease;
+}
+#homeLinks a:nth-child(2) .homeArt { background-position: 50% center; }
+#homeLinks a:nth-child(3) .homeArt { background-position: 100% center; }
+#homeLinks b { display: block; font-size: 18px; font-weight: 700; line-height: 1.3; letter-spacing: -.035em; }
+#homeLinks small { display: block; font-size: clamp(12px,3.4vw,14.5px); margin-top: 2px; color: #c7d4e9; letter-spacing: -.018em; }
+
+dialog.homeModal {
+  width: min(94vw, 510px); max-height: 90vh; max-height: 90dvh; margin: auto; padding: 0 16px 16px;
+  background: #101b30; color: #f6f8ff; border: 1px solid #405375; border-radius: 22px;
+  overflow: auto; overscroll-behavior: contain; scroll-padding-top: 70px;
+}
+.homeModal::backdrop { background: #030719bc; backdrop-filter: blur(6px); }
+.homeModal form {
+  position: sticky; top: 0; background: #101b30; min-height: 66px; z-index: 4; justify-content: space-between;
+}
+.homeModal form button { font-size: 24px; min-height: 44px; min-width: 44px; }
+#closeLoop { background: #64eeea; color: #081226; border-radius: 14px; width: 100%; font: 700 15px Inter, sans-serif; }
+#homeDirectory h2 { font-size: 20px; margin: 0; }
+#homeDirectory nav > * {
+  display: flex; align-items: center; justify-content: space-between; min-height: 48px;
+  border-top: 1px solid #283957; padding: 0 5px; width: 100%; font-weight: 550;
+}
+#homeDirectory nav > *::after { content: '›'; color: #98e7ff; font-size: 20px; }
+#homeAnswer .el-engine { display: flex; flex-direction: column; gap: 10px; }
+#homeAnswer .el-result-box { order: -1; }
+#homeAnswer .photo-heading { justify-content: end; }
+#homeAnswer .el-action-row { flex-wrap: wrap; }
+
+@media (hover: hover) {
+  #homeLinks a:hover { border-color: var(--accent); }
+  #homeLinks a:hover .homeArt { transform: scale(1.07) rotate(-6deg); }
+  #hint:hover { transform: scale(1.03) rotate(2deg); }
+  #homeDirectory nav > :hover, .homeAudience a:hover, .homeActions :hover { color: white; text-decoration: underline; }
+}
+@media (max-width: 370px) {
+  :is(.home-starting,.loop-home) #main { padding-inline: 4%; }
+  .homeHead > a img { width: 130px; }
+  .homeHead { gap: 2px; }
+  #homeMenu { font-size: 13px; }
+  #compactHome #homeLine { font-size: clamp(12.3px,3.78vw,13.8px); }
+  .homeCard { padding: 13px 12px 0; }
+  .homeTag { font-size: 10px; }
+  .homeWin { gap: 10px; }
+  #homeLinks { gap: 9px; margin-top: 13px; }
+  #homeLinks a { min-height: 67px; padding: 7px 12px 7px 7px; gap: 9px; }
+  .homeArt { width: 50px; height: 50px; }
+  #homeLinks b { font-size: 16.5px; }
+  #homeLinks small { font-size: 12px; }
+}
+@media (min-width: 521px) and (max-width: 939px) {
+  :is(.home-starting,.loop-home) #main { padding-inline: 24px; border-inline: 1px solid #1c2941; }
+  .homeHead { height: 70px; }
+}
+@media (min-width: 940px) {
+  :is(.home-starting body, body.loop-home) { background: radial-gradient(ellipse 48% 55% at 38% 30%,#142f55a1,transparent), #070e20; }
+  :is(.home-starting,.loop-home) #main { max-width: 1240px; padding: 0 4%; background: none; }
+  .homeHead { height: clamp(82px,10vh,108px); border-bottom: 1px solid #ffffff14; gap: 18px; }
+  .homeHead > a img { width: 186px; height: auto; }
+  #compactHome .homeHead .homeAudience { display: flex; }
+  #compactHome footer.homeAudience { display: none; }
+  .homeAudience a { font-size: 14px; }
+  .homeGrid {
+    padding: clamp(44px, 10vh, 115px) 0 45px; display: grid; grid-template-columns: 1.16fr 1fr;
+    align-items: center; gap: clamp(28px,3.3vw,54px);
+  }
+  .homeIntro { min-height: 285px; align-self: center; padding: 0 0 3%; border-bottom: 1px solid #4c7eb299; }
+  #homeGreeting { font-size: clamp(44px,5.15vw,69px); line-height: 1.04; letter-spacing: -.065em; }
+  #homeGreeting span { display: block; }
+  #compactHome #homeLine { font-size: clamp(15px,1.52vw,20px); margin-top: 17px; }
+  .homeHello { width: 55%; }
+  #hint { height: 105%; width: 51%; right: -1%; }
+  #compactHome .homeOrbit { right: -2%; width: 75%; bottom: 5%; mask-image: linear-gradient(90deg, transparent 12%,black 57%,black 86%,transparent); }
+  .homeCard { padding: 21px 21px 4px; border-radius: 26px; }
+  #homeGame #heroTitle { margin: 14px 0 19px; font-size: clamp(25px,2.3vw,32px); }
+  #homeGame .el-hall-btn { font-size: 16px; }
+  .homeActions { min-height: 53px; }
+  .homeTag { font-size: 12px; }
+  #homeLinks { grid-column: 1/-1; grid-template-columns: repeat(3,1fr); gap: 18px; margin-top: 3px; }
+  #homeLinks a { min-height: 122px; padding: 16px; gap: clamp(8px,1vw,15px); border-radius: 23px; }
+  .homeArt { width: clamp(62px,6vw,82px); height: clamp(62px,6vw,82px); }
+  #homeLinks b { font-size: clamp(19px,1.6vw,22px); }
+  #homeLinks small { font-size: clamp(13px,1.02vw,15px); max-width: 18ch; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #compactHome *, #loopComplete.sealed .closedLoop path { animation: none; transition: none; }
+}

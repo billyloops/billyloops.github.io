@@ -1976,7 +1976,7 @@ function hydrateLazyMedia(panel) {
   });
 }
 
-export function initChallenge({ detective, stats, motionAllowed, ping, notify, setBillyPose = () => {} }) {
+export function initChallenge({ detective, stats, motionAllowed, ping, notify, setBillyPose = () => {}, home }) {
   const by = id => document.getElementById(id);
   if (!by('daily-challenge')) return;
   function openWeek() {
@@ -2103,6 +2103,10 @@ export function initChallenge({ detective, stats, motionAllowed, ping, notify, s
   }
 
   function bringIntoView(el, requested = false, context = el) {
+    if (home && el.closest('dialog[open]')) {
+      el.scrollIntoView({ block: 'nearest' });
+      return;
+    }
     const viewport = window.visualViewport;
     const top = Math.max(viewport?.offsetTop || 0, by('top')?.getBoundingClientRect().bottom || 0);
     const bottom = viewport ? viewport.offsetTop + viewport.height : window.innerHeight;
@@ -2203,6 +2207,8 @@ export function initChallenge({ detective, stats, motionAllowed, ping, notify, s
         by('tomorrowTitle').textContent = game + (host ? ' with ' + dailyHost(midnight).name : '') + ' · ' + title;
       }
       try { reviews = followUps(window.localStorage, renderedDay); } catch {}
+      loadReview();
+      return photo ? next.realChallenge : next.hallChallenge;
     }
     loadReview();
   }
@@ -2261,6 +2267,7 @@ export function initChallenge({ detective, stats, motionAllowed, ping, notify, s
   }
 
   function retryQuestion() {
+    home?.replay();
     updateQuestion();
     question.focus({preventScroll:true});
     // Return to the beginning of the puzzle, including any reading passage.
@@ -2319,6 +2326,7 @@ export function initChallenge({ detective, stats, motionAllowed, ping, notify, s
     showNextRound();
     updateQuestion();
     note(game, 'finish');
+    home?.finish(round, dailyMode ? streakState.count : 0);
     focusAnswer(box);
     setBillyPose(result.correct ? 'excited' : 'curious');
     if (result.correct) {
@@ -2683,7 +2691,7 @@ export function initChallenge({ detective, stats, motionAllowed, ping, notify, s
     clearTimeout(midnightTimer);
     midnightTimer = setTimeout(refreshCalendar, midnight.getTime() - now.getTime() + 50);
     if (renderedDay === today) return false;
-    const keepPhotos = location.hash === '#real-or-ai';
+    const keepPhotos = location.hash === '#real-or-ai' || (home && params.get('game') === 'photo');
     renderedDay = today;
     renderStreak();
     let { realChallenge, hallChallenge, defaultMode } = pickDailyChallenges(challengePack.challenges, {
@@ -2718,7 +2726,7 @@ export function initChallenge({ detective, stats, motionAllowed, ping, notify, s
     }
     dailyMode = realChallenge || hallChallenge ? defaultMode : null;
     setHost(now);
-    prepareNextRound(midnight);
+    const tomorrowRound = prepareNextRound(midnight);
     const quiz = dailyMode ? hallChallenge : {
       type: 'hallucination_hunter',
       id: 'fallback',
@@ -2736,7 +2744,16 @@ export function initChallenge({ detective, stats, motionAllowed, ping, notify, s
     if (pageMode === 'real_or_ai' && realChallenge) setChallengeMode(pageMode);
     else if (pageMode === 'hallucination_hunter' && quiz) setChallengeMode(pageMode);
     else if (keepPhotos && realChallenge) setChallengeMode('real_or_ai');
+    else if (home && params.get('game') === 'claim' && quiz) setChallengeMode('hallucination_hunter');
     else setChallengeMode(dailyMode || 'hallucination_hunter');
+    if (home) {
+      home.ready({
+        round: engineReal.hidden ? quiz : realChallenge,
+        tomorrow: tomorrowRound,
+        streak: dailyMode && streakState.lastDate === today ? streakState.count : 0,
+        practice: !dailyMode,
+      });
+    }
     return true;
   }
 
