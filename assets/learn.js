@@ -3,6 +3,7 @@ import { initChallenge, initScam, pickDailyChallenges } from './everyday-loop.js
 import {joinCase, billy} from './scam-detective.js?v=family2';
 import { skillFor, skillLabel } from './follow-ups.js?v=calendar1';
 import { roundPath, createEvidenceCheck } from './rounds.js?v=feel1';
+import { SKILL_PAIRS, photoPracticeHref, claimPracticeHref } from './skill-pairs.js?v=1';
 import { publicSource } from './signal-archive.js';
 import { copyWithFeedback, matchStoryLab, wireDepthTabs } from './three-depth.js';
 import { getActiveDepth, getActiveNewsMode, initDepthAndNewsControls } from './depth-dial.js';
@@ -42,6 +43,38 @@ async function practice() {
   }
   by('archive').replaceChildren(items);
   by('practiceCount').textContent = seen.size + ' practice rounds';
+  const pairsWrap = by('skillPairs');
+  const pairsGrid = by('skillPairsGrid');
+  if (pairsWrap && pairsGrid) {
+    const frag = document.createDocumentFragment();
+    for (const pair of SKILL_PAIRS) {
+      const card = document.createElement('div');
+      card.className = 'el-card';
+      card.style.cssText = 'padding:14px 16px;display:grid;gap:8px';
+      const kicker = document.createElement('span');
+      kicker.className = 'tag';
+      kicker.textContent = pair.label;
+      const links = document.createElement('div');
+      links.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px';
+      const pLink = document.createElement('a');
+      pLink.className = 'el-btn el-btn-cyan';
+      pLink.href = photoPracticeHref(pair);
+      pLink.textContent = '1. Photo: ' + pair.photoTitle;
+      const cLink = document.createElement('a');
+      cLink.className = 'el-btn';
+      cLink.href = claimPracticeHref(pair);
+      cLink.textContent = '2. Claim: ' + pair.claimTitle;
+      const tLink = document.createElement('a');
+      tLink.className = 'el-link-btn';
+      tLink.href = pair.lessonHref;
+      tLink.textContent = 'Teach: ' + pair.lessonTitle + ' →';
+      links.append(pLink, cLink, tLink);
+      card.append(kicker, links);
+      frag.append(card);
+    }
+    pairsGrid.replaceChildren(frag);
+    pairsWrap.hidden = false;
+  }
   const search = by('practiceSearch'), game = by('practiceGame');
   if (!search || !game) return;
   const skill = by('practiceSkill');

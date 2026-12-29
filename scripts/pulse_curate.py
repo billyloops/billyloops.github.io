@@ -454,20 +454,46 @@ def build_buzz_stories(pool: list[dict], edits: dict[int, dict], prior_keys: set
     return buzz_list
 
 
+DISCUSSION_DOMAINS = frozenset({"news.ycombinator.com", "lobste.rs", "reddit.com", "www.reddit.com", "old.reddit.com"})
+
+
+def domain_key(url: str) -> str:
+    try:
+        host = (urlsplit(str(url or "")).hostname or "").lower()
+        return host.removeprefix("www.")
+    except ValueError:
+        return ""
+
+
+def is_discussion_link(item: dict) -> bool:
+    if is_show_hn(item):
+        return True
+    src = words(item.get("source_name")).lower()
+    if src in {"hacker news", "show hn", "lobsters", "lobsters ai", "reddit"}:
+        return True
+    return domain_key(item.get("url") or item.get("source_url") or "") in DISCUSSION_DOMAINS
+
+
 def _pad_ranked(pool: list[dict], ranked: list[int], skip: set[int], limit: int = 5) -> list[int]:
-    """Backfill ranked candidate indices up to limit while enforcing publisher diversity and Show HN cap."""
+    """Backfill ranked candidate indices up to limit while enforcing domain diversity and discussion caps."""
     out = list(ranked)
     remaining = [i for i in range(len(pool)) if i not in out and i not in skip]
     non_show_total = sum(1 for i in range(len(pool)) if i not in skip and not is_show_hn(pool[i]))
+    non_disc_total = sum(1 for i in range(len(pool)) if i not in skip and not is_discussion_link(pool[i]))
     max_show = 1 if non_show_total >= 4 else 2
+    max_disc = 2 if non_disc_total >= 3 else 5
     while remaining and len(out) < limit:
         def pick_score(idx):
             score, recency = priority(pool[idx])
             publisher = pool[idx]["source_name"]
+            dom = domain_key(pool[idx].get("url") or "")
             previous = sum(pool[i]["source_name"] == publisher for i in out)
+            same_dom = sum(domain_key(pool[i].get("url") or "") == dom for i in out) if dom else 0
             show_prior = sum(is_show_hn(pool[i]) for i in out)
+            disc_prior = sum(is_discussion_link(pool[i]) for i in out)
             show_penalty = 24 if (is_show_hn(pool[idx]) and show_prior >= max_show) else 0
-            return score - 3 * previous - show_penalty, recency
+            disc_penalty = 28 if (is_discussion_link(pool[idx]) and disc_prior >= max_disc) else 0
+            return score - 3 * previous - 6 * same_dom - show_penalty - disc_penalty, recency
         best = max(remaining, key=pick_score)
         out.append(best)
         remaining.remove(best)
@@ -587,9 +613,12 @@ def curate_pulse(candidates, now, ask=None, previous_urls=None, previous_stories
     buzz_stories = build_buzz_stories(pool, edits, prior_keys)
     # Match the authorized hourly (`0 * * * *`) UTC workflow cadence.
     next_scan = now.replace(minute=0, second=0) + dt.timedelta(hours=1)
+    distinct_domains = len({d for s in stories if (d := domain_key(s.get("source_url", "")))})
     return {
         "updated_at": iso(now),
+        "last_checked_at": iso(now),
         "next_scan_at": iso(next_scan),
+        "distinct_domains": distinct_domains,
         "edition_theme": theme or default_edition_theme(stories),
         "stories": stories,
         "buzz_stories": buzz_stories,
@@ -998,12 +1027,13 @@ def build_daily_hype_and_depth(cards: dict, story: dict | None, date_str: str, l
     source_name = words(raw_story.get("source_name")) or "Today's source"
     cat = words(raw_story.get("category")) or "AI Tools"
 
-    the_buzz = (
+    the_buzz = _clip_complete(
         f"Online buzz frames '{clean_headline}' as an instant leap that could automate whole {cat.lower()} "
-        f"workflows overnight with almost zero human setup."
-    )[:220]
+        f"workflows overnight with almost zero human setup.",
+        260,
+    )
     zh_caveat = build_story_zero_hype({"category": cat, "what_happened": clean_summary}, raw_story)["caveat"]
-    the_receipt = f"{clean_summary} Boundary check: {zh_caveat}"[:240]
+    the_receipt = _clip_complete(f"{clean_summary} Boundary check: {zh_caveat}", 360)
 
     hype_vs_reality = {
         "poll_id": f"loop-{max(1, int(loop_number or 1))}-{date_str}",
@@ -1023,15 +1053,15 @@ def build_daily_hype_and_depth(cards: dict, story: dict | None, date_str: str, l
             "mode_hint": "Plain-English everyday view",
         },
         "power": {
-            "headline": f"{clean_headline} — Workflow & Trade-Offs"[:96],
-            "summary": f"{clean_summary} Best daily use: pair with '{tip['title']}' and keep private data scrubbed."[:280],
-            "why_care": f"{clean_why} Guardrail: {zh_caveat}"[:210],
+            "headline": _clip_complete(f"{clean_headline} — Workflow & Trade-Offs", 110),
+            "summary": _clip_complete(f"{clean_summary} Best daily use: pair with '{tip['title']}' and keep private data scrubbed.", 340),
+            "why_care": _clip_complete(f"{clean_why} Guardrail: {zh_caveat}", 320),
             "mode_hint": "Daily heavy-user workflow & limits",
         },
         "builder": {
-            "headline": f"[{badge}] {clean_headline}"[:96],
-            "summary": f"Source ({source_name} · {cat}): {clean_summary} Verify failure modes before wiring into automated pipelines."[:280],
-            "why_care": f"Engineering check: {zh_caveat} Safety invariant: {safe['quick_fix']}"[:220],
+            "headline": _clip_complete(f"[{badge}] {clean_headline}", 110),
+            "summary": _clip_complete(f"Source ({source_name} · {cat}): {clean_summary} Verify failure modes before wiring into automated pipelines.", 360),
+            "why_care": _clip_complete(f"Engineering check: {zh_caveat} Safety invariant: {safe['quick_fix']}", 340),
             "mode_hint": "Architecture, evidence & boundary check",
         },
     }

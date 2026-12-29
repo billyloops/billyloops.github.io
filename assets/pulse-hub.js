@@ -224,7 +224,12 @@ async function bootPulseArchive() {
     const stories = (latest?.stories || []).map((s) => sanitizeStory(s, ts)).filter(Boolean);
     if (stories.length) editions.set(ts, stories);
     if (by('pulseEditionTheme') && latest?.edition_theme) {
-      by('pulseEditionTheme').textContent = `Latest 24h scan (${formatUtc(ts)}): ${latest.edition_theme}`;
+      const checkedTs = Date.parse(latest?.last_checked_at || latest?.updated_at) || ts;
+      const staleHours = (Date.now() - checkedTs) / 3_600_000;
+      const prefix = Number.isFinite(staleHours) && staleHours > 6
+        ? `Last checked ${formatUtc(checkedTs)} · Showing latest verified edition: `
+        : `Latest 24h scan (${formatUtc(checkedTs)}): `;
+      by('pulseEditionTheme').textContent = prefix + latest.edition_theme;
     }
   } catch {}
 

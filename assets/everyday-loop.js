@@ -1,4 +1,5 @@
 import { setFamilyPick } from './family-picks.js?v=pickstats1';
+import { pairedPracticeFor } from './skill-pairs.js?v=1';
 import { initFamilyBadges } from './family-badges.js?v=1';
 import { FOLLOW_KEY, followUps, followUpCase, skillFor, skillLabel } from './follow-ups.js?v=calendar1';
 import { findRound, roundKey, roundPath, createEvidenceCheck, showEvidence, roundQuestion, roundExplanation, revealDistance } from './rounds.js?v=feel1';
@@ -2388,7 +2389,19 @@ export function initChallenge({ detective, stats, motionAllowed, ping, notify, s
     badges?.offer(evidence);
     const label = evidence?.querySelector('.optional-check');
     if (detective && label) label.textContent = photo ? 'Case 1 · Finish this check to continue' : 'Case 3 · Finish to earn your badge';
-    if (!detective) setFamilyPick(photo ? realOrAiActions : hallActionsEl, game, host?.name, dailyMode && !practice);
+    if (!detective) {
+      setFamilyPick(photo ? realOrAiActions : hallActionsEl, game, host?.name, dailyMode && !practice);
+      const pair = pairedPracticeFor(round);
+      evidence?.querySelector('.skill-pair-link')?.remove();
+      if (pair && evidence) {
+        const pairLink = document.createElement('a');
+        pairLink.className = 'practice-skill skill-pair-link';
+        pairLink.dataset.skillPair = pair.skill;
+        pairLink.href = pair.href;
+        pairLink.textContent = `Try the same skill (${pair.label}): ${pair.title} →`;
+        evidence.append(pairLink);
+      }
+    }
     bumpStreak();
     showNextRound();
     updateQuestion();

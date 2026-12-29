@@ -61,7 +61,8 @@ function showRound(focus) {
   by('play').classList.toggle('second', step === 1);
   by('art').src = edition.bus ? '/assets/news-bus.svg' : '/assets/character/curious.webp';
   by('art').classList.toggle('bus', edition.bus);
-  say('label', row.label);
+  const isReadingFallback = row.evidence.includes('____');
+  say('label', isReadingFallback ? row.label + ' · Reading check (fallback)' : row.label);
   say('evidence', row.evidence);
   say('question', row.question);
   const buttons = row.choices.map((choice, i) => {
@@ -146,8 +147,17 @@ function finish() {
   // Preserve the two published questions and shared score. Offer an optional
   // inference challenge when the fallback edition only asked for missing words.
   by('finish').querySelector('.extra-case')?.remove();
+  by('finish').querySelector('.story-game-link')?.remove();
   if (edition.rounds.every(row => row.evidence.includes('____'))) {
     by('finish').querySelector('.recap').append(extraCase(newsroomCase(edition), 'Try a reporter’s fact check'));
+  }
+  const blob = `${edition.headline || ''} ${edition.summary || ''} ${edition.rounds.map(r => r.evidence).join(' ')}`;
+  if (/\$20|twenty dollars|movie night|daily budget|self-directed spending/i.test(blob)) {
+    const challengeLink = document.createElement('a');
+    challengeLink.className = 'action story-game-link';
+    challengeLink.href = '/ai-news-lab/challenge/';
+    challengeLink.textContent = 'Play The $20 AI Challenge →';
+    by('finish').querySelector('.actions')?.prepend(challengeLink);
   }
   if (edition.source) {
     by('source').href = edition.source;
