@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 560" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#0b1640"/><stop offset=".4" stop-color="#214b9c"/>
+      <stop offset=".63" stop-color="#977cca"/><stop offset=".74" stop-color="#ffb28d"/><stop offset="1" stop-color="#102258"/>
+    </linearGradient>
+    <radialGradient id="glow"><stop stop-color="#1df1ff" stop-opacity=".54"/><stop offset="1" stop-color="#327bff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#527cc5"/><stop offset=".37" stop-color="#153872"/><stop offset="1" stop-color="#071b46"/></linearGradient>
+    <linearGradient id="comet" x1="1" x2="0"><stop stop-color="#d8fcff" stop-opacity="0"/><stop offset="1" stop-color="#d8fcff"/></linearGradient>
+    <pattern id="stars" width="233" height="183" patternUnits="userSpaceOnUse">
+      <g fill="#dfecff">
+        <circle cx="40" cy="65" r="1.4"/><circle cx="91" cy="12" r="1"/><circle cx="175" cy="41" r="1.8"/>
+        <circle cx="27" cy="138" r="1.2"/><circle cx="119" cy="126" r="1.7"/><circle cx="52" cy="107" r=".8"/>
+        <circle cx="160" cy="153" r="1"/><circle cx="210" cy="83" r=".9"/><circle cx="92" cy="145" r=".7"/>
+      </g>
+    </pattern>
+    <g id="tree" fill="#111d4c">
+      <path d="M0-46L-8-27H-4L-12-14H-6L-16 0H16L6-14H12L4-27H8Z"/>
+      <rect x="-2" width="4" height="8"/>
+    </g>
+    <path id="spark" d="M0-11Q1-1 8 0Q1 1 0 11Q-1 1-8 0Q-1-1 0-11" fill="#cefaff"/>
+    <g id="house">
+      <rect width="29" height="22" y="-22" fill="#253467"/>
+      <path d="M-6-22L15-34L35-22Z" fill="#161e47"/>
+      <path d="M5-9H11M18-9H24" stroke="#ffce81" stroke-width="7"/>
+    </g>
+  </defs>
+  <path fill="url(#dusk)" d="M0 0H680V560H0Z"/>
+  <ellipse cx="323" cy="250" rx="295" ry="270" fill="url(#glow)"/>
+  <path d="M0 0H680V310H0Z" fill="url(#stars)" opacity=".76"/>
+  <use href="#spark" x="120" y="140"/><use href="#spark" x="448" y="96"/><use href="#spark" x="537" y="221"/>
+  <path d="M554 110a34 34 0 0 1-23-53 36 36 0 1 0 23 53Z" fill="#fff0c6"/>
+  <path d="M105 217L245 162L110 220Q101 220 105 217M430 154L481 134L431 157Q426 157 430 154" fill="url(#comet)"/>
+  <path d="M0 286L54 270L104 323L146 306L255 380L302 371L336 391L431 351L461 363L596 277L680 346V421H0Z" fill="#5454a2"/>
+  <path d="M0 318L60 319L106 359L151 353L248 409H397L530 341L559 350L680 301V430H0Z" fill="#313b83"/>
+  <rect y="408" width="680" height="152" fill="url(#sea)"/>
+  <path d="M0 344L102 366L155 402L230 415L240 425H0ZM680 327L586 374L522 382L455 405L436 414H680Z" fill="#172453"/>
+  <use href="#tree" transform="translate(60 358) scale(1.7)"/><use href="#tree" x="94" y="367"/>
+  <use href="#tree" x="155" y="401"/><use href="#tree" transform="translate(649 367) scale(2.2)"/>
+  <use href="#tree" transform="translate(604 384) scale(1.5)"/>
+  <use href="#house" x="109" y="394"/><use href="#house" x="161" y="405"/><use href="#house" x="500" y="397"/>
+  <path d="M542 381L551 304H570L579 381Z" fill="#e3ddfc"/>
+  <path d="M546 353L548 334L574 344L576 363Z" fill="#da6573"/>
+  <path d="M540 304H581L561 286Z" fill="#16204d"/>
+  <rect x="549" y="304" width="23" height="17" fill="#192759" stroke="#0f1c45" stroke-width="4"/>
+  <path d="M544 321H577M560 289V278" stroke="#0e1e46" stroke-width="5"/>
+  <path d="M80 434h120M108 444h63M143 458h78M436 428h90m17-3h65m-89 14h52m-7 8h70M38 482h69m34-8h23M560 471h51" stroke="#9abaff" stroke-width="3" stroke-linecap="round" opacity=".48"/>
+  <path d="M125 434h13m-6 10h10m28-11h8m-7 4h14M505 425h11m-17 6h14" stroke="#ffd1a4" stroke-width="3" opacity=".9"/>
+</svg>

@@ -4093,6 +4093,23 @@ button.badge-note::after { content: "›"; margin-left:auto; font-size: 1.35rem;
 /* The two weekly activities share one row when there is room. */
 .week-picks { display:grid; gap:14px; margin-bottom:18px; }
 .week-picks .weekly-feature { margin:0; }
+.week-picks .mission-feature {
+  grid-column:1/-1; align-items:center; padding-block:12px; border-color:#416fb1;
+  background:radial-gradient(ellipse 135px 115px at 72px 60%,#176292,transparent),
+    linear-gradient(113deg,#162f5c,#121e3c);
+}
+.mission-feature img { width:100px; height:auto; filter:drop-shadow(0 6px 5px #00173799) }
+.mission-feature b { border-radius:12px; padding:12px 18px; background:#75f3d6; color:#03231f; }
+.week-picks .mission-feature:hover { border-color:#75f3d6; }
+.mission-feature:hover b { background:#a3fff1; }
+@media(max-width:680px) {
+  .week-picks .mission-feature { display:grid; grid-template-columns:auto 1fr; gap:6px 12px; padding:14px 12px; }
+  .mission-feature img { grid-row:1/3; width:clamp(70px,20vw,100px); }
+  .mission-feature strong { font-size:1.08rem }
+  .mission-feature small,.mission-feature b { font-size:.875rem }
+  .mission-feature b { grid-column:2; margin:0; padding:0; background:transparent; color:#75f3d6; }
+  .mission-feature:hover b { background:transparent; color:white }
+}
 .week-picks .family-night {
   display:flex; align-items:center; gap:16px;
   border-color:#79578f; background:linear-gradient(113deg,#38234a,#171b36);

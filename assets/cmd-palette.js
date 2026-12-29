@@ -1,4 +1,4 @@
-import { createSearch } from './discovery.js?v=1';
+import { createSearch } from './discovery.js?v=mission36';
 import { LAB_PATHS, MISSION_PATHS } from './routes.js';
 import { copyText } from './clipboard.js';
 import { copyViewLink, downloadLabSnapshot, recordLabClip } from './lab-share.js?v=paired1';

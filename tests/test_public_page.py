@@ -56,7 +56,7 @@ class PublicPageTests(unittest.TestCase):
                        "teachers/write-clear-ai-prompts", "teachers/recommendation-algorithms",
                        "teachers/training-data-shortcuts", "teachers/ai-reward-loopholes",
                        "teachers/ai-accuracy-and-errors", "teachers/family-adventures", "teachers/ai-literacy-challenge",
-                       "teachers/ai-games-and-worksheets", "creator-studio", "family", "agent-lab", "game-night/weekly",
+                       "teachers/ai-games-and-worksheets", "creator-studio", "family", "family/mission", "agent-lab", "game-night/weekly",
                        "labs", "labs/how-llms-think", "labs/swarm-playground",
                        "labs/lidar-neuroevolution", "labs/lidar-room-mapping", "labs/robotic-arm-ik",
                        "missions", "missions/blind-mountain", "missions/fool-the-hand",
