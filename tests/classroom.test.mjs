@@ -45,7 +45,7 @@ test('projector keeps voting offline and offers a student-only fallback', () => 
   const script = read('present/project.js');
   assert.match(html, /href="\/teachers\/student-pack\.pdf"/);
   assert.doesNotMatch(html + script, /teacher-pack\.pdf|-key\.pdf|<form|localStorage|sessionStorage|sendBeacon|https?:\/\//);
-  assert.match(script, /fetch\('\/teachers\/activities\.json/);
+  assert.match(script, /fetch\(familyMode\s*\? '\/teachers\/family-adventures\/lessons\.json[^']*'\s*: '\/teachers\/activities\.json/);
   assert.equal(script.match(/fetch\(/g)?.length, 1);
 });
 

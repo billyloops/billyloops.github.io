@@ -55,7 +55,7 @@ class PublicPageTests(unittest.TestCase):
                        "teachers/ai-prompt-privacy", "teachers/ai-voice-scams", "teachers/check-ai-citations",
                        "teachers/write-clear-ai-prompts", "teachers/recommendation-algorithms",
                        "teachers/training-data-shortcuts", "teachers/ai-reward-loopholes",
-                       "teachers/ai-accuracy-and-errors", "creator-studio", "family", "agent-lab", "game-night/weekly",
+                       "teachers/ai-accuracy-and-errors", "teachers/family-adventures", "creator-studio", "family", "agent-lab", "game-night/weekly",
                        "labs", "labs/how-llms-think", "labs/swarm-playground",
                        "labs/lidar-neuroevolution", "labs/lidar-room-mapping", "labs/robotic-arm-ik",
                        "missions", "missions/blind-mountain", "missions/fool-the-hand",
@@ -135,6 +135,11 @@ class PublicPageTests(unittest.TestCase):
             incoming = {src for src, targets in links.items() if src != lesson and lesson in targets}
             self.assertIn(HOME + "teachers/", incoming)
             self.assertGreaterEqual(len(incoming), 3, lesson)
+        packs = HOME + "teachers/family-adventures/"
+        self.assertEqual(entities[packs]["@type"], "LearningResource")
+        self.assertTrue(entities[packs]["isAccessibleForFree"])
+        for src in ("teachers/", "family/", "passport/"):
+            self.assertIn(packs, links[HOME + src])
         self.assertEqual(entities[HOME + "creator-studio/"]["@type"], "WebApplication")
         self.assertEqual(entities[HOME + "agent-lab/"]["@type"], "WebApplication")
         self.assertEqual(entities[HOME + "prompt-xray/"]["@type"], "WebApplication")
