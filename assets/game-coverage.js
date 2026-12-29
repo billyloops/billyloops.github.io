@@ -27,7 +27,7 @@ const otherPages = new Set([
   '/games/world-pulse/', // Interactive 3D world-model simulator; pending optional Worker roster update.
   '/party-prompt/', // Pass-and-play semantic drift party game; pending optional Worker roster update.
   '/lora-studio/', // Interactive LoRA & fine-tuning visualizer; pending optional Worker roster update.
-  '/showcase/', // Unified 24-sprint AI universe showcase directory (21 flagship experiences).
+  '/showcase/', // Unified 28-sprint AI universe showcase directory (24 flagship experiences).
   '/games/moe-router/', // Interactive 3D Sparse Mixture-of-Experts router; pending optional Worker roster update.
   '/voice-lab/', // Interactive Voice & Deepfake Forensics Lab & local Safe-Word Card; zero-tracking family safety tool.
   '/rlhf-studio/', // Interactive RLHF & Constitutional AI Alignment Studio; pending optional Worker roster update.
