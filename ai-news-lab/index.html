@@ -19,6 +19,7 @@
 <link rel="preload" href="fonts/title.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="home.css?v=newslab3">
+<link rel="stylesheet" href="story-openings.css?v=1">
 <link rel="stylesheet" href="/assets/play-stats.css?v=1">
 </head>
 <body>
@@ -89,6 +90,22 @@
    </a>
   </div>
  </section>
+ <section id="storyOpenings" class="story-openings" aria-labelledby="storyOpeningsHeading">
+  <div class="so-top">
+   <div>
+    <span class="so-kicker">Captioned Story Openings · Static &amp; Classroom-Safe</span>
+    <h2 id="storyOpeningsHeading">5 short story hooks that cut straight into play</h2>
+   </div>
+   <p>Read or step through each 6-second captioned opening with your class, then launch straight into the matching game. Creator Flow/Veo prompts stay tucked inside each card.</p>
+  </div>
+  <div class="so-grid" data-openings-grid>
+   <article class="so-card"><h3>The Robot That Cheated</h3><p>Reward hacking · <a href="/games/loophole-bot/">Play Loophole Bot →</a></p></article>
+   <article class="so-card"><h3>The Invisible Instruction</h3><p>Prompt injection · <a href="/agent-lab/">Play Glass-Box Agent Lab →</a></p></article>
+   <article class="so-card"><h3>The Confident Mistake</h3><p>Hallucinations · <a href="/hallucination-hunter/">Play Hallucination Hunter →</a></p></article>
+   <article class="so-card"><h3>The Lost Memory</h3><p>Context limits · <a href="/context-lab/">Play Context Window Lab →</a></p></article>
+   <article class="so-card"><h3>The Biased Camera</h3><p>Training bias · <a href="/bias-lab/">Open Green/Blue Mat Bias Lab →</a></p></article>
+  </div>
+ </section>
  <footer><svg aria-hidden="true"><use href="#lock"/></svg><span class="storage">Progress saves in this browser.</span><button type="button" data-play-stats aria-haspopup="dialog" hidden>Play stats &amp; privacy</button><a class="privacy" href="/page-privacy/">Page privacy</a></footer>
  <div id="notice" role="status"></div>
 </main>
@@ -121,5 +138,6 @@
  </div>
 </dialog>
 <script type="module" src="home.mjs?v=newslab3"></script>
+<script type="module" src="story-openings.js?v=1"></script>
 </body>
 </html>

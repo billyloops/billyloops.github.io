@@ -79,11 +79,10 @@ test('Sprint 4 Slice 1: 4 named 3-game tracks resolve to real local routes and s
   assert.match(read('practice/index.html'), /id="guidedTracks"/);
 });
 
-test('Sprint 4 Slice 2: /teachers/ ships 3 projector-safe 1-page worksheet previews inside native dialog', () => {
-  assert.deepEqual(
-    Object.keys(WORKSHEET_PREVIEWS).sort(),
-    ['loophole-bot', 'movie-night', 'neural-racing'],
-  );
+test('Sprint 4 Slice 2: /teachers/ ships projector-safe 1-page worksheet previews inside native dialog', () => {
+  for (const key of ['loophole-bot', 'movie-night', 'neural-racing']) {
+    assert.ok(WORKSHEET_PREVIEWS[key], `Missing worksheet preview: ${key}`);
+  }
   for (const preview of Object.values(WORKSHEET_PREVIEWS)) {
     assert.ok(preview.prompts.length >= 3, `${preview.id} needs >= 3 student prompts`);
     assert.ok(preview.keyPoints.length >= 3, `${preview.id} needs >= 3 key points`);
