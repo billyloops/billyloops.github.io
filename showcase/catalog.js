@@ -1,19 +1,31 @@
 /**
- * Billy Loops AI Universe Showcase — Complete 20-Sprint Interactive Catalog & Guided Learning Tracks
+ * Billy Loops AI Universe Showcase — Complete 24-Sprint Interactive Catalog & Guided Learning Tracks
  *
  * Pure ES module with zero DOM dependencies so it runs identically in browser UI and Node tests.
  */
 
 export const SHOWCASE_CATEGORIES = [
-  { id: 'all', label: '🌌 All (18)' },
-  { id: '3d-games', label: '🎮 3D Games (6)' },
-  { id: 'glassbox-labs', label: '🔬 Glass-Box Labs (7)' },
+  { id: 'all', label: '🌌 All (21)' },
+  { id: '3d-games', label: '🎮 3D Games (7)' },
+  { id: 'glassbox-labs', label: '🔬 Glass-Box Labs (9)' },
   { id: 'party-arenas', label: '🎭 Party & Arenas (3)' },
   { id: 'daily-news', label: '📡 News & RSI (2)' },
 ];
 
 export const SHOWCASE_ITEMS = [
-  // 6 FLAGSHIP 3D GAMES
+  // 7 FLAGSHIP 3D GAMES
+  {
+    id: 'moe-router',
+    sprint: 21,
+    category: '3d-games',
+    icon: '🔀',
+    title: 'MoE Switchboard 3D',
+    url: '/games/moe-router/',
+    badge: '3D Sparse MoE',
+    depths: ['curious', 'power', 'builder'],
+    teaches: 'Route tokens across 8 glowing 3D Expert Towers, tune Top-K sparsity & rescue Expert Collapse.',
+    tags: ['3d', 'moe', 'mixture of experts', 'sparse', 'top-k', 'routing'],
+  },
   {
     id: 'world-pulse',
     sprint: 17,
@@ -87,7 +99,31 @@ export const SHOWCASE_ITEMS = [
     tags: ['3d', 'neural network', 'imitation learning', 'dagger', 'racing'],
   },
 
-  // 7 INTERACTIVE GLASS-BOX AI LABS
+  // 9 INTERACTIVE GLASS-BOX AI LABS
+  {
+    id: 'rlhf-studio',
+    sprint: 23,
+    category: 'glassbox-labs',
+    icon: '⚖️',
+    title: 'RLHF & Constitutional AI Studio',
+    url: '/rlhf-studio/',
+    badge: 'PPO · GRPO · RLAIF',
+    depths: ['curious', 'power', 'builder'],
+    teaches: 'Train an A/B Reward Model, tune KL-Divergence Penalty vs. sycophancy & test Constitutional AI.',
+    tags: ['rlhf', 'ppo', 'grpo', 'dpo', 'alignment', 'constitutional ai', 'sycophancy'],
+  },
+  {
+    id: 'voice-lab',
+    sprint: 22,
+    category: 'glassbox-labs',
+    icon: '🎙️',
+    title: 'Voice & Deepfake Forensics Lab',
+    url: '/voice-lab/',
+    badge: '3-Sec Cloning & Shield',
+    depths: ['curious', 'power', 'builder'],
+    teaches: 'Inspect 3-second voice cloning, play 4 Real vs. AI audio spectrogram cases & build a Family Safe-Word Card.',
+    tags: ['voice', 'deepfake', 'cloning', 'scam', 'safeword', 'audio', 'forensics'],
+  },
   {
     id: 'lora-studio',
     sprint: 19,
@@ -242,20 +278,20 @@ export const LEARNING_TRACKS = [
   {
     id: 'everyday',
     label: '🌱 Everyday Starter Track',
-    desc: 'Zero jargon! 4 playful stops to understand how AI sees, drifts, predicts & affects daily life.',
-    itemIds: ['party-prompt', 'vision-lab', 'world-pulse', 'passport'],
+    desc: 'Zero jargon! 5 playful stops covering AI voice-scam defense, vision, drift, world models & passport.',
+    itemIds: ['voice-lab', 'party-prompt', 'vision-lab', 'world-pulse', 'passport'],
   },
   {
     id: 'arcade-3d',
     label: '🎮 3D Web-AAA Arcade Track',
-    desc: 'Tour all 6 native Three.js 3D AI originals—from canyon drones to diffusion & world models.',
-    itemIds: ['wingman-ai', 'alignment-protocol', 'echo-tide', 'latent-odyssey', 'diffusion-forge', 'world-pulse'],
+    desc: 'Tour all 7 native Three.js 3D AI originals—from canyon drones & diffusion to world models & MoE.',
+    itemIds: ['wingman-ai', 'alignment-protocol', 'echo-tide', 'latent-odyssey', 'diffusion-forge', 'world-pulse', 'moe-router'],
   },
   {
     id: 'builder',
     label: '⚡ AI Engineer & Safety Track',
-    desc: 'Deep systems path covering RAG, test-time compute, red-teaming, GPUs, KV-cache & LoRA.',
-    itemIds: ['prompt-xray', 'reasoning-tree', 'red-team', 'compute-lab', 'lora-studio'],
+    desc: 'Deep systems path covering RAG, test-time compute, red-teaming, GPUs, LoRA, Sparse MoE & RLHF.',
+    itemIds: ['prompt-xray', 'reasoning-tree', 'red-team', 'compute-lab', 'lora-studio', 'moe-router', 'rlhf-studio'],
   },
 ];
 

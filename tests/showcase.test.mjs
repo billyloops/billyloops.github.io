@@ -12,9 +12,9 @@ import {
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 
-test('Showcase catalog lists all 18 flagship BillyLoops experiences across 4 categories with valid local routes', () => {
+test('Showcase catalog lists all 21 flagship BillyLoops experiences across 4 categories with valid local routes', () => {
   assert.equal(SHOWCASE_CATEGORIES.length, 5);
-  assert.equal(SHOWCASE_ITEMS.length, 18);
+  assert.equal(SHOWCASE_ITEMS.length, 21);
   assert.equal(LEARNING_TRACKS.length, 3);
 
   const ids = new Set();
@@ -28,18 +28,24 @@ test('Showcase catalog lists all 18 flagship BillyLoops experiences across 4 cat
 });
 
 test('filterShowcaseItems supports category filtering, guided learning tracks, and keyword search', () => {
-  assert.equal(filterShowcaseItems({ category: '3d-games' }).length, 6);
-  assert.equal(filterShowcaseItems({ category: 'glassbox-labs' }).length, 7);
+  assert.equal(filterShowcaseItems({ category: '3d-games' }).length, 7);
+  assert.equal(filterShowcaseItems({ category: 'glassbox-labs' }).length, 9);
   assert.equal(filterShowcaseItems({ category: 'party-arenas' }).length, 3);
   assert.equal(filterShowcaseItems({ category: 'daily-news' }).length, 2);
 
   const builderTrack = filterShowcaseItems({ trackId: 'builder' });
-  assert.equal(builderTrack.length, 5);
+  assert.equal(builderTrack.length, 7);
   assert.ok(builderTrack.some((i) => i.id === 'lora-studio'));
+  assert.ok(builderTrack.some((i) => i.id === 'moe-router'));
+  assert.ok(builderTrack.some((i) => i.id === 'rlhf-studio'));
 
   const loraHits = filterShowcaseItems({ query: 'qlora' });
   assert.equal(loraHits.length, 1);
   assert.equal(loraHits[0].id, 'lora-studio');
+
+  const voiceHits = filterShowcaseItems({ query: 'safeword' });
+  assert.equal(voiceHits.length, 1);
+  assert.equal(voiceHits[0].id, 'voice-lab');
 
   const pick = pickRandomShowcaseItem(() => 0.5);
   assert.ok(pick && pick.url);
