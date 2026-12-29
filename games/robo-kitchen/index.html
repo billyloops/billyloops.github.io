@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#050a18" />
+  <title>Robo-Kitchen 3D | Vision-Language-Action &amp; Sim-to-Real Robotics Game · Billy Loops</title>
+  <meta
+    name="description"
+    content="Command an articulated 3D Vision-Language-Action (VLA) kitchen robot arm. Tune Domain Randomization and Action Chunking to beat real-world glare and slippery Sim-to-Real failures."
+  />
+  <link rel="canonical" href="https://billyloops.com/games/robo-kitchen/" />
+  <meta property="og:title" content="Robo-Kitchen 3D | Vision-Language-Action &amp; Sim-to-Real Robotics Game · Billy Loops" />
+  <meta
+    property="og:description"
+    content="Command an articulated 3D Vision-Language-Action (VLA) kitchen robot arm. Tune Domain Randomization and Action Chunking to beat real-world glare and slippery Sim-to-Real failures."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://billyloops.com/games/robo-kitchen/" />
+  <meta property="og:image" content="https://billyloops.com/assets/character/homepage-hero-og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="/assets/loop-icon.svg" />
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./robo-kitchen.css?v=1" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "Robo-Kitchen 3D",
+    "url": "https://billyloops.com/games/robo-kitchen/",
+    "description": "Command an articulated 3D Vision-Language-Action (VLA) kitchen robot arm. Tune Domain Randomization and Action Chunking to beat real-world glare and slippery Sim-to-Real failures.",
+    "inLanguage": "en",
+    "isAccessibleForFree": true,
+    "gamePlatform": "Web browser"
+  }
+  </script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "../wingman/vendor/three.module.js"
+    }
+  }
+  </script>
+  <script type="module" src="/assets/page-view.js?v=1"></script>
+</head>
+<body>
+  <a href="#rkConsole" class="rk-skip">Skip to Robo-Kitchen VLA Controls</a>
+
+  <header class="rk-topbar">
+    <div class="rk-top-left">
+      <a href="/games/" class="rk-back" aria-label="Back to Billy Loops AI Games">
+        <span aria-hidden="true">←</span>
+        <img src="/assets/billy-loops.svg" alt="Billy Loops" width="120" height="22" />
+      </a>
+      <div>
+        <span class="rk-eyebrow">3D Embodied VLA Robotics</span>
+        <h1>Robo-Kitchen 3D</h1>
+      </div>
+    </div>
+
+    <div class="rk-tabs" role="tablist" aria-label="VLA Kitchen Tasks">
+      <button id="tab-coffee-mug" type="button" role="tab" class="rk-tab" data-task="coffee-mug" aria-selected="true" tabindex="0">01 · Serve Mug</button>
+      <button id="tab-fresh-apple" type="button" role="tab" class="rk-tab" data-task="fresh-apple" aria-selected="false" tabindex="-1">02 · Plate Apple</button>
+      <button id="tab-chef-cube" type="button" role="tab" class="rk-tab" data-task="chef-cube" aria-selected="false" tabindex="-1">03 · Stack Spice</button>
+    </div>
+
+    <div class="rk-top-right">
+      <button id="xrayBtn" type="button" class="rk-pill-btn" aria-pressed="false" title="Reveal Camera Vision Cone & Predicted VLA Action Arc (Tab)">👁️ VLA X-Ray</button>
+      <button id="audioBtn" type="button" class="rk-pill-btn" aria-pressed="false" title="Toggle Robot Servo & Victory Chimes">🎵 Audio</button>
+    </div>
+  </header>
+
+  <main id="rkStage" class="rk-stage" role="tabpanel" aria-labelledby="tab-coffee-mug">
+    <section class="rk-viewport" aria-label="3D Robo-Kitchen VLA Viewport">
+      <canvas id="rkCanvas" aria-label="3D Robo-Kitchen articulated 4-DOF robot arm executing pick-and-place commands with live predicted trajectory arc. Drag to orbit."></canvas>
+
+      <div class="rk-hud-top">
+        <span id="hudStatusChip" class="rk-hud-chip is-good">✨ Sim-to-Real Grasp Locked!</span>
+        <span id="hudCyclesChip" class="rk-hud-chip">Orders Plated: 0</span>
+      </div>
+
+      <div class="rk-hud-bottom">
+        <button id="toggleRunBtn" type="button" class="rk-btn primary">⏸ Pause Robot Arm</button>
+        <button id="breakSimBtn" type="button" class="rk-btn danger">💥 Trigger Sim-to-Real Fail</button>
+        <button id="exportPngBtn" type="button" class="rk-btn">📸 Export Policy PNG</button>
+      </div>
+    </section>
+
+    <aside id="rkConsole" class="rk-console" aria-label="VLA Policy, Domain Randomization & Action Chunking Controls">
+      <div class="rk-card">
+        <h2>Language Command &amp; Live VLA Telemetry</h2>
+        <p id="taskPrompt" class="rk-prompt"></p>
+        <div class="rk-stat-grid">
+          <div class="rk-stat"><span>Grasp Success</span><strong id="statSuccess">86%</strong></div>
+          <div class="rk-stat"><span>Pose Error</span><strong id="statError">1.8 cm</strong></div>
+          <div class="rk-stat"><span>Smoothness</span><strong id="statSmooth">92%</strong></div>
+        </div>
+      </div>
+
+      <div class="rk-card">
+        <h2>Domain Randomization &amp; Action Chunking</h2>
+        <div class="rk-chunk-row" role="group" aria-label="Action chunking horizon">
+          <button type="button" class="rk-btn" data-chunk="1" aria-pressed="false">k=1 Jitter</button>
+          <button type="button" class="rk-btn" data-chunk="4" aria-pressed="false">k=4</button>
+          <button type="button" class="rk-btn" data-chunk="8" aria-pressed="true">k=8 ACT</button>
+          <button type="button" class="rk-btn" data-chunk="16" aria-pressed="false">k=16 Fluid</button>
+        </div>
+
+        <div class="rk-slider-row">
+          <div class="rk-slider-top">
+            <label for="randSlider">Sim-to-Real Domain Randomization</label>
+            <output id="randOut" for="randSlider">75%</output>
+          </div>
+          <input id="randSlider" class="rk-range" type="range" min="0" max="100" step="5" value="75" />
+        </div>
+
+        <label class="rk-switch-row">
+          <span>☀️ Real-World Glare &amp; Slippery Counter Shift</span>
+          <input id="shiftSwitch" class="rk-switch" type="checkbox" switch checked />
+        </label>
+      </div>
+
+      <div class="rk-card" aria-live="polite">
+        <div class="rk-depth-row" role="group" aria-label="Explanation depth">
+          <button type="button" class="rk-depth-btn" data-depth="curious" aria-pressed="true">🌱 Everyday</button>
+          <button type="button" class="rk-depth-btn" data-depth="power" aria-pressed="false">🛠️ Heavy User</button>
+          <button type="button" class="rk-depth-btn" data-depth="builder" aria-pressed="false">⚡ Builder</button>
+        </div>
+        <strong id="rkLensBadge" class="rk-lens-badge"></strong>
+        <p id="rkLensBody" class="rk-lens-body"></p>
+      </div>
+    </aside>
+  </main>
+
+  <div id="rkToast" class="rk-toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="./main.js?v=1"></script>
+</body>
+</html>

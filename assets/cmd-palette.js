@@ -59,6 +59,7 @@ export function initPalette({playEffect,openStats,visibility,openLab,openArchive
         {group:'Explore',label:'Play World Pulse 3D · AI world-model rollouts & object permanence',tone:'swarm',mark:'★',run:()=>explore(()=>location.assign('/games/world-pulse/'))},
         {group:'Explore',label:'Play MoE Switchboard 3D · Sparse Top-K routing & 8 experts',tone:'llm',mark:'★',run:()=>explore(()=>location.assign('/games/moe-router/'))},
         {group:'Explore',label:'Play Attention Galaxy 3D · Transformer Q·K·V softmax arcs & RoPE spiral',tone:'llm',mark:'★',run:()=>explore(()=>location.assign('/games/attention-galaxy/'))},
+        {group:'Explore',label:'Play Robo-Kitchen 3D · Embodied VLA robotics & Sim-to-Real arm',tone:'arm',mark:'★',run:()=>explore(()=>location.assign('/games/robo-kitchen/'))},
         {group:'Explore',label:'Open Glass-Box AI Agent Lab · Prompt Surgery',tone:'llm',mark:'◈',run:()=>explore(()=>location.assign('/agent-lab/'))},
         {group:'Explore',label:'Open X-Ray My Prompt & 3D RAG Laser Lab',tone:'llm',mark:'◎',run:()=>explore(()=>location.assign('/prompt-xray/'))},
         {group:'Explore',label:'Watch 60s AI Cinema Reel · Export Social Clip',tone:'signal',mark:'▶',run:()=>explore(()=>location.assign('/briefing/#cinemaReel'))},
