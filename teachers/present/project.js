@@ -6,9 +6,12 @@ const stages = ['Read and vote', 'Compare with a partner', 'Check the evidence',
 const actions = ['Discuss in pairs', 'Reveal answer', 'Try a new case', 'Show sample answer', 'Restart activity'];
 
 const params = new URLSearchParams(location.search);
-const requestedId = params.get('activity');
+const familyMode = params.has('adventure');
+// The four timed parts in the printable guide. The last slide is the debrief.
+const familyMinutes = [2, 3, 3, 2, 1];
+const requestedId = params.get(familyMode ? 'adventure' : 'activity');
 let qotdOffset = Number.parseInt(params.get('offset') || '0', 10) || 0;
-let isQotdMode = !requestedId || params.get('qotd') === '1';
+const isQotdMode = !familyMode && (!requestedId || params.get('qotd') === '1');
 
 let lessonsCatalog = null;
 let currentId = requestedId || '';
@@ -61,13 +64,16 @@ function clearTally() {
 }
 
 function render(focus = true) {
-  resetTimer();
+  if (familyMode) setTimerMinutes(familyMinutes[step]);
+  else resetTimer();
   const a = activity;
   const meta = LESSON_STANDARDS[currentId];
-  const prefix = isQotdMode ? 'Question of the Day · ' : '';
+  const prefix = familyMode ? a.host + ' · ' : isQotdMode ? 'Question of the Day · ' : '';
   by('stage').textContent = prefix + stages[step];
   if (by('standardTag')) {
-    by('standardTag').textContent = meta ? `${a.minutes} min · ${meta.subjectLabel} · ${meta.csta}` : `${a.minutes} min`;
+    by('standardTag').textContent = familyMode
+      ? a.adventure + ' · ' + a.minutes + ' min'
+      : meta ? `${a.minutes} min · ${meta.subjectLabel} · ${meta.csta}` : `${a.minutes} min`;
   }
   by('count').textContent = 'Step ' + (step + 1) + ' of ' + stages.length;
   by('title').textContent = step < 3 ? a.title : step === 3 ? 'Try a new case' : 'How did you decide?';
@@ -210,14 +216,14 @@ function selectLesson(nextKey) {
   step = 0;
   clearTally();
   document.title = activity.title + ' · Billy Loops';
-  by('exit').href = '/teachers/#' + currentId;
+  by('exit').href = (familyMode ? '/teachers/family-adventures/#' : '/teachers/#') + currentId;
   if (by('nextBell')) by('nextBell').hidden = !isQotdMode;
   render(false);
   return true;
 }
 
 by('nextBell')?.addEventListener('click', () => {
-  if (!lessonsCatalog) return;
+  if (!lessonsCatalog || !isQotdMode) return;
   qotdOffset = (qotdOffset + 1) % Object.keys(lessonsCatalog).length;
   const pick = pickBellRinger(new Date(), qotdOffset);
   selectLesson(pick.key);
@@ -254,12 +260,13 @@ window.addEventListener('pagehide', () => {
 
 async function load() {
   try {
-    const response = await fetch('/teachers/activities.json?v=2');
+    const response = await fetch(familyMode
+      ? '/teachers/family-adventures/lessons.json?v=1'
+      : '/teachers/activities.json?v=2');
     if (!response.ok) throw Error();
     lessonsCatalog = await response.json();
     let targetId = requestedId;
-    if (!targetId) {
-      isQotdMode = true;
+    if (!targetId && isQotdMode) {
       targetId = pickBellRinger(new Date(), qotdOffset).key;
     }
     if (!selectLesson(targetId)) throw Error();
@@ -267,7 +274,8 @@ async function load() {
     by('activity').hidden = by('controls').hidden = false;
   } catch {
     const pdf = element('a', 'Open the printable student sheets');
-    pdf.href = '/teachers/student-pack.pdf';
+    if (familyMode) by('exit').href = '/teachers/family-adventures/';
+    pdf.href = familyMode ? '/teachers/family-adventures/student-pack.pdf' : '/teachers/student-pack.pdf';
     by('loading').replaceChildren('This activity could not open. Choose an activity on the teacher page or use paper. ', pdf);
   }
 }

@@ -61,6 +61,12 @@ The family hero, player portraits and Game Night family scene share one image. T
 
 Like the parents guide, this page needs no analytics or stored visitor information.
 
+## Family Adventure classroom packs
+
+Open `/teachers/family-adventures/` for the five 10-minute lessons. Print the student set for learners and keep the teacher set separate. The projector runs the matching lesson at `/teachers/present/?adventure=billy` (or `kaia`, `kip`, `lumi`, `vega`). The projector does not save votes or award passport badges.
+
+Edit `teachers/family-adventures/lessons.json` and run `python3 scripts/family_printables.py` with ReportLab and the same Liberation Sans fonts used for the other classroom sheets. This refreshes the static lesson panels and all 12 PDFs. If you change the evidence, update the matching diagram in the script. Check both sets, the large-screen answer reveals and the links back to each adventure. Bump the lesson URL version in `teachers/present/project.js` and its script version in `teachers/present/index.html` when changing the catalog.
+
 ## Family activities
 
 Open `/parents/` to try four fictional situations together. Each topic has a shareable fragment link. Without JavaScript, all four sections remain visible and the answers open with native disclosure controls. Use the browser print command or the print button to print just the agreement. The page keeps no answer history and uses no analytics. Keep the source credits with any licensed photographs and review the family safety references when updating guidance.

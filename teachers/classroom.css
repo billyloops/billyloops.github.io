@@ -29,6 +29,15 @@ h3 {font-size:clamp(1.35rem,2vw,1.62rem);margin:8px 0 12px}
 .intro p {font-size:1.08rem;max-width:57ch}
 .intro .note {color:var(--mint);font-size:.95rem;margin-top:17px;font-weight:550}
 aside,article {border:1px solid var(--edge);background:var(--surface);padding:clamp(17px,2.4vw,28px);border-radius:20px}
+.intro .family-packs {
+  display:inline-flex;align-items:center;gap:12px;max-width:100%;margin-top:16px;padding:7px 15px 7px 7px;
+  border:1px solid #48678d;border-radius:14px;color:#ffdf98;background:#122544;
+  text-decoration:none;font-size:.97rem;font-weight:700;line-height:1.3
+}
+.family-packs:hover {border-color:#9be9ff;background:#173056}
+.family-packs img {display:block;width:clamp(58px,14vw,78px);border-radius:9px;height:auto}
+.family-packs small {display:block;color:#d0deef;font-size:.83rem;font-weight:500;margin-top:3px}
+.family-packs span:last-child {font-size:1.25rem}
 .intro aside {background:linear-gradient(135deg,#132e3a,#102034);border-color:#3c666c;padding:21px;display:grid;gap:10px}
 .intro aside h2 {font-size:1.24rem;margin:0 0 4px}
 .intro small,.credit {color:#b4c5db;font-size:.84rem}
