@@ -1,4 +1,4 @@
-import {loadPassportState, savePassportState, todayLocalDateKey} from './passport-store.js?v=family3';
+import {loadPassportState, savePassportState, todayLocalDateKey} from './passport-store.js?v=family4';
 
 const kaiaCases = [
   {
@@ -42,19 +42,16 @@ const billyCases = [
   },
 ];
 
-function adventure({host, badge, title, key, cases, intro}) {
+function adventure({host, badge, title, key, cases, intro, unit='Case', plural='cases', reopen}) {
   const home = '/passport/#' + badge;
   const slug = host.toLowerCase();
-  const unit = slug==='kip' ? 'Race' : 'Case';
-  const plural = slug==='kip' ? 'races' : 'cases';
   function detectiveProgress(state) {
     if (state.earned[badge]) return cases.length;
     return [1,2].includes(state[key]) ? state[key] : 0;
   }
 
   // Only the next unfinished case can advance. A replay keeps the original stamp.
-  function completeCase(index, storage) {
-    const state = loadPassportState(storage);
+  function advance(state, index) {
     const done = detectiveProgress(state);
     if (index !== done || !cases[index]) return done;
     if (index === cases.length - 1) {
@@ -63,7 +60,15 @@ function adventure({host, badge, title, key, cases, intro}) {
       if (!state.activeDates.includes(today)) state.activeDates.push(today);
       delete state[key];
     } else state[key] = index + 1;
-    return savePassportState(state, storage) ? index + 1 : null;
+    return index + 1;
+  }
+
+  function completeCase(index, storage) {
+    const state = loadPassportState(storage);
+    const previous = detectiveProgress(state);
+    const done = advance(state, index);
+    if (previous === done) return done;
+    return savePassportState(state, storage) ? done : null;
   }
 
   const portrait = `<span class="sd-portrait sd-${slug}" aria-hidden="true"></span>`;
@@ -84,12 +89,12 @@ function adventure({host, badge, title, key, cases, intro}) {
     root.innerHTML = `<div class="sd-head">${portrait}
       <div><span class="sd-label">Family adventure · ${host}</span>
       <h2 id="${badge}-title">${title}</h2>
-      <p>${won?`${unit} complete! You earned the ${title} badge.`:done?'Welcome back! Let’s pick up where we left off.':intro}</p></div>
+      <p>${won?`Adventure complete! You earned the ${title} badge.`:done?'Welcome back! Let’s pick up where we left off.':intro}</p></div>
       ${award}</div>
       <ol>${cases.map(({title,task,icon:path},i)=>`<li class="${i<done?'sd-done':''}" ${i===done?'aria-current="step"':''}>
         <div>${icon(path)}<span>${unit} 0${i+1} · ${i<done?'✓ Complete':i===done?'Up next':'Later'}</span></div>
         <h3>${title}</h3><p>${task}</p></li>`).join('')}</ol>
-      <div class="sd-foot">${meter(done)}${won?`<a class="sd-next" href="${cases[0].url}">Play again →</a>`:nextLink(done)}</div>
+      <div class="sd-foot">${meter(done)}${won?`<a class="sd-next" href="${cases[0].url}">${reopen || 'Play again'} →</a>`:nextLink(done)}</div>
       <small>About 5 minutes · Progress saves on this browser when storage is available. No account needed.</small>`;
   }
 
@@ -142,7 +147,7 @@ function adventure({host, badge, title, key, cases, intro}) {
       }
     };
   }
-  return {detectiveProgress, completeCase, renderAdventure, joinCase, badge, host, title, portrait, plural};
+  return {detectiveProgress, advance, completeCase, renderAdventure, joinCase, badge, host, title, portrait, plural};
 }
 
 const kaia = adventure({
@@ -154,7 +159,7 @@ export const billy = adventure({
   intro:'A convincing photo, a bold headline and a confident AI. Which clues can we trust?',
 });
 export const kip = adventure({
-  host:'Kip', badge:'ai-racing-champion', title:'AI Racing Champion', key:'racing',
+  host:'Kip', badge:'ai-racing-champion', title:'AI Racing Champion', key:'racing', unit:'Race', plural:'races',
   intro:'My fastest driver on the oval might crash on the bends. Help me pick a team for both tracks!',
   cases:[
     {
@@ -177,10 +182,32 @@ export const kip = adventure({
     },
   ],
 });
+export const lumi = adventure({
+  host:'Lumi', badge:'creative-ai-explorer', title:'Creative AI Explorer', key:'creative',
+  unit:'Step', plural:'steps', reopen:'Open postcard studio',
+  intro:'Let’s make a postcard! You choose what flies across the sky. Can a model learn your colors from just two examples?',
+  cases:[
+    {
+      title:'Picture prompt', url:'/passport/lumi/',
+      task:'Choose a flying object, a landscape and a sky full of stars.',
+      icon:'M4 4h16v16H4z M4 16l5-5 4 4 3-3 4 4 M14 8h2',
+    },
+    {
+      title:'Color lab', url:'/passport/lumi/',
+      task:'Label two skies with colors. Predict which one the model will use for your picture.',
+      icon:'M9 3h6 M10 3v6L4 19q-1 2 2 2h12q3 0 2-2L14 9V3 M8 13h8',
+    },
+    {
+      title:'Postcard remix', url:'/passport/lumi/',
+      task:'Change the stars, pick a greeting and give credit for the finished design.',
+      icon:'M3 5h18v14H3z M12 6v12 M15 9h3 M15 12h3 M15 15h2 M5 14l2-3 3 4',
+    },
+  ],
+});
 export const {detectiveProgress, completeCase, joinCase} = kaia;
 
 export function renderFamily(state) {
-  const trails = [billy, kaia, kip];
+  const trails = [billy, kaia, kip, lumi];
   const selected = trails.find(t => location.hash === '#' + t.badge)
     || trails.find(t => [1,2].includes(t.detectiveProgress(state)))
     || trails.find(t => !t.detectiveProgress(state)) || billy;
