@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#050a18" />
+  <title>3D Diffusion Forge | Interactive AI Denoising &amp; CFG Sandbox · Billy Loops</title>
+  <meta
+    name="description"
+    content="Scrub 3D diffusion timesteps from pure Gaussian noise (t=50) to crystal clarity (t=0), tune CFG guidance scale, and inspect live 3D score-field vectors."
+  />
+  <link rel="canonical" href="https://billyloops.com/games/diffusion-forge/" />
+  <meta property="og:title" content="3D Diffusion Forge | Interactive AI Denoising &amp; CFG Sandbox · Billy Loops" />
+  <meta
+    property="og:description"
+    content="Scrub 3D diffusion timesteps from pure Gaussian noise (t=50) to crystal clarity (t=0), tune CFG guidance scale, and inspect live 3D score-field vectors."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://billyloops.com/games/diffusion-forge/" />
+  <meta property="og:image" content="https://billyloops.com/assets/character/homepage-hero-og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="/assets/loop-icon.svg" />
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./diffusion.css?v=1" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "3D Diffusion Forge",
+    "url": "https://billyloops.com/games/diffusion-forge/",
+    "description": "Scrub 3D diffusion timesteps from pure Gaussian noise (t=50) to crystal clarity (t=0), tune CFG guidance scale, and inspect live 3D score-field vectors.",
+    "inLanguage": "en",
+    "isAccessibleForFree": true,
+    "gamePlatform": "Web browser"
+  }
+  </script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "../wingman/vendor/three.module.js"
+    }
+  }
+  </script>
+  <script type="module" src="/assets/page-view.js?v=1"></script>
+</head>
+<body>
+  <a href="#dfConsole" class="df-skip">Skip to Diffusion Forge Console</a>
+
+  <header class="df-topbar">
+    <div class="df-top-left">
+      <a href="/games/" class="df-back" aria-label="Back to Billy Loops AI Games">
+        <span aria-hidden="true">←</span>
+        <img src="/assets/billy-loops.svg" alt="Billy Loops" width="120" height="22" />
+      </a>
+      <div class="df-title-group">
+        <span class="df-eyebrow">3D DDPM Denoising &amp; CFG Lab</span>
+        <h1>3D Diffusion Forge</h1>
+      </div>
+    </div>
+
+    <div class="df-tabs" role="tablist" aria-label="3D Sculpture Prompts">
+      <button id="tab-cyber-owl" type="button" role="tab" class="df-tab" data-prompt="cyber-owl" aria-selected="true" tabindex="0">01 · Cyber Owl</button>
+      <button id="tab-orbital-ring" type="button" role="tab" class="df-tab" data-prompt="orbital-ring" aria-selected="false" tabindex="-1">02 · Orbital Ring</button>
+      <button id="tab-crystal-mech" type="button" role="tab" class="df-tab" data-prompt="crystal-mech" aria-selected="false" tabindex="-1">03 · Crystal Mech</button>
+    </div>
+
+    <div class="df-top-right">
+      <button id="xrayBtn" type="button" class="df-pill-btn" aria-pressed="false" title="Show 3D Score-Field Pull Vectors (Tab)">🧭 Score Field</button>
+      <button id="audioBtn" type="button" class="df-pill-btn" aria-pressed="false" title="Toggle Adaptive Noise-to-Harmony Audio">🎵 Sound</button>
+    </div>
+  </header>
+
+  <main id="dfStage" class="df-stage" role="tabpanel" aria-labelledby="tab-cyber-owl">
+    <section class="df-viewport" aria-label="3D Diffusion Sculpture Viewport">
+      <canvas id="dfCanvas" aria-label="Interactive 3D Diffusion Forge crystal voxels. Drag to orbit."></canvas>
+
+      <div class="df-hud-top">
+        <span id="hudStatusChip" class="df-hud-chip">Step t = 50 · Pure Gaussian Noise</span>
+        <span id="hudCfgChip" class="df-hud-chip">✨ Optimal CFG Sweet Spot</span>
+      </div>
+
+      <div class="df-hud-bottom">
+        <button id="runDenoiseBtn" type="button" class="df-btn primary">▶ Run Denoising Pass (t=50 → 0)</button>
+        <button id="resetNoiseBtn" type="button" class="df-btn">❄️ Reset to Static</button>
+        <button id="exportPngBtn" type="button" class="df-btn">📸 Export PNG Card</button>
+      </div>
+    </section>
+
+    <aside id="dfConsole" class="df-console" aria-label="Diffusion Parameters & Depth Lens">
+      <div class="df-card">
+        <h2>Target Conditioning Prompt</h2>
+        <p id="promptQuote" class="df-prompt-quote"></p>
+        <div class="df-stat-grid">
+          <div class="df-stat"><span>Timestep</span><strong id="statStep">t = 50</strong></div>
+          <div class="df-stat"><span>Fidelity</span><strong id="statFidelity">9%</strong></div>
+          <div class="df-stat"><span>Signal ᾱ</span><strong id="statAlpha">0.008</strong></div>
+        </div>
+      </div>
+
+      <div class="df-card">
+        <h2>Denoising &amp; CFG Controls</h2>
+
+        <div class="df-slider-row">
+          <div class="df-slider-top">
+            <label for="timestepSlider">Diffusion Timestep (t = 50 Noise → 0 Crisp)</label>
+            <output id="timestepOut" for="timestepSlider">t = 50</output>
+          </div>
+          <input id="timestepSlider" class="df-range" type="range" min="0" max="50" step="1" value="50" />
+        </div>
+
+        <div class="df-slider-row">
+          <div class="df-slider-top">
+            <label for="cfgSlider">CFG Guidance Scale (Sweet Spot: 6.0–9.0)</label>
+            <output id="cfgOut" for="cfgSlider">7.5 (Optimal)</output>
+          </div>
+          <input id="cfgSlider" class="df-range" type="range" min="10" max="150" step="5" value="75" />
+        </div>
+
+        <div class="df-seed-row" role="group" aria-label="Noise Seed Presets">
+          <button type="button" class="df-seed-btn" data-seed="42" aria-pressed="true">Seed #42</button>
+          <button type="button" class="df-seed-btn" data-seed="137" aria-pressed="false">Seed #137</button>
+          <button type="button" class="df-seed-btn" data-seed="777" aria-pressed="false">Seed #777</button>
+          <button id="randomSeedBtn" type="button" class="df-seed-btn">🎲 Random Seed</button>
+        </div>
+      </div>
+
+      <div class="df-card" aria-live="polite">
+        <div class="df-depth-row" role="group" aria-label="Explanation depth">
+          <button type="button" class="df-depth-btn" data-depth="curious" aria-pressed="true">🌱 Everyday</button>
+          <button type="button" class="df-depth-btn" data-depth="power" aria-pressed="false">🛠️ Heavy User</button>
+          <button type="button" class="df-depth-btn" data-depth="builder" aria-pressed="false">⚡ Builder</button>
+        </div>
+        <strong id="dfLensBadge" class="df-lens-badge"></strong>
+        <p id="dfLensBody" class="df-lens-body"></p>
+      </div>
+    </aside>
+  </main>
+
+  <div id="dfToast" class="df-toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="./main.js?v=1"></script>
+</body>
+</html>
