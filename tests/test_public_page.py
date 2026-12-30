@@ -63,7 +63,7 @@ class PublicPageTests(unittest.TestCase):
                        "missions/sketch-sense", "missions/teach-billy-to-walk", "missions/ai-playground",
                        "missions/human-vs-ai", "missions/static-sculptor", "missions/pixel-sabotage",
                        "missions/vector-compass", "missions/forger-vs-detective", "pulse",
-                       "games/alignment-protocol", "prompt-xray", "games/echo-tide", "arena", "passport", "passport/lumi", "passport/vega", "reasoning-tree", "games/latent-odyssey", "vision-lab", "red-team", "games/diffusion-forge", "compute-lab", "games/world-pulse", "party-prompt", "lora-studio", "showcase", "games/moe-router", "voice-lab", "rlhf-studio", "games/attention-galaxy", "energy-lab", "mcp-arcade", "games/robo-kitchen", "protein-lab", "context-lab", "verify-lab", "bias-lab", "token-lab", "search-lab"]
+                       "games/alignment-protocol", "prompt-xray", "games/echo-tide", "arena", "passport", "passport/lumi", "passport/vega", "reasoning-tree", "games/latent-odyssey", "vision-lab", "red-team", "games/diffusion-forge", "compute-lab", "games/world-pulse", "party-prompt", "lora-studio", "showcase", "games/moe-router", "voice-lab", "rlhf-studio", "games/attention-galaxy", "energy-lab", "mcp-arcade", "games/robo-kitchen", "protein-lab", "context-lab", "verify-lab", "bias-lab", "token-lab", "search-lab", "temp-lab"]
         directories.extend(["ai-news-lab", "ai-news-lab/challenge", "ai-news-lab/detective"])
         directories.append("ai-news-lab/agent")
         directories.append("briefing/archive")

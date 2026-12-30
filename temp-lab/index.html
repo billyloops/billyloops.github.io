@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Temperature &amp; Top-P Chaos Dial | Why AI Repeats or Goes Wild · Billy Loops</title>
+  <link rel="canonical" href="https://billyloops.com/temp-lab/">
+  <meta name="description" content="Turn live Temperature and Top-P sliders from 0.0 to 1.6 to watch AI next-token probabilities shift from robotic repetition into creative stories or word salad — offline, zero uploads.">
+  <meta property="og:title" content="Temperature &amp; Top-P Chaos Dial | Why AI Repeats or Goes Wild · Billy Loops">
+  <meta property="og:description" content="Turn live Temperature and Top-P sliders from 0.0 to 1.6 to watch AI next-token probabilities shift from robotic repetition into creative stories or word salad — offline, zero uploads.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://billyloops.com/temp-lab/">
+  <meta property="og:image" content="https://billyloops.com/assets/og/temp-lab-og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Billy Loops Temperature &amp; Top-P Chaos Dial — Interactive next-token probability lab running 100% offline.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/loop-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/base.css?v=ux1">
+  <link rel="stylesheet" href="/temp-lab/temp-lab.css?v=1">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Temperature & Top-P Chaos Dial",
+    "url": "https://billyloops.com/temp-lab/",
+    "description": "Turn live Temperature and Top-P sliders from 0.0 to 1.6 to watch AI next-token probabilities shift from robotic repetition into creative stories or word salad — offline, zero uploads.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web browser",
+    "inLanguage": "en",
+    "isAccessibleForFree": true
+  }
+  </script>
+  <script type="module" src="/assets/page-view.js?v=1"></script>
+</head>
+<body class="temp-lab">
+  <header class="tl-top">
+    <a href="/"><img src="/assets/billy-loops.svg" alt="Billy Loops" width="152" height="28"></a>
+    <nav class="tl-nav" aria-label="Temperature and Top-P Lab navigation">
+      <a href="/games/">All AI Games</a>
+      <a href="/passport/">Passport</a>
+      <a href="/teachers/">For Teachers</a>
+      <button type="button" id="projectorToggle" class="tl-proj-btn" aria-pressed="false">Classroom Projector Mode</button>
+    </nav>
+  </header>
+
+  <main class="tl-main">
+    <section class="tl-hero">
+      <div class="tl-pills">
+        <span class="tl-pill">Next-Token Sampling Lab · 3 Tuning Missions</span>
+        <span class="tl-pill is-safe">100% Offline · Zero Uploads · Grades 6–8 Safe</span>
+      </div>
+      <h1>Temperature &amp; Top-P Chaos Dial</h1>
+      <p>Every AI word starts as a list of probabilities. Drag <strong>Temperature</strong> and <strong>Top-P</strong> to watch next-token bars lock onto one textbook answer, spark a bedtime story, or spin into word salad — complete all 3 missions to unlock Stamp #33.</p>
+    </section>
+
+    <div class="tl-bar">
+      <div id="tlTabs" class="tl-tabs" role="tablist" aria-label="Sampling tuning missions"></div>
+      <span id="tlScore" class="tl-score" role="status">0 / 3 missions tuned</span>
+    </div>
+
+    <section class="tl-stage" aria-labelledby="tlMissionTitle">
+      <div class="tl-mission-card">
+        <span id="tlMissionKicker" class="tl-kicker">Mission 01</span>
+        <h2 id="tlMissionTitle">Loading mission…</h2>
+        <p id="tlMissionGoal" class="tl-goal"></p>
+        <div class="tl-prompt-preview">
+          <span id="tlPrefix"></span><span class="tl-blank">[next token?]</span>
+        </div>
+      </div>
+
+      <div class="tl-grid">
+        <div class="tl-controls">
+          <div class="tl-dial-group">
+            <div class="tl-dial-head">
+              <label for="tempSlider">Temperature (T)</label>
+              <span id="tempValue" class="tl-dial-val">0.7</span>
+            </div>
+            <input type="range" id="tempSlider" class="tl-range" min="0" max="1.6" step="0.1" value="0.7">
+            <p class="tl-dial-sub">0.0 = always pick the #1 guess · 1.6 = flatten the curve into chaos</p>
+          </div>
+
+          <div class="tl-dial-group">
+            <div class="tl-dial-head">
+              <label for="topPSlider">Top-P Nucleus Cutoff</label>
+              <span id="topPValue" class="tl-dial-val">90%</span>
+            </div>
+            <input type="range" id="topPSlider" class="tl-range is-purple" min="0.1" max="1.0" step="0.05" value="0.9">
+            <p class="tl-dial-sub">Slices off weak tail tokens once kept choices reach this total %</p>
+          </div>
+
+          <div class="tl-metrics">
+            <span id="tlZoneBadge" class="tl-badge">Balanced &amp; Creative</span>
+            <span id="tlActiveBadge" class="tl-badge">Active tokens: —</span>
+            <span id="tlEntropyBadge" class="tl-badge">Surprise: — bits</span>
+          </div>
+
+          <div class="tl-presets" role="group" aria-label="Quick dial presets">
+            <button type="button" class="tl-preset-btn" data-preset-t="0.0" data-preset-p="1.0">🧊 Math Lock (T=0.0)</button>
+            <button type="button" class="tl-preset-btn" data-preset-t="0.8" data-preset-p="0.85">✨ Story Sweet Spot</button>
+            <button type="button" class="tl-preset-btn" data-preset-t="1.6" data-preset-p="1.0">🌪️ Full Chaos (T=1.6)</button>
+          </div>
+        </div>
+
+        <div class="tl-bars-card">
+          <div class="tl-bars-head">
+            <h3>Live Next-Token Probabilities</h3>
+            <span id="tlPromptLabel" class="tl-bars-sub">Prompt distribution</span>
+          </div>
+          <div id="tlBars" class="tl-bars"></div>
+
+          <div class="tl-sampler">
+            <div class="tl-sampler-head">
+              <span class="tl-bars-sub">5 weighted draws from your current active pool:</span>
+              <button type="button" id="tlRollBtn" class="tl-roll-btn">🎲 Roll 5 Samples</button>
+            </div>
+            <div id="tlSamples" class="tl-samples" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-check-box">
+        <div class="tl-check-head">
+          <span class="tl-check-kicker">Test Your Settings · Unlock Stamp #33</span>
+        </div>
+        <div class="tl-actions">
+          <button type="button" id="tlCheckBtn" class="tl-check-btn">Test My Dial Settings</button>
+          <button type="button" id="tlHintBtn" class="tl-hint-btn">Show Hint</button>
+        </div>
+        <p id="tlHintText" class="tl-hint-text" hidden></p>
+
+        <div id="tlResult" class="tl-result" hidden>
+          <p id="tlFeedback"></p>
+          <div class="tl-depth-bar" role="group" aria-label="Explanation depth">
+            <button type="button" class="tl-depth-btn" data-depth="curious" aria-pressed="true">Everyday</button>
+            <button type="button" class="tl-depth-btn" data-depth="power" aria-pressed="false">Heavy User</button>
+            <button type="button" class="tl-depth-btn" data-depth="builder" aria-pressed="false">Builder</button>
+          </div>
+          <div id="tlDepthNote" class="tl-depth-note"></div>
+          <button type="button" id="tlNextBtn" class="tl-next-btn" hidden>Next mission →</button>
+        </div>
+      </div>
+    </section>
+
+    <p class="tl-honest">
+      <strong>Honest simulation note:</strong> This lab runs real temperature-scaled softmax and Top-P nucleus cutoff math 100% offline on three pre-built classroom logit sets, with zero live model calls or student uploads. Real language models run the exact same sampling math over 50,000+ vocabulary tokens per step.
+    </p>
+  </main>
+
+  <footer class="tl-foot">
+    <a href="/">Billy Loops home</a>
+    <a href="/search-lab/">AI Memory vs. Live Search Lab</a>
+    <a href="/token-lab/">Strawberry Tokenizer Lab</a>
+    <a href="/bias-lab/">Green &amp; Blue Mat Bias Lab</a>
+    <a href="/passport/">AI Explorer Passport</a>
+    <a href="/page-privacy/">Page privacy</a>
+  </footer>
+
+  <script type="module" src="/temp-lab/temp-ui.js?v=1"></script>
+</body>
+</html>

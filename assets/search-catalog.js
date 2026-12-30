@@ -36,6 +36,7 @@ export const catalog = [
   {"label":"What Did the Camera Learn? (Green & Blue Mat Bias Lab)","href":"/bias-lab/","kind":"Lab","terms":"what did the camera learn bias shortcut green blue mat recycling training data overfitting"},
   {"label":"Why Can’t AI Count the R’s in Strawberry? (Tokenizer Lab)","href":"/token-lab/","kind":"Lab","terms":"strawberry r count tokenizer bpe tokens subword 9.11 9.9 decimal letter blind chunks"},
   {"label":"AI Memory vs. Live Search Lab","href":"/search-lab/","kind":"Lab","terms":"ai memory vs live search cutoff grounding rag citation score schedule hallucination"},
+  {"label":"Temperature & Top-P Chaos Dial","href":"/temp-lab/","kind":"Lab","terms":"temperature top-p top p chaos dial softmax next token probability sampling randomness word salad"},
   {"label":"AI Protein & Drug Discovery Fold Lab","href":"/protein-lab/","kind":"Lab","terms":"protein folding drug discovery alphafold plddt docking"},
   {"label":"Agentic MCP & Tool-Use Arcade","href":"/mcp-arcade/","kind":"Lab","terms":"mcp model context protocol tool use json rpc sandbox agent"},
   {"label":"AI Economics & Token Energy Lab","href":"/energy-lab/","kind":"Lab","terms":"economics token energy watt gpu breakeven jevons cost"},
