@@ -1,0 +1,31 @@
+<main id="fab" hidden aria-label="Pip’s First Invention">
+ <div class="fWrap">
+  <div class="fBar"><button id="fBack">‹ Workshop</button><span id="fStore"></span><button id="fBook">Blueprints</button><button id="fHelp" aria-label="How to play">?</button></div>
+  <div class="fTitle"><div><small>BILLY’S WORKSHOP &nbsp; / &nbsp; 08</small><h1>Pip’s First Invention</h1></div><div id="fFunds"></div></div>
+  <div id="fJobs"></div>
+  <div class="fGrid">
+   <div class="fLeft">
+    <div id="fScene">
+     <div id="fModel" role="img" aria-label="Pip’s rover on the turntable. Drag to rotate."><canvas></canvas><canvas hidden></canvas></div>
+     <div id="fTag"></div><button id="fTurn" aria-label="Rotate rover">↻ Rotate</button>
+     <div id="fMeter" hidden><i></i><b></b></div>
+    </div>
+    <div id="fTalk" role="status"><div class="fFace"><i></i><i></i></div><div><small id="fWho">PIP</small><div id="fLine"></div></div></div>
+   </div>
+   <div class="fRight">
+    <div id="fBuild">
+     <label id="fGap" hidden>Garage · Extra gap <output>0 m</output><input aria-label="Extra gap in metres" type="range" min="0" max="2" step=".25" value="0"></label>
+     <div class="fRow">Parts tray <span id="fPower"></span></div>
+     <div id="fParts"></div>
+     <div class="fRow"><span id="fSlots"></span><button id="fAngle">Turn nozzle</button><button id="fClear">Clear</button></div>
+     <div id="fRack"></div>
+    </div>
+    <div id="fReport" hidden><small></small><h2></h2><div></div></div>
+    <button id="fGo" class="fGold">Test drive</button>
+    <button id="fAgain" hidden>Edit build</button>
+   </div>
+  </div>
+  <div id="fFoot"></div>
+ </div>
+ <dialog id="fModal"><button id="fClose" aria-label="Close">×</button><div id="fContent"></div></dialog>
+</main>

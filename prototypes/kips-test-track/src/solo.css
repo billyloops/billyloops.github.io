@@ -1,0 +1,1519 @@
+/* The signal above the mission matches the three real jewels on Kip’s bench. */
+:is(#solo,#question,#experiment,#invent),
+.soloSignal,
+#raceCaption,
+#raceButtons,
+#soloHead,
+#soloHead button,
+#soloActions,
+#soloFoot,
+.soloGuide,
+.lessonCard,
+.sRow,
+.sLabel,
+.rack,
+.rackItem,
+.weightLine,
+.railButtons,
+#soloReadout,
+#soloScrub,
+.soloCourse,
+#soloOptions,
+#soloSummary {
+  display: flex;
+  align-items: center;
+}
+:is(#solo,#question,#experiment,#invent) {
+  position: absolute;
+  left: 34.45%;
+  bottom: 12.7%;
+  width: 31.1%;
+  min-height: 5.38cqw;
+  padding: 0.48cqw 0.58cqw 0.53cqw 0.72cqw;
+  gap: 0.68cqw;
+  border-radius: 8cqw;
+  border: 0.2cqw solid #ffeeb0;
+  color: #0b2346;
+  background: linear-gradient(173deg, #fff5a2 0%, #ffcc3c 45%, #ff9b08 100%);
+  box-shadow:
+    inset 0 0.17cqw #fffbd7,
+    inset 0 -0.18cqw 0.12cqw #ff8919,
+    0 0.28cqw #be5804,
+    0 0.47cqw #75310c,
+    0 0.75cqw 1.25cqw #311109a3;
+  font-size: 1.93cqw;
+  letter-spacing: -0.039em;
+  line-height: 1.05;
+  white-space: nowrap;
+  transition:
+    translate 0.15s,
+    filter 0.15s;
+}
+:is(#solo,#question,#experiment,#invent) span {
+  flex: 1;
+  text-shadow: 0 0.07cqw #fff7c6;
+}
+:is(#solo,#question,#experiment,#invent) small {
+  display: block;
+  color: #834107;
+  font-size: 0.51em;
+  letter-spacing: 0.125em;
+  text-transform: uppercase;
+  margin-bottom: 0.17em;
+}
+:is(#solo,#question,#experiment,#invent) > b {
+  width: 3.42cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #234d89, #071637);
+  box-shadow:
+    inset 0 0.11em 0.13em #0006,
+    0 0.1em #fff4a2;
+}
+:is(#solo,#question,#experiment,#invent) > b:after {
+  content: "";
+  width: 43%;
+  height: 49%;
+  margin-left: 9%;
+  background: #ffefb9;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.soloSignal,
+#signalFallback {
+  justify-content: center;
+  gap: 0.23em;
+  padding: 0.32em 0.4em;
+  border-radius: 1.6em;
+  border: 0.09em solid #fae7ab;
+  background: linear-gradient(#0b1937, #172e52);
+  box-shadow:
+    0 0.1em 0.14em #32150669,
+    inset 0 0.11em 0.16em #0008;
+}
+.soloSignal i,
+#signalFallback i,
+.lampDot {
+  display: inline-block;
+  flex: none;
+  width: 0.78em;
+  aspect-ratio: 1;
+  border: 0.078em solid #f0cd81;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 22%,
+    #b2dbff 0 7%,
+    #25476a 18%,
+    #061635 75%
+  );
+  box-shadow:
+    0 0.07em 0.1em #0009,
+    inset 0 -0.03em 0.1em #0007;
+}
+.soloSignal i.powered,
+#signalFallback i.powered,
+.lit .lampDot,
+[data-state="lit"] .lampDot {
+  background: radial-gradient(
+    circle at 35% 25%,
+    #efffff 5%,
+    #69fff1 26%,
+    #0fceb5 75%
+  );
+  border-color: #cafffd;
+  box-shadow: 0 0 0.67em #08ffe7ab;
+}
+.missed .lampDot,
+[data-state="miss"] .lampDot,
+[data-state="wrong"] .lampDot {
+  background: radial-gradient(
+    circle at 35% 25%,
+    #fff5ca,
+    #ffb672 31%,
+    #f35732 75%
+  );
+  border-color: #ffc992;
+  box-shadow: 0 0 0.57em #ff7e43a1;
+}
+#workshop #trick {
+  bottom: 5.35%;
+  width: 19.8%;
+  left: 40.1%;
+  font-size: 1.27cqw;
+  min-height: 2.95cqw;
+  padding: 0.17cqw 0.52cqw 0.2cqw 0.34cqw;
+  color: #ffe7b4;
+  text-shadow: 0 0.12em #0004;
+  border: 0.15cqw solid #f9c878;
+  background: linear-gradient(#244776, #08183c);
+  box-shadow:
+    0 0.24cqw #643407,
+    0 0.45cqw 0.6cqw #531f0ca3,
+    inset 0 0.11cqw #5181ad;
+}
+#workshop #trick small {
+  display: none;
+}
+#workshop #trick > b {
+  width: 1.85cqw;
+  box-shadow: none;
+}
+#workshop .missionStar {
+  width: 2.3cqw;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+#workshop #trick > span {
+  margin-left: 0;
+}
+#workshop.moving :is(#solo,#question,#experiment,#invent) {
+  opacity: 0;
+}
+#signalFallback {
+  display: none;
+}
+.facsimile #signalFallback {
+  position: absolute;
+  display: flex;
+  left: 16.52%;
+  top: 47.4%;
+  font-size: 2.08cqw;
+  transform: rotate(-12deg);
+  pointer-events: none;
+}
+#dockSolo,
+#dockSoloReplay {
+  margin-bottom: 0.64em;
+}
+#dockSoloReplay {
+  min-height: 38px;
+  font-size: 0.91em;
+}
+#workshop.parading
+  :is(
+    .portraitSign,
+    #dock,
+    #trophy,
+    #toast,
+    #greeting,
+    #pocketDock,
+    #stationSigns,
+    #trick,
+    :is(#solo,#question,#experiment,#invent)
+  ) {
+  display: none !important;
+}
+#racePanel {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+#raceCaption {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  top: 4%;
+  font-size: 2.26cqw;
+  gap: 0.7em;
+  color: #ffebbb;
+  background: linear-gradient(165deg, #233e65, #06142f);
+  padding: 0.41em 1.3em 0.48em 0.63em;
+  border: 0.075em solid #ffd376;
+  border-radius: 2em;
+  box-shadow: 0 0.12em 0.22em #040b2e9b;
+  white-space: nowrap;
+  line-height: 1.04;
+}
+#raceCaption span {
+  display: grid;
+  gap: 0.19em;
+}
+#raceCaption small {
+  font-size: 0.46em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #84fff5;
+}
+#raceButtons {
+  position: absolute;
+  bottom: 7.9%;
+  width: 100%;
+  justify-content: center;
+  gap: 0.75em;
+  font-size: 1.65cqw;
+  pointer-events: auto;
+}
+#raceButtons button {
+  width: auto;
+  min-height: 3.3cqw;
+  border: 0.085em solid #ffde94;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(#solo,#question,#experiment,#invent):hover {
+    translate: 0 -0.2em;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  #workshop {
+    gap: min(2cqw, 1.14dvh);
+    width: min(100vw, 63dvh);
+  }
+  :is(#solo,#question,#experiment,#invent),
+  #workshop #trick {
+    position: relative;
+    flex-shrink: 0;
+    left: auto;
+    bottom: auto;
+    width: 90.5%;
+    min-height: 44px;
+  }
+  :is(#solo,#question,#experiment,#invent) {
+    font-size: 5.3cqw;
+    padding: 1.63cqw 2.28cqw;
+    border-width: 0.55cqw;
+    border-radius: 18cqw;
+    box-shadow: 0 0.8cqw #b55406;
+  }
+  :is(#solo,#question,#experiment,#invent) > b {
+    width: 9.15cqw;
+  }
+  #workshop #trick {
+    font-size: 4.48cqw;
+    width: 71%;
+    min-height: max(42px, 10.45cqw);
+    padding: 0.36cqw 2.5cqw;
+    border-width: 0.42cqw;
+  }
+  #workshop #trick > b {
+    width: 6cqw;
+  }
+  #workshop .missionStar {
+    width: 7.7cqw;
+  }
+  #stationSigns {
+    gap: min(2.04cqw, 1.17dvh);
+  }
+  #stationSigns .portraitSign {
+    height: clamp(44px, 14.1cqw, 9.65dvh);
+  }
+  #workshop.parading {
+    width: 100vw;
+    min-height: min(86dvh, 155vw);
+    justify-content: center;
+  }
+  #raceCaption {
+    font-size: 5.5cqw;
+  }
+  #raceButtons {
+    font-size: 4cqw;
+    bottom: 0;
+    flex-wrap: wrap;
+  }
+  #raceButtons button {
+    min-height: 44px;
+  }
+  #raceNext {
+    min-width: 65%;
+  }
+  #dockPanel {
+    padding: 1em;
+  }
+}
+@media (max-aspect-ratio: 1/1) and (max-height: 650px) {
+  #workshop {
+    width: min(100vw, 55dvh);
+    gap: 0.9dvh;
+  }
+  #stationSigns {
+    gap: 0.86dvh;
+  }
+  #stationSigns .portraitSign {
+    height: clamp(40px, 13cqw, 8dvh);
+  }
+  #workshop #trick {
+    min-height: 39px;
+  }
+}
+@media (max-aspect-ratio: 1/1) and (max-height: 510px) {
+  #workshop {
+    overflow-y: auto;
+    max-height: 100dvh;
+    width: 100vw;
+  }
+  #stationSigns {
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+  }
+  #stationSigns .portraitSign {
+    font-size: 3cqw;
+  }
+  #scene {
+    width: min(100vw, 60dvh);
+  }
+}
+/* Solo course control desk */
+#soloGame {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: safe center;
+  isolation: isolate;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #0b1634;
+  color: #ffedca;
+}
+#soloGame:before,
+#soloGame:after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+#soloGame:before {
+  background: var(--room) center/cover;
+  filter: blur(21px);
+  transform: scale(1.06);
+}
+#soloGame:after {
+  background:
+    linear-gradient(#061334eb 0%, #121b3d98 20%, #39212466 58%, #071630f0),
+    radial-gradient(ellipse, #5525052e, #030b26a1);
+}
+#soloShell {
+  position: relative;
+  width: min(96vw, 171dvh, 1800px);
+  container-type: inline-size;
+  margin: auto;
+  --paper: #fff2ce;
+  --sky: #7effee;
+  --edge: #fde1ac;
+  --ink: #112643;
+}
+#soloShell :is(h1, h2, p) {
+  margin: 0;
+}
+#soloShell button:disabled {
+  cursor: default;
+}
+#soloHead {
+  min-height: 7.18cqw;
+  justify-content: space-between;
+  position: relative;
+  text-align: center;
+  padding: 0.6cqw 0;
+}
+#soloHead > div {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  white-space: nowrap;
+  line-height: 1.15;
+}
+#soloHead h1 {
+  font-size: 3.42cqw;
+  color: #ffebbf;
+  text-shadow:
+    0 0.09em #874116,
+    0 0.16em 0.25em #070e22bf;
+  letter-spacing: -0.035em;
+}
+#soloHead small {
+  font-size: max(0.93cqw, 11px);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: #90fdf6;
+  text-shadow: 0 0.08em #001a39;
+}
+#soloHead button {
+  font-size: 1.61cqw;
+  justify-content: center;
+  gap: 0.46em;
+  padding: 0.6em 1.12em;
+  min-height: 3.9cqw;
+}
+#soloHead svg {
+  width: 1.11em;
+  fill: #ffcd55;
+  stroke: #ffedc6;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+#soloLobby {
+  display: flex;
+  flex-direction: column;
+  gap: 1.32cqw;
+  padding: 1.21cqw 1.78cqw 0.67cqw;
+}
+.soloGuide {
+  overflow: hidden;
+  gap: 1.52cqw;
+  border-radius: 1.54cqw;
+  color: var(--ink);
+  background: linear-gradient(155deg, #fffcee, #ffe3ac);
+  border: 0.21cqw solid #ffcc6a;
+  box-shadow:
+    0 0.24cqw #a65619,
+    0 0.43cqw 1.14cqw #030b205c;
+}
+.soloCoach {
+  flex: none;
+  align-self: stretch;
+  width: 15cqw;
+  border-radius: 0;
+  background-size: 201% 201%;
+  background-position: left top;
+  box-shadow: none;
+}
+.soloCoach[data-pose="think"] {
+  background-position: left bottom;
+}
+.soloCoach[data-pose="proud"] {
+  background-position: right bottom;
+}
+.soloCoach[data-pose="point"] {
+  background-position: right top;
+}
+.soloSpeech {
+  min-width: 0;
+  padding: 0.78cqw 0 1cqw;
+  line-height: 1.1;
+  flex: 1;
+}
+#soloShell .soloSpeech h2 {
+  font-size: 2.1cqw;
+  letter-spacing: -0.026em;
+  margin-bottom: 0.36cqw;
+  outline: 0;
+}
+.soloSpeech p {
+  font:
+    600 1.42cqw/1.34 system-ui,
+    sans-serif;
+  color: #324567;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+#soloSummary {
+  flex: none;
+  justify-content: center;
+  flex-direction: column;
+  min-width: 10.3cqw;
+  margin-right: 1.3cqw;
+  color: #213e67;
+  line-height: 1.1;
+}
+#soloSummary b {
+  font-size: 2.65cqw;
+  letter-spacing: -0.046em;
+}
+#soloSummary small {
+  font-size: 1.05cqw;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 0.26em;
+}
+#soloSummary .spark {
+  color: #126951;
+}
+.callAll,
+.softAction {
+  border-radius: 2em;
+  line-height: 1.1;
+  padding: 0.61em 1em;
+}
+.callAll {
+  color: #fff5da;
+  background: linear-gradient(#264e7b, #0c2145);
+  border: 0.12em solid #102443;
+  font-size: 1.44cqw;
+  box-shadow: 0 0.17em #9d5e21;
+  white-space: nowrap;
+}
+.callAll[aria-pressed="true"] {
+  background: #ffe191;
+  color: #092242;
+  border-color: #d77621;
+}
+#soloTiles {
+  display: grid;
+  gap: 1.12cqw;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 0.22cqw 0;
+}
+.soloTile,
+.lessonCard,
+.weightBoard,
+.shotStats,
+.sHeight {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--paper);
+  background: linear-gradient(
+    157deg,
+    #264373,
+    #112d54 27%,
+    #091a39 77%,
+    #14284a
+  );
+  border: 0.16cqw solid #dcb98d;
+  border-radius: 1.48cqw;
+  box-shadow:
+    inset 0 0.14em 0.25em #d3eaff27,
+    0 0.26cqw #713b20,
+    0 0.59cqw 0.8cqw #04091566;
+}
+.soloTile {
+  display: grid;
+  font-size: 1.52cqw;
+}
+.soloTile[aria-pressed="true"],
+.soloTile[data-state="lit"] {
+  border-color: var(--sky);
+  box-shadow:
+    0 0 1.14cqw #20ffee45,
+    0 0.28cqw #00627b;
+}
+.soloTile[data-state="miss"],
+.soloTile[data-state="wrong"] {
+  border-color: #ff935d;
+}
+.soloTile .soloMini {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1672/941;
+  cursor: pointer;
+}
+.soloMini svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+.sRow,
+.weightLine {
+  justify-content: space-between;
+}
+.sRow {
+  line-height: 1.25;
+  padding: 0.53em 0.8em;
+}
+.sLabel {
+  gap: 0.55em;
+}
+.sValue {
+  font-size: 0.88em;
+  color: #feda93;
+}
+.soloTile[data-state="lit"] .sValue {
+  color: var(--sky);
+}
+.soloTile[data-state="miss"] .sValue,
+.soloTile[data-state="wrong"] .sValue {
+  color: #ffad82;
+}
+.sInfo {
+  font-size: 0.81em;
+  color: #cae1ff;
+  min-height: 2.29em;
+}
+.railLabel {
+  color: #ffd58a;
+}
+.watchTag {
+  position: absolute;
+  right: 0.77em;
+  top: 22%;
+  font-size: 0.73em;
+  color: #102945;
+  padding: 0.23em 0.73em;
+  border-radius: 3em;
+  background: #91fbec;
+  box-shadow: 0 0.18em #12324e;
+}
+#soloShelf {
+  display: grid;
+  grid-template-columns: 1fr 1fr 0.92fr;
+  align-items: center;
+  gap: 1.2cqw;
+}
+.lessonCard {
+  width: 100%;
+  text-align: left;
+  line-height: 1.05;
+  gap: 0.75em;
+  font-size: 1.57cqw;
+  padding: 0.65em 0.87em;
+  min-height: 4.42em;
+}
+.memWords {
+  flex: 1;
+}
+.memWords b {
+  display: block;
+}
+.memWords small {
+  display: block;
+  margin-top: 0.38em;
+  font-size: 0.76em;
+  color: #b9d8f8;
+  letter-spacing: 0.01em;
+}
+.memoryKey {
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  background: linear-gradient(#9dfdfb, #19ccda);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.21em;
+  width: 2.04em;
+  aspect-ratio: 1;
+  box-shadow: 0 0.13em #006079;
+  border: 0.085em solid #e0fff9;
+}
+#lessonB .memoryKey {
+  background: linear-gradient(#fff4bb, #ffbc3f);
+  border-color: #fff2a7;
+  box-shadow: 0 0.13em #a75522;
+}
+.memPlus {
+  font-size: 1.42em;
+  color: var(--sky);
+}
+.lessonCard svg {
+  width: 4.35em;
+  flex-shrink: 0;
+  max-width: 23%;
+}
+.lessonCard:disabled {
+  border-color: #99aecd;
+  filter: saturate(0.66);
+}
+#soloShell :is(.goldButton, .inkButton) {
+  width: auto;
+  font-size: 1.66cqw;
+  min-height: 3.76cqw;
+  white-space: nowrap;
+  padding: 0.66em 1.35em;
+  line-height: 1.11;
+}
+#soloShell .goldButton {
+  border: 0.14em solid #ffefac;
+  background: linear-gradient(173deg, #fff584, #ffbc29 64%, #ff9211);
+  box-shadow:
+    inset 0 0.11em 0.16em #fff8c9,
+    0 0.17em #8e4005,
+    0 0.34em 0.54em #30162866;
+  letter-spacing: -0.025em;
+  text-shadow: 0 0.05em #fff5ce;
+}
+#soloShell .goldButton:after {
+  content: "";
+  display: inline-block;
+  width: 0.57em;
+  height: 0.66em;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  margin-left: 0.7em;
+}
+#soloShell #soloGo {
+  font-size: 2.03cqw;
+  min-height: 5.5cqw;
+}
+#soloFoot {
+  min-height: 2.4cqw;
+  justify-content: center;
+  gap: 1.1cqw;
+  font-size: 1.29cqw;
+  line-height: 1.2;
+}
+.sFine {
+  font-family: system-ui;
+  font-weight: 600;
+  color: #ffeccc;
+  text-shadow: 0 0.09em 0.3em #02102b;
+}
+.softAction {
+  padding: 0.35em 1.22em;
+  background: #122549b0;
+  color: #91fff6;
+  border: 1px solid #81e4e5;
+}
+#soloTemporary {
+  display: block;
+  margin: 0.25em auto;
+  color: #ffd48d;
+  font-size: max(12px, 1.05cqw);
+  line-height: 1.1;
+  text-align: center;
+}
+/* Aiming, inspecting a replay and sending Pip out share a single table. */
+#soloPlay {
+  display: grid;
+  grid-template-columns: 24.6cqw 1fr;
+  gap: 1.78cqw;
+  align-items: center;
+  padding: 0.35cqw 2.04cqw 1.18cqw;
+}
+#soloSidebar,
+#soloArena {
+  display: flex;
+  flex-direction: column;
+  gap: 1.17cqw;
+  min-width: 0;
+}
+#soloSidebar .soloGuide {
+  flex-direction: column;
+  gap: 0;
+}
+#soloSidebar .soloCoach {
+  width: 100%;
+  aspect-ratio: 1.63;
+}
+#soloSidebar .soloSpeech {
+  padding: 1.18cqw 1.42cqw 1.47cqw;
+  width: 100%;
+}
+#soloSidebar .soloSpeech h2 {
+  font-size: 1.95cqw;
+  margin-bottom: 0.5cqw;
+}
+#soloSidebar .soloSpeech p {
+  font-size: 1.38cqw;
+}
+#soloPlay #soloDetail {
+  font-size: 1.4cqw;
+}
+#soloReadout {
+  gap: 0.83cqw;
+  line-height: 1.1;
+  justify-content: center;
+  min-height: 2.25cqw;
+  font-size: 1.55cqw;
+}
+.readingChip,
+.rackItem,
+.readingHint {
+  border-radius: 2em;
+  text-shadow: 0 0.09em 0.14em #030d24;
+}
+.readingHint {
+  color: #88fff1;
+  font-size: 0.84em;
+  border-left: 1px solid #fffee199;
+  border-radius: 0;
+  padding-left: 0.87em;
+}
+.rack {
+  width: 100%;
+  justify-content: space-evenly;
+  gap: 1.25em;
+}
+.rackItem {
+  gap: 0.55em;
+  padding: 0.28em 0.94em;
+  background: #0b1a34ad;
+  border: 1px solid #91bad864;
+}
+.rackItem.current {
+  color: #ffe198;
+  border-color: #ffdf8d;
+  background: #142e52;
+}
+.rackItem.lit {
+  color: var(--sky);
+}
+.rackItem.missed {
+  color: #ffad82;
+}
+.rackItem em {
+  font-style: normal;
+  color: #ffd875;
+}
+#soloField {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 1672/941;
+  overflow: hidden;
+  border-radius: 2.4cqw;
+  box-shadow:
+    0 0 0 0.17cqw #ffdb9d,
+    0 0.38cqw 0 0.25cqw #944720,
+    0 1.02cqw 1.9cqw #0a122888;
+}
+#soloBoard {
+  position: absolute;
+  inset: 0;
+  outline: none;
+  touch-action: none;
+}
+#soloBoard:focus-visible {
+  outline: 0.16cqw solid #80fbee;
+  border-radius: 2.4cqw;
+  outline-offset: -0.17cqw;
+}
+#soloBoard:not([data-mode="aim"]) {
+  cursor: default;
+}
+#soloMeasure,
+#soloQuip {
+  position: absolute;
+  white-space: nowrap;
+  line-height: 1;
+  pointer-events: none;
+  color: #102544;
+  border-radius: 2em;
+  box-shadow: 0 0.12em 0.33em #29141d61;
+  padding: 0.4em 1em;
+}
+#soloMeasure {
+  font-size: 1.24cqw;
+  background: linear-gradient(#fffeef, #ffdda5);
+  top: 2%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+#soloQuip {
+  font-size: 1.33cqw;
+  transform: translate(-50%, -105%);
+  background: #e0fffa;
+}
+#soloQuip:after {
+  content: "";
+  position: absolute;
+  bottom: -0.41em;
+  left: 46%;
+  width: 0.97em;
+  height: 0.64em;
+  background: #e0fffa;
+  clip-path: polygon(0 0, 100% 0, 25% 100%);
+}
+#soloActions,
+#soloScrub {
+  justify-content: center;
+  gap: 1.38cqw;
+}
+#soloActions {
+  margin-top: 0.2cqw;
+}
+#soloScrub {
+  font-size: 1.36cqw;
+  margin-top: 0.23cqw;
+  background: #06143170;
+  border-radius: 2em;
+  padding: 0.15em 1em;
+}
+#soloScrub input,
+.editControls input {
+  flex: 1;
+  accent-color: #ffcd50;
+  cursor: pointer;
+  min-width: 0;
+  width: 100%;
+}
+.playCaption {
+  font-size: 1.45cqw;
+}
+.sHeight,
+.shotStats,
+.weightBoard {
+  padding: 1cqw 1.25cqw;
+  line-height: 1.22;
+}
+.sHeight > b,
+.weightBoard > b,
+.shotStats b {
+  display: block;
+  margin-bottom: 0.54em;
+  color: #ffdc8b;
+}
+.sHeights {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.46cqw;
+}
+.heightStep,
+.railButtons button {
+  border: 1px solid #b5d0f777;
+  background: #1e3960;
+  border-radius: 0.87em;
+  min-height: 2.58em;
+  line-height: 1.04;
+  font-size: 1.17cqw;
+  padding: 0.25em;
+  color: #fff6de;
+}
+.heightStep:last-child {
+  grid-column: 1/-1;
+}
+.heightStep[aria-pressed="true"],
+.railButtons button[aria-pressed="true"] {
+  color: var(--ink);
+  background: linear-gradient(#aefff0, #4ee2e8);
+  border-color: #fff8cb;
+}
+.heightStep:disabled {
+  opacity: 0.5;
+  background: #061630;
+}
+.heightStep small {
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  padding: 0.06em 0.35em;
+  margin-left: 0.39em;
+}
+.shotStats span {
+  display: block;
+  color: #9bf8ed;
+}
+.weightRow {
+  margin-top: 0.73em;
+  color: #ecf2fd;
+  font-size: 1.28cqw;
+}
+.weightLine span {
+  color: var(--sky);
+}
+.weightBar {
+  height: 0.52em;
+  border-radius: 4em;
+  background: #030f2b;
+  margin-top: 0.33em;
+}
+.weightBar i {
+  display: block;
+  height: 100%;
+  border-radius: 4em;
+  background: linear-gradient(#91fff6, #0fcad3);
+}
+.weightRow:last-child i {
+  background: linear-gradient(#fff1a8, #ffb43a);
+}
+.weightRow:last-child span {
+  color: #ffdb87;
+}
+.pausedShot #soloField:after {
+  content: "Paused";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 3cqw;
+  background: #07132ca6;
+  color: #fff4c1;
+  pointer-events: none;
+}
+#soloCourses {
+  width: min(92vw, 610px);
+}
+#soloList,
+#soloOptions {
+  display: grid;
+  gap: 0.68em;
+  margin-top: 1.1em;
+}
+#soloCourses #closeCourses {
+  margin-left: auto;
+}
+.soloCourse {
+  border: 1px solid #99735663;
+  padding: 0.61em 0.75em;
+  gap: 0.7em;
+  background: #fffcf0;
+  color: #0d203e;
+  border-radius: 1.1em;
+  width: 100%;
+  text-align: left;
+}
+.soloCourse i {
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  min-width: 2em;
+  aspect-ratio: 1;
+  background: #11264d;
+  border-radius: 50%;
+  color: #fee09d;
+}
+.soloCourse small {
+  margin-left: auto;
+  text-align: right;
+  max-width: 36%;
+  font-size: 0.7em;
+}
+.soloCourse:disabled {
+  opacity: 0.6;
+}
+#soloOptions {
+  grid-template-columns: 1fr 1fr;
+}
+#soloCourses #soloOptions button {
+  min-height: 44px;
+  width: 100%;
+  font-size: 0.87em;
+  white-space: normal;
+  padding: 0.55em 0.68em;
+}
+.soloTile.editTile .soloMini {
+  touch-action: none;
+  cursor: ns-resize;
+}
+.editControls {
+  padding: 0.62cqw 1cqw 0.9cqw;
+}
+.editControls input {
+  display: block;
+  margin: 0 0 0.47cqw;
+}
+.railButtons {
+  gap: 0.36em;
+}
+.railButtons button {
+  flex: 1;
+}
+#soloGame[data-phase="edit"] #soloShelf {
+  display: flex;
+  justify-content: center;
+  gap: 1.35cqw;
+}
+@media (min-aspect-ratio: 11/10) {
+  #soloGame.atTable #soloShell {
+    width: min(97vw, 166dvh, 1800px);
+  }
+  #soloGame[data-phase="inspect"] #soloShell {
+    width: min(97vw, 157dvh, 1800px);
+  }
+}
+@media (max-aspect-ratio: 11/10) {
+  #soloShell {
+    width: min(96vw, 73dvh, 800px);
+    padding: 1.4cqw 0;
+  }
+  #soloHead {
+    min-height: 13.5cqw;
+    padding: 1.3cqw 1cqw;
+  }
+  #soloHead > div {
+    width: 60%;
+    white-space: normal;
+  }
+  #soloHead h1 {
+    font-size: 5.1cqw;
+    line-height: 1.05;
+  }
+  #soloHead small {
+    font-size: clamp(9px, 2.2cqw, 15px);
+  }
+  #soloHead button {
+    font-size: 3.4cqw;
+    min-height: 44px;
+    padding: 0.35em 0.82em;
+    border-width: 0.42cqw;
+  }
+  #soloHead #leaveSolo {
+    width: max(44px, 11.6cqw);
+    height: max(44px, 11.6cqw);
+    font-size: 5cqw;
+  }
+  #soloHead #leaveSolo span,
+  #soloHead svg {
+    display: none;
+  }
+  #soloHead #soloMenu {
+    padding-inline: 0.62em;
+    font-size: 3.1cqw;
+  }
+  #soloLobby {
+    padding: 2cqw 1cqw;
+    gap: 2.6cqw;
+  }
+  .soloGuide,
+  #soloSidebar .soloGuide {
+    flex-direction: row;
+    gap: 2.3cqw;
+    border-radius: 3.4cqw;
+    border-width: 0.5cqw;
+    box-shadow: 0 0.67cqw #964918;
+  }
+  #soloSidebar .soloGuide {
+    padding-right: 1.7cqw;
+  }
+  .soloCoach,
+  #soloSidebar .soloCoach {
+    width: 22cqw;
+    align-self: stretch;
+    aspect-ratio: auto;
+    background-size: 257% auto;
+    background-position: 7% 0;
+  }
+  .soloCoach[data-pose="point"] {
+    background-position: 94% 0;
+  }
+  .soloCoach[data-pose="think"] {
+    background-position: 7% 100%;
+  }
+  .soloCoach[data-pose="proud"] {
+    background-position: 94% 100%;
+  }
+  .soloSpeech,
+  #soloSidebar .soloSpeech {
+    padding: 1.8cqw 0 2.2cqw;
+  }
+  #soloShell .soloSpeech h2,
+  #soloSidebar .soloSpeech h2 {
+    font-size: 4.16cqw;
+    line-height: 1.09;
+    margin-bottom: 0.8cqw;
+  }
+  .soloSpeech p,
+  #soloSidebar .soloSpeech p {
+    font-size: clamp(12px, 3.15cqw, 20px);
+    line-height: 1.23;
+  }
+  #soloSummary {
+    min-width: 13.2cqw;
+    margin-right: 1.6cqw;
+  }
+  #soloSummary b {
+    font-size: 4.92cqw;
+  }
+  #soloSummary small {
+    font-size: 2.35cqw;
+    line-height: 1.1;
+    text-align: center;
+    max-width: 13cqw;
+  }
+  .callAll {
+    padding: 1.65cqw 1.32cqw;
+    font-size: 3.3cqw;
+    min-height: 44px;
+    white-space: normal;
+    max-width: 15.7cqw;
+  }
+  #soloTiles {
+    grid-template-columns: 1fr;
+    gap: 2.15cqw;
+    padding: 0;
+  }
+  .soloTile {
+    grid-template-columns: 48% 1fr;
+    font-size: 4cqw;
+    line-height: 1.04;
+    border-width: 0.45cqw;
+    border-radius: 3.45cqw;
+    align-items: center;
+    box-shadow: 0 0.67cqw #693318;
+  }
+  .soloTile .soloMini {
+    grid-column: 1;
+    grid-row: 1/3;
+    align-self: center;
+  }
+  .sRow {
+    padding: 0.5em 0.66em 0.2em;
+    line-height: 1.09;
+    align-self: end;
+    gap: 1cqw;
+    flex-wrap: wrap;
+  }
+  .sRow.sInfo {
+    padding: 0.18em 0.84em 0.5em;
+    font-size: 0.8em;
+    align-self: start;
+    gap: 1.1cqw;
+  }
+  .sRow.sInfo span:empty {
+    display: none;
+  }
+  .sLabel {
+    gap: 0.37em;
+  }
+  .watchTag {
+    left: 1.2cqw;
+    right: auto;
+    top: 1cqw;
+    font-size: 0.58em;
+  }
+  #soloShelf {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.1cqw;
+  }
+  .lessonCard {
+    border-width: 0.42cqw;
+    font-size: 3.4cqw;
+    gap: 0.5em;
+    border-radius: 3.15cqw;
+    padding: 0.53em 0.54em;
+    min-height: 4.23em;
+  }
+  .memWords small {
+    font-size: 2.9cqw;
+  }
+  .memoryKey {
+    font-size: 1.15em;
+  }
+  .lessonCard svg {
+    display: none;
+  }
+  #soloShell :is(.goldButton, .inkButton) {
+    font-size: 4cqw;
+    min-height: 44px;
+    padding: 0.64em 1.24em;
+  }
+  #soloShell #soloGo {
+    grid-column: 1/-1;
+    min-height: 44px;
+    font-size: 4.45cqw;
+    padding: 0.63em;
+  }
+  #soloFoot {
+    gap: 1.8cqw;
+    font-size: 3.2cqw;
+    text-align: center;
+    line-height: 1.15;
+    flex-wrap: wrap;
+    padding-top: 0.6em;
+  }
+  .softAction {
+    min-height: 36px;
+  }
+  #soloPlay {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2.9cqw;
+    padding: 2.4cqw 1cqw;
+  }
+  #soloSidebar,
+  #soloArena {
+    gap: 2.67cqw;
+  }
+  #soloReadout {
+    font-size: 3.95cqw;
+    gap: 2cqw;
+  }
+  .rack {
+    gap: 1.3cqw;
+    font-size: 3.25cqw;
+  }
+  .rackItem {
+    padding: 0.56em 0.68em;
+    gap: 0.4em;
+  }
+  #soloField {
+    border-radius: 4cqw;
+    box-shadow:
+      0 0 0 0.45cqw #ffcd87,
+      0 0.7cqw 0 0.4cqw #944720;
+  }
+  #soloMeasure,
+  #soloQuip {
+    font-size: 2.31cqw;
+  }
+  #soloActions {
+    gap: 3cqw;
+    margin-top: 1.55cqw;
+  }
+  .playCaption {
+    font-size: 3.9cqw;
+  }
+  #soloPlay #soloDetail {
+    font-size: 3.63cqw;
+  }
+  .shotStats,
+  .weightBoard,
+  .sHeight {
+    border-radius: 3.25cqw;
+    padding: 2.28cqw 2.92cqw;
+  }
+  .shotStats,
+  .weightBoard {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2cqw 4cqw;
+  }
+  .shotStats b,
+  .weightBoard > b {
+    margin: 0;
+  }
+  .weightBoard > b {
+    grid-column: 1/-1;
+  }
+  .weightRow {
+    font-size: 3.26cqw;
+    margin: 0;
+  }
+  .sHeights {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.83cqw;
+  }
+  .heightStep:last-child {
+    grid-column: auto;
+  }
+  .heightStep {
+    font-size: 3.02cqw;
+    min-height: 43px;
+    padding: 0.1em;
+    overflow-wrap: normal;
+  }
+  #soloScrub {
+    font-size: 3.4cqw;
+    padding: 1.68cqw 2.6cqw;
+    gap: 2.6cqw;
+  }
+  #soloGame[data-phase="edit"] #soloShelf {
+    flex-wrap: wrap;
+    gap: 2.1cqw;
+  }
+  #soloGame[data-phase="edit"] #soloShelf button {
+    padding-inline: 2.3cqw;
+    font-size: 3.6cqw;
+  }
+  .editControls {
+    padding: 0.6cqw 1.78cqw 1.7cqw;
+  }
+  .editControls input {
+    margin-bottom: 0.6cqw;
+  }
+  .railButtons {
+    gap: 0.6cqw;
+  }
+  .railButtons button {
+    font-size: 2.84cqw;
+    min-height: 34px;
+    padding: 0 0.35em;
+  }
+  .pausedShot #soloField:after {
+    font-size: 7cqw;
+  }
+  #soloCourses {
+    padding: 1.1em;
+  }
+}
+@media (max-aspect-ratio: 11/10) and (max-height: 700px) {
+  #soloShell {
+    width: min(96vw, 62dvh);
+  }
+  .soloSpeech p,
+  #soloSidebar .soloSpeech p {
+    font-size: max(11.7px, 3.12cqw);
+  }
+  #soloLobby {
+    gap: 1.93cqw;
+    padding-top: 1.34cqw;
+  }
+  #soloTiles {
+    gap: 1.64cqw;
+  }
+  .soloTile {
+    grid-template-columns: 43% 1fr;
+  }
+  #soloFoot {
+    font-size: max(11px, 3.15cqw);
+  }
+  #soloHead button,
+  .heightStep {
+    min-height: 38px;
+  }
+  .sRow {
+    padding: 0.32em 0.65em;
+  }
+}
+@media (min-aspect-ratio: 11/10) and (max-height: 550px) {
+  #soloHead button {
+    min-height: 32px;
+  }
+  #soloShell :is(.inkButton, .goldButton) {
+    min-height: 32px;
+  }
+  #soloShell {
+    width: min(96vw, 176dvh);
+  }
+  #soloHead small {
+    font-size: 1.33cqw;
+  }
+  .sRow {
+    font-size: 1.15em;
+  }
+  .sInfo {
+    font-size: 0.98em;
+  }
+  .soloSpeech p,
+  #soloSidebar .soloSpeech p {
+    font-size: 1.65cqw;
+    line-height: 1.18;
+  }
+  #soloSidebar .soloCoach {
+    aspect-ratio: 1.92;
+  }
+  .heightStep {
+    font-size: 1.42cqw;
+  }
+  #soloFoot {
+    font-size: 1.46cqw;
+  }
+  #soloLobby {
+    padding: 0.2cqw 0;
+    gap: 1.05cqw;
+  }
+}
+/* Crop the face sheet inside the actual card, including narrow phone rows. */
+.soloCoach {
+  container-type: size;
+  position: relative;
+  overflow: hidden;
+}
+.soloCoach::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: inherit;
+  background-repeat: no-repeat;
+  background-position: inherit;
+  background-size: max(202cqw, 303cqh) auto;
+}
+@media (max-aspect-ratio: 11/10) {
+  #soloShell {
+    width: min(96vw, 55.5dvh, 760px);
+    padding: 1.05dvh 0;
+  }
+  #soloGame.atTable #soloShell {
+    width: min(96vw, 65dvh, 800px);
+  }
+  .soloCoach,
+  #soloSidebar .soloCoach {
+    background-position: 12% 0;
+  }
+  .soloCoach[data-pose="point"],
+  #soloSidebar .soloCoach[data-pose="point"] {
+    background-position: 88% 0;
+  }
+  .soloCoach[data-pose="think"],
+  #soloSidebar .soloCoach[data-pose="think"] {
+    background-position: 12% 100%;
+  }
+  .soloCoach[data-pose="proud"],
+  #soloSidebar .soloCoach[data-pose="proud"] {
+    background-position: 88% 100%;
+  }
+  #soloSummary small {
+    font-size: 2.18cqw;
+  }
+}
+@media (min-aspect-ratio: 11/10) and (max-height: 550px) {
+  #soloGame[data-phase="edit"] #soloShell {
+    width: min(94vw, 163dvh);
+  }
+  #soloShell .railButtons button {
+    font-size: max(10px, 1.4cqw);
+  }
+}

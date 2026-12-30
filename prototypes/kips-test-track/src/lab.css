@@ -1,0 +1,311 @@
+#tip.tension {
+  font-size: 1.65cqw;
+  padding: 0.55em 1.5em 0.77em;
+  text-align: center;
+  min-width: 11em;
+  background:
+    linear-gradient(to right, #37f9ff var(--pull), #32536d var(--pull)) center
+      83%/75% 0.14em no-repeat,
+    linear-gradient(#173856, #071732);
+  color: #fff;
+  box-shadow: 0 0.2em 0.4em #03132280;
+  outline: 1px solid #59edff;
+}
+@media (max-aspect-ratio: 4/5) {
+  #tip.tension {
+    font-size: 3.35cqw;
+  }
+}
+#tips.high {
+  bottom: auto;
+  top: 12cqw;
+}
+@media (max-aspect-ratio: 4/5) {
+  #tips.high {
+    top: 19cqw;
+  }
+}
+#app:has(#note:not(:empty)) #tips.high {
+  visibility: hidden;
+}
+#memory {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 4.55cqw;
+  padding: 0 1.12cqw;
+  display: flex;
+  align-items: center;
+  gap: 0.78cqw;
+  font-size: 1.58cqw;
+  white-space: nowrap;
+}
+.visor {
+  width: 3.6cqw;
+  height: 2.26cqw;
+  border-radius: 3cqw;
+  background: #021327;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.63cqw;
+  border: 0.19cqw solid #fff1d0;
+  box-shadow:
+    -0.31cqw 0 #ff9b24,
+    0.31cqw 0 #ff9b24;
+}
+.visor i {
+  height: 1.04cqw;
+  width: 0.42cqw;
+  border-radius: 1cqw;
+  background: #4cffff;
+  box-shadow: 0 0 0.48cqw #12eaff;
+}
+#count {
+  border-radius: 1.3em;
+  background: #19436a;
+  color: #78ffff;
+  min-width: 1.47em;
+  text-align: center;
+  padding: 0.1em 0.28em;
+}
+#memory[data-lit="true"] {
+  border-color: #82faff;
+  box-shadow:
+    0 0.4cqw 0.6cqw #0006,
+    0 0 1cqw #00faff;
+}
+#memory[data-lit="true"] .visor i {
+  height: 0.58cqw;
+  width: 0.76cqw;
+  border: 0.2cqw solid #4cffff;
+  border-bottom: 0;
+  background: none;
+  border-radius: 1em 1em 0 0;
+  box-shadow: none;
+}
+#memory[data-lit="true"] #count {
+  background: #5ffaff;
+  color: #071c36;
+  text-shadow: none;
+}
+#memory[data-guess="true"] .visor i {
+  background: #ffc56b;
+  box-shadow: 0 0 0.5em #fa3;
+}
+#memory[data-guess="true"] .visor i:last-child {
+  height: 0.54cqw;
+}
+#modal.openLab {
+  width: 89cqw;
+  display: grid;
+  grid-template-columns: 1.52fr 1fr;
+  gap: 2.3cqw;
+  align-items: center;
+  padding: 2.3cqw;
+  background: linear-gradient(120deg, #ffdfab, #fff6df 66%, #ffe4bf);
+}
+#lab {
+  color: #f8f4de;
+  background: linear-gradient(145deg, #0f3651, #031931);
+  border-radius: 1.5cqw;
+  border: 0.21cqw solid #c3905e;
+  box-shadow:
+    0 0.26cqw 0.28cqw #54230052,
+    inset 0 0.18cqw 0.26cqw #86d1ed5c;
+  padding: 1.3cqw;
+}
+#map {
+  display: block;
+  position: static;
+  width: 100%;
+  height: auto;
+}
+.labtop,
+.player,
+#legend,
+#samples {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+.labtop {
+  justify-content: space-between;
+  margin: 0 0.6em 0.55em;
+  font-size: 1.1em;
+}
+#time {
+  color: #95dce3;
+  font-variant-numeric: tabular-nums;
+}
+.player {
+  margin: 1em 0 0;
+}
+#watch,
+#samples button {
+  font-size: 0.9em;
+  padding: 0.4em 0.82em;
+  background: #174561;
+  color: #ecfff9;
+  border-radius: 1.5em;
+  box-shadow: inset 0 0 0 1px #6dd3ff60;
+}
+#watch {
+  min-width: 6.1em;
+}
+#scrub {
+  flex: 1;
+  accent-color: #4ce4f8;
+  cursor: pointer;
+  margin: 0;
+  min-width: 0;
+}
+#legend {
+  justify-content: center;
+  font-size: 0.86em;
+  flex-wrap: wrap;
+  gap: 0.37em 1em;
+  margin-top: 0.7em;
+}
+#legend span:before {
+  content: "";
+  display: inline-block;
+  width: 1.3em;
+  vertical-align: middle;
+  border-top: 0.22em solid #55edff;
+  margin-right: 0.35em;
+  border-radius: 1px;
+}
+#legend span.old:before {
+  border-top: 0.22em dashed #ff9c65;
+}
+#legend span.miss:before {
+  border-color: #ff986a;
+}
+#legend span.gold:before {
+  width: 0.72em;
+  height: 0.72em;
+  border: 0;
+  border-radius: 100%;
+  background: #ffbd28;
+}
+#samples:not(:empty) {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4em;
+  border-top: 1px solid #8eebff33;
+  padding-top: 0.84em;
+  margin-top: 0.85em;
+}
+#samples button[aria-pressed="true"] {
+  background: #65faff;
+  color: #081e3b;
+}
+#modal.openLab #text {
+  text-align: left;
+}
+#modal.openLab #buttons {
+  justify-content: flex-start;
+}
+#modal.openLab #buttons button:not(.main) {
+  font-size: 0.9em;
+}
+#modal.openLab #kicker {
+  color: #784219;
+  font-size: 0.83em;
+}
+#modal.openLab #copy {
+  font-weight: 580;
+  line-height: 1.46;
+}
+#modal.openLab h1 {
+  line-height: 1.04;
+}
+#modal.openLab #copy .stat {
+  font-family: Outfit, system-ui;
+  font-weight: 800;
+  display: block;
+  font-size: 0.95em;
+  color: #093d59;
+  margin-top: 1em;
+  padding: 0.55em 0.8em;
+  border-radius: 0.8em;
+  background: #f5d9a9;
+}
+@media (min-aspect-ratio: 4/5) and (max-width: 900px) {
+  #modal.openLab {
+    font-size: 1.65cqw;
+    width: 96cqw;
+    padding: 1.65cqw;
+    gap: 1.8cqw;
+  }
+  #modal.openLab h1 {
+    font-size: 1.75em;
+  }
+}
+@media (max-aspect-ratio: 4/5) {
+  #memory {
+    top: 162.9cqw;
+    left: 49%;
+    font-size: 4.25cqw;
+    height: 12cqw;
+    gap: 1.9cqw;
+    padding: 0 3.6cqw;
+  }
+  .visor {
+    width: 8cqw;
+    height: 5.3cqw;
+    border-width: 0.49cqw;
+    gap: 1.45cqw;
+  }
+  .visor i {
+    width: 1cqw;
+    height: 2.2cqw;
+  }
+  #memory[data-lit="true"] .visor i {
+    height: 1.5cqw;
+    width: 1.6cqw;
+    border-width: 0.48cqw;
+  }
+  #tips {
+    bottom: 18cqw;
+  }
+  .cream {
+    font-size: 3.48cqw;
+    padding: 1.2cqw 3cqw;
+  }
+  #modal.openLab {
+    width: 94%;
+    grid-template-columns: 1fr;
+    font-size: clamp(13px, 3.68cqw, 19px);
+    padding: 3cqw;
+    gap: 3.5cqw;
+    border-radius: 5cqw;
+  }
+  #lab {
+    border-radius: 3.5cqw;
+    padding: 2.5cqw;
+  }
+  #modal.openLab #text {
+    padding: 0 1cqw 1.3cqw;
+  }
+  #modal.openLab h1 {
+    font-size: 1.67em;
+  }
+  #modal.openLab #copy {
+    margin: 0.5em 0 0.8em;
+  }
+  #modal.openLab #copy .stat {
+    margin-top: 0.5em;
+  }
+  #modal.openLab #buttons {
+    justify-content: center;
+  }
+  .player {
+    margin-top: 0.5em;
+  }
+  #watch,
+  #samples button {
+    padding: 0.54em 0.93em;
+  }
+}
