@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-30T02:40:49Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Deploy open-source AI gateway for coding agents",
+          "what_happened": "Developers open-sourced Ixway, an Elixir-based AI gateway designed for visibility, governance, and cost control across teams.",
+          "why_it_matters": "Watch for adoption of alternative gateway backends built to utilize idle local compute alongside commercial APIs.",
+          "source_name": "Show HN",
+          "lab_prompt": "Configure an open-source AI gateway in Elixir to route agent traffic and control local hardware costs by",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=51108296",
+          "published_at": "2026-12-29T19:07:27Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Deploy open source firewalls for AI agents",
+          "what_happened": "A developer shared AegisAgent, an open-source firewall designed for AI agents featuring a loop breaker under five milliseconds.",
+          "why_it_matters": "Developers can watch for infinite loops and unexpected actions in autonomous agent workflows.",
+          "source_name": "Show HN",
+          "lab_prompt": "Implement a firewall check that interrupts agent loops exceeding a threshold of",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=51109812",
+          "published_at": "2026-12-29T20:54:42Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Run native Rust Windows AI agents",
+          "what_happened": "A developer published Ru-skydive, a native Rust Windows AI agent supporting a model Context Protocol server and achieving an 84.5 percent Windows Agent Arena score.",
+          "why_it_matters": "Windows developers gain a memory-efficient native option for desktop automation tasks.",
+          "source_name": "Show HN",
+          "lab_prompt": "Initialize a native Rust Windows agent that connects to a model context",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=51113290",
+          "published_at": "2026-12-30T02:05:40Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Connect AI agents to Figma designs",
+          "what_happened": "A developer released OpenFigma MCP, enabling any AI agent to read and edit user Figma design files.",
+          "why_it_matters": "Design workflows become accessible to local coding assistants through standard context protocols.",
+          "source_name": "Show HN",
+          "lab_prompt": "Write a model context protocol handler that allows an AI agent to read",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 73,
+          "source_url": "https://news.ycombinator.com/item?id=51112264",
+          "published_at": "2026-12-30T00:04:17Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Self-hosted archive for all your AI chats, instantly searchable",
+          "what_happened": "Reported by Show HN: Self-hosted archive for all your AI chats, instantly searchable.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Show HN",
+          "lab_prompt": "As teams respond to Self-hosted archive for all your AI chats, instantly searchable, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 67,
+          "source_url": "https://news.ycombinator.com/item?id=51108949",
+          "published_at": "2026-12-29T19:53:18Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-30T01:51:50Z",
       "stories": [
         {
@@ -23,6 +93,14 @@
           "why_it_matters": "Watch for adoption of alternative gateway backends built to utilize idle local compute alongside commercial APIs.",
           "source_name": "Show HN",
           "lab_prompt": "Configure an open-source AI gateway in Elixir to route agent traffic and control local hardware costs by",
+          "media": {
+            "page": "https://github.com/Ixway-Labs/ixway",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/Ixway-Labs/ixway/HEAD/docs/site/images/session-replay-multi-agent-light.webp"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 72,
@@ -62,6 +140,23 @@
           "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
           "source_name": "Show HN",
           "lab_prompt": "As teams respond to Didakt – Search papers and read PDFs in your terminal, developers watch",
+          "media": {
+            "page": "https://github.com/hexaquarks/didakt",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/hexaquarks/didakt/HEAD/docs/assets/didakt-demo.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/hexaquarks/didakt/HEAD/docs/assets/providers/openalex.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/hexaquarks/didakt/HEAD/docs/assets/providers/arxiv.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/hexaquarks/didakt/HEAD/docs/assets/providers/doaj.png"
+              }
+            ]
+          },
           "category": "AI Industry",
           "accent": "amber",
           "impact_score": 66,
@@ -10684,76 +10779,6 @@
           "impact_score": 67,
           "source_url": "https://news.ycombinator.com/item?id=51015784",
           "published_at": "2026-12-22T23:34:54Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-23T10:37:42Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: Scam Shield – a Chrome scam detector running on built-in Gemini Nano",
-          "what_happened": "Hey all!",
-          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
-          "source_name": "Show HN",
-          "lab_prompt": "When a language model handles a Chrome scam detector running on built-in Gemini Nano, the next token depends on",
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=51014305",
-          "published_at": "2026-12-22T21:50:47Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Feed full dependency diffs to coding agents",
-          "what_happened": "A developer released Truediff, a tool that provides coding agents with the complete package diff of a dependency update instead of a single-line version bump.",
-          "why_it_matters": "Changes how developers audit dependency upgrades by letting agents analyze thousands of hidden lines for breaking changes.",
-          "source_name": "Show HN",
-          "lab_prompt": "Configure a coding agent to parse the full recursive diff of a dependency update and flag potential breaking changes or",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 75,
-          "source_url": "https://news.ycombinator.com/item?id=51014124",
-          "published_at": "2026-12-22T21:40:07Z"
-        },
-        {
-          "rank": 3,
-          "headline": "tufazip: Learning to Compress a Billion Bytes of Wikipedia",
-          "what_happened": "Comments.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "As teams respond to tufazip: Learning to Compress a Billion Bytes of Wikipedia, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://tufalabs.ai/research/tufazip/",
-          "published_at": "2026-12-22T22:25:31Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Proofs and Prompts",
-          "what_happened": "Comments.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "As teams respond to proofs and Prompts, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://proofsandprompts.com/",
-          "published_at": "2026-12-22T16:44:21Z"
-        },
-        {
-          "rank": 5,
-          "headline": "AI in programming languages theory: a position paper",
-          "what_happened": "Comments.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "As teams respond to AI in programming languages theory: a position paper, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://www.irif.fr/~scherer/ai/position-paper/ai-position-paper.pdf",
-          "published_at": "2026-12-22T10:59:44Z"
         }
       ]
     }
