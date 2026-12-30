@@ -89,8 +89,8 @@ DIRECTORIES = [
     ("Daily AI briefing", "/briefing/", "News", "news today what changed updates morning report"),
     ("Briefing archive", "/briefing/archive/", "News", "news editions past stories"),
     ("24h Builder Pulse", "/pulse/", "News", "builder pulse live feed papers releases open weights"),
-    ("Frontier Models Daily", "/#frontier-models", "News", "latest models new releases openai anthropic google gemini claude grok meta mistral"),
-    ("3-Mode Hype Tuner & 5-Dial RSI Deck", "/#rsi-telemetry", "News", "singularity rsi telemetry empirical dials hype vs reality tuner"),
+    ("Frontier Models Daily", "/briefing/#frontier-models", "News", "latest models new releases openai anthropic google gemini claude grok meta mistral"),
+    ("3-Mode Hype Tuner & 5-Dial RSI Deck", "/briefing/#rsi-telemetry", "News", "singularity rsi telemetry empirical dials hype vs reality tuner"),
     ("60s AI Cinema Reel Studio", "/briefing/#cinemaReel", "News", "cinema reel video social clip export"),
     ("Billy Loops AI Universe", "/showcase/", "Explore", "showcase interactive learning map guided tracks games labs"),
     ("Context Window & Memory Palace Lab", "/context-lab/", "Lab", "long chat context window rot needle haystack memory compaction tokens"),
@@ -276,6 +276,7 @@ def guide_page():
     <a href="/games/">All games</a>
     <a href="/passport/#family-adventures">Family adventures</a>
   </footer>
+  <script type="module" src="/assets/mobile-bottom-nav.js?v=1"></script>
 </body>
 </html>
 '''
