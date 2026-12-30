@@ -168,6 +168,7 @@ if (document.body?.classList.contains('df-home')) {
   enhanceCarousel(document.querySelector('#df-more .df-picks'), 'More ways to play');
   enhanceCarousel(document.querySelector('#featured-game .week-picks'), 'Weekly featured picks');
   enhanceCarousel(document.querySelector('#featured-game .games-grid'), 'Featured interactive games');
+  enhanceCarousel(document.querySelector('#selector-dock .el-news-grid'), 'Today’s daily news');
   enhanceCarousel(document.getElementById('frontierGrid'), 'Frontier AI models');
   enhanceCarousel(document.getElementById('rsiGrid'), 'Singularity & RSI dials');
   enhanceCarousel(document.getElementById('df-3d-track'), '3D AI Originals');
@@ -175,15 +176,42 @@ if (document.body?.classList.contains('df-home')) {
   enhanceCarousel(document.getElementById('playbooksGrid'), 'Visual playbooks');
   enhanceCarousel(document.getElementById('gallery'), 'Quick interactive labs');
 
-  // 3. Mobile progressive disclosures for already-covered secondary blocks (desktop stays fully open)
+  // 3. Mobile Hub Jump Cards & progressive disclosures (desktop stays fully expanded)
   const disclosures = [];
 
-  function addMobileDisclosure({ anchor, targets, buttonLabel, expandedLabel, linkHref, linkLabel, id }) {
+  function addMobileDisclosure({ anchor, targets, title, subtitle, buttonLabel, expandedLabel, linkHref, linkLabel, id }) {
     const validTargets = targets.filter(Boolean);
     if (!anchor || !validTargets.length) return;
 
     const bar = document.createElement('div');
     bar.className = 'df-mobile-disclosure';
+
+    if (title) {
+      const copy = document.createElement('div');
+      copy.className = 'df-disclosure-copy';
+      const strong = document.createElement('span');
+      strong.className = 'df-disclosure-title';
+      strong.textContent = title;
+      copy.appendChild(strong);
+      if (subtitle) {
+        const sub = document.createElement('span');
+        sub.className = 'df-disclosure-sub';
+        sub.textContent = subtitle;
+        copy.appendChild(sub);
+      }
+      bar.appendChild(copy);
+    }
+
+    const actions = document.createElement('div');
+    actions.className = 'df-disclosure-actions';
+
+    if (linkHref && linkLabel) {
+      const link = document.createElement('a');
+      link.className = 'df-disclosure-link';
+      link.href = linkHref;
+      link.textContent = linkLabel;
+      actions.appendChild(link);
+    }
 
     const btn = document.createElement('button');
     btn.type = 'button';
@@ -194,16 +222,9 @@ if (document.body?.classList.contains('df-home')) {
       btn.setAttribute('aria-controls', validTargets[0].id);
     }
     btn.textContent = buttonLabel;
-    bar.appendChild(btn);
+    actions.appendChild(btn);
 
-    if (linkHref && linkLabel) {
-      const link = document.createElement('a');
-      link.className = 'df-disclosure-link';
-      link.href = linkHref;
-      link.textContent = linkLabel;
-      bar.appendChild(link);
-    }
-
+    bar.appendChild(actions);
     anchor.parentNode.insertBefore(bar, anchor);
 
     function setOpen(open) {
@@ -220,75 +241,119 @@ if (document.body?.classList.contains('df-home')) {
     disclosures.push({ targets: validTargets, setOpen });
   }
 
-  // 3a. 21-link directory (replaced by #df-hubs on mobile)
+  // 3a. Featured Challenges + Rooftop Pizza 3D + Creator Studio (full catalog on /games/)
+  const featuredGame = document.getElementById('featured-game');
+  if (featuredGame) {
+    addMobileDisclosure({
+      anchor: featuredGame,
+      targets: [
+        featuredGame,
+        document.getElementById('roof-feature'),
+        document.getElementById('creator-studio'),
+      ],
+      title: '🎯 Featured Challenges & Creator Studio',
+      subtitle: 'AI News Lab, Rooftop Pizza 3D, Loophole Bot & Fix the Prompt',
+      buttonLabel: 'Preview ▾',
+      expandedLabel: 'Hide ▴',
+      linkHref: '/games/',
+      linkLabel: 'All games →',
+      id: 'featured-game',
+    });
+  }
+
+  // 3b. 21-link directory (replaced by #df-hubs on mobile)
   const topicLinks = document.querySelector('nav.topic-links');
   if (topicLinks) {
     addMobileDisclosure({
       anchor: topicLinks,
       targets: [topicLinks],
-      buttonLabel: 'Browse all 21 quick links ▾',
-      expandedLabel: 'Hide 21 quick links ▴',
+      title: '🧭 All 21 Quick Topics',
+      subtitle: 'Direct links to games, labs & family studios',
+      buttonLabel: 'Show links ▾',
+      expandedLabel: 'Hide ▴',
       linkHref: '/showcase/',
       linkLabel: 'AI Universe →',
       id: 'df-topic-links',
     });
   }
 
-  // 3b. Classic AI Games & Quick Labs inside #labs (covered on /games/ and /labs/)
-  const libHead = document.querySelector('#labs .echo-library-head');
-  if (libHead) {
-    const labTail = [];
-    let node = libHead;
-    while (node) {
-      if (node.id !== 'handScene') labTail.push(node);
-      node = node.nextElementSibling;
-    }
+  // 3c. Frontier Models Daily (now hosted natively on /briefing/#frontier-models)
+  const frontierSection = document.getElementById('frontier-models');
+  if (frontierSection) {
     addMobileDisclosure({
-      anchor: libHead,
-      targets: labTail,
-      buttonLabel: 'Classic Games & Quick Labs (12) ▾',
-      expandedLabel: 'Hide Classic Games & Labs ▴',
+      anchor: frontierSection,
+      targets: [frontierSection],
+      title: '🤖 Frontier AI Models (6 Labs)',
+      subtitle: 'OpenAI, Anthropic, Google, xAI, Meta & Open Weights',
+      buttonLabel: 'Preview ▾',
+      expandedLabel: 'Hide ▴',
+      linkHref: '/briefing/#frontier-models',
+      linkLabel: 'Open tracker →',
+      id: 'frontier-models',
+    });
+  }
+
+  // 3d. Singularity & RSI Telemetry (now hosted natively on /briefing/#rsi-telemetry)
+  const rsiSection = document.getElementById('rsi-telemetry');
+  if (rsiSection) {
+    addMobileDisclosure({
+      anchor: rsiSection,
+      targets: [rsiSection],
+      title: '📊 Singularity & RSI Telemetry',
+      subtitle: '5 empirical capability, cost & safety dials',
+      buttonLabel: 'Preview ▾',
+      expandedLabel: 'Hide ▴',
+      linkHref: '/briefing/#rsi-telemetry',
+      linkLabel: 'Open dials →',
+      id: 'rsi-telemetry',
+    });
+  }
+
+  // 3e. Billy Loops 3D Arcade & Classic Games (full catalog on /games/ & /labs/)
+  const labsSection = document.getElementById('labs');
+  if (labsSection) {
+    addMobileDisclosure({
+      anchor: labsSection,
+      targets: [labsSection],
+      title: '🕹️ 3D Arcade & 12 Classic Missions',
+      subtitle: '9 3D originals, Echo Tide missions & quick labs',
+      buttonLabel: 'Preview ▾',
+      expandedLabel: 'Hide ▴',
       linkHref: '/games/',
-      linkLabel: 'All games →',
-      id: 'df-classic-labs',
+      linkLabel: 'Open Arcade →',
+      id: 'labs',
     });
   }
 
-  // 3c. 8 repeated standalone Lab promo banners inside #playbooks (all 8 live on /showcase/ & /games/)
-  const labBannerIds = [
-    'glassbox-agent-lab',
-    'prompt-xray-rag-lab',
-    'multimodal-vision-audio-lab',
-    'ai-safety-red-team-gauntlet',
-    'gpu-quantization-compute-lab',
-    'ai-prompt-telephone-party',
-    'lora-rank-studio-lab',
-    'ai-universe-showcase-hub',
-  ];
-  const labBanners = labBannerIds.map((id) => document.getElementById(id)).filter(Boolean);
-  if (labBanners.length) {
+  // 3f. Visual Playbooks & 8 Standalone Labs (migrated to /parents/#playbooks & /labs/)
+  const playbooksSection = document.getElementById('playbooks');
+  if (playbooksSection) {
     addMobileDisclosure({
-      anchor: labBanners[0],
-      targets: labBanners,
-      buttonLabel: `Show ${labBanners.length} More Interactive Labs ▾`,
-      expandedLabel: `Hide ${labBanners.length} Interactive Labs ▴`,
-      linkHref: '/showcase/',
-      linkLabel: 'Open AI Universe →',
-      id: 'df-playbook-labs',
+      anchor: playbooksSection,
+      targets: [playbooksSection],
+      title: '🛡️ 3-Min Playbooks & Safety Stack',
+      subtitle: 'Fridge-to-Dinner, Bedtime Stories & Family Scam Shield',
+      buttonLabel: 'Preview ▾',
+      expandedLabel: 'Hide ▴',
+      linkHref: '/parents/#playbooks',
+      linkLabel: 'Open Playbooks →',
+      id: 'playbooks',
     });
   }
 
-  // 3d. Inline 24h AI Pulse digest (dedicated /pulse/ page exists)
-  const pulseSection = document.getElementById('pulse');
-  if (pulseSection) {
+  // 3g. 24h AI Pulse inline digest (dedicated /pulse/ page exists)
+  const pulseWrap = document.querySelector('.el-pulse-details');
+  if (pulseWrap) {
     addMobileDisclosure({
-      anchor: pulseSection,
-      targets: [pulseSection],
-      buttonLabel: 'Expand 24h AI Pulse Digest ▾',
-      expandedLabel: 'Hide 24h AI Pulse Digest ▴',
-      linkHref: '/briefing/',
-      linkLabel: 'Open Briefing →',
-      id: 'pulse',
+      anchor: pulseWrap,
+      targets: [pulseWrap],
+      title: '⚡ 24h AI Pulse Digest',
+      subtitle: 'Latest builder stories, demos & daily archive',
+      buttonLabel: 'Preview ▾',
+      expandedLabel: 'Hide ▴',
+      linkHref: '/pulse/',
+      linkLabel: 'Open Pulse →',
+      id: 'df-pulse-wrap',
     });
   }
 

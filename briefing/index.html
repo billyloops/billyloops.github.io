@@ -24,10 +24,11 @@
   <script type="module" src="/assets/learn.js?v=depth1"></script>
   <script type="module" src="/assets/cinema-reel.js?v=1"></script>
   <script type="module" src="/assets/page-view.js?v=1"></script>
+  <script type="module" src="/assets/briefing-trackers.js?v=1"></script>
   <style>
     #story:not([hidden]) + #briefing-preview { display: none; }
   </style>
-  <link rel="stylesheet" href="/assets/daily-first.css?v=2">
+  <link rel="stylesheet" href="/assets/daily-first.css?v=3">
 </head>
 <body class="learn el-rebrand df-news" data-game="">
   <header>
@@ -180,6 +181,64 @@
         <p id="reelStatus" class="cr-status" role="status" aria-live="polite">Synced to your active Hype Filter &amp; Depth Lens.</p>
       </div>
     </section>
+
+    <!-- FRONTIER MODELS DAILY (BIG 6 AI LABS) -->
+    <section id="frontier-models" tabindex="-1" class="el-card el-frontier" style="margin-top: 24px" aria-labelledby="frontierHeading">
+      <div class="el-section-head">
+        <div>
+          <div class="el-fm-eyebrow-row">
+            <span class="el-card-eyebrow cyan">Frontier Models Daily</span>
+            <span id="frontierUpdatedBadge" class="el-fm-updated">Updated daily</span>
+          </div>
+          <h2 id="frontierHeading" class="el-section-title" style="margin-top: 4px">
+            Latest News on Every Frontier AI Model
+          </h2>
+          <p class="el-section-sub">
+            Daily plain-English updates from OpenAI, Anthropic, Google, xAI, Meta, and the open-weights frontier.
+          </p>
+        </div>
+        <div class="el-fm-controls" role="group" aria-label="Filter frontier models">
+          <button type="button" class="el-btn el-btn-cyan fm-filter-btn" data-filter="all" aria-pressed="true">All 6</button>
+          <button type="button" class="el-btn fm-filter-btn" data-filter="closed" aria-pressed="false">Frontier Labs</button>
+          <button type="button" class="el-btn fm-filter-btn" data-filter="open" aria-pressed="false">Open Weights</button>
+        </div>
+      </div>
+      <details class="el-card" style="padding: 12px 14px; margin-bottom: 14px">
+        <summary style="cursor: pointer; font-weight: 700; color: #78f6d5">Read today's Frontier Models audio script</summary>
+        <audio id="frontierLoopAudio" controls hidden preload="none" style="width: 100%; margin-top: 10px" aria-label="Frontier Models daily audio roundup"></audio>
+        <p id="frontierTranscriptText" style="margin: 10px 0 0; font-size: .92rem; line-height: 1.5; color: #cbd5e1">Loading today's Frontier Models roundup script…</p>
+      </details>
+      <div id="frontierGrid" class="el-fm-grid" aria-live="polite">
+        <p class="el-fm-loading">Loading today's frontier model updates…</p>
+      </div>
+    </section>
+
+    <!-- EMPIRICAL SINGULARITY & RSI TELEMETRY (5 DIALS) -->
+    <section id="rsi-telemetry" tabindex="-1" class="el-card el-rsi-section" style="margin-top: 24px" aria-labelledby="rsiHeading">
+      <div class="el-section-head">
+        <div>
+          <span class="el-card-eyebrow cyan">Empirical Capability &amp; RSI Status</span>
+          <h2 id="rsiHeading" class="el-section-title" style="margin-top: 4px">
+            <span>Singularity &amp; RSI Telemetry</span>
+            <span id="rsiUpdatedBadge" class="el-progress-badge">5 Primary Dials</span>
+          </h2>
+          <p class="el-section-sub">
+            Zero sci-fi guesswork—five measurable benchmarks tracking autonomous task horizons, AI-assisted R&amp;D, fluid reasoning, cost collapse, and safety locks.
+          </p>
+        </div>
+      </div>
+      <div class="el-rsi-phase-banner">
+        <div>
+          <strong style="color: #67e8f9">Current Regime: </strong>
+          <span id="rsiPhaseBadge" class="font-mono-tech">Assisted Acceleration (Pre-Autonomous RSI)</span>
+        </div>
+        <span id="rsiPhaseSummary">AI agents handle multi-hour tasks and speed up coding, while human engineers still steer core breakthroughs.</span>
+      </div>
+      <div id="rsiGrid" class="el-rsi-grid" aria-live="polite">
+        <p class="el-fm-loading">Loading verified RSI &amp; capability benchmarks…</p>
+      </div>
+    </section>
+
     <p><a href="/briefing/archive/">Browse past AI briefings and replay their challenges →</a></p>
     <p role="status" id="notice"></p>
   </main>

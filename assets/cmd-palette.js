@@ -51,8 +51,8 @@ export function initPalette({playEffect,openStats,visibility,openLab,openArchive
     ? [
         {group:'Explore',label:"Jump to Today's 60-Second Challenge",tone:'signal',mark:'⚡',href:'/#daily-challenge'},
         {group:'Explore',label:"Jump to Today's Loop Dock · Daily News & Jargon",tone:'signal',mark:'◈',href:'/#selector-dock'},
-        {group:'Explore',label:'Jump to Frontier Models Daily · Big 6 AI Labs',tone:'llm',mark:'◉',href:'/#frontier-models'},
-        {group:'Explore',label:'Jump to Singularity & RSI Telemetry · 5 Empirical Dials',tone:'signal',mark:'◎',href:'/#rsi-telemetry'},
+        {group:'Explore',label:'Jump to Frontier Models Daily · Big 6 AI Labs',tone:'llm',mark:'◉',href:'/briefing/#frontier-models'},
+        {group:'Explore',label:'Jump to Singularity & RSI Telemetry · 5 Empirical Dials',tone:'signal',mark:'◎',href:'/briefing/#rsi-telemetry'},
         {group:'Explore',label:'AI News Lab · AI Agent Gone Rogue, The $20 AI Challenge, The Deepfake Detective',tone:'signal',mark:'◉',href:'/ai-news-lab/'},
         {group:'Explore',label:'Play Wingman AI · 3D drone racing',tone:'swarm',mark:'★',href:'/games/wingman/'},
         {group:'Explore',label:'Play Alignment Protocol 3D · 3D physics reward hacking',tone:'evolve',mark:'★',href:'/games/alignment-protocol/'},
