@@ -226,8 +226,42 @@ progress.vl-prog::-moz-progress-bar { background: var(--progress-bar-fill); bord
   font-size: 0.82rem; line-height: 1.48;
   background: rgba(15, 23, 42, 0.92); border: 1px solid rgba(56, 189, 248, 0.3);
 }
-.vl-verdict-box.is-correct { border-color: var(--vl-emerald); background: rgba(16, 185, 129, 0.14); }
-.vl-verdict-box.is-wrong { border-color: var(--vl-crimson); background: rgba(244, 63, 94, 0.14); }
+.vl-verdict-box.is-correct, .vl-verdict-box.is-good { border-color: var(--vl-emerald); background: rgba(16, 185, 129, 0.14); }
+.vl-verdict-box.is-wrong, .vl-verdict-box.is-bad { border-color: var(--vl-crimson); background: rgba(244, 63, 94, 0.14); }
+
+/* Blind Voice Speed vs. Accuracy Replay (Item 15) */
+.vl-timing-chart {
+  padding: 12px; border-radius: 12px;
+  background: #040916; border: 1px solid rgba(56, 189, 248, 0.24);
+  display: grid; gap: 7px;
+}
+.vl-timing-axis-label { font-size: 0.74rem; font-weight: 700; color: #93c5fd; }
+.vl-trow { display: grid; grid-template-columns: minmax(84px, 122px) minmax(0, 1fr) 56px; gap: 8px; align-items: center; }
+.vl-tlabel { font-size: 0.78rem; font-weight: 700; color: #e2e8f0; }
+.vl-ttrack { height: 11px; border-radius: 999px; background: #17253e; overflow: hidden; }
+.vl-tfill { height: 100%; border-radius: 999px; transition: width 0.22s ease-out; }
+.vl-tfill.is-fast { background: #38bdf8; }
+.vl-tfill.is-steady { background: #a78bfa; }
+.vl-tfill.is-warn { background: #fbbf24; }
+.vl-tfill.is-good { background: #34f5c5; }
+.vl-tval { text-align: right; font-size: 0.78rem; font-weight: 800; color: #f8fafc; font-family: ui-monospace, Consolas, monospace; }
+.vl-timing-status { font-size: 0.78rem; color: #93c5fd; align-self: center; }
+.vl-timing-replies { display: grid; gap: 8px; margin-top: 12px; }
+.vl-timing-reply {
+  padding: 10px 12px; border-radius: 11px;
+  background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(148, 163, 184, 0.2);
+  display: grid; gap: 4px;
+}
+.vl-timing-reply strong { font-size: 0.8rem; color: var(--vl-cyan); }
+.vl-timing-reply p { margin: 0; font-size: 0.82rem; color: #f8fafc; }
+.vl-timing-outcome { font-size: 0.75rem; color: #cbd5e1; }
+.vl-timing-meta { margin-top: 14px; display: grid; gap: 6px; }
+.vl-timing-meta h3 { margin: 0; font-size: 0.88rem; color: var(--vl-cyan); }
+.vl-timing-meta p { margin: 0; font-size: 0.78rem; color: #cbd5e1; line-height: 1.45; }
+.vl-timing-meta a { color: #7dd3fc; }
+@media (prefers-reduced-motion: reduce) {
+  .vl-tfill { transition: none; }
+}
 
 /* Safe-Word Form & Preview Card */
 .vl-field { display: grid; gap: 4px; margin-bottom: 10px; }

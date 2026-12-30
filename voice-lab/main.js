@@ -5,9 +5,11 @@ import {
   CLONING_STAGES,
   FORENSICS_CASES,
   SAFE_WORD_PRESETS,
+  VOICE_TIMING_COMPARISON,
   simulateVoiceCloneMetrics,
   getForensicsCase,
   evaluateForensicsVerdict,
+  evaluateBlindTimingVote,
   scoreForensicsSession,
   buildSafeWordProtocol,
   explainVoiceByDepth,
@@ -19,7 +21,7 @@ const DEPTH_KEY = 'billyloops.depth_lens.v1';
 const $ = (id) => document.getElementById(id);
 
 const params = new URLSearchParams(window.location.search);
-let currentMode = ['clone', 'forensics', 'safeword'].includes(params.get('mode'))
+let currentMode = ['clone', 'forensics', 'safeword', 'timing'].includes(params.get('mode'))
   ? params.get('mode')
   : 'clone';
 
@@ -78,7 +80,7 @@ function selectMode(mode) {
     tab.setAttribute('aria-selected', String(active));
     tab.tabIndex = active ? 0 : -1;
   });
-  ['clone', 'forensics', 'safeword'].forEach((m) => {
+  ['clone', 'forensics', 'safeword', 'timing'].forEach((m) => {
     const panel = $(`panel-${m}`);
     if (!panel) return;
     if (m === mode) panel.removeAttribute('hidden');
@@ -88,6 +90,7 @@ function selectMode(mode) {
   if (mode === 'clone') renderCloneModule();
   if (mode === 'forensics') renderForensicsModule();
   if (mode === 'safeword') renderSafeWordPreview();
+  if (mode === 'timing') renderTimingModule();
 }
 
 function buildCloningStages() {
@@ -434,6 +437,125 @@ function exportSafeCardPng() {
   showToast('🛡️ Private Family Safe-Word Card PNG downloaded!');
 }
 
+let timingVoteChoice = null;
+let timingReplayTimers = [];
+
+function clearTimingTimers() {
+  for (const id of timingReplayTimers) clearTimeout(id);
+  timingReplayTimers = [];
+}
+
+function renderTimingModule() {
+  const cmp = VOICE_TIMING_COMPARISON;
+  if ($('timingTaskPrompt')) $('timingTaskPrompt').textContent = cmp.taskPrompt;
+  if ($('timingDateNote')) $('timingDateNote').textContent = cmp.publishedDate;
+  if ($('timingSettingsNote')) $('timingSettingsNote').textContent = cmp.settings;
+  if ($('timingMethodFlag')) $('timingMethodFlag').textContent = cmp.methodFlag;
+
+  const revealed = Boolean(timingVoteChoice);
+  if ($('timingRevealBadge')) {
+    $('timingRevealBadge').textContent = revealed ? '🔓 Revealed' : '🙈 Blind Test';
+    $('timingRevealBadge').className = 'vl-badge' + (revealed ? ' is-good' : '');
+  }
+  if ($('timingLabelA')) $('timingLabelA').textContent = revealed ? 'A · Speech-to-Speech' : 'System A';
+  if ($('timingLabelB')) $('timingLabelB').textContent = revealed ? 'B · Verify-First' : 'System B';
+
+  const replies = $('timingTranscripts');
+  if (replies) {
+    replies.replaceChildren(
+      ...cmp.systems.map((sys) => {
+        const box = document.createElement('div');
+        box.className = 'vl-timing-reply';
+        const strong = document.createElement('strong');
+        strong.textContent = revealed
+          ? `${sys.blindLabel} (${sys.revealedName}) — ${sys.ttfaMs} ms first audio · ${sys.rulesKept}/${sys.rulesTotal} rules`
+          : `${sys.blindLabel} — ${sys.ttfaMs} ms first audio · ${sys.rulesKept}/${sys.rulesTotal} rules`;
+        const q = document.createElement('p');
+        q.textContent = sys.spokenReply;
+        const tag = document.createElement('span');
+        tag.className = 'vl-timing-outcome';
+        tag.textContent = sys.outcomeTag;
+        box.append(strong, q, tag);
+        return box;
+      }),
+    );
+  }
+
+  const srcList = $('timingSourcesList');
+  if (srcList) {
+    srcList.replaceChildren(
+      ...cmp.systems.map((sys) => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = sys.sourceUrl;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.textContent = `${sys.blindLabel} source: ${sys.sourceLabel} ↗`;
+        li.append(a);
+        return li;
+      }),
+    );
+  }
+
+  const logList = $('timingPriorLog');
+  if (logList) {
+    logList.replaceChildren(
+      ...cmp.priorLog.map((entry) => {
+        const li = document.createElement('li');
+        li.textContent = `${entry.date}: ${entry.note}`;
+        return li;
+      }),
+    );
+  }
+}
+
+function replayBlindTiming() {
+  clearTimingTimers();
+  const status = $('timingReplayStatus');
+  const barA = $('timingBarA');
+  const barB = $('timingBarB');
+  if (!status || !barA || !barB) return;
+
+  const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) {
+    status.textContent = 'Still replay: System A begins at 0.32s (misses Room B); System B begins at 0.82s (all 3 rules correct).';
+    return;
+  }
+
+  barA.style.width = '4%';
+  barB.style.width = '4%';
+  status.textContent = '0.00s — Turn ended… listening for first audio byte…';
+
+  timingReplayTimers.push(setTimeout(() => {
+    barA.style.width = '39%';
+    status.textContent = '0.32s — System A starts speaking first (booked Room B by mistake!)';
+  }, 320));
+
+  timingReplayTimers.push(setTimeout(() => {
+    barB.style.width = '100%';
+    status.textContent = '0.82s — System B starts 0.50s later after checking all 3 rules (Room C + allergy note ✓)';
+  }, 820));
+}
+
+function handleTimingVote(choiceId) {
+  const res = evaluateBlindTimingVote(choiceId);
+  if (!res) return;
+  timingVoteChoice = choiceId;
+  renderTimingModule();
+  const box = $('timingRevealBox');
+  if (box) {
+    box.hidden = false;
+    box.className = 'vl-verdict-box ' + (res.preferred ? 'is-good' : 'is-bad');
+    box.replaceChildren();
+    const h = document.createElement('strong');
+    h.textContent = res.headline;
+    const p = document.createElement('p');
+    p.style.margin = '6px 0 0';
+    p.textContent = res.takeaway;
+    box.append(h, p);
+  }
+}
+
 function init() {
   buildCloningStages();
 
@@ -455,7 +577,7 @@ function init() {
     });
   });
 
-  ['clone', 'forensics', 'safeword'].forEach((m) => {
+  ['clone', 'forensics', 'safeword', 'timing'].forEach((m) => {
     $(`panel-${m}`)?.addEventListener('beforematch', () => selectMode(m));
   });
 
@@ -520,6 +642,11 @@ function init() {
     renderSafeWordPreview();
   });
   $('exportSafeCardBtn').addEventListener('click', exportSafeCardPng);
+
+  $('replayTimingBtn')?.addEventListener('click', replayBlindTiming);
+  document.querySelectorAll('[data-timing-vote]').forEach((btn) => {
+    btn.addEventListener('click', () => handleTimingVote(btn.dataset.timingVote));
+  });
 
   selectMode(currentMode);
 }
