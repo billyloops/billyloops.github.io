@@ -3,6 +3,18 @@ name: Billy Loops Podcast Pilot (Manual)
 on:
   workflow_dispatch:
     inputs:
+      kaia_voice:
+        description: 'Gemini TTS voice for Kaia (default: Sulafat — Warm)'
+        required: false
+        type: choice
+        default: 'Sulafat'
+        options:
+          - Sulafat
+          - Aoede
+          - Zephyr
+          - Callirrhoe
+          - Despina
+          - Leda
       write_rss:
         description: 'Also generate podcast.xml RSS 2.0 feed'
         required: false
@@ -45,9 +57,10 @@ jobs:
       - name: Generate Billy & Kaia pilot script and master studio MP3
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          KAIA_VOICE: ${{ github.event.inputs.kaia_voice || 'Sulafat' }}
           WRITE_RSS: ${{ github.event.inputs.write_rss || 'false' }}
         run: |
-          args=("--render-audio")
+          args=("--render-audio" "--kaia-voice" "$KAIA_VOICE")
           if [ "$WRITE_RSS" = "true" ]; then
             args+=("--write-rss")
           fi

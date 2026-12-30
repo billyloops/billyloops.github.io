@@ -107,7 +107,7 @@ class HypeTunerAndRSITests(unittest.TestCase):
         self.assertNotIn("secret-test-key", captured["url"])
         self.assertEqual(captured["headers"].get("x-goog-api-key"), "secret-test-key")
         speakers = captured["body"]["generation_config"]["speech_config"]["speakers"]
-        self.assertEqual(speakers, [{"speaker": "Billy", "voice": "Puck"}, {"speaker": "Kaia", "voice": "Kore"}])
+        self.assertEqual(speakers, [{"speaker": "Billy", "voice": "Puck"}, {"speaker": "Kaia", "voice": "Sulafat"}])
 
     def test_rsi_telemetry_validates_five_dials_and_skips_fresh_same_day(self):
         with tempfile.TemporaryDirectory() as tmp:

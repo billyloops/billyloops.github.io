@@ -77,15 +77,19 @@ class DailyPodcastTests(unittest.TestCase):
                 mp3_path,
                 api_key="",
                 now_utc=NOW,
-                bed_path=Path(tmp) / "missing_bed.mp3",
-                synthesize_chapter=lambda turns: _fake_wav(0.4),
+                bed_path=ROOT / "assets" / "ambient-loop.mp3",
+                synthesize_chapter=lambda turns: _fake_wav(0.5),
             )
             self.assertTrue(ok)
             self.assertTrue(mp3_path.is_file())
             self.assertGreater(mp3_path.stat().st_size, 512)
             self.assertTrue(ep["audio_ready"])
+            self.assertTrue(ep["chapter_stingers"])
+            self.assertEqual(ep["voices"], {"Billy": "Puck", "Kaia": "Sulafat"})
             self.assertEqual(ep["audio_updated_at"], "2026-12-30T15:45:00Z")
             self.assertFalse(ep["duration_estimated"])
+            # Chapter 2 starts after intro lead (2.0s) + ch1 (0.5s) + stinger (~2.2s)
+            self.assertGreaterEqual(ep["chapters"][1]["start_sec"], 4.0)
 
             rss = daily_podcast.render_podcast_rss({"episodes": [ep]})
             root = ET.fromstring(rss)

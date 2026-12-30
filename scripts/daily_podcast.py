@@ -62,9 +62,11 @@ GEMINI_TTS_MODELS = [
     "gemini-3.8-flash-lite-tts",
 ]
 BILLY_VOICE = "Puck"
-KAIA_VOICE = "Kore"
+KAIA_VOICE = os.environ.get("KAIA_VOICE", "").strip() or "Sulafat"
 WORDS_PER_MINUTE = 150.0
 CHAPTER_PAUSE_SEC = 0.45
+CHAPTER_STINGER_SEC = 2.2
+STINGER_OFFSETS_SEC = (12.0, 28.0, 44.0)
 INTRO_LEAD_SEC = 2.0
 OUTRO_TAIL_SEC = 2.8
 
@@ -685,70 +687,98 @@ def curate_podcast_script(
     }
 
     prompt = (
-        "You are the showrunner for the 'Billy Loops Daily AI Podcast' — a warm, witty, zero-hype 7-minute daily podcast "
-        "hosted by Billy (curious everyday dad & builder) and Kaia (calm, sharp, friendly technical receipt-checker).\n"
+        "You are the showrunner for the 'Billy Loops Daily AI Podcast' — a warm, punchy, witty 7–9 minute daily AI podcast "
+        "hosted by Billy (curious everyday dad & hands-on builder) and Kaia (warm, sharp, friendly zero-hype detective).\n"
         "Write EXACTLY 4 chapters with ids: lead_story, frontier_labs, pulse_and_rsi, action_and_safety.\n"
-        "Rules:\n"
-        "- Target 1,050 to 1,250 total spoken words across the 4 chapters (~6.5 to 8 minutes spoken).\n"
-        "- Each chapter must have 5 to 8 natural, alternating turns between Billy and Kaia with short per-turn style cues.\n"
+        "Pacing & Vibe Rules (CRITICAL):\n"
+        "- Target 1,200 to 1,400 total spoken words across all 4 chapters (~7.5 to 9 minutes spoken): "
+        "aim for ~320 words in Chapter 1, ~380 words in Chapter 2, ~330 words in Chapter 3, and ~230 words in Chapter 4.\n"
+        "- Write 8 to 10 snappy, alternating turns per chapter (2–4 punchy sentences per turn, never long monologues!).\n"
+        "- Make the banter genuinely warm, human, and fun: quick reactions ('Wait, hold on—', 'Okay, fair point!', 'Tell me the catch!'), "
+        "light everyday humor, and concrete real-life analogies (kitchen table, carpool, grocery list, laptop fan spinning up).\n"
+        "- Give each turn a vivid short `style` direction (e.g. 'warm chuckle, curious', 'playful and bright', 'friendly raised eyebrow', 'cozy morning banter').\n"
         "- Stick strictly to the verified facts in the JSON bundle below. Never invent benchmarks, dates, or quotes.\n"
         "- Plain English only. Zero hype buzzwords (never use revolutionary, game-changer, mind-blowing, unprecedented).\n"
         "- Never include URLs, email addresses, or @handles inside spoken lines.\n"
-        "- End chapter 4 with a warm sign-off pointing listeners to billyloops.com show notes and Play the News.\n\n"
+        "- End Chapter 4 with a warm sign-off pointing listeners to billyloops.com show notes and Play the News.\n\n"
         f"Verified Daily Bundle:\n{json.dumps(brief_bundle, ensure_ascii=False, indent=2)}"
     )
+
+    def _validate_candidate(raw_obj: object) -> dict | None:
+        if not isinstance(raw_obj, dict) or not isinstance(raw_obj.get("chapters"), list) or len(raw_obj["chapters"]) != 4:
+            return None
+        source_map = _collect_chapter_sources(daily, pulse, frontier, rsi)
+        validated_chapters = []
+        cursor = 0
+        for idx, spec in enumerate(CHAPTER_SPECS):
+            cid, default_title, accent = spec
+            cand = raw_obj["chapters"][idx] if idx < len(raw_obj["chapters"]) and isinstance(raw_obj["chapters"][idx], dict) else {}
+            turns_raw = cand.get("turns") if isinstance(cand.get("turns"), list) else []
+            clean_turns = []
+            for t in turns_raw[:14]:
+                if not isinstance(t, dict):
+                    continue
+                sp = clean_ws(t.get("speaker"))
+                txt = sanitize_spoken_line(t.get("text"))
+                sty = clean_ws(t.get("style") or "warm and conversational")[:100]
+                if sp in {"Billy", "Kaia"} and txt:
+                    clean_turns.append({"speaker": sp, "style": sty, "text": txt})
+            speakers_present = {t["speaker"] for t in clean_turns}
+            if len(clean_turns) < 4 or speakers_present != {"Billy", "Kaia"}:
+                return None
+            dur = estimate_chapter_seconds(clean_turns)
+            validated_chapters.append({
+                "id": cid,
+                "title": clean_ws(cand.get("title")) or default_title,
+                "accent": accent,
+                "summary": clean_ws(cand.get("summary")) or fallback["chapters"][idx]["summary"],
+                "start_sec": cursor,
+                "end_sec": cursor + dur,
+                "duration_sec": dur,
+                "word_count": sum(len(t["text"].split()) for t in clean_turns),
+                "sources": source_map.get(cid, []),
+                "turns": clean_turns,
+            })
+            cursor += dur
+        total_words = sum(c["word_count"] for c in validated_chapters)
+        return {
+            "title": sanitize_spoken_line(raw_obj.get("title") or fallback["title"])[:110],
+            "tagline": sanitize_spoken_line(raw_obj.get("tagline") or fallback["tagline"])[:220],
+            "chapters": validated_chapters,
+            "duration_sec": cursor,
+            "word_count": total_words,
+        }
 
     try:
         raw = ask(prompt, PODCAST_SCHEMA) if ask is not None else call_gemini_showrunner(api_key, prompt)
     except Exception:
         raw = None
 
-    if not isinstance(raw, dict) or not isinstance(raw.get("chapters"), list) or len(raw["chapters"]) != 4:
+    parsed = _validate_candidate(raw)
+    # If Gemini undershot the 7–9 minute length target (< 1,020 words), do 1 expansion pass.
+    if parsed and parsed["word_count"] < 1020 and ask is None and api_key:
+        expand_prompt = (
+            f"{prompt}\n\n"
+            f"IMPORTANT LENGTH ADJUSTMENT: Your previous draft was only {parsed['word_count']} words (~{parsed['duration_sec'] // 60} min). "
+            "Expand each of the 4 chapters with 2–3 extra snappy Billy & Kaia back-and-forth exchanges, concrete real-life analogies, "
+            "and practical listener takeaways so the total reaches 1,220–1,400 words (7.5–9 minutes spoken). Keep every fact strictly grounded."
+        )
+        try:
+            raw2 = call_gemini_showrunner(api_key, expand_prompt)
+            parsed2 = _validate_candidate(raw2)
+            if parsed2 and parsed2["word_count"] > parsed["word_count"]:
+                parsed = parsed2
+        except Exception:
+            pass
+
+    if not parsed or parsed["word_count"] < 850 or parsed["word_count"] > 2100:
         return fallback
 
-    source_map = _collect_chapter_sources(daily, pulse, frontier, rsi)
-    validated_chapters = []
-    cursor = 0
-    for idx, spec in enumerate(CHAPTER_SPECS):
-        cid, default_title, accent = spec
-        cand = raw["chapters"][idx] if idx < len(raw["chapters"]) and isinstance(raw["chapters"][idx], dict) else {}
-        turns_raw = cand.get("turns") if isinstance(cand.get("turns"), list) else []
-        clean_turns = []
-        for t in turns_raw[:12]:
-            if not isinstance(t, dict):
-                continue
-            sp = clean_ws(t.get("speaker"))
-            txt = sanitize_spoken_line(t.get("text"))
-            sty = clean_ws(t.get("style") or "warm and conversational")[:100]
-            if sp in {"Billy", "Kaia"} and txt:
-                clean_turns.append({"speaker": sp, "style": sty, "text": txt})
-        speakers_present = {t["speaker"] for t in clean_turns}
-        if len(clean_turns) < 3 or speakers_present != {"Billy", "Kaia"}:
-            return fallback
-        dur = estimate_chapter_seconds(clean_turns)
-        validated_chapters.append({
-            "id": cid,
-            "title": clean_ws(cand.get("title")) or default_title,
-            "accent": accent,
-            "summary": clean_ws(cand.get("summary")) or fallback["chapters"][idx]["summary"],
-            "start_sec": cursor,
-            "end_sec": cursor + dur,
-            "duration_sec": dur,
-            "word_count": sum(len(t["text"].split()) for t in clean_turns),
-            "sources": source_map.get(cid, []),
-            "turns": clean_turns,
-        })
-        cursor += dur
-
-    total_words = sum(c["word_count"] for c in validated_chapters)
-    if total_words < 550 or total_words > 1900:
-        return fallback
-
-    fallback["title"] = sanitize_spoken_line(raw.get("title") or fallback["title"])[:110]
-    fallback["tagline"] = sanitize_spoken_line(raw.get("tagline") or fallback["tagline"])[:220]
-    fallback["chapters"] = validated_chapters
-    fallback["duration_sec"] = cursor
-    fallback["word_count"] = total_words
+    fallback["title"] = parsed["title"]
+    fallback["tagline"] = parsed["tagline"]
+    fallback["chapters"] = parsed["chapters"]
+    fallback["duration_sec"] = parsed["duration_sec"]
+    fallback["word_count"] = parsed["word_count"]
     fallback["engine"] = "gemini-showrunner"
     return fallback
 
@@ -868,6 +898,25 @@ def _write_pcm_or_wav(audio_bytes: bytes, mime_type: str, folder: Path, stem: st
     return norm_wav, duration
 
 
+def _build_stinger_wav(bed_path: Path, target_wav: Path, offset_sec: float, ffmpeg_bin: str) -> float | None:
+    """Cut a crisp 2.2s musical chapter transition stinger (24kHz mono 16-bit WAV) with breath padding."""
+    body_dur = max(1.0, CHAPTER_STINGER_SEC - 0.4)
+    fade_out_st = max(0.2, body_dur - 0.65)
+    af = (
+        f"afade=t=in:st=0:d=0.30,afade=t=out:st={fade_out_st:.2f}:d=0.65,"
+        f"volume=0.28,adelay=200|200,apad=pad_dur=0.20"
+    )
+    cmd = [
+        ffmpeg_bin, "-y", "-hide_banner", "-loglevel", "error",
+        "-ss", f"{offset_sec:.2f}", "-t", f"{body_dur:.2f}", "-i", str(bed_path),
+        "-af", af, "-vn", "-ac", "1", "-ar", "24000", "-c:a", "pcm_s16le", str(target_wav),
+    ]
+    proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
+    if proc.returncode != 0 or not target_wav.is_file() or target_wav.stat().st_size <= 44:
+        return None
+    return max(0, target_wav.stat().st_size - 44) / (24000.0 * 2.0)
+
+
 def synthesize_podcast_audio(
     episode: dict,
     audio_out: Path,
@@ -876,9 +925,11 @@ def synthesize_podcast_audio(
     now_utc: dt.datetime | None = None,
     bed_path: Path = AMBIENT_BED_PATH,
     bitrate: str = "64k",
+    billy_voice: str = BILLY_VOICE,
+    kaia_voice: str = KAIA_VOICE,
     synthesize_chapter=None,
 ) -> bool:
-    """Synthesize all 4 chapters via multi-speaker TTS, measure exact offsets, and master to MP3."""
+    """Synthesize all 4 chapters via multi-speaker TTS, add chapter music stingers, and master to MP3."""
     ffmpeg_bin = shutil.which("ffmpeg")
     if not ffmpeg_bin:
         print("[warn] ffmpeg not installed; skipping podcast audio mastering.", file=sys.stderr)
@@ -902,7 +953,11 @@ def synthesize_podcast_audio(
             turns = ch.get("turns") if isinstance(ch, dict) else None
             if not turns:
                 return False
-            res = synthesize_chapter(turns) if synthesize_chapter is not None else call_gemini_chapter_tts(api_key, turns)
+            res = (
+                synthesize_chapter(turns)
+                if synthesize_chapter is not None
+                else call_gemini_chapter_tts(api_key, turns, billy_voice=billy_voice, kaia_voice=kaia_voice)
+            )
             if not res:
                 print(f"[warn] TTS failed on chapter {idx + 1} ({ch.get('id')}); aborting audio master.", file=sys.stderr)
                 return False
@@ -914,7 +969,7 @@ def synthesize_podcast_audio(
             chapter_wavs.append(wav_path)
             chapter_durs.append(dur)
 
-        # Build silence breath WAV (0.45s @ 24kHz mono 16-bit)
+        # Build fallback silence breath WAV (0.45s @ 24kHz mono 16-bit)
         pause_wav = tmp_dir / "pause.wav"
         n_samples = int(24000 * CHAPTER_PAUSE_SEC)
         pcm = b"\x00\x00" * n_samples
@@ -924,13 +979,28 @@ def synthesize_podcast_audio(
         )
         pause_wav.write_bytes(wav_hdr + pcm)
 
-        # Concatenate chapters with short pauses into speech.wav
+        use_bed = Path(bed_path).is_file()
+        gap_wavs: list[Path] = []
+        gap_durs: list[float] = []
+        for idx in range(max(0, len(chapter_wavs) - 1)):
+            if use_bed:
+                stinger_wav = tmp_dir / f"stinger{idx + 1}.wav"
+                offset = STINGER_OFFSETS_SEC[idx % len(STINGER_OFFSETS_SEC)]
+                sdur = _build_stinger_wav(Path(bed_path), stinger_wav, offset, ffmpeg_bin)
+                if sdur is not None:
+                    gap_wavs.append(stinger_wav)
+                    gap_durs.append(sdur)
+                    continue
+            gap_wavs.append(pause_wav)
+            gap_durs.append(CHAPTER_PAUSE_SEC)
+
+        # Concatenate chapters with musical chapter stingers (or short breaths) into speech.wav
         concat_list = tmp_dir / "concat.txt"
         lines = []
         for idx, wp in enumerate(chapter_wavs):
             lines.append(f"file '{wp.name}'")
-            if idx < len(chapter_wavs) - 1:
-                lines.append(f"file '{pause_wav.name}'")
+            if idx < len(gap_wavs):
+                lines.append(f"file '{gap_wavs[idx].name}'")
         concat_list.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
         speech_wav = tmp_dir / "speech.wav"
@@ -943,9 +1013,8 @@ def synthesize_podcast_audio(
         if proc.returncode != 0 or not speech_wav.is_file():
             return False
 
-        use_bed = Path(bed_path).is_file()
         lead_offset = INTRO_LEAD_SEC if use_bed else 0.0
-        total_speech_dur = sum(chapter_durs) + CHAPTER_PAUSE_SEC * max(0, len(chapter_durs) - 1)
+        total_speech_dur = sum(chapter_durs) + sum(gap_durs)
         out_draft = tmp_dir / audio_out.name
 
         if use_bed:
@@ -954,8 +1023,8 @@ def synthesize_podcast_audio(
             filter_complex = (
                 f"[0:a]adelay={int(lead_offset * 1000)}|{int(lead_offset * 1000)},"
                 f"apad=pad_dur={OUTRO_TAIL_SEC:.2f}[sp];"
-                f"[1:a]atrim=0:5.5,afade=t=in:st=0:d=0.6,afade=t=out:st=2.2:d=3.0,volume=0.14[intro];"
-                f"[1:a]atrim=0:4.2,afade=t=in:st=0:d=1.0,afade=t=out:st=1.4:d=2.8,volume=0.14,"
+                f"[1:a]atrim=0:5.5,afade=t=in:st=0:d=0.6,afade=t=out:st=2.2:d=3.0,volume=0.18[intro];"
+                f"[1:a]atrim=0:4.2,afade=t=in:st=0:d=1.0,afade=t=out:st=1.4:d=2.8,volume=0.18,"
                 f"adelay={int(outro_start * 1000)}|{int(outro_start * 1000)}[outro];"
                 f"[sp][intro][outro]amix=inputs=3:duration=longest:normalize=0,"
                 f"loudnorm=I=-16:TP=-1.5:LRA=11[mix]"
@@ -989,13 +1058,13 @@ def synthesize_podcast_audio(
             return False
         out_draft.replace(audio_out)
 
-    # Update exact frame-measured chapter offsets
+    # Update exact frame-measured chapter offsets (accounting for each chapter stinger)
     cursor = lead_offset
-    for ch, dur in zip(chapters, chapter_durs):
+    for idx, (ch, dur) in enumerate(zip(chapters, chapter_durs)):
         ch["start_sec"] = round(cursor, 1)
         ch["duration_sec"] = round(dur, 1)
         ch["end_sec"] = round(cursor + dur, 1)
-        cursor += dur + CHAPTER_PAUSE_SEC
+        cursor += dur + (gap_durs[idx] if idx < len(gap_durs) else 0.0)
 
     moment = (now_utc or dt.datetime.now(dt.timezone.utc)).astimezone(dt.timezone.utc).replace(microsecond=0)
     stamp = moment.isoformat().replace("+00:00", "Z")
@@ -1004,9 +1073,11 @@ def synthesize_podcast_audio(
     episode["audio_ready"] = True
     episode["audio_updated_at"] = stamp
     episode["audio_bytes"] = audio_out.stat().st_size
+    episode["voices"] = {"Billy": billy_voice, "Kaia": kaia_voice}
+    episode["chapter_stingers"] = use_bed
     print(
-        f"[ok] Mastered podcast MP3 ({episode['episode_id']}): {audio_out.name} "
-        f"({episode['audio_bytes'] // 1024} KB, {episode['duration_sec']}s, updated {stamp})"
+        f"[ok] Mastered podcast MP3 ({episode['episode_id']}, Billy={billy_voice}, Kaia={kaia_voice}, stingers={use_bed}): "
+        f"{audio_out.name} ({episode['audio_bytes'] // 1024} KB, {episode['duration_sec']}s, updated {stamp})"
     )
     return True
 
@@ -1066,6 +1137,7 @@ def build_pilot_episode(
     frontier_path: Path = FRONTIER_PATH,
     rsi_path: Path = RSI_PATH,
     api_key: str = "",
+    kaia_voice: str = KAIA_VOICE,
     render_audio: bool = False,
     write_rss: bool = False,
     rss_path: Path = RSS_OUT_PATH,
@@ -1081,7 +1153,7 @@ def build_pilot_episode(
     episode["audio_url"] = resolve_media_url(rel_audio)
 
     if render_audio:
-        synthesize_podcast_audio(episode, audio_out, api_key, now_utc=now_utc)
+        synthesize_podcast_audio(episode, audio_out, api_key, kaia_voice=kaia_voice, now_utc=now_utc)
     elif audio_out.is_file() and audio_out.stat().st_size >= 1024:
         episode["audio_ready"] = True
         episode["audio_bytes"] = audio_out.stat().st_size
@@ -1112,6 +1184,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Generate Billy & Kaia 5–10 min daily AI podcast script, audio, and RSS feed.")
     parser.add_argument("--render-audio", action="store_true", help="Synthesize 4-chapter MP3 via Gemini multi-speaker TTS + ffmpeg.")
     parser.add_argument("--write-rss", action="store_true", help="Also emit podcast.xml RSS 2.0 feed.")
+    parser.add_argument("--kaia-voice", type=str, default=KAIA_VOICE, help="Gemini TTS voice for Kaia (default: Sulafat).")
     parser.add_argument("--audio-out", type=str, default=str(DEFAULT_AUDIO_PATH), help="Output MP3 file path.")
     args = parser.parse_args(argv)
 
@@ -1119,6 +1192,7 @@ def main(argv: list[str] | None = None) -> int:
     build_pilot_episode(
         audio_out=Path(args.audio_out),
         api_key=api_key,
+        kaia_voice=clean_ws(args.kaia_voice) or KAIA_VOICE,
         render_audio=args.render_audio,
         write_rss=args.write_rss,
     )
