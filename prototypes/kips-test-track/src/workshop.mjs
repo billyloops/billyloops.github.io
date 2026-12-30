@@ -703,11 +703,22 @@ export function installWorkshop({
     down = null;
   };
   canvas.onpointerleave = () => highlight(null);
-  canvas.onwebglcontextlost = () => {
-    room = null;
-    stage.classList.add("facsimile");
-    repaint();
-  };
+  // A lost context can arrive while this room is hidden or still loading.
+  // Keep all station controls usable until the next visit.
+  let lostRoom = false;
+  canvas.addEventListener(
+    "webglcontextlost",
+    () => {
+      lostRoom = true;
+      room = null;
+      down = spin = null;
+      stage.dataset.renderer = "poster";
+      stage.classList.add("facsimile");
+      robot.firstElementChild.textContent = "Pip’s dock";
+      repaint();
+    },
+    { once: true },
+  );
   addEventListener("resize", repaint);
   document.addEventListener("visibilitychange", repaint);
   addEventListener("keydown", (e) => {
@@ -743,6 +754,7 @@ export function installWorkshop({
   update();
   createRoom(canvas, reduce)
     .then((view) => {
+      if (lostRoom) return;
       room = view;
       stage.dataset.renderer = room ? "three" : "poster";
       if (welcomeBack) greet("I remember our trick!");

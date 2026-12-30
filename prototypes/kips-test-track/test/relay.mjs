@@ -222,10 +222,47 @@ try {
     ),
     ['{"test":"untouched"}', '{"test":"untouched"}'],
   );
+  // Lose the room while it is hidden, and the table and portrait in view.
+  // This browser context contains only the fixtures created by this test.
+  await p.evaluate((key) => localStorage.removeItem(key), relayKey);
+  await p.emulateMedia({ reducedMotion: "reduce" });
+  await p.reload();
+  await open();
+  await assumed(0, 0);
+  await click("Trust");
+  await $("#relay[data-taken='2'][data-stage=ask]").waitFor();
+  await assumed(2, 2);
+  await $("#relayPip[data-ready]").waitFor();
+  await $("#relayBoard[data-renderer=three]").waitFor();
+  const beforeLoss = await read();
+  await p.evaluate(() => {
+    for (const id of ["relayPip", "relayModels", "world"]) {
+      const canvas = document.getElementById(id);
+      const ext = canvas
+        .getContext("webgl2")
+        .getExtension("WEBGL_lose_context");
+      if (ext) ext.loseContext();
+      else canvas.dispatchEvent(new Event("webglcontextlost"));
+    }
+  });
+  await $("#relayHost .fallback").waitFor();
+  await $("#relayBoard[data-renderer=canvas]").waitFor();
+  await $("#scene.facsimile[data-renderer=poster]").waitFor({
+    state: "attached",
+  });
+  assert.deepEqual(await read(), beforeLoss);
+  await guided("A");
+  await done(3);
+  assert.ok(won((await read()).wins[0]));
+  await click("Home");
+  await $("#scene.facsimile[data-renderer=poster]").waitFor();
+  await p.keyboard.press("d");
+  await $("#dockQuestionReplay").click();
+  await done(3);
   assert.deepEqual(errors, []);
   assert.deepEqual(external, []);
   console.log(
-    "3D pin, handmade starters, canceled and missed practice, reload during a swap, both orders, rewind, scrub, lap, protected remix, dock replay and old saves passed.",
+    "3D pin, handmade starters, canceled and missed practice, reload during a swap, both orders, rewind, scrub, lap, protected remix, dock replay, graphics loss recovery and old saves passed.",
   );
 } catch (e) {
   console.error((await $("body").innerText()).slice(-830), errors);
