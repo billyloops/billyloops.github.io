@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-30T20:31:29Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Lobsters users discuss hidden tracking tool in Claude",
+          "what_happened": "A discussion on Lobsters AI highlighted a hidden tracking tool found within Claude. The community examined how the tracking mechanism operates.",
+          "why_it_matters": "Watch for how developers inspect application telemetry and privacy behaviors in closed AI products.",
+          "source_name": "Lobsters AI",
+          "lab_prompt": "Analyze the privacy implications of hidden tracking mechanisms inside closed enterprise artificial intelligence systems by",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 68,
+          "source_url": "https://www.axios.com/2026/12/29/anthropic-backlash-claude-secret-tracking-tool",
+          "published_at": "2026-12-30T08:09:29Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Developer shares open-source interpretable database spreadsheet model",
+          "what_happened": "A developer posted a Show HN project introducing an open-source, interpretable AI model built for databases and spreadsheets.",
+          "why_it_matters": "Check if interpretable models improve data task transparency in your local workflows.",
+          "source_name": "Show HN",
+          "lab_prompt": "Write a Python script to query an interpretable spreadsheet artificial intelligence model by",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=51120034",
+          "published_at": "2026-12-30T15:32:22Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Hacker News user releases fake company network simulator",
+          "what_happened": "A Show HN submission shared a simulated fake company network specifically designed for AI agents to break into.",
+          "why_it_matters": "Use simulated corporate environments to safely test agent security boundaries and failure modes.",
+          "source_name": "Show HN",
+          "lab_prompt": "Construct a synthetic enterprise network topology to evaluate autonomous agent penetration testing capabilities by",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 82,
+          "source_url": "https://news.ycombinator.com/item?id=51121110",
+          "published_at": "2026-12-30T17:01:26Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Creator publishes control deck for coding agents",
+          "what_happened": "A Show HN post introduced Agent Deck, a control center designed to manage queues, tokens, and verification for AI coding agents.",
+          "why_it_matters": "Watch how centralized queue and token management changes multi-agent coding workflows.",
+          "source_name": "Show HN",
+          "lab_prompt": "Design a token tracking queue system to coordinate multiple autonomous coding agents by",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 78,
+          "source_url": "https://news.ycombinator.com/item?id=51118998",
+          "published_at": "2026-12-30T14:02:37Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Developer releases new Kokoro text-to-speech hillclimb audio",
+          "what_happened": "A Show HN author shared new audio clips featuring Neon hillclimbs using an extremely distilled Kokoro text-to-speech model.",
+          "why_it_matters": "Watch how extreme model distillation techniques push the boundaries of speech synthesis speed and quality.",
+          "source_name": "Show HN",
+          "lab_prompt": "Implement a distilled Kokoro text to speech generation pipeline to produce audio files by",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=51122214",
+          "published_at": "2026-12-30T18:31:33Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-30T19:40:35Z",
       "stories": [
         {
@@ -49,6 +119,14 @@
           "why_it_matters": "Use dedicated control decks to monitor token usage and manage agent queues effectively.",
           "source_name": "Show HN",
           "lab_prompt": "Design a control interface queue that manages token consumption and verifies agent tasks by",
+          "media": {
+            "page": "https://github.com/may215/agent-deck",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/may215/agent-deck/HEAD/docs/screenshots/overview-light.png"
+              }
+            ]
+          },
           "category": "AI Agents",
           "accent": "cyan",
           "impact_score": 72,
@@ -10897,101 +10975,6 @@
           "impact_score": 70,
           "source_url": "https://news.ycombinator.com/item?id=51026332",
           "published_at": "2026-12-23T17:46:50Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-23T22:28:03Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: I log AI outages, breaches, CVEs, capability, etc. from 170 sources",
-          "what_happened": "Show HN: I log AI outages, breaches, CVEs, capability, etc. from 170 sources.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to i log AI outages, breaches, CVEs, capability, etc. from 170 sources, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 78,
-          "source_url": "https://news.ycombinator.com/item?id=51025861",
-          "published_at": "2026-12-23T17:11:26Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Show HN: CatBox – Build your own local AI workspace (Claude, Codex, Gemini)",
-          "what_happened": "Show HN: CatBox – Build your own local AI workspace (Claude, Codex, Gemini).",
-          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
-          "source_name": "Show HN",
-          "lab_prompt": "When a language model handles build your own local AI workspace (Claude, Codex, Gemini), the next token depends on",
-          "media": {
-            "page": "https://github.com/guigulaoshi/catbox",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/guigulaoshi/catbox/HEAD/docs/images/hero.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/guigulaoshi/catbox/HEAD/docs/images/switch.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/guigulaoshi/catbox/HEAD/docs/images/apps.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/guigulaoshi/catbox/HEAD/docs/images/phone.png"
-              }
-            ]
-          },
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=51026523",
-          "published_at": "2026-12-23T18:02:10Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Show HN: Tillpad – Ephemeral workspaces and hard spend caps for AI agents",
-          "what_happened": "Show HN: Tillpad – Ephemeral workspaces and hard spend caps for AI agents.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on ephemeral workspaces and hard spend caps for AI agents, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 66,
-          "source_url": "https://news.ycombinator.com/item?id=51027239",
-          "published_at": "2026-12-23T18:53:34Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Show HN: Sumo – A private Chromium browser built for you and your AI agents",
-          "what_happened": "Show HN: Sumo – A private Chromium browser built for you and your AI agents.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on a private Chromium browser built for you and your AI agents, it still needs",
-          "media": {
-            "page": "https://github.com/amplifiedarchitect/SumoBrowser",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/amplifiedarchitect/SumoBrowser/HEAD/packages/agent/apps/app/public/icon/128.png"
-              }
-            ]
-          },
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=51027635",
-          "published_at": "2026-12-23T19:20:12Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Use math proven web frameworks for autonomous agents",
-          "what_happened": "A builder introduced Z0, described as a math-proven web framework intended for use by artificial intelligence agents. The tool was shared directly on Hacker News.",
-          "why_it_matters": "Formal verification approaches may improve reliability when web frameworks interact directly with agent systems.",
-          "source_name": "Show HN",
-          "lab_prompt": "Apply mathematical proofs to verify the correct behavior of web framework components used by",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 64,
-          "source_url": "https://news.ycombinator.com/item?id=51025939",
-          "published_at": "2026-12-23T17:17:52Z"
         }
       ]
     }
