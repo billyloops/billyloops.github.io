@@ -74,12 +74,15 @@ export async function initPodcastPlayer() {
     return null;
   }
 
-  const episode = Array.isArray(catalog?.episodes) ? catalog.episodes[0] : null;
-  const chapters = Array.isArray(episode?.chapters) ? episode.chapters : [];
-  if (!episode || !chapters.length) {
+  const episodes = Array.isArray(catalog?.episodes) ? catalog.episodes.filter((e) => e && Array.isArray(e.chapters) && e.chapters.length) : [];
+  if (!episodes.length) {
     live('No podcast episode available yet.');
     return null;
   }
+
+  let activeEpIdx = 0;
+  let episode = episodes[0];
+  let chapters = episode.chapters;
 
   const speeds = [1, 1.25, 1.5, 1.75];
   let speedIdx = 0;
@@ -91,31 +94,35 @@ export async function initPodcastPlayer() {
   let mp3Ready = Boolean(episode.audio_ready && episode.audio_url);
   let audioAttached = false;
   let isScrubbing = false;
+  let totalSecEst = Math.max(60, Number(episode.duration_sec) || 480);
 
-  const totalSecEst = Math.max(60, Number(episode.duration_sec) || 480);
+  function hydrateEpisodeMeta() {
+    totalSecEst = Math.max(60, Number(episode.duration_sec) || 480);
+    mp3Ready = Boolean(episode.audio_ready && episode.audio_url);
+    audioAttached = false;
+    const modeLabel = catalog.mode === 'daily-r2' ? 'Daily AI Podcast' : 'Pilot Prototype';
+    by('episodeTag').textContent = `Loop #${episode.loop_number || 1} · ${episode.date || ''} · ${modeLabel}`;
+    by('episodeTitle').textContent = episode.title || 'Billy Loops Daily AI Podcast';
+    by('episodeTagline').textContent = episode.tagline || '';
+    if (episode.voices?.Billy && by('podBillyPill')) by('podBillyPill').textContent = `Billy · ${episode.voices.Billy}`;
+    if (episode.voices?.Kaia && by('podKaiaPill')) by('podKaiaPill').textContent = `Kaia · ${episode.voices.Kaia}`;
+    by('podcastDurationBadge').textContent = `${episode.duration_estimated ? '~' : ''}${formatClock(totalSecEst)}`;
+    by('podcastWordsBadge').textContent = `${(episode.word_count || 0).toLocaleString()} words`;
 
-  // Hydrate header metadata
-  by('episodeTag').textContent = `Loop #${episode.loop_number || 1} · ${episode.date || ''} · Pilot Prototype`;
-  by('episodeTitle').textContent = episode.title || 'Billy Loops Daily AI Podcast';
-  by('episodeTagline').textContent = episode.tagline || '';
-  if (episode.voices?.Billy && by('podBillyPill')) by('podBillyPill').textContent = `Billy · ${episode.voices.Billy}`;
-  if (episode.voices?.Kaia && by('podKaiaPill')) by('podKaiaPill').textContent = `Kaia · ${episode.voices.Kaia}`;
-  by('podcastDurationBadge').textContent = `${episode.duration_estimated ? '~' : ''}${formatClock(totalSecEst)}`;
-  by('podcastWordsBadge').textContent = `${(episode.word_count || 0).toLocaleString()} words`;
+    const stamp = formatPodcastTimestamp(episode.audio_updated_at || episode.updated_at, episode.date);
+    if (stamp && by('podcastUpdatedRow') && by('podcastUpdatedAt')) {
+      by('podcastUpdatedPrefix').textContent = episode.audio_ready ? 'Audio updated' : 'Script updated';
+      by('podcastUpdatedAt').setAttribute('datetime', stamp.datetime);
+      by('podcastUpdatedAt').title = stamp.datetime;
+      by('podcastUpdatedAt').textContent = stamp.label;
+      by('podcastUpdatedRow').hidden = false;
+    }
 
-  const stamp = formatPodcastTimestamp(episode.audio_updated_at || episode.updated_at, episode.date);
-  if (stamp && by('podcastUpdatedRow') && by('podcastUpdatedAt')) {
-    by('podcastUpdatedPrefix').textContent = episode.audio_ready ? 'Audio updated' : 'Script updated';
-    by('podcastUpdatedAt').setAttribute('datetime', stamp.datetime);
-    by('podcastUpdatedAt').title = stamp.datetime;
-    by('podcastUpdatedAt').textContent = stamp.label;
-    by('podcastUpdatedRow').hidden = false;
+    if (by('pilotNotice')) by('pilotNotice').hidden = mp3Ready;
+    if (by('podcastStatusBadge')) by('podcastStatusBadge').textContent = mp3Ready ? 'Ready' : 'Script Preview';
   }
 
-  if (!mp3Ready && by('pilotNotice')) {
-    by('pilotNotice').hidden = false;
-    by('podcastStatusBadge').textContent = 'Script Preview';
-  }
+  hydrateEpisodeMeta();
 
   const scrubber = by('podScrubber');
   const curTimeEl = by('podCurrentTime');
@@ -559,6 +566,54 @@ export async function initPodcastPlayer() {
     } catch {}
   })();
 
+  function renderArchive() {
+    const sec = by('podArchiveSection');
+    const wrap = by('podArchiveList');
+    if (!sec || !wrap || episodes.length < 2) return;
+    wrap.replaceChildren();
+    episodes.forEach((ep, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pod-archive-btn';
+      btn.setAttribute('role', 'listitem');
+      if (idx === activeEpIdx) btn.setAttribute('aria-current', 'true');
+      btn.addEventListener('click', () => {
+        if (idx === activeEpIdx) return;
+        pausePlayback();
+        activeEpIdx = idx;
+        episode = episodes[idx];
+        chapters = episode.chapters;
+        activeChapIdx = 0;
+        speechTurnCursor = 0;
+        audioEl.removeAttribute('src');
+        hydrateEpisodeMeta();
+        renderTrack();
+        renderChapterList();
+        renderTranscript();
+        updateScrubberUi(0);
+        renderArchive();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      const left = document.createElement('span');
+      const t = document.createElement('span');
+      t.className = 'pod-archive-title';
+      t.textContent = ep.title || `Loop #${ep.loop_number}`;
+      const m = document.createElement('span');
+      m.className = 'pod-archive-meta';
+      m.textContent = `${ep.date || ''} · ${formatClock(ep.duration_sec || 0)} · ${(ep.word_count || 0).toLocaleString()} words`;
+      left.append(t, m);
+
+      const badge = document.createElement('span');
+      badge.className = 'pod-chap-clock font-mono-tech';
+      badge.textContent = idx === activeEpIdx ? 'Playing' : 'Load →';
+      btn.append(left, badge);
+      wrap.append(btn);
+    });
+    sec.hidden = false;
+  }
+
+  renderArchive();
   syncActiveChapter(0);
   updateScrubberUi(0);
   return { episode, jumpToChapter };

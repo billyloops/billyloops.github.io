@@ -6,7 +6,7 @@ import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from scripts import daily_podcast
+from scripts import daily_podcast, r2_upload
 
 ROOT = Path(__file__).resolve().parents[1]
 NOW = dt.datetime(2026, 12, 30, 15, 45, 0, tzinfo=dt.timezone.utc)
@@ -113,6 +113,88 @@ class DailyPodcastTests(unittest.TestCase):
             self.assertTrue((samples_dir / "manifest.json").is_file())
             self.assertTrue((samples_dir / "kaia-aoede.mp3").is_file())
             self.assertTrue((samples_dir / "kaia-zephyr.mp3").is_file())
+
+    def test_r2_sigv4_upload_and_daily_idempotency_and_apple_rss(self):
+        cfg = {
+            "account_id": "0123456789abcdef0123456789abcdef",
+            "access_key_id": "test-access-key",
+            "secret_access_key": "super-secret-r2-key",
+            "bucket": "billyloops-media",
+            "public_base_url": "https://media.billyloops.com",
+        }
+        self.assertTrue(r2_upload.is_r2_configured(cfg))
+
+        captured = {}
+
+        class FakeResp:
+            status = 200
+            headers = {"ETag": '"abc123"'}
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+        def fake_urlopen(req, timeout=120):
+            captured["url"] = req.full_url
+            captured["method"] = req.get_method()
+            captured["headers"] = {k.lower(): v for k, v in req.header_items()}
+            captured["len"] = len(req.data or b"")
+            return FakeResp()
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            mp3_file = tmp_dir / "ep.mp3"
+            mp3_file.write_bytes(b"ID3" + b"\x00" * 1024)
+            res = r2_upload.upload_file_to_r2(
+                mp3_file,
+                "podcast/2026-12-30-loop-366.mp3",
+                cfg=cfg,
+                now_utc=NOW,
+                urlopen=fake_urlopen,
+            )
+            self.assertTrue(res["ok"])
+            self.assertEqual(res["public_url"], "https://media.billyloops.com/podcast/2026-12-30-loop-366.mp3")
+            self.assertEqual(captured["method"], "PUT")
+            self.assertIn("AWS4-HMAC-SHA256", captured["headers"]["authorization"])
+            self.assertEqual(captured["headers"]["content-type"], "audio/mpeg")
+            self.assertNotIn("super-secret-r2-key", captured["headers"]["authorization"])
+
+            # Verify idempotency gate skips when today's R2 episode is already published
+            ep_json = tmp_dir / "podcast_episodes.json"
+            rss_file = tmp_dir / "podcast.xml"
+            ep_json.write_text(
+                json.dumps({
+                    "episodes": [{
+                        "episode_id": "ep-366-2026-12-30",
+                        "date": "2026-12-30",
+                        "loop_number": 366,
+                        "title": "Loop #366",
+                        "tagline": "Billy & Kaia daily news.",
+                        "audio_ready": True,
+                        "audio_url": "https://media.billyloops.com/podcast/2026-12-30-loop-366.mp3",
+                        "audio_bytes": 3100000,
+                        "duration_sec": 414,
+                        "audio_updated_at": "2026-12-30T17:09:14Z",
+                        "chapters": [{"title": "Ch 1", "start_sec": 2.0, "summary": "Lead story", "sources": []}],
+                    }]
+                }),
+                encoding="utf-8",
+            )
+            self.assertFalse(daily_podcast.should_generate_episode(ep_json, "2026-12-30", require_r2_url=True))
+            self.assertTrue(daily_podcast.should_generate_episode(ep_json, "2026-12-31", require_r2_url=True))
+            self.assertTrue(daily_podcast.should_generate_episode(ep_json, "2026-12-30", require_r2_url=True, force=True))
+
+            # Verify enhanced Apple/Spotify RSS XML structure
+            rss_xml = daily_podcast.render_podcast_rss(json.loads(ep_json.read_text(encoding="utf-8")))
+            rss_file.write_text(rss_xml, encoding="utf-8")
+            root = ET.fromstring(rss_xml)
+            self.assertEqual(root.tag, "rss")
+            self.assertIn("atom:link", rss_xml)
+            self.assertIn("content:encoded", rss_xml)
+            self.assertIn("itunes:owner", rss_xml)
+            self.assertIn("https://media.billyloops.com/podcast/2026-12-30-loop-366.mp3", rss_xml)
 
 
 if __name__ == "__main__":
