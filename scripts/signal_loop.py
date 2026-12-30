@@ -64,7 +64,7 @@ GEMINI_TTS_MODELS = [
     "gemini-3.8-flash-lite-tts",
 ]
 GEMINI_TTS_VOICE = "Puck"
-GEMINI_TTS_COHOST_VOICE = "Sulafat"
+GEMINI_TTS_COHOST_VOICE = "Leda"
 GEMINI_TTS_STYLE = (
     "Read in a warm, friendly, upbeat everyday podcast host tone at a natural "
     "conversational pace, like a curious friend chatting over morning coffee."
