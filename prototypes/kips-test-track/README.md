@@ -1,3 +1,24 @@
+# Billy’s Workshop V7
+
+Open **Billys-Workshop-V7.html** or the copy in **dist/index.html** on a desktop browser. Pick **Pip’s First Experiment** or press **E**. All game logic, scenes and typefaces are embedded. There is no network requirement or cloud model during play.
+
+## Quick start
+
+1. Choose **Test original** to check a working bank, then change the gem, bumper or rail. Each change has a drag interaction and a button.
+2. Guess the outcome. Blue dashes show what Pip expects, green or orange shows what actually happened. Turn Brain View off to make the prediction yourself.
+3. Choose **Teach a bank**. Drag along a rail and release to launch. A tap sets the aim. Use **Show bank** for an example, then **Launch**. Arrow keys adjust aim and rail, Shift gives fine control, Space launches from the board and Escape cancels a drag or returns to the workshop.
+4. Replace one remembered bank, then test the pair under more than one condition. After a failure, undo the lesson or teach another. Equip the tool you earn to open the next case.
+5. In **Free play**, move the gem and try your own banks. Earning tools adds a bumper, rail rules and combined layouts. **Try my saved lessons** lets Pip try a previously proved pair on your design. A blocked bank can be intentional.
+6. **Cases** returns from free play. A saved investigation can be replayed with **Use saved lessons**. A reload keeps completed discoveries, spending, free layouts and Brain View in the same browser when storage is available. It resets an unfinished case. The earlier chapters remain available with Q, S and T.
+
+## Rebuilding the experiment
+
+Work outside the published site tree. Run `npm ci`, `npm run build`, `npm test` and `npm run experiment`. The last command uses local Chrome. Run `npm run browser` for all chapters. The source ZIP also contains a built copy.
+
+The new table is authored in `assets/Experiment.blend`. Run `blender -b --factory-startup --python-exit-code 1 --python tools/experiment.py` to regenerate it and its GLB from source, then rebuild the HTML. Regeneration replaces edits to the generated scene. For manual changes, export an updated GLB from Blender with Y up. Retain the Prism, Gate and Pilot pivots. The workshop and expressive Pip scene remain in `assets/Workshop.blend`.
+
+## Earlier chapters
+
 # Billy’s Workshop V6
 
 Open **Billys-Workshop-V6.html** in Chrome or Edge, or open **dist/index.html** in the source bundle. Both contain the same self-contained game. It works offline. There is no sign-in or service key.

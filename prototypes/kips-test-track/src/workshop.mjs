@@ -1,3 +1,4 @@
+import { installExperiment } from "./experiment.mjs";
 import { createRoom } from "./room.mjs";
 import {
   stations,
@@ -58,6 +59,25 @@ export function installWorkshop({
   try {
     storage = window.localStorage;
   } catch {}
+  const openExperiment = installExperiment({
+    storage,
+    reduce,
+    wake,
+    sound,
+    chirp,
+    leave: () => {
+      activity = "experiment";
+      home();
+    },
+  });
+  function startExperiment() {
+    if (hub.hidden || panel.open || parade.active || transition) return;
+    wake();
+    hub.hidden = true;
+    activity = "experiment";
+    openExperiment();
+  }
+  $("experiment").onclick = startExperiment;
   const progress = loadProgress(storage);
   const book = readBook(storage);
   const soloBook = readSolo(storage);
@@ -425,7 +445,7 @@ export function installWorkshop({
     hub.hidden = false;
     hot = null;
     last = 0;
-    document.title = "Billy’s Workshop V6 · Billy Loops";
+    document.title = "Billy’s Workshop V7 · Billy Loops";
     gaze = null;
     lastTouch = clock;
     welcome = clock;
@@ -440,7 +460,7 @@ export function installWorkshop({
       parade.start(outcome.id, !room, selectedRelay);
       return;
     }
-    if (room && !reduce) {
+    if (room && !reduce && seat !== "experiment") {
       transition = {
         seat,
         back: true,
@@ -739,6 +759,7 @@ export function installWorkshop({
       e.metaKey
     )
       return;
+    if (e.key.toLowerCase() === "e") return startExperiment();
     const station = {
       1: "kip",
       2: "vega",

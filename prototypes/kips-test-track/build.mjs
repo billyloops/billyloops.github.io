@@ -9,7 +9,8 @@ const css = (
   read("src/workshop.css") +
   read("src/mission.css") +
   read("src/solo.css") +
-  read("src/relay.css")
+  read("src/relay.css") +
+  read("src/experiment.css")
 )
   .replace(
     "OUTFITMEDIUM",
@@ -47,7 +48,10 @@ const html = read("src/page.html.in")
   .replace("<!--WORKSHOP-->", () => read("src/workshop.html.in"))
   .replace("<!--MISSION-->", () => read("src/mission.html.in"))
   .replace("<!--SOLO-->", () => read("src/solo.html.in"))
-  .replace("<!--RELAY-->", () => read("src/relay.html.in"))
+  .replace(
+    "<!--RELAY-->",
+    () => read("src/relay.html.in") + read("src/experiment.html.in"),
+  )
   .replace("/*STYLE*/", () => css)
   .replace("/*APP*/", () => js.replace(/<\/script/gi, "<\\/script"))
   .replace(

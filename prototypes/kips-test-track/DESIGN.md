@@ -1,3 +1,48 @@
+# Billy’s Workshop V7 · Pip’s First Experiment
+
+**Bank a shot → discover a rule → replace a memory or fit a tool → test the rule on a changed table.**
+
+The core verb is **bank**. Aim along the rail to see the rebound follow the pointer. Release the shot to hear the launch and the rail contact, then watch Pip react to the result. The bank works independently of lessons in Free play. Misses, predictions and retries cost nothing.
+
+## A 10–20 minute visit
+
+| Time | Goal | Decision |
+| --- | --- | --- |
+| First 2–4 minutes | Move the gem and get Pip to reach a new height | Keep the shot that still works at the old height |
+| Next 3–6 minutes | Introduce a bumper, then move it | Give Pip a second route without discarding the one needed later |
+| Next 3–6 minutes | Solve two equal-height requests on opposing rails | Decide when height is insufficient and enable the rail lens |
+| Last 2–4 minutes | Change the table and challenge a saved pair | Test a rule on a layout it has never seen |
+
+A proof and its workshop upgrade form a stopping point. An unfinished case starts over next time. The time estimates are design targets. A first-time player still needs to test discovery and pacing.
+
+## Economy and progression
+
+| Resource | Source | Reinvestment |
+| --- | --- | --- |
+| Practice shots | Unlimited manual banks | Retry angles or preview the next teaching decision |
+| Two memory slots | Opening pair for each case | Replace one slot with a successful demonstration. Undo restores the previous pair |
+| Curiosity sparks | One each for the first proofs of cases one and two | Fit the bumper kit and the rail lens in order, one spark each |
+| Blueprint part | First proof of case three | Fit the mixing bench to combine a bumper with a rail rule |
+| Saved examples | A completed case keeps its first proven pair | Select a pair in free play to predict and test new setups |
+
+Power growth is visible in the routes Pip can complete. A single remembered angle becomes an interpolated bank, then an obstacle-aware choice, then a decision using a new input. The player gains new editing tools with each proof. Speeds and target sizes stay constant. Duplicate wins give no currency. An unspent discovery can be fitted after reopening the game. There are no repeat quotas, daily timers or compulsory grinding. These are one-time equipment costs. The decisions with lasting gameplay consequences are which memory to replace and what information to give Pip.
+
+## How the learner works
+
+Each lesson stores gem height, rail sign and the horizontal contact point. Pip copies the nearest height, preferring B on ties. With compatible banks bracketing a new height, he interpolates the slopes. The bumper kit tests remembered paths for obstruction. With the lens active, rail filtering precedes route and height selection. Pip cannot create an example from the answer. The optional Show bank control calculates a teaching example by reflecting the gem across the requested rail. A player must launch, hit and keep the example.
+
+The blue expectation assumes a clear route. The simulator resolves the first intersection with the bumper expanded by the puck radius and uses the contact normal to reflect the outgoing path. A second rail, wrong label, bumper contact or large height error fails the bank. The solid path and Pip’s reaction explain the outcome. In practice a player can compare a saved rule with a manual shot. No runtime text or inference service is used.
+
+## Implementation and saves
+
+1. `src/experiment-rules.mjs` owns shot geometry, memory selection, proofs and rewards. A proof replays each required condition using the same pair.
+2. `src/experiment.mjs` handles changing one variable, predicting, shooting, teaching, testing, earning and fitting. The original setup is available as a control. A new case or exit cancels the pending animation.
+3. `src/experiment-view.mjs` loads the Blender table and renders Pilot, Gate and Prism in Three.js, with a separate trajectory layer and a Canvas fallback. Pip’s face shares the V6 portrait rig.
+4. `billyloops.experiment.v7` stores a bounded list of three first proofs, a count of fitted tools, a free table and the Brain View setting. Balances derive from wins minus tools fitted. On load, invalid proofs break the unlock chain. No prior save key is migrated. Browser storage can be unavailable, in which case play is session-only.
+5. Run the experiment tests, then browser regressions for the other chapters. The input test simulates five minutes of independent banks without awarding progression. For the human test, offer Free play without instructions for five minutes. Observe voluntary repetition, deliberate aim changes, cancellation and whether the player can explain a miss. Revisit the aiming interaction if repetition depends on rewards.
+
+---
+
 # Billy’s Workshop · Play and systems
 
 ## V6 · Pip’s First Question
