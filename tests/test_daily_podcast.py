@@ -194,7 +194,9 @@ class DailyPodcastTests(unittest.TestCase):
             self.assertIn("atom:link", rss_xml)
             self.assertIn("content:encoded", rss_xml)
             self.assertIn("itunes:owner", rss_xml)
+            self.assertIn("https://billyloops.com/assets/podcast-cover.jpg", rss_xml)
             self.assertIn("https://media.billyloops.com/podcast/2026-12-30-loop-366.mp3", rss_xml)
+            self.assertTrue((ROOT / "assets" / "podcast-cover.jpg").is_file())
 
 
 if __name__ == "__main__":

@@ -1222,6 +1222,7 @@ def render_podcast_rss(catalog: dict, *, site_url: str = "https://billyloops.com
             "    </item>"
         )
 
+    cover_url = f"{site_url.rstrip('/')}/assets/podcast-cover.jpg"
     return (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<rss version="2.0"\n'
@@ -1235,6 +1236,11 @@ def render_podcast_rss(catalog: dict, *, site_url: str = "https://billyloops.com
         "    <language>en-us</language>\n"
         "    <copyright>© Billy Loops</copyright>\n"
         "    <description>Plain-English daily AI news, Big 6 frontier lab updates, and Hype-vs-Reality receipts hosted by Billy and Kaia.</description>\n"
+        "    <image>\n"
+        f"      <url>{xml_escape(cover_url)}</url>\n"
+        "      <title>Billy Loops Daily AI Podcast</title>\n"
+        f"      <link>{xml_escape(page_url)}</link>\n"
+        "    </image>\n"
         "    <itunes:author>Billy &amp; Kaia (Billy Loops)</itunes:author>\n"
         "    <itunes:summary>Plain-English daily AI news, Big 6 frontier lab updates, and Hype-vs-Reality receipts hosted by Billy and Kaia.</itunes:summary>\n"
         "    <itunes:type>episodic</itunes:type>\n"
@@ -1244,7 +1250,7 @@ def render_podcast_rss(catalog: dict, *, site_url: str = "https://billyloops.com
         "    </itunes:owner>\n"
         "    <itunes:explicit>false</itunes:explicit>\n"
         "    <itunes:category text=\"Technology\"/>\n"
-        f"    <itunes:image href=\"{xml_escape(site_url.rstrip('/') + '/assets/og/play-the-news-og.jpg')}\"/>\n"
+        f"    <itunes:image href=\"{xml_escape(cover_url)}\"/>\n"
         + ("\n".join(items_xml) + "\n" if items_xml else "")
         + "  </channel>\n"
         "</rss>\n"
