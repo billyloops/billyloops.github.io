@@ -1,0 +1,33 @@
+<main id="friends" hidden aria-label="Pip Makes a Friend">
+ <div class="duo-wrap">
+  <div class="duo-nav"><button id="duExit">‹ Workshop</button><span id="duSave"></span><button id="duAlbum">Shared plans</button><button id="duSound">Sound on</button><button id="duHelp" aria-label="How to play">?</button></div>
+  <div class="duo-header"><div><small>BILLY’S WORKSHOP &nbsp; / &nbsp; 10</small><h1>Pip Makes a Friend</h1></div><div id="duFunds"></div></div>
+  <div id="duJobs"></div>
+  <div class="duo-game">
+   <div class="duo-left">
+    <div id="duField">
+     <canvas id="duWorld"></canvas><canvas id="duInk"></canvas>
+     <div id="duTiles" role="group" aria-label="Garden paths"></div>
+     <div id="duLoading">Opening the garden…</div>
+    </div>
+    <div id="duStory" role="status"><div id="duPortrait"></div><div><small id="duSpeaker"></small><span id="duLine"></span></div></div>
+   </div>
+   <div id="duPanel">
+    <div id="duPlay">
+     <small id="duChapter"></small><h2 id="duTitle"></h2>
+     <div id="duGuide"></div>
+     <div id="duTeam">
+      <button id="duPip"></button>
+      <button id="duByte"></button>
+     </div>
+     <div id="duMoves"></div>
+     <button id="duDo" class="duo-gold">Lift pot</button>
+     <div class="duo-row"><button id="duUndo">↶ Undo</button><button id="duReset">Restart</button></div>
+    </div>
+    <div id="duResult" hidden><small id="duRibbon"></small><h2 id="duWin"></h2><div id="duSummary"></div><button id="duNext" class="duo-gold"></button><button id="duAgain">Try another way</button></div>
+   </div>
+  </div>
+  <div id="duBottom"><button id="duBrain" aria-pressed="true">Twin Brain View</button><span id="duLegend"><b>Pip</b> · <b>Byte</b> · <b>Shared</b> · <b>Blocked</b></span><span id="duTip">Tap to move · Q to switch · Space to act</span></div>
+ </div>
+ <dialog id="duModal"><div id="duContent"></div></dialog>
+</main>

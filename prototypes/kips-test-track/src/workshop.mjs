@@ -1,4 +1,5 @@
 import { load as loadInventions } from "./invent-rules.mjs";
+import { installFriends } from "./friend.mjs";
 import { installYard } from "./yard.mjs";
 import { installInvention } from "./invent.mjs";
 import { installExperiment } from "./experiment.mjs";
@@ -64,6 +65,20 @@ export function installWorkshop({
   } catch {}
   // The bench and yard share this visit even if storage is unavailable.
   const inventions = loadInventions(storage);
+  const friends = installFriends({
+    storage,
+    wake,
+    sound,
+    reduce,
+    leave: () => home(),
+  });
+  $("friend").onclick = () => {
+    if (hub.hidden || panel.open || parade.active || transition) return;
+    wake();
+    hub.hidden = true;
+    activity = "friend";
+    friends();
+  };
   const yard = installYard({
     inventions,
     storage,
@@ -482,7 +497,7 @@ export function installWorkshop({
     hub.hidden = false;
     hot = null;
     last = 0;
-    document.title = "Billy’s Workshop V9 · Billy Loops";
+    document.title = "Billy’s Workshop V10 · Billy Loops";
     gaze = null;
     lastTouch = clock;
     welcome = clock;
@@ -502,7 +517,8 @@ export function installWorkshop({
       !reduce &&
       seat !== "experiment" &&
       seat !== "invent" &&
-      seat !== "adventure"
+      seat !== "adventure" &&
+      seat !== "friend"
     ) {
       transition = {
         seat,
@@ -802,6 +818,7 @@ export function installWorkshop({
       e.metaKey
     )
       return;
+    if (e.key.toLowerCase() === "f") return $("friend").click();
     if (e.key.toLowerCase() === "y") return $("adventure").click();
     if (e.key.toLowerCase() === "i") return $("invent").click();
     if (e.key.toLowerCase() === "e") return startExperiment();

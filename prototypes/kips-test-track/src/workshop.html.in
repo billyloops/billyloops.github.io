@@ -5,10 +5,12 @@
   <button id="dock" data-seat="dock" aria-label="Pip’s dock and workshop progress. Use the left or right arrow to turn Pip."><span>Pip’s dock · Drag to turn</span></button>
   <button id="trophy" data-seat="medal" aria-label="Replay Pip’s saved trick" hidden><span>Watch my trick!</span></button>
   <div id="signalFallback" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div id="friendShelf" hidden><i></i><i></i><i></i><span>BYTE’S DOCK</span></div>
   <div id="greeting" hidden role="status"></div>
  </div>
- <button id="adventure" aria-label="Pip’s First Adventure"><i class="soloSignal" aria-hidden="true"><i></i><i></i><i></i></i><span><small id="yKicker">New · Explore with Pip</small>Pip’s First Adventure</span><b aria-hidden="true"></b></button>
+ <button id="friend" aria-label="Pip Makes a Friend"><i class="soloSignal" aria-hidden="true"><i></i><i></i><i></i></i><span><small id="duKicker">New · Explore with Pip</small>Pip Makes a Friend</span><b aria-hidden="true"></b></button>
  <div id="earlier">
+ <button id="adventure" aria-label="Pip’s First Adventure"><i class="soloSignal" aria-hidden="true"><i></i><i></i><i></i></i><span><small id="yKicker">New · Explore with Pip</small>Pip’s First Adventure</span><b aria-hidden="true"></b></button>
  <button id="invent" aria-label="Pip’s First Invention"><i class="soloSignal" aria-hidden="true"><i></i><i></i><i></i></i><span><small id="fKicker">New · Explore with Pip</small>Pip’s First Invention</span><b aria-hidden="true"></b></button>
  <button id="experiment" aria-label="Pip’s First Experiment"><i class="soloSignal" aria-hidden="true"><i></i><i></i><i></i></i><span><small id="expKicker">New · Explore with Pip</small>Pip’s First Experiment</span><b aria-hidden="true"></b></button>
  <button id="question" data-seat="question" aria-label="Pip’s First Question">

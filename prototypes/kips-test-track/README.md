@@ -1,6 +1,12 @@
+# Billy’s Workshop V10 · Pip Makes a Friend
+
+Choose the gold button or press F. Tap a square or use the arrow keys. Read [FRIENDSHIP.md](FRIENDSHIP.md) for the five missions, controls, economy and save behavior.
+
+Run `npm ci`, `npm run build`, `npm test`, then `npm run friend` with local Chrome. Open dist/index.html. To regenerate Byte in a clean copy use `blender --background --factory-startup --python-exit-code 1 --python tools/byte.py`. This replaces assets/Byte.blend and assets/Byte.glb.
+
 # Billy’s Workshop V9 · Pip’s First Adventure
 
-Select the gold workshop button or press Y. Hold W or push the stick forward, then collect with E. See [ADVENTURE.md](ADVENTURE.md) for controls, economy, route memory, accessibility and validation.
+Select the adventure button or press Y. Hold W or push the stick forward, then collect with E. See [ADVENTURE.md](ADVENTURE.md) for controls, economy, route memory, accessibility and validation.
 
 Run `npm ci`, `npm run build`, `npm test`, then `npm run yard` with local Chrome. Open dist/index.html. Generate the garden assets in a clean copy with `blender --background --factory-startup --python-exit-code 1 --python tools/backyard.py`. This rewrites assets/Backyard.blend and assets/Backyard.glb. The yard reuses the rover from the previous chapter.
 

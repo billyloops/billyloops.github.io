@@ -1,4 +1,4 @@
-#workshop #earlier :is(#solo, #trick, #question, #experiment, #invent) {
+#workshop #earlier :is(#solo, #trick, #question, #experiment, #invent, #adventure) {
   position: relative;
   left: auto;
   bottom: auto;
@@ -20,17 +20,17 @@
   white-space: normal;
   line-height: 1.06;
 }
-#earlier #invent small, #earlier #invent .soloSignal, #earlier #experiment small, #earlier #experiment .soloSignal, #earlier #question small,
+#earlier #adventure small, #earlier #adventure .soloSignal, #earlier #invent small, #earlier #invent .soloSignal, #earlier #experiment small, #earlier #experiment .soloSignal, #earlier #question small,
 #earlier #question .soloSignal,
 #earlier #trick .missionStar,
 #earlier #solo .soloSignal,
-#workshop.parading #adventure {
+#workshop.parading #friend {
   display: none;
 }
-#workshop #adventure {
+#workshop #friend {
   font-size: 1.72cqw;
 }
-#adventure small {
+#friend small {
   font-size: 0.52em;
 }
 #workshop.parading #earlier {
@@ -406,10 +406,10 @@
   color: #7bfff6;
 }
 @media (max-aspect-ratio: 1/1) {
-  #workshop #adventure {
+  #workshop #friend {
     font-size: 4.88cqw;
   }
-  #workshop #earlier :is(#solo, #trick, #question, #experiment, #invent) {
+  #workshop #earlier :is(#solo, #trick, #question, #experiment, #invent, #adventure) {
     min-height: 44px;
     font-size: 3.46cqw;
     padding: 0.5cqw 1.1cqw;

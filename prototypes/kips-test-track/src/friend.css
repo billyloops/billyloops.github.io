@@ -1,0 +1,577 @@
+#workshop #earlier {
+  width: 34%;
+  left: 33%;
+  gap: 0.3cqw;
+}
+#workshop
+  #earlier
+  :is(#adventure, #invent, #experiment, #question, #trick, #solo) {
+  font-size: 0.89cqw;
+  line-height: 1;
+  padding: 0.25cqw;
+  letter-spacing: -0.03em;
+}
+#friendShelf {
+  position: absolute;
+  top: 38%;
+  left: 56%;
+  width: 10%;
+  height: 13%;
+  display: grid;
+  place-items: center;
+  color: white;
+  font-size: 0.79cqw;
+  pointer-events: none;
+}
+#friendShelf i {
+  position: absolute;
+  bottom: 20%;
+  height: 32%;
+  width: 76%;
+  border-radius: 55%;
+  background: #ffcc59;
+  border: 0.34cqw solid #ffeec6;
+  box-shadow:
+    0 0.49cqw #0a715b,
+    0 1cqw #082237;
+}
+#friendShelf i:nth-child(2) {
+  bottom: 35%;
+  height: 63%;
+  width: 63%;
+  background: linear-gradient(120deg, #abffde, #28be89);
+  border-color: #10ae93;
+  box-shadow: 0 0.38cqw #fff6b5;
+  border-radius: 40%;
+}
+#friendShelf i:nth-child(3) {
+  width: 51%;
+  height: 38%;
+  bottom: 44%;
+  box-shadow: none;
+  border: 0.17cqw solid #fff0ac;
+  background:
+    radial-gradient(ellipse 9% 30% at 28% 46%, #ffeb6f 75%, transparent),
+    radial-gradient(ellipse 9% 30% at 72% 46%, #ffeb6f 75%, transparent),
+    #001538;
+  border-radius: 35%;
+}
+#friendShelf span {
+  position: absolute;
+  bottom: 0;
+  background: #114448;
+  border: 1px solid #fdd170;
+  border-radius: 1cqw;
+  padding: 0.1cqw 0.4cqw;
+}
+#friendShelf[hidden],
+#workshop.moving #friendShelf {
+  display: none;
+}
+@media (max-aspect-ratio: 1/1) {
+  #workshop #earlier {
+    left: auto;
+    width: 96%;
+    gap: 0.55cqw;
+  }
+  #workshop
+    #earlier
+    :is(#adventure, #invent, #experiment, #question, #trick, #solo) {
+    font-size: 2.62cqw;
+    padding: 0.55cqw;
+  }
+}
+#friends {
+  position: fixed;
+  inset: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  background:
+    radial-gradient(ellipse at 19% 22%, #135a6c, transparent 55%),
+    radial-gradient(ellipse at 90% 86%, #283660, transparent 63%), #07182f;
+  color: #fff3d7;
+  font-size: clamp(15px, 1.22vw, 19px);
+}
+#friends [hidden] {
+  display: none !important;
+}
+.duo-wrap {
+  margin: auto;
+  width: min(96%, 1260px);
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 18px 0;
+  gap: 14px;
+}
+.duo-nav,
+.duo-header,
+#duJobs,
+#duBottom,
+.duo-row,
+#duTeam,
+#duStory {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#friends button,
+#duPanel,
+#duStory,
+#duModal {
+  border-radius: 19px;
+  border: 1px solid #6086a0;
+  box-shadow:
+    inset 0 2px #ffffff16,
+    0 4px #041124,
+    0 9px 19px #06132439;
+  color: #fff3d6;
+  background: linear-gradient(155deg, #224968, #102746);
+}
+#friends button {
+  line-height: 1.13;
+  min-height: 48px;
+  padding: 9px 17px;
+}
+#friends button:hover:enabled {
+  border-color: #82ffdf;
+}
+#friends button:disabled {
+  opacity: 0.53;
+  cursor: default;
+  scale: 1;
+}
+#friends button[aria-pressed="true"] {
+  border-color: #53f9d7;
+  background: linear-gradient(#07646c, #103b51);
+  color: #8ffff0;
+}
+#friends small {
+  display: block;
+  font-size: 0.7em;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  color: #87ffe5;
+  text-transform: uppercase;
+}
+#duSave {
+  color: #c1dbea;
+  margin-right: auto;
+  font-size: 0.81em;
+}
+.duo-header {
+  justify-content: space-between;
+}
+#friends h1,
+#friends h2 {
+  margin: 4px 0 0;
+  font:
+    800 clamp(36px, 3.8vw, 56px)/1.04 Outfit,
+    sans-serif;
+  letter-spacing: -0.048em;
+  color: #fff1ce;
+  text-shadow: 0 3px #a5501a;
+}
+#friends h2 {
+  font-size: 1.95em;
+}
+#duFunds {
+  padding: 11px 19px;
+  background: #0d223f;
+  border: 1px solid #438594;
+  border-radius: 24px;
+  color: #ffdb80;
+}
+#duJobs button {
+  flex: 1;
+  min-height: 54px;
+  font-size: 0.92em;
+  padding: 9px 6px;
+}
+#duJobs b {
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #091e35;
+  color: #ffce59;
+  width: 1.67em;
+  aspect-ratio: 1;
+  margin-right: 0.58em;
+}
+.duo-game {
+  display: grid;
+  grid-template-columns: minmax(0, 2.16fr) minmax(340px, 1fr);
+  gap: 18px;
+}
+.duo-left {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+#duField {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 7.86/4.88;
+  border-radius: 26px;
+  overflow: hidden;
+  background: linear-gradient(#26759a, #59cbdf);
+  box-shadow:
+    inset 0 0 20px #0005,
+    0 6px #713217,
+    0 10px 22px #04132573;
+  outline: 3px solid #ffc86c;
+  outline-offset: -3px;
+}
+#duField:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 22px #02223e65;
+  border: 3px solid #ffc86c;
+  border-radius: inherit;
+}
+#duLoading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse, #195869, #0c284a);
+}
+#duTiles {
+  position: absolute;
+  inset: 0;
+}
+#duTiles button {
+  position: absolute;
+  translate: -50% -50%;
+  width: 12.38%;
+  height: 16%;
+  min-height: 0;
+  box-shadow: none;
+  border: 0;
+  border-radius: 16%;
+  background: none;
+  padding: 0;
+  outline-offset: -4px;
+  touch-action: manipulation;
+}
+#duTiles button:hover {
+  background: #ffffef30;
+}
+#duTiles button:focus-visible {
+  outline: 4px dashed #fff;
+}
+#duStory {
+  padding: 10px 17px;
+  flex: 1;
+  min-height: 89px;
+  background: linear-gradient(158deg, #fff6df, #ffe1a7);
+  border-color: #ffcc59;
+  color: #0b2848;
+  gap: 15px;
+}
+#duStory small {
+  color: #a14412;
+  margin-bottom: 4px;
+}
+#duPortrait {
+  width: 76px;
+  flex: none;
+}
+#friends svg {
+  width: 100%;
+  display: block;
+}
+#duPanel,
+#duModal {
+  background: linear-gradient(145deg, #1a4061, #101e3d);
+  padding: clamp(16px, 1.6vw, 25px);
+  border-radius: 25px;
+}
+#duPlay,
+#duResult {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 13px;
+}
+#duResult {
+  justify-content: center;
+}
+#duGuide,
+#duSummary {
+  font-size: 1.07em;
+  line-height: 1.35;
+  font-weight: 500;
+  min-height: 2.85em;
+  color: #f4f7ff;
+}
+#duTeam {
+  flex-direction: column;
+  flex: 1;
+  justify-content: center;
+  gap: 12px;
+}
+#duTeam button {
+  display: flex;
+  width: 100%;
+  text-align: left;
+  gap: 16px;
+  align-items: center;
+  font-size: 1.33em;
+  padding: 8px 15px;
+}
+#duTeam svg {
+  width: clamp(54px, 5.2vw, 84px);
+  filter: drop-shadow(0 4px 4px #05192c66);
+}
+#duTeam small {
+  font-size: 0.55em;
+  margin-top: 5px;
+  color: #ffe3a3;
+  letter-spacing: 0.06em;
+}
+#duTeam #duByte[aria-pressed="true"] {
+  border-color: #a0ffd0;
+  background: linear-gradient(#11665d, #105147);
+}
+#duMoves {
+  font-size: 0.87em;
+  color: #bee5ef;
+  text-align: center;
+}
+#friends .duo-gold,
+#duContent button:first-of-type:enabled {
+  background: linear-gradient(#fff399, #ffb92e 75%, #ff9320);
+  color: #0d2744;
+  border: 2px solid #ffecb5;
+  box-shadow: 0 4px #9b4718;
+  min-height: 55px;
+  font-size: 1.1em;
+}
+.duo-row button {
+  flex: 1;
+}
+#duBottom {
+  gap: 18px;
+}
+#duLegend,
+#duTip {
+  font-size: 0.8em;
+  color: #bfdaeb;
+}
+#duLegend b:nth-child(1) {
+  color: #73bfff;
+}
+#duLegend b:nth-child(2) {
+  color: #71fdbc;
+}
+#duLegend b:nth-child(3) {
+  color: #ffe66d;
+}
+#duLegend b:nth-child(4) {
+  color: #ff9586;
+}
+#duTip {
+  margin-left: auto;
+}
+#duModal {
+  width: min(470px, 94%);
+  max-height: 85dvh;
+  overflow: auto;
+}
+#duModal::backdrop {
+  background: #03132699;
+  backdrop-filter: blur(3px);
+}
+#duContent p {
+  font-weight: 500;
+  color: #fff0d4;
+  line-height: 1.39;
+}
+#duContent button {
+  width: 100%;
+  margin: 6px 0;
+}
+@media (min-width: 901px) and (max-height: 880px) {
+  .duo-wrap {
+    width: min(96%, max(990px, 140dvh));
+    gap: 10px;
+    padding-block: 10px;
+  }
+  #friends h1 {
+    font-size: 38px;
+  }
+  #duPanel {
+    padding: 16px;
+  }
+  #duPlay,
+  #duResult {
+    gap: 9px;
+  }
+  #duTeam svg {
+    width: 52px;
+  }
+  #duStory {
+    min-height: 72px;
+    padding-block: 4px;
+  }
+  #duPortrait {
+    width: 58px;
+  }
+  #duJobs button {
+    min-height: 46px;
+  }
+}
+@media (max-width: 900px) {
+  .duo-wrap {
+    max-width: 700px;
+    gap: 12px;
+    padding: 12px 0;
+    justify-content: flex-start;
+  }
+  .duo-game {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  #duTeam {
+    flex-direction: row;
+    gap: 8px;
+  }
+  #duTeam button {
+    flex: 1;
+    font-size: 1.25em;
+    padding: 6px 12px;
+  }
+  #duTeam svg {
+    width: 51px;
+  }
+  #duGuide,
+  #duSummary {
+    min-height: auto;
+  }
+  #duPlay,
+  #duResult {
+    gap: 10px;
+  }
+  #duChapter,
+  #duTip {
+    display: none;
+  }
+  #duBottom {
+    justify-content: center;
+  }
+  #duStory {
+    min-height: 70px;
+    padding-block: 8px;
+  }
+  #duPortrait {
+    width: 52px;
+  }
+  #duJobs b {
+    display: none;
+  }
+  #duJobs button {
+    font-size: 0.84em;
+    min-height: 58px;
+  }
+  #duPanel {
+    padding: 14px;
+  }
+}
+@media (max-width: 560px) {
+  #friends {
+    font-size: 14px;
+  }
+  .duo-wrap {
+    width: 95%;
+    gap: 9px;
+  }
+  .duo-nav,
+  #duJobs,
+  #duBottom {
+    gap: 5px;
+  }
+  #friends .duo-nav button,
+  #duBottom button {
+    min-height: 43px;
+    font-size: 12px;
+    padding: 6px 9px;
+    border-radius: 14px;
+  }
+  #duSave,
+  .duo-header small {
+    display: none;
+  }
+  #duAlbum {
+    margin-left: auto;
+  }
+  #friends h1 {
+    font-size: clamp(22px, 6.1vw, 31px);
+  }
+  #duFunds {
+    padding: 6px 8px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  #duJobs button {
+    min-height: 53px;
+    font-size: 11px;
+    padding: 4px 2px;
+    border-radius: 11px;
+  }
+  #duField {
+    border-radius: 17px;
+  }
+  #duStory {
+    font-size: 13px;
+    gap: 10px;
+    min-height: 61px;
+    padding: 5px 11px;
+  }
+  #duPortrait {
+    width: 47px;
+  }
+  #duPlay,
+  #duResult {
+    gap: 8px;
+  }
+  #duPanel {
+    padding: 12px;
+    border-radius: 18px;
+  }
+  #friends h2 {
+    font-size: 1.46em;
+  }
+  #duTeam button {
+    padding: 5px 7px;
+    gap: 6px;
+    font-size: 16px;
+    border-radius: 13px;
+  }
+  #duTeam svg {
+    width: 43px;
+  }
+  #duTeam small {
+    font-size: 10px;
+  }
+  #friends .duo-gold,
+  #duContent button:first-of-type:enabled {
+    min-height: 44px;
+    font-size: 15px;
+  }
+  .duo-row button {
+    min-height: 42px;
+    font-size: 13px;
+  }
+  #duLegend {
+    font-size: 11px;
+  }
+  #duBottom {
+    gap: 10px;
+  }
+}
