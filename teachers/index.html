@@ -120,6 +120,10 @@
         <a class="primary" id="qotdProjectLink" href="/teachers/present/?activity=summary&amp;qotd=1">Project Today’s Bell-Ringer <span>→</span></a>
         <a class="secondary" id="qotdSheetLink" href="/teachers/summary-student.pdf">Printable Student Sheet <span>PDF ↓</span></a>
         <a class="secondary" id="qotdGuideLink" href="/teachers/check-ai-summaries/">Open 5-Min Teacher Guide <span>→</span></a>
+        <span class="copy-wrap">
+          <button type="button" id="qotdCopyLinkBtn" class="qotd-cycle">📋 Copy fixed student link</button>
+          <span id="qotdCopyStatus" class="copy-status" role="status"></span>
+        </span>
         <button type="button" id="qotdNextBtn" class="qotd-cycle">Preview next bell-ringer ↻</button>
       </div>
     </section>
@@ -521,6 +525,10 @@
         </details>
         <div class="ws-foot">
           <button type="button" class="primary ws-print-btn" data-ws-print>Print 1-page preview</button>
+          <span class="copy-wrap">
+            <button type="button" class="secondary ws-copy-btn" data-ws-copy>📋 Copy fixed student link</button>
+            <span class="copy-status" data-ws-copy-status role="status"></span>
+          </span>
           <a class="secondary" data-ws-game href="/games/loophole-bot/#tutorial">Play free game →</a>
           <a class="secondary" data-ws-kit href="/games/loophole-bot/#lesson">See full lesson →</a>
         </div>

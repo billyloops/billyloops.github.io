@@ -4,15 +4,19 @@ import { comparison } from '../assets/lab-comparison.js?v=1';
  */
 import {
   CONTEXT_TIERS_K,
+  GATE7_CASE,
   contextTierColumnPosition,
   MEMORY_SCENARIOS,
   COMPACTION_RULES,
   evaluateNeedleRecall,
+  evaluateGate7Prediction,
+  getGate7Baseline,
   getMemoryScenario,
   simulateCompaction,
   explainContextByDepth,
 } from './context-engine.js';
 import { awardPassportBadge } from '../assets/passport-store.js?v=earned1';
+import { copyText } from '../assets/clipboard.js';
 
 const DEPTH_KEY = 'billyloops.depth_lens.v1';
 const LEGACY_DEPTH_KEY = 'billyloops.depth.v1';
@@ -34,10 +38,12 @@ let currentDepth = ['curious', 'power', 'builder'].includes(params.get('depth'))
       return 'curious';
     })();
 
-let contextTokensK = 128;
+let contextTokensK = params.get('case') === 'gate7' ? GATE7_CASE.windowK : 128;
 let needleDepthPct = 50;
-let distractorPct = 35;
+let distractorPct = params.get('case') === 'gate7' ? GATE7_CASE.clutterPct : 35;
 let pinEdges = false;
+let lastGate7CopyMsg = '';
+let gate7CopyTimer = 0;
 
 let activeScenarioId = MEMORY_SCENARIOS[0].id;
 const enabledCompaction = {};
@@ -372,8 +378,97 @@ function exportBlueprintPng() {
   showToast('📸 Context Memory Blueprint PNG downloaded!');
 }
 
+function syncNeedleControlsFromState() {
+  $('ctxSlider').value = String(contextTokensK);
+  $('depthSlider').value = String(needleDepthPct);
+  $('clutterSlider').value = String(distractorPct);
+  const pinSw = $('pinSwitch');
+  if (pinSw) {
+    pinSw.checked = pinEdges;
+    syncSwitchAria(pinSw);
+  }
+}
+
+function initGate7Mystery() {
+  const card = $('gate7Card');
+  if (!card) return;
+
+  const base = getGate7Baseline();
+  if ($('g7MidVal')) $('g7MidVal').textContent = `${base.middle.recallPct}%`;
+  if ($('g7FrontVal')) $('g7FrontVal').textContent = `${base.front.recallPct}% (+${base.moveGainPct} pts)`;
+  if ($('g7PinVal')) $('g7PinVal').textContent = `${base.pinned.recallPct}% (+${base.pinGainPct} pts)`;
+  if ($('gate7FormulaNote')) $('gate7FormulaNote').textContent = GATE7_CASE.formulaNote;
+  if ($('gate7LimitsNote')) $('gate7LimitsNote').textContent = GATE7_CASE.limitsNote;
+
+  const applyControlledTest = (mode) => {
+    contextTokensK = GATE7_CASE.windowK;
+    distractorPct = GATE7_CASE.clutterPct;
+    if (mode === 'middle') {
+      needleDepthPct = 50;
+      pinEdges = false;
+    } else if (mode === 'front') {
+      needleDepthPct = 0;
+      pinEdges = false;
+    } else if (mode === 'pin') {
+      needleDepthPct = 50;
+      pinEdges = true;
+    }
+    syncNeedleControlsFromState();
+    card.querySelectorAll('[data-gate7-test]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.gate7Test === mode));
+    });
+    renderNeedleModule();
+  };
+
+  card.querySelectorAll('[data-gate7-choice]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const res = evaluateGate7Prediction(btn.dataset.gate7Choice);
+      if (!res) return;
+      card.querySelectorAll('[data-gate7-choice]').forEach((b) => {
+        b.classList.toggle('is-correct', b.dataset.gate7Choice === 'middle');
+        b.classList.toggle('is-picked', b === btn);
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
+      const fb = $('gate7Feedback');
+      if (fb) {
+        fb.textContent = res.feedback;
+        fb.hidden = false;
+      }
+      applyControlledTest('middle');
+    });
+  });
+
+  card.querySelectorAll('[data-gate7-test]').forEach((btn) => {
+    btn.addEventListener('click', () => applyControlledTest(btn.dataset.gate7Test));
+  });
+
+  const copyBtn = $('copyGate7Btn');
+  const copyStatus = $('copyGate7Status');
+  copyBtn?.addEventListener('click', async () => {
+    const url = 'https://billyloops.com/context-lab/?case=gate7';
+    const ok = await copyText(url);
+    clearTimeout(gate7CopyTimer);
+    let msg = ok ? 'Copied Gate 7 link' : 'Copy failed';
+    if (msg === lastGate7CopyMsg) msg += '\u00A0';
+    lastGate7CopyMsg = msg;
+    copyBtn.toggleAttribute('data-copied', ok);
+    copyBtn.toggleAttribute('data-failed', !ok);
+    if (copyStatus) copyStatus.textContent = msg;
+    gate7CopyTimer = setTimeout(() => {
+      copyBtn.removeAttribute('data-copied');
+      copyBtn.removeAttribute('data-failed');
+      if (copyStatus) copyStatus.textContent = '';
+    }, 2400);
+  });
+
+  if (params.get('case') === 'gate7') {
+    syncNeedleControlsFromState();
+  }
+}
+
 function init() {
   buildCompactionSwitches();
+  initGate7Mystery();
 
   const tabs = [...document.querySelectorAll('.cx-tab')];
   tabs.forEach((tab, idx) => {

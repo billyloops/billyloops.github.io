@@ -83,6 +83,55 @@
 
     <!-- PANEL 1: NEEDLE IN A HAYSTACK & CONTEXT ROT -->
     <section id="panel-needle" class="cx-panel" role="tabpanel" aria-labelledby="tab-needle">
+      <div id="gate7Card" class="cx-card cx-gate7">
+        <div class="cx-gate7-head">
+          <div>
+            <span class="cx-eyebrow">First-5-Seconds Mystery · Keep Length (512K) &amp; Clutter (45%) Fixed</span>
+            <h2>Why Did the Long Chat Lose “Gate 7”?</h2>
+          </div>
+          <div class="cx-gate7-links">
+            <span class="cx-copy-wrap">
+              <button id="copyGate7Btn" type="button" class="cx-btn" data-copy-gate7>📋 Copy Gate 7 lab link</button>
+              <span id="copyGate7Status" class="cx-copy-status" role="status"></span>
+            </span>
+            <a class="cx-jump" href="#needleControls">Skip to Builder sliders ↓</a>
+          </div>
+        </div>
+
+        <p class="cx-gate7-prompt">
+          <strong>Predict first:</strong> A 512K-token travel chat (45% conflicting clutter) mentions <em>“Departure moved to Gate 7”</em> once. Where is the AI most likely to miss it?
+        </p>
+
+        <div id="gate7Choices" class="cx-gate7-choices" role="group" aria-label="Predict where Gate 7 gets lost">
+          <button type="button" class="cx-btn" data-gate7-choice="top">At the very top (0% depth)</button>
+          <button type="button" class="cx-btn" data-gate7-choice="middle">Buried in the middle (50% depth)</button>
+          <button type="button" class="cx-btn" data-gate7-choice="end">At the very end (100% depth)</button>
+        </div>
+
+        <p id="gate7Feedback" class="cx-gate7-feedback" role="status" hidden></p>
+
+        <div class="cx-gate7-exp">
+          <span class="cx-gate7-label">Test one variable at a time (512K · 45% clutter locked):</span>
+          <div class="cx-btn-row" role="group" aria-label="Gate 7 controlled tests" style="margin-bottom: 0;">
+            <button type="button" class="cx-btn" data-gate7-test="middle" aria-pressed="false">📍 Bury in Middle (50%)</button>
+            <button type="button" class="cx-btn" data-gate7-test="front" aria-pressed="false">⬆️ Move Gate 7 to Front (0%)</button>
+            <button type="button" class="cx-btn" data-gate7-test="pin" aria-pressed="false">📌 Test Pinning Separately</button>
+          </div>
+        </div>
+
+        <div id="gate7Compare" class="cx-gate7-compare" aria-live="polite">
+          <span>Middle (50%, unpinned): <strong id="g7MidVal">51%</strong></span>
+          <span>Front (0%, unpinned): <strong id="g7FrontVal">83% (+32 pts)</strong></span>
+          <span>Pinned Start + End: <strong id="g7PinVal">89% (+38 pts)</strong></span>
+        </div>
+
+        <details class="cx-rules">
+          <summary>Inspect simulation rules &amp; limits (Simulation ≠ live benchmark)</summary>
+          <p id="gate7FormulaNote"></p>
+          <p id="gate7LimitsNote"></p>
+        </details>
+      </div>
+
       <div class="cx-panel-grid">
         <div class="cx-col">
           <div class="cx-card">
@@ -103,7 +152,7 @@
           </div>
         </div>
 
-        <div class="cx-col">
+        <div class="cx-col" id="needleControls">
           <div class="cx-card">
             <div class="cx-card-head">
               <h3>Tune Window Depth &amp; Clutter</h3>

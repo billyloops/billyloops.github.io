@@ -4,6 +4,8 @@
  * and native <details> disclosure so teacher keys stay hidden on shared screens.
  */
 
+import { copyText } from '../assets/clipboard.js';
+
 export const WORKSHEET_PREVIEWS = {
   'loophole-bot': {
     id: 'loophole-bot',
@@ -189,6 +191,12 @@ export function renderWorksheetContent(dialog, key) {
     gameLink.href = item.gameHref;
     gameLink.textContent = item.gameLabel;
   }
+  const copyBtn = dialog.querySelector('[data-ws-copy]');
+  if (copyBtn) {
+    copyBtn.dataset.wsStudentUrl = `https://billyloops.com${item.gameHref}`;
+  }
+  const copyStatus = dialog.querySelector('[data-ws-copy-status]');
+  if (copyStatus) copyStatus.textContent = '';
   const kitLink = dialog.querySelector('[data-ws-kit]');
   if (kitLink) {
     kitLink.href = item.kitHref;
@@ -219,6 +227,29 @@ export function initWorksheetPreviews(root = typeof document !== 'undefined' ? d
   if (printBtn) {
     printBtn.addEventListener('click', () => {
       if (typeof window !== 'undefined' && typeof window.print === 'function') window.print();
+    });
+  }
+
+  const copyBtn = dialog.querySelector('[data-ws-copy]');
+  const copyStatus = dialog.querySelector('[data-ws-copy-status]');
+  if (copyBtn) {
+    let lastMsg = '';
+    let timer = 0;
+    copyBtn.addEventListener('click', async () => {
+      const url = copyBtn.dataset.wsStudentUrl || 'https://billyloops.com/teachers/';
+      const ok = await copyText(url, dialog);
+      clearTimeout(timer);
+      let msg = ok ? 'Copied student link' : 'Copy failed';
+      if (msg === lastMsg) msg += '\u00A0';
+      lastMsg = msg;
+      copyBtn.toggleAttribute('data-copied', ok);
+      copyBtn.toggleAttribute('data-failed', !ok);
+      if (copyStatus) copyStatus.textContent = msg;
+      timer = setTimeout(() => {
+        copyBtn.removeAttribute('data-copied');
+        copyBtn.removeAttribute('data-failed');
+        if (copyStatus) copyStatus.textContent = '';
+      }, 2400);
     });
   }
 
