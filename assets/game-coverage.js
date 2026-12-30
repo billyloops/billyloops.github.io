@@ -40,6 +40,7 @@ const otherPages = new Set([
   '/context-lab/', // Interactive Context Window, Needle-in-a-Haystack & Compaction lab.
   '/verify-lab/', // Offline SynthID & Content Credentials (C2PA) verification lab; zero student uploads or tracking.
   '/bias-lab/', // Offline Green/Blue Mat shortcut & bias classroom lab; zero student uploads or tracking.
+  '/token-lab/', // Offline BPE Tokenizer & Letter-Blind Lab; zero student uploads or tracking.
   '/passport/vega/', // Local design activity. Room choices stay on this device.
   '/passport/lumi/', // Local passport craft. No separate game or artwork tracking.
   '/family/mission/', // Cooperative robot builds stay in this browser.

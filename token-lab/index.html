@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why Can’t AI Count the R’s in Strawberry? | Live Tokenizer Lab · Billy Loops</title>
+  <link rel="canonical" href="https://billyloops.com/token-lab/">
+  <meta name="description" content="Type any word or phrase to see how AI chops text into subword token IDs instead of letters. Play the 3-round Letter-Blind Challenge offline — zero logins or uploads.">
+  <meta property="og:title" content="Why Can’t AI Count the R’s in Strawberry? | Live Tokenizer Lab · Billy Loops">
+  <meta property="og:description" content="Type any word or phrase to see how AI chops text into subword token IDs instead of letters. Play the 3-round Letter-Blind Challenge offline — zero logins or uploads.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://billyloops.com/token-lab/">
+  <meta property="og:image" content="https://billyloops.com/assets/og/token-lab-og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Billy Loops Live Tokenizer Lab — Why Can't AI Count the R's in Strawberry? See subword chunks and play the 3-round Letter-Blind Challenge.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/loop-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/base.css?v=ux1">
+  <link rel="stylesheet" href="/token-lab/token-lab.css?v=1">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Why Can’t AI Count the R’s in Strawberry? (Live Tokenizer Lab)",
+    "url": "https://billyloops.com/token-lab/",
+    "description": "Type any word or phrase to see how AI chops text into subword token IDs instead of letters. Play the 3-round Letter-Blind Challenge offline — zero logins or uploads.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web browser",
+    "inLanguage": "en",
+    "isAccessibleForFree": true
+  }
+  </script>
+  <script type="module" src="/assets/page-view.js?v=1"></script>
+</head>
+<body class="token-lab">
+  <header class="tl-top">
+    <a href="/"><img src="/assets/billy-loops.svg" alt="Billy Loops" width="152" height="28"></a>
+    <nav class="tl-nav" aria-label="Tokenizer Lab navigation">
+      <a href="/games/">All AI Games</a>
+      <a href="/passport/">Passport</a>
+      <a href="/teachers/">For Teachers</a>
+      <button type="button" id="projectorToggle" class="tl-proj-btn" aria-pressed="false">Classroom Projector Mode</button>
+    </nav>
+  </header>
+
+  <main class="tl-main">
+    <section class="tl-hero">
+      <div class="tl-pills">
+        <span class="tl-pill">Interactive Tokenizer · BPE Visualizer</span>
+        <span class="tl-pill is-safe">100% Offline · Zero Uploads · Grades 6–8 Safe</span>
+      </div>
+      <h1>Why can’t AI count the R’s in strawberry?</h1>
+      <p>Because language models don’t read individual letters — they read <strong>subword token IDs</strong>. Type any word below, flip on <strong>Letter-Blind Mode</strong>, and experience the 3 traps that stump chatbots.</p>
+    </section>
+
+    <section class="tl-card" aria-labelledby="playgroundHeading">
+      <div class="tl-card-head">
+        <div>
+          <span class="tl-kicker">Part 1 · Live Subword Slicer</span>
+          <h2 id="playgroundHeading">Compare Human Letters vs. AI Token Chunks</h2>
+        </div>
+        <button type="button" id="tlBlindToggle" class="tl-proj-btn" aria-pressed="false">Switch to Letter-Blind Mode (IDs Only)</button>
+      </div>
+
+      <div id="tlPresets" class="tl-preset-row" role="group" aria-label="Example tricky prompts"></div>
+
+      <div class="tl-input-wrap">
+        <label for="tlInput">Type any word, decimal, or sentence (stays 100% in your browser):</label>
+        <input id="tlInput" class="tl-input" type="text" value="strawberry" maxlength="240" autocomplete="off" spellcheck="false">
+      </div>
+
+      <div class="tl-stats">
+        <div class="tl-metrics">
+          <span class="tl-metric">Characters: <strong id="tlCharCount">10</strong></span>
+          <span class="tl-metric">AI Tokens: <strong id="tlTokenCount">3</strong></span>
+          <span class="tl-metric">Compression: <strong id="tlRatio">3.33 chars/token</strong></span>
+        </div>
+      </div>
+
+      <div class="tl-split-grid">
+        <div class="tl-view-box">
+          <h3>Human View · Individual Letters (R’s highlighted)</h3>
+          <div id="tlHumanLetters" class="tl-human-letters" aria-live="polite"></div>
+        </div>
+        <div class="tl-view-box">
+          <h3>AI View · Subword Token Chunks &amp; Numeric IDs</h3>
+          <div id="tlTokenStrip" class="tl-token-strip" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tl-card" aria-labelledby="quizHeading">
+      <div class="tl-card-head">
+        <div>
+          <span class="tl-kicker">Part 2 · 3-Round Letter-Blind Challenge</span>
+          <h2 id="quizHeading">Step Inside the Tokenizer (Unlock Stamp #31)</h2>
+        </div>
+      </div>
+
+      <div class="tl-tabs">
+        <div id="tlTabs" class="tl-tab-group" role="tablist" aria-label="Tokenizer rounds"></div>
+        <span id="tlScore" class="tl-score" role="status">0 / 3 rounds solved</span>
+      </div>
+
+      <div class="tl-quiz-stage">
+        <div class="tl-blind-panel">
+          <h3 id="tlQuizTitle">Round 01 · The Strawberry Trap</h3>
+          <div id="tlBlindStrip" class="tl-token-strip"></div>
+          <button type="button" id="tlPeekBtn" class="tl-peek-btn">Peek inside tokens (Human X-Ray)</button>
+        </div>
+
+        <div class="tl-decision">
+          <h3 id="tlQuizPrompt">Loading challenge…</h3>
+          <div id="tlChoices" class="tl-choices"></div>
+          <div id="tlResult" class="tl-result" hidden>
+            <p id="tlFeedback"></p>
+            <div class="tl-depth-bar" role="group" aria-label="Explanation depth">
+              <button type="button" class="tl-depth-btn" data-depth="curious" aria-pressed="true">Everyday</button>
+              <button type="button" class="tl-depth-btn" data-depth="power" aria-pressed="false">Heavy User</button>
+              <button type="button" class="tl-depth-btn" data-depth="builder" aria-pressed="false">Builder</button>
+            </div>
+            <div id="tlDepthNote" class="tl-depth-note"></div>
+            <button type="button" id="tlNextBtn" class="tl-next-btn">Next round →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p class="tl-honest">
+      <strong>Honest simulation note:</strong> This playground uses an illustrative BPE-style subword slicer running 100% locally in your browser. Production LLM tokenizers (such as cl100k, o200k, or SentencePiece) use 50,000–256,000 learned merges, though the exact same letter-blindness, decimal splitting, and leading-space behaviors apply.
+    </p>
+  </main>
+
+  <footer class="tl-foot">
+    <a href="/">Billy Loops home</a>
+    <a href="/prompt-xray/">X-Ray My Prompt &amp; RAG Lab</a>
+    <a href="/context-lab/">Context Window Lab</a>
+    <a href="/bias-lab/">Green &amp; Blue Mat Bias Lab</a>
+    <a href="/passport/">AI Explorer Passport</a>
+    <a href="/page-privacy/">Page privacy</a>
+  </footer>
+
+  <script type="module" src="/token-lab/token-ui.js?v=1"></script>
+</body>
+</html>
