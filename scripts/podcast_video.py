@@ -757,18 +757,20 @@ def render_widescreen_video(
                 f"x=42:y=568:enable='between(t,{st:.2f},{en:.2f})'"
             )
 
-        # Live rolling 2-line captions synchronized to Billy & Kaia's dialogue!
+        # Live rolling 2-line captions synchronized to Billy & Kaia's dialogue (1 drawtext per line -> zero Linux \n glyph boxes)
         for idx, cap in enumerate(captions):
             st = float(cap["start_sec"])
             en = float(cap["end_sec"])
             if idx < len(captions) - 1:
                 en = max(st + 0.05, en - 0.04)
-            cf = tmp_dir / f"cap_{idx + 1:03d}.txt"
-            cf.write_text(cap["text"], encoding="utf-8", newline="\n")
-            draws.append(
-                f"drawtext=fontfile='{reg_ff}':textfile='{_ff_path(cf)}':fontsize=19:fontcolor=0xe2e8f0:"
-                f"line_spacing=6:x=42:y=606:enable='between(t,{st:.2f},{en:.2f})'"
-            )
+            for l_idx, line_txt in enumerate(cap["text"].splitlines()[:2]):
+                cf = tmp_dir / f"cap_{idx + 1:03d}_{l_idx}.txt"
+                cf.write_text(line_txt.strip(), encoding="utf-8", newline="")
+                ly = 606 + l_idx * 27
+                draws.append(
+                    f"drawtext=fontfile='{reg_ff}':textfile='{_ff_path(cf)}':fontsize=19:fontcolor=0xe2e8f0:"
+                    f"x=42:y={ly}:enable='between(t,{st:.2f},{en:.2f})'"
+                )
 
         # Bottom 4-segment chapter progress bar
         if chapters:
@@ -919,24 +921,28 @@ def render_vertical_shorts_teaser(
             en = float(b["end_sec"])
             if idx < len(short_beats) - 1:
                 en = max(st + 0.05, en - 0.04)
-            tf = tmp_dir / f"sh_t_{idx}.txt"
-            tf.write_text(wrap_lines(str(b.get("headline") or ""), 28, 2), encoding="utf-8", newline="\n")
-            draws.append(
-                f"drawtext=fontfile='{bold_ff}':textfile='{_ff_path(tf)}':fontsize=33:fontcolor=0xf8fafc:"
-                f"line_spacing=6:x=84:y=574:enable='between(t,{st:.2f},{en:.2f})'"
-            )
+            for l_idx, line_txt in enumerate(wrap_lines(str(b.get("headline") or ""), 28, 2).splitlines()[:2]):
+                tf = tmp_dir / f"sh_t_{idx}_{l_idx}.txt"
+                tf.write_text(line_txt.strip(), encoding="utf-8", newline="")
+                ly = 574 + l_idx * 40
+                draws.append(
+                    f"drawtext=fontfile='{bold_ff}':textfile='{_ff_path(tf)}':fontsize=33:fontcolor=0xf8fafc:"
+                    f"x=84:y={ly}:enable='between(t,{st:.2f},{en:.2f})'"
+                )
         for idx, cap in enumerate(captions):
             st = float(cap["start_sec"])
             en = float(cap["end_sec"])
             if idx < len(captions) - 1:
                 en = max(st + 0.05, en - 0.04)
-            cf = tmp_dir / f"sh_c_{idx:03d}.txt"
-            cf.write_text(cap["text"], encoding="utf-8", newline="\n")
             col = "0xfda4af" if cap["speaker"] == "Kaia" else "0xe0f2fe"
-            draws.append(
-                f"drawtext=fontfile='{bold_ff}':textfile='{_ff_path(cf)}':fontsize=30:fontcolor={col}:"
-                f"line_spacing=10:x=96:y=1178:enable='between(t,{st:.2f},{en:.2f})'"
-            )
+            for l_idx, line_txt in enumerate(cap["text"].splitlines()[:2]):
+                cf = tmp_dir / f"sh_c_{idx:03d}_{l_idx}.txt"
+                cf.write_text(line_txt.strip(), encoding="utf-8", newline="")
+                ly = 1178 + l_idx * 42
+                draws.append(
+                    f"drawtext=fontfile='{bold_ff}':textfile='{_ff_path(cf)}':fontsize=30:fontcolor={col}:"
+                    f"x=96:y={ly}:enable='between(t,{st:.2f},{en:.2f})'"
+                )
 
         fg.append("[s3]" + ",".join(draws) + ",scale=out_range=tv,format=yuv420p[vout]")
         fg.append(
