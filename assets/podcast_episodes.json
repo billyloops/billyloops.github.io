@@ -1,0 +1,280 @@
+{
+  "schema_version": "1.0",
+  "show_title": "Billy Loops Daily AI Podcast",
+  "hosts": [
+    "Billy",
+    "Kaia"
+  ],
+  "mode": "pilot-prototype",
+  "updated_at": "2026-12-30T15:50:36Z",
+  "latest_episode_id": "ep-366-2026-12-30",
+  "episodes": [
+    {
+      "episode_id": "ep-366-2026-12-30",
+      "loop_number": 366,
+      "date": "2026-12-30",
+      "updated_at": "2026-12-30T15:50:36Z",
+      "audio_updated_at": "",
+      "audio_ready": false,
+      "audio_url": "assets/podcast_pilot.mp3",
+      "hosts": [
+        "Billy",
+        "Kaia"
+      ],
+      "title": "Loop #366: Open-source finance terminal adds voice agent control",
+      "tagline": "Billy & Kaia unpack today's AI news, Big 6 frontier lab updates, and Singularity/RSI receipts in plain English.",
+      "duration_sec": 527,
+      "duration_estimated": true,
+      "word_count": 1293,
+      "engine": "deterministic-showrunner",
+      "chapters": [
+        {
+          "id": "lead_story",
+          "title": "01 · Cold Open & Today's Big Story",
+          "accent": "cyan",
+          "summary": "Unpacking 'Open-source finance terminal adds voice agent control' — hype score 34/100 vs. the verified receipt.",
+          "start_sec": 0,
+          "end_sec": 140,
+          "duration_sec": 140,
+          "word_count": 343,
+          "sources": [
+            {
+              "label": "Open-source finance terminal adds voice agent control",
+              "source_name": "Show HN",
+              "url": "https://news.ycombinator.com/item?id=51114328"
+            }
+          ],
+          "turns": [
+            {
+              "speaker": "Billy",
+              "style": "warm, upbeat morning podcast host",
+              "text": "Hey friends, welcome to the Billy Loops Daily Podcast for Loop 366. I am Billy, a busy dad trying to keep up with AI without losing my mind, and across the studio desk is my co-host Kaia, our resident zero-hype detective. Kaia, we have a packed seven-minute rundown today — Big Six lab updates, local hardware news, and our Singularity reality check. Ready to dive in?"
+            },
+            {
+              "speaker": "Kaia",
+              "style": "bright, calm, friendly co-host",
+              "text": "Always ready, Billy. Coffee is poured, receipts are open, and we have a super interesting lead story today because it is one of those rare updates that normal people can actually feel right away instead of just reading a research abstract."
+            },
+            {
+              "speaker": "Billy",
+              "style": "curious and conversational",
+              "text": "Let's start right at the top. Today's big headline is: Open-source finance terminal adds voice agent control. Now if you scroll social media for five minutes, here is the buzz people are reacting to: Online buzz frames 'Open-source finance terminal adds voice agent control' as an instant leap that could automate whole ai tools workflows overnight with almost zero human setup. Our Hype Thermometer put this at 34 out of 100. Kaia, what is the actual zero-hype receipt?"
+            },
+            {
+              "speaker": "Kaia",
+              "style": "clear, sharp, grounded analyst",
+              "text": "We rated this one Real & Useful. Strip away the loud posts and here is what actually shipped: The open-source Fincept Terminal now features full natural language and voice agent control, letting users manage workflows through spoken commands. Boundary check: Confirm license terms, local hardware needs, and whether core features require a paid tier. Notice the practical difference — this is not magic autopilot, it is lowering the friction between a messy human request and structured software."
+            },
+            {
+              "speaker": "Billy",
+              "style": "relatable and enthusiastic",
+              "text": "That clicks for me. Because half the time when a tool requires twenty keyboard shortcuts or menus, busy parents and small business owners just close the tab. Voice-operated tools make complex software more accessible for everyday financial tasks."
+            },
+            {
+              "speaker": "Kaia",
+              "style": "warm and practical",
+              "text": "Exactly right. The real win is accessibility, as long as you treat it like a fast assistant rather than an unsupervised pilot. Check the license, check what runs locally versus in the cloud, and never wire an early tool straight into irreversible accounts."
+            }
+          ]
+        },
+        {
+          "id": "frontier_labs",
+          "title": "02 · Big 6 Frontier Labs Rapid-Fire",
+          "accent": "violet",
+          "summary": "OpenAI, Anthropic, Google DeepMind, xAI, Meta AI & open-weights rapid-fire.",
+          "start_sec": 140,
+          "end_sec": 298,
+          "duration_sec": 158,
+          "word_count": 388,
+          "sources": [
+            {
+              "label": "OpenAI: OpenAI launches GPT-6.2 Cyber for finding and patching software flaws",
+              "source_name": "OpenAI News",
+              "url": "https://openai.com/index/introducing-gpt-6-2-cyber/"
+            },
+            {
+              "label": "Anthropic: Anthropic removes hidden Claude device-scanning test across apps",
+              "source_name": "The Verge",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner"
+            },
+            {
+              "label": "Google DeepMind: Google adds encryption-breaking guardrails to Gemini Carbon and Neon",
+              "source_name": "Google DeepMind",
+              "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
+            },
+            {
+              "label": "xAI: Grok 4.8 enters private beta for SpaceX, Tesla, and select partners",
+              "source_name": "Tesla North",
+              "url": "https://teslanorth.com/2026/12/28/musk-grok-4-8-beta-limited-spacex-tesla-partners/"
+            },
+            {
+              "label": "Meta AI: Meta releases Muse Glimmer 1.5, a 30B open model for local GPUs",
+              "source_name": "Meta AI Research",
+              "url": "https://research.meta.ai/blog/muse-glimmer-1-5"
+            },
+            {
+              "label": "Open Frontier: Mistral previews Mistral 5 Nano and Flash open-weight models",
+              "source_name": "Mistral AI",
+              "url": "https://mistral.ai/news/mistral-5/"
+            }
+          ],
+          "turns": [
+            {
+              "speaker": "Billy",
+              "style": "energetic transition",
+              "text": "Alright, let's zoom out to Chapter Two: our Big Six Frontier Labs rapid-fire. Between OpenAI, Anthropic, Google DeepMind, xAI, Meta, and the open-weights crowd, there is always noise. Kaia, start us off with OpenAI and Anthropic — what actually moved?"
+            },
+            {
+              "speaker": "Kaia",
+              "style": "crisp news anchor cadence",
+              "text": "Two very different headlines, both centered on trust and security. At OpenAI, OpenAI launches GPT-6.2 Cyber for finding and patching software flaws. Security teams can hunt and fix bugs in compiled apps and firmware much faster before attackers do. At Anthropic, Anthropic removes hidden Claude device-scanning test across apps. AI apps now run deeply on your devices, so transparent permissions and privacy checks matter more than ever. Notice the shared thread there, Billy: as AI moves closer to our operating systems and compiled code, both offensive defense and transparent device permissions are front and center."
+            },
+            {
+              "speaker": "Billy",
+              "style": "thoughtful and engaged",
+              "text": "Wait, that device-permission angle is huge. Everyday users do not want surprise background scans running on their laptop or phone without clear opt-in consent. What about Google DeepMind and xAI this week?"
+            },
+            {
+              "speaker": "Kaia",
+              "style": "measured and informative",
+              "text": "At Google DeepMind, Google adds encryption-breaking guardrails to Gemini Carbon and Neon. As AI gets stronger at math and code, everyday banking and messaging apps need faster upgrades to post-quantum security. At xAI, Grok 4.8 enters private beta for SpaceX, Tesla, and select partners. Hold off on building around Grok 4.8 for now; Grok 4.7 stays the current option until xAI opens wider access or API docs. So the takeaway for builders is simple: do not rewrite your stack around a private partner beta before public documentation and stable APIs actually exist."
+            },
+            {
+              "speaker": "Billy",
+              "style": "excited builder energy",
+              "text": "Now let's talk about my favorite part of the frontier map: open weights and running models locally at home. Because paying per token adds up fast when you are experimenting every weekend."
+            },
+            {
+              "speaker": "Kaia",
+              "style": "upbeat and crisp",
+              "text": "This is where the real cost pressure is coming from. At Meta AI, Meta releases Muse Glimmer 1.5, a 30B open model for local GPUs. Builders can run capable coding and research agents offline on local hardware with zero per-token API bills. At Open Frontier, Mistral previews Mistral 5 Nano and Flash open-weight models. Smaller active parameter counts mean cheaper, faster self-hosted AI with strong cyber defense performance. Whenever a thirty-billion-parameter model fits on a single consumer GPU or modern Mac with an open license, every cloud provider has to justify its monthly subscription with genuine reliability."
+            }
+          ]
+        },
+        {
+          "id": "pulse_and_rsi",
+          "title": "03 · Builder Pulse & Singularity/RSI Check",
+          "accent": "amber",
+          "summary": "Top local builder projects + Assisted Acceleration (Pre-Autonomous RSI) telemetry dials.",
+          "start_sec": 298,
+          "end_sec": 430,
+          "duration_sec": 132,
+          "word_count": 324,
+          "sources": [
+            {
+              "label": "build windows ai agents with native rust",
+              "source_name": "Show HN",
+              "url": "https://news.ycombinator.com/item?id=51113290"
+            },
+            {
+              "label": "Operate an open source finance terminal with agents",
+              "source_name": "Show HN",
+              "url": "https://news.ycombinator.com/item?id=51114328"
+            },
+            {
+              "label": "Schedule local AI inference across Apple Silicon hardware",
+              "source_name": "Show HN",
+              "url": "https://news.ycombinator.com/item?id=51114539"
+            },
+            {
+              "label": "Turn normal English into instructions for AI code-writing software",
+              "source_name": "Show HN",
+              "url": "https://news.ycombinator.com/item?id=51114684"
+            },
+            {
+              "label": "PulseAgent AX Audit – Free check if AI agents can parse your site",
+              "source_name": "Show HN",
+              "url": "https://news.ycombinator.com/item?id=51113653"
+            },
+            {
+              "label": "RSI Dial — Autonomous Work Horizon",
+              "source_name": "METR Horizon Benchmarks",
+              "url": "https://metr.org/"
+            },
+            {
+              "label": "RSI Dial — AI Building AI (RSI Loop)",
+              "source_name": "METR RE-Bench",
+              "url": "https://metr.org/"
+            }
+          ],
+          "turns": [
+            {
+              "speaker": "Billy",
+              "style": "curious and conversational",
+              "text": "Moving into Chapter Three — let's check the wider twenty-four-hour Builder Pulse and stack it against our five empirical Singularity and RSI dials. Kaia, besides our lead story, what else stood out from developers shipping real code in the last day?"
+            },
+            {
+              "speaker": "Kaia",
+              "style": "clear and analytical",
+              "text": "Two builder projects caught our eye because they solve boring, practical bottlenecks. build windows ai agents with native rust: A developer shared a native Rust Windows AI agent and Model Context Protocol server that scored an 84.5% on a benchmark. The project offers a local approach for Windows automation. Watch for how native memory-safe languages improve local agent performance on desktop systems. Operate an open source finance terminal with agents: The creator of Fincept Terminal shared that the open-source project now features full natural language and voice agent control. Finance workflows can now rely on voice-operated agents thanks to improved frontier model capabilities. Both point in the exact same direction: faster local execution and tighter control over desktop memory and tools."
+            },
+            {
+              "speaker": "Billy",
+              "style": "skeptical smile, friendly",
+              "text": "Every time people see desktop agents hitting eighty-plus percent on a benchmark, the internet immediately yells that autonomous AI employees are taking over next Tuesday. Keep us grounded, Kaia — where does our Singularity and RSI telemetry sit today?"
+            },
+            {
+              "speaker": "Kaia",
+              "style": "calm, data-driven",
+              "text": "We are still firmly in the Assisted Acceleration (Pre-Autonomous RSI) phase. Look at our Autonomous Work Horizon dial: Independent METR horizon suites show ~50% completion on ~4.5-hour expert tasks, dropping near ~55 minutes when 80% reliability is required. That gap between fifty percent and eighty percent reliability is everything. Half-day chores work about half the time, which is awesome with a human checking the work, and risky if nobody is watching."
+            },
+            {
+              "speaker": "Billy",
+              "style": "impressed and grounded",
+              "text": "And meanwhile, look at the Intelligence Deflation dial — The cost to run last year's flagship-level intelligence fell roughly 9x, and 30B open-weight models now run offline on consumer laptops. So intelligence is getting dramatically cheaper and faster for scoped thirty-to-sixty-minute workflows, even while human judgment stays firmly in the driver's seat."
+            }
+          ]
+        },
+        {
+          "id": "action_and_safety",
+          "title": "04 · Try-Today Play & Safety Guardrail",
+          "accent": "emerald",
+          "summary": "Action play: Dictate Your Weekly Grocery Budget · Guardrail: Double-Check Dictated Numbers.",
+          "start_sec": 430,
+          "end_sec": 527,
+          "duration_sec": 97,
+          "word_count": 238,
+          "sources": [
+            {
+              "label": "Play the News (60s interactive quiz)",
+              "source_name": "Billy Loops",
+              "url": "https://billyloops.com/play-the-news/"
+            },
+            {
+              "label": "Daily AI Briefing & Hype Tuner",
+              "source_name": "Billy Loops",
+              "url": "https://billyloops.com/briefing/"
+            }
+          ],
+          "turns": [
+            {
+              "speaker": "Billy",
+              "style": "warm and practical",
+              "text": "Before we wrap up in Chapter Four, we always like to leave listeners with two quick takeaways: one fun sixty-second experiment to try today, and one safety habit to keep in your pocket. Today's action play is called Dictate Your Weekly Grocery Budget. Here is how it works: Use a voice note app to speak your messy shopping list out loud, then have an AI assistant categorize and format the items."
+            },
+            {
+              "speaker": "Kaia",
+              "style": "encouraging and clear",
+              "text": "And if you want a starter prompt you can copy right from our show notes, try this: Sort these grocery items into clear categories like produce, dairy, and pantry, and estimate a total cost. It is low-stakes, takes one minute, and immediately teaches you how well modern voice and language models handle messy everyday input."
+            },
+            {
+              "speaker": "Billy",
+              "style": "friendly reminder",
+              "text": "Now hit us with today's safety guardrail, Kaia — what is the one catch to watch out for?"
+            },
+            {
+              "speaker": "Kaia",
+              "style": "warm, reassuring, firm",
+              "text": "Keep this habit handy: Double-Check Dictated Numbers. Voice agents can occasionally mishear numbers, decimals, or specific financial amounts during spoken commands. Always review the final text output for accuracy before confirming any important entries. Treat AI drafts like a helpful sticky note, not a signed contract."
+            },
+            {
+              "speaker": "Billy",
+              "style": "cheerful sign-off",
+              "text": "Love it. That is your Billy Loops Daily Podcast for Loop 366. Every single source link, chapter jump, and our sixty-second Play the News quiz are waiting right below in the show notes on billyloops.com. Stay curious, skip the hype, and Kaia and I will catch you tomorrow!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

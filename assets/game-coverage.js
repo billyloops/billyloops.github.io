@@ -44,6 +44,7 @@ const otherPages = new Set([
   '/token-lab/', // Offline BPE Tokenizer & Letter-Blind Lab; zero student uploads or tracking.
   '/search-lab/', // Offline AI Memory vs. Live Search Lab; zero student uploads or tracking.
   '/temp-lab/', // Offline Temperature & Top-P Chaos Dial sampling lab; zero student uploads or tracking.
+  '/podcast/', // Daily Billy & Kaia AI News Podcast player (non-game audio briefing).
   '/passport/vega/', // Local design activity. Room choices stay on this device.
   '/passport/lumi/', // Local passport craft. No separate game or artwork tracking.
   '/family/mission/', // Cooperative robot builds stay in this browser.
