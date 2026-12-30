@@ -234,7 +234,7 @@ class PublicPageTests(unittest.TestCase):
         parts = json.loads(page.content["script"])["hasPart"]
         self.assertEqual({p["url"] for p in parts}, {HOME + "family/#" + name for name in picks})
         self.assertEqual([urlsplit(a["src"]).path for t, a in page.tags if t == "script" and "src" in a],
-                         ["/family/family.js"])
+                         ["/family/family.js", "/assets/mobile-bottom-nav.js"])
 
     def test_parent_activities_are_linkable_and_private_without_scripts(self):
         page = Page()
@@ -262,7 +262,7 @@ class PublicPageTests(unittest.TestCase):
             if "src" in attrs:
                 self.assert_local_file(attrs["src"])
         self.assertEqual([urlsplit(a["src"]).path for t, a in page.tags if t == "script" and "src" in a],
-                         ["/parents/guide.js"])
+                         ["/parents/guide.js", "/assets/mobile-bottom-nav.js"])
 
     def test_lesson_guides_match_projector_and_handouts(self):
         from scripts.classroom_guides import GUIDES, render
