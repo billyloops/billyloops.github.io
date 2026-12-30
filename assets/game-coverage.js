@@ -35,6 +35,7 @@ const otherPages = new Set([
   '/games/attention-galaxy/', // Interactive 3D Transformer Self-Attention & RoPE Spiral game; pending optional Worker roster update.
   '/energy-lab/', // Interactive AI Economics, Token Energy & Local GPU Breakeven calculator.
   '/mcp-arcade/', // Interactive Model Context Protocol (MCP) & Least-Privilege Tool-Use sandbox.
+  '/games/pip-makes-a-friend/', // Local-only workshop saves. No analytics events.
   '/games/robo-kitchen/', // Interactive 3D Vision-Language-Action (VLA) robotics simulator; pending optional Worker roster update.
   '/protein-lab/', // Interactive AI Protein Folding & Drug Docking discovery lab.
   '/context-lab/', // Interactive Context Window, Needle-in-a-Haystack & Compaction lab.

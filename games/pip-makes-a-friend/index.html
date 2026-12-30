@@ -4,6 +4,9 @@
 <meta name="description" content="Guide Pip and Byte through five free 3D robot puzzles. Teach a route, build a bridge and bring both friends home.">
 <link rel="canonical" href="https://billyloops.com/games/pip-makes-a-friend/">
 <meta property="og:title" content="Pip Makes a Friend · Billy Loops">
+<meta property="og:url" content="https://billyloops.com/games/pip-makes-a-friend/">
+<meta property="og:description" content="Guide Pip and Byte through five free 3D robot puzzles. Teach a route, build a bridge and bring both friends home.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Pip Makes a Friend","description":"Guide Pip and Byte through five free 3D robot puzzles. Teach a route, build a bridge and bring both friends home.","url":"https://billyloops.com/games/pip-makes-a-friend/","isAccessibleForFree":true,"gamePlatform":"Web browser"}</script>
 <meta property="og:image" content="https://billyloops.com/games/pip-makes-a-friend/cover.jpg">
 <link rel="icon" href="/assets/loop-icon.svg">
 <style>#pip-start{position:fixed;inset:0;z-index:99999;background:#09233e;color:white;display:grid;place-content:center;text-align:center;font:700 18px system-ui}#pip-start img{width:min(80vw,420px);border-radius:22px}#pip-start a{color:#74ffdf}</style>
@@ -116,7 +119,7 @@
   <div id="missionDesk">
     <div id="missionHead">
       <button id="backTrick" class="home navy"><span>Workshop</span></button>
-      <h1>Pip’s First Big Trick</h1>
+      <div class="chapter-title" role="heading" aria-level="2">Pip’s First Big Trick</div>
       <button id="trickNotes" class="navy">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 1v12"/></svg>
         <span>Trick book</span>
@@ -166,7 +169,7 @@
  <div id="soloShell">
   <div id="soloHead">
     <button class="home navy" id="leaveSolo"><span>Workshop</span></button>
-    <div><small id="soloStageName">Kip’s Test Track</small><h1>Pip’s First Solo Run</h1></div>
+    <div><small id="soloStageName">Kip’s Test Track</small><div class="chapter-title" role="heading" aria-level="2">Pip’s First Solo Run</div></div>
     <button class="navy" id="soloMenu" aria-haspopup="dialog"><svg viewBox="0 0 26 24" aria-hidden="true"><path d="M4 22V3m0 1c7-6 11 6 19 0v11c-8 6-12-6-19 0"/></svg>Courses</button>
   </div>
   <div id="soloLobby" hidden>
@@ -228,7 +231,7 @@
   </div>
  </div>
  <div class="lead">
-  <div><h1 id="relayTitle">Pip’s First <em>Question</em></h1><p>Light three lamps with two lessons and <strong>one pit stop.</strong></p></div>
+  <div><div class="chapter-title" role="heading" aria-level="2" id="relayTitle">Pip’s First <em>Question</em></div><p>Light three lamps with two lessons and <strong>one pit stop.</strong></p></div>
   <nav aria-label="Relay order">
    <button id="relayRace0" aria-pressed="true"><i>1</i>When to help</button>
    <button id="relayRace1" aria-pressed="false"><i>2</i>What to keep</button>
@@ -279,7 +282,7 @@
 <section id="expLab" hidden aria-label="Pip’s First Experiment">
 <div class="expDesk">
 <header><button id="expHome">‹ Workshop</button><div><button id="expBrain" aria-pressed="true">Brain View</button> <button id="expFree">Free play</button> <button id="expHelp" aria-label="Field guide">?</button></div></header>
-<div class="expTitle"><h1>Pip’s First <em>Experiment</em></h1><span id="expKit"></span></div>
+<div class="expTitle"><div class="chapter-title" role="heading" aria-level="2">Pip’s First <em>Experiment</em></div><span id="expKit"></span></div>
 <nav id="expList" aria-label="Investigations"></nav>
 <div class="expGrid">
 <div class="expLeft">
@@ -299,7 +302,7 @@
 <main id="fab" hidden aria-label="Pip’s First Invention">
  <div class="fWrap">
   <div class="fBar"><button id="fBack">‹ Workshop</button><span id="fStore"></span><button id="fBook">Blueprints</button><button id="fHelp" aria-label="How to play">?</button></div>
-  <div class="fTitle"><div><small>BILLY’S WORKSHOP &nbsp; / &nbsp; 08</small><h1>Pip’s First Invention</h1></div><div id="fFunds"></div></div>
+  <div class="fTitle"><div><small>BILLY’S WORKSHOP &nbsp; / &nbsp; 08</small><div class="chapter-title" role="heading" aria-level="2">Pip’s First Invention</div></div><div id="fFunds"></div></div>
   <div id="fJobs"></div>
   <div class="fGrid">
    <div class="fLeft">
@@ -407,7 +410,7 @@
    <div class="player"><button id="watch">Replay</button><input id="scrub" type="range" min="0" max="1000" aria-label="Shot playback"></div>
    <div id="samples"></div>
   </div>
-  <div id="text"><div id="kicker"></div><h1 id="title"></h1><div id="copy"></div><div id="buttons"></div></div>
+  <div id="text"><div id="kicker"></div><div class="chapter-title" role="heading" aria-level="2" id="title"></div><div id="copy"></div><div id="buttons"></div></div>
  </section></div>
 </main>
 <script src="workshop.js"></script>
