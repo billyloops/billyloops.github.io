@@ -6,6 +6,7 @@
   <base href="/">
   <title>Daily AI Podcast (Billy &amp; Kaia) · Billy Loops</title>
   <link rel="canonical" href="https://billyloops.com/podcast/">
+  <link rel="alternate" type="application/rss+xml" title="Billy Loops Daily AI Podcast" href="https://billyloops.com/podcast.xml">
   <meta name="description" content="Listen to Billy and Kaia unpack today's AI news, Big 6 frontier lab updates, and Hype-vs-Reality receipts in a chaptered 7–9 minute daily podcast.">
   <meta property="og:title" content="Billy Loops Daily AI Podcast · Billy &amp; Kaia">
   <meta property="og:description" content="Chaptered 7–9 minute plain-English AI news podcast with verified show notes and zero hype.">
@@ -15,14 +16,15 @@
   <link rel="stylesheet" href="/assets/base.css?v=ux1">
   <link rel="stylesheet" href="/assets/everyday-loop.css?v=kaia1">
   <link rel="stylesheet" href="/assets/learn.css?v=kaia1">
-  <link rel="stylesheet" href="/assets/podcast.css?v=pilot2">
-  <script type="module" src="/assets/podcast-player.js?v=pilot2"></script>
+  <link rel="stylesheet" href="/assets/podcast.css?v=r2v1">
+  <script type="module" src="/assets/podcast-player.js?v=r2v1"></script>
   <script type="module" src="/assets/page-view.js?v=1"></script>
 </head>
 <body class="learn el-rebrand pod-page">
   <header>
     <a href="/"><img src="/assets/billy-loops.svg" alt="Billy Loops" width="156" height="28"></a>
     <nav class="pod-top-links" aria-label="Podcast shortcuts">
+      <a href="/podcast.xml" type="application/rss+xml">RSS Feed</a>
       <a href="/briefing/">60s Briefing</a>
       <a href="/pulse/">24h Pulse →</a>
     </nav>
@@ -133,6 +135,15 @@
         </div>
       </div>
       <div id="podTranscriptBody" class="pod-transcript-body" aria-live="polite"></div>
+    </section>
+
+    <!-- RECENT EPISODES ARCHIVE SWITCHER -->
+    <section class="panel" id="podArchiveSection" aria-labelledby="archiveHeading" hidden>
+      <div class="pod-section-head">
+        <h2 id="archiveHeading" style="margin:0">Recent Daily Episodes</h2>
+        <a href="/podcast.xml" class="el-btn" style="font-size:0.82rem;padding:6px 10px">Subscribe via RSS ↗</a>
+      </div>
+      <div id="podArchiveList" class="pod-archive-list" role="list"></div>
     </section>
 
     <p role="status" id="podStatusLive" class="pod-sr-live"></p>

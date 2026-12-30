@@ -417,6 +417,49 @@
   font-size: 0.84rem;
 }
 
+.pod-archive-list {
+  display: grid;
+  gap: 8px;
+}
+
+.pod-archive-btn {
+  all: unset;
+  box-sizing: border-box;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(9, 15, 29, 0.72);
+  cursor: pointer;
+}
+
+.pod-archive-btn:hover,
+.pod-archive-btn[aria-current="true"] {
+  border-color: rgba(34, 211, 238, 0.65);
+  background: rgba(12, 28, 52, 0.85);
+}
+
+.pod-archive-btn:focus-visible {
+  outline: 2px solid #67e8f9;
+  outline-offset: 3px;
+}
+
+.pod-archive-title {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: #f8fafc;
+  display: block;
+}
+
+.pod-archive-meta {
+  font-size: 0.78rem;
+  color: #9eb5d3;
+}
+
 @media (max-width: 540px) {
   .pod-mode-hint { display: none; }
   .pod-controls-row { gap: 8px; }

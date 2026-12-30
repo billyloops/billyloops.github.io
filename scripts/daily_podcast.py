@@ -40,6 +40,11 @@ import urllib.request
 from pathlib import Path
 from xml.sax.saxutils import escape as xml_escape
 
+try:
+    from scripts.r2_upload import is_r2_configured, missing_r2_env_vars, upload_file_to_r2
+except ImportError:
+    from r2_upload import is_r2_configured, missing_r2_env_vars, upload_file_to_r2
+
 ROOT = Path(__file__).resolve().parent.parent
 DAILY_LOOP_PATH = ROOT / "assets" / "daily_loop.json"
 PULSE_PATH = ROOT / "assets" / "pulse_24h.json"
@@ -1147,9 +1152,46 @@ def synthesize_podcast_audio(
     return True
 
 
+def _fmt_chapter_stamp(sec: float) -> str:
+    s = max(0, int(round(float(sec or 0))))
+    return f"{s // 60:02d}:{s % 60:02d}"
+
+
+def _build_rss_show_notes_html(ep: dict, site_url: str) -> str:
+    parts = [f"<p>{xml_escape(str(ep.get('tagline') or ''))}</p>"]
+    chapters = [c for c in (ep.get("chapters") or []) if isinstance(c, dict)]
+    if chapters:
+        parts.append("<p><strong>Chapters</strong></p><ul>")
+        for ch in chapters:
+            ts = _fmt_chapter_stamp(ch.get("start_sec", 0))
+            title = xml_escape(str(ch.get("title") or ""))
+            summary = xml_escape(str(ch.get("summary") or ""))
+            parts.append(f"<li><strong>{ts}</strong> — {title}: {summary}</li>")
+        parts.append("</ul>")
+    seen_urls: set[str] = set()
+    sources = []
+    for ch in chapters:
+        for src in ch.get("sources") or []:
+            if not isinstance(src, dict):
+                continue
+            u = safe_public_url(src.get("url"))
+            if u and u not in seen_urls:
+                seen_urls.add(u)
+                sources.append((clean_ws(src.get("label") or u), u))
+    if sources:
+        parts.append("<p><strong>Verified Sources</strong></p><ul>")
+        for label, u in sources[:10]:
+            parts.append(f'<li><a href="{xml_escape(u)}">{xml_escape(label)}</a></li>')
+        parts.append("</ul>")
+    parts.append(f'<p>Play the 60-second news quiz &amp; read the full transcript at <a href="{xml_escape(site_url.rstrip("/") + "/podcast/")}">billyloops.com/podcast/</a>.</p>')
+    return "".join(parts).replace("]]>", "]]]]><![CDATA[>")
+
+
 def render_podcast_rss(catalog: dict, *, site_url: str = "https://billyloops.com") -> str:
     """Render an Apple Podcasts & Spotify compatible RSS 2.0 XML feed from podcast_episodes.json."""
     episodes = [e for e in (catalog.get("episodes") or []) if isinstance(e, dict) and e.get("audio_ready")]
+    feed_url = f"{site_url.rstrip('/')}/podcast.xml"
+    page_url = f"{site_url.rstrip('/')}/podcast/"
     items_xml = []
     for ep in episodes[:30]:
         raw_url = str(ep.get("audio_url") or "")
@@ -1162,14 +1204,19 @@ def render_podcast_rss(catalog: dict, *, site_url: str = "https://billyloops.com
             pub_rfc = pub_dt.strftime("%a, %d %b %Y %H:%M:%S +0000")
         except ValueError:
             pub_rfc = dt.datetime.now(dt.timezone.utc).strftime("%a, %d %b %Y %H:%M:%S +0000")
+        ep_num = int(ep.get("loop_number") or 1)
+        show_notes_html = _build_rss_show_notes_html(ep, site_url)
         items_xml.append(
             "    <item>\n"
             f"      <title>{xml_escape(str(ep.get('title') or 'Billy Loops Daily'))}</title>\n"
             f"      <guid isPermaLink=\"false\">{xml_escape(str(ep.get('episode_id') or ''))}</guid>\n"
-            f"      <link>{xml_escape(site_url.rstrip('/') + '/podcast/')}</link>\n"
+            f"      <link>{xml_escape(page_url)}</link>\n"
             f"      <pubDate>{pub_rfc}</pubDate>\n"
             f"      <description>{xml_escape(str(ep.get('tagline') or ''))}</description>\n"
+            f"      <content:encoded><![CDATA[{show_notes_html}]]></content:encoded>\n"
             f"      <enclosure url=\"{xml_escape(mp3_url)}\" length=\"{length}\" type=\"audio/mpeg\"/>\n"
+            f"      <itunes:episode>{ep_num}</itunes:episode>\n"
+            "      <itunes:episodeType>full</itunes:episodeType>\n"
             f"      <itunes:duration>{dur}</itunes:duration>\n"
             "      <itunes:explicit>false</itunes:explicit>\n"
             "    </item>"
@@ -1177,13 +1224,24 @@ def render_podcast_rss(catalog: dict, *, site_url: str = "https://billyloops.com
 
     return (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">\n'
+        '<rss version="2.0"\n'
+        '     xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"\n'
+        '     xmlns:atom="http://www.w3.org/2005/Atom"\n'
+        '     xmlns:content="http://purl.org/rss/1.0/modules/content/">\n'
         "  <channel>\n"
         "    <title>Billy Loops Daily AI Podcast</title>\n"
-        f"    <link>{xml_escape(site_url.rstrip('/') + '/podcast/')}</link>\n"
+        f"    <link>{xml_escape(page_url)}</link>\n"
+        f"    <atom:link href=\"{xml_escape(feed_url)}\" rel=\"self\" type=\"application/rss+xml\"/>\n"
         "    <language>en-us</language>\n"
+        "    <copyright>© Billy Loops</copyright>\n"
         "    <description>Plain-English daily AI news, Big 6 frontier lab updates, and Hype-vs-Reality receipts hosted by Billy and Kaia.</description>\n"
         "    <itunes:author>Billy &amp; Kaia (Billy Loops)</itunes:author>\n"
+        "    <itunes:summary>Plain-English daily AI news, Big 6 frontier lab updates, and Hype-vs-Reality receipts hosted by Billy and Kaia.</itunes:summary>\n"
+        "    <itunes:type>episodic</itunes:type>\n"
+        "    <itunes:owner>\n"
+        "      <itunes:name>Billy Loops</itunes:name>\n"
+        "      <itunes:email>billy@billyloops.com</itunes:email>\n"
+        "    </itunes:owner>\n"
         "    <itunes:explicit>false</itunes:explicit>\n"
         "    <itunes:category text=\"Technology\"/>\n"
         f"    <itunes:image href=\"{xml_escape(site_url.rstrip('/') + '/assets/og/play-the-news-og.jpg')}\"/>\n"
@@ -1191,6 +1249,29 @@ def render_podcast_rss(catalog: dict, *, site_url: str = "https://billyloops.com
         + "  </channel>\n"
         "</rss>\n"
     )
+
+
+def should_generate_episode(
+    episodes_path: Path,
+    target_date: str,
+    *,
+    require_r2_url: bool = False,
+    force: bool = False,
+) -> bool:
+    """Skip daily synthesis when today's edition already has a published episode."""
+    if force or not target_date:
+        return True
+    catalog = load_json(episodes_path)
+    for ep in catalog.get("episodes") or []:
+        if not isinstance(ep, dict):
+            continue
+        if clean_ws(ep.get("date")) != target_date or not ep.get("audio_ready"):
+            continue
+        url = clean_ws(ep.get("audio_url"))
+        if require_r2_url and not url.startswith("https://"):
+            return True
+        return False
+    return True
 
 
 def build_pilot_episode(
@@ -1204,24 +1285,68 @@ def build_pilot_episode(
     api_key: str = "",
     kaia_voice: str = KAIA_VOICE,
     render_audio: bool = False,
+    upload_r2: bool = False,
+    require_r2: bool = False,
+    force: bool = False,
     write_rss: bool = False,
     rss_path: Path = RSS_OUT_PATH,
     now_utc: dt.datetime | None = None,
-) -> dict:
+    r2_uploader=upload_file_to_r2,
+    r2_cfg: dict[str, str] | None = None,
+) -> dict | None:
     daily = load_json(daily_path)
     pulse = load_json(pulse_path)
     frontier = load_json(frontier_path)
     rsi = load_json(rsi_path)
 
-    episode = curate_podcast_script(daily, pulse, frontier, rsi, api_key=api_key, now_utc=now_utc)
-    rel_audio = audio_out.relative_to(ROOT).as_posix() if audio_out.is_relative_to(ROOT) else DEFAULT_AUDIO_REL
-    episode["audio_url"] = resolve_media_url(rel_audio)
+    moment = (now_utc or dt.datetime.now(dt.timezone.utc)).astimezone(dt.timezone.utc).replace(microsecond=0)
+    target_date = clean_ws(daily.get("date") or moment.strftime("%Y-%m-%d"))
 
-    if render_audio:
-        synthesize_podcast_audio(episode, audio_out, api_key, kaia_voice=kaia_voice, now_utc=now_utc)
-    elif audio_out.is_file() and audio_out.stat().st_size >= 1024:
-        episode["audio_ready"] = True
-        episode["audio_bytes"] = audio_out.stat().st_size
+    r2_ready = is_r2_configured(r2_cfg) if r2_uploader is upload_file_to_r2 else True
+    if require_r2 and not r2_ready:
+        missing = missing_r2_env_vars(r2_cfg)
+        print(f"[info] Daily R2 podcast skipped — Cloudflare R2 not configured yet ({', '.join(missing)}).")
+        return None
+
+    if render_audio and not should_generate_episode(
+        episodes_path,
+        target_date,
+        require_r2_url=bool(upload_r2 and r2_ready),
+        force=force,
+    ):
+        print(f"[skip] Daily podcast already published for {target_date}; pass --force to regenerate.")
+        existing = load_json(episodes_path)
+        if write_rss and existing:
+            atomic_write_text(rss_path, render_podcast_rss(existing))
+        return existing
+
+    episode = curate_podcast_script(daily, pulse, frontier, rsi, api_key=api_key, now_utc=moment)
+    use_r2 = bool(upload_r2 and r2_ready and render_audio)
+
+    if use_r2:
+        object_key = f"podcast/{episode['date']}-loop-{episode['loop_number']}.mp3"
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_mp3 = Path(tmp) / f"{episode['date']}-loop-{episode['loop_number']}.mp3"
+            ok = synthesize_podcast_audio(episode, tmp_mp3, api_key, kaia_voice=kaia_voice, now_utc=moment)
+            if not ok:
+                return None
+            up = r2_uploader(tmp_mp3, object_key, content_type="audio/mpeg", cfg=r2_cfg, now_utc=moment)
+            if not up.get("ok"):
+                print(f"[warn] Cloudflare R2 upload failed: {up.get('reason')}", file=sys.stderr)
+                return None
+            episode["audio_url"] = up["public_url"]
+            episode["r2_object_key"] = up["object_key"]
+            episode["storage"] = "r2"
+            print(f"[ok] Uploaded daily podcast to R2: {up['public_url']} ({up['bytes'] // 1024} KB)")
+    else:
+        rel_audio = audio_out.relative_to(ROOT).as_posix() if audio_out.is_relative_to(ROOT) else DEFAULT_AUDIO_REL
+        episode["audio_url"] = resolve_media_url(rel_audio)
+        episode["storage"] = "repo"
+        if render_audio:
+            synthesize_podcast_audio(episode, audio_out, api_key, kaia_voice=kaia_voice, now_utc=moment)
+        elif audio_out.is_file() and audio_out.stat().st_size >= 1024:
+            episode["audio_ready"] = True
+            episode["audio_bytes"] = audio_out.stat().st_size
 
     existing = load_json(episodes_path)
     prior = [e for e in (existing.get("episodes") or []) if isinstance(e, dict) and e.get("episode_id") != episode["episode_id"]]
@@ -1229,7 +1354,7 @@ def build_pilot_episode(
         "schema_version": "1.0",
         "show_title": "Billy Loops Daily AI Podcast",
         "hosts": ["Billy", "Kaia"],
-        "mode": "pilot-prototype",
+        "mode": "daily-r2" if use_r2 or existing.get("mode") == "daily-r2" else "pilot-prototype",
         "updated_at": episode["updated_at"],
         "latest_episode_id": episode["episode_id"],
         "episodes": [episode, *prior[:29]],
@@ -1240,7 +1365,7 @@ def build_pilot_episode(
     print(
         f"[ok] Podcast catalog ({episode['episode_id']}): {len(episode['chapters'])} chapters, "
         f"{episode['word_count']} words (~{episode['duration_sec'] // 60}:{episode['duration_sec'] % 60:02d}), "
-        f"audio_ready={episode['audio_ready']}"
+        f"audio_ready={episode['audio_ready']}, storage={episode.get('storage')}"
     )
     return catalog
 
@@ -1327,28 +1452,46 @@ def render_kaia_voice_samples(
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Generate Billy & Kaia 5–10 min daily AI podcast script, audio, and RSS feed.")
+    parser = argparse.ArgumentParser(description="Generate Billy & Kaia 5–10 min daily AI podcast script, audio, R2 upload, and RSS feed.")
     parser.add_argument("--render-audio", action="store_true", help="Synthesize 4-chapter MP3 via Gemini multi-speaker TTS + ffmpeg.")
+    parser.add_argument("--upload-r2", action="store_true", help="Upload rendered daily MP3 to Cloudflare R2 instead of committing MP3 to Git.")
+    parser.add_argument("--require-r2", action="store_true", help="Exit cleanly (skip) if Cloudflare R2 env vars are not configured yet.")
+    parser.add_argument("--force", action="store_true", help="Regenerate today's episode even if already published.")
     parser.add_argument("--render-voice-samples", action="store_true", help="Synthesize 6 short Kaia voice audition MP3 clips.")
     parser.add_argument("--samples-only", action="store_true", help="Only render the 6 Kaia voice audition clips without rebuilding the full episode.")
     parser.add_argument("--write-rss", action="store_true", help="Also emit podcast.xml RSS 2.0 feed.")
+    parser.add_argument("--rss-only", action="store_true", help="Only regenerate podcast.xml from existing assets/podcast_episodes.json.")
     parser.add_argument("--kaia-voice", type=str, default=KAIA_VOICE, help="Gemini TTS voice for Kaia (default: Leda).")
-    parser.add_argument("--audio-out", type=str, default=str(DEFAULT_AUDIO_PATH), help="Output MP3 file path.")
+    parser.add_argument("--audio-out", type=str, default=str(DEFAULT_AUDIO_PATH), help="Output MP3 file path (when not uploading to R2).")
     args = parser.parse_args(argv)
+
+    if args.rss_only:
+        existing = load_json(EPISODES_PATH)
+        if not existing:
+            print("[warn] podcast_episodes.json missing; cannot generate podcast.xml.", file=sys.stderr)
+            return 1
+        atomic_write_text(RSS_OUT_PATH, render_podcast_rss(existing))
+        print(f"[ok] Updated {RSS_OUT_PATH.name} from {EPISODES_PATH.name}")
+        return 0
 
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if args.render_voice_samples or args.samples_only:
         render_kaia_voice_samples(SAMPLES_DIR, api_key=api_key)
         if args.samples_only:
             return 0
-    build_pilot_episode(
+    res = build_pilot_episode(
         audio_out=Path(args.audio_out),
         api_key=api_key,
         kaia_voice=clean_ws(args.kaia_voice) or KAIA_VOICE,
         render_audio=args.render_audio,
+        upload_r2=args.upload_r2,
+        require_r2=args.require_r2,
+        force=args.force,
         write_rss=args.write_rss,
     )
-    return 0
+    if args.require_r2 and not is_r2_configured():
+        return 0
+    return 0 if res is not None else 1
 
 
 if __name__ == "__main__":
