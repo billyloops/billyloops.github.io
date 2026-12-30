@@ -3,11 +3,21 @@ import { roll, pad, coordsOf, hint } from "./trick.mjs";
 import { trickView } from "./trick-view.mjs";
 import { $ } from "./solo-cards.mjs";
 
-export function soloBoard({ wake, chirp, sound, reduce, launch, onAim }) {
-  const board = $("soloBoard"),
-    view = trickView(reduce, "solo"),
-    meter = $("soloMeasure"),
-    scrub = $("soloTime");
+// Both Solo and Relay use exactly the same pull, contacts and scrubber.
+export function soloBoard({
+  wake,
+  chirp,
+  sound,
+  reduce,
+  launch,
+  onAim,
+  prefix = "solo",
+}) {
+  const el = (tail) => $(prefix + tail);
+  const board = el("Board"),
+    view = trickView(reduce, prefix),
+    meter = el("Measure"),
+    scrub = el("Time");
   const clean = () => ({
     y: 503,
     action: { a: 0, power: 100 },
@@ -65,19 +75,33 @@ export function soloBoard({ wake, chirp, sound, reduce, launch, onAim }) {
       s.action.power +
       "% power";
     if (s.showHint) meter.textContent += " · Guide";
-    onAim(s.showHint);
+    onAim(s.showHint, s.action, s.grab);
   }
-  function aim(y, action = { a: 0, power: 100 }, face = "focus") {
+  function aim(
+    y,
+    action = { a: 0, power: 100 },
+    face = "focus",
+    requiredWall = 0,
+    prior = null,
+  ) {
     enter(
-      { phase: "aim", y, action, face, scene: "teacher" },
+      { phase: "aim", y, action, face, scene: "teacher", requiredWall, prior },
       "Pull back to launch, or tap to aim. Left and right change angle. Up and down change power. Space launches.",
     );
     display();
   }
   function assist() {
     if (s.phase !== "aim" || s.grab) return;
+    if (s.requiredWall && s.showHint) {
+      s.action = s.unassisted;
+      s.showHint = false;
+      display();
+      focus();
+      return;
+    }
+    if (s.requiredWall) s.unassisted = s.action;
     const side = s.action.a > 0 ? 1 : -1;
-    s.action = hint(s.y, s.showHint ? -side : side);
+    s.action = hint(s.y, s.requiredWall || (s.showHint ? -side : side));
     s.showHint = true;
     s.face = "focus";
     s.quip = "";
@@ -191,7 +215,16 @@ export function soloBoard({ wake, chirp, sound, reduce, launch, onAim }) {
       })) ?? []
     );
   }
-  function fly({ action, y, shot, pair, watch, finish, landed }) {
+  function fly({
+    action,
+    y,
+    shot,
+    pair,
+    watch,
+    finish,
+    landed,
+    requiredWall = 0,
+  }) {
     const isRobot = !!shot,
       clip = shot?.clip ?? roll(action, y);
     const anticipation = isRobot && !reduce ? (watch ? 0.94 : 0.69) : 0;
@@ -201,11 +234,13 @@ export function soloBoard({ wake, chirp, sound, reduce, launch, onAim }) {
         y,
         action,
         clip,
-        wrong: !!shot?.wrong,
+        wrong:
+          !!shot?.wrong ||
+          (!shot && !!requiredWall && clip.hit && clip.wall !== requiredWall),
         scene: isRobot ? "pip" : "teacher",
         face: isRobot ? "guess" : "rush",
         marks: marksFor(pair, shot),
-        requiredWall: shot?.target.wall ?? 0,
+        requiredWall: shot?.target.wall ?? requiredWall,
       },
       isRobot ? "Pip is making a bank shot." : "Playing your demonstration.",
     );
@@ -239,7 +274,8 @@ export function soloBoard({ wake, chirp, sound, reduce, launch, onAim }) {
       finish,
       atRest: false,
       left: 0,
-      speed: isRobot ? (watch ? 0.67 : 0.85) : 1,
+      speed:
+        reduce && prefix === "relay" ? 3 : isRobot ? (watch ? 0.67 : 0.85) : 1,
       isRobot,
     };
   }
@@ -265,7 +301,7 @@ export function soloBoard({ wake, chirp, sound, reduce, launch, onAim }) {
   function tick(t) {
     const dt = clamp((t - now) / 1000, 0, 0.095);
     now = t;
-    if (!document.hidden && !$("soloCourses").open && !paused) {
+    if (!document.hidden && !el("Courses").open && !paused) {
       if (hold > 0 && (hold -= dt) <= 0) s.quip = "";
       if (flight) {
         const f = flight;
@@ -297,7 +333,7 @@ export function soloBoard({ wake, chirp, sound, reduce, launch, onAim }) {
         scrub.value = Math.round((s.elapsed / n) * 1000);
         if (s.elapsed >= n) {
           replaying = false;
-          $("soloReplayButton").textContent = "Replay";
+          el("ReplayButton").textContent = "Replay";
         }
         s.face =
           s.elapsed < n ? "focus" : s.clip.hit && !s.wrong ? "joy" : "puzzled";
@@ -331,7 +367,7 @@ export function soloBoard({ wake, chirp, sound, reduce, launch, onAim }) {
     scrub.value = 1000;
     scrub.oninput = () => {
       replaying = false;
-      $("soloReplayButton").textContent = "Replay";
+      el("ReplayButton").textContent = "Replay";
       s.elapsed = ((s.clip.points.length - 1) * Number(scrub.value)) / 1000;
       s.face =
         Number(scrub.value) === 1000 ? (good ? "joy" : "puzzled") : "focus";
@@ -340,10 +376,21 @@ export function soloBoard({ wake, chirp, sound, reduce, launch, onAim }) {
   function replay() {
     replaying = !replaying;
     if (s.elapsed >= s.clip.points.length - 1) s.elapsed = 0;
-    $("soloReplayButton").textContent = replaying ? "Pause" : "Replay";
+    el("ReplayButton").textContent = replaying ? "Pause" : "Replay";
   }
   return {
     aim,
+    enter,
+    skip() {
+      if (!flight || paused) return;
+      const f = flight;
+      f.anticipation = 0;
+      if (!f.atRest) {
+        s.elapsed = s.clip.points.length - 1;
+        land(f);
+      }
+      f.left = 0;
+    },
     stop,
     assist,
     fire,

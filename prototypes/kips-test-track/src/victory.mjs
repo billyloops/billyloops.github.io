@@ -42,15 +42,16 @@ export function lapDirector({
     again = $("raceAgain"),
     next = $("raceNext");
   let race = null;
-  function start(course, staticView = false) {
+  function start(course, staticView = false, relay = false) {
     const still = reduce || staticView;
-    race = { course, time: 0, count: 0, still, finished: false };
+    race = { course, relay, time: 0, count: 0, still, finished: false };
     stage.inert = true;
     hub.classList.add("parading");
     panel.hidden = false;
     again.hidden = still;
-    next.textContent =
-      course === 0
+    next.textContent = relay
+      ? ["What to keep", "Vega’s lab", "My relay"][course]
+      : course === 0
         ? "Follow the rails"
         : course === 1
           ? "Vega’s editor"
@@ -99,14 +100,14 @@ export function lapDirector({
     return data;
   }
   again.onclick = () => {
-    if (race) start(race.course);
+    if (race) start(race.course, race.still, race.relay);
   };
   $("raceHome").onclick = () => close(true);
   next.onclick = () => {
     if (!race) return;
-    const id = race.course;
+    const { course: id, relay } = race;
     close(false);
-    go(id === 1 ? { edit: true } : { id: id === 0 ? 1 : 2 });
+    go(id === 1 ? { edit: true } : { id: id === 0 ? 1 : 2 }, relay);
   };
   return {
     start,

@@ -108,7 +108,29 @@ test("Editable room export retains camera, station IDs and independently animate
   assert.equal(b.toString("ascii", 0, 4), "glTF");
   const model = JSON.parse(b.toString("utf8", 20, b.readUInt32LE(12) + 20));
   const ids = model.nodes.map((n) => n.extras?.station).filter(Boolean);
-  assert.deepEqual(ids.sort(), ["dock", "kaia", "kip", "lumi", "vega"]);
+  assert.deepEqual(ids.sort(), [
+    "dock",
+    "kaia",
+    "kip",
+    "lumi",
+    "relay",
+    "vega",
+  ]);
+  const tagged = model.nodes.find((n) => n.name === "RelayPin");
+  assert.equal(tagged.extras.station, "relay");
+  for (const [parent, children] of [
+    ["RelayPin", ["QuestionDial"]],
+    ["QuestionDial", ["QuestionStroke", "QuestionDot"]],
+    ["Pip", ["StopLamp"]],
+    ["Neck", ["BrowL", "BrowR", "Wonder", "Worry"]],
+  ]) {
+    const obj = model.nodes.find((n) => n.name === parent);
+    for (const name of children)
+      assert.ok(
+        obj.children.some((i) => model.nodes[i].name === name),
+        parent + " still controls " + name,
+      );
+  }
   for (const name of [
     "Pip",
     "IrisL",
@@ -129,9 +151,8 @@ test("Editable room export retains camera, station IDs and independently animate
 
 test("The racer goes upside down, remains on its road, and only passes behind the loop", async () => {
   const { Vector3, DoubleSide, Raycaster } = await import("three");
-  const { GLTFLoader } = await import(
-    "three/examples/jsm/loaders/GLTFLoader.js"
-  );
+  const { GLTFLoader } =
+    await import("three/examples/jsm/loaders/GLTFLoader.js");
   const { buildCircuit } = await import("../src/circuit.mjs");
   const source = fs.readFileSync("assets/Workshop.glb");
   const { scene } = await new GLTFLoader().parseAsync(

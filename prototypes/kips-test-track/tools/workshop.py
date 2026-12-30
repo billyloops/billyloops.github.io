@@ -425,9 +425,22 @@ for side,suffix in [(-1,'L'),(1,'R')]:
     # Keep the alternate display off in Blender's default portrait.
     b.data.objects['Laugh'+suffix].hide_render=True
     b.data.objects['Laugh'+suffix].hide_set(True)
+# Relay expressions are separate, conformal LED strokes on Pip's visor.
+# Local coordinates are in the helmet frame. Reparenting keeps the neck pivot.
+led('Wonder',[(4.6*m.cos(i*m.pi/12),59+3.1*m.sin(i*m.pi/12)) for i in range(26)],1.35)
+led('Worry',[(i,58.6-.055*i*i) for i in range(-7,8)],1.4)
+for suffix,side in [('L',-1),('R',1)]:
+    led('Brow'+suffix,[(side*20+i,86.6-.028*i*i+.21*i) for i in range(-8,9)],1.45)
+for name in ('Wonder','Worry','BrowL','BrowR'):
+    b.data.objects[name].hide_render=True
+    b.data.objects[name].hide_set(True)
+lathe(pip,'Relay belt',trim,[(69.5,6.8),(71.4,8.7),(72.1,10.2)],.884,n=64)
+orb(pip,'Stop trim',trim,(0,-62.4,13.8),(13.6,3.6,6.1),26)
+orb(pip,'Stop socket',seal,(0,-64.5,13.8),(11.8,3.9,5.1),26)
+orb(pip,'StopLamp',arctic,(0,-66.4,13.8),(9.5,3.4,3.5),22)
 neck=group('Neck',pip,(0,0,26))
 for part in list(pip.children):
-    if part.name not in {'Foot','Drive','Skirt','Piping','Neck'}:
+    if part.name not in {'Foot','Drive','Skirt','Piping','Neck','Relay belt','Stop trim','Stop socket','StopLamp'}:
         part.parent=neck
         part.location.z-=26
 
@@ -467,6 +480,40 @@ for side in [-1,1]:
         plume=orb(prize,'Crown wing',gold if i!=1 else trim,
                   (side*(22+i*6),2,41+i*6),(9+i*2,4,3.2),14)
         plume.rotation_euler.y=-side*(.38+i*.08)
+
+# A reversible physical question pin. It hangs across the dock from the
+# trick trophy and doubles as the new selectable station in the workshop.
+pin=toy(dock,'RelayPin',699,514,2042)
+pin['station']='relay'
+lathe(pin,'Pin shadow',seal,[(30,1),(35,3),(34,6)],.84)
+lathe(pin,'Question plinth',blue,[(34,5),(36,7),(34,13),(28,15),(18,16),(12,24),(9,36)],.86)
+lathe(pin,'Coin trim',gold,[(34,6),(36,8),(36,10),(35,11)],.86)
+orb(pin,'Power button',arctic,(0,-25,14),(7,3,3),18)
+dial=group('QuestionDial',pin,(0,0,57))
+dial.rotation_euler=(1.29,0,.11)
+lathe(dial,'Question halo',gold,[(31,-8),(35,-5),(37,0),(36,6),(33,9)],n=64)
+lathe(dial,'Question edging',trim,[(33,7),(34,8),(34,10),(32,11)],n=64)
+lathe(dial,'Question face',blue,[(31,10),(31,11),(29,13),(16,14),(1,14.2)],n=64)
+# Rounded enamel inlay. The lower dot and hook are independent lenses.
+points=[(-12*m.cos(t*.99*m.pi),8+12*m.sin(t*.99*m.pi)) for t in [i/20 for i in range(21)]]
+for i in range(1,16):
+    f=i/15
+    points.append((12*(1-f*f*(3-2*f)),8.4-14*f))
+verts=[];faces=[]
+for j,(x,y) in enumerate(points):
+    a=points[min(j+1,len(points)-1)];z=points[max(j-1,0)]
+    theta=m.atan2(a[1]-z[1],a[0]-z[0])+m.pi/2
+    for i in range(12):
+        t=i*m.tau/12
+        verts.append((x+4.6*m.cos(t)*m.cos(theta),y+4.6*m.cos(t)*m.sin(theta),15+3.3*m.sin(t)))
+        k=j*12+i;l=j*12+(i+1)%12
+        if j:faces.append((k-12,l-12,l,k))
+mesh(dial,'QuestionStroke',verts,faces,arctic,True)
+for x,y in (points[0],points[-1]):
+    orb(dial,'Enamel cap',arctic,(x,y,15),(4.55,4.55,3.3),16)
+orb(dial,'QuestionDot',trim,(0,-18,15),(5.4,5.4,3.9),20)
+for side in [-1,1]:
+    orb(dial,'Rivet',gold,(side*28,0,12),(2.2,2.2,2.2),12)
 
 # Kip's three independent jewel lamps. The mount follows the sloped wooden
 # drawer front. Each numbered LED is separately addressable in Three.js.

@@ -7,6 +7,11 @@
   <div id="signalFallback" aria-hidden="true"><i></i><i></i><i></i></div>
   <div id="greeting" hidden role="status"></div>
  </div>
+ <button id="question" data-seat="question" aria-label="Pip’s First Question">
+  <i class="soloSignal" aria-hidden="true"><i></i><i></i><i></i></i>
+  <span><small id="questionKicker">New · Coach Pip</small>Pip’s First Question</span><b aria-hidden="true"></b>
+ </button>
+ <div id="earlier">
  <button id="solo" data-seat="solo" aria-label="Pip’s First Solo Run">
   <i class="soloSignal" aria-hidden="true"><i></i><i></i><i></i></i>
   <span><small id="soloKicker">Kip’s lights</small>Pip’s First Solo Run</span><b aria-hidden="true"></b>
@@ -21,6 +26,7 @@
   <span><small id="questKicker">Billy’s mission</small>Pip’s First Big Trick</span>
   <b aria-hidden="true"></b>
  </button>
+ </div>
  <nav id="stationSigns" aria-label="Choose a station">
   <button id="kip" class="portraitSign" data-seat="kip" style="--x:143;--y:176;--w:368;--h:63;--px:77;--py:142;--d:131"><i></i><span>Kip’s Test Track<small>Launch Pip and collect gems</small></span></button>
   <button id="vega" class="portraitSign" data-seat="vega" style="--x:1202;--y:178;--w:400;--h:62;--px:1142;--py:150;--d:124"><i></i><span>Vega’s Design Lab<small>Build a track and try it out</small></span></button>
@@ -41,6 +47,8 @@
   <button class="exitDock" aria-label="Close dock">×</button>
  </div>
  <p id="progressReport"></p>
+ <button id="dockQuestion" class="goldButton">Pip’s First Question</button>
+ <button id="dockQuestionReplay" class="inkButton" hidden>Replay my relay</button>
  <button id="dockSolo" class="goldButton">Pip’s First Solo Run</button>
  <button id="dockSoloReplay" class="inkButton" hidden>Replay solo run</button>
  <button id="dockTrick" class="goldButton">Pip’s First Big Trick</button>

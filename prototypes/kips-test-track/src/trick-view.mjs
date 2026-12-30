@@ -92,8 +92,21 @@ export function trickView(reduce, prefix = "trick") {
   function init() {
     if (loaded) return;
     loaded = true;
-    createView($(prefix + "Models"))
+    const surface = $(prefix + "Models");
+    // If the GPU goes away during a long session, keep playing on the felt.
+    surface.addEventListener(
+      "webglcontextlost",
+      () => {
+        render = null;
+        last = "";
+        board.dataset.renderer = "canvas";
+        surface.hidden = true;
+      },
+      { once: true },
+    );
+    createView(surface)
       .then((v) => {
+        if (surface.hidden) return;
         render = v;
         board.dataset.renderer = v ? "three" : "canvas";
         last = "";
@@ -285,13 +298,46 @@ export function trickView(reduce, prefix = "trick") {
       // demonstration. Recomputing their weights never moves the marks.
       if (
         (drift ||
-          prefix === "solo" ||
+          prefix !== "trick" ||
           phase === "intro" ||
           phase === "flight" ||
           phase === "freeResult") &&
         state.marks?.length
       ) {
         const marks = state.marks;
+        // On opposite rails the halfway point is the actual decision boundary.
+        // Keep the bracket beside the marks, clear of the gem and moving path.
+        if (
+          prefix === "relay" &&
+          marks.length === 2 &&
+          marks.some((m) => m.weight === 100)
+        ) {
+          const middle = (marks[0].y + marks[1].y) / 2;
+          c.save();
+          path(
+            c,
+            [
+              [1255, middle],
+              [1472, middle],
+            ],
+            "#bbdeee69",
+            3,
+            [9, 12],
+          );
+          const end = marks.find((m) => m.weight === 100).y;
+          path(
+            c,
+            [
+              [1420, y],
+              [1430, y],
+              [1430, end],
+              [1435, end],
+            ],
+            "#77ffe9aa",
+            3,
+          );
+          c.restore();
+        }
         c.save();
         c.textAlign = "center";
         c.textBaseline = "middle";
@@ -347,7 +393,11 @@ export function trickView(reduce, prefix = "trick") {
           );
         }
       }
-      const lit = done || (aim && guide.hit);
+      const lit =
+        done ||
+        (aim &&
+          guide.hit &&
+          (!state.requiredWall || state.requiredWall === guide.wall));
       const r = lit ? 72 : 66;
       c.shadowColor = "#ffbe31";
       c.shadowBlur = lit ? 21 : 6;
@@ -364,7 +414,7 @@ export function trickView(reduce, prefix = "trick") {
           : prior.points;
         const [x, y] = priorPoints.at(-1);
         path(c, priorPoints, "#ff8852cb", 6, [14, 17]);
-        if (compare && (end < duration || (prefix === "solo" && prior.hit))) {
+        if (compare && (end < duration || (prefix !== "trick" && prior.hit))) {
           ring(c, x, y, 56, "#ff956980", 5);
           circle(c, x, y, 52, "#ffac7b21");
         } else {
@@ -481,7 +531,7 @@ export function trickView(reduce, prefix = "trick") {
       star(fx, b.x, b.y, b.size, b.color);
     }
     fx.globalAlpha = 1;
-    const label = $(prefix === "trick" ? "quip" : "soloQuip");
+    const label = $(prefix === "trick" ? "quip" : prefix + "Quip");
     label.hidden = !quip;
     if (quip) {
       label.textContent = quip;

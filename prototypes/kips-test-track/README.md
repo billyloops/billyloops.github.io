@@ -1,12 +1,29 @@
-# Billy’s Workshop V5
+# Billy’s Workshop V6
 
-Open **Billys-Workshop-V5.html** in Chrome or Edge, or open **dist/index.html** in the source bundle. Both contain the same self-contained game. It works offline. There is no sign-in or service key.
+Open **Billys-Workshop-V6.html** in Chrome or Edge, or open **dist/index.html** in the source bundle. Both contain the same self-contained game. It works offline. There is no sign-in or service key.
+
+## Pip’s First Question
+
+Choose the gold **Pip’s First Question** button or press **Q**. The blue question pin on the dock opens the same game in the 3D workshop.
+
+1. **Read the table.** The three cards show the lamp order, height and required rail. A and B are the two shots Billy lent Pip. Their marks line up with the original teaching heights.
+2. **Choose when to help.** A gem beyond the two marks makes Pip ask. He can still reach some of those gems. **Let Pip try** keeps your one stop. **Coach Pip** opens a separate practice gem.
+3. **Bank the practice shot.** Pull down and left for a top bank or up and left for a bottom bank. Pull farther for power. Release to launch or drag back to your starting point to cancel. You can also tap to aim or choose **Show bank**, then **Launch**. Repeating a missed shot leaves an orange trace to compare.
+4. **Choose what to keep.** Replacing A or B spends the only stop. The earlier lamps stay lit. Canceling, missing or retrying costs nothing. Pip still has to shoot the actual race gem.
+5. **Compare.** After the relay, select any lamp. Slide through the shot or press **Replay**. The orange dashed path shows what the opening pair would have done. **Undo choice** restores the two shots, stop and lamps at the previous question.
+6. **Keep playing.** A perfect relay powers Kip’s victory lap. **What to keep** reorders the same gems. Win that relay to unlock **Vega’s relay lab**. Choose heights, rails and order. Test a layout, light every lamp and choose **Save relay** to replace your saved remix.
+
+**Lessons** lets you teach both opening shots yourself, try Billy’s pair again or start free practice. Select **Next bank** to alternate rails without scoring. **Relays** resumes attempts and can replay each saved win. Press **D** in the workshop to open Pip’s dock.
+
+**Keyboard** — Tab through the controls and use Enter to choose. On the practice table, left or right adjusts angle, Shift makes finer changes, up or down sets power and Space launches. Esc cancels a pull, closes a panel or goes back. The **?** menu has instructions and the sound switch. The game supports reduced motion. Its Canvas fallback also works without WebGL.
+
+**Saves** — Use the same browser and file location. The game records each committed launch, then awards a lamp after it lands. Reopening an unfinished shot plays it again. Practice attempts that you haven’t kept are temporary. The dock stores a separate replay of each win. If storage is blocked, the game says **This visit only**.
 
 ## Pip’s First Solo Run
 
 Kip needs three lamps to power the racer. Teach Pip **two** one-bounce shots and see how he handles **three** new gem positions.
 
-1. Press **S** or choose the large gold **Pip’s First Solo Run** button in the workshop. Choose **Teach Pip**.
+1. Press **S** or choose the blue **Pip’s First Solo Run** button in the workshop. Choose **Teach Pip**.
 2. Drag down and left, then release to bank off the top rail. Pull farther for more power. To cancel, drag back to the starting point. You can also tap to aim, then select **Launch**. **Show a bank** lines up a shot, and **Other rail** switches sides.
 3. Choose **Keep A** after a successful shot. Try a different height for B. A miss costs nothing, and you decide whether to keep each success.
 4. Pick a lamp to watch in slow motion, or choose **All clear** if you think Pip has it. Select **Run Pip**. You can pause the run. Pip gets one try at each lamp.
@@ -24,7 +41,7 @@ Kip needs three lamps to power the racer. Teach Pip **two** one-bounce shots and
 
 ## Pip’s First Big Trick
 
-1. Choose the blue **Pip’s First Big Trick** button under the solo run or press **T**. Select **Watch Pip**. With no examples, Pip aims at the gem and hits the bumper.
+1. Choose the blue **Pip’s First Big Trick** button beside the solo run or press **T**. Select **Watch Pip**. With no examples, Pip aims at the gem and hits the bumper.
 2. Drag back anywhere on the felt and release. Pulling down and left launches up and right. Bounce off the top or bottom edge once to reach the gem. You can also tap to aim and choose **Launch**. **Show a bank** lines up one possible shot. **Other edge** switches sides. You still launch the shot.
 3. Let Pip copy your bank. **Compare** shows his earlier attempt in dashed orange and his new path in cyan. Move the slider to inspect the paths at the same fraction of their journeys.
 4. Move the gem. Let him try the first bank again and teach a correction. For the final test, watch him use your examples to reach a position you have never shown him. The two numbers on the table mark the earlier gem positions.
@@ -67,7 +84,7 @@ Pip stores the first gem displacement per successful launch. To choose an exampl
 
 ## Saves
 
-The mission saves the current successful lessons, confirmed steps, winning trick and up to one extra practice example. The game replays the saved inputs to check that they work before awarding the trophy on a later visit. Closing the tab during a flight returns you to the most recent decision. Open the same file at the same location in the same browser profile to find your progress. Private browsing, a different file path or blocked browser storage can start a fresh game. The game keeps progress for this visit if the browser refuses a save.
+Pip’s First Big Trick saves the current successful lessons, confirmed steps, winning trick and up to one extra practice example. The game replays the saved inputs to check that they work before awarding the trophy on a later visit. Closing the tab during a flight returns you to the most recent decision. Open the same file at the same location in the same browser profile to find your progress. Private browsing, a different file path or blocked browser storage can start a fresh game. The game keeps progress for this visit if the browser refuses a save.
 
 The workshop saves four lights, puzzle clears, and one editable layout in local browser storage. Editing auto-saves. Undo keeps up to 32 previous layouts for this visit. The track saves best run, wins, sound and Robot aim. A browser must grant this file or site access to the same storage for a previous save to appear. A moved file, a new browser or private mode may start fresh. If storage is disabled, the dock says **This visit only**.
 
@@ -84,6 +101,8 @@ npm test
 npm run browser
 ```
 
+Run `npm run relay` for the V6 desktop, touch and keyboard suites. The build includes the V6 camera, workshop and relay. Google AI Ultra contributed Gemini dialogue drafts, the midpoint cue and input review during development. No model call runs in the game.
+
 Run `npm run solo` for the V5 browser checks. The desktop, touch and fallback suites cover the two courses, replay, the victory lap, reloads, one-slot edits, undo and proof of a custom design. Unit tests also check guided course feasibility against actual launches. Google AI Ultra provided Gemini feedback during development on the rail rules and correct feedback for a hit off the wrong wall. All game decisions and saved data stay in the local browser.
 
 Run `npm run mission` for the earlier trick mission. A compatible local Chrome executable is required. These tests cover real mouse, touch and keyboard events, resume after page close, mixed routes, replay comparisons, nine viewports, accessible motion, blocked storage, no WebGL and a correction after the final test.
@@ -99,6 +118,8 @@ Pip, his eyes and indicator lights, the racer, its wheels and the four gems are 
 V4 adds the articulated Neck, separate receivers, curved LED expressions, Trophy and Medallion objects. The Blender scene shows the trophy so you can edit it. The game reveals it after the final test. Three.js drives the joints, hop and miniature replay from game state. The four illustrated coaching poses are stored in assets/coach.webp. The source prompt is in tools/coach-art.json.
 
 V5 adds LampRail, LampSocket0–2 and SoloLamp0–2. Keep the lens objects under their own sockets and preserve the lampIndex properties. The Three.js room animates the lenses, Pip, the racer and camera from a shared clock. Workshop.blend contains the editable scene. The motion logic lives in src/victory.mjs and src/room.mjs.
+
+V6 adds RelayPin and its QuestionDial, StopLamp and the BrowL, BrowR, Wonder and Worry visor parts. The pin has the relay station tag. Three.js spins the dial slightly, changes the light and moves Pip’s head and eyes as you play. Preserve those objects and the existing parent transforms.
 
 After editing the existing blend, export it and rebuild with these commands. The export updates assets/Workshop.glb and leaves the blend intact.
 

@@ -39,6 +39,8 @@ export function installTables({
   trophyTable,
   soloEditor,
   canRemix,
+  relayEditor,
+  canRelay,
 }) {
   const studio = $("studio"),
     board = $("tabletop"),
@@ -129,7 +131,8 @@ export function installTables({
     cancelAnimationFrame(frame);
     cancelDrag();
     studio.hidden = true;
-    if (remix === true) soloEditor();
+    if (remix === "relay") relayEditor();
+    else if (remix === true) soloEditor();
     else home();
   }
   $("backStudio").onclick = leave;
@@ -585,6 +588,11 @@ export function installTables({
       layouts.unshift(["Pip’s First Big Trick", () => replace(trophyTable())]);
     if (canRemix())
       layouts.unshift(["Pip’s Solo Run · Edit three lamps", () => leave(true)]);
+    if (canRelay())
+      layouts.unshift([
+        "Pip’s First Question · Edit relay",
+        () => leave("relay"),
+      ]);
     menu(
       "Your workbench",
       (canSave()

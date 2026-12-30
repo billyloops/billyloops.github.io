@@ -1,5 +1,5 @@
 /* The signal above the mission matches the three real jewels on Kip’s bench. */
-#solo,
+:is(#solo,#question),
 .soloSignal,
 #raceCaption,
 #raceButtons,
@@ -23,7 +23,7 @@
   display: flex;
   align-items: center;
 }
-#solo {
+:is(#solo,#question) {
   position: absolute;
   left: 34.45%;
   bottom: 12.7%;
@@ -49,11 +49,11 @@
     translate 0.15s,
     filter 0.15s;
 }
-#solo span {
+:is(#solo,#question) span {
   flex: 1;
   text-shadow: 0 0.07cqw #fff7c6;
 }
-#solo small {
+:is(#solo,#question) small {
   display: block;
   color: #834107;
   font-size: 0.51em;
@@ -61,7 +61,7 @@
   text-transform: uppercase;
   margin-bottom: 0.17em;
 }
-#solo > b {
+:is(#solo,#question) > b {
   width: 3.42cqw;
   aspect-ratio: 1;
   border-radius: 50%;
@@ -72,7 +72,7 @@
     inset 0 0.11em 0.13em #0006,
     0 0.1em #fff4a2;
 }
-#solo > b:after {
+:is(#solo,#question) > b:after {
   content: "";
   width: 43%;
   height: 49%;
@@ -168,7 +168,7 @@
 #workshop #trick > span {
   margin-left: 0;
 }
-#workshop.moving #solo {
+#workshop.moving :is(#solo,#question) {
   opacity: 0;
 }
 #signalFallback {
@@ -201,7 +201,7 @@
     #pocketDock,
     #stationSigns,
     #trick,
-    #solo
+    :is(#solo,#question)
   ) {
   display: none !important;
 }
@@ -251,7 +251,7 @@
   border: 0.085em solid #ffde94;
 }
 @media (prefers-reduced-motion: no-preference) {
-  #solo:hover {
+  :is(#solo,#question):hover {
     translate: 0 -0.2em;
   }
 }
@@ -260,7 +260,7 @@
     gap: min(2cqw, 1.14dvh);
     width: min(100vw, 63dvh);
   }
-  #solo,
+  :is(#solo,#question),
   #workshop #trick {
     position: relative;
     flex-shrink: 0;
@@ -269,14 +269,14 @@
     width: 90.5%;
     min-height: 44px;
   }
-  #solo {
+  :is(#solo,#question) {
     font-size: 5.3cqw;
     padding: 1.63cqw 2.28cqw;
     border-width: 0.55cqw;
     border-radius: 18cqw;
     box-shadow: 0 0.8cqw #b55406;
   }
-  #solo > b {
+  :is(#solo,#question) > b {
     width: 9.15cqw;
   }
   #workshop #trick {

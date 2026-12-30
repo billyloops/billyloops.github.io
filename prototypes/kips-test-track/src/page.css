@@ -1,3 +1,4 @@
+:root { --felt:url(TABLEDATA); }
 @font-face {
   font-family: Outfit;
   font-weight: 800;
@@ -57,9 +58,9 @@ canvas {
   outline: 0;
   touch-action: none;
 }
-#board, #tabletop, #trickBoard, #soloBoard, .soloMini {
+#board, #tabletop, #trickBoard, #soloBoard, #relayBoard, .soloMini {
   cursor: crosshair;
-  background: url(TABLEDATA) center/100% 100% no-repeat;
+  background: var(--felt) center/100% 100% no-repeat;
 }
 canvas {
   pointer-events: none;

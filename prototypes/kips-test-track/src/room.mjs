@@ -61,6 +61,7 @@ function spotMap() {
 const seats = {
   kip: [330, 339],
   solo: [380, 393],
+  question: [799, 448],
   vega: [1378, 354],
   lumi: [325, 663],
   kaia: [1355, 634],
@@ -231,6 +232,13 @@ export async function createRoom(canvas, reduce) {
     laugh = [part("LaughL"), part("LaughR")],
     ears = [part("ReceiverL"), part("ReceiverR")],
     cheeks = [part("BlushL"), part("BlushR")];
+  const pin = part("RelayPin"),
+    dial = part("QuestionDial"),
+    dot = part("QuestionDot"),
+    stop = part("StopLamp");
+  dot.material = dot.material.clone();
+  stop.material = stop.material.clone();
+  contactShadow(pin.position, 0.85, 0.5, 0.79);
   const prize = part("Trophy"),
     medal = part("Medallion"),
     unit = prize.scale.x;
@@ -365,7 +373,9 @@ export async function createRoom(canvas, reduce) {
     ray.setFromCamera(pointer, camera);
     let o = ray.intersectObjects(pickables, false)[0]?.object;
     while (o && !o.userData.station) o = o.parent;
-    return o?.userData.station ?? null;
+    return o?.userData.station === "relay"
+      ? "question"
+      : (o?.userData.station ?? null);
   };
   function frame(t, dt, hot, active, amount, lights, turn = 0, state = {}) {
     const width = clamp(
@@ -383,7 +393,7 @@ export async function createRoom(canvas, reduce) {
     const [u, v] = seats[active] || seats.dock;
     camera.position.copy(reference.position);
     if (amount > 0) {
-      const hero = ["trick", "medal", "trophy"].includes(active);
+      const hero = ["trick", "medal", "trophy", "question"].includes(active);
       const zoom =
         1 +
         amount *
@@ -450,8 +460,20 @@ export async function createRoom(canvas, reduce) {
       (reduce || inspect || proud < 2.1
         ? 0
         : Math.max(0, Math.sin(Math.PI * Math.min(1, welcome / 0.49))) * 0.07);
+    const asking =
+      !inspect && !state.race && (hot === "question" || active === "question");
+    dial.rotation.z =
+      0.11 +
+      (reduce ? 0 : Math.sin(t * (asking ? 6 : 2.3)) * (asking ? 0.22 : 0.037));
+    dot.material.emissive.setHex(state.relayWin ? 0x13fdd7 : 0xffb941);
+    dot.material.emissiveIntensity = asking ? 1.9 : 0.65;
+    stop.material.emissiveIntensity = state.usedStop ? 0 : 1.5;
+    stop.material.color.setHex(state.usedStop ? 0x30415e : 0x60ffff);
+    part("Worry").visible = part("BrowR").visible = false;
+    part("Wonder").visible = part("BrowL").visible = asking;
     const glad =
       !inspect &&
+      !asking &&
       !following &&
       ((!reduce && proud < 2.4) ||
         hot === "trick" ||
@@ -462,7 +484,9 @@ export async function createRoom(canvas, reduce) {
         active === "trick");
     look += (target - look) * smooth(8);
     pitch += (dy * 0.152 - (glad ? 0.076 : 0) - pitch) * smooth(6.4);
-    roll += ((hot === "dock" ? -0.139 : side * 0.089) - roll) * smooth(6.1);
+    roll +=
+      ((asking ? -0.17 : hot === "dock" ? -0.139 : side * 0.089) - roll) *
+      smooth(6.1);
     slide +=
       ((curious && !state.medal ? 0.128 * side : 0) - slide) * smooth(4.8);
     bob += ((hot === "dock" ? 0.036 : 0) - bob) * smooth(6);
@@ -503,7 +527,7 @@ export async function createRoom(canvas, reduce) {
       medalGlow.material.opacity =
         (hot === "medal" ? 0.65 : 0.28) + 0.11 * Math.sin(t * 4.1);
     }
-    part("Grin").visible = glad || hot === "dock" || !!curious;
+    part("Grin").visible = !asking && (glad || hot === "dock" || !!curious);
     for (let i = 0; i < iris.length; i++) {
       ears[i].rotation.x = reduce
         ? 0

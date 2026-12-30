@@ -8,6 +8,14 @@ import {
 } from "./workshop-rules.mjs";
 import { installTables } from "./tables.mjs";
 import { installBench } from "./bench.mjs";
+import { installRelay } from "./relay-screen.mjs";
+import {
+  readRelay,
+  lights as relayLights,
+  atRun,
+  accessible,
+  relayTitles,
+} from "./relay-rules.mjs";
 import { installSolo } from "./solo-screen.mjs";
 import {
   readSolo,
@@ -53,6 +61,12 @@ export function installWorkshop({
   const progress = loadProgress(storage);
   const book = readBook(storage);
   const soloBook = readSolo(storage);
+  const relayBook = readRelay(storage);
+  let relaySaved = !!storage,
+    pendingQuestion,
+    selectedRelay = false,
+    lamps = relayLights(atRun(relayBook));
+  let showingRelay = !!(atRun(relayBook).fired || relayBook.wins[0]);
   let bulbs = latestLights(soloBook),
     pendingSolo,
     soloSaved = !!storage;
@@ -163,6 +177,10 @@ export function installWorkshop({
     pendingSolo = options;
     travel("solo");
   }
+  function openQuestion(options) {
+    pendingQuestion = options;
+    travel("question");
+  }
   const parade = lapDirector({
     hub,
     stage,
@@ -170,13 +188,14 @@ export function installWorkshop({
     chirp,
     reduce,
     paint: repaint,
-    go: openSolo,
+    go: (options, relay) => (relay ? openQuestion(options) : openSolo(options)),
     reset(focus) {
       lastTouch = clock;
       proud = -10;
       hot = curious = gaze = null;
-      signal($("signalFallback"), bulbs);
-      if (focus) $("solo").focus({ preventScroll: true });
+      signal($("signalFallback"), showingRelay ? lamps : bulbs);
+      if (focus)
+        $(selectedRelay ? "question" : "solo").focus({ preventScroll: true });
     },
   });
   const kit = {
@@ -191,8 +210,16 @@ export function installWorkshop({
     sound,
     memories,
     canRemix: () => openCourse(soloBook, 2),
+    canRelay: () => accessible(relayBook, 2),
+    relayEditor: () => {
+      activity = "question";
+      showingRelay = true;
+      document.title = "Vega’s relay lab · Billy’s Workshop";
+      question({ edit: true });
+    },
     soloEditor: () => {
       activity = "solo";
+      showingRelay = false;
       document.title = "Vega’s editor · Billy’s Workshop";
       solo({ edit: true });
     },
@@ -206,6 +233,18 @@ export function installWorkshop({
     onChange(saved) {
       soloSaved = saved;
       bulbs = latestLights(soloBook);
+      update();
+    },
+  });
+  const question = installRelay({
+    ...kit,
+    book: relayBook,
+    storage,
+    profile,
+    toggleSound: () => $("mute").click(),
+    onChange(saved) {
+      relaySaved = saved;
+      lamps = relayLights(atRun(relayBook));
       update();
     },
   });
@@ -255,7 +294,22 @@ export function installWorkshop({
     $("dockSolo").textContent =
       "Pip’s First Solo Run · " + bulbs.filter(Boolean).length + " / 3";
     signal($("solo").firstElementChild, bulbs);
-    signal($("signalFallback"), bulbs);
+    const progressText = lamps.filter(Boolean).length + " / 3";
+    const current = relayBook.active;
+    const entry = atRun(relayBook);
+    const caption =
+      entry.fired || entry.pending || relayBook.wins[0]
+        ? relayTitles[current] + " · " + progressText
+        : "New · Coach Pip";
+    $("questionKicker").textContent = caption;
+    $("question").setAttribute(
+      "aria-label",
+      "Pip’s First Question · " + caption,
+    );
+    $("dockQuestion").textContent = "Pip’s First Question · " + progressText;
+    $("dockQuestionReplay").hidden = !relayBook.wins[0];
+    signal($("question").firstElementChild, lamps);
+    signal($("signalFallback"), showingRelay ? lamps : bulbs);
     stage.dataset.lights = bulbs.map((b) => Number(b)).join("");
     hub.classList.toggle("gold", !!book.medal);
     for (const id of Object.keys(stations)) {
@@ -284,7 +338,9 @@ export function installWorkshop({
     $("mute").textContent = "Sound " + (profile.sound ? "on" : "off");
     $("mute").setAttribute("aria-pressed", String(profile.sound));
     $("storage").textContent =
-      canSave && soloSaved ? "Saved on this device" : "This visit only";
+      canSave && soloSaved && relaySaved
+        ? "Saved on this device"
+        : "This visit only";
   }
   for (const [id, [name, goal]] of Object.entries(stations)) {
     const row = document.createElement("button");
@@ -303,6 +359,24 @@ export function installWorkshop({
     if (!allLit(progress)) return;
     panel.close();
     travel("bonus");
+  };
+  $("dockQuestion").onclick = () => {
+    panel.close();
+    openQuestion({});
+  };
+  $("dockQuestionReplay").onclick = () => {
+    panel.close();
+    const wins = relayBook.wins;
+    openQuestion({
+      replay: true,
+      id: wins[relayBook.active]
+        ? relayBook.active
+        : wins[2]
+          ? 2
+          : wins[1]
+            ? 1
+            : 0,
+    });
   };
   $("dockSolo").onclick = () => {
     panel.close();
@@ -351,7 +425,7 @@ export function installWorkshop({
     hub.hidden = false;
     hot = null;
     last = 0;
-    document.title = "Billy’s Workshop V5 · Billy Loops";
+    document.title = "Billy’s Workshop V6 · Billy Loops";
     gaze = null;
     lastTouch = clock;
     welcome = clock;
@@ -362,7 +436,8 @@ export function installWorkshop({
       greeting.hidden = true;
       lastTouch = clock;
       proud = clock + 5.9;
-      parade.start(outcome.id, !room);
+      selectedRelay = !!outcome.relay;
+      parade.start(outcome.id, !room, selectedRelay);
       return;
     }
     if (room && !reduce) {
@@ -408,7 +483,16 @@ export function installWorkshop({
     activity = id;
     hub.hidden = true;
     highlight(null);
+    if (id === "question") {
+      showingRelay = true;
+      document.title = "Pip’s First Question · Billy’s Workshop";
+      const options = pendingQuestion;
+      pendingQuestion = undefined;
+      question(options);
+      return;
+    }
     if (id === "solo") {
+      showingRelay = false;
       document.title = "Pip’s First Solo Run · Billy’s Workshop";
       const options = pendingSolo;
       pendingSolo = undefined;
@@ -520,7 +604,9 @@ export function installWorkshop({
       turn,
       {
         race,
-        signals: race?.lights || bulbs,
+        signals: race?.lights || (showingRelay ? lamps : bulbs),
+        usedStop: showingRelay && !!atRun(relayBook).swap,
+        relayWin: !!relayBook.wins[0],
         gaze: !race && idle < 5 && !reduce ? gaze : null,
         curious,
         medal: book.medal,
@@ -539,7 +625,7 @@ export function installWorkshop({
     hot = id;
     for (const b of buttons)
       b.classList.toggle("hot", id !== null && b.id === id);
-    if (id === "medal" || id === "dock" || id === "solo")
+    if (id === "medal" || id === "dock" || id === "solo" || id === "question")
       greeting.hidden = true;
     if (id) hub.dataset.over = id;
     else delete hub.dataset.over;
@@ -650,6 +736,7 @@ export function installWorkshop({
       d: "dock",
       t: "trick",
       s: "solo",
+      q: "question",
     }[e.key.toLowerCase()];
     if (station) travel(station);
   });
