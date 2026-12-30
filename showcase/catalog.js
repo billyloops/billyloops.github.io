@@ -123,7 +123,19 @@ export const SHOWCASE_ITEMS = [
     tags: ['3d', 'neural network', 'imitation learning', 'dagger', 'racing'],
   },
 
-  // 17 INTERACTIVE GLASS-BOX AI LABS
+  // 18 INTERACTIVE GLASS-BOX AI LABS
+  {
+    id: 'temp-lab',
+    sprint: 36,
+    category: 'glassbox-labs',
+    icon: '🌡️',
+    title: 'Temperature & Top-P Chaos Dial',
+    url: '/temp-lab/',
+    badge: 'Softmax & Sampling',
+    depths: ['curious', 'power', 'builder'],
+    teaches: 'Turn live Temperature (0.0→1.6) & Top-P dials to steer next-token odds from robotic lock into creative stories or chaos.',
+    tags: ['temperature', 'top-p', 'nucleus', 'softmax', 'sampling', 'randomness', 'word salad'],
+  },
   {
     id: 'search-lab',
     sprint: 35,

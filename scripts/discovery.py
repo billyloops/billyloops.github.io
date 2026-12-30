@@ -97,6 +97,7 @@ DIRECTORIES = [
     ("What Did the Camera Learn? (Green & Blue Mat Bias Lab)", "/bias-lab/", "Lab", "what did the camera learn bias shortcut green blue mat recycling training data overfitting"),
     ("Why Can’t AI Count the R’s in Strawberry? (Tokenizer Lab)", "/token-lab/", "Lab", "strawberry r count tokenizer bpe tokens subword 9.11 9.9 decimal letter blind chunks"),
     ("AI Memory vs. Live Search Lab", "/search-lab/", "Lab", "ai memory vs live search cutoff grounding rag citation score schedule hallucination"),
+    ("Temperature & Top-P Chaos Dial", "/temp-lab/", "Lab", "temperature top-p top p chaos dial softmax next token probability sampling randomness word salad"),
     ("AI Protein & Drug Discovery Fold Lab", "/protein-lab/", "Lab", "protein folding drug discovery alphafold plddt docking"),
     ("Agentic MCP & Tool-Use Arcade", "/mcp-arcade/", "Lab", "mcp model context protocol tool use json rpc sandbox agent"),
     ("AI Economics & Token Energy Lab", "/energy-lab/", "Lab", "economics token energy watt gpu breakeven jevons cost"),
