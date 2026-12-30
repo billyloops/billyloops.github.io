@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-30T03:42:44Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Open source tool lets AI agents read Figma designs",
+          "what_happened": "A developer shared an open-source project called OpenFigma MCP that allows any AI agent to read and edit Figma designs. The release was published on Show HN.",
+          "why_it_matters": "Watch for smoother design-to-code workflows as agents gain direct access to visual layouts.",
+          "source_name": "Show HN",
+          "lab_prompt": "Write a protocol specification that enables an AI agent to read and modify",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=51112264",
+          "published_at": "2026-12-30T00:04:17Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Rust windows AI agent offers server capabilities",
+          "what_happened": "A native Rust Windows AI agent named Ru-skydive was shared with a server setup and a reported performance metric. The project was posted to Show HN.",
+          "why_it_matters": "Developers can test lower-level system integrations built using Rust for Windows environments.",
+          "source_name": "Show HN",
+          "lab_prompt": "Implement a native Windows automation loop in Rust that interfaces with",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=51113290",
+          "published_at": "2026-12-30T02:05:40Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Open source firewall blocks rogue AI agent loops",
+          "what_happened": "A developer released AegisAgent, an open-source firewall designed to catch and break runaway loops in under five milliseconds. The project debuted on Show HN.",
+          "why_it_matters": "Watch for improved runtime safety controls to stop unintended agent behavior early.",
+          "source_name": "Show HN",
+          "lab_prompt": "Design a low latency proxy filter that interrupts runaway agent execution loops when",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 81,
+          "source_url": "https://news.ycombinator.com/item?id=51109812",
+          "published_at": "2026-12-29T20:54:42Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Multi agent cursors show real browser automation",
+          "what_happened": "A Show HN submission introduced CursorMesh, a project displaying visible multi-agent AI cursors operating inside real Chrome and Edge browsers.",
+          "why_it_matters": "Developers gain better visual debugging options when multiple agents interact with browsers simultaneously.",
+          "source_name": "Show HN",
+          "lab_prompt": "Render multiple concurrent mouse cursors inside a headless browser instance to visualize",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=51111655",
+          "published_at": "2026-12-29T23:09:46Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Free audit checks if sites support AI agents",
+          "what_happened": "A new tool called PulseAgent AX Audit was shared on Show HN to provide free checks for whether websites can be parsed by AI agents.",
+          "why_it_matters": "Site owners can test how easily automated assistants can read and interpret their web content.",
+          "source_name": "Show HN",
+          "lab_prompt": "Analyze a standard HTML page structure and identify the elements that prevent",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=51113653",
+          "published_at": "2026-12-30T02:49:59Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-30T02:40:49Z",
       "stories": [
         {
@@ -10,6 +80,14 @@
           "why_it_matters": "Watch for adoption of alternative gateway backends built to utilize idle local compute alongside commercial APIs.",
           "source_name": "Show HN",
           "lab_prompt": "Configure an open-source AI gateway in Elixir to route agent traffic and control local hardware costs by",
+          "media": {
+            "page": "https://github.com/Ixway-Labs/ixway",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/Ixway-Labs/ixway/HEAD/docs/site/images/session-replay-multi-agent-light.webp"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 72,
@@ -36,6 +114,23 @@
           "why_it_matters": "Windows developers gain a memory-efficient native option for desktop automation tasks.",
           "source_name": "Show HN",
           "lab_prompt": "Initialize a native Rust Windows agent that connects to a model context",
+          "media": {
+            "page": "https://github.com/uniteonline/ru-open-skydive",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/uniteonline/ru-open-skydive/HEAD/docs/benchmark-screenshots/03_calc_3pivots_styled_result.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/uniteonline/ru-open-skydive/HEAD/docs/benchmark-screenshots/04_calc_pivot_chart_result.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/uniteonline/ru-open-skydive/HEAD/docs/benchmark-screenshots/11_telegram_group_reply_demo.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/uniteonline/ru-open-skydive/HEAD/docs/benchmark-screenshots/01_waa_leaderboard_comparison.png"
+              }
+            ]
+          },
           "category": "AI Agents",
           "accent": "cyan",
           "impact_score": 75,
@@ -62,6 +157,17 @@
           "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
           "source_name": "Show HN",
           "lab_prompt": "As teams respond to Self-hosted archive for all your AI chats, instantly searchable, developers watch",
+          "media": {
+            "page": "https://github.com/ameesme/fiche",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/ameesme/fiche/HEAD/docs/screenshot.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/ameesme/fiche/HEAD/docs/search.png"
+              }
+            ]
+          },
           "category": "AI Industry",
           "accent": "amber",
           "impact_score": 67,
@@ -10709,76 +10815,6 @@
           "impact_score": 80,
           "source_url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/",
           "published_at": "2026-12-22T16:41:50Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-23T11:30:25Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: Scam Shield – a Chrome scam detector running on built-in Gemini Nano",
-          "what_happened": "Hey all!",
-          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
-          "source_name": "Show HN",
-          "lab_prompt": "When a language model handles a Chrome scam detector running on built-in Gemini Nano, the next token depends on",
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=51014305",
-          "published_at": "2026-12-22T21:50:47Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Show HN: Truediff – give your AI agent the full diff of a dependency update",
-          "what_happened": "Hi HN, I'm Medad.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on give your AI agent the full diff of a dependency update, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 80,
-          "source_url": "https://news.ycombinator.com/item?id=51014124",
-          "published_at": "2026-12-22T21:40:07Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Show HN: I Made an Air Hockey Robot [video]",
-          "what_happened": "Over the last 8 months I've been working on an air hockey robot, and it's gotten really good!",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to show HN: I Made an Air Hockey Robot [video], developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 68,
-          "source_url": "https://news.ycombinator.com/item?id=51015503",
-          "published_at": "2026-12-22T23:13:56Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Show HN: Colleo – run a full AI team on your Mac that uses your real apps",
-          "what_happened": "Show HN: Colleo – run a full AI team on your Mac that uses your real apps.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to run a full AI team on your Mac that uses your real apps, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 68,
-          "source_url": "https://news.ycombinator.com/item?id=51018984",
-          "published_at": "2026-12-23T06:01:17Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Show HN: Loopi, AI/Automation power tools for everyone",
-          "what_happened": "Loopi provides power tools to simplify, personalize, and automate the use of your computer.",
-          "why_it_matters": "The question for me is where this fits into a real project and how much setup it takes.",
-          "source_name": "Show HN",
-          "lab_prompt": "To put an AI tool to work on show HN: Loopi, AI/Automation power tools for everyone, a developer checks",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=51015784",
-          "published_at": "2026-12-22T23:34:54Z"
         }
       ]
     }

@@ -1,95 +1,60 @@
 {
-  "updated_at": "2026-12-30T02:40:49Z",
-  "last_checked_at": "2026-12-30T02:40:49Z",
-  "next_scan_at": "2026-12-30T03:00:00Z",
+  "updated_at": "2026-12-30T03:42:44Z",
+  "last_checked_at": "2026-12-30T03:42:44Z",
+  "next_scan_at": "2026-12-30T04:00:00Z",
   "distinct_domains": 1,
-  "edition_theme": "Open source developers release local gateways, firewalls, and self-hosted tools for AI agents.",
+  "edition_theme": "Today's scan highlights open-source tools securing, testing, and connecting AI agents.",
   "stories": [
     {
       "rank": 1,
-      "headline": "Deploy open-source AI gateway for coding agents",
-      "what_happened": "Developers open-sourced Ixway, an Elixir-based AI gateway designed for visibility, governance, and cost control across teams.",
-      "why_it_matters": "Watch for adoption of alternative gateway backends built to utilize idle local compute alongside commercial APIs.",
+      "headline": "Open source tool lets AI agents read Figma designs",
+      "what_happened": "A developer shared an open-source project called OpenFigma MCP that allows any AI agent to read and edit Figma designs. The release was published on Show HN.",
+      "why_it_matters": "Watch for smoother design-to-code workflows as agents gain direct access to visual layouts.",
       "category": "AI Tools",
       "impact_score": 72,
-      "lab_prompt": "Configure an open-source AI gateway in Elixir to route agent traffic and control local hardware costs by",
+      "lab_prompt": "Write a protocol specification that enables an AI agent to read and modify",
       "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51108296",
-      "published_at": "2026-12-29T19:07:27Z",
-      "age_hours": 7.5561,
+      "source_url": "https://news.ycombinator.com/item?id=51112264",
+      "published_at": "2026-12-30T00:04:17Z",
+      "age_hours": 3.6408,
       "zero_hype": {
         "evidence_tag": "Builder Project",
-        "shipped": "Developers open-sourced Ixway, an Elixir-based AI gateway designed for visibility, governance, and cost control across teams.",
+        "shipped": "A developer shared an open-source project called OpenFigma MCP that allows any AI agent to read and edit Figma designs. The release was published on Show HN.",
         "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "depth_notes": {
-        "curious": "Watch for adoption of alternative gateway backends built to utilize idle local compute alongside commercial APIs.",
-        "power": "Watch for adoption of alternative gateway backends built to utilize idle local compute alongside commercial APIs. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "Developers open-sourced Ixway, an Elixir-based AI gateway designed for visibility, governance, and cost control across teams. [Builder Project] Test prompt: Configure an open-source AI gateway in Elixir to route agent traffic and control local hardware costs by."
+        "curious": "Watch for smoother design-to-code workflows as agents gain direct access to visual layouts.",
+        "power": "Watch for smoother design-to-code workflows as agents gain direct access to visual layouts. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "A developer shared an open-source project called OpenFigma MCP that allows any AI agent to read and edit Figma designs. The release was published on Show HN. [Builder Project] Test prompt: Write a protocol specification that enables an AI agent to read and modify."
       },
-      "media": {
-        "page": "https://github.com/Ixway-Labs/ixway",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/Ixway-Labs/ixway/HEAD/docs/site/images/session-replay-multi-agent-light.webp"
-          }
-        ]
-      },
-      "cover_image": "assets/pulse-thumbs/4829e25d0c36-ai.webp",
+      "cover_image": "assets/pulse-thumbs/78177fbee060-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 2,
-      "headline": "Deploy open source firewalls for AI agents",
-      "what_happened": "A developer shared AegisAgent, an open-source firewall designed for AI agents featuring a loop breaker under five milliseconds.",
-      "why_it_matters": "Developers can watch for infinite loops and unexpected actions in autonomous agent workflows.",
-      "category": "AI Tools",
-      "impact_score": 70,
-      "lab_prompt": "Implement a firewall check that interrupts agent loops exceeding a threshold of",
-      "accent": "emerald",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51109812",
-      "published_at": "2026-12-29T20:54:42Z",
-      "age_hours": 5.7686,
-      "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "A developer shared AegisAgent, an open-source firewall designed for AI agents featuring a loop breaker under five milliseconds.",
-        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
-      },
-      "depth_notes": {
-        "curious": "Developers can watch for infinite loops and unexpected actions in autonomous agent workflows.",
-        "power": "Developers can watch for infinite loops and unexpected actions in autonomous agent workflows. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "A developer shared AegisAgent, an open-source firewall designed for AI agents featuring a loop breaker under five milliseconds. [Builder Project] Test prompt: Implement a firewall check that interrupts agent loops exceeding a threshold of."
-      },
-      "cover_image": "assets/pulse-thumbs/c1621a2f82c7-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
-      "rank": 3,
-      "headline": "Run native Rust Windows AI agents",
-      "what_happened": "A developer published Ru-skydive, a native Rust Windows AI agent supporting a model Context Protocol server and achieving an 84.5 percent Windows Agent Arena score.",
-      "why_it_matters": "Windows developers gain a memory-efficient native option for desktop automation tasks.",
+      "headline": "Rust windows AI agent offers server capabilities",
+      "what_happened": "A native Rust Windows AI agent named Ru-skydive was shared with a server setup and a reported performance metric. The project was posted to Show HN.",
+      "why_it_matters": "Developers can test lower-level system integrations built using Rust for Windows environments.",
       "category": "AI Agents",
       "impact_score": 75,
-      "lab_prompt": "Initialize a native Rust Windows agent that connects to a model context",
+      "lab_prompt": "Implement a native Windows automation loop in Rust that interfaces with",
       "accent": "cyan",
-      "status": "new",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51113290",
       "published_at": "2026-12-30T02:05:40Z",
-      "age_hours": 0.5858,
+      "age_hours": 1.6177,
       "zero_hype": {
         "evidence_tag": "Builder Project",
-        "shipped": "A developer published Ru-skydive, a native Rust Windows AI agent supporting a model Context Protocol server and achieving an 84.5 percent Windows Agent Arena score.",
+        "shipped": "A native Rust Windows AI agent named Ru-skydive was shared with a server setup and a reported performance metric. The project was posted to Show HN.",
         "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
       },
       "depth_notes": {
-        "curious": "Windows developers gain a memory-efficient native option for desktop automation tasks.",
-        "power": "Windows developers gain a memory-efficient native option for desktop automation tasks. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
-        "builder": "A developer published Ru-skydive, a native Rust Windows AI agent supporting a model Context Protocol server and achieving an 84.5 percent Windows Agent Arena score. [Builder Project] Test prompt: Initialize a native Rust Windows agent that connects to a model context."
+        "curious": "Developers can test lower-level system integrations built using Rust for Windows environments.",
+        "power": "Developers can test lower-level system integrations built using Rust for Windows environments. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
+        "builder": "A native Rust Windows AI agent named Ru-skydive was shared with a server setup and a reported performance metric. The project was posted to Show HN. [Builder Project] Test prompt: Implement a native Windows automation loop in Rust that interfaces with."
       },
       "media": {
         "page": "https://github.com/uniteonline/ru-open-skydive",
@@ -112,132 +77,148 @@
       "cover_kind": "editorial"
     },
     {
-      "rank": 4,
-      "headline": "Connect AI agents to Figma designs",
-      "what_happened": "A developer released OpenFigma MCP, enabling any AI agent to read and edit user Figma design files.",
-      "why_it_matters": "Design workflows become accessible to local coding assistants through standard context protocols.",
+      "rank": 3,
+      "headline": "Open source firewall blocks rogue AI agent loops",
+      "what_happened": "A developer released AegisAgent, an open-source firewall designed to catch and break runaway loops in under five milliseconds. The project debuted on Show HN.",
+      "why_it_matters": "Watch for improved runtime safety controls to stop unintended agent behavior early.",
       "category": "AI Tools",
-      "impact_score": 73,
-      "lab_prompt": "Write a model context protocol handler that allows an AI agent to read",
+      "impact_score": 81,
+      "lab_prompt": "Design a low latency proxy filter that interrupts runaway agent execution loops when",
       "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51112264",
-      "published_at": "2026-12-30T00:04:17Z",
-      "age_hours": 2.6088,
+      "source_url": "https://news.ycombinator.com/item?id=51109812",
+      "published_at": "2026-12-29T20:54:42Z",
+      "age_hours": 6.8005,
       "zero_hype": {
         "evidence_tag": "Builder Project",
-        "shipped": "A developer released OpenFigma MCP, enabling any AI agent to read and edit user Figma design files.",
+        "shipped": "A developer released AegisAgent, an open-source firewall designed to catch and break runaway loops in under five milliseconds. The project debuted on Show HN.",
         "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "depth_notes": {
-        "curious": "Design workflows become accessible to local coding assistants through standard context protocols.",
-        "power": "Design workflows become accessible to local coding assistants through standard context protocols. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "A developer released OpenFigma MCP, enabling any AI agent to read and edit user Figma design files. [Builder Project] Test prompt: Write a model context protocol handler that allows an AI agent to read."
+        "curious": "Watch for improved runtime safety controls to stop unintended agent behavior early.",
+        "power": "Watch for improved runtime safety controls to stop unintended agent behavior early. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "A developer released AegisAgent, an open-source firewall designed to catch and break runaway loops in under five milliseconds. The project debuted on Show HN. [Builder Project] Test prompt: Design a low latency proxy filter that interrupts runaway agent execution loops when."
       },
-      "cover_image": "assets/pulse-thumbs/78177fbee060-ai.webp",
+      "cover_image": "assets/pulse-thumbs/c1621a2f82c7-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 4,
+      "headline": "Multi agent cursors show real browser automation",
+      "what_happened": "A Show HN submission introduced CursorMesh, a project displaying visible multi-agent AI cursors operating inside real Chrome and Edge browsers.",
+      "why_it_matters": "Developers gain better visual debugging options when multiple agents interact with browsers simultaneously.",
+      "category": "AI Agents",
+      "impact_score": 70,
+      "lab_prompt": "Render multiple concurrent mouse cursors inside a headless browser instance to visualize",
+      "accent": "cyan",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51111655",
+      "published_at": "2026-12-29T23:09:46Z",
+      "age_hours": 4.5494,
+      "zero_hype": {
+        "evidence_tag": "Builder Project",
+        "shipped": "A Show HN submission introduced CursorMesh, a project displaying visible multi-agent AI cursors operating inside real Chrome and Edge browsers.",
+        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
+      },
+      "depth_notes": {
+        "curious": "Developers gain better visual debugging options when multiple agents interact with browsers simultaneously.",
+        "power": "Developers gain better visual debugging options when multiple agents interact with browsers simultaneously. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
+        "builder": "A Show HN submission introduced CursorMesh, a project displaying visible multi-agent AI cursors operating inside real Chrome and Edge browsers. [Builder Project] Test prompt: Render multiple concurrent mouse cursors inside a headless browser instance to visualize."
+      },
+      "cover_image": "assets/pulse-thumbs/611a4ce17789-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 5,
-      "category": "AI Industry",
-      "headline": "Self-hosted archive for all your AI chats, instantly searchable",
-      "what_happened": "Reported by Show HN: Self-hosted archive for all your AI chats, instantly searchable.",
-      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 67,
-      "lab_prompt": "As teams respond to Self-hosted archive for all your AI chats, instantly searchable, developers watch",
-      "accent": "amber",
+      "headline": "Free audit checks if sites support AI agents",
+      "what_happened": "A new tool called PulseAgent AX Audit was shared on Show HN to provide free checks for whether websites can be parsed by AI agents.",
+      "why_it_matters": "Site owners can test how easily automated assistants can read and interpret their web content.",
+      "category": "AI Tools",
+      "impact_score": 68,
+      "lab_prompt": "Analyze a standard HTML page structure and identify the elements that prevent",
+      "accent": "emerald",
       "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51108949",
-      "published_at": "2026-12-29T19:53:18Z",
-      "age_hours": 6.7919,
+      "source_url": "https://news.ycombinator.com/item?id=51113653",
+      "published_at": "2026-12-30T02:49:59Z",
+      "age_hours": 0.8791,
       "zero_hype": {
         "evidence_tag": "Builder Project",
-        "shipped": "Reported by Show HN: Self-hosted archive for all your AI chats, instantly searchable.",
-        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+        "shipped": "A new tool called PulseAgent AX Audit was shared on Show HN to provide free checks for whether websites can be parsed by AI agents.",
+        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "depth_notes": {
-        "curious": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-        "power": "I'm watching for what changes for people paying for, building with, or relying on these tools. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
-        "builder": "Reported by Show HN: Self-hosted archive for all your AI chats, instantly searchable. [Builder Project] Test prompt: As teams respond to Self-hosted archive for all your AI chats, instantly searchable, developers watch."
+        "curious": "Site owners can test how easily automated assistants can read and interpret their web content.",
+        "power": "Site owners can test how easily automated assistants can read and interpret their web content. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "A new tool called PulseAgent AX Audit was shared on Show HN to provide free checks for whether websites can be parsed by AI agents. [Builder Project] Test prompt: Analyze a standard HTML page structure and identify the elements that prevent."
       },
-      "media": {
-        "page": "https://github.com/ameesme/fiche",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/ameesme/fiche/HEAD/docs/screenshot.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/ameesme/fiche/HEAD/docs/search.png"
-          }
-        ]
-      },
-      "cover_image": "assets/pulse-thumbs/20a28a9926c1-ai.webp",
+      "cover_image": "assets/pulse-thumbs/60fe58ec16b9-ai.webp",
       "cover_kind": "editorial"
     }
   ],
   "buzz_stories": [
     {
       "rank": 1,
-      "headline": "Connect AI agents to Figma designs",
-      "what_happened": "A developer released OpenFigma MCP, enabling any AI agent to read and edit user Figma design files.",
-      "why_it_matters": "Design workflows become accessible to local coding assistants through standard context protocols.",
+      "headline": "Open source tool lets AI agents read Figma designs",
+      "what_happened": "A developer shared an open-source project called OpenFigma MCP that allows any AI agent to read and edit Figma designs. The release was published on Show HN.",
+      "why_it_matters": "Watch for smoother design-to-code workflows as agents gain direct access to visual layouts.",
       "category": "AI Tools",
       "impact_score": 79,
-      "lab_prompt": "Write a model context protocol handler that allows an AI agent to read",
+      "lab_prompt": "Write a protocol specification that enables an AI agent to read and modify",
       "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51112264",
       "published_at": "2026-12-30T00:04:17Z",
-      "age_hours": 2.6088,
+      "age_hours": 3.6408,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Builder Project",
-        "excitement_angle": "Why builders are talking: Connect AI agents to Figma designs points toward faster ai tools workflows if real-world tests hold up.",
+        "excitement_angle": "Why builders are talking: Open source tool lets AI agents read Figma designs points toward faster ai tools workflows if real-world tests hold up.",
         "reality_check": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "zero_hype": {
         "evidence_tag": "Builder Project",
-        "shipped": "A developer released OpenFigma MCP, enabling any AI agent to read and edit user Figma design files.",
+        "shipped": "A developer shared an open-source project called OpenFigma MCP that allows any AI agent to read and edit Figma designs. The release was published on Show HN.",
         "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "depth_notes": {
-        "curious": "Design workflows become accessible to local coding assistants through standard context protocols.",
-        "power": "Design workflows become accessible to local coding assistants through standard context protocols. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "A developer released OpenFigma MCP, enabling any AI agent to read and edit user Figma design files. [Builder Project] Test prompt: Write a model context protocol handler that allows an AI agent to read."
+        "curious": "Watch for smoother design-to-code workflows as agents gain direct access to visual layouts.",
+        "power": "Watch for smoother design-to-code workflows as agents gain direct access to visual layouts. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "A developer shared an open-source project called OpenFigma MCP that allows any AI agent to read and edit Figma designs. The release was published on Show HN. [Builder Project] Test prompt: Write a protocol specification that enables an AI agent to read and modify."
       }
     },
     {
       "rank": 2,
-      "headline": "Run native Rust Windows AI agents",
-      "what_happened": "A developer published Ru-skydive, a native Rust Windows AI agent supporting a model Context Protocol server and achieving an 84.5 percent Windows Agent Arena score.",
-      "why_it_matters": "Windows developers gain a memory-efficient native option for desktop automation tasks.",
+      "headline": "Rust windows AI agent offers server capabilities",
+      "what_happened": "A native Rust Windows AI agent named Ru-skydive was shared with a server setup and a reported performance metric. The project was posted to Show HN.",
+      "why_it_matters": "Developers can test lower-level system integrations built using Rust for Windows environments.",
       "category": "AI Agents",
       "impact_score": 78,
-      "lab_prompt": "Initialize a native Rust Windows agent that connects to a model context",
+      "lab_prompt": "Implement a native Windows automation loop in Rust that interfaces with",
       "accent": "cyan",
-      "status": "new",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51113290",
       "published_at": "2026-12-30T02:05:40Z",
-      "age_hours": 0.5858,
+      "age_hours": 1.6177,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Builder Project",
-        "excitement_angle": "Why builders are talking: Run native Rust Windows AI agents points toward faster ai agents workflows if real-world tests hold up.",
+        "excitement_angle": "Why builders are talking: Rust windows AI agent offers server capabilities points toward faster ai agents workflows if real-world tests hold up.",
         "reality_check": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
       },
       "zero_hype": {
         "evidence_tag": "Builder Project",
-        "shipped": "A developer published Ru-skydive, a native Rust Windows AI agent supporting a model Context Protocol server and achieving an 84.5 percent Windows Agent Arena score.",
+        "shipped": "A native Rust Windows AI agent named Ru-skydive was shared with a server setup and a reported performance metric. The project was posted to Show HN.",
         "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
       },
       "depth_notes": {
-        "curious": "Windows developers gain a memory-efficient native option for desktop automation tasks.",
-        "power": "Windows developers gain a memory-efficient native option for desktop automation tasks. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
-        "builder": "A developer published Ru-skydive, a native Rust Windows AI agent supporting a model Context Protocol server and achieving an 84.5 percent Windows Agent Arena score. [Builder Project] Test prompt: Initialize a native Rust Windows agent that connects to a model context."
+        "curious": "Developers can test lower-level system integrations built using Rust for Windows environments.",
+        "power": "Developers can test lower-level system integrations built using Rust for Windows environments. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
+        "builder": "A native Rust Windows AI agent named Ru-skydive was shared with a server setup and a reported performance metric. The project was posted to Show HN. [Builder Project] Test prompt: Implement a native Windows automation loop in Rust that interfaces with."
       }
     },
     {
@@ -253,7 +234,7 @@
       "source_name": "Lobsters AI",
       "source_url": "https://media.ccc.de/v/40c3-3594-small-quirky-needy-building-language-models-from-scratch",
       "published_at": "2026-12-29T18:32:36Z",
-      "age_hours": 8.1369,
+      "age_hours": 9.1688,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Community Buzz",
@@ -273,68 +254,68 @@
     },
     {
       "rank": 4,
-      "category": "AI Industry",
-      "headline": "Anyone else still proud to be a human/retard?",
-      "what_happened": "Reported by Lobsters AI: Anyone else still proud to be a human/retard?",
-      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 62,
-      "lab_prompt": "As teams respond to Anyone else still proud to be a human/retard, developers watch",
-      "accent": "amber",
+      "category": "AI Tools",
+      "headline": "Inzuapp – AI assistant for restaurant pricing and profitability",
+      "what_happened": "Hi HN: I'm Israel Cauich, I've been working with AI since 2015 and have founded 2 startups.",
+      "why_it_matters": "I'd compare the cost on the same task to see whose monthly bill actually changes.",
+      "impact_score": 77,
+      "lab_prompt": "To put an AI tool to work on Inzuapp – AI assistant for restaurant pricing and profitability, a developer checks",
+      "accent": "emerald",
       "status": "new",
-      "source_name": "Lobsters AI",
-      "source_url": "https://lobste.rs/s/s1k6oa/anyone_else_still_proud_be_human_retard",
-      "published_at": "2026-12-30T02:28:36Z",
-      "age_hours": 0.2036,
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51110139",
+      "published_at": "2026-12-29T21:16:45Z",
+      "age_hours": 6.433,
       "is_buzz": true,
       "buzz_meta": {
-        "confidence_badge": "Community Buzz",
-        "excitement_angle": "Why builders are talking: Anyone else still proud to be a human/retard points toward faster ai industry workflows if real-world tests hold up.",
-        "reality_check": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+        "confidence_badge": "Builder Project",
+        "excitement_angle": "Why builders are talking: Inzuapp – AI assistant for restaurant pricing and profitability points toward faster ai tools workflows if real-world tests hold up.",
+        "reality_check": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "zero_hype": {
-        "evidence_tag": "Community Buzz",
-        "shipped": "Reported by Lobsters AI: Anyone else still proud to be a human/retard?",
-        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+        "evidence_tag": "Builder Project",
+        "shipped": "Hi HN: I'm Israel Cauich, I've been working with AI since 2015 and have founded 2 startups.",
+        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "depth_notes": {
-        "curious": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-        "power": "I'm watching for what changes for people paying for, building with, or relying on these tools. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
-        "builder": "Reported by Lobsters AI: Anyone else still proud to be a human/retard? [Community Buzz] Test prompt: As teams respond to Anyone else still proud to be a human/retard, developers watch."
+        "curious": "I'd compare the cost on the same task to see whose monthly bill actually changes.",
+        "power": "I'd compare the cost on the same task to see whose monthly bill actually changes. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "Hi HN: I'm Israel Cauich, I've been working with AI since 2015 and have founded 2 startups. [Builder Project] Test prompt: To put an AI tool to work on Inzuapp – AI assistant for restaurant pricing and profitability, a developer checks."
       }
     },
     {
       "rank": 5,
-      "category": "AI Agents",
-      "headline": "Ixway – OSS AI gateway for coding agents, apps and teams in Elixir",
-      "what_happened": "Reported by Show HN: Ixway – OSS AI gateway for coding agents, apps and teams in Elixir.",
-      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-      "impact_score": 78,
-      "lab_prompt": "When an AI agent works on Ixway – OSS AI gateway for coding agents, apps and teams in Elixir, it still needs",
-      "accent": "cyan",
-      "status": "holding",
+      "headline": "Free audit checks if sites support AI agents",
+      "what_happened": "A new tool called PulseAgent AX Audit was shared on Show HN to provide free checks for whether websites can be parsed by AI agents.",
+      "why_it_matters": "Site owners can test how easily automated assistants can read and interpret their web content.",
+      "category": "AI Tools",
+      "impact_score": 75,
+      "lab_prompt": "Analyze a standard HTML page structure and identify the elements that prevent",
+      "accent": "emerald",
+      "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51108296",
-      "published_at": "2026-12-29T19:07:27Z",
-      "age_hours": 7.5561,
+      "source_url": "https://news.ycombinator.com/item?id=51113653",
+      "published_at": "2026-12-30T02:49:59Z",
+      "age_hours": 0.8791,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Builder Project",
-        "excitement_angle": "Why builders are talking: Ixway – OSS AI gateway for coding agents, apps and teams in Elixir points toward faster ai agents workflows if real-world tests hold up.",
-        "reality_check": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
+        "excitement_angle": "Why builders are talking: Free audit checks if sites support AI agents points toward faster ai tools workflows if real-world tests hold up.",
+        "reality_check": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "zero_hype": {
         "evidence_tag": "Builder Project",
-        "shipped": "Reported by Show HN: Ixway – OSS AI gateway for coding agents, apps and teams in Elixir.",
-        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
+        "shipped": "A new tool called PulseAgent AX Audit was shared on Show HN to provide free checks for whether websites can be parsed by AI agents.",
+        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "depth_notes": {
-        "curious": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-        "power": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
-        "builder": "Reported by Show HN: Ixway – OSS AI gateway for coding agents, apps and teams in Elixir. [Builder Project] Test prompt: When an AI agent works on Ixway – OSS AI gateway for coding agents, apps and teams in Elixir, it still needs."
+        "curious": "Site owners can test how easily automated assistants can read and interpret their web content.",
+        "power": "Site owners can test how easily automated assistants can read and interpret their web content. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "A new tool called PulseAgent AX Audit was shared on Show HN to provide free checks for whether websites can be parsed by AI agents. [Builder Project] Test prompt: Analyze a standard HTML page structure and identify the elements that prevent."
       }
     }
   ],
   "meta": {
-    "source_hash": "47ce890d63ac6a57a51fe1ec72c965e63f655551b0c44732c6fb5c52031ba913"
+    "source_hash": "0df509af6532aaa05d294a74b74e9efdf070439ca38e38b7ebea33fb6536feea"
   }
 }
