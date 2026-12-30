@@ -1,45 +1,13 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T20:32:03Z",
-  "edition_theme": "Today's scan covers new agent sandboxes, open spreadsheet models, developer tools, and speech distillation.",
+  "updated_at": "2026-12-30T21:29:29Z",
+  "edition_theme": "Today's scan covers new open database models, tracking discussions, and agent testing tools.",
   "daily_seeds": [
     {
       "rank": 1,
-      "story_headline": "Lobsters users discuss hidden tracking tool in Claude",
-      "story_category": "AI Tools",
-      "why_it_matters": "Watch for how developers inspect application telemetry and privacy behaviors in closed AI products.",
-      "impact_score": 68,
-      "source_name": "Lobsters AI",
-      "source_url": "https://www.axios.com/2026/12/29/anthropic-backlash-claude-secret-tracking-tool",
-      "matched_game": {
-        "game_id": "agent-lab",
-        "game_name": "Glass-Box AI Agent Lab",
-        "url": "/agent-lab/",
-        "cta": "Test this agent pattern in Glass-Box Lab ->",
-        "badge": "AI Agents & Tool Use",
-        "why_play": "Flip 5 prompt-surgery switches to see how autonomous agents avoid loops, hallucinations, and hidden injections."
-      },
-      "quick_check": {
-        "question": "Based on today's signal (Lobsters AI), what is the smartest way to test \"Lobsters users discuss hidden tracking tool in Claude\"?",
-        "options": [
-          {
-            "label": "Test it hands-on with clear constraints and verify real outputs",
-            "correct": true,
-            "feedback": "Spot on! Watch for how developers inspect application telemetry and privacy behaviors in closed AI products."
-          },
-          {
-            "label": "Assume viral benchmarks guarantee zero failures in your workflow",
-            "correct": false,
-            "feedback": "Benchmarks often miss real-world edge cases—always inspect traces and verify outputs directly."
-          }
-        ]
-      }
-    },
-    {
-      "rank": 2,
-      "story_headline": "Developer shares open-source interpretable database spreadsheet model",
+      "story_headline": "Inspect open-source AI models for databases and spreadsheets",
       "story_category": "AI Models",
-      "why_it_matters": "Check if interpretable models improve data task transparency in your local workflows.",
+      "why_it_matters": "Watch for improved transparency when deploying models for data-heavy tasks.",
       "impact_score": 75,
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51120034",
@@ -52,12 +20,44 @@
         "why_play": "Flip 5 prompt-surgery switches to see how autonomous agents avoid loops, hallucinations, and hidden injections."
       },
       "quick_check": {
-        "question": "Based on today's signal (Show HN), what is the smartest way to test \"Developer shares open-source interpretable database spreadsheet model\"?",
+        "question": "Based on today's signal (Show HN), what is the smartest way to test \"Inspect open-source AI models for databases and spreadsheets\"?",
         "options": [
           {
             "label": "Test it hands-on with clear constraints and verify real outputs",
             "correct": true,
-            "feedback": "Spot on! Check if interpretable models improve data task transparency in your local workflows."
+            "feedback": "Spot on! Watch for improved transparency when deploying models for data-heavy tasks."
+          },
+          {
+            "label": "Assume viral benchmarks guarantee zero failures in your workflow",
+            "correct": false,
+            "feedback": "Benchmarks often miss real-world edge cases—always inspect traces and verify outputs directly."
+          }
+        ]
+      }
+    },
+    {
+      "rank": 2,
+      "story_headline": "Discuss hidden tracking tools inside the Claude assistant",
+      "story_category": "AI Industry",
+      "why_it_matters": "Check network traffic logs to verify what telemetry data applications transmit.",
+      "impact_score": 68,
+      "source_name": "Lobsters AI",
+      "source_url": "https://www.axios.com/2026/12/29/anthropic-backlash-claude-secret-tracking-tool",
+      "matched_game": {
+        "game_id": "agent-lab",
+        "game_name": "Glass-Box AI Agent Lab",
+        "url": "/agent-lab/",
+        "cta": "Test this agent pattern in Glass-Box Lab ->",
+        "badge": "AI Agents & Tool Use",
+        "why_play": "Flip 5 prompt-surgery switches to see how autonomous agents avoid loops, hallucinations, and hidden injections."
+      },
+      "quick_check": {
+        "question": "Based on today's signal (Lobsters AI), what is the smartest way to test \"Discuss hidden tracking tools inside the Claude assistant\"?",
+        "options": [
+          {
+            "label": "Test it hands-on with clear constraints and verify real outputs",
+            "correct": true,
+            "feedback": "Spot on! Check network traffic logs to verify what telemetry data applications transmit."
           },
           {
             "label": "Assume viral benchmarks guarantee zero failures in your workflow",
@@ -69,12 +69,12 @@
     },
     {
       "rank": 3,
-      "story_headline": "Hacker News user releases fake company network simulator",
-      "story_category": "AI Agents",
-      "why_it_matters": "Use simulated corporate environments to safely test agent security boundaries and failure modes.",
-      "impact_score": 82,
+      "story_headline": "Release distilled text-to-speech models for neon hillclimbs",
+      "story_category": "AI Tools",
+      "why_it_matters": "Expect faster audio generation pipelines from community distillation efforts.",
+      "impact_score": 70,
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51121110",
+      "source_url": "https://news.ycombinator.com/item?id=51122214",
       "matched_game": {
         "game_id": "agent-lab",
         "game_name": "Glass-Box AI Agent Lab",
@@ -84,12 +84,12 @@
         "why_play": "Flip 5 prompt-surgery switches to see how autonomous agents avoid loops, hallucinations, and hidden injections."
       },
       "quick_check": {
-        "question": "Based on today's signal (Show HN), what is the smartest way to test \"Hacker News user releases fake company network simulator\"?",
+        "question": "Based on today's signal (Show HN), what is the smartest way to test \"Release distilled text-to-speech models for neon hillclimbs\"?",
         "options": [
           {
             "label": "Test it hands-on with clear constraints and verify real outputs",
             "correct": true,
-            "feedback": "Spot on! Use simulated corporate environments to safely test agent security boundaries and failure modes."
+            "feedback": "Spot on! Expect faster audio generation pipelines from community distillation efforts."
           },
           {
             "label": "Assume viral benchmarks guarantee zero failures in your workflow",
