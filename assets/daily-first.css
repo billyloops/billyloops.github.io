@@ -212,3 +212,176 @@ dialog::backdrop { overflow:hidden; overscroll-behavior:contain }
 .gt-cta:hover {filter:brightness(1.08);color:#081926}
 @media(max-width:860px){.gt-grid{grid-template-columns:1fr}}
 @media(max-width:440px){.gt-role{display:none}}
+
+/* Phase 1: Mobile Hub Doors, Bottom Navigation, Horizontal Carousels & Collapsible Secondary Sections */
+html, body.df-home { overflow-x: clip; max-width: 100%; }
+
+.df-hubs { display: grid; gap: 10px; }
+.df-hubs-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+#df-hubs-title { margin: 0; color: #fff; font-size: clamp(1.15rem, 0.95rem + 0.8vw, 1.4rem); letter-spacing: -.03em; }
+.df-hubs-sub { font-size: .82rem; color: #9eb5d3; font-weight: 600; }
+.df-hubs-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.df-hub-card {
+  display: flex; flex-direction: column; gap: 4px; padding: 13px 14px;
+  border-radius: 16px; text-decoration: none; color: #f1f7ff;
+  background: linear-gradient(145deg, #132544, #0d1930);
+  border: 1px solid #2b456a;
+  transition: border-color .15s ease, transform .15s ease;
+  min-height: 44px;
+}
+.df-hub-card:hover, .df-hub-card:focus-visible { border-color: var(--df-mint); outline: none; }
+.df-hub-card:focus-visible { outline: 3px solid #0973ce; outline-offset: 2px; }
+.df-hub-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 2px; }
+.df-hub-icon { font-size: 1.25rem; line-height: 1; }
+.df-hub-badge {
+  font-size: .72rem; font-weight: 750; letter-spacing: .04em;
+  color: var(--df-mint); background: rgba(120, 246, 213, 0.12);
+  border: 1px solid rgba(120, 246, 213, 0.28); padding: 2px 7px; border-radius: 999px;
+}
+.df-hub-card strong { font-size: .98rem; color: #fff; line-height: 1.25; }
+.df-hub-card > span:last-child { font-size: .82rem; color: #b5c9e4; line-height: 1.35; }
+
+/* Mobile Bottom Quick Navigation (hidden on desktop) */
+.df-bottom-nav { display: none; }
+
+/* Carousel & Mobile Disclosure chrome (hidden on desktop) */
+.df-carousel-bar { display: none; }
+.df-mobile-disclosure { display: none; }
+.df-sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+@media (max-width: 768px) {
+  .df-hubs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .df-hub-card { padding: 11px 12px; border-radius: 14px; }
+  .df-hub-card strong { font-size: .94rem; }
+  .df-hub-card > span:last-child { font-size: .78rem; }
+
+  /* Fixed Bottom Tab Bar */
+  .df-bottom-nav {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px;
+    position: fixed; inset-inline: 0; inset-block-end: 0; z-index: 45;
+    padding: 6px 8px max(8px, env(safe-area-inset-bottom));
+    background: rgba(8, 14, 29, 0.96);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(120, 246, 213, 0.24);
+    box-shadow: 0 -8px 28px rgba(3, 7, 18, 0.65);
+  }
+  .df-bnav-link {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    min-height: 48px; padding: 5px 4px; border-radius: 12px;
+    text-decoration: none; color: #b7cae4; font-size: .74rem; font-weight: 650;
+    position: relative; touch-action: manipulation;
+  }
+  .df-bnav-link[aria-current="page"] {
+    color: var(--df-mint); font-weight: 780;
+    background: rgba(120, 246, 213, 0.13);
+    border: 1px solid rgba(120, 246, 213, 0.35);
+  }
+  .df-bnav-link[aria-current="page"]::before {
+    content: ""; position: absolute; top: 0; left: 26%; right: 26%; height: 2.5px;
+    border-radius: 999px; background: var(--df-mint);
+  }
+  .df-bnav-link:focus-visible { outline: 3px solid #0973ce; outline-offset: 1px; }
+  .df-home .el-footer { padding-bottom: 92px; }
+
+  /* Accessible Carousel Controls Bar */
+  .df-carousel-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin: 4px 0 8px; padding: 4px 2px;
+  }
+  .df-carousel-meta {
+    font-size: .78rem; font-weight: 700; color: #a7bfd9;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .df-carousel-count {
+    font-variant-numeric: tabular-nums;
+    padding: 2px 8px; border-radius: 999px;
+    background: #132440; border: 1px solid #2e486c; color: var(--df-mint);
+  }
+  .df-carousel-btns { display: inline-flex; align-items: center; gap: 6px; }
+  .df-carousel-btn {
+    min-width: 38px; min-height: 38px; padding: 0 10px;
+    border-radius: 10px; border: 1px solid #355072;
+    background: #12223d; color: #eaf4ff; font-size: .9rem; font-weight: 750;
+    cursor: pointer; touch-action: manipulation;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .df-carousel-btn:hover { border-color: var(--df-mint); color: var(--df-mint); }
+  .df-carousel-btn:focus-visible { outline: 3px solid #0973ce; outline-offset: 2px; }
+
+  /* Native Scroll-Snap Horizontal Carousels on Mobile */
+  .df-home .df-picks,
+  .df-home #featured-game .week-picks,
+  .df-home #featured-game .games-grid,
+  .df-home #frontierGrid,
+  .df-home #rsiGrid,
+  .df-home #df-3d-track,
+  .df-home #cinematic-arcade .echo-missions,
+  .df-home #playbooksGrid,
+  .df-home #gallery.el-quick-strip {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    touch-action: manipulation;
+    gap: 12px !important;
+    padding-bottom: 8px;
+    margin-inline: -2px;
+    padding-inline: 2px;
+    scrollbar-width: thin;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .df-home .df-picks,
+    .df-home #featured-game .week-picks,
+    .df-home #featured-game .games-grid,
+    .df-home #frontierGrid,
+    .df-home #rsiGrid,
+    .df-home #df-3d-track,
+    .df-home #cinematic-arcade .echo-missions,
+    .df-home #playbooksGrid,
+    .df-home #gallery.el-quick-strip {
+      scroll-behavior: smooth;
+    }
+  }
+
+  .df-home .df-picks > * { flex: 0 0 76%; scroll-snap-align: start; min-width: 0; }
+  .df-home #featured-game .week-picks > * { flex: 0 0 84%; scroll-snap-align: start; min-width: 0; }
+  .df-home #featured-game .games-grid > * { flex: 0 0 88%; scroll-snap-align: start; min-width: 0; }
+  .df-home #frontierGrid > * { flex: 0 0 86%; scroll-snap-align: start; min-width: 0; }
+  .df-home #rsiGrid > * { flex: 0 0 86%; scroll-snap-align: start; min-width: 0; }
+  .df-home #df-3d-track > * { flex: 0 0 88%; scroll-snap-align: start; min-width: 0; margin: 0 !important; }
+  .df-home #cinematic-arcade .echo-missions > * { flex: 0 0 82%; scroll-snap-align: start; min-width: 0; }
+  .df-home #playbooksGrid > * { flex: 0 0 88%; scroll-snap-align: start; min-width: 0; }
+  .df-home #gallery.el-quick-strip > * { flex: 0 0 70%; scroll-snap-align: start; min-width: 0; }
+
+  /* Compact 3D Feature Cover Height inside Mobile Carousel */
+  .df-home #df-3d-track .echo-cover { aspect-ratio: 16 / 9; height: auto; max-height: 180px; object-fit: cover; }
+
+  /* Mobile Progressive Disclosure Controls (for already-covered secondary blocks) */
+  .df-mobile-disclosure {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    padding: 10px 12px; border-radius: 14px;
+    background: #101e36; border: 1px solid #2b4568; margin: 8px 0;
+  }
+  .df-disclosure-btn {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 40px;
+    padding: 6px 12px; border-radius: 10px; border: 1px solid #35547a;
+    background: #152949; color: #eef7ff; font: 700 .86rem/1.2 Inter, system-ui, sans-serif;
+    cursor: pointer; touch-action: manipulation;
+  }
+  .df-disclosure-btn:hover, .df-disclosure-btn[aria-expanded="true"] {
+    border-color: var(--df-mint); color: var(--df-mint);
+  }
+  .df-disclosure-btn:focus-visible { outline: 3px solid #0973ce; outline-offset: 2px; }
+  .df-disclosure-link {
+    font-size: .82rem; font-weight: 700; color: var(--df-mint); text-decoration: none;
+    padding: 6px 4px; min-height: 36px; display: inline-flex; align-items: center;
+  }
+  .df-disclosure-link:hover { text-decoration: underline; }
+  .df-mobile-collapsed { display: none !important; }
+}
