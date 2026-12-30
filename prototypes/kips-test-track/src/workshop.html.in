@@ -1,0 +1,88 @@
+<main id="workshop" aria-label="Billy’s Workshop">
+ <div id="scene" class="facsimile">
+  <canvas id="world" width="1672" height="941" aria-hidden="true"></canvas>
+  <button id="billy" class="portraitSign" data-seat="dock" aria-label="Billy’s Workshop guide" style="--x:567;--y:23;--w:600;--h:93;--px:505;--py:9;--d:126"><i></i><span>Billy’s Workshop</span></button>
+  <button id="dock" data-seat="dock" aria-label="Pip’s dock and workshop progress. Use the left or right arrow to turn Pip."><span>Pip’s dock · Drag to turn</span></button>
+  <button id="trophy" data-seat="medal" aria-label="Replay Pip’s saved trick" hidden><span>Watch my trick!</span></button>
+  <div id="signalFallback" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div id="greeting" hidden role="status"></div>
+ </div>
+ <button id="solo" data-seat="solo" aria-label="Pip’s First Solo Run">
+  <i class="soloSignal" aria-hidden="true"><i></i><i></i><i></i></i>
+  <span><small id="soloKicker">Kip’s lights</small>Pip’s First Solo Run</span><b aria-hidden="true"></b>
+ </button>
+ <button id="trick" data-seat="trick" aria-label="Billy’s mission • Pip’s First Big Trick">
+  <i class="missionStar" aria-hidden="true"><svg viewBox="0 0 90 90"><defs>
+   <linearGradient id="foil" x2=".23" y2="1"><stop stop-color="#fffeb7"/><stop offset=".42" stop-color="#ffda3e"/><stop offset="1" stop-color="#ff8900"/></linearGradient>
+   <path id="shape" d="M40 10 Q45 1 50 10 L60 29 80 32 Q90 34 83 42 L68 56 71 76 Q72 86 63 81 L45 72 27 81 Q18 86 19 76 L22 56 7 42 Q0 34 10 32 L30 29Z"/>
+  </defs><use href="#shape" fill="#b55409" transform="translate(0,4)" stroke="#6e3004" stroke-width="3"/><use href="#shape" fill="url(#foil)" stroke="#fff29a" stroke-width="3"/>
+   <path fill="#fff9c0" d="M45 12L35 34 12 37 37 40Z"/><path fill="#ff9000" d="M44 46 L66 76 62 54 78 39Z" opacity=".68"/><path fill="#ffbe14" d="M44 46L24 76 45 65 66 76Z"/>
+  </svg></i>
+  <span><small id="questKicker">Billy’s mission</small>Pip’s First Big Trick</span>
+  <b aria-hidden="true"></b>
+ </button>
+ <nav id="stationSigns" aria-label="Choose a station">
+  <button id="kip" class="portraitSign" data-seat="kip" style="--x:143;--y:176;--w:368;--h:63;--px:77;--py:142;--d:131"><i></i><span>Kip’s Test Track<small>Launch Pip and collect gems</small></span></button>
+  <button id="vega" class="portraitSign" data-seat="vega" style="--x:1202;--y:178;--w:400;--h:62;--px:1142;--py:150;--d:124"><i></i><span>Vega’s Design Lab<small>Build a track and try it out</small></span></button>
+  <button id="lumi" class="portraitSign" data-seat="lumi" style="--x:142;--y:783;--w:387;--h:70;--px:65;--py:737;--d:151"><i></i><span>Lumi’s Puzzles<small>Get every gem in one shot</small></span></button>
+  <button id="kaia" class="portraitSign" data-seat="kaia" style="--x:1200;--y:784;--w:407;--h:70;--px:1127;--py:743;--d:143"><i></i><span>Kaia’s Test Bench<small>Predict what Pip will do</small></span></button>
+ </nav>
+ <button id="pocketDock" data-seat="dock" class="navy"><i class="visor"><i></i><i></i></i> Pip’s dock <b></b></button>
+ <section id="racePanel" aria-label="Kip’s victory lap" hidden>
+  <div id="raceCaption" role="status"><i class="soloSignal" aria-hidden="true"><i></i><i></i><i></i></i><span><small>Kip’s victory lap</small><b id="raceSay">Powering up!</b></span></div>
+  <div id="raceButtons"><button class="inkButton" id="raceHome">Workshop</button><button class="inkButton" id="raceAgain">Race again</button><button class="goldButton" id="raceNext">Next course</button></div>
+ </section>
+ <div id="toast" role="status" hidden></div>
+</main>
+<dialog id="dockPanel" aria-labelledby="dockTitle">
+ <div class="dockIntro">
+  <div class="pipBadge"><i class="visor"><i></i><i></i></i></div>
+  <div><small>Billy’s Workshop</small><h2 id="dockTitle">Pip’s dock</h2></div>
+  <button class="exitDock" aria-label="Close dock">×</button>
+ </div>
+ <p id="progressReport"></p>
+ <button id="dockSolo" class="goldButton">Pip’s First Solo Run</button>
+ <button id="dockSoloReplay" class="inkButton" hidden>Replay solo run</button>
+ <button id="dockTrick" class="goldButton">Pip’s First Big Trick</button>
+ <div id="dockList"></div>
+ <button id="bonus" class="goldButton" disabled>Billy’s bonus</button>
+ <div class="dockFooter"><button id="mute"></button><span id="storage"></span></div>
+</dialog>
+<section id="studio" hidden aria-label="Workshop table">
+  <div id="tabletop" tabindex="0" role="application" aria-label="Practice table">
+   <canvas id="studioBack" width="1672" height="941"></canvas>
+   <canvas id="studio3d"></canvas>
+   <canvas id="studioFX" width="1672" height="941"></canvas>
+  </div>
+  <div class="workHeader">
+    <button class="home navy" id="backStudio">Workshop</button>
+    <div id="studioSign" class="navy"><i></i><span></span></div>
+    <button class="navy" id="tableOption"></button>
+  </div>
+  <div id="studioTip" class="cream" role="status"></div>
+  <div id="tools"></div>
+  <dialog id="studioDialog" aria-labelledby="studioTitle">
+    <small id="studioKicker"></small>
+    <h2 id="studioTitle"></h2>
+    <p id="studioText"></p>
+    <div id="studioActions"></div>
+  </dialog>
+</section>
+<section id="bench" hidden aria-label="Kaia’s Test Bench">
+  <div id="instrument">
+    <div class="benchTop">
+     <button id="backBench" class="home navy">Workshop</button>
+     <div id="benchTitle"><i></i>Kaia’s Test Bench</div>
+     <div id="round"></div>
+    </div>
+    <div id="labBody">
+      <div id="scopeShell"><canvas id="scope" width="1270" height="770" role="img" aria-label="Two remembered shots and a new gold target"></canvas></div>
+      <div id="probe">
+       <small id="caseName"></small>
+       <h2 id="caseQuestion" tabindex="-1"></h2>
+       <p id="inference" role="status"></p>
+       <div id="benchActions"></div>
+      </div>
+    </div>
+  </div>
+</section>
