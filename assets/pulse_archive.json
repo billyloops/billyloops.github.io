@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-30T05:43:01Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Operate open-source finance terminals using natural language",
+          "what_happened": "The creator of Fincept updated their open-source finance terminal, noting that frontier models now enable full natural language and voice operation.",
+          "why_it_matters": "Watch for complex software interfaces transitioning from manual menus to conversational and voice-driven agent control.",
+          "source_name": "Show HN",
+          "lab_prompt": "Translate a natural language request into a sequence of terminal commands for portfolio management and",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 80,
+          "source_url": "https://news.ycombinator.com/item?id=51114328",
+          "published_at": "2026-12-30T04:22:46Z"
+        },
+        {
+          "rank": 2,
+          "headline": "OpenFigma MCP lets AI agents read and edit designs",
+          "what_happened": "A developer published OpenFigma MCP, a project designed to let any artificial intelligence agent read and edit user Figma designs.",
+          "why_it_matters": "Design workflows may shift as external agents gain direct programmatic access to visual layouts.",
+          "source_name": "Show HN",
+          "lab_prompt": "Create an agent instruction set that uses the Model Context Protocol to modify layers in",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=51112264",
+          "published_at": "2026-12-30T00:04:17Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Build native Windows AI agents using Rust",
+          "what_happened": "Ru-skydive launched as a native Rust Windows AI agent and model context protocol server, scoring 84.5% on WAA.",
+          "why_it_matters": "Watch for more systems programming languages being used to build high-performance local AI agents.",
+          "source_name": "Show HN",
+          "lab_prompt": "Initialize a new Rust project structured as a Windows native agent integrating with the model",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=51113290",
+          "published_at": "2026-12-30T02:05:40Z"
+        },
+        {
+          "rank": 4,
+          "headline": "GPU Pipeline shares local inference scheduler for Apple Silicon",
+          "what_happened": "A developer introduced GPU Pipeline, which functions as a shared local artificial intelligence inference scheduler built for Apple Silicon hardware.",
+          "why_it_matters": "Watch how local resource management handles concurrent model requests on unified memory hardware.",
+          "source_name": "Show HN",
+          "lab_prompt": "Configure a local inference scheduler that manages concurrent model requests across unified memory on",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=51114539",
+          "published_at": "2026-12-30T04:51:47Z"
+        },
+        {
+          "rank": 5,
+          "headline": "SpreadRadar scanner detects and executes live market spread",
+          "what_happened": "A creator shared SpreadRadar, a market scanner project that reportedly found a real financial spread and traded it automatically.",
+          "why_it_matters": "Examine how automated scanners handle risk management when executing live trades directly from detected patterns.",
+          "source_name": "Show HN",
+          "lab_prompt": "Design a trading scanner algorithm that identifies market spreads and triggers automated execution orders for",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=51111058",
+          "published_at": "2026-12-29T22:20:16Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-30T04:44:52Z",
       "stories": [
         {
@@ -23,6 +93,23 @@
           "why_it_matters": "Watch for complex software interfaces transitioning from manual menus to conversational and voice-driven agent control.",
           "source_name": "Show HN",
           "lab_prompt": "Translate a natural language request into a sequence of terminal commands for portfolio management and",
+          "media": {
+            "page": "https://github.com/Fincept-Corporation/FinceptTerminal",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/Dashboard.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/Markets.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/EquityResearch.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/EquityTrading.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 80,
@@ -36,6 +123,23 @@
           "why_it_matters": "Watch for more systems programming languages being used to build high-performance local AI agents.",
           "source_name": "Show HN",
           "lab_prompt": "Initialize a new Rust project structured as a Windows native agent integrating with the model",
+          "media": {
+            "page": "https://github.com/uniteonline/ru-open-skydive",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/uniteonline/ru-open-skydive/HEAD/docs/benchmark-screenshots/03_calc_3pivots_styled_result.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/uniteonline/ru-open-skydive/HEAD/docs/benchmark-screenshots/04_calc_pivot_chart_result.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/uniteonline/ru-open-skydive/HEAD/docs/benchmark-screenshots/11_telegram_group_reply_demo.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/uniteonline/ru-open-skydive/HEAD/docs/benchmark-screenshots/01_waa_leaderboard_comparison.png"
+              }
+            ]
+          },
           "category": "AI Agents",
           "accent": "cyan",
           "impact_score": 75,
@@ -10738,76 +10842,6 @@
           "impact_score": 72,
           "source_url": "https://news.ycombinator.com/item?id=51023536",
           "published_at": "2026-12-23T14:29:12Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-23T13:48:26Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "builder shows unbeatable air hockey robot in video",
-          "what_happened": "a developer shared a video of an air hockey robot built over eight months that defeats professional players.",
-          "why_it_matters": "watch how physical automation projects integrate real-time perception and fast actuation loops.",
-          "source_name": "Show HN",
-          "lab_prompt": "build a control loop that predicts fast moving puck trajectories using camera inputs to",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 72,
-          "source_url": "https://news.ycombinator.com/item?id=51015503",
-          "published_at": "2026-12-22T23:13:56Z"
-        },
-        {
-          "rank": 2,
-          "headline": "tufazip: Learning to Compress a Billion Bytes of Wikipedia",
-          "what_happened": "Comments.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "As teams respond to tufazip: Learning to Compress a Billion Bytes of Wikipedia, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://tufalabs.ai/research/tufazip/",
-          "published_at": "2026-12-22T22:25:31Z"
-        },
-        {
-          "rank": 3,
-          "headline": "loopi introduces ai automation tools for computers",
-          "what_happened": "a show hn post presented loopi, a tool providing dictation, app generation, enhanced search, and window management.",
-          "why_it_matters": "test whether voice-driven workspace automations reduce repetitive daily computer tasks.",
-          "source_name": "Show HN",
-          "lab_prompt": "parse voice dictation input into structured operating system commands and execute them by",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 68,
-          "source_url": "https://news.ycombinator.com/item?id=51015784",
-          "published_at": "2026-12-22T23:34:54Z"
-        },
-        {
-          "rank": 4,
-          "headline": "developer releases local first ai coding ide",
-          "what_happened": "an open source desktop integrated development environment launched to run, test, and debug ai generated code across 45 languages.",
-          "why_it_matters": "watch how local-first tooling without cloud telemetry changes private code execution and debugging workflows.",
-          "source_name": "Show HN",
-          "lab_prompt": "set up a local model execution environment inside an offline development workspace to",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 75,
-          "source_url": "https://news.ycombinator.com/item?id=51019822",
-          "published_at": "2026-12-23T07:51:23Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Proofs and Prompts",
-          "what_happened": "Comments.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "As teams respond to proofs and Prompts, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://proofsandprompts.com/",
-          "published_at": "2026-12-22T16:44:21Z"
         }
       ]
     }

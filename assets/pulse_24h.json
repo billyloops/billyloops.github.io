@@ -1,39 +1,12 @@
 {
-  "updated_at": "2026-12-30T04:44:52Z",
-  "last_checked_at": "2026-12-30T04:44:52Z",
-  "next_scan_at": "2026-12-30T05:00:00Z",
+  "updated_at": "2026-12-30T05:43:01Z",
+  "last_checked_at": "2026-12-30T05:43:01Z",
+  "next_scan_at": "2026-12-30T06:00:00Z",
   "distinct_domains": 1,
-  "edition_theme": "Today's open-source releases introduce new AI agents, terminals, and design tools.",
+  "edition_theme": "Open source developers share new AI agents, terminals, and hardware tools to streamline local workflows.",
   "stories": [
     {
       "rank": 1,
-      "headline": "Connect AI agents to read and edit Figma designs",
-      "what_happened": "A developer shared OpenFigma MCP, a project designed to let any AI agent read and edit Figma designs directly.",
-      "why_it_matters": "Watch for smoother design-to-code workflows as agents gain direct access to visual design files.",
-      "category": "AI Tools",
-      "impact_score": 72,
-      "lab_prompt": "Write a function using the model protocol that enables an external assistant to read and edit",
-      "accent": "emerald",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51112264",
-      "published_at": "2026-12-30T00:04:17Z",
-      "age_hours": 4.6763,
-      "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "A developer shared OpenFigma MCP, a project designed to let any AI agent read and edit Figma designs directly.",
-        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
-      },
-      "depth_notes": {
-        "curious": "Watch for smoother design-to-code workflows as agents gain direct access to visual design files.",
-        "power": "Watch for smoother design-to-code workflows as agents gain direct access to visual design files. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "A developer shared OpenFigma MCP, a project designed to let any AI agent read and edit Figma designs directly. [Builder Project] Test prompt: Write a function using the model protocol that enables an external assistant to read and edit."
-      },
-      "cover_image": "assets/pulse-thumbs/78177fbee060-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
-      "rank": 2,
       "headline": "Operate open-source finance terminals using natural language",
       "what_happened": "The creator of Fincept updated their open-source finance terminal, noting that frontier models now enable full natural language and voice operation.",
       "why_it_matters": "Watch for complex software interfaces transitioning from manual menus to conversational and voice-driven agent control.",
@@ -41,11 +14,11 @@
       "impact_score": 80,
       "lab_prompt": "Translate a natural language request into a sequence of terminal commands for portfolio management and",
       "accent": "emerald",
-      "status": "new",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51114328",
       "published_at": "2026-12-30T04:22:46Z",
-      "age_hours": 0.3683,
+      "age_hours": 1.3375,
       "zero_hype": {
         "evidence_tag": "Builder Project",
         "shipped": "The creator of Fincept updated their open-source finance terminal, noting that frontier models now enable full natural language and voice operation.",
@@ -77,6 +50,33 @@
       "cover_kind": "editorial"
     },
     {
+      "rank": 2,
+      "headline": "OpenFigma MCP lets AI agents read and edit designs",
+      "what_happened": "A developer published OpenFigma MCP, a project designed to let any artificial intelligence agent read and edit user Figma designs.",
+      "why_it_matters": "Design workflows may shift as external agents gain direct programmatic access to visual layouts.",
+      "category": "AI Tools",
+      "impact_score": 68,
+      "lab_prompt": "Create an agent instruction set that uses the Model Context Protocol to modify layers in",
+      "accent": "emerald",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51112264",
+      "published_at": "2026-12-30T00:04:17Z",
+      "age_hours": 5.6455,
+      "zero_hype": {
+        "evidence_tag": "Builder Project",
+        "shipped": "A developer published OpenFigma MCP, a project designed to let any artificial intelligence agent read and edit user Figma designs.",
+        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+      },
+      "depth_notes": {
+        "curious": "Design workflows may shift as external agents gain direct programmatic access to visual layouts.",
+        "power": "Design workflows may shift as external agents gain direct programmatic access to visual layouts. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "A developer published OpenFigma MCP, a project designed to let any artificial intelligence agent read and edit user Figma designs. [Builder Project] Test prompt: Create an agent instruction set that uses the Model Context Protocol to modify layers in."
+      },
+      "cover_image": "assets/pulse-thumbs/78177fbee060-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
       "rank": 3,
       "headline": "Build native Windows AI agents using Rust",
       "what_happened": "Ru-skydive launched as a native Rust Windows AI agent and model context protocol server, scoring 84.5% on WAA.",
@@ -89,7 +89,7 @@
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51113290",
       "published_at": "2026-12-30T02:05:40Z",
-      "age_hours": 2.6533,
+      "age_hours": 3.6225,
       "zero_hype": {
         "evidence_tag": "Builder Project",
         "shipped": "Ru-skydive launched as a native Rust Windows AI agent and model context protocol server, scoring 84.5% on WAA.",
@@ -122,120 +122,139 @@
     },
     {
       "rank": 4,
-      "headline": "Block runaway AI agent loops with a firewall",
-      "what_happened": "A developer published AegisAgent, an open-source firewall built to stop runaway AI agent loops in under five milliseconds.",
-      "why_it_matters": "Watch for dedicated security layers becoming standard practice to monitor and halt autonomous agent behavior.",
-      "category": "AI Agents",
-      "impact_score": 78,
-      "lab_prompt": "Write a lightweight middleware interceptor that inspects agent output streams and interrupts execution if",
-      "accent": "cyan",
-      "status": "holding",
+      "headline": "GPU Pipeline shares local inference scheduler for Apple Silicon",
+      "what_happened": "A developer introduced GPU Pipeline, which functions as a shared local artificial intelligence inference scheduler built for Apple Silicon hardware.",
+      "why_it_matters": "Watch how local resource management handles concurrent model requests on unified memory hardware.",
+      "category": "AI Tools",
+      "impact_score": 65,
+      "lab_prompt": "Configure a local inference scheduler that manages concurrent model requests across unified memory on",
+      "accent": "emerald",
+      "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51109812",
-      "published_at": "2026-12-29T20:54:42Z",
-      "age_hours": 7.8361,
+      "source_url": "https://news.ycombinator.com/item?id=51114539",
+      "published_at": "2026-12-30T04:51:47Z",
+      "age_hours": 0.8538,
       "zero_hype": {
         "evidence_tag": "Builder Project",
-        "shipped": "A developer published AegisAgent, an open-source firewall built to stop runaway AI agent loops in under five milliseconds.",
-        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
+        "shipped": "A developer introduced GPU Pipeline, which functions as a shared local artificial intelligence inference scheduler built for Apple Silicon hardware.",
+        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "depth_notes": {
-        "curious": "Watch for dedicated security layers becoming standard practice to monitor and halt autonomous agent behavior.",
-        "power": "Watch for dedicated security layers becoming standard practice to monitor and halt autonomous agent behavior. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
-        "builder": "A developer published AegisAgent, an open-source firewall built to stop runaway AI agent loops in under five milliseconds. [Builder Project] Test prompt: Write a lightweight middleware interceptor that inspects agent output streams and interrupts execution if."
+        "curious": "Watch how local resource management handles concurrent model requests on unified memory hardware.",
+        "power": "Watch how local resource management handles concurrent model requests on unified memory hardware. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "A developer introduced GPU Pipeline, which functions as a shared local artificial intelligence inference scheduler built for Apple Silicon hardware. [Builder Project] Test prompt: Configure a local inference scheduler that manages concurrent model requests across unified memory on."
       },
-      "cover_image": "assets/pulse-thumbs/c1621a2f82c7-ai.webp",
+      "media": {
+        "page": "https://github.com/allengeer/gpupipeline",
+        "slides": [
+          {
+            "url": "https://raw.githubusercontent.com/allengeer/gpupipeline/HEAD/docs/benchmarks/robot-race.png"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/allengeer/gpupipeline/HEAD/docs/benchmarks/queue-banner.png"
+          }
+        ]
+      },
+      "cover_image": "assets/pulse-thumbs/ca57103b272a-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 5,
-      "headline": "Translate ePub books while preserving original layouts",
-      "what_happened": "An AI ePub translator called Kalamus was shared on Hacker News to help users translate digital books without losing formatting.",
-      "why_it_matters": "Watch for document translation tools that maintain complex styling instead of outputting plain text.",
-      "category": "AI Tools",
-      "impact_score": 68,
-      "lab_prompt": "Parse an ePub file and translate the text content while keeping all structural formatting tags",
-      "accent": "emerald",
+      "headline": "SpreadRadar scanner detects and executes live market spread",
+      "what_happened": "A creator shared SpreadRadar, a market scanner project that reportedly found a real financial spread and traded it automatically.",
+      "why_it_matters": "Examine how automated scanners handle risk management when executing live trades directly from detected patterns.",
+      "category": "AI Agents",
+      "impact_score": 72,
+      "lab_prompt": "Design a trading scanner algorithm that identifies market spreads and triggers automated execution orders for",
+      "accent": "cyan",
       "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51111485",
-      "published_at": "2026-12-29T22:55:54Z",
-      "age_hours": 5.8161,
+      "source_url": "https://news.ycombinator.com/item?id=51111058",
+      "published_at": "2026-12-29T22:20:16Z",
+      "age_hours": 7.3791,
       "zero_hype": {
         "evidence_tag": "Builder Project",
-        "shipped": "An AI ePub translator called Kalamus was shared on Hacker News to help users translate digital books without losing formatting.",
-        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+        "shipped": "A creator shared SpreadRadar, a market scanner project that reportedly found a real financial spread and traded it automatically.",
+        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
       },
       "depth_notes": {
-        "curious": "Watch for document translation tools that maintain complex styling instead of outputting plain text.",
-        "power": "Watch for document translation tools that maintain complex styling instead of outputting plain text. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "An AI ePub translator called Kalamus was shared on Hacker News to help users translate digital books without losing formatting. [Builder Project] Test prompt: Parse an ePub file and translate the text content while keeping all structural formatting tags."
+        "curious": "Examine how automated scanners handle risk management when executing live trades directly from detected patterns.",
+        "power": "Examine how automated scanners handle risk management when executing live trades directly from detected patterns. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
+        "builder": "A creator shared SpreadRadar, a market scanner project that reportedly found a real financial spread and traded it automatically. [Builder Project] Test prompt: Design a trading scanner algorithm that identifies market spreads and triggers automated execution orders for."
       },
-      "cover_image": "assets/pulse-thumbs/ecfab6df421d-ai.webp",
+      "media": {
+        "page": "https://github.com/ai-studio-labs/spreadradar",
+        "slides": [
+          {
+            "url": "https://raw.githubusercontent.com/ai-studio-labs/spreadradar/HEAD/assets/receipts-preview.png"
+          }
+        ]
+      },
+      "cover_image": "assets/pulse-thumbs/3670f67e818e-ai.webp",
       "cover_kind": "editorial"
     }
   ],
   "buzz_stories": [
     {
       "rank": 1,
-      "headline": "Operate open-source finance terminals using natural language",
-      "what_happened": "The creator of Fincept updated their open-source finance terminal, noting that frontier models now enable full natural language and voice operation.",
-      "why_it_matters": "Watch for complex software interfaces transitioning from manual menus to conversational and voice-driven agent control.",
-      "category": "AI Tools",
-      "impact_score": 80,
-      "lab_prompt": "Translate a natural language request into a sequence of terminal commands for portfolio management and",
-      "accent": "emerald",
-      "status": "new",
+      "category": "AI Agents",
+      "headline": "Fincept – open-source finance terminal operated by AI agents",
+      "what_happened": "Fincept Terminal is not a new project.",
+      "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
+      "impact_score": 79,
+      "lab_prompt": "When an AI agent works on Fincept – open-source finance terminal operated by AI agents, it still needs",
+      "accent": "cyan",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51114328",
       "published_at": "2026-12-30T04:22:46Z",
-      "age_hours": 0.3683,
+      "age_hours": 1.3375,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Builder Project",
-        "excitement_angle": "Why builders are talking: Operate open-source finance terminals using natural language points toward faster ai tools workflows if real-world tests hold up.",
-        "reality_check": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+        "excitement_angle": "Why builders are talking: Fincept – open-source finance terminal operated by AI agents points toward faster ai agents workflows if real-world tests hold up.",
+        "reality_check": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
       },
       "zero_hype": {
         "evidence_tag": "Builder Project",
-        "shipped": "The creator of Fincept updated their open-source finance terminal, noting that frontier models now enable full natural language and voice operation.",
-        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+        "shipped": "Fincept Terminal is not a new project.",
+        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
       },
       "depth_notes": {
-        "curious": "Watch for complex software interfaces transitioning from manual menus to conversational and voice-driven agent control.",
-        "power": "Watch for complex software interfaces transitioning from manual menus to conversational and voice-driven agent control. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "The creator of Fincept updated their open-source finance terminal, noting that frontier models now enable full natural language and voice operation. [Builder Project] Test prompt: Translate a natural language request into a sequence of terminal commands for portfolio management and."
+        "curious": "I'd check the license and memory needs to see where I can actually run it.",
+        "power": "I'd check the license and memory needs to see where I can actually run it. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
+        "builder": "Fincept Terminal is not a new project. [Builder Project] Test prompt: When an AI agent works on Fincept – open-source finance terminal operated by AI agents, it still needs."
       }
     },
     {
       "rank": 2,
-      "headline": "Connect AI agents to read and edit Figma designs",
-      "what_happened": "A developer shared OpenFigma MCP, a project designed to let any AI agent read and edit Figma designs directly.",
-      "why_it_matters": "Watch for smoother design-to-code workflows as agents gain direct access to visual design files.",
+      "headline": "OpenFigma MCP lets AI agents read and edit designs",
+      "what_happened": "A developer published OpenFigma MCP, a project designed to let any artificial intelligence agent read and edit user Figma designs.",
+      "why_it_matters": "Design workflows may shift as external agents gain direct programmatic access to visual layouts.",
       "category": "AI Tools",
       "impact_score": 79,
-      "lab_prompt": "Write a function using the model protocol that enables an external assistant to read and edit",
+      "lab_prompt": "Create an agent instruction set that uses the Model Context Protocol to modify layers in",
       "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51112264",
       "published_at": "2026-12-30T00:04:17Z",
-      "age_hours": 4.6763,
+      "age_hours": 5.6455,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Builder Project",
-        "excitement_angle": "Why builders are talking: Connect AI agents to read and edit Figma designs points toward faster ai tools workflows if real-world tests hold up.",
+        "excitement_angle": "Why builders are talking: OpenFigma MCP lets AI agents read and edit designs points toward faster ai tools workflows if real-world tests hold up.",
         "reality_check": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "zero_hype": {
         "evidence_tag": "Builder Project",
-        "shipped": "A developer shared OpenFigma MCP, a project designed to let any AI agent read and edit Figma designs directly.",
+        "shipped": "A developer published OpenFigma MCP, a project designed to let any artificial intelligence agent read and edit user Figma designs.",
         "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "depth_notes": {
-        "curious": "Watch for smoother design-to-code workflows as agents gain direct access to visual design files.",
-        "power": "Watch for smoother design-to-code workflows as agents gain direct access to visual design files. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "A developer shared OpenFigma MCP, a project designed to let any AI agent read and edit Figma designs directly. [Builder Project] Test prompt: Write a function using the model protocol that enables an external assistant to read and edit."
+        "curious": "Design workflows may shift as external agents gain direct programmatic access to visual layouts.",
+        "power": "Design workflows may shift as external agents gain direct programmatic access to visual layouts. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "A developer published OpenFigma MCP, a project designed to let any artificial intelligence agent read and edit user Figma designs. [Builder Project] Test prompt: Create an agent instruction set that uses the Model Context Protocol to modify layers in."
       }
     },
     {
@@ -251,7 +270,7 @@
       "source_name": "Lobsters AI",
       "source_url": "https://media.ccc.de/v/40c3-3594-small-quirky-needy-building-language-models-from-scratch",
       "published_at": "2026-12-29T18:32:36Z",
-      "age_hours": 10.2044,
+      "age_hours": 11.1736,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Community Buzz",
@@ -271,68 +290,68 @@
     },
     {
       "rank": 4,
-      "headline": "Build native Windows AI agents using Rust",
-      "what_happened": "Ru-skydive launched as a native Rust Windows AI agent and model context protocol server, scoring 84.5% on WAA.",
-      "why_it_matters": "Watch for more systems programming languages being used to build high-performance local AI agents.",
       "category": "AI Agents",
+      "headline": "Ru-skydive – Native Rust Windows AI agent (84.5% WAA) and MCP server",
+      "what_happened": "Reported by Show HN: Ru-skydive – Native Rust Windows AI agent (84.5% WAA) and MCP server.",
+      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
       "impact_score": 78,
-      "lab_prompt": "Initialize a new Rust project structured as a Windows native agent integrating with the model",
+      "lab_prompt": "When an AI agent works on Ru-skydive – Native Rust Windows AI agent (84.5% WAA) and MCP server, it still needs",
       "accent": "cyan",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51113290",
       "published_at": "2026-12-30T02:05:40Z",
-      "age_hours": 2.6533,
+      "age_hours": 3.6225,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Builder Project",
-        "excitement_angle": "Why builders are talking: Build native Windows AI agents using Rust points toward faster ai agents workflows if real-world tests hold up.",
+        "excitement_angle": "Why builders are talking: Ru-skydive – Native Rust Windows AI agent (84.5% WAA) and MCP server points toward faster ai agents workflows if real-world tests hold up.",
         "reality_check": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
       },
       "zero_hype": {
         "evidence_tag": "Builder Project",
-        "shipped": "Ru-skydive launched as a native Rust Windows AI agent and model context protocol server, scoring 84.5% on WAA.",
+        "shipped": "Reported by Show HN: Ru-skydive – Native Rust Windows AI agent (84.5% WAA) and MCP server.",
         "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
       },
       "depth_notes": {
-        "curious": "Watch for more systems programming languages being used to build high-performance local AI agents.",
-        "power": "Watch for more systems programming languages being used to build high-performance local AI agents. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
-        "builder": "Ru-skydive launched as a native Rust Windows AI agent and model context protocol server, scoring 84.5% on WAA. [Builder Project] Test prompt: Initialize a new Rust project structured as a Windows native agent integrating with the model."
+        "curious": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+        "power": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
+        "builder": "Reported by Show HN: Ru-skydive – Native Rust Windows AI agent (84.5% WAA) and MCP server. [Builder Project] Test prompt: When an AI agent works on Ru-skydive – Native Rust Windows AI agent (84.5% WAA) and MCP server, it still needs."
       }
     },
     {
       "rank": 5,
+      "headline": "GPU Pipeline shares local inference scheduler for Apple Silicon",
+      "what_happened": "A developer introduced GPU Pipeline, which functions as a shared local artificial intelligence inference scheduler built for Apple Silicon hardware.",
+      "why_it_matters": "Watch how local resource management handles concurrent model requests on unified memory hardware.",
       "category": "AI Tools",
-      "headline": "Inzuapp – AI assistant for restaurant pricing and profitability",
-      "what_happened": "Hi HN: I'm Israel Cauich, I've been working with AI since 2015 and have founded 2 startups.",
-      "why_it_matters": "I'd compare the cost on the same task to see whose monthly bill actually changes.",
-      "impact_score": 77,
-      "lab_prompt": "To put an AI tool to work on Inzuapp – AI assistant for restaurant pricing and profitability, a developer checks",
+      "impact_score": 75,
+      "lab_prompt": "Configure a local inference scheduler that manages concurrent model requests across unified memory on",
       "accent": "emerald",
       "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51110139",
-      "published_at": "2026-12-29T21:16:45Z",
-      "age_hours": 7.4686,
+      "source_url": "https://news.ycombinator.com/item?id=51114539",
+      "published_at": "2026-12-30T04:51:47Z",
+      "age_hours": 0.8538,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Builder Project",
-        "excitement_angle": "Why builders are talking: Inzuapp – AI assistant for restaurant pricing and profitability points toward faster ai tools workflows if real-world tests hold up.",
+        "excitement_angle": "Why builders are talking: GPU Pipeline shares local inference scheduler for Apple Silicon points toward faster ai tools workflows if real-world tests hold up.",
         "reality_check": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "zero_hype": {
         "evidence_tag": "Builder Project",
-        "shipped": "Hi HN: I'm Israel Cauich, I've been working with AI since 2015 and have founded 2 startups.",
+        "shipped": "A developer introduced GPU Pipeline, which functions as a shared local artificial intelligence inference scheduler built for Apple Silicon hardware.",
         "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "depth_notes": {
-        "curious": "I'd compare the cost on the same task to see whose monthly bill actually changes.",
-        "power": "I'd compare the cost on the same task to see whose monthly bill actually changes. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "Hi HN: I'm Israel Cauich, I've been working with AI since 2015 and have founded 2 startups. [Builder Project] Test prompt: To put an AI tool to work on Inzuapp – AI assistant for restaurant pricing and profitability, a developer checks."
+        "curious": "Watch how local resource management handles concurrent model requests on unified memory hardware.",
+        "power": "Watch how local resource management handles concurrent model requests on unified memory hardware. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "A developer introduced GPU Pipeline, which functions as a shared local artificial intelligence inference scheduler built for Apple Silicon hardware. [Builder Project] Test prompt: Configure a local inference scheduler that manages concurrent model requests across unified memory on."
       }
     }
   ],
   "meta": {
-    "source_hash": "4cb1d74578c97c20c14373ae6e70828ca0285e3859ec65819fbe3b82dabbe6f0"
+    "source_hash": "885eea9596d5c469597ba5c75f257e3ca970fe5d171d664cce861a99995b1e56"
   }
 }
