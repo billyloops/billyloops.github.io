@@ -18,8 +18,8 @@
   <link rel="stylesheet" href="/assets/base.css?v=ux1">
   <link rel="stylesheet" href="/assets/everyday-loop.css?v=kaia1">
   <link rel="stylesheet" href="/assets/learn.css?v=kaia1">
-  <link rel="stylesheet" href="/assets/podcast.css?v=r2v1">
-  <script type="module" src="/assets/podcast-player.js?v=r2v1"></script>
+  <link rel="stylesheet" href="/assets/podcast.css?v=vid1">
+  <script type="module" src="/assets/podcast-player.js?v=vid1"></script>
   <script type="module" src="/assets/page-view.js?v=1"></script>
 </head>
 <body class="learn el-rebrand pod-page">
@@ -104,6 +104,30 @@
           <span id="podTotalTime">0:00</span>
         </div>
       </div>
+    </section>
+
+    <!-- HYBRID STUDIO VIDEO EDITION (16:9 FULL + 9:16 SHORTS DOWNLOAD) -->
+    <section class="panel" id="podVideoSection" aria-labelledby="podVideoHeading" hidden>
+      <div class="pod-section-head">
+        <div>
+          <h2 id="podVideoHeading" style="margin:0">Watch Studio Video Edition</h2>
+          <p class="pod-section-note" style="margin:4px 0 0">Billy &amp; Kaia studio broadcast with fresh daily chapter slides &amp; live audio waveforms.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <a id="podVideoDownloadBtn" class="el-btn" href="#" download hidden style="font-size:0.82rem;padding:6px 10px">⬇ 16:9 MP4 (YouTube)</a>
+          <a id="podShortsDownloadBtn" class="el-btn el-btn-cyan" href="#" download hidden style="font-size:0.82rem;padding:6px 10px">📱 9:16 Shorts Clip</a>
+        </div>
+      </div>
+      <video
+        id="podVideoPlayer"
+        controls
+        loading="lazy"
+        preload="none"
+        width="1280"
+        height="720"
+        poster="/assets/podcast-cover.jpg?v=2"
+        style="width:100%;height:auto;border-radius:14px;background:#060c1a;border:1px solid rgba(34,211,238,0.28)"
+      ></video>
     </section>
 
     <!-- KAIA VOICE AUDITION STUDIO (6 SIDE-BY-SIDE SAMPLES) -->

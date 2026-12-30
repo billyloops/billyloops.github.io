@@ -120,6 +120,27 @@ export async function initPodcastPlayer() {
 
     if (by('pilotNotice')) by('pilotNotice').hidden = mp3Ready;
     if (by('podcastStatusBadge')) by('podcastStatusBadge').textContent = mp3Ready ? 'Ready' : 'Script Preview';
+
+    const vidSec = by('podVideoSection');
+    const vidEl = by('podVideoPlayer');
+    const vidDl = by('podVideoDownloadBtn');
+    const shortsDl = by('podShortsDownloadBtn');
+    const safeVid = safeHttps(episode.video_url);
+    const safeShorts = safeHttps(episode.shorts_video_url);
+    if (vidSec && vidEl) {
+      if (safeVid) {
+        const ver = episode.video_updated_at ? `?v=${encodeURIComponent(episode.video_updated_at)}` : '';
+        vidEl.src = safeVid + ver;
+        if (vidDl) { vidDl.href = safeVid; vidDl.hidden = false; }
+        if (shortsDl) {
+          if (safeShorts) { shortsDl.href = safeShorts; shortsDl.hidden = false; }
+          else shortsDl.hidden = true;
+        }
+        vidSec.hidden = false;
+      } else {
+        vidSec.hidden = true;
+      }
+    }
   }
 
   hydrateEpisodeMeta();
