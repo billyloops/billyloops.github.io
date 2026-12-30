@@ -1,12 +1,56 @@
 {
-  "updated_at": "2026-12-30T09:40:07Z",
-  "last_checked_at": "2026-12-30T09:40:07Z",
-  "next_scan_at": "2026-12-30T10:00:00Z",
+  "updated_at": "2026-12-30T10:36:50Z",
+  "last_checked_at": "2026-12-30T10:36:50Z",
+  "next_scan_at": "2026-12-30T11:00:00Z",
   "distinct_domains": 1,
-  "edition_theme": "today's open-source releases highlight new agentic tools for finance, hardware scheduling, and design workflows.",
+  "edition_theme": "Developers share new open-source AI agents, terminals, and local scheduling tools for builders.",
   "stories": [
     {
       "rank": 1,
+      "headline": "build windows ai agents with native rust",
+      "what_happened": "A developer shared a native Rust Windows AI agent and Model Context Protocol server that scored an 84.5% on a benchmark. The project offers a local approach for Windows automation.",
+      "why_it_matters": "Watch for how native memory-safe languages improve local agent performance on desktop systems.",
+      "category": "AI Agents",
+      "impact_score": 72,
+      "lab_prompt": "To build a windows desktop assistant in rust that connects to local context protocols, start by",
+      "accent": "cyan",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51113290",
+      "published_at": "2026-12-30T02:05:40Z",
+      "age_hours": 8.5194,
+      "zero_hype": {
+        "evidence_tag": "Builder Project",
+        "shipped": "A developer shared a native Rust Windows AI agent and Model Context Protocol server that scored an 84.5% on a benchmark. The project offers a local approach for Windows automation.",
+        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
+      },
+      "depth_notes": {
+        "curious": "Watch for how native memory-safe languages improve local agent performance on desktop systems.",
+        "power": "Watch for how native memory-safe languages improve local agent performance on desktop systems. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
+        "builder": "A developer shared a native Rust Windows AI agent and Model Context Protocol server that scored an 84.5% on a benchmark. The project offers a local approach for Windows automation. [Builder Project] Test prompt: To build a windows desktop assistant in rust that connects to local context protocols, start by."
+      },
+      "media": {
+        "page": "https://github.com/uniteonline/ru-open-skydive",
+        "slides": [
+          {
+            "url": "https://raw.githubusercontent.com/uniteonline/ru-open-skydive/HEAD/docs/benchmark-screenshots/03_calc_3pivots_styled_result.png"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/uniteonline/ru-open-skydive/HEAD/docs/benchmark-screenshots/04_calc_pivot_chart_result.png"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/uniteonline/ru-open-skydive/HEAD/docs/benchmark-screenshots/11_telegram_group_reply_demo.png"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/uniteonline/ru-open-skydive/HEAD/docs/benchmark-screenshots/01_waa_leaderboard_comparison.png"
+          }
+        ]
+      },
+      "cover_image": "assets/pulse-thumbs/e4a4f5223677-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 2,
       "headline": "Operate an open source finance terminal with agents",
       "what_happened": "The creator of Fincept Terminal shared that the open-source project now features full natural language and voice agent control.",
       "why_it_matters": "Finance workflows can now rely on voice-operated agents thanks to improved frontier model capabilities.",
@@ -18,7 +62,7 @@
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51114328",
       "published_at": "2026-12-30T04:22:46Z",
-      "age_hours": 5.2891,
+      "age_hours": 6.2344,
       "zero_hype": {
         "evidence_tag": "Builder Project",
         "shipped": "The creator of Fincept Terminal shared that the open-source project now features full natural language and voice agent control.",
@@ -50,7 +94,7 @@
       "cover_kind": "editorial"
     },
     {
-      "rank": 2,
+      "rank": 3,
       "headline": "Schedule local AI inference across Apple Silicon hardware",
       "what_happened": "A developer published GPU Pipeline, which provides a shared local AI inference scheduler specifically built for Apple Silicon chips.",
       "why_it_matters": "Local hardware schedulers improve how multiple models share Apple Silicon resources.",
@@ -62,7 +106,7 @@
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51114539",
       "published_at": "2026-12-30T04:51:47Z",
-      "age_hours": 4.8055,
+      "age_hours": 5.7508,
       "zero_hype": {
         "evidence_tag": "Builder Project",
         "shipped": "A developer published GPU Pipeline, which provides a shared local AI inference scheduler specifically built for Apple Silicon chips.",
@@ -88,78 +132,7 @@
       "cover_kind": "editorial"
     },
     {
-      "rank": 3,
-      "headline": "Connect AI agents to edit Figma designs directly",
-      "what_happened": "A contributor released OpenFigma MCP, a project designed to let any AI agent read and edit user designs inside Figma.",
-      "why_it_matters": "Model context protocol servers enable agents to manipulate design files without manual exporting.",
-      "category": "AI Tools",
-      "impact_score": 78,
-      "lab_prompt": "Write a context protocol tool that allows an AI assistant to read and edit",
-      "accent": "emerald",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51112264",
-      "published_at": "2026-12-30T00:04:17Z",
-      "age_hours": 9.5972,
-      "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "A contributor released OpenFigma MCP, a project designed to let any AI agent read and edit user designs inside Figma.",
-        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
-      },
-      "depth_notes": {
-        "curious": "Model context protocol servers enable agents to manipulate design files without manual exporting.",
-        "power": "Model context protocol servers enable agents to manipulate design files without manual exporting. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "A contributor released OpenFigma MCP, a project designed to let any AI agent read and edit user designs inside Figma. [Builder Project] Test prompt: Write a context protocol tool that allows an AI assistant to read and edit."
-      },
-      "cover_image": "assets/pulse-thumbs/78177fbee060-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
       "rank": 4,
-      "headline": "Run native Rust Windows AI agents with high accuracy",
-      "what_happened": "A developer published Ru-skydive, a native Rust Windows AI agent and model context protocol server boasting an 84.5 percent Windows Agent Arena score.",
-      "why_it_matters": "Rust implementations provide efficient, native execution for desktop operating system agents.",
-      "category": "AI Agents",
-      "impact_score": 74,
-      "lab_prompt": "Build a native Windows automation agent in Rust that achieves high task completion",
-      "accent": "cyan",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51113290",
-      "published_at": "2026-12-30T02:05:40Z",
-      "age_hours": 7.5741,
-      "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "A developer published Ru-skydive, a native Rust Windows AI agent and model context protocol server boasting an 84.5 percent Windows Agent Arena score.",
-        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
-      },
-      "depth_notes": {
-        "curious": "Rust implementations provide efficient, native execution for desktop operating system agents.",
-        "power": "Rust implementations provide efficient, native execution for desktop operating system agents. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
-        "builder": "A developer published Ru-skydive, a native Rust Windows AI agent and model context protocol server boasting an 84.5 percent Windows Agent Arena score. [Builder Project] Test prompt: Build a native Windows automation agent in Rust that achieves high task completion."
-      },
-      "media": {
-        "page": "https://github.com/uniteonline/ru-open-skydive",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/uniteonline/ru-open-skydive/HEAD/docs/benchmark-screenshots/03_calc_3pivots_styled_result.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/uniteonline/ru-open-skydive/HEAD/docs/benchmark-screenshots/04_calc_pivot_chart_result.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/uniteonline/ru-open-skydive/HEAD/docs/benchmark-screenshots/11_telegram_group_reply_demo.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/uniteonline/ru-open-skydive/HEAD/docs/benchmark-screenshots/01_waa_leaderboard_comparison.png"
-          }
-        ]
-      },
-      "cover_image": "assets/pulse-thumbs/e4a4f5223677-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
-      "rank": 5,
       "category": "AI Industry",
       "headline": "Turn normal English into instructions for AI code-writing software",
       "what_happened": "The issue around needing technical terms when talking to coders.",
@@ -167,11 +140,11 @@
       "impact_score": 66,
       "lab_prompt": "As teams respond to Turn normal English into instructions for AI code-writing software, developers watch",
       "accent": "amber",
-      "status": "new",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51114684",
       "published_at": "2026-12-30T05:11:49Z",
-      "age_hours": 4.4716,
+      "age_hours": 5.4169,
       "zero_hype": {
         "evidence_tag": "Builder Project",
         "shipped": "The issue around needing technical terms when talking to coders.",
@@ -192,6 +165,33 @@
       },
       "cover_image": "assets/pulse-thumbs/82fce758be63-ai.webp",
       "cover_kind": "editorial"
+    },
+    {
+      "rank": 5,
+      "category": "AI Agents",
+      "headline": "PulseAgent AX Audit – Free check if AI agents can parse your site",
+      "what_happened": "Reported by Show HN: PulseAgent AX Audit – Free check if AI agents can parse your site.",
+      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+      "impact_score": 66,
+      "lab_prompt": "When an AI agent works on PulseAgent AX Audit – Free check if AI agents can parse your site, it still needs",
+      "accent": "cyan",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51113653",
+      "published_at": "2026-12-30T02:49:59Z",
+      "age_hours": 7.7808,
+      "zero_hype": {
+        "evidence_tag": "Builder Project",
+        "shipped": "Reported by Show HN: PulseAgent AX Audit – Free check if AI agents can parse your site.",
+        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
+      },
+      "depth_notes": {
+        "curious": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+        "power": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
+        "builder": "Reported by Show HN: PulseAgent AX Audit – Free check if AI agents can parse your site. [Builder Project] Test prompt: When an AI agent works on PulseAgent AX Audit – Free check if AI agents can parse your site, it still needs."
+      },
+      "cover_image": "assets/pulse-thumbs/60fe58ec16b9-ai.webp",
+      "cover_kind": "editorial"
     }
   ],
   "buzz_stories": [
@@ -208,7 +208,7 @@
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51114328",
       "published_at": "2026-12-30T04:22:46Z",
-      "age_hours": 5.2891,
+      "age_hours": 6.2344,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Builder Project",
@@ -228,33 +228,33 @@
     },
     {
       "rank": 2,
-      "headline": "Connect AI agents to edit Figma designs directly",
-      "what_happened": "A contributor released OpenFigma MCP, a project designed to let any AI agent read and edit user designs inside Figma.",
-      "why_it_matters": "Model context protocol servers enable agents to manipulate design files without manual exporting.",
-      "category": "AI Tools",
-      "impact_score": 79,
-      "lab_prompt": "Write a context protocol tool that allows an AI assistant to read and edit",
-      "accent": "emerald",
+      "headline": "build windows ai agents with native rust",
+      "what_happened": "A developer shared a native Rust Windows AI agent and Model Context Protocol server that scored an 84.5% on a benchmark. The project offers a local approach for Windows automation.",
+      "why_it_matters": "Watch for how native memory-safe languages improve local agent performance on desktop systems.",
+      "category": "AI Agents",
+      "impact_score": 78,
+      "lab_prompt": "To build a windows desktop assistant in rust that connects to local context protocols, start by",
+      "accent": "cyan",
       "status": "holding",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51112264",
-      "published_at": "2026-12-30T00:04:17Z",
-      "age_hours": 9.5972,
+      "source_url": "https://news.ycombinator.com/item?id=51113290",
+      "published_at": "2026-12-30T02:05:40Z",
+      "age_hours": 8.5194,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Builder Project",
-        "excitement_angle": "Why builders are talking: Connect AI agents to edit Figma designs directly points toward faster ai tools workflows if real-world tests hold up.",
-        "reality_check": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+        "excitement_angle": "Why builders are talking: build windows ai agents with native rust points toward faster ai agents workflows if real-world tests hold up.",
+        "reality_check": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
       },
       "zero_hype": {
         "evidence_tag": "Builder Project",
-        "shipped": "A contributor released OpenFigma MCP, a project designed to let any AI agent read and edit user designs inside Figma.",
-        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+        "shipped": "A developer shared a native Rust Windows AI agent and Model Context Protocol server that scored an 84.5% on a benchmark. The project offers a local approach for Windows automation.",
+        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
       },
       "depth_notes": {
-        "curious": "Model context protocol servers enable agents to manipulate design files without manual exporting.",
-        "power": "Model context protocol servers enable agents to manipulate design files without manual exporting. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "A contributor released OpenFigma MCP, a project designed to let any AI agent read and edit user designs inside Figma. [Builder Project] Test prompt: Write a context protocol tool that allows an AI assistant to read and edit."
+        "curious": "Watch for how native memory-safe languages improve local agent performance on desktop systems.",
+        "power": "Watch for how native memory-safe languages improve local agent performance on desktop systems. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
+        "builder": "A developer shared a native Rust Windows AI agent and Model Context Protocol server that scored an 84.5% on a benchmark. The project offers a local approach for Windows automation. [Builder Project] Test prompt: To build a windows desktop assistant in rust that connects to local context protocols, start by."
       }
     },
     {
@@ -270,7 +270,7 @@
       "source_name": "Lobsters AI",
       "source_url": "https://www.axios.com/2026/12/29/anthropic-backlash-claude-secret-tracking-tool",
       "published_at": "2026-12-30T08:09:29Z",
-      "age_hours": 1.5105,
+      "age_hours": 2.4558,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Community Buzz",
@@ -301,7 +301,7 @@
       "source_name": "Lobsters AI",
       "source_url": "https://media.ccc.de/v/40c3-3594-small-quirky-needy-building-language-models-from-scratch",
       "published_at": "2026-12-29T18:32:36Z",
-      "age_hours": 15.1252,
+      "age_hours": 16.0705,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Community Buzz",
@@ -321,37 +321,37 @@
     },
     {
       "rank": 5,
-      "headline": "Run native Rust Windows AI agents with high accuracy",
-      "what_happened": "A developer published Ru-skydive, a native Rust Windows AI agent and model context protocol server boasting an 84.5 percent Windows Agent Arena score.",
-      "why_it_matters": "Rust implementations provide efficient, native execution for desktop operating system agents.",
-      "category": "AI Agents",
-      "impact_score": 78,
-      "lab_prompt": "Build a native Windows automation agent in Rust that achieves high task completion",
-      "accent": "cyan",
-      "status": "holding",
+      "category": "AI Industry",
+      "headline": "Pawbar, a status bar made of kitty windows",
+      "what_happened": "Reported by Show HN: Pawbar, a status bar made of kitty windows.",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "impact_score": 77,
+      "lab_prompt": "As teams respond to Pawbar, a status bar made of kitty windows, developers watch",
+      "accent": "amber",
+      "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51113290",
-      "published_at": "2026-12-30T02:05:40Z",
-      "age_hours": 7.5741,
+      "source_url": "https://news.ycombinator.com/item?id=51116836",
+      "published_at": "2026-12-30T09:56:11Z",
+      "age_hours": 0.6775,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Builder Project",
-        "excitement_angle": "Why builders are talking: Run native Rust Windows AI agents with high accuracy points toward faster ai agents workflows if real-world tests hold up.",
-        "reality_check": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
+        "excitement_angle": "Why builders are talking: Pawbar, a status bar made of kitty windows points toward faster ai industry workflows if real-world tests hold up.",
+        "reality_check": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
       },
       "zero_hype": {
         "evidence_tag": "Builder Project",
-        "shipped": "A developer published Ru-skydive, a native Rust Windows AI agent and model context protocol server boasting an 84.5 percent Windows Agent Arena score.",
-        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
+        "shipped": "Reported by Show HN: Pawbar, a status bar made of kitty windows.",
+        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
       },
       "depth_notes": {
-        "curious": "Rust implementations provide efficient, native execution for desktop operating system agents.",
-        "power": "Rust implementations provide efficient, native execution for desktop operating system agents. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
-        "builder": "A developer published Ru-skydive, a native Rust Windows AI agent and model context protocol server boasting an 84.5 percent Windows Agent Arena score. [Builder Project] Test prompt: Build a native Windows automation agent in Rust that achieves high task completion."
+        "curious": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+        "power": "I'm watching for what changes for people paying for, building with, or relying on these tools. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
+        "builder": "Reported by Show HN: Pawbar, a status bar made of kitty windows. [Builder Project] Test prompt: As teams respond to Pawbar, a status bar made of kitty windows, developers watch."
       }
     }
   ],
   "meta": {
-    "source_hash": "f5043cf282cecc7a1272a1fee90b7db251a72d6937bdff5b7408b5c285b85d6f"
+    "source_hash": "9401c44e70a55443338095f5a4df8bcf62e400e43e0abbaae97ac3a8b1418441"
   }
 }

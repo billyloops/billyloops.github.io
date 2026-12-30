@@ -1,0 +1,39 @@
+{
+  "game": {
+    "date": "2026-12-30",
+    "bus": false,
+    "rounds": [
+      {
+        "label": "From the briefing",
+        "evidence": "The open-source Fincept Terminal now features full natural language and voice agent control, letting users manage workflows through spoken commands.",
+        "question": "What kind of control was recently added to the Fincept Terminal?",
+        "why": "The summary notes the project features full natural language and voice agent control.",
+        "correct": 1,
+        "choices": [
+          "automatic tax filing and payment",
+          "natural language and voice agent control"
+        ]
+      },
+      {
+        "label": "Fictional situation",
+        "evidence": "Organizing family household bills using a voice assistant.",
+        "question": "You want to organize a messy list of household bills using voice control. What should you do?",
+        "why": "Using voice to sort lists is a great low-stakes way to test natural language tools safely.",
+        "correct": 0,
+        "choices": [
+          "Speak the bills out loud and ask the AI to sort them into clear categories.",
+          "Connect your bank account directly and let the tool pay everything automatically."
+        ]
+      }
+    ],
+    "headline": "Open-source finance terminal adds voice agent control",
+    "summary": "The open-source Fincept Terminal now features full natural language and voice agent control, letting users manage workflows through spoken commands.",
+    "source": "https://news.ycombinator.com/item?id=51114328",
+    "limits": ""
+  },
+  "why": "Voice-operated tools make complex software more accessible for everyday financial tasks.",
+  "activity": "Use a voice note app to speak your messy shopping list out loud, then have an AI assistant categorize and format the items.",
+  "prompt": "Sort these grocery items into clear categories like produce, dairy, and pantry, and estimate a total cost.",
+  "tip": "Always review the final text output for accuracy before confirming any important entries.",
+  "coverage": ""
+}

@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-30T10:36:50Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "build windows ai agents with native rust",
+          "what_happened": "A developer shared a native Rust Windows AI agent and Model Context Protocol server that scored an 84.5% on a benchmark. The project offers a local approach for Windows automation.",
+          "why_it_matters": "Watch for how native memory-safe languages improve local agent performance on desktop systems.",
+          "source_name": "Show HN",
+          "lab_prompt": "To build a windows desktop assistant in rust that connects to local context protocols, start by",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=51113290",
+          "published_at": "2026-12-30T02:05:40Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Operate an open source finance terminal with agents",
+          "what_happened": "The creator of Fincept Terminal shared that the open-source project now features full natural language and voice agent control.",
+          "why_it_matters": "Finance workflows can now rely on voice-operated agents thanks to improved frontier model capabilities.",
+          "source_name": "Show HN",
+          "lab_prompt": "Set up an open-source terminal that responds to natural language commands for",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 85,
+          "source_url": "https://news.ycombinator.com/item?id=51114328",
+          "published_at": "2026-12-30T04:22:46Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Schedule local AI inference across Apple Silicon hardware",
+          "what_happened": "A developer published GPU Pipeline, which provides a shared local AI inference scheduler specifically built for Apple Silicon chips.",
+          "why_it_matters": "Local hardware schedulers improve how multiple models share Apple Silicon resources.",
+          "source_name": "Show HN",
+          "lab_prompt": "Configure a shared local AI inference scheduler to manage memory allocation across",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=51114539",
+          "published_at": "2026-12-30T04:51:47Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Turn normal English into instructions for AI code-writing software",
+          "what_happened": "The issue around needing technical terms when talking to coders.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Show HN",
+          "lab_prompt": "As teams respond to Turn normal English into instructions for AI code-writing software, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 66,
+          "source_url": "https://news.ycombinator.com/item?id=51114684",
+          "published_at": "2026-12-30T05:11:49Z"
+        },
+        {
+          "rank": 5,
+          "headline": "PulseAgent AX Audit – Free check if AI agents can parse your site",
+          "what_happened": "Reported by Show HN: PulseAgent AX Audit – Free check if AI agents can parse your site.",
+          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+          "source_name": "Show HN",
+          "lab_prompt": "When an AI agent works on PulseAgent AX Audit – Free check if AI agents can parse your site, it still needs",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 66,
+          "source_url": "https://news.ycombinator.com/item?id=51113653",
+          "published_at": "2026-12-30T02:49:59Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-30T09:40:07Z",
       "stories": [
         {
@@ -10,6 +80,23 @@
           "why_it_matters": "Finance workflows can now rely on voice-operated agents thanks to improved frontier model capabilities.",
           "source_name": "Show HN",
           "lab_prompt": "Set up an open-source terminal that responds to natural language commands for",
+          "media": {
+            "page": "https://github.com/Fincept-Corporation/FinceptTerminal",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/Dashboard.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/Markets.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/EquityResearch.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/EquityTrading.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 85,
@@ -23,6 +110,17 @@
           "why_it_matters": "Local hardware schedulers improve how multiple models share Apple Silicon resources.",
           "source_name": "Show HN",
           "lab_prompt": "Configure a shared local AI inference scheduler to manage memory allocation across",
+          "media": {
+            "page": "https://github.com/allengeer/gpupipeline",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/allengeer/gpupipeline/HEAD/docs/benchmarks/robot-race.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/allengeer/gpupipeline/HEAD/docs/benchmarks/queue-banner.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 72,
@@ -49,6 +147,23 @@
           "why_it_matters": "Rust implementations provide efficient, native execution for desktop operating system agents.",
           "source_name": "Show HN",
           "lab_prompt": "Build a native Windows automation agent in Rust that achieves high task completion",
+          "media": {
+            "page": "https://github.com/uniteonline/ru-open-skydive",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/uniteonline/ru-open-skydive/HEAD/docs/benchmark-screenshots/03_calc_3pivots_styled_result.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/uniteonline/ru-open-skydive/HEAD/docs/benchmark-screenshots/04_calc_pivot_chart_result.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/uniteonline/ru-open-skydive/HEAD/docs/benchmark-screenshots/11_telegram_group_reply_demo.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/uniteonline/ru-open-skydive/HEAD/docs/benchmark-screenshots/01_waa_leaderboard_comparison.png"
+              }
+            ]
+          },
           "category": "AI Agents",
           "accent": "cyan",
           "impact_score": 74,
@@ -62,6 +177,14 @@
           "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
           "source_name": "Show HN",
           "lab_prompt": "As teams respond to Turn normal English into instructions for AI code-writing software, developers watch",
+          "media": {
+            "page": "https://github.com/OpenComets/velocity-skills",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/OpenComets/velocity-skills/main/assets/banner.png"
+              }
+            ]
+          },
           "category": "AI Industry",
           "accent": "amber",
           "impact_score": 66,
@@ -10875,101 +10998,6 @@
           "impact_score": 67,
           "source_url": "https://news.ycombinator.com/item?id=51027635",
           "published_at": "2026-12-23T19:20:12Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-23T18:32:59Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Anthropic throttles new Claude models to block recursive self-improvement",
-          "what_happened": "According to The Verge, Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6, implementing conservative safeguards to prevent them from helping pretrain new AI models.",
-          "why_it_matters": "Watch whether developers find workarounds when advanced models refuse complex mathematical assistance.",
-          "source_name": "The Verge",
-          "lab_prompt": "explore how model safeguards restrict math problem solving by analyzing",
-          "media": {
-            "page": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
-            "slides": [
-              {
-                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/STKS537_AI_MATH_7.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
-              }
-            ]
-          },
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 85,
-          "source_url": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
-          "published_at": "2026-12-23T15:13:22Z"
-        },
-        {
-          "rank": 2,
-          "headline": "OpenAI releases ChatGPT for financial services using GPT-6.3 Astra",
-          "what_happened": "OpenAI introduced a new ChatGPT version for financial services powered by GPT-6.3 Astra, featuring stronger financial reasoning, screening tools, and expanded data.",
-          "why_it_matters": "Watch how specialized domain models integrate broader search capabilities into institutional workflows.",
-          "source_name": "OpenAI",
-          "lab_prompt": "test financial reasoning capabilities of language models by prompting",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 80,
-          "source_url": "https://openai.com/index/chatgpt-financial-services-updates",
-          "published_at": "2026-12-22T19:00:00Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Show HN: PhantomEnvironments - Training Agents in Fictional Worlds",
-          "what_happened": "Can an agent that learns to search only in fictional worlds answer real questions on the live web?",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on show HN: PhantomEnvironments - Training Agents in Fictional Worlds, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=51025071",
-          "published_at": "2026-12-23T16:16:31Z"
-        },
-        {
-          "rank": 4,
-          "headline": "FuseSpec uses a single model for parallel drafting and verification",
-          "what_happened": "An arXiv paper introduced FuseSpec, a framework that equips a frozen target model with a LoRA adapter to draft next-round tokens in parallel with verification.",
-          "why_it_matters": "Watch if single-model parallel drafting outperforms traditional lightweight auxiliary drafters in production.",
-          "source_name": "arXiv",
-          "lab_prompt": "implement speculative decoding by running draft proposal generation and verification in",
-          "category": "AI Research",
-          "accent": "violet",
-          "impact_score": 75,
-          "source_url": "https://arxiv.org/abs/2612.37709v1",
-          "published_at": "2026-12-22T18:51:19Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Inferrax runs a ninety-five billion parameter mixture of experts model",
-          "what_happened": "A Hacker News project titled Inferrax presented a Rust and Metal 4.1 LLM engine capable of running a 95B MoE model in 23 GiB.",
-          "why_it_matters": "Watch for memory footprint reductions when running massive mixture of experts models locally.",
-          "source_name": "Hacker News",
-          "lab_prompt": "optimize large mixture of experts model memory consumption using rust by",
-          "media": {
-            "page": "https://github.com/erfanzar/inferrex",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/erfanzar/inferrex/HEAD/docs/speedup-light.gif"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/erfanzar/inferrex/HEAD/docs/pipeline-light.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/erfanzar/inferrex/HEAD/docs/memory-light.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/erfanzar/inferrex/HEAD/docs/hud-dark.gif"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 82,
-          "source_url": "https://news.ycombinator.com/item?id=51022963",
-          "published_at": "2026-12-23T13:43:24Z"
         }
       ]
     }
