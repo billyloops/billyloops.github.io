@@ -211,7 +211,7 @@ export function installWorkshop({
     const dx = e.clientX - spin.x;
     if (!swallow && Math.hypot(dx, e.clientY - spin.y) > 7) {
       swallow = true;
-      sound(200, 560, 0.12, 0.026);
+      sound("wheels");
     }
     if (swallow) turnTo(spin.angle + (dx / spin.width) * Math.PI);
   };
@@ -474,7 +474,7 @@ export function installWorkshop({
     profile.sound = !profile.sound;
     save();
     update();
-    sound(550, 690);
+    sound("snap");
   };
   panel.querySelector(".exitDock").onclick = () => panel.close();
   panel.onclose = () => {
@@ -600,7 +600,7 @@ export function installWorkshop({
     turningBack = false;
     clearTimeout(returnTimer);
     wake();
-    sound(318, 622, 0.12, 0.042);
+    sound("lift");
     $("toast").hidden = true;
     if (id === "dock" || !room || reduce) {
       arrive(id);

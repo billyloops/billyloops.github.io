@@ -77,8 +77,7 @@ export function lapDirector({
     if (count !== r.count) {
       r.count = count;
       signal($("raceCaption").firstElementChild, data.lights);
-      if (!poster && !r.still)
-        sound(310 + count * 55, 720 + count * 112, 0.108, 0.04);
+      if (!poster && !r.still) sound("gem", 0.72, 1 + count * 0.08);
     }
     if (caption.textContent !== data.line) caption.textContent = data.line;
     const mode = data.finished
@@ -89,8 +88,8 @@ export function lapDirector({
           ? "return"
           : "lap";
     if (hub.dataset.lap !== mode) {
-      if (mode === "lap") sound(125, 608, 0.53, 0.038);
-      if (mode === "return") sound(582, 137, 0.35, 0.035);
+      if (mode === "lap") sound("boost");
+      if (mode === "return") sound("brake");
       hub.dataset.lap = mode;
     }
     if (data.finished && !r.finished) {

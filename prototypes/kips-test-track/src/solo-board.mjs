@@ -106,7 +106,7 @@ export function soloBoard({
     s.face = "focus";
     s.quip = "";
     display();
-    sound(305, 581, 0.083, 0.035);
+    sound("tick");
     focus();
   }
   function say(text, duration = 1) {
@@ -173,7 +173,7 @@ export function soloBoard({
     );
     const mark = Math.floor(s.action.power / 10);
     if (prevLevel !== mark) {
-      sound(227 + mark * 22, 239 + mark * 26, 0.036, 0.018);
+      sound("tick");
       prevLevel = mark;
     }
   }
@@ -267,7 +267,7 @@ export function soloBoard({
           anticipation * 0.9,
         );
       }
-    } else sound(236, 615, 0.11, 0.046);
+    }
     flight = {
       anticipation,
       landed,
@@ -296,6 +296,7 @@ export function soloBoard({
           ? "Gem hit · Wrong rail"
           : "Gem missed";
     }
+    if (s.clip.hit) sound("gem", 0.78);
     f.landed?.(s.clip);
   }
   function tick(t) {
@@ -316,13 +317,14 @@ export function soloBoard({
         else {
           const last = s.clip.points.length - 1,
             prev = s.elapsed;
+          if (prev === 0) sound("launch");
           s.face = "rush";
           s.elapsed = Math.min(last, s.elapsed + (dt * f.speed) / DT);
           for (const e of s.clip.events) {
             if (e.tick <= prev || e.tick > s.elapsed) continue;
             view.bounce(e);
-            if (e.foul) sound(230, 130, 0.12, 0.04);
-            else sound(460, 910, 0.094, 0.057);
+            if (e.foul) sound("bump");
+            else sound("rail");
           }
           if (s.elapsed >= last) land(f);
         }

@@ -279,7 +279,7 @@ export function installExperiment({
     baseline = control;
     t = control ? initial() : board(index);
     old = trace(pick(), { ...t, gate: 0 });
-    sound(410, 720, 0.09, 0.035);
+    sound("tick");
     panel(
       "predict",
       "Lumi · Your prediction",
@@ -395,7 +395,7 @@ export function installExperiment({
       trace(aim, t).why === "bump"
         ? "The bumper blocks this route. Move it or try the other rail."
         : "Follow the gold line. Launch when you’re ready.";
-    sound(380, 680, 0.08, 0.03);
+    sound("snap");
   }
   function launch() {
     const shot = { ...aim, y: t.y };
@@ -472,7 +472,7 @@ export function installExperiment({
   function keep(i) {
     previous = mem.map((s) => ({ ...s }));
     mem[i] = attempt;
-    sound(530, 930, 0.13, 0.045);
+    sound("power");
     ready();
   }
   function undo() {
@@ -650,7 +650,7 @@ export function installExperiment({
     if (!spend(v)) return;
     save();
     nav();
-    sound(350, 890, 0.18, 0.055);
+    sound("gem");
     if (v.built < 3) start(v.built);
     else {
       v.free = { y: 280, gate: 135, rail: 1 };
@@ -755,7 +755,7 @@ export function installExperiment({
     const begin = performance.now(),
       duration = reduce ? 155 : dist * 1.16;
     let last = 0;
-    sound(220, 460, 0.1, 0.04);
+    sound("launch");
     function tick(now) {
       if (ticket !== version) return;
       const u = clamp((now - begin) / duration, 0, 1);
@@ -764,7 +764,7 @@ export function installExperiment({
       while (j < lens.length - 1 && d > lens[j]) d -= lens[j++];
       if (j > last) {
         last = j;
-        sound(510, 860, 0.08, 0.043);
+        sound("rail");
       }
       const [a, b] = pts[j],
         [x, y] = pts[j + 1],
@@ -780,7 +780,7 @@ export function installExperiment({
         raf = requestAnimationFrame(tick);
         return;
       }
-      sound(clip.ok ? 650 : 320, clip.ok ? 1050 : 120, 0.17, 0.045);
+      sound(clip.ok?"win":"bump");
       done(clip);
     }
     raf = requestAnimationFrame(tick);

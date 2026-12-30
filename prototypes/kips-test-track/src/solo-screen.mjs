@@ -322,7 +322,7 @@ export function installSolo({
             return;
           }
           choice = i;
-          sound(388, 604, 0.088, 0.04);
+          sound("snap");
           dashboard(false);
           $("soloGo").focus({ preventScroll: true });
         },
@@ -482,7 +482,7 @@ export function installSolo({
           if (board.state.grab || i === editingHeight) return;
           editingHeight = i;
           wake();
-          sound(390, 490 + 50 * (4 - i), 0.09, 0.038);
+          sound("gem", 0.6, 1 + (4 - i) * 0.09);
           scheduleAim();
           pickFocus();
         },

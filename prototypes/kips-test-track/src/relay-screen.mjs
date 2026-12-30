@@ -459,7 +459,7 @@ export function installRelay({
     el("Measure").style.setProperty("--power", action.power + "%");
     if (grab && action.power === 100 && grab !== fullPull) {
       fullPull = grab;
-      sound(590, 840, 0.046, 0.026);
+      sound("snap");
     }
   }
   function demonstrate(action, y) {
@@ -840,7 +840,7 @@ export function installRelay({
   function rewind() {
     if (watch || job || !undoDecision(atRun(book))) return;
     persist();
-    sound(750, 230, 0.16, 0.043);
+    sound("brake");
     resume(false, true);
   }
   function reset(type) {

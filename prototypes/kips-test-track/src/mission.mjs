@@ -511,8 +511,7 @@ export function installMission({
       );
       say(reduce ? "" : "Here I go!", 0.43);
     }
-    if (scene === "teacher") sound(235, 610, 0.1, 0.046);
-    else chirp("ask");
+    if (scene !== "teacher") chirp("ask");
   }
   function runPlayer() {
     if (s.phase === "aim") start(s.action, "teacher");
@@ -813,7 +812,7 @@ export function installMission({
     userAction(Math.atan2(dy, dx), pullPower(normalized));
     const threshold = Math.floor(s.action.power / 10);
     if (threshold !== prevLevel) {
-      sound(227 + threshold * 22, 239 + threshold * 26, 0.036, 0.018);
+      sound("tick");
       prevLevel = threshold;
     }
   }
@@ -906,17 +905,19 @@ export function installMission({
         if (shotDelay > 0) shotDelay -= dt;
         else if (s.elapsed < last) {
           const prev = s.elapsed;
+          if (prev === 0) sound("launch");
           s.face = "rush";
           const speed = s.scene === "teacher" ? 1 : 0.79;
           s.elapsed = Math.min(last, s.elapsed + (dt / DT) * speed);
           for (const e of s.clip.events) {
             if (e.tick <= prev || e.tick > s.elapsed) continue;
             view.bounce(e);
-            if (!e.foul) sound(460, 899, 0.097, 0.066);
-            else sound(230, 119, 0.122, 0.07);
+            if (!e.foul) sound("rail");
+            else sound("bump");
           }
           if (s.elapsed >= last) {
             s.holding = true;
+            if (s.clip.hit) sound("gem", 0.75);
             s.face = s.clip.hit ? "joy" : "puzzled";
             turnTime = reduce ? 0 : s.clip.hit ? 0.16 : 0.43;
             if (!s.clip.hit)

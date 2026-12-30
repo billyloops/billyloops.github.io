@@ -1,3 +1,4 @@
+import { createMixer } from "./audio.mjs";
 import {
   W,
   SPEED,
@@ -28,31 +29,14 @@ try {
   Object.assign(profile, JSON.parse(localStorage.getItem(key) || "{}"));
 } catch {}
 function save() {
+  mixer.sync();
   try {
     localStorage.setItem(key, JSON.stringify(profile));
   } catch {}
 }
-let audio;
-function wake() {
-  try {
-    audio ??= new AudioContext();
-    if (audio.state === "suspended") audio.resume();
-  } catch {}
-}
-function sound(hz, end, t = 0.115, gain = 0.085) {
-  if (!audio || !profile.sound) return;
-  const now = audio.currentTime,
-    o = audio.createOscillator(),
-    v = audio.createGain();
-  o.frequency.setValueAtTime(hz, now);
-  o.frequency.exponentialRampToValueAtTime(end, now + t);
-  v.gain.setValueAtTime(0.0001, now);
-  v.gain.exponentialRampToValueAtTime(gain, now + 0.005);
-  v.gain.exponentialRampToValueAtTime(0.0001, now + t);
-  o.connect(v).connect(audio.destination);
-  o.start();
-  o.stop(now + t);
-}
+const mixer = createMixer(profile, save),
+  wake = mixer.wake,
+  sound = mixer.play;
 // Short non-verbal servo chirps. Each inflection follows a continuous
 // frequency contour, and sound-off uses the same switch as the tabletop.
 const chirps = {
@@ -86,6 +70,7 @@ const chirps = {
   ],
 };
 function chirp(name) {
+  const audio = mixer.context;
   if (!audio || !profile.sound || !chirps[name]) return;
   const shape = chirps[name],
     now = audio.currentTime + 0.012;
@@ -102,7 +87,7 @@ function chirp(name) {
   gain.gain.exponentialRampToValueAtTime(0.017, now + total * 0.39);
   gain.gain.exponentialRampToValueAtTime(0.053, now + total * 0.6);
   gain.gain.exponentialRampToValueAtTime(0.0001, now + total + 0.038);
-  voice.connect(gain).connect(audio.destination);
+  voice.connect(gain).connect(mixer.output);
   voice.start(now);
   voice.stop(now + total + 0.048);
 }
@@ -429,8 +414,7 @@ function launch(bot = false) {
         : "Tap to brake",
     bot ? 2 : 0.82,
   );
-  sound(160 + strength * 1.9, 76, 0.16);
-  sound(135, 45, 0.12, 0.05);
+  sound("launch", 0.54 + strength * 0.005);
 }
 function brake() {
   if (mode === "flight" && shot.ticks <= 3) {
@@ -440,7 +424,7 @@ function brake() {
   if (mode === "flight" && shot.ticks > 3) {
     shot.brake = shot.ticks;
     p.vx = p.vy = 0;
-    sound(230, 64, 0.09);
+    sound("brake");
     pulse(p.x, p.y, "#ff9473", 122);
     react("brake", 0.32);
     finish();
@@ -469,8 +453,7 @@ function tick() {
     impact = reduce ? 0 : Math.min(1, v / 980);
     pulse(x, y, "#72fbff", 42 + impact * 47);
     sparkle(x, y, "#6ff7ff", 6);
-    sound(i < 0 ? 300 : 535, 120, 0.073, 0.021 + impact * 0.035);
-    sound(125, 52, 0.092, 0.052 * impact + 0.004);
+    sound(i < 0 ? "bump" : "rail", 0.26 + 0.81 * Math.min(1, v / 980));
   });
   shot.points.push([p.x, p.y]);
   if (shot.ticks % 2 === 0 && !reduce) trail.push([p.x, p.y, 0.25]);
@@ -492,7 +475,7 @@ function tick() {
     sparkle(...g, "#ffda55", 25);
     react("joy", 0.61);
     pulse(...g, "#ffd051", 129);
-    sound(610 + 150 * shot.count, 1060 + 175 * shot.count, 0.26);
+    sound("gem", 0.86, 1 + shot.count * 0.085);
     if (shot.count > 1) say(shot.count + " gems in one shot!");
     else if (shot.demo) say("Pip saved shot " + shot.demo.id + "!", 1.1);
   }
@@ -770,7 +753,7 @@ function resolveTest() {
   };
   if (!t.result.hit) {
     react("puzzled", 1.5);
-    sound(340, 165, 0.22, 0.065);
+    sound("bump");
   } else {
     t.unlocked = !profile.mentor;
     profile.mentor = true;
@@ -910,7 +893,7 @@ board.onpointermove = (e) => {
   if (drag.moved) {
     angle = Math.atan2(dy, dx);
     const next = pullPower(Math.hypot(dx, dy));
-    if (next === 100 && strength < 100) sound(710, 890, 0.043, 0.033);
+    if (next === 100 && strength < 100) sound("tick");
     strength = next;
   } else {
     angle = drag.old;

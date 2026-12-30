@@ -93,7 +93,7 @@ export function installInvention({
   }
   function effect(up = true) {
     wake();
-    sound(up ? 410 : 340, up ? 920 : 140, 0.085, 0.05);
+    sound(up ? "snap" : "bump");
   }
   function select(k) {
     if (phase !== "build") return;
@@ -271,6 +271,7 @@ export function installInvention({
     wake();
     session = run(v.n, v.a, v.high, v.offset);
     phase = "run";
+    sound("launch");
     last = 0;
     acc = 0;
     refresh();
@@ -374,12 +375,17 @@ export function installInvention({
       const c = course(v.n, v.a),
         s = session.s;
       while (acc >= 1000 / 60 && !s.done) {
-        const was = s.fired;
+        const was = s.fired,
+          landed = s.landing;
         session.step(tap);
+        if (!landed && s.landing)
+          sound("bump", Math.min(1.3, 0.29 + s.landing / 10));
+        if (!s.done && !s.fired)
+          sound("drive", 0.46, 0.85 + Math.min(0.65, s.x * 0.05));
         tap = false;
         acc -= 1000 / 60;
         if (!was && s.fired) {
-          effect();
+          sound("boost");
           go.disabled = true;
           go.textContent = "Pulse fired";
         }
