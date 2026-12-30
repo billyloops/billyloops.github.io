@@ -1,28 +1,33 @@
 #!/usr/bin/env python3
 """
-Billy Loops — Hybrid Studio + Fresh Daily Slides Podcast Video Renderer
+Billy Loops — Broadcast-Grade Hybrid Podcast Video Engine (v2)
 Pure Python standard library + ffmpeg (zero external pip dependencies).
 
-Builds broadcast-ready podcast videos from your live Billy & Kaia episode:
-  - 16:9 Full Episode MP4 (1280x720, H.264 + AAC 48kHz) for YouTube & Spotify Video
-  - Optional 9:16 Vertical Shorts/Reels Teaser (1080x1920, -14 LUFS, strict safe zones)
-
-Hybrid Architecture (~$0.12/day with Gemini fresh slides, $0/day offline fallback):
-  1. Left Studio Panel:  Billy & Kaia cover art (or drop-in animated loop MP4) +
-                         live glowing cyan/coral audio-reactive waveform.
-  2. Right Monitor:      4 fresh daily dark editorial slides (1 per chapter via Gemini
-                         image generation, with automatic fallback to daily pulse-thumbs)
-                         switching on exact frame-accurate chapter timestamps.
-  3. Broadcast Overlay:  Chapter title, plain-English summary, episode badge, and
-                         4-segment live chapter progress bar.
+Upgraded visual architecture:
+  1. Visual Director (Gemini Flash): Plans 12 concrete, story-specific visual beats
+     (~25-35s each, 3 per chapter) matched directly to what Billy & Kaia are discussing —
+     banning generic floating cubes/orbs in favor of vivid editorial scenes of the actual news.
+  2. Full-Screen 16:9 Cinema Stage: Generates 12 fresh 16:9 editorial illustrations in parallel,
+     applies alternating smooth Ken Burns zoom/pan motion, and joins them with 0.45s crossfades.
+  3. Animated Billy & Kaia PiP (Google Flow Ready): Displays a sleek bottom-right 16:9 studio
+     window that automatically switches between `assets/studio/billy-talking.mp4` and
+     `assets/studio/kaia-talking.mp4` (Google Flow Veo loops) whenever present, falling back
+     cleanly to the textless `assets/studio/billy-kaia-keyframe.jpg` + active speaker glow border
+     + live cyan/coral audio-reactive waveform.
+  4. Live Broadcast Lower-Third & Captions: Synchronizes rolling 2-line captions, active
+     speaker pills (BILLY / KAIA), and beat headlines directly to the spoken turns.
+  5. 9:16 Vertical Shorts/Reels Teaser: Cycles through 3 concrete Chapter 1 scenes with Ken Burns
+     motion, live captions, strict platform safe zones, and -14 LUFS loudness normalization.
 """
 
 from __future__ import annotations
 
 import argparse
 import base64
+import concurrent.futures
 import datetime as dt
 import json
+import math
 import os
 import re
 import shutil
@@ -31,6 +36,7 @@ import sys
 import tempfile
 import textwrap
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -42,14 +48,24 @@ except ImportError:
 ROOT = Path(__file__).resolve().parent.parent
 EPISODES_PATH = ROOT / "assets" / "podcast_episodes.json"
 COVER_PATH = ROOT / "assets" / "podcast-cover.jpg"
-STUDIO_LOOP_PATH = ROOT / "assets" / "podcast-studio-loop.mp4"
+STUDIO_DIR = ROOT / "assets" / "studio"
+STUDIO_KEYFRAME_PATH = STUDIO_DIR / "billy-kaia-keyframe.jpg"
+BILLY_LOOP_PATH = STUDIO_DIR / "billy-talking.mp4"
+KAIA_LOOP_PATH = STUDIO_DIR / "kaia-talking.mp4"
 PULSE_THUMBS_DIR = ROOT / "assets" / "pulse-thumbs"
 
-USER_AGENT = "BillyLoopsPodcastVideo/1.0 (+https://billyloops.com)"
+USER_AGENT = "BillyLoopsPodcastVideo/2.0 (+https://billyloops.com)"
+GEMINI_DIRECTOR_MODELS = [
+    os.environ.get("GEMINI_PODCAST_MODEL", "").strip() or "gemini-3.5-flash-lite",
+    "gemini-2.5-flash",
+]
 GEMINI_SLIDE_MODELS = [
     os.environ.get("GEMINI_IMAGE_MODEL", "").strip() or "gemini-3.1-flash-lite-image",
     "gemini-nano-banana-2.1",
 ]
+BEATS_PER_CHAPTER = 3
+XFADE_SEC = 0.45
+
 ACCENT_HEX = {
     "cyan": "0x22d3ee",
     "violet": "0xc084fc",
@@ -57,10 +73,29 @@ ACCENT_HEX = {
     "emerald": "0x34d399",
 }
 ACCENT_PALETTES = {
-    "cyan": "electric cyan (#22d3ee) and ice blue",
-    "violet": "radiant violet (#c084fc) and neon indigo",
-    "amber": "warm golden amber (#fbbf24) and soft coral",
-    "emerald": "vivid emerald mint (#34d399) and teal",
+    "cyan": "crisp electric cyan and midnight studio blue lighting",
+    "violet": "subtle violet-indigo and warm tungsten studio lighting",
+    "amber": "warm golden amber desk lamp and slate blue lighting",
+    "emerald": "fresh emerald-teal screen glow and dark charcoal lighting",
+}
+
+STORYBOARD_SCHEMA = {
+    "type": "OBJECT",
+    "properties": {
+        "beats": {
+            "type": "ARRAY",
+            "items": {
+                "type": "OBJECT",
+                "properties": {
+                    "chapter_index": {"type": "INTEGER"},
+                    "headline": {"type": "STRING"},
+                    "visual_prompt": {"type": "STRING"},
+                },
+                "required": ["chapter_index", "headline", "visual_prompt"],
+            },
+        }
+    },
+    "required": ["beats"],
 }
 
 
@@ -76,7 +111,6 @@ def scrub_secret(msg: str, api_key: str = "") -> str:
 
 
 def find_system_fonts() -> tuple[str, str]:
-    """Return (bold_font_path, regular_font_path) available on Windows, Linux, or macOS."""
     bold_candidates = [
         r"C:\Windows\Fonts\segoeuib.ttf",
         r"C:\Windows\Fonts\arialbd.ttf",
@@ -97,7 +131,6 @@ def find_system_fonts() -> tuple[str, str]:
 
 
 def _ff_path(path: Path | str) -> str:
-    """Escape a filesystem path for ffmpeg filter options (Windows drive colons & backslashes)."""
     posix = Path(path).resolve().as_posix()
     return posix.replace("\\", "/").replace(":", "\\:").replace("'", "\\'")
 
@@ -138,6 +171,215 @@ def resolve_audio_input(episode: dict, scratch_dir: Path, explicit_audio: Path |
     raise FileNotFoundError(f"Episode audio unavailable: {url}")
 
 
+def probe_audio_duration(audio_path: Path) -> float:
+    ffprobe = shutil.which("ffprobe")
+    if ffprobe:
+        proc = subprocess.run(
+            [ffprobe, "-v", "error", "-show_entries", "format=duration", "-of", "default=nw=1:nk=1", str(audio_path)],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if proc.returncode == 0 and proc.stdout.strip():
+            try:
+                return max(1.0, float(proc.stdout.strip()))
+            except ValueError:
+                pass
+    return 60.0
+
+
+def build_turn_timeline(episode: dict, total_dur: float) -> list[dict]:
+    """Compute proportional start/end timestamps for every Billy & Kaia turn across all chapters."""
+    chapters = episode.get("chapters") or []
+    timeline: list[dict] = []
+    for c_idx, ch in enumerate(chapters):
+        c_start = 0.0 if c_idx == 0 else max(0.0, float(ch.get("start_sec") or 0.0))
+        if c_idx + 1 < len(chapters):
+            c_end = max(c_start + 1.0, float(chapters[c_idx + 1].get("start_sec") or ch.get("end_sec") or total_dur))
+        else:
+            c_end = max(c_start + 1.0, total_dur)
+        c_start = min(c_start, total_dur)
+        c_end = min(c_end, total_dur)
+        if c_end <= c_start:
+            continue
+
+        turns = [t for t in (ch.get("turns") or []) if isinstance(t, dict) and clean_ws(t.get("text"))]
+        if not turns:
+            continue
+        weights = [max(4, len(clean_ws(t["text"]).split())) for t in turns]
+        total_w = float(sum(weights))
+        cursor = c_start
+        for t, w in zip(turns, weights):
+            span = (c_end - c_start) * (w / total_w)
+            t_end = min(c_end, cursor + span)
+            timeline.append({
+                "chapter_index": c_idx,
+                "speaker": "Kaia" if clean_ws(t.get("speaker")) == "Kaia" else "Billy",
+                "text": clean_ws(t["text"]),
+                "start_sec": round(cursor, 2),
+                "end_sec": round(t_end, 2),
+            })
+            cursor = t_end
+    return timeline
+
+
+def build_caption_chunks(turn_timeline: list[dict], *, max_words: int = 16, max_chars_line: int = 48) -> list[dict]:
+    """Split spoken turns into snappy 2-line broadcast captions (~4-6 seconds each)."""
+    chunks: list[dict] = []
+    for item in turn_timeline:
+        words = item["text"].split()
+        if not words:
+            continue
+        dur = max(0.4, item["end_sec"] - item["start_sec"])
+        groups = [words[i : i + max_words] for i in range(0, len(words), max_words)]
+        total_w = float(len(words))
+        cursor = item["start_sec"]
+        for g in groups:
+            span = dur * (len(g) / total_w)
+            end = min(item["end_sec"], cursor + span)
+            chunks.append({
+                "chapter_index": item["chapter_index"],
+                "speaker": item["speaker"],
+                "start_sec": round(cursor, 2),
+                "end_sec": round(end, 2),
+                "text": wrap_lines(" ".join(g), max_chars_line, 2),
+            })
+            cursor = end
+    return chunks
+
+
+def _deterministic_beats(episode: dict, total_dur: float, beats_per_chapter: int = BEATS_PER_CHAPTER) -> list[dict]:
+    """Build 12 concrete, story-matched visual beats directly from the episode's chapters, turns, and sources."""
+    chapters = episode.get("chapters") or []
+    beats: list[dict] = []
+    for c_idx, ch in enumerate(chapters):
+        c_start = 0.0 if c_idx == 0 else max(0.0, float(ch.get("start_sec") or 0.0))
+        if c_idx + 1 < len(chapters):
+            c_end = max(c_start + 1.0, float(chapters[c_idx + 1].get("start_sec") or ch.get("end_sec") or total_dur))
+        else:
+            c_end = max(c_start + 1.0, total_dur)
+        c_end = min(c_end, total_dur)
+        if c_end <= c_start:
+            continue
+
+        accent = str(ch.get("accent") or "cyan")
+        turns = [clean_ws(t.get("text")) for t in (ch.get("turns") or []) if isinstance(t, dict) and t.get("text")]
+        sources = [clean_ws(s.get("label")) for s in (ch.get("sources") or []) if isinstance(s, dict) and s.get("label")]
+        n_beats = max(1, beats_per_chapter)
+        step = (c_end - c_start) / n_beats
+
+        for b in range(n_beats):
+            b_start = c_start + b * step
+            b_end = c_end if b == n_beats - 1 else c_start + (b + 1) * step
+            t_slice = turns[int(b * len(turns) / n_beats) : max(1, int((b + 1) * len(turns) / n_beats))]
+            context_snippet = " ".join(t_slice)[:260] or clean_ws(ch.get("summary") or ch.get("title"))
+            src_hint = sources[b] if b < len(sources) else clean_ws(ch.get("title"))
+            headline = clean_ws(src_hint).split(":")[0][:54] if ":" in src_hint and len(src_hint) > 54 else clean_ws(src_hint)[:54]
+            if not headline:
+                headline = clean_ws(ch.get("title") or f"Chapter {c_idx + 1}")[:54]
+            beats.append({
+                "beat_index": len(beats),
+                "chapter_index": c_idx,
+                "accent": accent,
+                "start_sec": round(b_start, 2),
+                "end_sec": round(b_end, 2),
+                "headline": headline,
+                "visual_prompt": (
+                    f"Cinematic 16:9 dark-mode editorial photo-illustration depicting a real-world concrete scene for: "
+                    f"{src_hint}. Story moment: {context_snippet}. Show tangible real-world technology, desks, screens, "
+                    f"people, or everyday objects in rich depth of field."
+                ),
+            })
+    return beats
+
+
+def plan_visual_storyboard(
+    episode: dict,
+    total_dur: float,
+    *,
+    api_key: str = "",
+    beats_per_chapter: int = BEATS_PER_CHAPTER,
+) -> list[dict]:
+    """Ask Gemini Visual Director for 12 concrete, story-specific scene prompts (with rich fallback)."""
+    fallback = _deterministic_beats(episode, total_dur, beats_per_chapter=beats_per_chapter)
+    if not api_key or not fallback:
+        return fallback
+
+    chapters_brief = []
+    for c_idx, ch in enumerate(episode.get("chapters") or []):
+        chapters_brief.append({
+            "chapter_index": c_idx,
+            "title": ch.get("title"),
+            "summary": ch.get("summary"),
+            "sources": [s.get("label") for s in (ch.get("sources") or [])[:4] if isinstance(s, dict)],
+            "dialogue_excerpt": " ".join(
+                clean_ws(t.get("text")) for t in (ch.get("turns") or [])[:8] if isinstance(t, dict)
+            )[:900],
+        })
+
+    prompt = (
+        f"You are the Visual Director for a top YouTube tech news show ('Billy Loops Daily AI Podcast').\n"
+        f"Create EXACTLY {len(fallback)} concrete, visually distinct 16:9 scenes ({beats_per_chapter} scenes per chapter, "
+        "in chronological order matching the flow of each chapter's conversation).\n"
+        "STRICT VISUAL RULES:\n"
+        "- Every scene MUST depict a CONCRETE, SPECIFIC, TANGIBLE real-world subject from that exact story beat "
+        "(e.g., a trader speaking into a sleek desk mic beside glowing candlestick screens; a matte silver Mac Studio "
+        "running offline on a cozy home desk with a glowing padlock; an engineer auditing code patches on dual monitors; "
+        "a parent dictating a grocery list into a smartphone on a warm kitchen counter with fresh produce nearby).\n"
+        "- STRICTLY BANNED: generic floating glass cubes, glowing abstract orbs, floating neon brains, vague geometric networks, or sci-fi clichés.\n"
+        "- Every `visual_prompt` must specify composition, lighting, concrete physical objects/environment, and explicitly end with 'ZERO text, ZERO words, ZERO letters, ZERO logos.'\n"
+        "- Keep each `headline` crisp and scannable (4 to 7 words, <= 46 chars) summarizing that specific beat.\n\n"
+        f"Episode Chapters:\n{json.dumps(chapters_brief, ensure_ascii=False, indent=2)}"
+    )
+
+    payload = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {
+            "temperature": 0.65,
+            "responseMimeType": "application/json",
+            "responseSchema": STORYBOARD_SCHEMA,
+        },
+    }
+    body = json.dumps(payload).encode("utf-8")
+
+    raw_beats = None
+    for model in GEMINI_DIRECTOR_MODELS:
+        if not model:
+            continue
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{urllib.parse.quote(model)}:generateContent"
+        req = urllib.request.Request(
+            url,
+            data=body,
+            headers={"Content-Type": "application/json", "User-Agent": USER_AGENT, "x-goog-api-key": api_key},
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                result = json.loads(resp.read().decode("utf-8"))
+            txt = result.get("candidates", [{}])[0].get("content", {}).get("parts", [{}])[0].get("text", "")
+            parsed = json.loads(txt) if txt else None
+            if isinstance(parsed, dict) and isinstance(parsed.get("beats"), list) and len(parsed["beats"]) >= len(fallback):
+                raw_beats = parsed["beats"][: len(fallback)]
+                break
+        except Exception as exc:
+            print(f"[warn] Visual director {model} fallback: {scrub_secret(str(exc), api_key)[:180]}", file=sys.stderr)
+
+    if not raw_beats:
+        return fallback
+
+    for idx, rb in enumerate(raw_beats):
+        if not isinstance(rb, dict):
+            continue
+        hl = clean_ws(rb.get("headline"))[:52]
+        vp = clean_ws(rb.get("visual_prompt"))[:520]
+        if hl:
+            fallback[idx]["headline"] = hl
+        if len(vp) >= 40:
+            fallback[idx]["visual_prompt"] = vp
+    print(f"[ok] Visual Director planned {len(fallback)} concrete story beats")
+    return fallback
+
+
 def _extract_interaction_image(result: dict) -> bytes | None:
     if not isinstance(result, dict):
         return None
@@ -158,19 +400,16 @@ def _extract_interaction_image(result: dict) -> bytes | None:
     return None
 
 
-def generate_chapter_slide_image(api_key: str, chapter: dict, episode_title: str) -> bytes | None:
-    """Generate one bespoke, 100% textless dark editorial studio monitor illustration via Gemini."""
+def generate_scene_image(api_key: str, beat: dict) -> bytes | None:
+    """Generate one concrete, 100% textless 16:9 editorial illustration for a specific story beat."""
     if not api_key:
         return None
-    title = clean_ws(chapter.get("title") or episode_title)
-    summary = clean_ws(chapter.get("summary") or "")
-    palette = ACCENT_PALETTES.get(str(chapter.get("accent") or ""), ACCENT_PALETTES["cyan"])
+    palette = ACCENT_PALETTES.get(str(beat.get("accent") or ""), ACCENT_PALETTES["cyan"])
     prompt = (
-        f"Create a PURELY VISUAL, 100% TEXTLESS 16:9 widescreen dark editorial 3D tech illustration "
-        f"for an AI news podcast broadcast monitor representing: {title}. Context: {summary}. "
-        f"Art direction: sleek midnight navy (#071022) studio background with glowing {palette} glassmorphic "
-        f"3D sculptural metaphors, crisp rim lighting, clean centered focal subject with generous dark negative space. "
-        f"ABSOLUTE RULE: ZERO text, ZERO letters, ZERO numbers, ZERO brand logos, ZERO UI labels, ZERO watermarks."
+        f"{beat.get('visual_prompt', '')} "
+        f"Style: cinematic high-detail editorial tech journalism visual, rich moody film lighting with {palette}, "
+        f"shallow depth of field, upper-center focal framing so the bottom third stays darker and calm for broadcast captions. "
+        f"ABSOLUTE RULE: ZERO text, ZERO words, ZERO letters, ZERO numbers, ZERO brand logos, ZERO watermarks."
     )
     url = "https://generativelanguage.googleapis.com/v1beta/interactions"
     seen: set[str] = set()
@@ -181,11 +420,7 @@ def generate_chapter_slide_image(api_key: str, chapter: dict, episode_title: str
         payload = {
             "model": model,
             "input": prompt,
-            "response_format": {
-                "type": "image",
-                "aspect_ratio": "16:9",
-                "image_size": "1K",
-            },
+            "response_format": {"type": "image", "aspect_ratio": "16:9", "image_size": "1K"},
         }
         req = urllib.request.Request(
             url,
@@ -205,15 +440,15 @@ def generate_chapter_slide_image(api_key: str, chapter: dict, episode_title: str
             if raw and len(raw) >= 1024:
                 return raw
         except urllib.error.HTTPError as exc:
-            err = scrub_secret(exc.read().decode("utf-8", errors="replace")[:200], api_key)
-            print(f"[warn] Slide image model {model} HTTP {exc.code}: {err}", file=sys.stderr)
+            err = scrub_secret(exc.read().decode("utf-8", errors="replace")[:180], api_key)
+            print(f"[warn] Scene {beat.get('beat_index', 0) + 1} model {model} HTTP {exc.code}: {err}", file=sys.stderr)
         except Exception as exc:
-            print(f"[warn] Slide image model {model} error: {scrub_secret(str(exc), api_key)}", file=sys.stderr)
+            print(f"[warn] Scene {beat.get('beat_index', 0) + 1} error: {scrub_secret(str(exc), api_key)[:180]}", file=sys.stderr)
     return None
 
 
-def prepare_chapter_slides(
-    episode: dict,
+def prepare_storyboard_scenes(
+    beats: list[dict],
     out_dir: Path,
     *,
     api_key: str = "",
@@ -222,263 +457,168 @@ def prepare_chapter_slides(
     fallback_cover: Path = COVER_PATH,
     slide_generator=None,
 ) -> list[Path]:
-    """Prepare 1 crisp 760x400 PNG slide image per chapter (fresh Gemini editorial art or local pulse-thumbs)."""
+    """Generate/normalize 1536x864 PNG images for every storyboard beat in parallel (headroom for Ken Burns)."""
     ffmpeg_bin = shutil.which("ffmpeg")
     if not ffmpeg_bin:
-        raise RuntimeError("ffmpeg is required to prepare chapter slides")
+        raise RuntimeError("ffmpeg is required")
 
-    chapters = episode.get("chapters") or []
     existing_thumbs = sorted(Path(fallback_thumbs_dir).glob("*.webp")) if Path(fallback_thumbs_dir).is_dir() else []
-    slides: list[Path] = []
 
-    for idx, ch in enumerate(chapters):
-        slide_png = out_dir / f"slide_{idx + 1}.png"
+    def _build_one(idx: int, beat: dict) -> Path:
+        scene_png = out_dir / f"scene_{idx + 1:02d}.png"
         src_img: Path | None = None
-
         if generate_fresh and (slide_generator is not None or api_key):
-            raw = (
-                slide_generator(ch, episode.get("title") or "")
-                if slide_generator is not None
-                else generate_chapter_slide_image(api_key, ch, episode.get("title") or "")
-            )
+            raw = slide_generator(beat) if slide_generator is not None else generate_scene_image(api_key, beat)
             if raw:
-                raw_path = out_dir / f"slide_{idx + 1}_raw.img"
+                raw_path = out_dir / f"scene_{idx + 1:02d}_raw.img"
                 raw_path.write_bytes(raw)
                 src_img = raw_path
-                print(f"[ok] Generated fresh Gemini slide for Chapter {idx + 1}")
-
+                print(f"[ok] Fresh scene {idx + 1}/{len(beats)}: {beat.get('headline')}")
         if src_img is None:
             if existing_thumbs:
                 src_img = existing_thumbs[idx % len(existing_thumbs)]
             elif Path(fallback_cover).is_file():
                 src_img = Path(fallback_cover)
-
         if src_img is None:
-            raise FileNotFoundError("No slide artwork or fallback cover found")
+            raise FileNotFoundError("No fallback scene artwork found")
 
-        vf = "scale=760:400:force_original_aspect_ratio=increase,crop=760:400"
+        vf = "scale=1536:864:force_original_aspect_ratio=increase,crop=1536:864"
         proc = subprocess.run(
-            [ffmpeg_bin, "-y", "-hide_banner", "-loglevel", "error", "-i", str(src_img), "-frames:v", "1", "-vf", vf, str(slide_png)],
-            capture_output=True,
-            text=True,
-            check=False,
+            [ffmpeg_bin, "-y", "-hide_banner", "-loglevel", "error", "-i", str(src_img), "-frames:v", "1", "-vf", vf, str(scene_png)],
+            capture_output=True, text=True, check=False,
         )
-        if proc.returncode != 0 or not slide_png.is_file():
-            raise RuntimeError(f"Failed to normalize slide {idx + 1}: {clean_ws(proc.stderr)[:200]}")
-        slides.append(slide_png)
+        if proc.returncode != 0 or not scene_png.is_file():
+            raise RuntimeError(f"Failed normalizing scene {idx + 1}: {clean_ws(proc.stderr)[:200]}")
+        return scene_png
 
-    return slides
+    results: list[Path | None] = [None] * len(beats)
+    workers = 4 if (generate_fresh and api_key) else 2
+    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+        futs = {pool.submit(_build_one, idx, beat): idx for idx, beat in enumerate(beats)}
+        for fut in concurrent.futures.as_completed(futs):
+            idx = futs[fut]
+            results[idx] = fut.result()
+    return [p for p in results if p is not None]
 
 
-def _chapter_windows(chapters: list[dict], total_dur: float) -> list[tuple[float, float]]:
-    windows: list[tuple[float, float]] = []
-    for idx, ch in enumerate(chapters):
-        start = 0.0 if idx == 0 else max(0.0, float(ch.get("start_sec") or 0.0))
-        if idx + 1 < len(chapters):
-            end = max(start + 1.0, float(chapters[idx + 1].get("start_sec") or ch.get("end_sec") or total_dur))
+def _render_ken_burns_stage(
+    beats: list[dict],
+    scenes: list[Path],
+    stage_mp4: Path,
+    *,
+    width: int,
+    height: int,
+    fps: int,
+    ffmpeg_bin: str,
+) -> bool:
+    """Render each scene with alternating smooth Ken Burns zoom/pan and join with crisp 0.45s crossfades."""
+    if not beats or len(beats) != len(scenes):
+        return False
+
+    min_base = min(max(0.5, float(b["end_sec"]) - float(b["start_sec"])) for b in beats)
+    xfade_d = min(XFADE_SEC, round(min_base * 0.35, 2))
+    tmp_dir = stage_mp4.parent
+    clips: list[tuple[Path, float]] = []
+    for idx, (beat, scene_png) in enumerate(zip(beats, scenes)):
+        base_dur = max(0.6, float(beat["end_sec"]) - float(beat["start_sec"]))
+        # Add crossfade overlap headroom on all clips except the last
+        dur = base_dur + (xfade_d if idx < len(beats) - 1 else 0.15)
+        n_frames = max(int(fps), int(math.ceil(dur * fps)))
+        clip_path = tmp_dir / f"kb_{idx + 1:02d}.mp4"
+
+        if idx % 2 == 0:
+            # Smooth gentle push-in 1.00 -> 1.09
+            z_expr = f"1.0+0.09*on/{n_frames}"
+            x_expr = "iw/2-(iw/zoom/2)"
+            y_expr = "ih/2-(ih/zoom/2)"
         else:
-            end = max(start + 1.0, total_dur + 1.0)
-        windows.append((round(start, 2), round(end, 2)))
-    return windows
+            # Smooth gentle pull-out 1.09 -> 1.00 with subtle upward drift
+            z_expr = f"1.09-0.09*on/{n_frames}"
+            x_expr = f"iw/2-(iw/zoom/2)+18*(on/{n_frames}-0.5)"
+            y_expr = "ih/2-(ih/zoom/2)"
 
-
-def probe_audio_duration(audio_path: Path) -> float:
-    ffprobe = shutil.which("ffprobe")
-    if ffprobe:
-        proc = subprocess.run(
-            [ffprobe, "-v", "error", "-show_entries", "format=duration", "-of", "default=nw=1:nk=1", str(audio_path)],
-            capture_output=True,
-            text=True,
-            check=False,
+        vf = (
+            f"zoompan=z='{z_expr}':x='{x_expr}':y='{y_expr}':"
+            f"d={n_frames}:s={width}x{height}:fps={fps},format=yuv420p"
         )
-        if proc.returncode == 0 and proc.stdout.strip():
-            try:
-                return max(1.0, float(proc.stdout.strip()))
-            except ValueError:
-                pass
-    return 60.0
+        proc = subprocess.run(
+            [
+                ffmpeg_bin, "-y", "-hide_banner", "-loglevel", "error",
+                "-i", str(scene_png), "-vf", vf,
+                "-t", f"{dur:.2f}",
+                "-c:v", "libx264", "-preset", "ultrafast", "-crf", "20", "-pix_fmt", "yuv420p",
+                str(clip_path),
+            ],
+            capture_output=True, text=True, check=False,
+        )
+        if proc.returncode != 0 or not clip_path.is_file():
+            print(f"[warn] Ken Burns clip {idx + 1} failed: {clean_ws(proc.stderr)[:200]}", file=sys.stderr)
+            return False
+        clips.append((clip_path, dur))
+
+    if len(clips) == 1:
+        clips[0][0].replace(stage_mp4)
+        return True
+
+    # Join clips with smooth 0.45s fade crossfades
+    inputs: list[str] = []
+    for cp, _ in clips:
+        inputs += ["-i", str(cp)]
+
+    fg: list[str] = []
+    cur_lbl = "0:v"
+    offset = max(0.15, clips[0][1] - xfade_d)
+    for idx in range(1, len(clips)):
+        out_lbl = "vstage" if idx == len(clips) - 1 else f"xf{idx}"
+        fg.append(f"[{cur_lbl}][{idx}:v]xfade=transition=fade:duration={xfade_d:.2f}:offset={offset:.2f}[{out_lbl}]")
+        cur_lbl = out_lbl
+        offset += max(0.15, clips[idx][1] - xfade_d)
+
+    proc = subprocess.run(
+        [
+            ffmpeg_bin, "-y", "-hide_banner", "-loglevel", "error",
+            *inputs,
+            "-filter_complex", ";".join(fg),
+            "-map", "[vstage]",
+            "-c:v", "libx264", "-preset", "ultrafast", "-crf", "20", "-pix_fmt", "yuv420p",
+            str(stage_mp4),
+        ],
+        capture_output=True, text=True, check=False,
+    )
+    if proc.returncode != 0 or not stage_mp4.is_file():
+        print(f"[warn] xfade join failed: {clean_ws(proc.stderr)[:200]}", file=sys.stderr)
+        return False
+    return True
+
+
+def _speaker_enable_expr(turns: list[dict], speaker: str) -> str:
+    spans = []
+    for idx, t in enumerate(turns):
+        if t["speaker"] != speaker:
+            continue
+        st = float(t["start_sec"])
+        en = float(t["end_sec"])
+        if idx < len(turns) - 1:
+            en = max(st + 0.05, en - 0.04)
+        spans.append(f"between(t,{st:.2f},{en:.2f})")
+    return "+".join(spans) if spans else "0"
 
 
 def render_widescreen_video(
     episode: dict,
     audio_path: Path,
-    slides: list[Path],
+    beats: list[dict],
+    scenes: list[Path],
     output_mp4: Path,
     *,
+    keyframe_path: Path = STUDIO_KEYFRAME_PATH,
     cover_path: Path = COVER_PATH,
-    studio_loop_path: Path = STUDIO_LOOP_PATH,
+    billy_loop_path: Path = BILLY_LOOP_PATH,
+    kaia_loop_path: Path = KAIA_LOOP_PATH,
     max_seconds: float | None = None,
     fps: int = 24,
 ) -> dict:
-    """Render 1280x720 16:9 broadcast studio video with Billy & Kaia + live waveform + chapter slides."""
-    ffmpeg_bin = shutil.which("ffmpeg")
-    if not ffmpeg_bin:
-        return {"ok": False, "reason": "ffmpeg not installed"}
-
-    bold_font, reg_font = find_system_fonts()
-    if not bold_font:
-        return {"ok": False, "reason": "No system TrueType font found for drawtext"}
-
-    chapters = episode.get("chapters") or []
-    if not chapters or len(slides) != len(chapters):
-        return {"ok": False, "reason": "Chapters and slides count mismatch"}
-
-    audio_dur = probe_audio_duration(audio_path)
-    total_dur = min(audio_dur, float(max_seconds)) if max_seconds else audio_dur
-    windows = _chapter_windows(chapters, total_dur)
-    use_loop = Path(studio_loop_path).is_file()
-    host_media = Path(studio_loop_path) if use_loop else Path(cover_path)
-    if not host_media.is_file():
-        return {"ok": False, "reason": f"Host artwork missing: {host_media}"}
-
-    output_mp4 = Path(output_mp4)
-    output_mp4.parent.mkdir(parents=True, exist_ok=True)
-
-    with tempfile.TemporaryDirectory(dir=output_mp4.parent) as tmp:
-        tmp_dir = Path(tmp)
-        bold_ff = _ff_path(bold_font)
-        reg_ff = _ff_path(reg_font)
-
-        # Write safe LF-only UTF-8 text files for ffmpeg drawtext (avoids Windows CRLF double-spacing)
-        ep_badge_file = tmp_dir / "ep_badge.txt"
-        ep_badge_file.write_text(
-            f"BILLY LOOPS DAILY AI PODCAST  |  LOOP #{episode.get('loop_number', 1)}  |  {episode.get('date', '')}",
-            encoding="utf-8",
-            newline="\n",
-        )
-        host_cap_file = tmp_dir / "host_cap.txt"
-        host_cap_file.write_text("BILLY & KAIA  |  HYPE VS. REALITY", encoding="utf-8", newline="\n")
-        site_foot_file = tmp_dir / "site_foot.txt"
-        site_foot_file.write_text("billyloops.com/podcast  |  Subscribe on Spotify & Apple Podcasts", encoding="utf-8", newline="\n")
-
-        chap_text_files: list[tuple[Path, Path, Path]] = []
-        for idx, ch in enumerate(chapters):
-            kf = tmp_dir / f"ch{idx + 1}_kicker.txt"
-            tf = tmp_dir / f"ch{idx + 1}_title.txt"
-            sf = tmp_dir / f"ch{idx + 1}_summary.txt"
-            kf.write_text(f"CHAPTER 0{idx + 1} OF 0{len(chapters)}", encoding="utf-8", newline="\n")
-            tf.write_text(wrap_lines(str(ch.get("title") or ""), 44, 2), encoding="utf-8", newline="\n")
-            sf.write_text(wrap_lines(str(ch.get("summary") or ""), 68, 2), encoding="utf-8", newline="\n")
-            chap_text_files.append((kf, tf, sf))
-
-        # Inputs:
-        # 0 = audio MP3
-        # 1 = host cover image or looping studio MP4
-        # 2..N = chapter slide PNGs
-        inputs = ["-i", str(audio_path)]
-        if use_loop:
-            inputs += ["-stream_loop", "-1", "-i", str(host_media)]
-        else:
-            inputs += ["-loop", "1", "-framerate", str(fps), "-i", str(host_media)]
-        for sp in slides:
-            inputs += ["-loop", "1", "-framerate", str(fps), "-i", str(sp)]
-
-        fg: list[str] = []
-        # Midnight navy studio canvas + glass panel containers
-        fg.append(
-            f"color=c=0x071022:s=1280x720:r={fps}:d={total_dur:.2f},"
-            "drawbox=x=24:y=16:w=1232:h=38:color=0x0d1b36@0.92:t=fill,"
-            "drawbox=x=24:y=64:w=416:h=584:color=0x0c172e@0.95:t=fill,"
-            "drawbox=x=24:y=64:w=416:h=584:color=0x22d3ee@0.35:t=2,"
-            "drawbox=x=456:y=64:w=800:h=584:color=0x0c172e@0.95:t=fill,"
-            "drawbox=x=456:y=64:w=800:h=584:color=0x38bdf8@0.30:t=2,"
-            "drawbox=x=40:y=476:w=384:h=112:color=0x060c1a@0.96:t=fill,"
-            "drawbox=x=476:y=486:w=760:h=146:color=0x071124@0.94:t=fill"
-            "[bg]"
-        )
-
-        # Host artwork/loop (384x384 square on left panel)
-        fg.append(
-            "[1:v]scale=384:384:force_original_aspect_ratio=increase,crop=384:384,format=yuv420p[host]"
-        )
-        # Live glowing audio-reactive waveform (electric cyan + coral stereo glow)
-        fg.append(
-            f"[0:a]aformat=channel_layouts=stereo,"
-            f"showwaves=s=384x104:mode=cline:rate={fps}:colors=#22d3ee|#fb7185:scale=sqrt[waves]"
-        )
-        fg.append("[bg][host]overlay=x=40:y=80:shortest=1[s1]")
-        fg.append("[s1][waves]overlay=x=40:y=480:shortest=1[s2]")
-
-        # Overlay each chapter's fresh slide on the right studio monitor at its exact start/end timestamp
-        cur_lbl = "s2"
-        for idx, (st, en) in enumerate(windows):
-            in_idx = 2 + idx
-            nxt_lbl = f"sl{idx + 1}"
-            fg.append(
-                f"[{cur_lbl}][{in_idx}:v]overlay=x=476:y=78:enable='between(t,{st:.2f},{en:.2f})':shortest=1[{nxt_lbl}]"
-            )
-            cur_lbl = nxt_lbl
-
-        # Bottom 4-segment chapter progress bar + broadcast typography
-        draws: list[str] = [
-            f"drawtext=fontfile='{bold_ff}':textfile='{_ff_path(ep_badge_file)}':fontsize=15:fontcolor=0x67e8f9:x=40:y=27",
-            f"drawtext=fontfile='{bold_ff}':textfile='{_ff_path(host_cap_file)}':fontsize=14:fontcolor=0xfda4af:x=40:y=606",
-            f"drawtext=fontfile='{reg_ff}':textfile='{_ff_path(site_foot_file)}':fontsize=13:fontcolor=0x94a3b8:x=476:y=690",
-        ]
-
-        seg_total_w = 1232
-        seg_gap = 10
-        seg_w = int((seg_total_w - seg_gap * (len(chapters) - 1)) / len(chapters))
-        for idx, ((st, en), ch, (kf, tf, sf)) in enumerate(zip(windows, chapters, chap_text_files)):
-            col = ACCENT_HEX.get(str(ch.get("accent") or ""), "0x22d3ee")
-            sx = 24 + idx * (seg_w + seg_gap)
-            # Base dim track + bright active chapter segment
-            draws.append(f"drawbox=x={sx}:y=664:w={seg_w}:h=12:color=0x1e293b@0.95:t=fill")
-            draws.append(f"drawbox=x={sx}:y=664:w={seg_w}:h=12:color={col}@1.0:t=fill:enable='between(t,{st:.2f},{en:.2f})'")
-            # Chapter accent bar + text inside lower right desk
-            draws.append(f"drawbox=x=476:y=486:w=6:h=146:color={col}@1.0:t=fill:enable='between(t,{st:.2f},{en:.2f})'")
-            draws.append(
-                f"drawtext=fontfile='{bold_ff}':textfile='{_ff_path(kf)}':fontsize=14:fontcolor={col}:"
-                f"x=496:y=498:enable='between(t,{st:.2f},{en:.2f})'"
-            )
-            draws.append(
-                f"drawtext=fontfile='{bold_ff}':textfile='{_ff_path(tf)}':fontsize=22:fontcolor=0xf8fafc:"
-                f"line_spacing=4:x=496:y=520:enable='between(t,{st:.2f},{en:.2f})'"
-            )
-            draws.append(
-                f"drawtext=fontfile='{reg_ff}':textfile='{_ff_path(sf)}':fontsize=15:fontcolor=0xcbd5e1:"
-                f"line_spacing=6:x=496:y=568:enable='between(t,{st:.2f},{en:.2f})'"
-            )
-
-        fg.append(f"[{cur_lbl}]" + ",".join(draws) + ",scale=out_range=tv,format=yuv420p[vout]")
-
-        draft_mp4 = tmp_dir / output_mp4.name
-        cmd = [
-            ffmpeg_bin, "-y", "-hide_banner", "-loglevel", "error",
-            *inputs,
-            "-t", f"{total_dur:.2f}",
-            "-filter_complex", ";".join(fg),
-            "-map", "[vout]", "-map", "0:a",
-            "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-pix_fmt", "yuv420p", "-color_range", "tv",
-            "-c:a", "aac", "-ac", "2", "-ar", "48000", "-b:a", "128k",
-            "-movflags", "+faststart",
-            "-shortest",
-            str(draft_mp4),
-        ]
-        proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
-        if proc.returncode != 0 or not draft_mp4.is_file() or draft_mp4.stat().st_size < 4096:
-            return {"ok": False, "reason": clean_ws(proc.stderr or f"ffmpeg exit {proc.returncode}")[:300]}
-        draft_mp4.replace(output_mp4)
-
-    return {
-        "ok": True,
-        "path": str(output_mp4),
-        "bytes": output_mp4.stat().st_size,
-        "duration_sec": round(total_dur, 1),
-    }
-
-
-def render_vertical_shorts_teaser(
-    episode: dict,
-    audio_path: Path,
-    lead_slide: Path,
-    output_mp4: Path,
-    *,
-    cover_path: Path = COVER_PATH,
-    max_seconds: float = 55.0,
-    fps: int = 30,
-) -> dict:
-    """Render 1080x1920 9:16 YouTube Shorts / Reels teaser with strict platform safe zones & -14 LUFS."""
+    """Render full-screen 1280x720 broadcast video with Ken Burns stage, Flow-ready PiP, and live captions."""
     ffmpeg_bin = shutil.which("ffmpeg")
     if not ffmpeg_bin:
         return {"ok": False, "reason": "ffmpeg not installed"}
@@ -486,55 +626,348 @@ def render_vertical_shorts_teaser(
     if not bold_font:
         return {"ok": False, "reason": "No system TrueType font found"}
 
-    chapters = episode.get("chapters") or []
-    lead_ch = chapters[0] if chapters else {"title": episode.get("title", ""), "summary": episode.get("tagline", "")}
     audio_dur = probe_audio_duration(audio_path)
-    clip_dur = min(audio_dur, float(max_seconds))
+    total_dur = min(audio_dur, float(max_seconds)) if max_seconds else audio_dur
+    # Clamp beats to active render duration
+    active_pairs = []
+    for beat, sc in zip(beats, scenes):
+        if float(beat["start_sec"]) >= total_dur:
+            continue
+        b_copy = dict(beat)
+        b_copy["end_sec"] = min(total_dur, float(beat["end_sec"]))
+        if b_copy["end_sec"] - float(b_copy["start_sec"]) >= 0.4:
+            active_pairs.append((b_copy, sc))
+    if not active_pairs:
+        return {"ok": False, "reason": "No active storyboard beats within duration"}
+
+    active_beats = [p[0] for p in active_pairs]
+    active_scenes = [p[1] for p in active_pairs]
+    chapters = episode.get("chapters") or []
+    # Always align turns against full audio_dur so max_seconds previews stay 100% lip-synced to speech
+    turns = [
+        {**t, "end_sec": min(total_dur, t["end_sec"])}
+        for t in build_turn_timeline(episode, audio_dur)
+        if t["start_sec"] < total_dur
+    ]
+    captions = [c for c in build_caption_chunks(turns, max_words=16, max_chars_line=60) if c["start_sec"] < total_dur]
+
+    has_dual_loops = Path(billy_loop_path).is_file() and Path(kaia_loop_path).is_file()
+    static_host = Path(keyframe_path) if Path(keyframe_path).is_file() else Path(cover_path)
+    if not has_dual_loops and not static_host.is_file():
+        return {"ok": False, "reason": f"Studio host visual missing: {static_host}"}
+
     output_mp4 = Path(output_mp4)
     output_mp4.parent.mkdir(parents=True, exist_ok=True)
 
     with tempfile.TemporaryDirectory(dir=output_mp4.parent) as tmp:
         tmp_dir = Path(tmp)
+        stage_mp4 = tmp_dir / "stage.mp4"
+        if not _render_ken_burns_stage(active_beats, active_scenes, stage_mp4, width=1280, height=720, fps=fps, ffmpeg_bin=ffmpeg_bin):
+            return {"ok": False, "reason": "Ken Burns stage render failed"}
+
         bold_ff = _ff_path(bold_font)
         reg_ff = _ff_path(reg_font)
 
-        # Safe zone box: x=60..900 (w=840), y=220..1500 (h=1280) — clears top 220px, bottom 420px, right 180px
-        kicker_f = tmp_dir / "sh_kicker.txt"
-        title_f = tmp_dir / "sh_title.txt"
-        cta_f = tmp_dir / "sh_cta.txt"
-        kicker_f.write_text(f"LOOP #{episode.get('loop_number', 1)}  |  BILLY & KAIA", encoding="utf-8", newline="\n")
-        title_f.write_text(wrap_lines(str(lead_ch.get("title") or episode.get("title") or ""), 26, 2), encoding="utf-8", newline="\n")
-        cta_f.write_text("Full daily episode  |  billyloops.com/podcast", encoding="utf-8", newline="\n")
+        top_badge = tmp_dir / "top_badge.txt"
+        top_badge.write_text(
+            f"BILLY LOOPS DAILY AI PODCAST  |  LOOP #{episode.get('loop_number', 1)}  |  {episode.get('date', '')}",
+            encoding="utf-8", newline="\n",
+        )
+        site_badge = tmp_dir / "site_badge.txt"
+        site_badge.write_text("billyloops.com/podcast  |  Spotify & Apple", encoding="utf-8", newline="\n")
+        billy_lbl = tmp_dir / "billy_lbl.txt"
+        billy_lbl.write_text("BILLY  |  HOST", encoding="utf-8", newline="\n")
+        kaia_lbl = tmp_dir / "kaia_lbl.txt"
+        kaia_lbl.write_text("KAIA  |  CO-HOST", encoding="utf-8", newline="\n")
 
-        fg = [
-            f"color=c=0x071022:s=1080x1920:r={fps}:d={clip_dur:.2f},"
-            "drawbox=x=60:y=230:w=840:h=1250:color=0x0c172e@0.95:t=fill,"
-            "drawbox=x=60:y=230:w=840:h=1250:color=0x22d3ee@0.42:t=3,"
-            "drawbox=x=90:y=1185:w=780:h=140:color=0x060c1a@0.96:t=fill[bg]",
-            "[1:v]scale=390:390:force_original_aspect_ratio=increase,crop=390:390,format=yuv420p[host]",
-            "[2:v]scale=780:400:force_original_aspect_ratio=increase,crop=780:400,format=yuv420p[slide]",
-            f"[0:a]atrim=0:{clip_dur:.2f},aformat=channel_layouts=stereo,"
-            f"showwaves=s=780x124:mode=cline:rate={fps}:colors=#22d3ee|#fb7185:scale=sqrt[waves]",
-            "[bg][host]overlay=x=285:y=252:shortest=1[s1]",
-            "[s1][slide]overlay=x=90:y=760:shortest=1[s2]",
-            "[s2][waves]overlay=x=90:y=1193:shortest=1[s3]",
-            "[s3]"
-            f"drawtext=fontfile='{bold_ff}':textfile='{_ff_path(kicker_f)}':fontsize=24:fontcolor=0x67e8f9:x=96:y=660,"
-            f"drawtext=fontfile='{bold_ff}':textfile='{_ff_path(title_f)}':fontsize=34:fontcolor=0xf8fafc:line_spacing=6:x=96:y=694,"
-            f"drawtext=fontfile='{bold_ff}':textfile='{_ff_path(cta_f)}':fontsize=25:fontcolor=0xfda4af:x=96:y=1365,"
-            "scale=out_range=tv,format=yuv420p[vout]",
-            f"[0:a]atrim=0:{clip_dur:.2f},afade=t=out:st={max(0.5, clip_dur - 1.2):.2f}:d=1.2,"
-            "loudnorm=I=-14:TP=-1.0:LRA=11[aout]",
+        # Inputs:
+        # 0 = audio MP3
+        # 1 = full-screen 1280x720 Ken Burns stage MP4
+        # 2 = Billy talking loop MP4 (or static keyframe)
+        # 3 = (optional) Kaia talking loop MP4
+        inputs = ["-i", str(audio_path), "-i", str(stage_mp4)]
+        if has_dual_loops:
+            inputs += ["-stream_loop", "-1", "-i", str(billy_loop_path), "-stream_loop", "-1", "-i", str(kaia_loop_path)]
+        else:
+            inputs += ["-loop", "1", "-framerate", str(fps), "-i", str(static_host)]
+
+        kaia_expr = _speaker_enable_expr(turns, "Kaia")
+        billy_expr = _speaker_enable_expr(turns, "Billy")
+
+        fg: list[str] = [
+            # Stepped broadcast vignette + top bar + lower-third glass card + PiP glass frame
+            "[1:v]"
+            "drawbox=x=0:y=0:w=1280:h=44:color=0x060d1c@0.80:t=fill,"
+            "drawbox=x=0:y=420:w=1280:h=48:color=0x050b18@0.18:t=fill,"
+            "drawbox=x=0:y=468:w=1280:h=52:color=0x050b18@0.36:t=fill,"
+            "drawbox=x=0:y=520:w=1280:h=200:color=0x050b18@0.58:t=fill,"
+            "drawbox=x=24:y=520:w=872:h=168:color=0x071124@0.90:t=fill,"
+            "drawbox=x=912:y=446:w=344:h=242:color=0x071124@0.94:t=fill,"
+            "drawbox=x=916:y=640:w=336:h=44:color=0x050a16@0.96:t=fill[base]",
+            # Live electric cyan audio waveform directly underneath PiP hosts
+            f"[0:a]aformat=channel_layouts=mono,"
+            f"showwaves=s=336x40:mode=cline:draw=full:rate={fps}:colors=#22d3ee:scale=sqrt[waves]",
+            "[2:v]scale=336:189:force_original_aspect_ratio=increase,crop=336:189,format=yuv420p[pip_billy]",
         ]
+
+        if has_dual_loops:
+            fg.append("[3:v]scale=336:189:force_original_aspect_ratio=increase,crop=336:189,format=yuv420p[pip_kaia]")
+            fg.append("[base][pip_billy]overlay=x=916:y=450:shortest=1[p1]")
+            fg.append(f"[p1][pip_kaia]overlay=x=916:y=450:enable='{kaia_expr}':shortest=1[p2]")
+        else:
+            fg.append("[base][pip_billy]overlay=x=916:y=450:shortest=1[p2]")
+
+        fg.append("[p2][waves]overlay=x=916:y=642:shortest=1[comp]")
+
+        draws: list[str] = [
+            f"drawtext=fontfile='{bold_ff}':textfile='{_ff_path(top_badge)}':fontsize=15:fontcolor=0x67e8f9:x=28:y=14",
+            f"drawtext=fontfile='{reg_ff}':textfile='{_ff_path(site_badge)}':fontsize=14:fontcolor=0xcbd5e1:x=960:y=14",
+            # Active speaker border glow around PiP + speaker label
+            f"drawbox=x=912:y=446:w=344:h=242:color=0x22d3ee@0.85:t=3:enable='{billy_expr}'",
+            f"drawbox=x=912:y=446:w=344:h=242:color=0xfb7185@0.90:t=3:enable='{kaia_expr}'",
+            f"drawbox=x=42:y=534:w=138:h=24:color=0x0e2a42@0.95:t=fill:enable='{billy_expr}'",
+            f"drawbox=x=42:y=534:w=158:h=24:color=0x381529@0.95:t=fill:enable='{kaia_expr}'",
+            f"drawtext=fontfile='{bold_ff}':textfile='{_ff_path(billy_lbl)}':fontsize=13:fontcolor=0x67e8f9:x=52:y=540:enable='{billy_expr}'",
+            f"drawtext=fontfile='{bold_ff}':textfile='{_ff_path(kaia_lbl)}':fontsize=13:fontcolor=0xfda4af:x=52:y=540:enable='{kaia_expr}'",
+        ]
+
+        # Beat headlines + chapter pill + accent stripe (switching every ~25-32s with each new concrete scene!)
+        for idx, beat in enumerate(active_beats):
+            st = float(beat["start_sec"])
+            en = float(beat["end_sec"])
+            if idx < len(active_beats) - 1:
+                en = max(st + 0.05, en - 0.04)
+            col = ACCENT_HEX.get(str(beat.get("accent") or ""), "0x22d3ee")
+            c_idx = int(beat.get("chapter_index") or 0)
+            ch_title = clean_ws(chapters[c_idx].get("title")) if c_idx < len(chapters) else ""
+            ch_tag = tmp_dir / f"ch_tag_{idx + 1:02d}.txt"
+            ch_tag.write_text(
+                wrap_lines(f"CH {c_idx + 1}/{max(1, len(chapters))}  |  {ch_title}", 48, 1),
+                encoding="utf-8", newline="\n",
+            )
+            bf = tmp_dir / f"beat_{idx + 1:02d}.txt"
+            bf.write_text(wrap_lines(str(beat.get("headline") or ""), 58, 1), encoding="utf-8", newline="\n")
+            draws.append(f"drawbox=x=24:y=520:w=7:h=168:color={col}@1.0:t=fill:enable='between(t,{st:.2f},{en:.2f})'")
+            draws.append(
+                f"drawtext=fontfile='{bold_ff}':textfile='{_ff_path(ch_tag)}':fontsize=13:fontcolor={col}:"
+                f"x=216:y=540:enable='between(t,{st:.2f},{en:.2f})'"
+            )
+            draws.append(
+                f"drawtext=fontfile='{bold_ff}':textfile='{_ff_path(bf)}':fontsize=22:fontcolor=0xf8fafc:"
+                f"x=42:y=568:enable='between(t,{st:.2f},{en:.2f})'"
+            )
+
+        # Live rolling 2-line captions synchronized to Billy & Kaia's dialogue!
+        for idx, cap in enumerate(captions):
+            st = float(cap["start_sec"])
+            en = float(cap["end_sec"])
+            if idx < len(captions) - 1:
+                en = max(st + 0.05, en - 0.04)
+            cf = tmp_dir / f"cap_{idx + 1:03d}.txt"
+            cf.write_text(cap["text"], encoding="utf-8", newline="\n")
+            draws.append(
+                f"drawtext=fontfile='{reg_ff}':textfile='{_ff_path(cf)}':fontsize=19:fontcolor=0xe2e8f0:"
+                f"line_spacing=6:x=42:y=606:enable='between(t,{st:.2f},{en:.2f})'"
+            )
+
+        # Bottom 4-segment chapter progress bar
+        if chapters:
+            seg_total_w = 1232
+            seg_gap = 8
+            seg_w = int((seg_total_w - seg_gap * (len(chapters) - 1)) / len(chapters))
+            for idx, ch in enumerate(chapters):
+                st = 0.0 if idx == 0 else float(ch.get("start_sec") or 0.0)
+                en = float(chapters[idx + 1].get("start_sec") or total_dur) if idx + 1 < len(chapters) else total_dur + 1.0
+                col = ACCENT_HEX.get(str(ch.get("accent") or ""), "0x22d3ee")
+                sx = 24 + idx * (seg_w + seg_gap)
+                draws.append(f"drawbox=x={sx}:y=700:w={seg_w}:h=10:color=0x1e293b@0.90:t=fill")
+                draws.append(f"drawbox=x={sx}:y=700:w={seg_w}:h=10:color={col}@1.0:t=fill:enable='between(t,{st:.2f},{en:.2f})'")
+
+        fg.append("[comp]" + ",".join(draws) + ",scale=out_range=tv,format=yuv420p[vout]")
+
+        # Write filtergraph to a file so long caption lists never hit OS command-line length limits!
+        fg_script = tmp_dir / "filtergraph.txt"
+        fg_script.write_text(";\n".join(fg), encoding="utf-8", newline="\n")
 
         draft_mp4 = tmp_dir / output_mp4.name
         cmd = [
             ffmpeg_bin, "-y", "-hide_banner", "-loglevel", "error",
-            "-i", str(audio_path),
-            "-loop", "1", "-framerate", str(fps), "-i", str(cover_path),
-            "-loop", "1", "-framerate", str(fps), "-i", str(lead_slide),
+            *inputs,
+            "-t", f"{total_dur:.2f}",
+            "-filter_complex_script", str(fg_script),
+            "-map", "[vout]", "-map", "0:a",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-pix_fmt", "yuv420p", "-color_range", "tv",
+            "-c:a", "aac", "-ac", "2", "-ar", "48000", "-b:a", "128k",
+            "-movflags", "+faststart",
+            "-shortest",
+            str(draft_mp4),
+        ]
+        proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
+        if proc.returncode != 0 or not draft_mp4.is_file() or draft_mp4.stat().st_size < 4096:
+            return {"ok": False, "reason": clean_ws(proc.stderr or f"ffmpeg exit {proc.returncode}")[:320]}
+        draft_mp4.replace(output_mp4)
+
+    return {
+        "ok": True,
+        "path": str(output_mp4),
+        "bytes": output_mp4.stat().st_size,
+        "duration_sec": round(total_dur, 1),
+        "scene_count": len(active_beats),
+        "dual_flow_loops": has_dual_loops,
+    }
+
+
+def render_vertical_shorts_teaser(
+    episode: dict,
+    audio_path: Path,
+    beats: list[dict],
+    scenes: list[Path],
+    output_mp4: Path,
+    *,
+    keyframe_path: Path = STUDIO_KEYFRAME_PATH,
+    cover_path: Path = COVER_PATH,
+    max_seconds: float = 55.0,
+    fps: int = 30,
+) -> dict:
+    """Render 1080x1920 9:16 Shorts/Reels teaser cycling through 3 concrete scenes + live captions (-14 LUFS)."""
+    ffmpeg_bin = shutil.which("ffmpeg")
+    if not ffmpeg_bin:
+        return {"ok": False, "reason": "ffmpeg not installed"}
+    bold_font, reg_font = find_system_fonts()
+    if not bold_font:
+        return {"ok": False, "reason": "No system TrueType font found"}
+
+    audio_dur = probe_audio_duration(audio_path)
+    clip_dur = min(audio_dur, float(max_seconds))
+
+    # Pick up to 3 concrete beats spanning clip_dur (~18s each!)
+    sel_count = min(3, len(scenes), len(beats))
+    if sel_count < 1:
+        return {"ok": False, "reason": "No scenes available for Shorts"}
+    step = clip_dur / sel_count
+    short_beats = []
+    short_scenes = []
+    for i in range(sel_count):
+        b = dict(beats[i])
+        b["start_sec"] = round(i * step, 2)
+        b["end_sec"] = round(clip_dur if i == sel_count - 1 else (i + 1) * step, 2)
+        short_beats.append(b)
+        short_scenes.append(scenes[i])
+
+    turns = [
+        {**t, "end_sec": min(clip_dur, t["end_sec"])}
+        for t in build_turn_timeline(episode, audio_dur)
+        if t["start_sec"] < clip_dur
+    ]
+    captions = [c for c in build_caption_chunks(turns, max_words=11, max_chars_line=38) if c["start_sec"] < clip_dur]
+    has_dual_loops = Path(BILLY_LOOP_PATH).is_file() and Path(KAIA_LOOP_PATH).is_file()
+    host_img = Path(keyframe_path) if Path(keyframe_path).is_file() else Path(cover_path)
+
+    output_mp4 = Path(output_mp4)
+    output_mp4.parent.mkdir(parents=True, exist_ok=True)
+
+    with tempfile.TemporaryDirectory(dir=output_mp4.parent) as tmp:
+        tmp_dir = Path(tmp)
+        stage_mp4 = tmp_dir / "shorts_stage.mp4"
+        if not _render_ken_burns_stage(short_beats, short_scenes, stage_mp4, width=820, height=460, fps=fps, ffmpeg_bin=ffmpeg_bin):
+            return {"ok": False, "reason": "Shorts Ken Burns stage failed"}
+
+        bold_ff = _ff_path(bold_font)
+        reg_ff = _ff_path(reg_font)
+
+        # Safe zone box: x=60..900 (w=840), y=220..1500 (clears top 220px, bottom 420px, right 180px)
+        kicker_f = tmp_dir / "sh_kicker.txt"
+        cta_f = tmp_dir / "sh_cta.txt"
+        kicker_f.write_text(f"LOOP #{episode.get('loop_number', 1)}  |  BILLY & KAIA", encoding="utf-8", newline="\n")
+        cta_f.write_text("Full daily episode  |  billyloops.com/podcast", encoding="utf-8", newline="\n")
+
+        billy_expr = _speaker_enable_expr(turns, "Billy")
+        kaia_expr = _speaker_enable_expr(turns, "Kaia")
+
+        fg = [
+            # Full-bleed blurred darkened backdrop from the active stage + crisp safe-zone glass card
+            "[2:v]split=2[st_bg][st_fg]",
+            "[st_bg]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,"
+            "gblur=sigma=24,eq=brightness=-0.28:saturation=1.15,"
+            "drawbox=x=60:y=225:w=840:h=1265:color=0x091326@0.88:t=fill,"
+            "drawbox=x=60:y=225:w=840:h=1265:color=0x22d3ee@0.55:t=3,"
+            "drawbox=x=70:y=1140:w=820:h=170:color=0x060c1a@0.92:t=fill,"
+            "drawbox=x=70:y=1324:w=820:h=84:color=0x050a16@0.94:t=fill[bg]",
+            "[1:v]scale=480:270:force_original_aspect_ratio=increase,crop=480:270,format=yuv420p[host_b]",
+            f"[3:a]aresample=48000,aformat=channel_layouts=mono,"
+            f"showwaves=s=410x37:mode=cline:draw=full:rate={fps}:colors=#22d3ee:scale=sqrt,scale=820:74[waves]",
+            "[bg][host_b]overlay=x=240:y=245:shortest=1[s0]",
+        ]
+        if has_dual_loops:
+            fg.append("[4:v]scale=480:270:force_original_aspect_ratio=increase,crop=480:270,format=yuv420p[host_k]")
+            fg.append(f"[s0][host_k]overlay=x=240:y=245:enable='{kaia_expr}':shortest=1[s1]")
+        else:
+            fg.append("[s0]null[s1]")
+        fg.extend([
+            "[s1][st_fg]overlay=x=70:y=660:shortest=1[s2]",
+            "[s2][waves]overlay=x=70:y=1330:shortest=1[s3]",
+        ])
+
+        draws = [
+            f"drawbox=x=237:y=242:w=486:h=276:color=0x22d3ee@0.85:t=3:enable='{billy_expr}'",
+            f"drawbox=x=237:y=242:w=486:h=276:color=0xfb7185@0.90:t=3:enable='{kaia_expr}'",
+            f"drawtext=fontfile='{bold_ff}':textfile='{_ff_path(kicker_f)}':fontsize=24:fontcolor=0x67e8f9:x=84:y=538",
+            f"drawtext=fontfile='{bold_ff}':textfile='{_ff_path(cta_f)}':fontsize=24:fontcolor=0xfda4af:x=84:y=1432",
+        ]
+        for idx, b in enumerate(short_beats):
+            st = float(b["start_sec"])
+            en = float(b["end_sec"])
+            if idx < len(short_beats) - 1:
+                en = max(st + 0.05, en - 0.04)
+            tf = tmp_dir / f"sh_t_{idx}.txt"
+            tf.write_text(wrap_lines(str(b.get("headline") or ""), 28, 2), encoding="utf-8", newline="\n")
+            draws.append(
+                f"drawtext=fontfile='{bold_ff}':textfile='{_ff_path(tf)}':fontsize=33:fontcolor=0xf8fafc:"
+                f"line_spacing=6:x=84:y=574:enable='between(t,{st:.2f},{en:.2f})'"
+            )
+        for idx, cap in enumerate(captions):
+            st = float(cap["start_sec"])
+            en = float(cap["end_sec"])
+            if idx < len(captions) - 1:
+                en = max(st + 0.05, en - 0.04)
+            cf = tmp_dir / f"sh_c_{idx:03d}.txt"
+            cf.write_text(cap["text"], encoding="utf-8", newline="\n")
+            col = "0xfda4af" if cap["speaker"] == "Kaia" else "0xe0f2fe"
+            draws.append(
+                f"drawtext=fontfile='{bold_ff}':textfile='{_ff_path(cf)}':fontsize=30:fontcolor={col}:"
+                f"line_spacing=10:x=96:y=1178:enable='between(t,{st:.2f},{en:.2f})'"
+            )
+
+        fg.append("[s3]" + ",".join(draws) + ",scale=out_range=tv,format=yuv420p[vout]")
+        fg.append(
+            f"[0:a]atrim=0:{clip_dur:.2f},afade=t=out:st={max(0.5, clip_dur - 1.2):.2f}:d=1.2,"
+            "loudnorm=I=-14:TP=-1.0:LRA=11[aout]"
+        )
+
+        fg_script = tmp_dir / "shorts_fg.txt"
+        fg_script.write_text(";\n".join(fg), encoding="utf-8", newline="\n")
+
+        draft_mp4 = tmp_dir / output_mp4.name
+        # Pass audio twice (input 0 for loudnorm, input 3 for showwaves) so loudnorm buffering never starves showwaves
+        shorts_inputs = ["-i", str(audio_path)]
+        if has_dual_loops:
+            shorts_inputs += [
+                "-stream_loop", "-1", "-i", str(BILLY_LOOP_PATH),
+                "-i", str(stage_mp4),
+                "-i", str(audio_path),
+                "-stream_loop", "-1", "-i", str(KAIA_LOOP_PATH),
+            ]
+        else:
+            shorts_inputs += [
+                "-loop", "1", "-framerate", str(fps), "-i", str(host_img),
+                "-i", str(stage_mp4),
+                "-i", str(audio_path),
+            ]
+        cmd = [
+            ffmpeg_bin, "-y", "-hide_banner", "-loglevel", "error",
+            *shorts_inputs,
             "-t", f"{clip_dur:.2f}",
-            "-filter_complex", ";".join(fg),
+            "-filter_complex_script", str(fg_script),
             "-map", "[vout]", "-map", "[aout]",
             "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-pix_fmt", "yuv420p", "-color_range", "tv",
             "-c:a", "aac", "-ac", "2", "-ar", "48000", "-b:a", "128k",
@@ -544,7 +977,7 @@ def render_vertical_shorts_teaser(
         ]
         proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
         if proc.returncode != 0 or not draft_mp4.is_file() or draft_mp4.stat().st_size < 4096:
-            return {"ok": False, "reason": clean_ws(proc.stderr or f"ffmpeg exit {proc.returncode}")[:300]}
+            return {"ok": False, "reason": clean_ws(proc.stderr or f"ffmpeg exit {proc.returncode}")[:320]}
         draft_mp4.replace(output_mp4)
 
     return {
@@ -556,13 +989,14 @@ def render_vertical_shorts_teaser(
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Render hybrid Billy & Kaia podcast studio MP4 + optional 9:16 Shorts teaser.")
+    parser = argparse.ArgumentParser(description="Render v2 Broadcast Hybrid Billy & Kaia podcast MP4 + 9:16 Shorts teaser.")
     parser.add_argument("--episodes-json", type=str, default=str(EPISODES_PATH))
     parser.add_argument("--audio", type=str, default="", help="Optional local audio MP3 override.")
     parser.add_argument("--out-mp4", type=str, required=True, help="Output 16:9 full episode MP4 path.")
     parser.add_argument("--out-shorts", type=str, default="", help="Optional output 9:16 Shorts teaser MP4 path.")
     parser.add_argument("--max-seconds", type=float, default=0.0, help="Optional duration cap for fast local previews.")
-    parser.add_argument("--fresh-slides", action="store_true", help="Generate 4 fresh Gemini chapter illustrations (~$0.12).")
+    parser.add_argument("--beats-per-chapter", type=int, default=BEATS_PER_CHAPTER, help="Concrete story scenes per chapter (default: 3 -> 12 total).")
+    parser.add_argument("--fresh-slides", action="store_true", help="Generate fresh Gemini editorial illustrations for each beat (~$0.35-$0.45).")
     parser.add_argument("--upload-r2", action="store_true", help="Upload rendered MP4(s) to Cloudflare R2 and record URLs in podcast_episodes.json.")
     parser.add_argument("--force", action="store_true", help="Re-render video even if today's episode already has a live video_url.")
     args = parser.parse_args(argv)
@@ -571,28 +1005,41 @@ def main(argv: list[str] | None = None) -> int:
     if args.upload_r2 and not args.force and clean_ws(episode.get("video_url")).startswith("https://"):
         print(f"[skip] Video already published for {episode.get('episode_id')}; pass --force to regenerate.")
         return 0
-    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
 
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     with tempfile.TemporaryDirectory() as tmp:
         tmp_dir = Path(tmp)
         audio_path = resolve_audio_input(episode, tmp_dir, Path(args.audio) if args.audio else None)
-        slides = prepare_chapter_slides(
+        audio_dur = probe_audio_duration(audio_path)
+        cap = args.max_seconds if args.max_seconds > 0 else None
+        target_dur = min(audio_dur, cap) if cap else audio_dur
+
+        beats = plan_visual_storyboard(
             episode,
+            audio_dur,
+            api_key=api_key if args.fresh_slides else "",
+            beats_per_chapter=max(1, int(args.beats_per_chapter)),
+        )
+        scenes = prepare_storyboard_scenes(
+            beats,
             tmp_dir,
             api_key=api_key,
             generate_fresh=bool(args.fresh_slides),
         )
-        cap = args.max_seconds if args.max_seconds > 0 else None
-        wide = render_widescreen_video(episode, audio_path, slides, Path(args.out_mp4), max_seconds=cap)
+
+        wide = render_widescreen_video(episode, audio_path, beats, scenes, Path(args.out_mp4), max_seconds=cap)
         if not wide.get("ok"):
             print(f"[error] 16:9 video render failed: {wide.get('reason')}", file=sys.stderr)
             return 1
-        print(f"[ok] Rendered 16:9 studio video: {wide['path']} ({wide['bytes'] // 1024} KB, {wide['duration_sec']}s)")
+        print(
+            f"[ok] Rendered 16:9 broadcast video ({wide['scene_count']} scenes, flow_loops={wide['dual_flow_loops']}): "
+            f"{wide['path']} ({wide['bytes'] // 1024} KB, {wide['duration_sec']}s)"
+        )
 
         shorts = None
         if args.out_shorts:
             shorts_cap = min(55.0, cap) if cap else 55.0
-            shorts = render_vertical_shorts_teaser(episode, audio_path, slides[0], Path(args.out_shorts), max_seconds=shorts_cap)
+            shorts = render_vertical_shorts_teaser(episode, audio_path, beats, scenes, Path(args.out_shorts), max_seconds=shorts_cap)
             if not shorts.get("ok"):
                 print(f"[warn] 9:16 Shorts render skipped: {shorts.get('reason')}", file=sys.stderr)
             else:
@@ -604,6 +1051,8 @@ def main(argv: list[str] | None = None) -> int:
             if up_w.get("ok"):
                 episode["video_url"] = up_w["public_url"]
                 episode["video_updated_at"] = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+                episode["video_scenes"] = wide["scene_count"]
+                episode["video_version"] = "v2-broadcast"
                 print(f"[ok] Uploaded 16:9 video to R2: {up_w['public_url']}")
             if shorts and shorts.get("ok"):
                 up_s = upload_file_to_r2(Path(args.out_shorts), f"{base_key}-shorts.mp4", content_type="video/mp4")
