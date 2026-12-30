@@ -1222,7 +1222,7 @@ def render_podcast_rss(catalog: dict, *, site_url: str = "https://billyloops.com
             "    </item>"
         )
 
-    cover_url = f"{site_url.rstrip('/')}/assets/podcast-cover.jpg"
+    cover_url = f"{site_url.rstrip('/')}/assets/podcast-cover.jpg?v=2"
     return (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<rss version="2.0"\n'
