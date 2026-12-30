@@ -1,0 +1,62 @@
+<section id="relay" hidden aria-labelledby="relayTitle">
+<div class="relayDesk">
+ <div class="bar">
+  <button id="relayHome" class="brand" aria-label="Back to Billy’s Workshop">
+   <svg viewBox="0 0 92 48" aria-hidden="true"><path d="M46 24C37 12 32 7 23 7C1 7 1 41 23 41C32 41 37 36 46 24" stroke="#49e2ff" fill="none" stroke-width="11" stroke-linecap="round"/><path d="M46 24C55 12 60 7 69 7C91 7 91 41 69 41C60 41 55 36 46 24" stroke="#ff8068" fill="none" stroke-width="11" stroke-linecap="round"/></svg>
+   <b>Workshop</b>
+  </button>
+  <div class="nav">
+   <button id="relaySetup" class="quiet">Lessons</button>
+   <button id="relayMenu" class="outline">Relays</button>
+   <button id="relayHelp" class="outline" aria-label="How to play and sound settings">?</button>
+  </div>
+ </div>
+ <div class="lead">
+  <div><h1 id="relayTitle">Pip’s First <em>Question</em></h1><p>Light three lamps with two lessons and <strong>one pit stop.</strong></p></div>
+  <nav aria-label="Relay order">
+   <button id="relayRace0" aria-pressed="true"><i>1</i>When to help</button>
+   <button id="relayRace1" aria-pressed="false"><i>2</i>What to keep</button>
+   <button id="relayEdit" hidden><i>3</i>Vega’s relay</button>
+   <button id="relayChange" hidden>Edit lamps</button>
+  </nav>
+ </div>
+ <section class="studio" aria-label="Pip’s coaching table">
+  <div class="track">
+    <div id="relayRoute" aria-label="Lamp order"></div>
+    <div id="relayField">
+     <div id="relayBoard" role="img" tabindex="-1" aria-label="Bank shot table">
+      <canvas id="relayBack" width="1672" height="941"></canvas>
+      <canvas id="relayModels"></canvas>
+      <canvas id="relayFX" width="1672" height="941"></canvas>
+      <svg id="relayDirection" viewBox="0 0 1672 941" aria-hidden="true"><path id="relayDots" stroke="#78fff3" fill="none" stroke-width="10" stroke-dasharray="1 29" stroke-linecap="round"/><path id="relayEnd" stroke="#cbfff2" fill="none" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" d="M-24 -17 0 0 -24 17"/></svg>
+      <span id="relayQuip" hidden></span>
+     </div>
+     <span id="relayBoardLabel"></span><span id="relayMeasure" hidden></span>
+     <div class="transport" hidden>
+       <button id="relayReplayButton" class="outline">Replay</button>
+       <input type="range" min="0" max="1000" id="relayTime" aria-label="Shot playback position">
+     </div>
+    </div>
+    <div class="memory" id="relayMemory" aria-label="Pip’s two lessons"></div>
+  </div>
+  <aside class="host" id="relayHost" aria-label="Pip">
+    <div id="relayPortrait" aria-hidden="true">
+      <div class="backdrop"></div><div class="stand"></div>
+      <div class="fallback"><div><i></i><i></i></div></div>
+      <canvas id="relayPip"></canvas><div class="question" id="relayMark">?</div>
+    </div>
+    <div id="relayStop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.3 2.2a6.3 6.3 0 0 0-7.2 8.1L2 16.5a3.65 3.65 0 0 0 5.2 5.1l6.2-6.2a6.45 6.45 0 0 0 8.45-7.7l-4.6 4.15-4.1-1.05-1.05-4.15 4.4-4.2Z"/><circle cx="5.5" cy="18.5" r="1.15" fill="#151d3a"/></svg><span id="relayRemaining"></span></div>
+    <div class="copy" aria-live="polite" aria-atomic="true"><div id="relaySpeaker"></div><h2 id="relayAsk" tabindex="-1"></h2><p id="relayReason"></p></div>
+    <div id="relayChoices"></div>
+  </aside>
+ </section>
+ <footer><span><i></i><span id="relaySaved">Saved on this device</span></span>
+   <button class="quiet" id="relayUndo" disabled>↶ Undo choice</button>
+   <button class="quiet" id="relayReset">Restart</button>
+ </footer>
+</div>
+<dialog id="relayCourses" aria-labelledby="relayPanelTitle">
+  <div class="sticky"><strong id="relayPanelTitle"></strong><button id="relayClose" class="outline" aria-label="Close panel">Close ×</button></div>
+  <article id="relayContent"></article>
+</dialog>
+</section>

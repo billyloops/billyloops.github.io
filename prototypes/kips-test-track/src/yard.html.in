@@ -1,0 +1,23 @@
+<main id="yard" aria-label="Pip’s First Adventure" hidden>
+ <div id="yDrive" tabindex="0" aria-label="Drive with WASD or arrow keys. Drag to look around."><canvas id="yView"></canvas><canvas id="yLow" hidden></canvas></div>
+ <div id="yDoor"><strong>Billy’s Workshop</strong><span>Pip’s First Adventure</span></div>
+ <div id="yTop">
+  <button id="yBack" aria-label="Workshop">‹ <span>Workshop</span></button>
+  <div id="yTask"><b id="yNum"></b><div><small id="yName"></small><strong id="yGoal"></strong></div><span id="yRange"></span></div>
+  <button id="yPack">Garage</button>
+  <button id="yHelp" aria-label="Driving help">?</button>
+ </div>
+ <div id="yRight">
+  <canvas id="yMap" aria-label="Map of the backyard"></canvas>
+  <button id="yBrain" aria-pressed="true">Brain View</button>
+  <span id="yLegend">Trail · <b>Hint</b></span>
+ </div>
+ <button id="yPip" aria-label="Ask Pip"><span class="yHead"><i></i><i></i></span><span><small id="yWho">PIP</small><span id="yTalk" role="status"></span></span></button>
+ <div id="yArrow"><b>➤</b></div>
+ <div id="yStick" aria-label="Touch joystick"><i></i></div>
+ <div id="yActs"><button id="yBrake">Brake</button><button id="yJump">Hop</button><button id="yUse" hidden>Collect</button></div>
+ <div id="ySpeed"><b>0</b> m/s</div>
+ <div id="yTips">WASD / arrows · Drive &nbsp; Space · Hop &nbsp; Shift · Drift &nbsp; E · Pick up &nbsp; Q · Ask Pip</div>
+ <div id="yReplay" hidden><span id="yReplayText">Pip’s turn</span><button id="yCancel">Take over</button></div>
+ <dialog id="yModal"><div id="yContents"></div></dialog>
+</main>
