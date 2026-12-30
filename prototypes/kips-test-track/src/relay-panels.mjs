@@ -219,7 +219,7 @@ export function relayPanels({
     sync();
     box.prepend(sound);
     row(
-      button("Practice", "Practice", free),
+      button("Practice", free, "Practice"),
       link("Back to relay", "HelpDone", () => {}, "primary"),
     );
   }

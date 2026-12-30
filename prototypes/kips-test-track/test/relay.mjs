@@ -106,6 +106,18 @@ try {
   await $("#relay[data-taken='2'][data-stage=ask]").waitFor();
   await assumed(2, 2);
   const draft = await read();
+  // The help shortcut opens the same practice bench without spending a stop.
+  await click("Help");
+  await $("#relayCourses[data-page=help]").waitFor();
+  await click("Practice");
+  await $("#relayCourses[data-page=free]").waitFor();
+  await click("Free");
+  await wait("aim");
+  await p.keyboard.press("Escape");
+  await $("#relayCourses[data-page=free]").waitFor();
+  await click("Close");
+  await assumed(2, 2);
+  assert.deepEqual(await read(), draft);
   await click("Coach");
   await drag(-34, true);
   await wait("aim");
@@ -262,7 +274,7 @@ try {
   assert.deepEqual(errors, []);
   assert.deepEqual(external, []);
   console.log(
-    "3D pin, handmade starters, canceled and missed practice, reload during a swap, both orders, rewind, scrub, lap, protected remix, dock replay, graphics loss recovery and old saves passed.",
+    "3D pin, handmade starters, canceled and missed practice, reload during a swap, both orders, rewind, scrub, lap, protected remix, dock replay, help practice, graphics loss recovery and old saves passed.",
   );
 } catch (e) {
   console.error((await $("body").innerText()).slice(-830), errors);
