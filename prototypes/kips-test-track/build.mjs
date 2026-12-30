@@ -10,7 +10,8 @@ const css = (
   read("src/mission.css") +
   read("src/solo.css") +
   read("src/relay.css") +
-  read("src/experiment.css")
+  read("src/experiment.css") +
+  read("src/invent.css")
 )
   .replace(
     "OUTFITMEDIUM",
@@ -18,6 +19,10 @@ const css = (
       "node_modules/@fontsource/outfit/files/outfit-latin-500-normal.woff2",
       "font/woff2",
     ),
+  )
+  .replace(
+    "../assets/workshop.webp",
+    data("assets/workshop.webp", "image/webp"),
   )
   .replace("COACHDATA", data("assets/coach.webp", "image/webp"))
   .replace("BADGEDATA", data("assets/badges.webp", "image/webp"))
@@ -41,16 +46,22 @@ const js = (
     target: "es2020",
   })
 ).outputFiles[0].text;
-const license = ["three", "@fontsource/outfit"]
-  .map((n) => read("node_modules/" + n + "/LICENSE"))
-  .join("\n");
+const license =
+  ["three", "@fontsource/outfit"]
+    .map((n) => read("node_modules/" + n + "/LICENSE"))
+    .join("\n") +
+  "\nRapier 3D by Dimforge, Apache License 2.0.\n" +
+  read("node_modules/playwright-core/LICENSE");
 const html = read("src/page.html.in")
   .replace("<!--WORKSHOP-->", () => read("src/workshop.html.in"))
   .replace("<!--MISSION-->", () => read("src/mission.html.in"))
   .replace("<!--SOLO-->", () => read("src/solo.html.in"))
   .replace(
     "<!--RELAY-->",
-    () => read("src/relay.html.in") + read("src/experiment.html.in"),
+    () =>
+      read("src/relay.html.in") +
+      read("src/experiment.html.in") +
+      read("src/invent.html.in"),
   )
   .replace("/*STYLE*/", () => css)
   .replace("/*APP*/", () => js.replace(/<\/script/gi, "<\\/script"))

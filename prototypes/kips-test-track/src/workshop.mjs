@@ -1,3 +1,4 @@
+import { installInvention } from "./invent.mjs";
 import { installExperiment } from "./experiment.mjs";
 import { createRoom } from "./room.mjs";
 import {
@@ -59,6 +60,21 @@ export function installWorkshop({
   try {
     storage = window.localStorage;
   } catch {}
+  const invent = installInvention({
+    storage,
+    wake,
+    sound,
+    chirp,
+    reduce,
+    leave: () => home(),
+  });
+  $("invent").onclick = () => {
+    if (hub.hidden || panel.open || parade.active || transition) return;
+    wake();
+    hub.hidden = true;
+    activity = "invent";
+    invent();
+  };
   const openExperiment = installExperiment({
     storage,
     reduce,
@@ -445,7 +461,7 @@ export function installWorkshop({
     hub.hidden = false;
     hot = null;
     last = 0;
-    document.title = "Billy’s Workshop V7 · Billy Loops";
+    document.title = "Billy’s Workshop V8 · Billy Loops";
     gaze = null;
     lastTouch = clock;
     welcome = clock;
@@ -460,7 +476,7 @@ export function installWorkshop({
       parade.start(outcome.id, !room, selectedRelay);
       return;
     }
-    if (room && !reduce && seat !== "experiment") {
+    if (room && !reduce && seat !== "experiment" && seat !== "invent") {
       transition = {
         seat,
         back: true,
@@ -759,6 +775,7 @@ export function installWorkshop({
       e.metaKey
     )
       return;
+    if (e.key.toLowerCase() === "i") return $("invent").click();
     if (e.key.toLowerCase() === "e") return startExperiment();
     const station = {
       1: "kip",

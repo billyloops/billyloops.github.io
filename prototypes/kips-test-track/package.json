@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.17.3",
     "@fontsource/outfit": "^5.2.8",
     "esbuild": "^0.25.12",
     "playwright-core": "^1.56.1",
@@ -10,10 +11,11 @@
   "scripts": {
     "build": "node build.mjs",
     "test": "node --test test/*.test.mjs",
-    "browser": "node test/play.mjs && node test/touch.mjs && node test/lesson.mjs && node test/workshop.mjs && node test/workshop-touch.mjs && node test/workshop-fallback.mjs && node test/workshop-motion.mjs && npm run mission && npm run solo && npm run relay && npm run experiment",
+    "browser": "node test/play.mjs && node test/touch.mjs && node test/lesson.mjs && node test/workshop.mjs && node test/workshop-touch.mjs && node test/workshop-fallback.mjs && node test/workshop-motion.mjs && npm run mission && npm run solo && npm run relay && npm run experiment && npm run invention",
     "experiment": "node test/experiment.mjs && node test/experiment.mjs --phone && node test/experiment.mjs --phone --fallback && node test/experiment-input.mjs",
     "mission": "node test/mission.mjs && node test/mission-touch.mjs && node test/mission-fallback.mjs",
     "relay": "node test/relay.mjs && node test/relay-touch.mjs && node test/relay-fallback.mjs",
-    "solo": "node test/solo.mjs && node test/solo-touch.mjs && node test/solo-fallback.mjs"
+    "solo": "node test/solo.mjs && node test/solo-touch.mjs && node test/solo-fallback.mjs",
+    "invention": "node test/invention.mjs && node test/invention.mjs --phone && node test/invention.mjs --phone --fallback"
   }
 }

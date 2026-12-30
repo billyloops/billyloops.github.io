@@ -1,4 +1,12 @@
-# Billy’s Workshop V7
+# Billy’s Workshop V8 · Pip’s First Invention
+
+Open dist/index.html or Billys-Workshop-V8.html. Select the gold button or press **I**. Fit the magnet, choose Test drive, then press Space while the dot is green. Drag on the model to rotate. Keys 1–6 fit or remove parts. Escape returns to the workshop. Free build loans all six parts. Choose it again to change course.
+
+Run `npm ci`, `npm run build`, `npm test`, then `npm run invention` or `npm run browser` with Chrome. Rapier 3D (Apache 2.0) is bundled locally. WebAssembly is required. The Blender source is assets/Invention.blend. Regenerate it and the GLB with `blender --background --factory-startup --python-exit-code 1 --python tools/invention.py` in a clean working copy. The generator replaces those assets.
+
+Read [INVENTION.md](INVENTION.md) for progression, saves, playtesting and design decisions. The following notes describe the earlier chapters, still accessible from the workshop.
+
+## Billy’s Workshop V7
 
 Open **Billys-Workshop-V7.html** or the copy in **dist/index.html** on a desktop browser. Pick **Pip’s First Experiment** or press **E**. All game logic, scenes and typefaces are embedded. There is no network requirement or cloud model during play.
 
