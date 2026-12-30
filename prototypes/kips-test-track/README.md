@@ -4,7 +4,7 @@
 
 Tap Play music in the workshop or interact with a station to unlock browser audio. Music follows the workshop and fades out during games and the victory lap. The music toggle persists independently under the master Sound control in Pip’s dock. The backyard and friendship puzzles also have local mute switches. No network connection is required.
 
-- The original 16-bar score in assets/menu-score.json was composed with Gemini via Google Ultra. Run `node tools/menu-music.mjs` with FFmpeg available to render the included stereo MP3 at 92 BPM.
+- The menu uses Two Little Inventors, an instrumental generated in Gemini Music with Google Ultra. An 80-second stereo edit at 96 BPM wraps 32 bars using a 380 ms crossfade. The MP3 is embedded in the offline and site builds. There are no runtime model requests. The previous score is preserved in assets/menu-score.json. Run `node tools/menu-music.mjs` with FFmpeg available to render it separately to assets/legacy-workshop-menu.mp3.
 - src/audio.mjs synthesizes contact, movement, motor, water and reward sounds locally. A shared compressor protects against stacked peaks.
 - After building, run `node test/audio.mjs` for Chrome touch unlock, mute, engine activity, preference, visibility and transition checks. To check the site build, set GAME to the published game HTML file path. Run `node publish-v10.mjs` from this folder to update the public files in the site checkout.
 

@@ -160,7 +160,7 @@ const enc = spawnSync(
     "112k",
     "-metadata",
     "title=" + score.title,
-    "assets/workshop-menu.mp3",
+    "assets/legacy-workshop-menu.mp3",
   ],
   { input: Buffer.from(samples.buffer) },
 );

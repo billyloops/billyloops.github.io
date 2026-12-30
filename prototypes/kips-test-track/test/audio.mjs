@@ -29,6 +29,7 @@ try {
     AudioBufferSourceNode.prototype.start = function (...args) {
       if (this.loop) {
         window.loops++;
+        window.themeDuration = this.buffer.duration;
         window.offsets.push(args[1]);
         this.addEventListener("ended", () => window.loops--);
       } else window.fx++;
@@ -52,6 +53,7 @@ try {
   await shot("375");
   if (!process.env.GAME) await music.tap();
   await p.waitForFunction(() => window.loops === 1 && rms() > 0.001);
+  assert.ok(Math.abs((await p.evaluate(() => window.themeDuration)) - 80) < 0.1);
   console.log("Music after touch", await p.evaluate(() => rms()));
   await music.tap();
   await p.waitForFunction(() => !window.loops && rms() === 0);
