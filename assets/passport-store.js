@@ -213,6 +213,11 @@ export const PASSPORT_BADGES = [
     category: 'Interactive Lab', source: 'Live Tokenizer Lab', url: '/token-lab/',
     howToEarn: 'Solve all three Letter-Blind Tokenizer rounds (strawberry, 9.11 vs 9.9, and spaces).',
   },
+  {
+    id: 'search-lab', icon: '📡', name: 'Source Grounder',
+    category: 'Interactive Lab', source: 'Memory vs. Live Search', url: '/search-lab/',
+    howToEarn: 'Compare Memory Only vs. Grounded Search across all four cutoff and verification cases.',
+  },
 ];
 
 export function todayLocalDateKey(now = new Date()) {

@@ -24,7 +24,7 @@ function memoryStorage() {
 }
 
 test('Sprint 7A: Verify Lab and Bias Lab stamps register cleanly in 30-stamp Passport without disturbing existing saves', () => {
-  assert.equal(PASSPORT_BADGES.length, 31);
+  assert.equal(PASSPORT_BADGES.length, 32);
   const verify = PASSPORT_BADGES.find((b) => b.id === 'verify-lab');
   const bias = PASSPORT_BADGES.find((b) => b.id === 'bias-lab');
   assert.ok(verify && verify.name === 'Media Verifier' && verify.url === '/verify-lab/');
@@ -44,7 +44,7 @@ test('Sprint 7A: Verify Lab and Bias Lab stamps register cleanly in 30-stamp Pas
   assert.equal(state.earned['bias-lab'], '2026-12-29');
 
   const grid = formatPassportShareText(state, '2026-12-29');
-  assert.match(grid, /3\/31 Badges/);
+  assert.match(grid, /3\/32 Badges/);
   assert.match(grid, /🔍🟩/);
   assert.match(grid, /🧪🟩/);
 });
@@ -53,6 +53,6 @@ test('Sprint 7A: Verify Lab, Bias Lab, and Passport HTML/JS wire badge awards an
   assert.match(read('verify-lab/verify-ui.js'), /awardPassportBadge\('verify-lab'\)/);
   assert.match(read('bias-lab/bias-ui.js'), /awardPassportBadge\('bias-lab'\)/);
   assert.match(read('passport/index.html'), /id="guidedTracks"/);
-  assert.match(read('passport/index.html'), /31 holographic stamps/);
+  assert.match(read('passport/index.html'), /32 holographic stamps/);
   assert.match(read('passport/main.js'), /mountGuidedTracks/);
 });
