@@ -100,7 +100,7 @@ jobs:
           python -B scripts/daily_podcast.py "${args[@]}"
 
       - name: Render Hybrid Studio Video (16:9 + 9:16 Shorts with Fresh Daily Slides) & Upload to R2
-        if: ${{ github.event_name == 'schedule' || github.event.inputs.render_video == true }}
+        if: ${{ github.event_name == 'schedule' || inputs.render_video }}
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
