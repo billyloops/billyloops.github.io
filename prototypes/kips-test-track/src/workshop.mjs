@@ -1,3 +1,4 @@
+import { installYard } from "./yard.mjs";
 import { installInvention } from "./invent.mjs";
 import { installExperiment } from "./experiment.mjs";
 import { createRoom } from "./room.mjs";
@@ -60,6 +61,21 @@ export function installWorkshop({
   try {
     storage = window.localStorage;
   } catch {}
+  const yard = installYard({
+    storage,
+    wake,
+    sound,
+    chirp,
+    reduce,
+    leave: () => home(),
+  });
+  $("adventure").onclick = () => {
+    if (hub.hidden || panel.open || parade.active || transition) return;
+    wake();
+    hub.hidden = true;
+    activity = "adventure";
+    yard();
+  };
   const invent = installInvention({
     storage,
     wake,
@@ -461,7 +477,7 @@ export function installWorkshop({
     hub.hidden = false;
     hot = null;
     last = 0;
-    document.title = "Billy’s Workshop V8 · Billy Loops";
+    document.title = "Billy’s Workshop V9 · Billy Loops";
     gaze = null;
     lastTouch = clock;
     welcome = clock;
@@ -476,7 +492,13 @@ export function installWorkshop({
       parade.start(outcome.id, !room, selectedRelay);
       return;
     }
-    if (room && !reduce && seat !== "experiment" && seat !== "invent") {
+    if (
+      room &&
+      !reduce &&
+      seat !== "experiment" &&
+      seat !== "invent" &&
+      seat !== "adventure"
+    ) {
       transition = {
         seat,
         back: true,
@@ -775,6 +797,7 @@ export function installWorkshop({
       e.metaKey
     )
       return;
+    if (e.key.toLowerCase() === "y") return $("adventure").click();
     if (e.key.toLowerCase() === "i") return $("invent").click();
     if (e.key.toLowerCase() === "e") return startExperiment();
     const station = {

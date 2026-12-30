@@ -11,7 +11,8 @@ const css = (
   read("src/solo.css") +
   read("src/relay.css") +
   read("src/experiment.css") +
-  read("src/invent.css")
+  read("src/invent.css") +
+  read("src/yard.css")
 )
   .replace(
     "OUTFITMEDIUM",
@@ -61,7 +62,8 @@ const html = read("src/page.html.in")
     () =>
       read("src/relay.html.in") +
       read("src/experiment.html.in") +
-      read("src/invent.html.in"),
+      read("src/invent.html.in") +
+      read("src/yard.html.in"),
   )
   .replace("/*STYLE*/", () => css)
   .replace("/*APP*/", () => js.replace(/<\/script/gi, "<\\/script"))

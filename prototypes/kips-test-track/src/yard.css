@@ -1,0 +1,506 @@
+#yard {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #8acef1;
+  color: #fff6dc;
+  touch-action: none;
+  --pad: clamp(14px, 2vw, 34px);
+  font-size: clamp(15px, 1.27vw, 21px);
+}
+#yard [hidden] {
+  display: none !important;
+}
+#yDrive {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  cursor: grab;
+  outline: none;
+}
+#yDrive canvas {
+  display: block;
+}
+#yDoor {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  background: repeating-linear-gradient(#195181 0, #14385b 8%, #081c32 8.4%);
+  z-index: 4;
+  border-bottom: 2vh solid #ffb13e;
+  pointer-events: none;
+  transition: transform 1.25s cubic-bezier(0.6, 0, 0.18, 1);
+}
+#yDoor strong {
+  font-size: clamp(32px, 6vw, 94px);
+  letter-spacing: -0.04em;
+  text-shadow: 0 5px #a2480d;
+}
+#yDoor span {
+  font-size: clamp(20px, 2.6vw, 42px);
+  color: #ffc95c;
+}
+#yard[data-ready="yes"] #yDoor {
+  transform: translateY(-106%);
+}
+#yTop {
+  position: absolute;
+  inset: var(--pad) var(--pad) auto;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  pointer-events: none;
+}
+#yTop > * {
+  pointer-events: auto;
+}
+#yard button,
+#yTask,
+#yModal,
+#yReplay,
+#ySpeed,
+#yTips,
+#yLegend {
+  border: 2px solid #ffde91;
+  border-radius: 19px;
+  background: linear-gradient(155deg, #153965f7, #06172ef7);
+  box-shadow:
+    0 4px #492e24a6,
+    0 8px 20px #07112836,
+    inset 0 2px #ffffff26;
+  color: #fff3ce;
+}
+#yard button {
+  min-height: 49px;
+  min-width: 49px;
+  padding: 9px 17px;
+  line-height: 1.15;
+}
+#yard button:disabled {
+  opacity: 0.53;
+}
+#yard button:hover:enabled {
+  border-color: white;
+}
+#yTask {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 19px 10px 10px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: min(415px, 48vw);
+}
+#yTask b {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  aspect-ratio: 1;
+  flex: none;
+  border-radius: 50%;
+  background: linear-gradient(#fff287, #ffae21);
+  color: #11345c;
+  border: 2px solid #fff4c3;
+  font-size: 1.32em;
+}
+#yard small {
+  display: block;
+  text-transform: uppercase;
+  color: #73ffed;
+  font-size: 0.69em;
+  letter-spacing: 0.105em;
+  margin-bottom: 2px;
+}
+#yRange {
+  margin-left: auto;
+  color: #ffdc7a;
+  white-space: nowrap;
+}
+#yPack {
+  margin-left: auto;
+}
+#yRight {
+  position: absolute;
+  top: calc(var(--pad) + 68px);
+  right: var(--pad);
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 9px;
+  width: clamp(132px, 12vw, 185px);
+}
+#yard #yMap {
+  position: relative;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 64/77;
+  border: 4px solid #ffdd87;
+  border-radius: 23px;
+  box-shadow:
+    0 4px #592b1494,
+    0 5px 22px #081b3755;
+}
+#yard #yBrain {
+  width: 100%;
+  padding-inline: 7px;
+  white-space: nowrap;
+  font-size: 0.87em;
+}
+#yard #yBrain[aria-pressed="true"] {
+  border-color: #80fff3;
+  background: linear-gradient(#08687a, #073458);
+  color: #aefff8;
+}
+#yLegend {
+  font-size: 0.77em;
+  color: #64cfff;
+  border: none;
+  padding: 5px 11px;
+}
+#yLegend b {
+  color: #ffe77f;
+}
+#yLegend em {
+  color: #7dfaa6;
+  font-style: normal;
+}
+#yard #yPip {
+  position: absolute;
+  bottom: calc(var(--pad) + 60px);
+  left: var(--pad);
+  background: linear-gradient(140deg, #fffbea, #ffe0a0);
+  color: #102849;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: min(30vw, 385px);
+  text-align: left;
+  padding: 15px 18px;
+  min-height: 90px;
+  font-size: 1em;
+}
+#yPip small {
+  color: #a7470c;
+}
+.yHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  width: 2.36em;
+  height: 1.78em;
+  background: #061931;
+  box-shadow:
+    0 0 0 4px white,
+    0 0 0 7px #e79729;
+  flex: none;
+  border-radius: 1em;
+  transform: rotate(-7deg);
+  margin-inline: 4px;
+}
+.yHead i {
+  width: 0.35em;
+  height: 0.73em;
+  background: #3ff;
+  box-shadow: 0 0 8px #0ff;
+  border-radius: 1em;
+}
+#yArrow {
+  position: absolute;
+  left: 50%;
+  top: 17%;
+  color: #fff283;
+  text-shadow:
+    0 3px 0 #b96012,
+    0 0 8px #161929;
+  font-size: 42px;
+  line-height: 1;
+  pointer-events: none;
+}
+#yArrow b {
+  display: block;
+}
+#ySpeed {
+  position: absolute;
+  left: var(--pad);
+  top: calc(var(--pad) + 64px);
+  font-size: 0.78em;
+  padding: 6px 15px;
+  border: none;
+}
+#ySpeed b {
+  color: #ffdc7d;
+  font-size: 1.61em;
+  display: inline-block;
+  min-width: 1.22em;
+  text-align: center;
+}
+#yTips {
+  position: absolute;
+  bottom: var(--pad);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 19px;
+  border: 0;
+  font-size: 0.82em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+#yStick {
+  display: none;
+}
+#yActs {
+  position: absolute;
+  bottom: calc(var(--pad) + 60px);
+  right: var(--pad);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#yard #yBrake,
+#yard #yJump {
+  border-radius: 50%;
+  width: 80px;
+  height: 80px;
+  padding: 0;
+  touch-action: none;
+}
+#yard #yJump,
+#yard #yUse,
+#yard #yModal button:first-of-type:not(:disabled) {
+  background: linear-gradient(#fff395, #ffb827 73%, #ff9021);
+  color: #0e294e;
+  border-color: #fff4b7;
+}
+#yard #yUse {
+  position: absolute;
+  bottom: calc(100% + 13px);
+  right: 0;
+  width: 100%;
+}
+#yReplay {
+  position: absolute;
+  left: 50%;
+  bottom: 13%;
+  transform: translateX(-50%);
+  padding: 8px 8px 8px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+#yard[data-mode="pip"] #yPip {
+  display: none;
+}
+#yModal {
+  padding: clamp(20px, 3vw, 36px);
+  width: min(92vw, 474px);
+  max-height: 87dvh;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+#yModal::backdrop {
+  background: #06183477;
+  backdrop-filter: blur(3px);
+}
+#yModal h2 {
+  font:
+    800 clamp(27px, 3vw, 38px)/1.03 Outfit,
+    sans-serif;
+  color: #fff2cd;
+  text-shadow: 0 2px #a8491d;
+  letter-spacing: -0.04em;
+  margin: 8px 0 17px;
+}
+#yModal h3 {
+  font-size: 1em;
+  color: #ffe083;
+}
+#yModal p {
+  color: #f7f4dc;
+  font-weight: 500;
+  line-height: 1.38;
+  font-size: 0.94em;
+}
+#yModal button {
+  width: 100%;
+  margin: 4px 0;
+  font-size: 0.93em;
+}
+#yModal .yRow {
+  display: flex;
+  gap: 6px;
+}
+#yModal .yRow button {
+  padding-inline: 9px;
+}
+@media (pointer: coarse), (max-width: 1000px) {
+  #yStick:not([hidden]) {
+    position: absolute;
+    bottom: var(--pad);
+    left: var(--pad);
+    width: clamp(112px, 18vw, 159px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #0f233d88;
+    border: 3px solid #ffffff9c;
+    box-shadow: inset 0 0 16px #132543;
+    touch-action: none;
+  }
+  #yStick i {
+    background: radial-gradient(
+      circle at 38% 23%,
+      #fff6da,
+      #ffb232 60%,
+      #e58304
+    );
+    border: 3px solid ivory;
+    width: 44%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    box-shadow: 0 4px 7px #2a182698;
+    pointer-events: none;
+  }
+  #yTips {
+    display: none;
+  }
+  #yActs {
+    bottom: calc(var(--pad) + 13px);
+  }
+  #yard #yPip {
+    bottom: calc(var(--pad) + clamp(129px, 18vw, 159px) + 6px);
+    min-height: 66px;
+    padding: 12px;
+    font-size: 14px;
+    max-width: min(35vw, 264px);
+  }
+  #yTask {
+    font-size: 14px;
+    max-width: 49vw;
+    gap: 7px;
+    padding: 8px;
+  }
+  #yard #yBack span {
+    display: none;
+  }
+  #yRight {
+    width: 116px;
+  }
+  #yard #yBrake,
+  #yard #yJump {
+    width: 67px;
+    height: 67px;
+  }
+}
+@media (max-width: 670px) {
+  #yTop {
+    gap: 6px;
+  }
+  #yard #yTop button {
+    padding: 7px 12px;
+  }
+  #yTask {
+    top: 60px;
+    width: 100%;
+    max-width: none;
+    font-size: 14px;
+    gap: 10px;
+    padding-right: 13px;
+  }
+  #yTask b {
+    width: 36px;
+  }
+  #ySpeed {
+    top: calc(var(--pad) + 126px);
+    font-size: 12px;
+  }
+  #yRight {
+    top: calc(var(--pad) + 126px);
+    width: 98px;
+  }
+  #yard #yBrain {
+    padding: 6px;
+    font-size: 13px;
+  }
+  #yLegend {
+    padding: 4px 7px;
+    font-size: 11px;
+  }
+  #yArrow {
+    top: 26%;
+    font-size: 32px;
+  }
+  #yard #yPip {
+    max-width: 100%;
+    width: calc(100% - 2 * var(--pad));
+    bottom: calc(var(--pad) + 133px);
+    min-height: 53px;
+    gap: 12px;
+    font-size: 13px;
+  }
+  #yard #yUse {
+    bottom: calc(100% + 7px);
+  }
+  #yard #yBrake,
+  #yard #yJump {
+    width: 61px;
+    height: 61px;
+  }
+  #yActs {
+    bottom: var(--pad);
+  }
+}
+@media (max-height: 610px) {
+  #yard #yPip,
+  #ySpeed,
+  #yLegend,
+  #yTips {
+    display: none;
+  }
+  #yRight {
+    width: 94px;
+  }
+  #yard #yMap {
+    display: none;
+  }
+  #yard #yBrain {
+    padding: 6px;
+    font-size: 13px;
+  }
+  #yArrow {
+    top: 33%;
+  }
+  #yActs {
+    bottom: var(--pad);
+  }
+}
+@media (max-height: 480px) and (max-width: 670px) {
+  #yRight {
+    display: none;
+  }
+  #yTask {
+    top: 0;
+    left: 55px;
+    transform: none;
+    width: calc(100% - 207px);
+    font-size: 11px;
+    gap: 3px;
+    padding: 4px;
+  }
+  #yTask b {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #yDoor {
+    transition: none;
+  }
+}

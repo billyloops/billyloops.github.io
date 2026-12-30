@@ -1,4 +1,10 @@
-# Billy’s Workshop V8 · Pip’s First Invention
+# Billy’s Workshop V9 · Pip’s First Adventure
+
+Select the gold workshop button or press Y. Hold W or push the stick forward, then collect with E. See [ADVENTURE.md](ADVENTURE.md) for controls, economy, route memory, accessibility and validation.
+
+Run `npm ci`, `npm run build`, `npm test`, then `npm run yard` with local Chrome. Open dist/index.html. Generate the garden assets in a clean copy with `blender --background --factory-startup --python-exit-code 1 --python tools/backyard.py`. This rewrites assets/Backyard.blend and assets/Backyard.glb. The yard reuses the rover from the previous chapter.
+
+## Billy’s Workshop V8 · Pip’s First Invention
 
 Open dist/index.html or Billys-Workshop-V8.html. Select the gold button or press **I**. Fit the magnet, choose Test drive, then press Space while the dot is green. Drag on the model to rotate. Keys 1–6 fit or remove parts. Escape returns to the workshop. Free build loans all six parts. Choose it again to change course.
 
