@@ -1,0 +1,362 @@
+/* Billy Loops Daily AI Podcast — Chaptered Studio Player */
+.pod-top-links {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.92rem;
+}
+
+.pod-kicker-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.pod-host-pill {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+
+.pod-host-pill.billy {
+  background: rgba(34, 211, 238, 0.14);
+  border-color: rgba(34, 211, 238, 0.45);
+  color: #67e8f9;
+}
+
+.pod-host-pill.kaia {
+  background: rgba(251, 113, 133, 0.15);
+  border-color: rgba(251, 113, 133, 0.48);
+  color: #fda4af;
+}
+
+.pod-tagline {
+  color: #c7d7e8;
+  margin: 0 0 18px;
+  font-size: 1rem;
+}
+
+.pod-player-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border-color: rgba(34, 211, 238, 0.32);
+  background: linear-gradient(155deg, rgba(11, 20, 38, 0.96), rgba(16, 15, 36, 0.92));
+}
+
+.pod-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+}
+
+.pod-stats {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.78rem;
+  color: #a9bfd8;
+}
+
+.pod-status-pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(34, 211, 238, 0.14);
+  color: #78f6d5;
+  font-weight: 700;
+}
+
+.pod-pilot-banner {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(251, 191, 36, 0.1);
+  border: 1px solid rgba(251, 191, 36, 0.36);
+  color: #fef3c7;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.pod-pilot-banner code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.82em;
+  background: rgba(9, 15, 29, 0.7);
+  padding: 1px 6px;
+  border-radius: 5px;
+  color: #67e8f9;
+}
+
+.pod-controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.pod-play-btn {
+  width: 52px;
+  height: 52px;
+  font-size: 18px;
+}
+
+.pod-skip-btn {
+  min-width: 52px;
+  padding: 6px 10px;
+  font-size: 0.82rem;
+}
+
+.pod-now-playing {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.pod-speaker-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 2px 8px;
+  border-radius: 6px;
+  margin-bottom: 3px;
+}
+
+.pod-speaker-badge.billy {
+  background: rgba(34, 211, 238, 0.16);
+  color: #67e8f9;
+}
+
+.pod-speaker-badge.kaia {
+  background: rgba(251, 113, 133, 0.18);
+  color: #fda4af;
+}
+
+.pod-active-chap {
+  margin: 0 !important;
+  color: #f8fafc !important;
+  font-weight: 700;
+  font-size: 0.96rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pod-timeline-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pod-chapter-track {
+  display: flex;
+  gap: 4px;
+  width: 100%;
+  height: 12px;
+}
+
+.pod-track-seg {
+  height: 100%;
+  border: 0;
+  border-radius: 6px;
+  padding: 0;
+  cursor: pointer;
+  opacity: 0.42;
+  transition: opacity 0.16s ease, transform 0.14s ease;
+}
+
+.pod-track-seg:hover,
+.pod-track-seg[aria-pressed="true"] {
+  opacity: 1;
+}
+
+.pod-track-seg.accent-cyan { background: #22d3ee; }
+.pod-track-seg.accent-violet { background: #c084fc; }
+.pod-track-seg.accent-amber { background: #fbbf24; }
+.pod-track-seg.accent-emerald { background: #34d399; }
+
+.pod-mode-hint {
+  font-size: 0.75rem;
+  color: #9eb5d3;
+  text-align: center;
+}
+
+.pod-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  margin-bottom: 14px;
+}
+
+.pod-section-note {
+  font-size: 0.82rem;
+  color: #9eb5d3;
+}
+
+.pod-chapter-list {
+  display: grid;
+  gap: 10px;
+}
+
+.pod-chapter-item {
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 14px;
+  background: rgba(9, 15, 29, 0.72);
+  padding: 12px 14px;
+  display: grid;
+  gap: 8px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.pod-chapter-item.is-active {
+  border-color: rgba(34, 211, 238, 0.65);
+  background: rgba(12, 28, 52, 0.82);
+}
+
+.pod-chapter-btn {
+  all: unset;
+  box-sizing: border-box;
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.pod-chapter-btn:focus-visible {
+  outline: 2px solid #67e8f9;
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+.pod-chap-title {
+  display: block;
+  font-weight: 750;
+  font-size: 0.98rem;
+  color: #f8fafc;
+}
+
+.pod-chap-summary {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.86rem;
+  color: #b7cae0;
+  line-height: 1.4;
+}
+
+.pod-chap-clock {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #67e8f9;
+  background: rgba(34, 211, 238, 0.12);
+  padding: 3px 8px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+.pod-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pod-source-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.77rem;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  color: #9ae9fc !important;
+  text-decoration: none;
+}
+
+.pod-source-chip:hover {
+  border-color: rgba(103, 232, 249, 0.65);
+  background: rgba(34, 211, 238, 0.12);
+}
+
+.pod-transcript-filters {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.pod-transcript-body {
+  display: grid;
+  gap: 10px;
+}
+
+.pod-turn {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border-left: 3px solid #22d3ee;
+  background: rgba(9, 15, 29, 0.68);
+}
+
+.pod-turn.is-kaia {
+  border-left-color: #fb7185;
+}
+
+.pod-turn.is-speaking {
+  background: rgba(34, 211, 238, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(103, 232, 249, 0.35);
+}
+
+.pod-turn-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+  font-size: 0.78rem;
+}
+
+.pod-turn-speaker {
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+.pod-turn-speaker.billy { color: #67e8f9; }
+.pod-turn-speaker.kaia { color: #fda4af; }
+
+.pod-turn-style {
+  color: #8ca5c2;
+  font-style: italic;
+}
+
+.pod-turn-text {
+  margin: 0 !important;
+  color: #e2edf9 !important;
+  font-size: 0.93rem;
+  line-height: 1.55;
+}
+
+.pod-chap-divider {
+  margin: 8px 0 2px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #78f6d5;
+}
+
+.pod-sr-live {
+  min-height: 1.2em;
+  font-size: 0.85rem;
+  color: #78f6d5;
+}
+
+@media (max-width: 540px) {
+  .pod-mode-hint { display: none; }
+  .pod-controls-row { gap: 8px; }
+  .pod-play-btn { width: 46px; height: 46px; }
+}

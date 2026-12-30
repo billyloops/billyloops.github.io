@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <base href="/">
+  <title>Daily AI Podcast (Billy &amp; Kaia) · Billy Loops</title>
+  <link rel="canonical" href="https://billyloops.com/podcast/">
+  <meta name="description" content="Listen to Billy and Kaia unpack today's AI news, Big 6 frontier lab updates, and Hype-vs-Reality receipts in a chaptered 7–9 minute daily podcast.">
+  <meta property="og:title" content="Billy Loops Daily AI Podcast · Billy &amp; Kaia">
+  <meta property="og:description" content="Chaptered 7–9 minute plain-English AI news podcast with verified show notes and zero hype.">
+  <meta property="og:url" content="https://billyloops.com/podcast/">
+  <meta property="og:image" content="https://billyloops.com/assets/og/play-the-news-og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/base.css?v=ux1">
+  <link rel="stylesheet" href="/assets/everyday-loop.css?v=kaia1">
+  <link rel="stylesheet" href="/assets/learn.css?v=kaia1">
+  <link rel="stylesheet" href="/assets/podcast.css?v=pilot1">
+  <script type="module" src="/assets/podcast-player.js?v=pilot1"></script>
+  <script type="module" src="/assets/page-view.js?v=1"></script>
+</head>
+<body class="learn el-rebrand pod-page">
+  <header>
+    <a href="/"><img src="/assets/billy-loops.svg" alt="Billy Loops" width="156" height="28"></a>
+    <nav class="pod-top-links" aria-label="Podcast shortcuts">
+      <a href="/briefing/">60s Briefing</a>
+      <a href="/pulse/">24h Pulse →</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="pod-kicker-row">
+      <span id="episodeTag" class="tag">Daily AI Podcast · Pilot Prototype</span>
+      <span class="pod-host-pill billy">Billy · Host</span>
+      <span class="pod-host-pill kaia">Kaia · Co-Host</span>
+    </div>
+
+    <h1 id="episodeTitle">Billy Loops Daily AI Podcast</h1>
+    <p id="episodeTagline" class="pod-tagline">Loading today’s Billy &amp; Kaia episode…</p>
+
+    <!-- STUDIO CHAPTERED AUDIO PLAYER -->
+    <section class="panel pod-player-card" aria-labelledby="episodeTitle">
+      <audio
+        id="podcastAudio"
+        preload="none"
+        aria-labelledby="episodeTitle"
+        aria-details="podcastTranscript"
+      ></audio>
+
+      <div class="pod-meta-bar">
+        <p id="podcastUpdatedRow" class="audio-updated-meta" style="margin:0" hidden>
+          <span id="podcastUpdatedPrefix">Updated</span>
+          <time id="podcastUpdatedAt" datetime=""></time>
+        </p>
+        <div class="pod-stats font-mono-tech">
+          <span id="podcastDurationBadge">~8:00</span>
+          <span aria-hidden="true">·</span>
+          <span id="podcastWordsBadge">0 words</span>
+          <span aria-hidden="true">·</span>
+          <span id="podcastStatusBadge" class="pod-status-pill">Ready</span>
+        </div>
+      </div>
+
+      <div id="pilotNotice" class="pod-pilot-banner" hidden>
+        <strong>Pilot Preview Mode:</strong> Today’s 4-chapter script is ready. Press Play to preview with browser speech, or synthesize the studio Gemini TTS MP3 via <code>python scripts/daily_podcast.py --render-audio</code>.
+      </div>
+
+      <div class="pod-controls-row">
+        <button id="podSkipBackBtn" type="button" class="el-btn font-mono-tech pod-skip-btn" aria-label="Rewind 15 seconds">−15s</button>
+        <button id="podPlayBtn" type="button" class="el-audio-play pod-play-btn" aria-label="Play daily podcast" aria-pressed="false">
+          <span id="podPlayIcon" aria-hidden="true">▶</span>
+        </button>
+        <button id="podSkipFwdBtn" type="button" class="el-btn font-mono-tech pod-skip-btn" aria-label="Skip forward 15 seconds">+15s</button>
+
+        <div class="pod-now-playing">
+          <span id="podActiveSpeaker" class="pod-speaker-badge billy">Billy &amp; Kaia</span>
+          <p id="podActiveChapter" class="pod-active-chap">01 · Cold Open &amp; Today's Big Story</p>
+        </div>
+
+        <button id="podSpeedBtn" type="button" class="el-btn font-mono-tech" aria-label="Playback speed 1x" title="Playback speed">1×</button>
+      </div>
+
+      <!-- Visual 4-Chapter Timeline + Range Scrubber -->
+      <div class="pod-timeline-wrap">
+        <div id="podChapterTrack" class="pod-chapter-track" role="group" aria-label="Jump to chapter"></div>
+        <input
+          id="podScrubber"
+          type="range"
+          min="0"
+          max="480"
+          step="1"
+          value="0"
+          class="el-scrubber"
+          aria-label="Podcast playback progress"
+          aria-valuetext="0:00"
+        />
+        <div class="el-audio-times font-mono-tech">
+          <span id="podCurrentTime">0:00</span>
+          <span id="podModeHint" class="pod-mode-hint">4 Chapters · Click any segment to jump</span>
+          <span id="podTotalTime">0:00</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLICKABLE CHAPTER GUIDE -->
+    <section class="panel" aria-labelledby="chaptersHeading">
+      <div class="pod-section-head">
+        <h2 id="chaptersHeading" style="margin:0">Chapters &amp; Verified Sources</h2>
+        <span class="pod-section-note">Tap any chapter to jump &amp; filter transcript</span>
+      </div>
+      <div id="podChapterList" class="pod-chapter-list" role="list"></div>
+    </section>
+
+    <!-- 2-HOST TRANSCRIPT & SHOW NOTES -->
+    <section class="panel" id="podcastTranscript" aria-labelledby="transcriptHeading">
+      <div class="pod-section-head">
+        <h2 id="transcriptHeading" style="margin:0">Billy &amp; Kaia Full Script</h2>
+        <div class="pod-transcript-filters" role="group" aria-label="Filter transcript">
+          <button type="button" class="el-btn el-btn-cyan pod-tf-btn" data-scope="active" aria-pressed="true">Active Chapter</button>
+          <button type="button" class="el-btn pod-tf-btn" data-scope="all" aria-pressed="false">All 4 Chapters</button>
+        </div>
+      </div>
+      <div id="podTranscriptBody" class="pod-transcript-body" aria-live="polite"></div>
+    </section>
+
+    <p role="status" id="podStatusLive" class="pod-sr-live"></p>
+  </main>
+
+  <footer>
+    <a href="/">Home</a>
+    <a href="/briefing/">60s Briefing</a>
+    <a href="/pulse/">24h Builder Pulse</a>
+    <a href="/play-the-news/">Play the News</a>
+    <a href="/page-privacy/">Page privacy</a>
+  </footer>
+  <script type="module" src="/assets/mobile-bottom-nav.js?v=1"></script>
+</body>
+</html>
