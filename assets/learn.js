@@ -8,6 +8,7 @@ import { mountGuidedTracks } from './learning-tracks.js?v=1';
 import { publicSource } from './signal-archive.js';
 import { copyWithFeedback, matchStoryLab, wireDepthTabs } from './three-depth.js';
 import { getActiveDepth, getActiveNewsMode, initDepthAndNewsControls } from './depth-dial.js';
+import { diffBriefingVisit, resetVisitScope } from './visit-diff.js?v=1';
 
 const by = id => document.getElementById(id);
 const notify = text => { by('notice').textContent = text; };
@@ -203,6 +204,42 @@ async function briefing() {
   renderBriefingLens();
   window.addEventListener('billyloops:depthchange', renderBriefingLens);
   window.addEventListener('billyloops:newsmode', renderBriefingLens);
+
+  const visitBar = by('briefingVisitBar');
+  const visitPill = by('briefingVisitPill');
+  const visitMsg = by('briefingVisitMsg');
+  if (visitBar && visitPill && visitMsg) {
+    const paintBriefingVisit = (diff) => {
+      visitBar.hidden = false;
+      if (diff.status === 'new') {
+        visitPill.className = 'visit-pill is-new';
+        visitPill.textContent = 'New Edition';
+        visitMsg.textContent = 'New daily briefing published since your last visit in this browser.';
+      } else if (diff.status === 'revised') {
+        visitPill.className = 'visit-pill is-revised';
+        visitPill.textContent = 'Material Revision';
+        visitMsg.textContent = 'Factual summary or receipt updated since your last visit (headline tweaks excluded).';
+      } else if (diff.status === 'caught_up') {
+        visitPill.className = 'visit-pill is-seen';
+        visitPill.textContent = 'Caught Up';
+        visitMsg.textContent = 'You already read this edition — check the full archive for prior days.';
+      } else {
+        visitPill.className = 'visit-pill is-seen';
+        visitPill.textContent = 'Local Baseline';
+        visitMsg.textContent = 'Saved locally in this browser — return tomorrow to spot new editions or revisions.';
+      }
+    };
+    const initial = diffBriefingVisit(data);
+    paintBriefingVisit(initial);
+    initial.commit();
+    by('briefingResetVisitBtn')?.addEventListener('click', () => {
+      resetVisitScope('briefing');
+      const fresh = diffBriefingVisit(data);
+      paintBriefingVisit(fresh);
+      fresh.commit();
+    });
+  }
+
   by('story').hidden = false;
 }
 if (document.body.dataset.game) {

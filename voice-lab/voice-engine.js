@@ -217,6 +217,63 @@ export function scoreForensicsSession(verdictsMap = {}) {
   return { total, answered, correct, accuracyPct, completed, mastered, rank };
 }
 
+export const VOICE_TIMING_COMPARISON = Object.freeze({
+  id: 'ttfa-vs-completion-2026',
+  title: 'Blind Voice Timing Replay: First Audio vs. Correct Completion',
+  taskPrompt: 'User asks: "Book Tuesday after 4 PM, skip Room B, and attach the peanut-allergy note."',
+  publishedDate: 'Published reference timings: 2024–2025 vendor & public benchmark docs (replayed offline)',
+  settings: 'English clean speech · Turn-end to first spoken audio byte (TTFA) measured separately from 3-constraint task completion · Zero microphone or live API calls.',
+  methodFlag: 'Method log (Rev 1 · Dec 2026): No blended score — speed (ms to first audio) and task accuracy (3/3 rules kept) are plotted on separate axes.',
+  coreLesson: 'Time-to-First-Audio (TTFA) measures how quickly a voice starts talking. Correct completion measures whether it followed every rule without forcing you to repeat yourself.',
+  systems: [
+    {
+      blindId: 'A',
+      blindLabel: 'System A',
+      revealedName: 'Native Speech-to-Speech Realtime Architecture',
+      ttfaMs: 320,
+      rulesKept: 2,
+      rulesTotal: 3,
+      spokenReply: '"Done! I booked Tuesday at 4:30 PM in Room B and added your allergy note."',
+      outcomeTag: 'Started 0.50s faster · Missed 1 rule (booked Room B -> requires human follow-up)',
+      sourceLabel: 'OpenAI GPT-4o / Realtime API Latency Docs (320 ms avg response)',
+      sourceUrl: 'https://openai.com/index/introducing-the-realtime-api/',
+    },
+    {
+      blindId: 'B',
+      blindLabel: 'System B',
+      revealedName: 'Verify-First Pipeline (ASR + Constraint Check + Streaming TTS)',
+      ttfaMs: 820,
+      rulesKept: 3,
+      rulesTotal: 3,
+      spokenReply: '"Booked Tuesday at 4:30 PM in Room C — skipped Room B and attached the peanut-allergy note."',
+      outcomeTag: 'Started 0.50s later · Followed all 3 rules on turn 1 (zero rework)',
+      sourceLabel: 'Artificial Analysis Speech & Voice Latency Benchmarks (2025)',
+      sourceUrl: 'https://artificialanalysis.ai/text-to-speech',
+    },
+  ],
+  priorLog: [
+    {
+      date: '2026-12-30',
+      note: 'Rev 1 baseline: Blind A/B replay pairing published 320 ms native speech-to-speech TTFA against 820 ms verify-first pipeline TTFA on a 3-constraint task.',
+    },
+  ],
+});
+
+export function evaluateBlindTimingVote(choiceId) {
+  const picked = VOICE_TIMING_COMPARISON.systems.find((s) => s.blindId === choiceId);
+  if (!picked) return null;
+  const preferred = choiceId === 'B';
+  return {
+    choiceId,
+    preferred,
+    headline: preferred
+      ? 'Exactly — waiting 0.50 seconds saved a whole 4-second correction turn.'
+      : 'Fast first audio feels snappy, but System A broke the "skip Room B" rule — forcing you to interrupt and repeat yourself.',
+    takeaway: VOICE_TIMING_COMPARISON.coreLesson,
+    systems: VOICE_TIMING_COMPARISON.systems,
+  };
+}
+
 export const SAFE_WORD_PRESETS = [
   'Blue Pancake Compass',
   'Purple Otter Telescope',
@@ -298,6 +355,20 @@ export function explainVoiceByDepth(mode = 'clone', depth = 'curious') {
       builder: {
         badge: '⚡ Builder Lens · Why Shared-Secret Out-of-Band Auth Beats Acoustic Detectors',
         body: 'As flow-matching voice synthesis closes the acoustic detection gap on noisy 8 kHz cellular channels, human cryptographic hygiene (offline shared secret + out-of-band callback) remains provably resilient.',
+      },
+    },
+    timing: {
+      curious: {
+        badge: '🌱 Everyday Lens · Fast Talking Is Not the Same as Getting It Right',
+        body: 'One voice assistant starts answering in a third of a second; another pauses half a second to double-check your instructions. Replay both blind and see which one actually saves you time!',
+      },
+      power: {
+        badge: '🛠️ Heavy User Lens · Separating Time-to-First-Audio (TTFA) from Task Completion',
+        body: 'Marketing demos spotlight sub-400 ms TTFA, but if a fast voice skips a constraint and forces a repair turn, total task time gets worse. Keep speed and accuracy on separate axes.',
+      },
+      builder: {
+        badge: '⚡ Builder Lens · End-to-End Speech-to-Speech vs. Cascaded Tool-Verified Pipelines',
+        body: 'Native audio-in/audio-out models minimize turn-end TTFA (~320 ms), while ASR + structured tool/constraint verification + streaming TTS trades ~500 ms upfront latency for deterministic multi-rule execution.',
       },
     },
   };

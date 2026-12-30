@@ -10,6 +10,7 @@ import {
   sortBuilderRows,
   wireDepthTabs,
 } from './three-depth.js';
+import { diffPulseVisit, resetVisitScope } from './visit-diff.js?v=1';
 
 const by = (id) => document.getElementById(id);
 
@@ -147,7 +148,7 @@ async function bootSignals() {
 }
 
 // 2. Searchable & Smart-Filtered 24h Pulse Builder Feed with 3-Depth Cards
-function buildStoryCard(row, uid) {
+function buildStoryCard(row, uid, visitBadge = '') {
   const { time, story, options } = row;
   const article = document.createElement('article');
   article.className = 'ph-story-card';
@@ -156,10 +157,19 @@ function buildStoryCard(row, uid) {
   top.className = 'ph-story-top';
   const leftMeta = document.createElement('span');
   leftMeta.textContent = `${story.category} · ${story.source_name} · ${formatUtc(story.published || time)}`;
+  const rightWrap = document.createElement('span');
+  rightWrap.style.cssText = 'display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap';
+  if (visitBadge === 'new' || visitBadge === 'revised') {
+    const tag = document.createElement('span');
+    tag.className = `visit-pill is-${visitBadge}`;
+    tag.textContent = visitBadge === 'new' ? 'New' : 'Revised';
+    rightWrap.append(tag);
+  }
   const impact = document.createElement('span');
   impact.className = 'ph-impact';
   impact.textContent = `Impact ${story.impact_score}`;
-  top.append(leftMeta, impact);
+  rightWrap.append(impact);
+  top.append(leftMeta, rightWrap);
 
   const h3 = document.createElement('h3');
   h3.textContent = story.headline;
@@ -246,6 +256,10 @@ async function bootPulseArchive() {
   } catch {}
 
   const indexedRows = indexEditions(editions, experimentFor);
+  let visitDiff = diffPulseVisit(indexedRows);
+  if (visitDiff.status === 'first') visitDiff.commit();
+  let newOnly = false;
+
   const searchInput = by('pulseSearchInput');
   const sortSelect = by('pulseSortSelect');
   const resetBtn = by('pulseResetBtn');
@@ -253,15 +267,50 @@ async function bootPulseArchive() {
   const grid = by('pulseStoriesGrid');
   const countEl = by('pulseResultsCount');
   const moreBtn = by('pulseShowMore');
+  const visitBar = by('pulseVisitBar');
+  const visitPill = by('pulseVisitPill');
+  const visitMsg = by('pulseVisitMsg');
+  const newOnlyBtn = by('pulseNewOnlyBtn');
+  const caughtUpBtn = by('pulseCaughtUpBtn');
+  const resetVisitBtn = by('pulseResetVisitBtn');
 
   let activePreset = 'all';
   let limit = 12;
+
+  function renderVisitBar() {
+    if (!visitBar || !visitPill || !visitMsg) return;
+    visitBar.hidden = false;
+    const totalUpdates = visitDiff.newCount + visitDiff.revisedCount;
+    if (visitDiff.status === 'updates') {
+      visitPill.className = 'visit-pill is-new';
+      visitPill.textContent = 'Since Last Visit';
+      visitMsg.textContent = `${visitDiff.newCount} new signal${visitDiff.newCount === 1 ? '' : 's'} · ${visitDiff.revisedCount} material revision${visitDiff.revisedCount === 1 ? '' : 's'} (headline rewrites excluded).`;
+      if (newOnlyBtn) {
+        newOnlyBtn.hidden = false;
+        newOnlyBtn.setAttribute('aria-pressed', String(newOnly));
+      }
+    } else if (visitDiff.status === 'caught_up') {
+      visitPill.className = 'visit-pill is-seen';
+      visitPill.textContent = 'Caught Up';
+      visitMsg.textContent = 'No new signals or material revisions since your last visit in this browser.';
+      if (newOnlyBtn) newOnlyBtn.hidden = true;
+    } else {
+      visitPill.className = 'visit-pill is-seen';
+      visitPill.textContent = 'Local Baseline';
+      visitMsg.textContent = 'Saved locally in this browser — return later to see genuinely new items vs. material revisions.';
+      if (newOnlyBtn) newOnlyBtn.hidden = true;
+    }
+    if (caughtUpBtn) caughtUpBtn.hidden = totalUpdates === 0;
+  }
 
   function renderFeed() {
     const query = searchInput?.value || '';
     const baseMatches = findStories(indexedRows, query, '', '');
     const presetMatches = baseMatches.filter((row) => matchesBuilderPreset(row, activePreset));
-    const sorted = sortBuilderRows(presetMatches, sortSelect?.value || 'newest');
+    const filtered = newOnly
+      ? presetMatches.filter((row) => visitDiff.newUrls.has(row.story.source_url) || visitDiff.revisedUrls.has(row.story.source_url))
+      : presetMatches;
+    const sorted = sortBuilderRows(filtered, sortSelect?.value || 'newest');
 
     for (const btn of presetBtns) {
       btn.setAttribute('aria-pressed', String(btn.dataset.preset === activePreset));
@@ -269,7 +318,14 @@ async function bootPulseArchive() {
 
     grid.replaceChildren();
     const slice = sorted.slice(0, limit);
-    slice.forEach((row, i) => grid.append(buildStoryCard(row, `${row.time}-${row.story.rank}-${i}`)));
+    slice.forEach((row, i) => {
+      const badge = visitDiff.newUrls.has(row.story.source_url)
+        ? 'new'
+        : visitDiff.revisedUrls.has(row.story.source_url)
+          ? 'revised'
+          : '';
+      grid.append(buildStoryCard(row, `${row.time}-${row.story.rank}-${i}`, badge));
+    });
 
     if (countEl) {
       countEl.textContent = sorted.length
@@ -280,6 +336,30 @@ async function bootPulseArchive() {
       moreBtn.hidden = slice.length >= sorted.length;
     }
   }
+
+  newOnlyBtn?.addEventListener('click', () => {
+    newOnly = !newOnly;
+    limit = 12;
+    renderVisitBar();
+    renderFeed();
+  });
+
+  caughtUpBtn?.addEventListener('click', () => {
+    visitDiff.commit();
+    visitDiff = diffPulseVisit(indexedRows);
+    newOnly = false;
+    renderVisitBar();
+    renderFeed();
+  });
+
+  resetVisitBtn?.addEventListener('click', () => {
+    resetVisitScope('pulse');
+    visitDiff = diffPulseVisit(indexedRows);
+    visitDiff.commit();
+    newOnly = false;
+    renderVisitBar();
+    renderFeed();
+  });
 
   presetBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -298,7 +378,9 @@ async function bootPulseArchive() {
     if (searchInput) searchInput.value = '';
     if (sortSelect) sortSelect.value = 'newest';
     activePreset = 'all';
+    newOnly = false;
     limit = 12;
+    renderVisitBar();
     renderFeed();
     searchInput?.focus({ preventScroll: true });
   });
@@ -307,6 +389,7 @@ async function bootPulseArchive() {
     renderFeed();
   });
 
+  renderVisitBar();
   renderFeed();
 }
 

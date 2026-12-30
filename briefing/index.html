@@ -37,6 +37,16 @@
   <main>
     <span id="edition" class="tag">Daily briefing</span>
     <h1>AI news in plain English</h1>
+    <div id="briefingVisitBar" class="visit-bar" hidden>
+      <div class="visit-bar-copy">
+        <span id="briefingVisitPill" class="visit-pill is-seen">Since Last Visit</span>
+        <span id="briefingVisitMsg" role="status"></span>
+      </div>
+      <div class="visit-bar-actions">
+        <a class="ph-btn" href="/briefing/archive/">Full archive →</a>
+        <button type="button" id="briefingResetVisitBtn" class="ph-btn">Reset visit history</button>
+      </div>
+    </div>
     <section class="panel" id="story" hidden>
       <span id="realityBadge" class="reality-pill" hidden></span>
       <h2 id="headline"></h2>
