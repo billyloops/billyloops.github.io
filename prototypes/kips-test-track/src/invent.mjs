@@ -541,11 +541,18 @@ export function installInvention({
       };
   addEventListener("keydown", (e) => {
     if (root.hidden || modal.open || e.altKey || e.ctrlKey || e.metaKey) return;
-    if (e.code === "Space") e.preventDefault();
+    if (e.code === "Space") {
+      // Native Space activates the focused control on keyup.
+      if (e.target.closest?.("button, input")) return;
+      e.preventDefault();
+    }
     if (e.repeat) return;
     if (e.key === "Escape") return $("Back").click();
     if (e.code === "Space") action();
-    if (/^[1-6]$/.test(e.key)) select(Object.keys(parts)[+e.key - 1]);
+    if (phase === "build" && /^[1-6]$/.test(e.key)) {
+      select(Object.keys(parts)[+e.key - 1]);
+      if (!go.disabled) go.focus({ preventScroll: true });
+    }
   });
   text(
     "Kicker",

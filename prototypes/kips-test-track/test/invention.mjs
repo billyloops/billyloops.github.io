@@ -65,6 +65,20 @@ try {
   if (!phone) {
     await $("#fParts [data-tool=magnet]").dragTo($("#fModel"));
     assert.equal(await $("#fRack button").count(), 1);
+    await $("#fHelp").focus();
+    await p.keyboard.press("Space");
+    assert.ok(await $("#fModal").isVisible());
+    await click("#fClose");
+    await $("#fGo").focus();
+    await p.keyboard.press("Space");
+    await $("#fAgain").focus();
+    await p.keyboard.press("Space");
+    assert.ok(await $("#fBuild").isVisible());
+    await $("#fBack").focus();
+    await p.keyboard.press("Space");
+    await $("#invent").waitFor();
+    await p.keyboard.press("i");
+    await ready();
     await click("#fClear");
   }
   await tool("magnet");
