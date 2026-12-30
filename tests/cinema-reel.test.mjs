@@ -65,7 +65,7 @@ test('drawCinemaFrame renders both 16:9 Wide and 9:16 Vertical Shorts across Hyp
   assert.ok(wide.texts.some((t) => t.includes('BILLY · HOST')));
   assert.ok(wide.texts.some((t) => t.includes('SINGULARITY & RSI TELEMETRY')));
 
-  // 9:16 Vertical Shorts on Lumi chapter
+  // 9:16 Vertical Shorts on Kaia chapter
   const shorts = makeCtx();
   drawCinemaFrame(shorts.ctx, 720, 1280, {
     digest,
@@ -76,6 +76,25 @@ test('drawCinemaFrame renders both 16:9 Wide and 9:16 Vertical Shorts across Hyp
     playing: false,
     reducedMotion: true,
   });
-  assert.ok(shorts.texts.some((t) => t.includes('LUMI · CO-HOST')));
+  assert.ok(shorts.texts.some((t) => t.includes('KAIA · CO-HOST')));
   assert.ok(shorts.texts.some((t) => t.includes('ZERO-HYPE RECEIPT')));
+});
+
+test('current 60s dialogue and audio UI surfaces use Kaia and expose updated timestamp hooks', () => {
+  const daily = JSON.parse(readFileSync(resolve(root, 'assets/daily_loop.json'), 'utf8'));
+  const homeHtml = readFileSync(resolve(root, 'index.html'), 'utf8');
+  const briefingHtml = readFileSync(resolve(root, 'briefing/index.html'), 'utf8');
+
+  const speakers = (daily.dialogue_turns || []).map((t) => t.speaker);
+  assert.ok(speakers.includes('Billy') && speakers.includes('Kaia'));
+  assert.ok(!speakers.includes('Lumi'));
+  assert.ok(!JSON.stringify(daily.dialogue_turns).includes('Lumi'));
+  assert.ok(!JSON.stringify(digest.chapters).includes('Lumi'));
+
+  for (const id of ['audioUpdatedRow', 'audioUpdatedAt', 'frontierAudioUpdatedRow', 'frontierAudioUpdatedAt']) {
+    assert.ok(homeHtml.includes(`id="${id}"`), `Missing #${id} in index.html`);
+    assert.ok(briefingHtml.includes(`id="${id}"`), `Missing #${id} in briefing/index.html`);
+  }
+  assert.ok(briefingHtml.includes('id="reelUpdatedRow"') && briefingHtml.includes('id="reelUpdatedAt"'));
+  assert.ok(briefingHtml.includes('Billy &amp; Kaia'));
 });

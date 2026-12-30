@@ -72,12 +72,12 @@ class HypeTunerAndRSITests(unittest.TestCase):
         self.assertEqual(set(payload["depth_layers"].keys()), {"curious", "power", "builder"})
         turns = payload["dialogue_turns"]
         self.assertGreaterEqual(len(turns), 4)
-        self.assertEqual([t["speaker"] for t in turns[:2]], ["Billy", "Lumi"])
+        self.assertEqual([t["speaker"] for t in turns[:2]], ["Billy", "Kaia"])
 
     def test_two_host_tts_uses_header_key_and_falls_back_cleanly(self):
         turns = [
             {"speaker": "Billy", "style": "cheerful", "text": "Everyone is hyped about this new agent."},
-            {"speaker": "Lumi", "style": "calm", "text": "Here is the verified benchmark receipt."},
+            {"speaker": "Kaia", "style": "calm", "text": "Here is the verified benchmark receipt."},
         ]
         captured = {}
 
@@ -107,7 +107,7 @@ class HypeTunerAndRSITests(unittest.TestCase):
         self.assertNotIn("secret-test-key", captured["url"])
         self.assertEqual(captured["headers"].get("x-goog-api-key"), "secret-test-key")
         speakers = captured["body"]["generation_config"]["speech_config"]["speakers"]
-        self.assertEqual(speakers, [{"speaker": "Billy", "voice": "Puck"}, {"speaker": "Lumi", "voice": "Kore"}])
+        self.assertEqual(speakers, [{"speaker": "Billy", "voice": "Puck"}, {"speaker": "Kaia", "voice": "Kore"}])
 
     def test_rsi_telemetry_validates_five_dials_and_skips_fresh_same_day(self):
         with tempfile.TemporaryDirectory() as tmp:

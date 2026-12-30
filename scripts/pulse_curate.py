@@ -1012,7 +1012,7 @@ def align_daily_cards(cards: dict, script: str = "", *, story: dict | None = Non
 
 
 def build_daily_hype_and_depth(cards: dict, story: dict | None, date_str: str, loop_number: int) -> tuple[dict, dict, list[dict]]:
-    """Build deterministic, zero-slop Hype-vs-Reality, 3-tier Depth Dial layers, and 2-host Billy & Lumi dialogue turns."""
+    """Build deterministic, zero-slop Hype-vs-Reality, 3-tier Depth Dial layers, and 2-host Billy & Kaia dialogue turns."""
     big = cards["big_story"]
     tip = cards["try_today"]
     safe = cards["safety_watch"]
@@ -1071,13 +1071,13 @@ def build_daily_hype_and_depth(cards: dict, story: dict | None, date_str: str, l
             "speaker": "Billy",
             "style": "cheerful, curious everyday podcast host",
             "text": (
-                f"Hey friends, Billy here with Lumi for Loop {max(1, int(loop_number or 1))}. "
+                f"Hey friends, Billy here with Kaia for Loop {max(1, int(loop_number or 1))}. "
                 f"Everyone is talking about this headline today: {clean_headline}. "
-                f"Lumi, is this actually useful right now or mostly internet hype?"
+                f"Kaia, is this actually useful right now or mostly internet hype?"
             ),
         },
         {
-            "speaker": "Lumi",
+            "speaker": "Kaia",
             "style": "calm, sharp, friendly technical co-host",
             "text": (
                 f"Here is the zero-hype receipt, Billy. We rated it {rating}. "
@@ -1093,7 +1093,7 @@ def build_daily_hype_and_depth(cards: dict, story: dict | None, date_str: str, l
             ),
         },
         {
-            "speaker": "Lumi",
+            "speaker": "Kaia",
             "style": "warm and clear",
             "text": (
                 f"Just keep one safety habit in mind: {safe['title'].rstrip('.!?')}. "

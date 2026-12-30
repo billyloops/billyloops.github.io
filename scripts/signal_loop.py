@@ -358,7 +358,7 @@ def call_gemini_tts_dialogue(
     turns: list[dict],
     *,
     billy_voice: str = GEMINI_TTS_VOICE,
-    lumi_voice: str = GEMINI_TTS_COHOST_VOICE,
+    kaia_voice: str = GEMINI_TTS_COHOST_VOICE,
 ) -> tuple[bytes, str] | None:
     if not api_key or not isinstance(turns, list) or len(turns) < 2:
         return None
@@ -369,7 +369,7 @@ def call_gemini_tts_dialogue(
         speaker = clean_ws(str(turn.get("speaker") or ""))
         text = clean_ws(str(turn.get("text") or ""))
         style = clean_ws(str(turn.get("style") or ""))
-        if speaker not in {"Billy", "Lumi"} or not text:
+        if speaker not in {"Billy", "Kaia"} or not text:
             continue
         annotation: dict[str, str] = {"type": "speech_metadata", "speaker": speaker}
         if style:
@@ -396,7 +396,7 @@ def call_gemini_tts_dialogue(
                 "speech_config": {
                     "speakers": [
                         {"speaker": "Billy", "voice": billy_voice},
-                        {"speaker": "Lumi", "voice": lumi_voice},
+                        {"speaker": "Kaia", "voice": kaia_voice},
                     ]
                 }
             },

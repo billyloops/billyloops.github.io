@@ -60,7 +60,7 @@
     <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="modulepreload" href="assets/main.js?v=feel2" />
     <link rel="modulepreload" href="assets/studio.js?v=feel1" />
-    <link rel="modulepreload" href="assets/everyday-loop.js?v=feel1" />
+    <link rel="modulepreload" href="assets/everyday-loop.js?v=kaia1" />
     <link rel="modulepreload" href="assets/rounds.js?v=feel1" />
     <link rel="modulepreload" href="assets/missions.js?v=feel1" />
     <link rel="modulepreload" href="assets/score.js?v=wave2" />
@@ -80,7 +80,7 @@
       <link rel="stylesheet" href="assets/missions.css?v=3" />
       <link rel="stylesheet" href="assets/panel-finish.css" />
     </noscript>
-    <link rel="stylesheet" href="assets/everyday-loop.css?v=feel1" />
+    <link rel="stylesheet" href="assets/everyday-loop.css?v=kaia1" />
     <link rel="stylesheet" href="assets/echo-tide.css?v=ux2" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="assets/echo-tide.css?v=ux2" /></noscript>
     <link rel="stylesheet" href="assets/trust-trail.css?v=1" media="print" onload="this.media='all'" />
@@ -651,10 +651,13 @@
                   </button>
                   <div class="el-audio-meta">
                     <div class="el-audio-eyebrow">
-                      <span class="el-audio-label">Daily briefing</span>
+                      <span class="el-audio-label">Daily briefing · Billy &amp; Kaia</span>
                       <span id="audioStatusBadge" class="el-audio-status">Ready</span>
                     </div>
                     <p class="el-audio-heading">Today's AI News in Plain English</p>
+                    <p id="audioUpdatedRow" class="el-audio-updated font-mono-tech" hidden>
+                      Updated <time id="audioUpdatedAt" datetime=""></time>
+                    </p>
                   </div>
                 </div>
 
@@ -1204,6 +1207,9 @@
                   <span id="frontierAudioStatusBadge" class="el-audio-status">Ready</span>
                 </div>
                 <p class="el-audio-heading">All 6 Frontier Labs in Plain English</p>
+                <p id="frontierAudioUpdatedRow" class="el-audio-updated font-mono-tech" hidden>
+                  Updated <time id="frontierAudioUpdatedAt" datetime=""></time>
+                </p>
               </div>
             </div>
 

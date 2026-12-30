@@ -4,7 +4,7 @@ Billy Loops — Automated Daily Multimedia Storyboard, Vector Poster & Waveform 
 Pure Python standard library (zero pip dependencies).
 
 Combines:
-  - assets/daily_loop.json      (Hype vs. Zero-Hype + 3-tier Depth Layers + Billy & Lumi dialogue)
+  - assets/daily_loop.json      (Hype vs. Zero-Hype + 3-tier Depth Layers + Billy & Kaia dialogue)
   - assets/frontier_models.json (Big 6 Frontier AI Labs)
   - assets/rsi_telemetry.json   (5-Dial Empirical Singularity & RSI Telemetry)
 
@@ -183,7 +183,7 @@ def build_multimedia_digest(
             "id": "receipt",
             "start_sec": 12,
             "end_sec": 24,
-            "speaker": "Lumi",
+            "speaker": "Kaia",
             "accent": "cyan",
             "kicker": f"02 · 🧊 Zero-Hype Receipt ({evidence_badge})",
             "title": f"Reality Verdict: {rating}",
@@ -247,7 +247,7 @@ def build_multimedia_digest(
             "id": "guardrail",
             "start_sec": 48,
             "end_sec": 60,
-            "speaker": "Lumi",
+            "speaker": "Kaia",
             "accent": "rose",
             "kicker": "05 · 🛡️ Daily Safety Guardrail",
             "title": clean_ws(safe_card.get("title") or "Keep Human Verification Gates On"),

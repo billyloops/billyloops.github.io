@@ -119,11 +119,41 @@ async function briefing() {
     by('realityBadge').textContent = 'Reality Rating · ' + story.reality_rating;
     by('realityBadge').hidden = false;
   }
-  by('script').textContent = data.audio_script_90s;
+  const turns = Array.isArray(data.dialogue_turns)
+    ? data.dialogue_turns.filter((t) => t && t.speaker && t.text)
+    : [];
+  by('script').textContent = turns.length >= 2
+    ? turns.map((t) => `${t.speaker}: ${t.text}`).join('\n\n')
+    : data.audio_script_90s;
   if (data.audio_updated_at && typeof data.audio_url === 'string' && (data.audio_url === 'assets/daily_loop.mp3' || data.audio_url.startsWith('https://'))) {
     const prefix = data.audio_url.startsWith('https://') ? '' : '/';
     by('audio').src = prefix + data.audio_url + '?v=' + encodeURIComponent(data.audio_updated_at);
     by('audio').hidden = false;
+  }
+  const updatedRow = by('audioUpdatedRow');
+  const updatedTime = by('audioUpdatedAt');
+  const stamp = data.audio_updated_at || data.date;
+  if (updatedRow && updatedTime && stamp) {
+    const parsed = new Date(stamp);
+    let label = String(stamp);
+    if (!Number.isNaN(parsed.getTime()) && String(stamp).includes('T')) {
+      try {
+        label = new Intl.DateTimeFormat(undefined, {
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric',
+          hour: 'numeric',
+          minute: '2-digit',
+          timeZoneName: 'short',
+        }).format(parsed);
+      } catch {
+        label = String(stamp).replace('T', ' ').replace(/Z$/, ' UTC');
+      }
+    }
+    updatedTime.setAttribute('datetime', String(stamp));
+    updatedTime.title = String(stamp);
+    updatedTime.textContent = label;
+    updatedRow.hidden = false;
   }
 
   const jargonWrap = by('jargonList');

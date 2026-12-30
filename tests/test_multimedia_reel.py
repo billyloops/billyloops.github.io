@@ -30,7 +30,7 @@ class MultimediaReelTests(unittest.TestCase):
         for idx, ch in enumerate(digest["chapters"]):
             self.assertEqual(ch["start_sec"], expected_starts[idx])
             self.assertEqual(ch["end_sec"], expected_starts[idx] + 12)
-            self.assertIn(ch["speaker"], {"Billy", "Lumi"})
+            self.assertIn(ch["speaker"], {"Billy", "Kaia"})
             for tier in ("curious", "power", "builder"):
                 self.assertTrue(ch["depth"][tier], f"Missing {tier} copy in chapter {ch['id']}")
 
