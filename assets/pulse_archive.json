@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-30T08:45:18Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Connect AI agents to read and edit Figma designs",
+          "what_happened": "A developer shared OpenFigma MCP to let any AI agent read and edit user Figma designs. The tool acts as a bridge for automated design tasks.",
+          "why_it_matters": "Watch for smoother end-to-end design workflows driven entirely by chat interfaces.",
+          "source_name": "Show HN",
+          "lab_prompt": "Write a Model Context Protocol configuration that connects an AI agent to Figma for",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=51112264",
+          "published_at": "2026-12-30T00:04:17Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Build native Windows AI agents using Rust",
+          "what_happened": "A creator published Ru-skydive, a native Rust Windows AI agent and model context protocol server achieving an 84.5 percent score on Windows Agent Arena.",
+          "why_it_matters": "Watch for performance improvements when running native Windows automation agents written in Rust.",
+          "source_name": "Show HN",
+          "lab_prompt": "Implement a Rust function that handles Windows desktop interactions for an autonomous AI",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 78,
+          "source_url": "https://news.ycombinator.com/item?id=51113290",
+          "published_at": "2026-12-30T02:05:40Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Schedule local AI inference across Apple Silicon hardware",
+          "what_happened": "A developer released GPU Pipeline, a shared local AI inference scheduler built specifically for Apple Silicon chips.",
+          "why_it_matters": "Watch how local resource sharing changes multi-model execution speeds on local hardware.",
+          "source_name": "Show HN",
+          "lab_prompt": "Create an inference scheduler algorithm that allocates Apple Silicon GPU memory between concurrent",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=51114539",
+          "published_at": "2026-12-30T04:51:47Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Operate an open source finance terminal with agents",
+          "what_happened": "The creator of Fincept Terminal shared that the open-source project now features full natural language and voice agent control.",
+          "why_it_matters": "Finance workflows can now rely on voice-operated agents thanks to improved frontier model capabilities.",
+          "source_name": "Show HN",
+          "lab_prompt": "Set up an open-source terminal that responds to natural language commands for",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 85,
+          "source_url": "https://news.ycombinator.com/item?id=51114328",
+          "published_at": "2026-12-30T04:22:46Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Translate ePub books while preserving original layouts",
+          "what_happened": "A developer introduced Kalamus, an AI-powered ePub translator designed to keep the original document layout intact.",
+          "why_it_matters": "Watch for better formatting preservation during automated document localization tasks.",
+          "source_name": "Show HN",
+          "lab_prompt": "Extract text blocks from an ePub file while keeping the original layout metadata intact for",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=51111485",
+          "published_at": "2026-12-29T22:55:54Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-30T07:56:38Z",
       "stories": [
         {
@@ -23,6 +93,23 @@
           "why_it_matters": "Finance workflows can now rely on voice-operated agents thanks to improved frontier model capabilities.",
           "source_name": "Show HN",
           "lab_prompt": "Set up an open-source terminal that responds to natural language commands for",
+          "media": {
+            "page": "https://github.com/Fincept-Corporation/FinceptTerminal",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/Dashboard.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/Markets.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/EquityResearch.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/EquityTrading.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 85,
@@ -36,6 +123,23 @@
           "why_it_matters": "Performance benchmarks for local Windows automation are becoming easier to track.",
           "source_name": "Show HN",
           "lab_prompt": "Configure a native Windows AI agent in Rust to execute tasks with",
+          "media": {
+            "page": "https://github.com/uniteonline/ru-open-skydive",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/uniteonline/ru-open-skydive/HEAD/docs/benchmark-screenshots/03_calc_3pivots_styled_result.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/uniteonline/ru-open-skydive/HEAD/docs/benchmark-screenshots/04_calc_pivot_chart_result.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/uniteonline/ru-open-skydive/HEAD/docs/benchmark-screenshots/11_telegram_group_reply_demo.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/uniteonline/ru-open-skydive/HEAD/docs/benchmark-screenshots/01_waa_leaderboard_comparison.png"
+              }
+            ]
+          },
           "category": "AI Agents",
           "accent": "cyan",
           "impact_score": 80,
@@ -49,6 +153,17 @@
           "why_it_matters": "Local hardware resource management is improving for developers running multiple models simultaneously.",
           "source_name": "Show HN",
           "lab_prompt": "Initialize a shared local inference scheduler on Apple Silicon hardware to manage",
+          "media": {
+            "page": "https://github.com/allengeer/gpupipeline",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/allengeer/gpupipeline/HEAD/docs/benchmarks/robot-race.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/allengeer/gpupipeline/HEAD/docs/benchmarks/queue-banner.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 70,
@@ -62,6 +177,23 @@
           "why_it_matters": "Researchers can streamline paper discovery and note-taking entirely within keyboard-driven terminal workflows.",
           "source_name": "Show HN",
           "lab_prompt": "Query academic research databases from the command line and generate summaries of",
+          "media": {
+            "page": "https://github.com/hexaquarks/didakt",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/hexaquarks/didakt/HEAD/docs/assets/didakt-demo.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/hexaquarks/didakt/HEAD/docs/assets/providers/openalex.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/hexaquarks/didakt/HEAD/docs/assets/providers/arxiv.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/hexaquarks/didakt/HEAD/docs/assets/providers/doaj.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 78,
@@ -10801,84 +10933,6 @@
           "impact_score": 77,
           "source_url": "https://news.ycombinator.com/item?id=51025861",
           "published_at": "2026-12-23T17:11:26Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-23T16:36:00Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: PhantomEnvironments - Training Agents in Fictional Worlds",
-          "what_happened": "Can an agent that learns to search only in fictional worlds answer real questions on the live web?",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on show HN: PhantomEnvironments - Training Agents in Fictional Worlds, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 66,
-          "source_url": "https://news.ycombinator.com/item?id=51025071",
-          "published_at": "2026-12-23T16:16:31Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Show HN: Gametape - Logs to create hyper-personalized software",
-          "what_happened": "Gametape lives in your menu bar and records your screen as you work.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to show HN: Gametape - Logs to create hyper-personalized software, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=51025096",
-          "published_at": "2026-12-23T16:17:54Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Show HN: PlotJuggler4, multi-modal robotic data visualization",
-          "what_happened": "I have always said that PlotJuggler is my love letter to the open source robotic community.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to show HN: PlotJuggler4, multi-modal robotic data visualization, developers watch",
-          "media": {
-            "page": "https://github.com/PlotJuggler/PlotJuggler",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/PlotJuggler/PlotJuggler/HEAD/docs/images/anymal.png"
-              }
-            ]
-          },
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://news.ycombinator.com/item?id=51023549",
-          "published_at": "2026-12-23T14:29:50Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Run Freefall open-source voice and screen desktop agent",
-          "what_happened": "A developer shared Freefall for Windows, an open-source voice and screen AI desktop agent. The project provides local desktop interaction capabilities.",
-          "why_it_matters": "Watch for open-source desktop agents to make voice-driven system control more accessible for local Windows workflows.",
-          "source_name": "Show HN",
-          "lab_prompt": "Implement a basic event listener that captures voice and screen inputs to trigger automated actions on",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 65,
-          "source_url": "https://news.ycombinator.com/item?id=51023533",
-          "published_at": "2026-12-23T14:28:53Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Show HN: HN Wrapped 2026",
-          "what_happened": "Show HN: HN Wrapped 2026.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to show HN: HN Wrapped 2026, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 72,
-          "source_url": "https://news.ycombinator.com/item?id=51023598",
-          "published_at": "2026-12-23T14:33:23Z"
         }
       ]
     }
