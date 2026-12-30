@@ -29,6 +29,11 @@ on:
         required: false
         type: boolean
         default: false
+      render_video:
+        description: 'Render 16:9 Studio MP4 + 9:16 Shorts teaser with 4 fresh Gemini slides & upload to R2'
+        required: false
+        type: boolean
+        default: false
       render_samples:
         description: 'Also synthesize 6 short 10s Kaia voice audition clips'
         required: false
@@ -46,7 +51,7 @@ concurrency:
 jobs:
   publish-daily-podcast:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 18
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -66,7 +71,7 @@ jobs:
           ffmpeg -version | head -n 1
 
       - name: Verify podcast and R2 unit tests
-        run: python -B -m unittest tests/test_daily_podcast.py
+        run: python -B -m unittest tests/test_daily_podcast.py tests/test_podcast_video.py
 
       - name: Generate Billy & Kaia daily podcast, upload MP3 to Cloudflare R2 & update podcast.xml
         env:
@@ -93,6 +98,32 @@ jobs:
             args+=("--render-voice-samples")
           fi
           python -B scripts/daily_podcast.py "${args[@]}"
+
+      - name: Render Hybrid Studio Video (16:9 + 9:16 Shorts with Fresh Daily Slides) & Upload to R2
+        if: ${{ github.event_name == 'schedule' || github.event.inputs.render_video == true }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET_NAME: ${{ vars.R2_BUCKET_NAME || secrets.R2_BUCKET_NAME }}
+          R2_PUBLIC_BASE_URL: ${{ vars.R2_PUBLIC_BASE_URL || secrets.R2_PUBLIC_BASE_URL }}
+        run: |
+          if [ -z "$R2_ACCOUNT_ID" ] || [ -z "$R2_PUBLIC_BASE_URL" ]; then
+            echo "[info] R2 not configured; skipping hybrid video render."
+            exit 0
+          fi
+          mkdir -p /tmp/podcast-video
+          vid_args=(
+            --out-mp4 /tmp/podcast-video/episode-wide.mp4
+            --out-shorts /tmp/podcast-video/episode-shorts.mp4
+            --fresh-slides
+            --upload-r2
+          )
+          if [ "${{ github.event.inputs.force || 'false' }}" = "true" ]; then
+            vid_args+=(--force)
+          fi
+          python -B scripts/podcast_video.py "${vid_args[@]}"
 
       - name: Commit updated podcast catalog and RSS feed
         env:
