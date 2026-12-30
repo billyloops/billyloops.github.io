@@ -1,60 +1,104 @@
 {
-  "updated_at": "2026-12-30T03:42:44Z",
-  "last_checked_at": "2026-12-30T03:42:44Z",
-  "next_scan_at": "2026-12-30T04:00:00Z",
+  "updated_at": "2026-12-30T04:44:52Z",
+  "last_checked_at": "2026-12-30T04:44:52Z",
+  "next_scan_at": "2026-12-30T05:00:00Z",
   "distinct_domains": 1,
-  "edition_theme": "Today's scan highlights open-source tools securing, testing, and connecting AI agents.",
+  "edition_theme": "Today's open-source releases introduce new AI agents, terminals, and design tools.",
   "stories": [
     {
       "rank": 1,
-      "headline": "Open source tool lets AI agents read Figma designs",
-      "what_happened": "A developer shared an open-source project called OpenFigma MCP that allows any AI agent to read and edit Figma designs. The release was published on Show HN.",
-      "why_it_matters": "Watch for smoother design-to-code workflows as agents gain direct access to visual layouts.",
+      "headline": "Connect AI agents to read and edit Figma designs",
+      "what_happened": "A developer shared OpenFigma MCP, a project designed to let any AI agent read and edit Figma designs directly.",
+      "why_it_matters": "Watch for smoother design-to-code workflows as agents gain direct access to visual design files.",
       "category": "AI Tools",
       "impact_score": 72,
-      "lab_prompt": "Write a protocol specification that enables an AI agent to read and modify",
+      "lab_prompt": "Write a function using the model protocol that enables an external assistant to read and edit",
       "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51112264",
       "published_at": "2026-12-30T00:04:17Z",
-      "age_hours": 3.6408,
+      "age_hours": 4.6763,
       "zero_hype": {
         "evidence_tag": "Builder Project",
-        "shipped": "A developer shared an open-source project called OpenFigma MCP that allows any AI agent to read and edit Figma designs. The release was published on Show HN.",
+        "shipped": "A developer shared OpenFigma MCP, a project designed to let any AI agent read and edit Figma designs directly.",
         "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "depth_notes": {
-        "curious": "Watch for smoother design-to-code workflows as agents gain direct access to visual layouts.",
-        "power": "Watch for smoother design-to-code workflows as agents gain direct access to visual layouts. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "A developer shared an open-source project called OpenFigma MCP that allows any AI agent to read and edit Figma designs. The release was published on Show HN. [Builder Project] Test prompt: Write a protocol specification that enables an AI agent to read and modify."
+        "curious": "Watch for smoother design-to-code workflows as agents gain direct access to visual design files.",
+        "power": "Watch for smoother design-to-code workflows as agents gain direct access to visual design files. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "A developer shared OpenFigma MCP, a project designed to let any AI agent read and edit Figma designs directly. [Builder Project] Test prompt: Write a function using the model protocol that enables an external assistant to read and edit."
       },
       "cover_image": "assets/pulse-thumbs/78177fbee060-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 2,
-      "headline": "Rust windows AI agent offers server capabilities",
-      "what_happened": "A native Rust Windows AI agent named Ru-skydive was shared with a server setup and a reported performance metric. The project was posted to Show HN.",
-      "why_it_matters": "Developers can test lower-level system integrations built using Rust for Windows environments.",
+      "headline": "Operate open-source finance terminals using natural language",
+      "what_happened": "The creator of Fincept updated their open-source finance terminal, noting that frontier models now enable full natural language and voice operation.",
+      "why_it_matters": "Watch for complex software interfaces transitioning from manual menus to conversational and voice-driven agent control.",
+      "category": "AI Tools",
+      "impact_score": 80,
+      "lab_prompt": "Translate a natural language request into a sequence of terminal commands for portfolio management and",
+      "accent": "emerald",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51114328",
+      "published_at": "2026-12-30T04:22:46Z",
+      "age_hours": 0.3683,
+      "zero_hype": {
+        "evidence_tag": "Builder Project",
+        "shipped": "The creator of Fincept updated their open-source finance terminal, noting that frontier models now enable full natural language and voice operation.",
+        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+      },
+      "depth_notes": {
+        "curious": "Watch for complex software interfaces transitioning from manual menus to conversational and voice-driven agent control.",
+        "power": "Watch for complex software interfaces transitioning from manual menus to conversational and voice-driven agent control. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "The creator of Fincept updated their open-source finance terminal, noting that frontier models now enable full natural language and voice operation. [Builder Project] Test prompt: Translate a natural language request into a sequence of terminal commands for portfolio management and."
+      },
+      "media": {
+        "page": "https://github.com/Fincept-Corporation/FinceptTerminal",
+        "slides": [
+          {
+            "url": "https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/Dashboard.png"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/Markets.png"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/EquityResearch.png"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/EquityTrading.png"
+          }
+        ]
+      },
+      "cover_image": "assets/pulse-thumbs/44fa4e1b5849-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 3,
+      "headline": "Build native Windows AI agents using Rust",
+      "what_happened": "Ru-skydive launched as a native Rust Windows AI agent and model context protocol server, scoring 84.5% on WAA.",
+      "why_it_matters": "Watch for more systems programming languages being used to build high-performance local AI agents.",
       "category": "AI Agents",
       "impact_score": 75,
-      "lab_prompt": "Implement a native Windows automation loop in Rust that interfaces with",
+      "lab_prompt": "Initialize a new Rust project structured as a Windows native agent integrating with the model",
       "accent": "cyan",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51113290",
       "published_at": "2026-12-30T02:05:40Z",
-      "age_hours": 1.6177,
+      "age_hours": 2.6533,
       "zero_hype": {
         "evidence_tag": "Builder Project",
-        "shipped": "A native Rust Windows AI agent named Ru-skydive was shared with a server setup and a reported performance metric. The project was posted to Show HN.",
+        "shipped": "Ru-skydive launched as a native Rust Windows AI agent and model context protocol server, scoring 84.5% on WAA.",
         "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
       },
       "depth_notes": {
-        "curious": "Developers can test lower-level system integrations built using Rust for Windows environments.",
-        "power": "Developers can test lower-level system integrations built using Rust for Windows environments. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
-        "builder": "A native Rust Windows AI agent named Ru-skydive was shared with a server setup and a reported performance metric. The project was posted to Show HN. [Builder Project] Test prompt: Implement a native Windows automation loop in Rust that interfaces with."
+        "curious": "Watch for more systems programming languages being used to build high-performance local AI agents.",
+        "power": "Watch for more systems programming languages being used to build high-performance local AI agents. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
+        "builder": "Ru-skydive launched as a native Rust Windows AI agent and model context protocol server, scoring 84.5% on WAA. [Builder Project] Test prompt: Initialize a new Rust project structured as a Windows native agent integrating with the model."
       },
       "media": {
         "page": "https://github.com/uniteonline/ru-open-skydive",
@@ -77,148 +121,121 @@
       "cover_kind": "editorial"
     },
     {
-      "rank": 3,
-      "headline": "Open source firewall blocks rogue AI agent loops",
-      "what_happened": "A developer released AegisAgent, an open-source firewall designed to catch and break runaway loops in under five milliseconds. The project debuted on Show HN.",
-      "why_it_matters": "Watch for improved runtime safety controls to stop unintended agent behavior early.",
-      "category": "AI Tools",
-      "impact_score": 81,
-      "lab_prompt": "Design a low latency proxy filter that interrupts runaway agent execution loops when",
-      "accent": "emerald",
+      "rank": 4,
+      "headline": "Block runaway AI agent loops with a firewall",
+      "what_happened": "A developer published AegisAgent, an open-source firewall built to stop runaway AI agent loops in under five milliseconds.",
+      "why_it_matters": "Watch for dedicated security layers becoming standard practice to monitor and halt autonomous agent behavior.",
+      "category": "AI Agents",
+      "impact_score": 78,
+      "lab_prompt": "Write a lightweight middleware interceptor that inspects agent output streams and interrupts execution if",
+      "accent": "cyan",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51109812",
       "published_at": "2026-12-29T20:54:42Z",
-      "age_hours": 6.8005,
+      "age_hours": 7.8361,
       "zero_hype": {
         "evidence_tag": "Builder Project",
-        "shipped": "A developer released AegisAgent, an open-source firewall designed to catch and break runaway loops in under five milliseconds. The project debuted on Show HN.",
-        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+        "shipped": "A developer published AegisAgent, an open-source firewall built to stop runaway AI agent loops in under five milliseconds.",
+        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
       },
       "depth_notes": {
-        "curious": "Watch for improved runtime safety controls to stop unintended agent behavior early.",
-        "power": "Watch for improved runtime safety controls to stop unintended agent behavior early. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "A developer released AegisAgent, an open-source firewall designed to catch and break runaway loops in under five milliseconds. The project debuted on Show HN. [Builder Project] Test prompt: Design a low latency proxy filter that interrupts runaway agent execution loops when."
+        "curious": "Watch for dedicated security layers becoming standard practice to monitor and halt autonomous agent behavior.",
+        "power": "Watch for dedicated security layers becoming standard practice to monitor and halt autonomous agent behavior. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
+        "builder": "A developer published AegisAgent, an open-source firewall built to stop runaway AI agent loops in under five milliseconds. [Builder Project] Test prompt: Write a lightweight middleware interceptor that inspects agent output streams and interrupts execution if."
       },
       "cover_image": "assets/pulse-thumbs/c1621a2f82c7-ai.webp",
       "cover_kind": "editorial"
     },
     {
-      "rank": 4,
-      "headline": "Multi agent cursors show real browser automation",
-      "what_happened": "A Show HN submission introduced CursorMesh, a project displaying visible multi-agent AI cursors operating inside real Chrome and Edge browsers.",
-      "why_it_matters": "Developers gain better visual debugging options when multiple agents interact with browsers simultaneously.",
-      "category": "AI Agents",
-      "impact_score": 70,
-      "lab_prompt": "Render multiple concurrent mouse cursors inside a headless browser instance to visualize",
-      "accent": "cyan",
-      "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51111655",
-      "published_at": "2026-12-29T23:09:46Z",
-      "age_hours": 4.5494,
-      "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "A Show HN submission introduced CursorMesh, a project displaying visible multi-agent AI cursors operating inside real Chrome and Edge browsers.",
-        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
-      },
-      "depth_notes": {
-        "curious": "Developers gain better visual debugging options when multiple agents interact with browsers simultaneously.",
-        "power": "Developers gain better visual debugging options when multiple agents interact with browsers simultaneously. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
-        "builder": "A Show HN submission introduced CursorMesh, a project displaying visible multi-agent AI cursors operating inside real Chrome and Edge browsers. [Builder Project] Test prompt: Render multiple concurrent mouse cursors inside a headless browser instance to visualize."
-      },
-      "cover_image": "assets/pulse-thumbs/611a4ce17789-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
       "rank": 5,
-      "headline": "Free audit checks if sites support AI agents",
-      "what_happened": "A new tool called PulseAgent AX Audit was shared on Show HN to provide free checks for whether websites can be parsed by AI agents.",
-      "why_it_matters": "Site owners can test how easily automated assistants can read and interpret their web content.",
+      "headline": "Translate ePub books while preserving original layouts",
+      "what_happened": "An AI ePub translator called Kalamus was shared on Hacker News to help users translate digital books without losing formatting.",
+      "why_it_matters": "Watch for document translation tools that maintain complex styling instead of outputting plain text.",
       "category": "AI Tools",
       "impact_score": 68,
-      "lab_prompt": "Analyze a standard HTML page structure and identify the elements that prevent",
+      "lab_prompt": "Parse an ePub file and translate the text content while keeping all structural formatting tags",
       "accent": "emerald",
       "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51113653",
-      "published_at": "2026-12-30T02:49:59Z",
-      "age_hours": 0.8791,
+      "source_url": "https://news.ycombinator.com/item?id=51111485",
+      "published_at": "2026-12-29T22:55:54Z",
+      "age_hours": 5.8161,
       "zero_hype": {
         "evidence_tag": "Builder Project",
-        "shipped": "A new tool called PulseAgent AX Audit was shared on Show HN to provide free checks for whether websites can be parsed by AI agents.",
+        "shipped": "An AI ePub translator called Kalamus was shared on Hacker News to help users translate digital books without losing formatting.",
         "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "depth_notes": {
-        "curious": "Site owners can test how easily automated assistants can read and interpret their web content.",
-        "power": "Site owners can test how easily automated assistants can read and interpret their web content. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "A new tool called PulseAgent AX Audit was shared on Show HN to provide free checks for whether websites can be parsed by AI agents. [Builder Project] Test prompt: Analyze a standard HTML page structure and identify the elements that prevent."
+        "curious": "Watch for document translation tools that maintain complex styling instead of outputting plain text.",
+        "power": "Watch for document translation tools that maintain complex styling instead of outputting plain text. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "An AI ePub translator called Kalamus was shared on Hacker News to help users translate digital books without losing formatting. [Builder Project] Test prompt: Parse an ePub file and translate the text content while keeping all structural formatting tags."
       },
-      "cover_image": "assets/pulse-thumbs/60fe58ec16b9-ai.webp",
+      "cover_image": "assets/pulse-thumbs/ecfab6df421d-ai.webp",
       "cover_kind": "editorial"
     }
   ],
   "buzz_stories": [
     {
       "rank": 1,
-      "headline": "Open source tool lets AI agents read Figma designs",
-      "what_happened": "A developer shared an open-source project called OpenFigma MCP that allows any AI agent to read and edit Figma designs. The release was published on Show HN.",
-      "why_it_matters": "Watch for smoother design-to-code workflows as agents gain direct access to visual layouts.",
+      "headline": "Operate open-source finance terminals using natural language",
+      "what_happened": "The creator of Fincept updated their open-source finance terminal, noting that frontier models now enable full natural language and voice operation.",
+      "why_it_matters": "Watch for complex software interfaces transitioning from manual menus to conversational and voice-driven agent control.",
+      "category": "AI Tools",
+      "impact_score": 80,
+      "lab_prompt": "Translate a natural language request into a sequence of terminal commands for portfolio management and",
+      "accent": "emerald",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51114328",
+      "published_at": "2026-12-30T04:22:46Z",
+      "age_hours": 0.3683,
+      "is_buzz": true,
+      "buzz_meta": {
+        "confidence_badge": "Builder Project",
+        "excitement_angle": "Why builders are talking: Operate open-source finance terminals using natural language points toward faster ai tools workflows if real-world tests hold up.",
+        "reality_check": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+      },
+      "zero_hype": {
+        "evidence_tag": "Builder Project",
+        "shipped": "The creator of Fincept updated their open-source finance terminal, noting that frontier models now enable full natural language and voice operation.",
+        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+      },
+      "depth_notes": {
+        "curious": "Watch for complex software interfaces transitioning from manual menus to conversational and voice-driven agent control.",
+        "power": "Watch for complex software interfaces transitioning from manual menus to conversational and voice-driven agent control. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "The creator of Fincept updated their open-source finance terminal, noting that frontier models now enable full natural language and voice operation. [Builder Project] Test prompt: Translate a natural language request into a sequence of terminal commands for portfolio management and."
+      }
+    },
+    {
+      "rank": 2,
+      "headline": "Connect AI agents to read and edit Figma designs",
+      "what_happened": "A developer shared OpenFigma MCP, a project designed to let any AI agent read and edit Figma designs directly.",
+      "why_it_matters": "Watch for smoother design-to-code workflows as agents gain direct access to visual design files.",
       "category": "AI Tools",
       "impact_score": 79,
-      "lab_prompt": "Write a protocol specification that enables an AI agent to read and modify",
+      "lab_prompt": "Write a function using the model protocol that enables an external assistant to read and edit",
       "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51112264",
       "published_at": "2026-12-30T00:04:17Z",
-      "age_hours": 3.6408,
+      "age_hours": 4.6763,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Builder Project",
-        "excitement_angle": "Why builders are talking: Open source tool lets AI agents read Figma designs points toward faster ai tools workflows if real-world tests hold up.",
+        "excitement_angle": "Why builders are talking: Connect AI agents to read and edit Figma designs points toward faster ai tools workflows if real-world tests hold up.",
         "reality_check": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "zero_hype": {
         "evidence_tag": "Builder Project",
-        "shipped": "A developer shared an open-source project called OpenFigma MCP that allows any AI agent to read and edit Figma designs. The release was published on Show HN.",
+        "shipped": "A developer shared OpenFigma MCP, a project designed to let any AI agent read and edit Figma designs directly.",
         "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "depth_notes": {
-        "curious": "Watch for smoother design-to-code workflows as agents gain direct access to visual layouts.",
-        "power": "Watch for smoother design-to-code workflows as agents gain direct access to visual layouts. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "A developer shared an open-source project called OpenFigma MCP that allows any AI agent to read and edit Figma designs. The release was published on Show HN. [Builder Project] Test prompt: Write a protocol specification that enables an AI agent to read and modify."
-      }
-    },
-    {
-      "rank": 2,
-      "headline": "Rust windows AI agent offers server capabilities",
-      "what_happened": "A native Rust Windows AI agent named Ru-skydive was shared with a server setup and a reported performance metric. The project was posted to Show HN.",
-      "why_it_matters": "Developers can test lower-level system integrations built using Rust for Windows environments.",
-      "category": "AI Agents",
-      "impact_score": 78,
-      "lab_prompt": "Implement a native Windows automation loop in Rust that interfaces with",
-      "accent": "cyan",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51113290",
-      "published_at": "2026-12-30T02:05:40Z",
-      "age_hours": 1.6177,
-      "is_buzz": true,
-      "buzz_meta": {
-        "confidence_badge": "Builder Project",
-        "excitement_angle": "Why builders are talking: Rust windows AI agent offers server capabilities points toward faster ai agents workflows if real-world tests hold up.",
-        "reality_check": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
-      },
-      "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "A native Rust Windows AI agent named Ru-skydive was shared with a server setup and a reported performance metric. The project was posted to Show HN.",
-        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
-      },
-      "depth_notes": {
-        "curious": "Developers can test lower-level system integrations built using Rust for Windows environments.",
-        "power": "Developers can test lower-level system integrations built using Rust for Windows environments. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
-        "builder": "A native Rust Windows AI agent named Ru-skydive was shared with a server setup and a reported performance metric. The project was posted to Show HN. [Builder Project] Test prompt: Implement a native Windows automation loop in Rust that interfaces with."
+        "curious": "Watch for smoother design-to-code workflows as agents gain direct access to visual design files.",
+        "power": "Watch for smoother design-to-code workflows as agents gain direct access to visual design files. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "A developer shared OpenFigma MCP, a project designed to let any AI agent read and edit Figma designs directly. [Builder Project] Test prompt: Write a function using the model protocol that enables an external assistant to read and edit."
       }
     },
     {
@@ -234,7 +251,7 @@
       "source_name": "Lobsters AI",
       "source_url": "https://media.ccc.de/v/40c3-3594-small-quirky-needy-building-language-models-from-scratch",
       "published_at": "2026-12-29T18:32:36Z",
-      "age_hours": 9.1688,
+      "age_hours": 10.2044,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Community Buzz",
@@ -254,6 +271,37 @@
     },
     {
       "rank": 4,
+      "headline": "Build native Windows AI agents using Rust",
+      "what_happened": "Ru-skydive launched as a native Rust Windows AI agent and model context protocol server, scoring 84.5% on WAA.",
+      "why_it_matters": "Watch for more systems programming languages being used to build high-performance local AI agents.",
+      "category": "AI Agents",
+      "impact_score": 78,
+      "lab_prompt": "Initialize a new Rust project structured as a Windows native agent integrating with the model",
+      "accent": "cyan",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51113290",
+      "published_at": "2026-12-30T02:05:40Z",
+      "age_hours": 2.6533,
+      "is_buzz": true,
+      "buzz_meta": {
+        "confidence_badge": "Builder Project",
+        "excitement_angle": "Why builders are talking: Build native Windows AI agents using Rust points toward faster ai agents workflows if real-world tests hold up.",
+        "reality_check": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
+      },
+      "zero_hype": {
+        "evidence_tag": "Builder Project",
+        "shipped": "Ru-skydive launched as a native Rust Windows AI agent and model context protocol server, scoring 84.5% on WAA.",
+        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
+      },
+      "depth_notes": {
+        "curious": "Watch for more systems programming languages being used to build high-performance local AI agents.",
+        "power": "Watch for more systems programming languages being used to build high-performance local AI agents. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
+        "builder": "Ru-skydive launched as a native Rust Windows AI agent and model context protocol server, scoring 84.5% on WAA. [Builder Project] Test prompt: Initialize a new Rust project structured as a Windows native agent integrating with the model."
+      }
+    },
+    {
+      "rank": 5,
       "category": "AI Tools",
       "headline": "Inzuapp – AI assistant for restaurant pricing and profitability",
       "what_happened": "Hi HN: I'm Israel Cauich, I've been working with AI since 2015 and have founded 2 startups.",
@@ -265,7 +313,7 @@
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51110139",
       "published_at": "2026-12-29T21:16:45Z",
-      "age_hours": 6.433,
+      "age_hours": 7.4686,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Builder Project",
@@ -282,40 +330,9 @@
         "power": "I'd compare the cost on the same task to see whose monthly bill actually changes. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
         "builder": "Hi HN: I'm Israel Cauich, I've been working with AI since 2015 and have founded 2 startups. [Builder Project] Test prompt: To put an AI tool to work on Inzuapp – AI assistant for restaurant pricing and profitability, a developer checks."
       }
-    },
-    {
-      "rank": 5,
-      "headline": "Free audit checks if sites support AI agents",
-      "what_happened": "A new tool called PulseAgent AX Audit was shared on Show HN to provide free checks for whether websites can be parsed by AI agents.",
-      "why_it_matters": "Site owners can test how easily automated assistants can read and interpret their web content.",
-      "category": "AI Tools",
-      "impact_score": 75,
-      "lab_prompt": "Analyze a standard HTML page structure and identify the elements that prevent",
-      "accent": "emerald",
-      "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51113653",
-      "published_at": "2026-12-30T02:49:59Z",
-      "age_hours": 0.8791,
-      "is_buzz": true,
-      "buzz_meta": {
-        "confidence_badge": "Builder Project",
-        "excitement_angle": "Why builders are talking: Free audit checks if sites support AI agents points toward faster ai tools workflows if real-world tests hold up.",
-        "reality_check": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
-      },
-      "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "A new tool called PulseAgent AX Audit was shared on Show HN to provide free checks for whether websites can be parsed by AI agents.",
-        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
-      },
-      "depth_notes": {
-        "curious": "Site owners can test how easily automated assistants can read and interpret their web content.",
-        "power": "Site owners can test how easily automated assistants can read and interpret their web content. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "A new tool called PulseAgent AX Audit was shared on Show HN to provide free checks for whether websites can be parsed by AI agents. [Builder Project] Test prompt: Analyze a standard HTML page structure and identify the elements that prevent."
-      }
     }
   ],
   "meta": {
-    "source_hash": "0df509af6532aaa05d294a74b74e9efdf070439ca38e38b7ebea33fb6536feea"
+    "source_hash": "4cb1d74578c97c20c14373ae6e70828ca0285e3859ec65819fbe3b82dabbe6f0"
   }
 }

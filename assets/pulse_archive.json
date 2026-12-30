@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-30T04:44:52Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Connect AI agents to read and edit Figma designs",
+          "what_happened": "A developer shared OpenFigma MCP, a project designed to let any AI agent read and edit Figma designs directly.",
+          "why_it_matters": "Watch for smoother design-to-code workflows as agents gain direct access to visual design files.",
+          "source_name": "Show HN",
+          "lab_prompt": "Write a function using the model protocol that enables an external assistant to read and edit",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=51112264",
+          "published_at": "2026-12-30T00:04:17Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Operate open-source finance terminals using natural language",
+          "what_happened": "The creator of Fincept updated their open-source finance terminal, noting that frontier models now enable full natural language and voice operation.",
+          "why_it_matters": "Watch for complex software interfaces transitioning from manual menus to conversational and voice-driven agent control.",
+          "source_name": "Show HN",
+          "lab_prompt": "Translate a natural language request into a sequence of terminal commands for portfolio management and",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 80,
+          "source_url": "https://news.ycombinator.com/item?id=51114328",
+          "published_at": "2026-12-30T04:22:46Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Build native Windows AI agents using Rust",
+          "what_happened": "Ru-skydive launched as a native Rust Windows AI agent and model context protocol server, scoring 84.5% on WAA.",
+          "why_it_matters": "Watch for more systems programming languages being used to build high-performance local AI agents.",
+          "source_name": "Show HN",
+          "lab_prompt": "Initialize a new Rust project structured as a Windows native agent integrating with the model",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=51113290",
+          "published_at": "2026-12-30T02:05:40Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Block runaway AI agent loops with a firewall",
+          "what_happened": "A developer published AegisAgent, an open-source firewall built to stop runaway AI agent loops in under five milliseconds.",
+          "why_it_matters": "Watch for dedicated security layers becoming standard practice to monitor and halt autonomous agent behavior.",
+          "source_name": "Show HN",
+          "lab_prompt": "Write a lightweight middleware interceptor that inspects agent output streams and interrupts execution if",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 78,
+          "source_url": "https://news.ycombinator.com/item?id=51109812",
+          "published_at": "2026-12-29T20:54:42Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Translate ePub books while preserving original layouts",
+          "what_happened": "An AI ePub translator called Kalamus was shared on Hacker News to help users translate digital books without losing formatting.",
+          "why_it_matters": "Watch for document translation tools that maintain complex styling instead of outputting plain text.",
+          "source_name": "Show HN",
+          "lab_prompt": "Parse an ePub file and translate the text content while keeping all structural formatting tags",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=51111485",
+          "published_at": "2026-12-29T22:55:54Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-30T03:42:44Z",
       "stories": [
         {
@@ -23,6 +93,23 @@
           "why_it_matters": "Developers can test lower-level system integrations built using Rust for Windows environments.",
           "source_name": "Show HN",
           "lab_prompt": "Implement a native Windows automation loop in Rust that interfaces with",
+          "media": {
+            "page": "https://github.com/uniteonline/ru-open-skydive",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/uniteonline/ru-open-skydive/HEAD/docs/benchmark-screenshots/03_calc_3pivots_styled_result.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/uniteonline/ru-open-skydive/HEAD/docs/benchmark-screenshots/04_calc_pivot_chart_result.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/uniteonline/ru-open-skydive/HEAD/docs/benchmark-screenshots/11_telegram_group_reply_demo.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/uniteonline/ru-open-skydive/HEAD/docs/benchmark-screenshots/01_waa_leaderboard_comparison.png"
+              }
+            ]
+          },
           "category": "AI Agents",
           "accent": "cyan",
           "impact_score": 75,
@@ -10721,100 +10808,6 @@
           "impact_score": 66,
           "source_url": "https://proofsandprompts.com/",
           "published_at": "2026-12-22T16:44:21Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-23T12:37:30Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "OpenAI releases ChatGPT for finance with GPT-6.3 Astra",
-          "what_happened": "OpenAI introduced a financial services version of ChatGPT powered by GPT-6.3 Astra. The system includes stronger financial reasoning, improved search, and company screening tools.",
-          "why_it_matters": "Financial builders can integrate specialized reasoning and data tools directly into their workflows.",
-          "source_name": "OpenAI",
-          "lab_prompt": "Analyze the financial impact and breaking changes of this dependency update using",
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 85,
-          "source_url": "https://openai.com/index/chatgpt-financial-services-updates",
-          "published_at": "2026-12-22T19:00:00Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Feed dependency update diffs to your coding agent",
-          "what_happened": "A developer built Truediff to give AI agents the full diff of a dependency update. This reveals hidden package changes and breaking updates that a simple version bump hides.",
-          "why_it_matters": "Coding agents can automatically scan complex dependency updates for malicious code and breaking changes.",
-          "source_name": "Show HN",
-          "lab_prompt": "Write a script for an AI agent to parse the full dependency diff and find",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 78,
-          "source_url": "https://news.ycombinator.com/item?id=51014124",
-          "published_at": "2026-12-22T21:40:07Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Grammarly settles lawsuit from authors over its AI ‘expert review’ feature",
-          "what_happened": "Grammarly settles lawsuit from authors over its AI ‘expert review’ feature.",
-          "why_it_matters": "I'm watching which uses the decision or terms cover, especially for people shipping small tools.",
-          "source_name": "The Verge",
-          "lab_prompt": "As teams respond to grammarly settles lawsuit from authors over its AI ‘expert review’, developers watch",
-          "media": {
-            "page": "https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement",
-            "slides": [
-              {
-                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/03/grammr-crop.jpg?quality=90&strip=all&crop=9.622877930477,0,80.754244139046,100"
-              }
-            ]
-          },
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 80,
-          "source_url": "https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement",
-          "published_at": "2026-12-22T22:54:35Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Friend adds errands and web browsing to pendant",
-          "what_happened": "The Friend AI pendant startup added web browsing and shopping capabilities alongside a new premium subscription priced at $999 a month.",
-          "why_it_matters": "Watch for high-priced subscription models targeting dedicated hardware companions with advanced web tasks.",
-          "source_name": "TechCrunch",
-          "lab_prompt": "Design a shopping and errand delegation workflow for a wearable AI assistant that handles",
-          "media": {
-            "page": "https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month/",
-            "slides": [
-              {
-                "url": "https://techcrunch.com/wp-content/uploads/2026/12/00_08_NYC_Subway_TwoSheet_Walking_Silhouett.webp?w=1000"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 65,
-          "source_url": "https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month/",
-          "published_at": "2026-12-22T21:13:30Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Cognition brings Devin coding agent to mobile devices",
-          "what_happened": "Cognition released its AI coding agent Devin on iPhone and iPad. Developers can delegate tasks, review pull requests, and merge code away from their computers.",
-          "why_it_matters": "Developers can manage and monitor automated coding pipelines directly from mobile devices.",
-          "source_name": "TechCrunch",
-          "lab_prompt": "Review this incoming pull request on my iPad and summarize the breaking changes for",
-          "media": {
-            "page": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/",
-            "slides": [
-              {
-                "url": "https://techcrunch.com/wp-content/uploads/2026/05/Scott-wu-headshot-e1780070238342.png?resize=1200,1004"
-              }
-            ]
-          },
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 80,
-          "source_url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/",
-          "published_at": "2026-12-22T16:41:50Z"
         }
       ]
     }
