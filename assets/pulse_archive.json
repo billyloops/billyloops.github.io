@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-30T07:56:38Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Connect AI agents to read and edit Figma",
+          "what_happened": "A developer shared OpenFigma MCP to let any AI agent read and edit user Figma designs.",
+          "why_it_matters": "Watch how agents handle layout tasks directly inside design software.",
+          "source_name": "Show HN",
+          "lab_prompt": "Write a function that connects an AI agent to a design tool via",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=51112264",
+          "published_at": "2026-12-30T00:04:17Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Operate an open source finance terminal with agents",
+          "what_happened": "The creator of Fincept Terminal shared that the open-source project now features full natural language and voice agent control.",
+          "why_it_matters": "Finance workflows can now rely on voice-operated agents thanks to improved frontier model capabilities.",
+          "source_name": "Show HN",
+          "lab_prompt": "Set up an open-source terminal that responds to natural language commands for",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 85,
+          "source_url": "https://news.ycombinator.com/item?id=51114328",
+          "published_at": "2026-12-30T04:22:46Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Build native Windows AI agents in Rust",
+          "what_happened": "A developer published Ru-skydive, a native Rust Windows AI agent achieving an 84.5 percent WAA score, complete with an MCP server.",
+          "why_it_matters": "Performance benchmarks for local Windows automation are becoming easier to track.",
+          "source_name": "Show HN",
+          "lab_prompt": "Configure a native Windows AI agent in Rust to execute tasks with",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 80,
+          "source_url": "https://news.ycombinator.com/item?id=51113290",
+          "published_at": "2026-12-30T02:05:40Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Share local AI inference on Apple Silicon",
+          "what_happened": "A developer shared GPU Pipeline, a shared local AI inference scheduler built specifically for Apple Silicon hardware.",
+          "why_it_matters": "Local hardware resource management is improving for developers running multiple models simultaneously.",
+          "source_name": "Show HN",
+          "lab_prompt": "Initialize a shared local inference scheduler on Apple Silicon hardware to manage",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=51114539",
+          "published_at": "2026-12-30T04:51:47Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Search and read research papers in terminal",
+          "what_happened": "A developer built Didakt, a free and open-source Rust terminal tool to search 250 million records, read PDFs, and get AI summaries.",
+          "why_it_matters": "Researchers can streamline paper discovery and note-taking entirely within keyboard-driven terminal workflows.",
+          "source_name": "Show HN",
+          "lab_prompt": "Query academic research databases from the command line and generate summaries of",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 78,
+          "source_url": "https://news.ycombinator.com/item?id=51112966",
+          "published_at": "2026-12-30T01:26:26Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-30T06:46:44Z",
       "stories": [
         {
@@ -10,6 +80,14 @@
           "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
           "source_name": "The Verge",
           "lab_prompt": "When a language model handles Anthropic removes Claude feature that silently scanned your devices, the next token depends on",
+          "media": {
+            "page": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+            "slides": [
+              {
+                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/STKB364_CLAUDE_2_C_96d15c-3.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
+              }
+            ]
+          },
           "category": "AI Models",
           "accent": "cobalt",
           "impact_score": 66,
@@ -23,6 +101,14 @@
           "why_it_matters": "Expect users and regulators to closely audit account agreements for sudden clauses permitting automated personal data harvesting.",
           "source_name": "The Verge",
           "lab_prompt": "evaluate how updating terms of service retroactively to collect player data for ai training affects",
+          "media": {
+            "page": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training",
+            "slides": [
+              {
+                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/22509875/acastro_210511_1777_psRestock_0006.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
+              }
+            ]
+          },
           "category": "AI Industry",
           "accent": "amber",
           "impact_score": 82,
@@ -62,6 +148,14 @@
           "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
           "source_name": "TechCrunch",
           "lab_prompt": "As teams respond to We dug, we pestered, we published: our favorite scoops of 2026, developers watch",
+          "media": {
+            "page": "https://techcrunch.com/2026/12/29/we-dug-we-pestered-we-published-our-favorite-scoops-of-2026/",
+            "slides": [
+              {
+                "url": "https://techcrunch.com/wp-content/uploads/2026/12/news-illustration-Getty.jpg?resize=1200,933"
+              }
+            ]
+          },
           "category": "AI Industry",
           "accent": "amber",
           "impact_score": 76,
@@ -10785,92 +10879,6 @@
           "impact_score": 72,
           "source_url": "https://news.ycombinator.com/item?id=51023598",
           "published_at": "2026-12-23T14:33:23Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-23T15:36:51Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: PlotJuggler4, multi-modal robotic data visualization",
-          "what_happened": "I have always said that PlotJuggler is my love letter to the open source robotic community.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to show HN: PlotJuggler4, multi-modal robotic data visualization, developers watch",
-          "media": {
-            "page": "https://github.com/PlotJuggler/PlotJuggler",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/PlotJuggler/PlotJuggler/HEAD/docs/images/anymal.png"
-              }
-            ]
-          },
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://news.ycombinator.com/item?id=51023549",
-          "published_at": "2026-12-23T14:29:50Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Jade launches local-first workspace for humans and agents",
-          "what_happened": "A developer shared Jade on Hacker News as an open-source, local-first Markdown workspace designed for both human users and AI agents.",
-          "why_it_matters": "Watch for local-first file structures becoming standard for agent-assisted writing workflows.",
-          "source_name": "Show HN",
-          "lab_prompt": "Set up a local Markdown workspace that exposes files safely to an autonomous",
-          "media": {
-            "page": "https://github.com/ianchitdas/Jade",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/ianchitdas/Jade/assets/....png"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 65,
-          "source_url": "https://news.ycombinator.com/item?id=51022099",
-          "published_at": "2026-12-23T12:25:59Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Freefall brings open-source voice and screen AI to Windows",
-          "what_happened": "A new open-source desktop agent for Windows called Freefall was shared on Hacker News featuring voice and screen interaction capabilities.",
-          "why_it_matters": "Watch how open-source Windows desktop agents handle system-level voice and screen inputs.",
-          "source_name": "Show HN",
-          "lab_prompt": "Design a Windows desktop agent loop that captures screen pixels and processes",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 68,
-          "source_url": "https://news.ycombinator.com/item?id=51023533",
-          "published_at": "2026-12-23T14:28:53Z"
-        },
-        {
-          "rank": 4,
-          "headline": "InfiniteGPU launches open-source AI compute network",
-          "what_happened": "Developers introduced InfiniteGPU, an open-source AI compute network designed to run HuggingFace models across decentralized resources.",
-          "why_it_matters": "Watch whether distributed compute networks can reliably host standard HuggingFace open-weight models.",
-          "source_name": "Show HN",
-          "lab_prompt": "Route a text generation request across a decentralized cluster of GPUs running",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 70,
-          "source_url": "https://news.ycombinator.com/item?id=51021560",
-          "published_at": "2026-12-23T11:31:35Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Tufazip explores learning to compress large Wikipedia datasets",
-          "what_happened": "A discussion on Lobsters highlighted tufazip, a project focused on learning to compress a billion bytes of Wikipedia data.",
-          "why_it_matters": "Watch for new machine learning compression techniques applied to massive text datasets.",
-          "source_name": "Lobsters AI",
-          "lab_prompt": "Implement a neural compression algorithm to reduce the byte size of a large",
-          "category": "AI Research",
-          "accent": "violet",
-          "impact_score": 62,
-          "source_url": "https://tufalabs.ai/research/tufazip/",
-          "published_at": "2026-12-22T22:25:31Z"
         }
       ]
     }
