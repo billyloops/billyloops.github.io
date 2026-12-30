@@ -4,16 +4,16 @@ on:
   workflow_dispatch:
     inputs:
       kaia_voice:
-        description: 'Gemini TTS voice for Kaia (default: Aoede — Breezy)'
+        description: 'Gemini TTS voice for Kaia (default: Leda — Youthful)'
         required: false
         type: choice
-        default: 'Aoede'
+        default: 'Leda'
         options:
+          - Leda
           - Aoede
           - Zephyr
           - Callirrhoe
           - Despina
-          - Leda
           - Sulafat
       render_samples:
         description: 'Also synthesize 6 short 10s Kaia voice audition clips'
@@ -62,7 +62,7 @@ jobs:
       - name: Generate Billy & Kaia pilot script and master studio MP3
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          KAIA_VOICE: ${{ github.event.inputs.kaia_voice || 'Aoede' }}
+          KAIA_VOICE: ${{ github.event.inputs.kaia_voice || 'Leda' }}
           RENDER_SAMPLES: ${{ github.event.inputs.render_samples || 'false' }}
           WRITE_RSS: ${{ github.event.inputs.write_rss || 'false' }}
         run: |

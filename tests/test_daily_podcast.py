@@ -85,7 +85,7 @@ class DailyPodcastTests(unittest.TestCase):
             self.assertGreater(mp3_path.stat().st_size, 512)
             self.assertTrue(ep["audio_ready"])
             self.assertTrue(ep["chapter_stingers"])
-            self.assertEqual(ep["voices"], {"Billy": "Puck", "Kaia": "Sulafat"})
+            self.assertEqual(ep["voices"], {"Billy": "Puck", "Kaia": "Leda"})
             self.assertEqual(ep["audio_updated_at"], "2026-12-30T15:45:00Z")
             self.assertFalse(ep["duration_estimated"])
             # Chapter 2 starts after intro lead (2.0s) + ch1 (0.5s) + stinger (~2.2s)

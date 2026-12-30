@@ -63,7 +63,7 @@ GEMINI_TTS_MODELS = [
     "gemini-3.8-flash-lite-tts",
 ]
 BILLY_VOICE = "Puck"
-KAIA_VOICE = os.environ.get("KAIA_VOICE", "").strip() or "Sulafat"
+KAIA_VOICE = os.environ.get("KAIA_VOICE", "").strip() or "Leda"
 WORDS_PER_MINUTE = 150.0
 CHAPTER_PAUSE_SEC = 0.45
 CHAPTER_STINGER_SEC = 2.2
@@ -1332,7 +1332,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--render-voice-samples", action="store_true", help="Synthesize 6 short Kaia voice audition MP3 clips.")
     parser.add_argument("--samples-only", action="store_true", help="Only render the 6 Kaia voice audition clips without rebuilding the full episode.")
     parser.add_argument("--write-rss", action="store_true", help="Also emit podcast.xml RSS 2.0 feed.")
-    parser.add_argument("--kaia-voice", type=str, default=KAIA_VOICE, help="Gemini TTS voice for Kaia (default: Sulafat).")
+    parser.add_argument("--kaia-voice", type=str, default=KAIA_VOICE, help="Gemini TTS voice for Kaia (default: Leda).")
     parser.add_argument("--audio-out", type=str, default=str(DEFAULT_AUDIO_PATH), help="Output MP3 file path.")
     args = parser.parse_args(argv)
 
