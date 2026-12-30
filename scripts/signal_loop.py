@@ -56,8 +56,8 @@ FEED_JSON_PATH = ROOT / "feed.json"
 
 USER_AGENT = "BillyLoopsSignalAgent/1.1 (+https://billyloops.com)"
 GEMINI_MODELS = [
-    os.environ.get("GEMINI_MODEL", "").strip() or "gemini-3.5-flash-lite",
-    "gemini-2.5-flash",
+    os.environ.get("GEMINI_MODEL", "").strip() or "gemini-helium",
+    "gemini-3.5-flash-lite",
 ]
 GEMINI_TTS_MODELS = [
     os.environ.get("GEMINI_TTS_MODEL", "").strip() or "gemini-3.8-flash-tts",
@@ -276,31 +276,67 @@ def _scrub_secret(msg: str, api_key: str) -> str:
     return re.sub(r"AIza[0-9A-Za-z\-_]{16,}", "[REDACTED_GCP_KEY]", text)
 
 
+def _normalize_json_schema(schema):
+    if isinstance(schema, list):
+        return [_normalize_json_schema(item) for item in schema]
+    if not isinstance(schema, dict):
+        return schema
+    out = {}
+    for key, value in schema.items():
+        if key == "type" and isinstance(value, str):
+            out[key] = value.lower()
+        else:
+            out[key] = _normalize_json_schema(value)
+    return out
+
+
+def _extract_interaction_text(result: dict) -> str:
+    if not isinstance(result, dict):
+        return ""
+    output_text = result.get("output_text")
+    if isinstance(output_text, str) and output_text.strip():
+        return output_text.strip()
+    parts: list[str] = []
+    for step in result.get("steps") or []:
+        if not isinstance(step, dict) or step.get("type") != "model_output":
+            continue
+        for item in step.get("content") or []:
+            if isinstance(item, dict) and item.get("type") == "text" and isinstance(item.get("text"), str):
+                parts.append(item["text"])
+    if parts:
+        return "\n".join(parts).strip()
+    return (
+        result.get("candidates", [{}])[0]
+        .get("content", {})
+        .get("parts", [{}])[0]
+        .get("text", "")
+        .strip()
+    )
+
+
 def call_gemini_json(api_key: str, prompt: str, schema: dict | None = None) -> dict | None:
-    gen_config: dict = {
-        "temperature": 0.35,
-        "responseMimeType": "application/json",
+    response_format: dict = {
+        "type": "text",
+        "mime_type": "application/json",
     }
     if schema:
-        gen_config["responseSchema"] = schema
-    payload = {
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": gen_config,
-    }
-    body = json.dumps(payload).encode("utf-8")
+        response_format["schema"] = _normalize_json_schema(schema)
 
     seen: set[str] = set()
     for model in GEMINI_MODELS:
         if not model or model in seen:
             continue
         seen.add(model)
-        url = (
-            f"https://generativelanguage.googleapis.com/v1beta/models/"
-            f"{urllib.parse.quote(model)}:generateContent"
-        )
+        payload = {
+            "model": model,
+            "store": False,
+            "input": prompt,
+            "response_format": response_format,
+            "generation_config": {"max_output_tokens": 2048},
+        }
         req = urllib.request.Request(
-            url,
-            data=body,
+            "https://generativelanguage.googleapis.com/v1/interactions",
+            data=json.dumps(payload).encode("utf-8"),
             headers={
                 "Content-Type": "application/json",
                 "User-Agent": USER_AGENT,
@@ -309,16 +345,12 @@ def call_gemini_json(api_key: str, prompt: str, schema: dict | None = None) -> d
             method="POST",
         )
         try:
-            with urllib.request.urlopen(req, timeout=30) as resp:
+            with urllib.request.urlopen(req, timeout=45) as resp:
                 result = json.loads(resp.read().decode("utf-8"))
-            text = (
-                result.get("candidates", [{}])[0]
-                .get("content", {})
-                .get("parts", [{}])[0]
-                .get("text", "")
-            )
+            text = _extract_interaction_text(result)
             if text:
-                return json.loads(text)
+                fenced = re.match(r"^```(?:json)?\s*\n([\s\S]*?)\n```$", text, re.I)
+                return json.loads(fenced.group(1) if fenced else text)
         except urllib.error.HTTPError as exc:
             err_body = _scrub_secret(exc.read().decode("utf-8", errors="replace")[:240], api_key)
             print(f"[warn] Gemini model {model} HTTP {exc.code}: {err_body}", file=sys.stderr)
