@@ -77,10 +77,10 @@ export function installFriends({ storage, wake, sound, reduce, leave }) {
     text("Speaker", who);
     text("Line", msg);
   };
-  const beep = (freq = 345, end = 650, len = 0.09) => {
+  const beep = (cue = "tick") => {
     if (v.mute) return;
     wake();
-    sound(freq, end, len, 0.033);
+    sound(cue);
   };
   function decorate() {
     text(
@@ -329,7 +329,7 @@ export function installFriends({ storage, wake, sound, reduce, leave }) {
       first = earn(v, s);
       if (s.n === 4) v.done = true;
       save();
-      beep(480, 1060, 0.28);
+      beep("win");
       say(scenes[s.n][1], scenes[s.n][0] === "Byte" ? 1 : 0);
     } else if (!watch) {
       if (s.n === 0)
@@ -410,9 +410,11 @@ export function installFriends({ storage, wake, sound, reduce, leave }) {
     dirty = true;
     if (!watch || a[0] === 2)
       beep(
-        a[0] === 2 ? 425 : u.r ? 180 : 300,
-        a[0] === 2 ? 880 : u.r ? 340 : 520,
-        a[0] === 2 ? 0.2 : 0.066,
+        a[0] === 2
+          ? ["lift", "power", "gem", s.fixed ? "wood" : "lift", "boost"][s.n]
+          : u.r
+            ? "tracks"
+            : "wheels",
       );
     if (!queue.length || a[0] === 2 || watch) update();
   }
@@ -440,7 +442,7 @@ export function installFriends({ storage, wake, sound, reduce, leave }) {
     if (i === s.pos[u.r] && ready(s)) return act();
     const route = routeTo(i);
     if (!route.length) {
-      beep(181, 92);
+      beep("bump");
       return say(
         tile(s, i) === "f"
           ? "That board is too narrow for my tracks."
@@ -509,7 +511,7 @@ export function installFriends({ storage, wake, sound, reduce, leave }) {
     setFocus(s.pos[r]);
     say("Back one order. Let’s try again!");
     update();
-    beep(444, 232);
+    beep("brake");
   };
   $("Reset").onclick = $("Again").onclick = () => play(s.n);
   $("Next").onclick = () => {

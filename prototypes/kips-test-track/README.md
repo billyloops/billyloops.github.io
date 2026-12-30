@@ -1,5 +1,14 @@
 # Billy’s Workshop V10 · Pip Makes a Friend
 
+## Audio
+
+Tap Play music in the workshop or interact with a station to unlock browser audio. Music follows the workshop and fades out during games and the victory lap. The music toggle persists independently under the master Sound control in Pip’s dock. The backyard and friendship puzzles also have local mute switches. No network connection is required.
+
+- The original 16-bar score in assets/menu-score.json was composed with Gemini via Google Ultra. Run `node tools/menu-music.mjs` with FFmpeg available to render the included stereo MP3 at 92 BPM.
+- src/audio.mjs synthesizes contact, movement, motor, water and reward sounds locally. A shared compressor protects against stacked peaks.
+- After building, run `node test/audio.mjs` for Chrome touch unlock, mute, engine activity, preference, visibility and transition checks. To check the site build, set GAME to the published game HTML file path. Run `node publish-v10.mjs` from this folder to update the public files in the site checkout.
+
+
 Choose the gold button or press F. Tap a square or use the arrow keys. Read [FRIENDSHIP.md](FRIENDSHIP.md) for the five missions, controls, economy and save behavior.
 
 Run `npm ci`, `npm run build`, `npm test`, then `npm run friend` with local Chrome. Open dist/index.html. To regenerate Byte in a clean copy use `blender --background --factory-startup --python-exit-code 1 --python tools/byte.py`. This replaces assets/Byte.blend and assets/Byte.glb.

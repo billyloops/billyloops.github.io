@@ -275,7 +275,7 @@ export function installTables({
   function launch() {
     if (mode !== "aim" || drag) return;
     wake();
-    sound(206, 660, 0.153, 0.058);
+    sound("launch");
     p = disc(...level.start, angle, (SPEED * strength) / 100);
     mode = "flight";
     shot = { count: 0 };
@@ -287,7 +287,7 @@ export function installTables({
   function brake() {
     if (mode !== "flight") return;
     p.vx = p.vy = 0;
-    sound(270, 99, 0.115, 0.044);
+    sound("brake");
     finish();
   }
   function finish() {
@@ -375,18 +375,13 @@ export function installTables({
       if (i >= 0) flash[i] = 1;
       impact = reduce ? 0 : 1;
       if (!reduce) rings.push({ x, y, size: 69, t: 0, color: "#65ffff" });
-      sound(
-        i < 0 ? 218 : 351,
-        i < 0 ? 114 : 208,
-        0.082,
-        clamp(v / 24000, 0.009, 0.06),
-      );
+      sound(i < 0 ? "bump" : "rail", clamp(v / 1300, 0.23, 1));
     });
     for (const g of gems)
       if (contact(p, g)) {
         shot.count++;
         gems = gems.filter((v) => v !== g);
-        sound(580 + shot.count * 98, 1195 + shot.count * 42, 0.191, 0.068);
+        sound("gem", 0.9, 1 + shot.count * 0.075);
         if (!reduce)
           rings.push({ x: g[0], y: g[1], size: 143, t: 0, color: "#ffdc53" });
         hintText();
@@ -652,7 +647,7 @@ export function installTables({
       if (undo.length > 32) undo.shift();
       progress.layout = copyLayout(level);
       persist();
-      sound(260, 470, 0.068, 0.038);
+      sound("snap");
     }
     gems = level.gems.slice();
     p = disc(...level.start, 0, 0);

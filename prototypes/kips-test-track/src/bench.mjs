@@ -90,6 +90,7 @@ export function installBench({
     draw(0, round === 2 || data ? 0 : 1);
   }
   function align() {
+    sound("snap");
     const b = actions.querySelector(".align");
     if (!b) return;
     b.remove();
@@ -129,7 +130,7 @@ export function installBench({
           : "Pip chose " + label(winner),
       gapText + " " + hitText,
     );
-    sound(ok ? 478 : 302, ok ? 939 : 173, 0.175, 0.058);
+    sound(ok?"win":"bump");
     if (personalCase) {
       button("Try another target", personal, "goldButton");
       button("Back to tests", () => open(0));
@@ -143,6 +144,7 @@ export function installBench({
     replay();
   }
   function replay() {
+    sound("launch",.64);
     play((f) => draw(f, 1), clamp(answer.clip.points.length * 11, 920, 2300));
   }
   function play(render, duration) {

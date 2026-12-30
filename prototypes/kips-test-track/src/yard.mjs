@@ -60,7 +60,7 @@ export function installYard({
     text("Talk", t);
   }
   function beep(low = false) {
-    if (!v.mute) sound(low ? 225 : 532, low ? 105 : 920, 0.14, 0.036);
+    if (!v.mute) sound(low ? "bump" : "gem");
   }
   function decorate() {
     text(
@@ -285,7 +285,7 @@ export function installYard({
   }
   function use() {
     if (!g.interact()) return;
-    beep();
+    if (!v.mute) sound("snap");
     if (g.mode === "signal") {
       save();
       panel(
@@ -529,11 +529,14 @@ export function installYard({
     if (fire > 0) fire = g.s.cool <= 0 ? 0 : fire - 1 / 60;
     const near = g.near;
     const msg = g.step(input);
+    const speed = Math.min(1, Math.abs(g.s.speed) / 10);
+    if (!v.mute && speed > 0.06)
+      sound("drive", 0.3 + speed * 0.46, 0.77 + speed * 0.68);
     if (!near && g.near && g.mode === "teach") beep();
     if (msg === "ask") ask();
     if (msg === "won") end();
     if (msg === "hop") {
-      if (!v.mute) sound(230, 730, 0.21, 0.034);
+      if (!v.mute) sound("boost");
     }
     if (["wet", "bump", "log", "full"].includes(msg)) {
       say(
@@ -544,7 +547,8 @@ export function installYard({
           full: "My memory filled up! Let’s try a shorter route.",
         }[msg],
       );
-      beep(true);
+      if (!v.mute)
+        sound(msg === "wet" ? "splash" : msg === "log" ? "wood" : "bump");
       hold = reduce ? 0 : 0.05;
     }
   }
@@ -607,7 +611,7 @@ export function installYard({
     loading.then((f) => {
       fn = f;
       root.dataset.ready = "yes";
-      if (!reduce && !v.mute && !root.hidden) sound(140, 350, 0.54, 0.035);
+      if (!reduce && !v.mute && !root.hidden) sound("lift");
     });
     frame = requestAnimationFrame(loop);
   };

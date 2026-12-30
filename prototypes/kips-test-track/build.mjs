@@ -43,7 +43,7 @@ const js = (
     write: false,
     bundle: true,
     minify: true,
-    loader: { ".glb": "binary", ".webp": "dataurl" },
+    loader: { ".mp3": "dataurl", ".glb": "binary", ".webp": "dataurl" },
     legalComments: "none",
     target: "es2020",
   })
