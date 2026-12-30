@@ -25,6 +25,7 @@ import { makeBench, flat } from "./invent-view.mjs";
 import { icon } from "./invent-icons.mjs";
 export function installInvention({
   storage,
+  inventions,
   wake,
   chirp,
   sound,
@@ -33,7 +34,7 @@ export function installInvention({
 }) {
   const $ = (id) => document.getElementById("f" + id),
     root = $("ab"),
-    v = load(storage),
+    v = inventions ?? load(storage),
     box = $("Model"),
     go = $("Go"),
     modal = $("Modal");

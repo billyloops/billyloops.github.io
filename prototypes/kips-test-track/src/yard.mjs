@@ -13,10 +13,17 @@ import {
   read,
   usable,
 } from "./yard-memory.mjs";
-import { load } from "./invent-rules.mjs";
 import { parts, power, capacity } from "./invent-physics.mjs";
 import { dist, clamp } from "./yard-road.mjs";
-export function installYard({ storage, reduce, wake, sound, chirp, leave }) {
+export function installYard({
+  storage,
+  inventions,
+  reduce,
+  wake,
+  sound,
+  chirp,
+  leave,
+}) {
   const $ = (id) => document.getElementById("y" + id),
     root = $("ard"),
     drive = $("Drive"),
@@ -588,7 +595,7 @@ export function installYard({ storage, reduce, wake, sound, chirp, leave }) {
     root.dataset.ready = "no";
     drive.focus({ preventScroll: true });
     document.title = "Pip’s First Adventure · Billy Loops";
-    plans = load(storage).plans.map((p) => p.a);
+    plans = inventions.plans.map((p) => [...p.a]);
     setup(Math.min(v.wins, 3));
     save();
     loading ??= createYard($("View"), $("Low"), reduce).catch((err) => {

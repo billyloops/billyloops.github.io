@@ -44,7 +44,7 @@ Scrap and sparks always arrive and leave together here, so a single earned-minus
 ## Implementation and validation
 
 1. Generate the garden, cottage, bridge, trail and foliage in Blender using tools/backyard.py. Export Backyard.glb. The rover uses the V8 GLB.
-2. Keep the fixed-step driving model, obstacles, traversal rules and planner in yard-road.mjs. The route state and local save live in yard-memory.mjs. The storage key is billyloops.yard.v9. Separate V8 saves are read only.
+2. Keep the fixed-step driving model, obstacles, traversal rules and planner in yard-road.mjs. The route state and local save live in yard-memory.mjs. The storage key is billyloops.yard.v9. The bench and yard share the same live blueprint list even when storage is unavailable. Only the bench writes the V8 save.
 3. Connect the main workshop to yard.mjs. Drive and replay share a camera, minimap and route overlay. Three.js renders the yard with an overhead Canvas fallback if WebGL is unavailable.
 4. Build with npm ci and npm run build. Run npm test for the simulation and prior chapters. Use npm run yard for Chrome and npm run browser for all chapters. Captures can be enabled with CAP9 set to a filename prefix. FLAT9=1 exercises the fallback.
 5. Human playtest still needed. Hand a new player a phone for five minutes in Free drive with no rewards. Check whether they deliberately drift, find their way back, recognize their own trail and explain why Pip changed direction. Measure real frame pacing and comfort on physical phones. Simulated driver tests validate behavior, not enjoyment.

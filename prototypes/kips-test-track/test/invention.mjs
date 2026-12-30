@@ -149,6 +149,16 @@ try {
     assert.equal(await $("#fGap output").innerText(), "2 m");
     await click("#fBack");
     await shot("wall");
+    await click("#adventure");
+    await $("#yard[data-ready=yes]").waitFor();
+    await click("#yPack");
+    assert.equal(
+      await $("#yContents button").filter({ hasText: "V8 ·" }).count(),
+      3,
+    );
+    await click("[data-y=kit3]");
+    assert.match(await $("#yTalk").innerText(), /Magnet/);
+    await click("#yBack");
     await p.reload();
     await p.keyboard.press("i");
     await ready();

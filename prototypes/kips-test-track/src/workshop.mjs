@@ -1,3 +1,4 @@
+import { load as loadInventions } from "./invent-rules.mjs";
 import { installYard } from "./yard.mjs";
 import { installInvention } from "./invent.mjs";
 import { installExperiment } from "./experiment.mjs";
@@ -61,7 +62,10 @@ export function installWorkshop({
   try {
     storage = window.localStorage;
   } catch {}
+  // The bench and yard share this visit even if storage is unavailable.
+  const inventions = loadInventions(storage);
   const yard = installYard({
+    inventions,
     storage,
     wake,
     sound,
@@ -77,6 +81,7 @@ export function installWorkshop({
     yard();
   };
   const invent = installInvention({
+    inventions,
     storage,
     wake,
     sound,
