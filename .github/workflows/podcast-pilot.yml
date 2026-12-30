@@ -4,17 +4,22 @@ on:
   workflow_dispatch:
     inputs:
       kaia_voice:
-        description: 'Gemini TTS voice for Kaia (default: Sulafat — Warm)'
+        description: 'Gemini TTS voice for Kaia (default: Aoede — Breezy)'
         required: false
         type: choice
-        default: 'Sulafat'
+        default: 'Aoede'
         options:
-          - Sulafat
           - Aoede
           - Zephyr
           - Callirrhoe
           - Despina
           - Leda
+          - Sulafat
+      render_samples:
+        description: 'Also synthesize 6 short 10s Kaia voice audition clips'
+        required: false
+        type: boolean
+        default: false
       write_rss:
         description: 'Also generate podcast.xml RSS 2.0 feed'
         required: false
@@ -57,10 +62,14 @@ jobs:
       - name: Generate Billy & Kaia pilot script and master studio MP3
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          KAIA_VOICE: ${{ github.event.inputs.kaia_voice || 'Sulafat' }}
+          KAIA_VOICE: ${{ github.event.inputs.kaia_voice || 'Aoede' }}
+          RENDER_SAMPLES: ${{ github.event.inputs.render_samples || 'false' }}
           WRITE_RSS: ${{ github.event.inputs.write_rss || 'false' }}
         run: |
           args=("--render-audio" "--kaia-voice" "$KAIA_VOICE")
+          if [ "$RENDER_SAMPLES" = "true" ]; then
+            args+=("--render-voice-samples")
+          fi
           if [ "$WRITE_RSS" = "true" ]; then
             args+=("--write-rss")
           fi
@@ -77,6 +86,9 @@ jobs:
           git config user.name "Billy Loops"
           git config user.email "github@billyloops.com"
           git add assets/podcast_episodes.json assets/podcast_pilot.mp3
+          if [ -d assets/podcast-samples ]; then
+            git add -A assets/podcast-samples
+          fi
           if [ -f podcast.xml ]; then
             git add podcast.xml
           fi

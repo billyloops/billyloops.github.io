@@ -15,8 +15,8 @@
   <link rel="stylesheet" href="/assets/base.css?v=ux1">
   <link rel="stylesheet" href="/assets/everyday-loop.css?v=kaia1">
   <link rel="stylesheet" href="/assets/learn.css?v=kaia1">
-  <link rel="stylesheet" href="/assets/podcast.css?v=pilot1">
-  <script type="module" src="/assets/podcast-player.js?v=pilot1"></script>
+  <link rel="stylesheet" href="/assets/podcast.css?v=pilot2">
+  <script type="module" src="/assets/podcast-player.js?v=pilot2"></script>
   <script type="module" src="/assets/page-view.js?v=1"></script>
 </head>
 <body class="learn el-rebrand pod-page">
@@ -31,8 +31,8 @@
   <main>
     <div class="pod-kicker-row">
       <span id="episodeTag" class="tag">Daily AI Podcast · Pilot Prototype</span>
-      <span class="pod-host-pill billy">Billy · Host</span>
-      <span class="pod-host-pill kaia">Kaia · Co-Host</span>
+      <span class="pod-host-pill billy" id="podBillyPill">Billy · Host</span>
+      <span class="pod-host-pill kaia" id="podKaiaPill">Kaia · Co-Host</span>
     </div>
 
     <h1 id="episodeTitle">Billy Loops Daily AI Podcast</h1>
@@ -100,6 +100,18 @@
           <span id="podTotalTime">0:00</span>
         </div>
       </div>
+    </section>
+
+    <!-- KAIA VOICE AUDITION STUDIO (6 SIDE-BY-SIDE SAMPLES) -->
+    <section class="panel pod-audition-card" id="kaiaAuditionSection" aria-labelledby="auditionHeading" hidden>
+      <div class="pod-section-head">
+        <div>
+          <h2 id="auditionHeading" style="margin:0">Audition Kaia’s Voice (6 Studio Samples)</h2>
+          <p class="pod-section-note" style="margin:4px 0 0">Same 10-second Billy &amp; Kaia exchange — tap Play to compare voices back-to-back.</p>
+        </div>
+        <span id="auditionUpdatedAt" class="pod-section-note font-mono-tech"></span>
+      </div>
+      <div id="kaiaAuditionGrid" class="pod-audition-grid" role="list"></div>
     </section>
 
     <!-- CLICKABLE CHAPTER GUIDE -->

@@ -98,6 +98,22 @@ class DailyPodcastTests(unittest.TestCase):
             self.assertIsNotNone(enclosure)
             self.assertEqual(enclosure.attrib["type"], "audio/mpeg")
 
+    def test_render_kaia_voice_samples_writes_manifest_and_mp3_clips(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            samples_dir = Path(tmp) / "podcast-samples"
+            manifest = daily_podcast.render_kaia_voice_samples(
+                samples_dir,
+                api_key="",
+                now_utc=NOW,
+                candidates=daily_podcast.KAIA_VOICE_CANDIDATES[:2],
+                synthesize_voice=lambda voice, turns: _fake_wav(0.4),
+            )
+            self.assertIsNotNone(manifest)
+            self.assertEqual(len(manifest["samples"]), 2)
+            self.assertTrue((samples_dir / "manifest.json").is_file())
+            self.assertTrue((samples_dir / "kaia-aoede.mp3").is_file())
+            self.assertTrue((samples_dir / "kaia-zephyr.mp3").is_file())
+
 
 if __name__ == "__main__":
     unittest.main()

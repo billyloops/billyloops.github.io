@@ -98,6 +98,8 @@ export async function initPodcastPlayer() {
   by('episodeTag').textContent = `Loop #${episode.loop_number || 1} · ${episode.date || ''} · Pilot Prototype`;
   by('episodeTitle').textContent = episode.title || 'Billy Loops Daily AI Podcast';
   by('episodeTagline').textContent = episode.tagline || '';
+  if (episode.voices?.Billy && by('podBillyPill')) by('podBillyPill').textContent = `Billy · ${episode.voices.Billy}`;
+  if (episode.voices?.Kaia && by('podKaiaPill')) by('podKaiaPill').textContent = `Kaia · ${episode.voices.Kaia}`;
   by('podcastDurationBadge').textContent = `${episode.duration_estimated ? '~' : ''}${formatClock(totalSecEst)}`;
   by('podcastWordsBadge').textContent = `${(episode.word_count || 0).toLocaleString()} words`;
 
@@ -462,6 +464,100 @@ export async function initPodcastPlayer() {
   });
 
   window.addEventListener('pagehide', pausePlayback);
+
+  // Hydrate optional 6-voice Kaia audition grid if manifest is available
+  void (async () => {
+    const sec = by('kaiaAuditionSection');
+    const grid = by('kaiaAuditionGrid');
+    if (!sec || !grid) return;
+    try {
+      const r = await fetch('/assets/podcast-samples/manifest.json', { cache: 'no-cache' });
+      if (!r.ok) return;
+      const manifest = await r.json();
+      const samples = Array.isArray(manifest?.samples) ? manifest.samples : [];
+      if (!samples.length) return;
+
+      const sampleAudio = new Audio();
+      sampleAudio.preload = 'none';
+      let playingVoice = '';
+      const tiles = new Map();
+
+      function syncSampleButtons() {
+        for (const [voice, ui] of tiles.entries()) {
+          const on = voice === playingVoice && !sampleAudio.paused;
+          ui.tile.classList.toggle('is-playing', on);
+          ui.btn.setAttribute('aria-pressed', String(on));
+          ui.btn.textContent = on ? `❚❚ Pause ${voice}` : `▶ Play ${voice} (${ui.dur})`;
+        }
+      }
+
+      sampleAudio.addEventListener('ended', () => {
+        playingVoice = '';
+        syncSampleButtons();
+      });
+      sampleAudio.addEventListener('pause', syncSampleButtons);
+
+      grid.replaceChildren();
+      for (const item of samples) {
+        const tile = document.createElement('article');
+        tile.className = 'pod-voice-tile';
+        tile.setAttribute('role', 'listitem');
+
+        const head = document.createElement('div');
+        head.className = 'pod-voice-head';
+        const nm = document.createElement('span');
+        nm.className = 'pod-voice-name';
+        nm.textContent = item.voice || '';
+        const tr = document.createElement('span');
+        tr.className = 'pod-voice-trait';
+        tr.textContent = item.trait || '';
+        head.append(nm, tr);
+
+        const note = document.createElement('p');
+        note.className = 'pod-voice-note';
+        note.textContent = item.note || '';
+
+        const dur = `${Math.round(Number(item.duration_sec) || 10)}s`;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'el-btn pod-voice-btn';
+        btn.setAttribute('aria-pressed', 'false');
+        btn.textContent = `▶ Play ${item.voice} (${dur})`;
+        btn.addEventListener('click', () => {
+          if (playingVoice === item.voice && !sampleAudio.paused) {
+            sampleAudio.pause();
+            playingVoice = '';
+            syncSampleButtons();
+            return;
+          }
+          pausePlayback();
+          const rawUrl = String(item.audio_url || '');
+          const prefix = rawUrl.startsWith('https://') || rawUrl.startsWith('/') ? '' : '/';
+          const ver = manifest.updated_at ? `?v=${encodeURIComponent(manifest.updated_at)}` : '';
+          sampleAudio.src = prefix + rawUrl + ver;
+          playingVoice = item.voice;
+          syncSampleButtons();
+          sampleAudio.play().catch(() => {
+            playingVoice = '';
+            syncSampleButtons();
+          });
+        });
+
+        tile.append(head, note, btn);
+        grid.append(tile);
+        tiles.set(item.voice, { tile, btn, dur });
+      }
+
+      if (manifest.updated_at && by('auditionUpdatedAt')) {
+        const ts = formatPodcastTimestamp(manifest.updated_at, '');
+        if (ts) by('auditionUpdatedAt').textContent = `Updated ${ts.label}`;
+      }
+      sec.hidden = false;
+      window.addEventListener('pagehide', () => {
+        try { sampleAudio.pause(); } catch {}
+      });
+    } catch {}
+  })();
 
   syncActiveChapter(0);
   updateScrubberUi(0);
