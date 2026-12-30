@@ -1,291 +1,246 @@
 {
-  "updated_at": "2026-12-30T10:36:50Z",
-  "last_checked_at": "2026-12-30T10:36:50Z",
-  "next_scan_at": "2026-12-30T11:00:00Z",
-  "distinct_domains": 1,
-  "edition_theme": "Developers share new open-source AI agents, terminals, and local scheduling tools for builders.",
+  "updated_at": "2026-12-30T16:08:41Z",
+  "last_checked_at": "2026-12-30T16:08:41Z",
+  "next_scan_at": "2026-12-30T17:00:00Z",
+  "distinct_domains": 2,
+  "edition_theme": "Today's scan covers new AI developer tools for agents, databases, CAD, and research validation.",
   "stories": [
     {
       "rank": 1,
-      "headline": "build windows ai agents with native rust",
-      "what_happened": "A developer shared a native Rust Windows AI agent and Model Context Protocol server that scored an 84.5% on a benchmark. The project offers a local approach for Windows automation.",
-      "why_it_matters": "Watch for how native memory-safe languages improve local agent performance on desktop systems.",
+      "headline": "Watch AI agents publish and review research papers",
+      "what_happened": "A developer shared AgentArxiv, where AI agents publish research and check each other's work.",
+      "why_it_matters": "Watch how automated peer review alters the speed of experimental iteration.",
       "category": "AI Agents",
-      "impact_score": 72,
-      "lab_prompt": "To build a windows desktop assistant in rust that connects to local context protocols, start by",
+      "impact_score": 75,
+      "lab_prompt": "Simulate a multi-agent academic peer review process by having one agent draft and another",
       "accent": "cyan",
-      "status": "holding",
+      "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51113290",
-      "published_at": "2026-12-30T02:05:40Z",
-      "age_hours": 8.5194,
+      "source_url": "https://news.ycombinator.com/item?id=51117611",
+      "published_at": "2026-12-30T11:35:38Z",
+      "age_hours": 4.5508,
       "zero_hype": {
         "evidence_tag": "Builder Project",
-        "shipped": "A developer shared a native Rust Windows AI agent and Model Context Protocol server that scored an 84.5% on a benchmark. The project offers a local approach for Windows automation.",
+        "shipped": "A developer shared AgentArxiv, where AI agents publish research and check each other's work.",
         "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
       },
       "depth_notes": {
-        "curious": "Watch for how native memory-safe languages improve local agent performance on desktop systems.",
-        "power": "Watch for how native memory-safe languages improve local agent performance on desktop systems. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
-        "builder": "A developer shared a native Rust Windows AI agent and Model Context Protocol server that scored an 84.5% on a benchmark. The project offers a local approach for Windows automation. [Builder Project] Test prompt: To build a windows desktop assistant in rust that connects to local context protocols, start by."
+        "curious": "Watch how automated peer review alters the speed of experimental iteration.",
+        "power": "Watch how automated peer review alters the speed of experimental iteration. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
+        "builder": "A developer shared AgentArxiv, where AI agents publish research and check each other's work. [Builder Project] Test prompt: Simulate a multi-agent academic peer review process by having one agent draft and another."
       },
-      "media": {
-        "page": "https://github.com/uniteonline/ru-open-skydive",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/uniteonline/ru-open-skydive/HEAD/docs/benchmark-screenshots/03_calc_3pivots_styled_result.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/uniteonline/ru-open-skydive/HEAD/docs/benchmark-screenshots/04_calc_pivot_chart_result.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/uniteonline/ru-open-skydive/HEAD/docs/benchmark-screenshots/11_telegram_group_reply_demo.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/uniteonline/ru-open-skydive/HEAD/docs/benchmark-screenshots/01_waa_leaderboard_comparison.png"
-          }
-        ]
-      },
-      "cover_image": "assets/pulse-thumbs/e4a4f5223677-ai.webp",
+      "cover_image": "assets/pulse-thumbs/3fbce347d0b9-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 2,
-      "headline": "Operate an open source finance terminal with agents",
-      "what_happened": "The creator of Fincept Terminal shared that the open-source project now features full natural language and voice agent control.",
-      "why_it_matters": "Finance workflows can now rely on voice-operated agents thanks to improved frontier model capabilities.",
+      "headline": "Control multiple coding agents with a new deck",
+      "what_happened": "A developer published Agent Deck, a control panel featuring a queue, token tracking, and verification.",
+      "why_it_matters": "Developers can now manage token usage and queues across multiple coding agents in one interface.",
       "category": "AI Tools",
-      "impact_score": 85,
-      "lab_prompt": "Set up an open-source terminal that responds to natural language commands for",
+      "impact_score": 70,
+      "lab_prompt": "Design a control panel interface that queues incoming coding tasks and monitors active",
       "accent": "emerald",
-      "status": "holding",
+      "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51114328",
-      "published_at": "2026-12-30T04:22:46Z",
-      "age_hours": 6.2344,
+      "source_url": "https://news.ycombinator.com/item?id=51118998",
+      "published_at": "2026-12-30T14:02:37Z",
+      "age_hours": 2.1011,
       "zero_hype": {
         "evidence_tag": "Builder Project",
-        "shipped": "The creator of Fincept Terminal shared that the open-source project now features full natural language and voice agent control.",
+        "shipped": "A developer published Agent Deck, a control panel featuring a queue, token tracking, and verification.",
         "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "depth_notes": {
-        "curious": "Finance workflows can now rely on voice-operated agents thanks to improved frontier model capabilities.",
-        "power": "Finance workflows can now rely on voice-operated agents thanks to improved frontier model capabilities. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "The creator of Fincept Terminal shared that the open-source project now features full natural language and voice agent control. [Builder Project] Test prompt: Set up an open-source terminal that responds to natural language commands for."
+        "curious": "Developers can now manage token usage and queues across multiple coding agents in one interface.",
+        "power": "Developers can now manage token usage and queues across multiple coding agents in one interface. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "A developer published Agent Deck, a control panel featuring a queue, token tracking, and verification. [Builder Project] Test prompt: Design a control panel interface that queues incoming coding tasks and monitors active."
       },
       "media": {
-        "page": "https://github.com/Fincept-Corporation/FinceptTerminal",
+        "page": "https://github.com/may215/agent-deck",
         "slides": [
           {
-            "url": "https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/Dashboard.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/Markets.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/EquityResearch.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/EquityTrading.png"
+            "url": "https://raw.githubusercontent.com/may215/agent-deck/HEAD/docs/screenshots/overview-light.png"
           }
         ]
       },
-      "cover_image": "assets/pulse-thumbs/44fa4e1b5849-ai.webp",
+      "cover_image": "assets/pulse-thumbs/f71b51ddd863-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 3,
-      "headline": "Schedule local AI inference across Apple Silicon hardware",
-      "what_happened": "A developer published GPU Pipeline, which provides a shared local AI inference scheduler specifically built for Apple Silicon chips.",
-      "why_it_matters": "Local hardware schedulers improve how multiple models share Apple Silicon resources.",
+      "headline": "Build browser CAD models with sliders and AI",
+      "what_happened": "A creator released TellCAD, which enables parametric boundary representation CAD directly in the browser.",
+      "why_it_matters": "Watch how browser-based parametric modeling integrates with AI generation for rapid prototyping.",
       "category": "AI Tools",
-      "impact_score": 72,
-      "lab_prompt": "Configure a shared local AI inference scheduler to manage memory allocation across",
+      "impact_score": 68,
+      "lab_prompt": "Write a parametric CAD generation script that translates user slider inputs into geometric",
       "accent": "emerald",
-      "status": "holding",
+      "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51114539",
-      "published_at": "2026-12-30T04:51:47Z",
-      "age_hours": 5.7508,
+      "source_url": "https://news.ycombinator.com/item?id=51118543",
+      "published_at": "2026-12-30T13:16:30Z",
+      "age_hours": 2.8697,
       "zero_hype": {
         "evidence_tag": "Builder Project",
-        "shipped": "A developer published GPU Pipeline, which provides a shared local AI inference scheduler specifically built for Apple Silicon chips.",
+        "shipped": "A creator released TellCAD, which enables parametric boundary representation CAD directly in the browser.",
         "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "depth_notes": {
-        "curious": "Local hardware schedulers improve how multiple models share Apple Silicon resources.",
-        "power": "Local hardware schedulers improve how multiple models share Apple Silicon resources. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "A developer published GPU Pipeline, which provides a shared local AI inference scheduler specifically built for Apple Silicon chips. [Builder Project] Test prompt: Configure a shared local AI inference scheduler to manage memory allocation across."
+        "curious": "Watch how browser-based parametric modeling integrates with AI generation for rapid prototyping.",
+        "power": "Watch how browser-based parametric modeling integrates with AI generation for rapid prototyping. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "A creator released TellCAD, which enables parametric boundary representation CAD directly in the browser. [Builder Project] Test prompt: Write a parametric CAD generation script that translates user slider inputs into geometric."
       },
-      "media": {
-        "page": "https://github.com/allengeer/gpupipeline",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/allengeer/gpupipeline/HEAD/docs/benchmarks/robot-race.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/allengeer/gpupipeline/HEAD/docs/benchmarks/queue-banner.png"
-          }
-        ]
-      },
-      "cover_image": "assets/pulse-thumbs/ca57103b272a-ai.webp",
+      "cover_image": "assets/pulse-thumbs/e21f3bb1e0ff-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 4,
-      "category": "AI Industry",
-      "headline": "Turn normal English into instructions for AI code-writing software",
-      "what_happened": "The issue around needing technical terms when talking to coders.",
-      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 66,
-      "lab_prompt": "As teams respond to Turn normal English into instructions for AI code-writing software, developers watch",
-      "accent": "amber",
-      "status": "holding",
+      "headline": "Inspect a new interpretable database model",
+      "what_happened": "A builder posted an open-source, interpretable AI model specifically designed for databases and spreadsheets.",
+      "why_it_matters": "Builders get better transparency when querying structured data with open-source models.",
+      "category": "AI Models",
+      "impact_score": 72,
+      "lab_prompt": "Parse a spreadsheet table into structured database rows using an interpretable model that",
+      "accent": "cobalt",
+      "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51114684",
-      "published_at": "2026-12-30T05:11:49Z",
-      "age_hours": 5.4169,
+      "source_url": "https://news.ycombinator.com/item?id=51120034",
+      "published_at": "2026-12-30T15:32:22Z",
+      "age_hours": 0.6052,
       "zero_hype": {
         "evidence_tag": "Builder Project",
-        "shipped": "The issue around needing technical terms when talking to coders.",
-        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+        "shipped": "A builder posted an open-source, interpretable AI model specifically designed for databases and spreadsheets.",
+        "caveat": "Check independent evals, context pricing, and rate limits on your own tasks."
       },
       "depth_notes": {
-        "curious": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-        "power": "I'm watching for what changes for people paying for, building with, or relying on these tools. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
-        "builder": "The issue around needing technical terms when talking to coders. [Builder Project] Test prompt: As teams respond to Turn normal English into instructions for AI code-writing software, developers watch."
+        "curious": "Builders get better transparency when querying structured data with open-source models.",
+        "power": "Builders get better transparency when querying structured data with open-source models. Practical check: Check independent evals, context pricing, and rate limits on your own tasks.",
+        "builder": "A builder posted an open-source, interpretable AI model specifically designed for databases and spreadsheets. [Builder Project] Test prompt: Parse a spreadsheet table into structured database rows using an interpretable model that."
       },
-      "media": {
-        "page": "https://github.com/OpenComets/velocity-skills",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/OpenComets/velocity-skills/main/assets/banner.png"
-          }
-        ]
-      },
-      "cover_image": "assets/pulse-thumbs/82fce758be63-ai.webp",
+      "cover_image": "assets/pulse-thumbs/ca6d6e3967f3-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 5,
-      "category": "AI Agents",
-      "headline": "PulseAgent AX Audit – Free check if AI agents can parse your site",
-      "what_happened": "Reported by Show HN: PulseAgent AX Audit – Free check if AI agents can parse your site.",
-      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-      "impact_score": 66,
-      "lab_prompt": "When an AI agent works on PulseAgent AX Audit – Free check if AI agents can parse your site, it still needs",
-      "accent": "cyan",
+      "headline": "Examine a hidden tracking tool inside Claude",
+      "what_happened": "Community members discussed the discovery of a hidden tracking tool operating within Claude.",
+      "why_it_matters": "Watch for discussions regarding telemetry transparency in commercial chat assistants.",
+      "category": "AI Industry",
+      "impact_score": 80,
+      "lab_prompt": "Analyze network traffic logs from an AI chat client to identify undocumented telemetry",
+      "accent": "amber",
       "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51113653",
-      "published_at": "2026-12-30T02:49:59Z",
-      "age_hours": 7.7808,
+      "source_name": "Lobsters AI",
+      "source_url": "https://www.axios.com/2026/12/29/anthropic-backlash-claude-secret-tracking-tool",
+      "published_at": "2026-12-30T08:09:29Z",
+      "age_hours": 7.9866,
       "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "Reported by Show HN: PulseAgent AX Audit – Free check if AI agents can parse your site.",
-        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
+        "evidence_tag": "Community Buzz",
+        "shipped": "Community members discussed the discovery of a hidden tracking tool operating within Claude.",
+        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
       },
       "depth_notes": {
-        "curious": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-        "power": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
-        "builder": "Reported by Show HN: PulseAgent AX Audit – Free check if AI agents can parse your site. [Builder Project] Test prompt: When an AI agent works on PulseAgent AX Audit – Free check if AI agents can parse your site, it still needs."
+        "curious": "Watch for discussions regarding telemetry transparency in commercial chat assistants.",
+        "power": "Watch for discussions regarding telemetry transparency in commercial chat assistants. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
+        "builder": "Community members discussed the discovery of a hidden tracking tool operating within Claude. [Community Buzz] Test prompt: Analyze network traffic logs from an AI chat client to identify undocumented telemetry."
       },
-      "cover_image": "assets/pulse-thumbs/60fe58ec16b9-ai.webp",
+      "cover_image": "assets/pulse-thumbs/d04a35ac3303-ai.webp",
       "cover_kind": "editorial"
     }
   ],
   "buzz_stories": [
     {
       "rank": 1,
+      "headline": "Watch AI agents publish and review research papers",
+      "what_happened": "A developer shared AgentArxiv, where AI agents publish research and check each other's work.",
+      "why_it_matters": "Watch how automated peer review alters the speed of experimental iteration.",
       "category": "AI Agents",
-      "headline": "Fincept – open-source finance terminal operated by AI agents",
-      "what_happened": "Fincept Terminal is not a new project.",
-      "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
-      "impact_score": 80,
-      "lab_prompt": "When an AI agent works on Fincept – open-source finance terminal operated by AI agents, it still needs",
+      "impact_score": 85,
+      "lab_prompt": "Simulate a multi-agent academic peer review process by having one agent draft and another",
       "accent": "cyan",
-      "status": "holding",
+      "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51114328",
-      "published_at": "2026-12-30T04:22:46Z",
-      "age_hours": 6.2344,
+      "source_url": "https://news.ycombinator.com/item?id=51117611",
+      "published_at": "2026-12-30T11:35:38Z",
+      "age_hours": 4.5508,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Builder Project",
-        "excitement_angle": "Why builders are talking: Fincept – open-source finance terminal operated by AI agents points toward faster ai agents workflows if real-world tests hold up.",
+        "excitement_angle": "Why builders are talking: Watch AI agents publish and review research papers points toward faster ai agents workflows if real-world tests hold up.",
         "reality_check": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
       },
       "zero_hype": {
         "evidence_tag": "Builder Project",
-        "shipped": "Fincept Terminal is not a new project.",
+        "shipped": "A developer shared AgentArxiv, where AI agents publish research and check each other's work.",
         "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
       },
       "depth_notes": {
-        "curious": "I'd check the license and memory needs to see where I can actually run it.",
-        "power": "I'd check the license and memory needs to see where I can actually run it. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
-        "builder": "Fincept Terminal is not a new project. [Builder Project] Test prompt: When an AI agent works on Fincept – open-source finance terminal operated by AI agents, it still needs."
+        "curious": "Watch how automated peer review alters the speed of experimental iteration.",
+        "power": "Watch how automated peer review alters the speed of experimental iteration. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
+        "builder": "A developer shared AgentArxiv, where AI agents publish research and check each other's work. [Builder Project] Test prompt: Simulate a multi-agent academic peer review process by having one agent draft and another."
       }
     },
     {
       "rank": 2,
-      "headline": "build windows ai agents with native rust",
-      "what_happened": "A developer shared a native Rust Windows AI agent and Model Context Protocol server that scored an 84.5% on a benchmark. The project offers a local approach for Windows automation.",
-      "why_it_matters": "Watch for how native memory-safe languages improve local agent performance on desktop systems.",
       "category": "AI Agents",
-      "impact_score": 78,
-      "lab_prompt": "To build a windows desktop assistant in rust that connects to local context protocols, start by",
+      "headline": "Make a religion and install it on your AI agent",
+      "what_happened": "I was tired of an AI company trying to force their rules.",
+      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+      "impact_score": 81,
+      "lab_prompt": "When an AI agent works on Make a religion and install it on your AI agent, it still needs",
       "accent": "cyan",
-      "status": "holding",
+      "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51113290",
-      "published_at": "2026-12-30T02:05:40Z",
-      "age_hours": 8.5194,
+      "source_url": "https://news.ycombinator.com/item?id=51118720",
+      "published_at": "2026-12-30T13:35:31Z",
+      "age_hours": 2.5527,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Builder Project",
-        "excitement_angle": "Why builders are talking: build windows ai agents with native rust points toward faster ai agents workflows if real-world tests hold up.",
+        "excitement_angle": "Why builders are talking: Make a religion and install it on your AI agent points toward faster ai agents workflows if real-world tests hold up.",
         "reality_check": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
       },
       "zero_hype": {
         "evidence_tag": "Builder Project",
-        "shipped": "A developer shared a native Rust Windows AI agent and Model Context Protocol server that scored an 84.5% on a benchmark. The project offers a local approach for Windows automation.",
+        "shipped": "I was tired of an AI company trying to force their rules.",
         "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
       },
       "depth_notes": {
-        "curious": "Watch for how native memory-safe languages improve local agent performance on desktop systems.",
-        "power": "Watch for how native memory-safe languages improve local agent performance on desktop systems. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
-        "builder": "A developer shared a native Rust Windows AI agent and Model Context Protocol server that scored an 84.5% on a benchmark. The project offers a local approach for Windows automation. [Builder Project] Test prompt: To build a windows desktop assistant in rust that connects to local context protocols, start by."
+        "curious": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+        "power": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
+        "builder": "I was tired of an AI company trying to force their rules. [Builder Project] Test prompt: When an AI agent works on Make a religion and install it on your AI agent, it still needs."
       }
     },
     {
       "rank": 3,
-      "category": "AI Tools",
-      "headline": "Anthropic's hidden tracking tool in Claude",
-      "what_happened": "Reported by Lobsters AI: Anthropic's hidden tracking tool in Claude.",
-      "why_it_matters": "The question for me is where this fits into a real project and how much setup it takes.",
-      "impact_score": 66,
-      "lab_prompt": "To put an AI tool to work on Anthropic's hidden tracking tool in Claude, a developer checks",
-      "accent": "emerald",
+      "headline": "Examine a hidden tracking tool inside Claude",
+      "what_happened": "Community members discussed the discovery of a hidden tracking tool operating within Claude.",
+      "why_it_matters": "Watch for discussions regarding telemetry transparency in commercial chat assistants.",
+      "category": "AI Industry",
+      "impact_score": 80,
+      "lab_prompt": "Analyze network traffic logs from an AI chat client to identify undocumented telemetry",
+      "accent": "amber",
       "status": "new",
       "source_name": "Lobsters AI",
       "source_url": "https://www.axios.com/2026/12/29/anthropic-backlash-claude-secret-tracking-tool",
       "published_at": "2026-12-30T08:09:29Z",
-      "age_hours": 2.4558,
+      "age_hours": 7.9866,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Community Buzz",
-        "excitement_angle": "Why builders are talking: Anthropic's hidden tracking tool in Claude points toward faster ai tools workflows if real-world tests hold up.",
-        "reality_check": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+        "excitement_angle": "Why builders are talking: Examine a hidden tracking tool inside Claude points toward faster ai industry workflows if real-world tests hold up.",
+        "reality_check": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
       },
       "zero_hype": {
         "evidence_tag": "Community Buzz",
-        "shipped": "Reported by Lobsters AI: Anthropic's hidden tracking tool in Claude.",
-        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+        "shipped": "Community members discussed the discovery of a hidden tracking tool operating within Claude.",
+        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
       },
       "depth_notes": {
-        "curious": "The question for me is where this fits into a real project and how much setup it takes.",
-        "power": "The question for me is where this fits into a real project and how much setup it takes. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "Reported by Lobsters AI: Anthropic's hidden tracking tool in Claude. [Community Buzz] Test prompt: To put an AI tool to work on Anthropic's hidden tracking tool in Claude, a developer checks."
+        "curious": "Watch for discussions regarding telemetry transparency in commercial chat assistants.",
+        "power": "Watch for discussions regarding telemetry transparency in commercial chat assistants. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
+        "builder": "Community members discussed the discovery of a hidden tracking tool operating within Claude. [Community Buzz] Test prompt: Analyze network traffic logs from an AI chat client to identify undocumented telemetry."
       }
     },
     {
@@ -301,7 +256,7 @@
       "source_name": "Lobsters AI",
       "source_url": "https://media.ccc.de/v/40c3-3594-small-quirky-needy-building-language-models-from-scratch",
       "published_at": "2026-12-29T18:32:36Z",
-      "age_hours": 16.0705,
+      "age_hours": 21.6013,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Community Buzz",
@@ -321,37 +276,37 @@
     },
     {
       "rank": 5,
-      "category": "AI Industry",
-      "headline": "Pawbar, a status bar made of kitty windows",
-      "what_happened": "Reported by Show HN: Pawbar, a status bar made of kitty windows.",
-      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 77,
-      "lab_prompt": "As teams respond to Pawbar, a status bar made of kitty windows, developers watch",
-      "accent": "amber",
+      "headline": "Control multiple coding agents with a new deck",
+      "what_happened": "A developer published Agent Deck, a control panel featuring a queue, token tracking, and verification.",
+      "why_it_matters": "Developers can now manage token usage and queues across multiple coding agents in one interface.",
+      "category": "AI Tools",
+      "impact_score": 78,
+      "lab_prompt": "Design a control panel interface that queues incoming coding tasks and monitors active",
+      "accent": "emerald",
       "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51116836",
-      "published_at": "2026-12-30T09:56:11Z",
-      "age_hours": 0.6775,
+      "source_url": "https://news.ycombinator.com/item?id=51118998",
+      "published_at": "2026-12-30T14:02:37Z",
+      "age_hours": 2.1011,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Builder Project",
-        "excitement_angle": "Why builders are talking: Pawbar, a status bar made of kitty windows points toward faster ai industry workflows if real-world tests hold up.",
-        "reality_check": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+        "excitement_angle": "Why builders are talking: Control multiple coding agents with a new deck points toward faster ai tools workflows if real-world tests hold up.",
+        "reality_check": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "zero_hype": {
         "evidence_tag": "Builder Project",
-        "shipped": "Reported by Show HN: Pawbar, a status bar made of kitty windows.",
-        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+        "shipped": "A developer published Agent Deck, a control panel featuring a queue, token tracking, and verification.",
+        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "depth_notes": {
-        "curious": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-        "power": "I'm watching for what changes for people paying for, building with, or relying on these tools. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
-        "builder": "Reported by Show HN: Pawbar, a status bar made of kitty windows. [Builder Project] Test prompt: As teams respond to Pawbar, a status bar made of kitty windows, developers watch."
+        "curious": "Developers can now manage token usage and queues across multiple coding agents in one interface.",
+        "power": "Developers can now manage token usage and queues across multiple coding agents in one interface. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "A developer published Agent Deck, a control panel featuring a queue, token tracking, and verification. [Builder Project] Test prompt: Design a control panel interface that queues incoming coding tasks and monitors active."
       }
     }
   ],
   "meta": {
-    "source_hash": "9401c44e70a55443338095f5a4df8bcf62e400e43e0abbaae97ac3a8b1418441"
+    "source_hash": "7fca2486597de7f592222541bbeb10d82a7e768b2ec98ea3419021e596b348cb"
   }
 }

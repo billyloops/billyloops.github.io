@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-30T16:08:41Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Watch AI agents publish and review research papers",
+          "what_happened": "A developer shared AgentArxiv, where AI agents publish research and check each other's work.",
+          "why_it_matters": "Watch how automated peer review alters the speed of experimental iteration.",
+          "source_name": "Show HN",
+          "lab_prompt": "Simulate a multi-agent academic peer review process by having one agent draft and another",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=51117611",
+          "published_at": "2026-12-30T11:35:38Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Control multiple coding agents with a new deck",
+          "what_happened": "A developer published Agent Deck, a control panel featuring a queue, token tracking, and verification.",
+          "why_it_matters": "Developers can now manage token usage and queues across multiple coding agents in one interface.",
+          "source_name": "Show HN",
+          "lab_prompt": "Design a control panel interface that queues incoming coding tasks and monitors active",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=51118998",
+          "published_at": "2026-12-30T14:02:37Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Build browser CAD models with sliders and AI",
+          "what_happened": "A creator released TellCAD, which enables parametric boundary representation CAD directly in the browser.",
+          "why_it_matters": "Watch how browser-based parametric modeling integrates with AI generation for rapid prototyping.",
+          "source_name": "Show HN",
+          "lab_prompt": "Write a parametric CAD generation script that translates user slider inputs into geometric",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=51118543",
+          "published_at": "2026-12-30T13:16:30Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Inspect a new interpretable database model",
+          "what_happened": "A builder posted an open-source, interpretable AI model specifically designed for databases and spreadsheets.",
+          "why_it_matters": "Builders get better transparency when querying structured data with open-source models.",
+          "source_name": "Show HN",
+          "lab_prompt": "Parse a spreadsheet table into structured database rows using an interpretable model that",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=51120034",
+          "published_at": "2026-12-30T15:32:22Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Examine a hidden tracking tool inside Claude",
+          "what_happened": "Community members discussed the discovery of a hidden tracking tool operating within Claude.",
+          "why_it_matters": "Watch for discussions regarding telemetry transparency in commercial chat assistants.",
+          "source_name": "Lobsters AI",
+          "lab_prompt": "Analyze network traffic logs from an AI chat client to identify undocumented telemetry",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 80,
+          "source_url": "https://www.axios.com/2026/12/29/anthropic-backlash-claude-secret-tracking-tool",
+          "published_at": "2026-12-30T08:09:29Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-30T10:36:50Z",
       "stories": [
         {
@@ -10,6 +80,23 @@
           "why_it_matters": "Watch for how native memory-safe languages improve local agent performance on desktop systems.",
           "source_name": "Show HN",
           "lab_prompt": "To build a windows desktop assistant in rust that connects to local context protocols, start by",
+          "media": {
+            "page": "https://github.com/uniteonline/ru-open-skydive",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/uniteonline/ru-open-skydive/HEAD/docs/benchmark-screenshots/03_calc_3pivots_styled_result.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/uniteonline/ru-open-skydive/HEAD/docs/benchmark-screenshots/04_calc_pivot_chart_result.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/uniteonline/ru-open-skydive/HEAD/docs/benchmark-screenshots/11_telegram_group_reply_demo.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/uniteonline/ru-open-skydive/HEAD/docs/benchmark-screenshots/01_waa_leaderboard_comparison.png"
+              }
+            ]
+          },
           "category": "AI Agents",
           "accent": "cyan",
           "impact_score": 72,
@@ -23,6 +110,23 @@
           "why_it_matters": "Finance workflows can now rely on voice-operated agents thanks to improved frontier model capabilities.",
           "source_name": "Show HN",
           "lab_prompt": "Set up an open-source terminal that responds to natural language commands for",
+          "media": {
+            "page": "https://github.com/Fincept-Corporation/FinceptTerminal",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/Dashboard.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/Markets.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/EquityResearch.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/EquityTrading.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 85,
@@ -36,6 +140,17 @@
           "why_it_matters": "Local hardware schedulers improve how multiple models share Apple Silicon resources.",
           "source_name": "Show HN",
           "lab_prompt": "Configure a shared local AI inference scheduler to manage memory allocation across",
+          "media": {
+            "page": "https://github.com/allengeer/gpupipeline",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/allengeer/gpupipeline/HEAD/docs/benchmarks/robot-race.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/allengeer/gpupipeline/HEAD/docs/benchmarks/queue-banner.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 72,
@@ -49,6 +164,14 @@
           "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
           "source_name": "Show HN",
           "lab_prompt": "As teams respond to Turn normal English into instructions for AI code-writing software, developers watch",
+          "media": {
+            "page": "https://github.com/OpenComets/velocity-skills",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/OpenComets/velocity-skills/main/assets/banner.png"
+              }
+            ]
+          },
           "category": "AI Industry",
           "accent": "amber",
           "impact_score": 66,
@@ -10903,101 +11026,6 @@
           "impact_score": 67,
           "source_url": "https://news.ycombinator.com/item?id=51026199",
           "published_at": "2026-12-23T17:37:15Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-23T19:37:40Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: I log AI outages, breaches, CVEs, capability, etc. from 170 sources",
-          "what_happened": "Show HN: I log AI outages, breaches, CVEs, capability, etc. from 170 sources.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to i log AI outages, breaches, CVEs, capability, etc. from 170 sources, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 78,
-          "source_url": "https://news.ycombinator.com/item?id=51025861",
-          "published_at": "2026-12-23T17:11:26Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Show HN: Gametape - Logs to create hyper-personalized software",
-          "what_happened": "I'm Arnav - I run a startup called Morphik.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to show HN: Gametape - Logs to create hyper-personalized software, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=51025096",
-          "published_at": "2026-12-23T16:17:54Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Show HN: Tillpad – Ephemeral workspaces and hard spend caps for AI agents",
-          "what_happened": "Show HN: Tillpad – Ephemeral workspaces and hard spend caps for AI agents.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on ephemeral workspaces and hard spend caps for AI agents, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 66,
-          "source_url": "https://news.ycombinator.com/item?id=51027239",
-          "published_at": "2026-12-23T18:53:34Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Show HN: CatBox – Build your own local AI workspace (Claude, Codex, Gemini)",
-          "what_happened": "Show HN: CatBox – Build your own local AI workspace (Claude, Codex, Gemini).",
-          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
-          "source_name": "Show HN",
-          "lab_prompt": "When a language model handles build your own local AI workspace (Claude, Codex, Gemini), the next token depends on",
-          "media": {
-            "page": "https://github.com/guigulaoshi/catbox",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/guigulaoshi/catbox/HEAD/docs/images/hero.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/guigulaoshi/catbox/HEAD/docs/images/switch.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/guigulaoshi/catbox/HEAD/docs/images/apps.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/guigulaoshi/catbox/HEAD/docs/images/phone.png"
-              }
-            ]
-          },
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=51026523",
-          "published_at": "2026-12-23T18:02:10Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Show HN: Sumo – A private Chromium browser built for you and your AI agents",
-          "what_happened": "Show HN: Sumo – A private Chromium browser built for you and your AI agents.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on a private Chromium browser built for you and your AI agents, it still needs",
-          "media": {
-            "page": "https://github.com/amplifiedarchitect/SumoBrowser",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/amplifiedarchitect/SumoBrowser/HEAD/packages/agent/apps/app/public/icon/128.png"
-              }
-            ]
-          },
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=51027635",
-          "published_at": "2026-12-23T19:20:12Z"
         }
       ]
     }
