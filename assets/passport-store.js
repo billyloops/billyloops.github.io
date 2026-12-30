@@ -208,6 +208,21 @@ export const PASSPORT_BADGES = [
     category: 'Interactive Lab', source: 'Green & Blue Mat Lab', url: '/bias-lab/',
     howToEarn: 'Reveal the swapped-mat failure and build a balanced training set that scores 8/8.',
   },
+  {
+    id: 'token-lab', icon: '🧱', name: 'Token Slicer',
+    category: 'Interactive Lab', source: 'Live Tokenizer Lab', url: '/token-lab/',
+    howToEarn: 'Solve all three Letter-Blind Tokenizer rounds (strawberry, 9.11 vs 9.9, and spaces).',
+  },
+  {
+    id: 'search-lab', icon: '📡', name: 'Source Grounder',
+    category: 'Interactive Lab', source: 'Memory vs. Live Search', url: '/search-lab/',
+    howToEarn: 'Compare Memory Only vs. Grounded Search across all four cutoff and verification cases.',
+  },
+  {
+    id: 'temp-lab', icon: '🌡️', name: 'Chaos Tamer',
+    category: 'Interactive Lab', source: 'Temperature & Top-P Lab', url: '/temp-lab/',
+    howToEarn: 'Tune Temperature and Top-P across all three sampling missions (Fact Lock, Story Spark, and JSON Shield).',
+  },
 ];
 
 export function todayLocalDateKey(now = new Date()) {
@@ -408,20 +423,18 @@ export function formatPassportShareText(state, dateKey = todayLocalDateKey()) {
   const rank = getExplorerRank(earnedCount);
   const streak = computeStreakDays(state?.activeDates || [], dateKey);
 
-  // Keep the five Family Adventure stamps together on narrow screens.
+  // Keep uniform 5-badge rows so the Wordle-style grid stays visually aligned on desktop and mobile.
   const stamps = PASSPORT_BADGES.map((b) => `${b.icon}${state?.earned?.[b.id] ? '🟩' : '⬜'}`);
+  const rows = stamps.reduce((lines, stamp, i) => {
+    if (i % 5 === 0) lines.push([]);
+    lines.at(-1).push(stamp);
+    return lines;
+  }, []).map((line) => line.join(' '));
 
   return [
     `Billy Loops · AI Explorer Passport 🧭 (${dateKey})`,
     `🔥 Streak: ${streak} day${streak === 1 ? '' : 's'} · ${rank.icon} ${rank.title} · ${earnedCount}/${PASSPORT_BADGES.length} Badges`,
-    stamps.slice(0, 4).join(' '),
-    stamps.slice(4, 8).join(' '),
-    stamps.slice(8, 13).join(' '),
-    ...stamps.slice(13).reduce((lines, stamp, i) => {
-      if (i % 4 === 0) lines.push([]);
-      lines.at(-1).push(stamp);
-      return lines;
-    }, []).map(line => line.join(' ')),
+    ...rows,
     'Play free -> https://billyloops.com/passport/',
   ].join('\n');
 }

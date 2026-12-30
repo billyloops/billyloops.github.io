@@ -101,7 +101,7 @@ test('Vega compares and restores rooms, earns a badge and supports keyboard play
         await p.click(badge);
         await p.waitForSelector('#badge-ai-design-master.is-earned');
         assert.equal(await p.locator('[data-stamp=ai-design-master]').count(),0);
-        assert.equal(await p.innerText('#countDisplay'),'1 / 30');
+        assert.equal(await p.innerText('#countDisplay'),'1 / 33');
         const card=p.waitForEvent('download');
         await p.click('#downloadPngBtn');
         const buffer=await readFile(await (await card).path());
