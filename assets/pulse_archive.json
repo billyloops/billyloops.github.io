@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-30T16:34:25Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "agents publish and review research papers automatically",
+          "what_happened": "a developer shared agentarxiv, a project where AI agents publish research and check each other's work. the setup automates parts of the academic publishing pipeline.",
+          "why_it_matters": "watch for how autonomous peer review alters the speed and reliability of automated scientific publishing.",
+          "source_name": "Show HN",
+          "lab_prompt": "write a peer review report where an AI agent evaluates the methodology of another agent's",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=51117611",
+          "published_at": "2026-12-30T11:35:38Z"
+        },
+        {
+          "rank": 2,
+          "headline": "control coding agents with dedicated management queues",
+          "what_happened": "a show hn post introduced agent deck, a control deck designed to manage AI coding agents. it provides a queue system and tracks token usage and verification.",
+          "why_it_matters": "practice managing multiple autonomous coding assistants by tracking token consumption and task verification explicitly.",
+          "source_name": "Show HN",
+          "lab_prompt": "configure an agent queue management script that pauses execution when token limits exceed",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=51118998",
+          "published_at": "2026-12-30T14:02:37Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Inspect a new interpretable database model",
+          "what_happened": "A builder posted an open-source, interpretable AI model specifically designed for databases and spreadsheets.",
+          "why_it_matters": "Builders get better transparency when querying structured data with open-source models.",
+          "source_name": "Show HN",
+          "lab_prompt": "Parse a spreadsheet table into structured database rows using an interpretable model that",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=51120034",
+          "published_at": "2026-12-30T15:32:22Z"
+        },
+        {
+          "rank": 4,
+          "headline": "build browser cad models with AI and sliders",
+          "what_happened": "a developer launched tellcad, a browser-based parametric b-rep cad tool. it combines interactive sliders with AI capabilities for parametric design.",
+          "why_it_matters": "watch for web-based CAD workflows integrating generative AI directly alongside traditional geometric constraints.",
+          "source_name": "Show HN",
+          "lab_prompt": "write a parametric modeling instruction that combines user-adjusted sliders with AI-generated geometry for a",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=51118543",
+          "published_at": "2026-12-30T13:16:30Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Raxis – I rebuilt PyTorch's core to understand how it works",
+          "what_happened": "Reported by Show HN: Raxis – I rebuilt PyTorch's core to understand how it works.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Show HN",
+          "lab_prompt": "As teams respond to Raxis – I rebuilt PyTorch's core to understand how it works, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 66,
+          "source_url": "https://news.ycombinator.com/item?id=51119028",
+          "published_at": "2026-12-30T14:05:21Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-30T16:08:41Z",
       "stories": [
         {
@@ -23,6 +93,14 @@
           "why_it_matters": "Developers can now manage token usage and queues across multiple coding agents in one interface.",
           "source_name": "Show HN",
           "lab_prompt": "Design a control panel interface that queues incoming coding tasks and monitors active",
+          "media": {
+            "page": "https://github.com/may215/agent-deck",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/may215/agent-deck/HEAD/docs/screenshots/overview-light.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 70,
@@ -10926,101 +11004,6 @@
           "why_it_matters": "Watch for security scanners tailored specifically to catch vulnerabilities in generated codebases.",
           "source_name": "Show HN",
           "lab_prompt": "Scan an application built by an artificial intelligence model to identify exposed API keys and",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=51026199",
-          "published_at": "2026-12-23T17:37:15Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-23T20:27:45Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: I log AI outages, breaches, CVEs, capability, etc. from 170 sources",
-          "what_happened": "Show HN: I log AI outages, breaches, CVEs, capability, etc. from 170 sources.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to i log AI outages, breaches, CVEs, capability, etc. from 170 sources, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 78,
-          "source_url": "https://news.ycombinator.com/item?id=51025861",
-          "published_at": "2026-12-23T17:11:26Z"
-        },
-        {
-          "rank": 2,
-          "headline": "browser built for private users and AI agents",
-          "what_happened": "a developer published sumo, described as a private chromium browser built specifically to accommodate individuals and their autonomous ai agents.",
-          "why_it_matters": "watch for whether specialized browser environments become standard infrastructure for running autonomous local agent workflows.",
-          "source_name": "Show HN",
-          "lab_prompt": "sumo is a private chromium browser designed specifically to support users and",
-          "media": {
-            "page": "https://github.com/amplifiedarchitect/SumoBrowser",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/amplifiedarchitect/SumoBrowser/HEAD/packages/agent/apps/app/public/icon/128.png"
-              }
-            ]
-          },
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 65,
-          "source_url": "https://news.ycombinator.com/item?id=51027635",
-          "published_at": "2026-12-23T19:20:12Z"
-        },
-        {
-          "rank": 3,
-          "headline": "workspace lets builders manage local AI models",
-          "what_happened": "a developer released catbox as a local workspace designed to integrate tools like claude, codex, and gemini.",
-          "why_it_matters": "builders can test local orchestration patterns without relying entirely on remote cloud provider environments.",
-          "source_name": "Show HN",
-          "lab_prompt": "catbox enables developers to build their own local ai workspace combining models like",
-          "media": {
-            "page": "https://github.com/guigulaoshi/catbox",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/guigulaoshi/catbox/HEAD/docs/images/hero.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/guigulaoshi/catbox/HEAD/docs/images/switch.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/guigulaoshi/catbox/HEAD/docs/images/apps.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/guigulaoshi/catbox/HEAD/docs/images/phone.png"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 68,
-          "source_url": "https://news.ycombinator.com/item?id=51026523",
-          "published_at": "2026-12-23T18:02:10Z"
-        },
-        {
-          "rank": 4,
-          "headline": "workspace provides ephemeral environments and spend caps",
-          "what_happened": "a developer launched tillpad, offering ephemeral workspaces paired with hard spend limits explicitly designed for ai agents.",
-          "why_it_matters": "strict financial caps change how builders test autonomous agents by preventing runaway token generation costs.",
-          "source_name": "Show HN",
-          "lab_prompt": "tillpad provides ephemeral workspaces and hard spend caps for ai agents to prevent",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 70,
-          "source_url": "https://news.ycombinator.com/item?id=51027239",
-          "published_at": "2026-12-23T18:53:34Z"
-        },
-        {
-          "rank": 5,
-          "headline": "security tool checks keys in AI built apps",
-          "what_happened": "a developer shared stillsustainable, a utility built to check what api keys and source maps are shipped inside applications generated by artificial intelligence.",
-          "why_it_matters": "developers should audit generated outputs for leaked secrets before deploying applications to production environments.",
-          "source_name": "Show HN",
-          "lab_prompt": "stillsafe checks what keys and source maps your ai built app ships by scanning",
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 67,

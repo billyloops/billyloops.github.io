@@ -1,60 +1,60 @@
 {
-  "updated_at": "2026-12-30T16:08:41Z",
-  "last_checked_at": "2026-12-30T16:08:41Z",
+  "updated_at": "2026-12-30T16:34:25Z",
+  "last_checked_at": "2026-12-30T16:34:25Z",
   "next_scan_at": "2026-12-30T17:00:00Z",
-  "distinct_domains": 2,
-  "edition_theme": "Today's scan covers new AI developer tools for agents, databases, CAD, and research validation.",
+  "distinct_domains": 1,
+  "edition_theme": "developers share open source tools for AI agents, databases, CAD, and deep learning internals.",
   "stories": [
     {
       "rank": 1,
-      "headline": "Watch AI agents publish and review research papers",
-      "what_happened": "A developer shared AgentArxiv, where AI agents publish research and check each other's work.",
-      "why_it_matters": "Watch how automated peer review alters the speed of experimental iteration.",
+      "headline": "agents publish and review research papers automatically",
+      "what_happened": "a developer shared agentarxiv, a project where AI agents publish research and check each other's work. the setup automates parts of the academic publishing pipeline.",
+      "why_it_matters": "watch for how autonomous peer review alters the speed and reliability of automated scientific publishing.",
       "category": "AI Agents",
-      "impact_score": 75,
-      "lab_prompt": "Simulate a multi-agent academic peer review process by having one agent draft and another",
+      "impact_score": 72,
+      "lab_prompt": "write a peer review report where an AI agent evaluates the methodology of another agent's",
       "accent": "cyan",
-      "status": "new",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51117611",
       "published_at": "2026-12-30T11:35:38Z",
-      "age_hours": 4.5508,
+      "age_hours": 4.9797,
       "zero_hype": {
         "evidence_tag": "Builder Project",
-        "shipped": "A developer shared AgentArxiv, where AI agents publish research and check each other's work.",
+        "shipped": "a developer shared agentarxiv, a project where AI agents publish research and check each other's work. the setup automates parts of the academic publishing pipeline.",
         "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
       },
       "depth_notes": {
-        "curious": "Watch how automated peer review alters the speed of experimental iteration.",
-        "power": "Watch how automated peer review alters the speed of experimental iteration. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
-        "builder": "A developer shared AgentArxiv, where AI agents publish research and check each other's work. [Builder Project] Test prompt: Simulate a multi-agent academic peer review process by having one agent draft and another."
+        "curious": "watch for how autonomous peer review alters the speed and reliability of automated scientific publishing.",
+        "power": "watch for how autonomous peer review alters the speed and reliability of automated scientific publishing. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
+        "builder": "a developer shared agentarxiv, a project where AI agents publish research and check each other's work. the setup automates parts of the academic publishing pipeline. [Builder Project] Test prompt: write a peer review report where an AI agent evaluates the methodology of another agent's."
       },
       "cover_image": "assets/pulse-thumbs/3fbce347d0b9-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 2,
-      "headline": "Control multiple coding agents with a new deck",
-      "what_happened": "A developer published Agent Deck, a control panel featuring a queue, token tracking, and verification.",
-      "why_it_matters": "Developers can now manage token usage and queues across multiple coding agents in one interface.",
+      "headline": "control coding agents with dedicated management queues",
+      "what_happened": "a show hn post introduced agent deck, a control deck designed to manage AI coding agents. it provides a queue system and tracks token usage and verification.",
+      "why_it_matters": "practice managing multiple autonomous coding assistants by tracking token consumption and task verification explicitly.",
       "category": "AI Tools",
-      "impact_score": 70,
-      "lab_prompt": "Design a control panel interface that queues incoming coding tasks and monitors active",
+      "impact_score": 68,
+      "lab_prompt": "configure an agent queue management script that pauses execution when token limits exceed",
       "accent": "emerald",
-      "status": "new",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51118998",
       "published_at": "2026-12-30T14:02:37Z",
-      "age_hours": 2.1011,
+      "age_hours": 2.5299,
       "zero_hype": {
         "evidence_tag": "Builder Project",
-        "shipped": "A developer published Agent Deck, a control panel featuring a queue, token tracking, and verification.",
+        "shipped": "a show hn post introduced agent deck, a control deck designed to manage AI coding agents. it provides a queue system and tracks token usage and verification.",
         "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "depth_notes": {
-        "curious": "Developers can now manage token usage and queues across multiple coding agents in one interface.",
-        "power": "Developers can now manage token usage and queues across multiple coding agents in one interface. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "A developer published Agent Deck, a control panel featuring a queue, token tracking, and verification. [Builder Project] Test prompt: Design a control panel interface that queues incoming coding tasks and monitors active."
+        "curious": "practice managing multiple autonomous coding assistants by tracking token consumption and task verification explicitly.",
+        "power": "practice managing multiple autonomous coding assistants by tracking token consumption and task verification explicitly. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "a show hn post introduced agent deck, a control deck designed to manage AI coding agents. it provides a queue system and tracks token usage and verification. [Builder Project] Test prompt: configure an agent queue management script that pauses execution when token limits exceed."
       },
       "media": {
         "page": "https://github.com/may215/agent-deck",
@@ -69,33 +69,6 @@
     },
     {
       "rank": 3,
-      "headline": "Build browser CAD models with sliders and AI",
-      "what_happened": "A creator released TellCAD, which enables parametric boundary representation CAD directly in the browser.",
-      "why_it_matters": "Watch how browser-based parametric modeling integrates with AI generation for rapid prototyping.",
-      "category": "AI Tools",
-      "impact_score": 68,
-      "lab_prompt": "Write a parametric CAD generation script that translates user slider inputs into geometric",
-      "accent": "emerald",
-      "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51118543",
-      "published_at": "2026-12-30T13:16:30Z",
-      "age_hours": 2.8697,
-      "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "A creator released TellCAD, which enables parametric boundary representation CAD directly in the browser.",
-        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
-      },
-      "depth_notes": {
-        "curious": "Watch how browser-based parametric modeling integrates with AI generation for rapid prototyping.",
-        "power": "Watch how browser-based parametric modeling integrates with AI generation for rapid prototyping. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "A creator released TellCAD, which enables parametric boundary representation CAD directly in the browser. [Builder Project] Test prompt: Write a parametric CAD generation script that translates user slider inputs into geometric."
-      },
-      "cover_image": "assets/pulse-thumbs/e21f3bb1e0ff-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
-      "rank": 4,
       "headline": "Inspect a new interpretable database model",
       "what_happened": "A builder posted an open-source, interpretable AI model specifically designed for databases and spreadsheets.",
       "why_it_matters": "Builders get better transparency when querying structured data with open-source models.",
@@ -103,11 +76,11 @@
       "impact_score": 72,
       "lab_prompt": "Parse a spreadsheet table into structured database rows using an interpretable model that",
       "accent": "cobalt",
-      "status": "new",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51120034",
       "published_at": "2026-12-30T15:32:22Z",
-      "age_hours": 0.6052,
+      "age_hours": 1.0341,
       "zero_hype": {
         "evidence_tag": "Builder Project",
         "shipped": "A builder posted an open-source, interpretable AI model specifically designed for databases and spreadsheets.",
@@ -122,63 +95,90 @@
       "cover_kind": "editorial"
     },
     {
+      "rank": 4,
+      "headline": "build browser cad models with AI and sliders",
+      "what_happened": "a developer launched tellcad, a browser-based parametric b-rep cad tool. it combines interactive sliders with AI capabilities for parametric design.",
+      "why_it_matters": "watch for web-based CAD workflows integrating generative AI directly alongside traditional geometric constraints.",
+      "category": "AI Tools",
+      "impact_score": 65,
+      "lab_prompt": "write a parametric modeling instruction that combines user-adjusted sliders with AI-generated geometry for a",
+      "accent": "emerald",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51118543",
+      "published_at": "2026-12-30T13:16:30Z",
+      "age_hours": 3.2986,
+      "zero_hype": {
+        "evidence_tag": "Builder Project",
+        "shipped": "a developer launched tellcad, a browser-based parametric b-rep cad tool. it combines interactive sliders with AI capabilities for parametric design.",
+        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+      },
+      "depth_notes": {
+        "curious": "watch for web-based CAD workflows integrating generative AI directly alongside traditional geometric constraints.",
+        "power": "watch for web-based CAD workflows integrating generative AI directly alongside traditional geometric constraints. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "a developer launched tellcad, a browser-based parametric b-rep cad tool. it combines interactive sliders with AI capabilities for parametric design. [Builder Project] Test prompt: write a parametric modeling instruction that combines user-adjusted sliders with AI-generated geometry for a."
+      },
+      "cover_image": "assets/pulse-thumbs/e21f3bb1e0ff-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
       "rank": 5,
-      "headline": "Examine a hidden tracking tool inside Claude",
-      "what_happened": "Community members discussed the discovery of a hidden tracking tool operating within Claude.",
-      "why_it_matters": "Watch for discussions regarding telemetry transparency in commercial chat assistants.",
       "category": "AI Industry",
-      "impact_score": 80,
-      "lab_prompt": "Analyze network traffic logs from an AI chat client to identify undocumented telemetry",
+      "headline": "Raxis – I rebuilt PyTorch's core to understand how it works",
+      "what_happened": "Reported by Show HN: Raxis – I rebuilt PyTorch's core to understand how it works.",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "impact_score": 66,
+      "lab_prompt": "As teams respond to Raxis – I rebuilt PyTorch's core to understand how it works, developers watch",
       "accent": "amber",
       "status": "new",
-      "source_name": "Lobsters AI",
-      "source_url": "https://www.axios.com/2026/12/29/anthropic-backlash-claude-secret-tracking-tool",
-      "published_at": "2026-12-30T08:09:29Z",
-      "age_hours": 7.9866,
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51119028",
+      "published_at": "2026-12-30T14:05:21Z",
+      "age_hours": 2.4844,
       "zero_hype": {
-        "evidence_tag": "Community Buzz",
-        "shipped": "Community members discussed the discovery of a hidden tracking tool operating within Claude.",
+        "evidence_tag": "Builder Project",
+        "shipped": "Reported by Show HN: Raxis – I rebuilt PyTorch's core to understand how it works.",
         "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
       },
       "depth_notes": {
-        "curious": "Watch for discussions regarding telemetry transparency in commercial chat assistants.",
-        "power": "Watch for discussions regarding telemetry transparency in commercial chat assistants. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
-        "builder": "Community members discussed the discovery of a hidden tracking tool operating within Claude. [Community Buzz] Test prompt: Analyze network traffic logs from an AI chat client to identify undocumented telemetry."
+        "curious": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+        "power": "I'm watching for what changes for people paying for, building with, or relying on these tools. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
+        "builder": "Reported by Show HN: Raxis – I rebuilt PyTorch's core to understand how it works. [Builder Project] Test prompt: As teams respond to Raxis – I rebuilt PyTorch's core to understand how it works, developers watch."
       },
-      "cover_image": "assets/pulse-thumbs/d04a35ac3303-ai.webp",
+      "cover_image": "assets/pulse-thumbs/1f2618b16152-ai.webp",
       "cover_kind": "editorial"
     }
   ],
   "buzz_stories": [
     {
       "rank": 1,
-      "headline": "Watch AI agents publish and review research papers",
-      "what_happened": "A developer shared AgentArxiv, where AI agents publish research and check each other's work.",
-      "why_it_matters": "Watch how automated peer review alters the speed of experimental iteration.",
+      "headline": "agents publish and review research papers automatically",
+      "what_happened": "a developer shared agentarxiv, a project where AI agents publish research and check each other's work. the setup automates parts of the academic publishing pipeline.",
+      "why_it_matters": "watch for how autonomous peer review alters the speed and reliability of automated scientific publishing.",
       "category": "AI Agents",
       "impact_score": 85,
-      "lab_prompt": "Simulate a multi-agent academic peer review process by having one agent draft and another",
+      "lab_prompt": "write a peer review report where an AI agent evaluates the methodology of another agent's",
       "accent": "cyan",
-      "status": "new",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51117611",
       "published_at": "2026-12-30T11:35:38Z",
-      "age_hours": 4.5508,
+      "age_hours": 4.9797,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Builder Project",
-        "excitement_angle": "Why builders are talking: Watch AI agents publish and review research papers points toward faster ai agents workflows if real-world tests hold up.",
+        "excitement_angle": "Why builders are talking: agents publish and review research papers automatically points toward faster ai agents workflows if real-world tests hold up.",
         "reality_check": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
       },
       "zero_hype": {
         "evidence_tag": "Builder Project",
-        "shipped": "A developer shared AgentArxiv, where AI agents publish research and check each other's work.",
+        "shipped": "a developer shared agentarxiv, a project where AI agents publish research and check each other's work. the setup automates parts of the academic publishing pipeline.",
         "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
       },
       "depth_notes": {
-        "curious": "Watch how automated peer review alters the speed of experimental iteration.",
-        "power": "Watch how automated peer review alters the speed of experimental iteration. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
-        "builder": "A developer shared AgentArxiv, where AI agents publish research and check each other's work. [Builder Project] Test prompt: Simulate a multi-agent academic peer review process by having one agent draft and another."
+        "curious": "watch for how autonomous peer review alters the speed and reliability of automated scientific publishing.",
+        "power": "watch for how autonomous peer review alters the speed and reliability of automated scientific publishing. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
+        "builder": "a developer shared agentarxiv, a project where AI agents publish research and check each other's work. the setup automates parts of the academic publishing pipeline. [Builder Project] Test prompt: write a peer review report where an AI agent evaluates the methodology of another agent's."
       }
     },
     {
@@ -194,7 +194,7 @@
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51118720",
       "published_at": "2026-12-30T13:35:31Z",
-      "age_hours": 2.5527,
+      "age_hours": 2.9816,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Builder Project",
@@ -214,33 +214,33 @@
     },
     {
       "rank": 3,
-      "headline": "Examine a hidden tracking tool inside Claude",
-      "what_happened": "Community members discussed the discovery of a hidden tracking tool operating within Claude.",
-      "why_it_matters": "Watch for discussions regarding telemetry transparency in commercial chat assistants.",
-      "category": "AI Industry",
-      "impact_score": 80,
-      "lab_prompt": "Analyze network traffic logs from an AI chat client to identify undocumented telemetry",
-      "accent": "amber",
-      "status": "new",
+      "category": "AI Tools",
+      "headline": "Anthropic's hidden tracking tool in Claude",
+      "what_happened": "Reported by Lobsters AI: Anthropic's hidden tracking tool in Claude.",
+      "why_it_matters": "The question for me is where this fits into a real project and how much setup it takes.",
+      "impact_score": 66,
+      "lab_prompt": "To put an AI tool to work on Anthropic's hidden tracking tool in Claude, a developer checks",
+      "accent": "emerald",
+      "status": "holding",
       "source_name": "Lobsters AI",
       "source_url": "https://www.axios.com/2026/12/29/anthropic-backlash-claude-secret-tracking-tool",
       "published_at": "2026-12-30T08:09:29Z",
-      "age_hours": 7.9866,
+      "age_hours": 8.4155,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Community Buzz",
-        "excitement_angle": "Why builders are talking: Examine a hidden tracking tool inside Claude points toward faster ai industry workflows if real-world tests hold up.",
-        "reality_check": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+        "excitement_angle": "Why builders are talking: Anthropic's hidden tracking tool in Claude points toward faster ai tools workflows if real-world tests hold up.",
+        "reality_check": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "zero_hype": {
         "evidence_tag": "Community Buzz",
-        "shipped": "Community members discussed the discovery of a hidden tracking tool operating within Claude.",
-        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+        "shipped": "Reported by Lobsters AI: Anthropic's hidden tracking tool in Claude.",
+        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "depth_notes": {
-        "curious": "Watch for discussions regarding telemetry transparency in commercial chat assistants.",
-        "power": "Watch for discussions regarding telemetry transparency in commercial chat assistants. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
-        "builder": "Community members discussed the discovery of a hidden tracking tool operating within Claude. [Community Buzz] Test prompt: Analyze network traffic logs from an AI chat client to identify undocumented telemetry."
+        "curious": "The question for me is where this fits into a real project and how much setup it takes.",
+        "power": "The question for me is where this fits into a real project and how much setup it takes. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "Reported by Lobsters AI: Anthropic's hidden tracking tool in Claude. [Community Buzz] Test prompt: To put an AI tool to work on Anthropic's hidden tracking tool in Claude, a developer checks."
       }
     },
     {
@@ -256,7 +256,7 @@
       "source_name": "Lobsters AI",
       "source_url": "https://media.ccc.de/v/40c3-3594-small-quirky-needy-building-language-models-from-scratch",
       "published_at": "2026-12-29T18:32:36Z",
-      "age_hours": 21.6013,
+      "age_hours": 22.0302,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Community Buzz",
@@ -276,37 +276,37 @@
     },
     {
       "rank": 5,
-      "headline": "Control multiple coding agents with a new deck",
-      "what_happened": "A developer published Agent Deck, a control panel featuring a queue, token tracking, and verification.",
-      "why_it_matters": "Developers can now manage token usage and queues across multiple coding agents in one interface.",
+      "headline": "control coding agents with dedicated management queues",
+      "what_happened": "a show hn post introduced agent deck, a control deck designed to manage AI coding agents. it provides a queue system and tracks token usage and verification.",
+      "why_it_matters": "practice managing multiple autonomous coding assistants by tracking token consumption and task verification explicitly.",
       "category": "AI Tools",
       "impact_score": 78,
-      "lab_prompt": "Design a control panel interface that queues incoming coding tasks and monitors active",
+      "lab_prompt": "configure an agent queue management script that pauses execution when token limits exceed",
       "accent": "emerald",
-      "status": "new",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51118998",
       "published_at": "2026-12-30T14:02:37Z",
-      "age_hours": 2.1011,
+      "age_hours": 2.5299,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Builder Project",
-        "excitement_angle": "Why builders are talking: Control multiple coding agents with a new deck points toward faster ai tools workflows if real-world tests hold up.",
+        "excitement_angle": "Why builders are talking: control coding agents with dedicated management queues points toward faster ai tools workflows if real-world tests hold up.",
         "reality_check": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "zero_hype": {
         "evidence_tag": "Builder Project",
-        "shipped": "A developer published Agent Deck, a control panel featuring a queue, token tracking, and verification.",
+        "shipped": "a show hn post introduced agent deck, a control deck designed to manage AI coding agents. it provides a queue system and tracks token usage and verification.",
         "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "depth_notes": {
-        "curious": "Developers can now manage token usage and queues across multiple coding agents in one interface.",
-        "power": "Developers can now manage token usage and queues across multiple coding agents in one interface. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "A developer published Agent Deck, a control panel featuring a queue, token tracking, and verification. [Builder Project] Test prompt: Design a control panel interface that queues incoming coding tasks and monitors active."
+        "curious": "practice managing multiple autonomous coding assistants by tracking token consumption and task verification explicitly.",
+        "power": "practice managing multiple autonomous coding assistants by tracking token consumption and task verification explicitly. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "a show hn post introduced agent deck, a control deck designed to manage AI coding agents. it provides a queue system and tracks token usage and verification. [Builder Project] Test prompt: configure an agent queue management script that pauses execution when token limits exceed."
       }
     }
   ],
   "meta": {
-    "source_hash": "7fca2486597de7f592222541bbeb10d82a7e768b2ec98ea3419021e596b348cb"
+    "source_hash": "47e0c0d6da920b0925ddadd4bd2cdaf06b4cfe17109814fe6b4df05374246e36"
   }
 }
