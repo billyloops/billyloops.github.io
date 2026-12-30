@@ -29,6 +29,7 @@ FLAGSHIP_OG_ROUTES = {
     "verify-lab/index.html": "assets/og/verify-lab-og.jpg",
     "bias-lab/index.html": "assets/og/bias-lab-og.jpg",
     "token-lab/index.html": "assets/og/token-lab-og.jpg",
+    "search-lab/index.html": "assets/og/search-lab-og.jpg",
     "hallucination-hunter/index.html": "assets/og/hallucination-hunter-og.jpg",
     "spot-the-scam/index.html": "assets/og/spot-the-scam-og.jpg",
     "practice/index.html": "assets/og/practice-og.jpg",
@@ -39,6 +40,7 @@ CLASSROOM_NO_UPLOAD_PAGES = [
     "verify-lab/index.html",
     "bias-lab/index.html",
     "token-lab/index.html",
+    "search-lab/index.html",
 ]
 
 SENTENCE_END = re.compile(r'[.!?]["\')\u201d\u2019]?$')

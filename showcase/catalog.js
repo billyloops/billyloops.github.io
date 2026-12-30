@@ -123,7 +123,19 @@ export const SHOWCASE_ITEMS = [
     tags: ['3d', 'neural network', 'imitation learning', 'dagger', 'racing'],
   },
 
-  // 16 INTERACTIVE GLASS-BOX AI LABS
+  // 17 INTERACTIVE GLASS-BOX AI LABS
+  {
+    id: 'search-lab',
+    sprint: 35,
+    category: 'glassbox-labs',
+    icon: '📡',
+    title: 'AI Memory vs. Live Search Lab',
+    url: '/search-lab/',
+    badge: 'Cutoff & Grounding',
+    depths: ['curious', 'power', 'builder'],
+    teaches: 'Compare frozen Memory Only (96% confident guesses) against Grounded Search across 4 cases.',
+    tags: ['search', 'memory', 'cutoff', 'grounding', 'rag', 'citations', 'hallucination'],
+  },
   {
     id: 'token-lab',
     sprint: 34,

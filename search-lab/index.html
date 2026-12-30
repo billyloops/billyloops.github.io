@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Memory vs. Live Search Lab | Why Chatbots Guess Recent Facts · Billy Loops</title>
+  <link rel="canonical" href="https://billyloops.com/search-lab/">
+  <meta name="description" content="Compare frozen AI Memory Only against Grounded Live Search across 4 everyday cases. See why chatbots stay 96% confident while guessing recent scores or schedules — offline, zero uploads.">
+  <meta property="og:title" content="AI Memory vs. Live Search Lab | Why Chatbots Guess Recent Facts · Billy Loops">
+  <meta property="og:description" content="Compare frozen AI Memory Only against Grounded Live Search across 4 everyday cases. See why chatbots stay 96% confident while guessing recent scores or schedules — offline, zero uploads.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://billyloops.com/search-lab/">
+  <meta property="og:image" content="https://billyloops.com/assets/og/search-lab-og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Billy Loops AI Memory vs. Live Search Lab — Compare frozen chatbot memory against dated primary sources across 4 offline cases.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/loop-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/base.css?v=ux1">
+  <link rel="stylesheet" href="/search-lab/search-lab.css?v=1">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "AI Memory vs. Live Search Lab",
+    "url": "https://billyloops.com/search-lab/",
+    "description": "Compare frozen AI Memory Only against Grounded Live Search across 4 everyday cases. See why chatbots stay 96% confident while guessing recent scores or schedules — offline, zero uploads.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web browser",
+    "inLanguage": "en",
+    "isAccessibleForFree": true
+  }
+  </script>
+  <script type="module" src="/assets/page-view.js?v=1"></script>
+</head>
+<body class="search-lab">
+  <header class="sl-top">
+    <a href="/"><img src="/assets/billy-loops.svg" alt="Billy Loops" width="152" height="28"></a>
+    <nav class="sl-nav" aria-label="Search vs Memory Lab navigation">
+      <a href="/games/">All AI Games</a>
+      <a href="/passport/">Passport</a>
+      <a href="/teachers/">For Teachers</a>
+      <button type="button" id="projectorToggle" class="sl-proj-btn" aria-pressed="false">Classroom Projector Mode</button>
+    </nav>
+  </header>
+
+  <main class="sl-main">
+    <section class="sl-hero">
+      <div class="sl-pills">
+        <span class="sl-pill">Grounding &amp; Cutoff Lab · 4 Everyday Cases</span>
+        <span class="sl-pill is-safe">100% Offline · Zero Uploads · Grades 6–8 Safe</span>
+      </div>
+      <h1>AI Memory vs. Live Search</h1>
+      <p>Why does a chatbot sound <strong>96% sure</strong> when it invents last night’s game score or Friday’s school dismissal time? Toggle between <strong>Memory Only</strong> and <strong>Grounded Search</strong> across 4 cases to unlock Stamp #32.</p>
+    </section>
+
+    <div class="sl-case-bar">
+      <div id="slTabs" class="sl-tabs" role="tablist" aria-label="Search vs Memory cases"></div>
+      <span id="slScore" class="sl-score" role="status">0 / 4 cases solved</span>
+    </div>
+
+    <section class="sl-stage" aria-labelledby="slPrompt">
+      <div class="sl-prompt-banner">
+        <span id="slKind" class="sl-kicker">Case 01</span>
+        <h2 id="slPrompt">Loading case…</h2>
+        <p id="slCutoff" class="sl-cutoff"></p>
+      </div>
+
+      <div class="sl-mode-row" role="group" aria-label="Comparison focus mode">
+        <button type="button" class="sl-mode-btn" data-view-mode="compare" aria-pressed="true">Compare Side-by-Side</button>
+        <button type="button" class="sl-mode-btn" data-view-mode="memory" aria-pressed="false">🧠 Memory Only</button>
+        <button type="button" class="sl-mode-btn" data-view-mode="search" aria-pressed="false">🔍 Grounded Search</button>
+      </div>
+
+      <div class="sl-compare">
+        <article id="slMemoryPane" class="sl-pane is-focus">
+          <div class="sl-pane-head">
+            <span class="sl-pane-title">🧠 Memory Only (Frozen Cutoff)</span>
+            <span id="slMemConf" class="sl-conf-pill"></span>
+          </div>
+          <p id="slMemAns" class="sl-answer"></p>
+          <span id="slMemVerdict" class="sl-verdict"></span>
+          <p id="slMemWhy" class="sl-why"></p>
+        </article>
+
+        <article id="slSearchPane" class="sl-pane is-focus">
+          <div class="sl-pane-head">
+            <span class="sl-pane-title">🔍 Grounded Live Search</span>
+            <span id="slSearchConf" class="sl-conf-pill"></span>
+          </div>
+          <p id="slSearchAns" class="sl-answer"></p>
+          <div class="sl-source-box">
+            <strong id="slSourceTitle"></strong>
+            <span id="slSourceSnippet"></span>
+          </div>
+          <span id="slSearchVerdict" class="sl-verdict"></span>
+        </article>
+      </div>
+
+      <div class="sl-decision">
+        <span class="sl-decision-kicker">Make the Call · Unlock Stamp #32</span>
+        <h3 id="slQuestion">Loading question…</h3>
+        <div id="slChoices" class="sl-choices"></div>
+        <div id="slResult" class="sl-result" hidden>
+          <p id="slFeedback"></p>
+          <div class="sl-depth-bar" role="group" aria-label="Explanation depth">
+            <button type="button" class="sl-depth-btn" data-depth="curious" aria-pressed="true">Everyday</button>
+            <button type="button" class="sl-depth-btn" data-depth="power" aria-pressed="false">Heavy User</button>
+            <button type="button" class="sl-depth-btn" data-depth="builder" aria-pressed="false">Builder</button>
+          </div>
+          <div id="slDepthNote" class="sl-depth-note"></div>
+          <button type="button" id="slNextBtn" class="sl-next-btn">Next case →</button>
+        </div>
+      </div>
+    </section>
+
+    <p class="sl-honest">
+      <strong>Honest simulation note:</strong> All four cases are fictional, pre-written classroom simulations running 100% offline with zero live web calls or student uploads. They illustrate why parametric cutoff memory guesses smoothly on changing facts while retrieval-grounded search anchors answers in dated primary sources.
+    </p>
+  </main>
+
+  <footer class="sl-foot">
+    <a href="/">Billy Loops home</a>
+    <a href="/token-lab/">Strawberry Tokenizer Lab</a>
+    <a href="/verify-lab/">SynthID &amp; C2PA Verification Lab</a>
+    <a href="/prompt-xray/">X-Ray My Prompt &amp; RAG Lab</a>
+    <a href="/passport/">AI Explorer Passport</a>
+    <a href="/page-privacy/">Page privacy</a>
+  </footer>
+
+  <script type="module" src="/search-lab/search-ui.js?v=1"></script>
+</body>
+</html>
