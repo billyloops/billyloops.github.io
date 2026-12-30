@@ -16,15 +16,15 @@
   <meta property="og:image:alt" content="Billy Loops Daily AI Briefing &amp; Play the News — Dated, sourced AI updates in plain English.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/assets/base.css?v=ux1">
-  <link rel="stylesheet" href="/assets/everyday-loop.css?v=news1">
-  <link rel="stylesheet" href="/assets/learn.css">
+  <link rel="stylesheet" href="/assets/everyday-loop.css?v=kaia1">
+  <link rel="stylesheet" href="/assets/learn.css?v=kaia1">
   <link rel="stylesheet" href="/assets/scorecard.css?v=1">
   <link rel="stylesheet" href="/assets/pulse-hub.css?v=1">
   <link rel="stylesheet" href="/assets/cinema-reel.css?v=1">
-  <script type="module" src="/assets/learn.js?v=depth1"></script>
-  <script type="module" src="/assets/cinema-reel.js?v=1"></script>
+  <script type="module" src="/assets/learn.js?v=kaia1"></script>
+  <script type="module" src="/assets/cinema-reel.js?v=kaia1"></script>
   <script type="module" src="/assets/page-view.js?v=1"></script>
-  <script type="module" src="/assets/briefing-trackers.js?v=1"></script>
+  <script type="module" src="/assets/briefing-trackers.js?v=kaia1"></script>
   <style>
     #story:not([hidden]) + #briefing-preview { display: none; }
   </style>
@@ -51,6 +51,9 @@
     <section class="panel" id="story" hidden>
       <span id="realityBadge" class="reality-pill" hidden></span>
       <h2 id="headline"></h2>
+      <p id="audioUpdatedRow" class="audio-updated-meta" hidden>
+        60s Billy &amp; Kaia audio · Updated <time id="audioUpdatedAt" datetime=""></time>
+      </p>
       <audio id="audio" controls hidden preload="none" aria-label="Listen to the daily briefing"></audio>
       <details><summary>Read the transcript</summary><p id="script"></p></details>
 
@@ -147,8 +150,11 @@
     <section class="panel cr-shell" id="cinemaReel" aria-labelledby="cinemaHeading" hidden>
       <div class="cr-head">
         <div>
-          <span class="cr-eyebrow">Daily Multimedia Edition · Billy &amp; Lumi</span>
+          <span class="cr-eyebrow">Daily Multimedia Edition · Billy &amp; Kaia</span>
           <h2 id="cinemaHeading" class="cr-title">60s AI Cinema Reel &amp; Social Clip Studio</h2>
+          <p id="reelUpdatedRow" class="audio-updated-meta" hidden>
+            Updated <time id="reelUpdatedAt" datetime=""></time>
+          </p>
         </div>
         <div class="cr-toolbar">
           <button id="reelPlayBtn" type="button" class="cr-play-btn">▶ Play 60s Visual Reel</button>
@@ -203,11 +209,16 @@
           <button type="button" class="el-btn fm-filter-btn" data-filter="open" aria-pressed="false">Open Weights</button>
         </div>
       </div>
-      <details class="el-card" style="padding: 12px 14px; margin-bottom: 14px">
-        <summary style="cursor: pointer; font-weight: 700; color: #78f6d5">Read today's Frontier Models audio script</summary>
-        <audio id="frontierLoopAudio" controls hidden preload="none" style="width: 100%; margin-top: 10px" aria-label="Frontier Models daily audio roundup"></audio>
-        <p id="frontierTranscriptText" style="margin: 10px 0 0; font-size: .92rem; line-height: 1.5; color: #cbd5e1">Loading today's Frontier Models roundup script…</p>
-      </details>
+      <div class="el-card" style="padding: 12px 14px; margin-bottom: 14px">
+        <p id="frontierAudioUpdatedRow" class="audio-updated-meta" style="margin-top: 0" hidden>
+          Frontier Models audio · Updated <time id="frontierAudioUpdatedAt" datetime=""></time>
+        </p>
+        <audio id="frontierLoopAudio" controls hidden preload="none" style="width: 100%; margin: 4px 0 8px" aria-label="Frontier Models daily audio roundup"></audio>
+        <details>
+          <summary style="cursor: pointer; font-weight: 700; color: #78f6d5; padding-block: 4px">Read today's Frontier Models audio script</summary>
+          <p id="frontierTranscriptText" style="margin: 8px 0 0; font-size: .92rem; line-height: 1.5; color: #cbd5e1">Loading today's Frontier Models roundup script…</p>
+        </details>
+      </div>
       <div id="frontierGrid" class="el-fm-grid" aria-live="polite">
         <p class="el-fm-loading">Loading today's frontier model updates…</p>
       </div>

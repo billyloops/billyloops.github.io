@@ -2,7 +2,7 @@
  * Billy Loops — Interactive 60s AI Cinema Reel & Social Video/Poster Exporter
  *
  * Renders the 5-chapter `assets/multimedia_digest.json` edition on a crisp 16:9 or 9:16
- * HTML5 Canvas synchronized to Billy & Lumi's audio briefing (or a silent 60s chapter clock),
+ * HTML5 Canvas synchronized to Billy & Kaia's audio briefing (or a silent 60s chapter clock),
  * reactive to the global 3-Mode Hype Tuner and 3-Tier Depth Dial, with 1-click PNG & WebM export.
  */
 import { getActiveDepth, getActiveNewsMode } from './depth-dial.js';
@@ -81,8 +81,8 @@ export function drawCinemaFrame(ctx, w, h, {
   const chapters = Array.isArray(digest.chapters) ? digest.chapters : [];
   const ch = chapters[chapterIdx] || chapters[0] || {};
   const accent = ACCENT_HEX[ch.accent] || '#22d3ee';
-  const isLumi = ch.speaker === 'Lumi';
-  const hostCol = isLumi ? '#c084fc' : '#22d3ee';
+  const isKaia = ch.speaker === 'Kaia' || ch.speaker === 'Lumi';
+  const hostCol = isKaia ? '#fb7185' : '#22d3ee';
 
   // 1. Studio Neon Twilight Backdrop
   const bg = ctx.createLinearGradient(0, 0, w, h);
@@ -135,7 +135,7 @@ export function drawCinemaFrame(ctx, w, h, {
 
   ctx.fillStyle = hostCol;
   ctx.font = '800 13px Inter, system-ui, sans-serif';
-  ctx.fillText(isLumi ? 'LUMI · CO-HOST' : 'BILLY · HOST', pillX + 16, pillY + 24);
+  ctx.fillText(isKaia ? 'KAIA · CO-HOST' : 'BILLY · HOST', pillX + 16, pillY + 24);
 
   const barBaseX = pillX + 132;
   for (let b = 0; b < 12; b++) {
@@ -305,6 +305,30 @@ export async function initCinemaReel() {
   if (!digest || !Array.isArray(digest.chapters) || !digest.chapters.length) return null;
 
   section.hidden = false;
+  const reelUpdatedRow = document.getElementById('reelUpdatedRow');
+  const reelUpdatedAt = document.getElementById('reelUpdatedAt');
+  if (reelUpdatedRow && reelUpdatedAt && digest.updated_at) {
+    const dt = new Date(digest.updated_at);
+    let label = String(digest.updated_at);
+    if (!Number.isNaN(dt.getTime())) {
+      try {
+        label = new Intl.DateTimeFormat(undefined, {
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric',
+          hour: 'numeric',
+          minute: '2-digit',
+          timeZoneName: 'short',
+        }).format(dt);
+      } catch {
+        label = String(digest.updated_at).replace('T', ' ').replace(/Z$/, ' UTC');
+      }
+    }
+    reelUpdatedAt.setAttribute('datetime', String(digest.updated_at));
+    reelUpdatedAt.title = String(digest.updated_at);
+    reelUpdatedAt.textContent = label;
+    reelUpdatedRow.hidden = false;
+  }
   const ctx = canvas.getContext('2d');
   const audioEl = document.getElementById('audio');
   const playBtn = document.getElementById('reelPlayBtn');

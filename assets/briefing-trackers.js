@@ -19,6 +19,32 @@ function formatShortDate(isoDate) {
   return months[mIdx] ? `${months[mIdx]} ${day}` : isoDate;
 }
 
+function formatAudioDateTime(isoStamp, fallbackDate) {
+  const raw = typeof isoStamp === 'string' && isoStamp.trim() ? isoStamp.trim() : '';
+  if (raw) {
+    const dt = new Date(raw);
+    if (!Number.isNaN(dt.getTime())) {
+      try {
+        return {
+          datetime: raw,
+          label: new Intl.DateTimeFormat(undefined, {
+            month: 'short',
+            day: 'numeric',
+            year: 'numeric',
+            hour: 'numeric',
+            minute: '2-digit',
+            timeZoneName: 'short',
+          }).format(dt),
+        };
+      } catch {
+        return { datetime: raw, label: raw.replace('T', ' ').replace(/Z$/, ' UTC') };
+      }
+    }
+  }
+  const fb = typeof fallbackDate === 'string' && fallbackDate.trim() ? fallbackDate.trim() : '';
+  return fb ? { datetime: fb, label: formatShortDate(fb) } : null;
+}
+
 function el(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -33,6 +59,8 @@ function initBriefingFrontierModels() {
   const updatedBadge = document.getElementById('frontierUpdatedBadge');
   const transcriptText = document.getElementById('frontierTranscriptText');
   const audioEl = document.getElementById('frontierLoopAudio');
+  const audioUpdatedRow = document.getElementById('frontierAudioUpdatedRow');
+  const audioUpdatedAt = document.getElementById('frontierAudioUpdatedAt');
   const filterBtns = [...document.querySelectorAll('.fm-filter-btn')];
 
   let models = [];
@@ -135,8 +163,19 @@ function initBriefingFrontierModels() {
         transcriptText.textContent = data.audio_script;
       }
       if (audioEl && data.audio_url) {
-        audioEl.src = data.audio_url;
+        const prefix = String(data.audio_url).startsWith('https://') || String(data.audio_url).startsWith('/') ? '' : '/';
+        const ver = data.audio_updated_at || data.updated_at || data.edition_date || '';
+        audioEl.src = prefix + data.audio_url + (ver ? `?v=${encodeURIComponent(ver)}` : '');
         audioEl.hidden = false;
+      }
+      if (audioUpdatedRow && audioUpdatedAt) {
+        const formatted = formatAudioDateTime(data.audio_updated_at || data.updated_at, data.edition_date);
+        if (formatted) {
+          audioUpdatedAt.setAttribute('datetime', formatted.datetime);
+          audioUpdatedAt.title = formatted.datetime;
+          audioUpdatedAt.textContent = formatted.label;
+          audioUpdatedRow.hidden = false;
+        }
       }
       render();
     })

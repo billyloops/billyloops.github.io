@@ -19,6 +19,9 @@ body.learn {
 .learn .panel p { color:#c7d7e8; margin: 8px 0 16px; }
 .learn .tag { color:#72f2cd; font-size:.8rem; letter-spacing:.075em; text-transform:uppercase; font-weight:700; }
 .learn audio { width:100%; margin-block:10px; }
+.learn .audio-updated-meta { margin: 4px 0 6px; font-size: .82rem; line-height: 1.35; color: #9eb5d3; }
+.learn .audio-updated-meta time { color: #d8ecff; font-weight: 600; }
+.learn #script { white-space: pre-line; }
 .learn summary { cursor:pointer; padding-block:10px; font-weight:600; }
 .learn #practiceFilters:not([hidden]) { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr)); gap:12px; }
 .learn #practiceFilters label { color:#c3d5e6; font-size:.9rem; font-weight:600; min-width:0; }

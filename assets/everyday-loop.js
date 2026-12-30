@@ -728,6 +728,48 @@ export function initEverydayLoop({ stats, motionAllowed, toggleSfx, sfxOn, ping,
   const eqBars = by('eqBars');
   const toggleTranscriptBtn = by('toggleTranscriptBtn');
   const audioTranscript = by('audioTranscript');
+  const audioUpdatedRow = by('audioUpdatedRow');
+  const audioUpdatedAt = by('audioUpdatedAt');
+
+  function formatAudioUpdatedAt(isoStamp, fallbackDate) {
+    const raw = typeof isoStamp === 'string' && isoStamp.trim() ? isoStamp.trim() : '';
+    if (raw) {
+      const dt = new Date(raw);
+      if (!Number.isNaN(dt.getTime())) {
+        try {
+          return {
+            datetime: raw,
+            label: new Intl.DateTimeFormat(undefined, {
+              month: 'short',
+              day: 'numeric',
+              year: 'numeric',
+              hour: 'numeric',
+              minute: '2-digit',
+              timeZoneName: 'short',
+            }).format(dt),
+          };
+        } catch {
+          return { datetime: raw, label: raw.replace('T', ' ').replace(/Z$/, ' UTC') };
+        }
+      }
+    }
+    const fb = typeof fallbackDate === 'string' && fallbackDate.trim() ? fallbackDate.trim() : '';
+    if (fb) return { datetime: fb, label: formatShortDate(fb) };
+    return null;
+  }
+
+  function applyAudioUpdatedStamp(rowEl, timeEl, isoStamp, fallbackDate) {
+    if (!rowEl || !timeEl) return;
+    const formatted = formatAudioUpdatedAt(isoStamp, fallbackDate);
+    if (!formatted) {
+      rowEl.hidden = true;
+      return;
+    }
+    timeEl.setAttribute('datetime', formatted.datetime);
+    timeEl.title = formatted.datetime;
+    timeEl.textContent = formatted.label;
+    rowEl.hidden = false;
+  }
 
   const audioSessionOwner = {};
   const speeds = [1, 1.25, 1.5];
@@ -1300,14 +1342,31 @@ export function initEverydayLoop({ stats, motionAllowed, toggleSfx, sfxOn, ping,
 
       if (typeof data.audio_script_90s === 'string' && data.audio_script_90s.trim()) {
         briefingScript = data.audio_script_90s.trim();
-        if (audioTranscript) {
+      }
+      if (audioTranscript) {
+        const turns = Array.isArray(data.dialogue_turns)
+          ? data.dialogue_turns.filter((t) => t && t.speaker && t.text)
+          : [];
+        if (turns.length >= 2) {
+          audioTranscript.innerHTML = turns
+            .map((t) => {
+              const col = t.speaker === 'Billy' ? '#67e8f9' : '#fb7185';
+              return `<p><strong style="color:${col}">${escapeHtml(t.speaker)}:</strong> ${escapeHtml(t.text)}</p>`;
+            })
+            .join('');
+        } else if (briefingScript) {
           audioTranscript.innerHTML = `<p><strong style="color:#67e8f9">Daily transcript</strong> ${escapeHtml(briefingScript)}</p>`;
         }
       }
 
       // The previous MP3 may still be on disk if synthesis for this edition failed.
-      if (data.audio_url && data.audio_updated_at) setAudioSource(data.audio_url, data.audio_updated_at);
-      else mp3Failed = true;
+      if (data.audio_url && data.audio_updated_at) {
+        setAudioSource(data.audio_url, data.audio_updated_at);
+        applyAudioUpdatedStamp(audioUpdatedRow, audioUpdatedAt, data.audio_updated_at, data.date);
+      } else {
+        mp3Failed = true;
+        applyAudioUpdatedStamp(audioUpdatedRow, audioUpdatedAt, data.audio_updated_at, data.date);
+      }
 
       if (Array.isArray(data.jargon_terms) && data.jargon_terms.length) {
         jargonMap = new Map();
@@ -1667,6 +1726,8 @@ export function initEverydayLoop({ stats, motionAllowed, toggleSfx, sfxOn, ping,
   const frontierEqBars = by('frontierEqBars');
   const toggleFrontierTranscriptBtn = by('toggleFrontierTranscriptBtn');
   const frontierAudioTranscript = by('frontierAudioTranscript');
+  const frontierAudioUpdatedRow = by('frontierAudioUpdatedRow');
+  const frontierAudioUpdatedAt = by('frontierAudioUpdatedAt');
 
   let fmSpeedIdx = 0;
   let fmUsingFallbackTts = false;
@@ -1970,6 +2031,12 @@ export function initEverydayLoop({ stats, motionAllowed, toggleSfx, sfxOn, ping,
       } else {
         setFmAudioSource('assets/frontier_models.mp3', data?.edition_date);
       }
+      applyAudioUpdatedStamp(
+        frontierAudioUpdatedRow,
+        frontierAudioUpdatedAt,
+        data?.audio_updated_at || data?.updated_at,
+        data?.edition_date
+      );
       renderFrontierModels();
     } catch {}
   }
