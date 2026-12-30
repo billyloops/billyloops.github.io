@@ -78,7 +78,7 @@ export const PASSPORT_BADGES = [
     name: 'Frontier RSI Analyst',
     category: 'Telemetry',
     source: '5-Dial RSI & Singularity Deck',
-    url: '/#rsi-telemetry',
+    url: '/briefing/#rsi-telemetry',
     howToEarn: 'Inspect the 5 empirical RSI capability & intelligence-deflation dials.',
   },
   {
@@ -358,7 +358,7 @@ export function getDailyWorkout(dateKey = todayLocalDateKey()) {
       kind: 'Signal Check',
       title: 'Scan the 5-Dial RSI & Singularity Deck',
       badgeId: 'rsi-tracker',
-      url: '/#rsi-telemetry',
+      url: '/briefing/#rsi-telemetry',
     },
   ];
 

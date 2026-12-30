@@ -398,7 +398,7 @@ export const SHOWCASE_ITEMS = [
     category: 'daily-news',
     icon: '📊',
     title: '3-Mode Hype Tuner & 5-Dial RSI Deck',
-    url: '/#rsi-telemetry',
+    url: '/briefing/#rsi-telemetry',
     badge: 'Singularity Radar',
     depths: ['curious', 'power', 'builder'],
     teaches: 'Compare Frontier Buzz vs. Zero-Hype reality across 5 empirical RSI capability & cost dials.',
