@@ -72,6 +72,7 @@
         <button id="tab-clone" type="button" role="tab" class="vl-tab" data-mode="clone" aria-selected="true" tabindex="0">🎙️ 3-Sec Clone Anatomy</button>
         <button id="tab-forensics" type="button" role="tab" class="vl-tab" data-mode="forensics" aria-selected="false" tabindex="-1">🔍 Real vs. AI Forensics</button>
         <button id="tab-safeword" type="button" role="tab" class="vl-tab" data-mode="safeword" aria-selected="false" tabindex="-1">🛡️ Family Safe-Word Card</button>
+        <button id="tab-timing" type="button" role="tab" class="vl-tab" data-mode="timing" aria-selected="false" tabindex="-1">⏱️ Speed vs. Accuracy</button>
       </div>
     </section>
 
@@ -259,6 +260,81 @@
             </p>
             <strong style="font-size: 0.8rem; color: #fda4af;">🚨 Instant Hang-Up Red Flags:</strong>
             <ul id="previewRedFlags" class="vl-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 4: BLIND VOICE TIMING REPLAY (SPEED VS. ACCURACY · ITEM 15) -->
+    <section id="panel-timing" class="vl-panel" role="tabpanel" aria-labelledby="tab-timing" hidden="until-found">
+      <div class="vl-panel-grid">
+        <div class="vl-col">
+          <div class="vl-card">
+            <div class="vl-card-head">
+              <h2>Blind Voice Timing Replay (Names Hidden)</h2>
+              <span id="timingRevealBadge" class="vl-badge">🙈 Blind Test</span>
+            </div>
+
+            <p id="timingTaskPrompt" class="vl-quote"></p>
+
+            <div class="vl-timing-chart" role="img" aria-label="Still bar chart comparing System A (320 milliseconds to first audio, 2 of 3 rules kept) against System B (820 milliseconds to first audio, 3 of 3 rules kept) on separate axes.">
+              <div class="vl-timing-axis-label">Axis 1 · Published Speed (Time-to-First-Audio — shorter is faster to start)</div>
+              <div class="vl-trow">
+                <span class="vl-tlabel" id="timingLabelA">System A</span>
+                <div class="vl-ttrack"><div id="timingBarA" class="vl-tfill is-fast" style="width: 39%;"></div></div>
+                <strong class="vl-tval">320 ms</strong>
+              </div>
+              <div class="vl-trow">
+                <span class="vl-tlabel" id="timingLabelB">System B</span>
+                <div class="vl-ttrack"><div id="timingBarB" class="vl-tfill is-steady" style="width: 100%;"></div></div>
+                <strong class="vl-tval">820 ms</strong>
+              </div>
+
+              <div class="vl-timing-axis-label" style="margin-top: 12px;">Axis 2 · Separate Task Completion (3-Constraint Order — higher avoids rework)</div>
+              <div class="vl-trow">
+                <span class="vl-tlabel">System A</span>
+                <div class="vl-ttrack"><div class="vl-tfill is-warn" style="width: 67%;"></div></div>
+                <strong class="vl-tval">2 / 3</strong>
+              </div>
+              <div class="vl-trow">
+                <span class="vl-tlabel">System B</span>
+                <div class="vl-ttrack"><div class="vl-tfill is-good" style="width: 100%;"></div></div>
+                <strong class="vl-tval">3 / 3</strong>
+              </div>
+            </div>
+
+            <div class="vl-btn-row" style="margin-top: 12px;">
+              <button id="replayTimingBtn" type="button" class="vl-btn primary">▶ Replay 0.32s vs 0.82s Timing</button>
+              <span id="timingReplayStatus" class="vl-timing-status" role="status">Offline visual + optional chime · Zero microphone</span>
+            </div>
+
+            <div id="timingTranscripts" class="vl-timing-replies"></div>
+          </div>
+        </div>
+
+        <div class="vl-col">
+          <div class="vl-card">
+            <div class="vl-card-head">
+              <h3>Vote Blind Before Revealing Architectures</h3>
+            </div>
+            <p style="margin: 0 0 10px; font-size: 0.84rem; color: #cbd5e1;">
+              First audio speed and correct task completion are two separate measurements. Which system actually finished the user’s job better?
+            </p>
+            <div class="vl-btn-row">
+              <button id="voteTimingA" type="button" class="vl-btn" data-timing-vote="A">Pick System A (0.32s start · 2/3 rules)</button>
+              <button id="voteTimingB" type="button" class="vl-btn primary" data-timing-vote="B">Pick System B (0.82s start · 3/3 rules)</button>
+            </div>
+
+            <div id="timingRevealBox" class="vl-verdict-box" aria-live="polite" hidden></div>
+
+            <div class="vl-timing-meta">
+              <h3>Method, Settings, Dates &amp; Original Links</h3>
+              <p id="timingDateNote"></p>
+              <p id="timingSettingsNote"></p>
+              <p id="timingMethodFlag"></p>
+              <ul id="timingSourcesList" class="vl-list"></ul>
+              <ul id="timingPriorLog" class="vl-list"></ul>
+            </div>
           </div>
         </div>
       </div>

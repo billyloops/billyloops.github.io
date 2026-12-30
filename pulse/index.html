@@ -81,6 +81,18 @@
 
     <!-- Stream 2: Searchable & Smart-Filtered 24h Pulse Archive -->
     <section aria-labelledby="pulseFeedHeading">
+      <div id="pulseVisitBar" class="visit-bar" hidden>
+        <div class="visit-bar-copy">
+          <span id="pulseVisitPill" class="visit-pill is-seen">Local Visit Diff</span>
+          <span id="pulseVisitMsg" role="status">Checking what changed since your last visit…</span>
+        </div>
+        <div class="visit-bar-actions">
+          <button type="button" id="pulseNewOnlyBtn" class="ph-btn" aria-pressed="false" hidden>Show New &amp; Revised Only</button>
+          <button type="button" id="pulseCaughtUpBtn" class="ph-btn">Mark Caught Up</button>
+          <button type="button" id="pulseResetVisitBtn" class="ph-btn">Reset History</button>
+        </div>
+      </div>
+
       <h2 id="pulseFeedHeading" style="margin:0 0 0.35rem;font-size:1.38rem">Searchable 24h Pulse Archive</h2>
       <p id="pulseEditionTheme" style="margin:0 0 0.9rem;color:#94a3b8;font-size:0.92rem">Scanning verified engineering &amp; research sources…</p>
 

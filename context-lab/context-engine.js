@@ -8,6 +8,75 @@
 
 export const CONTEXT_TIERS_K = [4, 32, 128, 512, 1000, 2000];
 
+export const GATE7_CASE = Object.freeze({
+  id: 'gate7',
+  windowK: 512,
+  clutterPct: 45,
+  factText: 'Flight update: Departure moved to Gate 7.',
+  question: 'A 512K-token chat (45% clutter) mentions "Gate 7" once. Where is the AI most likely to lose it?',
+  choices: [
+    {
+      id: 'top',
+      label: 'At the very top (0% depth)',
+      correct: false,
+      feedback: 'Close — the opening edge actually stays high-attention (83% simulated recall at 512K / 45% clutter). Try burying "Gate 7" in the middle to see the real drop.',
+    },
+    {
+      id: 'middle',
+      label: 'Buried in the middle (50% depth)',
+      correct: true,
+      feedback: 'Spot on! At 512K tokens and 45% clutter, burying "Gate 7" at 50% drops simulated recall to 51%. Now keep length and clutter fixed: move it to the front (83%) or test pinning separately (89%).',
+    },
+    {
+      id: 'end',
+      label: 'At the very end (100% depth)',
+      correct: false,
+      feedback: 'The newest messages at the bottom stay fresh in attention (83% simulated recall). The danger zone is the 50% middle valley (51% recall).',
+    },
+  ],
+  formulaNote: 'Deterministic classroom model: starts at 99%, subtracts a U-shaped middle-valley penalty peaking at 50% depth plus a distractor clutter penalty scaled by log2(contextK / 4). Pinning at start + end bypasses the middle valley and trims clutter drag by 65%.',
+  limitsNote: 'Simulation vs. measurement: this chart illustrates the published Lost-in-the-Middle pattern with fixed math so you can isolate one variable at a time; live model scores vary by architecture, prompt wording, and training.',
+});
+
+export function getGate7Baseline() {
+  const middle = evaluateNeedleRecall({
+    contextTokensK: GATE7_CASE.windowK,
+    needleDepthPct: 50,
+    distractorPct: GATE7_CASE.clutterPct,
+    pinEdges: false,
+  });
+  const front = evaluateNeedleRecall({
+    contextTokensK: GATE7_CASE.windowK,
+    needleDepthPct: 0,
+    distractorPct: GATE7_CASE.clutterPct,
+    pinEdges: false,
+  });
+  const pinned = evaluateNeedleRecall({
+    contextTokensK: GATE7_CASE.windowK,
+    needleDepthPct: 50,
+    distractorPct: GATE7_CASE.clutterPct,
+    pinEdges: true,
+  });
+  return {
+    middle,
+    front,
+    pinned,
+    moveGainPct: front.recallPct - middle.recallPct,
+    pinGainPct: pinned.recallPct - middle.recallPct,
+  };
+}
+
+export function evaluateGate7Prediction(choiceId) {
+  const choice = GATE7_CASE.choices.find((c) => c.id === choiceId);
+  if (!choice) return null;
+  return {
+    choiceId: choice.id,
+    correct: choice.correct,
+    feedback: choice.feedback,
+    baseline: getGate7Baseline(),
+  };
+}
+
 /**
  * Map a token count (in K) to its continuous column index [0 .. CONTEXT_TIERS_K.length - 1]
  * using piecewise log2 interpolation so every discrete tier lands on the exact center of its labeled column.
