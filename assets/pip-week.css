@@ -1,0 +1,23 @@
+.pip-week[hidden] { display: none !important; }
+a.pip-week {
+  display: grid; grid-template-columns: minmax(170px, 26%) 1fr auto;
+  align-items: center; gap: clamp(14px, 2.4vw, 34px); padding: 14px 3% 14px 14px;
+  background: linear-gradient(115deg, #103f51, #101e39 80%); color: #fff;
+  border: 1px solid #43c4ba; border-radius: 24px; text-decoration: none;
+}
+.df-games a.pip-week { margin: 20px auto; }
+.pip-week img { width: 100%; height: auto; border-radius: 15px; }
+.pip-week small { color: #74ffdf; font-weight: 850; text-transform: uppercase; letter-spacing: .1em; font-size: .78rem; }
+.pip-week strong { display: block; font-size: clamp(1.4rem, 3vw, 2.25rem); line-height: 1.1; letter-spacing: -.035em; margin: 6px 0 9px; color: #fff3d1; }
+.pip-week span span { color: #e1edff; font-size: 1rem; line-height: 1.45; }
+.pip-week b { display: block; background: #ffd356; color: #132343; padding: 14px 21px; border-radius: 30px; text-align: center; }
+a.pip-week:hover b, a.pip-week:focus-visible b { background: #fff5b7; }
+a.pip-week:focus-visible { outline: 4px solid #ffbb37; outline-offset: 3px; }
+@media (max-width: 680px) {
+  a.pip-week { grid-template-columns: 39% 1fr; padding: 12px; gap: 12px; border-radius: 18px; }
+  .pip-week small { font-size: .68rem; letter-spacing: .045em; }
+  .pip-week strong { font-size: 1.32rem; margin-bottom: 0; }
+  .pip-week span span { display: none; }
+  .pip-week b { grid-column: 1/-1; padding: 11px; }
+}
+a.pip-week { scroll-margin-block: 84px; }

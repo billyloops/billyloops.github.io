@@ -1,4 +1,4 @@
-import { catalog } from './search-catalog.js?v=mission36';
+import { catalog } from './search-catalog.js?v=pip10';
 
 // Only loaded when someone opens search. Neither queries nor matches leave this page.
 const aliases = new Map([

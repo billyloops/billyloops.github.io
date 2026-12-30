@@ -57,6 +57,7 @@ GAME_TERMS = {
     "/games/diffusion-forge/": "image generation art denoising",
     "/games/world-pulse/": "world model rollouts object permanence",
     "/games/attention-galaxy/": "transformer space attention self attention qkv rope",
+    "/games/pip-makes-a-friend/": "pip byte billy workshop 3d robot teaching path planning",
     "/games/robo-kitchen/": "robotics cooking robot arm vla mug cup pick up",
     "/labs/how-llms-think/": "beginner what ai does work next word temperature language model basics",
 }

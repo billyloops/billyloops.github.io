@@ -1,5 +1,12 @@
 // Editorial descriptions and search aliases by destination.
 export const picks = {
+  "/games/pip-makes-a-friend/": [
+    "Pip Makes a Friend",
+    "3D",
+    "Teach Byte a safe route and build a bridge together in five robot puzzles.",
+    "/games/pip-makes-a-friend/cover.jpg",
+    "billy workshop robot pip byte kip trail teach path planning"
+  ],
   "/play-the-news/": [
     "Play the News",
     "Check",
