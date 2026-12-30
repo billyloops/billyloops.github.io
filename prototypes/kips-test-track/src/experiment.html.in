@@ -1,0 +1,20 @@
+<section id="expLab" hidden aria-label="Pip’s First Experiment">
+<div class="expDesk">
+<header><button id="expHome">‹ Workshop</button><div><button id="expBrain" aria-pressed="true">Brain View</button> <button id="expFree">Free play</button> <button id="expHelp" aria-label="Field guide">?</button></div></header>
+<div class="expTitle"><h1>Pip’s First <em>Experiment</em></h1><span id="expKit"></span></div>
+<nav id="expList" aria-label="Investigations"></nav>
+<div class="expGrid">
+<div class="expLeft">
+<div class="expBand"><strong id="expGoal"></strong><span id="expCount"></span></div>
+<div id="expTable"><canvas id="expModel"></canvas><canvas id="expInk" width="1600" height="896" tabindex="0" aria-label="Bank table. Drag the gem or bumper in free play. Tap a rail to aim. Use left and right arrows for angle, up and down for rail and Space to launch."></canvas></div>
+<div id="expLegend"><span>● Prediction</span><span>● Hit</span><span>● Miss</span><span>● Your aim</span></div>
+<div id="expMemory"></div>
+</div>
+<aside><div class="expFace"><div class="expMask">●　●</div><canvas id="expPip"></canvas><b id="expBubble">?</b></div>
+<div class="expText" aria-live="polite"><small id="expWho"></small><h2 id="expSay"></h2><p id="expNote"></p></div>
+<div id="expActions"></div></aside>
+</div>
+<footer><span id="expSaved"></span><button id="expReset">Restart case</button></footer>
+</div>
+<dialog id="expBook"><h2>How to run an experiment</h2><p><b>Predict.</b> The blue line is where Pip expects to go. A bumper can interrupt that path. Guess whether he’ll reach the gem using the marked rail.</p><p><b>Demonstrate.</b> Tap the top or bottom rail and slide sideways. Release a drag to fire. For a precise example, choose Show bank and Launch. Arrow keys adjust the shot, Space launches and Escape cancels.</p><p><b>Teach.</b> Pip keeps two shots. He copies the closest gem height or blends matching banks when a target sits between them. On ties he prefers B. Compare the dashed prediction with the solid result.</p><p><b>Build.</b> Spend each first discovery on a new tool. In Free play drag the gem or bumper, change rails, and retry without touching your lessons. If a combination blocks both routes, move the bumper.</p><button id="expClose">Back to the table</button></dialog>
+</section>

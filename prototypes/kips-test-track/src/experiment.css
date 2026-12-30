@@ -1,0 +1,588 @@
+#workshop #earlier :is(#solo, #trick, #question, #experiment, #invent, #adventure) {
+  position: relative;
+  left: auto;
+  bottom: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+  gap: 0.3cqw;
+  width: auto;
+  min-height: 3.12cqw;
+  padding: 0.28cqw 0.52cqw;
+  color: #ffefc9;
+  border: 0.13cqw solid #fbd080;
+  background: linear-gradient(#244776, #08183c);
+  box-shadow:
+    0 0.22cqw #643407,
+    inset 0 0.11cqw #5181ad;
+  font-size: 1.02cqw;
+  white-space: normal;
+  line-height: 1.06;
+}
+#earlier #adventure small, #earlier #adventure .soloSignal, #earlier #invent small, #earlier #invent .soloSignal, #earlier #experiment small, #earlier #experiment .soloSignal, #earlier #question small,
+#earlier #question .soloSignal,
+#earlier #trick .missionStar,
+#earlier #solo .soloSignal,
+#workshop.parading #friend {
+  display: none;
+}
+#workshop #friend {
+  font-size: 1.72cqw;
+}
+#friend small {
+  font-size: 0.52em;
+}
+#workshop.parading #earlier {
+  display: none;
+}
+#expLab header {
+  position: static;
+  height: auto;
+  width: auto;
+  padding: 0;
+  pointer-events: auto;
+}
+#expLab[hidden],
+#expLab [hidden] {
+  display: none !important;
+}
+#expLab {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  isolation: isolate;
+  background: #051127;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: #ffeecb;
+  display: grid;
+  place-items: center;
+  letter-spacing: -0.012em;
+  color-scheme: dark;
+}
+#expLab:before {
+  content: "";
+  position: fixed;
+  inset: -28px;
+  background:
+    linear-gradient(120deg, #02102af0, #112144dd 60%, #321923e3),
+    var(--art) center/cover;
+  filter: blur(20px);
+  z-index: -1;
+}
+.expDesk {
+  width: min(94vw, 1390px, max(930px, 130dvh));
+  margin: auto;
+  padding: clamp(12px, 2.2vh, 32px) 0;
+  container-type: inline-size;
+}
+#expLab
+  :is(
+    header,
+    footer,
+    .expTitle,
+    nav,
+    .expBand,
+    #expMemory,
+    #expLegend,
+    #expActions,
+    header div
+  ) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8em;
+}
+#expLab button {
+  min-height: 42px;
+  font-size: clamp(14px, 1.22cqw, 19px);
+  border-radius: 30px;
+  border: 1px solid #537398;
+  background: linear-gradient(#203d63, #0b213f);
+  padding: 0.45em 1.05em;
+  color: #fbeac7;
+  line-height: 1.14;
+}
+#expLab button[aria-pressed="true"],
+#expLab .on {
+  border-color: #70ffeb;
+  color: #82fff0;
+  background: linear-gradient(#164759, #082c44);
+}
+#expLab button:disabled {
+  opacity: 0.53;
+  cursor: default;
+}
+#expLab #expHome,
+#expLab .quiet,
+#expLab #expReset {
+  background: none;
+  border: none;
+  padding-inline: 0.25em;
+}
+#expLab #expHelp {
+  width: 43px;
+  padding: 0;
+}
+#expLab h1,
+#expLab h2,
+#expLab p {
+  margin: 0;
+}
+#expLab h1 {
+  font-size: clamp(33px, 4.6cqw, 66px);
+  letter-spacing: -0.044em;
+  line-height: 1.16;
+  text-shadow: 0 0.06em #853808;
+}
+#expLab em {
+  font-style: normal;
+  color: #ffcd69;
+}
+#expLab .expTitle {
+  margin: 1.15cqw 0 1.5cqw;
+}
+#expKit {
+  font-size: clamp(14px, 1.3cqw, 23px);
+  color: #ffdb89;
+}
+#expLab nav {
+  margin: 0 0 1cqw;
+  gap: 1cqw;
+}
+#expLab nav button {
+  flex: 1;
+  border-radius: 1.15cqw;
+  min-height: clamp(48px, 4.1cqw, 67px);
+  font-size: clamp(14px, 1.48cqw, 22px);
+}
+.expGrid {
+  display: grid;
+  grid-template-columns: 2.13fr 1fr;
+  gap: 1.6cqw;
+}
+.expLeft {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.expBand {
+  font-size: clamp(14px, 1.39cqw, 23px);
+  padding: 0.56em 0.85em;
+  background: linear-gradient(95deg, #153b5e, #092139);
+  box-shadow: inset 0 0 0 1px #5d7a97;
+  border-radius: 1em;
+}
+#expCount {
+  color: #84eaff;
+}
+#expTable {
+  position: relative;
+  aspect-ratio: 1000/560;
+  margin: 0.76cqw 0 0.45cqw;
+  filter: drop-shadow(0 0.62cqw 0.1cqw #5a301c) drop-shadow(0 1.2cqw 1cqw #0006);
+}
+#expTable canvas,
+#expPip {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  border-radius: 2.8cqw;
+}
+#expInk:focus-visible {
+  outline: 3px solid #81fff3;
+}
+#expLab #expLegend {
+  margin: 0.45em 1em 0.6em;
+  font-size: clamp(13px, 1.14cqw, 19px);
+  color: #85caff;
+}
+#expLegend span:nth-child(2) {
+  color: #67ffb4;
+}
+#expLegend span:nth-child(3) {
+  color: #ff9966;
+}
+#expLegend span:nth-child(4) {
+  color: #ffdc7b;
+}
+#expMemory {
+  margin-top: 0.45cqw;
+  min-height: 4.7cqw;
+}
+#expMemory > div {
+  border-radius: 1.25cqw;
+  background: linear-gradient(165deg, #163456, #091d37);
+  border: 1px solid #597da3;
+  padding: 0.67em 0.8em;
+  display: flex;
+  gap: 0.65em;
+  align-items: center;
+  flex: 1;
+  font-size: clamp(14px, 1.42cqw, 21px);
+  line-height: 1.1;
+}
+#expMemory .used {
+  border-color: #77fff7;
+  box-shadow: inset 0 0 20px #1fdccb20;
+}
+#expMemory b {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(#cafefb, #34cacf);
+  width: 2.05em;
+  height: 2.05em;
+  color: #09203c;
+}
+#expMemory > div + div b {
+  background: linear-gradient(#ffeeab, #ffa429);
+}
+#expMemory strong {
+  margin-left: auto;
+  color: #7dfde7;
+  font-size: 0.72em;
+}
+#expMemory small {
+  display: block;
+  color: #bfd3e9;
+  font-weight: 500;
+  font-size: 0.8em;
+  margin-top: 0.18em;
+}
+#expMemory button {
+  flex: 1;
+  padding-inline: 0.2em;
+}
+#expLab aside {
+  display: flex;
+  flex-direction: column;
+  border-radius: 2.35cqw;
+  background: #ffebbe;
+  color: #0b2342;
+  border: 1px solid #f4ce90;
+  overflow: hidden;
+  box-shadow:
+    0 0.5cqw #502b17,
+    0 1cqw 3cqw #0006;
+}
+.expFace {
+  position: relative;
+  flex: 1;
+  min-height: 16cqw;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  overflow: hidden;
+}
+.expFace:before {
+  position: absolute;
+  content: "";
+  inset: -12px;
+  background: var(--art) center 26%/185%;
+  filter: blur(5px);
+  z-index: -1;
+}
+#expPip {
+  border-radius: 0;
+}
+.expMask {
+  font-size: 2cqw;
+  border: 1.3cqw solid #ffeeca;
+  border-radius: 50%;
+  padding: 1.4em;
+  background: #07162a;
+  color: #70fff4;
+  box-shadow: 0 0.6em #164686;
+}
+.expFace:has([data-ready]) .expMask {
+  visibility: hidden;
+}
+#expBubble {
+  position: absolute;
+  right: 8%;
+  top: 11%;
+  background: #ffedc5;
+  font-size: 2.5cqw;
+  border-radius: 50% 50% 50% 10%;
+  width: 1.65em;
+  text-align: center;
+  line-height: 1.65;
+  transform: rotate(8deg);
+  box-shadow: 0 0.11em #bd641a;
+}
+.expText {
+  padding: 1.55cqw;
+  min-height: 12.8cqw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.expText small {
+  font-size: clamp(12px, 1.02cqw, 17px);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #924316;
+}
+#expLab h2 {
+  font-size: clamp(22px, 2.12cqw, 32px);
+  line-height: 1.07;
+  margin: 0.32em 0;
+  letter-spacing: -0.027em;
+}
+#expLab p {
+  font:
+    500 clamp(16px, 1.37cqw, 21px)/1.32 Outfit,
+    sans-serif;
+}
+#expLab #expActions {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6cqw;
+  background: #091d3a;
+  padding: 1.2cqw;
+  min-height: 6cqw;
+}
+#expActions button {
+  flex: 1 1 40%;
+  padding: 0.53em 0.3em;
+  font-size: clamp(15px, 1.4cqw, 22px);
+  min-height: 4.15cqw;
+}
+#expActions button.quiet {
+  flex-basis: 100%;
+  padding: 0;
+  min-height: 32px;
+  color: #c0d6ec;
+  font-size: clamp(14px, 1.2cqw, 18px);
+}
+#expLab .gold {
+  background: linear-gradient(#fff6a2, #ffc348 57%, #ffac18);
+  color: #092143;
+  border: 2px solid #fff1c7;
+  box-shadow: 0 3px #a5480a;
+}
+#expActions .gold:first-child:last-child,
+#expActions #expTest,
+#expActions #expBuild {
+  flex-basis: 100%;
+}
+#expLab footer {
+  font-size: clamp(13px, 1.05cqw, 17px);
+  margin-top: 0.6em;
+  color: #bbd4ee;
+}
+#expLab #expReset {
+  font-size: inherit;
+  color: inherit;
+}
+#expSaved:first-letter {
+  color: #73ffdb;
+}
+#expBook {
+  border: 1px solid #ffe3a1;
+  border-radius: 24px;
+  background: #112945;
+  color: #ffedc3;
+  width: min(93vw, 550px);
+  padding: 24px;
+  max-height: 88dvh;
+}
+#expBook::backdrop {
+  background: #041429bf;
+  backdrop-filter: blur(7px);
+}
+#expBook p {
+  margin: 1em 0;
+  font-size: 17px;
+  color: #daeaff;
+}
+#expBook b {
+  color: #7bfff6;
+}
+@media (max-aspect-ratio: 1/1) {
+  #workshop #friend {
+    font-size: 4.88cqw;
+  }
+  #workshop #earlier :is(#solo, #trick, #question, #experiment, #invent, #adventure) {
+    min-height: 44px;
+    font-size: 3.46cqw;
+    padding: 0.5cqw 1.1cqw;
+    border-radius: 5cqw;
+  }
+}
+@media (max-width: 980px) {
+  #expLab button {
+    min-height: 38px;
+    padding-inline: 0.6em;
+  }
+  #expLab .expText {
+    padding: 1.3cqw;
+  }
+  #expLab h2 {
+    font-size: 2.28cqw;
+  }
+  #expLab p {
+    font-size: 1.9cqw;
+  }
+  #expLab nav button {
+    padding-inline: 0.35em;
+    font-size: 1.96cqw;
+  }
+  #expLab header div,
+  #expLab #expActions,
+  #expLab #expMemory {
+    gap: 0.4em;
+  }
+  #expActions button {
+    font-size: 1.9cqw;
+  }
+}
+@media (max-aspect-ratio: 1/1), (max-width: 660px) {
+  .expDesk {
+    width: min(95vw, 654px);
+    padding: 10px 0;
+  }
+  #expLab header button {
+    font-size: clamp(12px, 3.4cqw, 17px);
+    padding: 0.3em 0.65em;
+  }
+  #expLab #expHelp {
+    width: 36px;
+  }
+  #expLab h1 {
+    font-size: 6.9cqw;
+  }
+  #expLab .expTitle {
+    margin: 2.6cqw 0 3cqw;
+    gap: 0.15em;
+    flex-wrap: wrap;
+  }
+  #expKit {
+    font-size: 3.15cqw;
+  }
+  #expLab nav button {
+    font-size: clamp(12px, 3.38cqw, 18px);
+    padding: 0.38em;
+    min-height: 46px;
+    border-radius: 3cqw;
+  }
+  .expGrid {
+    grid-template-columns: 1fr;
+    gap: 2cqw;
+  }
+  .expBand {
+    font-size: clamp(12px, 3.55cqw, 19px);
+    padding: 0.48em 0.7em;
+    margin-top: 1cqw;
+  }
+  #expLab #expLegend {
+    font-size: clamp(11px, 3.1cqw, 17px);
+    margin-inline: 0.5em;
+    gap: 0.2em;
+  }
+  #expMemory > div {
+    border-radius: 3cqw;
+    font-size: 3.35cqw;
+    padding: 0.6em 0.45em;
+    gap: 0.44em;
+  }
+  #expMemory strong {
+    font-size: 0.62em;
+  }
+  #expMemory button {
+    font-size: 3.32cqw;
+  }
+  #expLab aside {
+    border-radius: 5cqw;
+    display: grid;
+    grid-template-columns: 33% 1fr;
+    grid-template-rows: auto auto;
+  }
+  .expFace {
+    min-height: 30cqw;
+  }
+  .expMask {
+    font-size: 2.9cqw;
+  }
+  #expBubble {
+    font-size: 5cqw;
+    top: 5%;
+    right: 6%;
+  }
+  #expLab .expText {
+    min-height: 31cqw;
+    padding: 2.6cqw;
+  }
+  #expLab h2 {
+    font-size: clamp(17px, 4.6cqw, 25px);
+  }
+  #expLab p {
+    font-size: clamp(13px, 3.7cqw, 20px);
+  }
+  .expText small {
+    font-size: clamp(10px, 2.72cqw, 14px);
+  }
+  #expLab #expActions {
+    grid-column: 1/-1;
+    padding: 2.2cqw;
+    gap: 1.5cqw;
+  }
+  #expActions button {
+    font-size: clamp(14px, 4cqw, 19px);
+    min-height: 43px;
+  }
+  #expActions button.quiet {
+    min-height: 29px;
+  }
+  #expLab footer {
+    margin-top: 0.22em;
+  }
+}
+@media (max-height: 530px) and (min-width: 661px) {
+  #expLab header {
+    position: absolute;
+    top: 0;
+    right: 0;
+  }
+  #expLab h1 {
+    font-size: 3.92cqw;
+  }
+  #expKit {
+    display: none;
+  }
+  .expDesk {
+    padding: 6px 0;
+    width: min(97vw, 165dvh);
+  }
+  #expLab button {
+    min-height: 31px;
+    font-size: 12px;
+  }
+  #expLab .expTitle {
+    min-height: 32px;
+    margin: 0 0 4px;
+  }
+  #expLab nav button {
+    min-height: 32px;
+    font-size: 12px;
+  }
+  #expLab p {
+    font-size: 13px;
+  }
+  #expLab h2 {
+    font-size: 16px;
+  }
+  #expLab #expLegend {
+    font-size: 11px;
+  }
+}
+#expTable #expInk {
+  pointer-events: auto;
+  touch-action: none;
+}

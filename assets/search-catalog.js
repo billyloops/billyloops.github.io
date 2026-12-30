@@ -70,6 +70,7 @@ export const catalog = [
   {"label":"World Pulse 3D","href":"/games/world-pulse/","kind":"Game","terms":"world model rollouts object permanence"},
   {"label":"MoE Switchboard 3D","href":"/games/moe-router/","kind":"Game","terms":"mixture of experts token routing"},
   {"label":"Attention Galaxy 3D","href":"/games/attention-galaxy/","kind":"Game","terms":"transformer space attention self attention qkv rope"},
+  {"label":"Pip Makes a Friend","href":"/games/pip-makes-a-friend/","kind":"Game","terms":"pip byte billy workshop 3d robot teaching path planning"},
   {"label":"Robo-Kitchen 3D","href":"/games/robo-kitchen/","kind":"Game","terms":"robotics cooking robot arm vla mug cup pick up"},
   {"label":"Blind Mountain","href":"/missions/blind-mountain/","kind":"Mission","terms":""},
   {"label":"Fool the Hand","href":"/missions/fool-the-hand/","kind":"Mission","terms":""},

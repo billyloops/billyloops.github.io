@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pip Makes a Friend · Billy Loops</title>
+<meta name="description" content="Guide Pip and Byte through five free 3D robot puzzles. Teach a route, build a bridge and bring both friends home.">
+<link rel="canonical" href="https://billyloops.com/games/pip-makes-a-friend/">
+<meta property="og:title" content="Pip Makes a Friend · Billy Loops">
+<meta property="og:url" content="https://billyloops.com/games/pip-makes-a-friend/">
+<meta property="og:description" content="Guide Pip and Byte through five free 3D robot puzzles. Teach a route, build a bridge and bring both friends home.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Pip Makes a Friend","description":"Guide Pip and Byte through five free 3D robot puzzles. Teach a route, build a bridge and bring both friends home.","url":"https://billyloops.com/games/pip-makes-a-friend/","isAccessibleForFree":true,"gamePlatform":"Web browser"}</script>
+<meta property="og:image" content="https://billyloops.com/games/pip-makes-a-friend/cover.jpg">
+<link rel="icon" href="/assets/loop-icon.svg">
+<style>#pip-start{position:fixed;inset:0;z-index:99999;background:#09233e;color:white;display:grid;place-content:center;text-align:center;font:700 18px system-ui}#pip-start img{width:min(80vw,420px);border-radius:22px}#pip-start a{color:#74ffdf}</style>
+<link rel="stylesheet" href="workshop.css"></head>
+<body><div id="pip-start" role="status"><img src="cover.jpg" alt="Pip and Byte"><p>Loading Pip Makes a Friend…</p><noscript>Enable JavaScript to play.</noscript><a href="/games/">All games</a></div>
+<main id="workshop" aria-label="Billy’s Workshop">
+ <div id="scene" class="facsimile">
+  <canvas id="world" width="1672" height="941" aria-hidden="true"></canvas>
+  <button id="billy" class="portraitSign" data-seat="dock" aria-label="Billy’s Workshop guide" style="--x:567;--y:23;--w:600;--h:93;--px:505;--py:9;--d:126"><i></i><span>Billy’s Workshop</span></button>
+  <button id="dock" data-seat="dock" aria-label="Pip’s dock and workshop progress. Use the left or right arrow to turn Pip."><span>Pip’s dock · Drag to turn</span></button>
+  <button id="trophy" data-seat="medal" aria-label="Replay Pip’s saved trick" hidden><span>Watch my trick!</span></button>
+  <div id="signalFallback" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div id="friendShelf" hidden><i></i><i></i><i></i><span>BYTE’S DOCK</span></div>
+  <div id="greeting" hidden role="status"></div>
+ </div>
+ <button id="friend" aria-label="Pip Makes a Friend"><i class="soloSignal" aria-hidden="true"><i></i><i></i><i></i></i><span><small id="duKicker">New · Explore with Pip</small>Pip Makes a Friend</span><b aria-hidden="true"></b></button>
+ <div id="earlier">
+ <button id="adventure" aria-label="Pip’s First Adventure"><i class="soloSignal" aria-hidden="true"><i></i><i></i><i></i></i><span><small id="yKicker">New · Explore with Pip</small>Pip’s First Adventure</span><b aria-hidden="true"></b></button>
+ <button id="invent" aria-label="Pip’s First Invention"><i class="soloSignal" aria-hidden="true"><i></i><i></i><i></i></i><span><small id="fKicker">New · Explore with Pip</small>Pip’s First Invention</span><b aria-hidden="true"></b></button>
+ <button id="experiment" aria-label="Pip’s First Experiment"><i class="soloSignal" aria-hidden="true"><i></i><i></i><i></i></i><span><small id="expKicker">New · Explore with Pip</small>Pip’s First Experiment</span><b aria-hidden="true"></b></button>
+ <button id="question" data-seat="question" aria-label="Pip’s First Question">
+  <i class="soloSignal" aria-hidden="true"><i></i><i></i><i></i></i>
+  <span><small id="questionKicker">New · Coach Pip</small>Pip’s First Question</span><b aria-hidden="true"></b>
+ </button>
+
+ <button id="solo" data-seat="solo" aria-label="Pip’s First Solo Run">
+  <i class="soloSignal" aria-hidden="true"><i></i><i></i><i></i></i>
+  <span><small id="soloKicker">Kip’s lights</small>Pip’s First Solo Run</span><b aria-hidden="true"></b>
+ </button>
+ <button id="trick" data-seat="trick" aria-label="Billy’s mission • Pip’s First Big Trick">
+  <i class="missionStar" aria-hidden="true"><svg viewBox="0 0 90 90"><defs>
+   <linearGradient id="foil" x2=".23" y2="1"><stop stop-color="#fffeb7"/><stop offset=".42" stop-color="#ffda3e"/><stop offset="1" stop-color="#ff8900"/></linearGradient>
+   <path id="shape" d="M40 10 Q45 1 50 10 L60 29 80 32 Q90 34 83 42 L68 56 71 76 Q72 86 63 81 L45 72 27 81 Q18 86 19 76 L22 56 7 42 Q0 34 10 32 L30 29Z"/>
+  </defs><use href="#shape" fill="#b55409" transform="translate(0,4)" stroke="#6e3004" stroke-width="3"/><use href="#shape" fill="url(#foil)" stroke="#fff29a" stroke-width="3"/>
+   <path fill="#fff9c0" d="M45 12L35 34 12 37 37 40Z"/><path fill="#ff9000" d="M44 46 L66 76 62 54 78 39Z" opacity=".68"/><path fill="#ffbe14" d="M44 46L24 76 45 65 66 76Z"/>
+  </svg></i>
+  <span><small id="questKicker">Billy’s mission</small>Pip’s First Big Trick</span>
+  <b aria-hidden="true"></b>
+ </button>
+ </div>
+ <nav id="stationSigns" aria-label="Choose a station">
+  <button id="kip" class="portraitSign" data-seat="kip" style="--x:143;--y:176;--w:368;--h:63;--px:77;--py:142;--d:131"><i></i><span>Kip’s Test Track<small>Launch Pip and collect gems</small></span></button>
+  <button id="vega" class="portraitSign" data-seat="vega" style="--x:1202;--y:178;--w:400;--h:62;--px:1142;--py:150;--d:124"><i></i><span>Vega’s Design Lab<small>Build a track and try it out</small></span></button>
+  <button id="lumi" class="portraitSign" data-seat="lumi" style="--x:142;--y:783;--w:387;--h:70;--px:65;--py:737;--d:151"><i></i><span>Lumi’s Puzzles<small>Get every gem in one shot</small></span></button>
+  <button id="kaia" class="portraitSign" data-seat="kaia" style="--x:1200;--y:784;--w:407;--h:70;--px:1127;--py:743;--d:143"><i></i><span>Kaia’s Test Bench<small>Predict what Pip will do</small></span></button>
+ </nav>
+ <button id="pocketDock" data-seat="dock" class="navy"><i class="visor"><i></i><i></i></i> Pip’s dock <b></b></button>
+ <section id="racePanel" aria-label="Kip’s victory lap" hidden>
+  <div id="raceCaption" role="status"><i class="soloSignal" aria-hidden="true"><i></i><i></i><i></i></i><span><small>Kip’s victory lap</small><b id="raceSay">Powering up!</b></span></div>
+  <div id="raceButtons"><button class="inkButton" id="raceHome">Workshop</button><button class="inkButton" id="raceAgain">Race again</button><button class="goldButton" id="raceNext">Next course</button></div>
+ </section>
+ <div id="toast" role="status" hidden></div>
+</main>
+<dialog id="dockPanel" aria-labelledby="dockTitle">
+ <div class="dockIntro">
+  <div class="pipBadge"><i class="visor"><i></i><i></i></i></div>
+  <div><small>Billy’s Workshop</small><h2 id="dockTitle">Pip’s dock</h2></div>
+  <button class="exitDock" aria-label="Close dock">×</button>
+ </div>
+ <p id="progressReport"></p>
+ <button id="dockQuestion" class="goldButton">Pip’s First Question</button>
+ <button id="dockQuestionReplay" class="inkButton" hidden>Replay my relay</button>
+ <button id="dockSolo" class="goldButton">Pip’s First Solo Run</button>
+ <button id="dockSoloReplay" class="inkButton" hidden>Replay solo run</button>
+ <button id="dockTrick" class="goldButton">Pip’s First Big Trick</button>
+ <div id="dockList"></div>
+ <button id="bonus" class="goldButton" disabled>Billy’s bonus</button>
+ <div class="dockFooter"><button id="mute"></button><span id="storage"></span></div>
+</dialog>
+<section id="studio" hidden aria-label="Workshop table">
+  <div id="tabletop" tabindex="0" role="application" aria-label="Practice table">
+   <canvas id="studioBack" width="1672" height="941"></canvas>
+   <canvas id="studio3d"></canvas>
+   <canvas id="studioFX" width="1672" height="941"></canvas>
+  </div>
+  <div class="workHeader">
+    <button class="home navy" id="backStudio">Workshop</button>
+    <div id="studioSign" class="navy"><i></i><span></span></div>
+    <button class="navy" id="tableOption"></button>
+  </div>
+  <div id="studioTip" class="cream" role="status"></div>
+  <div id="tools"></div>
+  <dialog id="studioDialog" aria-labelledby="studioTitle">
+    <small id="studioKicker"></small>
+    <h2 id="studioTitle"></h2>
+    <p id="studioText"></p>
+    <div id="studioActions"></div>
+  </dialog>
+</section>
+<section id="bench" hidden aria-label="Kaia’s Test Bench">
+  <div id="instrument">
+    <div class="benchTop">
+     <button id="backBench" class="home navy">Workshop</button>
+     <div id="benchTitle"><i></i>Kaia’s Test Bench</div>
+     <div id="round"></div>
+    </div>
+    <div id="labBody">
+      <div id="scopeShell"><canvas id="scope" width="1270" height="770" role="img" aria-label="Two remembered shots and a new gold target"></canvas></div>
+      <div id="probe">
+       <small id="caseName"></small>
+       <h2 id="caseQuestion" tabindex="-1"></h2>
+       <p id="inference" role="status"></p>
+       <div id="benchActions"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="mission" hidden aria-label="Pip’s First Big Trick">
+  <div id="missionDesk">
+    <div id="missionHead">
+      <button id="backTrick" class="home navy"><span>Workshop</span></button>
+      <div class="chapter-title" role="heading" aria-level="2">Pip’s First Big Trick</div>
+      <button id="trickNotes" class="navy">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 1v12"/></svg>
+        <span>Trick book</span>
+      </button>
+    </div>
+    <div id="brief">
+      <div id="billyPose" role="img" aria-label="Billy, your coach"><b>Billy</b></div>
+      <div id="bubble" role="status" aria-live="polite" aria-atomic="true">
+        <h2 id="speechTitle"></h2><p id="speech"></p>
+      </div>
+    </div>
+    <div id="beats" aria-label="Mission progress">
+      <span><i>1</i> First bank</span>
+      <span><i>2</i> Move the gem</span>
+      <span><i>3</i> Final test</span>
+    </div>
+    <div id="field">
+      <div id="trickBoard" tabindex="0" role="application" aria-label="Bank shot practice. Pull back anywhere and release, or tap to aim and press Launch. Use arrows to aim, then Space to launch.">
+        <canvas id="trickBack" width="1672" height="941"></canvas>
+        <canvas id="trickModels"></canvas>
+        <canvas id="trickFX" width="1672" height="941"></canvas>
+      </div>
+      <div id="tableReading" aria-hidden="true"></div>
+      <div id="quip" aria-hidden="true" hidden></div>
+      <div id="traceLabel" aria-hidden="true"></div>
+    </div>
+    <div id="provenance"><span id="sourceLabel"></span><div id="samplesUsed"></div></div>
+    <div id="missionControls">
+      <div id="trickAdjust" hidden>
+        <label for="trickRange"></label>
+        <input type="range" min="0" max="1000" id="trickRange">
+      </div>
+      <div id="trickActions"></div>
+    </div>
+  </div>
+  <dialog id="book" aria-labelledby="bookTitle">
+    <div class="dockIntro"><div><small>Billy’s Workshop</small><h2 id="bookTitle">Pip’s trick book</h2></div>
+      <button id="closeBook" aria-label="Close book">×</button></div>
+    <p id="bookText"></p>
+    <div id="bookRecords"></div>
+    <p id="bookNote"></p>
+    <div id="bookActions"></div>
+  </dialog>
+</section>
+
+<section id="soloGame" hidden aria-label="Pip’s First Solo Run">
+ <div id="soloShell">
+  <div id="soloHead">
+    <button class="home navy" id="leaveSolo"><span>Workshop</span></button>
+    <div><small id="soloStageName">Kip’s Test Track</small><div class="chapter-title" role="heading" aria-level="2">Pip’s First Solo Run</div></div>
+    <button class="navy" id="soloMenu" aria-haspopup="dialog"><svg viewBox="0 0 26 24" aria-hidden="true"><path d="M4 22V3m0 1c7-6 11 6 19 0v11c-8 6-12-6-19 0"/></svg>Courses</button>
+  </div>
+  <div id="soloLobby" hidden>
+    <div class="soloGuide">
+      <div class="soloCoach" id="soloBilly" role="img" aria-label="Billy"></div>
+      <div class="soloSpeech" role="status"><h2 id="soloInvite" tabindex="-1"></h2><p id="soloMessage"></p></div>
+      <div id="soloSummary"></div>
+    </div>
+    <div id="soloTiles" aria-label="Three lamp targets"></div>
+    <div id="soloShelf" aria-label="Pip’s two lessons"></div>
+    <div id="soloFoot"></div>
+  </div>
+  <div id="soloPlay" hidden>
+    <div id="soloSidebar">
+      <div class="soloGuide">
+        <div class="soloCoach" id="soloFace" role="img" aria-label="Billy"></div>
+        <div class="soloSpeech" role="status"><h2 id="soloInstruction"></h2><p id="soloTip"></p></div>
+      </div>
+      <div id="soloDetail"></div>
+    </div>
+    <div id="soloArena">
+      <div id="soloReadout"></div>
+      <div id="soloField">
+        <div id="soloBoard" tabindex="0" role="application" aria-label="Pull back to bank a shot">
+          <canvas id="soloBack" width="1672" height="941"></canvas>
+          <canvas id="soloModels"></canvas>
+          <canvas id="soloFX" width="1672" height="941"></canvas>
+        </div>
+        <div id="soloQuip" hidden></div>
+        <div id="soloMeasure" aria-hidden="true"></div>
+      </div>
+      <div id="soloScrub" hidden><label for="soloTime">Replay</label><input id="soloTime" type="range" min="0" max="1000" value="1000"></div>
+      <div id="soloActions"></div>
+    </div>
+  </div>
+  <span id="soloTemporary" hidden>Saving is off · This visit only</span>
+ </div>
+ <dialog id="soloCourses" aria-labelledby="soloCoursesLabel">
+  <div class="dockIntro"><div><small>Billy’s Workshop</small><h2 id="soloCoursesLabel">Solo courses</h2></div>
+    <button id="closeCourses" aria-label="Close courses">×</button>
+  </div>
+  <div id="soloList"></div>
+  <p id="soloCourseHint"></p>
+  <div id="soloOptions"></div>
+ </dialog>
+</section>
+
+<section id="relay" hidden aria-labelledby="relayTitle">
+<div class="relayDesk">
+ <div class="bar">
+  <button id="relayHome" class="brand" aria-label="Back to Billy’s Workshop">
+   <svg viewBox="0 0 92 48" aria-hidden="true"><path d="M46 24C37 12 32 7 23 7C1 7 1 41 23 41C32 41 37 36 46 24" stroke="#49e2ff" fill="none" stroke-width="11" stroke-linecap="round"/><path d="M46 24C55 12 60 7 69 7C91 7 91 41 69 41C60 41 55 36 46 24" stroke="#ff8068" fill="none" stroke-width="11" stroke-linecap="round"/></svg>
+   <b>Workshop</b>
+  </button>
+  <div class="nav">
+   <button id="relaySetup" class="quiet">Lessons</button>
+   <button id="relayMenu" class="outline">Relays</button>
+   <button id="relayHelp" class="outline" aria-label="How to play and sound settings">?</button>
+  </div>
+ </div>
+ <div class="lead">
+  <div><div class="chapter-title" role="heading" aria-level="2" id="relayTitle">Pip’s First <em>Question</em></div><p>Light three lamps with two lessons and <strong>one pit stop.</strong></p></div>
+  <nav aria-label="Relay order">
+   <button id="relayRace0" aria-pressed="true"><i>1</i>When to help</button>
+   <button id="relayRace1" aria-pressed="false"><i>2</i>What to keep</button>
+   <button id="relayEdit" hidden><i>3</i>Vega’s relay</button>
+   <button id="relayChange" hidden>Edit lamps</button>
+  </nav>
+ </div>
+ <section class="studio" aria-label="Pip’s coaching table">
+  <div class="track">
+    <div id="relayRoute" aria-label="Lamp order"></div>
+    <div id="relayField">
+     <div id="relayBoard" role="img" tabindex="-1" aria-label="Bank shot table">
+      <canvas id="relayBack" width="1672" height="941"></canvas>
+      <canvas id="relayModels"></canvas>
+      <canvas id="relayFX" width="1672" height="941"></canvas>
+      <svg id="relayDirection" viewBox="0 0 1672 941" aria-hidden="true"><path id="relayDots" stroke="#78fff3" fill="none" stroke-width="10" stroke-dasharray="1 29" stroke-linecap="round"/><path id="relayEnd" stroke="#cbfff2" fill="none" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" d="M-24 -17 0 0 -24 17"/></svg>
+      <span id="relayQuip" hidden></span>
+     </div>
+     <span id="relayBoardLabel"></span><span id="relayMeasure" hidden></span>
+     <div class="transport" hidden>
+       <button id="relayReplayButton" class="outline">Replay</button>
+       <input type="range" min="0" max="1000" id="relayTime" aria-label="Shot playback position">
+     </div>
+    </div>
+    <div class="memory" id="relayMemory" aria-label="Pip’s two lessons"></div>
+  </div>
+  <aside class="host" id="relayHost" aria-label="Pip">
+    <div id="relayPortrait" aria-hidden="true">
+      <div class="backdrop"></div><div class="stand"></div>
+      <div class="fallback"><div><i></i><i></i></div></div>
+      <canvas id="relayPip"></canvas><div class="question" id="relayMark">?</div>
+    </div>
+    <div id="relayStop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.3 2.2a6.3 6.3 0 0 0-7.2 8.1L2 16.5a3.65 3.65 0 0 0 5.2 5.1l6.2-6.2a6.45 6.45 0 0 0 8.45-7.7l-4.6 4.15-4.1-1.05-1.05-4.15 4.4-4.2Z"/><circle cx="5.5" cy="18.5" r="1.15" fill="#151d3a"/></svg><span id="relayRemaining"></span></div>
+    <div class="copy" aria-live="polite" aria-atomic="true"><div id="relaySpeaker"></div><h2 id="relayAsk" tabindex="-1"></h2><p id="relayReason"></p></div>
+    <div id="relayChoices"></div>
+  </aside>
+ </section>
+ <footer><span><i></i><span id="relaySaved">Saved on this device</span></span>
+   <button class="quiet" id="relayUndo" disabled>↶ Undo choice</button>
+   <button class="quiet" id="relayReset">Restart</button>
+ </footer>
+</div>
+<dialog id="relayCourses" aria-labelledby="relayPanelTitle">
+  <div class="sticky"><strong id="relayPanelTitle"></strong><button id="relayClose" class="outline" aria-label="Close panel">Close ×</button></div>
+  <article id="relayContent"></article>
+</dialog>
+</section>
+<section id="expLab" hidden aria-label="Pip’s First Experiment">
+<div class="expDesk">
+<header><button id="expHome">‹ Workshop</button><div><button id="expBrain" aria-pressed="true">Brain View</button> <button id="expFree">Free play</button> <button id="expHelp" aria-label="Field guide">?</button></div></header>
+<div class="expTitle"><div class="chapter-title" role="heading" aria-level="2">Pip’s First <em>Experiment</em></div><span id="expKit"></span></div>
+<nav id="expList" aria-label="Investigations"></nav>
+<div class="expGrid">
+<div class="expLeft">
+<div class="expBand"><strong id="expGoal"></strong><span id="expCount"></span></div>
+<div id="expTable"><canvas id="expModel"></canvas><canvas id="expInk" width="1600" height="896" tabindex="0" aria-label="Bank table. Drag the gem or bumper in free play. Tap a rail to aim. Use left and right arrows for angle, up and down for rail and Space to launch."></canvas></div>
+<div id="expLegend"><span>● Prediction</span><span>● Hit</span><span>● Miss</span><span>● Your aim</span></div>
+<div id="expMemory"></div>
+</div>
+<aside><div class="expFace"><div class="expMask">●　●</div><canvas id="expPip"></canvas><b id="expBubble">?</b></div>
+<div class="expText" aria-live="polite"><small id="expWho"></small><h2 id="expSay"></h2><p id="expNote"></p></div>
+<div id="expActions"></div></aside>
+</div>
+<footer><span id="expSaved"></span><button id="expReset">Restart case</button></footer>
+</div>
+<dialog id="expBook"><h2>How to run an experiment</h2><p><b>Predict.</b> The blue line is where Pip expects to go. A bumper can interrupt that path. Guess whether he’ll reach the gem using the marked rail.</p><p><b>Demonstrate.</b> Tap the top or bottom rail and slide sideways. Release a drag to fire. For a precise example, choose Show bank and Launch. Arrow keys adjust the shot, Space launches and Escape cancels.</p><p><b>Teach.</b> Pip keeps two shots. He copies the closest gem height or blends matching banks when a target sits between them. On ties he prefers B. Compare the dashed prediction with the solid result.</p><p><b>Build.</b> Spend each first discovery on a new tool. In Free play drag the gem or bumper, change rails, and retry without touching your lessons. If a combination blocks both routes, move the bumper.</p><button id="expClose">Back to the table</button></dialog>
+</section>
+<main id="fab" hidden aria-label="Pip’s First Invention">
+ <div class="fWrap">
+  <div class="fBar"><button id="fBack">‹ Workshop</button><span id="fStore"></span><button id="fBook">Blueprints</button><button id="fHelp" aria-label="How to play">?</button></div>
+  <div class="fTitle"><div><small>BILLY’S WORKSHOP &nbsp; / &nbsp; 08</small><div class="chapter-title" role="heading" aria-level="2">Pip’s First Invention</div></div><div id="fFunds"></div></div>
+  <div id="fJobs"></div>
+  <div class="fGrid">
+   <div class="fLeft">
+    <div id="fScene">
+     <div id="fModel" role="img" aria-label="Pip’s rover on the turntable. Drag to rotate."><canvas></canvas><canvas hidden></canvas></div>
+     <div id="fTag"></div><button id="fTurn" aria-label="Rotate rover">↻ Rotate</button>
+     <div id="fMeter" hidden><i></i><b></b></div>
+    </div>
+    <div id="fTalk" role="status"><div class="fFace"><i></i><i></i></div><div><small id="fWho">PIP</small><div id="fLine"></div></div></div>
+   </div>
+   <div class="fRight">
+    <div id="fBuild">
+     <label id="fGap" hidden>Garage · Extra gap <output>0 m</output><input aria-label="Extra gap in metres" type="range" min="0" max="2" step=".25" value="0"></label>
+     <div class="fRow">Parts tray <span id="fPower"></span></div>
+     <div id="fParts"></div>
+     <div class="fRow"><span id="fSlots"></span><button id="fAngle">Turn nozzle</button><button id="fClear">Clear</button></div>
+     <div id="fRack"></div>
+    </div>
+    <div id="fReport" hidden><small></small><h2></h2><div></div></div>
+    <button id="fGo" class="fGold">Test drive</button>
+    <button id="fAgain" hidden>Edit build</button>
+   </div>
+  </div>
+  <div id="fFoot"></div>
+ </div>
+ <dialog id="fModal"><button id="fClose" aria-label="Close">×</button><div id="fContent"></div></dialog>
+</main>
+<main id="yard" aria-label="Pip’s First Adventure" hidden>
+ <div id="yDrive" tabindex="0" aria-label="Drive with WASD or arrow keys. Drag to look around."><canvas id="yView"></canvas><canvas id="yLow" hidden></canvas></div>
+ <div id="yDoor"><strong>Billy’s Workshop</strong><span>Pip’s First Adventure</span></div>
+ <div id="yTop">
+  <button id="yBack" aria-label="Workshop">‹ <span>Workshop</span></button>
+  <div id="yTask"><b id="yNum"></b><div><small id="yName"></small><strong id="yGoal"></strong></div><span id="yRange"></span></div>
+  <button id="yPack">Garage</button>
+  <button id="yHelp" aria-label="Driving help">?</button>
+ </div>
+ <div id="yRight">
+  <canvas id="yMap" aria-label="Map of the backyard"></canvas>
+  <button id="yBrain" aria-pressed="true">Brain View</button>
+  <span id="yLegend">Trail · <b>Hint</b></span>
+ </div>
+ <button id="yPip" aria-label="Ask Pip"><span class="yHead"><i></i><i></i></span><span><small id="yWho">PIP</small><span id="yTalk" role="status"></span></span></button>
+ <div id="yArrow"><b>➤</b></div>
+ <div id="yStick" aria-label="Touch joystick"><i></i></div>
+ <div id="yActs"><button id="yBrake">Brake</button><button id="yJump">Hop</button><button id="yUse" hidden>Collect</button></div>
+ <div id="ySpeed"><b>0</b> m/s</div>
+ <div id="yTips">WASD / arrows · Drive &nbsp; Space · Hop &nbsp; Shift · Drift &nbsp; E · Pick up &nbsp; Q · Ask Pip</div>
+ <div id="yReplay" hidden><span id="yReplayText">Pip’s turn</span><button id="yCancel">Take over</button></div>
+ <dialog id="yModal"><div id="yContents"></div></dialog>
+</main>
+<main id="friends" hidden aria-label="Pip Makes a Friend">
+ <div class="duo-wrap">
+  <div class="duo-nav"><button id="duExit">‹ Workshop</button><span id="duSave"></span><button id="duAlbum">Shared plans</button><button id="duSound">Sound on</button><button id="duHelp" aria-label="How to play">?</button></div>
+  <div class="duo-header"><div><small>BILLY’S WORKSHOP &nbsp; / &nbsp; 10</small><h1>Pip Makes a Friend</h1></div><div id="duFunds"></div></div>
+  <div id="duJobs"></div>
+  <div class="duo-game">
+   <div class="duo-left">
+    <div id="duField">
+     <canvas id="duWorld"></canvas><canvas id="duInk"></canvas>
+     <div id="duTiles" role="group" aria-label="Garden paths"></div>
+     <div id="duLoading">Opening the garden…</div>
+    </div>
+    <div id="duStory" role="status"><div id="duPortrait"></div><div><small id="duSpeaker"></small><span id="duLine"></span></div></div>
+   </div>
+   <div id="duPanel">
+    <div id="duPlay">
+     <small id="duChapter"></small><h2 id="duTitle"></h2>
+     <div id="duGuide"></div>
+     <div id="duTeam">
+      <button id="duPip"></button>
+      <button id="duByte"></button>
+     </div>
+     <div id="duMoves"></div>
+     <button id="duDo" class="duo-gold">Lift pot</button>
+     <div class="duo-row"><button id="duUndo">↶ Undo</button><button id="duReset">Restart</button></div>
+    </div>
+    <div id="duResult" hidden><small id="duRibbon"></small><h2 id="duWin"></h2><div id="duSummary"></div><button id="duNext" class="duo-gold"></button><button id="duAgain">Try another way</button></div>
+   </div>
+  </div>
+  <div id="duBottom"><button id="duBrain" aria-pressed="true">Twin Brain View</button><span id="duLegend"><b>Pip</b> · <b>Byte</b> · <b>Shared</b> · <b>Blocked</b></span><span id="duTip">Tap to move · Q to switch · Space to act</span></div>
+ </div>
+ <dialog id="duModal"><div id="duContent"></div></dialog>
+</main>
+
+<main id="app" hidden>
+ <button id="backKip" class="home navy">Workshop</button>
+ <div id="board" tabindex="0" role="application" aria-label="Kip’s Test Track. Drag back anywhere on the board and release to launch. Tap to brake. Use arrows to aim, space to launch or brake, escape for help.">
+  <canvas id="under" width="1672" height="941"></canvas>
+  <canvas id="models"></canvas>
+  <canvas id="over" width="1672" height="941"></canvas>
+ </div>
+ <header>
+  <button class="name navy" id="help" aria-label="How to play"><i class="billy"></i><strong>Kip’s Test Track</strong><span id="level">Chamber 1 of 3</span></button>
+  <button class="navy" id="memory" aria-label="Pip’s memory"><i class="visor"><i></i><i></i></i><span>Pip’s memory</span><b id="count">0</b></button>
+  <div id="status" class="navy"><span id="shots">5 shots</span><button id="power" aria-label="Energy and abilities"><svg viewBox="0 0 32 44"><path fill="#14f7ff" d="M20 1Q24 -1 23 4L20 17H30Q33 17 30 21L11 43Q7 45 8 40L11 26H2Q-1 25 2 21Z"/></svg><span id="energy">3/5</span></button></div>
+  <button id="pause" class="navy" aria-label="Pause and options"><i></i><i></i></button>
+ </header>
+ <div id="tips"><span id="tip" class="cream">Drag back to aim</span></div>
+ <div id="note" role="status" aria-live="polite"></div>
+ <div id="veil" hidden><section id="modal" role="dialog" aria-modal="true" aria-labelledby="title">
+  <div id="lab" hidden>
+   <div class="labtop"><span id="diagram"></span><span id="time"></span></div>
+   <canvas id="map" width="1200" height="545" role="img" aria-label="Recorded shot path on the test track"></canvas>
+   <div id="legend"></div>
+   <div class="player"><button id="watch">Replay</button><input id="scrub" type="range" min="0" max="1000" aria-label="Shot playback"></div>
+   <div id="samples"></div>
+  </div>
+  <div id="text"><div id="kicker"></div><div class="chapter-title" role="heading" aria-level="2" id="title"></div><div id="copy"></div><div id="buttons"></div></div>
+ </section></div>
+</main>
+<script src="workshop.js"></script>
+<script>
+  const entry = document.getElementById("pip-start");
+  if (document.getElementById("friend").onclick) {
+    document.getElementById("friend").click();
+    entry.remove();
+  } else {
+    entry.querySelector("p").textContent = "The workshop couldn’t load. Refresh to try again.";
+  }
+</script><template id="licenses">The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+Copyright 2021 The Outfit Project Authors (https://github.com/Outfitio/Outfit-Fonts)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Rapier 3D by Dimforge, Apache License 2.0.
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Portions Copyright (c) Microsoft Corporation.
+   Portions Copyright 2017 Google Inc.
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+</template></body></html>

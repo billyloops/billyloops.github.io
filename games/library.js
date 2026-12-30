@@ -1,4 +1,4 @@
-import { picks } from '../assets/picks.js?v=2';
+import { picks } from '../assets/picks.js?v=3';
 import { SHOWCASE_ITEMS } from '../showcase/catalog.js?v=sync1';
 import { mountGuidedTracks } from '../assets/learning-tracks.js?v=1';
 

@@ -1,0 +1,51 @@
+<section id="soloGame" hidden aria-label="Pip’s First Solo Run">
+ <div id="soloShell">
+  <div id="soloHead">
+    <button class="home navy" id="leaveSolo"><span>Workshop</span></button>
+    <div><small id="soloStageName">Kip’s Test Track</small><h1>Pip’s First Solo Run</h1></div>
+    <button class="navy" id="soloMenu" aria-haspopup="dialog"><svg viewBox="0 0 26 24" aria-hidden="true"><path d="M4 22V3m0 1c7-6 11 6 19 0v11c-8 6-12-6-19 0"/></svg>Courses</button>
+  </div>
+  <div id="soloLobby" hidden>
+    <div class="soloGuide">
+      <div class="soloCoach" id="soloBilly" role="img" aria-label="Billy"></div>
+      <div class="soloSpeech" role="status"><h2 id="soloInvite" tabindex="-1"></h2><p id="soloMessage"></p></div>
+      <div id="soloSummary"></div>
+    </div>
+    <div id="soloTiles" aria-label="Three lamp targets"></div>
+    <div id="soloShelf" aria-label="Pip’s two lessons"></div>
+    <div id="soloFoot"></div>
+  </div>
+  <div id="soloPlay" hidden>
+    <div id="soloSidebar">
+      <div class="soloGuide">
+        <div class="soloCoach" id="soloFace" role="img" aria-label="Billy"></div>
+        <div class="soloSpeech" role="status"><h2 id="soloInstruction"></h2><p id="soloTip"></p></div>
+      </div>
+      <div id="soloDetail"></div>
+    </div>
+    <div id="soloArena">
+      <div id="soloReadout"></div>
+      <div id="soloField">
+        <div id="soloBoard" tabindex="0" role="application" aria-label="Pull back to bank a shot">
+          <canvas id="soloBack" width="1672" height="941"></canvas>
+          <canvas id="soloModels"></canvas>
+          <canvas id="soloFX" width="1672" height="941"></canvas>
+        </div>
+        <div id="soloQuip" hidden></div>
+        <div id="soloMeasure" aria-hidden="true"></div>
+      </div>
+      <div id="soloScrub" hidden><label for="soloTime">Replay</label><input id="soloTime" type="range" min="0" max="1000" value="1000"></div>
+      <div id="soloActions"></div>
+    </div>
+  </div>
+  <span id="soloTemporary" hidden>Saving is off · This visit only</span>
+ </div>
+ <dialog id="soloCourses" aria-labelledby="soloCoursesLabel">
+  <div class="dockIntro"><div><small>Billy’s Workshop</small><h2 id="soloCoursesLabel">Solo courses</h2></div>
+    <button id="closeCourses" aria-label="Close courses">×</button>
+  </div>
+  <div id="soloList"></div>
+  <p id="soloCourseHint"></p>
+  <div id="soloOptions"></div>
+ </dialog>
+</section>
