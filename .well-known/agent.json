@@ -139,21 +139,31 @@
     }
   ],
   "current_signal": {
-    "loop_number": 356,
-    "updated_at": "2026-12-30T00:31:18Z",
-    "category": "AI Agents",
-    "headline": "When self-improving AI loops actually hurt correct answers",
-    "builder_note": "A look at how running prompt and code optimizers to the end can yield worse results than doing nothing. It helps us figure out when to stop improving.",
-    "source_label": "arXiv · cs.LG",
-    "source_url": "https://arxiv.org/abs/2612.45343v1"
+    "loop_number": 357,
+    "updated_at": "2026-12-30T01:51:51Z",
+    "category": "AI Models",
+    "headline": "Speeding up long context lookups",
+    "builder_note": "It helps models quickly find earlier parts of long texts without slowing down generation. It is a neat trick for making long context windows practical.",
+    "source_label": "arXiv · cs.CL",
+    "source_url": "https://arxiv.org/abs/2612.45354v1"
   },
   "pulse_24h": {
-    "updated_at": "2026-12-29T23:23:52Z",
-    "next_scan_at": "2026-12-30T00:00:00Z",
-    "edition_theme": "Open source tools emerge to secure, route, and archive AI workflows.",
+    "updated_at": "2026-12-30T01:51:50Z",
+    "next_scan_at": "2026-12-30T02:00:00Z",
+    "edition_theme": "Today's scan highlights open-source gateways, terminal readers, and agents for design and safety.",
     "stories": [
       {
         "rank": 1,
+        "category": "AI Agents",
+        "headline": "Connect AI agents to read and edit Figma",
+        "why_it_matters": "Watch for direct agent manipulation of design files in automated workflows.",
+        "impact_score": 65,
+        "source_name": "Show HN",
+        "source_url": "https://news.ycombinator.com/item?id=51112264",
+        "published_at": "2026-12-30T00:04:17Z"
+      },
+      {
+        "rank": 2,
         "category": "AI Tools",
         "headline": "Deploy open-source AI gateway for coding agents",
         "why_it_matters": "Watch for adoption of alternative gateway backends built to utilize idle local compute alongside commercial APIs.",
@@ -163,44 +173,34 @@
         "published_at": "2026-12-29T19:07:27Z"
       },
       {
-        "rank": 2,
-        "category": "AI Tools",
-        "headline": "Self-host searchable archive for ai chats",
-        "why_it_matters": "Improves data portability and privacy by letting users keep searchable conversation logs on trusted local servers.",
-        "impact_score": 70,
-        "source_name": "Show HN",
-        "source_url": "https://news.ycombinator.com/item?id=51108949",
-        "published_at": "2026-12-29T19:53:18Z"
-      },
-      {
         "rank": 3,
         "category": "AI Tools",
-        "headline": "Block agent loops with open-source firewalls",
-        "why_it_matters": "Watch for sub-millisecond loop breakers becoming a standard safety layer for autonomous agent execution loops.",
-        "impact_score": 70,
+        "headline": "Block agent loops using open-source firewall tool",
+        "why_it_matters": "Watch for sub-millisecond firewalls becoming standard safety layers for autonomous agents.",
+        "impact_score": 68,
         "source_name": "Show HN",
         "source_url": "https://news.ycombinator.com/item?id=51109812",
         "published_at": "2026-12-29T20:54:42Z"
       },
       {
         "rank": 4,
-        "category": "AI Agents",
-        "headline": "Aperture – A zero-LLM gate for AI agent PRs (catches weakened tests)",
-        "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-        "impact_score": 69,
+        "category": "AI Tools",
+        "headline": "Translate ePub books while preserving original layouts",
+        "why_it_matters": "Translators can process ebooks without breaking the original formatting and design structure.",
+        "impact_score": 62,
         "source_name": "Show HN",
-        "source_url": "https://news.ycombinator.com/item?id=51106859",
-        "published_at": "2026-12-29T17:23:15Z"
+        "source_url": "https://news.ycombinator.com/item?id=51111485",
+        "published_at": "2026-12-29T22:55:54Z"
       },
       {
         "rank": 5,
         "category": "AI Industry",
-        "headline": "An AI plays the wizard in Wizard of Oz UX prototyping",
+        "headline": "Didakt – Search papers and read PDFs in your terminal",
         "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
         "impact_score": 66,
         "source_name": "Show HN",
-        "source_url": "https://news.ycombinator.com/item?id=51106691",
-        "published_at": "2026-12-29T17:12:42Z"
+        "source_url": "https://news.ycombinator.com/item?id=51112966",
+        "published_at": "2026-12-30T01:26:26Z"
       }
     ]
   }
