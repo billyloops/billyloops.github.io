@@ -50,6 +50,7 @@ AMBIENT_BED_PATH = ROOT / "assets" / "ambient-loop.mp3"
 EPISODES_PATH = ROOT / "assets" / "podcast_episodes.json"
 DEFAULT_AUDIO_PATH = ROOT / "assets" / "podcast_pilot.mp3"
 DEFAULT_AUDIO_REL = "assets/podcast_pilot.mp3"
+SAMPLES_DIR = ROOT / "assets" / "podcast-samples"
 RSS_OUT_PATH = ROOT / "podcast.xml"
 
 USER_AGENT = "BillyLoopsPodcastAgent/1.0 (+https://billyloops.com)"
@@ -87,6 +88,49 @@ CHAPTER_SPECS = (
     ("pulse_and_rsi", "03 · Builder Pulse & Singularity/RSI Check", "amber"),
     ("action_and_safety", "04 · Try-Today Play & Safety Guardrail", "emerald"),
 )
+
+KAIA_VOICE_CANDIDATES = (
+    ("Aoede", "Breezy", "Relaxed, natural conversational co-host"),
+    ("Zephyr", "Bright", "Crisp, energetic, upbeat co-host"),
+    ("Callirrhoe", "Easy-going", "Warm, laid-back everyday friend"),
+    ("Despina", "Smooth", "Polished, calm studio radio feel"),
+    ("Leda", "Youthful", "Light, lively, curious energy"),
+    ("Sulafat", "Warm", "Cozy, grounded morning host"),
+)
+
+AUDITION_TURNS = [
+    {
+        "speaker": "Billy",
+        "style": "warm, upbeat morning host",
+        "text": "Hey Kaia, quick reality check — is this new open-source voice agent actually useful today, or just more internet hype?",
+    },
+    {
+        "speaker": "Kaia",
+        "style": "warm chuckle, bright and friendly co-host",
+        "text": "Here is the zero-hype receipt, Billy! It genuinely saves time on messy everyday lists, as long as you double-check the numbers before hitting send.",
+    },
+]
+
+CHAPTER_SCHEMA = {
+    "type": "OBJECT",
+    "properties": {
+        "title": {"type": "STRING"},
+        "summary": {"type": "STRING"},
+        "turns": {
+            "type": "ARRAY",
+            "items": {
+                "type": "OBJECT",
+                "properties": {
+                    "speaker": {"type": "STRING", "enum": ["Billy", "Kaia"]},
+                    "style": {"type": "STRING"},
+                    "text": {"type": "STRING"},
+                },
+                "required": ["speaker", "style", "text"],
+            },
+        },
+    },
+    "required": ["title", "summary", "turns"],
+}
 
 PODCAST_SCHEMA = {
     "type": "OBJECT",
@@ -576,15 +620,15 @@ def build_deterministic_podcast_script(
     }
 
 
-def call_gemini_showrunner(api_key: str, prompt: str) -> dict | None:
+def call_gemini_showrunner(api_key: str, prompt: str, schema: dict | None = None) -> dict | None:
     if not api_key:
         return None
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {
-            "temperature": 0.55,
+            "temperature": 0.65,
             "responseMimeType": "application/json",
-            "responseSchema": PODCAST_SCHEMA,
+            "responseSchema": schema or PODCAST_SCHEMA,
         },
     }
     body = json.dumps(payload).encode("utf-8")
@@ -638,84 +682,129 @@ def curate_podcast_script(
     now_utc: dt.datetime | None = None,
     ask=None,
 ) -> dict:
-    """Use Gemini Showrunner when available; fall back cleanly to deterministic zero-slop script."""
+    """Generate 1 Gemini Showrunner call per chapter (~320-400 words each -> 8-9 min total) with per-chapter fallback."""
     fallback = build_deterministic_podcast_script(daily, pulse, frontier, rsi, now_utc=now_utc)
     if ask is None and not api_key:
         return fallback
 
-    brief_bundle = {
-        "loop_number": fallback["loop_number"],
-        "date": fallback["date"],
-        "daily_loop": {
-            "news_cards": daily.get("news_cards"),
-            "hype_vs_reality": daily.get("hype_vs_reality"),
-        },
-        "frontier_models": [
+    source_map = _collect_chapter_sources(daily, pulse, frontier, rsi)
+    chapter_inputs = [
+        (
+            CHAPTER_SPECS[0],
+            340,
+            "Open the show warmly ('Hey friends, welcome to the Billy Loops Daily Podcast!'), introduce Billy & Kaia, "
+            "unpack today's Big Story, contrast the viral Hype Score against the Zero-Hype Receipt, and use one relatable "
+            "everyday kitchen-table or small-business analogy.",
             {
-                "lab": m.get("lab"),
-                "flagship": m.get("flagship"),
-                "tier": m.get("tier"),
-                "headline": m.get("headline"),
-                "summary": m.get("summary"),
-                "why_it_matters": m.get("why_it_matters"),
-            }
-            for m in (frontier.get("models") or [])[:6]
-            if isinstance(m, dict)
-        ],
-        "pulse_stories": [
+                "loop_number": fallback["loop_number"],
+                "date": fallback["date"],
+                "big_story": (daily.get("news_cards") or {}).get("big_story"),
+                "hype_vs_reality": daily.get("hype_vs_reality"),
+            },
+        ),
+        (
+            CHAPTER_SPECS[1],
+            390,
+            "Run a lively, punchy rapid-fire through ALL 6 Frontier Labs (OpenAI, Anthropic, Google DeepMind, xAI, Meta AI, "
+            "and Open Weights). Trade quick reactions ('Wait, hold on—', 'Okay, fair point!'), highlight privacy/security vs. "
+            "running open models locally on consumer laptops, and explain what normal builders should act on vs. ignore.",
             {
-                "headline": s.get("headline"),
-                "what_happened": s.get("what_happened"),
-                "why_it_matters": s.get("why_it_matters"),
-                "category": s.get("category"),
-            }
-            for s in (pulse.get("stories") or [])[:5]
-            if isinstance(s, dict)
-        ],
-        "rsi_telemetry": {
-            "overall_phase": rsi.get("overall_phase"),
-            "dials": [
-                {
-                    "title": d.get("title"),
-                    "metric_badge": d.get("metric_badge"),
-                    "verified_receipt": d.get("verified_receipt"),
-                }
-                for d in (rsi.get("dials") or [])[:5]
-                if isinstance(d, dict)
-            ],
-        },
-    }
+                "frontier_models": [
+                    {
+                        "lab": m.get("lab"),
+                        "flagship": m.get("flagship"),
+                        "tier": m.get("tier"),
+                        "headline": m.get("headline"),
+                        "summary": m.get("summary"),
+                        "why_it_matters": m.get("why_it_matters"),
+                    }
+                    for m in (frontier.get("models") or [])[:6]
+                    if isinstance(m, dict)
+                ],
+            },
+        ),
+        (
+            CHAPTER_SPECS[2],
+            340,
+            "Cover 2–3 fresh Builder Pulse stories from the last 24 hours, then ground internet hype using the empirical "
+            "Singularity & RSI Telemetry dials (especially the 50%-vs-80% Autonomous Work Horizon gap and the ~9x annual "
+            "Intelligence Deflation curve).",
+            {
+                "pulse_stories": [
+                    {
+                        "headline": s.get("headline"),
+                        "what_happened": s.get("what_happened"),
+                        "why_it_matters": s.get("why_it_matters"),
+                        "category": s.get("category"),
+                    }
+                    for s in (pulse.get("stories") or [])[:5]
+                    if isinstance(s, dict)
+                ],
+                "rsi_telemetry": {
+                    "overall_phase": rsi.get("overall_phase"),
+                    "dials": [
+                        {
+                            "title": d.get("title"),
+                            "metric_badge": d.get("metric_badge"),
+                            "verified_receipt": d.get("verified_receipt"),
+                        }
+                        for d in (rsi.get("dials") or [])[:5]
+                        if isinstance(d, dict)
+                    ],
+                },
+            },
+        ),
+        (
+            CHAPTER_SPECS[3],
+            260,
+            "Walk listeners step-by-step through today's fun 60-second Try-Today action play and starter prompt, share "
+            "today's practical Safety Guardrail with a quick relatable example, and wrap with a cozy sign-off pointing "
+            "listeners to billyloops.com show notes and the 60-second Play the News quiz.",
+            {
+                "loop_number": fallback["loop_number"],
+                "try_today": (daily.get("news_cards") or {}).get("try_today"),
+                "safety_watch": (daily.get("news_cards") or {}).get("safety_watch"),
+            },
+        ),
+    ]
 
-    prompt = (
-        "You are the showrunner for the 'Billy Loops Daily AI Podcast' — a warm, punchy, witty 7–9 minute daily AI podcast "
-        "hosted by Billy (curious everyday dad & hands-on builder) and Kaia (warm, sharp, friendly zero-hype detective).\n"
-        "Write EXACTLY 4 chapters with ids: lead_story, frontier_labs, pulse_and_rsi, action_and_safety.\n"
-        "Pacing & Vibe Rules (CRITICAL):\n"
-        "- Target 1,200 to 1,400 total spoken words across all 4 chapters (~7.5 to 9 minutes spoken): "
-        "aim for ~320 words in Chapter 1, ~380 words in Chapter 2, ~330 words in Chapter 3, and ~230 words in Chapter 4.\n"
-        "- Write 8 to 10 snappy, alternating turns per chapter (2–4 punchy sentences per turn, never long monologues!).\n"
-        "- Make the banter genuinely warm, human, and fun: quick reactions ('Wait, hold on—', 'Okay, fair point!', 'Tell me the catch!'), "
-        "light everyday humor, and concrete real-life analogies (kitchen table, carpool, grocery list, laptop fan spinning up).\n"
-        "- Give each turn a vivid short `style` direction (e.g. 'warm chuckle, curious', 'playful and bright', 'friendly raised eyebrow', 'cozy morning banter').\n"
-        "- Stick strictly to the verified facts in the JSON bundle below. Never invent benchmarks, dates, or quotes.\n"
-        "- Plain English only. Zero hype buzzwords (never use revolutionary, game-changer, mind-blowing, unprecedented).\n"
-        "- Never include URLs, email addresses, or @handles inside spoken lines.\n"
-        "- End Chapter 4 with a warm sign-off pointing listeners to billyloops.com show notes and Play the News.\n\n"
-        f"Verified Daily Bundle:\n{json.dumps(brief_bundle, ensure_ascii=False, indent=2)}"
-    )
+    final_chapters: list[dict] = []
+    gemini_chapters_used = 0
+    cursor = 0
+    prev_closing = ""
 
-    def _validate_candidate(raw_obj: object) -> dict | None:
-        if not isinstance(raw_obj, dict) or not isinstance(raw_obj.get("chapters"), list) or len(raw_obj["chapters"]) != 4:
-            return None
-        source_map = _collect_chapter_sources(daily, pulse, frontier, rsi)
-        validated_chapters = []
-        cursor = 0
-        for idx, spec in enumerate(CHAPTER_SPECS):
-            cid, default_title, accent = spec
-            cand = raw_obj["chapters"][idx] if idx < len(raw_obj["chapters"]) and isinstance(raw_obj["chapters"][idx], dict) else {}
-            turns_raw = cand.get("turns") if isinstance(cand.get("turns"), list) else []
+    for idx, ((cid, default_title, accent), target_words, beat_goal, data_slice) in enumerate(chapter_inputs):
+        handoff_note = (
+            f"Previous chapter ended with: \"{prev_closing[:200]}\" — transition naturally after a brief 2-second music stinger."
+            if prev_closing
+            else "This is Chapter 1 (the show opening right after the intro music)."
+        )
+        prompt = (
+            f"You are writing Chapter {idx + 1} of 4 for the 'Billy Loops Daily AI Podcast' hosted by Billy "
+            "(warm, curious everyday dad & hands-on builder) and Kaia (warm, witty, sharp zero-hype detective).\n"
+            f"Chapter Goal: {beat_goal}\n"
+            f"Continuity: {handoff_note}\n"
+            "CRITICAL Pacing & Vibe Rules:\n"
+            f"- Write 8 to 10 snappy, alternating turns between Billy and Kaia totaling {target_words} to {target_words + 60} words.\n"
+            "- Keep turns lively (35–55 words each, 2–4 punchy sentences — never long monologues!).\n"
+            "- Warm, genuine chemistry: playful reactions, light everyday humor, and concrete real-life analogies.\n"
+            "- Give every turn a vivid short `style` direction (e.g. 'warm chuckle, curious', 'playful and bright', 'friendly raised eyebrow').\n"
+            "- Stick strictly to the verified facts in the JSON below. Never invent benchmarks, dates, or quotes.\n"
+            "- Plain English only. Zero hype buzzwords (never use revolutionary, game-changer, mind-blowing, unprecedented).\n"
+            "- Never include URLs, email addresses, or @handles inside spoken lines.\n\n"
+            f"Verified Facts for Chapter {idx + 1}:\n{json.dumps(data_slice, ensure_ascii=False, indent=2)}"
+        )
+
+        raw = None
+        try:
+            raw = ask(prompt, CHAPTER_SCHEMA) if ask is not None else call_gemini_showrunner(api_key, prompt, CHAPTER_SCHEMA)
+        except Exception:
+            raw = None
+
+        chosen_ch = None
+        if isinstance(raw, dict) and isinstance(raw.get("turns"), list):
             clean_turns = []
-            for t in turns_raw[:14]:
+            for t in raw["turns"][:14]:
                 if not isinstance(t, dict):
                     continue
                 sp = clean_ws(t.get("speaker"))
@@ -724,62 +813,38 @@ def curate_podcast_script(
                 if sp in {"Billy", "Kaia"} and txt:
                     clean_turns.append({"speaker": sp, "style": sty, "text": txt})
             speakers_present = {t["speaker"] for t in clean_turns}
-            if len(clean_turns) < 4 or speakers_present != {"Billy", "Kaia"}:
-                return None
-            dur = estimate_chapter_seconds(clean_turns)
-            validated_chapters.append({
-                "id": cid,
-                "title": clean_ws(cand.get("title")) or default_title,
-                "accent": accent,
-                "summary": clean_ws(cand.get("summary")) or fallback["chapters"][idx]["summary"],
-                "start_sec": cursor,
-                "end_sec": cursor + dur,
-                "duration_sec": dur,
-                "word_count": sum(len(t["text"].split()) for t in clean_turns),
-                "sources": source_map.get(cid, []),
-                "turns": clean_turns,
-            })
-            cursor += dur
-        total_words = sum(c["word_count"] for c in validated_chapters)
-        return {
-            "title": sanitize_spoken_line(raw_obj.get("title") or fallback["title"])[:110],
-            "tagline": sanitize_spoken_line(raw_obj.get("tagline") or fallback["tagline"])[:220],
-            "chapters": validated_chapters,
-            "duration_sec": cursor,
-            "word_count": total_words,
-        }
+            wc = sum(len(t["text"].split()) for t in clean_turns)
+            if len(clean_turns) >= 4 and speakers_present == {"Billy", "Kaia"} and wc >= 160:
+                dur = estimate_chapter_seconds(clean_turns)
+                chosen_ch = {
+                    "id": cid,
+                    "title": clean_ws(raw.get("title")) or default_title,
+                    "accent": accent,
+                    "summary": clean_ws(raw.get("summary")) or fallback["chapters"][idx]["summary"],
+                    "start_sec": cursor,
+                    "end_sec": cursor + dur,
+                    "duration_sec": dur,
+                    "word_count": wc,
+                    "sources": source_map.get(cid, []),
+                    "turns": clean_turns,
+                }
+                gemini_chapters_used += 1
 
-    try:
-        raw = ask(prompt, PODCAST_SCHEMA) if ask is not None else call_gemini_showrunner(api_key, prompt)
-    except Exception:
-        raw = None
+        if chosen_ch is None:
+            fb_ch = dict(fallback["chapters"][idx])
+            fb_ch["start_sec"] = cursor
+            fb_ch["end_sec"] = cursor + fb_ch["duration_sec"]
+            chosen_ch = fb_ch
 
-    parsed = _validate_candidate(raw)
-    # If Gemini undershot the 7–9 minute length target (< 1,020 words), do 1 expansion pass.
-    if parsed and parsed["word_count"] < 1020 and ask is None and api_key:
-        expand_prompt = (
-            f"{prompt}\n\n"
-            f"IMPORTANT LENGTH ADJUSTMENT: Your previous draft was only {parsed['word_count']} words (~{parsed['duration_sec'] // 60} min). "
-            "Expand each of the 4 chapters with 2–3 extra snappy Billy & Kaia back-and-forth exchanges, concrete real-life analogies, "
-            "and practical listener takeaways so the total reaches 1,220–1,400 words (7.5–9 minutes spoken). Keep every fact strictly grounded."
-        )
-        try:
-            raw2 = call_gemini_showrunner(api_key, expand_prompt)
-            parsed2 = _validate_candidate(raw2)
-            if parsed2 and parsed2["word_count"] > parsed["word_count"]:
-                parsed = parsed2
-        except Exception:
-            pass
+        final_chapters.append(chosen_ch)
+        cursor += chosen_ch["duration_sec"]
+        if chosen_ch["turns"]:
+            prev_closing = chosen_ch["turns"][-1]["text"]
 
-    if not parsed or parsed["word_count"] < 850 or parsed["word_count"] > 2100:
-        return fallback
-
-    fallback["title"] = parsed["title"]
-    fallback["tagline"] = parsed["tagline"]
-    fallback["chapters"] = parsed["chapters"]
-    fallback["duration_sec"] = parsed["duration_sec"]
-    fallback["word_count"] = parsed["word_count"]
-    fallback["engine"] = "gemini-showrunner"
+    fallback["chapters"] = final_chapters
+    fallback["duration_sec"] = cursor
+    fallback["word_count"] = sum(c["word_count"] for c in final_chapters)
+    fallback["engine"] = "gemini-chapter-showrunner" if gemini_chapters_used >= 3 else "deterministic-showrunner"
     return fallback
 
 
@@ -1180,15 +1245,102 @@ def build_pilot_episode(
     return catalog
 
 
+def render_kaia_voice_samples(
+    samples_dir: Path = SAMPLES_DIR,
+    api_key: str = "",
+    *,
+    now_utc: dt.datetime | None = None,
+    billy_voice: str = BILLY_VOICE,
+    candidates: tuple[tuple[str, str, str], ...] = KAIA_VOICE_CANDIDATES,
+    synthesize_voice=None,
+) -> dict | None:
+    """Synthesize short ~10s Billy+Kaia comparison MP3 clips for each Kaia voice candidate."""
+    ffmpeg_bin = shutil.which("ffmpeg")
+    if not ffmpeg_bin:
+        print("[warn] ffmpeg not installed; cannot render Kaia voice samples.", file=sys.stderr)
+        return None
+    if synthesize_voice is None and not api_key:
+        print("[info] GEMINI_API_KEY not set; skipping Kaia voice sample generation.")
+        return None
+
+    samples_dir = Path(samples_dir)
+    samples_dir.mkdir(parents=True, exist_ok=True)
+    moment = (now_utc or dt.datetime.now(dt.timezone.utc)).astimezone(dt.timezone.utc).replace(microsecond=0)
+    stamp = moment.isoformat().replace("+00:00", "Z")
+    entries = []
+
+    with tempfile.TemporaryDirectory(dir=samples_dir) as tmp:
+        tmp_dir = Path(tmp)
+        for voice, trait, note in candidates:
+            res = (
+                synthesize_voice(voice, AUDITION_TURNS)
+                if synthesize_voice is not None
+                else call_gemini_chapter_tts(api_key, AUDITION_TURNS, billy_voice=billy_voice, kaia_voice=voice)
+            )
+            if not res:
+                print(f"[warn] Sample TTS failed for Kaia voice {voice}; skipping.", file=sys.stderr)
+                continue
+            audio_bytes, mime_type = res
+            norm = _write_pcm_or_wav(audio_bytes, mime_type, tmp_dir, f"sample_{voice.lower()}", ffmpeg_bin)
+            if not norm:
+                continue
+            wav_path, dur = norm
+            mp3_name = f"kaia-{voice.lower()}.mp3"
+            mp3_draft = tmp_dir / mp3_name
+            mp3_target = samples_dir / mp3_name
+            proc = subprocess.run(
+                [
+                    ffmpeg_bin, "-y", "-hide_banner", "-loglevel", "error",
+                    "-i", str(wav_path), "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
+                    "-vn", "-ac", "1", "-ar", "24000", "-codec:a", "libmp3lame", "-b:a", "64k",
+                    str(mp3_draft),
+                ],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            if proc.returncode != 0 or not mp3_draft.is_file() or mp3_draft.stat().st_size < 512:
+                continue
+            mp3_draft.replace(mp3_target)
+            rel = mp3_target.relative_to(ROOT).as_posix() if mp3_target.is_relative_to(ROOT) else f"assets/podcast-samples/{mp3_name}"
+            entries.append({
+                "voice": voice,
+                "trait": trait,
+                "note": note,
+                "duration_sec": round(dur, 1),
+                "bytes": mp3_target.stat().st_size,
+                "audio_url": resolve_media_url(rel),
+            })
+            print(f"[ok] Kaia audition clip ({voice} · {trait}): {mp3_name} ({mp3_target.stat().st_size // 1024} KB, {dur:.1f}s)")
+
+    if not entries:
+        return None
+    manifest = {
+        "schema_version": "1.0",
+        "updated_at": stamp,
+        "billy_voice": billy_voice,
+        "script": AUDITION_TURNS,
+        "samples": entries,
+    }
+    atomic_write_text(samples_dir / "manifest.json", json.dumps(manifest, indent=2, ensure_ascii=False) + "\n")
+    return manifest
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Generate Billy & Kaia 5–10 min daily AI podcast script, audio, and RSS feed.")
     parser.add_argument("--render-audio", action="store_true", help="Synthesize 4-chapter MP3 via Gemini multi-speaker TTS + ffmpeg.")
+    parser.add_argument("--render-voice-samples", action="store_true", help="Synthesize 6 short Kaia voice audition MP3 clips.")
+    parser.add_argument("--samples-only", action="store_true", help="Only render the 6 Kaia voice audition clips without rebuilding the full episode.")
     parser.add_argument("--write-rss", action="store_true", help="Also emit podcast.xml RSS 2.0 feed.")
     parser.add_argument("--kaia-voice", type=str, default=KAIA_VOICE, help="Gemini TTS voice for Kaia (default: Sulafat).")
     parser.add_argument("--audio-out", type=str, default=str(DEFAULT_AUDIO_PATH), help="Output MP3 file path.")
     args = parser.parse_args(argv)
 
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if args.render_voice_samples or args.samples_only:
+        render_kaia_voice_samples(SAMPLES_DIR, api_key=api_key)
+        if args.samples_only:
+            return 0
     build_pilot_episode(
         audio_out=Path(args.audio_out),
         api_key=api_key,
