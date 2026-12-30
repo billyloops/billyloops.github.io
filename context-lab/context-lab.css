@@ -123,6 +123,41 @@ html, body {
 }
 .cx-card-head h2, .cx-card-head h3 { margin: 0; font-size: 0.96rem; font-weight: 800; color: var(--cx-cyan); }
 
+.cx-gate7 {
+  margin-bottom: 14px; display: grid; gap: 10px;
+  border-color: rgba(52, 245, 197, 0.34);
+  background: linear-gradient(135deg, rgba(16, 42, 66, 0.94), rgba(10, 20, 40, 0.96));
+}
+.cx-gate7-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.cx-gate7-head h2 { margin: 0; font-size: clamp(1.02rem, 2vw, 1.24rem); color: #f8fafc; }
+.cx-gate7-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.cx-copy-wrap { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.cx-copy-status { font-size: 0.76rem; font-weight: 700; color: var(--cx-emerald); min-height: 1em; }
+.cx-jump { font-size: 0.78rem; font-weight: 700; color: var(--cx-cyan); text-decoration: none; white-space: nowrap; }
+.cx-jump:hover { text-decoration: underline; color: var(--cx-emerald); }
+.cx-gate7-prompt { margin: 0; font-size: 0.86rem; color: #e2e8f0; line-height: 1.46; }
+.cx-gate7-choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.cx-gate7-choices .cx-btn.is-correct { border-color: var(--cx-emerald); background: rgba(16, 185, 129, 0.22); color: #ecfdf5; }
+.cx-gate7-feedback {
+  margin: 0; padding: 9px 12px; border-radius: 10px;
+  background: rgba(15, 23, 42, 0.92); border-left: 3px solid var(--cx-emerald);
+  font-size: 0.82rem; color: #e2e8f0; line-height: 1.46;
+}
+.cx-gate7-exp { display: grid; gap: 6px; }
+.cx-gate7-label { font-size: 0.76rem; font-weight: 700; color: var(--cx-muted); }
+.cx-gate7-compare {
+  display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 8px 12px; border-radius: 10px;
+  background: rgba(5, 10, 22, 0.78); border: 1px solid rgba(56, 189, 248, 0.22);
+  font-size: 0.8rem; color: #cbd5e1;
+}
+.cx-gate7-compare strong { color: var(--cx-emerald); }
+.cx-rules {
+  border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 10px;
+  background: rgba(5, 10, 22, 0.65); padding: 8px 11px;
+}
+.cx-rules summary { cursor: pointer; font-size: 0.78rem; font-weight: 700; color: #93c5fd; }
+.cx-rules p { margin: 7px 0 0; font-size: 0.78rem; color: #cbd5e1; line-height: 1.45; }
+
 .cx-badge {
   padding: 4px 10px; border-radius: 999px; font-size: 0.73rem; font-weight: 800;
   background: rgba(56, 189, 248, 0.16); color: var(--cx-cyan); border: 1px solid rgba(56, 189, 248, 0.35);

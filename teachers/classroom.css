@@ -232,6 +232,16 @@ article p.card-standards {padding-bottom:14px;font-size:.8rem;color:#9cc3e6;font
 .ws-key-list {margin:10px 0 0;padding-left:1.25rem;display:grid;gap:8px;color:#d6e6fa;font-size:.9rem;line-height:1.45}
 .ws-foot {display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .ws-print-btn {border:0;cursor:pointer;font:inherit}
+.ws-copy-btn {border:1px solid #486580;cursor:pointer;font:inherit}
+.copy-wrap {display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.copy-link-btn {
+  appearance:none;min-height:40px;padding:6px 12px;border-radius:10px;
+  border:1px solid #436182;background:#12223a;color:#d9e8fa;
+  font:650 .84rem/1.2 Inter,sans-serif;cursor:pointer;
+}
+.copy-link-btn:hover {border-color:var(--mint);color:#ffffff}
+.copy-link-btn[data-copied],.qotd-cycle[data-copied],.ws-copy-btn[data-copied] {border-color:var(--mint);color:var(--mint)}
+.copy-status {font-size:.8rem;font-weight:650;color:var(--mint)}
 @media print {
   body:has(#worksheetPreviewDialog[open]) > :not(main),
   body:has(#worksheetPreviewDialog[open]) main > :not(#worksheetPreviewDialog) {display:none!important}

@@ -68,3 +68,12 @@ export function pickBellRinger(date = new Date(), offset = 0) {
     meta: LESSON_STANDARDS[key],
   };
 }
+
+/**
+ * Midnight-safe fixed student path: omits &qotd=1 so every signed-out device
+ * opens this exact lesson question (answer hidden) even after midnight.
+ */
+export function buildFixedStudentPath(activityKey) {
+  const safeKey = LESSON_ORDER.includes(activityKey) ? activityKey : LESSON_ORDER[0];
+  return `/teachers/present/?activity=${safeKey}`;
+}
