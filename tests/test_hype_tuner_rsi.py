@@ -133,6 +133,51 @@ class HypeTunerAndRSITests(unittest.TestCase):
         self.assertIn("verified_receipt", enriched)
         self.assertEqual(set(enriched["depth"].keys()), {"curious", "power", "builder"})
 
+    def test_signal_loop_uses_gemini_helium_stateless_interactions_and_fallback(self):
+        import io
+        import urllib.error
+
+        attempted = []
+        captured = {}
+
+        class FakeResp:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+            def read(self):
+                return json.dumps({
+                    "steps": [{
+                        "type": "model_output",
+                        "content": [{"type": "text", "text": json.dumps({"shortlist_ids": [0, 1], "rationale": "Concrete tools."})}],
+                    }]
+                }).encode("utf-8")
+
+        def fake_urlopen(req, timeout=45):
+            body = json.loads(req.data.decode("utf-8"))
+            attempted.append(body["model"])
+            captured["url"] = req.full_url
+            captured["headers"] = {k.lower(): v for k, v in req.header_items()}
+            captured["body"] = body
+            if body["model"] == "gemini-helium":
+                raise urllib.error.HTTPError(
+                    req.full_url, 429, "Too Many Requests", {}, io.BytesIO(b'{"error":"rate limit"}')
+                )
+            return FakeResp()
+
+        with patch.object(signal_loop.urllib.request, "urlopen", side_effect=fake_urlopen):
+            out = signal_loop.call_gemini_json("secret-helium-key", "Curate", signal_loop.PASS1_SCHEMA)
+
+        self.assertEqual(out, {"shortlist_ids": [0, 1], "rationale": "Concrete tools."})
+        self.assertEqual(attempted, ["gemini-helium", "gemini-3.5-flash-lite"])
+        self.assertEqual(captured["url"], "https://generativelanguage.googleapis.com/v1/interactions")
+        self.assertEqual(captured["headers"].get("x-goog-api-key"), "secret-helium-key")
+        self.assertIs(captured["body"]["store"], False)
+        self.assertEqual(captured["body"]["response_format"]["schema"]["type"], "object")
+        self.assertEqual(captured["body"]["response_format"]["schema"]["properties"]["shortlist_ids"]["items"]["type"], "integer")
+
 
 if __name__ == "__main__":
     unittest.main()
