@@ -1,39 +1,93 @@
 {
-  "updated_at": "2026-12-30T21:28:53Z",
-  "last_checked_at": "2026-12-30T21:28:53Z",
-  "next_scan_at": "2026-12-30T22:00:00Z",
+  "updated_at": "2026-12-30T22:29:24Z",
+  "last_checked_at": "2026-12-30T22:29:24Z",
+  "next_scan_at": "2026-12-30T23:00:00Z",
   "distinct_domains": 2,
-  "edition_theme": "Today's scan covers new open database models, tracking discussions, and agent testing tools.",
+  "edition_theme": "Developers share new custom frameworks, tracking tools, and open-source models for building with AI.",
   "stories": [
     {
       "rank": 1,
-      "headline": "Inspect open-source AI models for databases and spreadsheets",
-      "what_happened": "A developer shared an open-source, interpretable artificial intelligence model built specifically for handling databases and spreadsheets.",
-      "why_it_matters": "Watch for improved transparency when deploying models for data-heavy tasks.",
+      "category": "AI Industry",
+      "headline": "Raxis – I rebuilt PyTorch's core to understand how it works",
+      "what_happened": "Reported by Show HN: Raxis – I rebuilt PyTorch's core to understand how it works.",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "impact_score": 67,
+      "lab_prompt": "As teams respond to Raxis – I rebuilt PyTorch's core to understand how it works, developers watch",
+      "accent": "amber",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51119028",
+      "published_at": "2026-12-30T14:05:21Z",
+      "age_hours": 8.4008,
+      "zero_hype": {
+        "evidence_tag": "Builder Project",
+        "shipped": "Reported by Show HN: Raxis – I rebuilt PyTorch's core to understand how it works.",
+        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+      },
+      "depth_notes": {
+        "curious": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+        "power": "I'm watching for what changes for people paying for, building with, or relying on these tools. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
+        "builder": "Reported by Show HN: Raxis – I rebuilt PyTorch's core to understand how it works. [Builder Project] Test prompt: As teams respond to Raxis – I rebuilt PyTorch's core to understand how it works, developers watch."
+      },
+      "cover_image": "assets/pulse-thumbs/1f2618b16152-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 2,
+      "headline": "Creator releases interpretable ai model for spreadsheets",
+      "what_happened": "An open-source AI model designed specifically for databases and spreadsheets was shared on Hacker News. The project focuses on model interpretability for structured data tasks.",
+      "why_it_matters": "Watch for how interpretable spreadsheet models improve transparency in automated data processing.",
       "category": "AI Models",
-      "impact_score": 75,
-      "lab_prompt": "To design an interpretable database model that explains its spreadsheet queries, you should",
+      "impact_score": 68,
+      "lab_prompt": "An open-source interpretable AI model designed for analyzing spreadsheets and databases can process",
       "accent": "cobalt",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51120034",
       "published_at": "2026-12-30T15:32:22Z",
-      "age_hours": 5.9419,
+      "age_hours": 6.9505,
       "zero_hype": {
         "evidence_tag": "Builder Project",
-        "shipped": "A developer shared an open-source, interpretable artificial intelligence model built specifically for handling databases and spreadsheets.",
+        "shipped": "An open-source AI model designed specifically for databases and spreadsheets was shared on Hacker News. The project focuses on model interpretability for structured data tasks.",
         "caveat": "Check independent evals, context pricing, and rate limits on your own tasks."
       },
       "depth_notes": {
-        "curious": "Watch for improved transparency when deploying models for data-heavy tasks.",
-        "power": "Watch for improved transparency when deploying models for data-heavy tasks. Practical check: Check independent evals, context pricing, and rate limits on your own tasks.",
-        "builder": "A developer shared an open-source, interpretable artificial intelligence model built specifically for handling databases and spreadsheets. [Builder Project] Test prompt: To design an interpretable database model that explains its spreadsheet queries, you should."
+        "curious": "Watch for how interpretable spreadsheet models improve transparency in automated data processing.",
+        "power": "Watch for how interpretable spreadsheet models improve transparency in automated data processing. Practical check: Check independent evals, context pricing, and rate limits on your own tasks.",
+        "builder": "An open-source AI model designed specifically for databases and spreadsheets was shared on Hacker News. The project focuses on model interpretability for structured data tasks. [Builder Project] Test prompt: An open-source interpretable AI model designed for analyzing spreadsheets and databases can process."
       },
       "cover_image": "assets/pulse-thumbs/ca6d6e3967f3-ai.webp",
       "cover_kind": "editorial"
     },
     {
-      "rank": 2,
+      "rank": 3,
+      "category": "AI Agents",
+      "headline": "Whodis – SEE WHICH AGENTS VISIT YOUR SITE AND WHERE THEY GET STUCK",
+      "what_happened": "Agents are getting stuck on your site right now.",
+      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+      "impact_score": 67,
+      "lab_prompt": "When an AI agent works on Whodis – SEE WHICH AGENTS VISIT YOUR SITE AND WHERE THEY GET STUCK, it still needs",
+      "accent": "cyan",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51124342",
+      "published_at": "2026-12-30T21:02:44Z",
+      "age_hours": 1.4444,
+      "zero_hype": {
+        "evidence_tag": "Builder Project",
+        "shipped": "Agents are getting stuck on your site right now.",
+        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
+      },
+      "depth_notes": {
+        "curious": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+        "power": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
+        "builder": "Agents are getting stuck on your site right now. [Builder Project] Test prompt: When an AI agent works on Whodis – SEE WHICH AGENTS VISIT YOUR SITE AND WHERE THEY GET STUCK, it still needs."
+      },
+      "cover_image": "assets/pulse-thumbs/7855761ef404-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 4,
       "headline": "Discuss hidden tracking tools inside the Claude assistant",
       "what_happened": "Lobsters AI users discussed the presence of a hidden tracking tool allegedly included within the Claude system.",
       "why_it_matters": "Check network traffic logs to verify what telemetry data applications transmit.",
@@ -45,7 +99,7 @@
       "source_name": "Lobsters AI",
       "source_url": "https://www.axios.com/2026/12/29/anthropic-backlash-claude-secret-tracking-tool",
       "published_at": "2026-12-30T08:09:29Z",
-      "age_hours": 13.3233,
+      "age_hours": 14.3319,
       "zero_hype": {
         "evidence_tag": "Community Buzz",
         "shipped": "Lobsters AI users discussed the presence of a hidden tracking tool allegedly included within the Claude system.",
@@ -60,7 +114,7 @@
       "cover_kind": "editorial"
     },
     {
-      "rank": 3,
+      "rank": 5,
       "headline": "Release distilled text-to-speech models for neon hillclimbs",
       "what_happened": "A developer published more audio distillation releases, comparing their output style to mini Levent.",
       "why_it_matters": "Expect faster audio generation pipelines from community distillation efforts.",
@@ -72,7 +126,7 @@
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51122214",
       "published_at": "2026-12-30T18:31:33Z",
-      "age_hours": 2.9555,
+      "age_hours": 3.9641,
       "zero_hype": {
         "evidence_tag": "Builder Project",
         "shipped": "A developer published more audio distillation releases, comparing their output style to mini Levent.",
@@ -85,170 +139,54 @@
       },
       "cover_image": "assets/pulse-thumbs/cb079a263576-ai.webp",
       "cover_kind": "editorial"
-    },
-    {
-      "rank": 4,
-      "headline": "Test AI agents against fake corporate networks",
-      "what_happened": "A Show HN submission introduced a simulated company network designed for testing artificial intelligence agent penetration capabilities.",
-      "why_it_matters": "Developers can now evaluate agent security boundaries safely in sandbox environments.",
-      "category": "AI Agents",
-      "impact_score": 82,
-      "lab_prompt": "To test an autonomous agent's ability to exploit vulnerabilities within a simulated enterprise",
-      "accent": "cyan",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51121110",
-      "published_at": "2026-12-30T17:01:26Z",
-      "age_hours": 4.4574,
-      "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "A Show HN submission introduced a simulated company network designed for testing artificial intelligence agent penetration capabilities.",
-        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
-      },
-      "depth_notes": {
-        "curious": "Developers can now evaluate agent security boundaries safely in sandbox environments.",
-        "power": "Developers can now evaluate agent security boundaries safely in sandbox environments. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
-        "builder": "A Show HN submission introduced a simulated company network designed for testing artificial intelligence agent penetration capabilities. [Builder Project] Test prompt: To test an autonomous agent's ability to exploit vulnerabilities within a simulated enterprise."
-      },
-      "cover_image": "assets/pulse-thumbs/bb03f39e8c9c-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
-      "rank": 5,
-      "headline": "Hover over YouTube thumbnails for AI summaries",
-      "what_happened": "A developer released a browser tool allowing users to bring their own keys to generate hover summaries for YouTube thumbnails.",
-      "why_it_matters": "Watch for more lightweight, Bring-Your-Own-Key browser utilities augmenting media consumption.",
-      "category": "AI Tools",
-      "impact_score": 65,
-      "lab_prompt": "To build a browser extension that generates quick video summaries upon mouse hover using",
-      "accent": "emerald",
-      "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51120783",
-      "published_at": "2026-12-30T16:29:14Z",
-      "age_hours": 4.9941,
-      "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "A developer released a browser tool allowing users to bring their own keys to generate hover summaries for YouTube thumbnails.",
-        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
-      },
-      "depth_notes": {
-        "curious": "Watch for more lightweight, Bring-Your-Own-Key browser utilities augmenting media consumption.",
-        "power": "Watch for more lightweight, Bring-Your-Own-Key browser utilities augmenting media consumption. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "A developer released a browser tool allowing users to bring their own keys to generate hover summaries for YouTube thumbnails. [Builder Project] Test prompt: To build a browser extension that generates quick video summaries upon mouse hover using."
-      },
-      "cover_image": "assets/pulse-thumbs/39b8920eaba7-ai.webp",
-      "cover_kind": "editorial"
     }
   ],
   "buzz_stories": [
     {
       "rank": 1,
-      "headline": "Test AI agents against fake corporate networks",
-      "what_happened": "A Show HN submission introduced a simulated company network designed for testing artificial intelligence agent penetration capabilities.",
-      "why_it_matters": "Developers can now evaluate agent security boundaries safely in sandbox environments.",
       "category": "AI Agents",
-      "impact_score": 82,
-      "lab_prompt": "To test an autonomous agent's ability to exploit vulnerabilities within a simulated enterprise",
+      "headline": "Whodis – SEE WHICH AGENTS VISIT YOUR SITE AND WHERE THEY GET STUCK",
+      "what_happened": "Agents are getting stuck on your site right now.",
+      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+      "impact_score": 81,
+      "lab_prompt": "When an AI agent works on Whodis – SEE WHICH AGENTS VISIT YOUR SITE AND WHERE THEY GET STUCK, it still needs",
       "accent": "cyan",
-      "status": "holding",
+      "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51121110",
-      "published_at": "2026-12-30T17:01:26Z",
-      "age_hours": 4.4574,
+      "source_url": "https://news.ycombinator.com/item?id=51124342",
+      "published_at": "2026-12-30T21:02:44Z",
+      "age_hours": 1.4444,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Builder Project",
-        "excitement_angle": "Why builders are talking: Test AI agents against fake corporate networks points toward faster ai agents workflows if real-world tests hold up.",
+        "excitement_angle": "Why builders are talking: Whodis – SEE WHICH AGENTS VISIT YOUR SITE AND WHERE THEY GET STUCK points toward faster ai agents workflows if real-world tests hold up.",
         "reality_check": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
       },
       "zero_hype": {
         "evidence_tag": "Builder Project",
-        "shipped": "A Show HN submission introduced a simulated company network designed for testing artificial intelligence agent penetration capabilities.",
+        "shipped": "Agents are getting stuck on your site right now.",
         "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
       },
       "depth_notes": {
-        "curious": "Developers can now evaluate agent security boundaries safely in sandbox environments.",
-        "power": "Developers can now evaluate agent security boundaries safely in sandbox environments. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
-        "builder": "A Show HN submission introduced a simulated company network designed for testing artificial intelligence agent penetration capabilities. [Builder Project] Test prompt: To test an autonomous agent's ability to exploit vulnerabilities within a simulated enterprise."
+        "curious": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+        "power": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
+        "builder": "Agents are getting stuck on your site right now. [Builder Project] Test prompt: When an AI agent works on Whodis – SEE WHICH AGENTS VISIT YOUR SITE AND WHERE THEY GET STUCK, it still needs."
       }
     },
     {
       "rank": 2,
       "category": "AI Industry",
-      "headline": "Linear Tabs (Chrome tabs as plaintext)",
-      "what_happened": "Linear Tabs is a Chrome extension that keeps your browser tabs in sync with a plaintext file, both ways.",
-      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 78,
-      "lab_prompt": "As teams respond to Linear Tabs (Chrome tabs as plaintext), developers watch",
-      "accent": "amber",
-      "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51124007",
-      "published_at": "2026-12-30T20:33:48Z",
-      "age_hours": 0.918,
-      "is_buzz": true,
-      "buzz_meta": {
-        "confidence_badge": "Builder Project",
-        "excitement_angle": "Why builders are talking: Linear Tabs (Chrome tabs as plaintext) points toward faster ai industry workflows if real-world tests hold up.",
-        "reality_check": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
-      },
-      "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "Linear Tabs is a Chrome extension that keeps your browser tabs in sync with a plaintext file, both ways.",
-        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
-      },
-      "depth_notes": {
-        "curious": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-        "power": "I'm watching for what changes for people paying for, building with, or relying on these tools. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
-        "builder": "Linear Tabs is a Chrome extension that keeps your browser tabs in sync with a plaintext file, both ways. [Builder Project] Test prompt: As teams respond to Linear Tabs (Chrome tabs as plaintext), developers watch."
-      }
-    },
-    {
-      "rank": 3,
-      "headline": "Discuss hidden tracking tools inside the Claude assistant",
-      "what_happened": "Lobsters AI users discussed the presence of a hidden tracking tool allegedly included within the Claude system.",
-      "why_it_matters": "Check network traffic logs to verify what telemetry data applications transmit.",
-      "category": "AI Industry",
-      "impact_score": 68,
-      "lab_prompt": "When analyzing a commercial assistant for undocumented telemetry endpoints, examine how requests",
-      "accent": "amber",
-      "status": "holding",
-      "source_name": "Lobsters AI",
-      "source_url": "https://www.axios.com/2026/12/29/anthropic-backlash-claude-secret-tracking-tool",
-      "published_at": "2026-12-30T08:09:29Z",
-      "age_hours": 13.3233,
-      "is_buzz": true,
-      "buzz_meta": {
-        "confidence_badge": "Community Buzz",
-        "excitement_angle": "Why builders are talking: Discuss hidden tracking tools inside the Claude assistant points toward faster ai industry workflows if real-world tests hold up.",
-        "reality_check": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
-      },
-      "zero_hype": {
-        "evidence_tag": "Community Buzz",
-        "shipped": "Lobsters AI users discussed the presence of a hidden tracking tool allegedly included within the Claude system.",
-        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
-      },
-      "depth_notes": {
-        "curious": "Check network traffic logs to verify what telemetry data applications transmit.",
-        "power": "Check network traffic logs to verify what telemetry data applications transmit. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
-        "builder": "Lobsters AI users discussed the presence of a hidden tracking tool allegedly included within the Claude system. [Community Buzz] Test prompt: When analyzing a commercial assistant for undocumented telemetry endpoints, examine how requests."
-      }
-    },
-    {
-      "rank": 4,
-      "category": "AI Industry",
       "headline": "Strict – Peer-to-peer Mac screen sharing powered by Tailscale",
       "what_happened": "Reported by Show HN: Strict – Peer-to-peer Mac screen sharing powered by Tailscale.",
       "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 78,
+      "impact_score": 79,
       "lab_prompt": "As teams respond to Strict – Peer-to-peer Mac screen sharing powered by Tailscale, developers watch",
       "accent": "amber",
       "status": "new",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51122864",
       "published_at": "2026-12-30T19:16:35Z",
-      "age_hours": 2.205,
+      "age_hours": 3.2136,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Builder Project",
@@ -267,38 +205,100 @@
       }
     },
     {
-      "rank": 5,
-      "category": "AI Industry",
-      "headline": "Hack is now optimized for iPhone Duo, plus toggle to block AI posts",
-      "what_happened": "Hi everyone, For 9+ years, I've been developing and maintaining HACK.",
-      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 77,
-      "lab_prompt": "As teams respond to Hack is now optimized for iPhone Duo, plus toggle to block AI posts, developers watch",
-      "accent": "amber",
-      "status": "new",
+      "rank": 3,
+      "category": "AI Tools",
+      "headline": "Anthropic's hidden tracking tool in Claude",
+      "what_happened": "Reported by Lobsters AI: Anthropic's hidden tracking tool in Claude.",
+      "why_it_matters": "The question for me is where this fits into a real project and how much setup it takes.",
+      "impact_score": 66,
+      "lab_prompt": "To put an AI tool to work on Anthropic's hidden tracking tool in Claude, a developer checks",
+      "accent": "emerald",
+      "status": "holding",
+      "source_name": "Lobsters AI",
+      "source_url": "https://www.axios.com/2026/12/29/anthropic-backlash-claude-secret-tracking-tool",
+      "published_at": "2026-12-30T08:09:29Z",
+      "age_hours": 14.3319,
+      "is_buzz": true,
+      "buzz_meta": {
+        "confidence_badge": "Community Buzz",
+        "excitement_angle": "Why builders are talking: Anthropic's hidden tracking tool in Claude points toward faster ai tools workflows if real-world tests hold up.",
+        "reality_check": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+      },
+      "zero_hype": {
+        "evidence_tag": "Community Buzz",
+        "shipped": "Reported by Lobsters AI: Anthropic's hidden tracking tool in Claude.",
+        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+      },
+      "depth_notes": {
+        "curious": "The question for me is where this fits into a real project and how much setup it takes.",
+        "power": "The question for me is where this fits into a real project and how much setup it takes. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "Reported by Lobsters AI: Anthropic's hidden tracking tool in Claude. [Community Buzz] Test prompt: To put an AI tool to work on Anthropic's hidden tracking tool in Claude, a developer checks."
+      }
+    },
+    {
+      "rank": 4,
+      "category": "AI Agents",
+      "headline": "A fake company network for your AI agent to break into",
+      "what_happened": "Reported by Show HN: A fake company network for your AI agent to break into.",
+      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+      "impact_score": 79,
+      "lab_prompt": "When an AI agent works on a fake company network for your AI agent to break into, it still needs",
+      "accent": "cyan",
+      "status": "holding",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51121498",
-      "published_at": "2026-12-30T17:32:29Z",
-      "age_hours": 3.94,
+      "source_url": "https://news.ycombinator.com/item?id=51121110",
+      "published_at": "2026-12-30T17:01:26Z",
+      "age_hours": 5.4661,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Builder Project",
-        "excitement_angle": "Why builders are talking: Hack is now optimized for iPhone Duo, plus toggle to block AI posts points toward faster ai industry workflows if real-world tests hold up.",
+        "excitement_angle": "Why builders are talking: A fake company network for your AI agent to break into points toward faster ai agents workflows if real-world tests hold up.",
+        "reality_check": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
+      },
+      "zero_hype": {
+        "evidence_tag": "Builder Project",
+        "shipped": "Reported by Show HN: A fake company network for your AI agent to break into.",
+        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
+      },
+      "depth_notes": {
+        "curious": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+        "power": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
+        "builder": "Reported by Show HN: A fake company network for your AI agent to break into. [Builder Project] Test prompt: When an AI agent works on a fake company network for your AI agent to break into, it still needs."
+      }
+    },
+    {
+      "rank": 5,
+      "category": "AI Industry",
+      "headline": "Linear Tabs (Chrome tabs as plaintext)",
+      "what_happened": "Linear Tabs is a Chrome extension that keeps your browser tabs in sync with a plaintext file, both ways.",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "impact_score": 78,
+      "lab_prompt": "As teams respond to Linear Tabs (Chrome tabs as plaintext), developers watch",
+      "accent": "amber",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51124007",
+      "published_at": "2026-12-30T20:33:48Z",
+      "age_hours": 1.9266,
+      "is_buzz": true,
+      "buzz_meta": {
+        "confidence_badge": "Builder Project",
+        "excitement_angle": "Why builders are talking: Linear Tabs (Chrome tabs as plaintext) points toward faster ai industry workflows if real-world tests hold up.",
         "reality_check": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
       },
       "zero_hype": {
         "evidence_tag": "Builder Project",
-        "shipped": "Hi everyone, For 9+ years, I've been developing and maintaining HACK.",
+        "shipped": "Linear Tabs is a Chrome extension that keeps your browser tabs in sync with a plaintext file, both ways.",
         "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
       },
       "depth_notes": {
         "curious": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
         "power": "I'm watching for what changes for people paying for, building with, or relying on these tools. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
-        "builder": "Hi everyone, For 9+ years, I've been developing and maintaining HACK. [Builder Project] Test prompt: As teams respond to Hack is now optimized for iPhone Duo, plus toggle to block AI posts, developers watch."
+        "builder": "Linear Tabs is a Chrome extension that keeps your browser tabs in sync with a plaintext file, both ways. [Builder Project] Test prompt: As teams respond to Linear Tabs (Chrome tabs as plaintext), developers watch."
       }
     }
   ],
   "meta": {
-    "source_hash": "977ab6fdddf0e9f49ee09f451e3722ef64b6b75f147c97b153ce294f27b5593a"
+    "source_hash": "81885dc0dbd1ecaffdd60404246395794f04c1bcf6ba0dd8eff5f6646c414c3b"
   }
 }

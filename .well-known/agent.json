@@ -139,31 +139,51 @@
     }
   ],
   "current_signal": {
-    "loop_number": 373,
-    "updated_at": "2026-12-30T21:28:54Z",
-    "category": "Vision Models",
-    "headline": "Testing if vision models can navigate using human-made maps",
-    "builder_note": "A new benchmark measures how well vision models help robots navigate using sketches and floor plans despite real-world gaps. It's a neat way to see how robots might find places without prior",
+    "loop_number": 374,
+    "updated_at": "2026-12-30T22:29:26Z",
+    "category": "AI Models",
+    "headline": "A new transformer generates novel views in constant time",
+    "builder_note": "It turns multiple images into 3D scenes without slowing down as you add more source views. It is a neat trick for handling heavy visual data efficiently.",
     "source_label": "Hugging Face Papers",
-    "source_url": "https://huggingface.co/papers/2612.45578"
+    "source_url": "https://huggingface.co/papers/2612.46632"
   },
   "pulse_24h": {
-    "updated_at": "2026-12-30T21:28:53Z",
-    "next_scan_at": "2026-12-30T22:00:00Z",
-    "edition_theme": "Today's scan covers new open database models, tracking discussions, and agent testing tools.",
+    "updated_at": "2026-12-30T22:29:24Z",
+    "next_scan_at": "2026-12-30T23:00:00Z",
+    "edition_theme": "Developers share new custom frameworks, tracking tools, and open-source models for building with AI.",
     "stories": [
       {
         "rank": 1,
+        "category": "AI Industry",
+        "headline": "Raxis – I rebuilt PyTorch's core to understand how it works",
+        "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+        "impact_score": 67,
+        "source_name": "Show HN",
+        "source_url": "https://news.ycombinator.com/item?id=51119028",
+        "published_at": "2026-12-30T14:05:21Z"
+      },
+      {
+        "rank": 2,
         "category": "AI Models",
-        "headline": "Inspect open-source AI models for databases and spreadsheets",
-        "why_it_matters": "Watch for improved transparency when deploying models for data-heavy tasks.",
-        "impact_score": 75,
+        "headline": "Creator releases interpretable ai model for spreadsheets",
+        "why_it_matters": "Watch for how interpretable spreadsheet models improve transparency in automated data processing.",
+        "impact_score": 68,
         "source_name": "Show HN",
         "source_url": "https://news.ycombinator.com/item?id=51120034",
         "published_at": "2026-12-30T15:32:22Z"
       },
       {
-        "rank": 2,
+        "rank": 3,
+        "category": "AI Agents",
+        "headline": "Whodis – SEE WHICH AGENTS VISIT YOUR SITE AND WHERE THEY GET STUCK",
+        "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+        "impact_score": 67,
+        "source_name": "Show HN",
+        "source_url": "https://news.ycombinator.com/item?id=51124342",
+        "published_at": "2026-12-30T21:02:44Z"
+      },
+      {
+        "rank": 4,
         "category": "AI Industry",
         "headline": "Discuss hidden tracking tools inside the Claude assistant",
         "why_it_matters": "Check network traffic logs to verify what telemetry data applications transmit.",
@@ -173,7 +193,7 @@
         "published_at": "2026-12-30T08:09:29Z"
       },
       {
-        "rank": 3,
+        "rank": 5,
         "category": "AI Tools",
         "headline": "Release distilled text-to-speech models for neon hillclimbs",
         "why_it_matters": "Expect faster audio generation pipelines from community distillation efforts.",
@@ -181,26 +201,6 @@
         "source_name": "Show HN",
         "source_url": "https://news.ycombinator.com/item?id=51122214",
         "published_at": "2026-12-30T18:31:33Z"
-      },
-      {
-        "rank": 4,
-        "category": "AI Agents",
-        "headline": "Test AI agents against fake corporate networks",
-        "why_it_matters": "Developers can now evaluate agent security boundaries safely in sandbox environments.",
-        "impact_score": 82,
-        "source_name": "Show HN",
-        "source_url": "https://news.ycombinator.com/item?id=51121110",
-        "published_at": "2026-12-30T17:01:26Z"
-      },
-      {
-        "rank": 5,
-        "category": "AI Tools",
-        "headline": "Hover over YouTube thumbnails for AI summaries",
-        "why_it_matters": "Watch for more lightweight, Bring-Your-Own-Key browser utilities augmenting media consumption.",
-        "impact_score": 65,
-        "source_name": "Show HN",
-        "source_url": "https://news.ycombinator.com/item?id=51120783",
-        "published_at": "2026-12-30T16:29:14Z"
       }
     ]
   }

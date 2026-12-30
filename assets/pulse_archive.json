@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-30T22:29:24Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Raxis – I rebuilt PyTorch's core to understand how it works",
+          "what_happened": "Reported by Show HN: Raxis – I rebuilt PyTorch's core to understand how it works.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Show HN",
+          "lab_prompt": "As teams respond to Raxis – I rebuilt PyTorch's core to understand how it works, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 67,
+          "source_url": "https://news.ycombinator.com/item?id=51119028",
+          "published_at": "2026-12-30T14:05:21Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Creator releases interpretable ai model for spreadsheets",
+          "what_happened": "An open-source AI model designed specifically for databases and spreadsheets was shared on Hacker News. The project focuses on model interpretability for structured data tasks.",
+          "why_it_matters": "Watch for how interpretable spreadsheet models improve transparency in automated data processing.",
+          "source_name": "Show HN",
+          "lab_prompt": "An open-source interpretable AI model designed for analyzing spreadsheets and databases can process",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=51120034",
+          "published_at": "2026-12-30T15:32:22Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Whodis – SEE WHICH AGENTS VISIT YOUR SITE AND WHERE THEY GET STUCK",
+          "what_happened": "Agents are getting stuck on your site right now.",
+          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+          "source_name": "Show HN",
+          "lab_prompt": "When an AI agent works on Whodis – SEE WHICH AGENTS VISIT YOUR SITE AND WHERE THEY GET STUCK, it still needs",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 67,
+          "source_url": "https://news.ycombinator.com/item?id=51124342",
+          "published_at": "2026-12-30T21:02:44Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Discuss hidden tracking tools inside the Claude assistant",
+          "what_happened": "Lobsters AI users discussed the presence of a hidden tracking tool allegedly included within the Claude system.",
+          "why_it_matters": "Check network traffic logs to verify what telemetry data applications transmit.",
+          "source_name": "Lobsters AI",
+          "lab_prompt": "When analyzing a commercial assistant for undocumented telemetry endpoints, examine how requests",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 68,
+          "source_url": "https://www.axios.com/2026/12/29/anthropic-backlash-claude-secret-tracking-tool",
+          "published_at": "2026-12-30T08:09:29Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Release distilled text-to-speech models for neon hillclimbs",
+          "what_happened": "A developer published more audio distillation releases, comparing their output style to mini Levent.",
+          "why_it_matters": "Expect faster audio generation pipelines from community distillation efforts.",
+          "source_name": "Show HN",
+          "lab_prompt": "To build a heavily distilled text-to-speech pipeline that runs efficiently on small hardware,",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=51122214",
+          "published_at": "2026-12-30T18:31:33Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-30T21:28:53Z",
       "stories": [
         {
@@ -10847,117 +10917,6 @@
           "impact_score": 78,
           "source_url": "https://news.ycombinator.com/item?id=51026199",
           "published_at": "2026-12-23T17:37:15Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-24T00:31:58Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Claude is refusing to do a ton of math now",
-          "what_happened": "On Monday, Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6, two of the most intelligent and capable AI models it has ever made publicly available.",
-          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
-          "source_name": "The Verge",
-          "lab_prompt": "When a language model handles claude is refusing to do a ton of math now, the next token depends on",
-          "media": {
-            "page": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
-            "slides": [
-              {
-                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/STKS537_AI_MATH_7.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
-              }
-            ]
-          },
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 70,
-          "source_url": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
-          "published_at": "2026-12-23T15:13:22Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Run large mixture of experts models efficiently",
-          "what_happened": "A developer shared Inferrax, a Rust and Metal 4.1 LLM engine running a 95B MoE model in 23 GiB. The project was published on Hacker News.",
-          "why_it_matters": "Watch for memory-efficient local deployment options handling massive models on consumer hardware.",
-          "source_name": "Hacker News",
-          "lab_prompt": "Write a Rust configuration function to optimize a large mixture of experts model",
-          "media": {
-            "page": "https://github.com/erfanzar/inferrex",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/erfanzar/inferrex/HEAD/docs/speedup-light.gif"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/erfanzar/inferrex/HEAD/docs/pipeline-light.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/erfanzar/inferrex/HEAD/docs/memory-light.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/erfanzar/inferrex/HEAD/docs/hud-dark.gif"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 78,
-          "source_url": "https://news.ycombinator.com/item?id=51022963",
-          "published_at": "2026-12-23T13:43:24Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Cloudflare reports 3,000% jump in cyberattack response calls in December as AI…",
-          "what_happened": "AI-powered hacking tools are allowing attackers, including nation-states, to accelerate their campaigns and exploit overlooked security weaknesses.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "TechCrunch",
-          "lab_prompt": "As teams respond to cloudflare reports 3,000% jump in cyberattack response calls in, developers watch",
-          "media": {
-            "page": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/",
-            "slides": [
-              {
-                "url": "https://techcrunch.com/wp-content/uploads/2022/06/GettyImages-1186369127.jpeg?resize=1200,800"
-              }
-            ]
-          },
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/",
-          "published_at": "2026-12-23T16:43:29Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Friend redesigns AI companionship pendant for high prices",
-          "what_happened": "Friend redesigned its AI companionship pendant into a premium experience. The startup priced the subscription service at $999 per month.",
-          "why_it_matters": "Niche hardware pricing models are shifting toward extreme monthly subscription tiers.",
-          "source_name": "The Verge",
-          "lab_prompt": "Evaluate the economic viability of a nine hundred ninety nine dollar monthly AI hardware",
-          "media": {
-            "page": "https://www.theverge.com/ai-artificial-intelligence/1061968/friend-ai-pendant-999",
-            "slides": [
-              {
-                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Friend-AI-pendant.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
-              }
-            ]
-          },
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 65,
-          "source_url": "https://www.theverge.com/ai-artificial-intelligence/1061968/friend-ai-pendant-999",
-          "published_at": "2026-12-23T14:03:21Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Launch Windows settings faster with native utility",
-          "what_happened": "A developer built Setti, a native Windows settings launcher that opens a window in 47 milliseconds. The portable 3.4 MB executable uses Go and raw Win32 without installers.",
-          "why_it_matters": "Prioritize lightweight system utilities to reduce latency in everyday developer workflows.",
-          "source_name": "Show HN",
-          "lab_prompt": "Create a Go function using raw Win32 APIs to display a window under",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 60,
-          "source_url": "https://news.ycombinator.com/item?id=51026426",
-          "published_at": "2026-12-23T17:55:00Z"
         }
       ]
     }
