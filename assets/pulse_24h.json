@@ -1,121 +1,12 @@
 {
-  "updated_at": "2026-12-30T08:45:18Z",
-  "last_checked_at": "2026-12-30T08:45:18Z",
-  "next_scan_at": "2026-12-30T09:00:00Z",
+  "updated_at": "2026-12-30T09:40:07Z",
+  "last_checked_at": "2026-12-30T09:40:07Z",
+  "next_scan_at": "2026-12-30T10:00:00Z",
   "distinct_domains": 1,
-  "edition_theme": "Tracking ai agents, ai tools across 1 verified source.",
+  "edition_theme": "today's open-source releases highlight new agentic tools for finance, hardware scheduling, and design workflows.",
   "stories": [
     {
       "rank": 1,
-      "headline": "Connect AI agents to read and edit Figma designs",
-      "what_happened": "A developer shared OpenFigma MCP to let any AI agent read and edit user Figma designs. The tool acts as a bridge for automated design tasks.",
-      "why_it_matters": "Watch for smoother end-to-end design workflows driven entirely by chat interfaces.",
-      "category": "AI Agents",
-      "impact_score": 75,
-      "lab_prompt": "Write a Model Context Protocol configuration that connects an AI agent to Figma for",
-      "accent": "cyan",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51112264",
-      "published_at": "2026-12-30T00:04:17Z",
-      "age_hours": 8.6836,
-      "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "A developer shared OpenFigma MCP to let any AI agent read and edit user Figma designs. The tool acts as a bridge for automated design tasks.",
-        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
-      },
-      "depth_notes": {
-        "curious": "Watch for smoother end-to-end design workflows driven entirely by chat interfaces.",
-        "power": "Watch for smoother end-to-end design workflows driven entirely by chat interfaces. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
-        "builder": "A developer shared OpenFigma MCP to let any AI agent read and edit user Figma designs. The tool acts as a bridge for automated design tasks. [Builder Project] Test prompt: Write a Model Context Protocol configuration that connects an AI agent to Figma for."
-      },
-      "cover_image": "assets/pulse-thumbs/78177fbee060-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
-      "rank": 2,
-      "headline": "Build native Windows AI agents using Rust",
-      "what_happened": "A creator published Ru-skydive, a native Rust Windows AI agent and model context protocol server achieving an 84.5 percent score on Windows Agent Arena.",
-      "why_it_matters": "Watch for performance improvements when running native Windows automation agents written in Rust.",
-      "category": "AI Agents",
-      "impact_score": 78,
-      "lab_prompt": "Implement a Rust function that handles Windows desktop interactions for an autonomous AI",
-      "accent": "cyan",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51113290",
-      "published_at": "2026-12-30T02:05:40Z",
-      "age_hours": 6.6605,
-      "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "A creator published Ru-skydive, a native Rust Windows AI agent and model context protocol server achieving an 84.5 percent score on Windows Agent Arena.",
-        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
-      },
-      "depth_notes": {
-        "curious": "Watch for performance improvements when running native Windows automation agents written in Rust.",
-        "power": "Watch for performance improvements when running native Windows automation agents written in Rust. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
-        "builder": "A creator published Ru-skydive, a native Rust Windows AI agent and model context protocol server achieving an 84.5 percent score on Windows Agent Arena. [Builder Project] Test prompt: Implement a Rust function that handles Windows desktop interactions for an autonomous AI."
-      },
-      "media": {
-        "page": "https://github.com/uniteonline/ru-open-skydive",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/uniteonline/ru-open-skydive/HEAD/docs/benchmark-screenshots/03_calc_3pivots_styled_result.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/uniteonline/ru-open-skydive/HEAD/docs/benchmark-screenshots/04_calc_pivot_chart_result.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/uniteonline/ru-open-skydive/HEAD/docs/benchmark-screenshots/11_telegram_group_reply_demo.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/uniteonline/ru-open-skydive/HEAD/docs/benchmark-screenshots/01_waa_leaderboard_comparison.png"
-          }
-        ]
-      },
-      "cover_image": "assets/pulse-thumbs/e4a4f5223677-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
-      "rank": 3,
-      "headline": "Schedule local AI inference across Apple Silicon hardware",
-      "what_happened": "A developer released GPU Pipeline, a shared local AI inference scheduler built specifically for Apple Silicon chips.",
-      "why_it_matters": "Watch how local resource sharing changes multi-model execution speeds on local hardware.",
-      "category": "AI Tools",
-      "impact_score": 72,
-      "lab_prompt": "Create an inference scheduler algorithm that allocates Apple Silicon GPU memory between concurrent",
-      "accent": "emerald",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51114539",
-      "published_at": "2026-12-30T04:51:47Z",
-      "age_hours": 3.8919,
-      "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "A developer released GPU Pipeline, a shared local AI inference scheduler built specifically for Apple Silicon chips.",
-        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
-      },
-      "depth_notes": {
-        "curious": "Watch how local resource sharing changes multi-model execution speeds on local hardware.",
-        "power": "Watch how local resource sharing changes multi-model execution speeds on local hardware. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "A developer released GPU Pipeline, a shared local AI inference scheduler built specifically for Apple Silicon chips. [Builder Project] Test prompt: Create an inference scheduler algorithm that allocates Apple Silicon GPU memory between concurrent."
-      },
-      "media": {
-        "page": "https://github.com/allengeer/gpupipeline",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/allengeer/gpupipeline/HEAD/docs/benchmarks/robot-race.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/allengeer/gpupipeline/HEAD/docs/benchmarks/queue-banner.png"
-          }
-        ]
-      },
-      "cover_image": "assets/pulse-thumbs/ca57103b272a-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
-      "rank": 4,
       "headline": "Operate an open source finance terminal with agents",
       "what_happened": "The creator of Fincept Terminal shared that the open-source project now features full natural language and voice agent control.",
       "why_it_matters": "Finance workflows can now rely on voice-operated agents thanks to improved frontier model capabilities.",
@@ -127,7 +18,7 @@
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51114328",
       "published_at": "2026-12-30T04:22:46Z",
-      "age_hours": 4.3755,
+      "age_hours": 5.2891,
       "zero_hype": {
         "evidence_tag": "Builder Project",
         "shipped": "The creator of Fincept Terminal shared that the open-source project now features full natural language and voice agent control.",
@@ -159,30 +50,147 @@
       "cover_kind": "editorial"
     },
     {
-      "rank": 5,
-      "headline": "Translate ePub books while preserving original layouts",
-      "what_happened": "A developer introduced Kalamus, an AI-powered ePub translator designed to keep the original document layout intact.",
-      "why_it_matters": "Watch for better formatting preservation during automated document localization tasks.",
+      "rank": 2,
+      "headline": "Schedule local AI inference across Apple Silicon hardware",
+      "what_happened": "A developer published GPU Pipeline, which provides a shared local AI inference scheduler specifically built for Apple Silicon chips.",
+      "why_it_matters": "Local hardware schedulers improve how multiple models share Apple Silicon resources.",
       "category": "AI Tools",
-      "impact_score": 70,
-      "lab_prompt": "Extract text blocks from an ePub file while keeping the original layout metadata intact for",
+      "impact_score": 72,
+      "lab_prompt": "Configure a shared local AI inference scheduler to manage memory allocation across",
       "accent": "emerald",
-      "status": "new",
+      "status": "holding",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51111485",
-      "published_at": "2026-12-29T22:55:54Z",
-      "age_hours": 9.8233,
+      "source_url": "https://news.ycombinator.com/item?id=51114539",
+      "published_at": "2026-12-30T04:51:47Z",
+      "age_hours": 4.8055,
       "zero_hype": {
         "evidence_tag": "Builder Project",
-        "shipped": "A developer introduced Kalamus, an AI-powered ePub translator designed to keep the original document layout intact.",
+        "shipped": "A developer published GPU Pipeline, which provides a shared local AI inference scheduler specifically built for Apple Silicon chips.",
         "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "depth_notes": {
-        "curious": "Watch for better formatting preservation during automated document localization tasks.",
-        "power": "Watch for better formatting preservation during automated document localization tasks. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "A developer introduced Kalamus, an AI-powered ePub translator designed to keep the original document layout intact. [Builder Project] Test prompt: Extract text blocks from an ePub file while keeping the original layout metadata intact for."
+        "curious": "Local hardware schedulers improve how multiple models share Apple Silicon resources.",
+        "power": "Local hardware schedulers improve how multiple models share Apple Silicon resources. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "A developer published GPU Pipeline, which provides a shared local AI inference scheduler specifically built for Apple Silicon chips. [Builder Project] Test prompt: Configure a shared local AI inference scheduler to manage memory allocation across."
       },
-      "cover_image": "assets/pulse-thumbs/ecfab6df421d-ai.webp",
+      "media": {
+        "page": "https://github.com/allengeer/gpupipeline",
+        "slides": [
+          {
+            "url": "https://raw.githubusercontent.com/allengeer/gpupipeline/HEAD/docs/benchmarks/robot-race.png"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/allengeer/gpupipeline/HEAD/docs/benchmarks/queue-banner.png"
+          }
+        ]
+      },
+      "cover_image": "assets/pulse-thumbs/ca57103b272a-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 3,
+      "headline": "Connect AI agents to edit Figma designs directly",
+      "what_happened": "A contributor released OpenFigma MCP, a project designed to let any AI agent read and edit user designs inside Figma.",
+      "why_it_matters": "Model context protocol servers enable agents to manipulate design files without manual exporting.",
+      "category": "AI Tools",
+      "impact_score": 78,
+      "lab_prompt": "Write a context protocol tool that allows an AI assistant to read and edit",
+      "accent": "emerald",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51112264",
+      "published_at": "2026-12-30T00:04:17Z",
+      "age_hours": 9.5972,
+      "zero_hype": {
+        "evidence_tag": "Builder Project",
+        "shipped": "A contributor released OpenFigma MCP, a project designed to let any AI agent read and edit user designs inside Figma.",
+        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+      },
+      "depth_notes": {
+        "curious": "Model context protocol servers enable agents to manipulate design files without manual exporting.",
+        "power": "Model context protocol servers enable agents to manipulate design files without manual exporting. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "A contributor released OpenFigma MCP, a project designed to let any AI agent read and edit user designs inside Figma. [Builder Project] Test prompt: Write a context protocol tool that allows an AI assistant to read and edit."
+      },
+      "cover_image": "assets/pulse-thumbs/78177fbee060-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 4,
+      "headline": "Run native Rust Windows AI agents with high accuracy",
+      "what_happened": "A developer published Ru-skydive, a native Rust Windows AI agent and model context protocol server boasting an 84.5 percent Windows Agent Arena score.",
+      "why_it_matters": "Rust implementations provide efficient, native execution for desktop operating system agents.",
+      "category": "AI Agents",
+      "impact_score": 74,
+      "lab_prompt": "Build a native Windows automation agent in Rust that achieves high task completion",
+      "accent": "cyan",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51113290",
+      "published_at": "2026-12-30T02:05:40Z",
+      "age_hours": 7.5741,
+      "zero_hype": {
+        "evidence_tag": "Builder Project",
+        "shipped": "A developer published Ru-skydive, a native Rust Windows AI agent and model context protocol server boasting an 84.5 percent Windows Agent Arena score.",
+        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
+      },
+      "depth_notes": {
+        "curious": "Rust implementations provide efficient, native execution for desktop operating system agents.",
+        "power": "Rust implementations provide efficient, native execution for desktop operating system agents. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
+        "builder": "A developer published Ru-skydive, a native Rust Windows AI agent and model context protocol server boasting an 84.5 percent Windows Agent Arena score. [Builder Project] Test prompt: Build a native Windows automation agent in Rust that achieves high task completion."
+      },
+      "media": {
+        "page": "https://github.com/uniteonline/ru-open-skydive",
+        "slides": [
+          {
+            "url": "https://raw.githubusercontent.com/uniteonline/ru-open-skydive/HEAD/docs/benchmark-screenshots/03_calc_3pivots_styled_result.png"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/uniteonline/ru-open-skydive/HEAD/docs/benchmark-screenshots/04_calc_pivot_chart_result.png"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/uniteonline/ru-open-skydive/HEAD/docs/benchmark-screenshots/11_telegram_group_reply_demo.png"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/uniteonline/ru-open-skydive/HEAD/docs/benchmark-screenshots/01_waa_leaderboard_comparison.png"
+          }
+        ]
+      },
+      "cover_image": "assets/pulse-thumbs/e4a4f5223677-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 5,
+      "category": "AI Industry",
+      "headline": "Turn normal English into instructions for AI code-writing software",
+      "what_happened": "The issue around needing technical terms when talking to coders.",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "impact_score": 66,
+      "lab_prompt": "As teams respond to Turn normal English into instructions for AI code-writing software, developers watch",
+      "accent": "amber",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51114684",
+      "published_at": "2026-12-30T05:11:49Z",
+      "age_hours": 4.4716,
+      "zero_hype": {
+        "evidence_tag": "Builder Project",
+        "shipped": "The issue around needing technical terms when talking to coders.",
+        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+      },
+      "depth_notes": {
+        "curious": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+        "power": "I'm watching for what changes for people paying for, building with, or relying on these tools. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
+        "builder": "The issue around needing technical terms when talking to coders. [Builder Project] Test prompt: As teams respond to Turn normal English into instructions for AI code-writing software, developers watch."
+      },
+      "media": {
+        "page": "https://github.com/OpenComets/velocity-skills",
+        "slides": [
+          {
+            "url": "https://raw.githubusercontent.com/OpenComets/velocity-skills/main/assets/banner.png"
+          }
+        ]
+      },
+      "cover_image": "assets/pulse-thumbs/82fce758be63-ai.webp",
       "cover_kind": "editorial"
     }
   ],
@@ -200,7 +208,7 @@
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51114328",
       "published_at": "2026-12-30T04:22:46Z",
-      "age_hours": 4.3755,
+      "age_hours": 5.2891,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Builder Project",
@@ -220,33 +228,33 @@
     },
     {
       "rank": 2,
-      "headline": "Connect AI agents to read and edit Figma designs",
-      "what_happened": "A developer shared OpenFigma MCP to let any AI agent read and edit user Figma designs. The tool acts as a bridge for automated design tasks.",
-      "why_it_matters": "Watch for smoother end-to-end design workflows driven entirely by chat interfaces.",
-      "category": "AI Agents",
+      "headline": "Connect AI agents to edit Figma designs directly",
+      "what_happened": "A contributor released OpenFigma MCP, a project designed to let any AI agent read and edit user designs inside Figma.",
+      "why_it_matters": "Model context protocol servers enable agents to manipulate design files without manual exporting.",
+      "category": "AI Tools",
       "impact_score": 79,
-      "lab_prompt": "Write a Model Context Protocol configuration that connects an AI agent to Figma for",
-      "accent": "cyan",
+      "lab_prompt": "Write a context protocol tool that allows an AI assistant to read and edit",
+      "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51112264",
       "published_at": "2026-12-30T00:04:17Z",
-      "age_hours": 8.6836,
+      "age_hours": 9.5972,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Builder Project",
-        "excitement_angle": "Why builders are talking: Connect AI agents to read and edit Figma designs points toward faster ai agents workflows if real-world tests hold up.",
-        "reality_check": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
+        "excitement_angle": "Why builders are talking: Connect AI agents to edit Figma designs directly points toward faster ai tools workflows if real-world tests hold up.",
+        "reality_check": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "zero_hype": {
         "evidence_tag": "Builder Project",
-        "shipped": "A developer shared OpenFigma MCP to let any AI agent read and edit user Figma designs. The tool acts as a bridge for automated design tasks.",
-        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
+        "shipped": "A contributor released OpenFigma MCP, a project designed to let any AI agent read and edit user designs inside Figma.",
+        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "depth_notes": {
-        "curious": "Watch for smoother end-to-end design workflows driven entirely by chat interfaces.",
-        "power": "Watch for smoother end-to-end design workflows driven entirely by chat interfaces. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
-        "builder": "A developer shared OpenFigma MCP to let any AI agent read and edit user Figma designs. The tool acts as a bridge for automated design tasks. [Builder Project] Test prompt: Write a Model Context Protocol configuration that connects an AI agent to Figma for."
+        "curious": "Model context protocol servers enable agents to manipulate design files without manual exporting.",
+        "power": "Model context protocol servers enable agents to manipulate design files without manual exporting. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "A contributor released OpenFigma MCP, a project designed to let any AI agent read and edit user designs inside Figma. [Builder Project] Test prompt: Write a context protocol tool that allows an AI assistant to read and edit."
       }
     },
     {
@@ -262,7 +270,7 @@
       "source_name": "Lobsters AI",
       "source_url": "https://www.axios.com/2026/12/29/anthropic-backlash-claude-secret-tracking-tool",
       "published_at": "2026-12-30T08:09:29Z",
-      "age_hours": 0.5969,
+      "age_hours": 1.5105,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Community Buzz",
@@ -293,7 +301,7 @@
       "source_name": "Lobsters AI",
       "source_url": "https://media.ccc.de/v/40c3-3594-small-quirky-needy-building-language-models-from-scratch",
       "published_at": "2026-12-29T18:32:36Z",
-      "age_hours": 14.2116,
+      "age_hours": 15.1252,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Community Buzz",
@@ -313,37 +321,37 @@
     },
     {
       "rank": 5,
-      "headline": "Build native Windows AI agents using Rust",
-      "what_happened": "A creator published Ru-skydive, a native Rust Windows AI agent and model context protocol server achieving an 84.5 percent score on Windows Agent Arena.",
-      "why_it_matters": "Watch for performance improvements when running native Windows automation agents written in Rust.",
+      "headline": "Run native Rust Windows AI agents with high accuracy",
+      "what_happened": "A developer published Ru-skydive, a native Rust Windows AI agent and model context protocol server boasting an 84.5 percent Windows Agent Arena score.",
+      "why_it_matters": "Rust implementations provide efficient, native execution for desktop operating system agents.",
       "category": "AI Agents",
       "impact_score": 78,
-      "lab_prompt": "Implement a Rust function that handles Windows desktop interactions for an autonomous AI",
+      "lab_prompt": "Build a native Windows automation agent in Rust that achieves high task completion",
       "accent": "cyan",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51113290",
       "published_at": "2026-12-30T02:05:40Z",
-      "age_hours": 6.6605,
+      "age_hours": 7.5741,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Builder Project",
-        "excitement_angle": "Why builders are talking: Build native Windows AI agents using Rust points toward faster ai agents workflows if real-world tests hold up.",
+        "excitement_angle": "Why builders are talking: Run native Rust Windows AI agents with high accuracy points toward faster ai agents workflows if real-world tests hold up.",
         "reality_check": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
       },
       "zero_hype": {
         "evidence_tag": "Builder Project",
-        "shipped": "A creator published Ru-skydive, a native Rust Windows AI agent and model context protocol server achieving an 84.5 percent score on Windows Agent Arena.",
+        "shipped": "A developer published Ru-skydive, a native Rust Windows AI agent and model context protocol server boasting an 84.5 percent Windows Agent Arena score.",
         "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
       },
       "depth_notes": {
-        "curious": "Watch for performance improvements when running native Windows automation agents written in Rust.",
-        "power": "Watch for performance improvements when running native Windows automation agents written in Rust. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
-        "builder": "A creator published Ru-skydive, a native Rust Windows AI agent and model context protocol server achieving an 84.5 percent score on Windows Agent Arena. [Builder Project] Test prompt: Implement a Rust function that handles Windows desktop interactions for an autonomous AI."
+        "curious": "Rust implementations provide efficient, native execution for desktop operating system agents.",
+        "power": "Rust implementations provide efficient, native execution for desktop operating system agents. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
+        "builder": "A developer published Ru-skydive, a native Rust Windows AI agent and model context protocol server boasting an 84.5 percent Windows Agent Arena score. [Builder Project] Test prompt: Build a native Windows automation agent in Rust that achieves high task completion."
       }
     }
   ],
   "meta": {
-    "source_hash": "85ab926630720de1b4911f321b2378aed464bda049a304a065b41b3dc13557db"
+    "source_hash": "f5043cf282cecc7a1272a1fee90b7db251a72d6937bdff5b7408b5c285b85d6f"
   }
 }

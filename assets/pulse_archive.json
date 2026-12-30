@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-30T09:40:07Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Operate an open source finance terminal with agents",
+          "what_happened": "The creator of Fincept Terminal shared that the open-source project now features full natural language and voice agent control.",
+          "why_it_matters": "Finance workflows can now rely on voice-operated agents thanks to improved frontier model capabilities.",
+          "source_name": "Show HN",
+          "lab_prompt": "Set up an open-source terminal that responds to natural language commands for",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 85,
+          "source_url": "https://news.ycombinator.com/item?id=51114328",
+          "published_at": "2026-12-30T04:22:46Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Schedule local AI inference across Apple Silicon hardware",
+          "what_happened": "A developer published GPU Pipeline, which provides a shared local AI inference scheduler specifically built for Apple Silicon chips.",
+          "why_it_matters": "Local hardware schedulers improve how multiple models share Apple Silicon resources.",
+          "source_name": "Show HN",
+          "lab_prompt": "Configure a shared local AI inference scheduler to manage memory allocation across",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=51114539",
+          "published_at": "2026-12-30T04:51:47Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Connect AI agents to edit Figma designs directly",
+          "what_happened": "A contributor released OpenFigma MCP, a project designed to let any AI agent read and edit user designs inside Figma.",
+          "why_it_matters": "Model context protocol servers enable agents to manipulate design files without manual exporting.",
+          "source_name": "Show HN",
+          "lab_prompt": "Write a context protocol tool that allows an AI assistant to read and edit",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 78,
+          "source_url": "https://news.ycombinator.com/item?id=51112264",
+          "published_at": "2026-12-30T00:04:17Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Run native Rust Windows AI agents with high accuracy",
+          "what_happened": "A developer published Ru-skydive, a native Rust Windows AI agent and model context protocol server boasting an 84.5 percent Windows Agent Arena score.",
+          "why_it_matters": "Rust implementations provide efficient, native execution for desktop operating system agents.",
+          "source_name": "Show HN",
+          "lab_prompt": "Build a native Windows automation agent in Rust that achieves high task completion",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 74,
+          "source_url": "https://news.ycombinator.com/item?id=51113290",
+          "published_at": "2026-12-30T02:05:40Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Turn normal English into instructions for AI code-writing software",
+          "what_happened": "The issue around needing technical terms when talking to coders.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Show HN",
+          "lab_prompt": "As teams respond to Turn normal English into instructions for AI code-writing software, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 66,
+          "source_url": "https://news.ycombinator.com/item?id=51114684",
+          "published_at": "2026-12-30T05:11:49Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-30T08:45:18Z",
       "stories": [
         {
@@ -23,6 +93,23 @@
           "why_it_matters": "Watch for performance improvements when running native Windows automation agents written in Rust.",
           "source_name": "Show HN",
           "lab_prompt": "Implement a Rust function that handles Windows desktop interactions for an autonomous AI",
+          "media": {
+            "page": "https://github.com/uniteonline/ru-open-skydive",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/uniteonline/ru-open-skydive/HEAD/docs/benchmark-screenshots/03_calc_3pivots_styled_result.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/uniteonline/ru-open-skydive/HEAD/docs/benchmark-screenshots/04_calc_pivot_chart_result.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/uniteonline/ru-open-skydive/HEAD/docs/benchmark-screenshots/11_telegram_group_reply_demo.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/uniteonline/ru-open-skydive/HEAD/docs/benchmark-screenshots/01_waa_leaderboard_comparison.png"
+              }
+            ]
+          },
           "category": "AI Agents",
           "accent": "cyan",
           "impact_score": 78,
@@ -36,6 +123,17 @@
           "why_it_matters": "Watch how local resource sharing changes multi-model execution speeds on local hardware.",
           "source_name": "Show HN",
           "lab_prompt": "Create an inference scheduler algorithm that allocates Apple Silicon GPU memory between concurrent",
+          "media": {
+            "page": "https://github.com/allengeer/gpupipeline",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/allengeer/gpupipeline/HEAD/docs/benchmarks/robot-race.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/allengeer/gpupipeline/HEAD/docs/benchmarks/queue-banner.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 72,
@@ -49,6 +147,23 @@
           "why_it_matters": "Finance workflows can now rely on voice-operated agents thanks to improved frontier model capabilities.",
           "source_name": "Show HN",
           "lab_prompt": "Set up an open-source terminal that responds to natural language commands for",
+          "media": {
+            "page": "https://github.com/Fincept-Corporation/FinceptTerminal",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/Dashboard.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/Markets.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/EquityResearch.png"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/EquityTrading.png"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 85,
@@ -10855,84 +10970,6 @@
           "impact_score": 82,
           "source_url": "https://news.ycombinator.com/item?id=51022963",
           "published_at": "2026-12-23T13:43:24Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-23T17:34:01Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: PhantomEnvironments - Training Agents in Fictional Worlds",
-          "what_happened": "Can an agent that learns to search only in fictional worlds answer real questions on the live web?",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on show HN: PhantomEnvironments - Training Agents in Fictional Worlds, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=51025071",
-          "published_at": "2026-12-23T16:16:31Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Show HN: PlotJuggler4, multi-modal robotic data visualization",
-          "what_happened": "I have always said that PlotJuggler is my love letter to the open source robotic community.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to show HN: PlotJuggler4, multi-modal robotic data visualization, developers watch",
-          "media": {
-            "page": "https://github.com/PlotJuggler/PlotJuggler",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/PlotJuggler/PlotJuggler/HEAD/docs/images/anymal.png"
-              }
-            ]
-          },
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://news.ycombinator.com/item?id=51023549",
-          "published_at": "2026-12-23T14:29:50Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Show HN: Gametape - Logs to create hyper-personalized software",
-          "what_happened": "I'm Arnav - I run a startup called Morphik.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to show HN: Gametape - Logs to create hyper-personalized software, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=51025096",
-          "published_at": "2026-12-23T16:17:54Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Release Freefall for Windows as an open-source voice agent",
-          "what_happened": "A developer shared Freefall for Windows, an open-source voice and screen artificial intelligence desktop agent.",
-          "why_it_matters": "Watch for adoption trends in open-source desktop voice and screen agents built for Windows environments.",
-          "source_name": "Show HN",
-          "lab_prompt": "Build a basic desktop event listener that captures microphone audio and screen frames for a local agent",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 72,
-          "source_url": "https://news.ycombinator.com/item?id=51023533",
-          "published_at": "2026-12-23T14:28:53Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Show HN: I log AI outages, breaches, CVEs, capability, etc. from 170 sources",
-          "what_happened": "Show HN: I log AI outages, breaches, CVEs, capability, etc. from 170 sources.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to i log AI outages, breaches, CVEs, capability, etc. from 170 sources, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 77,
-          "source_url": "https://news.ycombinator.com/item?id=51025861",
-          "published_at": "2026-12-23T17:11:26Z"
         }
       ]
     }
