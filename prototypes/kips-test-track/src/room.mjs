@@ -60,6 +60,7 @@ function spotMap() {
 }
 const seats = {
   kip: [330, 339],
+  solo: [380, 393],
   vega: [1378, 354],
   lumi: [325, 663],
   kaia: [1355, 634],
@@ -330,6 +331,19 @@ export async function createRoom(canvas, reduce) {
     wave.add(line);
     return { thickness, positions };
   });
+  // Replace just the glass material. Housing, liner, lip, screws and
+  // reflections keep their authored materials in the Blender model.
+  const signals = Array.from({ length: 3 }, (_, i) => {
+    const lens = part("SoloLamp" + i),
+      socket = part("LampSocket" + i);
+    const glass = lens.material.clone();
+    glass.toneMapped = false;
+    glass.envMapIntensity = 0.24;
+    lens.material = glass;
+    const glow = spot(socket, new T.Vector3(0, 0, 17), 93, 92, 0x18ffda, 0);
+    const pool = spot(socket, new T.Vector3(0, 0, 15), 140, 135, 0x06e9ff, 0);
+    return { glow, pool, glass };
+  });
   const racer = part("Racer"),
     initial = racer.position.clone();
   const shadow = contactShadow(initial, 1.1, 0.6, 0.93);
@@ -375,11 +389,15 @@ export async function createRoom(canvas, reduce) {
         amount *
           (active === "medal"
             ? 3.23
-            : hero
-              ? 1.45
-              : active === "dock"
-                ? 0.51
-                : 1.01);
+            : active === "solo"
+              ? state.race
+                ? 0.77
+                : 1.08
+              : hero
+                ? 1.45
+                : active === "dock"
+                  ? 0.51
+                  : 1.01);
       camera.position.x +=
         ((u - W / 2) / W) * amount * 0.55 + Math.sin(amount * Math.PI) * 0.072;
       camera.position.z -= ((v - H / 2) / H) * amount * 0.36;
@@ -395,29 +413,36 @@ export async function createRoom(canvas, reduce) {
     } else if (camera.view?.enabled) camera.clearViewOffset();
     const { gaze, curious, engaged, welcome = 10, proud = 10 } = state;
     const inspect = !!turn || engaged;
-    const side = inspect
-      ? 0
-      : hot === "medal"
-        ? 1
-        : hot === "trick"
-          ? 0.18
-          : gaze
-            ? clamp(gaze[0] * 2.25, -1, 1)
-            : hot
-              ? (seats[hot][0] - 833) / 510
-              : 0;
-    const dy = inspect
-      ? 0
-      : gaze
-        ? clamp(gaze[1] * 2.7, -1, 1)
-        : hot
-          ? (seats[hot][1] - 480) / 280
-          : 0;
+    const following = state.race && state.race.drive < 0.97 && !reduce;
+    const side = following
+      ? -1
+      : inspect
+        ? 0
+        : hot === "medal"
+          ? 1
+          : hot === "trick"
+            ? 0.18
+            : gaze
+              ? clamp(gaze[0] * 2.25, -1, 1)
+              : hot
+                ? (seats[hot][0] - 833) / 510
+                : 0;
+    const dy = following
+      ? -0.45 - 0.36 * Math.sin(Math.PI * state.race.drive)
+      : inspect
+        ? 0
+        : gaze
+          ? clamp(gaze[1] * 2.7, -1, 1)
+          : hot
+            ? (seats[hot][1] - 480) / 280
+            : 0;
     const target = inspect
       ? 0
-      : hot || gaze
-        ? side * 0.53
-        : 0.175 + 0.086 * Math.sin(t * 1.2);
+      : following
+        ? -0.75 + 0.16 * Math.sin(state.race.drive * Math.PI * 2)
+        : hot || gaze
+          ? side * 0.53
+          : 0.175 + 0.086 * Math.sin(t * 1.2);
     const smooth = (k) => (reduce ? 1 : 1 - Math.exp(-dt * k));
     const dance = hopPose(proud, reduce);
     const hop =
@@ -427,8 +452,12 @@ export async function createRoom(canvas, reduce) {
         : Math.max(0, Math.sin(Math.PI * Math.min(1, welcome / 0.49))) * 0.07);
     const glad =
       !inspect &&
+      !following &&
       ((!reduce && proud < 2.4) ||
         hot === "trick" ||
+        hot === "solo" ||
+        active === "solo" ||
+        !!state.race ||
         hot === "medal" ||
         active === "trick");
     look += (target - look) * smooth(8);
@@ -511,9 +540,23 @@ export async function createRoom(canvas, reduce) {
       glow.material.opacity =
         (hot === "lumi" ? 0.8 : 0.44) + 0.12 * Math.sin(t * 3 - i * 1.6);
     }
-    if (!reduce && hot === "kip" && hot !== prev && !carTime) carTime = 0.001;
-    if (carTime) {
-      carTime = Math.min(1, carTime + dt / 4.1);
+    signals.forEach(({ glow, pool, glass }, i) => {
+      const powered = state.signals?.[i];
+      glass.emissive.setHex(powered ? 0x049f8a : 0x030c1a);
+      glass.color.setHex(powered ? 0x20d9cb : 0x09263a);
+      const blink = reduce ? 0 : Math.sin(4 * t - i * 1.5) * 0.07;
+      glow.material.opacity = powered ? 0.49 + blink : 0;
+      pool.material.opacity = powered ? 0.17 + blink * 0.3 : 0;
+    });
+    const race = state.race;
+    if (!race && !reduce && hot === "kip" && hot !== prev && !carTime)
+      carTime = 0.001;
+    if (carTime || race || prev === "lap") {
+      carTime = race
+        ? race.drive
+        : prev === "lap"
+          ? 0
+          : Math.min(1, carTime + dt / 4.1);
       const progress = carTime ** 2 * (3 - 2 * carTime);
       const { at, basis, distance } = lap(progress);
       racer.position.copy(at);
@@ -529,7 +572,7 @@ export async function createRoom(canvas, reduce) {
     }
     shadow.position.copy(racer.position);
     shadow.quaternion.copy(racer.quaternion);
-    prev = hot;
+    prev = race ? "lap" : hot;
     for (let i = 0; i <= 80; i++) {
       const f = i / 80;
       const y =

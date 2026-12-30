@@ -1,14 +1,34 @@
-# Billy’s Workshop V4
+# Billy’s Workshop V5
 
-Open **Billys-Workshop-V4.html** in Chrome or Edge, or open **dist/index.html** in the source bundle. Both contain the same self-contained game. It works offline. There is no sign-in or service key.
+Open **Billys-Workshop-V5.html** in Chrome or Edge, or open **dist/index.html** in the source bundle. Both contain the same self-contained game. It works offline. There is no sign-in or service key.
+
+## Pip’s First Solo Run
+
+Kip needs three lamps to power the racer. Teach Pip **two** one-bounce shots and see how he handles **three** new gem positions.
+
+1. Press **S** or choose the large gold **Pip’s First Solo Run** button in the workshop. Choose **Teach Pip**.
+2. Drag down and left, then release to bank off the top rail. Pull farther for more power. To cancel, drag back to the starting point. You can also tap to aim, then select **Launch**. **Show a bank** lines up a shot, and **Other rail** switches sides.
+3. Choose **Keep A** after a successful shot. Try a different height for B. A miss costs nothing, and you decide whether to keep each success.
+4. Pick a lamp to watch in slow motion, or choose **All clear** if you think Pip has it. Select **Run Pip**. You can pause the run. Pip gets one try at each lamp.
+5. Tap a result to inspect the path. The percentages show how much each lesson influenced the shot. A dashed orange line marks the previous miss after a correction. Change one lesson, then run again. **Undo swap** restores the pair before the retest.
+6. Light all three to see **Kip’s victory lap**. **Follow the rails** then asks Pip to use specific rails. A shot that reaches the gem from the wrong side leaves the lamp dark.
+7. Clear both courses to unlock **Vega’s editor**. Drag the gems or use the sliders and pick a rail for each. Vega checks for a solution using the guided controls. You still need to teach Pip and light all three lamps before **Save course** can replace your saved remix.
+
+**Stuck on the first course?** Try **High** and **Low**. On each one, use **Show a bank** and check that the shot aims up. Then launch and keep it. For a useful comparison, start with High and Middle, predict that lamp 3 will be hard, then change just Middle to Low.
+
+**Keyboard** — Use Tab and Enter to operate buttons. While aiming, Left and Right turn, Shift makes small adjustments, Up and Down change power and Space launches. Escape backs out or cancels a drag. M opens Courses. D opens the dock from the room. Follow **Courses → Replay saved run** to see a winning pair again.
+
+**Saving** — The game stores confirmed lessons, a draft per course and each winning pair in this browser. Keep the same page address or file path and browser profile. A different file or profile can have its own save. If saving is blocked, the game says **This visit only**. **Start fresh** clears practice on the selected course and keeps completed runs. Solo saves are separate from the older trophy and the four station lights.
+
+**Rendering and sound** — The Three.js room uses the illustrated camera view. When WebGL is unavailable, the workshop uses a still backdrop with working buttons and the table switches to Canvas 2D. Reduced motion skips the animated victory lap. Sound is optional. Tap Pip on the dock to find the sound control.
 
 ## Pip’s First Big Trick
 
-1. Choose the gold star at the bottom of the workshop or press **T**. Select **Watch Pip**. With no examples, Pip aims at the gem and hits the bumper.
+1. Choose the blue **Pip’s First Big Trick** button under the solo run or press **T**. Select **Watch Pip**. With no examples, Pip aims at the gem and hits the bumper.
 2. Drag back anywhere on the felt and release. Pulling down and left launches up and right. Bounce off the top or bottom edge once to reach the gem. You can also tap to aim and choose **Launch**. **Show a bank** lines up one possible shot. **Other edge** switches sides. You still launch the shot.
 3. Let Pip copy your bank. **Compare** shows his earlier attempt in dashed orange and his new path in cyan. Move the slider to inspect the paths at the same fraction of their journeys.
 4. Move the gem. Let him try the first bank again and teach a correction. For the final test, watch him use your examples to reach a position you have never shown him. The two numbers on the table mark the earlier gem positions.
-5. Return to the dock. Hover over the star or reach it with Tab to see the projector. Tap it for a full replay. Open the gold mission button to move the gem yourself. If Pip misses, **Teach Pip** lets you save a practice correction. The next successful practice correction replaces that extra shot. His original trophy replay stays intact.
+5. Return to the dock. Hover over the star or reach it with Tab to see the projector. Tap it for a full replay. Open **Pip’s First Big Trick** to move the gem yourself. If Pip misses, **Teach Pip** lets you save a practice correction. The next successful practice correction replaces that extra shot. His original trophy replay stays intact.
 
 **Trick book** or **M** opens the saved examples and their replays. **Teach again** starts another attempt. The last complete trick stays on the dock until the new final test succeeds. Completing a mission unlocks its final table in **Vega → Designs**. The four original station lights are separate.
 
@@ -64,7 +84,9 @@ npm test
 npm run browser
 ```
 
-Run `npm run mission` for just the new browser checks. A compatible local Chrome executable is required. These tests cover real mouse, touch and keyboard events, resume after page close, mixed routes, replay comparisons, nine viewports, accessible motion, blocked storage, no WebGL and a correction after the final test.
+Run `npm run solo` for the V5 browser checks. The desktop, touch and fallback suites cover the two courses, replay, the victory lap, reloads, one-slot edits, undo and proof of a custom design. Unit tests also check guided course feasibility against actual launches. Google AI Ultra provided Gemini feedback during development on the rail rules and correct feedback for a hit off the wrong wall. All game decisions and saved data stay in the local browser.
+
+Run `npm run mission` for the earlier trick mission. A compatible local Chrome executable is required. These tests cover real mouse, touch and keyboard events, resume after page close, mixed routes, replay comparisons, nine viewports, accessible motion, blocked storage, no WebGL and a correction after the final test.
 
 The build embeds the fonts, models, artwork, scripts and license notices in dist/index.html. Browser tests use Playwright with a fresh, isolated Chrome context, including touch emulation, reduced motion, a full unlock journey and a run without WebGL or storage. They write local diagnostic screenshots to the prototype directory. The source lives under prototypes/kips-test-track and adds no public site route or analytics.
 
@@ -75,6 +97,8 @@ Open **assets/Workshop.blend** with Blender 5.2. Use the reference camera and re
 Pip, his eyes and indicator lights, the racer, its wheels and the four gems are separate meshes. Keep their object names, origins, the ReferenceCamera and the five station properties when editing. The oscilloscope trace in Blender is a reference. Three.js draws the live waveform. A poster and Canvas 2D tabletop renderer keep the game playable without WebGL 2.
 
 V4 adds the articulated Neck, separate receivers, curved LED expressions, Trophy and Medallion objects. The Blender scene shows the trophy so you can edit it. The game reveals it after the final test. Three.js drives the joints, hop and miniature replay from game state. The four illustrated coaching poses are stored in assets/coach.webp. The source prompt is in tools/coach-art.json.
+
+V5 adds LampRail, LampSocket0–2 and SoloLamp0–2. Keep the lens objects under their own sockets and preserve the lampIndex properties. The Three.js room animates the lenses, Pip, the racer and camera from a shared clock. Workshop.blend contains the editable scene. The motion logic lives in src/victory.mjs and src/room.mjs.
 
 After editing the existing blend, export it and rebuild with these commands. The export updates assets/Workshop.glb and leaves the blend intact.
 

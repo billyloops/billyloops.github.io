@@ -50,7 +50,7 @@ function button(parent, text, run, cls = "inkButton") {
 // A touch drag or cancellation on the table can suppress Chrome's next
 // synthetic click. Handle single stationary taps in the mission, including
 // its navigation and notebook, while leaving scrolling and keyboard input native.
-function tapControls(panel) {
+export function tapControls(panel) {
   let contact;
   panel.addEventListener(
     "touchstart",

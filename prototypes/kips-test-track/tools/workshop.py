@@ -468,6 +468,48 @@ for side in [-1,1]:
                   (side*(22+i*6),2,41+i*6),(9+i*2,4,3.2),14)
         plume.rotation_euler.y=-side*(.38+i*.08)
 
+# Kip's three independent jewel lamps. The mount follows the sloped wooden
+# drawer front. Each numbered LED is separately addressable in Three.js.
+rail=toy(kip,'LampRail',362,474,1956)
+rail.rotation_euler=rot
+rail.rotation_euler.rotate_axis('Z',.216)
+inactive=material('Signal enamel','0f1f3d',.34,.3)
+lamp_glass=material('Unlit signal glass','224663',.28,.2)
+
+def racetrack_plate(name,mat,profile):
+    n=24
+    pts=[]
+    faces=[]
+    for r,z in profile:
+        for end in range(2):
+            for k in range(n):
+                a=(k/(n-1)-.5+end)*m.pi
+                pts.append(((62 if end==0 else -62)+r*m.cos(a),r*m.sin(a),z))
+    for j in range(len(profile)-1):
+        for k in range(n*2):
+            a=j*n*2+k
+            nxt=j*n*2+(k+1)%(n*2)
+            faces.append((a,nxt,nxt+2*n,a+2*n))
+    faces.append(tuple(range(2*n-1,-1,-1)))
+    faces.append(tuple(range(len(pts)-2*n,len(pts))))
+    return mesh(rail,name,pts,faces,mat,True)
+
+racetrack_plate('Signal shadow',seal,[(25,-8),(27,-4),(27,-1),(25,2)])
+racetrack_plate('Signal bezel',gold,[(24,0),(26,2),(26,4),(24,6)])
+racetrack_plate('Signal inset',inactive,[(22.5,6),(21,7),(20,7.4)])
+for j in range(3):
+    unit=group('LampSocket'+str(j),rail,((j-1)*51,0,7))
+    lathe(unit,'Socket rim',trim,[(16,0),(18,1),(18,3),(16.5,5),(15,5)],n=40)
+    lathe(unit,'Socket liner',seal,[(15.3,4),(15.5,5.3),(14,6.5),(12,6.5)],n=40)
+    lens=lathe(unit,'SoloLamp'+str(j),lamp_glass,
+        [(13.2,5),(13.3,6.5),(12.5,8.4),(10.5,10.8),(7,12.8),(3,13.7),(.02,14)],n=40)
+    lens['lampIndex']=j
+    orb(unit,'Lens reflection',satin,(-4.5,6,12.6),(3.9,1.7,.8),16).rotation_euler.z=.34
+for side in (-1,1):
+    screw=group('Fastener',rail,(side*75,0,7))
+    lathe(screw,'Brass stud',gold,[(3.6,0),(3.8,1),(3.1,2),(.03,2.3)],n=16)
+    orb(screw,'Groove',rust,(0,0,2.2),(2.6,.66,.4),12).rotation_euler.z=.65*side
+
 # Hand held scale racers. The wheels can spin without rotating the body.
 car=toy(kip,'Racer',434,404,2100)
 car.rotation_euler.z=-2.31

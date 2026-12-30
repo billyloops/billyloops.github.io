@@ -1,5 +1,65 @@
 # Billy’s Workshop · Play and systems
 
+## V5 · Pip’s First Solo Run
+
+**Bank a puck → earn a shot worth keeping → put that example into A or B → let Pip try three new gems, then correct one lesson or take on a rail rule.**
+
+The primary verb is **bank**. Pulling back sets an angle and tension. The moment of release, the impact ring and the line coming off the cushion let you judge your touch immediately. A deliberate miss can be interesting when it tells you how a small adjustment would change the rebound.
+
+### One visit
+
+| Time budget | Player goal | Decision that changes the next attempt |
+| --- | --- | --- |
+| First 1–3 minutes | Enter from the workshop. Make two banks at different heights. | Keep or retry each one. Pick the same rail for blending, or split the rails for a nearest-example choice. |
+| Next 2–5 minutes | Pick a suspect lamp for slow motion, or call a clean run. Watch Pip shoot alone. | Inspect a result. Decide whether to cover a more distant gem or change the route. Replace just one example. Undo is available before retesting. |
+| Next 2–7 minutes | Power all three lamps, watch Kip’s lap and enter Follow the rails. | Keep the pair that won or adapt it. The route is now part of the goal. |
+| Optional 5–15 minutes | Visit Vega. Move gems, mark rails, prove a solution and save a remix. | Protect the old win or commit a new course. Return later through the dock to inspect the solution. |
+
+A visit can finish at the lap, after the second course or with a saved design. These are target times. An experienced player can finish faster. There is no timer or minimum play requirement.
+
+### Economy, power and unlocks
+
+| Resource or state | Source | Use and limit |
+| --- | --- | --- |
+| Practice shots | Every launch is free. | Try a different bank or repeat one. Attempts never accumulate as money. |
+| Demonstrations | A successful one-bank launch offered to the player. | Reject it, keep it, or replace one of two scarce slots. Two different practice heights are required. A miss cannot erase a kept shot. |
+| Focus | One choice before a run. | Spend it watching one lamp in slow motion or predict all clear. A correct prediction gets a reaction and carries no currency. |
+| Lamps | Three independently graded results per run. | Power the racer together. A retest recomputes all three. Partial results cannot be stockpiled. |
+| Saved remix | One proven design in Vega’s lab. | Replay or revise it. A new draft can replace the saved design only after three hits and an explicit save. |
+
+**Power** grows through coverage. A single example teaches a bank. Two on one rail let Pip mix angles and power for intermediate heights. Two on different rails let him choose a route, at the cost of blending. The dependence on the examples is the point. No multiplier makes a poor example work.
+
+**Options** expand from free choice of rail to a route challenge and finally to creating courses. The first win opens Follow the rails, the second opens Vega and the dock lets the player return to a winning run. The original trick trophy, four station lights and Kip’s other resources remain independent.
+
+**Treadmill and dead-resource checks** — No entry cost, fuel, XP, paid skip, loss of unlocks or repeated payout. A prediction changes the view, never the grade. If a pair already works, the player advances immediately. To avoid players training on a layout they cannot solve, the editor requires distinct heights and at least one solution using guided banks. This limits some advanced free-aim layouts. It does not choose lessons for the player.
+
+### How the learning is visible
+
+Billy reads the outcome. Pip watches the pull, reacts to the launch and celebrates success. A and B markers sit at the example heights. The influence bars explain a blend or the nearest choice. The result distinguishes a miss, a hit off the wrong rail and a lit lamp. The replay slider compares a replacement with its previous path. The three lenses on Kip’s track light in order before his car moves.
+
+Pip uses local example-based learning. For a new gem, each of the two same-rail shots gets a weight proportional to the inverse of its vertical distance. Opposite rails cannot be blended. Pip copies the nearer example and B wins a tie. The required rail is only used to grade the simulated shot. The hint system and editor validation are separate from the predictor. A player’s examples never leave the device during play.
+
+### A repeatable coaching experiment
+
+Use full power. A minus sign denotes an upward shot. These are reproducible examples, and other pairs can work.
+
+| A | B | Course | What changes |
+| --- | --- | --- | --- |
+| High −19° | Middle −28° | Light the loop | The third gem sits below both examples. Two lamps light. |
+| High −19° | Low −34° | Light the loop | Only B changes. Pip now uses 10% A and 90% B on lamp 3. All three light. |
+| High −19° | Low −34° | Follow the rails | Same inputs, same shot. The third gem now requires the bottom rail. |
+| High −19° | Low +19° | Follow the rails | Pip reaches the right side of lamp 3 but loses the middle gem. |
+| Upper middle −22° | Low +19° | Follow the rails | The closer top example reaches the first two. The lower example handles the third. |
+
+### Implementation and verification
+
+1. **Simulation** — `src/trick.mjs` supplies the 120 Hz launch, contact and prediction functions. `src/solo-rules.mjs` validates each kept `{y, a, power}`, runs predictions and grades `{y, wall}` targets. A required wall is −1 for top, 1 for bottom and 0 for either.
+2. **Session** — `src/solo-screen.mjs`, `src/solo-board.mjs` and `src/solo-cards.mjs` connect plan → aim → trial → offer → plan → running → review. Inspect opens a replay. Edit opens a draft. Leaving a run early grants no lamps or unlocks.
+3. **Persistence** — The key `billyloops.solo.v5` holds `{version, current, rounds, wins}`. A round stores targets, pair, before, call, finished and swap. A winning record stores targets and pair. On load, the game replays the banks, recomputes the lamps and verifies the unlock chain. Frames and reported scores never grant a win.
+4. **Workshop** — Blender exports LampRail, three LampSocket objects and three SoloLamp lenses in Workshop.glb. `src/victory.mjs` drives the race from one clock. `src/room.mjs` updates the camera, lenses, racer and Pip. The fallback and reduced-motion paths preserve the result and navigation.
+5. **Course checks** — The editor offers 28 heights distinct from the five teaching heights. Tests simulate all 80 ordered pairs of guided demonstrations. They verify 72,792 playable height and rail combinations out of 88,452 with distinct heights, before counting the six possible lamp orders.
+6. **Five-minute feel check** — In Solo, choose **Shoot again** after each success instead of keeping it. Alternate rails, repeat one bank at different powers, deliberately cancel a pull and aim without a guide. Observe whether a new player voluntarily retries and can explain the last miss. If the rebound feels arbitrary, revise input feedback before adding a course. Automated tests cover mechanics. A human playtest is still needed to judge the feel.
+
 ## V4 · Pip’s First Big Trick
 
 **Pull and release a bank shot → earn a successful demonstration → let Pip reuse it → move the gem and teach a correction.**

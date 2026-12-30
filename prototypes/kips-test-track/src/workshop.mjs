@@ -8,6 +8,14 @@ import {
 } from "./workshop-rules.mjs";
 import { installTables } from "./tables.mjs";
 import { installBench } from "./bench.mjs";
+import { installSolo } from "./solo-screen.mjs";
+import {
+  readSolo,
+  latestLights,
+  openCourse,
+  activeRound,
+} from "./solo-rules.mjs";
+import { lapDirector, signal } from "./victory.mjs";
 import { installMission } from "./mission.mjs";
 import { readBook, goal, tableFor } from "./trick.mjs";
 const $ = (id) => document.getElementById(id);
@@ -44,6 +52,10 @@ export function installWorkshop({
   } catch {}
   const progress = loadProgress(storage);
   const book = readBook(storage);
+  const soloBook = readSolo(storage);
+  let bulbs = latestLights(soloBook),
+    pendingSolo,
+    soloSaved = !!storage;
   let gaze = null,
     lastTouch = 0,
     welcome = -10,
@@ -147,6 +159,26 @@ export function installWorkshop({
     persist();
     return true;
   }
+  function openSolo(options) {
+    pendingSolo = options;
+    travel("solo");
+  }
+  const parade = lapDirector({
+    hub,
+    stage,
+    sound,
+    chirp,
+    reduce,
+    paint: repaint,
+    go: openSolo,
+    reset(focus) {
+      lastTouch = clock;
+      proud = -10;
+      hot = curious = gaze = null;
+      signal($("signalFallback"), bulbs);
+      if (focus) $("solo").focus({ preventScroll: true });
+    },
+  });
   const kit = {
     progress,
     light,
@@ -158,9 +190,25 @@ export function installWorkshop({
     chirp,
     sound,
     memories,
+    canRemix: () => openCourse(soloBook, 2),
+    soloEditor: () => {
+      activity = "solo";
+      document.title = "Vega’s editor · Billy’s Workshop";
+      solo({ edit: true });
+    },
     canSave: () => canSave,
     trophyTable: () => (book.medal ? tableFor(goal(2, book.medal)) : null),
   };
+  const solo = installSolo({
+    ...kit,
+    book: soloBook,
+    storage,
+    onChange(saved) {
+      soloSaved = saved;
+      bulbs = latestLights(soloBook);
+      update();
+    },
+  });
   const tables = installTables(kit),
     bench = installBench(kit),
     mission = installMission({
@@ -189,6 +237,26 @@ export function installWorkshop({
     );
     $("dockTrick").textContent = missionName + " · Pip’s First Big Trick";
     $("trophy").hidden = !book.medal;
+    const id = soloBook.current,
+      r = activeRound(soloBook);
+    const subtitle =
+      soloBook.wins[id] && r.finished
+        ? "Kip’s lights · " + bulbs.filter(Boolean).length + " / 3"
+        : id === 1
+          ? "Follow the rails"
+          : id === 2
+            ? "Vega’s remix"
+            : r.pair.some(Boolean)
+              ? "Continue solo run"
+              : "Kip’s lights";
+    $("soloKicker").textContent = subtitle;
+    $("solo").setAttribute("aria-label", subtitle + " · Pip’s First Solo Run");
+    $("dockSoloReplay").hidden = !soloBook.wins[0];
+    $("dockSolo").textContent =
+      "Pip’s First Solo Run · " + bulbs.filter(Boolean).length + " / 3";
+    signal($("solo").firstElementChild, bulbs);
+    signal($("signalFallback"), bulbs);
+    stage.dataset.lights = bulbs.map((b) => Number(b)).join("");
     hub.classList.toggle("gold", !!book.medal);
     for (const id of Object.keys(stations)) {
       for (const o of [$(id), $("go-" + id)]) {
@@ -215,9 +283,8 @@ export function installWorkshop({
         : "Billy’s bonus  ·  " + count() + " / 4 lights";
     $("mute").textContent = "Sound " + (profile.sound ? "on" : "off");
     $("mute").setAttribute("aria-pressed", String(profile.sound));
-    $("storage").textContent = canSave
-      ? "Saved on this device"
-      : "This visit only";
+    $("storage").textContent =
+      canSave && soloSaved ? "Saved on this device" : "This visit only";
   }
   for (const [id, [name, goal]] of Object.entries(stations)) {
     const row = document.createElement("button");
@@ -236,6 +303,21 @@ export function installWorkshop({
     if (!allLit(progress)) return;
     panel.close();
     travel("bonus");
+  };
+  $("dockSolo").onclick = () => {
+    panel.close();
+    openSolo({});
+  };
+  $("dockSoloReplay").onclick = () => {
+    panel.close();
+    const id = soloBook.wins[soloBook.current]
+      ? soloBook.current
+      : soloBook.wins[2]
+        ? 2
+        : soloBook.wins[1]
+          ? 1
+          : 0;
+    openSolo({ replay: true, id });
   };
   $("dockTrick").onclick = () => {
     panel.close();
@@ -257,7 +339,7 @@ export function installWorkshop({
     panel.showModal();
     panel.scrollTop = 0;
   }
-  function home() {
+  function home(outcome) {
     if (activity === "home") return;
     const seat =
       activity === "bonus"
@@ -269,12 +351,20 @@ export function installWorkshop({
     hub.hidden = false;
     hot = null;
     last = 0;
-    document.title = "Billy’s Workshop V4 · Billy Loops";
+    document.title = "Billy’s Workshop V5 · Billy Loops";
     gaze = null;
     lastTouch = clock;
     welcome = clock;
     if (showReward) proud = clock + 0.36;
     update();
+    if (outcome?.lap) {
+      turn = 0;
+      greeting.hidden = true;
+      lastTouch = clock;
+      proud = clock + 5.9;
+      parade.start(outcome.id, !room);
+      return;
+    }
     if (room && !reduce) {
       transition = {
         seat,
@@ -318,6 +408,13 @@ export function installWorkshop({
     activity = id;
     hub.hidden = true;
     highlight(null);
+    if (id === "solo") {
+      document.title = "Pip’s First Solo Run · Billy’s Workshop";
+      const options = pendingSolo;
+      pendingSolo = undefined;
+      solo(options);
+      return;
+    }
     if (id === "trick" || id === "medal") {
       document.title = "Pip’s First Big Trick · Billy’s Workshop";
       mission(id === "medal");
@@ -331,7 +428,8 @@ export function installWorkshop({
     else tables(id);
   }
   function travel(id) {
-    if (activity !== "home" || transition || panel.open) return;
+    if (activity !== "home" || transition || panel.open || parade.active)
+      return;
     greeting.hidden = true;
     welcomeBack = false;
     turn = 0;
@@ -364,6 +462,10 @@ export function installWorkshop({
     frameId = 0;
     if (hub.hidden || document.hidden || panel.open) return;
     if (!room) {
+      if (parade.active) {
+        const state = parade.pose(0, true);
+        signal($("signalFallback"), state.lights);
+      }
       if (transition)
         transition.back ? returned(transition.seat) : arrive(transition.id);
       return;
@@ -376,6 +478,7 @@ export function installWorkshop({
     last = now;
     if (!reduce) clock += dt;
     const entry = transition;
+    const race = parade.pose(dt, false);
     const p = entry
       ? Math.max(0, Math.min(1, (now - entry.started) / entry.duration))
       : 0;
@@ -410,17 +513,19 @@ export function installWorkshop({
     room.frame(
       clock,
       dt,
-      hot || curious,
-      entry?.seat,
-      entry?.back ? 1 - amount : amount,
+      race ? null : hot || curious,
+      race ? "solo" : entry?.seat,
+      race ? race.zoom : entry?.back ? 1 - amount : amount,
       progress.lights,
       turn,
       {
-        gaze: idle < 5 && !reduce ? gaze : null,
+        race,
+        signals: race?.lights || bulbs,
+        gaze: !race && idle < 5 && !reduce ? gaze : null,
         curious,
         medal: book.medal,
         welcome: clock - welcome,
-        proud: clock - proud,
+        proud: race ? race.proud : clock - proud,
         engaged: !!spin,
       },
     );
@@ -430,11 +535,12 @@ export function installWorkshop({
     if (!reduce || transition) repaint();
   }
   function highlight(id) {
-    if (transition || hot === id) return;
+    if (transition || parade.active || hot === id) return;
     hot = id;
     for (const b of buttons)
       b.classList.toggle("hot", id !== null && b.id === id);
-    if (id === "medal" || id === "dock") greeting.hidden = true;
+    if (id === "medal" || id === "dock" || id === "solo")
+      greeting.hidden = true;
     if (id) hub.dataset.over = id;
     else delete hub.dataset.over;
     canvas.style.cursor = id ? "pointer" : "default";
@@ -519,6 +625,13 @@ export function installWorkshop({
   addEventListener("resize", repaint);
   document.addEventListener("visibilitychange", repaint);
   addEventListener("keydown", (e) => {
+    if (parade.active) {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        parade.close(true);
+      }
+      return;
+    }
     if (
       hub.hidden ||
       panel.open ||
@@ -536,6 +649,7 @@ export function installWorkshop({
       4: "kaia",
       d: "dock",
       t: "trick",
+      s: "solo",
     }[e.key.toLowerCase()];
     if (station) travel(station);
   });

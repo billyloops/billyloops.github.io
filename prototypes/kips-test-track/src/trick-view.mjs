@@ -75,10 +75,10 @@ function dotted(c, points) {
   }
   c.shadowBlur = 0;
 }
-export function trickView(reduce) {
-  const board = $("trickBoard"),
-    ctx = $("trickBack").getContext("2d"),
-    fx = $("trickFX").getContext("2d");
+export function trickView(reduce, prefix = "trick") {
+  const board = $(prefix + "Board"),
+    ctx = $(prefix + "Back").getContext("2d"),
+    fx = $(prefix + "FX").getContext("2d");
   let render = null,
     loaded = false,
     particles = [],
@@ -92,7 +92,7 @@ export function trickView(reduce) {
   function init() {
     if (loaded) return;
     loaded = true;
-    createView($("trickModels"))
+    createView($(prefix + "Models"))
       .then((v) => {
         render = v;
         board.dataset.renderer = v ? "three" : "canvas";
@@ -166,6 +166,9 @@ export function trickView(reduce) {
       action.power,
       phase,
       scene,
+      state.requiredWall,
+      state.wrong,
+      state.marks?.map((m) => m.y).join(","),
       !!prior,
       end,
       face,
@@ -208,7 +211,7 @@ export function trickView(reduce) {
     const [x, py] = points.at(-1),
       [px, prev] = points.at(-2) || pad;
     const p = { x, y: py, vx: (x - px) * 120, vy: (py - prev) * 120 };
-    const done = clip?.hit && end >= duration;
+    const done = clip?.hit && !state.wrong && end >= duration;
     const trail =
       !reduce && active
         ? points
@@ -216,7 +219,7 @@ export function trickView(reduce) {
             .map(([x, y], i, a) => [x, y, (0.25 * (i + 1)) / a.length])
         : [];
     const tint =
-      scene === "baseline" || (clip && !clip.hit && !active)
+      scene === "baseline" || (clip && (!clip.hit || state.wrong) && !active)
         ? peach
         : scene === "teacher"
           ? gold
@@ -235,6 +238,34 @@ export function trickView(reduce) {
       circle(c, ...pad, 63, "#08668567");
       for (const s of [-1, 1]) {
         const cy = 503 + 300 * s;
+        if (state.requiredWall && state.requiredWall !== s) continue;
+        if (state.requiredWall) {
+          c.save();
+          const yRail = s < 0 ? 152 : 851;
+          c.shadowColor = gold;
+          c.shadowBlur = 25;
+          path(
+            c,
+            [
+              [610, yRail],
+              [1062, yRail],
+            ],
+            "#ffe774",
+            15,
+          );
+          c.shadowBlur = 0;
+          path(
+            c,
+            [
+              [786, yRail + 22 * s],
+              [836, yRail - 10 * s],
+              [886, yRail + 22 * s],
+            ],
+            "#fffbea",
+            11,
+          );
+          c.restore();
+        }
         for (let k = -3; k <= 3; k++) {
           const u = 826 + 40 * k;
           path(
@@ -244,7 +275,7 @@ export function trickView(reduce) {
               [u, cy + s],
               [u + 8, cy - s * 7],
             ],
-            "#80ebed5a",
+            state.requiredWall ? gold : "#80ebed5a",
             5,
           );
         }
@@ -254,6 +285,7 @@ export function trickView(reduce) {
       // demonstration. Recomputing their weights never moves the marks.
       if (
         (drift ||
+          prefix === "solo" ||
           phase === "intro" ||
           phase === "flight" ||
           phase === "freeResult") &&
@@ -285,7 +317,7 @@ export function trickView(reduce) {
           circle(c, px, mark.y, 24, "#0c2745");
           ring(c, px, mark.y, 24, col, 3);
           c.fillStyle = col;
-          c.fillText(String(i + 1), px, mark.y + 1);
+          c.fillText(mark.label || String(i + 1), px, mark.y + 1);
         }
         c.restore();
       }
@@ -332,7 +364,7 @@ export function trickView(reduce) {
           : prior.points;
         const [x, y] = priorPoints.at(-1);
         path(c, priorPoints, "#ff8852cb", 6, [14, 17]);
-        if (compare && end < duration) {
+        if (compare && (end < duration || (prefix === "solo" && prior.hit))) {
           ring(c, x, y, 56, "#ff956980", 5);
           circle(c, x, y, 52, "#ffac7b21");
         } else {
@@ -449,7 +481,7 @@ export function trickView(reduce) {
       star(fx, b.x, b.y, b.size, b.color);
     }
     fx.globalAlpha = 1;
-    const label = $("quip");
+    const label = $(prefix === "trick" ? "quip" : "soloQuip");
     label.hidden = !quip;
     if (quip) {
       label.textContent = quip;

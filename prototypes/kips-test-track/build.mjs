@@ -7,7 +7,8 @@ const css = (
   read("src/page.css") +
   read("src/lab.css") +
   read("src/workshop.css") +
-  read("src/mission.css")
+  read("src/mission.css") +
+  read("src/solo.css")
 )
   .replace("COACHDATA", data("assets/coach.webp", "image/webp"))
   .replace("BADGEDATA", data("assets/badges.webp", "image/webp"))
@@ -37,6 +38,7 @@ const license = ["three", "@fontsource/outfit"]
 const html = read("src/page.html.in")
   .replace("<!--WORKSHOP-->", () => read("src/workshop.html.in"))
   .replace("<!--MISSION-->", () => read("src/mission.html.in"))
+  .replace("<!--SOLO-->", () => read("src/solo.html.in"))
   .replace("/*STYLE*/", () => css)
   .replace("/*APP*/", () => js.replace(/<\/script/gi, "<\\/script"))
   .replace(

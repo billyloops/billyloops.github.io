@@ -37,6 +37,8 @@ export function installTables({
   sound,
   canSave,
   trophyTable,
+  soloEditor,
+  canRemix,
 }) {
   const studio = $("studio"),
     board = $("tabletop"),
@@ -122,12 +124,13 @@ export function installTables({
     if (beforeMenu === "result") reset("aim", true);
     else board.focus({ preventScroll: true });
   };
-  function leave() {
+  function leave(remix = false) {
     if (dialog.open) dialog.close();
     cancelAnimationFrame(frame);
     cancelDrag();
     studio.hidden = true;
-    home();
+    if (remix === true) soloEditor();
+    else home();
   }
   $("backStudio").onclick = leave;
   // Chromium can swallow the first compatibility click immediately after a
@@ -580,6 +583,8 @@ export function installTables({
     );
     if (trophyTable())
       layouts.unshift(["Pip’s First Big Trick", () => replace(trophyTable())]);
+    if (canRemix())
+      layouts.unshift(["Pip’s Solo Run · Edit three lamps", () => leave(true)]);
     menu(
       "Your workbench",
       (canSave()

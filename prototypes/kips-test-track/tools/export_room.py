@@ -10,6 +10,7 @@ def export(path):
                  'ReceiverL', 'ReceiverR', 'Trophy', 'Medallion'}
     required |= {'Gem'+str(i) for i in range(4)}
     required |= {'Port'+str(i) for i in range(4)}
+    required |= {'LampRail'} | {'SoloLamp'+str(i) for i in range(3)} | {'LampSocket'+str(i) for i in range(3)}
     if not required <= names:
         raise RuntimeError("Missing runtime parts " + str(required-names))
     stations = {o.get("station") for o in scene.objects}
