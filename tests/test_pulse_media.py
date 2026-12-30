@@ -119,8 +119,35 @@ class PulseMediaTests(unittest.TestCase):
         self.assertEqual(gen[0], gemini_png)
         self.assertNotIn("AIzaFakeImageKey", captured["url"])
         self.assertEqual(captured["headers"].get("x-goog-api-key"), "AIzaFakeImageKey1234567890")
-        self.assertEqual(captured["body"]["model"], "gemini-3.1-flash-lite-image")
+        self.assertEqual(captured["body"]["model"], "gemini-nano-banana-3")
+        self.assertIs(captured["body"]["store"], False)
+        self.assertNotIn("max_output_tokens", captured["body"])
         self.assertEqual(captured["body"]["response_format"], {"type": "image", "aspect_ratio": "3:2", "image_size": "1K"})
+
+        # Verify automatic fallback from gemini-nano-banana-3 -> gemini-nano-banana-2.1 on HTTP error.
+        import io
+        import urllib.error
+
+        attempted_models = []
+
+        class FallbackOpener:
+            def open(self, req, timeout=0):
+                body = json.loads(req.data.decode("utf-8"))
+                attempted_models.append(body["model"])
+                if body["model"] == "gemini-nano-banana-3":
+                    raise urllib.error.HTTPError(
+                        req.full_url, 403, "Forbidden", {}, io.BytesIO(b'{"error":"paid tier required"}')
+                    )
+                return FakeResp()
+
+        with patch.object(media, "build_opener", return_value=FallbackOpener()):
+            gen_fb = media.generate_story_illustration(
+                "AIzaFakeImageKey1234567890",
+                {"headline": "Local voice agent runs on Windows", "what_happened": "Built in Rust.", "accent": "emerald"},
+            )
+        self.assertIsNotNone(gen_fb)
+        self.assertEqual(gen_fb[0], gemini_png)
+        self.assertEqual(attempted_models, ["gemini-nano-banana-3", "gemini-nano-banana-2.1"])
 
         # Verify editorial-first enrich_covers: generates tailored dark Gemini covers for stories (never cropped OG banners),
         # prunes stale thumbs (including old -src.webp files), and reuses cached WebPs on subsequent runs with 0 API calls.

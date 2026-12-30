@@ -3,10 +3,10 @@
 - discover()/enrich(): Preserves verified publisher media slides (GitHub READMEs,
   arXiv figures, official lab demos) for the optional Media viewer.
 - enrich_covers(): Generates bespoke, textless 3:2 dark editorial illustrations
-  for each top-5 Pulse story via Gemini image models (gemini-3.1-flash-lite-image
-  -> gemini-nano-banana-2.1 fallback), caches them as compact 960x640 WebP files
-  in assets/pulse-thumbs/, reuses cached covers for holding stories, and prunes
-  stale files when stories drop out.
+  for each top-5 Pulse story via Gemini image models (gemini-nano-banana-3
+  -> gemini-nano-banana-2.1 -> gemini-3.1-flash-lite-image fallback), caches
+  them as compact 960x640 WebP files in assets/pulse-thumbs/, reuses cached
+  covers for holding stories, and prunes stale files when stories drop out.
 """
 from __future__ import annotations
 
@@ -53,8 +53,9 @@ THUMBS_DIR = ROOT / "assets/pulse-thumbs"
 USER_AGENT = "BillyLoopsPulse/1.0 (+https://billyloops.com)"
 
 GEMINI_IMAGE_MODELS = [
-    os.environ.get("GEMINI_IMAGE_MODEL", "").strip() or "gemini-3.1-flash-lite-image",
+    os.environ.get("GEMINI_IMAGE_MODEL", "").strip() or "gemini-nano-banana-3",
     "gemini-nano-banana-2.1",
+    "gemini-3.1-flash-lite-image",
 ]
 ACCENT_PALETTES = {
     "cyan": "electric cyan (#22d3ee) and crisp ice blue",
@@ -480,6 +481,7 @@ def generate_story_illustration(api_key: str, story: dict) -> tuple[bytes, str] 
         seen.add(model)
         payload = {
             "model": model,
+            "store": False,
             "input": prompt,
             "response_format": {
                 "type": "image",
@@ -499,7 +501,7 @@ def generate_story_illustration(api_key: str, story: dict) -> tuple[bytes, str] 
             method="POST",
         )
         try:
-            with build_opener(NoRedirect).open(req, timeout=90) as resp:
+            with build_opener(NoRedirect).open(req, timeout=120) as resp:
                 result = json.loads(resp.read().decode("utf-8"))
             extracted = _extract_interaction_image(result)
             if extracted:
