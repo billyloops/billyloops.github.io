@@ -1,196 +1,167 @@
 {
-  "updated_at": "2026-12-30T05:43:01Z",
-  "last_checked_at": "2026-12-30T05:43:01Z",
-  "next_scan_at": "2026-12-30T06:00:00Z",
-  "distinct_domains": 1,
-  "edition_theme": "Open source developers share new AI agents, terminals, and hardware tools to streamline local workflows.",
+  "updated_at": "2026-12-30T06:46:44Z",
+  "last_checked_at": "2026-12-30T06:46:44Z",
+  "next_scan_at": "2026-12-30T07:00:00Z",
+  "distinct_domains": 4,
+  "edition_theme": "Today's scan covers sudden privacy policy updates, silent device scanning tools, and year-end AI roundups.",
   "stories": [
     {
       "rank": 1,
-      "headline": "Operate open-source finance terminals using natural language",
-      "what_happened": "The creator of Fincept updated their open-source finance terminal, noting that frontier models now enable full natural language and voice operation.",
-      "why_it_matters": "Watch for complex software interfaces transitioning from manual menus to conversational and voice-driven agent control.",
-      "category": "AI Tools",
-      "impact_score": 80,
-      "lab_prompt": "Translate a natural language request into a sequence of terminal commands for portfolio management and",
-      "accent": "emerald",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51114328",
-      "published_at": "2026-12-30T04:22:46Z",
-      "age_hours": 1.3375,
+      "category": "AI Models",
+      "headline": "Anthropic removes Claude feature that silently scanned your devices",
+      "what_happened": "Reported by The Verge: Anthropic removes Claude feature that silently scanned your devices.",
+      "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
+      "impact_score": 66,
+      "lab_prompt": "When a language model handles Anthropic removes Claude feature that silently scanned your devices, the next token depends on",
+      "accent": "cobalt",
+      "status": "new",
+      "source_name": "The Verge",
+      "source_url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+      "published_at": "2026-12-29T11:11:29Z",
+      "age_hours": 19.5875,
       "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "The creator of Fincept updated their open-source finance terminal, noting that frontier models now enable full natural language and voice operation.",
-        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+        "evidence_tag": "Community Buzz",
+        "shipped": "Reported by The Verge: Anthropic removes Claude feature that silently scanned your devices.",
+        "caveat": "Check independent evals, context pricing, and rate limits on your own tasks."
       },
       "depth_notes": {
-        "curious": "Watch for complex software interfaces transitioning from manual menus to conversational and voice-driven agent control.",
-        "power": "Watch for complex software interfaces transitioning from manual menus to conversational and voice-driven agent control. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "The creator of Fincept updated their open-source finance terminal, noting that frontier models now enable full natural language and voice operation. [Builder Project] Test prompt: Translate a natural language request into a sequence of terminal commands for portfolio management and."
+        "curious": "I'm curious how this changes which model I'd pick for an everyday task.",
+        "power": "I'm curious how this changes which model I'd pick for an everyday task. Practical check: Check independent evals, context pricing, and rate limits on your own tasks.",
+        "builder": "Reported by The Verge: Anthropic removes Claude feature that silently scanned your devices. [Community Buzz] Test prompt: When a language model handles Anthropic removes Claude feature that silently scanned your devices, the next token depends on."
       },
       "media": {
-        "page": "https://github.com/Fincept-Corporation/FinceptTerminal",
+        "page": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
         "slides": [
           {
-            "url": "https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/Dashboard.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/Markets.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/EquityResearch.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/EquityTrading.png"
+            "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/STKB364_CLAUDE_2_C_96d15c-3.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
           }
         ]
       },
-      "cover_image": "assets/pulse-thumbs/44fa4e1b5849-ai.webp",
+      "cover_image": "assets/pulse-thumbs/711573dcb633-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 2,
+      "headline": "Sony updates privacy policy to train AI on personal data",
+      "what_happened": "Sony reportedly used personal data collected from PlayStation accounts to train its AI systems for months before notifying users about the policy change last week.",
+      "why_it_matters": "Expect users and regulators to closely audit account agreements for sudden clauses permitting automated personal data harvesting.",
+      "category": "AI Industry",
+      "impact_score": 82,
+      "lab_prompt": "evaluate how updating terms of service retroactively to collect player data for ai training affects",
+      "accent": "amber",
+      "status": "new",
+      "source_name": "The Verge",
+      "source_url": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training",
+      "published_at": "2026-12-29T13:57:14Z",
+      "age_hours": 16.825,
+      "zero_hype": {
+        "evidence_tag": "Community Buzz",
+        "shipped": "Sony reportedly used personal data collected from PlayStation accounts to train its AI systems for months before notifying users about the policy change last week.",
+        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+      },
+      "depth_notes": {
+        "curious": "Expect users and regulators to closely audit account agreements for sudden clauses permitting automated personal data harvesting.",
+        "power": "Expect users and regulators to closely audit account agreements for sudden clauses permitting automated personal data harvesting. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
+        "builder": "Sony reportedly used personal data collected from PlayStation accounts to train its AI systems for months before notifying users about the policy change last week. [Community Buzz] Test prompt: evaluate how updating terms of service retroactively to collect player data for ai training affects."
+      },
+      "media": {
+        "page": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training",
+        "slides": [
+          {
+            "url": "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/22509875/acastro_210511_1777_psRestock_0006.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
+          }
+        ]
+      },
+      "cover_image": "assets/pulse-thumbs/91e4d69ff76f-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 3,
       "headline": "OpenFigma MCP lets AI agents read and edit designs",
-      "what_happened": "A developer published OpenFigma MCP, a project designed to let any artificial intelligence agent read and edit user Figma designs.",
-      "why_it_matters": "Design workflows may shift as external agents gain direct programmatic access to visual layouts.",
-      "category": "AI Tools",
-      "impact_score": 68,
-      "lab_prompt": "Create an agent instruction set that uses the Model Context Protocol to modify layers in",
-      "accent": "emerald",
+      "what_happened": "A developer published OpenFigma MCP, a project designed to allow any external AI agent to read and edit design files directly inside Figma.",
+      "why_it_matters": "Developers can now connect autonomous coding assistants directly to design layout software for automated asset updates.",
+      "category": "AI Agents",
+      "impact_score": 75,
+      "lab_prompt": "implement a protocol connector that allows an automated language model agent to read and modify",
+      "accent": "cyan",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51112264",
       "published_at": "2026-12-30T00:04:17Z",
-      "age_hours": 5.6455,
+      "age_hours": 6.7075,
       "zero_hype": {
         "evidence_tag": "Builder Project",
-        "shipped": "A developer published OpenFigma MCP, a project designed to let any artificial intelligence agent read and edit user Figma designs.",
-        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+        "shipped": "A developer published OpenFigma MCP, a project designed to allow any external AI agent to read and edit design files directly inside Figma.",
+        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
       },
       "depth_notes": {
-        "curious": "Design workflows may shift as external agents gain direct programmatic access to visual layouts.",
-        "power": "Design workflows may shift as external agents gain direct programmatic access to visual layouts. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "A developer published OpenFigma MCP, a project designed to let any artificial intelligence agent read and edit user Figma designs. [Builder Project] Test prompt: Create an agent instruction set that uses the Model Context Protocol to modify layers in."
+        "curious": "Developers can now connect autonomous coding assistants directly to design layout software for automated asset updates.",
+        "power": "Developers can now connect autonomous coding assistants directly to design layout software for automated asset updates. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
+        "builder": "A developer published OpenFigma MCP, a project designed to allow any external AI agent to read and edit design files directly inside Figma. [Builder Project] Test prompt: implement a protocol connector that allows an automated language model agent to read and modify."
       },
       "cover_image": "assets/pulse-thumbs/78177fbee060-ai.webp",
       "cover_kind": "editorial"
     },
     {
-      "rank": 3,
-      "headline": "Build native Windows AI agents using Rust",
-      "what_happened": "Ru-skydive launched as a native Rust Windows AI agent and model context protocol server, scoring 84.5% on WAA.",
-      "why_it_matters": "Watch for more systems programming languages being used to build high-performance local AI agents.",
-      "category": "AI Agents",
-      "impact_score": 75,
-      "lab_prompt": "Initialize a new Rust project structured as a Windows native agent integrating with the model",
-      "accent": "cyan",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51113290",
-      "published_at": "2026-12-30T02:05:40Z",
-      "age_hours": 3.6225,
-      "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "Ru-skydive launched as a native Rust Windows AI agent and model context protocol server, scoring 84.5% on WAA.",
-        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
-      },
-      "depth_notes": {
-        "curious": "Watch for more systems programming languages being used to build high-performance local AI agents.",
-        "power": "Watch for more systems programming languages being used to build high-performance local AI agents. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
-        "builder": "Ru-skydive launched as a native Rust Windows AI agent and model context protocol server, scoring 84.5% on WAA. [Builder Project] Test prompt: Initialize a new Rust project structured as a Windows native agent integrating with the model."
-      },
-      "media": {
-        "page": "https://github.com/uniteonline/ru-open-skydive",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/uniteonline/ru-open-skydive/HEAD/docs/benchmark-screenshots/03_calc_3pivots_styled_result.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/uniteonline/ru-open-skydive/HEAD/docs/benchmark-screenshots/04_calc_pivot_chart_result.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/uniteonline/ru-open-skydive/HEAD/docs/benchmark-screenshots/11_telegram_group_reply_demo.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/uniteonline/ru-open-skydive/HEAD/docs/benchmark-screenshots/01_waa_leaderboard_comparison.png"
-          }
-        ]
-      },
-      "cover_image": "assets/pulse-thumbs/e4a4f5223677-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
       "rank": 4,
-      "headline": "GPU Pipeline shares local inference scheduler for Apple Silicon",
-      "what_happened": "A developer introduced GPU Pipeline, which functions as a shared local artificial intelligence inference scheduler built for Apple Silicon hardware.",
-      "why_it_matters": "Watch how local resource management handles concurrent model requests on unified memory hardware.",
-      "category": "AI Tools",
-      "impact_score": 65,
-      "lab_prompt": "Configure a local inference scheduler that manages concurrent model requests across unified memory on",
-      "accent": "emerald",
+      "headline": "Google publishes timeline of major artificial intelligence launches",
+      "what_happened": "Google released a month-by-month timeline detailing sixty of its top artificial intelligence product launches from the past year, featuring Gemini 4 and hardware integrations.",
+      "why_it_matters": "Reviewing past release timelines helps builders track the rapid iteration cadence of foundational multimodal models.",
+      "category": "AI Models",
+      "impact_score": 70,
+      "lab_prompt": "summarize the key architectural milestones and product releases documented in the annual artificial intelligence",
+      "accent": "cobalt",
       "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51114539",
-      "published_at": "2026-12-30T04:51:47Z",
-      "age_hours": 0.8538,
+      "source_name": "Google AI",
+      "source_url": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/",
+      "published_at": "2026-12-29T15:00:00Z",
+      "age_hours": 15.7788,
       "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "A developer introduced GPU Pipeline, which functions as a shared local artificial intelligence inference scheduler built for Apple Silicon hardware.",
-        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+        "evidence_tag": "Confirmed Release",
+        "shipped": "Google released a month-by-month timeline detailing sixty of its top artificial intelligence product launches from the past year, featuring Gemini 4 and hardware integrations.",
+        "caveat": "Check independent evals, context pricing, and rate limits on your own tasks."
       },
       "depth_notes": {
-        "curious": "Watch how local resource management handles concurrent model requests on unified memory hardware.",
-        "power": "Watch how local resource management handles concurrent model requests on unified memory hardware. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "A developer introduced GPU Pipeline, which functions as a shared local artificial intelligence inference scheduler built for Apple Silicon hardware. [Builder Project] Test prompt: Configure a local inference scheduler that manages concurrent model requests across unified memory on."
+        "curious": "Reviewing past release timelines helps builders track the rapid iteration cadence of foundational multimodal models.",
+        "power": "Reviewing past release timelines helps builders track the rapid iteration cadence of foundational multimodal models. Practical check: Check independent evals, context pricing, and rate limits on your own tasks.",
+        "builder": "Google released a month-by-month timeline detailing sixty of its top artificial intelligence product launches from the past year, featuring Gemini 4 and hardware integrations. [Confirmed Release] Test prompt: summarize the key architectural milestones and product releases documented in the annual artificial intelligence."
       },
-      "media": {
-        "page": "https://github.com/allengeer/gpupipeline",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/allengeer/gpupipeline/HEAD/docs/benchmarks/robot-race.png"
-          },
-          {
-            "url": "https://raw.githubusercontent.com/allengeer/gpupipeline/HEAD/docs/benchmarks/queue-banner.png"
-          }
-        ]
-      },
-      "cover_image": "assets/pulse-thumbs/ca57103b272a-ai.webp",
+      "cover_image": "assets/pulse-thumbs/17a126bdef40-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 5,
-      "headline": "SpreadRadar scanner detects and executes live market spread",
-      "what_happened": "A creator shared SpreadRadar, a market scanner project that reportedly found a real financial spread and traded it automatically.",
-      "why_it_matters": "Examine how automated scanners handle risk management when executing live trades directly from detected patterns.",
-      "category": "AI Agents",
-      "impact_score": 72,
-      "lab_prompt": "Design a trading scanner algorithm that identifies market spreads and triggers automated execution orders for",
-      "accent": "cyan",
+      "category": "AI Industry",
+      "headline": "We dug, we pestered, we published: our favorite scoops of 2026",
+      "what_happened": "Reported by TechCrunch: We dug, we pestered, we published: our favorite scoops of 2026.",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "impact_score": 76,
+      "lab_prompt": "As teams respond to We dug, we pestered, we published: our favorite scoops of 2026, developers watch",
+      "accent": "amber",
       "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51111058",
-      "published_at": "2026-12-29T22:20:16Z",
-      "age_hours": 7.3791,
+      "source_name": "TechCrunch",
+      "source_url": "https://techcrunch.com/2026/12/29/we-dug-we-pestered-we-published-our-favorite-scoops-of-2026/",
+      "published_at": "2026-12-29T23:23:56Z",
+      "age_hours": 7.38,
       "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "A creator shared SpreadRadar, a market scanner project that reportedly found a real financial spread and traded it automatically.",
-        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
+        "evidence_tag": "Community Buzz",
+        "shipped": "Reported by TechCrunch: We dug, we pestered, we published: our favorite scoops of 2026.",
+        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
       },
       "depth_notes": {
-        "curious": "Examine how automated scanners handle risk management when executing live trades directly from detected patterns.",
-        "power": "Examine how automated scanners handle risk management when executing live trades directly from detected patterns. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
-        "builder": "A creator shared SpreadRadar, a market scanner project that reportedly found a real financial spread and traded it automatically. [Builder Project] Test prompt: Design a trading scanner algorithm that identifies market spreads and triggers automated execution orders for."
+        "curious": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+        "power": "I'm watching for what changes for people paying for, building with, or relying on these tools. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
+        "builder": "Reported by TechCrunch: We dug, we pestered, we published: our favorite scoops of 2026. [Community Buzz] Test prompt: As teams respond to We dug, we pestered, we published: our favorite scoops of 2026, developers watch."
       },
       "media": {
-        "page": "https://github.com/ai-studio-labs/spreadradar",
+        "page": "https://techcrunch.com/2026/12/29/we-dug-we-pestered-we-published-our-favorite-scoops-of-2026/",
         "slides": [
           {
-            "url": "https://raw.githubusercontent.com/ai-studio-labs/spreadradar/HEAD/assets/receipts-preview.png"
+            "url": "https://techcrunch.com/wp-content/uploads/2026/12/news-illustration-Getty.jpg?resize=1200,933"
           }
         ]
       },
-      "cover_image": "assets/pulse-thumbs/3670f67e818e-ai.webp",
+      "cover_image": "assets/pulse-thumbs/64ebc72ed8fe-ai.webp",
       "cover_kind": "editorial"
     }
   ],
@@ -198,17 +169,48 @@
     {
       "rank": 1,
       "category": "AI Agents",
+      "headline": "Trapman – Endless honeypot maze for AI attack agents like ARTEX",
+      "what_happened": "So I looked at ARTEX and was shocked.",
+      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+      "impact_score": 83,
+      "lab_prompt": "When an AI agent works on Trapman – Endless honeypot maze for AI attack agents like ARTEX, it still needs",
+      "accent": "cyan",
+      "status": "new",
+      "source_name": "Hacker News",
+      "source_url": "https://news.ycombinator.com/item?id=51102137",
+      "published_at": "2026-12-29T11:30:35Z",
+      "age_hours": 19.2691,
+      "is_buzz": true,
+      "buzz_meta": {
+        "confidence_badge": "Builder Project",
+        "excitement_angle": "Why builders are talking: Trapman – Endless honeypot maze for AI attack agents like ARTEX points toward faster ai agents workflows if real-world tests hold up.",
+        "reality_check": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
+      },
+      "zero_hype": {
+        "evidence_tag": "Builder Project",
+        "shipped": "So I looked at ARTEX and was shocked.",
+        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
+      },
+      "depth_notes": {
+        "curious": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+        "power": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
+        "builder": "So I looked at ARTEX and was shocked. [Builder Project] Test prompt: When an AI agent works on Trapman – Endless honeypot maze for AI attack agents like ARTEX, it still needs."
+      }
+    },
+    {
+      "rank": 2,
+      "category": "AI Agents",
       "headline": "Fincept – open-source finance terminal operated by AI agents",
       "what_happened": "Fincept Terminal is not a new project.",
       "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
-      "impact_score": 79,
+      "impact_score": 80,
       "lab_prompt": "When an AI agent works on Fincept – open-source finance terminal operated by AI agents, it still needs",
       "accent": "cyan",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51114328",
       "published_at": "2026-12-30T04:22:46Z",
-      "age_hours": 1.3375,
+      "age_hours": 2.3994,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Builder Project",
@@ -227,131 +229,100 @@
       }
     },
     {
-      "rank": 2,
-      "headline": "OpenFigma MCP lets AI agents read and edit designs",
-      "what_happened": "A developer published OpenFigma MCP, a project designed to let any artificial intelligence agent read and edit user Figma designs.",
-      "why_it_matters": "Design workflows may shift as external agents gain direct programmatic access to visual layouts.",
-      "category": "AI Tools",
-      "impact_score": 79,
-      "lab_prompt": "Create an agent instruction set that uses the Model Context Protocol to modify layers in",
-      "accent": "emerald",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51112264",
-      "published_at": "2026-12-30T00:04:17Z",
-      "age_hours": 5.6455,
-      "is_buzz": true,
-      "buzz_meta": {
-        "confidence_badge": "Builder Project",
-        "excitement_angle": "Why builders are talking: OpenFigma MCP lets AI agents read and edit designs points toward faster ai tools workflows if real-world tests hold up.",
-        "reality_check": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
-      },
-      "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "A developer published OpenFigma MCP, a project designed to let any artificial intelligence agent read and edit user Figma designs.",
-        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
-      },
-      "depth_notes": {
-        "curious": "Design workflows may shift as external agents gain direct programmatic access to visual layouts.",
-        "power": "Design workflows may shift as external agents gain direct programmatic access to visual layouts. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "A developer published OpenFigma MCP, a project designed to let any artificial intelligence agent read and edit user Figma designs. [Builder Project] Test prompt: Create an agent instruction set that uses the Model Context Protocol to modify layers in."
-      }
-    },
-    {
       "rank": 3,
-      "category": "AI Models",
-      "headline": "Small, quirky, needy: building language models from scratch (CCC talk)",
-      "what_happened": "Reported by Lobsters AI: Small, quirky, needy: building language models from scratch (CCC talk).",
-      "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
-      "impact_score": 66,
-      "lab_prompt": "When a language model handles Small, quirky, needy: building language models from scratch (CCC talk), the next token depends on",
-      "accent": "cobalt",
+      "category": "AI Research",
+      "headline": "Democratizing AI Safety Training",
+      "what_happened": "Reported by arXiv: Democratizing AI Safety Training: A Framework for Federated Inference Guardrail Deployed on Language Models.",
+      "why_it_matters": "I'd start with what the team actually tested before trying the idea on a different problem.",
+      "impact_score": 80,
+      "lab_prompt": "Before trusting a study on Democratizing AI Safety Training, a builder checks",
+      "accent": "violet",
       "status": "new",
-      "source_name": "Lobsters AI",
-      "source_url": "https://media.ccc.de/v/40c3-3594-small-quirky-needy-building-language-models-from-scratch",
-      "published_at": "2026-12-29T18:32:36Z",
-      "age_hours": 11.1736,
+      "source_name": "arXiv",
+      "source_url": "https://arxiv.org/abs/2612.47121v1",
+      "published_at": "2026-12-29T18:27:29Z",
+      "age_hours": 12.3208,
       "is_buzz": true,
       "buzz_meta": {
-        "confidence_badge": "Community Buzz",
-        "excitement_angle": "Why builders are talking: Small, quirky, needy: building language models from scratch (CCC talk) points toward faster ai models workflows if real-world tests hold up.",
-        "reality_check": "Check independent evals, context pricing, and rate limits on your own tasks."
+        "confidence_badge": "Research Preprint",
+        "excitement_angle": "Why builders are talking: Democratizing AI Safety Training points toward faster ai research workflows if real-world tests hold up.",
+        "reality_check": "Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
       },
       "zero_hype": {
-        "evidence_tag": "Community Buzz",
-        "shipped": "Reported by Lobsters AI: Small, quirky, needy: building language models from scratch (CCC talk).",
-        "caveat": "Check independent evals, context pricing, and rate limits on your own tasks."
+        "evidence_tag": "Research Preprint",
+        "shipped": "Reported by arXiv: Democratizing AI Safety Training: A Framework for Federated Inference Guardrail Deployed on Language Models.",
+        "caveat": "Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
       },
       "depth_notes": {
-        "curious": "I'm curious how this changes which model I'd pick for an everyday task.",
-        "power": "I'm curious how this changes which model I'd pick for an everyday task. Practical check: Check independent evals, context pricing, and rate limits on your own tasks.",
-        "builder": "Reported by Lobsters AI: Small, quirky, needy: building language models from scratch (CCC talk). [Community Buzz] Test prompt: When a language model handles Small, quirky, needy: building language models from scratch (CCC talk), the next token depends on."
+        "curious": "I'd start with what the team actually tested before trying the idea on a different problem.",
+        "power": "I'd start with what the team actually tested before trying the idea on a different problem. Practical check: Preprint or lab benchmark result; check whether code and weights are publicly reproducible.",
+        "builder": "Reported by arXiv: Democratizing AI Safety Training: A Framework for Federated Inference Guardrail Deployed on Language Models. [Research Preprint] Test prompt: Before trusting a study on Democratizing AI Safety Training, a builder checks."
       }
     },
     {
       "rank": 4,
       "category": "AI Agents",
-      "headline": "Ru-skydive – Native Rust Windows AI agent (84.5% WAA) and MCP server",
-      "what_happened": "Reported by Show HN: Ru-skydive – Native Rust Windows AI agent (84.5% WAA) and MCP server.",
+      "headline": "MnemBound: Fragment-Faithful, Event-False Recall in Multi-Tenant Agent Memory",
+      "what_happened": "Reported by arXiv: MnemBound: Fragment-Faithful, Event-False Recall in Multi-Tenant Agent Memory.",
       "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-      "impact_score": 78,
-      "lab_prompt": "When an AI agent works on Ru-skydive – Native Rust Windows AI agent (84.5% WAA) and MCP server, it still needs",
+      "impact_score": 80,
+      "lab_prompt": "When an AI agent works on Fragment-Faithful, Event-False Recall in Multi-Tenant Agent Memory, it still needs",
       "accent": "cyan",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51113290",
-      "published_at": "2026-12-30T02:05:40Z",
-      "age_hours": 3.6225,
+      "status": "new",
+      "source_name": "arXiv",
+      "source_url": "https://arxiv.org/abs/2612.46914v1",
+      "published_at": "2026-12-29T16:43:44Z",
+      "age_hours": 14.05,
       "is_buzz": true,
       "buzz_meta": {
-        "confidence_badge": "Builder Project",
-        "excitement_angle": "Why builders are talking: Ru-skydive – Native Rust Windows AI agent (84.5% WAA) and MCP server points toward faster ai agents workflows if real-world tests hold up.",
+        "confidence_badge": "Research Preprint",
+        "excitement_angle": "Why builders are talking: MnemBound: Fragment-Faithful, Event-False Recall in Multi-Tenant Agent Memory points toward faster ai agents workflows if real-world tests hold up.",
         "reality_check": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
       },
       "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "Reported by Show HN: Ru-skydive – Native Rust Windows AI agent (84.5% WAA) and MCP server.",
+        "evidence_tag": "Research Preprint",
+        "shipped": "Reported by arXiv: MnemBound: Fragment-Faithful, Event-False Recall in Multi-Tenant Agent Memory.",
         "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
       },
       "depth_notes": {
         "curious": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
         "power": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
-        "builder": "Reported by Show HN: Ru-skydive – Native Rust Windows AI agent (84.5% WAA) and MCP server. [Builder Project] Test prompt: When an AI agent works on Ru-skydive – Native Rust Windows AI agent (84.5% WAA) and MCP server, it still needs."
+        "builder": "Reported by arXiv: MnemBound: Fragment-Faithful, Event-False Recall in Multi-Tenant Agent Memory. [Research Preprint] Test prompt: When an AI agent works on Fragment-Faithful, Event-False Recall in Multi-Tenant Agent Memory, it still needs."
       }
     },
     {
       "rank": 5,
-      "headline": "GPU Pipeline shares local inference scheduler for Apple Silicon",
-      "what_happened": "A developer introduced GPU Pipeline, which functions as a shared local artificial intelligence inference scheduler built for Apple Silicon hardware.",
-      "why_it_matters": "Watch how local resource management handles concurrent model requests on unified memory hardware.",
-      "category": "AI Tools",
-      "impact_score": 75,
-      "lab_prompt": "Configure a local inference scheduler that manages concurrent model requests across unified memory on",
-      "accent": "emerald",
+      "headline": "Google publishes timeline of major artificial intelligence launches",
+      "what_happened": "Google released a month-by-month timeline detailing sixty of its top artificial intelligence product launches from the past year, featuring Gemini 4 and hardware integrations.",
+      "why_it_matters": "Reviewing past release timelines helps builders track the rapid iteration cadence of foundational multimodal models.",
+      "category": "AI Models",
+      "impact_score": 80,
+      "lab_prompt": "summarize the key architectural milestones and product releases documented in the annual artificial intelligence",
+      "accent": "cobalt",
       "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51114539",
-      "published_at": "2026-12-30T04:51:47Z",
-      "age_hours": 0.8538,
+      "source_name": "Google AI",
+      "source_url": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/",
+      "published_at": "2026-12-29T15:00:00Z",
+      "age_hours": 15.7788,
       "is_buzz": true,
       "buzz_meta": {
-        "confidence_badge": "Builder Project",
-        "excitement_angle": "Why builders are talking: GPU Pipeline shares local inference scheduler for Apple Silicon points toward faster ai tools workflows if real-world tests hold up.",
-        "reality_check": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+        "confidence_badge": "Confirmed Release",
+        "excitement_angle": "Why builders are talking: Google publishes timeline of major artificial intelligence launches points toward faster ai models workflows if real-world tests hold up.",
+        "reality_check": "Check independent evals, context pricing, and rate limits on your own tasks."
       },
       "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "A developer introduced GPU Pipeline, which functions as a shared local artificial intelligence inference scheduler built for Apple Silicon hardware.",
-        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+        "evidence_tag": "Confirmed Release",
+        "shipped": "Google released a month-by-month timeline detailing sixty of its top artificial intelligence product launches from the past year, featuring Gemini 4 and hardware integrations.",
+        "caveat": "Check independent evals, context pricing, and rate limits on your own tasks."
       },
       "depth_notes": {
-        "curious": "Watch how local resource management handles concurrent model requests on unified memory hardware.",
-        "power": "Watch how local resource management handles concurrent model requests on unified memory hardware. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "A developer introduced GPU Pipeline, which functions as a shared local artificial intelligence inference scheduler built for Apple Silicon hardware. [Builder Project] Test prompt: Configure a local inference scheduler that manages concurrent model requests across unified memory on."
+        "curious": "Reviewing past release timelines helps builders track the rapid iteration cadence of foundational multimodal models.",
+        "power": "Reviewing past release timelines helps builders track the rapid iteration cadence of foundational multimodal models. Practical check: Check independent evals, context pricing, and rate limits on your own tasks.",
+        "builder": "Google released a month-by-month timeline detailing sixty of its top artificial intelligence product launches from the past year, featuring Gemini 4 and hardware integrations. [Confirmed Release] Test prompt: summarize the key architectural milestones and product releases documented in the annual artificial intelligence."
       }
     }
   ],
   "meta": {
-    "source_hash": "885eea9596d5c469597ba5c75f257e3ca970fe5d171d664cce861a99995b1e56"
+    "source_hash": "4f16308497fa99f14c5d8727876ea951a0c0de432adc8957eef4cdfc1c94d93e"
   }
 }
