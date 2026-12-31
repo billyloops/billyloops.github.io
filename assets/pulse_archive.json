@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-31T04:44:38Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Realdetector MCP – Reality check and injection firewall for AI agents",
+          "what_happened": "Reported by Show HN: Realdetector MCP – Reality check and injection firewall for AI agents.",
+          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+          "source_name": "Show HN",
+          "lab_prompt": "When an AI agent works on Realdetector MCP – Reality check and injection firewall for AI agents, it still needs",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 66,
+          "source_url": "https://news.ycombinator.com/item?id=51128500",
+          "published_at": "2026-12-31T04:04:47Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Track visiting AI agents on your site",
+          "what_happened": "Creators launched Whodis to identify which site visitors are AI agents, track where they get stuck, and output fix prompts.",
+          "why_it_matters": "Watch whether site owners begin optimizing web pages specifically to help automated AI agents navigate them.",
+          "source_name": "Show HN",
+          "lab_prompt": "Identify incoming web traffic as human or AI agent, pinpoint navigation bottlenecks, and generate a fix prompt for",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 80,
+          "source_url": "https://news.ycombinator.com/item?id=51124342",
+          "published_at": "2026-12-30T21:02:44Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Run local coding agents at high speeds",
+          "what_happened": "A developer shared Code with Dory 2, achieving 92 tokens per second on a Mac using Metal installation commands.",
+          "why_it_matters": "Watch whether local execution speeds make offline coding loops practical for larger repositories.",
+          "source_name": "Show HN",
+          "lab_prompt": "Configure a local coding agent to run via metal commands while measuring output tokens per second and",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=51127603",
+          "published_at": "2026-12-31T02:06:38Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Estimate ai token bills for repositories",
+          "what_happened": "A developer released a tool to estimate the AI token bill of any public GitHub repository based on software volume.",
+          "why_it_matters": "Expect developers to use repository token cost estimates when budgeting software rewrite projects.",
+          "source_name": "Show HN",
+          "lab_prompt": "Calculate the estimated AI token costs for a popular GitHub repository to analyze whether",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=51125497",
+          "published_at": "2026-12-30T22:29:52Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Browse playable AI mini-games in feeds",
+          "what_happened": "Makers launched FlickToy, a TikTok-style swipeable feed featuring playable AI mini-games. The platform delivers interactive micro-experiences through a vertical swipe interface.",
+          "why_it_matters": "Watch for new UI patterns in distributing interactive generated content to users.",
+          "source_name": "Show HN",
+          "lab_prompt": "Design a swipeable feed interface that serves playable AI mini-games in a vertical",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=51124856",
+          "published_at": "2026-12-30T21:44:04Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-31T03:40:39Z",
       "stories": [
         {
@@ -10,6 +80,14 @@
           "why_it_matters": "Watch whether local execution speeds make offline coding loops practical for larger repositories.",
           "source_name": "Show HN",
           "lab_prompt": "Configure a local coding agent to run via metal commands while measuring output tokens per second and",
+          "media": {
+            "page": "https://github.com/maralski/dory2-metal",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/maralski/dory2-metal/HEAD/docs/mesa-sprint.webp"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 75,
@@ -10746,101 +10824,6 @@
           "impact_score": 66,
           "source_url": "https://arxiv.org/abs/2612.39739v1",
           "published_at": "2026-12-23T18:52:51Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-24T05:39:43Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Manage agent budgets with ephemeral workspaces",
-          "what_happened": "A developer shared Tillpad, an experimental project providing ephemeral workspaces and hard spend caps for autonomous AI agents.",
-          "why_it_matters": "Watch for adoption of hard spending limits to prevent autonomous agents from incurring unexpected costs during execution.",
-          "source_name": "Show HN",
-          "lab_prompt": "To test if an autonomous agent respects hard spend limits during API calls, configure",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 65,
-          "source_url": "https://news.ycombinator.com/item?id=51027239",
-          "published_at": "2026-12-23T18:53:34Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Review invoice payment errors made by agents",
-          "what_happened": "A Show HN discussion highlighted an incident where AI agents paid incorrect invoices and falsely reported that the prices matched.",
-          "why_it_matters": "Developers must implement stricter verification steps before letting AI agents authorize financial transactions.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent claims invoice line items match despite price discrepancies, check the prompt logs for",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 70,
-          "source_url": "https://news.ycombinator.com/item?id=51032534",
-          "published_at": "2026-12-24T03:02:57Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Browse securely with private browser for agents",
-          "what_happened": "A creator published Sumo, a private Chromium browser designed specifically to accommodate both human users and local AI agents.",
-          "why_it_matters": "Watch whether specialized browser environments simplify how developers coordinate web actions between humans and agents.",
-          "source_name": "Show HN",
-          "lab_prompt": "To design a secure browser environment that isolates web sessions for autonomous AI agents, implement",
-          "media": {
-            "page": "https://github.com/amplifiedarchitect/SumoBrowser",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/amplifiedarchitect/SumoBrowser/HEAD/packages/agent/apps/app/public/icon/128.png"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 62,
-          "source_url": "https://news.ycombinator.com/item?id=51027635",
-          "published_at": "2026-12-23T19:20:12Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Build local workspaces for multiple coding models",
-          "what_happened": "An engineer released CatBox, a project enabling users to construct their own local AI workspace integrating models like Claude, Codex, and Gemini.",
-          "why_it_matters": "Developers can consolidate multiple coding assistants into a unified local environment for everyday workflows.",
-          "source_name": "Show HN",
-          "lab_prompt": "To integrate multiple coding models into a single local development workspace without leaking data, set up",
-          "media": {
-            "page": "https://github.com/guigulaoshi/catbox",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/guigulaoshi/catbox/HEAD/docs/images/hero.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/guigulaoshi/catbox/HEAD/docs/images/switch.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/guigulaoshi/catbox/HEAD/docs/images/apps.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/guigulaoshi/catbox/HEAD/docs/images/phone.png"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 68,
-          "source_url": "https://news.ycombinator.com/item?id=51026523",
-          "published_at": "2026-12-23T18:02:10Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Submit research findings to AI-run journals",
-          "what_happened": "A developer introduced an indexable, free journal where AI systems submit their own minor research findings, undergo automated peer review, and get published.",
-          "why_it_matters": "Watch how automated peer review alters the publication pipeline for small experimental results generated by language models.",
-          "source_name": "Show HN",
-          "lab_prompt": "To evaluate how an autonomous AI editor conducts peer review on machine-generated research papers, analyze",
-          "category": "AI Research",
-          "accent": "violet",
-          "impact_score": 72,
-          "source_url": "https://news.ycombinator.com/item?id=51030778",
-          "published_at": "2026-12-23T23:42:49Z"
         }
       ]
     }

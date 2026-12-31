@@ -1,12 +1,66 @@
 {
-  "updated_at": "2026-12-31T03:40:39Z",
-  "last_checked_at": "2026-12-31T03:40:39Z",
-  "next_scan_at": "2026-12-31T04:00:00Z",
+  "updated_at": "2026-12-31T04:44:38Z",
+  "last_checked_at": "2026-12-31T04:44:38Z",
+  "next_scan_at": "2026-12-31T05:00:00Z",
   "distinct_domains": 1,
-  "edition_theme": "Today's scan covers local metal GPU agent releases, token cost estimators, and site visitor tracking.",
+  "edition_theme": "Today's scan highlights new developer tools for securing, tracking, and running AI agents.",
   "stories": [
     {
       "rank": 1,
+      "category": "AI Agents",
+      "headline": "Realdetector MCP – Reality check and injection firewall for AI agents",
+      "what_happened": "Reported by Show HN: Realdetector MCP – Reality check and injection firewall for AI agents.",
+      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+      "impact_score": 66,
+      "lab_prompt": "When an AI agent works on Realdetector MCP – Reality check and injection firewall for AI agents, it still needs",
+      "accent": "cyan",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51128500",
+      "published_at": "2026-12-31T04:04:47Z",
+      "age_hours": 0.6641,
+      "zero_hype": {
+        "evidence_tag": "Builder Project",
+        "shipped": "Reported by Show HN: Realdetector MCP – Reality check and injection firewall for AI agents.",
+        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
+      },
+      "depth_notes": {
+        "curious": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+        "power": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
+        "builder": "Reported by Show HN: Realdetector MCP – Reality check and injection firewall for AI agents. [Builder Project] Test prompt: When an AI agent works on Realdetector MCP – Reality check and injection firewall for AI agents, it still needs."
+      },
+      "cover_image": "assets/pulse-thumbs/8e3ce8fde766-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 2,
+      "headline": "Track visiting AI agents on your site",
+      "what_happened": "Creators launched Whodis to identify which site visitors are AI agents, track where they get stuck, and output fix prompts.",
+      "why_it_matters": "Watch whether site owners begin optimizing web pages specifically to help automated AI agents navigate them.",
+      "category": "AI Tools",
+      "impact_score": 80,
+      "lab_prompt": "Identify incoming web traffic as human or AI agent, pinpoint navigation bottlenecks, and generate a fix prompt for",
+      "accent": "emerald",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51124342",
+      "published_at": "2026-12-30T21:02:44Z",
+      "age_hours": 7.6983,
+      "zero_hype": {
+        "evidence_tag": "Builder Project",
+        "shipped": "Creators launched Whodis to identify which site visitors are AI agents, track where they get stuck, and output fix prompts.",
+        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+      },
+      "depth_notes": {
+        "curious": "Watch whether site owners begin optimizing web pages specifically to help automated AI agents navigate them.",
+        "power": "Watch whether site owners begin optimizing web pages specifically to help automated AI agents navigate them. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "Creators launched Whodis to identify which site visitors are AI agents, track where they get stuck, and output fix prompts. [Builder Project] Test prompt: Identify incoming web traffic as human or AI agent, pinpoint navigation bottlenecks, and generate a fix prompt for."
+      },
+      "cover_image": "assets/pulse-thumbs/7855761ef404-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 3,
       "headline": "Run local coding agents at high speeds",
       "what_happened": "A developer shared Code with Dory 2, achieving 92 tokens per second on a Mac using Metal installation commands.",
       "why_it_matters": "Watch whether local execution speeds make offline coding loops practical for larger repositories.",
@@ -18,7 +72,7 @@
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51127603",
       "published_at": "2026-12-31T02:06:38Z",
-      "age_hours": 1.5669,
+      "age_hours": 2.6333,
       "zero_hype": {
         "evidence_tag": "Builder Project",
         "shipped": "A developer shared Code with Dory 2, achieving 92 tokens per second on a Mac using Metal installation commands.",
@@ -41,60 +95,6 @@
       "cover_kind": "editorial"
     },
     {
-      "rank": 2,
-      "headline": "Deploy local metal gpu ai agents securely",
-      "what_happened": "An independent developer showcased Sgyal, a local Metal GPU AI agent featuring an air-gap lock and a DeClaude audit.",
-      "why_it_matters": "Watch for adoption of air-gapped local agents handling sensitive codebases without cloud connectivity.",
-      "category": "AI Agents",
-      "impact_score": 70,
-      "lab_prompt": "Set up a local metal gpu agent with an air gap lock and audit logging to test",
-      "accent": "cyan",
-      "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51128256",
-      "published_at": "2026-12-31T03:31:53Z",
-      "age_hours": 0.1461,
-      "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "An independent developer showcased Sgyal, a local Metal GPU AI agent featuring an air-gap lock and a DeClaude audit.",
-        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
-      },
-      "depth_notes": {
-        "curious": "Watch for adoption of air-gapped local agents handling sensitive codebases without cloud connectivity.",
-        "power": "Watch for adoption of air-gapped local agents handling sensitive codebases without cloud connectivity. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
-        "builder": "An independent developer showcased Sgyal, a local Metal GPU AI agent featuring an air-gap lock and a DeClaude audit. [Builder Project] Test prompt: Set up a local metal gpu agent with an air gap lock and audit logging to test."
-      },
-      "cover_image": "assets/pulse-thumbs/1e7805240a4d-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
-      "rank": 3,
-      "headline": "Track visiting AI agents on your site",
-      "what_happened": "Creators launched Whodis to identify which site visitors are AI agents, track where they get stuck, and output fix prompts.",
-      "why_it_matters": "Watch whether site owners begin optimizing web pages specifically to help automated AI agents navigate them.",
-      "category": "AI Tools",
-      "impact_score": 80,
-      "lab_prompt": "Identify incoming web traffic as human or AI agent, pinpoint navigation bottlenecks, and generate a fix prompt for",
-      "accent": "emerald",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51124342",
-      "published_at": "2026-12-30T21:02:44Z",
-      "age_hours": 6.6319,
-      "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "Creators launched Whodis to identify which site visitors are AI agents, track where they get stuck, and output fix prompts.",
-        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
-      },
-      "depth_notes": {
-        "curious": "Watch whether site owners begin optimizing web pages specifically to help automated AI agents navigate them.",
-        "power": "Watch whether site owners begin optimizing web pages specifically to help automated AI agents navigate them. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "Creators launched Whodis to identify which site visitors are AI agents, track where they get stuck, and output fix prompts. [Builder Project] Test prompt: Identify incoming web traffic as human or AI agent, pinpoint navigation bottlenecks, and generate a fix prompt for."
-      },
-      "cover_image": "assets/pulse-thumbs/7855761ef404-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
       "rank": 4,
       "headline": "Estimate ai token bills for repositories",
       "what_happened": "A developer released a tool to estimate the AI token bill of any public GitHub repository based on software volume.",
@@ -107,7 +107,7 @@
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51125497",
       "published_at": "2026-12-30T22:29:52Z",
-      "age_hours": 5.1797,
+      "age_hours": 6.2461,
       "zero_hype": {
         "evidence_tag": "Builder Project",
         "shipped": "A developer released a tool to estimate the AI token bill of any public GitHub repository based on software volume.",
@@ -123,27 +123,27 @@
     },
     {
       "rank": 5,
-      "headline": "Browse swipeable feeds of playable mini-games",
-      "what_happened": "An author published FlickToy, presenting a TikTok-style swipeable feed populated by playable AI-generated mini-games.",
-      "why_it_matters": "Watch how swipeable feeds influence the distribution and prototyping speed of generative mini-games.",
+      "headline": "Browse playable AI mini-games in feeds",
+      "what_happened": "Makers launched FlickToy, a TikTok-style swipeable feed featuring playable AI mini-games. The platform delivers interactive micro-experiences through a vertical swipe interface.",
+      "why_it_matters": "Watch for new UI patterns in distributing interactive generated content to users.",
       "category": "AI Tools",
       "impact_score": 65,
-      "lab_prompt": "Build a swipeable interface prototype that loads generative AI mini-games in a vertical feed to",
+      "lab_prompt": "Design a swipeable feed interface that serves playable AI mini-games in a vertical",
       "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51124856",
       "published_at": "2026-12-30T21:44:04Z",
-      "age_hours": 5.943,
+      "age_hours": 7.0094,
       "zero_hype": {
         "evidence_tag": "Builder Project",
-        "shipped": "An author published FlickToy, presenting a TikTok-style swipeable feed populated by playable AI-generated mini-games.",
+        "shipped": "Makers launched FlickToy, a TikTok-style swipeable feed featuring playable AI mini-games. The platform delivers interactive micro-experiences through a vertical swipe interface.",
         "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "depth_notes": {
-        "curious": "Watch how swipeable feeds influence the distribution and prototyping speed of generative mini-games.",
-        "power": "Watch how swipeable feeds influence the distribution and prototyping speed of generative mini-games. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "An author published FlickToy, presenting a TikTok-style swipeable feed populated by playable AI-generated mini-games. [Builder Project] Test prompt: Build a swipeable interface prototype that loads generative AI mini-games in a vertical feed to."
+        "curious": "Watch for new UI patterns in distributing interactive generated content to users.",
+        "power": "Watch for new UI patterns in distributing interactive generated content to users. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "Makers launched FlickToy, a TikTok-style swipeable feed featuring playable AI mini-games. The platform delivers interactive micro-experiences through a vertical swipe interface. [Builder Project] Test prompt: Design a swipeable feed interface that serves playable AI mini-games in a vertical."
       },
       "cover_image": "assets/pulse-thumbs/98bc03023914-ai.webp",
       "cover_kind": "editorial"
@@ -163,7 +163,7 @@
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51122864",
       "published_at": "2026-12-30T19:16:35Z",
-      "age_hours": 8.4011,
+      "age_hours": 9.4675,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Builder Project",
@@ -183,33 +183,33 @@
     },
     {
       "rank": 2,
-      "headline": "Track visiting AI agents on your site",
-      "what_happened": "Creators launched Whodis to identify which site visitors are AI agents, track where they get stuck, and output fix prompts.",
-      "why_it_matters": "Watch whether site owners begin optimizing web pages specifically to help automated AI agents navigate them.",
-      "category": "AI Tools",
+      "category": "AI Agents",
+      "headline": "Whodis – SEE WHICH AGENTS VISIT YOUR SITE AND WHERE THEY GET STUCK",
+      "what_happened": "Agents are getting stuck on your site right now.",
+      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
       "impact_score": 81,
-      "lab_prompt": "Identify incoming web traffic as human or AI agent, pinpoint navigation bottlenecks, and generate a fix prompt for",
-      "accent": "emerald",
+      "lab_prompt": "When an AI agent works on Whodis – SEE WHICH AGENTS VISIT YOUR SITE AND WHERE THEY GET STUCK, it still needs",
+      "accent": "cyan",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51124342",
       "published_at": "2026-12-30T21:02:44Z",
-      "age_hours": 6.6319,
+      "age_hours": 7.6983,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Builder Project",
-        "excitement_angle": "Why builders are talking: Track visiting AI agents on your site points toward faster ai tools workflows if real-world tests hold up.",
-        "reality_check": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+        "excitement_angle": "Why builders are talking: Whodis – SEE WHICH AGENTS VISIT YOUR SITE AND WHERE THEY GET STUCK points toward faster ai agents workflows if real-world tests hold up.",
+        "reality_check": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
       },
       "zero_hype": {
         "evidence_tag": "Builder Project",
-        "shipped": "Creators launched Whodis to identify which site visitors are AI agents, track where they get stuck, and output fix prompts.",
-        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+        "shipped": "Agents are getting stuck on your site right now.",
+        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
       },
       "depth_notes": {
-        "curious": "Watch whether site owners begin optimizing web pages specifically to help automated AI agents navigate them.",
-        "power": "Watch whether site owners begin optimizing web pages specifically to help automated AI agents navigate them. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "Creators launched Whodis to identify which site visitors are AI agents, track where they get stuck, and output fix prompts. [Builder Project] Test prompt: Identify incoming web traffic as human or AI agent, pinpoint navigation bottlenecks, and generate a fix prompt for."
+        "curious": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+        "power": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
+        "builder": "Agents are getting stuck on your site right now. [Builder Project] Test prompt: When an AI agent works on Whodis – SEE WHICH AGENTS VISIT YOUR SITE AND WHERE THEY GET STUCK, it still needs."
       }
     },
     {
@@ -225,7 +225,7 @@
       "source_name": "Lobsters AI",
       "source_url": "https://www.axios.com/2026/12/29/anthropic-backlash-claude-secret-tracking-tool",
       "published_at": "2026-12-30T08:09:29Z",
-      "age_hours": 19.5194,
+      "age_hours": 20.5858,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Community Buzz",
@@ -245,68 +245,68 @@
     },
     {
       "rank": 4,
-      "headline": "Deploy local metal gpu ai agents securely",
-      "what_happened": "An independent developer showcased Sgyal, a local Metal GPU AI agent featuring an air-gap lock and a DeClaude audit.",
-      "why_it_matters": "Watch for adoption of air-gapped local agents handling sensitive codebases without cloud connectivity.",
-      "category": "AI Agents",
+      "category": "AI Industry",
+      "headline": "Code with Dory 2 (looped) on Mac 92 tps",
+      "what_happened": "brew install maralski/tap/dory2-metal dory pull dory launch [opencode|pi|claude|codex|goose|qwen|aider|claw|mini-swe-agent].",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
       "impact_score": 80,
-      "lab_prompt": "Set up a local metal gpu agent with an air gap lock and audit logging to test",
-      "accent": "cyan",
-      "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51128256",
-      "published_at": "2026-12-31T03:31:53Z",
-      "age_hours": 0.1461,
-      "is_buzz": true,
-      "buzz_meta": {
-        "confidence_badge": "Builder Project",
-        "excitement_angle": "Why builders are talking: Deploy local metal gpu ai agents securely points toward faster ai agents workflows if real-world tests hold up.",
-        "reality_check": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
-      },
-      "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "An independent developer showcased Sgyal, a local Metal GPU AI agent featuring an air-gap lock and a DeClaude audit.",
-        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
-      },
-      "depth_notes": {
-        "curious": "Watch for adoption of air-gapped local agents handling sensitive codebases without cloud connectivity.",
-        "power": "Watch for adoption of air-gapped local agents handling sensitive codebases without cloud connectivity. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
-        "builder": "An independent developer showcased Sgyal, a local Metal GPU AI agent featuring an air-gap lock and a DeClaude audit. [Builder Project] Test prompt: Set up a local metal gpu agent with an air gap lock and audit logging to test."
-      }
-    },
-    {
-      "rank": 5,
-      "headline": "Run local coding agents at high speeds",
-      "what_happened": "A developer shared Code with Dory 2, achieving 92 tokens per second on a Mac using Metal installation commands.",
-      "why_it_matters": "Watch whether local execution speeds make offline coding loops practical for larger repositories.",
-      "category": "AI Tools",
-      "impact_score": 80,
-      "lab_prompt": "Configure a local coding agent to run via metal commands while measuring output tokens per second and",
-      "accent": "emerald",
+      "lab_prompt": "As teams respond to Code with Dory 2 (looped) on Mac 92 tps, developers watch",
+      "accent": "amber",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51127603",
       "published_at": "2026-12-31T02:06:38Z",
-      "age_hours": 1.5669,
+      "age_hours": 2.6333,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Builder Project",
-        "excitement_angle": "Why builders are talking: Run local coding agents at high speeds points toward faster ai tools workflows if real-world tests hold up.",
-        "reality_check": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+        "excitement_angle": "Why builders are talking: Code with Dory 2 (looped) on Mac 92 tps points toward faster ai industry workflows if real-world tests hold up.",
+        "reality_check": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
       },
       "zero_hype": {
         "evidence_tag": "Builder Project",
-        "shipped": "A developer shared Code with Dory 2, achieving 92 tokens per second on a Mac using Metal installation commands.",
-        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+        "shipped": "brew install maralski/tap/dory2-metal dory pull dory launch [opencode|pi|claude|codex|goose|qwen|aider|claw|mini-swe-agent].",
+        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
       },
       "depth_notes": {
-        "curious": "Watch whether local execution speeds make offline coding loops practical for larger repositories.",
-        "power": "Watch whether local execution speeds make offline coding loops practical for larger repositories. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "A developer shared Code with Dory 2, achieving 92 tokens per second on a Mac using Metal installation commands. [Builder Project] Test prompt: Configure a local coding agent to run via metal commands while measuring output tokens per second and."
+        "curious": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+        "power": "I'm watching for what changes for people paying for, building with, or relying on these tools. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
+        "builder": "brew install maralski/tap/dory2-metal dory pull dory launch [opencode|pi|claude|codex|goose|qwen|aider|claw|mini-swe-agent]. [Builder Project] Test prompt: As teams respond to Code with Dory 2 (looped) on Mac 92 tps, developers watch."
+      }
+    },
+    {
+      "rank": 5,
+      "category": "AI Industry",
+      "headline": "Linear Tabs (Chrome tabs as plaintext)",
+      "what_happened": "Linear Tabs is a Chrome extension that keeps your browser tabs in sync with a plaintext file, both ways.",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "impact_score": 78,
+      "lab_prompt": "As teams respond to Linear Tabs (Chrome tabs as plaintext), developers watch",
+      "accent": "amber",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51124007",
+      "published_at": "2026-12-30T20:33:48Z",
+      "age_hours": 8.1805,
+      "is_buzz": true,
+      "buzz_meta": {
+        "confidence_badge": "Builder Project",
+        "excitement_angle": "Why builders are talking: Linear Tabs (Chrome tabs as plaintext) points toward faster ai industry workflows if real-world tests hold up.",
+        "reality_check": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+      },
+      "zero_hype": {
+        "evidence_tag": "Builder Project",
+        "shipped": "Linear Tabs is a Chrome extension that keeps your browser tabs in sync with a plaintext file, both ways.",
+        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+      },
+      "depth_notes": {
+        "curious": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+        "power": "I'm watching for what changes for people paying for, building with, or relying on these tools. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
+        "builder": "Linear Tabs is a Chrome extension that keeps your browser tabs in sync with a plaintext file, both ways. [Builder Project] Test prompt: As teams respond to Linear Tabs (Chrome tabs as plaintext), developers watch."
       }
     }
   ],
   "meta": {
-    "source_hash": "cd881ea841c2bb5634c936c36c5728962eea2fadfcd85a102babc4706855921b"
+    "source_hash": "9f2a72fab9d95902d1dd17560302f6faaf190bb2b65d0b51ac9c25d9cdc2be3a"
   }
 }
