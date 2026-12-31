@@ -582,14 +582,28 @@ Include each supplied ID once.\n""" + json.dumps([evidence(i) for i in ranked], 
 def curate_pulse(candidates, now, ask=None, previous_urls=None, previous_stories=None):
     now = now.astimezone(UTC).replace(microsecond=0)
     prior_keys = {link_key(u) for u in (previous_urls or ()) if isinstance(u, str) and u.strip()}
+    pool = eligible(candidates, now)
     prior_verified = {}
+    prior_sources = []
     for row in previous_stories or ():
         if not isinstance(row, dict) or not isinstance(row.get("source_url"), str):
             continue
         copy = trusted_copy(row)
         if copy and copy["why_it_matters"] not in GENERIC_FALLBACK_WHYS:
             prior_verified[link_key(row["source_url"])] = copy
-    pool = eligible(candidates, now)
+        if pool and not is_show_hn(row):
+            prior_sources.append({
+                "title": row.get("headline", ""),
+                "summary": row.get("what_happened", ""),
+                "url": row["source_url"],
+                "source_name": row.get("source_name", ""),
+                "published_at": row.get("published_at", ""),
+            })
+    # Hourly scans can miss publishers fetched only every six hours. Retain
+    # still-eligible alternatives for ranking, with fresh versions taking precedence.
+    for item in eligible(prior_sources, now):
+        if not any(same_event(item, current) for current in pool):
+            pool.append(item)
     ranked, edits, skip, theme = [], {}, set(), ""
     if pool and ask:
         try:
@@ -784,22 +798,9 @@ def refresh_pulse(
             previous_stories = []
     scan_time = (now or dt.datetime.now(UTC)).astimezone(UTC)
     if candidates is None:
-        fetched = list(fetch_candidates(scan_time, force_slow=force_slow))
-        if fetched:
-            # Preserve <24h verified Slow-Lane stories across hourly Fast-Lane runs so Show HN never wipes them 1h later.
-            seen_urls = {str(c.get("url", "")).strip() for c in fetched if isinstance(c, dict)}
-            for prev in previous_stories:
-                purl = str(prev.get("source_url") or "").strip()
-                if purl and purl not in seen_urls and not is_show_hn(prev):
-                    fetched.append({
-                        "title": prev.get("headline", ""),
-                        "summary": prev.get("what_happened", ""),
-                        "url": purl,
-                        "source_name": prev.get("source_name", ""),
-                        "published_at": prev.get("published_at", ""),
-                    })
-                    seen_urls.add(purl)
-        candidates = fetched
+        candidates = fetch_candidates(scan_time, force_slow=force_slow)
+    # Signal Loop prefetches the same inputs. Hash only the current fetch on both paths.
+    candidates = list(candidates)
     current_hash = source_hash if source_hash is not None else compute_source_hash(candidates)
     prev_hash = previous_source_hash(existing)
     if not force and prev_hash and current_hash == prev_hash:
