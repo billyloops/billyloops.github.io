@@ -1,39 +1,12 @@
 {
-  "updated_at": "2026-12-31T10:39:57Z",
-  "last_checked_at": "2026-12-31T10:39:57Z",
-  "next_scan_at": "2026-12-31T11:00:00Z",
-  "distinct_domains": 2,
-  "edition_theme": "today's scan covers new security gates, agent trackers, local runtimes, modelers, and policy updates.",
+  "updated_at": "2026-12-31T11:37:07Z",
+  "last_checked_at": "2026-12-31T11:37:07Z",
+  "next_scan_at": "2026-12-31T12:00:00Z",
+  "distinct_domains": 1,
+  "edition_theme": "Recent builder releases introduce new tools for tracking agents, verifying actions, running local code, and filtering tests.",
   "stories": [
     {
       "rank": 1,
-      "headline": "Verify agent actions with an independent security firewall",
-      "what_happened": "Developers introduced Realdetector MCP, an open-source bridge providing deterministic verification tools before agents execute sensitive tasks.",
-      "why_it_matters": "Watch for adoption of independent verification gates before autonomous agents issue financial refunds or approve expenses.",
-      "category": "AI Agents",
-      "impact_score": 82,
-      "lab_prompt": "implement an independent verification gate to check agent transaction intent before authorizing autonomous",
-      "accent": "cyan",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51128500",
-      "published_at": "2026-12-31T04:04:47Z",
-      "age_hours": 6.5861,
-      "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "Developers introduced Realdetector MCP, an open-source bridge providing deterministic verification tools before agents execute sensitive tasks.",
-        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
-      },
-      "depth_notes": {
-        "curious": "Watch for adoption of independent verification gates before autonomous agents issue financial refunds or approve expenses.",
-        "power": "Watch for adoption of independent verification gates before autonomous agents issue financial refunds or approve expenses. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
-        "builder": "Developers introduced Realdetector MCP, an open-source bridge providing deterministic verification tools before agents execute sensitive tasks. [Builder Project] Test prompt: implement an independent verification gate to check agent transaction intent before authorizing autonomous."
-      },
-      "cover_image": "assets/pulse-thumbs/8e3ce8fde766-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
-      "rank": 2,
       "headline": "track visitor types and spot stuck agents",
       "what_happened": "creators launched Whodis, a tool designed to distinguish between human visitors and AI agents while highlighting where those agents encounter navigation roadblocks.",
       "why_it_matters": "watch how website analytics evolve to accommodate traffic from automated coding and browsing agents.",
@@ -45,7 +18,7 @@
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51124342",
       "published_at": "2026-12-30T21:02:44Z",
-      "age_hours": 13.6202,
+      "age_hours": 14.573,
       "zero_hype": {
         "evidence_tag": "Builder Project",
         "shipped": "creators launched Whodis, a tool designed to distinguish between human visitors and AI agents while highlighting where those agents encounter navigation roadblocks.",
@@ -57,6 +30,33 @@
         "builder": "creators launched Whodis, a tool designed to distinguish between human visitors and AI agents while highlighting where those agents encounter navigation roadblocks. [Builder Project] Test prompt: analyze this visitor session log to determine if the incoming request is an automated agent or."
       },
       "cover_image": "assets/pulse-thumbs/7855761ef404-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 2,
+      "headline": "Verify agent actions with an independent security firewall",
+      "what_happened": "Developers introduced Realdetector MCP, an open-source bridge providing deterministic verification tools before agents execute sensitive tasks.",
+      "why_it_matters": "Watch for adoption of independent verification gates before autonomous agents issue financial refunds or approve expenses.",
+      "category": "AI Agents",
+      "impact_score": 82,
+      "lab_prompt": "implement an independent verification gate to check agent transaction intent before authorizing autonomous",
+      "accent": "cyan",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51128500",
+      "published_at": "2026-12-31T04:04:47Z",
+      "age_hours": 7.5388,
+      "zero_hype": {
+        "evidence_tag": "Builder Project",
+        "shipped": "Developers introduced Realdetector MCP, an open-source bridge providing deterministic verification tools before agents execute sensitive tasks.",
+        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
+      },
+      "depth_notes": {
+        "curious": "Watch for adoption of independent verification gates before autonomous agents issue financial refunds or approve expenses.",
+        "power": "Watch for adoption of independent verification gates before autonomous agents issue financial refunds or approve expenses. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
+        "builder": "Developers introduced Realdetector MCP, an open-source bridge providing deterministic verification tools before agents execute sensitive tasks. [Builder Project] Test prompt: implement an independent verification gate to check agent transaction intent before authorizing autonomous."
+      },
+      "cover_image": "assets/pulse-thumbs/8e3ce8fde766-ai.webp",
       "cover_kind": "editorial"
     },
     {
@@ -72,7 +72,7 @@
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51127603",
       "published_at": "2026-12-31T02:06:38Z",
-      "age_hours": 8.5552,
+      "age_hours": 9.508,
       "zero_hype": {
         "evidence_tag": "Builder Project",
         "shipped": "a developer shared Code with Dory 2, a Mac utility installable via Homebrew that runs local development tools at ninety-two tokens per second.",
@@ -96,182 +96,182 @@
     },
     {
       "rank": 4,
-      "headline": "build 3d models with an uncomplicated tool",
-      "what_happened": "the creator released version 0.4.0 of AdaShape, a simplified 3D modeler supporting macOS and Windows with tentative Linux support.",
-      "why_it_matters": "watch whether streamlined interfaces lower the barrier for integrating generated assets into design pipelines.",
+      "headline": "Catch weak AI written tests using Rust gates",
+      "what_happened": "A builder released Rebut as a zero-LLM Rust gate designed to catch weak or tampered AI-written software tests. The tool operates without language models to inspect test quality.",
+      "why_it_matters": "Non-LLM validation checks offer a deterministic way to audit generated code quality without extra API costs.",
       "category": "AI Tools",
-      "impact_score": 68,
-      "lab_prompt": "generate a primitive 3D mesh structure using uncomplicated coordinate transforms suitable for a lightweight",
+      "impact_score": 70,
+      "lab_prompt": "inspect this suite of software tests generated by an ai to detect weak logic or tampering by",
       "accent": "emerald",
       "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51130642",
-      "published_at": "2026-12-31T09:55:17Z",
-      "age_hours": 0.7444,
+      "source_url": "https://news.ycombinator.com/item?id=51131030",
+      "published_at": "2026-12-31T10:43:51Z",
+      "age_hours": 0.8877,
       "zero_hype": {
         "evidence_tag": "Builder Project",
-        "shipped": "the creator released version 0.4.0 of AdaShape, a simplified 3D modeler supporting macOS and Windows with tentative Linux support.",
+        "shipped": "A builder released Rebut as a zero-LLM Rust gate designed to catch weak or tampered AI-written software tests. The tool operates without language models to inspect test quality.",
         "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "depth_notes": {
-        "curious": "watch whether streamlined interfaces lower the barrier for integrating generated assets into design pipelines.",
-        "power": "watch whether streamlined interfaces lower the barrier for integrating generated assets into design pipelines. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "the creator released version 0.4.0 of AdaShape, a simplified 3D modeler supporting macOS and Windows with tentative Linux support. [Builder Project] Test prompt: generate a primitive 3D mesh structure using uncomplicated coordinate transforms suitable for a lightweight."
+        "curious": "Non-LLM validation checks offer a deterministic way to audit generated code quality without extra API costs.",
+        "power": "Non-LLM validation checks offer a deterministic way to audit generated code quality without extra API costs. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "A builder released Rebut as a zero-LLM Rust gate designed to catch weak or tampered AI-written software tests. The tool operates without language models to inspect test quality. [Builder Project] Test prompt: inspect this suite of software tests generated by an ai to detect weak logic or tampering by."
       },
-      "cover_image": "assets/pulse-thumbs/4be32b189be3-ai.webp",
+      "cover_image": "assets/pulse-thumbs/6ebbaef17f88-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 5,
-      "headline": "review gnu project stance on llm code",
-      "what_happened": "discussion surfaced regarding a legal perspective from the GNU project advising against the installation of LLM-generated code into GNU packages.",
-      "why_it_matters": "legal guidelines around AI-generated code will shape compliance practices in open-source software distribution.",
-      "category": "AI Industry",
-      "impact_score": 75,
-      "lab_prompt": "evaluate the legal licensing risks of incorporating machine-generated snippets into a core software package by",
-      "accent": "amber",
+      "category": "AI Models",
+      "headline": "Sgyal – Local AI for Mac/Linux with a scanner for Claude trackers",
+      "what_happened": "Reported by Show HN: Sgyal – Local AI for Mac/Linux with a scanner for Claude trackers.",
+      "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
+      "impact_score": 67,
+      "lab_prompt": "When a language model handles Sgyal – Local AI for Mac/Linux with a scanner for Claude trackers, the next token depends on",
+      "accent": "cobalt",
       "status": "new",
-      "source_name": "Lobsters AI",
-      "source_url": "https://www.gnu.org/philosophy/tentative-no-llm-code.html",
-      "published_at": "2026-12-31T07:19:44Z",
-      "age_hours": 3.3369,
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51128256",
+      "published_at": "2026-12-31T03:31:53Z",
+      "age_hours": 8.0872,
       "zero_hype": {
-        "evidence_tag": "Community Buzz",
-        "shipped": "discussion surfaced regarding a legal perspective from the GNU project advising against the installation of LLM-generated code into GNU packages.",
-        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+        "evidence_tag": "Builder Project",
+        "shipped": "Reported by Show HN: Sgyal – Local AI for Mac/Linux with a scanner for Claude trackers.",
+        "caveat": "Check independent evals, context pricing, and rate limits on your own tasks."
       },
       "depth_notes": {
-        "curious": "legal guidelines around AI-generated code will shape compliance practices in open-source software distribution.",
-        "power": "legal guidelines around AI-generated code will shape compliance practices in open-source software distribution. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
-        "builder": "discussion surfaced regarding a legal perspective from the GNU project advising against the installation of LLM-generated code into GNU packages. [Community Buzz] Test prompt: evaluate the legal licensing risks of incorporating machine-generated snippets into a core software package by."
+        "curious": "I'm curious how this changes which model I'd pick for an everyday task.",
+        "power": "I'm curious how this changes which model I'd pick for an everyday task. Practical check: Check independent evals, context pricing, and rate limits on your own tasks.",
+        "builder": "Reported by Show HN: Sgyal – Local AI for Mac/Linux with a scanner for Claude trackers. [Builder Project] Test prompt: When a language model handles Sgyal – Local AI for Mac/Linux with a scanner for Claude trackers, the next token depends on."
       },
-      "cover_image": "assets/pulse-thumbs/d1da8a168b51-ai.webp",
+      "cover_image": "assets/pulse-thumbs/1e7805240a4d-ai.webp",
       "cover_kind": "editorial"
     }
   ],
   "buzz_stories": [
     {
       "rank": 1,
-      "headline": "build 3d models with an uncomplicated tool",
-      "what_happened": "the creator released version 0.4.0 of AdaShape, a simplified 3D modeler supporting macOS and Windows with tentative Linux support.",
-      "why_it_matters": "watch whether streamlined interfaces lower the barrier for integrating generated assets into design pipelines.",
-      "category": "AI Tools",
+      "category": "AI Industry",
+      "headline": "AdaShape 0.4 – a 3D modeler that tries to be uncomplicated",
+      "what_happened": "Reported by Show HN: AdaShape 0.4 – a 3D modeler that tries to be uncomplicated.",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
       "impact_score": 81,
-      "lab_prompt": "generate a primitive 3D mesh structure using uncomplicated coordinate transforms suitable for a lightweight",
-      "accent": "emerald",
-      "status": "new",
+      "lab_prompt": "As teams respond to AdaShape 0.4 – a 3D modeler that tries to be uncomplicated, developers watch",
+      "accent": "amber",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51130642",
       "published_at": "2026-12-31T09:55:17Z",
-      "age_hours": 0.7444,
+      "age_hours": 1.6972,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Builder Project",
-        "excitement_angle": "Why builders are talking: build 3d models with an uncomplicated tool points toward faster ai tools workflows if real-world tests hold up.",
-        "reality_check": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+        "excitement_angle": "Why builders are talking: AdaShape 0.4 – a 3D modeler that tries to be uncomplicated points toward faster ai industry workflows if real-world tests hold up.",
+        "reality_check": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
       },
       "zero_hype": {
         "evidence_tag": "Builder Project",
-        "shipped": "the creator released version 0.4.0 of AdaShape, a simplified 3D modeler supporting macOS and Windows with tentative Linux support.",
-        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+        "shipped": "Reported by Show HN: AdaShape 0.4 – a 3D modeler that tries to be uncomplicated.",
+        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
       },
       "depth_notes": {
-        "curious": "watch whether streamlined interfaces lower the barrier for integrating generated assets into design pipelines.",
-        "power": "watch whether streamlined interfaces lower the barrier for integrating generated assets into design pipelines. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "the creator released version 0.4.0 of AdaShape, a simplified 3D modeler supporting macOS and Windows with tentative Linux support. [Builder Project] Test prompt: generate a primitive 3D mesh structure using uncomplicated coordinate transforms suitable for a lightweight."
+        "curious": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+        "power": "I'm watching for what changes for people paying for, building with, or relying on these tools. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
+        "builder": "Reported by Show HN: AdaShape 0.4 – a 3D modeler that tries to be uncomplicated. [Builder Project] Test prompt: As teams respond to AdaShape 0.4 – a 3D modeler that tries to be uncomplicated, developers watch."
       }
     },
     {
       "rank": 2,
-      "headline": "track visitor types and spot stuck agents",
-      "what_happened": "creators launched Whodis, a tool designed to distinguish between human visitors and AI agents while highlighting where those agents encounter navigation roadblocks.",
-      "why_it_matters": "watch how website analytics evolve to accommodate traffic from automated coding and browsing agents.",
-      "category": "AI Tools",
+      "category": "AI Agents",
+      "headline": "Whodis – SEE WHICH AGENTS VISIT YOUR SITE AND WHERE THEY GET STUCK",
+      "what_happened": "Agents are getting stuck on your site right now.",
+      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
       "impact_score": 81,
-      "lab_prompt": "analyze this visitor session log to determine if the incoming request is an automated agent or",
-      "accent": "emerald",
+      "lab_prompt": "When an AI agent works on Whodis – SEE WHICH AGENTS VISIT YOUR SITE AND WHERE THEY GET STUCK, it still needs",
+      "accent": "cyan",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51124342",
       "published_at": "2026-12-30T21:02:44Z",
-      "age_hours": 13.6202,
+      "age_hours": 14.573,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Builder Project",
-        "excitement_angle": "Why builders are talking: track visitor types and spot stuck agents points toward faster ai tools workflows if real-world tests hold up.",
-        "reality_check": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+        "excitement_angle": "Why builders are talking: Whodis – SEE WHICH AGENTS VISIT YOUR SITE AND WHERE THEY GET STUCK points toward faster ai agents workflows if real-world tests hold up.",
+        "reality_check": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
       },
       "zero_hype": {
         "evidence_tag": "Builder Project",
-        "shipped": "creators launched Whodis, a tool designed to distinguish between human visitors and AI agents while highlighting where those agents encounter navigation roadblocks.",
-        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+        "shipped": "Agents are getting stuck on your site right now.",
+        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
       },
       "depth_notes": {
-        "curious": "watch how website analytics evolve to accommodate traffic from automated coding and browsing agents.",
-        "power": "watch how website analytics evolve to accommodate traffic from automated coding and browsing agents. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "creators launched Whodis, a tool designed to distinguish between human visitors and AI agents while highlighting where those agents encounter navigation roadblocks. [Builder Project] Test prompt: analyze this visitor session log to determine if the incoming request is an automated agent or."
+        "curious": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+        "power": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
+        "builder": "Agents are getting stuck on your site right now. [Builder Project] Test prompt: When an AI agent works on Whodis – SEE WHICH AGENTS VISIT YOUR SITE AND WHERE THEY GET STUCK, it still needs."
       }
     },
     {
       "rank": 3,
-      "headline": "review gnu project stance on llm code",
-      "what_happened": "discussion surfaced regarding a legal perspective from the GNU project advising against the installation of LLM-generated code into GNU packages.",
-      "why_it_matters": "legal guidelines around AI-generated code will shape compliance practices in open-source software distribution.",
       "category": "AI Industry",
-      "impact_score": 75,
-      "lab_prompt": "evaluate the legal licensing risks of incorporating machine-generated snippets into a core software package by",
+      "headline": "Please Do Not Install Code Generated By LLMs Into GNU Packages",
+      "what_happened": "I asked rms what the current stand of GNU project on LLM generated code is, he said he posted a message on gnu-prog mailing list last week and also into gnu.org.",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "impact_score": 66,
+      "lab_prompt": "As teams respond to Please Do Not Install Code Generated By LLMs Into GNU Packages, developers watch",
       "accent": "amber",
-      "status": "new",
+      "status": "holding",
       "source_name": "Lobsters AI",
       "source_url": "https://www.gnu.org/philosophy/tentative-no-llm-code.html",
       "published_at": "2026-12-31T07:19:44Z",
-      "age_hours": 3.3369,
+      "age_hours": 4.2897,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Community Buzz",
-        "excitement_angle": "Why builders are talking: review gnu project stance on llm code points toward faster ai industry workflows if real-world tests hold up.",
+        "excitement_angle": "Why builders are talking: Please Do Not Install Code Generated By LLMs Into GNU Packages points toward faster ai industry workflows if real-world tests hold up.",
         "reality_check": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
       },
       "zero_hype": {
         "evidence_tag": "Community Buzz",
-        "shipped": "discussion surfaced regarding a legal perspective from the GNU project advising against the installation of LLM-generated code into GNU packages.",
+        "shipped": "I asked rms what the current stand of GNU project on LLM generated code is, he said he posted a message on gnu-prog mailing list last week and also into gnu.org.",
         "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
       },
       "depth_notes": {
-        "curious": "legal guidelines around AI-generated code will shape compliance practices in open-source software distribution.",
-        "power": "legal guidelines around AI-generated code will shape compliance practices in open-source software distribution. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
-        "builder": "discussion surfaced regarding a legal perspective from the GNU project advising against the installation of LLM-generated code into GNU packages. [Community Buzz] Test prompt: evaluate the legal licensing risks of incorporating machine-generated snippets into a core software package by."
+        "curious": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+        "power": "I'm watching for what changes for people paying for, building with, or relying on these tools. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
+        "builder": "I asked rms what the current stand of GNU project on LLM generated code is, he said he posted a message on gnu-prog mailing list last week and also into gnu.org. [Community Buzz] Test prompt: As teams respond to Please Do Not Install Code Generated By LLMs Into GNU Packages, developers watch."
       }
     },
     {
       "rank": 4,
-      "headline": "run local code generation loops on mac hardware",
-      "what_happened": "a developer shared Code with Dory 2, a Mac utility installable via Homebrew that runs local development tools at ninety-two tokens per second.",
-      "why_it_matters": "local inference speeds on consumer hardware enable faster iteration loops for offline coding assistants.",
-      "category": "AI Tools",
+      "category": "AI Industry",
+      "headline": "Code with Dory 2 (looped) on Mac 92 tps",
+      "what_happened": "brew install maralski/tap/dory2-metal dory pull dory launch [opencode|pi|claude|codex|goose|qwen|aider|claw|mini-swe-agent].",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
       "impact_score": 80,
-      "lab_prompt": "configure a local command-line argument parser to route generation tasks to a metal-accelerated backend running",
-      "accent": "emerald",
+      "lab_prompt": "As teams respond to Code with Dory 2 (looped) on Mac 92 tps, developers watch",
+      "accent": "amber",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51127603",
       "published_at": "2026-12-31T02:06:38Z",
-      "age_hours": 8.5552,
+      "age_hours": 9.508,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Builder Project",
-        "excitement_angle": "Why builders are talking: run local code generation loops on mac hardware points toward faster ai tools workflows if real-world tests hold up.",
-        "reality_check": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+        "excitement_angle": "Why builders are talking: Code with Dory 2 (looped) on Mac 92 tps points toward faster ai industry workflows if real-world tests hold up.",
+        "reality_check": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
       },
       "zero_hype": {
         "evidence_tag": "Builder Project",
-        "shipped": "a developer shared Code with Dory 2, a Mac utility installable via Homebrew that runs local development tools at ninety-two tokens per second.",
-        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+        "shipped": "brew install maralski/tap/dory2-metal dory pull dory launch [opencode|pi|claude|codex|goose|qwen|aider|claw|mini-swe-agent].",
+        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
       },
       "depth_notes": {
-        "curious": "local inference speeds on consumer hardware enable faster iteration loops for offline coding assistants.",
-        "power": "local inference speeds on consumer hardware enable faster iteration loops for offline coding assistants. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "a developer shared Code with Dory 2, a Mac utility installable via Homebrew that runs local development tools at ninety-two tokens per second. [Builder Project] Test prompt: configure a local command-line argument parser to route generation tasks to a metal-accelerated backend running."
+        "curious": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+        "power": "I'm watching for what changes for people paying for, building with, or relying on these tools. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
+        "builder": "brew install maralski/tap/dory2-metal dory pull dory launch [opencode|pi|claude|codex|goose|qwen|aider|claw|mini-swe-agent]. [Builder Project] Test prompt: As teams respond to Code with Dory 2 (looped) on Mac 92 tps, developers watch."
       }
     },
     {
@@ -287,7 +287,7 @@
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51124007",
       "published_at": "2026-12-30T20:33:48Z",
-      "age_hours": 14.1025,
+      "age_hours": 15.0552,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Builder Project",
@@ -307,6 +307,6 @@
     }
   ],
   "meta": {
-    "source_hash": "bdea66b89319295945778511532292f6a6445816f666095618036d3deb4a8414"
+    "source_hash": "97fa3796754ba73056cb2d48dcfeae695a1e40a7e02fca94d9b22d1458507624"
   }
 }

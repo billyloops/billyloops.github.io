@@ -1,5 +1,15 @@
 [
   {
+    "loop_number": 386,
+    "updated_at": "2026-12-31T11:37:08Z",
+    "category": "AI Models",
+    "headline": "Edit model facts without breaking other answers",
+    "builder_note": "It uses stored points to guide model edits precisely. This helps change specific facts safely without messing up unrelated outputs.",
+    "source_label": "arXiv · cs.LG",
+    "source_url": "https://arxiv.org/abs/2612.49148v1",
+    "engine": "gemini-2-pass-loop"
+  },
+  {
     "loop_number": 385,
     "updated_at": "2026-12-31T10:39:58Z",
     "category": "AI Agents",
@@ -287,16 +297,6 @@
     "builder_note": "It helps models quickly find earlier parts of long texts without slowing down generation. It is a neat trick for making long context windows practical.",
     "source_label": "arXiv · cs.CL",
     "source_url": "https://arxiv.org/abs/2612.45354v1",
-    "engine": "gemini-2-pass-loop"
-  },
-  {
-    "loop_number": 356,
-    "updated_at": "2026-12-30T00:31:18Z",
-    "category": "AI Agents",
-    "headline": "When self-improving AI loops actually hurt correct answers",
-    "builder_note": "A look at how running prompt and code optimizers to the end can yield worse results than doing nothing. It helps us figure out when to stop improving.",
-    "source_label": "arXiv · cs.LG",
-    "source_url": "https://arxiv.org/abs/2612.45343v1",
     "engine": "gemini-2-pass-loop"
   }
 ]
