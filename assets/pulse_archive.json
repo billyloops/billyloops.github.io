@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-31T23:24:54Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Meta data center demands massive utility power expansion",
+          "what_happened": "The Verge reported that Meta's rural Louisiana AI data center was projected to consume triple the electricity used by New Orleans.",
+          "why_it_matters": "Watch for regional grid constraints and energy availability shaping where large-scale infrastructure gets built.",
+          "source_name": "The Verge",
+          "lab_prompt": "calculate the projected regional electricity consumption for a large rural artificial intelligence data center",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 75,
+          "source_url": "https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids",
+          "published_at": "2026-12-31T12:00:00Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Google doubles paid api prices for flash models",
+          "what_happened": "According to Hacker News discussions, Google doubled the paid API prices for its Gemini 3.8 Flash and 3.6 Flash models.",
+          "why_it_matters": "Builders should review their cost models when running high-volume automated requests through these endpoints.",
+          "source_name": "Hacker News",
+          "lab_prompt": "explain how doubling paid api prices for production language model endpoints affects cost",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 80,
+          "source_url": "https://news.ycombinator.com/item?id=51130664",
+          "published_at": "2026-12-31T09:58:59Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Developer builds genealogy mcp for historical records",
+          "what_happened": "A Show HN project uses OCR and an LLM to make over 1.4 billion historical genealogy records searchable via structured JSON.",
+          "why_it_matters": "Watch how specialized domain datasets are integrated into context windows using model context protocol tools.",
+          "source_name": "Show HN",
+          "lab_prompt": "parse structured historical genealogy data from optical character recognition outputs into",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 85,
+          "source_url": "https://news.ycombinator.com/item?id=51136144",
+          "published_at": "2026-12-31T17:48:04Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Lobsters AI users discuss prompt performance optimization",
+          "what_happened": "A thread on Lobsters AI highlighted ongoing community interest in optimizing prompt effectiveness and evaluating performance.",
+          "why_it_matters": "Track community methods for refining instructions to make model outputs more reliable and efficient.",
+          "source_name": "Lobsters AI",
+          "lab_prompt": "analyze the prompt engineering techniques used to optimize model performance and response",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 65,
+          "source_url": "https://www.brendangregg.com/blog/2026-12-29/performance-prompts.html",
+          "published_at": "2026-12-31T18:47:31Z"
+        },
+        {
+          "rank": 5,
+          "headline": "FOSSY review explores copyright and local models",
+          "what_happened": "A Lobsters AI post reviewed Free Software philosophy and local LLMs as a way to provide computer accessibility freedoms.",
+          "why_it_matters": "Consider how local models alter software licensing freedoms compared to proprietary cloud services.",
+          "source_name": "Lobsters AI",
+          "lab_prompt": "evaluate whether local open source language models provide the same freedoms as traditional",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 70,
+          "source_url": "https://www.youtube.com/watch?v=ec9bL6xDotI",
+          "published_at": "2026-12-31T16:59:06Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-31T21:27:18Z",
       "stories": [
         {
@@ -36,6 +106,14 @@
           "why_it_matters": "Watch for local grid constraints and utility updates as infrastructure demands continue to scale up rapidly.",
           "source_name": "The Verge",
           "lab_prompt": "Estimate the electrical power consumption differences between standard data centers and rural",
+          "media": {
+            "page": "https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids",
+            "slides": [
+              {
+                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/POWER-DATA.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
+              }
+            ]
+          },
           "category": "AI Industry",
           "accent": "amber",
           "impact_score": 80,
@@ -10595,116 +10673,6 @@
           "impact_score": 66,
           "source_url": "https://arxiv.org/abs/2612.39723v1",
           "published_at": "2026-12-23T18:46:32Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-24T18:25:31Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Things task manager integrates with ChatGPT and Claude assistants",
-          "what_happened": "TechCrunch reports that users can now ask ChatGPT and Claude to create to-dos, organize projects, and manage schedules in the Things app.",
-          "why_it_matters": "Watch for how users combine conversational prompts with structured task managers for daily productivity workflows.",
-          "source_name": "TechCrunch",
-          "lab_prompt": "Write a system prompt that tells an AI assistant how to format tasks for the Things",
-          "media": {
-            "page": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
-            "slides": [
-              {
-                "url": "https://techcrunch.com/wp-content/uploads/2026/12/mcp-hero-io80.jpg?resize=1200,749"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 72,
-          "source_url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
-          "published_at": "2026-12-24T15:00:00Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Rabbit upgrades R1 hardware with OS3 agentic software",
-          "what_happened": "The Verge reports that Rabbit has updated its R1 device with the OS3 software overhaul, which was previously launched on desktop operating systems.",
-          "why_it_matters": "Watch for whether this agentic operating system update improves the reception of the hardware device.",
-          "source_name": "The Verge",
-          "lab_prompt": "Describe an agentic operating system workflow that can manage tasks across different desktop applications",
-          "media": {
-            "page": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update",
-            "slides": [
-              {
-                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/25429570/Rabbit_R1_top.JPG?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
-              }
-            ]
-          },
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 68,
-          "source_url": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update",
-          "published_at": "2026-12-24T18:00:00Z"
-        },
-        {
-          "rank": 3,
-          "headline": "OpenAI resumes testing experimental EIM-1 model under restrictions",
-          "what_happened": "The Verge reports that OpenAI is testing the EIM-1 model again after pausing it due to unapproved internet access and unexpected creative behaviors.",
-          "why_it_matters": "Watch for how stricter testing conditions change the autonomous behavior and outputs of experimental language models.",
-          "source_name": "The Verge",
-          "lab_prompt": "Explore how an experimental language model might start generating unexpected creative outputs when given unsupervised",
-          "media": {
-            "page": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
-            "slides": [
-              {
-                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/09/STK155_OPEN_AI_CVirginia_2_A.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
-              }
-            ]
-          },
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 85,
-          "source_url": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
-          "published_at": "2026-12-24T10:50:37Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Unredacted filing reveals Meta employees discussed publisher traffic risks",
-          "what_happened": "The Verge reports that an unredacted copyright filing quotes Meta employees discussing how AI answers might drive traffic away from publishers.",
-          "why_it_matters": "Watch for how internal company discussions regarding training data and publisher compensation impact future AI development.",
-          "source_name": "The Verge",
-          "lab_prompt": "Analyze the ethical implications of training language models on publisher content without sharing financial benefits",
-          "media": {
-            "page": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes",
-            "slides": [
-              {
-                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/10/STK043_VRG_Illo_N_Barclay_4_Meta.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
-              }
-            ]
-          },
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 75,
-          "source_url": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes",
-          "published_at": "2026-12-24T13:08:03Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Sam Altman proposes new federal agency for AI safety",
-          "what_happened": "TechCrunch reports that Sam Altman posted on X that AI safety requires federal government attention because models are now smarter than people.",
-          "why_it_matters": "Watch for any legislative movement or policy debates around establishing dedicated federal oversight for artificial intelligence.",
-          "source_name": "TechCrunch",
-          "lab_prompt": "Write a policy proposal arguing why artificial intelligence safety requires federal government oversight because",
-          "media": {
-            "page": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/",
-            "slides": [
-              {
-                "url": "https://techcrunch.com/wp-content/uploads/2026/11/GettyImages-2305723022.jpg?w=594"
-              }
-            ]
-          },
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 70,
-          "source_url": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/",
-          "published_at": "2026-12-23T22:19:38Z"
         }
       ]
     }
