@@ -12,7 +12,7 @@ import {
   awardPassportBadge,
   getDailyWorkout,
   formatPassportShareText,
-} from '../assets/passport-store.js?v=earned1';
+} from '../assets/passport-store.js?v=verified2';
 import {renderFamily, showDestination} from './family-map.js?v=champion1';
 import {renderChampion} from './champion.js?v=1';
 import {mountGuidedTracks} from '../assets/learning-tracks.js?v=1';

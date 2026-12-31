@@ -81,7 +81,7 @@ test('All 3 Temperature & Top-P missions evaluate cleanly and contain zero liter
 });
 
 test('Stamp #33 registers cleanly, Passport Share Grid uses uniform 5-badge rows, and /temp-lab/ is offline-safe', () => {
-  assert.equal(PASSPORT_BADGES.length, 33);
+  assert.equal(PASSPORT_BADGES.length, 34);
   const badge = PASSPORT_BADGES.find((b) => b.id === 'temp-lab');
   assert.ok(badge && badge.name === 'Chaos Tamer' && badge.url === '/temp-lab/');
 
@@ -90,7 +90,7 @@ test('Stamp #33 registers cleanly, Passport Share Grid uses uniform 5-badge rows
   assert.equal(state.earned['temp-lab'], '2026-12-29');
 
   const grid = formatPassportShareText(state, '2026-12-29');
-  assert.match(grid, /1\/33 Badges/);
+  assert.match(grid, /1\/34 Badges/);
   assert.match(grid, /🌡️🟩/);
 
   const emojiRows = grid.split('\n').slice(2, -1);
@@ -104,5 +104,5 @@ test('Stamp #33 registers cleanly, Passport Share Grid uses uniform 5-badge rows
   assert.doesNotMatch(html, /<input[^>]+type=["']file["']/i);
   assert.match(html, /"@type":\s*"WebApplication"/);
   assert.match(html, /temp-lab-og\.jpg/);
-  assert.match(read('temp-lab/temp-ui.js'), /awardPassportBadge\('temp-lab'\)/);
+  assert.match(read('temp-lab/temp-ui.js'), /tryStamp\('temp-lab',/);
 });

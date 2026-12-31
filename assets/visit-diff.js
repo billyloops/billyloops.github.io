@@ -115,18 +115,28 @@ export function diffPulseVisit(rows = [], { storage = null, nowIso = new Date().
 
   const newUrls = new Set();
   const revisedUrls = new Set();
-  const nextHashes = {};
+  const nextHashes = Object.create(null);
 
+  // A source may appear in many archive editions with different summaries.
+  // Use the newest edition for both comparison and the saved baseline.
+  const latest = new Map();
   for (const row of rows) {
     const story = row?.story || row;
-    const url = story?.source_url;
-    if (!url) continue;
+    if (!story?.source_url) continue;
+    const key = row.key || story.source_url;
+    const time = Number.isFinite(row.time) ? row.time : 0;
+    if (!latest.has(key) || time > latest.get(key).time) latest.set(key, { time, story });
+  }
+  for (const [key, { story }] of latest) {
+    const url = story.source_url;
     const hash = materialHash(`${story.what_happened || ''} ${story.why_it_matters || ''}`);
-    if (!nextHashes[url]) nextHashes[url] = hash;
+    nextHashes[key] = hash;
     if (!prevHashes) continue;
-    if (!Object.prototype.hasOwnProperty.call(prevHashes, url)) {
+    // Existing records used the full URL rather than the archive's normalized key.
+    const priorKey = Object.hasOwn(prevHashes, key) ? key : url;
+    if (!Object.hasOwn(prevHashes, priorKey)) {
       newUrls.add(url);
-    } else if (prevHashes[url] !== hash) {
+    } else if (prevHashes[priorKey] !== hash) {
       revisedUrls.add(url);
     }
   }
@@ -135,11 +145,6 @@ export function diffPulseVisit(rows = [], { storage = null, nowIso = new Date().
   if (prevHashes) {
     status = newUrls.size > 0 || revisedUrls.size > 0 ? 'updates' : 'caught_up';
   }
-
-  const trimHashes = () => {
-    const entries = Object.entries({ ...(prevHashes || {}), ...nextHashes }).slice(-120);
-    return Object.fromEntries(entries);
-  };
 
   return {
     status,
@@ -151,7 +156,7 @@ export function diffPulseVisit(rows = [], { storage = null, nowIso = new Date().
     commit: () => {
       const next = loadVisitRecord(storage);
       next.pulse = {
-        hashes: trimHashes(),
+        hashes: nextHashes,
         visitedAt: nowIso,
       };
       return saveVisitRecord(next, storage);

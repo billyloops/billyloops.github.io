@@ -6,7 +6,7 @@ import {
   sampleTokens,
 } from './temp-engine.js?v=1';
 import { getActiveDepth, setActiveDepth } from '../assets/depth-dial.js?v=1';
-import { awardPassportBadge } from '../assets/passport-store.js?v=earned1';
+import { tryStamp } from '../assets/passport-retry.js?v=1';
 
 const by = (id) => document.getElementById(id);
 
@@ -16,7 +16,6 @@ const state = {
   topP: TEMP_MISSIONS[0].defaultTopP,
   solved: new Set(),
   depth: getActiveDepth(),
-  badgeAwarded: false,
 };
 
 function syncSliderVars(slider, valueText) {
@@ -113,6 +112,13 @@ function renderDistribution() {
   return dist;
 }
 
+function renderScore() {
+  const scoreEl = by('tlScore');
+  if (!scoreEl || scoreEl.querySelector('[data-passport-result]')) return;
+  scoreEl.textContent = `${state.solved.size} / ${TEMP_MISSIONS.length} missions tuned`;
+  if (state.solved.size === TEMP_MISSIONS.length) tryStamp('temp-lab', scoreEl);
+}
+
 function renderMission(resetDials = false) {
   const mission = TEMP_MISSIONS[state.index];
   if (resetDials) {
@@ -139,18 +145,7 @@ function renderMission(resetDials = false) {
     );
   }
 
-  const scoreEl = by('tlScore');
-  if (state.solved.size === TEMP_MISSIONS.length && !state.badgeAwarded) {
-    state.badgeAwarded = true;
-    awardPassportBadge('temp-lab');
-  }
-  if (scoreEl) {
-    if (state.solved.size === TEMP_MISSIONS.length) {
-      scoreEl.innerHTML = `${state.solved.size} / ${TEMP_MISSIONS.length} missions tuned · 🌡️ Chaos Tamer stamp unlocked (<a href="/passport/#badge-temp-lab" style="color:inherit">View Passport →</a>)`;
-    } else {
-      scoreEl.textContent = `${state.solved.size} / ${TEMP_MISSIONS.length} missions tuned`;
-    }
-  }
+  renderScore();
 
   by('tlMissionKicker').textContent = `Mission ${mission.number} of ${TEMP_MISSIONS.length}`;
   by('tlMissionTitle').textContent = mission.title;
@@ -201,13 +196,7 @@ by('tlCheckBtn')?.addEventListener('click', () => {
   const res = evaluateTempMission(mission.id, state.temperature, state.topP);
   if (!res) return;
 
-  if (res.passed) {
-    state.solved.add(mission.id);
-    if (state.solved.size === TEMP_MISSIONS.length && !state.badgeAwarded) {
-      state.badgeAwarded = true;
-      awardPassportBadge('temp-lab');
-    }
-  }
+  if (res.passed) state.solved.add(mission.id);
 
   // Refresh tab solved badges & header score without resetting dials
   const tabs = by('tlTabs');
@@ -216,14 +205,7 @@ by('tlCheckBtn')?.addEventListener('click', () => {
       tab.classList.toggle('is-solved', state.solved.has(TEMP_MISSIONS[idx].id));
     });
   }
-  const scoreEl = by('tlScore');
-  if (scoreEl) {
-    if (state.solved.size === TEMP_MISSIONS.length) {
-      scoreEl.innerHTML = `${state.solved.size} / ${TEMP_MISSIONS.length} missions tuned · 🌡️ Chaos Tamer stamp unlocked (<a href="/passport/#badge-temp-lab" style="color:inherit">View Passport →</a>)`;
-    } else {
-      scoreEl.textContent = `${state.solved.size} / ${TEMP_MISSIONS.length} missions tuned`;
-    }
-  }
+  renderScore();
 
   by('tlFeedback').textContent = res.feedback;
   renderDepth(mission);

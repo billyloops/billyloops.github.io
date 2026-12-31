@@ -88,7 +88,7 @@ test('Depth preference shares one storage key across all controllers, supports t
   ];
   for (const dir of dirs) {
     const src = read(`${dir}/main.js`);
-    assert.match(src, /billyloops\.depth_lens\.v1/, `${dir}/main.js must read canonical depth key`);
+    assert.match(src, /billyloops\.depth_lens\.v1|import \{ getActiveDepth, setActiveDepth \} from .\.\.\/assets\/depth-dial\.js/, `${dir}/main.js must read canonical depth key`);
   }
 });
 
@@ -136,13 +136,14 @@ test('Photo instructions align across directory and family cards, labels stay ho
 
 test('Everyday visitor queries, mug, qlora, and all 27 AI Universe titles resolve in top 2 results', () => {
   const search = createSearch();
+  assert.match(read('briefing/index.html'), /id="frontier-models"/);
   const expectedTopTwo = [
     ['AI for beginners', '/labs/how-llms-think/'],
     ['how does AI work', '/labs/how-llms-think/'],
     ['what is AI', '/labs/how-llms-think/'],
     ['AI news', '/briefing/'],
     ['what changed', '/briefing/'],
-    ['latest models', '/#frontier-models'],
+    ['latest models', '/briefing/#frontier-models'],
     ['builder pulse', '/pulse/'],
     ['better prompts', '/games/fix-the-prompt/'],
     ['better prompts', '/prompt-xray/'],

@@ -1,12 +1,12 @@
 import { initEngagement } from './engagement.js?v=feel1';
-import { initChallenge, initScam, pickDailyChallenges } from './everyday-loop.js?v=family2';
+import { initChallenge, initScam, pickDailyChallenges, recordedDialogue } from './everyday-loop.js?v=briefing1';
 import {joinCase, billy} from './scam-detective.js?v=family2';
 import { skillFor, skillLabel } from './follow-ups.js?v=calendar1';
 import { roundPath, createEvidenceCheck } from './rounds.js?v=feel1';
 import { SKILL_PAIRS, photoPracticeHref, claimPracticeHref } from './skill-pairs.js?v=1';
 import { mountGuidedTracks } from './learning-tracks.js?v=1';
 import { publicSource } from './signal-archive.js';
-import { copyWithFeedback, matchStoryLab, wireDepthTabs } from './three-depth.js';
+import { copyWithFeedback, matchStoryLab, wireDepthTabs } from './three-depth.js?v=budget1';
 import { getActiveDepth, getActiveNewsMode, initDepthAndNewsControls } from './depth-dial.js';
 import { diffBriefingVisit, resetVisitScope } from './visit-diff.js?v=1';
 
@@ -77,7 +77,10 @@ async function practice() {
     pairsGrid.replaceChildren(frag);
     pairsWrap.hidden = false;
   }
-  mountGuidedTracks(by('guidedTracks'));
+  const tracks = mountGuidedTracks(by('guidedTracks'));
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) tracks?.render();
+  });
   const search = by('practiceSearch'), game = by('practiceGame');
   if (!search || !game) return;
   const skill = by('practiceSkill');
@@ -119,10 +122,10 @@ async function briefing() {
     by('realityBadge').textContent = 'Reality Rating · ' + story.reality_rating;
     by('realityBadge').hidden = false;
   }
-  const turns = Array.isArray(data.dialogue_turns)
-    ? data.dialogue_turns.filter((t) => t && t.speaker && t.text)
-    : [];
-  by('script').textContent = turns.length >= 2
+  const turns = recordedDialogue(data);
+  const label = by('briefingTrackLabel');
+  if (label && turns.length) label.textContent = '60s Billy & Kaia audio';
+  by('script').textContent = turns.length
     ? turns.map((t) => `${t.speaker}: ${t.text}`).join('\n\n')
     : data.audio_script_90s;
   if (data.audio_updated_at && typeof data.audio_url === 'string' && (data.audio_url === 'assets/daily_loop.mp3' || data.audio_url.startsWith('https://'))) {

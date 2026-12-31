@@ -40,7 +40,7 @@ if (document.body?.classList.contains('df-home')) {
   }
 
   // 2. Wire accessible horizontal scroll-snap carousel controls (mobile CSS activates flex row)
-  function enhanceCarousel(track, label, slideSelector) {
+  function enhanceCarousel(track, label) {
     if (!track || track.dataset.dfCarouselReady) return;
     track.dataset.dfCarouselReady = '1';
     track.setAttribute('tabindex', '0');
@@ -81,10 +81,18 @@ if (document.body?.classList.contains('df-home')) {
     bar.append(meta, btns, status);
     track.parentNode.insertBefore(bar, track);
 
-    const getSlides = () =>
-      (slideSelector ? [...track.querySelectorAll(slideSelector)] : [...track.children]).filter(
-        (el) => !el.hidden && el.offsetWidth > 0
-      );
+    // Keep the destination and its native link name intact. The position
+    // belongs to the slide around it, including on the desktop grid.
+    function prepareSlides() {
+      for (const link of track.querySelectorAll(':scope > a[href]')) {
+        const slide = document.createElement('div');
+        slide.className = 'df-link-slide';
+        link.before(slide);
+        slide.append(link);
+      }
+      sync(false);
+    }
+    const getSlides = () => [...track.children].filter((el) => !el.hidden && el.offsetWidth > 0);
 
     let lastAnnounced = -1;
     let scrollTimer = null;
@@ -92,11 +100,11 @@ if (document.body?.classList.contains('df-home')) {
 
     function nearestIndex(slides) {
       if (!slides.length) return 0;
-      const trackLeft = track.scrollLeft;
+      const trackLeft = track.getBoundingClientRect().left;
       let best = 0;
       let bestDist = Infinity;
       slides.forEach((s, i) => {
-        const dist = Math.abs(s.offsetLeft - track.offsetLeft - trackLeft);
+        const dist = Math.abs(s.getBoundingClientRect().left - trackLeft);
         if (dist < bestDist) {
           bestDist = dist;
           best = i;
@@ -131,7 +139,7 @@ if (document.body?.classList.contains('df-home')) {
       if (!slides.length) return;
       const targetIdx = (nearestIndex(slides) + delta + slides.length) % slides.length;
       const target = slides[targetIdx];
-      const dx = target.offsetLeft - track.offsetLeft - track.scrollLeft;
+      const dx = target.getBoundingClientRect().left - track.getBoundingClientRect().left;
       track.scrollBy({ left: dx, behavior: reducedMotion() ? 'auto' : 'smooth' });
       count.textContent = `${targetIdx + 1} / ${slides.length}`;
     }
@@ -161,8 +169,11 @@ if (document.body?.classList.contains('df-home')) {
       { passive: true }
     );
 
-    new MutationObserver(() => sync(false)).observe(track, { childList: true });
-    sync(false);
+    prepareSlides();
+    new MutationObserver(prepareSlides).observe(track, { childList: true });
+    // Hydrated content can be populated while the parent is collapsed.
+    // Opening it changes the track's size without changing its children.
+    if (typeof ResizeObserver !== 'undefined') new ResizeObserver(() => sync(false)).observe(track);
   }
 
   enhanceCarousel(document.querySelector('#df-more .df-picks'), 'More ways to play');
@@ -360,7 +371,9 @@ if (document.body?.classList.contains('df-home')) {
   // Auto-expand any collapsed disclosure when a user jumps to a #hash inside it
   function revealForHash(hash) {
     if (!hash || hash.length < 2) return;
-    const target = document.getElementById(hash.slice(1));
+    // The archive is created lazily by initPulse. Open the existing parent
+    // before jumpArchive focuses the search box and restores scroll position.
+    const target = document.getElementById(hash.slice(1)) || (hash === '#pulse-archive' && pulseWrap);
     if (!target) return;
     disclosures.forEach(({ targets, setOpen }) => {
       if (targets.some((el) => el === target || el.contains(target))) {

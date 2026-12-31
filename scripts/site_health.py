@@ -93,11 +93,13 @@ def check_json_quality(root: Path = ROOT) -> list[str]:
         fm = json.loads(fm_path.read_text(encoding="utf-8"))
         for model in fm.get("models") or []:
             name = model.get("name") or model.get("id") or "unknown"
-            depths = model.get("depths") or {}
-            for tier in ("heavy_user", "builder"):
-                text = str(depths.get(tier) or "").strip()
-                if text and not SENTENCE_END.search(text):
-                    issues.append(f"Truncated sentence in frontier_models.json ({name}.{tier}): {text[-40:]!r}")
+            depth = model.get("depth")
+            for tier in ("power", "builder"):
+                value = depth.get(tier) if isinstance(depth, dict) else None
+                if not isinstance(value, str) or not value.strip():
+                    issues.append(f"Missing description in frontier_models.json ({name}.depth.{tier})")
+                elif not SENTENCE_END.search(value.strip()):
+                    issues.append(f"Truncated sentence in frontier_models.json ({name}.depth.{tier}): {value[-40:]!r}")
     return issues
 
 

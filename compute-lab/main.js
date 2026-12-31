@@ -11,7 +11,7 @@ import {
 } from './compute-engine.js';
 import { awardPassportBadge } from '../assets/passport-store.js?v=earned1';
 
-const DEPTH_KEY = 'billyloops.depth_lens.v1';
+import { getActiveDepth, setActiveDepth } from '../assets/depth-dial.js?v=1';
 const compare = comparison('compareResult', "Can you fit the same context and users in memory by switching on GQA?");
 const $ = (id) => document.getElementById(id);
 
@@ -20,15 +20,7 @@ let currentMode = ['race', 'quant', 'kvcache'].includes(params.get('mode'))
   ? params.get('mode')
   : 'race';
 
-let currentDepth = ['curious', 'power', 'builder'].includes(params.get('depth'))
-  ? params.get('depth')
-  : (() => {
-      try {
-        const s = localStorage.getItem(DEPTH_KEY);
-        if (['curious', 'power', 'builder'].includes(s)) return s;
-      } catch {}
-      return 'curious';
-    })();
+let currentDepth = getActiveDepth();
 
 let raceDim = 12;
 let cpuDone = 0;
@@ -381,7 +373,7 @@ function init() {
   document.querySelectorAll('.cl-depth-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       currentDepth = btn.dataset.depth;
-      try { localStorage.setItem(DEPTH_KEY, currentDepth); } catch {}
+      setActiveDepth(currentDepth, {syncUrl:false});
       renderLens();
     });
   });

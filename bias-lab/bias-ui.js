@@ -2,9 +2,9 @@ import {
   TRAINING_CARDS,
   evaluateTrainingSet,
   getDepthExplanation,
-} from './bias-engine.js?v=1';
+} from './bias-engine.js?v=2';
 import { getActiveDepth, setActiveDepth } from '../assets/depth-dial.js?v=1';
-import { awardPassportBadge } from '../assets/passport-store.js?v=earned1';
+import { tryStamp } from '../assets/passport-retry.js?v=1';
 
 const by = (id) => document.getElementById(id);
 
@@ -138,12 +138,10 @@ function renderDatasetBuilder() {
   if (!grid) return;
   grid.replaceChildren(
     ...TRAINING_CARDS.map((card) => {
-      const active = state.selectedTrainIds.has(card.id);
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'bl-train-card';
       btn.dataset.cardId = card.id;
-      btn.setAttribute('aria-pressed', String(active));
 
       const labelRow = document.createElement('span');
       labelRow.className = 'bl-train-label';
@@ -151,14 +149,19 @@ function renderDatasetBuilder() {
       name.textContent = card.label;
       const pill = document.createElement('span');
       pill.className = 'bl-check-pill';
-      pill.textContent = active ? 'In set ✓' : '+ Add';
+      function syncSelection() {
+        const active = state.selectedTrainIds.has(card.id);
+        btn.setAttribute('aria-pressed', String(active));
+        pill.textContent = active ? 'In set ✓' : '+ Add';
+      }
+      syncSelection();
       labelRow.append(name, pill);
 
       btn.append(buildSceneSvg(card.item, card.mat), labelRow);
       btn.addEventListener('click', () => {
         if (state.selectedTrainIds.has(card.id)) state.selectedTrainIds.delete(card.id);
         else state.selectedTrainIds.add(card.id);
-        renderDatasetBuilder();
+        syncSelection();
         renderEvaluation();
       });
       return btn;
@@ -168,19 +171,14 @@ function renderDatasetBuilder() {
 
 function renderEvaluation() {
   const report = evaluateTrainingSet([...state.selectedTrainIds]);
-  if (state.stage2Revealed && report.balanced && report.totalCorrect === report.totalCases && !state.badgeAwarded) {
-    state.badgeAwarded = true;
-    awardPassportBadge('bias-lab');
+  if (state.stage2Revealed && report.balanced && report.totalCorrect === report.totalCases) {
+    tryStamp('bias-lab', by('blStamp'));
   }
   by('retrainRuleLabel').textContent = `${report.ruleLabel} (${report.selectedCount} training examples)`;
   const pill = by('retrainStatusPill');
   pill.className = report.balanced ? 'bl-status-pill is-good' : 'bl-status-pill is-warn';
-  pill.textContent = state.badgeAwarded && report.balanced
-    ? `Swapped mats: ${report.swappedScore} · Total: ${report.totalCorrect}/${report.totalCases} · 🧪 Stamp unlocked`
-    : `Swapped mats: ${report.swappedScore} · Total: ${report.totalCorrect}/${report.totalCases}`;
-  by('retrainSummary').innerHTML = state.badgeAwarded && report.balanced
-    ? `${report.summary} <a href="/passport/#badge-bias-lab" style="color:#8ff8db;font-weight:700">View Bias Breaker stamp in Passport →</a>`
-    : report.summary;
+  pill.textContent = `Swapped mats: ${report.swappedScore} · Total: ${report.totalCorrect}/${report.totalCases}`;
+  by('retrainSummary').textContent = report.summary;
 
   const bench = by('benchGrid');
   bench.replaceChildren(

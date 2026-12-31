@@ -1,6 +1,7 @@
 /**
  * AI Protein & Drug Discovery Fold Lab — Interactive Controller (`protein-lab/main.js`)
  */
+import { tryStamp } from '../assets/passport-retry.js?v=1';
 import {
   PROTEINS,
   IMPACT_COMPARISONS,
@@ -339,7 +340,7 @@ function renderDockingModule() {
   drawDockingCanvas(dock);
 
   if (dock.locked && !passportUnlocked) {
-    passportUnlocked = true;
+    passportUnlocked = tryStamp('protein-lab', $('foldStamp'));
     showToast('Puzzle complete in this illustration.');
   }
 }

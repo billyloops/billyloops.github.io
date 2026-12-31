@@ -67,5 +67,5 @@ test('Token Lab 3-round challenge evaluates cleanly, adapts Dual-Depth notes, an
   assert.doesNotMatch(html, /<input[^>]+type=["']file["']/i);
   assert.match(html, /"@type":\s*"WebApplication"/);
   assert.match(html, /token-lab-og\.jpg/);
-  assert.match(read('token-lab/token-ui.js'), /awardPassportBadge\('token-lab'\)/);
+  assert.match(read('token-lab/token-ui.js'), /tryStamp\('token-lab', resultBox\)/);
 });

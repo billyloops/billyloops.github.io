@@ -1,6 +1,6 @@
 import { VERIFY_CASES, evaluateCaseAnswer, getDepthExplanation } from './verify-engine.js?v=1';
 import { getActiveDepth, setActiveDepth } from '../assets/depth-dial.js?v=1';
-import { awardPassportBadge } from '../assets/passport-store.js?v=earned1';
+import { tryStamp } from '../assets/passport-retry.js?v=1';
 
 const by = (id) => document.getElementById(id);
 
@@ -108,16 +108,9 @@ function renderCase() {
 
   const verifiedCount = [...state.answers.values()].filter((r) => r.correct).length;
   const scoreEl = by('vlScore');
-  if (verifiedCount === VERIFY_CASES.length && !state.badgeAwarded) {
-    state.badgeAwarded = true;
-    awardPassportBadge('verify-lab');
-  }
-  if (scoreEl) {
-    if (verifiedCount === VERIFY_CASES.length) {
-      scoreEl.innerHTML = `${verifiedCount} / ${VERIFY_CASES.length} cases verified · 🔍 Media Verifier stamp unlocked (<a href="/passport/#badge-verify-lab" style="color:inherit">View Passport →</a>)`;
-    } else {
-      scoreEl.textContent = `${verifiedCount} / ${VERIFY_CASES.length} cases verified`;
-    }
+  if (scoreEl && !scoreEl.querySelector('[data-passport-result]')) {
+    scoreEl.textContent = `${verifiedCount} / ${VERIFY_CASES.length} cases verified`;
+    if (verifiedCount === VERIFY_CASES.length) tryStamp('verify-lab', scoreEl);
   }
 
   by('vlKind').textContent = `Case ${caseItem.number} · ${caseItem.kind}`;
@@ -130,21 +123,22 @@ function renderCase() {
 
   const choicesEl = by('vlChoices');
   choicesEl.replaceChildren(
-    ...caseItem.choices.map((choice) => {
+    ...caseItem.choices.map((choice, index) => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'vl-choice';
       btn.textContent = choice.text;
-      if (answer) {
+      if (answer?.correct) {
         btn.disabled = true;
         if (choice.correct) btn.classList.add('is-correct');
-        else if (choice.id === answer.choiceId) btn.classList.add('is-wrong');
       } else {
+        if (choice.id === answer?.choiceId) btn.classList.add('is-wrong');
         btn.addEventListener('click', () => {
           const result = evaluateCaseAnswer(caseItem.id, choice.id);
           if (result) {
             state.answers.set(caseItem.id, result);
             renderCase();
+            if (!result.correct) by('vlChoices').children[index].focus({ preventScroll: true });
           }
         });
       }
@@ -154,7 +148,7 @@ function renderCase() {
 
   const resultBox = by('vlResult');
   if (answer) {
-    by('vlFeedback').textContent = answer.feedback;
+    by('vlFeedback').textContent = answer.feedback + (answer.correct ? '' : ' Try another answer.');
     by('vlSkill').textContent = `Decision rule: ${answer.decisionSkill}`;
     renderDepth(caseItem);
     const nextBtn = by('vlNextBtn');

@@ -9,8 +9,8 @@ import {
   matchesBuilderPreset,
   sortBuilderRows,
   wireDepthTabs,
-} from './three-depth.js';
-import { diffPulseVisit, resetVisitScope } from './visit-diff.js?v=1';
+} from './three-depth.js?v=budget1';
+import { diffPulseVisit, resetVisitScope } from './visit-diff.js?v=2';
 
 const by = (id) => document.getElementById(id);
 

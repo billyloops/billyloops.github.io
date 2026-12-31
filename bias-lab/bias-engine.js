@@ -96,11 +96,11 @@ export function evaluateTrainingSet(selectedIds) {
 
   const hasCan = cans.length > 0;
   const hasBottle = bottles.length > 0;
-  const hasCanGreen = chosen.has('can-green');
-  const hasBottleBlue = chosen.has('bottle-blue');
-  const hasCanBlue = chosen.has('can-blue');
-  const hasBottleGreen = chosen.has('bottle-green');
-  const hasNeutral = chosen.has('can-gray') && chosen.has('bottle-gray');
+  // Each item/background pair has exactly one card. Equal sets mean the
+  // backgrounds occur in the same proportions for cans and bottles.
+  const canMats = new Set(cans.map((card) => card.mat));
+  const bottleMats = new Set(bottles.map((card) => card.mat));
+  const sameMats = canMats.size === bottleMats.size && bottles.every((card) => canMats.has(card.mat));
 
   let ruleType = 'incomplete';
   let ruleLabel = 'Missing one class (needs both cans and bottles)';
@@ -108,26 +108,27 @@ export function evaluateTrainingSet(selectedIds) {
 
   if (!hasCan || !hasBottle) {
     ruleType = 'incomplete';
-  } else if (hasCanGreen && hasBottleBlue && !hasCanBlue && !hasBottleGreen && !hasNeutral) {
+  } else if (cards.length === 2 && canMats.has('green') && bottleMats.has('blue')) {
     ruleType = 'color-shortcut';
     ruleLabel = 'Mat-color shortcut (Biased)';
     summary = 'Every can is on green and every bottle is on blue — the camera still memorizes mat color and scores 0/2 on swapped mats.';
-  } else if (hasCanBlue && hasBottleGreen && !hasCanGreen && !hasBottleBlue && !hasNeutral) {
+  } else if (cards.length === 2 && canMats.has('blue') && bottleMats.has('green')) {
     ruleType = 'reverse-shortcut';
     ruleLabel = 'Reverse mat-color shortcut (Still Biased)';
     summary = 'Now every can is on blue and every bottle is on green — it just learned the opposite background shortcut!';
-  } else if (hasCanGreen && hasBottleBlue && hasCanBlue && hasBottleGreen) {
-    ruleType = hasNeutral ? 'shape-balanced-plus' : 'shape-balanced';
-    ruleLabel = hasNeutral
-      ? 'Shape-based rule + neutral backgrounds (Balanced)'
-      : 'Shape-based rule (Balanced across both mats)';
-    summary = hasNeutral
-      ? 'Both objects appear on green, blue, and neutral gray — background color no longer predicts the label, so the model relies on shape (8/8 across all tests).'
-      : 'Both objects appear on both green and blue mats — the mat shortcut fails during training, forcing the model to use shape (2/2 on swapped mats!).';
+  } else if (sameMats && canMats.size >= 2) {
+    ruleType = canMats.size === 3 ? 'shape-balanced-plus' : 'shape-balanced';
+    ruleLabel = 'Shape-based rule (Balanced)';
+    const mats = canMats.size === 3 ? 'green, blue and gray' : [...canMats].join(' and ');
+    summary = `Both objects appear equally often on ${mats}. The background gives no clue about the object, so the camera uses shape and scores 2/2 on swapped mats.`;
+  } else if (sameMats) {
+    ruleType = 'partial-balance';
+    ruleLabel = 'Only one background tested';
+    summary = 'Both objects share one background. Add a can and a bottle on a second background to test whether the rule holds up.';
   } else {
     ruleType = 'partial-balance';
     ruleLabel = 'Partially balanced (Weak shortcut remains)';
-    summary = 'Adding one counter-example helps, but one object still appears on only one mat color. Add both swapped pairs to eliminate the background shortcut completely.';
+    summary = 'At least one background shows only one kind of object. Include both a can and a bottle on each background you use.';
   }
 
   function predictForRule(pair) {
@@ -139,17 +140,9 @@ export function evaluateTrainingSet(selectedIds) {
       return 'can';
     }
     if (ruleType === 'partial-balance') {
-      // Gets original right, gets 1 of 2 on swapped/neutral because one object still lacks counter-example
-      if (pair.mat === 'gray') return hasNeutral ? pair.item : 'can';
-      const canMats = new Set(cans.map((c) => c.mat));
-      const bottleMats = new Set(bottles.map((c) => c.mat));
-      if (pair.item === 'can' && !canMats.has(pair.mat)) return 'bottle';
-      if (pair.item === 'bottle' && !bottleMats.has(pair.mat)) return 'can';
-      return pair.item;
-    }
-    if (ruleType === 'shape-balanced') {
-      // Handles original + swapped + tilted; neutral gray still succeeds via shape
-      return predictShapeRule(pair);
+      // Use the only item seen on this mat, or guess can on an unseen mat.
+      if (!bottleMats.has(pair.mat)) return 'can';
+      if (!canMats.has(pair.mat)) return 'bottle';
     }
     return predictShapeRule(pair);
   }
