@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-31T13:50:46Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Fbi investigates cyberattack involving gemini model code theft",
+          "what_happened": "The Verge reported that the FBI is investigating a cyberattack allowing hackers to steal code from two recently released Gemini AI models.",
+          "why_it_matters": "Watch for heightened security measures around proprietary model source code repositories.",
+          "source_name": "The Verge",
+          "lab_prompt": "Analyze the potential vulnerabilities that could lead to the unauthorized extraction of core model",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 85,
+          "source_url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
+          "published_at": "2026-12-30T14:28:47Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Meta data center demands massive rural electricity supply",
+          "what_happened": "According to The Verge, Meta's new AI data center in rural Louisiana was expected to consume triple New Orleans' annual electricity.",
+          "why_it_matters": "Watch for infrastructure constraints and energy grid limitations impacting large-scale AI deployments.",
+          "source_name": "The Verge",
+          "lab_prompt": "Calculate the projected regional energy deficit caused by scaling data center power consumption to",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 78,
+          "source_url": "https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids",
+          "published_at": "2026-12-31T12:00:00Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Build realdetector mcp for autonomous agent verification",
+          "what_happened": "Developers launched Realdetector MCP, an open-source verification gate and injection firewall providing intent-driven tools for autonomous agents.",
+          "why_it_matters": "Watch how developers integrate independent verification checks before agents execute critical financial actions.",
+          "source_name": "Show HN",
+          "lab_prompt": "Write a validation check that intercepts autonomous agent tool calls to verify transaction",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 80,
+          "source_url": "https://news.ycombinator.com/item?id=51128500",
+          "published_at": "2026-12-31T04:04:47Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Update neural network weights in nor flash memory",
+          "what_happened": "An arXiv paper discussed deploying neural networks on microcontrollers with in-place weight updates in NOR flash memory without erasing.",
+          "why_it_matters": "Watch for new microcontroller deployment strategies that bypass traditional memory erasure constraints.",
+          "source_name": "arXiv",
+          "lab_prompt": "Explain how in-place weight updates function on microcontrollers utilizing NOR flash memory without",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 72,
+          "source_url": "https://arxiv.org/abs/2612.48998v1",
+          "published_at": "2026-12-30T17:59:30Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Discuss legal perspectives on llm generated code",
+          "what_happened": "A Lobsters discussion highlighted a mailing list message from rms outlining the GNU project's legal perspective against installing LLM-generated code.",
+          "why_it_matters": "Watch for evolving legal policies regarding the integration of machine-generated code into established software packages.",
+          "source_name": "Lobsters AI",
+          "lab_prompt": "Summarize the primary legal compliance concerns regarding the inclusion of AI-generated code within",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 65,
+          "source_url": "https://www.gnu.org/philosophy/tentative-no-llm-code.html",
+          "published_at": "2026-12-31T07:19:44Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-31T13:00:46Z",
       "stories": [
         {
@@ -10,6 +80,14 @@
           "why_it_matters": "Watch for stricter security audits around core model codebases and proprietary training checkpoints.",
           "source_name": "The Verge",
           "lab_prompt": "analyze the security vulnerabilities reported in recent high profile enterprise model code breaches by examining",
+          "media": {
+            "page": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
+            "slides": [
+              {
+                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/04/STK255_Google_Gemini_B_474198.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
+              }
+            ]
+          },
           "category": "AI Industry",
           "accent": "amber",
           "impact_score": 85,
@@ -62,6 +140,14 @@
           "why_it_matters": "Watch for local grid capacity constraints influencing future infrastructure site selections for massive AI clusters.",
           "source_name": "The Verge",
           "lab_prompt": "calculate the projected energy demands of large scale artificial intelligence training clusters compared to typical municipal",
+          "media": {
+            "page": "https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids",
+            "slides": [
+              {
+                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/POWER-DATA.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
+              }
+            ]
+          },
           "category": "AI Industry",
           "accent": "amber",
           "impact_score": 80,
@@ -10584,90 +10670,6 @@
           "why_it_matters": "Watch if local smart home automation setups successfully balance AI convenience with data privacy.",
           "source_name": "Show HN",
           "lab_prompt": "To design a privacy-first smart home assistant that runs local automations without leaking user data",
-          "media": {
-            "page": "https://github.com/AleksandarDamnjanovic/Forge-Node",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/AleksandarDamnjanovic/Forge-Node/HEAD/docs/banner.jpg"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/AleksandarDamnjanovic/Forge-Node/HEAD/docs/Monolithic_Architecture.jpg"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/AleksandarDamnjanovic/Forge-Node/HEAD/docs/Modular_Architecture.jpg"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 64,
-          "source_url": "https://news.ycombinator.com/item?id=51038097",
-          "published_at": "2026-12-24T14:28:31Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-24T14:38:37Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Build collaborative workspaces for human and AI teams",
-          "what_happened": "Yifei launched Offloop, an AI-native Slack where existing agents join conversations, coordinate with other agents, and work offline.",
-          "why_it_matters": "Watch how team communication changes when autonomous agents participate directly in group chats.",
-          "source_name": "Show HN",
-          "lab_prompt": "Configure an autonomous workspace agent to join team discussions and request offline approvals when",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 72,
-          "source_url": "https://news.ycombinator.com/item?id=51035965",
-          "published_at": "2026-12-24T11:02:34Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Maintain continuous project memory across different AI tools",
-          "what_happened": "A developer released OpenNöe as a cloud service and Model Context Protocol server for persistent agent memory.",
-          "why_it_matters": "Developers can reuse past decisions and records when switching between multiple AI applications.",
-          "source_name": "Show HN",
-          "lab_prompt": "Store previous task decisions in a shared memory server so that secondary AI agents can",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 75,
-          "source_url": "https://news.ycombinator.com/item?id=51036833",
-          "published_at": "2026-12-24T12:40:07Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Control Windows computers using hands-free voice agents",
-          "what_happened": "A developer published Freefall for Windows, a hands-free voice and screen AI agent built in Rust and Tauri.",
-          "why_it_matters": "Watch for adoption of desktop automation tools that combine continuous voice input with direct screen observation.",
-          "source_name": "Show HN",
-          "lab_prompt": "Process real-time voice commands and screen captures to execute desktop automation tasks by",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 68,
-          "source_url": "https://news.ycombinator.com/item?id=51037499",
-          "published_at": "2026-12-24T13:39:20Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Search and transcribe podcasts inside Claude",
-          "what_happened": "A developer released the Listen Notes Claude Plugin to handle podcast search and transcription tasks.",
-          "why_it_matters": "Users can now query audio databases and pull transcripts directly into their text-based AI workflow.",
-          "source_name": "Show HN",
-          "lab_prompt": "Query external podcast transcripts and summarize key discussion points inside a conversational assistant by",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 65,
-          "source_url": "https://news.ycombinator.com/item?id=51035703",
-          "published_at": "2026-12-24T10:26:21Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Automate smart homes with privacy-focused AI nodes",
-          "what_happened": "A developer shared Forge Node, a privacy-oriented and AI-supported system for smart home automation.",
-          "why_it_matters": "Watch how privacy constraints shape the design of local, AI-assisted smart home automation hubs.",
-          "source_name": "Show HN",
-          "lab_prompt": "Execute local smart home automation routines using a privacy-focused assistant that processes commands by",
           "media": {
             "page": "https://github.com/AleksandarDamnjanovic/Forge-Node",
             "slides": [
