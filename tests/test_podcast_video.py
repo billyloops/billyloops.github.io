@@ -40,6 +40,79 @@ class PodcastVideoTests(unittest.TestCase):
         for cap in captions[:10]:
             self.assertLessEqual(len(cap["text"].splitlines()), 2)
 
+    def test_forced_alignment_locks_turns_and_captions_to_transcribe_word_offsets(self):
+        fake_episode = {
+            "duration_sec": 30.0,
+            "chapters": [
+                {
+                    "title": "Test Chapter",
+                    "accent": "cyan",
+                    "start_sec": 2.0,
+                    "end_sec": 20.0,
+                    "turns": [
+                        {"speaker": "Billy", "text": "Hey friends welcome to Loop 366 today."},
+                        {"speaker": "Kaia", "text": "And I am Kaia cutting through internet hype."},
+                    ],
+                }
+            ],
+        }
+        # Simulate gemini-3.5-transcribe response where Billy finishes fast (2.1s..5.2s)
+        # and Kaia speaks slower after a brief pause (5.8s..14.6s)
+        mock_response = {
+            "steps": [
+                {
+                    "type": "model_output",
+                    "content": [
+                        {
+                            "type": "text",
+                            "text": "Hey friends welcome to Loop three sixty six today And I am Kaia cutting through internet hype",
+                            "annotations": [
+                                {"type": "word_info", "text": "Hey", "start_offset": "2.100s", "end_offset": "2.400s", "speaker": "spk_1"},
+                                {"type": "word_info", "text": "friends", "start_offset": "2.450s", "end_offset": "2.900s", "speaker": "spk_1"},
+                                {"type": "word_info", "text": "welcome", "start_offset": "2.950s", "end_offset": "3.400s", "speaker": "spk_1"},
+                                {"type": "word_info", "text": "to", "start_offset": "3.420s", "end_offset": "3.550s", "speaker": "spk_1"},
+                                {"type": "word_info", "text": "Loop", "start_offset": "3.600s", "end_offset": "3.900s", "speaker": "spk_1"},
+                                {"type": "word_info", "text": "three", "start_offset": "3.950s", "end_offset": "4.200s", "speaker": "spk_1"},
+                                {"type": "word_info", "text": "sixty", "start_offset": "4.220s", "end_offset": "4.500s", "speaker": "spk_1"},
+                                {"type": "word_info", "text": "six", "start_offset": "4.520s", "end_offset": "4.800s", "speaker": "spk_1"},
+                                {"type": "word_info", "text": "today", "start_offset": "4.850s", "end_offset": "5.200s", "speaker": "spk_1"},
+                                {"type": "word_info", "text": "And", "start_offset": "5.800s", "end_offset": "6.200s", "speaker": "spk_2"},
+                                {"type": "word_info", "text": "I", "start_offset": "6.300s", "end_offset": "6.600s", "speaker": "spk_2"},
+                                {"type": "word_info", "text": "am", "start_offset": "6.700s", "end_offset": "7.200s", "speaker": "spk_2"},
+                                {"type": "word_info", "text": "Kaia", "start_offset": "7.300s", "end_offset": "8.500s", "speaker": "spk_2"},
+                                {"type": "word_info", "text": "cutting", "start_offset": "9.000s", "end_offset": "10.200s", "speaker": "spk_2"},
+                                {"type": "word_info", "text": "through", "start_offset": "10.300s", "end_offset": "11.500s", "speaker": "spk_2"},
+                                {"type": "word_info", "text": "internet", "start_offset": "11.600s", "end_offset": "13.100s", "speaker": "spk_2"},
+                                {"type": "word_info", "text": "hype", "start_offset": "13.200s", "end_offset": "14.600s", "speaker": "spk_2"},
+                            ],
+                        }
+                    ],
+                }
+            ]
+        }
+        words = podcast_video._extract_word_infos(mock_response)
+        self.assertEqual(len(words), 17)
+
+        aligned, stats = podcast_video.align_turns_with_words(fake_episode, 30.0, words)
+        self.assertTrue(stats["synced"])
+        self.assertEqual(len(aligned), 2)
+        # Billy starts at real word offset 2.1s (after intro stinger) and bridges cleanly to Kaia at 5.8s
+        self.assertAlmostEqual(aligned[0]["start_sec"], 2.1, places=1)
+        self.assertAlmostEqual(aligned[0]["end_sec"], 5.8, places=1)
+        self.assertAlmostEqual(aligned[1]["start_sec"], 5.8, places=1)
+        self.assertAlmostEqual(aligned[1]["end_sec"], 14.6, places=1)
+        # Unmatched numeric token "366" interpolated monotonically between "Loop" (3.9s) and "today." (4.85s)
+        w_366 = aligned[0]["word_timings"][5]
+        self.assertGreaterEqual(w_366[0], 3.9)
+        self.assertLessEqual(w_366[1], 4.85)
+
+        captions = podcast_video.build_caption_chunks(aligned, max_words=4, max_chars_line=48)
+        self.assertEqual(captions[0]["speaker"], "Billy")
+        self.assertAlmostEqual(captions[0]["start_sec"], 2.1, places=1)
+        self.assertEqual(captions[2]["speaker"], "Kaia")
+        self.assertAlmostEqual(captions[2]["start_sec"], 5.8, places=1)
+        self.assertAlmostEqual(captions[-1]["end_sec"], 14.6, places=1)
+
     def test_renders_16x9_broadcast_video_and_9x16_shorts_with_yuv420p_and_48khz_aac(self):
         _, episode = podcast_video.load_latest_episode(ROOT / "assets" / "podcast_episodes.json")
         self.assertTrue(

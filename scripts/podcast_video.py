@@ -26,6 +26,7 @@ import argparse
 import base64
 import concurrent.futures
 import datetime as dt
+import difflib
 import json
 import math
 import os
@@ -63,6 +64,7 @@ GEMINI_SLIDE_MODELS = [
     os.environ.get("GEMINI_IMAGE_MODEL", "").strip() or "gemini-3.1-flash-lite-image",
     "gemini-nano-banana-2.1",
 ]
+GEMINI_TRANSCRIBE_MODEL = os.environ.get("GEMINI_TRANSCRIBE_MODEL", "").strip() or "gemini-3.5-transcribe"
 BEATS_PER_CHAPTER = 3
 XFADE_SEC = 0.45
 
@@ -188,16 +190,210 @@ def probe_audio_duration(audio_path: Path) -> float:
     return 60.0
 
 
+def _parse_offset_sec(value: object) -> float | None:
+    """Parse protobuf duration strings like '2.140s' or numeric offsets into float seconds."""
+    if value is None:
+        return None
+    if isinstance(value, (int, float)):
+        return max(0.0, round(float(value), 3))
+    s = str(value).strip()
+    if s.endswith("s"):
+        s = s[:-1].strip()
+    try:
+        return max(0.0, round(float(s), 3))
+    except ValueError:
+        return None
+
+
+def _norm_word(word: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", str(word or "").lower())
+
+
+def _extract_word_infos(result: dict) -> list[dict]:
+    """Extract sorted word-level timestamps + speaker tags from a gemini-3.5-transcribe response."""
+    if not isinstance(result, dict):
+        return []
+    annotations: list[dict] = []
+    for step in result.get("steps") or []:
+        if not isinstance(step, dict):
+            continue
+        for item in step.get("content") or []:
+            if isinstance(item, dict) and isinstance(item.get("annotations"), list):
+                annotations.extend(a for a in item["annotations"] if isinstance(a, dict))
+    for item in result.get("outputs") or []:
+        if isinstance(item, dict) and isinstance(item.get("annotations"), list):
+            annotations.extend(a for a in item["annotations"] if isinstance(a, dict))
+
+    words: list[dict] = []
+    for ann in annotations:
+        if ann.get("type") not in (None, "word_info") and "start_offset" not in ann:
+            continue
+        txt = clean_ws(ann.get("text") or ann.get("word"))
+        st = _parse_offset_sec(ann.get("start_offset"))
+        en = _parse_offset_sec(ann.get("end_offset"))
+        if not txt or st is None:
+            continue
+        if en is None or en < st:
+            en = round(st + 0.12, 3)
+        words.append({
+            "text": txt,
+            "norm": _norm_word(txt),
+            "start_sec": st,
+            "end_sec": en,
+            "speaker": clean_ws(ann.get("speaker")),
+        })
+    words.sort(key=lambda w: (w["start_sec"], w["end_sec"]))
+    return words
+
+
+def _upload_temp_gemini_audio(mp3_bytes: bytes, api_key: str) -> tuple[str, str]:
+    """Upload MP3 bytes to Gemini Files API (simple media upload) and return (file_uri, file_name)."""
+    url = "https://generativelanguage.googleapis.com/upload/v1beta/files?uploadType=media"
+    req = urllib.request.Request(
+        url,
+        data=mp3_bytes,
+        headers={
+            "Content-Type": "audio/mp3",
+            "User-Agent": USER_AGENT,
+            "x-goog-api-key": api_key,
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=120) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    fobj = data.get("file") if isinstance(data.get("file"), dict) else data
+    return str(fobj.get("uri") or ""), str(fobj.get("name") or "")
+
+
+def _delete_temp_gemini_file(file_name: str, api_key: str) -> None:
+    if not file_name or not api_key:
+        return
+    try:
+        url = f"https://generativelanguage.googleapis.com/v1beta/{file_name.lstrip('/')}"
+        req = urllib.request.Request(
+            url,
+            headers={"User-Agent": USER_AGENT, "x-goog-api-key": api_key},
+            method="DELETE",
+        )
+        with urllib.request.urlopen(req, timeout=20):
+            pass
+    except Exception:
+        pass
+
+
+def transcribe_audio_words(audio_path: Path, api_key: str) -> list[dict]:
+    """Call gemini-3.5-transcribe to obtain exact word-level timestamps & speaker labels (~$0.01-$0.03/episode)."""
+    if not api_key or not Path(audio_path).is_file():
+        return []
+
+    audio_path = Path(audio_path)
+    mp3_bytes: bytes = b""
+    if audio_path.suffix.lower() == ".mp3" and audio_path.stat().st_size <= 12 * 1024 * 1024:
+        mp3_bytes = audio_path.read_bytes()
+    else:
+        ffmpeg_bin = shutil.which("ffmpeg")
+        if not ffmpeg_bin:
+            return []
+        with tempfile.TemporaryDirectory() as tmp:
+            small_mp3 = Path(tmp) / "asr.mp3"
+            proc = subprocess.run(
+                [ffmpeg_bin, "-y", "-hide_banner", "-loglevel", "error", "-i", str(audio_path), "-ac", "1", "-ar", "24000", "-b:a", "48k", str(small_mp3)],
+                capture_output=True, text=True, check=False,
+            )
+            if proc.returncode != 0 or not small_mp3.is_file():
+                return []
+            mp3_bytes = small_mp3.read_bytes()
+
+    if not mp3_bytes:
+        return []
+
+    url = "https://generativelanguage.googleapis.com/v1beta/interactions"
+    gen_cfg = {
+        "transcription_config": {
+            "mode": {
+                "type": "verbatim",
+                "diarization_mode": "speaker",
+                "timestamp_granularities": ["word"],
+            }
+        }
+    }
+    headers = {
+        "Content-Type": "application/json",
+        "User-Agent": USER_AGENT,
+        "x-goog-api-key": api_key,
+        "Api-Revision": "2026-05-20",
+    }
+
+    # Attempt 1: Inline base64 MP3 (zero extra upload round-trip for <12MB files)
+    inline_payload = {
+        "model": GEMINI_TRANSCRIBE_MODEL,
+        "input": [
+            {
+                "type": "audio",
+                "data": base64.b64encode(mp3_bytes).decode("ascii"),
+                "mime_type": "audio/mp3",
+            }
+        ],
+        "generation_config": gen_cfg,
+    }
+    try:
+        req = urllib.request.Request(url, data=json.dumps(inline_payload).encode("utf-8"), headers=headers, method="POST")
+        with urllib.request.urlopen(req, timeout=180) as resp:
+            result = json.loads(resp.read().decode("utf-8"))
+        words = _extract_word_infos(result)
+        if words:
+            print(f"[ok] Transcribed {len(words)} timestamped words via {GEMINI_TRANSCRIBE_MODEL} (inline)")
+            return words
+    except urllib.error.HTTPError as exc:
+        err = scrub_secret(exc.read().decode("utf-8", errors="replace")[:200], api_key)
+        print(f"[warn] {GEMINI_TRANSCRIBE_MODEL} inline HTTP {exc.code}: {err}; trying Files API upload", file=sys.stderr)
+    except Exception as exc:
+        print(f"[warn] {GEMINI_TRANSCRIBE_MODEL} inline error: {scrub_secret(str(exc), api_key)[:200]}", file=sys.stderr)
+
+    # Attempt 2: Gemini Files API URI upload fallback
+    file_name = ""
+    try:
+        file_uri, file_name = _upload_temp_gemini_audio(mp3_bytes, api_key)
+        if not file_uri:
+            return []
+        uri_payload = {
+            "model": GEMINI_TRANSCRIBE_MODEL,
+            "input": [{"type": "audio", "uri": file_uri, "mime_type": "audio/mp3"}],
+            "generation_config": gen_cfg,
+        }
+        req = urllib.request.Request(url, data=json.dumps(uri_payload).encode("utf-8"), headers=headers, method="POST")
+        with urllib.request.urlopen(req, timeout=180) as resp:
+            result = json.loads(resp.read().decode("utf-8"))
+        words = _extract_word_infos(result)
+        if words:
+            print(f"[ok] Transcribed {len(words)} timestamped words via {GEMINI_TRANSCRIBE_MODEL} (files API)")
+        return words
+    except urllib.error.HTTPError as exc:
+        err = scrub_secret(exc.read().decode("utf-8", errors="replace")[:200], api_key)
+        print(f"[warn] {GEMINI_TRANSCRIBE_MODEL} files API HTTP {exc.code}: {err}", file=sys.stderr)
+    except Exception as exc:
+        print(f"[warn] {GEMINI_TRANSCRIBE_MODEL} files API error: {scrub_secret(str(exc), api_key)[:200]}", file=sys.stderr)
+    finally:
+        _delete_temp_gemini_file(file_name, api_key)
+    return []
+
+
 def build_turn_timeline(episode: dict, total_dur: float) -> list[dict]:
-    """Compute proportional start/end timestamps for every Billy & Kaia turn across all chapters."""
+    """Compute proportional start/end timestamps for every Billy & Kaia turn respecting real chapter/stinger bounds."""
     chapters = episode.get("chapters") or []
     timeline: list[dict] = []
     for c_idx, ch in enumerate(chapters):
-        c_start = 0.0 if c_idx == 0 else max(0.0, float(ch.get("start_sec") or 0.0))
-        if c_idx + 1 < len(chapters):
-            c_end = max(c_start + 1.0, float(chapters[c_idx + 1].get("start_sec") or ch.get("end_sec") or total_dur))
+        raw_start = max(0.0, float(ch.get("start_sec") or 0.0))
+        # For tiny synthetic unit-test clips shorter than chapter 0's intro stinger, start at 0.0
+        c_start = 0.0 if (c_idx == 0 and raw_start >= total_dur * 0.75) else raw_start
+        raw_end = ch.get("end_sec")
+        if raw_end is not None and float(raw_end) > c_start:
+            c_end = float(raw_end)
+        elif c_idx + 1 < len(chapters):
+            next_st = float(chapters[c_idx + 1].get("start_sec") or total_dur)
+            c_end = max(c_start + 1.0, next_st - 2.0)
         else:
-            c_end = max(c_start + 1.0, total_dur)
+            c_end = total_dur
         c_start = min(c_start, total_dur)
         c_end = min(c_end, total_dur)
         if c_end <= c_start:
@@ -218,33 +414,194 @@ def build_turn_timeline(episode: dict, total_dur: float) -> list[dict]:
                 "text": clean_ws(t["text"]),
                 "start_sec": round(cursor, 2),
                 "end_sec": round(t_end, 2),
+                "audio_synced": False,
             })
             cursor = t_end
     return timeline
 
 
+def align_turns_with_words(
+    episode: dict,
+    total_dur: float,
+    asr_words: list[dict],
+) -> tuple[list[dict], dict]:
+    """Force-align clean punctuated script turns against exact ASR word timestamps chapter-by-chapter."""
+    baseline = build_turn_timeline(episode, total_dur)
+    total_script_words = sum(len(t["text"].split()) for t in baseline)
+    if not asr_words or not baseline:
+        return baseline, {"synced": False, "matched_words": 0, "total_words": total_script_words}
+
+    chapters = episode.get("chapters") or []
+    by_ch: dict[int, list[dict]] = {}
+    for t in baseline:
+        by_ch.setdefault(int(t["chapter_index"]), []).append(t)
+
+    matched_total = 0
+    synced_chapters = 0
+    aligned: list[dict] = []
+
+    for c_idx in sorted(by_ch.keys()):
+        ch_turns = by_ch[c_idx]
+        ch_meta = chapters[c_idx] if c_idx < len(chapters) else {}
+        ch_start = max(0.0, float(ch_meta.get("start_sec") or ch_turns[0]["start_sec"]))
+        ch_end = min(total_dur, float(ch_meta.get("end_sec") or ch_turns[-1]["end_sec"]))
+        if ch_end <= ch_start:
+            ch_start, ch_end = ch_turns[0]["start_sec"], ch_turns[-1]["end_sec"]
+
+        win_lo = max(0.0, ch_start - 2.5)
+        win_hi = min(total_dur, ch_end + 2.5)
+        chap_asr = [
+            w for w in asr_words
+            if w.get("norm") and win_lo <= (float(w["start_sec"]) + float(w["end_sec"])) * 0.5 <= win_hi
+        ]
+
+        # Build flat list of script words across this chapter's turns
+        flat_words: list[tuple[int, int, str]] = []
+        for t_pos, turn in enumerate(ch_turns):
+            for w_pos, raw_w in enumerate(turn["text"].split()):
+                flat_words.append((t_pos, w_pos, _norm_word(raw_w)))
+
+        if not chap_asr or not flat_words:
+            aligned.extend(ch_turns)
+            continue
+
+        script_norms = [fw[2] for fw in flat_words]
+        asr_norms = [w["norm"] for w in chap_asr]
+        matcher = difflib.SequenceMatcher(None, script_norms, asr_norms, autojunk=False)
+        assigned: list[tuple[float, float] | None] = [None] * len(flat_words)
+        ch_matched = 0
+        for block in matcher.get_matching_blocks():
+            for k in range(block.size):
+                si = block.a + k
+                ai = block.b + k
+                if script_norms[si]:
+                    assigned[si] = (float(chap_asr[ai]["start_sec"]), float(chap_asr[ai]["end_sec"]))
+                    ch_matched += 1
+
+        # Require at least 25% exact token anchors in this chapter to trust forced alignment
+        if ch_matched < max(3, int(len(flat_words) * 0.25)):
+            aligned.extend(ch_turns)
+            continue
+
+        matched_total += ch_matched
+        synced_chapters += 1
+
+        # Interpolate unmatched words linearly between their nearest anchor timestamps
+        anchors = [i for i, val in enumerate(assigned) if val is not None]
+        first_a, last_a = anchors[0], anchors[-1]
+        if first_a > 0:
+            a_st = assigned[first_a][0]
+            lead_lo = max(max(0.0, ch_start - 0.5), a_st - first_a * 0.32)
+            step = max(0.04, (a_st - lead_lo) / first_a)
+            for i in range(first_a):
+                assigned[i] = (round(lead_lo + i * step, 3), round(lead_lo + (i + 1) * step, 3))
+        if last_a < len(flat_words) - 1:
+            a_en = assigned[last_a][1]
+            rem = len(flat_words) - 1 - last_a
+            tail_hi = min(min(total_dur, ch_end + 0.5), a_en + rem * 0.32)
+            step = max(0.04, (tail_hi - a_en) / rem)
+            for j in range(1, rem + 1):
+                assigned[last_a + j] = (round(a_en + (j - 1) * step, 3), round(a_en + j * step, 3))
+        for idx_pair in range(len(anchors) - 1):
+            lo_i, hi_i = anchors[idx_pair], anchors[idx_pair + 1]
+            gap = hi_i - lo_i - 1
+            if gap <= 0:
+                continue
+            t0 = assigned[lo_i][1]
+            t1 = max(t0 + 0.04 * gap, assigned[hi_i][0])
+            step = (t1 - t0) / gap
+            for k in range(1, gap + 1):
+                assigned[lo_i + k] = (round(t0 + (k - 1) * step, 3), round(t0 + k * step, 3))
+
+        # Reassemble per-turn word timings and exact turn boundaries
+        per_turn_timings: list[list[tuple[float, float]]] = [[] for _ in ch_turns]
+        for (t_pos, _, _), timing in zip(flat_words, assigned):
+            per_turn_timings[t_pos].append(timing or (ch_start, ch_start + 0.2))
+
+        updated_ch_turns: list[dict] = []
+        for turn, w_times in zip(ch_turns, per_turn_timings):
+            if not w_times:
+                updated_ch_turns.append(turn)
+                continue
+            t_start = max(0.0, round(w_times[0][0], 2))
+            t_end = min(total_dur, max(t_start + 0.2, round(w_times[-1][1], 2)))
+            updated_ch_turns.append({
+                **turn,
+                "start_sec": t_start,
+                "end_sec": t_end,
+                "word_timings": w_times,
+                "audio_synced": True,
+            })
+
+        # Smooth tiny breath gaps (< 0.9s) within the same chapter so active speaker border never flickers
+        for i in range(len(updated_ch_turns) - 1):
+            gap = updated_ch_turns[i + 1]["start_sec"] - updated_ch_turns[i]["end_sec"]
+            if 0.0 < gap <= 0.9:
+                updated_ch_turns[i]["end_sec"] = round(updated_ch_turns[i + 1]["start_sec"], 2)
+        aligned.extend(updated_ch_turns)
+
+    synced = synced_chapters > 0
+    stats = {
+        "synced": synced,
+        "synced_chapters": synced_chapters,
+        "total_chapters": len(by_ch),
+        "matched_words": matched_total,
+        "total_words": total_script_words,
+    }
+    if synced:
+        pct = (100.0 * matched_total / total_script_words) if total_script_words else 0.0
+        print(
+            f"[ok] Audio-synced {matched_total}/{total_script_words} words ({pct:.1f}%) "
+            f"across {synced_chapters}/{len(by_ch)} chapters"
+        )
+    return aligned, stats
+
+
 def build_caption_chunks(turn_timeline: list[dict], *, max_words: int = 16, max_chars_line: int = 48) -> list[dict]:
-    """Split spoken turns into snappy 2-line broadcast captions (~4-6 seconds each)."""
+    """Split spoken turns into snappy 2-line broadcast captions locked to word-level timings when available."""
     chunks: list[dict] = []
     for item in turn_timeline:
         words = item["text"].split()
         if not words:
             continue
-        dur = max(0.4, item["end_sec"] - item["start_sec"])
-        groups = [words[i : i + max_words] for i in range(0, len(words), max_words)]
-        total_w = float(len(words))
-        cursor = item["start_sec"]
-        for g in groups:
-            span = dur * (len(g) / total_w)
-            end = min(item["end_sec"], cursor + span)
-            chunks.append({
-                "chapter_index": item["chapter_index"],
-                "speaker": item["speaker"],
-                "start_sec": round(cursor, 2),
-                "end_sec": round(end, 2),
-                "text": wrap_lines(" ".join(g), max_chars_line, 2),
-            })
-            cursor = end
+        w_times = item.get("word_timings")
+        has_exact = isinstance(w_times, list) and len(w_times) == len(words)
+
+        if has_exact:
+            turn_chunks: list[dict] = []
+            for i in range(0, len(words), max_words):
+                j = min(len(words), i + max_words)
+                c_start = round(float(w_times[i][0]), 2)
+                c_end = round(max(c_start + 0.25, float(w_times[j - 1][1])), 2)
+                turn_chunks.append({
+                    "chapter_index": item["chapter_index"],
+                    "speaker": item["speaker"],
+                    "start_sec": c_start,
+                    "end_sec": c_end,
+                    "text": wrap_lines(" ".join(words[i:j]), max_chars_line, 2),
+                })
+            # Bridge tiny intra-turn breath gaps (<= 0.6s) so captions flow without flashing blank
+            for k in range(len(turn_chunks) - 1):
+                gap = turn_chunks[k + 1]["start_sec"] - turn_chunks[k]["end_sec"]
+                if 0.0 < gap <= 0.6:
+                    turn_chunks[k]["end_sec"] = turn_chunks[k + 1]["start_sec"]
+            chunks.extend(turn_chunks)
+        else:
+            dur = max(0.4, item["end_sec"] - item["start_sec"])
+            groups = [words[i : i + max_words] for i in range(0, len(words), max_words)]
+            total_w = float(len(words))
+            cursor = item["start_sec"]
+            for g in groups:
+                span = dur * (len(g) / total_w)
+                end = min(item["end_sec"], cursor + span)
+                chunks.append({
+                    "chapter_index": item["chapter_index"],
+                    "speaker": item["speaker"],
+                    "start_sec": round(cursor, 2),
+                    "end_sec": round(end, 2),
+                    "text": wrap_lines(" ".join(g), max_chars_line, 2),
+                })
+                cursor = end
     return chunks
 
 
@@ -611,6 +968,7 @@ def render_widescreen_video(
     scenes: list[Path],
     output_mp4: Path,
     *,
+    turns: list[dict] | None = None,
     keyframe_path: Path = STUDIO_KEYFRAME_PATH,
     cover_path: Path = COVER_PATH,
     billy_loop_path: Path = BILLY_LOOP_PATH,
@@ -643,13 +1001,19 @@ def render_widescreen_video(
     active_beats = [p[0] for p in active_pairs]
     active_scenes = [p[1] for p in active_pairs]
     chapters = episode.get("chapters") or []
-    # Always align turns against full audio_dur so max_seconds previews stay 100% lip-synced to speech
-    turns = [
+    # Always align turns against full audio_dur (or pre-synced ASR turns) so previews stay 100% synced to speech
+    raw_turns = turns if turns is not None else build_turn_timeline(episode, audio_dur)
+    active_turns = [
         {**t, "end_sec": min(total_dur, t["end_sec"])}
-        for t in build_turn_timeline(episode, audio_dur)
+        for t in raw_turns
         if t["start_sec"] < total_dur
     ]
-    captions = [c for c in build_caption_chunks(turns, max_words=16, max_chars_line=60) if c["start_sec"] < total_dur]
+    captions = [
+        {**c, "end_sec": min(total_dur, c["end_sec"])}
+        for c in build_caption_chunks(active_turns, max_words=16, max_chars_line=60)
+        if c["start_sec"] < total_dur
+    ]
+    turns = active_turns
 
     has_dual_loops = Path(billy_loop_path).is_file() and Path(kaia_loop_path).is_file()
     static_host = Path(keyframe_path) if Path(keyframe_path).is_file() else Path(cover_path)
@@ -826,6 +1190,7 @@ def render_vertical_shorts_teaser(
     scenes: list[Path],
     output_mp4: Path,
     *,
+    turns: list[dict] | None = None,
     keyframe_path: Path = STUDIO_KEYFRAME_PATH,
     cover_path: Path = COVER_PATH,
     max_seconds: float = 55.0,
@@ -856,12 +1221,18 @@ def render_vertical_shorts_teaser(
         short_beats.append(b)
         short_scenes.append(scenes[i])
 
-    turns = [
+    raw_turns = turns if turns is not None else build_turn_timeline(episode, audio_dur)
+    active_turns = [
         {**t, "end_sec": min(clip_dur, t["end_sec"])}
-        for t in build_turn_timeline(episode, audio_dur)
+        for t in raw_turns
         if t["start_sec"] < clip_dur
     ]
-    captions = [c for c in build_caption_chunks(turns, max_words=11, max_chars_line=38) if c["start_sec"] < clip_dur]
+    captions = [
+        {**c, "end_sec": min(clip_dur, c["end_sec"])}
+        for c in build_caption_chunks(active_turns, max_words=11, max_chars_line=38)
+        if c["start_sec"] < clip_dur
+    ]
+    turns = active_turns
     has_dual_loops = Path(BILLY_LOOP_PATH).is_file() and Path(KAIA_LOOP_PATH).is_file()
     host_img = Path(keyframe_path) if Path(keyframe_path).is_file() else Path(cover_path)
 
@@ -1033,19 +1404,26 @@ def main(argv: list[str] | None = None) -> int:
             generate_fresh=bool(args.fresh_slides),
         )
 
-        wide = render_widescreen_video(episode, audio_path, beats, scenes, Path(args.out_mp4), max_seconds=cap)
+        asr_words = transcribe_audio_words(audio_path, api_key) if api_key else []
+        aligned_turns, sync_stats = align_turns_with_words(episode, audio_dur, asr_words)
+
+        wide = render_widescreen_video(
+            episode, audio_path, beats, scenes, Path(args.out_mp4), turns=aligned_turns, max_seconds=cap
+        )
         if not wide.get("ok"):
             print(f"[error] 16:9 video render failed: {wide.get('reason')}", file=sys.stderr)
             return 1
         print(
-            f"[ok] Rendered 16:9 broadcast video ({wide['scene_count']} scenes, flow_loops={wide['dual_flow_loops']}): "
-            f"{wide['path']} ({wide['bytes'] // 1024} KB, {wide['duration_sec']}s)"
+            f"[ok] Rendered 16:9 broadcast video ({wide['scene_count']} scenes, flow_loops={wide['dual_flow_loops']}, "
+            f"audio_synced={sync_stats['synced']}): {wide['path']} ({wide['bytes'] // 1024} KB, {wide['duration_sec']}s)"
         )
 
         shorts = None
         if args.out_shorts:
             shorts_cap = min(55.0, cap) if cap else 55.0
-            shorts = render_vertical_shorts_teaser(episode, audio_path, beats, scenes, Path(args.out_shorts), max_seconds=shorts_cap)
+            shorts = render_vertical_shorts_teaser(
+                episode, audio_path, beats, scenes, Path(args.out_shorts), turns=aligned_turns, max_seconds=shorts_cap
+            )
             if not shorts.get("ok"):
                 print(f"[warn] 9:16 Shorts render skipped: {shorts.get('reason')}", file=sys.stderr)
             else:
@@ -1058,7 +1436,9 @@ def main(argv: list[str] | None = None) -> int:
                 episode["video_url"] = up_w["public_url"]
                 episode["video_updated_at"] = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
                 episode["video_scenes"] = wide["scene_count"]
-                episode["video_version"] = "v2-broadcast"
+                episode["video_audio_synced"] = bool(sync_stats["synced"])
+                episode["video_aligned_words"] = int(sync_stats["matched_words"])
+                episode["video_version"] = "v2.1-audio-synced"
                 print(f"[ok] Uploaded 16:9 video to R2: {up_w['public_url']}")
             if shorts and shorts.get("ok"):
                 up_s = upload_file_to_r2(Path(args.out_shorts), f"{base_key}-shorts.mp4", content_type="video/mp4")
