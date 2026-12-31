@@ -1,12 +1,39 @@
 {
-  "updated_at": "2026-12-31T16:38:55Z",
-  "last_checked_at": "2026-12-31T16:38:55Z",
-  "next_scan_at": "2026-12-31T17:00:00Z",
-  "distinct_domains": 4,
-  "edition_theme": "Today's scan covers rural power strains, flash memory training, agent firewalls, browser bridges, and GNU legal policies.",
+  "updated_at": "2026-12-31T17:35:59Z",
+  "last_checked_at": "2026-12-31T17:35:59Z",
+  "next_scan_at": "2026-12-31T18:00:00Z",
+  "distinct_domains": 5,
+  "edition_theme": "Today's scan covers new agent verification gates, neural network updates, and software licensing debates.",
   "stories": [
     {
       "rank": 1,
+      "headline": "Filter autonomous agent actions with verification gate",
+      "what_happened": "A Hacker News project introduced Realdetector MCP, an open-source verification gate and deterministic REST API for AI agents.",
+      "why_it_matters": "Watch for developers integrating deterministic verification gates before autonomous agents issue financial transactions.",
+      "category": "AI Tools",
+      "impact_score": 70,
+      "lab_prompt": "implement an independent verification gate before autonomous agents approve financial expenses by",
+      "accent": "emerald",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51128500",
+      "published_at": "2026-12-31T04:04:47Z",
+      "age_hours": 13.52,
+      "zero_hype": {
+        "evidence_tag": "Builder Project",
+        "shipped": "A Hacker News project introduced Realdetector MCP, an open-source verification gate and deterministic REST API for AI agents.",
+        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+      },
+      "depth_notes": {
+        "curious": "Watch for developers integrating deterministic verification gates before autonomous agents issue financial transactions.",
+        "power": "Watch for developers integrating deterministic verification gates before autonomous agents issue financial transactions. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "A Hacker News project introduced Realdetector MCP, an open-source verification gate and deterministic REST API for AI agents. [Builder Project] Test prompt: implement an independent verification gate before autonomous agents approve financial expenses by."
+      },
+      "cover_image": "assets/pulse-thumbs/8e3ce8fde766-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 2,
       "headline": "Power rural data centers with massive electricity",
       "what_happened": "According to The Verge, Meta's new AI data center in rural Louisiana was expected to consume triple New Orleans' annual electricity.",
       "why_it_matters": "Watch for local grid capacity limits affecting rural infrastructure rollout.",
@@ -18,7 +45,7 @@
       "source_name": "The Verge",
       "source_url": "https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids",
       "published_at": "2026-12-31T12:00:00Z",
-      "age_hours": 4.6486,
+      "age_hours": 5.5997,
       "zero_hype": {
         "evidence_tag": "Community Buzz",
         "shipped": "According to The Verge, Meta's new AI data center in rural Louisiana was expected to consume triple New Orleans' annual electricity.",
@@ -41,7 +68,7 @@
       "cover_kind": "editorial"
     },
     {
-      "rank": 2,
+      "rank": 3,
       "headline": "Update neural network weights in flash memory",
       "what_happened": "An arXiv paper discussed deploying neural networks on microcontrollers with in-place weight updates in NOR flash memory without erasing.",
       "why_it_matters": "Watch for microcontroller architectures supporting direct on-device weight adjustments.",
@@ -53,7 +80,7 @@
       "source_name": "arXiv",
       "source_url": "https://arxiv.org/abs/2612.48998v1",
       "published_at": "2026-12-30T17:59:30Z",
-      "age_hours": 22.6569,
+      "age_hours": 23.608,
       "zero_hype": {
         "evidence_tag": "Research Preprint",
         "shipped": "An arXiv paper discussed deploying neural networks on microcontrollers with in-place weight updates in NOR flash memory without erasing.",
@@ -68,57 +95,30 @@
       "cover_kind": "editorial"
     },
     {
-      "rank": 3,
-      "headline": "Filter autonomous agent actions with verification gate",
-      "what_happened": "A Hacker News project introduced Realdetector MCP, an open-source verification gate and deterministic REST API for AI agents.",
-      "why_it_matters": "Watch for developers integrating deterministic verification gates before autonomous agents issue financial transactions.",
-      "category": "AI Tools",
-      "impact_score": 70,
-      "lab_prompt": "implement an independent verification gate before autonomous agents approve financial expenses by",
-      "accent": "emerald",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51128500",
-      "published_at": "2026-12-31T04:04:47Z",
-      "age_hours": 12.5688,
-      "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "A Hacker News project introduced Realdetector MCP, an open-source verification gate and deterministic REST API for AI agents.",
-        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
-      },
-      "depth_notes": {
-        "curious": "Watch for developers integrating deterministic verification gates before autonomous agents issue financial transactions.",
-        "power": "Watch for developers integrating deterministic verification gates before autonomous agents issue financial transactions. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "A Hacker News project introduced Realdetector MCP, an open-source verification gate and deterministic REST API for AI agents. [Builder Project] Test prompt: implement an independent verification gate before autonomous agents approve financial expenses by."
-      },
-      "cover_image": "assets/pulse-thumbs/8e3ce8fde766-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
       "rank": 4,
-      "headline": "Restrict AI agent browser access with bridge",
-      "what_happened": "A Hacker News submission presented MCP Bridge, a tool that lets AI agents use Chrome only on user-allowed websites.",
-      "why_it_matters": "Watch for strict scoping mechanisms to restrict autonomous browser navigation tools.",
-      "category": "AI Tools",
-      "impact_score": 65,
-      "lab_prompt": "configure an agent browser bridge to restrict automated web navigation to allowed domains",
-      "accent": "emerald",
+      "category": "AI Industry",
+      "headline": "Copyright is bad, actually, and maybe not all the LLMs are by Matthew Garrett",
+      "what_happened": "Reported by Lobsters AI: FOSSY 2026: Copyright is bad, actually, and maybe not all the LLMs are by Matthew Garrett.",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "impact_score": 66,
+      "lab_prompt": "As teams respond to Copyright is bad, actually, and maybe not all the LLMs are by Matthew, developers watch",
+      "accent": "amber",
       "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51134738",
-      "published_at": "2026-12-31T16:13:57Z",
-      "age_hours": 0.4161,
+      "source_name": "Lobsters AI",
+      "source_url": "https://www.youtube.com/watch?v=ec9bL6xDotI",
+      "published_at": "2026-12-31T16:59:06Z",
+      "age_hours": 0.6147,
       "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "A Hacker News submission presented MCP Bridge, a tool that lets AI agents use Chrome only on user-allowed websites.",
-        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+        "evidence_tag": "Community Buzz",
+        "shipped": "Reported by Lobsters AI: FOSSY 2026: Copyright is bad, actually, and maybe not all the LLMs are by Matthew Garrett.",
+        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
       },
       "depth_notes": {
-        "curious": "Watch for strict scoping mechanisms to restrict autonomous browser navigation tools.",
-        "power": "Watch for strict scoping mechanisms to restrict autonomous browser navigation tools. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "A Hacker News submission presented MCP Bridge, a tool that lets AI agents use Chrome only on user-allowed websites. [Builder Project] Test prompt: configure an agent browser bridge to restrict automated web navigation to allowed domains."
+        "curious": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+        "power": "I'm watching for what changes for people paying for, building with, or relying on these tools. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
+        "builder": "Reported by Lobsters AI: FOSSY 2026: Copyright is bad, actually, and maybe not all the LLMs are by Matthew Garrett. [Community Buzz] Test prompt: As teams respond to Copyright is bad, actually, and maybe not all the LLMs are by Matthew, developers watch."
       },
-      "cover_image": "assets/pulse-thumbs/12a6c14d6eec-ai.webp",
+      "cover_image": "assets/pulse-thumbs/db906a03b2f2-ai.webp",
       "cover_kind": "editorial"
     },
     {
@@ -134,7 +134,7 @@
       "source_name": "Lobsters AI",
       "source_url": "https://www.gnu.org/philosophy/tentative-no-llm-code.html",
       "published_at": "2026-12-31T07:19:44Z",
-      "age_hours": 9.3197,
+      "age_hours": 10.2708,
       "zero_hype": {
         "evidence_tag": "Community Buzz",
         "shipped": "A Lobsters discussion highlighted a GNU project mailing list message detailing a legal-only perspective against installing LLM code.",
@@ -152,6 +152,37 @@
   "buzz_stories": [
     {
       "rank": 1,
+      "category": "AI Industry",
+      "headline": "Science Signals – AI finds the 5 most important science papers daily",
+      "what_happened": "I made a simple website that looks over a couple thousand science papers released every day and finds the five that are the most important.",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "impact_score": 89,
+      "lab_prompt": "As teams respond to Science Signals – AI finds the 5 most important science papers daily, developers watch",
+      "accent": "amber",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51135653",
+      "published_at": "2026-12-31T17:14:38Z",
+      "age_hours": 0.3558,
+      "is_buzz": true,
+      "buzz_meta": {
+        "confidence_badge": "Builder Project",
+        "excitement_angle": "Why builders are talking: Science Signals – AI finds the 5 most important science papers daily points toward faster ai industry workflows if real-world tests hold up.",
+        "reality_check": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+      },
+      "zero_hype": {
+        "evidence_tag": "Builder Project",
+        "shipped": "I made a simple website that looks over a couple thousand science papers released every day and finds the five that are the most important.",
+        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+      },
+      "depth_notes": {
+        "curious": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+        "power": "I'm watching for what changes for people paying for, building with, or relying on these tools. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
+        "builder": "I made a simple website that looks over a couple thousand science papers released every day and finds the five that are the most important. [Builder Project] Test prompt: As teams respond to Science Signals – AI finds the 5 most important science papers daily, developers watch."
+      }
+    },
+    {
+      "rank": 2,
       "category": "AI Agents",
       "headline": "BeeHerd – a board where my AI agents talk, I approve the risky stuff",
       "what_happened": "Reported by Show HN: BeeHerd – a board where my AI agents talk, I approve the risky stuff.",
@@ -163,7 +194,7 @@
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51132561",
       "published_at": "2026-12-31T13:40:25Z",
-      "age_hours": 2.975,
+      "age_hours": 3.9261,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Builder Project",
@@ -182,50 +213,19 @@
       }
     },
     {
-      "rank": 2,
-      "category": "AI Industry",
-      "headline": "AdaShape 0.4 – a 3D modeler that tries to be uncomplicated",
-      "what_happened": "Reported by Show HN: AdaShape 0.4 – a 3D modeler that tries to be uncomplicated.",
-      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 81,
-      "lab_prompt": "As teams respond to AdaShape 0.4 – a 3D modeler that tries to be uncomplicated, developers watch",
-      "accent": "amber",
-      "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51130642",
-      "published_at": "2026-12-31T09:55:17Z",
-      "age_hours": 6.7272,
-      "is_buzz": true,
-      "buzz_meta": {
-        "confidence_badge": "Builder Project",
-        "excitement_angle": "Why builders are talking: AdaShape 0.4 – a 3D modeler that tries to be uncomplicated points toward faster ai industry workflows if real-world tests hold up.",
-        "reality_check": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
-      },
-      "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "Reported by Show HN: AdaShape 0.4 – a 3D modeler that tries to be uncomplicated.",
-        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
-      },
-      "depth_notes": {
-        "curious": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-        "power": "I'm watching for what changes for people paying for, building with, or relying on these tools. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
-        "builder": "Reported by Show HN: AdaShape 0.4 – a 3D modeler that tries to be uncomplicated. [Builder Project] Test prompt: As teams respond to AdaShape 0.4 – a 3D modeler that tries to be uncomplicated, developers watch."
-      }
-    },
-    {
       "rank": 3,
+      "category": "AI Research",
       "headline": "Update neural network weights in flash memory",
       "what_happened": "An arXiv paper discussed deploying neural networks on microcontrollers with in-place weight updates in NOR flash memory without erasing.",
-      "why_it_matters": "Watch for microcontroller architectures supporting direct on-device weight adjustments.",
-      "category": "AI Research",
+      "why_it_matters": "I'd start with what the team actually tested before trying the idea on a different problem.",
       "impact_score": 80,
-      "lab_prompt": "write a microcontroller firmware function that updates neural network weights directly in flash",
+      "lab_prompt": "Before trusting a study on Update neural network weights in flash memory, a builder checks",
       "accent": "violet",
       "status": "holding",
       "source_name": "arXiv",
       "source_url": "https://arxiv.org/abs/2612.48998v1",
       "published_at": "2026-12-30T17:59:30Z",
-      "age_hours": 22.6569,
+      "age_hours": 23.608,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Research Preprint",
@@ -238,25 +238,56 @@
         "caveat": "Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
       },
       "depth_notes": {
-        "curious": "Watch for microcontroller architectures supporting direct on-device weight adjustments.",
-        "power": "Watch for microcontroller architectures supporting direct on-device weight adjustments. Practical check: Preprint or lab benchmark result; check whether code and weights are publicly reproducible.",
-        "builder": "An arXiv paper discussed deploying neural networks on microcontrollers with in-place weight updates in NOR flash memory without erasing. [Research Preprint] Test prompt: write a microcontroller firmware function that updates neural network weights directly in flash."
+        "curious": "I'd start with what the team actually tested before trying the idea on a different problem.",
+        "power": "I'd start with what the team actually tested before trying the idea on a different problem. Practical check: Preprint or lab benchmark result; check whether code and weights are publicly reproducible.",
+        "builder": "An arXiv paper discussed deploying neural networks on microcontrollers with in-place weight updates in NOR flash memory without erasing. [Research Preprint] Test prompt: Before trusting a study on Update neural network weights in flash memory, a builder checks."
       }
     },
     {
       "rank": 4,
+      "category": "AI Industry",
+      "headline": "Copyright is bad, actually, and maybe not all the LLMs are by Matthew Garrett",
+      "what_happened": "Reported by Lobsters AI: FOSSY 2026: Copyright is bad, actually, and maybe not all the LLMs are by Matthew Garrett.",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "impact_score": 68,
+      "lab_prompt": "As teams respond to Copyright is bad, actually, and maybe not all the LLMs are by Matthew, developers watch",
+      "accent": "amber",
+      "status": "new",
+      "source_name": "Lobsters AI",
+      "source_url": "https://www.youtube.com/watch?v=ec9bL6xDotI",
+      "published_at": "2026-12-31T16:59:06Z",
+      "age_hours": 0.6147,
+      "is_buzz": true,
+      "buzz_meta": {
+        "confidence_badge": "Community Buzz",
+        "excitement_angle": "Why builders are talking: Copyright is bad, actually, and maybe not all the LLMs are by Matthew Garrett points toward faster ai industry workflows if real-world tests hold up.",
+        "reality_check": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+      },
+      "zero_hype": {
+        "evidence_tag": "Community Buzz",
+        "shipped": "Reported by Lobsters AI: FOSSY 2026: Copyright is bad, actually, and maybe not all the LLMs are by Matthew Garrett.",
+        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+      },
+      "depth_notes": {
+        "curious": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+        "power": "I'm watching for what changes for people paying for, building with, or relying on these tools. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
+        "builder": "Reported by Lobsters AI: FOSSY 2026: Copyright is bad, actually, and maybe not all the LLMs are by Matthew Garrett. [Community Buzz] Test prompt: As teams respond to Copyright is bad, actually, and maybe not all the LLMs are by Matthew, developers watch."
+      }
+    },
+    {
+      "rank": 5,
+      "category": "AI Industry",
       "headline": "Power rural data centers with massive electricity",
       "what_happened": "According to The Verge, Meta's new AI data center in rural Louisiana was expected to consume triple New Orleans' annual electricity.",
-      "why_it_matters": "Watch for local grid capacity limits affecting rural infrastructure rollout.",
-      "category": "AI Industry",
-      "impact_score": 75,
-      "lab_prompt": "simulate rural power grid constraints for large scale data center electricity demands by",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "impact_score": 66,
+      "lab_prompt": "As teams respond to Power rural data centers with massive electricity, developers watch",
       "accent": "amber",
       "status": "holding",
       "source_name": "The Verge",
       "source_url": "https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids",
       "published_at": "2026-12-31T12:00:00Z",
-      "age_hours": 4.6486,
+      "age_hours": 5.5997,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Community Buzz",
@@ -269,44 +300,13 @@
         "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
       },
       "depth_notes": {
-        "curious": "Watch for local grid capacity limits affecting rural infrastructure rollout.",
-        "power": "Watch for local grid capacity limits affecting rural infrastructure rollout. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
-        "builder": "According to The Verge, Meta's new AI data center in rural Louisiana was expected to consume triple New Orleans' annual electricity. [Community Buzz] Test prompt: simulate rural power grid constraints for large scale data center electricity demands by."
-      }
-    },
-    {
-      "rank": 5,
-      "headline": "Avoid installing LLM generated code in packages",
-      "what_happened": "A Lobsters discussion highlighted a GNU project mailing list message detailing a legal-only perspective against installing LLM code.",
-      "why_it_matters": "Watch for strict open source compliance policies regarding machine-generated contributions.",
-      "category": "AI Industry",
-      "impact_score": 66,
-      "lab_prompt": "analyze the legal implications of including machine generated code inside open source software",
-      "accent": "amber",
-      "status": "holding",
-      "source_name": "Lobsters AI",
-      "source_url": "https://www.gnu.org/philosophy/tentative-no-llm-code.html",
-      "published_at": "2026-12-31T07:19:44Z",
-      "age_hours": 9.3197,
-      "is_buzz": true,
-      "buzz_meta": {
-        "confidence_badge": "Community Buzz",
-        "excitement_angle": "Why builders are talking: Avoid installing LLM generated code in packages points toward faster ai industry workflows if real-world tests hold up.",
-        "reality_check": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
-      },
-      "zero_hype": {
-        "evidence_tag": "Community Buzz",
-        "shipped": "A Lobsters discussion highlighted a GNU project mailing list message detailing a legal-only perspective against installing LLM code.",
-        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
-      },
-      "depth_notes": {
-        "curious": "Watch for strict open source compliance policies regarding machine-generated contributions.",
-        "power": "Watch for strict open source compliance policies regarding machine-generated contributions. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
-        "builder": "A Lobsters discussion highlighted a GNU project mailing list message detailing a legal-only perspective against installing LLM code. [Community Buzz] Test prompt: analyze the legal implications of including machine generated code inside open source software."
+        "curious": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+        "power": "I'm watching for what changes for people paying for, building with, or relying on these tools. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
+        "builder": "According to The Verge, Meta's new AI data center in rural Louisiana was expected to consume triple New Orleans' annual electricity. [Community Buzz] Test prompt: As teams respond to Power rural data centers with massive electricity, developers watch."
       }
     }
   ],
   "meta": {
-    "source_hash": "096db8f6820df3c14d7cc77805f871176dbe0d990c33f0e9c002ec0ce4b4204c"
+    "source_hash": "7c478b4e7c9164f75927024f1d09ec4a2bb33d47be63579e3a1e4c38b9679097"
   }
 }
