@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-31T21:27:18Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Genealogy MCP to search and retrieve 1.4B historical records",
+          "what_happened": "This is a project I started building in early October before AI genealogy went absolutely viral.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Show HN",
+          "lab_prompt": "As teams respond to Genealogy MCP to search and retrieve 1.4B historical records, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 67,
+          "source_url": "https://news.ycombinator.com/item?id=51136144",
+          "published_at": "2026-12-31T17:48:04Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Google doubles paid api prices for gemini flash models",
+          "what_happened": "According to discussions on Hacker News, Google doubled the paid API prices for its Gemini 3.8 Flash and 3.6 Flash models starting January 1.",
+          "why_it_matters": "Keep an eye on pricing changes when budgeting for high-volume applications relying on flash-tier models.",
+          "source_name": "Hacker News",
+          "lab_prompt": "Calculate the updated cost impact of doubled api pricing for high volume model",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=51130664",
+          "published_at": "2026-12-31T09:58:59Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Meta data center requires massive utility power expansion",
+          "what_happened": "The Verge reported that Meta's rural Louisiana artificial intelligence data center was projected to consume triple the electricity used by the city of New Orleans.",
+          "why_it_matters": "Watch for local grid constraints and utility updates as infrastructure demands continue to scale up rapidly.",
+          "source_name": "The Verge",
+          "lab_prompt": "Estimate the electrical power consumption differences between standard data centers and rural",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 80,
+          "source_url": "https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids",
+          "published_at": "2026-12-31T12:00:00Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Discuss performance prompts on online discussion boards",
+          "what_happened": "A discussion regarding performance prompts appeared on Lobsters AI, pointing to ongoing community interest in optimizing prompt effectiveness.",
+          "why_it_matters": "Watch community threads for recurring techniques on how prompt phrasing affects model execution speed and accuracy.",
+          "source_name": "Lobsters AI",
+          "lab_prompt": "Write a performance prompt that optimizes execution speed for a standard language",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 60,
+          "source_url": "https://www.brendangregg.com/blog/2026-12-29/performance-prompts.html",
+          "published_at": "2026-12-31T18:47:31Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Review free software philosophy and local language models",
+          "what_happened": "A review covered free software philosophy, copyright, copyleft, and whether local language models help provide computer freedoms similar to traditional source code access.",
+          "why_it_matters": "Watch how open licensing discussions shape the development and distribution choices for local models.",
+          "source_name": "Lobsters AI",
+          "lab_prompt": "Analyze the copyright implications of running local open source language models for",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 65,
+          "source_url": "https://www.youtube.com/watch?v=ec9bL6xDotI",
+          "published_at": "2026-12-31T16:59:06Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-31T18:32:33Z",
       "stories": [
         {
@@ -23,6 +93,14 @@
           "why_it_matters": "Watch for how local energy grids adapt to heavy infrastructure demands from new hardware.",
           "source_name": "The Verge",
           "lab_prompt": "Estimate the electrical grid capacity needed to power a massive new data center in",
+          "media": {
+            "page": "https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids",
+            "slides": [
+              {
+                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/POWER-DATA.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
+              }
+            ]
+          },
           "category": "AI Industry",
           "accent": "amber",
           "impact_score": 80,
@@ -36,6 +114,14 @@
           "why_it_matters": "Watch for faster simulation training cycles without needing complex differentiable world models.",
           "source_name": "arXiv",
           "lab_prompt": "Explain how model-free off-policy reinforcement learning trains humanoid robot motion tracking without",
+          "media": {
+            "page": "https://arxiv.org/abs/2612.49114v1",
+            "slides": [
+              {
+                "url": "https://arxiv.org/html/2612.49114v1/figures/teaser/strip.png"
+              }
+            ]
+          },
           "category": "AI Research",
           "accent": "violet",
           "impact_score": 85,
@@ -49,6 +135,23 @@
           "why_it_matters": "Watch for smaller parameter counts achieving high performance through repeated weight application.",
           "source_name": "arXiv",
           "lab_prompt": "Compare how traditional transformer weather models differ from looped neural network architectures that",
+          "media": {
+            "page": "https://arxiv.org/abs/2612.49145v1",
+            "slides": [
+              {
+                "url": "https://arxiv.org/html/2612.49145v1/frontier.png"
+              },
+              {
+                "url": "https://arxiv.org/html/2612.49145v1/design.png"
+              },
+              {
+                "url": "https://arxiv.org/html/2612.49145v1/scorecard.png"
+              },
+              {
+                "url": "https://arxiv.org/html/2612.49145v1/heatwave.png"
+              }
+            ]
+          },
           "category": "AI Research",
           "accent": "violet",
           "impact_score": 78,
@@ -62,6 +165,23 @@
           "why_it_matters": "Watch for improved agent autonomy when tackling under-specified goals without pre-existing rubrics.",
           "source_name": "arXiv",
           "lab_prompt": "Describe how an artificial intelligence agent constructs a verification gap for open-ended tasks when",
+          "media": {
+            "page": "https://arxiv.org/abs/2612.49083v1",
+            "slides": [
+              {
+                "url": "https://arxiv.org/html/2612.49083v1/fig1_cleaner.png"
+              },
+              {
+                "url": "https://arxiv.org/html/2612.49083v1/figures/spearman_data.jpeg"
+              },
+              {
+                "url": "https://arxiv.org/html/2612.49083v1/figures/bandit.png"
+              },
+              {
+                "url": "https://arxiv.org/html/2612.49083v1/figures/teacher_consistency.png"
+              }
+            ]
+          },
           "category": "AI Agents",
           "accent": "cyan",
           "impact_score": 82,
@@ -10585,93 +10705,6 @@
           "impact_score": 70,
           "source_url": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/",
           "published_at": "2026-12-23T22:19:38Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-24T17:29:44Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: Stylus – agentic vector graphics editor",
-          "what_happened": "Show HN: Stylus – agentic vector graphics editor.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on show HN: Stylus – agentic vector graphics editor, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 66,
-          "source_url": "https://news.ycombinator.com/item?id=51039976",
-          "published_at": "2026-12-24T16:58:31Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Show HN: Offloop – AI Native Slack",
-          "what_happened": "Hi HN, I am Yifei and I am building a collaborative workspace where people and AI agents work together.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to show HN: Offloop – AI Native Slack, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=51035965",
-          "published_at": "2026-12-24T11:02:34Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Show HN: OpenNöe – A memory layer for all MCP agents and AI-native teams",
-          "what_happened": "As a developer, I had a difficult time changing AI tools while continuing my project's context and records.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on show HN: OpenNöe – A memory layer for all MCP agents and AI-native teams, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 66,
-          "source_url": "https://news.ycombinator.com/item?id=51036833",
-          "published_at": "2026-12-24T12:40:07Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Automate market research with an open-source agent",
-          "what_happened": "A developer shared EdgeForager, which is described as a free, open-source AI agent built specifically for conducting market research.",
-          "why_it_matters": "Watch how open-source research agents handle data gathering tasks in practice.",
-          "source_name": "Show HN",
-          "lab_prompt": "Configure an open-source market research agent to gather competitor data by",
-          "media": {
-            "page": "https://github.com/weijianzhg/edgeforager",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/weijianzhg/edgeforager/HEAD/docs/screenshots/prediction-example.jpg"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/weijianzhg/edgeforager/HEAD/docs/screenshots/findings.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/weijianzhg/edgeforager/HEAD/docs/screenshots/working-hours.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/weijianzhg/edgeforager/HEAD/docs/market-scan.jpg"
-              }
-            ]
-          },
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 65,
-          "source_url": "https://news.ycombinator.com/item?id=51038833",
-          "published_at": "2026-12-24T15:29:18Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Control Windows hands-free with a voice agent",
-          "what_happened": "A developer published Freefall for Windows, a hands-free voice and screen AI agent built in Rust and Tauri version 2.",
-          "why_it_matters": "Watch how desktop-level voice and screen integration changes hands-free operating system navigation.",
-          "source_name": "Show HN",
-          "lab_prompt": "Write a command for a desktop voice and screen agent to execute a workflow by",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 68,
-          "source_url": "https://news.ycombinator.com/item?id=51037499",
-          "published_at": "2026-12-24T13:39:20Z"
         }
       ]
     }

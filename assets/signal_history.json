@@ -1,5 +1,15 @@
 [
   {
+    "loop_number": 396,
+    "updated_at": "2026-12-31T21:27:18Z",
+    "category": "AI Models",
+    "headline": "Generating images without relying on pixel reconstruction",
+    "builder_note": "This approach skips fine pixel details during generation so the model processes fewer tokens per step. It is a neat way to rethink how image generators work.",
+    "source_label": "Hugging Face Papers",
+    "source_url": "https://huggingface.co/papers/2612.49053",
+    "engine": "gemini-2-pass-loop"
+  },
+  {
     "loop_number": 395,
     "updated_at": "2026-12-31T20:28:19Z",
     "category": "AI Models",
@@ -287,16 +297,6 @@
     "builder_note": "This tool swaps people in minute-long videos while keeping motion and lighting intact. It is neat to see how it handles longer clips without breaking.",
     "source_label": "Hugging Face Papers",
     "source_url": "https://huggingface.co/papers/2612.41409",
-    "engine": "gemini-2-pass-loop"
-  },
-  {
-    "loop_number": 366,
-    "updated_at": "2026-12-30T10:36:50Z",
-    "category": "AI Agents",
-    "headline": "A new test checks if web agents balance user needs with fair rules",
-    "builder_note": "This new benchmark tests web agents on live sites to see if they can follow rules that prevent them from harming others while helping you.",
-    "source_label": "Hugging Face Papers",
-    "source_url": "https://huggingface.co/papers/2612.39754",
     "engine": "gemini-2-pass-loop"
   }
 ]
