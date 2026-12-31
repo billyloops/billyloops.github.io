@@ -1,12 +1,47 @@
 {
-  "updated_at": "2026-12-31T01:49:12Z",
-  "last_checked_at": "2026-12-31T01:49:12Z",
-  "next_scan_at": "2026-12-31T02:00:00Z",
+  "updated_at": "2026-12-31T02:40:51Z",
+  "last_checked_at": "2026-12-31T02:40:51Z",
+  "next_scan_at": "2026-12-31T03:00:00Z",
   "distinct_domains": 1,
-  "edition_theme": "Explore new community developer tools designed to track AI agents, estimate token costs, and test security.",
+  "edition_theme": "today's scan covers new local runtimes, agent traffic tools, repo cost estimators, and app frameworks",
   "stories": [
     {
       "rank": 1,
+      "category": "AI Industry",
+      "headline": "Code with Dory 2 (looped) on Mac 92 tps",
+      "what_happened": "brew install maralski/tap/dory2-metal dory pull dory launch [opencode|pi|claude|codex|goose|qwen|aider|claw|mini-swe-agent].",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "impact_score": 70,
+      "lab_prompt": "As teams respond to Code with Dory 2 (looped) on Mac 92 tps, developers watch",
+      "accent": "amber",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51127603",
+      "published_at": "2026-12-31T02:06:38Z",
+      "age_hours": 0.5702,
+      "zero_hype": {
+        "evidence_tag": "Builder Project",
+        "shipped": "brew install maralski/tap/dory2-metal dory pull dory launch [opencode|pi|claude|codex|goose|qwen|aider|claw|mini-swe-agent].",
+        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+      },
+      "depth_notes": {
+        "curious": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+        "power": "I'm watching for what changes for people paying for, building with, or relying on these tools. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
+        "builder": "brew install maralski/tap/dory2-metal dory pull dory launch [opencode|pi|claude|codex|goose|qwen|aider|claw|mini-swe-agent]. [Builder Project] Test prompt: As teams respond to Code with Dory 2 (looped) on Mac 92 tps, developers watch."
+      },
+      "media": {
+        "page": "https://github.com/maralski/dory2-metal",
+        "slides": [
+          {
+            "url": "https://raw.githubusercontent.com/maralski/dory2-metal/HEAD/docs/mesa-sprint.webp"
+          }
+        ]
+      },
+      "cover_image": "assets/pulse-thumbs/6de9acfe127d-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 2,
       "headline": "Track visiting AI agents and spot where they get stuck",
       "what_happened": "Developers introduced Whodis to identify AI agent visitors, classify agent types, and pinpoint site navigation bottlenecks.",
       "why_it_matters": "Watch for how effectively developers can diagnose and patch friction points that block automated site visitors.",
@@ -18,7 +53,7 @@
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51124342",
       "published_at": "2026-12-30T21:02:44Z",
-      "age_hours": 4.7744,
+      "age_hours": 5.6352,
       "zero_hype": {
         "evidence_tag": "Builder Project",
         "shipped": "Developers introduced Whodis to identify AI agent visitors, classify agent types, and pinpoint site navigation bottlenecks.",
@@ -33,33 +68,6 @@
       "cover_kind": "editorial"
     },
     {
-      "rank": 2,
-      "headline": "Simulate a fake company network for AI security testing",
-      "what_happened": "A developer shared a project featuring a simulated corporate network specifically built for AI agents to break into.",
-      "why_it_matters": "Watch for how security teams test autonomous agent capabilities against isolated enterprise network environments.",
-      "category": "AI Tools",
-      "impact_score": 70,
-      "lab_prompt": "test the security boundaries of a simulated corporate network by instructing the autonomous agent to infiltrate",
-      "accent": "emerald",
-      "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51121110",
-      "published_at": "2026-12-30T17:01:26Z",
-      "age_hours": 8.7961,
-      "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "A developer shared a project featuring a simulated corporate network specifically built for AI agents to break into.",
-        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
-      },
-      "depth_notes": {
-        "curious": "Watch for how security teams test autonomous agent capabilities against isolated enterprise network environments.",
-        "power": "Watch for how security teams test autonomous agent capabilities against isolated enterprise network environments. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "A developer shared a project featuring a simulated corporate network specifically built for AI agents to break into. [Builder Project] Test prompt: test the security boundaries of a simulated corporate network by instructing the autonomous agent to infiltrate."
-      },
-      "cover_image": "assets/pulse-thumbs/bb03f39e8c9c-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
       "rank": 3,
       "headline": "Estimate total AI token bills for public GitHub repositories",
       "what_happened": "A creator published a tool designed to calculate the approximate AI token expenditure required to build public repos.",
@@ -68,11 +76,11 @@
       "impact_score": 68,
       "lab_prompt": "calculate the estimated token consumption and associated API costs required to generate the codebase for",
       "accent": "emerald",
-      "status": "new",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51125497",
       "published_at": "2026-12-30T22:29:52Z",
-      "age_hours": 3.3222,
+      "age_hours": 4.183,
       "zero_hype": {
         "evidence_tag": "Builder Project",
         "shipped": "A creator published a tool designed to calculate the approximate AI token expenditure required to build public repos.",
@@ -88,54 +96,54 @@
     },
     {
       "rank": 4,
-      "headline": "Browse playable AI mini-games in a vertical swipeable feed",
-      "what_happened": "A creator released FlickToy, providing a TikTok-style swipeable video feed interface for playing interactive AI mini-games.",
-      "why_it_matters": "Watch for new approaches to distributing and discovering lightweight generative applications through short-form social feeds.",
+      "headline": "Browse swipeable AI mini games in a feed",
+      "what_happened": "a developer showcased flicktoy, a tiktok style swipeable feed for playable AI generated mini games. the project presents interactive games in a short-form video interface.",
+      "why_it_matters": "watch for new feed-based distribution formats for interactive AI applications.",
       "category": "AI Tools",
       "impact_score": 65,
-      "lab_prompt": "generate a swipeable mobile feed interface that loads and renders interactive playable mini-games created by",
+      "lab_prompt": "to build a swipeable feed of playable AI mini games resembling tiktok,",
       "accent": "emerald",
-      "status": "new",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51124856",
       "published_at": "2026-12-30T21:44:04Z",
-      "age_hours": 4.0855,
+      "age_hours": 4.9463,
       "zero_hype": {
         "evidence_tag": "Builder Project",
-        "shipped": "A creator released FlickToy, providing a TikTok-style swipeable video feed interface for playing interactive AI mini-games.",
+        "shipped": "a developer showcased flicktoy, a tiktok style swipeable feed for playable AI generated mini games. the project presents interactive games in a short-form video interface.",
         "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "depth_notes": {
-        "curious": "Watch for new approaches to distributing and discovering lightweight generative applications through short-form social feeds.",
-        "power": "Watch for new approaches to distributing and discovering lightweight generative applications through short-form social feeds. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "A creator released FlickToy, providing a TikTok-style swipeable video feed interface for playing interactive AI mini-games. [Builder Project] Test prompt: generate a swipeable mobile feed interface that loads and renders interactive playable mini-games created by."
+        "curious": "watch for new feed-based distribution formats for interactive AI applications.",
+        "power": "watch for new feed-based distribution formats for interactive AI applications. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "a developer showcased flicktoy, a tiktok style swipeable feed for playable AI generated mini games. the project presents interactive games in a short-form video interface. [Builder Project] Test prompt: to build a swipeable feed of playable AI mini games resembling tiktok,."
       },
       "cover_image": "assets/pulse-thumbs/98bc03023914-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 5,
-      "headline": "Build software applications using the Tenshi AI framework",
-      "what_happened": "A developer launched Tenshi as a new framework tailored for building AI-powered software-as-a-service applications.",
-      "why_it_matters": "Watch for adoption patterns among indie developers building production software applications on specialized AI frameworks.",
+      "headline": "Build AI software as a service with tenshi",
+      "what_happened": "a maker shared tenshi, described as an AI software as a service framework. the project aims to simplify building applications around language models.",
+      "why_it_matters": "watch if specialized frameworks speed up the deployment of AI-powered web services.",
       "category": "AI Tools",
-      "impact_score": 62,
-      "lab_prompt": "initialize a new software project using the Tenshi AI framework configuration file to set up",
+      "impact_score": 64,
+      "lab_prompt": "to build a software as a service application using the tenshi framework,",
       "accent": "emerald",
-      "status": "new",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51122841",
       "published_at": "2026-12-30T19:14:53Z",
-      "age_hours": 6.5719,
+      "age_hours": 7.4327,
       "zero_hype": {
         "evidence_tag": "Builder Project",
-        "shipped": "A developer launched Tenshi as a new framework tailored for building AI-powered software-as-a-service applications.",
+        "shipped": "a maker shared tenshi, described as an AI software as a service framework. the project aims to simplify building applications around language models.",
         "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "depth_notes": {
-        "curious": "Watch for adoption patterns among indie developers building production software applications on specialized AI frameworks.",
-        "power": "Watch for adoption patterns among indie developers building production software applications on specialized AI frameworks. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "A developer launched Tenshi as a new framework tailored for building AI-powered software-as-a-service applications. [Builder Project] Test prompt: initialize a new software project using the Tenshi AI framework configuration file to set up."
+        "curious": "watch if specialized frameworks speed up the deployment of AI-powered web services.",
+        "power": "watch if specialized frameworks speed up the deployment of AI-powered web services. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "a maker shared tenshi, described as an AI software as a service framework. the project aims to simplify building applications around language models. [Builder Project] Test prompt: to build a software as a service application using the tenshi framework,."
       },
       "cover_image": "assets/pulse-thumbs/b6f7c81721be-ai.webp",
       "cover_kind": "editorial"
@@ -155,7 +163,7 @@
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51122864",
       "published_at": "2026-12-30T19:16:35Z",
-      "age_hours": 6.5436,
+      "age_hours": 7.4044,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Builder Project",
@@ -175,68 +183,37 @@
     },
     {
       "rank": 2,
-      "headline": "Track visiting AI agents and spot where they get stuck",
-      "what_happened": "Developers introduced Whodis to identify AI agent visitors, classify agent types, and pinpoint site navigation bottlenecks.",
-      "why_it_matters": "Watch for how effectively developers can diagnose and patch friction points that block automated site visitors.",
-      "category": "AI Tools",
+      "category": "AI Agents",
+      "headline": "Whodis – SEE WHICH AGENTS VISIT YOUR SITE AND WHERE THEY GET STUCK",
+      "what_happened": "Agents are getting stuck on your site right now.",
+      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
       "impact_score": 81,
-      "lab_prompt": "analyze the following web traffic logs to separate human users from automated AI agents by looking at",
-      "accent": "emerald",
+      "lab_prompt": "When an AI agent works on Whodis – SEE WHICH AGENTS VISIT YOUR SITE AND WHERE THEY GET STUCK, it still needs",
+      "accent": "cyan",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51124342",
       "published_at": "2026-12-30T21:02:44Z",
-      "age_hours": 4.7744,
+      "age_hours": 5.6352,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Builder Project",
-        "excitement_angle": "Why builders are talking: Track visiting AI agents and spot where they get stuck points toward faster ai tools workflows if real-world tests hold up.",
-        "reality_check": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+        "excitement_angle": "Why builders are talking: Whodis – SEE WHICH AGENTS VISIT YOUR SITE AND WHERE THEY GET STUCK points toward faster ai agents workflows if real-world tests hold up.",
+        "reality_check": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
       },
       "zero_hype": {
         "evidence_tag": "Builder Project",
-        "shipped": "Developers introduced Whodis to identify AI agent visitors, classify agent types, and pinpoint site navigation bottlenecks.",
-        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+        "shipped": "Agents are getting stuck on your site right now.",
+        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
       },
       "depth_notes": {
-        "curious": "Watch for how effectively developers can diagnose and patch friction points that block automated site visitors.",
-        "power": "Watch for how effectively developers can diagnose and patch friction points that block automated site visitors. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "Developers introduced Whodis to identify AI agent visitors, classify agent types, and pinpoint site navigation bottlenecks. [Builder Project] Test prompt: analyze the following web traffic logs to separate human users from automated AI agents by looking at."
+        "curious": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+        "power": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
+        "builder": "Agents are getting stuck on your site right now. [Builder Project] Test prompt: When an AI agent works on Whodis – SEE WHICH AGENTS VISIT YOUR SITE AND WHERE THEY GET STUCK, it still needs."
       }
     },
     {
       "rank": 3,
-      "category": "AI Industry",
-      "headline": "The NSA just dropped more info on cryptography breakthroughs and urging everyone…",
-      "what_happened": "Reported by Lobsters AI: The NSA just dropped more info on cryptography breakthroughs and urging everyone to migrate to PQC.",
-      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 66,
-      "lab_prompt": "As teams respond to the NSA just dropped more info on cryptography breakthroughs and, developers watch",
-      "accent": "amber",
-      "status": "holding",
-      "source_name": "Lobsters AI",
-      "source_url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/",
-      "published_at": "2026-12-30T22:46:17Z",
-      "age_hours": 3.0486,
-      "is_buzz": true,
-      "buzz_meta": {
-        "confidence_badge": "Community Buzz",
-        "excitement_angle": "Why builders are talking: The NSA just dropped more info on cryptography breakthroughs and urging everyone… points toward faster ai industry workflows if real-world tests hold up.",
-        "reality_check": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
-      },
-      "zero_hype": {
-        "evidence_tag": "Community Buzz",
-        "shipped": "Reported by Lobsters AI: The NSA just dropped more info on cryptography breakthroughs and urging everyone to migrate to PQC.",
-        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
-      },
-      "depth_notes": {
-        "curious": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-        "power": "I'm watching for what changes for people paying for, building with, or relying on these tools. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
-        "builder": "Reported by Lobsters AI: The NSA just dropped more info on cryptography breakthroughs and urging everyone to migrate to PQC. [Community Buzz] Test prompt: As teams respond to the NSA just dropped more info on cryptography breakthroughs and, developers watch."
-      }
-    },
-    {
-      "rank": 4,
       "category": "AI Tools",
       "headline": "Anthropic's hidden tracking tool in Claude",
       "what_happened": "Reported by Lobsters AI: Anthropic's hidden tracking tool in Claude.",
@@ -248,7 +225,7 @@
       "source_name": "Lobsters AI",
       "source_url": "https://www.axios.com/2026/12/29/anthropic-backlash-claude-secret-tracking-tool",
       "published_at": "2026-12-30T08:09:29Z",
-      "age_hours": 17.6619,
+      "age_hours": 18.5227,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Community Buzz",
@@ -267,38 +244,69 @@
       }
     },
     {
-      "rank": 5,
-      "headline": "Simulate a fake company network for AI security testing",
-      "what_happened": "A developer shared a project featuring a simulated corporate network specifically built for AI agents to break into.",
-      "why_it_matters": "Watch for how security teams test autonomous agent capabilities against isolated enterprise network environments.",
-      "category": "AI Tools",
+      "rank": 4,
+      "category": "AI Industry",
+      "headline": "Code with Dory 2 (looped) on Mac 92 tps",
+      "what_happened": "brew install maralski/tap/dory2-metal dory pull dory launch [opencode|pi|claude|codex|goose|qwen|aider|claw|mini-swe-agent].",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
       "impact_score": 79,
-      "lab_prompt": "test the security boundaries of a simulated corporate network by instructing the autonomous agent to infiltrate",
-      "accent": "emerald",
+      "lab_prompt": "As teams respond to Code with Dory 2 (looped) on Mac 92 tps, developers watch",
+      "accent": "amber",
       "status": "new",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51121110",
-      "published_at": "2026-12-30T17:01:26Z",
-      "age_hours": 8.7961,
+      "source_url": "https://news.ycombinator.com/item?id=51127603",
+      "published_at": "2026-12-31T02:06:38Z",
+      "age_hours": 0.5702,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Builder Project",
-        "excitement_angle": "Why builders are talking: Simulate a fake company network for AI security testing points toward faster ai tools workflows if real-world tests hold up.",
-        "reality_check": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+        "excitement_angle": "Why builders are talking: Code with Dory 2 (looped) on Mac 92 tps points toward faster ai industry workflows if real-world tests hold up.",
+        "reality_check": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
       },
       "zero_hype": {
         "evidence_tag": "Builder Project",
-        "shipped": "A developer shared a project featuring a simulated corporate network specifically built for AI agents to break into.",
-        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+        "shipped": "brew install maralski/tap/dory2-metal dory pull dory launch [opencode|pi|claude|codex|goose|qwen|aider|claw|mini-swe-agent].",
+        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
       },
       "depth_notes": {
-        "curious": "Watch for how security teams test autonomous agent capabilities against isolated enterprise network environments.",
-        "power": "Watch for how security teams test autonomous agent capabilities against isolated enterprise network environments. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "A developer shared a project featuring a simulated corporate network specifically built for AI agents to break into. [Builder Project] Test prompt: test the security boundaries of a simulated corporate network by instructing the autonomous agent to infiltrate."
+        "curious": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+        "power": "I'm watching for what changes for people paying for, building with, or relying on these tools. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
+        "builder": "brew install maralski/tap/dory2-metal dory pull dory launch [opencode|pi|claude|codex|goose|qwen|aider|claw|mini-swe-agent]. [Builder Project] Test prompt: As teams respond to Code with Dory 2 (looped) on Mac 92 tps, developers watch."
+      }
+    },
+    {
+      "rank": 5,
+      "category": "AI Agents",
+      "headline": "A fake company network for your AI agent to break into",
+      "what_happened": "Reported by Show HN: A fake company network for your AI agent to break into.",
+      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+      "impact_score": 79,
+      "lab_prompt": "When an AI agent works on a fake company network for your AI agent to break into, it still needs",
+      "accent": "cyan",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51121110",
+      "published_at": "2026-12-30T17:01:26Z",
+      "age_hours": 9.6569,
+      "is_buzz": true,
+      "buzz_meta": {
+        "confidence_badge": "Builder Project",
+        "excitement_angle": "Why builders are talking: A fake company network for your AI agent to break into points toward faster ai agents workflows if real-world tests hold up.",
+        "reality_check": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
+      },
+      "zero_hype": {
+        "evidence_tag": "Builder Project",
+        "shipped": "Reported by Show HN: A fake company network for your AI agent to break into.",
+        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
+      },
+      "depth_notes": {
+        "curious": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+        "power": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
+        "builder": "Reported by Show HN: A fake company network for your AI agent to break into. [Builder Project] Test prompt: When an AI agent works on a fake company network for your AI agent to break into, it still needs."
       }
     }
   ],
   "meta": {
-    "source_hash": "a143bdd86b66c5ed47a1ea8bcea2ec81afb56628ca51b589dd781fd94335c627"
+    "source_hash": "1d5fd7389495bf388c9cea03c74a8ea2e8938d13b1639c4c01ccbe8bd6e474c8"
   }
 }
