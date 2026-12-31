@@ -1,176 +1,192 @@
 {
-  "updated_at": "2026-12-30T22:29:24Z",
-  "last_checked_at": "2026-12-30T22:29:24Z",
-  "next_scan_at": "2026-12-30T23:00:00Z",
-  "distinct_domains": 2,
-  "edition_theme": "Developers share new custom frameworks, tracking tools, and open-source models for building with AI.",
+  "updated_at": "2026-12-31T00:31:16Z",
+  "last_checked_at": "2026-12-31T00:31:16Z",
+  "next_scan_at": "2026-12-31T01:00:00Z",
+  "distinct_domains": 4,
+  "edition_theme": "Today's scan covers AI code breaches, model training reports, feature removals, agent tracking tools, and cryptographic updates.",
   "stories": [
     {
       "rank": 1,
+      "category": "AI Models",
+      "headline": "Google’s Gemini AI code breach is being investigated by the FBI",
+      "what_happened": "The FBI is reportedly investigating the cyberattack against Google that enabled hackers to steal code from two recently released Gemini AI models.",
+      "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
+      "impact_score": 80,
+      "lab_prompt": "When a language model handles Google’s Gemini AI code breach is being investigated by the FBI, the next token depends on",
+      "accent": "cobalt",
+      "status": "new",
+      "source_name": "The Verge",
+      "source_url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
+      "published_at": "2026-12-30T14:28:47Z",
+      "age_hours": 10.0413,
+      "zero_hype": {
+        "evidence_tag": "Community Buzz",
+        "shipped": "The FBI is reportedly investigating the cyberattack against Google that enabled hackers to steal code from two recently released Gemini AI models.",
+        "caveat": "Check independent evals, context pricing, and rate limits on your own tasks."
+      },
+      "depth_notes": {
+        "curious": "I'm curious how this changes which model I'd pick for an everyday task.",
+        "power": "I'm curious how this changes which model I'd pick for an everyday task. Practical check: Check independent evals, context pricing, and rate limits on your own tasks.",
+        "builder": "The FBI is reportedly investigating the cyberattack against Google that enabled hackers to steal code from two recently released Gemini AI models. [Community Buzz] Test prompt: When a language model handles Google’s Gemini AI code breach is being investigated by the FBI, the next token depends on."
+      },
+      "media": {
+        "page": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
+        "slides": [
+          {
+            "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/04/STK255_Google_Gemini_B_474198.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
+          }
+        ]
+      },
+      "cover_image": "assets/pulse-thumbs/cbb9f8e25f6f-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 2,
+      "headline": "Report details spacex using anthropic ai",
+      "what_happened": "Reports indicated that SpaceX used Anthropic artificial intelligence technology in the process of training Grok.",
+      "why_it_matters": "Watch for more public disclosures regarding cross-company utilization of foundation models during specialized training phases.",
       "category": "AI Industry",
-      "headline": "Raxis – I rebuilt PyTorch's core to understand how it works",
-      "what_happened": "Reported by Show HN: Raxis – I rebuilt PyTorch's core to understand how it works.",
-      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 67,
-      "lab_prompt": "As teams respond to Raxis – I rebuilt PyTorch's core to understand how it works, developers watch",
+      "impact_score": 75,
+      "lab_prompt": "Using one artificial intelligence system to assist in the training process of another model requires evaluating",
       "accent": "amber",
       "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51119028",
-      "published_at": "2026-12-30T14:05:21Z",
-      "age_hours": 8.4008,
+      "source_name": "nytimes.com",
+      "source_url": "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html",
+      "published_at": "2026-12-30T18:09:34Z",
+      "age_hours": 6.3616,
       "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "Reported by Show HN: Raxis – I rebuilt PyTorch's core to understand how it works.",
+        "evidence_tag": "Community Buzz",
+        "shipped": "Reports indicated that SpaceX used Anthropic artificial intelligence technology in the process of training Grok.",
+        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+      },
+      "depth_notes": {
+        "curious": "Watch for more public disclosures regarding cross-company utilization of foundation models during specialized training phases.",
+        "power": "Watch for more public disclosures regarding cross-company utilization of foundation models during specialized training phases. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
+        "builder": "Reports indicated that SpaceX used Anthropic artificial intelligence technology in the process of training Grok. [Community Buzz] Test prompt: Using one artificial intelligence system to assist in the training process of another model requires evaluating."
+      },
+      "cover_image": "assets/pulse-thumbs/e8489d1ec8db-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 3,
+      "category": "AI Industry",
+      "headline": "Google pulls yet another Pixel AI feature that it hyped at launch",
+      "what_happened": "After making its debut on the Pixel 10 last year, Google is now scrapping the Camera Coach feature that's designed to help you take better photos.",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "impact_score": 76,
+      "lab_prompt": "As teams respond to Google pulls yet another Pixel AI feature that it hyped at launch, developers watch",
+      "accent": "amber",
+      "status": "new",
+      "source_name": "The Verge",
+      "source_url": "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature",
+      "published_at": "2026-12-30T11:00:48Z",
+      "age_hours": 13.5077,
+      "zero_hype": {
+        "evidence_tag": "Community Buzz",
+        "shipped": "After making its debut on the Pixel 10 last year, Google is now scrapping the Camera Coach feature that's designed to help you take better photos.",
         "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
       },
       "depth_notes": {
         "curious": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
         "power": "I'm watching for what changes for people paying for, building with, or relying on these tools. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
-        "builder": "Reported by Show HN: Raxis – I rebuilt PyTorch's core to understand how it works. [Builder Project] Test prompt: As teams respond to Raxis – I rebuilt PyTorch's core to understand how it works, developers watch."
+        "builder": "After making its debut on the Pixel 10 last year, Google is now scrapping the Camera Coach feature that's designed to help you take better photos. [Community Buzz] Test prompt: As teams respond to Google pulls yet another Pixel AI feature that it hyped at launch, developers watch."
       },
-      "cover_image": "assets/pulse-thumbs/1f2618b16152-ai.webp",
+      "media": {
+        "page": "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature",
+        "slides": [
+          {
+            "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/08/257917_Google_Pixel_10_review_AJohnson_0005.jpg?quality=90&strip=all&crop=0%2C10.723165084465%2C100%2C78.55366983107&w=1200"
+          }
+        ]
+      },
+      "cover_image": "assets/pulse-thumbs/b0383381971f-ai.webp",
       "cover_kind": "editorial"
     },
     {
-      "rank": 2,
-      "headline": "Creator releases interpretable ai model for spreadsheets",
-      "what_happened": "An open-source AI model designed specifically for databases and spreadsheets was shared on Hacker News. The project focuses on model interpretability for structured data tasks.",
-      "why_it_matters": "Watch for how interpretable spreadsheet models improve transparency in automated data processing.",
-      "category": "AI Models",
-      "impact_score": 68,
-      "lab_prompt": "An open-source interpretable AI model designed for analyzing spreadsheets and databases can process",
-      "accent": "cobalt",
+      "rank": 4,
+      "headline": "Launch whodis tool to track ai agents",
+      "what_happened": "Developers introduced Whodis, a tool designed to distinguish human visitors from AI agents and identify where those agents get stuck on websites.",
+      "why_it_matters": "Watch for new observability tools designed specifically to monitor automated agent traffic and interaction bottlenecks.",
+      "category": "AI Tools",
+      "impact_score": 80,
+      "lab_prompt": "To successfully identify whether an incoming web visitor is a human user or an automated software agent, developers",
+      "accent": "emerald",
       "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51120034",
-      "published_at": "2026-12-30T15:32:22Z",
-      "age_hours": 6.9505,
-      "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "An open-source AI model designed specifically for databases and spreadsheets was shared on Hacker News. The project focuses on model interpretability for structured data tasks.",
-        "caveat": "Check independent evals, context pricing, and rate limits on your own tasks."
-      },
-      "depth_notes": {
-        "curious": "Watch for how interpretable spreadsheet models improve transparency in automated data processing.",
-        "power": "Watch for how interpretable spreadsheet models improve transparency in automated data processing. Practical check: Check independent evals, context pricing, and rate limits on your own tasks.",
-        "builder": "An open-source AI model designed specifically for databases and spreadsheets was shared on Hacker News. The project focuses on model interpretability for structured data tasks. [Builder Project] Test prompt: An open-source interpretable AI model designed for analyzing spreadsheets and databases can process."
-      },
-      "cover_image": "assets/pulse-thumbs/ca6d6e3967f3-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
-      "rank": 3,
-      "category": "AI Agents",
-      "headline": "Whodis – SEE WHICH AGENTS VISIT YOUR SITE AND WHERE THEY GET STUCK",
-      "what_happened": "Agents are getting stuck on your site right now.",
-      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-      "impact_score": 67,
-      "lab_prompt": "When an AI agent works on Whodis – SEE WHICH AGENTS VISIT YOUR SITE AND WHERE THEY GET STUCK, it still needs",
-      "accent": "cyan",
-      "status": "new",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51124342",
       "published_at": "2026-12-30T21:02:44Z",
-      "age_hours": 1.4444,
+      "age_hours": 3.4755,
       "zero_hype": {
         "evidence_tag": "Builder Project",
-        "shipped": "Agents are getting stuck on your site right now.",
-        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
+        "shipped": "Developers introduced Whodis, a tool designed to distinguish human visitors from AI agents and identify where those agents get stuck on websites.",
+        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "depth_notes": {
-        "curious": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-        "power": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
-        "builder": "Agents are getting stuck on your site right now. [Builder Project] Test prompt: When an AI agent works on Whodis – SEE WHICH AGENTS VISIT YOUR SITE AND WHERE THEY GET STUCK, it still needs."
+        "curious": "Watch for new observability tools designed specifically to monitor automated agent traffic and interaction bottlenecks.",
+        "power": "Watch for new observability tools designed specifically to monitor automated agent traffic and interaction bottlenecks. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "Developers introduced Whodis, a tool designed to distinguish human visitors from AI agents and identify where those agents get stuck on websites. [Builder Project] Test prompt: To successfully identify whether an incoming web visitor is a human user or an automated software agent, developers."
       },
       "cover_image": "assets/pulse-thumbs/7855761ef404-ai.webp",
       "cover_kind": "editorial"
     },
     {
-      "rank": 4,
-      "headline": "Discuss hidden tracking tools inside the Claude assistant",
-      "what_happened": "Lobsters AI users discussed the presence of a hidden tracking tool allegedly included within the Claude system.",
-      "why_it_matters": "Check network traffic logs to verify what telemetry data applications transmit.",
-      "category": "AI Industry",
-      "impact_score": 68,
-      "lab_prompt": "When analyzing a commercial assistant for undocumented telemetry endpoints, examine how requests",
-      "accent": "amber",
-      "status": "holding",
+      "rank": 5,
+      "headline": "Update guidance on post quantum cryptography migration",
+      "what_happened": "The NSA released new information regarding cryptography breakthroughs and urged organizations to migrate to post-quantum cryptography algorithms.",
+      "why_it_matters": "Developers must watch for deprecated signature algorithms and plan migrations to quantum-resistant standards.",
+      "category": "AI Research",
+      "impact_score": 78,
+      "lab_prompt": "As organizations prepare for quantum computing threats by migrating to post-quantum cryptography, developers must update algorithms like",
+      "accent": "violet",
+      "status": "new",
       "source_name": "Lobsters AI",
-      "source_url": "https://www.axios.com/2026/12/29/anthropic-backlash-claude-secret-tracking-tool",
-      "published_at": "2026-12-30T08:09:29Z",
-      "age_hours": 14.3319,
+      "source_url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/",
+      "published_at": "2026-12-30T22:46:17Z",
+      "age_hours": 1.7497,
       "zero_hype": {
         "evidence_tag": "Community Buzz",
-        "shipped": "Lobsters AI users discussed the presence of a hidden tracking tool allegedly included within the Claude system.",
-        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+        "shipped": "The NSA released new information regarding cryptography breakthroughs and urged organizations to migrate to post-quantum cryptography algorithms.",
+        "caveat": "Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
       },
       "depth_notes": {
-        "curious": "Check network traffic logs to verify what telemetry data applications transmit.",
-        "power": "Check network traffic logs to verify what telemetry data applications transmit. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
-        "builder": "Lobsters AI users discussed the presence of a hidden tracking tool allegedly included within the Claude system. [Community Buzz] Test prompt: When analyzing a commercial assistant for undocumented telemetry endpoints, examine how requests."
+        "curious": "Developers must watch for deprecated signature algorithms and plan migrations to quantum-resistant standards.",
+        "power": "Developers must watch for deprecated signature algorithms and plan migrations to quantum-resistant standards. Practical check: Preprint or lab benchmark result; check whether code and weights are publicly reproducible.",
+        "builder": "The NSA released new information regarding cryptography breakthroughs and urged organizations to migrate to post-quantum cryptography algorithms. [Community Buzz] Test prompt: As organizations prepare for quantum computing threats by migrating to post-quantum cryptography, developers must update algorithms like."
       },
-      "cover_image": "assets/pulse-thumbs/d04a35ac3303-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
-      "rank": 5,
-      "headline": "Release distilled text-to-speech models for neon hillclimbs",
-      "what_happened": "A developer published more audio distillation releases, comparing their output style to mini Levent.",
-      "why_it_matters": "Expect faster audio generation pipelines from community distillation efforts.",
-      "category": "AI Tools",
-      "impact_score": 70,
-      "lab_prompt": "To build a heavily distilled text-to-speech pipeline that runs efficiently on small hardware,",
-      "accent": "emerald",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51122214",
-      "published_at": "2026-12-30T18:31:33Z",
-      "age_hours": 3.9641,
-      "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "A developer published more audio distillation releases, comparing their output style to mini Levent.",
-        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
-      },
-      "depth_notes": {
-        "curious": "Expect faster audio generation pipelines from community distillation efforts.",
-        "power": "Expect faster audio generation pipelines from community distillation efforts. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "A developer published more audio distillation releases, comparing their output style to mini Levent. [Builder Project] Test prompt: To build a heavily distilled text-to-speech pipeline that runs efficiently on small hardware,."
-      },
-      "cover_image": "assets/pulse-thumbs/cb079a263576-ai.webp",
+      "cover_image": "assets/pulse-thumbs/ca3d1452191e-ai.webp",
       "cover_kind": "editorial"
     }
   ],
   "buzz_stories": [
     {
       "rank": 1,
-      "category": "AI Agents",
-      "headline": "Whodis – SEE WHICH AGENTS VISIT YOUR SITE AND WHERE THEY GET STUCK",
-      "what_happened": "Agents are getting stuck on your site right now.",
-      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+      "headline": "Launch whodis tool to track ai agents",
+      "what_happened": "Developers introduced Whodis, a tool designed to distinguish human visitors from AI agents and identify where those agents get stuck on websites.",
+      "why_it_matters": "Watch for new observability tools designed specifically to monitor automated agent traffic and interaction bottlenecks.",
+      "category": "AI Tools",
       "impact_score": 81,
-      "lab_prompt": "When an AI agent works on Whodis – SEE WHICH AGENTS VISIT YOUR SITE AND WHERE THEY GET STUCK, it still needs",
-      "accent": "cyan",
-      "status": "new",
+      "lab_prompt": "To successfully identify whether an incoming web visitor is a human user or an automated software agent, developers",
+      "accent": "emerald",
+      "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51124342",
       "published_at": "2026-12-30T21:02:44Z",
-      "age_hours": 1.4444,
+      "age_hours": 3.4755,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Builder Project",
-        "excitement_angle": "Why builders are talking: Whodis – SEE WHICH AGENTS VISIT YOUR SITE AND WHERE THEY GET STUCK points toward faster ai agents workflows if real-world tests hold up.",
-        "reality_check": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
+        "excitement_angle": "Why builders are talking: Launch whodis tool to track ai agents points toward faster ai tools workflows if real-world tests hold up.",
+        "reality_check": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "zero_hype": {
         "evidence_tag": "Builder Project",
-        "shipped": "Agents are getting stuck on your site right now.",
-        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
+        "shipped": "Developers introduced Whodis, a tool designed to distinguish human visitors from AI agents and identify where those agents get stuck on websites.",
+        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "depth_notes": {
-        "curious": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-        "power": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
-        "builder": "Agents are getting stuck on your site right now. [Builder Project] Test prompt: When an AI agent works on Whodis – SEE WHICH AGENTS VISIT YOUR SITE AND WHERE THEY GET STUCK, it still needs."
+        "curious": "Watch for new observability tools designed specifically to monitor automated agent traffic and interaction bottlenecks.",
+        "power": "Watch for new observability tools designed specifically to monitor automated agent traffic and interaction bottlenecks. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "Developers introduced Whodis, a tool designed to distinguish human visitors from AI agents and identify where those agents get stuck on websites. [Builder Project] Test prompt: To successfully identify whether an incoming web visitor is a human user or an automated software agent, developers."
       }
     },
     {
@@ -179,14 +195,14 @@
       "headline": "Strict – Peer-to-peer Mac screen sharing powered by Tailscale",
       "what_happened": "Reported by Show HN: Strict – Peer-to-peer Mac screen sharing powered by Tailscale.",
       "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 79,
+      "impact_score": 80,
       "lab_prompt": "As teams respond to Strict – Peer-to-peer Mac screen sharing powered by Tailscale, developers watch",
       "accent": "amber",
       "status": "new",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51122864",
       "published_at": "2026-12-30T19:16:35Z",
-      "age_hours": 3.2136,
+      "age_hours": 5.2447,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Builder Project",
@@ -206,99 +222,99 @@
     },
     {
       "rank": 3,
-      "category": "AI Tools",
-      "headline": "Anthropic's hidden tracking tool in Claude",
-      "what_happened": "Reported by Lobsters AI: Anthropic's hidden tracking tool in Claude.",
-      "why_it_matters": "The question for me is where this fits into a real project and how much setup it takes.",
-      "impact_score": 66,
-      "lab_prompt": "To put an AI tool to work on Anthropic's hidden tracking tool in Claude, a developer checks",
-      "accent": "emerald",
-      "status": "holding",
-      "source_name": "Lobsters AI",
-      "source_url": "https://www.axios.com/2026/12/29/anthropic-backlash-claude-secret-tracking-tool",
-      "published_at": "2026-12-30T08:09:29Z",
-      "age_hours": 14.3319,
+      "category": "AI Models",
+      "headline": "Google’s Gemini AI code breach is being investigated by the FBI",
+      "what_happened": "The FBI is reportedly investigating the cyberattack against Google that enabled hackers to steal code from two recently released Gemini AI models.",
+      "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
+      "impact_score": 80,
+      "lab_prompt": "When a language model handles Google’s Gemini AI code breach is being investigated by the FBI, the next token depends on",
+      "accent": "cobalt",
+      "status": "new",
+      "source_name": "The Verge",
+      "source_url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
+      "published_at": "2026-12-30T14:28:47Z",
+      "age_hours": 10.0413,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Community Buzz",
-        "excitement_angle": "Why builders are talking: Anthropic's hidden tracking tool in Claude points toward faster ai tools workflows if real-world tests hold up.",
-        "reality_check": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+        "excitement_angle": "Why builders are talking: Google’s Gemini AI code breach is being investigated by the FBI points toward faster ai models workflows if real-world tests hold up.",
+        "reality_check": "Check independent evals, context pricing, and rate limits on your own tasks."
       },
       "zero_hype": {
         "evidence_tag": "Community Buzz",
-        "shipped": "Reported by Lobsters AI: Anthropic's hidden tracking tool in Claude.",
-        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+        "shipped": "The FBI is reportedly investigating the cyberattack against Google that enabled hackers to steal code from two recently released Gemini AI models.",
+        "caveat": "Check independent evals, context pricing, and rate limits on your own tasks."
       },
       "depth_notes": {
-        "curious": "The question for me is where this fits into a real project and how much setup it takes.",
-        "power": "The question for me is where this fits into a real project and how much setup it takes. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "Reported by Lobsters AI: Anthropic's hidden tracking tool in Claude. [Community Buzz] Test prompt: To put an AI tool to work on Anthropic's hidden tracking tool in Claude, a developer checks."
+        "curious": "I'm curious how this changes which model I'd pick for an everyday task.",
+        "power": "I'm curious how this changes which model I'd pick for an everyday task. Practical check: Check independent evals, context pricing, and rate limits on your own tasks.",
+        "builder": "The FBI is reportedly investigating the cyberattack against Google that enabled hackers to steal code from two recently released Gemini AI models. [Community Buzz] Test prompt: When a language model handles Google’s Gemini AI code breach is being investigated by the FBI, the next token depends on."
       }
     },
     {
       "rank": 4,
-      "category": "AI Agents",
-      "headline": "A fake company network for your AI agent to break into",
-      "what_happened": "Reported by Show HN: A fake company network for your AI agent to break into.",
-      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+      "headline": "Report details spacex using anthropic ai",
+      "what_happened": "Reports indicated that SpaceX used Anthropic artificial intelligence technology in the process of training Grok.",
+      "why_it_matters": "Watch for more public disclosures regarding cross-company utilization of foundation models during specialized training phases.",
+      "category": "AI Industry",
       "impact_score": 79,
-      "lab_prompt": "When an AI agent works on a fake company network for your AI agent to break into, it still needs",
-      "accent": "cyan",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51121110",
-      "published_at": "2026-12-30T17:01:26Z",
-      "age_hours": 5.4661,
+      "lab_prompt": "Using one artificial intelligence system to assist in the training process of another model requires evaluating",
+      "accent": "amber",
+      "status": "new",
+      "source_name": "nytimes.com",
+      "source_url": "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html",
+      "published_at": "2026-12-30T18:09:34Z",
+      "age_hours": 6.3616,
       "is_buzz": true,
       "buzz_meta": {
-        "confidence_badge": "Builder Project",
-        "excitement_angle": "Why builders are talking: A fake company network for your AI agent to break into points toward faster ai agents workflows if real-world tests hold up.",
-        "reality_check": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
+        "confidence_badge": "Community Buzz",
+        "excitement_angle": "Why builders are talking: Report details spacex using anthropic ai points toward faster ai industry workflows if real-world tests hold up.",
+        "reality_check": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
       },
       "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "Reported by Show HN: A fake company network for your AI agent to break into.",
-        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
+        "evidence_tag": "Community Buzz",
+        "shipped": "Reports indicated that SpaceX used Anthropic artificial intelligence technology in the process of training Grok.",
+        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
       },
       "depth_notes": {
-        "curious": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-        "power": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
-        "builder": "Reported by Show HN: A fake company network for your AI agent to break into. [Builder Project] Test prompt: When an AI agent works on a fake company network for your AI agent to break into, it still needs."
+        "curious": "Watch for more public disclosures regarding cross-company utilization of foundation models during specialized training phases.",
+        "power": "Watch for more public disclosures regarding cross-company utilization of foundation models during specialized training phases. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
+        "builder": "Reports indicated that SpaceX used Anthropic artificial intelligence technology in the process of training Grok. [Community Buzz] Test prompt: Using one artificial intelligence system to assist in the training process of another model requires evaluating."
       }
     },
     {
       "rank": 5,
       "category": "AI Industry",
-      "headline": "Linear Tabs (Chrome tabs as plaintext)",
-      "what_happened": "Linear Tabs is a Chrome extension that keeps your browser tabs in sync with a plaintext file, both ways.",
+      "headline": "Google pulls yet another Pixel AI feature that it hyped at launch",
+      "what_happened": "After making its debut on the Pixel 10 last year, Google is now scrapping the Camera Coach feature that's designed to help you take better photos.",
       "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 78,
-      "lab_prompt": "As teams respond to Linear Tabs (Chrome tabs as plaintext), developers watch",
+      "impact_score": 76,
+      "lab_prompt": "As teams respond to Google pulls yet another Pixel AI feature that it hyped at launch, developers watch",
       "accent": "amber",
       "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51124007",
-      "published_at": "2026-12-30T20:33:48Z",
-      "age_hours": 1.9266,
+      "source_name": "The Verge",
+      "source_url": "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature",
+      "published_at": "2026-12-30T11:00:48Z",
+      "age_hours": 13.5077,
       "is_buzz": true,
       "buzz_meta": {
-        "confidence_badge": "Builder Project",
-        "excitement_angle": "Why builders are talking: Linear Tabs (Chrome tabs as plaintext) points toward faster ai industry workflows if real-world tests hold up.",
+        "confidence_badge": "Community Buzz",
+        "excitement_angle": "Why builders are talking: Google pulls yet another Pixel AI feature that it hyped at launch points toward faster ai industry workflows if real-world tests hold up.",
         "reality_check": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
       },
       "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "Linear Tabs is a Chrome extension that keeps your browser tabs in sync with a plaintext file, both ways.",
+        "evidence_tag": "Community Buzz",
+        "shipped": "After making its debut on the Pixel 10 last year, Google is now scrapping the Camera Coach feature that's designed to help you take better photos.",
         "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
       },
       "depth_notes": {
         "curious": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
         "power": "I'm watching for what changes for people paying for, building with, or relying on these tools. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
-        "builder": "Linear Tabs is a Chrome extension that keeps your browser tabs in sync with a plaintext file, both ways. [Builder Project] Test prompt: As teams respond to Linear Tabs (Chrome tabs as plaintext), developers watch."
+        "builder": "After making its debut on the Pixel 10 last year, Google is now scrapping the Camera Coach feature that's designed to help you take better photos. [Community Buzz] Test prompt: As teams respond to Google pulls yet another Pixel AI feature that it hyped at launch, developers watch."
       }
     }
   ],
   "meta": {
-    "source_hash": "81885dc0dbd1ecaffdd60404246395794f04c1bcf6ba0dd8eff5f6646c414c3b"
+    "source_hash": "45d4c413658afca5112b1524cfebe52007a91cfd71104f70ca928640e9c5665e"
   }
 }

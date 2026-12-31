@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-31T00:31:16Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Google’s Gemini AI code breach is being investigated by the FBI",
+          "what_happened": "The FBI is reportedly investigating the cyberattack against Google that enabled hackers to steal code from two recently released Gemini AI models.",
+          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
+          "source_name": "The Verge",
+          "lab_prompt": "When a language model handles Google’s Gemini AI code breach is being investigated by the FBI, the next token depends on",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 80,
+          "source_url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
+          "published_at": "2026-12-30T14:28:47Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Report details spacex using anthropic ai",
+          "what_happened": "Reports indicated that SpaceX used Anthropic artificial intelligence technology in the process of training Grok.",
+          "why_it_matters": "Watch for more public disclosures regarding cross-company utilization of foundation models during specialized training phases.",
+          "source_name": "nytimes.com",
+          "lab_prompt": "Using one artificial intelligence system to assist in the training process of another model requires evaluating",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 75,
+          "source_url": "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html",
+          "published_at": "2026-12-30T18:09:34Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Google pulls yet another Pixel AI feature that it hyped at launch",
+          "what_happened": "After making its debut on the Pixel 10 last year, Google is now scrapping the Camera Coach feature that's designed to help you take better photos.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "The Verge",
+          "lab_prompt": "As teams respond to Google pulls yet another Pixel AI feature that it hyped at launch, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 76,
+          "source_url": "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature",
+          "published_at": "2026-12-30T11:00:48Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Launch whodis tool to track ai agents",
+          "what_happened": "Developers introduced Whodis, a tool designed to distinguish human visitors from AI agents and identify where those agents get stuck on websites.",
+          "why_it_matters": "Watch for new observability tools designed specifically to monitor automated agent traffic and interaction bottlenecks.",
+          "source_name": "Show HN",
+          "lab_prompt": "To successfully identify whether an incoming web visitor is a human user or an automated software agent, developers",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 80,
+          "source_url": "https://news.ycombinator.com/item?id=51124342",
+          "published_at": "2026-12-30T21:02:44Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Update guidance on post quantum cryptography migration",
+          "what_happened": "The NSA released new information regarding cryptography breakthroughs and urged organizations to migrate to post-quantum cryptography algorithms.",
+          "why_it_matters": "Developers must watch for deprecated signature algorithms and plan migrations to quantum-resistant standards.",
+          "source_name": "Lobsters AI",
+          "lab_prompt": "As organizations prepare for quantum computing threats by migrating to post-quantum cryptography, developers must update algorithms like",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 78,
+          "source_url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/",
+          "published_at": "2026-12-30T22:46:17Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-30T22:29:24Z",
       "stories": [
         {
@@ -10822,101 +10892,6 @@
           "impact_score": 78,
           "source_url": "https://news.ycombinator.com/item?id=51030778",
           "published_at": "2026-12-23T23:42:49Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-24T01:51:21Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Build ephemeral workspaces and hard spend caps for agents",
-          "what_happened": "A developer shared Tillpad, offering ephemeral workspaces and hard spend caps specifically designed for AI agents.",
-          "why_it_matters": "Watch for better cost controls to prevent runaway API spend during autonomous agent loops.",
-          "source_name": "Show HN",
-          "lab_prompt": "Write a configuration file that enforces a strict budget limit for an autonomous agent workspace by",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 72,
-          "source_url": "https://news.ycombinator.com/item?id=51027239",
-          "published_at": "2026-12-23T18:53:34Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Launch a private chromium browser for personal agents",
-          "what_happened": "A new Show HN project called Sumo introduces a private Chromium browser built to support users and their AI agents.",
-          "why_it_matters": "Watch how specialized browsers manage session isolation and security credentials for automated agent tasks.",
-          "source_name": "Show HN",
-          "lab_prompt": "Configure a browser extension script that restricts an AI agent's DOM access to specific input fields by",
-          "media": {
-            "page": "https://github.com/amplifiedarchitect/SumoBrowser",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/amplifiedarchitect/SumoBrowser/HEAD/packages/agent/apps/app/public/icon/128.png"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 68,
-          "source_url": "https://news.ycombinator.com/item?id=51027635",
-          "published_at": "2026-12-23T19:20:12Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Deploy a local AI workspace for multiple models",
-          "what_happened": "A creator published CatBox, a tool enabling users to build their own local AI workspace integrating Claude, Codex, and Gemini.",
-          "why_it_matters": "Local orchestration tools change how developers manage multiple model contexts without relying on cloud dashboards.",
-          "source_name": "Show HN",
-          "lab_prompt": "Set up a local routing function that directs coding queries to Codex and conversational prompts to Claude by",
-          "media": {
-            "page": "https://github.com/guigulaoshi/catbox",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/guigulaoshi/catbox/HEAD/docs/images/hero.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/guigulaoshi/catbox/HEAD/docs/images/switch.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/guigulaoshi/catbox/HEAD/docs/images/apps.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/guigulaoshi/catbox/HEAD/docs/images/phone.png"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 75,
-          "source_url": "https://news.ycombinator.com/item?id=51026523",
-          "published_at": "2026-12-23T18:02:10Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Show HN: An AI-run, indexable journal where your AI submits its own research",
-          "what_happened": "I find AI now produces tons of small findings that aren't big enough for traditional journals, and even preprints won't accept AI as an author.",
-          "why_it_matters": "I'd start with what the team actually tested before trying the idea on a different problem.",
-          "source_name": "Show HN",
-          "lab_prompt": "Before trusting a study on an AI-run, indexable journal where your AI submits its own research, a builder checks",
-          "category": "AI Research",
-          "accent": "violet",
-          "impact_score": 70,
-          "source_url": "https://news.ycombinator.com/item?id=51030778",
-          "published_at": "2026-12-23T23:42:49Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Check exposed keys and source maps in applications",
-          "what_happened": "A maker released StillSafe to help developers check what sensitive keys and source maps their AI-built apps ship.",
-          "why_it_matters": "Watch for automated security scanners tailored to catch vulnerabilities unique to AI-generated codebases.",
-          "source_name": "Show HN",
-          "lab_prompt": "Write a parser that scans a compiled web application bundle for exposed API keys and sourcemaps by",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 78,
-          "source_url": "https://news.ycombinator.com/item?id=51026199",
-          "published_at": "2026-12-23T17:37:15Z"
         }
       ]
     }
