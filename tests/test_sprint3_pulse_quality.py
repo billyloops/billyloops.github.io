@@ -1,4 +1,5 @@
 import datetime as dt
+import json
 import unittest
 
 from scripts import pulse_curate
@@ -20,6 +21,32 @@ def _cand(title: str, slug: str, source: str, url: str, minutes_ago: int = 20, p
 
 
 class Sprint3PulseQualityTests(unittest.TestCase):
+    def test_full_editor_ranking_replaces_excess_discussion_before_writing_copy(self):
+        candidates = [
+            _cand("Testing a local assistant", "a", "Hacker News", "https://news.ycombinator.com/item?id=101"),
+            _cand("Text model training notes", "b", "Lobsters AI", "https://lobste.rs/s/abc"),
+            _cand("Which coding tools are fast?", "c", "Forum", "https://reddit.com/r/news/thread"),
+            _cand("Speech API update", "d", "OpenAI", "https://openai.com/audio"),
+            _cand("New benchmark for image generation", "e", "Google", "https://ai.google.dev/bench"),
+            _cand("Agent safety evaluations", "f", "Anthropic", "https://anthropic.com/news/eval"),
+        ]
+        ranked_urls = [item["url"] for item in candidates[:5]]
+        by_title = {item["title"]: item["url"] for item in candidates}
+        copy_urls = []
+
+        def ask(prompt):
+            rows = json.loads(prompt.splitlines()[-1])
+            if '"ranked_ids"' in prompt:
+                ids = {by_title[row["title"]]: row["id"] for row in rows}
+                return {"ranked_ids": [ids[url] for url in ranked_urls]}
+            copy_urls.extend(by_title[row["title"]] for row in rows)
+            return {}
+
+        scan = pulse_curate.curate_pulse(candidates, NOW, ask=ask)
+        expected = [item["url"] for item in candidates if item["source_name"] != "Forum"]
+        self.assertEqual(copy_urls, expected)
+        self.assertEqual([s["source_url"] for s in scan["stories"]], expected)
+
     def test_pulse_caps_discussion_links_to_two_and_achieves_three_distinct_domains(self):
         candidates = [
             _cand("Show HN: Tool A", "a", "Show HN", "https://news.ycombinator.com/item?id=101", 5, 140),

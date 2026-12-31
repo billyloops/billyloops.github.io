@@ -22,7 +22,8 @@ function memoryStorage() {
 }
 
 test('Passport store awards badges, tracks multi-day streaks, and expires stale streaks', () => {
-  assert.equal(PASSPORT_BADGES.length, 33);
+  assert.equal(PASSPORT_BADGES.length, 34);
+  assert.ok(read('/passport/index.html').includes(`>0 / ${PASSPORT_BADGES.length}</strong>`));
   const store = memoryStorage();
   awardPassportBadge('wingman-pilot', { dateKey: '2026-12-26', storage: store });
   awardPassportBadge('alignment-architect', { dateKey: '2026-12-27', storage: store });
@@ -45,7 +46,7 @@ test('Daily 3-Minute AI Workout returns 3 distinct daily steps and Wordle share 
     '2026-12-28'
   );
   assert.match(text, /AI Explorer Passport/);
-  assert.match(text, /2\/33 Badges/);
+  assert.match(text, /2\/34 Badges/);
   assert.match(text, /✈️🟩/);
   assert.match(text, /🎭🟩/);
   assert.match(text, /https:\/\/billyloops\.com\/passport\//);
@@ -170,4 +171,18 @@ test('An unknown stamp or failed write cannot report a successful award', () => 
   assert.equal(awardPassportBadge('imaginary', {storage}), null);
   storage.setItem = () => { throw Error('quota'); };
   assert.equal(awardPassportBadge('context-lab', {storage}), null);
+});
+
+test('Awards preserve previous saves on read failure and reject ignored writes', () => {
+  const storage = memoryStorage();
+  const previous = awardPassportBadge('context-lab', {storage});
+  const unreadable = {...storage, getItem() { throw Error('Storage unavailable'); }};
+  assert.equal(awardPassportBadge('protein-lab', {storage:unreadable}), null);
+  assert.deepEqual(loadPassportState(storage), previous);
+  const ignored = {...storage, setItem() {}};
+  assert.equal(awardPassportBadge('protein-lab', {storage:ignored}), null);
+  assert.deepEqual(loadPassportState(storage), previous);
+  const updated = awardPassportBadge('protein-lab', {storage});
+  assert.ok(updated.earned['protein-lab']);
+  assert.equal(loadPassportState(storage).earned['context-lab'], previous.earned['context-lab']);
 });

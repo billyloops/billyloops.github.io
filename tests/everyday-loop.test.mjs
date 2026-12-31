@@ -9,10 +9,22 @@ import {
   localDateISO,
   pickDailyChallenges,
   previousLocalDateISO,
+  recordedDialogue,
 } from '../assets/everyday-loop.js';
 import { initMixer } from '../assets/mixer.js';
 
 const read = (path) => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
+
+test('the briefing only shows dialogue for a recorded conversation, including older editions', () => {
+  const turns = [{ speaker: 'Billy', text: 'First turn' }, { speaker: 'Kaia', text: 'Second turn' }];
+  const data = { audio_url: 'assets/daily_loop.mp3', audio_updated_at: '2026-12-29T12:30:00Z',
+    audio_script_90s: 'Single narration', dialogue_turns: turns };
+  assert.deepEqual(recordedDialogue(data), turns);
+  assert.deepEqual(recordedDialogue({ ...data, audio_mode: 'dialogue' }), turns);
+  assert.deepEqual(recordedDialogue({ ...data, audio_mode: 'single' }), []);
+  assert.deepEqual(recordedDialogue({ ...data, audio_updated_at: '' }), []);
+  assert.deepEqual(recordedDialogue({ ...data, dialogue_turns: [turns[0], null, { speaker: 'Kaia', text: ' ' }] }), []);
+});
 
 test('streak counter requires consecutive local calendar days and resets after gaps', () => {
   const dec25 = new Date(2026, 11, 25, 11, 0, 0);

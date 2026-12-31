@@ -93,6 +93,39 @@ test('Sprint 12 (Item 17): Local visit diff separates new items from material re
   assert.match(read('pulse/index.html'), /id="pulseResetVisitBtn"/);
 });
 
+test('Pulse compares only the latest copy of a source after Mark Caught Up', () => {
+  const storage = memoryStorage();
+  const url = 'https://example.org/story';
+  const row = (time, text) => ({ time, story: { source_url: url, what_happened: text } });
+  const old = row(100, 'Preview'), latest = row(200, 'Released');
+  diffPulseVisit([old], { storage }).commit();
+  const changed = diffPulseVisit([latest, old], { storage });
+  assert.equal(changed.revisedCount, 1);
+  assert.ok(changed.commit());
+  for (const versions of [[latest, old], [old, latest]]) {
+    const again = diffPulseVisit(versions, { storage });
+    assert.equal(again.status, 'caught_up');
+    assert.equal(again.revisedCount, 0);
+    assert.ok(again.commit());
+  }
+  assert.equal(diffPulseVisit([latest], { storage }).status, 'caught_up');
+});
+
+test('Mark Caught Up remembers every distinct link in the visible Pulse archive', () => {
+  const storage = memoryStorage();
+  const rows = Array.from({ length: 121 }, (_, i) => ({
+    source_url: 'https://example.org/news/' + i, what_happened: 'Story ' + i,
+  }));
+  diffPulseVisit(rows.slice(1), { storage }).commit();
+  const changed = diffPulseVisit(rows, { storage });
+  assert.deepEqual([...changed.newUrls], [rows[0].source_url]);
+  assert.ok(changed.commit());
+  const again = diffPulseVisit(rows, { storage });
+  assert.equal(again.newCount, 0);
+  assert.equal(again.revisedCount, 0);
+  assert.equal(again.status, 'caught_up');
+});
+
 test('Sprint 12 (Item 15): Blind Voice Speed vs. Accuracy replay keeps TTFA and completion separate with dated sources', () => {
   assert.equal(VOICE_TIMING_COMPARISON.systems.length, 2);
   const [sysA, sysB] = VOICE_TIMING_COMPARISON.systems;

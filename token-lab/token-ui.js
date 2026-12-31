@@ -6,7 +6,7 @@ import {
   getTokenDepthNote,
 } from './token-engine.js?v=1';
 import { getActiveDepth, setActiveDepth } from '../assets/depth-dial.js?v=1';
-import { awardPassportBadge } from '../assets/passport-store.js?v=earned1';
+import { tryStamp } from '../assets/passport-retry.js?v=1';
 
 const by = (id) => document.getElementById(id);
 
@@ -16,7 +16,6 @@ const state = {
   peeked: new Set(),
   answers: new Map(),
   depth: getActiveDepth(),
-  badgeAwarded: false,
 };
 
 function renderPlayground() {
@@ -70,7 +69,7 @@ function renderDepth(challenge) {
 function renderChallenge() {
   const challenge = TOKEN_CHALLENGES[state.challengeIdx];
   const answer = state.answers.get(challenge.id);
-  const peeked = state.peeked.has(challenge.id) || Boolean(answer);
+  const peeked = state.peeked.has(challenge.id) || Boolean(answer?.correct);
 
   const tabs = by('tlTabs');
   if (tabs) {
@@ -93,18 +92,7 @@ function renderChallenge() {
   }
 
   const solvedCount = [...state.answers.values()].filter((r) => r.correct).length;
-  if (solvedCount === TOKEN_CHALLENGES.length && !state.badgeAwarded) {
-    state.badgeAwarded = true;
-    awardPassportBadge('token-lab');
-  }
-  const scoreEl = by('tlScore');
-  if (scoreEl) {
-    if (solvedCount === TOKEN_CHALLENGES.length) {
-      scoreEl.innerHTML = `${solvedCount} / ${TOKEN_CHALLENGES.length} rounds solved · 🧱 Token Slicer stamp unlocked (<a href="/passport/#badge-token-lab" style="color:inherit">View Passport →</a>)`;
-    } else {
-      scoreEl.textContent = `${solvedCount} / ${TOKEN_CHALLENGES.length} rounds solved`;
-    }
-  }
+  by('tlScore').textContent = `${solvedCount} / ${TOKEN_CHALLENGES.length} rounds solved`;
 
   by('tlQuizTitle').textContent = `Round ${challenge.number} · ${challenge.title}`;
   by('tlQuizPrompt').textContent = challenge.prompt;
@@ -130,7 +118,7 @@ function renderChallenge() {
   const peekBtn = by('tlPeekBtn');
   if (peekBtn) {
     peekBtn.textContent = peeked ? 'Hide Human X-Ray (Back to Token IDs)' : 'Peek inside tokens (Human X-Ray)';
-    peekBtn.disabled = Boolean(answer);
+    peekBtn.disabled = Boolean(answer?.correct);
   }
 
   const choicesEl = by('tlChoices');
@@ -141,16 +129,20 @@ function renderChallenge() {
         btn.type = 'button';
         btn.className = 'tl-choice';
         btn.textContent = choice.text;
-        if (answer) {
+        if (answer?.correct) {
           btn.disabled = true;
           if (choice.correct) btn.classList.add('is-correct');
-          else if (choice.id === answer.choiceId) btn.classList.add('is-wrong');
         } else {
-          btn.addEventListener('click', () => {
+          if (choice.id === answer?.choiceId) btn.classList.add('is-wrong');
+          btn.addEventListener('click', (event) => {
             const res = evaluateTokenChallenge(challenge.id, choice.id);
             if (res) {
               state.answers.set(challenge.id, res);
               renderChallenge();
+              if (event.detail === 0) {
+                const target = res.correct ? by('tlFeedback') : choicesEl.querySelector('.is-wrong');
+                target.focus({ preventScroll: true });
+              }
             }
           });
         }
@@ -161,11 +153,13 @@ function renderChallenge() {
 
   const resultBox = by('tlResult');
   if (answer) {
-    by('tlFeedback').textContent = answer.feedback;
+    by('tlFeedback').textContent = answer.correct ? answer.feedback : answer.feedback + ' Try another answer.';
+    by('tlNextBtn').hidden = !answer.correct;
     renderDepth(challenge);
     const isLast = state.challengeIdx === TOKEN_CHALLENGES.length - 1;
-    by('tlNextBtn').textContent = isLast ? 'Replay Round 01 →' : `Next: Round ${TOKEN_CHALLENGES[state.challengeIdx + 1].number} →`;
+    by('tlNextBtn').textContent = isLast ? 'Review Round 01 →' : `Next: Round ${TOKEN_CHALLENGES[state.challengeIdx + 1].number} →`;
     resultBox.hidden = false;
+    if (solvedCount === TOKEN_CHALLENGES.length) tryStamp('token-lab', resultBox);
   } else {
     resultBox.hidden = true;
   }

@@ -61,6 +61,15 @@ test('All 6 Photo <-> Claim skill pairs resolve cleanly in challenges.json and k
   assert.equal(foxPair.skill, 'dates');
 });
 
+test('A standalone $20 in the headline sends agents to the budget challenge', () => {
+  for (const headline of ['An AI agent gets $20 today', '$20 for a new AI agent', 'Agent gets ($20).']) {
+    assert.equal(matchStoryLab({ headline }).href, '/ai-news-lab/challenge/');
+  }
+  for (const amount of ['$200', '$20,000', '$20.99', '$20M']) {
+    assert.equal(matchStoryLab({ headline: 'An AI agent gets ' + amount }).href, '/games/loophole-bot/');
+  }
+});
+
 test('Live daily_loop.json passes Play the News validation, finishes all sentences, and budget stories map to The $20 AI Challenge', () => {
   const feed = JSON.parse(read('assets/daily_loop.json'));
   const game = newsEdition(feed);

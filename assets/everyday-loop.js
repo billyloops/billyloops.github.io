@@ -146,6 +146,14 @@ const HOSTS = [
   },
 ];
 
+// Older recordings predate audio_mode. Mirror the dialogue synthesizer's turn limits.
+export function recordedDialogue(data) {
+  if (!data?.audio_url || !data.audio_updated_at || data.audio_mode === 'single' || !Array.isArray(data.dialogue_turns)) return [];
+  const turns = data.dialogue_turns.slice(0, 8)
+    .filter((t) => ['Billy', 'Kaia'].includes(t?.speaker) && typeof t.text === 'string' && t.text.trim());
+  return turns.length >= 2 ? turns : [];
+}
+
 export function dailyHost(now = new Date()) {
   // Count calendar dates, independent of DST, the year and the puzzle pack.
   const day = Date.parse(localDateISO(now)) / 86400000;
@@ -897,9 +905,26 @@ export function initEverydayLoop({ stats, motionAllowed, toggleSfx, sfxOn, ping,
     syncDuckState();
   }
 
+  function renderTranscript(turns) {
+    const label = by('audioCard')?.querySelector('.el-audio-label');
+    if (label) label.textContent = turns.length ? 'Daily briefing · Billy & Kaia' : 'Daily briefing';
+    if (!audioTranscript) return;
+    if (turns.length) {
+      audioTranscript.innerHTML = turns
+        .map((t) => {
+          const col = t.speaker === 'Billy' ? '#67e8f9' : '#fb7185';
+          return `<p><strong style="color:${col}">${escapeHtml(t.speaker)}:</strong> ${escapeHtml(t.text)}</p>`;
+        })
+        .join('');
+    } else {
+      audioTranscript.innerHTML = `<p><strong style="color:#67e8f9">Daily transcript</strong> ${escapeHtml(briefingScript)}</p>`;
+    }
+  }
+
   function startFallbackSpeech() {
     if (!audioPlaying) return;
     usingFallbackTts = true;
+    renderTranscript([]);
     const total = 90;
     if (elapsedSec >= total) elapsedSec = 0;
     setPlayUi(true, 'Playing');
@@ -1014,6 +1039,7 @@ export function initEverydayLoop({ stats, motionAllowed, toggleSfx, sfxOn, ping,
 
   dailyLoopAudio.addEventListener('playing', () => {
     if (audioPlaying && !usingFallbackTts) {
+      renderTranscript(recordedDialogue(latestDailyData));
       setPlayUi(true, 'Playing');
     }
   });
@@ -1343,21 +1369,7 @@ export function initEverydayLoop({ stats, motionAllowed, toggleSfx, sfxOn, ping,
       if (typeof data.audio_script_90s === 'string' && data.audio_script_90s.trim()) {
         briefingScript = data.audio_script_90s.trim();
       }
-      if (audioTranscript) {
-        const turns = Array.isArray(data.dialogue_turns)
-          ? data.dialogue_turns.filter((t) => t && t.speaker && t.text)
-          : [];
-        if (turns.length >= 2) {
-          audioTranscript.innerHTML = turns
-            .map((t) => {
-              const col = t.speaker === 'Billy' ? '#67e8f9' : '#fb7185';
-              return `<p><strong style="color:${col}">${escapeHtml(t.speaker)}:</strong> ${escapeHtml(t.text)}</p>`;
-            })
-            .join('');
-        } else if (briefingScript) {
-          audioTranscript.innerHTML = `<p><strong style="color:#67e8f9">Daily transcript</strong> ${escapeHtml(briefingScript)}</p>`;
-        }
-      }
+      renderTranscript(usingFallbackTts ? [] : recordedDialogue(data));
 
       // The previous MP3 may still be on disk if synthesis for this edition failed.
       if (data.audio_url && data.audio_updated_at) {

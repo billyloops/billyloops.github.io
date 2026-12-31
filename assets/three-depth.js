@@ -42,6 +42,11 @@ export function announceCopyStatus(button, statusEl, ok, okMsg = 'Copied', failM
   );
 }
 
+export function isBudgetStory(text) {
+  // A dollar sign after a space is not a word boundary. Exclude amounts like $200 and $20,000.
+  return /\$20\b(?![.,]\d)|\b(self[- ]directed spending|movie night|twenty dollars|daily budget)\b/i.test(text);
+}
+
 // Deterministically matches any AI story text to the best hands-on Billy Loops sandbox.
 // Uses root-valid paths (/games/*, /real-or-ai/, /spot-the-scam/, /hallucination-hunter/, /#lab=*)
 // so links work both standalone and alongside P0 static routes.
@@ -106,7 +111,7 @@ export function matchStoryLab(story = {}) {
       href: '/games/alignment-protocol/',
     };
   }
-  if (/\b(self[- ]directed spending|movie night|twenty dollars|\$20|daily budget)\b/i.test(blob)) {
+  if (isBudgetStory(blob)) {
     return {
       title: 'The $20 AI Challenge — Budget Guardrail Game',
       reason: 'Give a shopping agent a fixed $20 movie-night budget and test which spending rule protects your reserve.',

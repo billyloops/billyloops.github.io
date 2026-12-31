@@ -49,7 +49,7 @@ test('Search vs Memory Lab covers 4 cases (3 volatility traps + 1 timeless nuanc
   assert.doesNotMatch(html, /<input[^>]+type=["']file["']/i);
   assert.match(html, /"@type":\s*"WebApplication"/);
   assert.match(html, /search-lab-og\.jpg/);
-  assert.match(read('search-lab/search-ui.js'), /awardPassportBadge\('search-lab'\)/);
+  assert.match(read('search-lab/search-ui.js'), /tryStamp\('search-lab', resultBox\)/);
 });
 
 test('Token Lab QA polish removes literal backticks and uses numeric #IDs for all blind pills', () => {

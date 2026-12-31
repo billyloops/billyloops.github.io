@@ -478,6 +478,7 @@ class PulseTests(unittest.TestCase):
                 self.assertTrue(loop_mp3.exists())
                 saved = json.loads(loop_json.read_text(encoding="utf-8"))
                 self.assertEqual(saved["audio_url"], "assets/daily_loop.mp3")
+                self.assertEqual(saved["audio_mode"], "single")
                 self.assertEqual(saved["audio_updated_at"], "2026-12-11T19:30:00Z")
 
                 # Second call without force skips regeneration.
@@ -495,6 +496,33 @@ class PulseTests(unittest.TestCase):
                 self.assertEqual(len(synth_calls), 2)
                 updated = json.loads(loop_json.read_text(encoding="utf-8"))
                 self.assertEqual(updated["audio_updated_at"], "2026-12-11T21:30:00Z")
+
+    def test_daily_audio_mode_follows_successful_encoding_only(self):
+        turns = [{"speaker": "Billy", "text": "First turn"}, {"speaker": "Kaia", "text": "Second turn"}]
+        data = {"audio_script_90s": "Single narration", "dialogue_turns": turns}
+        with tempfile.TemporaryDirectory() as folder, \
+             patch.object(signal_loop, "call_gemini_tts_dialogue", return_value=None) as dialogue, \
+             patch.object(signal_loop, "call_gemini_tts", return_value=(b"single", "audio/l16")) as single, \
+             patch.object(signal_loop, "convert_audio_to_mp3", return_value=True) as encode:
+            metadata = Path(folder) / "daily_loop.json"
+            audio = Path(folder) / "daily_loop.mp3"
+            audio.write_bytes(b"placeholder")
+            metadata.write_text(json.dumps(data), encoding="utf-8")
+            self.assertTrue(signal_loop.refresh_daily_loop_audio(metadata, audio, "test", NOW))
+            single.assert_called_once_with("test", data["audio_script_90s"])
+            encode.assert_called_once_with(b"single", audio, mime_type="audio/l16")
+            fallback = json.loads(metadata.read_text(encoding="utf-8"))
+            self.assertEqual(fallback["audio_mode"], "single")
+            self.assertEqual(fallback["dialogue_turns"], turns)
+
+            dialogue.return_value = (b"dialogue", "audio/l16")
+            encode.return_value = False
+            self.assertFalse(signal_loop.refresh_daily_loop_audio(metadata, audio, "test", NOW, force=True))
+            self.assertEqual(json.loads(metadata.read_text(encoding="utf-8")), fallback)
+            encode.return_value = True
+            self.assertTrue(signal_loop.refresh_daily_loop_audio(metadata, audio, "test", NOW, force=True))
+            self.assertEqual(single.call_count, 1)
+            self.assertEqual(json.loads(metadata.read_text(encoding="utf-8"))["audio_mode"], "dialogue")
 
     def test_gemini_edit_pads_short_pass1_and_caps_show_hn_sources(self):
         candidates = [

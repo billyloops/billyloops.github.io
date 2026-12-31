@@ -4,7 +4,7 @@ import {
   getSearchDepthNote,
 } from './search-engine.js?v=1';
 import { getActiveDepth, setActiveDepth } from '../assets/depth-dial.js?v=1';
-import { awardPassportBadge } from '../assets/passport-store.js?v=earned1';
+import { tryStamp } from '../assets/passport-retry.js?v=1';
 
 const by = (id) => document.getElementById(id);
 
@@ -13,7 +13,6 @@ const state = {
   viewMode: 'compare', // 'memory' | 'search' | 'compare'
   answers: new Map(),
   depth: getActiveDepth(),
-  badgeAwarded: false,
 };
 
 function renderDepth(caseItem) {
@@ -62,18 +61,7 @@ function renderCase() {
   }
 
   const solvedCount = [...state.answers.values()].filter((r) => r.correct).length;
-  if (solvedCount === SEARCH_CASES.length && !state.badgeAwarded) {
-    state.badgeAwarded = true;
-    awardPassportBadge('search-lab');
-  }
-  const scoreEl = by('slScore');
-  if (scoreEl) {
-    if (solvedCount === SEARCH_CASES.length) {
-      scoreEl.innerHTML = `${solvedCount} / ${SEARCH_CASES.length} cases solved · 📡 Source Grounder stamp unlocked (<a href="/passport/#badge-search-lab" style="color:inherit">View Passport →</a>)`;
-    } else {
-      scoreEl.textContent = `${solvedCount} / ${SEARCH_CASES.length} cases solved`;
-    }
-  }
+  by('slScore').textContent = `${solvedCount} / ${SEARCH_CASES.length} cases solved`;
 
   by('slKind').textContent = `Case ${item.number} · ${item.kind}`;
   by('slPrompt').textContent = item.prompt;
@@ -106,16 +94,20 @@ function renderCase() {
       btn.type = 'button';
       btn.className = 'sl-choice';
       btn.textContent = choice.text;
-      if (answer) {
+      if (answer?.correct) {
         btn.disabled = true;
         if (choice.correct) btn.classList.add('is-correct');
-        else if (choice.id === answer.choiceId) btn.classList.add('is-wrong');
       } else {
-        btn.addEventListener('click', () => {
+        if (choice.id === answer?.choiceId) btn.classList.add('is-wrong');
+        btn.addEventListener('click', (event) => {
           const res = evaluateSearchCase(item.id, choice.id);
           if (res) {
             state.answers.set(item.id, res);
             renderCase();
+            if (event.detail === 0) {
+              const target = res.correct ? by('slFeedback') : choicesEl.querySelector('.is-wrong');
+              target.focus({ preventScroll: true });
+            }
           }
         });
       }
@@ -125,11 +117,13 @@ function renderCase() {
 
   const resultBox = by('slResult');
   if (answer) {
-    by('slFeedback').textContent = answer.feedback;
+    by('slFeedback').textContent = answer.correct ? answer.feedback : answer.feedback + ' Try another answer.';
+    by('slNextBtn').hidden = !answer.correct;
     renderDepth(item);
     const isLast = state.index === SEARCH_CASES.length - 1;
     by('slNextBtn').textContent = isLast ? 'Review Case 01 →' : `Next: Case ${SEARCH_CASES[state.index + 1].number} →`;
     resultBox.hidden = false;
+    if (solvedCount === SEARCH_CASES.length) tryStamp('search-lab', resultBox);
   } else {
     resultBox.hidden = true;
   }

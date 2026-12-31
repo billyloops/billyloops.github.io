@@ -15,7 +15,7 @@ import {
   simulateCompaction,
   explainContextByDepth,
 } from './context-engine.js';
-import { awardPassportBadge } from '../assets/passport-store.js?v=earned1';
+import { tryStamp } from '../assets/passport-retry.js?v=1';
 import { copyText } from '../assets/clipboard.js';
 
 const DEPTH_KEY = 'billyloops.depth_lens.v1';
@@ -341,8 +341,8 @@ function renderCompactionModule() {
   $('fidProgOut').textContent = `${comp.goalFidelityPct}%`;
 
   if (comp.healthy && !passportUnlocked) {
-    passportUnlocked = Boolean(awardPassportBadge('context-lab'));
-    showToast('The chat fits again. Check which details survived. ' + (passportUnlocked ? 'Passport stamp saved.' : 'Stamp could not be saved.'));
+    passportUnlocked = tryStamp('context-lab', $('contextStamp'));
+    showToast('The chat fits again. Check which details survived.');
   }
 }
 

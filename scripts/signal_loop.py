@@ -591,6 +591,7 @@ def refresh_daily_loop_audio(
         print("[info] GEMINI_API_KEY not set; skipping Daily Loop TTS audio generation.")
         return False
 
+    audio_mode = "single"
     if synthesize is not None:
         generated = synthesize(script)
         voice_label = GEMINI_TTS_VOICE
@@ -598,7 +599,9 @@ def refresh_daily_loop_audio(
         turns = data.get("dialogue_turns") if isinstance(data.get("dialogue_turns"), list) else None
         generated = call_gemini_tts_dialogue(api_key, turns) if turns else None
         voice_label = f"{GEMINI_TTS_VOICE}+{GEMINI_TTS_COHOST_VOICE}" if generated else GEMINI_TTS_VOICE
-        if not generated:
+        if generated:
+            audio_mode = "dialogue"
+        else:
             generated = call_gemini_tts(api_key, script)
     if not generated:
         return False
@@ -608,6 +611,7 @@ def refresh_daily_loop_audio(
 
     stamp = now_utc.astimezone(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
     resolved_audio_url = resolve_media_url(DAILY_LOOP_AUDIO_URL)
+    data["audio_mode"] = audio_mode
     data["audio_url"] = resolved_audio_url
     data["audio_updated_at"] = stamp
     atomic_write_text(daily_loop_path, json.dumps(data, indent=2, ensure_ascii=False) + "\n")

@@ -2,6 +2,7 @@ import { extraCase, newsroomCase } from './transfer-cases.js?v=1';
 import {billy} from './scam-detective.js?v=family2';
 import { setFamilyPick } from './family-picks.js?v=pickstats1';
 import { loadEdition, shareNews } from './news-rounds.js?v=2';
+import { isBudgetStory } from './three-depth.js?v=budget1';
 
 const by = id => document.getElementById(id);
 const say = (id, value) => { by(id).textContent = value; };
@@ -152,7 +153,7 @@ function finish() {
     by('finish').querySelector('.recap').append(extraCase(newsroomCase(edition), 'Try a reporter’s fact check'));
   }
   const blob = `${edition.headline || ''} ${edition.summary || ''} ${edition.rounds.map(r => r.evidence).join(' ')}`;
-  if (/\$20|twenty dollars|movie night|daily budget|self-directed spending/i.test(blob)) {
+  if (isBudgetStory(blob)) {
     const challengeLink = document.createElement('a');
     challengeLink.className = 'action story-game-link';
     challengeLink.href = '/ai-news-lab/challenge/';

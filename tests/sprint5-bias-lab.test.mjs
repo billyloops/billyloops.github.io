@@ -63,6 +63,22 @@ test('evaluateTrainingSet detects biased shortcut, reverse shortcut, partial bal
   assert.equal(missingClass.balanced, false);
 });
 
+test('Bias Lab compares all selected backgrounds, including gray, before crediting a diverse, balanced set', () => {
+  for (const [a, b] of [['green', 'gray'], ['blue', 'gray'], ['green', 'blue']]) {
+    const ids = [`can-${a}`, `bottle-${a}`, `can-${b}`, `bottle-${b}`];
+    const report = evaluateTrainingSet(ids);
+    assert.equal(report.balanced, true);
+    assert.equal(report.swappedScore, '2/2');
+    assert.equal(report.totalCorrect, 8);
+    assert.ok(report.summary.includes(a) && report.summary.includes(b));
+  }
+  for (const card of TRAINING_CARDS) {
+    const unmatched = TRAINING_CARDS.filter(c => c !== card).map(c => c.id);
+    assert.equal(evaluateTrainingSet(unmatched).balanced, false);
+  }
+  assert.equal(evaluateTrainingSet(['can-gray', 'bottle-gray']).balanced, false);
+});
+
 test('Bias Lab HTML ships honest simulation disclosure, Dual-Depth notes, zero uploads, and WebApplication schema', () => {
   for (const depth of ['curious', 'power', 'builder']) {
     assert.ok(getDepthExplanation(depth).length > 40);

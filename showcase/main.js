@@ -8,7 +8,7 @@ import {
   filterShowcaseItems,
   pickRandomShowcaseItem,
 } from './catalog.js?v=sync1';
-import { PASSPORT_BADGES, loadPassportState } from '../assets/passport-store.js?v=earned1';
+import { PASSPORT_BADGES, loadPassportState } from '../assets/passport-store.js?v=verified2';
 
 const $ = (id) => document.getElementById(id);
 

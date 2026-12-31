@@ -2,7 +2,10 @@ import { picks } from '../assets/picks.js?v=3';
 import { SHOWCASE_ITEMS } from '../showcase/catalog.js?v=sync1';
 import { mountGuidedTracks } from '../assets/learning-tracks.js?v=1';
 
-mountGuidedTracks(document.querySelector('#guidedTracks'));
+const tracks = mountGuidedTracks(document.querySelector('#guidedTracks'));
+window.addEventListener('pageshow', (event) => {
+  if (event.persisted) tracks?.render();
+});
 
 const library = document.querySelector('#df-library');
 const original = document.querySelector('#df-original');

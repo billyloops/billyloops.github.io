@@ -223,6 +223,11 @@ export const PASSPORT_BADGES = [
     category: 'Interactive Lab', source: 'Temperature & Top-P Lab', url: '/temp-lab/',
     howToEarn: 'Tune Temperature and Top-P across all three sampling missions (Fact Lock, Story Spark, and JSON Shield).',
   },
+  {
+    id: 'protein-lab', icon: '🧩', name: 'Puzzle Fitter',
+    category: 'Interactive Lab', source: 'Fold Lab', url: '/protein-lab/?mode=docking',
+    howToEarn: 'Finish the lock-and-key puzzle in Fold Lab.',
+  },
 ];
 
 export function todayLocalDateKey(now = new Date()) {
@@ -269,9 +274,13 @@ function browserStore() {
 }
 
 export function loadPassportState(storage = null) {
+  return readPassport(storage) ?? { earned: {}, activeDates: [], workoutDone: {} };
+}
+
+// A fresh profile and an unreadable profile must remain distinct on writes.
+function readPassport(storage) {
   const store = storage || browserStore();
-  const base = { earned: {}, activeDates: [], workoutDone: {} };
-  if (!store) return base;
+  if (!store) return null;
   try {
     const raw = JSON.parse(store.getItem(PASSPORT_STORAGE_KEY) || '{}');
     const state = {
@@ -297,7 +306,7 @@ export function loadPassportState(storage = null) {
     }
     return state;
   } catch {
-    return base;
+    return null;
   }
 }
 
@@ -316,14 +325,17 @@ export function savePassportState(state, storage = null) {
 export function awardPassportBadge(badgeId, { dateKey = todayLocalDateKey(), storage = null } = {}) {
   const valid = PASSPORT_BADGES.some((b) => b.id === badgeId && b.category !== 'Family Adventure');
   if (!valid) return null;
-  const state = loadPassportState(storage);
+  const state = readPassport(storage);
+  if (!state) return null;
   if (!state.earned[badgeId]) {
     state.earned[badgeId] = dateKey;
   }
   if (!state.activeDates.includes(dateKey)) {
     state.activeDates.push(dateKey);
   }
-  return savePassportState(state, storage) ? state : null;
+  if (!savePassportState(state, storage)) return null;
+  const confirmed = readPassport(storage);
+  return confirmed?.earned[badgeId] === state.earned[badgeId] ? confirmed : null;
 }
 
 /**

@@ -246,6 +246,7 @@ html, body.df-home { overflow-x: clip; max-width: 100%; }
 
 /* Carousel & Mobile Disclosure chrome (hidden on desktop) */
 .df-carousel-bar { display: none; }
+.df-link-slide { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; }
 .df-mobile-disclosure { display: none; }
 .df-sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -353,6 +354,8 @@ html, body.df-home { overflow-x: clip; max-width: 100%; }
 
   .df-home .df-picks > * { flex: 0 0 76%; scroll-snap-align: start; min-width: 0; }
   .df-home #featured-game .week-picks > * { flex: 0 0 84%; scroll-snap-align: start; min-width: 0; }
+  /* Centering this row would put the start of the first card outside the scroll range. */
+  .df-home #featured-game .games-grid { justify-content: flex-start; }
   .df-home #featured-game .games-grid > * { flex: 0 0 88%; scroll-snap-align: start; min-width: 0; }
   .df-home #selector-dock .el-news-grid > * { flex: 0 0 88%; scroll-snap-align: start; min-width: 0; }
   .df-home #frontierGrid > * { flex: 0 0 86%; scroll-snap-align: start; min-width: 0; }
