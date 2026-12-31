@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-31T14:42:33Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Track massive rural electricity demands for AI data centers",
+          "what_happened": "According to The Verge, Meta's new AI data center in rural Louisiana was expected to consume triple New Orleans' annual electricity.",
+          "why_it_matters": "Watch for regional grid constraints impacting data center expansion and operational costs.",
+          "source_name": "The Verge",
+          "lab_prompt": "Analyze the projected energy consumption figures for rural artificial intelligence data centers by",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 75,
+          "source_url": "https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids",
+          "published_at": "2026-12-31T12:00:00Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Update neural network weights directly in flash memory",
+          "what_happened": "An arXiv paper discussed deploying neural networks on microcontrollers with in-place weight updates in NOR flash memory without erasing.",
+          "why_it_matters": "This approach could change microcontroller deployments by enabling direct weight updates without full erasures.",
+          "source_name": "arXiv",
+          "lab_prompt": "Explain how microcontrollers can update neural network weights directly inside nor flash memory without",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 72,
+          "source_url": "https://arxiv.org/abs/2612.48998v1",
+          "published_at": "2026-12-30T17:59:30Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Build independent verification gates for autonomous AI agents",
+          "what_happened": "Show HN contributors released Realdetector MCP, an open-source verification gate and deterministic API acting before agents issue refunds or expenses.",
+          "why_it_matters": "Integrate deterministic checks before letting autonomous agents execute high-risk actions like financial payouts.",
+          "source_name": "Show HN",
+          "lab_prompt": "Design an independent verification gate protocol that intercepts autonomous agent API calls to prevent",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 80,
+          "source_url": "https://news.ycombinator.com/item?id=51128500",
+          "published_at": "2026-12-31T04:04:47Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Run looped coding assistants locally on mac hardware",
+          "what_happened": "A Show HN post shared Dory 2, a local coding tool installable via homebrew achieving 92 tokens per second on Mac metal.",
+          "why_it_matters": "Test local inference performance speeds when running looped coding assistants directly on personal workstations.",
+          "source_name": "Show HN",
+          "lab_prompt": "Configure a local coding assistant to run looped code generation tasks on metal hardware achieving",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=51127603",
+          "published_at": "2026-12-31T02:06:38Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Review GNU legal perspectives on large language models",
+          "what_happened": "Lobsters discussions highlighted a legal perspective from the GNU project advising against installing LLM-generated code into GNU packages.",
+          "why_it_matters": "Watch for legal guidelines restricting the inclusion of AI-generated code within official open-source software packages.",
+          "source_name": "Lobsters AI",
+          "lab_prompt": "Summarize the legal perspectives shared on the gnu mailing list regarding the inclusion of generated code",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 65,
+          "source_url": "https://www.gnu.org/philosophy/tentative-no-llm-code.html",
+          "published_at": "2026-12-31T07:19:44Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-31T13:50:46Z",
       "stories": [
         {
@@ -10,6 +80,14 @@
           "why_it_matters": "Watch for heightened security measures around proprietary model source code repositories.",
           "source_name": "The Verge",
           "lab_prompt": "Analyze the potential vulnerabilities that could lead to the unauthorized extraction of core model",
+          "media": {
+            "page": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
+            "slides": [
+              {
+                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/04/STK255_Google_Gemini_B_474198.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
+              }
+            ]
+          },
           "category": "AI Industry",
           "accent": "amber",
           "impact_score": 85,
@@ -23,6 +101,14 @@
           "why_it_matters": "Watch for infrastructure constraints and energy grid limitations impacting large-scale AI deployments.",
           "source_name": "The Verge",
           "lab_prompt": "Calculate the projected regional energy deficit caused by scaling data center power consumption to",
+          "media": {
+            "page": "https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids",
+            "slides": [
+              {
+                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/POWER-DATA.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
+              }
+            ]
+          },
           "category": "AI Industry",
           "accent": "amber",
           "impact_score": 78,
@@ -10605,90 +10691,6 @@
           "impact_score": 64,
           "source_url": "https://news.ycombinator.com/item?id=51035703",
           "published_at": "2026-12-24T10:26:21Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-24T15:28:25Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Run hands-free voice and screen AI agents",
-          "what_happened": "A developer published Freefall for Windows, a hands-free voice and screen AI agent built using Rust and Tauri v2.",
-          "why_it_matters": "Watch how desktop automation tools integrate native voice controls with local system access.",
-          "source_name": "Show HN",
-          "lab_prompt": "To build a voice-controlled desktop agent that executes user commands safely, you should first",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 65,
-          "source_url": "https://news.ycombinator.com/item?id=51037499",
-          "published_at": "2026-12-24T13:39:20Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Coordinate team communication with AI native workspaces",
-          "what_happened": "A builder introduced Offloop, an AI-native workspace where autonomous agents join team conversations and collaborate.",
-          "why_it_matters": "See whether multi-agent chat environments improve asynchronous task handoffs between humans and bots.",
-          "source_name": "Show HN",
-          "lab_prompt": "When designing a collaborative chat system where multiple AI agents can communicate, developers need",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 70,
-          "source_url": "https://news.ycombinator.com/item?id=51035965",
-          "published_at": "2026-12-24T11:02:34Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Maintain continuous context across different AI tools",
-          "what_happened": "A creator released OpenNöe, a cloud service and Model Context Protocol server that stores persistent memory for AI agents.",
-          "why_it_matters": "Test if centralized memory layers effectively prevent context loss when switching between different assistant apps.",
-          "source_name": "Show HN",
-          "lab_prompt": "To give an AI agent persistent memory across multiple separate tool sessions, the architecture must",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 75,
-          "source_url": "https://news.ycombinator.com/item?id=51036833",
-          "published_at": "2026-12-24T12:40:07Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Search and transcribe podcasts using Claude",
-          "what_happened": "An engineer shared the Listen Notes Claude Plugin, which adds podcast search and transcription features to the assistant.",
-          "why_it_matters": "Watch how specialized media retrieval plugins expand conversational search capabilities inside language models.",
-          "source_name": "Show HN",
-          "lab_prompt": "When integrating audio transcription search into a large language model workflow, the system should",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 62,
-          "source_url": "https://news.ycombinator.com/item?id=51035703",
-          "published_at": "2026-12-24T10:26:21Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Automate smart homes with privacy focused AI",
-          "what_happened": "A developer released Forge Node, a privacy-oriented and AI-supported platform for smart home automation.",
-          "why_it_matters": "Watch if local smart home automation setups successfully balance AI convenience with data privacy.",
-          "source_name": "Show HN",
-          "lab_prompt": "To design a privacy-first smart home assistant that runs local automations without leaking user data",
-          "media": {
-            "page": "https://github.com/AleksandarDamnjanovic/Forge-Node",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/AleksandarDamnjanovic/Forge-Node/HEAD/docs/banner.jpg"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/AleksandarDamnjanovic/Forge-Node/HEAD/docs/Monolithic_Architecture.jpg"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/AleksandarDamnjanovic/Forge-Node/HEAD/docs/Modular_Architecture.jpg"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 64,
-          "source_url": "https://news.ycombinator.com/item?id=51038097",
-          "published_at": "2026-12-24T14:28:31Z"
         }
       ]
     }
