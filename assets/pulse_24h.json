@@ -1,157 +1,227 @@
 {
-  "updated_at": "2026-12-31T11:37:07Z",
-  "last_checked_at": "2026-12-31T11:37:07Z",
-  "next_scan_at": "2026-12-31T12:00:00Z",
-  "distinct_domains": 1,
-  "edition_theme": "Recent builder releases introduce new tools for tracking agents, verifying actions, running local code, and filtering tests.",
+  "updated_at": "2026-12-31T12:39:32Z",
+  "last_checked_at": "2026-12-31T12:39:32Z",
+  "next_scan_at": "2026-12-31T13:00:00Z",
+  "distinct_domains": 4,
+  "edition_theme": "today's scan covers fbi investigations, new flash memory training, and agent firewalls.",
   "stories": [
     {
       "rank": 1,
-      "headline": "track visitor types and spot stuck agents",
-      "what_happened": "creators launched Whodis, a tool designed to distinguish between human visitors and AI agents while highlighting where those agents encounter navigation roadblocks.",
-      "why_it_matters": "watch how website analytics evolve to accommodate traffic from automated coding and browsing agents.",
-      "category": "AI Tools",
-      "impact_score": 78,
-      "lab_prompt": "analyze this visitor session log to determine if the incoming request is an automated agent or",
-      "accent": "emerald",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51124342",
-      "published_at": "2026-12-30T21:02:44Z",
-      "age_hours": 14.573,
-      "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "creators launched Whodis, a tool designed to distinguish between human visitors and AI agents while highlighting where those agents encounter navigation roadblocks.",
-        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
-      },
-      "depth_notes": {
-        "curious": "watch how website analytics evolve to accommodate traffic from automated coding and browsing agents.",
-        "power": "watch how website analytics evolve to accommodate traffic from automated coding and browsing agents. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "creators launched Whodis, a tool designed to distinguish between human visitors and AI agents while highlighting where those agents encounter navigation roadblocks. [Builder Project] Test prompt: analyze this visitor session log to determine if the incoming request is an automated agent or."
-      },
-      "cover_image": "assets/pulse-thumbs/7855761ef404-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
-      "rank": 2,
-      "headline": "Verify agent actions with an independent security firewall",
-      "what_happened": "Developers introduced Realdetector MCP, an open-source bridge providing deterministic verification tools before agents execute sensitive tasks.",
-      "why_it_matters": "Watch for adoption of independent verification gates before autonomous agents issue financial refunds or approve expenses.",
-      "category": "AI Agents",
-      "impact_score": 82,
-      "lab_prompt": "implement an independent verification gate to check agent transaction intent before authorizing autonomous",
-      "accent": "cyan",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51128500",
-      "published_at": "2026-12-31T04:04:47Z",
-      "age_hours": 7.5388,
-      "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "Developers introduced Realdetector MCP, an open-source bridge providing deterministic verification tools before agents execute sensitive tasks.",
-        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
-      },
-      "depth_notes": {
-        "curious": "Watch for adoption of independent verification gates before autonomous agents issue financial refunds or approve expenses.",
-        "power": "Watch for adoption of independent verification gates before autonomous agents issue financial refunds or approve expenses. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
-        "builder": "Developers introduced Realdetector MCP, an open-source bridge providing deterministic verification tools before agents execute sensitive tasks. [Builder Project] Test prompt: implement an independent verification gate to check agent transaction intent before authorizing autonomous."
-      },
-      "cover_image": "assets/pulse-thumbs/8e3ce8fde766-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
-      "rank": 3,
-      "headline": "run local code generation loops on mac hardware",
-      "what_happened": "a developer shared Code with Dory 2, a Mac utility installable via Homebrew that runs local development tools at ninety-two tokens per second.",
-      "why_it_matters": "local inference speeds on consumer hardware enable faster iteration loops for offline coding assistants.",
-      "category": "AI Tools",
-      "impact_score": 72,
-      "lab_prompt": "configure a local command-line argument parser to route generation tasks to a metal-accelerated backend running",
-      "accent": "emerald",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51127603",
-      "published_at": "2026-12-31T02:06:38Z",
-      "age_hours": 9.508,
-      "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "a developer shared Code with Dory 2, a Mac utility installable via Homebrew that runs local development tools at ninety-two tokens per second.",
-        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
-      },
-      "depth_notes": {
-        "curious": "local inference speeds on consumer hardware enable faster iteration loops for offline coding assistants.",
-        "power": "local inference speeds on consumer hardware enable faster iteration loops for offline coding assistants. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "a developer shared Code with Dory 2, a Mac utility installable via Homebrew that runs local development tools at ninety-two tokens per second. [Builder Project] Test prompt: configure a local command-line argument parser to route generation tasks to a metal-accelerated backend running."
-      },
-      "media": {
-        "page": "https://github.com/maralski/dory2-metal",
-        "slides": [
-          {
-            "url": "https://raw.githubusercontent.com/maralski/dory2-metal/HEAD/docs/mesa-sprint.webp"
-          }
-        ]
-      },
-      "cover_image": "assets/pulse-thumbs/6de9acfe127d-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
-      "rank": 4,
-      "headline": "Catch weak AI written tests using Rust gates",
-      "what_happened": "A builder released Rebut as a zero-LLM Rust gate designed to catch weak or tampered AI-written software tests. The tool operates without language models to inspect test quality.",
-      "why_it_matters": "Non-LLM validation checks offer a deterministic way to audit generated code quality without extra API costs.",
-      "category": "AI Tools",
-      "impact_score": 70,
-      "lab_prompt": "inspect this suite of software tests generated by an ai to detect weak logic or tampering by",
-      "accent": "emerald",
-      "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51131030",
-      "published_at": "2026-12-31T10:43:51Z",
-      "age_hours": 0.8877,
-      "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "A builder released Rebut as a zero-LLM Rust gate designed to catch weak or tampered AI-written software tests. The tool operates without language models to inspect test quality.",
-        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
-      },
-      "depth_notes": {
-        "curious": "Non-LLM validation checks offer a deterministic way to audit generated code quality without extra API costs.",
-        "power": "Non-LLM validation checks offer a deterministic way to audit generated code quality without extra API costs. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "A builder released Rebut as a zero-LLM Rust gate designed to catch weak or tampered AI-written software tests. The tool operates without language models to inspect test quality. [Builder Project] Test prompt: inspect this suite of software tests generated by an ai to detect weak logic or tampering by."
-      },
-      "cover_image": "assets/pulse-thumbs/6ebbaef17f88-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
-      "rank": 5,
       "category": "AI Models",
-      "headline": "Sgyal – Local AI for Mac/Linux with a scanner for Claude trackers",
-      "what_happened": "Reported by Show HN: Sgyal – Local AI for Mac/Linux with a scanner for Claude trackers.",
+      "headline": "Google’s Gemini AI code breach is being investigated by the FBI",
+      "what_happened": "The FBI is reportedly investigating the cyberattack against Google that enabled hackers to steal code from two recently released Gemini AI models.",
       "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
-      "impact_score": 67,
-      "lab_prompt": "When a language model handles Sgyal – Local AI for Mac/Linux with a scanner for Claude trackers, the next token depends on",
+      "impact_score": 80,
+      "lab_prompt": "When a language model handles Google’s Gemini AI code breach is being investigated by the FBI, the next token depends on",
       "accent": "cobalt",
       "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51128256",
-      "published_at": "2026-12-31T03:31:53Z",
-      "age_hours": 8.0872,
+      "source_name": "The Verge",
+      "source_url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
+      "published_at": "2026-12-30T14:28:47Z",
+      "age_hours": 22.1791,
       "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "Reported by Show HN: Sgyal – Local AI for Mac/Linux with a scanner for Claude trackers.",
+        "evidence_tag": "Community Buzz",
+        "shipped": "The FBI is reportedly investigating the cyberattack against Google that enabled hackers to steal code from two recently released Gemini AI models.",
         "caveat": "Check independent evals, context pricing, and rate limits on your own tasks."
       },
       "depth_notes": {
         "curious": "I'm curious how this changes which model I'd pick for an everyday task.",
         "power": "I'm curious how this changes which model I'd pick for an everyday task. Practical check: Check independent evals, context pricing, and rate limits on your own tasks.",
-        "builder": "Reported by Show HN: Sgyal – Local AI for Mac/Linux with a scanner for Claude trackers. [Builder Project] Test prompt: When a language model handles Sgyal – Local AI for Mac/Linux with a scanner for Claude trackers, the next token depends on."
+        "builder": "The FBI is reportedly investigating the cyberattack against Google that enabled hackers to steal code from two recently released Gemini AI models. [Community Buzz] Test prompt: When a language model handles Google’s Gemini AI code breach is being investigated by the FBI, the next token depends on."
       },
-      "cover_image": "assets/pulse-thumbs/1e7805240a4d-ai.webp",
+      "media": {
+        "page": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
+        "slides": [
+          {
+            "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/04/STK255_Google_Gemini_B_474198.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
+          }
+        ]
+      },
+      "cover_image": "assets/pulse-thumbs/cbb9f8e25f6f-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 2,
+      "headline": "spacex used anthropic ai to train grok",
+      "what_happened": "reports indicate that spacex utilized anthropic ai technology in the process of training grok.",
+      "why_it_matters": "watch for further details on how different foundational models are leveraged across competing firms.",
+      "category": "AI Industry",
+      "impact_score": 80,
+      "lab_prompt": "describe how spacex reportedly utilized anthropic ai to train the grok model based on",
+      "accent": "amber",
+      "status": "new",
+      "source_name": "nytimes.com",
+      "source_url": "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html",
+      "published_at": "2026-12-30T18:09:34Z",
+      "age_hours": 18.4994,
+      "zero_hype": {
+        "evidence_tag": "Community Buzz",
+        "shipped": "reports indicate that spacex utilized anthropic ai technology in the process of training grok.",
+        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+      },
+      "depth_notes": {
+        "curious": "watch for further details on how different foundational models are leveraged across competing firms.",
+        "power": "watch for further details on how different foundational models are leveraged across competing firms. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
+        "builder": "reports indicate that spacex utilized anthropic ai technology in the process of training grok. [Community Buzz] Test prompt: describe how spacex reportedly utilized anthropic ai to train the grok model based on."
+      },
+      "cover_image": "assets/pulse-thumbs/e8489d1ec8db-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 3,
+      "category": "AI Industry",
+      "headline": "2026’s biggest power play",
+      "what_happened": "At the start of the year, Meta's new AI data center in rural Louisiana was expected to consume triple the amount of electricity annually that the City of New Orleans uses.",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "impact_score": 66,
+      "lab_prompt": "As teams respond to 2026’s biggest power play, developers watch",
+      "accent": "amber",
+      "status": "new",
+      "source_name": "The Verge",
+      "source_url": "https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids",
+      "published_at": "2026-12-31T12:00:00Z",
+      "age_hours": 0.6588,
+      "zero_hype": {
+        "evidence_tag": "Community Buzz",
+        "shipped": "At the start of the year, Meta's new AI data center in rural Louisiana was expected to consume triple the amount of electricity annually that the City of New Orleans uses.",
+        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+      },
+      "depth_notes": {
+        "curious": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+        "power": "I'm watching for what changes for people paying for, building with, or relying on these tools. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
+        "builder": "At the start of the year, Meta's new AI data center in rural Louisiana was expected to consume triple the amount of electricity annually that the City of New Orleans uses. [Community Buzz] Test prompt: As teams respond to 2026’s biggest power play, developers watch."
+      },
+      "media": {
+        "page": "https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids",
+        "slides": [
+          {
+            "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/POWER-DATA.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
+          }
+        ]
+      },
+      "cover_image": "assets/pulse-thumbs/c6effd7a310e-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 4,
+      "category": "AI Research",
+      "headline": "In-Place Updating of Neural Network Weights in NOR Flash Memory Without Erase…",
+      "what_happened": "Neural networks deployed on microcontrollers often need to be updated to remain accurate for new users and new classes.",
+      "why_it_matters": "I'd start with what the team actually tested before trying the idea on a different problem.",
+      "impact_score": 80,
+      "lab_prompt": "Before trusting a study on In-Place Updating of Neural Network Weights in NOR Flash Memory, a builder checks",
+      "accent": "violet",
+      "status": "new",
+      "source_name": "arXiv",
+      "source_url": "https://arxiv.org/abs/2612.48998v1",
+      "published_at": "2026-12-30T17:59:30Z",
+      "age_hours": 18.6672,
+      "zero_hype": {
+        "evidence_tag": "Research Preprint",
+        "shipped": "Neural networks deployed on microcontrollers often need to be updated to remain accurate for new users and new classes.",
+        "caveat": "Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
+      },
+      "depth_notes": {
+        "curious": "I'd start with what the team actually tested before trying the idea on a different problem.",
+        "power": "I'd start with what the team actually tested before trying the idea on a different problem. Practical check: Preprint or lab benchmark result; check whether code and weights are publicly reproducible.",
+        "builder": "Neural networks deployed on microcontrollers often need to be updated to remain accurate for new users and new classes. [Research Preprint] Test prompt: Before trusting a study on In-Place Updating of Neural Network Weights in NOR Flash Memory, a builder checks."
+      },
+      "cover_image": "assets/pulse-thumbs/c5c914bef452-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 5,
+      "headline": "use realdetector mcp as verification gate for agents",
+      "what_happened": "builders released realdetector mcp, an open-source bridge and hosted server providing deterministic verification for autonomous agents before issuing refunds or approving expenses.",
+      "why_it_matters": "developers can implement independent verification gates to secure autonomous agent actions against injection.",
+      "category": "AI Tools",
+      "impact_score": 78,
+      "lab_prompt": "configure an independent verification gate using realdetector mcp to secure autonomous agent actions like",
+      "accent": "emerald",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51128500",
+      "published_at": "2026-12-31T04:04:47Z",
+      "age_hours": 8.5791,
+      "zero_hype": {
+        "evidence_tag": "Builder Project",
+        "shipped": "builders released realdetector mcp, an open-source bridge and hosted server providing deterministic verification for autonomous agents before issuing refunds or approving expenses.",
+        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+      },
+      "depth_notes": {
+        "curious": "developers can implement independent verification gates to secure autonomous agent actions against injection.",
+        "power": "developers can implement independent verification gates to secure autonomous agent actions against injection. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "builders released realdetector mcp, an open-source bridge and hosted server providing deterministic verification for autonomous agents before issuing refunds or approving expenses. [Builder Project] Test prompt: configure an independent verification gate using realdetector mcp to secure autonomous agent actions like."
+      },
+      "cover_image": "assets/pulse-thumbs/8e3ce8fde766-ai.webp",
       "cover_kind": "editorial"
     }
   ],
   "buzz_stories": [
     {
       "rank": 1,
+      "category": "AI Research",
+      "headline": "Learning to Discover Rubrics at Deployment for Efficient Task Adaptation",
+      "what_happened": "Large language model (LLM) agents are increasingly deployed in open-ended environments where task objectives are under-specified and no task-specific evaluator is available.",
+      "why_it_matters": "I'd start with what the team actually tested before trying the idea on a different problem.",
+      "impact_score": 84,
+      "lab_prompt": "Before trusting a study on Learning to Discover Rubrics at Deployment for Efficient Task Adaptation, a builder checks",
+      "accent": "violet",
+      "status": "new",
+      "source_name": "arXiv",
+      "source_url": "https://arxiv.org/abs/2612.49083v1",
+      "published_at": "2026-12-30T18:41:28Z",
+      "age_hours": 17.9677,
+      "is_buzz": true,
+      "buzz_meta": {
+        "confidence_badge": "Research Preprint",
+        "excitement_angle": "Why builders are talking: Learning to Discover Rubrics at Deployment for Efficient Task Adaptation points toward faster ai research workflows if real-world tests hold up.",
+        "reality_check": "Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
+      },
+      "zero_hype": {
+        "evidence_tag": "Research Preprint",
+        "shipped": "Large language model (LLM) agents are increasingly deployed in open-ended environments where task objectives are under-specified and no task-specific evaluator is available.",
+        "caveat": "Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
+      },
+      "depth_notes": {
+        "curious": "I'd start with what the team actually tested before trying the idea on a different problem.",
+        "power": "I'd start with what the team actually tested before trying the idea on a different problem. Practical check: Preprint or lab benchmark result; check whether code and weights are publicly reproducible.",
+        "builder": "Large language model (LLM) agents are increasingly deployed in open-ended environments where task objectives are under-specified and no task-specific evaluator is available. [Research Preprint] Test prompt: Before trusting a study on Learning to Discover Rubrics at Deployment for Efficient Task Adaptation, a builder checks."
+      }
+    },
+    {
+      "rank": 2,
+      "category": "AI Industry",
+      "headline": "Strict – Peer-to-peer Mac screen sharing powered by Tailscale",
+      "what_happened": "got tired of apple's native screen sharing and I already had a helper app I built for running local ci/cd over Tailscale so I added screen sharing to it.",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "impact_score": 82,
+      "lab_prompt": "As teams respond to Strict – Peer-to-peer Mac screen sharing powered by Tailscale, developers watch",
+      "accent": "amber",
+      "status": "new",
+      "source_name": "Hacker News",
+      "source_url": "https://news.ycombinator.com/item?id=51122864",
+      "published_at": "2026-12-30T19:16:35Z",
+      "age_hours": 17.3825,
+      "is_buzz": true,
+      "buzz_meta": {
+        "confidence_badge": "Builder Project",
+        "excitement_angle": "Why builders are talking: Strict – Peer-to-peer Mac screen sharing powered by Tailscale points toward faster ai industry workflows if real-world tests hold up.",
+        "reality_check": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+      },
+      "zero_hype": {
+        "evidence_tag": "Builder Project",
+        "shipped": "got tired of apple's native screen sharing and I already had a helper app I built for running local ci/cd over Tailscale so I added screen sharing to it.",
+        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+      },
+      "depth_notes": {
+        "curious": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+        "power": "I'm watching for what changes for people paying for, building with, or relying on these tools. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
+        "builder": "got tired of apple's native screen sharing and I already had a helper app I built for running local ci/cd over Tailscale so I added screen sharing to it. [Builder Project] Test prompt: As teams respond to Strict – Peer-to-peer Mac screen sharing powered by Tailscale, developers watch."
+      }
+    },
+    {
+      "rank": 3,
       "category": "AI Industry",
       "headline": "AdaShape 0.4 – a 3D modeler that tries to be uncomplicated",
       "what_happened": "Reported by Show HN: AdaShape 0.4 – a 3D modeler that tries to be uncomplicated.",
@@ -159,11 +229,11 @@
       "impact_score": 81,
       "lab_prompt": "As teams respond to AdaShape 0.4 – a 3D modeler that tries to be uncomplicated, developers watch",
       "accent": "amber",
-      "status": "holding",
+      "status": "new",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51130642",
       "published_at": "2026-12-31T09:55:17Z",
-      "age_hours": 1.6972,
+      "age_hours": 2.7375,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Builder Project",
@@ -182,7 +252,7 @@
       }
     },
     {
-      "rank": 2,
+      "rank": 4,
       "category": "AI Agents",
       "headline": "Whodis – SEE WHICH AGENTS VISIT YOUR SITE AND WHERE THEY GET STUCK",
       "what_happened": "Agents are getting stuck on your site right now.",
@@ -194,7 +264,7 @@
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51124342",
       "published_at": "2026-12-30T21:02:44Z",
-      "age_hours": 14.573,
+      "age_hours": 15.6133,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Builder Project",
@@ -213,100 +283,38 @@
       }
     },
     {
-      "rank": 3,
+      "rank": 5,
+      "headline": "spacex used anthropic ai to train grok",
+      "what_happened": "reports indicate that spacex utilized anthropic ai technology in the process of training grok.",
+      "why_it_matters": "watch for further details on how different foundational models are leveraged across competing firms.",
       "category": "AI Industry",
-      "headline": "Please Do Not Install Code Generated By LLMs Into GNU Packages",
-      "what_happened": "I asked rms what the current stand of GNU project on LLM generated code is, he said he posted a message on gnu-prog mailing list last week and also into gnu.org.",
-      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 66,
-      "lab_prompt": "As teams respond to Please Do Not Install Code Generated By LLMs Into GNU Packages, developers watch",
+      "impact_score": 80,
+      "lab_prompt": "describe how spacex reportedly utilized anthropic ai to train the grok model based on",
       "accent": "amber",
-      "status": "holding",
-      "source_name": "Lobsters AI",
-      "source_url": "https://www.gnu.org/philosophy/tentative-no-llm-code.html",
-      "published_at": "2026-12-31T07:19:44Z",
-      "age_hours": 4.2897,
+      "status": "new",
+      "source_name": "nytimes.com",
+      "source_url": "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html",
+      "published_at": "2026-12-30T18:09:34Z",
+      "age_hours": 18.4994,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Community Buzz",
-        "excitement_angle": "Why builders are talking: Please Do Not Install Code Generated By LLMs Into GNU Packages points toward faster ai industry workflows if real-world tests hold up.",
+        "excitement_angle": "Why builders are talking: spacex used anthropic ai to train grok points toward faster ai industry workflows if real-world tests hold up.",
         "reality_check": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
       },
       "zero_hype": {
         "evidence_tag": "Community Buzz",
-        "shipped": "I asked rms what the current stand of GNU project on LLM generated code is, he said he posted a message on gnu-prog mailing list last week and also into gnu.org.",
+        "shipped": "reports indicate that spacex utilized anthropic ai technology in the process of training grok.",
         "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
       },
       "depth_notes": {
-        "curious": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-        "power": "I'm watching for what changes for people paying for, building with, or relying on these tools. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
-        "builder": "I asked rms what the current stand of GNU project on LLM generated code is, he said he posted a message on gnu-prog mailing list last week and also into gnu.org. [Community Buzz] Test prompt: As teams respond to Please Do Not Install Code Generated By LLMs Into GNU Packages, developers watch."
-      }
-    },
-    {
-      "rank": 4,
-      "category": "AI Industry",
-      "headline": "Code with Dory 2 (looped) on Mac 92 tps",
-      "what_happened": "brew install maralski/tap/dory2-metal dory pull dory launch [opencode|pi|claude|codex|goose|qwen|aider|claw|mini-swe-agent].",
-      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 80,
-      "lab_prompt": "As teams respond to Code with Dory 2 (looped) on Mac 92 tps, developers watch",
-      "accent": "amber",
-      "status": "holding",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51127603",
-      "published_at": "2026-12-31T02:06:38Z",
-      "age_hours": 9.508,
-      "is_buzz": true,
-      "buzz_meta": {
-        "confidence_badge": "Builder Project",
-        "excitement_angle": "Why builders are talking: Code with Dory 2 (looped) on Mac 92 tps points toward faster ai industry workflows if real-world tests hold up.",
-        "reality_check": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
-      },
-      "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "brew install maralski/tap/dory2-metal dory pull dory launch [opencode|pi|claude|codex|goose|qwen|aider|claw|mini-swe-agent].",
-        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
-      },
-      "depth_notes": {
-        "curious": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-        "power": "I'm watching for what changes for people paying for, building with, or relying on these tools. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
-        "builder": "brew install maralski/tap/dory2-metal dory pull dory launch [opencode|pi|claude|codex|goose|qwen|aider|claw|mini-swe-agent]. [Builder Project] Test prompt: As teams respond to Code with Dory 2 (looped) on Mac 92 tps, developers watch."
-      }
-    },
-    {
-      "rank": 5,
-      "category": "AI Industry",
-      "headline": "Linear Tabs (Chrome tabs as plaintext)",
-      "what_happened": "Linear Tabs is a Chrome extension that keeps your browser tabs in sync with a plaintext file, both ways.",
-      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 78,
-      "lab_prompt": "As teams respond to Linear Tabs (Chrome tabs as plaintext), developers watch",
-      "accent": "amber",
-      "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51124007",
-      "published_at": "2026-12-30T20:33:48Z",
-      "age_hours": 15.0552,
-      "is_buzz": true,
-      "buzz_meta": {
-        "confidence_badge": "Builder Project",
-        "excitement_angle": "Why builders are talking: Linear Tabs (Chrome tabs as plaintext) points toward faster ai industry workflows if real-world tests hold up.",
-        "reality_check": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
-      },
-      "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "Linear Tabs is a Chrome extension that keeps your browser tabs in sync with a plaintext file, both ways.",
-        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
-      },
-      "depth_notes": {
-        "curious": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-        "power": "I'm watching for what changes for people paying for, building with, or relying on these tools. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
-        "builder": "Linear Tabs is a Chrome extension that keeps your browser tabs in sync with a plaintext file, both ways. [Builder Project] Test prompt: As teams respond to Linear Tabs (Chrome tabs as plaintext), developers watch."
+        "curious": "watch for further details on how different foundational models are leveraged across competing firms.",
+        "power": "watch for further details on how different foundational models are leveraged across competing firms. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
+        "builder": "reports indicate that spacex utilized anthropic ai technology in the process of training grok. [Community Buzz] Test prompt: describe how spacex reportedly utilized anthropic ai to train the grok model based on."
       }
     }
   ],
   "meta": {
-    "source_hash": "97fa3796754ba73056cb2d48dcfeae695a1e40a7e02fca94d9b22d1458507624"
+    "source_hash": "f201441cd2cb655051cd2af6f9254c52065e560d89b61aee8d0e57aaed0cd3c7"
   }
 }
