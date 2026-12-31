@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-31T18:32:33Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Google doubles paid API prices for Gemini Flash models",
+          "what_happened": "According to Hacker News discussions, Google's paid API prices for Gemini 3.8 Flash and 3.6 Flash doubled on January 1.",
+          "why_it_matters": "Watch for sudden budget increases when running the same code on updated model tiers.",
+          "source_name": "Hacker News",
+          "lab_prompt": "Calculate the monthly cost difference if your api token expenses double overnight for",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=51130664",
+          "published_at": "2026-12-31T09:58:59Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Meta's Louisiana data center requires massive utility power expansion",
+          "what_happened": "The Verge reported that Meta's rural Louisiana AI data center was projected to consume triple the electricity of New Orleans.",
+          "why_it_matters": "Watch for how local energy grids adapt to heavy infrastructure demands from new hardware.",
+          "source_name": "The Verge",
+          "lab_prompt": "Estimate the electrical grid capacity needed to power a massive new data center in",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 80,
+          "source_url": "https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids",
+          "published_at": "2026-12-31T12:00:00Z"
+        },
+        {
+          "rank": 3,
+          "headline": "QMimic trains humanoid motion tracking on single GPU fast",
+          "what_happened": "An arXiv paper introduced QMimic, showing model-free off-policy reinforcement learning can track massive motions in minutes.",
+          "why_it_matters": "Watch for faster simulation training cycles without needing complex differentiable world models.",
+          "source_name": "arXiv",
+          "lab_prompt": "Explain how model-free off-policy reinforcement learning trains humanoid robot motion tracking without",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 85,
+          "source_url": "https://arxiv.org/abs/2612.49114v1",
+          "published_at": "2026-12-30T18:50:47Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Loocas weather model uses looped neural network weights efficiently",
+          "what_happened": "An arXiv report detailed Loocas, a small looped neural network that forecasts global weather by reusing layers.",
+          "why_it_matters": "Watch for smaller parameter counts achieving high performance through repeated weight application.",
+          "source_name": "arXiv",
+          "lab_prompt": "Compare how traditional transformer weather models differ from looped neural network architectures that",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 78,
+          "source_url": "https://arxiv.org/abs/2612.49145v1",
+          "published_at": "2026-12-30T18:57:17Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Meta-rubrics help agents discover deployment tasks without fixed evaluators",
+          "what_happened": "An arXiv paper discussed how agents can construct verification gaps to evaluate open-ended tasks at deployment.",
+          "why_it_matters": "Watch for improved agent autonomy when tackling under-specified goals without pre-existing rubrics.",
+          "source_name": "arXiv",
+          "lab_prompt": "Describe how an artificial intelligence agent constructs a verification gap for open-ended tasks when",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 82,
+          "source_url": "https://arxiv.org/abs/2612.49083v1",
+          "published_at": "2026-12-30T18:41:28Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-31T17:35:59Z",
       "stories": [
         {
@@ -23,6 +93,14 @@
           "why_it_matters": "Watch for local grid capacity limits affecting rural infrastructure rollout.",
           "source_name": "The Verge",
           "lab_prompt": "simulate rural power grid constraints for large scale data center electricity demands by",
+          "media": {
+            "page": "https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids",
+            "slides": [
+              {
+                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/POWER-DATA.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
+              }
+            ]
+          },
           "category": "AI Industry",
           "accent": "amber",
           "impact_score": 75,
@@ -10594,93 +10672,6 @@
           "impact_score": 68,
           "source_url": "https://news.ycombinator.com/item?id=51037499",
           "published_at": "2026-12-24T13:39:20Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-24T16:35:19Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: OpenNöe – A memory layer for all MCP agents and AI-native teams",
-          "what_happened": "As a developer, I had a difficult time changing AI tools while continuing my project's context and records.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on show HN: OpenNöe – A memory layer for all MCP agents and AI-native teams, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 66,
-          "source_url": "https://news.ycombinator.com/item?id=51036833",
-          "published_at": "2026-12-24T12:40:07Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Show HN: Offloop – AI Native Slack",
-          "what_happened": "Hi HN, I am Yifei and I am building a collaborative workspace where people and AI agents work together.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to show HN: Offloop – AI Native Slack, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=51035965",
-          "published_at": "2026-12-24T11:02:34Z"
-        },
-        {
-          "rank": 3,
-          "headline": "EdgeForager releases a free open-source market research agent",
-          "what_happened": "A developer published EdgeForager as a free open-source AI agent dedicated to performing market research tasks. The project was shared on Hacker News for community feedback.",
-          "why_it_matters": "Watch how specialized open-source research agents handle data gathering tasks in practice.",
-          "source_name": "Show HN",
-          "lab_prompt": "Build an open-source market research agent that gathers industry data and summarizes trends for",
-          "media": {
-            "page": "https://github.com/weijianzhg/edgeforager",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/weijianzhg/edgeforager/HEAD/docs/screenshots/prediction-example.jpg"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/weijianzhg/edgeforager/HEAD/docs/screenshots/findings.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/weijianzhg/edgeforager/HEAD/docs/screenshots/working-hours.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/weijianzhg/edgeforager/HEAD/docs/market-scan.jpg"
-              }
-            ]
-          },
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 65,
-          "source_url": "https://news.ycombinator.com/item?id=51038833",
-          "published_at": "2026-12-24T15:29:18Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Freefall releases a hands-free voice and screen agent",
-          "what_happened": "A developer shared Freefall for Windows, built using Rust and Tauri v2. The tool operates as a hands-free voice and screen AI agent.",
-          "why_it_matters": "Watch whether Rust-based desktop integrations improve voice and screen interaction speeds.",
-          "source_name": "Show HN",
-          "lab_prompt": "Program a hands-free voice and screen assistant using Rust to execute desktop commands based",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 68,
-          "source_url": "https://news.ycombinator.com/item?id=51037499",
-          "published_at": "2026-12-24T13:39:20Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Listen Notes launches a Claude plugin for podcast search",
-          "what_happened": "A developer introduced the Listen Notes Claude Plugin for podcast search and transcription capabilities. The release allows Claude users to query audio content directly.",
-          "why_it_matters": "Watch how media search plugins expand LLM utility into audio transcription retrieval.",
-          "source_name": "Show HN",
-          "lab_prompt": "Integrate a podcast search and transcription plugin into an AI assistant to query audio",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 64,
-          "source_url": "https://news.ycombinator.com/item?id=51035703",
-          "published_at": "2026-12-24T10:26:21Z"
         }
       ]
     }
