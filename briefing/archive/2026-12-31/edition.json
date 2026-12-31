@@ -1,0 +1,39 @@
+{
+  "game": {
+    "date": "2026-12-31",
+    "bus": false,
+    "rounds": [
+      {
+        "label": "Story · Missing word",
+        "evidence": "A new Mac utility runs local development tools at ninety-two tokens per second, enabling faster iteration loops for offline ____ assistants.",
+        "question": "Which word completes this line from the briefing?",
+        "why": "A new Mac utility runs local development tools at ninety-two tokens per second, enabling faster iteration loops for offline coding assistants.",
+        "correct": 0,
+        "choices": [
+          "coding",
+          "utility"
+        ]
+      },
+      {
+        "label": "Why it matters · Missing word",
+        "evidence": "Fast ____ speeds mean you can experiment with coding helpers offline without sending personal projects to external servers.",
+        "question": "Which word completes this line from the briefing?",
+        "why": "Fast local speeds mean you can experiment with coding helpers offline without sending personal projects to external servers.",
+        "correct": 1,
+        "choices": [
+          "Fast",
+          "local"
+        ]
+      }
+    ],
+    "headline": "Run local code generation loops on Mac hardware",
+    "summary": "A new Mac utility runs local development tools at ninety-two tokens per second, enabling faster iteration loops for offline coding assistants.",
+    "source": "https://news.ycombinator.com/item?id=51127603",
+    "limits": ""
+  },
+  "why": "Fast local speeds mean you can experiment with coding helpers offline without sending personal projects to external servers.",
+  "activity": "Use your local coding assistant to generate a basic Python script that organizes weekly grocery expenses.",
+  "prompt": "Write a short Python script that reads a list of grocery items with prices, calculates the total, and prints a neat weekly summary.",
+  "tip": "Always read through the generated lines of code yourself to make sure you understand what it does before executing it on your machine.",
+  "coverage": ""
+}
