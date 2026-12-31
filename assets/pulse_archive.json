@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-31T09:47:35Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Run local code models quickly on mac hardware",
+          "what_happened": "A developer shared Dory 2, a command-line tool allowing users to install and launch various coding models locally via Homebrew.",
+          "why_it_matters": "Check if local execution speeds on consumer hardware change how developers run everyday coding assistants.",
+          "source_name": "Show HN",
+          "lab_prompt": "configure a local hardware runtime to benchmark token generation speeds for coding assistants when",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=51127603",
+          "published_at": "2026-12-31T02:06:38Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Track visiting AI agents and spot where they get stuck",
+          "what_happened": "Sid and collaborators released Whodis to differentiate humans from AI agents, identify agent types, and pinpoint site navigation bottlenecks.",
+          "why_it_matters": "Watch for whether these visitor diagnostics help developers successfully guide autonomous agents through web interfaces.",
+          "source_name": "Show HN",
+          "lab_prompt": "analyze the web traffic logs to isolate autonomous agent sessions and pinpoint exactly where",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=51124342",
+          "published_at": "2026-12-30T21:02:44Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Verify agent actions with an independent security firewall",
+          "what_happened": "Developers introduced Realdetector MCP, an open-source bridge providing deterministic verification tools before agents execute sensitive tasks.",
+          "why_it_matters": "Watch for adoption of independent verification gates before autonomous agents issue financial refunds or approve expenses.",
+          "source_name": "Show HN",
+          "lab_prompt": "implement an independent verification gate to check agent transaction intent before authorizing autonomous",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 82,
+          "source_url": "https://news.ycombinator.com/item?id=51128500",
+          "published_at": "2026-12-31T04:04:47Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Estimate the AI token bill of any GitHub repo",
+          "what_happened": "Software value is now token value.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "Show HN",
+          "lab_prompt": "As teams respond to Estimate the AI token bill of any GitHub repo, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 67,
+          "source_url": "https://news.ycombinator.com/item?id=51125497",
+          "published_at": "2026-12-30T22:29:52Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Sgyal – Local AI for Mac/Linux with a scanner for Claude trackers",
+          "what_happened": "Reported by Show HN: Sgyal – Local AI for Mac/Linux with a scanner for Claude trackers.",
+          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
+          "source_name": "Show HN",
+          "lab_prompt": "When a language model handles Sgyal – Local AI for Mac/Linux with a scanner for Claude trackers, the next token depends on",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 67,
+          "source_url": "https://news.ycombinator.com/item?id=51128256",
+          "published_at": "2026-12-31T03:31:53Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-31T08:48:10Z",
       "stories": [
         {
@@ -23,6 +93,14 @@
           "why_it_matters": "Check if local execution speeds on consumer hardware change how developers run everyday coding assistants.",
           "source_name": "Show HN",
           "lab_prompt": "configure a local hardware runtime to benchmark token generation speeds for coding assistants when",
+          "media": {
+            "page": "https://github.com/maralski/dory2-metal",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/maralski/dory2-metal/HEAD/docs/mesa-sprint.webp"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 68,
@@ -10669,101 +10747,6 @@
           "impact_score": 63,
           "source_url": "https://news.ycombinator.com/item?id=51033528",
           "published_at": "2026-12-24T05:13:58Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-24T09:39:39Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Manage ephemeral workspaces and hard spend caps",
-          "what_happened": "A developer published Tillpad on Hacker News to provide ephemeral workspaces and hard spend caps specifically for running AI agents.",
-          "why_it_matters": "Watch for tighter budget controls becoming standard practice when deploying autonomous multi-step agent loops.",
-          "source_name": "Show HN",
-          "lab_prompt": "write a python function that configures a hard spending limit for an autonomous agent working in",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 71,
-          "source_url": "https://news.ycombinator.com/item?id=51027239",
-          "published_at": "2026-12-23T18:53:34Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Browse privately with a custom chromium browser",
-          "what_happened": "An independent builder shared Sumo on Hacker News, introducing a private Chromium browser built for both humans and AI agents.",
-          "why_it_matters": "Expect more local browser environments tailored to isolate agent web browsing sessions from personal data.",
-          "source_name": "Show HN",
-          "lab_prompt": "list three security features needed when running an autonomous web browsing agent inside a custom",
-          "media": {
-            "page": "https://github.com/amplifiedarchitect/SumoBrowser",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/amplifiedarchitect/SumoBrowser/HEAD/packages/agent/apps/app/public/icon/128.png"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 68,
-          "source_url": "https://news.ycombinator.com/item?id=51027635",
-          "published_at": "2026-12-23T19:20:12Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Monitor provider usage and local gpu health",
-          "what_happened": "A creator released Provider Usage to display live quotas, balances, spend limits, and local GPU health in a composer-dock popover.",
-          "why_it_matters": "Watch for developers adopting unified dashboard popovers to keep track of fragmented model quotas and hardware metrics.",
-          "source_name": "Show HN",
-          "lab_prompt": "create a json schema for tracking live api token quotas and local gpu temperatures for",
-          "media": {
-            "page": "https://github.com/krotname/dsh-opencode-go-usage",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/krotname/dsh-opencode-go-usage/HEAD/docs/assets/hero-ru.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/krotname/dsh-opencode-go-usage/HEAD/docs/assets/screenshots/feature-exhausted-ru.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/krotname/dsh-opencode-go-usage/HEAD/docs/assets/screenshots/feature-spend-ru.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/krotname/dsh-opencode-go-usage/HEAD/docs/assets/screenshots/feature-gpu-ru.png"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 75,
-          "source_url": "https://news.ycombinator.com/item?id=51034420",
-          "published_at": "2026-12-24T07:16:43Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Access machine readable negotiated healthcare prices",
-          "what_happened": "A developer released benefitpredict.org to make US health care prices transparent and open source for both consumers and machines.",
-          "why_it_matters": "Watch for more structured domain-specific datasets designed to let local models reason over complex public utility pricing.",
-          "source_name": "Show HN",
-          "lab_prompt": "parse the following hospital price transparency dataset to extract negotiated rates for standard",
-          "category": "AI Research",
-          "accent": "violet",
-          "impact_score": 73,
-          "source_url": "https://news.ycombinator.com/item?id=51031236",
-          "published_at": "2026-12-24T00:33:12Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Automate research publishing through an ai run journal",
-          "what_happened": "A creator built an indexable journal where an AI editor handles submissions, assigns AI reviewers, and completes peer review in ten minutes.",
-          "why_it_matters": "Watch how fully automated peer-review pipelines influence how tiny experimental findings are shared and indexed.",
-          "source_name": "Show HN",
-          "lab_prompt": "simulate an automated peer review discussion between two ai reviewers evaluating a short experimental",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 78,
-          "source_url": "https://news.ycombinator.com/item?id=51030778",
-          "published_at": "2026-12-23T23:42:49Z"
         }
       ]
     }
