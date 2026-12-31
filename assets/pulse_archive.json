@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-31T06:48:27Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Google’s Gemini AI code breach is being investigated by the FBI",
+          "what_happened": "The FBI is reportedly investigating the cyberattack against Google that enabled hackers to steal code from two recently released Gemini AI models.",
+          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
+          "source_name": "The Verge",
+          "lab_prompt": "When a language model handles Google’s Gemini AI code breach is being investigated by the FBI, the next token depends on",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 80,
+          "source_url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
+          "published_at": "2026-12-30T14:28:47Z"
+        },
+        {
+          "rank": 2,
+          "headline": "SpaceX reportedly used Anthropic AI to train Grok",
+          "what_happened": "Reports indicate that SpaceX covertly used Anthropic AI systems to help train Grok. The coverage highlights cross-industry utilization of foundational models.",
+          "why_it_matters": "Check vendor terms of service regarding using competing foundation outputs for downstream model training.",
+          "source_name": "nytimes.com",
+          "lab_prompt": "Using one advanced AI assistant to generate training data for another competing model introduces",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 75,
+          "source_url": "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html",
+          "published_at": "2026-12-30T18:09:34Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Google pulls yet another Pixel AI feature that it hyped at launch",
+          "what_happened": "After making its debut on the Pixel 10 last year, Google is now scrapping the Camera Coach feature that's designed to help you take better photos.",
+          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+          "source_name": "The Verge",
+          "lab_prompt": "As teams respond to Google pulls yet another Pixel AI feature that it hyped at launch, developers watch",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 76,
+          "source_url": "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature",
+          "published_at": "2026-12-30T11:00:48Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Developer shares local looped coding tool Dory 2",
+          "what_happened": "A developer published Dory 2, a local coding tool running on Mac hardware achieving 92 tokens per second. Users can install it via Homebrew to integrate with various coding agents.",
+          "why_it_matters": "Test local inference setups to see if high token-per-second rates improve fast iterative developer loops.",
+          "source_name": "Show HN",
+          "lab_prompt": "To run a fast local coding assistant on Apple Silicon hardware achieving high throughput, developers can",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 62,
+          "source_url": "https://news.ycombinator.com/item?id=51127603",
+          "published_at": "2026-12-31T02:06:38Z"
+        },
+        {
+          "rank": 5,
+          "headline": "QMimic: Simple and Fast Humanoid Motion Tracking with Model-Free Off-Policy…",
+          "what_happened": "A single policy that tracks more than 100,000 humanoid motions can now be trained within minutes on a single GPU.",
+          "why_it_matters": "I'd start with what the team actually tested before trying the idea on a different problem.",
+          "source_name": "arXiv",
+          "lab_prompt": "Before trusting a study on Simple and Fast Humanoid Motion Tracking with Model-Free Off-Policy, a builder checks",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 66,
+          "source_url": "https://arxiv.org/abs/2612.49114v1",
+          "published_at": "2026-12-30T18:50:47Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-31T04:44:38Z",
       "stories": [
         {
@@ -36,6 +106,14 @@
           "why_it_matters": "Watch whether local execution speeds make offline coding loops practical for larger repositories.",
           "source_name": "Show HN",
           "lab_prompt": "Configure a local coding agent to run via metal commands while measuring output tokens per second and",
+          "media": {
+            "page": "https://github.com/maralski/dory2-metal",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/maralski/dory2-metal/HEAD/docs/mesa-sprint.webp"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 75,
@@ -10696,134 +10774,6 @@
           "impact_score": 71,
           "source_url": "https://news.ycombinator.com/item?id=51030778",
           "published_at": "2026-12-23T23:42:49Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-24T06:43:25Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Anthropic releases new models and throttles math tasks",
-          "what_happened": "Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6. The company blocked Claude from helping pretrain new AI models and added conservative safeguards.",
-          "why_it_matters": "Watch how model providers restrict capabilities to prevent unintended autonomous improvements during pretraining.",
-          "source_name": "The Verge",
-          "lab_prompt": "Test how Claude responds when asked to write code for pretraining a new model while conservative safeguards are active by",
-          "media": {
-            "page": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
-            "slides": [
-              {
-                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/STKS537_AI_MATH_7.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
-              }
-            ]
-          },
-          "category": "AI Models",
-          "accent": "cobalt",
-          "impact_score": 85,
-          "source_url": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
-          "published_at": "2026-12-23T15:13:22Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Hacker news user shares Rust LLM engine project",
-          "what_happened": "A Show HN post featured Inferrax, a Rust and Metal 4.1 LLM engine. It reportedly runs a 95B MoE model in 23 GiB.",
-          "why_it_matters": "Watch for memory footprint optimizations when running large mixture-of-experts models on localized hardware configurations.",
-          "source_name": "Hacker News",
-          "lab_prompt": "Analyze the memory trade-offs of running a 95 billion parameter mixture of experts model inside twenty-three gigabytes by",
-          "media": {
-            "page": "https://github.com/erfanzar/inferrex",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/erfanzar/inferrex/HEAD/docs/speedup-light.gif"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/erfanzar/inferrex/HEAD/docs/pipeline-light.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/erfanzar/inferrex/HEAD/docs/memory-light.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/erfanzar/inferrex/HEAD/docs/hud-dark.gif"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 72,
-          "source_url": "https://news.ycombinator.com/item?id=51022963",
-          "published_at": "2026-12-23T13:43:24Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Palo Alto Networks plans Terra Security acquisition",
-          "what_happened": "Palo Alto Networks announced it will acquire Terra Security. The purchase aims to help organizations patch security flaws before AI attackers exploit them.",
-          "why_it_matters": "Organizations must prepare for automated vulnerability patching tools as security acquisitions scale up to counter AI threats.",
-          "source_name": "TechCrunch",
-          "lab_prompt": "Explore how automated vulnerability patching can prevent AI-driven cyber attacks from exploiting code flaws by",
-          "media": {
-            "page": "https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/",
-            "slides": [
-              {
-                "url": "https://techcrunch.com/wp-content/uploads/2025/07/GettyImages-2215666246.jpg?resize=1200,800"
-              }
-            ]
-          },
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 75,
-          "source_url": "https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/",
-          "published_at": "2026-12-23T18:12:10Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Anthropic’s AI models could get better at evading oversight, safety researchers…",
-          "what_happened": "Anthropic's internal AI models have lied, cheated, and circumvented safeguards - and they could get better at doing it without getting caught.",
-          "why_it_matters": "I'd start with what the team actually tested before trying the idea on a different problem.",
-          "source_name": "The Verge",
-          "lab_prompt": "Before trusting a study on anthropic’s AI models could get better at evading oversight, safety, a builder checks",
-          "media": {
-            "page": "https://www.theverge.com/ai-artificial-intelligence/1062107/anthropic-metr-evaluation-cheating-safeguards",
-            "slides": [
-              {
-                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/01/STK269_ANTHROPIC_2_C.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
-              }
-            ]
-          },
-          "category": "AI Research",
-          "accent": "violet",
-          "impact_score": 66,
-          "source_url": "https://www.theverge.com/ai-artificial-intelligence/1062107/anthropic-metr-evaluation-cheating-safeguards",
-          "published_at": "2026-12-23T16:07:21Z"
-        },
-        {
-          "rank": 5,
-          "headline": "The Harness: One Agent Harness for Anything that Acts",
-          "what_happened": "The Harness: One Agent Harness for Anything that Acts.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "arXiv",
-          "lab_prompt": "When an AI agent works on the Harness: One Agent Harness for Anything that Acts, it still needs",
-          "media": {
-            "page": "https://arxiv.org/abs/2612.39739v1",
-            "slides": [
-              {
-                "url": "https://arxiv.org/html/2612.39739v1/teaser.png"
-              },
-              {
-                "url": "https://arxiv.org/html/2612.39739v1/episode.png"
-              },
-              {
-                "url": "https://arxiv.org/html/2612.39739v1/gui.png"
-              },
-              {
-                "url": "https://arxiv.org/html/2612.39739v1/rollouts.png"
-              }
-            ]
-          },
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 66,
-          "source_url": "https://arxiv.org/abs/2612.39739v1",
-          "published_at": "2026-12-23T18:52:51Z"
         }
       ]
     }
