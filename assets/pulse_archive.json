@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-31T07:59:35Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Track visiting AI agents and spot where they get stuck",
+          "what_happened": "Sid and collaborators released Whodis to differentiate humans from AI agents, identify agent types, and pinpoint site navigation bottlenecks.",
+          "why_it_matters": "Watch for whether these visitor diagnostics help developers successfully guide autonomous agents through web interfaces.",
+          "source_name": "Show HN",
+          "lab_prompt": "analyze the web traffic logs to isolate autonomous agent sessions and pinpoint exactly where",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=51124342",
+          "published_at": "2026-12-30T21:02:44Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Run local code models quickly on mac hardware",
+          "what_happened": "A developer shared Dory 2, a command-line tool allowing users to install and launch various coding models locally via Homebrew.",
+          "why_it_matters": "Check if local execution speeds on consumer hardware change how developers run everyday coding assistants.",
+          "source_name": "Show HN",
+          "lab_prompt": "configure a local hardware runtime to benchmark token generation speeds for coding assistants when",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=51127603",
+          "published_at": "2026-12-31T02:06:38Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Verify agent actions with an independent security firewall",
+          "what_happened": "Developers introduced Realdetector MCP, an open-source bridge providing deterministic verification tools before agents execute sensitive tasks.",
+          "why_it_matters": "Watch for adoption of independent verification gates before autonomous agents issue financial refunds or approve expenses.",
+          "source_name": "Show HN",
+          "lab_prompt": "implement an independent verification gate to check agent transaction intent before authorizing autonomous",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 82,
+          "source_url": "https://news.ycombinator.com/item?id=51128500",
+          "published_at": "2026-12-31T04:04:47Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Estimate token costs for popular github software repositories",
+          "what_happened": "A developer released an estimator tool designed to calculate the approximate AI token bills associated with building specific GitHub repos.",
+          "why_it_matters": "Watch how repository token estimates alter how teams calculate the overall software value and expenses of projects.",
+          "source_name": "Show HN",
+          "lab_prompt": "calculate the estimated token expenditure required to generate the codebase of a popular open",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=51125497",
+          "published_at": "2026-12-30T22:29:52Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Scan local systems for trackers using local mac tools",
+          "what_happened": "A developer published Sgyal, a local AI tool for Mac and Linux environments that includes a scanner specifically for Claude trackers.",
+          "why_it_matters": "Watch whether localized privacy scanners become standard additions for developers managing local AI tooling.",
+          "source_name": "Show HN",
+          "lab_prompt": "scan the local machine environment to detect and log unauthorized tracking endpoints when operating",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 60,
+          "source_url": "https://news.ycombinator.com/item?id=51128256",
+          "published_at": "2026-12-31T03:31:53Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-31T06:48:27Z",
       "stories": [
         {
@@ -10,6 +80,14 @@
           "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
           "source_name": "The Verge",
           "lab_prompt": "When a language model handles Google’s Gemini AI code breach is being investigated by the FBI, the next token depends on",
+          "media": {
+            "page": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
+            "slides": [
+              {
+                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/04/STK255_Google_Gemini_B_474198.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
+              }
+            ]
+          },
           "category": "AI Models",
           "accent": "cobalt",
           "impact_score": 80,
@@ -36,6 +114,14 @@
           "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
           "source_name": "The Verge",
           "lab_prompt": "As teams respond to Google pulls yet another Pixel AI feature that it hyped at launch, developers watch",
+          "media": {
+            "page": "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature",
+            "slides": [
+              {
+                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/08/257917_Google_Pixel_10_review_AJohnson_0005.jpg?quality=90&strip=all&crop=0%2C10.723165084465%2C100%2C78.55366983107&w=1200"
+              }
+            ]
+          },
           "category": "AI Industry",
           "accent": "amber",
           "impact_score": 76,
@@ -49,6 +135,14 @@
           "why_it_matters": "Test local inference setups to see if high token-per-second rates improve fast iterative developer loops.",
           "source_name": "Show HN",
           "lab_prompt": "To run a fast local coding assistant on Apple Silicon hardware achieving high throughput, developers can",
+          "media": {
+            "page": "https://github.com/maralski/dory2-metal",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/maralski/dory2-metal/HEAD/docs/mesa-sprint.webp"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 62,
@@ -62,6 +156,14 @@
           "why_it_matters": "I'd start with what the team actually tested before trying the idea on a different problem.",
           "source_name": "arXiv",
           "lab_prompt": "Before trusting a study on Simple and Fast Humanoid Motion Tracking with Model-Free Off-Policy, a builder checks",
+          "media": {
+            "page": "https://arxiv.org/abs/2612.49114v1",
+            "slides": [
+              {
+                "url": "https://arxiv.org/html/2612.49114v1/figures/teaser/strip.png"
+              }
+            ]
+          },
           "category": "AI Research",
           "accent": "violet",
           "impact_score": 66,
@@ -10679,101 +10781,6 @@
           "impact_score": 68,
           "source_url": "https://news.ycombinator.com/item?id=51034420",
           "published_at": "2026-12-24T07:16:43Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-24T07:55:33Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: Negotiated US health care prices made transparent and open source",
-          "what_happened": "Hi HN!",
-          "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to negotiated US health care prices made transparent and open source, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 81,
-          "source_url": "https://news.ycombinator.com/item?id=51031236",
-          "published_at": "2026-12-24T00:33:12Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Show HN: Sumo – A private Chromium browser built for you and your AI agents",
-          "what_happened": "Show HN: Sumo – A private Chromium browser built for you and your AI agents.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on a private Chromium browser built for you and your AI agents, it still needs",
-          "media": {
-            "page": "https://github.com/amplifiedarchitect/SumoBrowser",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/amplifiedarchitect/SumoBrowser/HEAD/packages/agent/apps/app/public/icon/128.png"
-              }
-            ]
-          },
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=51027635",
-          "published_at": "2026-12-23T19:20:12Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Show HN: Tillpad – Ephemeral workspaces and hard spend caps for AI agents",
-          "what_happened": "Show HN: Tillpad – Ephemeral workspaces and hard spend caps for AI agents.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on ephemeral workspaces and hard spend caps for AI agents, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 66,
-          "source_url": "https://news.ycombinator.com/item?id=51027239",
-          "published_at": "2026-12-23T18:53:34Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Show HN: Provider Usage – AI Quotas and GPU Health for DeepSeek Harness",
-          "what_happened": "Live quotas, balances, spend limits and local GPU health for DeepSeek Harness in one composer-dock popover.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to show HN: Provider Usage – AI Quotas and GPU Health for DeepSeek Harness, developers watch",
-          "media": {
-            "page": "https://github.com/krotname/dsh-opencode-go-usage",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/krotname/dsh-opencode-go-usage/HEAD/docs/assets/hero-ru.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/krotname/dsh-opencode-go-usage/HEAD/docs/assets/screenshots/feature-exhausted-ru.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/krotname/dsh-opencode-go-usage/HEAD/docs/assets/screenshots/feature-spend-ru.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/krotname/dsh-opencode-go-usage/HEAD/docs/assets/screenshots/feature-gpu-ru.png"
-              }
-            ]
-          },
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://news.ycombinator.com/item?id=51034420",
-          "published_at": "2026-12-24T07:16:43Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Show HN: An AI-run, indexable journal where your AI submits its own research",
-          "what_happened": "I find AI now produces tons of small findings that aren't big enough for traditional journals, and even preprints won't accept AI as an author.",
-          "why_it_matters": "I'd start with what the team actually tested before trying the idea on a different problem.",
-          "source_name": "Show HN",
-          "lab_prompt": "Before trusting a study on an AI-run, indexable journal where your AI submits its own research, a builder checks",
-          "category": "AI Research",
-          "accent": "violet",
-          "impact_score": 71,
-          "source_url": "https://news.ycombinator.com/item?id=51030778",
-          "published_at": "2026-12-23T23:42:49Z"
         }
       ]
     }

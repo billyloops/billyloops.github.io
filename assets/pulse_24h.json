@@ -1,130 +1,60 @@
 {
-  "updated_at": "2026-12-31T06:48:27Z",
-  "last_checked_at": "2026-12-31T06:48:27Z",
-  "next_scan_at": "2026-12-31T07:00:00Z",
-  "distinct_domains": 4,
-  "edition_theme": "Security breaches, hardware feature removals, and new reinforcement learning methods shape today's AI landscape.",
+  "updated_at": "2026-12-31T07:59:35Z",
+  "last_checked_at": "2026-12-31T07:59:35Z",
+  "next_scan_at": "2026-12-31T08:00:00Z",
+  "distinct_domains": 1,
+  "edition_theme": "Today's scan covers new tools and utilities for tracking agents, local models, and token costs.",
   "stories": [
     {
       "rank": 1,
-      "category": "AI Models",
-      "headline": "Google’s Gemini AI code breach is being investigated by the FBI",
-      "what_happened": "The FBI is reportedly investigating the cyberattack against Google that enabled hackers to steal code from two recently released Gemini AI models.",
-      "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
-      "impact_score": 80,
-      "lab_prompt": "When a language model handles Google’s Gemini AI code breach is being investigated by the FBI, the next token depends on",
-      "accent": "cobalt",
+      "headline": "Track visiting AI agents and spot where they get stuck",
+      "what_happened": "Sid and collaborators released Whodis to differentiate humans from AI agents, identify agent types, and pinpoint site navigation bottlenecks.",
+      "why_it_matters": "Watch for whether these visitor diagnostics help developers successfully guide autonomous agents through web interfaces.",
+      "category": "AI Tools",
+      "impact_score": 75,
+      "lab_prompt": "analyze the web traffic logs to isolate autonomous agent sessions and pinpoint exactly where",
+      "accent": "emerald",
       "status": "new",
-      "source_name": "The Verge",
-      "source_url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
-      "published_at": "2026-12-30T14:28:47Z",
-      "age_hours": 16.3277,
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51124342",
+      "published_at": "2026-12-30T21:02:44Z",
+      "age_hours": 10.9475,
       "zero_hype": {
-        "evidence_tag": "Community Buzz",
-        "shipped": "The FBI is reportedly investigating the cyberattack against Google that enabled hackers to steal code from two recently released Gemini AI models.",
-        "caveat": "Check independent evals, context pricing, and rate limits on your own tasks."
+        "evidence_tag": "Builder Project",
+        "shipped": "Sid and collaborators released Whodis to differentiate humans from AI agents, identify agent types, and pinpoint site navigation bottlenecks.",
+        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "depth_notes": {
-        "curious": "I'm curious how this changes which model I'd pick for an everyday task.",
-        "power": "I'm curious how this changes which model I'd pick for an everyday task. Practical check: Check independent evals, context pricing, and rate limits on your own tasks.",
-        "builder": "The FBI is reportedly investigating the cyberattack against Google that enabled hackers to steal code from two recently released Gemini AI models. [Community Buzz] Test prompt: When a language model handles Google’s Gemini AI code breach is being investigated by the FBI, the next token depends on."
+        "curious": "Watch for whether these visitor diagnostics help developers successfully guide autonomous agents through web interfaces.",
+        "power": "Watch for whether these visitor diagnostics help developers successfully guide autonomous agents through web interfaces. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "Sid and collaborators released Whodis to differentiate humans from AI agents, identify agent types, and pinpoint site navigation bottlenecks. [Builder Project] Test prompt: analyze the web traffic logs to isolate autonomous agent sessions and pinpoint exactly where."
       },
-      "media": {
-        "page": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
-        "slides": [
-          {
-            "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/04/STK255_Google_Gemini_B_474198.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
-          }
-        ]
-      },
-      "cover_image": "assets/pulse-thumbs/cbb9f8e25f6f-ai.webp",
+      "cover_image": "assets/pulse-thumbs/7855761ef404-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 2,
-      "headline": "SpaceX reportedly used Anthropic AI to train Grok",
-      "what_happened": "Reports indicate that SpaceX covertly used Anthropic AI systems to help train Grok. The coverage highlights cross-industry utilization of foundational models.",
-      "why_it_matters": "Check vendor terms of service regarding using competing foundation outputs for downstream model training.",
-      "category": "AI Industry",
-      "impact_score": 75,
-      "lab_prompt": "Using one advanced AI assistant to generate training data for another competing model introduces",
-      "accent": "amber",
-      "status": "new",
-      "source_name": "nytimes.com",
-      "source_url": "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html",
-      "published_at": "2026-12-30T18:09:34Z",
-      "age_hours": 12.648,
-      "zero_hype": {
-        "evidence_tag": "Community Buzz",
-        "shipped": "Reports indicate that SpaceX covertly used Anthropic AI systems to help train Grok. The coverage highlights cross-industry utilization of foundational models.",
-        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
-      },
-      "depth_notes": {
-        "curious": "Check vendor terms of service regarding using competing foundation outputs for downstream model training.",
-        "power": "Check vendor terms of service regarding using competing foundation outputs for downstream model training. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
-        "builder": "Reports indicate that SpaceX covertly used Anthropic AI systems to help train Grok. The coverage highlights cross-industry utilization of foundational models. [Community Buzz] Test prompt: Using one advanced AI assistant to generate training data for another competing model introduces."
-      },
-      "cover_image": "assets/pulse-thumbs/e8489d1ec8db-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
-      "rank": 3,
-      "category": "AI Industry",
-      "headline": "Google pulls yet another Pixel AI feature that it hyped at launch",
-      "what_happened": "After making its debut on the Pixel 10 last year, Google is now scrapping the Camera Coach feature that's designed to help you take better photos.",
-      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 76,
-      "lab_prompt": "As teams respond to Google pulls yet another Pixel AI feature that it hyped at launch, developers watch",
-      "accent": "amber",
-      "status": "new",
-      "source_name": "The Verge",
-      "source_url": "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature",
-      "published_at": "2026-12-30T11:00:48Z",
-      "age_hours": 19.7941,
-      "zero_hype": {
-        "evidence_tag": "Community Buzz",
-        "shipped": "After making its debut on the Pixel 10 last year, Google is now scrapping the Camera Coach feature that's designed to help you take better photos.",
-        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
-      },
-      "depth_notes": {
-        "curious": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-        "power": "I'm watching for what changes for people paying for, building with, or relying on these tools. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
-        "builder": "After making its debut on the Pixel 10 last year, Google is now scrapping the Camera Coach feature that's designed to help you take better photos. [Community Buzz] Test prompt: As teams respond to Google pulls yet another Pixel AI feature that it hyped at launch, developers watch."
-      },
-      "media": {
-        "page": "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature",
-        "slides": [
-          {
-            "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/08/257917_Google_Pixel_10_review_AJohnson_0005.jpg?quality=90&strip=all&crop=0%2C10.723165084465%2C100%2C78.55366983107&w=1200"
-          }
-        ]
-      },
-      "cover_image": "assets/pulse-thumbs/b0383381971f-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
-      "rank": 4,
-      "headline": "Developer shares local looped coding tool Dory 2",
-      "what_happened": "A developer published Dory 2, a local coding tool running on Mac hardware achieving 92 tokens per second. Users can install it via Homebrew to integrate with various coding agents.",
-      "why_it_matters": "Test local inference setups to see if high token-per-second rates improve fast iterative developer loops.",
+      "headline": "Run local code models quickly on mac hardware",
+      "what_happened": "A developer shared Dory 2, a command-line tool allowing users to install and launch various coding models locally via Homebrew.",
+      "why_it_matters": "Check if local execution speeds on consumer hardware change how developers run everyday coding assistants.",
       "category": "AI Tools",
-      "impact_score": 62,
-      "lab_prompt": "To run a fast local coding assistant on Apple Silicon hardware achieving high throughput, developers can",
+      "impact_score": 68,
+      "lab_prompt": "configure a local hardware runtime to benchmark token generation speeds for coding assistants when",
       "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51127603",
       "published_at": "2026-12-31T02:06:38Z",
-      "age_hours": 4.6969,
+      "age_hours": 5.8825,
       "zero_hype": {
         "evidence_tag": "Builder Project",
-        "shipped": "A developer published Dory 2, a local coding tool running on Mac hardware achieving 92 tokens per second. Users can install it via Homebrew to integrate with various coding agents.",
+        "shipped": "A developer shared Dory 2, a command-line tool allowing users to install and launch various coding models locally via Homebrew.",
         "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "depth_notes": {
-        "curious": "Test local inference setups to see if high token-per-second rates improve fast iterative developer loops.",
-        "power": "Test local inference setups to see if high token-per-second rates improve fast iterative developer loops. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "A developer published Dory 2, a local coding tool running on Mac hardware achieving 92 tokens per second. Users can install it via Homebrew to integrate with various coding agents. [Builder Project] Test prompt: To run a fast local coding assistant on Apple Silicon hardware achieving high throughput, developers can."
+        "curious": "Check if local execution speeds on consumer hardware change how developers run everyday coding assistants.",
+        "power": "Check if local execution speeds on consumer hardware change how developers run everyday coding assistants. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "A developer shared Dory 2, a command-line tool allowing users to install and launch various coding models locally via Homebrew. [Builder Project] Test prompt: configure a local hardware runtime to benchmark token generation speeds for coding assistants when."
       },
       "media": {
         "page": "https://github.com/maralski/dory2-metal",
@@ -138,75 +68,90 @@
       "cover_kind": "editorial"
     },
     {
-      "rank": 5,
-      "category": "AI Research",
-      "headline": "QMimic: Simple and Fast Humanoid Motion Tracking with Model-Free Off-Policy…",
-      "what_happened": "A single policy that tracks more than 100,000 humanoid motions can now be trained within minutes on a single GPU.",
-      "why_it_matters": "I'd start with what the team actually tested before trying the idea on a different problem.",
-      "impact_score": 66,
-      "lab_prompt": "Before trusting a study on Simple and Fast Humanoid Motion Tracking with Model-Free Off-Policy, a builder checks",
-      "accent": "violet",
+      "rank": 3,
+      "headline": "Verify agent actions with an independent security firewall",
+      "what_happened": "Developers introduced Realdetector MCP, an open-source bridge providing deterministic verification tools before agents execute sensitive tasks.",
+      "why_it_matters": "Watch for adoption of independent verification gates before autonomous agents issue financial refunds or approve expenses.",
+      "category": "AI Agents",
+      "impact_score": 82,
+      "lab_prompt": "implement an independent verification gate to check agent transaction intent before authorizing autonomous",
+      "accent": "cyan",
       "status": "new",
-      "source_name": "arXiv",
-      "source_url": "https://arxiv.org/abs/2612.49114v1",
-      "published_at": "2026-12-30T18:50:47Z",
-      "age_hours": 11.9611,
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51128500",
+      "published_at": "2026-12-31T04:04:47Z",
+      "age_hours": 3.9133,
       "zero_hype": {
-        "evidence_tag": "Research Preprint",
-        "shipped": "A single policy that tracks more than 100,000 humanoid motions can now be trained within minutes on a single GPU.",
-        "caveat": "Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
+        "evidence_tag": "Builder Project",
+        "shipped": "Developers introduced Realdetector MCP, an open-source bridge providing deterministic verification tools before agents execute sensitive tasks.",
+        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
       },
       "depth_notes": {
-        "curious": "I'd start with what the team actually tested before trying the idea on a different problem.",
-        "power": "I'd start with what the team actually tested before trying the idea on a different problem. Practical check: Preprint or lab benchmark result; check whether code and weights are publicly reproducible.",
-        "builder": "A single policy that tracks more than 100,000 humanoid motions can now be trained within minutes on a single GPU. [Research Preprint] Test prompt: Before trusting a study on Simple and Fast Humanoid Motion Tracking with Model-Free Off-Policy, a builder checks."
+        "curious": "Watch for adoption of independent verification gates before autonomous agents issue financial refunds or approve expenses.",
+        "power": "Watch for adoption of independent verification gates before autonomous agents issue financial refunds or approve expenses. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
+        "builder": "Developers introduced Realdetector MCP, an open-source bridge providing deterministic verification tools before agents execute sensitive tasks. [Builder Project] Test prompt: implement an independent verification gate to check agent transaction intent before authorizing autonomous."
       },
-      "media": {
-        "page": "https://arxiv.org/abs/2612.49114v1",
-        "slides": [
-          {
-            "url": "https://arxiv.org/html/2612.49114v1/figures/teaser/strip.png"
-          }
-        ]
+      "cover_image": "assets/pulse-thumbs/8e3ce8fde766-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 4,
+      "headline": "Estimate token costs for popular github software repositories",
+      "what_happened": "A developer released an estimator tool designed to calculate the approximate AI token bills associated with building specific GitHub repos.",
+      "why_it_matters": "Watch how repository token estimates alter how teams calculate the overall software value and expenses of projects.",
+      "category": "AI Tools",
+      "impact_score": 65,
+      "lab_prompt": "calculate the estimated token expenditure required to generate the codebase of a popular open",
+      "accent": "emerald",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51125497",
+      "published_at": "2026-12-30T22:29:52Z",
+      "age_hours": 9.4952,
+      "zero_hype": {
+        "evidence_tag": "Builder Project",
+        "shipped": "A developer released an estimator tool designed to calculate the approximate AI token bills associated with building specific GitHub repos.",
+        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
-      "cover_image": "assets/pulse-thumbs/ba1b1a869ea9-ai.webp",
+      "depth_notes": {
+        "curious": "Watch how repository token estimates alter how teams calculate the overall software value and expenses of projects.",
+        "power": "Watch how repository token estimates alter how teams calculate the overall software value and expenses of projects. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "A developer released an estimator tool designed to calculate the approximate AI token bills associated with building specific GitHub repos. [Builder Project] Test prompt: calculate the estimated token expenditure required to generate the codebase of a popular open."
+      },
+      "cover_image": "assets/pulse-thumbs/9eb058d8b545-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 5,
+      "headline": "Scan local systems for trackers using local mac tools",
+      "what_happened": "A developer published Sgyal, a local AI tool for Mac and Linux environments that includes a scanner specifically for Claude trackers.",
+      "why_it_matters": "Watch whether localized privacy scanners become standard additions for developers managing local AI tooling.",
+      "category": "AI Tools",
+      "impact_score": 60,
+      "lab_prompt": "scan the local machine environment to detect and log unauthorized tracking endpoints when operating",
+      "accent": "emerald",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51128256",
+      "published_at": "2026-12-31T03:31:53Z",
+      "age_hours": 4.4616,
+      "zero_hype": {
+        "evidence_tag": "Builder Project",
+        "shipped": "A developer published Sgyal, a local AI tool for Mac and Linux environments that includes a scanner specifically for Claude trackers.",
+        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+      },
+      "depth_notes": {
+        "curious": "Watch whether localized privacy scanners become standard additions for developers managing local AI tooling.",
+        "power": "Watch whether localized privacy scanners become standard additions for developers managing local AI tooling. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "A developer published Sgyal, a local AI tool for Mac and Linux environments that includes a scanner specifically for Claude trackers. [Builder Project] Test prompt: scan the local machine environment to detect and log unauthorized tracking endpoints when operating."
+      },
+      "cover_image": "assets/pulse-thumbs/1e7805240a4d-ai.webp",
       "cover_kind": "editorial"
     }
   ],
   "buzz_stories": [
     {
       "rank": 1,
-      "category": "AI Research",
-      "headline": "Learning to Discover Rubrics at Deployment for Efficient Task Adaptation",
-      "what_happened": "Large language model (LLM) agents are increasingly deployed in open-ended environments where task objectives are under-specified and no task-specific evaluator is available.",
-      "why_it_matters": "I'd start with what the team actually tested before trying the idea on a different problem.",
-      "impact_score": 84,
-      "lab_prompt": "Before trusting a study on Learning to Discover Rubrics at Deployment for Efficient Task Adaptation, a builder checks",
-      "accent": "violet",
-      "status": "new",
-      "source_name": "arXiv",
-      "source_url": "https://arxiv.org/abs/2612.49083v1",
-      "published_at": "2026-12-30T18:41:28Z",
-      "age_hours": 12.1163,
-      "is_buzz": true,
-      "buzz_meta": {
-        "confidence_badge": "Research Preprint",
-        "excitement_angle": "Why builders are talking: Learning to Discover Rubrics at Deployment for Efficient Task Adaptation points toward faster ai research workflows if real-world tests hold up.",
-        "reality_check": "Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
-      },
-      "zero_hype": {
-        "evidence_tag": "Research Preprint",
-        "shipped": "Large language model (LLM) agents are increasingly deployed in open-ended environments where task objectives are under-specified and no task-specific evaluator is available.",
-        "caveat": "Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
-      },
-      "depth_notes": {
-        "curious": "I'd start with what the team actually tested before trying the idea on a different problem.",
-        "power": "I'd start with what the team actually tested before trying the idea on a different problem. Practical check: Preprint or lab benchmark result; check whether code and weights are publicly reproducible.",
-        "builder": "Large language model (LLM) agents are increasingly deployed in open-ended environments where task objectives are under-specified and no task-specific evaluator is available. [Research Preprint] Test prompt: Before trusting a study on Learning to Discover Rubrics at Deployment for Efficient Task Adaptation, a builder checks."
-      }
-    },
-    {
-      "rank": 2,
       "category": "AI Industry",
       "headline": "Strict – Peer-to-peer Mac screen sharing powered by Tailscale",
       "what_happened": "got tired of apple's native screen sharing and I already had a helper app I built for running local ci/cd over Tailscale so I added screen sharing to it.",
@@ -218,7 +163,7 @@
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51122864",
       "published_at": "2026-12-30T19:16:35Z",
-      "age_hours": 11.5311,
+      "age_hours": 12.7166,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Builder Project",
@@ -237,100 +182,131 @@
       }
     },
     {
-      "rank": 3,
-      "category": "AI Agents",
-      "headline": "Whodis – SEE WHICH AGENTS VISIT YOUR SITE AND WHERE THEY GET STUCK",
-      "what_happened": "Agents are getting stuck on your site right now.",
-      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+      "rank": 2,
+      "headline": "Track visiting AI agents and spot where they get stuck",
+      "what_happened": "Sid and collaborators released Whodis to differentiate humans from AI agents, identify agent types, and pinpoint site navigation bottlenecks.",
+      "why_it_matters": "Watch for whether these visitor diagnostics help developers successfully guide autonomous agents through web interfaces.",
+      "category": "AI Tools",
       "impact_score": 81,
-      "lab_prompt": "When an AI agent works on Whodis – SEE WHICH AGENTS VISIT YOUR SITE AND WHERE THEY GET STUCK, it still needs",
-      "accent": "cyan",
-      "status": "holding",
+      "lab_prompt": "analyze the web traffic logs to isolate autonomous agent sessions and pinpoint exactly where",
+      "accent": "emerald",
+      "status": "new",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51124342",
       "published_at": "2026-12-30T21:02:44Z",
-      "age_hours": 9.7619,
+      "age_hours": 10.9475,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Builder Project",
-        "excitement_angle": "Why builders are talking: Whodis – SEE WHICH AGENTS VISIT YOUR SITE AND WHERE THEY GET STUCK points toward faster ai agents workflows if real-world tests hold up.",
-        "reality_check": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
+        "excitement_angle": "Why builders are talking: Track visiting AI agents and spot where they get stuck points toward faster ai tools workflows if real-world tests hold up.",
+        "reality_check": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "zero_hype": {
         "evidence_tag": "Builder Project",
-        "shipped": "Agents are getting stuck on your site right now.",
-        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
+        "shipped": "Sid and collaborators released Whodis to differentiate humans from AI agents, identify agent types, and pinpoint site navigation bottlenecks.",
+        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "depth_notes": {
-        "curious": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-        "power": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
-        "builder": "Agents are getting stuck on your site right now. [Builder Project] Test prompt: When an AI agent works on Whodis – SEE WHICH AGENTS VISIT YOUR SITE AND WHERE THEY GET STUCK, it still needs."
+        "curious": "Watch for whether these visitor diagnostics help developers successfully guide autonomous agents through web interfaces.",
+        "power": "Watch for whether these visitor diagnostics help developers successfully guide autonomous agents through web interfaces. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "Sid and collaborators released Whodis to differentiate humans from AI agents, identify agent types, and pinpoint site navigation bottlenecks. [Builder Project] Test prompt: analyze the web traffic logs to isolate autonomous agent sessions and pinpoint exactly where."
+      }
+    },
+    {
+      "rank": 3,
+      "category": "AI Industry",
+      "headline": "Please Do Not Install Code Generated By LLMs Into GNU Packages",
+      "what_happened": "I asked rms what the current stand of GNU project on LLM generated code is, he said he posted a message on gnu-prog mailing list last week and also into gnu.org.",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "impact_score": 66,
+      "lab_prompt": "As teams respond to Please Do Not Install Code Generated By LLMs Into GNU Packages, developers watch",
+      "accent": "amber",
+      "status": "new",
+      "source_name": "Lobsters AI",
+      "source_url": "https://www.gnu.org/philosophy/tentative-no-llm-code.html",
+      "published_at": "2026-12-31T07:19:44Z",
+      "age_hours": 0.6641,
+      "is_buzz": true,
+      "buzz_meta": {
+        "confidence_badge": "Community Buzz",
+        "excitement_angle": "Why builders are talking: Please Do Not Install Code Generated By LLMs Into GNU Packages points toward faster ai industry workflows if real-world tests hold up.",
+        "reality_check": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+      },
+      "zero_hype": {
+        "evidence_tag": "Community Buzz",
+        "shipped": "I asked rms what the current stand of GNU project on LLM generated code is, he said he posted a message on gnu-prog mailing list last week and also into gnu.org.",
+        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+      },
+      "depth_notes": {
+        "curious": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+        "power": "I'm watching for what changes for people paying for, building with, or relying on these tools. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
+        "builder": "I asked rms what the current stand of GNU project on LLM generated code is, he said he posted a message on gnu-prog mailing list last week and also into gnu.org. [Community Buzz] Test prompt: As teams respond to Please Do Not Install Code Generated By LLMs Into GNU Packages, developers watch."
       }
     },
     {
       "rank": 4,
-      "category": "AI Research",
-      "headline": "In-Place Updating of Neural Network Weights in NOR Flash Memory Without Erase…",
-      "what_happened": "Neural networks deployed on microcontrollers often need to be updated to remain accurate for new users and new classes.",
-      "why_it_matters": "I'd start with what the team actually tested before trying the idea on a different problem.",
-      "impact_score": 80,
-      "lab_prompt": "Before trusting a study on In-Place Updating of Neural Network Weights in NOR Flash Memory, a builder checks",
-      "accent": "violet",
+      "category": "AI Tools",
+      "headline": "Anthropic's hidden tracking tool in Claude",
+      "what_happened": "Reported by Lobsters AI: Anthropic's hidden tracking tool in Claude.",
+      "why_it_matters": "The question for me is where this fits into a real project and how much setup it takes.",
+      "impact_score": 66,
+      "lab_prompt": "To put an AI tool to work on Anthropic's hidden tracking tool in Claude, a developer checks",
+      "accent": "emerald",
       "status": "new",
-      "source_name": "arXiv",
-      "source_url": "https://arxiv.org/abs/2612.48998v1",
-      "published_at": "2026-12-30T17:59:30Z",
-      "age_hours": 12.8158,
+      "source_name": "Lobsters AI",
+      "source_url": "https://www.axios.com/2026/12/29/anthropic-backlash-claude-secret-tracking-tool",
+      "published_at": "2026-12-30T08:09:29Z",
+      "age_hours": 23.835,
       "is_buzz": true,
       "buzz_meta": {
-        "confidence_badge": "Research Preprint",
-        "excitement_angle": "Why builders are talking: In-Place Updating of Neural Network Weights in NOR Flash Memory Without Erase… points toward faster ai research workflows if real-world tests hold up.",
-        "reality_check": "Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
+        "confidence_badge": "Community Buzz",
+        "excitement_angle": "Why builders are talking: Anthropic's hidden tracking tool in Claude points toward faster ai tools workflows if real-world tests hold up.",
+        "reality_check": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "zero_hype": {
-        "evidence_tag": "Research Preprint",
-        "shipped": "Neural networks deployed on microcontrollers often need to be updated to remain accurate for new users and new classes.",
-        "caveat": "Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
+        "evidence_tag": "Community Buzz",
+        "shipped": "Reported by Lobsters AI: Anthropic's hidden tracking tool in Claude.",
+        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "depth_notes": {
-        "curious": "I'd start with what the team actually tested before trying the idea on a different problem.",
-        "power": "I'd start with what the team actually tested before trying the idea on a different problem. Practical check: Preprint or lab benchmark result; check whether code and weights are publicly reproducible.",
-        "builder": "Neural networks deployed on microcontrollers often need to be updated to remain accurate for new users and new classes. [Research Preprint] Test prompt: Before trusting a study on In-Place Updating of Neural Network Weights in NOR Flash Memory, a builder checks."
+        "curious": "The question for me is where this fits into a real project and how much setup it takes.",
+        "power": "The question for me is where this fits into a real project and how much setup it takes. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "Reported by Lobsters AI: Anthropic's hidden tracking tool in Claude. [Community Buzz] Test prompt: To put an AI tool to work on Anthropic's hidden tracking tool in Claude, a developer checks."
       }
     },
     {
       "rank": 5,
-      "category": "AI Models",
-      "headline": "Google’s Gemini AI code breach is being investigated by the FBI",
-      "what_happened": "The FBI is reportedly investigating the cyberattack against Google that enabled hackers to steal code from two recently released Gemini AI models.",
-      "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
+      "headline": "Run local code models quickly on mac hardware",
+      "what_happened": "A developer shared Dory 2, a command-line tool allowing users to install and launch various coding models locally via Homebrew.",
+      "why_it_matters": "Check if local execution speeds on consumer hardware change how developers run everyday coding assistants.",
+      "category": "AI Tools",
       "impact_score": 80,
-      "lab_prompt": "When a language model handles Google’s Gemini AI code breach is being investigated by the FBI, the next token depends on",
-      "accent": "cobalt",
-      "status": "new",
-      "source_name": "The Verge",
-      "source_url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
-      "published_at": "2026-12-30T14:28:47Z",
-      "age_hours": 16.3277,
+      "lab_prompt": "configure a local hardware runtime to benchmark token generation speeds for coding assistants when",
+      "accent": "emerald",
+      "status": "holding",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51127603",
+      "published_at": "2026-12-31T02:06:38Z",
+      "age_hours": 5.8825,
       "is_buzz": true,
       "buzz_meta": {
-        "confidence_badge": "Community Buzz",
-        "excitement_angle": "Why builders are talking: Google’s Gemini AI code breach is being investigated by the FBI points toward faster ai models workflows if real-world tests hold up.",
-        "reality_check": "Check independent evals, context pricing, and rate limits on your own tasks."
+        "confidence_badge": "Builder Project",
+        "excitement_angle": "Why builders are talking: Run local code models quickly on mac hardware points toward faster ai tools workflows if real-world tests hold up.",
+        "reality_check": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "zero_hype": {
-        "evidence_tag": "Community Buzz",
-        "shipped": "The FBI is reportedly investigating the cyberattack against Google that enabled hackers to steal code from two recently released Gemini AI models.",
-        "caveat": "Check independent evals, context pricing, and rate limits on your own tasks."
+        "evidence_tag": "Builder Project",
+        "shipped": "A developer shared Dory 2, a command-line tool allowing users to install and launch various coding models locally via Homebrew.",
+        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "depth_notes": {
-        "curious": "I'm curious how this changes which model I'd pick for an everyday task.",
-        "power": "I'm curious how this changes which model I'd pick for an everyday task. Practical check: Check independent evals, context pricing, and rate limits on your own tasks.",
-        "builder": "The FBI is reportedly investigating the cyberattack against Google that enabled hackers to steal code from two recently released Gemini AI models. [Community Buzz] Test prompt: When a language model handles Google’s Gemini AI code breach is being investigated by the FBI, the next token depends on."
+        "curious": "Check if local execution speeds on consumer hardware change how developers run everyday coding assistants.",
+        "power": "Check if local execution speeds on consumer hardware change how developers run everyday coding assistants. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "A developer shared Dory 2, a command-line tool allowing users to install and launch various coding models locally via Homebrew. [Builder Project] Test prompt: configure a local hardware runtime to benchmark token generation speeds for coding assistants when."
       }
     }
   ],
   "meta": {
-    "source_hash": "d20cf4e841c1ba06195b51733990e95207f1a18b9477bfa0e1e18c6cd13ad6a2"
+    "source_hash": "199a510b04c5da2d01d4748b060911a9379f2fe1595b85034c20881df7ad559d"
   }
 }
