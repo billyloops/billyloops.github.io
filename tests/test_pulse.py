@@ -192,6 +192,72 @@ class PulseTests(unittest.TestCase):
             )
         self.assertEqual([i["title"] for i in items], ["v0.5.14: Search and architecture improvements"])
 
+    def test_hourly_refresh_keeps_eligible_articles_before_ranking(self):
+        previous = pulse_curate.curate_pulse([
+            article("Speech transcription for offline devices", "audio", 150),
+            article("Image quality benchmark adds low light scenes", "images", 300),
+            article("Researchers measure agent planning costs", "agents", 400),
+            article("Last day's hardware report", "expired", 1440),
+            {**article("A previously featured demo", "old-demo", 90), "source_name": "Show HN"},
+        ], NOW - dt.timedelta(hours=1))
+        fresh = [
+            {**article(title, f"demo-{i}"), "source_name": "Show HN"}
+            for i, title in enumerate(["Canvas drawing tool", "Offline file indexer", "Database query planner",
+                                       "Text editor keyboard shortcuts", "Local photo gallery"])
+        ]
+        raw_hash = pulse_curate.compute_source_hash(fresh)
+        for prefetched in (True, False):
+            with self.subTest(prefetched=prefetched), tempfile.TemporaryDirectory() as folder:
+                target = Path(folder) / "pulse_24h.json"
+                pulse_curate.write_json(target, previous)
+                sources, selected = [], []
+
+                def ask(prompt):
+                    rows = json.loads(prompt.splitlines()[-1])
+                    if '"ranked_ids"' in prompt:
+                        sources.extend(r["title"] for r in rows)
+                        return {"ranked_ids": [r["id"] for r in rows if r["publisher"] == "Show HN"]}
+                    selected.extend(r["title"] for r in rows)
+                    return {"stories": [
+                        {"id": r["id"], "headline": r["title"], "category": "AI Tools",
+                         "impact_score": 85, "what_happened": r["summary"],
+                         "why_it_matters": "Check which devices the project supports before installing it."}
+                        for r in rows
+                    ]}
+
+                args = {"candidates": fresh, "source_hash": raw_hash} if prefetched else {}
+                with patch.object(pulse_curate, "fetch_candidates", return_value=fresh) as fetch:
+                    self.assertTrue(pulse_curate.refresh_pulse(target, ask=ask, now=NOW, **args))
+                    self.assertEqual(fetch.call_count, 0 if prefetched else 1)
+                self.assertEqual(len(fresh), 5)
+                self.assertEqual(len(sources), 8)  # Exclude the expired article and previous Show HN demo.
+                scan = json.loads(target.read_text())
+                rows = scan["stories"]
+                self.assertEqual(len(rows), 5)
+                self.assertEqual(sum(pulse_curate.is_discussion_link(r) for r in rows), 2)
+                self.assertEqual(sum(r["status"] == "holding" for r in rows), 3)
+                self.assertEqual([r["headline"] for r in rows], selected)
+                self.assertEqual(scan["meta"]["source_hash"], raw_hash)
+                archive = json.loads((target.parent / "pulse_archive.json").read_text())
+                self.assertEqual([r["headline"] for r in archive["editions"][0]["stories"]], selected)
+                self.assertFalse(pulse_curate.refresh_pulse(target, ask=self.fail, candidates=fresh, now=NOW))
+
+    def test_refresh_ignores_empty_inputs_and_prefers_fresh_copy_for_the_same_link(self):
+        earlier = article("A previous report on graph editors", "editor", 120)
+        previous = pulse_curate.curate_pulse([earlier], NOW - dt.timedelta(hours=1))
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder) / "pulse_24h.json"
+            pulse_curate.write_json(target, previous)
+            before = target.read_bytes()
+            for empty in [[], [article("A report outside the time window", "old", 1440)]]:
+                self.assertFalse(pulse_curate.refresh_pulse(target, ask=self.fail, candidates=empty, now=NOW))
+                self.assertEqual(target.read_bytes(), before)
+                self.assertFalse((target.parent / "pulse_archive.json").exists())
+            fresh = article("Graph editors now support shared layouts", "editor?utm_source=feed")
+            self.assertTrue(pulse_curate.refresh_pulse(target, candidates=[fresh], now=NOW))
+            stories = json.loads(target.read_text())["stories"]
+            self.assertEqual([r["source_url"] for r in stories], [fresh["url"]])
+
     def test_unchanged_source_hash_skips_gemini_and_writes(self):
         candidates = [article("Delta ships a new editor", "editor")]
         expected_hash = pulse_curate.compute_source_hash(candidates)
