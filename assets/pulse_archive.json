@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2026-12-31T16:38:55Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Power rural data centers with massive electricity",
+          "what_happened": "According to The Verge, Meta's new AI data center in rural Louisiana was expected to consume triple New Orleans' annual electricity.",
+          "why_it_matters": "Watch for local grid capacity limits affecting rural infrastructure rollout.",
+          "source_name": "The Verge",
+          "lab_prompt": "simulate rural power grid constraints for large scale data center electricity demands by",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 75,
+          "source_url": "https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids",
+          "published_at": "2026-12-31T12:00:00Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Update neural network weights in flash memory",
+          "what_happened": "An arXiv paper discussed deploying neural networks on microcontrollers with in-place weight updates in NOR flash memory without erasing.",
+          "why_it_matters": "Watch for microcontroller architectures supporting direct on-device weight adjustments.",
+          "source_name": "arXiv",
+          "lab_prompt": "write a microcontroller firmware function that updates neural network weights directly in flash",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 68,
+          "source_url": "https://arxiv.org/abs/2612.48998v1",
+          "published_at": "2026-12-30T17:59:30Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Filter autonomous agent actions with verification gate",
+          "what_happened": "A Hacker News project introduced Realdetector MCP, an open-source verification gate and deterministic REST API for AI agents.",
+          "why_it_matters": "Watch for developers integrating deterministic verification gates before autonomous agents issue financial transactions.",
+          "source_name": "Show HN",
+          "lab_prompt": "implement an independent verification gate before autonomous agents approve financial expenses by",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=51128500",
+          "published_at": "2026-12-31T04:04:47Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Restrict AI agent browser access with bridge",
+          "what_happened": "A Hacker News submission presented MCP Bridge, a tool that lets AI agents use Chrome only on user-allowed websites.",
+          "why_it_matters": "Watch for strict scoping mechanisms to restrict autonomous browser navigation tools.",
+          "source_name": "Show HN",
+          "lab_prompt": "configure an agent browser bridge to restrict automated web navigation to allowed domains",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=51134738",
+          "published_at": "2026-12-31T16:13:57Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Avoid installing LLM generated code in packages",
+          "what_happened": "A Lobsters discussion highlighted a GNU project mailing list message detailing a legal-only perspective against installing LLM code.",
+          "why_it_matters": "Watch for strict open source compliance policies regarding machine-generated contributions.",
+          "source_name": "Lobsters AI",
+          "lab_prompt": "analyze the legal implications of including machine generated code inside open source software",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 62,
+          "source_url": "https://www.gnu.org/philosophy/tentative-no-llm-code.html",
+          "published_at": "2026-12-31T07:19:44Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2026-12-31T14:42:33Z",
       "stories": [
         {
@@ -10,6 +80,14 @@
           "why_it_matters": "Watch for regional grid constraints impacting data center expansion and operational costs.",
           "source_name": "The Verge",
           "lab_prompt": "Analyze the projected energy consumption figures for rural artificial intelligence data centers by",
+          "media": {
+            "page": "https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids",
+            "slides": [
+              {
+                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/POWER-DATA.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
+              }
+            ]
+          },
           "category": "AI Industry",
           "accent": "amber",
           "impact_score": 75,
@@ -49,6 +127,14 @@
           "why_it_matters": "Test local inference performance speeds when running looped coding assistants directly on personal workstations.",
           "source_name": "Show HN",
           "lab_prompt": "Configure a local coding assistant to run looped code generation tasks on metal hardware achieving",
+          "media": {
+            "page": "https://github.com/maralski/dory2-metal",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/maralski/dory2-metal/HEAD/docs/mesa-sprint.webp"
+              }
+            ]
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 68,
@@ -10604,93 +10690,6 @@
           "impact_score": 62,
           "source_url": "https://news.ycombinator.com/item?id=51035577",
           "published_at": "2026-12-24T10:10:03Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-24T15:35:22Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: Offloop – AI Native Slack",
-          "what_happened": "Hi HN, I am Yifei and I am building a collaborative workspace where people and AI agents work together.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to show HN: Offloop – AI Native Slack, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=51035965",
-          "published_at": "2026-12-24T11:02:34Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Show HN: OpenNöe – A memory layer for all MCP agents and AI-native teams",
-          "what_happened": "As a developer, I had a difficult time changing AI tools while continuing my project's context and records.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on show HN: OpenNöe – A memory layer for all MCP agents and AI-native teams, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 66,
-          "source_url": "https://news.ycombinator.com/item?id=51036833",
-          "published_at": "2026-12-24T12:40:07Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Build hands free voice and screen AI agents",
-          "what_happened": "A developer introduced Freefall for Windows, a hands-free voice and screen AI agent built using Rust and Tauri v2.",
-          "why_it_matters": "Watch for adoption of memory-safe desktop frameworks in building multimodal local AI agents.",
-          "source_name": "Show HN",
-          "lab_prompt": "Configure a local desktop agent to process real-time voice and screen inputs using Rust by",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 68,
-          "source_url": "https://news.ycombinator.com/item?id=51037499",
-          "published_at": "2026-12-24T13:39:20Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Conduct automated market research with open source agents",
-          "what_happened": "A developer published EdgeForager, a free and open-source AI agent designed specifically to assist with market research tasks.",
-          "why_it_matters": "Watch if domain-specific open-source agents reduce the effort required for routine data collection.",
-          "source_name": "Show HN",
-          "lab_prompt": "Set up an open-source research agent to autonomously gather and summarize market data by",
-          "media": {
-            "page": "https://github.com/weijianzhg/edgeforager",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/weijianzhg/edgeforager/HEAD/docs/screenshots/prediction-example.jpg"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/weijianzhg/edgeforager/HEAD/docs/screenshots/findings.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/weijianzhg/edgeforager/HEAD/docs/screenshots/working-hours.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/weijianzhg/edgeforager/HEAD/docs/market-scan.jpg"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 65,
-          "source_url": "https://news.ycombinator.com/item?id=51038833",
-          "published_at": "2026-12-24T15:29:18Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Search and transcribe podcasts inside Claude",
-          "what_happened": "A developer shared the Listen Notes Claude Plugin, which adds podcast search and transcription capabilities to the Claude environment.",
-          "why_it_matters": "Watch how specialized plugins expand LLM context with media search and transcription features.",
-          "source_name": "Show HN",
-          "lab_prompt": "Integrate external podcast search and audio transcription tools directly into a Claude assistant workflow by",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 64,
-          "source_url": "https://news.ycombinator.com/item?id=51035703",
-          "published_at": "2026-12-24T10:26:21Z"
         }
       ]
     }
