@@ -2,9 +2,9 @@ import { setFamilyPick } from './family-picks.js?v=pickstats1';
 // Zero-rewrite inline runtime for standalone /missions/<slug>/ pages.
 // Mounts the existing mission ES module directly into #missionBody, persists to
 // billyloops.missions.v1, and wires 1-tap zero-spoiler emoji & PNG card sharing.
-import { initEngagement } from './engagement.js?v=feel1';
+import { initEngagement } from './engagement.js?v=visits1';
 import { ensureStyles } from './lazy-css.js?v=perf1';
-import { recentMissions } from './missions.js?v=feel1';
+import { recentMissions } from './missions.js?v=playready1';
 import { LAB_PATHS, MISSION_PATHS, missionUrl } from './routes.js';
 import { announceCopy, buildMissionEmojiShare } from './share-card.js';
 import { copyText } from './clipboard.js';

@@ -658,7 +658,7 @@ def render_mission_page(m: dict) -> str:
     </nav>
   </main>
 {footer_block()}
-  <script type="module" src="/assets/mission-standalone.js?v=1"></script>
+  <script type="module" src="/assets/mission-standalone.js?v=playready1"></script>
 </body>
 </html>
 """

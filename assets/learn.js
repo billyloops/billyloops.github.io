@@ -1,5 +1,5 @@
-import { initEngagement } from './engagement.js?v=feel1';
-import { initChallenge, initScam, pickDailyChallenges, recordedDialogue } from './everyday-loop.js?v=briefing1';
+import { initEngagement } from './engagement.js?v=visits1';
+import { initChallenge, initScam, pickDailyChallenges, recordedDialogue } from './everyday-loop.js?v=playready1';
 import {joinCase, billy} from './scam-detective.js?v=family2';
 import { skillFor, skillLabel } from './follow-ups.js?v=calendar1';
 import { roundPath, createEvidenceCheck } from './rounds.js?v=feel1';
