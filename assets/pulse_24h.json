@@ -1,33 +1,33 @@
 {
-  "updated_at": "2027-01-01T06:50:51Z",
-  "last_checked_at": "2027-01-01T06:50:51Z",
-  "next_scan_at": "2027-01-01T07:00:00Z",
-  "distinct_domains": 4,
-  "edition_theme": "Latest updates span new frontier models, agent micro-payments, biological simulation, and tracker data leaks.",
+  "updated_at": "2027-01-01T08:01:45Z",
+  "last_checked_at": "2027-01-01T08:01:45Z",
+  "next_scan_at": "2027-01-01T09:00:00Z",
+  "distinct_domains": 5,
+  "edition_theme": "Today's scan covers new benchmark claims, neural simulation research, genealogy tools, and copyright debates.",
   "stories": [
     {
       "rank": 1,
       "headline": "SpaceX announces Grok 5 with high benchmark scores",
       "what_happened": "SpaceX Super Intelligence announced Grok 5, reporting internal benchmark scores exceeding all public models and matching Gemini 4 Neon on Artificial Analysis.",
-      "why_it_matters": "Watch whether independent benchmarks confirm these reported internal engineering performance gains.",
+      "why_it_matters": "Watch whether independent benchmarks verify these reported performance claims against current leading models.",
       "category": "AI Models",
       "impact_score": 85,
-      "lab_prompt": "Compare Grok 5 internal benchmark claims against public models by evaluating",
+      "lab_prompt": "Compare the benchmark claims of Grok 5 against other leading models by evaluating",
       "accent": "cobalt",
-      "status": "new",
+      "status": "holding",
       "source_name": "Simon Willison",
       "source_url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
       "published_at": "2026-12-31T23:33:36Z",
-      "age_hours": 7.2875,
+      "age_hours": 8.4691,
       "zero_hype": {
         "evidence_tag": "Community Buzz",
         "shipped": "SpaceX Super Intelligence announced Grok 5, reporting internal benchmark scores exceeding all public models and matching Gemini 4 Neon on Artificial Analysis.",
         "caveat": "Check independent evals, context pricing, and rate limits on your own tasks."
       },
       "depth_notes": {
-        "curious": "Watch whether independent benchmarks confirm these reported internal engineering performance gains.",
-        "power": "Watch whether independent benchmarks confirm these reported internal engineering performance gains. Practical check: Check independent evals, context pricing, and rate limits on your own tasks.",
-        "builder": "SpaceX Super Intelligence announced Grok 5, reporting internal benchmark scores exceeding all public models and matching Gemini 4 Neon on Artificial Analysis. [Community Buzz] Test prompt: Compare Grok 5 internal benchmark claims against public models by evaluating."
+        "curious": "Watch whether independent benchmarks verify these reported performance claims against current leading models.",
+        "power": "Watch whether independent benchmarks verify these reported performance claims against current leading models. Practical check: Check independent evals, context pricing, and rate limits on your own tasks.",
+        "builder": "SpaceX Super Intelligence announced Grok 5, reporting internal benchmark scores exceeding all public models and matching Gemini 4 Neon on Artificial Analysis. [Community Buzz] Test prompt: Compare the benchmark claims of Grok 5 against other leading models by evaluating."
       },
       "media": {
         "page": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
@@ -42,108 +42,81 @@
     },
     {
       "rank": 2,
-      "headline": "Hacker News discusses Claude desktop plaintext data leaks",
-      "what_happened": "A Hacker News discussion highlighted reports that Claude Desktop erroneously sent plaintext chat titles and location data to a third-party tracker.",
-      "why_it_matters": "Review telemetry and tracking endpoints configured in desktop AI client applications.",
-      "category": "AI Industry",
-      "impact_score": 78,
-      "lab_prompt": "Inspect outgoing network payloads from desktop AI applications to verify that",
-      "accent": "amber",
-      "status": "new",
-      "source_name": "Hacker News",
-      "source_url": "https://news.ycombinator.com/item?id=51134890",
-      "published_at": "2026-12-31T16:22:24Z",
-      "age_hours": 14.4741,
-      "zero_hype": {
-        "evidence_tag": "Community Buzz",
-        "shipped": "A Hacker News discussion highlighted reports that Claude Desktop erroneously sent plaintext chat titles and location data to a third-party tracker.",
-        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
-      },
-      "depth_notes": {
-        "curious": "Review telemetry and tracking endpoints configured in desktop AI client applications.",
-        "power": "Review telemetry and tracking endpoints configured in desktop AI client applications. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
-        "builder": "A Hacker News discussion highlighted reports that Claude Desktop erroneously sent plaintext chat titles and location data to a third-party tracker. [Community Buzz] Test prompt: Inspect outgoing network payloads from desktop AI applications to verify that."
-      },
-      "cover_image": "assets/pulse-thumbs/daa8c9eb5d04-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
-      "rank": 3,
-      "headline": "AgentHire marketplace lets agents buy skills with USDC",
-      "what_happened": "A developer launched AgentHire, a marketplace where AI agents use HTTP 402 protocols and USDC to purchase paid per-call skills and rent other agents.",
-      "why_it_matters": "Test autonomous agent micro-transaction workflows using standard web protocols and cryptographic payments.",
-      "category": "AI Agents",
-      "impact_score": 72,
-      "lab_prompt": "Implement an automated HTTP 402 payment retry loop that allows an AI agent to purchase",
-      "accent": "cyan",
-      "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51143365",
-      "published_at": "2027-01-01T05:48:28Z",
-      "age_hours": 1.0397,
-      "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "A developer launched AgentHire, a marketplace where AI agents use HTTP 402 protocols and USDC to purchase paid per-call skills and rent other agents.",
-        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
-      },
-      "depth_notes": {
-        "curious": "Test autonomous agent micro-transaction workflows using standard web protocols and cryptographic payments.",
-        "power": "Test autonomous agent micro-transaction workflows using standard web protocols and cryptographic payments. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
-        "builder": "A developer launched AgentHire, a marketplace where AI agents use HTTP 402 protocols and USDC to purchase paid per-call skills and rent other agents. [Builder Project] Test prompt: Implement an automated HTTP 402 payment retry loop that allows an AI agent to purchase."
-      },
-      "cover_image": "assets/pulse-thumbs/daf35714f07f-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
-      "rank": 4,
-      "headline": "Neural space programming compiles language into simulated neurons",
+      "headline": "Compile language into simulated biological neural networks",
       "what_happened": "A new research paper introduced Neural Space Programming, where language models translate written behavioral descriptions into simulated biological neural networks.",
-      "why_it_matters": "Explore using language models to generate structured simulation code without traditional gradient training.",
+      "why_it_matters": "This paper offers a new approach for translating descriptive text directly into neural simulation parameters.",
       "category": "AI Research",
-      "impact_score": 80,
-      "lab_prompt": "Translate a natural language behavioral description into compact neural wiring code that simulates",
+      "impact_score": 78,
+      "lab_prompt": "Translate the following behavioral description into simulated biological neural network parameters by",
       "accent": "violet",
-      "status": "new",
+      "status": "holding",
       "source_name": "arXiv",
       "source_url": "https://arxiv.org/abs/2612.50985v1",
       "published_at": "2026-12-31T17:44:51Z",
-      "age_hours": 13.1,
+      "age_hours": 14.2816,
       "zero_hype": {
         "evidence_tag": "Research Preprint",
         "shipped": "A new research paper introduced Neural Space Programming, where language models translate written behavioral descriptions into simulated biological neural networks.",
         "caveat": "Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
       },
       "depth_notes": {
-        "curious": "Explore using language models to generate structured simulation code without traditional gradient training.",
-        "power": "Explore using language models to generate structured simulation code without traditional gradient training. Practical check: Preprint or lab benchmark result; check whether code and weights are publicly reproducible.",
-        "builder": "A new research paper introduced Neural Space Programming, where language models translate written behavioral descriptions into simulated biological neural networks. [Research Preprint] Test prompt: Translate a natural language behavioral description into compact neural wiring code that simulates."
+        "curious": "This paper offers a new approach for translating descriptive text directly into neural simulation parameters.",
+        "power": "This paper offers a new approach for translating descriptive text directly into neural simulation parameters. Practical check: Preprint or lab benchmark result; check whether code and weights are publicly reproducible.",
+        "builder": "A new research paper introduced Neural Space Programming, where language models translate written behavioral descriptions into simulated biological neural networks. [Research Preprint] Test prompt: Translate the following behavioral description into simulated biological neural network parameters by."
       },
       "cover_image": "assets/pulse-thumbs/f636d3282d9e-ai.webp",
       "cover_kind": "editorial"
     },
     {
-      "rank": 5,
-      "headline": "TechCrunch reports AI generating unusual new mathematical ideas",
-      "what_happened": "TechCrunch reported that artificial intelligence systems are coming up with novel kinds of mathematics that experts find strange.",
-      "why_it_matters": "Watch for formal mathematical proofs generated by language models to evaluate their validity.",
-      "category": "AI Research",
-      "impact_score": 65,
-      "lab_prompt": "Analyze the steps taken by a language model to derive an unconventional mathematical",
-      "accent": "violet",
+      "rank": 3,
+      "headline": "Search historical records using genealogy model context protocol",
+      "what_happened": "A developer shared a project featuring 141 million processed scans and 1.4 billion searchable entries powered by OCR and structured JSON conversion.",
+      "why_it_matters": "Watch how specialized MCP servers handle massive archival datasets for structured LLM retrieval.",
+      "category": "AI Tools",
+      "impact_score": 80,
+      "lab_prompt": "Extract structured genealogical data from historical census scans using optical character recognition and",
+      "accent": "emerald",
       "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51136144",
+      "published_at": "2026-12-31T17:48:04Z",
+      "age_hours": 14.228,
+      "zero_hype": {
+        "evidence_tag": "Builder Project",
+        "shipped": "A developer shared a project featuring 141 million processed scans and 1.4 billion searchable entries powered by OCR and structured JSON conversion.",
+        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+      },
+      "depth_notes": {
+        "curious": "Watch how specialized MCP servers handle massive archival datasets for structured LLM retrieval.",
+        "power": "Watch how specialized MCP servers handle massive archival datasets for structured LLM retrieval. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "A developer shared a project featuring 141 million processed scans and 1.4 billion searchable entries powered by OCR and structured JSON conversion. [Builder Project] Test prompt: Extract structured genealogical data from historical census scans using optical character recognition and."
+      },
+      "cover_image": "assets/pulse-thumbs/c27417df5d1c-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 4,
+      "headline": "Artificial intelligence systems generate unusual new mathematical ideas",
+      "what_happened": "TechCrunch reported that artificial intelligence systems are coming up with novel kinds of mathematics that experts find strange.",
+      "why_it_matters": "Watch for formal proofs and expert peer reviews validating these reported novel mathematical concepts.",
+      "category": "AI Research",
+      "impact_score": 75,
+      "lab_prompt": "Generate a novel mathematical concept and explain why experts might find it unusual by",
+      "accent": "violet",
+      "status": "holding",
       "source_name": "TechCrunch",
       "source_url": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/",
       "published_at": "2026-12-31T19:27:58Z",
-      "age_hours": 11.3813,
+      "age_hours": 12.563,
       "zero_hype": {
         "evidence_tag": "Community Buzz",
         "shipped": "TechCrunch reported that artificial intelligence systems are coming up with novel kinds of mathematics that experts find strange.",
         "caveat": "Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
       },
       "depth_notes": {
-        "curious": "Watch for formal mathematical proofs generated by language models to evaluate their validity.",
-        "power": "Watch for formal mathematical proofs generated by language models to evaluate their validity. Practical check: Preprint or lab benchmark result; check whether code and weights are publicly reproducible.",
-        "builder": "TechCrunch reported that artificial intelligence systems are coming up with novel kinds of mathematics that experts find strange. [Community Buzz] Test prompt: Analyze the steps taken by a language model to derive an unconventional mathematical."
+        "curious": "Watch for formal proofs and expert peer reviews validating these reported novel mathematical concepts.",
+        "power": "Watch for formal proofs and expert peer reviews validating these reported novel mathematical concepts. Practical check: Preprint or lab benchmark result; check whether code and weights are publicly reproducible.",
+        "builder": "TechCrunch reported that artificial intelligence systems are coming up with novel kinds of mathematics that experts find strange. [Community Buzz] Test prompt: Generate a novel mathematical concept and explain why experts might find it unusual by."
       },
       "media": {
         "page": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/",
@@ -155,89 +128,147 @@
       },
       "cover_image": "assets/pulse-thumbs/a1e8725328a2-ai.webp",
       "cover_kind": "editorial"
+    },
+    {
+      "rank": 5,
+      "headline": "Review local models and free software philosophy",
+      "what_happened": "A talk at FOSSY 2026 discussed copyright, copyleft, and whether local LLMs help make computers more accessible.",
+      "why_it_matters": "Consider how local model adoption intersects with traditional open source licensing and user freedoms.",
+      "category": "AI Industry",
+      "impact_score": 65,
+      "lab_prompt": "Analyze the arguments for running local LLMs under free software copyleft licenses by exploring",
+      "accent": "amber",
+      "status": "new",
+      "source_name": "Lobsters AI",
+      "source_url": "https://www.youtube.com/watch?v=ec9bL6xDotI",
+      "published_at": "2026-12-31T16:59:06Z",
+      "age_hours": 15.0441,
+      "zero_hype": {
+        "evidence_tag": "Community Buzz",
+        "shipped": "A talk at FOSSY 2026 discussed copyright, copyleft, and whether local LLMs help make computers more accessible.",
+        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+      },
+      "depth_notes": {
+        "curious": "Consider how local model adoption intersects with traditional open source licensing and user freedoms.",
+        "power": "Consider how local model adoption intersects with traditional open source licensing and user freedoms. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
+        "builder": "A talk at FOSSY 2026 discussed copyright, copyleft, and whether local LLMs help make computers more accessible. [Community Buzz] Test prompt: Analyze the arguments for running local LLMs under free software copyleft licenses by exploring."
+      },
+      "cover_image": "assets/pulse-thumbs/db906a03b2f2-ai.webp",
+      "cover_kind": "editorial"
     }
   ],
   "buzz_stories": [
     {
       "rank": 1,
-      "category": "AI Industry",
-      "headline": "Science Signals – AI finds the 5 most important science papers daily",
-      "what_happened": "I made a simple website that looks over a couple thousand science papers released every day and finds the five that are the most important.",
-      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-      "impact_score": 89,
-      "lab_prompt": "As teams respond to Science Signals – AI finds the 5 most important science papers daily, developers watch",
-      "accent": "amber",
-      "status": "new",
+      "category": "AI Agents",
+      "headline": "AgentHire – 119 skills your AI agent can buy per call with USDC (x402)",
+      "what_happened": "Reported by Show HN: AgentHire – 119 skills your AI agent can buy per call with USDC (x402).",
+      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+      "impact_score": 80,
+      "lab_prompt": "When an AI agent works on AgentHire – 119 skills your AI agent can buy per call with USDC (x402), it still needs",
+      "accent": "cyan",
+      "status": "holding",
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51135653",
-      "published_at": "2026-12-31T17:14:38Z",
-      "age_hours": 13.6036,
+      "source_url": "https://news.ycombinator.com/item?id=51143365",
+      "published_at": "2027-01-01T05:48:28Z",
+      "age_hours": 2.2213,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Builder Project",
-        "excitement_angle": "Why builders are talking: Science Signals – AI finds the 5 most important science papers daily points toward faster ai industry workflows if real-world tests hold up.",
+        "excitement_angle": "Why builders are talking: AgentHire – 119 skills your AI agent can buy per call with USDC (x402) points toward faster ai agents workflows if real-world tests hold up.",
+        "reality_check": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
+      },
+      "zero_hype": {
+        "evidence_tag": "Builder Project",
+        "shipped": "Reported by Show HN: AgentHire – 119 skills your AI agent can buy per call with USDC (x402).",
+        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
+      },
+      "depth_notes": {
+        "curious": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
+        "power": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
+        "builder": "Reported by Show HN: AgentHire – 119 skills your AI agent can buy per call with USDC (x402). [Builder Project] Test prompt: When an AI agent works on AgentHire – 119 skills your AI agent can buy per call with USDC (x402), it still needs."
+      }
+    },
+    {
+      "rank": 2,
+      "headline": "SpaceX announces Grok 5 with high benchmark scores",
+      "what_happened": "SpaceX Super Intelligence announced Grok 5, reporting internal benchmark scores exceeding all public models and matching Gemini 4 Neon on Artificial Analysis.",
+      "why_it_matters": "Watch whether independent benchmarks verify these reported performance claims against current leading models.",
+      "category": "AI Models",
+      "impact_score": 85,
+      "lab_prompt": "Compare the benchmark claims of Grok 5 against other leading models by evaluating",
+      "accent": "cobalt",
+      "status": "holding",
+      "source_name": "Simon Willison",
+      "source_url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
+      "published_at": "2026-12-31T23:33:36Z",
+      "age_hours": 8.4691,
+      "is_buzz": true,
+      "buzz_meta": {
+        "confidence_badge": "Community Buzz",
+        "excitement_angle": "Why builders are talking: SpaceX announces Grok 5 with high benchmark scores points toward faster ai models workflows if real-world tests hold up.",
+        "reality_check": "Check independent evals, context pricing, and rate limits on your own tasks."
+      },
+      "zero_hype": {
+        "evidence_tag": "Community Buzz",
+        "shipped": "SpaceX Super Intelligence announced Grok 5, reporting internal benchmark scores exceeding all public models and matching Gemini 4 Neon on Artificial Analysis.",
+        "caveat": "Check independent evals, context pricing, and rate limits on your own tasks."
+      },
+      "depth_notes": {
+        "curious": "Watch whether independent benchmarks verify these reported performance claims against current leading models.",
+        "power": "Watch whether independent benchmarks verify these reported performance claims against current leading models. Practical check: Check independent evals, context pricing, and rate limits on your own tasks.",
+        "builder": "SpaceX Super Intelligence announced Grok 5, reporting internal benchmark scores exceeding all public models and matching Gemini 4 Neon on Artificial Analysis. [Community Buzz] Test prompt: Compare the benchmark claims of Grok 5 against other leading models by evaluating."
+      }
+    },
+    {
+      "rank": 3,
+      "category": "AI Industry",
+      "headline": "PhotoBomb3D – Print any image and fold it into a 3D cube",
+      "what_happened": "Hey Hacker News community, I just thought I'd share a fun project with you guys that I made for myself.",
+      "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
+      "impact_score": 79,
+      "lab_prompt": "As teams respond to PhotoBomb3D – Print any image and fold it into a 3D cube, developers watch",
+      "accent": "amber",
+      "status": "new",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51143447",
+      "published_at": "2027-01-01T06:00:27Z",
+      "age_hours": 2.0216,
+      "is_buzz": true,
+      "buzz_meta": {
+        "confidence_badge": "Builder Project",
+        "excitement_angle": "Why builders are talking: PhotoBomb3D – Print any image and fold it into a 3D cube points toward faster ai industry workflows if real-world tests hold up.",
         "reality_check": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
       },
       "zero_hype": {
         "evidence_tag": "Builder Project",
-        "shipped": "I made a simple website that looks over a couple thousand science papers released every day and finds the five that are the most important.",
+        "shipped": "Hey Hacker News community, I just thought I'd share a fun project with you guys that I made for myself.",
         "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
       },
       "depth_notes": {
         "curious": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
         "power": "I'm watching for what changes for people paying for, building with, or relying on these tools. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
-        "builder": "I made a simple website that looks over a couple thousand science papers released every day and finds the five that are the most important. [Builder Project] Test prompt: As teams respond to Science Signals – AI finds the 5 most important science papers daily, developers watch."
+        "builder": "Hey Hacker News community, I just thought I'd share a fun project with you guys that I made for myself. [Builder Project] Test prompt: As teams respond to PhotoBomb3D – Print any image and fold it into a 3D cube, developers watch."
       }
     },
     {
-      "rank": 2,
-      "headline": "AgentHire marketplace lets agents buy skills with USDC",
-      "what_happened": "A developer launched AgentHire, a marketplace where AI agents use HTTP 402 protocols and USDC to purchase paid per-call skills and rent other agents.",
-      "why_it_matters": "Test autonomous agent micro-transaction workflows using standard web protocols and cryptographic payments.",
-      "category": "AI Agents",
-      "impact_score": 80,
-      "lab_prompt": "Implement an automated HTTP 402 payment retry loop that allows an AI agent to purchase",
-      "accent": "cyan",
-      "status": "new",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51143365",
-      "published_at": "2027-01-01T05:48:28Z",
-      "age_hours": 1.0397,
-      "is_buzz": true,
-      "buzz_meta": {
-        "confidence_badge": "Builder Project",
-        "excitement_angle": "Why builders are talking: AgentHire marketplace lets agents buy skills with USDC points toward faster ai agents workflows if real-world tests hold up.",
-        "reality_check": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
-      },
-      "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "A developer launched AgentHire, a marketplace where AI agents use HTTP 402 protocols and USDC to purchase paid per-call skills and rent other agents.",
-        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
-      },
-      "depth_notes": {
-        "curious": "Test autonomous agent micro-transaction workflows using standard web protocols and cryptographic payments.",
-        "power": "Test autonomous agent micro-transaction workflows using standard web protocols and cryptographic payments. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
-        "builder": "A developer launched AgentHire, a marketplace where AI agents use HTTP 402 protocols and USDC to purchase paid per-call skills and rent other agents. [Builder Project] Test prompt: Implement an automated HTTP 402 payment retry loop that allows an AI agent to purchase."
-      }
-    },
-    {
-      "rank": 3,
-      "headline": "TechCrunch reports AI generating unusual new mathematical ideas",
+      "rank": 4,
+      "headline": "Artificial intelligence systems generate unusual new mathematical ideas",
       "what_happened": "TechCrunch reported that artificial intelligence systems are coming up with novel kinds of mathematics that experts find strange.",
-      "why_it_matters": "Watch for formal mathematical proofs generated by language models to evaluate their validity.",
+      "why_it_matters": "Watch for formal proofs and expert peer reviews validating these reported novel mathematical concepts.",
       "category": "AI Research",
-      "impact_score": 76,
-      "lab_prompt": "Analyze the steps taken by a language model to derive an unconventional mathematical",
+      "impact_score": 75,
+      "lab_prompt": "Generate a novel mathematical concept and explain why experts might find it unusual by",
       "accent": "violet",
-      "status": "new",
+      "status": "holding",
       "source_name": "TechCrunch",
       "source_url": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/",
       "published_at": "2026-12-31T19:27:58Z",
-      "age_hours": 11.3813,
+      "age_hours": 12.563,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Community Buzz",
-        "excitement_angle": "Why builders are talking: TechCrunch reports AI generating unusual new mathematical ideas points toward faster ai research workflows if real-world tests hold up.",
+        "excitement_angle": "Why builders are talking: Artificial intelligence systems generate unusual new mathematical ideas points toward faster ai research workflows if real-world tests hold up.",
         "reality_check": "Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
       },
       "zero_hype": {
@@ -246,75 +277,44 @@
         "caveat": "Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
       },
       "depth_notes": {
-        "curious": "Watch for formal mathematical proofs generated by language models to evaluate their validity.",
-        "power": "Watch for formal mathematical proofs generated by language models to evaluate their validity. Practical check: Preprint or lab benchmark result; check whether code and weights are publicly reproducible.",
-        "builder": "TechCrunch reported that artificial intelligence systems are coming up with novel kinds of mathematics that experts find strange. [Community Buzz] Test prompt: Analyze the steps taken by a language model to derive an unconventional mathematical."
-      }
-    },
-    {
-      "rank": 4,
-      "category": "AI Agents",
-      "headline": "Silent Influence: How Minimal Inter-Agent Context Shapes LLM Behavior",
-      "what_happened": "Language models are increasingly deployed as agents that interact with other agents, raising the possibility that information from prior interactions may shape subsequent behavior.",
-      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-      "impact_score": 76,
-      "lab_prompt": "When an AI agent works on Silent Influence: How Minimal Inter-Agent Context Shapes LLM Behavior, it still needs",
-      "accent": "cyan",
-      "status": "new",
-      "source_name": "arXiv",
-      "source_url": "https://arxiv.org/abs/2612.51184v1",
-      "published_at": "2026-12-31T18:57:20Z",
-      "age_hours": 11.8919,
-      "is_buzz": true,
-      "buzz_meta": {
-        "confidence_badge": "Research Preprint",
-        "excitement_angle": "Why builders are talking: Silent Influence: How Minimal Inter-Agent Context Shapes LLM Behavior points toward faster ai agents workflows if real-world tests hold up.",
-        "reality_check": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
-      },
-      "zero_hype": {
-        "evidence_tag": "Research Preprint",
-        "shipped": "Language models are increasingly deployed as agents that interact with other agents, raising the possibility that information from prior interactions may shape subsequent behavior.",
-        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
-      },
-      "depth_notes": {
-        "curious": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-        "power": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
-        "builder": "Language models are increasingly deployed as agents that interact with other agents, raising the possibility that information from prior interactions may shape subsequent behavior. [Research Preprint] Test prompt: When an AI agent works on Silent Influence: How Minimal Inter-Agent Context Shapes LLM Behavior, it still needs."
+        "curious": "Watch for formal proofs and expert peer reviews validating these reported novel mathematical concepts.",
+        "power": "Watch for formal proofs and expert peer reviews validating these reported novel mathematical concepts. Practical check: Preprint or lab benchmark result; check whether code and weights are publicly reproducible.",
+        "builder": "TechCrunch reported that artificial intelligence systems are coming up with novel kinds of mathematics that experts find strange. [Community Buzz] Test prompt: Generate a novel mathematical concept and explain why experts might find it unusual by."
       }
     },
     {
       "rank": 5,
+      "headline": "Compile language into simulated biological neural networks",
+      "what_happened": "A new research paper introduced Neural Space Programming, where language models translate written behavioral descriptions into simulated biological neural networks.",
+      "why_it_matters": "This paper offers a new approach for translating descriptive text directly into neural simulation parameters.",
       "category": "AI Research",
-      "headline": "Same Procedure, Different Rules",
-      "what_happened": "Agents deployed across organizations face a structured stability-plasticity problem.",
-      "why_it_matters": "I'd start with what the team actually tested before trying the idea on a different problem.",
-      "impact_score": 76,
-      "lab_prompt": "Before trusting a study on Same Procedure, Different Rules, a builder checks",
+      "impact_score": 78,
+      "lab_prompt": "Translate the following behavioral description into simulated biological neural network parameters by",
       "accent": "violet",
-      "status": "new",
+      "status": "holding",
       "source_name": "arXiv",
-      "source_url": "https://arxiv.org/abs/2612.51092v1",
-      "published_at": "2026-12-31T18:31:18Z",
-      "age_hours": 12.3258,
+      "source_url": "https://arxiv.org/abs/2612.50985v1",
+      "published_at": "2026-12-31T17:44:51Z",
+      "age_hours": 14.2816,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Research Preprint",
-        "excitement_angle": "Why builders are talking: Same Procedure, Different Rules points toward faster ai research workflows if real-world tests hold up.",
+        "excitement_angle": "Why builders are talking: Compile language into simulated biological neural networks points toward faster ai research workflows if real-world tests hold up.",
         "reality_check": "Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
       },
       "zero_hype": {
         "evidence_tag": "Research Preprint",
-        "shipped": "Agents deployed across organizations face a structured stability-plasticity problem.",
+        "shipped": "A new research paper introduced Neural Space Programming, where language models translate written behavioral descriptions into simulated biological neural networks.",
         "caveat": "Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
       },
       "depth_notes": {
-        "curious": "I'd start with what the team actually tested before trying the idea on a different problem.",
-        "power": "I'd start with what the team actually tested before trying the idea on a different problem. Practical check: Preprint or lab benchmark result; check whether code and weights are publicly reproducible.",
-        "builder": "Agents deployed across organizations face a structured stability-plasticity problem. [Research Preprint] Test prompt: Before trusting a study on Same Procedure, Different Rules, a builder checks."
+        "curious": "This paper offers a new approach for translating descriptive text directly into neural simulation parameters.",
+        "power": "This paper offers a new approach for translating descriptive text directly into neural simulation parameters. Practical check: Preprint or lab benchmark result; check whether code and weights are publicly reproducible.",
+        "builder": "A new research paper introduced Neural Space Programming, where language models translate written behavioral descriptions into simulated biological neural networks. [Research Preprint] Test prompt: Translate the following behavioral description into simulated biological neural network parameters by."
       }
     }
   ],
   "meta": {
-    "source_hash": "0f561d62bcf5808089b1317ddfd4da1d9de583864761ad24be51b65299724a14"
+    "source_hash": "96ea5133054ae4304fca7de346b56d899068d1e0b48320f4509121a85bf9575a"
   }
 }
