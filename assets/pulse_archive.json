@@ -1,6 +1,136 @@
 {
   "editions": [
     {
+      "updated_at": "2027-01-01T20:27:40Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Grok 5 takes top spot on frontier benchmark",
+          "what_happened": "Latent Space reported that Grok 5 secured the number one ranking in knowledge work and AI research on FrontierRSI.",
+          "why_it_matters": "Watch whether independent evaluations confirm these specific performance gains on complex research tasks.",
+          "source_name": "Latent Space",
+          "lab_prompt": "Evaluate the research capabilities of the new Grok 5 model by comparing its outputs on",
+          "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to Grok 5 takes top spot on frontier benchmark.",
+          "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
+          "source_type": "reporting",
+          "update_state": "Updated",
+          "editorial_slot": "biggest_change",
+          "editorial_slot_label": "Biggest change",
+          "depth_notes": {
+            "curious": "Latent Space reported that Grok 5 secured the number one ranking in knowledge work and AI research on FrontierRSI. Why care: Watch whether independent evaluations confirm these specific performance gains on complex research tasks. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs.",
+            "builder": "Primary source: Latent Space (reporting; Unversioned update; License not specified in source). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
+          },
+          "previous_revision": {
+            "headline": "Grok 5 claims top spots on benchmarks",
+            "published_at": "2027-01-01T02:03:22Z",
+            "source_url": "https://latent.space/p/ainews-grok-5/"
+          },
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 85,
+          "source_url": "https://latent.space/p/ainews-grok-5/",
+          "published_at": "2027-01-01T02:03:22Z"
+        },
+        {
+          "rank": 2,
+          "headline": "SpaceX announces Grok 5 with benchmark gains",
+          "what_happened": "SpaceX Super Intelligence announced Grok 5, scoring 25 points higher on internal engineering benchmarks according to Simon Willison.",
+          "why_it_matters": "Compare internal engineering metrics against public benchmarks when planning production deployments.",
+          "source_name": "Simon Willison",
+          "lab_prompt": "Analyze the reported 25-point benchmark improvement for Grok 5 across tasks involving",
+          "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to SpaceX announces Grok 5 with benchmark gains.",
+          "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
+          "source_type": "reporting",
+          "update_state": "Still developing",
+          "editorial_slot": "level_up",
+          "editorial_slot_label": "Level up",
+          "depth_notes": {
+            "curious": "SpaceX Super Intelligence announced Grok 5, scoring 25 points higher on internal engineering benchmarks according to Simon Willison. Why care: Compare internal engineering metrics against public benchmarks when planning production deployments. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs.",
+            "builder": "Primary source: Simon Willison (reporting; Unversioned update; License not specified in source). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
+          },
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 82,
+          "source_url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
+          "published_at": "2026-12-31T23:33:36Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Release open source Tico for managing agent companies",
+          "what_happened": "An open source system called Tico was released to help align humans and agents across companies with over $100M in combined revenue.",
+          "why_it_matters": "Integrate bring-your-own-compute servers and MCP frontends to control multiple agents running in external environments.",
+          "source_name": "Show HN",
+          "lab_prompt": "Build an agent management server using MCP and frontend components to control",
+          "starter_prompt": "Draft a 3-step checklist for a fictional Cedar Library book-return workflow inspired by Release open source Tico for managing agent companies, marking which step requires a human check before sending any message.",
+          "answer_check": "Expected output: 3 numbered steps with an explicit human approval gate before external actions; fail if it skips the approval gate.",
+          "source_type": "discussion",
+          "update_state": "New",
+          "editorial_slot": "trending_or_asked",
+          "editorial_slot_label": "Trending or asked",
+          "depth_notes": {
+            "curious": "An open source system called Tico was released to help align humans and agents across companies with over $100M in combined revenue. Why care: Integrate bring-your-own-compute servers and MCP frontends to control multiple agents running in external environments.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins on one-off 2-minute tasks where verifying an agent's multi-step trace takes longer than clicking manually. Limits: Access: open source; Pricing: $100. Failure case: multi-step tool runs can stall in retry loops or act on stale assumptions without hard stops.",
+            "builder": "Primary source: Show HN (discussion; Unversioned update; open source). Key settings: enforce read-only dry-run mode, max step count, tool allowlists, and per-run spend caps. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
+          },
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 88,
+          "source_url": "https://news.ycombinator.com/item?id=51149719",
+          "published_at": "2027-01-01T18:01:23Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Request undo feature for deleted chat conversations",
+          "what_happened": "An OpenAI community user requested an undo and recovery option after accidentally deleting important work discussions from their history.",
+          "why_it_matters": "Watch for potential interface updates that add safety buffers for chat history management.",
+          "source_name": "OpenAI Community ChatGPT",
+          "lab_prompt": "Implement a conversation recovery function for chat histories that handles accidental deletion by",
+          "starter_prompt": "Rewrite this fictional Harbor Park picnic notice ('Rain moves lunch from 12 pm to 1 pm at Pavilion B') into a 2-sentence reminder and verify every time and location matches.",
+          "answer_check": "Expected output: 2 concise sentences preserving '12 pm', '1 pm', and 'Pavilion B' exactly; fail if any time or place drifts.",
+          "source_type": "discussion",
+          "update_state": "New",
+          "editorial_slot": "try_this_today",
+          "editorial_slot_label": "Try this today",
+          "depth_notes": {
+            "curious": "An OpenAI community user requested an undo and recovery option after accidentally deleting important work discussions from their history. Why care: Watch for potential interface updates that add safety buffers for chat history management. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins for strict formatting or exact arithmetic where a spreadsheet formula never guesses. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: hidden plan caps or platform-only sync can break a workflow halfway through the week.",
+            "builder": "Primary source: OpenAI Community ChatGPT (discussion; Unversioned update; License not specified in source). Key settings: lock CLI/SDK version, capture request/response logs, and isolate secrets from prompt context. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Confirm license terms, local hardware needs, and whether core features require a paid tier."
+          },
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 62,
+          "source_url": "https://community.openai.com/t/feature-request-add-an-undo-and-recently-deleted-feature-for-chatgpt-conversations/1452819",
+          "published_at": "2027-01-01T18:13:48Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Former student pleads guilty in deepfake harassment case",
+          "what_happened": "A recent graduate pleaded guilty in a criminal harassment case involving AI-generated deepfakes of a teacher.",
+          "why_it_matters": "Monitor legal frameworks and institutional policies addressing unauthorized deepfake generation.",
+          "source_name": "AI Incident Database",
+          "lab_prompt": "Examine the incident database record regarding the criminal harassment case involving deepfakes to understand",
+          "starter_prompt": "Compare two fictional monthly plans (Free: 10 notes/day; Pro: $15/mo, unlimited notes) for a user who writes 4 notes/day and state clearly who can skip upgrading.",
+          "answer_check": "Expected output: Clear recommendation to stay on Free with the exact math (4 < 10); fail if it pushes an unnecessary upgrade.",
+          "source_type": "test",
+          "update_state": "New",
+          "editorial_slot": "wild_card",
+          "editorial_slot_label": "Wild card",
+          "depth_notes": {
+            "curious": "A recent graduate pleaded guilty in a criminal harassment case involving AI-generated deepfakes of a teacher. Why care: Monitor legal frameworks and institutional policies addressing unauthorized deepfake generation. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins if your current free tier already covers your weekly volume without migration risk. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: rollout announcements frequently trail actual regional or account-tier availability.",
+            "builder": "Primary source: AI Incident Database (test; Unversioned update; License not specified in source). Key settings: abstract provider routing behind a thin adapter so pricing or rate-limit shifts stay reversible. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+          },
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 75,
+          "source_url": "https://www.winnipegfreepress.com/breakingnews/2026/12/10/student-artificial-intelligence-nudes-deepfakes-retsd-teacher",
+          "published_at": "2027-01-01T00:00:00Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2027-01-01T19:35:24Z",
       "stories": [
         {
@@ -44,6 +174,14 @@
             "curious": "SpaceX Super Intelligence announced Grok 5, scoring 25 points higher than its predecessor on internal engineering benchmarks according to Simon Willison. Why care: Compare internal engineering benchmark metrics against independent testing results. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
             "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs.",
             "builder": "Primary source: Simon Willison (reporting; Gemini 4; License not specified in source). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Gemini 4 outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
+          },
+          "media": {
+            "page": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
+            "slides": [
+              {
+                "url": "https://static.simonwillison.net/static/2026/grok-5-pelican.webp"
+              }
+            ]
           },
           "category": "AI Models",
           "accent": "cobalt",
@@ -11000,118 +11138,6 @@
           "impact_score": 72,
           "source_url": "https://news.ycombinator.com/item?id=51045916",
           "published_at": "2026-12-25T03:48:09Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-25T15:31:42Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: Open-source Pixel Art games harness",
-          "what_happened": "visual reciepes, fast rust game engine, logic in lua, publish on click, plugin store, free, no-license model.",
-          "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to show HN: Open-source Pixel Art games harness, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 73,
-          "source_url": "https://news.ycombinator.com/item?id=51048456",
-          "published_at": "2026-12-25T11:34:31Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Show HN: Lightkeeper – a server monitoring and management tool, with MCP support",
-          "what_happened": "I've been working on Lightkeeper for quite some time now, and I finally feel like it has most of the features that I was personally looking for in this kind of tool.",
-          "why_it_matters": "The question for me is where this fits into a real project and how much setup it takes.",
-          "source_name": "Show HN",
-          "lab_prompt": "To put an AI tool to work on a server monitoring and management tool, with MCP support, a developer checks",
-          "media": {
-            "page": "https://github.com/kalaksi/lightkeeper/",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/kalaksi/lightkeeper/HEAD/doc/images/lightkeeper-overview.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/kalaksi/lightkeeper/HEAD/doc/images/lightkeeper-file-browser.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/kalaksi/lightkeeper/HEAD/doc/images/lightkeeper-charts.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/kalaksi/lightkeeper/HEAD/doc/images/lightkeeper-log-viewer.png"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=51048980",
-          "published_at": "2026-12-25T12:50:20Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Show HN: Orochi – Python 3.15 in pure Go, with a sandbox and an AOT compiler",
-          "what_happened": "I wanted to run Python inside Go programs, to sandbox LLM-written code and to extend Go apps, without cgo or a separate Python install.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to python 3.15 in pure Go, with a sandbox and an AOT compiler, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=51048380",
-          "published_at": "2026-12-25T11:23:02Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Show HN: Mobaide – Use coding agents on all your computers without SSH",
-          "what_happened": "Mobaide is a free, open source app for running ai coding agents (Claude Code, Codex and six more) on your own computers from your phone or a desktop browser.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on show HN: Mobaide – Use coding agents on all your computers without SSH, it still needs",
-          "media": {
-            "page": "https://github.com/syrax90/mobaide",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/syrax90/mobaide/HEAD/central_server/static/site/img/og.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/syrax90/mobaide/HEAD/central_server/static/site/img/google-play-badge.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/syrax90/mobaide/HEAD/central_server/static/site/img/shot-android-chat.webp"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/syrax90/mobaide/HEAD/central_server/static/site/img/shot-android-sessions.webp"
-              }
-            ]
-          },
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=51048820",
-          "published_at": "2026-12-25T12:30:32Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Show HN: Ephem – Windows AI agent monitor and panic switch (Rust, ETW/WFP)",
-          "what_happened": "Show HN: Ephem – Windows AI agent monitor and panic switch (Rust, ETW/WFP).",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on windows AI agent monitor and panic switch (Rust, ETW/WFP), it still needs",
-          "media": {
-            "page": "https://github.com/ZainYoussef/Ephem",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/ZainYoussef/Ephem/HEAD/assets/demo.gif"
-              }
-            ]
-          },
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 70,
-          "source_url": "https://news.ycombinator.com/item?id=51048426",
-          "published_at": "2026-12-25T11:30:14Z"
         }
       ]
     }
