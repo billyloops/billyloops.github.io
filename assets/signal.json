@@ -1,13 +1,14 @@
 {
-  "loop_number": 412,
-  "updated_at": "2027-01-01T16:35:20Z",
+  "loop_number": 413,
+  "updated_at": "2027-01-01T16:39:12Z",
   "category": "AI Models",
-  "headline": "A new trick keeps long video generation stable",
-  "builder_note": "It drops past video frames during training so the model learns not to repeat early mistakes. That makes long-horizon video generation much steadier.",
-  "source_label": "Hugging Face Papers",
-  "source_url": "https://huggingface.co/papers/2612.49296",
+  "headline": "Testing how models reason in hidden loops instead of long text",
+  "builder_note": "This study looks at making models think in repeating internal layers rather than long chains of text. It is a neat peek into how test-time compute might work.",
+  "source_label": "arXiv · cs.CL",
+  "source_url": "https://arxiv.org/abs/2612.51096v1",
   "engine": "gemini-2-pass-loop",
   "recent_urls": [
+    "https://arxiv.org/abs/2612.51096v1",
     "https://huggingface.co/papers/2612.49296",
     "https://huggingface.co/papers/2612.47935",
     "https://huggingface.co/papers/2612.51192",
@@ -24,7 +25,6 @@
     "https://arxiv.org/abs/2612.49156v1",
     "https://arxiv.org/abs/2612.49152v1",
     "https://huggingface.co/papers/2612.35352",
-    "https://huggingface.co/papers/2612.49053",
-    "https://arxiv.org/abs/2612.49119v1"
+    "https://huggingface.co/papers/2612.49053"
   ]
 }

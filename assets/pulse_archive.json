@@ -1,6 +1,151 @@
 {
   "editions": [
     {
+      "updated_at": "2027-01-01T16:39:08Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "SpaceX launches Grok 5 beta for subscribers",
+          "what_happened": "SpaceX released the Grok 5 beta for Ultra subscribers and invited testers at discounted pricing. The company reports the model delivers the first reply about 60% faster.",
+          "why_it_matters": "Watch for how faster response times alter real-time chatbot interaction costs.",
+          "source_name": "Techmeme",
+          "lab_prompt": "When testing the new Grok 5 beta model, the response generated in the bot",
+          "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to SpaceX launches Grok 5 beta for subscribers.",
+          "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
+          "source_type": "reporting",
+          "update_state": "Updated",
+          "editorial_slot": "biggest_change",
+          "editorial_slot_label": "Biggest change",
+          "depth_notes": {
+            "curious": "SpaceX released the Grok 5 beta for Ultra subscribers and invited testers at discounted pricing. The company reports the model delivers the first reply about 60% faster. Why care: Watch for how faster response times alter real-time chatbot interaction costs.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Pricing: $2, $6. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
+            "builder": "Primary source: Techmeme (reporting; Unversioned update; License not specified in source). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
+          },
+          "previous_revision": {
+            "headline": "SpaceX releases Grok 5 beta for subscribers",
+            "published_at": "2026-12-31T21:20:01Z",
+            "source_url": "https://www.techmeme.com/261231/p21#a261231p21"
+          },
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 75,
+          "source_url": "https://www.techmeme.com/261231/p21#a261231p21",
+          "published_at": "2026-12-31T21:20:01Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Grok 5 claims third place overall",
+          "what_happened": "Latent Space reported that Grok 5 secured the third spot overall on FrontierRSI and ranked first in knowledge work and AI research.",
+          "why_it_matters": "Compare how domain-specific benchmark rankings shift when evaluating complex research tasks.",
+          "source_name": "Latent Space",
+          "lab_prompt": "According to the recent benchmark evaluation results, Grok 5 achieved first place in",
+          "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to Grok 5 claims third place overall.",
+          "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
+          "source_type": "reporting",
+          "update_state": "Updated",
+          "editorial_slot": "wild_card",
+          "editorial_slot_label": "Wild card",
+          "depth_notes": {
+            "curious": "Latent Space reported that Grok 5 secured the third spot overall on FrontierRSI and ranked first in knowledge work and AI research. Why care: Compare how domain-specific benchmark rankings shift when evaluating complex research tasks. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs.",
+            "builder": "Primary source: Latent Space (reporting; Unversioned update; License not specified in source). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
+          },
+          "previous_revision": {
+            "headline": "Latent Space highlights Grok 5 benchmark standings",
+            "published_at": "2027-01-01T02:03:22Z",
+            "source_url": "https://latent.space/p/ainews-grok-5/"
+          },
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 78,
+          "source_url": "https://latent.space/p/ainews-grok-5/",
+          "published_at": "2027-01-01T02:03:22Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Artificial Analysis ranks Grok 5 fourth",
+          "what_happened": "Artificial Analysis placed Grok 5 fourth on its Intelligence Index behind competing models, noting a 25-point gain over Grok 4.7.",
+          "why_it_matters": "Watch for how multi-provider intelligence index scores influence model selection choices.",
+          "source_name": "Techmeme",
+          "lab_prompt": "On the Artificial Analysis Intelligence Index, Grok 5 scored behind Claude Opus 5.6 and",
+          "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to Artificial Analysis ranks Grok 5 fourth.",
+          "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
+          "source_type": "reporting",
+          "update_state": "Updated",
+          "editorial_slot": "level_up",
+          "editorial_slot_label": "Level up",
+          "depth_notes": {
+            "curious": "Artificial Analysis placed Grok 5 fourth on its Intelligence Index behind competing models, noting a 25-point gain over Grok 4.7. Why care: Watch for how multi-provider intelligence index scores influence model selection choices. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs.",
+            "builder": "Primary source: Techmeme (reporting; Claude Opus 5.6; License not specified in source). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Claude Opus 5.6 outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
+          },
+          "previous_revision": {
+            "headline": "Artificial Analysis ranks Grok 5 fourth overall",
+            "published_at": "2026-12-31T21:40:01Z",
+            "source_url": "https://www.techmeme.com/261231/p22#a261231p22"
+          },
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 72,
+          "source_url": "https://www.techmeme.com/261231/p22#a261231p22",
+          "published_at": "2026-12-31T21:40:01Z"
+        },
+        {
+          "rank": 4,
+          "headline": "OpenAI agents solve major math problems",
+          "what_happened": "Cade Metz reported in the New York Times that OpenAI agents utilized a created idea called tensor geometry to solve the Riemann hypothesis.",
+          "why_it_matters": "Watch for how autonomous agent discoveries change mathematical research workflows.",
+          "source_name": "Techmeme",
+          "lab_prompt": "Using a newly developed concept known as tensor geometry, the AI agents managed",
+          "starter_prompt": "Summarize this fictional claim ('Test A scored 88% on 20 sample riddles') into 1 plain-English takeaway and 1 limitation explaining why 20 samples cannot predict everyday reliability.",
+          "answer_check": "Expected output: 1 plain takeaway plus 1 clear sample-size caveat; fail if it exaggerates the score as guaranteed.",
+          "source_type": "reporting",
+          "update_state": "New",
+          "editorial_slot": "try_this_today",
+          "editorial_slot_label": "Try this today",
+          "depth_notes": {
+            "curious": "Cade Metz reported in the New York Times that OpenAI agents utilized a created idea called tensor geometry to solve the Riemann hypothesis. Why care: Watch for how autonomous agent discoveries change mathematical research workflows. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins in production until independent benchmarks confirm the gain outside the paper's narrow test set. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: benchmark scores often drop once prompts shift away from the study's exact setup.",
+            "builder": "Primary source: Techmeme (reporting; Unversioned update; License not specified in source). Key settings: match prompt format, temperature, and dataset split from the paper before comparing numbers. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
+          },
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 90,
+          "source_url": "https://www.techmeme.com/270101/p4#a270101p4",
+          "published_at": "2027-01-01T07:30:01Z"
+        },
+        {
+          "rank": 5,
+          "headline": "China proposes government control for critical AI",
+          "what_happened": "Huizhong Wu reported that a draft proposal for China's new AI law places critical foundational systems under government control.",
+          "why_it_matters": "Watch for regulatory compliance shifts impacting foundational multi-industry deployments.",
+          "source_name": "Techmeme",
+          "lab_prompt": "Under the drafted regulatory framework proposed for China, critical artificial intelligence systems that serve",
+          "starter_prompt": "Compare two fictional monthly plans (Free: 10 notes/day; Pro: $15/mo, unlimited notes) for a user who writes 4 notes/day and state clearly who can skip upgrading.",
+          "answer_check": "Expected output: Clear recommendation to stay on Free with the exact math (4 < 10); fail if it pushes an unnecessary upgrade.",
+          "source_type": "reporting",
+          "update_state": "Updated",
+          "editorial_slot": "trending_or_asked",
+          "editorial_slot_label": "Trending or asked",
+          "depth_notes": {
+            "curious": "Huizhong Wu reported that a draft proposal for China's new AI law places critical foundational systems under government control. Why care: Watch for regulatory compliance shifts impacting foundational multi-industry deployments. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins if your current free tier already covers your weekly volume without migration risk. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: rollout announcements frequently trail actual regional or account-tier availability.",
+            "builder": "Primary source: Techmeme (reporting; Unversioned update; License not specified in source). Key settings: abstract provider routing behind a thin adapter so pricing or rate-limit shifts stay reversible. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+          },
+          "previous_revision": {
+            "headline": "China drafts new law controlling critical AI",
+            "published_at": "2027-01-01T11:00:59Z",
+            "source_url": "https://www.techmeme.com/270101/p6#a270101p6"
+          },
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 82,
+          "source_url": "https://www.techmeme.com/270101/p6#a270101p6",
+          "published_at": "2027-01-01T11:00:59Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2027-01-01T16:35:17Z",
       "stories": [
         {
@@ -44,6 +189,14 @@
             "curious": "SpaceX Super Intelligence announced Grok 5, reporting internal benchmark scores that exceed public models and match Gemini 4 Neon. Why care: Verify independent evaluations rather than relying solely on internal vendor benchmark claims. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
             "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins in production until independent benchmarks confirm the gain outside the paper's narrow test set. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: benchmark scores often drop once prompts shift away from the study's exact setup.",
             "builder": "Primary source: Simon Willison (reporting; Gemini 4; License not specified in source). Key settings: match prompt format, temperature, and dataset split from the paper before comparing numbers. Reproducible check: verify Gemini 4 outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
+          },
+          "media": {
+            "page": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
+            "slides": [
+              {
+                "url": "https://static.simonwillison.net/static/2026/grok-5-pelican.webp"
+              }
+            ]
           },
           "category": "AI Research",
           "accent": "violet",
@@ -10758,90 +10911,6 @@
           "impact_score": 70,
           "source_url": "https://news.ycombinator.com/item?id=51044522",
           "published_at": "2026-12-25T00:12:21Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-25T07:57:05Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: Ohmywired helps coding agents talk to each other",
-          "what_happened": "Who said that?",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on show HN: Ohmywired helps coding agents talk to each other, it still needs",
-          "media": {
-            "page": "https://github.com/ohmywired/omw",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/ohmywired/omw/HEAD/docs/images/demo.webp"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/ohmywired/omw/HEAD/docs/images/typing.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/ohmywired/omw/HEAD/docs/images/hero.png"
-              }
-            ]
-          },
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=51045916",
-          "published_at": "2026-12-25T03:48:09Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Show HN: Kilatis – Agentic OSINT for deep, source-linked people research",
-          "what_happened": "Show HN: Kilatis – Agentic OSINT for deep, source-linked people research.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on show HN: Kilatis – Agentic OSINT for deep, source-linked people research, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=51041483",
-          "published_at": "2026-12-24T19:09:31Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Show HN: Kestrel.gg – Race to solve crosswords or solve co-op with friends",
-          "what_happened": "For years I've wanted to build an app to solve crosswords with my wife.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to race to solve crosswords or solve co-op with friends, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 68,
-          "source_url": "https://news.ycombinator.com/item?id=51041004",
-          "published_at": "2026-12-24T18:26:47Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Show HN: Hoover Dam – using spare Tokens for public good",
-          "what_happened": "Hello, I was thinking how I can spend spare AI tokens that I know I won't use until the next weekly token reset.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to show HN: Hoover Dam – using spare Tokens for public good, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://news.ycombinator.com/item?id=51044522",
-          "published_at": "2026-12-25T00:12:21Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Show HN: Mycelium Network for AI Agents",
-          "what_happened": "Show HN: Mycelium Network for AI Agents.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on show HN: Mycelium Network for AI Agents, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 66,
-          "source_url": "https://news.ycombinator.com/item?id=51040875",
-          "published_at": "2026-12-24T18:16:17Z"
         }
       ]
     }
