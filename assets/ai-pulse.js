@@ -109,7 +109,7 @@ export function experimentFor(story, edition = [story]) {
   return {question: topic?.[1] ?? readingQuestions[story.category] ?? 'Which claim has an independent result behind it?'};
 }
 
-function readStories(items, scanned) {
+export function readStories(items, scanned) {
   if (!Array.isArray(items) || !Number.isFinite(scanned)) return [];
   const ranks = new Set();
   const stories = [];
@@ -127,6 +127,34 @@ function readStories(items, scanned) {
     stories.push({...row, lab_prompt, status, source_url: source, published});
   }
   return stories.sort((a, b) => a.rank - b.rank);
+}
+
+export function formatPulseChannelNote(story, channel = 'zero') {
+  if (channel === 'buzz' && story?.buzz_meta && typeof story.buzz_meta === 'object') {
+    const badge =
+      typeof story.buzz_meta.confidence_badge === 'string' && story.buzz_meta.confidence_badge.trim()
+        ? story.buzz_meta.confidence_badge.trim()
+        : "Today's big question";
+    const angle =
+      typeof story.buzz_meta.excitement_angle === 'string' ? story.buzz_meta.excitement_angle.trim() : '';
+    return {
+      className: 'pulse-buzz-pill',
+      text: angle ? `🔥 ${badge}: ${angle}` : '',
+      hidden: !angle,
+    };
+  }
+  if (typeof story?.zero_hype?.caveat === 'string' && story.zero_hype.caveat.trim()) {
+    const tag =
+      typeof story.zero_hype.evidence_tag === 'string' && story.zero_hype.evidence_tag.trim()
+        ? story.zero_hype.evidence_tag.trim()
+        : 'Verified';
+    return {
+      className: 'pulse-receipt-pill',
+      text: `🧊 ${tag} · Boundary: ${story.zero_hype.caveat.trim()}`,
+      hidden: false,
+    };
+  }
+  return { className: 'pulse-receipt-pill', text: '', hidden: true };
 }
 
 const LOCAL_COVER = /^assets\/pulse-thumbs\/[a-f0-9]{8,20}-(?:src|ai)\.webp$/i;
@@ -519,20 +547,10 @@ export function initPulse({stats, openArchive, openLab, motionAllowed, isCovered
     byId('pulseWhy').textContent = depthWhy || story.why_it_matters;
     const channelNote = byId('pulseChannelNote');
     if (channelNote) {
-      if (pulseChannel === 'buzz' && story.buzz_meta) {
-        const badge = story.buzz_meta.confidence_badge || 'Frontier Buzz';
-        const angle = story.buzz_meta.excitement_angle || '';
-        channelNote.className = 'pulse-buzz-pill';
-        channelNote.textContent = `🔥 ${badge}: ${angle}`;
-        channelNote.hidden = !angle;
-      } else if (story.zero_hype?.caveat) {
-        const tag = story.zero_hype.evidence_tag || 'Verified';
-        channelNote.className = 'pulse-receipt-pill';
-        channelNote.textContent = `🧊 ${tag} · Boundary: ${story.zero_hype.caveat}`;
-        channelNote.hidden = false;
-      } else {
-        channelNote.hidden = true;
-      }
+      const note = formatPulseChannelNote(story, pulseChannel);
+      channelNote.className = note.className;
+      channelNote.textContent = note.text;
+      channelNote.hidden = note.hidden;
     }
     byId('pulseSource').href = story.source_url;
     byId('pulseSource').setAttribute('aria-label', 'Read source at ' + story.source_name + ' (opens in a new tab)');

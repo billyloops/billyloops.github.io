@@ -27,7 +27,7 @@ function formatUtc(ts) {
   return Number.isFinite(ts) ? utcFmt.format(ts) + ' UTC' : '';
 }
 
-function sanitizeStory(raw, editionTs) {
+export function sanitizeStory(raw, editionTs) {
   if (!raw || typeof raw !== 'object') return null;
   const headline = typeof raw.headline === 'string' ? raw.headline.trim() : '';
   const what_happened = typeof raw.what_happened === 'string' ? raw.what_happened.trim() : '';
@@ -148,37 +148,37 @@ async function bootSignals() {
 }
 
 // 2. Searchable & Smart-Filtered 24h Pulse Builder Feed with 3-Depth Cards
-function buildStoryCard(row, uid, visitBadge = '') {
+export function buildStoryCard(row, uid, visitBadge = '', doc = globalThis.document) {
   const { time, story, options } = row;
-  const article = document.createElement('article');
+  const article = doc.createElement('article');
   article.className = 'ph-story-card';
 
-  const top = document.createElement('div');
+  const top = doc.createElement('div');
   top.className = 'ph-story-top';
-  const leftMeta = document.createElement('span');
+  const leftMeta = doc.createElement('span');
   leftMeta.textContent = `${story.category} · ${story.source_name} · ${formatUtc(story.published || time)}`;
-  const rightWrap = document.createElement('span');
+  const rightWrap = doc.createElement('span');
   rightWrap.style.cssText = 'display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap';
   if (visitBadge === 'new' || visitBadge === 'revised') {
-    const tag = document.createElement('span');
+    const tag = doc.createElement('span');
     tag.className = `visit-pill is-${visitBadge}`;
     tag.textContent = visitBadge === 'new' ? 'New' : 'Revised';
     rightWrap.append(tag);
   }
-  const impact = document.createElement('span');
+  const impact = doc.createElement('span');
   impact.className = 'ph-impact';
   impact.textContent = `Impact ${story.impact_score}`;
   rightWrap.append(impact);
   top.append(leftMeta, rightWrap);
 
-  const h3 = document.createElement('h3');
+  const h3 = doc.createElement('h3');
   h3.textContent = story.headline;
 
   const labMatch = options?.href
     ? { title: options.title || 'Interactive Lab', reason: options.question || 'Explore the concept live in your browser.', href: options.href.startsWith('#') ? '/' + options.href : options.href }
     : matchStoryLab(story);
 
-  const shell = document.createElement('div');
+  const shell = doc.createElement('div');
   shell.className = 'depth-shell';
   shell.innerHTML = `
     <div class="depth-tabs" role="tablist" aria-label="Story depth">
@@ -393,21 +393,23 @@ async function bootPulseArchive() {
   renderFeed();
 }
 
-for (const btn of document.querySelectorAll('[data-copy-endpoint]')) {
-  btn.addEventListener('click', () => {
-    const url = 'https://billyloops.com' + btn.dataset.copyEndpoint;
-    const status = btn.nextElementSibling;
-    void copyWithFeedback(url, btn, status);
+if (typeof document !== 'undefined') {
+  for (const btn of document.querySelectorAll('[data-copy-endpoint]')) {
+    btn.addEventListener('click', () => {
+      const url = 'https://billyloops.com' + btn.dataset.copyEndpoint;
+      const status = btn.nextElementSibling;
+      void copyWithFeedback(url, btn, status);
+    });
+  }
+
+  const mcpBtn = by('copyMcpConfigBtn');
+  const mcpCode = by('mcpConfigCode');
+  const mcpStatus = by('copyMcpConfigStatus');
+  mcpBtn?.addEventListener('click', () => {
+    const snippet = (mcpCode?.textContent || '').trim();
+    if (snippet) void copyWithFeedback(snippet, mcpBtn, mcpStatus);
   });
+
+  void bootSignals();
+  void bootPulseArchive();
 }
-
-const mcpBtn = by('copyMcpConfigBtn');
-const mcpCode = by('mcpConfigCode');
-const mcpStatus = by('copyMcpConfigStatus');
-mcpBtn?.addEventListener('click', () => {
-  const snippet = (mcpCode?.textContent || '').trim();
-  if (snippet) void copyWithFeedback(snippet, mcpBtn, mcpStatus);
-});
-
-void bootSignals();
-void bootPulseArchive();

@@ -72,3 +72,20 @@ test('unavailable, corrupt and full storage leave the live deck usable', t => {
   assert.equal(visit.compare(200, next), null);
   assert.doesNotThrow(() => visit.remember(next));
 });
+
+test('legacy stored visit keys remain readable when #fragment preservation is active', t => {
+  const values = browser(t);
+  values.set('billyloops.pulse.visit.v1', JSON.stringify({
+    scan: 100,
+    items: [['platform.claude.com/docs/en/release-notes/api', 1]]
+  }));
+  const visit = createVisit();
+  const upgraded = [{
+    rank: 1,
+    source_url: 'https://platform.claude.com/docs/en/release-notes/api?s=20&t=abc#december-31-2026',
+    headline: 'Claude release note'
+  }];
+  const diff = visit.compare(200, upgraded);
+  assert.equal(diff.returning, 1);
+  assert.equal(diff.added, 0);
+});

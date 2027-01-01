@@ -227,7 +227,7 @@ async function briefing() {
       wrap.classList.toggle('is-split', mode === 'split');
       if (by('briefingBuzzPane')) by('briefingBuzzPane').hidden = !(mode === 'split' || mode === 'buzz');
       if (by('briefingReceiptPane')) by('briefingReceiptPane').hidden = !(mode === 'split' || mode === 'nohype');
-      if (by('briefingBuzzLabel')) by('briefingBuzzLabel').textContent = String(hvr.buzz_label || 'Frontier Buzz');
+      if (by('briefingBuzzLabel')) by('briefingBuzzLabel').textContent = String(hvr.buzz_label || "Today's big question");
       if (by('briefingBuzzText')) by('briefingBuzzText').textContent = String(hvr.the_buzz || '');
       if (by('briefingReceiptBadge')) by('briefingReceiptBadge').textContent = String(hvr.evidence_badge || 'Verified');
       if (by('briefingReceiptText')) by('briefingReceiptText').textContent = String(hvr.the_receipt || '');

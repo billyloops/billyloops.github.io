@@ -291,6 +291,100 @@ export function challengeShareText(challenge, won, daily = true, extra = {}) {
   });
 }
 
+export function renderDailyLoopCardDom(
+  by,
+  data,
+  {
+    depth = getActiveDepth(),
+    mode = getActiveNewsMode('split'),
+    userVote = undefined,
+    jargonMap = new Map(),
+  } = {}
+) {
+  if (!data || typeof data !== 'object') return false;
+  const cards = data.news_cards || {};
+  const bs = cards.big_story;
+  if (!bs) return false;
+
+  const layer = data.depth_layers?.[depth] || null;
+  const hvr = data.hype_vs_reality || null;
+
+  const ratingEl = by('dailyBigRating');
+  if (ratingEl) {
+    const rating = bs.reality_rating || 'Real & Useful';
+    ratingEl.textContent =
+      mode === 'nohype'
+        ? 'Zero-Hype Verified'
+        : mode === 'buzz'
+          ? String(hvr?.buzz_label || "Today's big question")
+          : rating;
+    ratingEl.className =
+      mode === 'buzz' || rating === 'Mostly Hype'
+        ? 'el-pill amber'
+        : rating === 'Watch & Wait'
+          ? 'el-pill amber'
+          : 'el-pill emerald';
+  }
+
+  const baseHeadline = String(layer?.headline || bs.headline || '').replace(/^Show HN:\s*/i, '').trim() || String(bs.headline || '');
+  const hEl = by('dailyBigHeadline');
+  if (hEl && baseHeadline) hEl.textContent = baseHeadline;
+
+  const activeSummary =
+    mode === 'nohype' && hvr?.the_receipt
+      ? hvr.the_receipt
+      : mode === 'buzz' && hvr?.the_buzz
+        ? hvr.the_buzz
+        : layer?.summary || bs.summary;
+
+  const sEl = by('dailyBigSummary');
+  if (sEl && activeSummary) sEl.innerHTML = annotateJargonHtml(activeSummary, jargonMap);
+
+  const activeWhy = layer?.why_care || bs.why_care;
+  const wEl = by('dailyBigWhy');
+  if (wEl && activeWhy) wEl.innerHTML = `<strong>Why care:</strong> ${escapeHtml(activeWhy)}`;
+
+  const splitWrap = by('dailyHypeSplitWrap');
+  const buzzPane = by('dailyBuzzPane');
+  const receiptPane = by('dailyReceiptPane');
+  if (splitWrap && hvr) {
+    const showBuzz = mode === 'split' || mode === 'buzz';
+    const showReceipt = mode === 'split' || mode === 'nohype';
+    splitWrap.classList?.toggle?.('is-split', mode === 'split');
+    if (buzzPane) buzzPane.hidden = !showBuzz;
+    if (receiptPane) receiptPane.hidden = !showReceipt;
+    if (by('dailyBuzzLabel')) by('dailyBuzzLabel').textContent = String(hvr.buzz_label || "Today's big question");
+    if (by('dailyBuzzCopy')) by('dailyBuzzCopy').textContent = String(hvr.the_buzz ?? '');
+    if (by('dailyReceiptBadge')) by('dailyReceiptBadge').textContent = String(hvr.evidence_badge || 'Verified');
+    if (by('dailyReceiptCopy')) by('dailyReceiptCopy').textContent = String(hvr.the_receipt ?? '');
+  }
+
+  const pollWrap = by('dailyHypePoll');
+  const voteStatus = by('hypeVoteStatus');
+  const realBtn = by('hypeVoteRealBtn');
+  const overBtn = by('hypeVoteOverBtn');
+  if (pollWrap && hvr?.poll_id) {
+    const activeVote = userVote === undefined ? readPollVote(hvr.poll_id) : userVote;
+    const hasNumericScore = typeof hvr.hype_score === 'number' && Number.isFinite(hvr.hype_score);
+    if (voteStatus) {
+      if (hasNumericScore) {
+        const base = computeCommunityTallies(hvr.hype_score, null);
+        voteStatus.textContent = activeVote
+          ? `Your call: ${activeVote === 'real' ? 'Real Leap' : 'Overhyped'} (saved locally) · Billy’s preset split: ${base.realPct}% / ${base.hypePct}%`
+          : `Billy’s preset split: ${base.realPct}% Real Leap · ${base.hypePct}% Overhyped · Your call: Not voted yet`;
+      } else {
+        const verdict = String(bs.reality_rating || 'Watch & Wait');
+        voteStatus.textContent = activeVote
+          ? `Your call: ${activeVote === 'real' ? 'Real Leap' : 'Overhyped'} (saved locally) · Billy’s judgment: ${verdict}`
+          : `Billy’s judgment: ${verdict} · Your call: Not voted yet`;
+      }
+    }
+    if (realBtn) realBtn.setAttribute('aria-pressed', String(activeVote === 'real'));
+    if (overBtn) overBtn.setAttribute('aria-pressed', String(activeVote === 'hype'));
+  }
+  return true;
+}
+
 function launchConfetti(motionAllowed) {
   if (!motionAllowed()) return;
   const canvas = document.createElement('canvas');
@@ -1254,78 +1348,7 @@ export function initEverydayLoop({ stats, motionAllowed, toggleSfx, sfxOn, ping,
   let latestDailyData = null;
 
   function renderDailyLoopModeAndDepth() {
-    if (!latestDailyData || typeof latestDailyData !== 'object') return;
-    const data = latestDailyData;
-    const cards = data.news_cards || {};
-    const bs = cards.big_story;
-    if (!bs) return;
-
-    const depth = getActiveDepth();
-    const mode = getActiveNewsMode('split');
-    const layer = data.depth_layers?.[depth] || null;
-    const hvr = data.hype_vs_reality || null;
-
-    const ratingEl = by('dailyBigRating');
-    if (ratingEl) {
-      const rating = bs.reality_rating || 'Real & Useful';
-      ratingEl.textContent = mode === 'nohype' ? 'Zero-Hype Verified' : mode === 'buzz' ? 'Frontier Buzz' : rating;
-      ratingEl.className =
-        mode === 'buzz' || rating === 'Mostly Hype'
-          ? 'el-pill amber'
-          : rating === 'Watch & Wait'
-            ? 'el-pill amber'
-            : 'el-pill emerald';
-    }
-
-    const baseHeadline = String(layer?.headline || bs.headline || '').replace(/^Show HN:\s*/i, '').trim() || bs.headline;
-    const hEl = by('dailyBigHeadline');
-    if (hEl && baseHeadline) hEl.textContent = baseHeadline;
-
-    const activeSummary =
-      mode === 'nohype' && hvr?.the_receipt
-        ? hvr.the_receipt
-        : mode === 'buzz' && hvr?.the_buzz
-          ? hvr.the_buzz
-          : layer?.summary || bs.summary;
-
-    const sEl = by('dailyBigSummary');
-    if (sEl && activeSummary) sEl.innerHTML = annotateJargonHtml(activeSummary, jargonMap);
-
-    const activeWhy = layer?.why_care || bs.why_care;
-    const wEl = by('dailyBigWhy');
-    if (wEl && activeWhy) wEl.innerHTML = `<strong>Why care:</strong> ${escapeHtml(activeWhy)}`;
-
-    const splitWrap = by('dailyHypeSplitWrap');
-    const buzzPane = by('dailyBuzzPane');
-    const receiptPane = by('dailyReceiptPane');
-    if (splitWrap && hvr) {
-      const showBuzz = mode === 'split' || mode === 'buzz';
-      const showReceipt = mode === 'split' || mode === 'nohype';
-      splitWrap.classList.toggle('is-split', mode === 'split');
-      if (buzzPane) buzzPane.hidden = !showBuzz;
-      if (receiptPane) receiptPane.hidden = !showReceipt;
-      if (by('dailyBuzzLabel')) by('dailyBuzzLabel').textContent = String(hvr.buzz_label || 'Frontier Buzz');
-      if (by('dailyBuzzCopy')) by('dailyBuzzCopy').textContent = String(hvr.the_buzz || '');
-      if (by('dailyReceiptBadge')) by('dailyReceiptBadge').textContent = String(hvr.evidence_badge || 'Verified');
-      if (by('dailyReceiptCopy')) by('dailyReceiptCopy').textContent = String(hvr.the_receipt || '');
-    }
-
-    const pollWrap = by('dailyHypePoll');
-    const voteStatus = by('hypeVoteStatus');
-    const realBtn = by('hypeVoteRealBtn');
-    const overBtn = by('hypeVoteOverBtn');
-    if (pollWrap && hvr?.poll_id) {
-      const userVote = readPollVote(hvr.poll_id);
-      const base = computeCommunityTallies(hvr.hype_score, null);
-      if (voteStatus) {
-        voteStatus.textContent = userVote
-          ? `Your call: ${userVote === 'real' ? 'Real Leap' : 'Overhyped'} (saved locally) · Billy’s preset split: ${base.realPct}% / ${base.hypePct}%`
-          : `Billy’s preset split: ${base.realPct}% Real Leap · ${base.hypePct}% Overhyped · Your call: Not voted yet`;
-      }
-      if (realBtn) realBtn.setAttribute('aria-pressed', String(userVote === 'real'));
-      if (overBtn) overBtn.setAttribute('aria-pressed', String(userVote === 'hype'));
-    }
-
+    if (!renderDailyLoopCardDom(by, latestDailyData, { jargonMap })) return;
     wireJargonChips(by('panel-news'));
   }
 

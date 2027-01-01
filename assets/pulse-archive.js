@@ -14,14 +14,29 @@ function node(name, text, className) {
   return el;
 }
 
+const TRACKING_PARAM_RE = /^(?:utm_.*|mc_.*|fbclid|gclid|dclid|msclkid|twclid|igshid|yclid|ref|ref_src|ref_url|referrer|s|t|_hsenc|_hsmi|mkt_tok|spm)$/i;
+const IGNORED_HASH_RE = /^(?::~:.*|utm_.*|mc_.*|fbclid=.*|gclid=.*|top|main|main-content|content|comments|respond|footer|header|nav|part|featured|pulse|signal)$/i;
+
 export function sourceKey(value) {
   const url = new URL(value);
+  let rawHash = '';
+  if (url.hash) {
+    const stripped = url.hash.replace(/^#/, '');
+    try {
+      rawHash = decodeURIComponent(stripped).trim();
+    } catch {
+      rawHash = stripped.trim();
+    }
+  }
   url.hash = '';
   for (const key of [...url.searchParams.keys()]) {
-    if (/^(utm_.*|fbclid|gclid)$/i.test(key)) url.searchParams.delete(key);
+    if (TRACKING_PARAM_RE.test(key)) url.searchParams.delete(key);
   }
   url.searchParams.sort();
-  return url.hostname.replace(/^www\./, '') + url.pathname.replace(/\/$/, '') + url.search;
+  const host = url.hostname.replace(/^www\./i, '').toLowerCase();
+  const path = url.pathname.replace(/\/$/, '');
+  const keepHash = rawHash && !IGNORED_HASH_RE.test(rawHash) ? `#${rawHash.toLowerCase()}` : '';
+  return host + path + url.search + keepHash;
 }
 
 const normalize = value => value.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase();

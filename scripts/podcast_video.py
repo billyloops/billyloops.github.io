@@ -46,8 +46,25 @@ try:
 except ImportError:
     from r2_upload import is_r2_configured, upload_file_to_r2
 
+try:
+    from scripts.daily_podcast import (
+        atomic_write_text,
+        compute_snapshot_revision,
+        load_json as _load_json_dict,
+        resolve_edition_id,
+    )
+except ImportError:
+    from daily_podcast import (
+        atomic_write_text,
+        compute_snapshot_revision,
+        load_json as _load_json_dict,
+        resolve_edition_id,
+    )
+
 ROOT = Path(__file__).resolve().parent.parent
 EPISODES_PATH = ROOT / "assets" / "podcast_episodes.json"
+DAILY_LOOP_PATH = ROOT / "assets" / "daily_loop.json"
+PULSE_PATH = ROOT / "assets" / "pulse_24h.json"
 COVER_PATH = ROOT / "assets" / "podcast-cover.jpg"
 STUDIO_DIR = ROOT / "assets" / "studio"
 STUDIO_KEYFRAME_PATH = STUDIO_DIR / "billy-kaia-keyframe.jpg"
@@ -149,12 +166,57 @@ def wrap_lines(text: str, width: int, max_lines: int) -> str:
     return "\n".join(wrapped)
 
 
-def load_latest_episode(episodes_path: Path = EPISODES_PATH) -> tuple[dict, dict]:
+def load_latest_episode(
+    episodes_path: Path = EPISODES_PATH,
+    *,
+    edition_id: str | None = None,
+) -> tuple[dict, dict]:
     catalog = json.loads(Path(episodes_path).read_text(encoding="utf-8"))
     episodes = catalog.get("episodes") if isinstance(catalog, dict) else None
     if not isinstance(episodes, list) or not episodes:
         raise ValueError(f"No episodes found in {episodes_path}")
+    if edition_id:
+        target = clean_ws(edition_id)
+        for ep in episodes:
+            if isinstance(ep, dict) and clean_ws(ep.get("edition_id") or ep.get("date")) == target:
+                return catalog, ep
     return catalog, episodes[0]
+
+
+def validate_episode_for_video(
+    episode: dict,
+    target_edition_id: str,
+    *,
+    daily: dict | None = None,
+    pulse: dict | None = None,
+) -> tuple[bool, str]:
+    """Validate that the podcast episode and feed snapshot match target_edition_id and story revision."""
+    ed = clean_ws(target_edition_id)
+    if not ed or not re.match(r"^\d{4}-\d{2}-\d{2}$", ed):
+        return False, f"missing or invalid edition_id {target_edition_id!r}"
+    try:
+        dt.date.fromisoformat(ed)
+    except ValueError:
+        return False, f"invalid ISO date edition_id {target_edition_id!r}"
+
+    if not isinstance(episode, dict) or not episode:
+        return False, "episode record missing"
+    ep_date = clean_ws(episode.get("edition_id") or episode.get("date"))
+    if ep_date != ed:
+        return False, f"episode date {ep_date!r} != intended edition_id {ed!r}"
+    if not episode.get("audio_ready") or not clean_ws(episode.get("audio_url")):
+        return False, f"episode {episode.get('episode_id')!r} does not have verified audio_ready=True"
+
+    if isinstance(daily, dict) and daily:
+        daily_date = clean_ws(daily.get("date"))
+        if daily_date and daily_date != ed:
+            return False, f"daily_loop date {daily_date!r} != intended edition_id {ed!r}"
+        ep_rev = clean_ws(episode.get("snapshot_revision"))
+        if ep_rev and isinstance(pulse, dict) and pulse.get("stories"):
+            cur_rev = compute_snapshot_revision(daily, pulse, ed)
+            if cur_rev != ep_rev:
+                return False, f"story revision mismatch (episode={ep_rev}, snapshot={cur_rev}); audio must refresh first"
+    return True, "ok"
 
 
 def resolve_audio_input(episode: dict, scratch_dir: Path, explicit_audio: Path | None = None) -> Path:
@@ -1376,9 +1438,48 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--fresh-slides", action="store_true", help="Generate fresh Gemini editorial illustrations for each beat (~$0.35-$0.45).")
     parser.add_argument("--upload-r2", action="store_true", help="Upload rendered MP4(s) to Cloudflare R2 and record URLs in podcast_episodes.json.")
     parser.add_argument("--force", action="store_true", help="Re-render video even if today's episode already has a live video_url.")
+    parser.add_argument("--edition-id", type=str, default="", help="Explicit UTC release date (YYYY-MM-DD) pinned across retries.")
+    parser.add_argument("--backfill-date", type=str, default="", help="Explicit historical UTC date (YYYY-MM-DD) for deliberate backfills.")
+    parser.add_argument("--daily-json", type=str, default=str(DAILY_LOOP_PATH), help="Path to daily_loop.json for snapshot validation.")
+    parser.add_argument("--pulse-json", type=str, default=str(PULSE_PATH), help="Path to pulse_24h.json for snapshot validation.")
     args = parser.parse_args(argv)
 
-    catalog, episode = load_latest_episode(Path(args.episodes_json))
+    now_utc = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
+    explicit_edition = args.edition_id.strip() or None
+    explicit_backfill = args.backfill_date.strip() or None
+    target_edition_id = resolve_edition_id(
+        now_utc,
+        edition_id=explicit_edition,
+        backfill_date=explicit_backfill,
+    )
+
+    catalog, episode = load_latest_episode(
+        Path(args.episodes_json),
+        edition_id=explicit_edition or explicit_backfill,
+    )
+    # Preserve prior verified audio attributes unconditionally if video synthesis or upload fails.
+    preserved_audio = {
+        k: episode.get(k)
+        for k in ("audio_url", "audio_ready", "audio_bytes", "audio_updated_at", "r2_object_key", "storage")
+        if k in episode
+    }
+    if args.upload_r2 or explicit_edition or explicit_backfill:
+        daily_snap = _load_json_dict(Path(args.daily_json)) if args.daily_json else {}
+        pulse_snap = _load_json_dict(Path(args.pulse_json)) if args.pulse_json else {}
+        ok_vid, reason = validate_episode_for_video(
+            episode,
+            target_edition_id,
+            daily=daily_snap,
+            pulse=pulse_snap,
+        )
+        if not ok_vid:
+            print(
+                f"[retry] Podcast video stopped for edition {target_edition_id}: {reason}. "
+                "Preserving prior verified audio untouched.",
+                file=sys.stderr,
+            )
+            return 1
+
     if args.upload_r2 and not args.force and clean_ws(episode.get("video_url")).startswith("https://"):
         print(f"[skip] Video already published for {episode.get('episode_id')}; pass --force to regenerate.")
         return 0
@@ -1432,20 +1533,27 @@ def main(argv: list[str] | None = None) -> int:
         if args.upload_r2 and is_r2_configured():
             base_key = f"podcast/video/{episode['date']}-loop-{episode['loop_number']}"
             up_w = upload_file_to_r2(Path(args.out_mp4), f"{base_key}.mp4", content_type="video/mp4")
-            if up_w.get("ok"):
-                episode["video_url"] = up_w["public_url"]
-                episode["video_updated_at"] = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
-                episode["video_scenes"] = wide["scene_count"]
-                episode["video_audio_synced"] = bool(sync_stats["synced"])
-                episode["video_aligned_words"] = int(sync_stats["matched_words"])
-                episode["video_version"] = "v2.1-audio-synced"
-                print(f"[ok] Uploaded 16:9 video to R2: {up_w['public_url']}")
+            if not up_w.get("ok"):
+                episode.update(preserved_audio)
+                print(
+                    f"[warn] 16:9 R2 video upload failed ({up_w.get('reason')}); preserving prior verified audio untouched.",
+                    file=sys.stderr,
+                )
+                return 1
+            episode.update(preserved_audio)
+            episode["video_url"] = up_w["public_url"]
+            episode["video_updated_at"] = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+            episode["video_scenes"] = wide["scene_count"]
+            episode["video_audio_synced"] = bool(sync_stats["synced"])
+            episode["video_aligned_words"] = int(sync_stats["matched_words"])
+            episode["video_version"] = "v2.1-audio-synced"
+            print(f"[ok] Uploaded 16:9 video to R2: {up_w['public_url']}")
             if shorts and shorts.get("ok"):
                 up_s = upload_file_to_r2(Path(args.out_shorts), f"{base_key}-shorts.mp4", content_type="video/mp4")
                 if up_s.get("ok"):
                     episode["shorts_video_url"] = up_s["public_url"]
                     print(f"[ok] Uploaded 9:16 Shorts to R2: {up_s['public_url']}")
-            Path(args.episodes_json).write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            atomic_write_text(Path(args.episodes_json), json.dumps(catalog, indent=2, ensure_ascii=False) + "\n")
 
     return 0
 

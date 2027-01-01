@@ -23,7 +23,11 @@ export function compareVisit(previous, scan, stories) {
   if (!previous || previous.scan >= scan || !stories.length) return null;
   const before = new Map(), added = [], returning = [];
   for (const story of stories) {
-    const rank = previous.ranks.get(sourceKey(story.source_url));
+    const key = sourceKey(story.source_url);
+    let rank = previous.ranks.get(key);
+    if (!rank && key.includes('#')) {
+      rank = previous.ranks.get(key.slice(0, key.indexOf('#')));
+    }
     if (rank) {
       before.set(story.rank, rank);
       returning.push(story.rank);

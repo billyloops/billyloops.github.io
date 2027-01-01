@@ -199,7 +199,13 @@ export function recordPollVote(pollId, choice) {
 }
 
 export function computeCommunityTallies(hypeScore = 50, userVote = null) {
-  const clampedHype = Math.max(10, Math.min(90, Number.isFinite(Number(hypeScore)) ? Number(hypeScore) : 50));
+  const parsed =
+    typeof hypeScore === 'number'
+      ? hypeScore
+      : typeof hypeScore === 'string' && hypeScore.trim() !== ''
+        ? Number(hypeScore)
+        : NaN;
+  const clampedHype = Math.max(10, Math.min(90, Number.isFinite(parsed) ? parsed : 50));
   const baseReal = 100 - clampedHype;
   const shift = userVote === 'real' ? 2 : userVote === 'hype' ? -2 : 0;
   const realPct = Math.max(5, Math.min(95, Math.round(baseReal + shift)));
