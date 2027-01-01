@@ -608,12 +608,13 @@ body {
 /* ---------------- CENTER / SPLIT MODAL OVERLAY ---------------- */
 .wm-overlay {
   position: fixed;
-  inset: 0;
+  /* Keep Back and audio tappable above the scrolling title and results. */
+  inset: calc(64px + env(safe-area-inset-top, 0px)) 0 0;
   z-index: 30;
   display: grid;
   place-items: center;
   padding:
-    max(64px, env(safe-area-inset-top, 0px))
+    0
     max(16px, env(safe-area-inset-right, 0px))
     max(18px, env(safe-area-inset-bottom, 0px))
     max(16px, env(safe-area-inset-left, 0px));
