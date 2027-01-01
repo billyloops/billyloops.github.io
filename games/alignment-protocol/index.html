@@ -35,6 +35,13 @@
     "gamePlatform": "Web browser"
   }
   </script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "../wingman/vendor/three.module.js"
+    }
+  }
+  </script>
   <script type="module" src="/assets/page-view.js?v=1"></script>
   <link rel="stylesheet" href="/assets/play-stats.css?v=1">
 </head>
@@ -369,13 +376,6 @@
 
   <div id="apToast" class="ap-toast" role="status" aria-live="polite" hidden></div>
 
-  <script type="importmap">
-  {
-    "imports": {
-      "three": "../wingman/vendor/three.module.js"
-    }
-  }
-  </script>
   <script type="module" src="./main.js?v=feel1"></script>
 </body>
 </html>

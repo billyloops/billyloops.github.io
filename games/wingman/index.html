@@ -30,6 +30,13 @@
       "gamePlatform": "Web browser"
     }
     </script>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./vendor/three.module.js"
+        }
+      }
+    </script>
     <script type="module" src="/assets/page-view.js?v=1"></script>
   <link rel="stylesheet" href="/assets/play-stats.css?v=1">
 </head>
@@ -224,13 +231,6 @@
       <div id="toast" class="wm-toast" role="status" aria-live="polite"></div>
     </main>
 
-    <script type="importmap">
-      {
-        "imports": {
-          "three": "./vendor/three.module.js"
-        }
-      }
-    </script>
     <script type="module" src="./main.js?v=flight2"></script>
   </body>
 </html>
