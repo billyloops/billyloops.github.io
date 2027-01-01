@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { games } from '../assets/engagement-schema.js';
 import { gamePaths } from '../assets/game-coverage.js';
 import { picks } from '../assets/picks.js';
-import { objectives } from '../games/objectives.js';
+import { activityGoals, objectives } from '../games/objectives.js';
 import { SHOWCASE_ITEMS } from '../showcase/catalog.js';
 import { LAB_PATHS } from '../assets/routes.js';
 
@@ -83,6 +83,9 @@ test('The directory preserves its shelf and finds each game mode, lab and Showca
     ['recognize shapes', destinations.sketch], ['reach the lowest point', destinations.mountain],
     ['how do I draw', destinations.sketch], ['race free play', destinations.racing],
     ['collect stars', destinations.studioStar], ['dive for pearls', destinations.studioReef],
+    ['gravity sliders', destinations.latent], ['trampoline coin farming', destinations.alignment],
+    ['airline refund rule', destinations.agentLab], ['shop bot', destinations.redTeam],
+    ['four stamp designs', destinations.forger], ['cosmic art', destinations.sculptor],
   ];
   for (const [query, target] of queries) {
     await page.fill('#df-query', query);
@@ -111,6 +114,28 @@ test('The directory preserves its shelf and finds each game mode, lab and Showca
   assert.deepEqual(await urls(), ['/game-night/weekly/']);
   await page.fill('#df-query', 'the secret school vote');
   assert.deepEqual(await urls(), []);
+  await page.click('#df-clear');
+  assert.deepEqual(await urls(), shelf);
+});
+
+test('Search can find each additional activity by its task without adding cards or ranking IDs', options, async t => {
+  const page = await open(t, 390);
+  const urls = () => page.locator('#df-results a').evaluateAll(nodes => nodes.map(a => a.getAttribute('href')));
+  const shelf = await urls();
+  for (const [href, goal] of activityGoals) {
+    assert.equal(objectives.has(href), false, href);
+    await page.fill('#df-query', goal.split(' ').slice(0, 10).join(' '));
+    assert.equal((await urls())[0], href, goal);
+  }
+  for (const [words, href] of [
+    ['phantom obstacles', '/games/world-pulse/'], ['safe word card', '/voice-lab/'],
+    ['grasp under glare', '/games/robo-kitchen/'], ['draw walls', LAB_PATHS.swarm],
+    ['build a bridge', '/games/pip-makes-a-friend/'], ['compare endings', LAB_PATHS.llm],
+    ['cache size', '/compute-lab/'], ['robotic claw', LAB_PATHS.arm],
+  ]) {
+    await page.fill('#df-query', words);
+    assert.equal((await urls())[0], href, words);
+  }
   await page.click('#df-clear');
   assert.deepEqual(await urls(), shelf);
 });

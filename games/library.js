@@ -1,7 +1,7 @@
 import { LAB_PATHS, MISSION_PATHS } from '../assets/routes.js';
 import { picks } from '../assets/picks.js?v=3';
 import { SHOWCASE_ITEMS } from '../showcase/catalog.js?v=sync1';
-import { objectives } from './objectives.js?v=plays3';
+import { activityGoals, objectives } from './objectives.js?v=plays4';
 import { mountGuidedTracks } from '../assets/learning-tracks.js?v=1';
 
 const tracks = mountGuidedTracks(document.querySelector('#guidedTracks'));
@@ -37,6 +37,7 @@ const aliases = new Map([
   [MISSION_PATHS.pixel, 'pixels handwritten digit classifier adversarial attack trick'],
   [MISSION_PATHS.compass, 'word puzzle directions cities capitals Tokyo Paris Rome Cairo'],
   ['/token-lab/', 'letters characters'],
+  ['/red-team/', 'shop bot shopbot'],
   ['/weekly/', 'school student sheet'],
   ['/ai-news-lab/agent/', 'vacation travel budget spending limits'],
   ['/creator-studio/#challenges', 'reef'],
@@ -87,6 +88,7 @@ const modes = new Map([
   ['/creator-studio/run/?guide', '3D'],
 ]);
 const searchDetails = new Map([
+  ['/red-team/', 'Protect ShopBot and two other assistants. Choose defenses and check which messages still get through.'],
   ['/creator-studio/#challenges', 'Choose Star Collector or Coral Quest to build and test your own game.'],
   ['/weekly/', 'Solve two fictional cases. The printable teacher key suggests a private class vote.'],
 ]);
@@ -122,7 +124,7 @@ const index = Array.from(searchItems, ([href, [name, type, desc, art, tags]]) =>
   const detail = searchDetails.get(href) || desc;
   const title = normalize(label);
   const keywords = normalize([label, detail, desc, tags, types[type], aliases.get(href)].join(' '));
-  const [objective, topics] = objectives.get(href) || [];
+  const [objective, topics] = objectives.get(href) || [activityGoals.get(href)];
   const task = objective && {
     item: [href, [label, type, objective, art]],
     goal: taskWords(label + ' ' + objective),
