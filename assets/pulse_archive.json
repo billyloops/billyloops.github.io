@@ -1,6 +1,136 @@
 {
   "editions": [
     {
+      "updated_at": "2027-01-01T14:40:52Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "SpaceX announces Grok 5 with high benchmark scores",
+          "what_happened": "SpaceX Super Intelligence announced Grok 5, reporting internal benchmark scores that exceed all public models and match Gemini 4 Neon.",
+          "why_it_matters": "Watch for independent evaluations to verify these reported benchmark claims against public models.",
+          "source_name": "Simon Willison",
+          "lab_prompt": "The newly announced Grok 5 model from SpaceX achieved internal benchmark scores that",
+          "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to SpaceX announces Grok 5 with high benchmark scores.",
+          "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
+          "source_type": "reporting",
+          "update_state": "Still developing",
+          "editorial_slot": "biggest_change",
+          "editorial_slot_label": "Biggest change",
+          "depth_notes": {
+            "curious": "SpaceX Super Intelligence announced Grok 5, reporting internal benchmark scores that exceed all public models and match Gemini 4 Neon. Why care: Watch for independent evaluations to verify these reported benchmark claims against public models. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs.",
+            "builder": "Primary source: Simon Willison (reporting; Gemini 4; License not specified in source). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Gemini 4 outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
+          },
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 75,
+          "source_url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
+          "published_at": "2026-12-31T23:33:36Z"
+        },
+        {
+          "rank": 2,
+          "headline": "AgentHire launches marketplace for AI agent skills",
+          "what_happened": "AgentHire launched an agent marketplace featuring 119 per-call skills that agents can purchase using USDC on Base.",
+          "why_it_matters": "Expect more agent-to-agent transactions using HTTP 402 endpoints for automated micro-payments.",
+          "source_name": "Show HN",
+          "lab_prompt": "To buy a skill on AgentHire, an AI agent receives an HTTP 402 response and",
+          "starter_prompt": "Draft a 3-step checklist for a fictional Cedar Library book-return workflow inspired by AgentHire launches marketplace for AI agent skills, marking which step requires a human check before sending any message.",
+          "answer_check": "Expected output: 3 numbered steps with an explicit human approval gate before external actions; fail if it skips the approval gate.",
+          "source_type": "discussion",
+          "update_state": "Updated",
+          "editorial_slot": "level_up",
+          "editorial_slot_label": "Level up",
+          "depth_notes": {
+            "curious": "AgentHire launched an agent marketplace featuring 119 per-call skills that agents can purchase using USDC on Base. Why care: Expect more agent-to-agent transactions using HTTP 402 endpoints for automated micro-payments. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins on one-off 2-minute tasks where verifying an agent's multi-step trace takes longer than clicking manually. Limits: Pricing: $0.25. Failure case: multi-step tool runs can stall in retry loops or act on stale assumptions without hard stops.",
+            "builder": "Primary source: Show HN (discussion; Unversioned update; License not specified in source). Key settings: enforce read-only dry-run mode, max step count, tool allowlists, and per-run spend caps. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
+          },
+          "previous_revision": {
+            "headline": "AgentHire marketplace enables agent-to-agent task purchases",
+            "published_at": "2027-01-01T05:48:28Z",
+            "source_url": "https://news.ycombinator.com/item?id=51143365"
+          },
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=51143365",
+          "published_at": "2027-01-01T05:48:28Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Cogore releases open platform for LLM pretraining",
+          "what_happened": "Cogore launched a free, open source platform featuring interactive exercises to learn LLM pretraining engineering.",
+          "why_it_matters": "Use this platform to study commercially relevant machine learning system design and pretraining.",
+          "source_name": "Show HN",
+          "lab_prompt": "The open source Cogore platform provides interactive exercises for developers to learn",
+          "starter_prompt": "Summarize this fictional claim ('Test A scored 88% on 20 sample riddles') into 1 plain-English takeaway and 1 limitation explaining why 20 samples cannot predict everyday reliability.",
+          "answer_check": "Expected output: 1 plain takeaway plus 1 clear sample-size caveat; fail if it exaggerates the score as guaranteed.",
+          "source_type": "discussion",
+          "update_state": "New",
+          "editorial_slot": "wild_card",
+          "editorial_slot_label": "Wild card",
+          "depth_notes": {
+            "curious": "Cogore launched a free, open source platform featuring interactive exercises to learn LLM pretraining engineering. Why care: Use this platform to study commercially relevant machine learning system design and pretraining. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins in production until independent benchmarks confirm the gain outside the paper's narrow test set. Limits: Access: open source. Failure case: benchmark scores often drop once prompts shift away from the study's exact setup. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
+            "builder": "Primary source: Show HN (discussion; Unversioned update; open source). Key settings: match prompt format, temperature, and dataset split from the paper before comparing numbers. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
+          },
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=51147000",
+          "published_at": "2027-01-01T14:10:54Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Board MCP connects AI assistants to group chats",
+          "what_happened": "A developer released Board MCP to connect an MCP client to a specific group chat for reading and posting messages.",
+          "why_it_matters": "Watch for developers integrating chat platforms directly into assistant workflows via Model Context Protocol.",
+          "source_name": "Show HN",
+          "lab_prompt": "Board MCP enables an authorized AI assistant inside a group chat to read messages and",
+          "starter_prompt": "Rewrite this fictional Harbor Park picnic notice ('Rain moves lunch from 12 pm to 1 pm at Pavilion B') into a 2-sentence reminder and verify every time and location matches.",
+          "answer_check": "Expected output: 2 concise sentences preserving '12 pm', '1 pm', and 'Pavilion B' exactly; fail if any time or place drifts.",
+          "source_type": "discussion",
+          "update_state": "New",
+          "editorial_slot": "trending_or_asked",
+          "editorial_slot_label": "Trending or asked",
+          "depth_notes": {
+            "curious": "A developer released Board MCP to connect an MCP client to a specific group chat for reading and posting messages. Why care: Watch for developers integrating chat platforms directly into assistant workflows via Model Context Protocol. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins for strict formatting or exact arithmetic where a spreadsheet formula never guesses. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: hidden plan caps or platform-only sync can break a workflow halfway through the week.",
+            "builder": "Primary source: Show HN (discussion; Unversioned update; License not specified in source). Key settings: lock CLI/SDK version, capture request/response logs, and isolate secrets from prompt context. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Confirm license terms, local hardware needs, and whether core features require a paid tier."
+          },
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 60,
+          "source_url": "https://news.ycombinator.com/item?id=51143289",
+          "published_at": "2027-01-01T05:32:56Z"
+        },
+        {
+          "rank": 5,
+          "headline": "AI-bill-to-focus converts provider bills locally",
+          "what_happened": "A developer released a local tool to convert AI provider billing data into FinOps FOCUS CSV format.",
+          "why_it_matters": "Watch for improved local tracking of cloud and AI provider expenditures using standardized CSV formats.",
+          "source_name": "Show HN",
+          "lab_prompt": "The local AI bill conversion tool formats provider billing details into a standard FinOps",
+          "starter_prompt": "Rewrite this fictional Harbor Park picnic notice ('Rain moves lunch from 12 pm to 1 pm at Pavilion B') into a 2-sentence reminder and verify every time and location matches.",
+          "answer_check": "Expected output: 2 concise sentences preserving '12 pm', '1 pm', and 'Pavilion B' exactly; fail if any time or place drifts.",
+          "source_type": "discussion",
+          "update_state": "Still developing",
+          "editorial_slot": "try_this_today",
+          "editorial_slot_label": "Try this today",
+          "depth_notes": {
+            "curious": "A developer released a local tool to convert AI provider billing data into FinOps FOCUS CSV format. Why care: Watch for improved local tracking of cloud and AI provider expenditures using standardized CSV formats. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins for strict formatting or exact arithmetic where a spreadsheet formula never guesses. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: hidden plan caps or platform-only sync can break a workflow halfway through the week.",
+            "builder": "Primary source: Show HN (discussion; Unversioned update; License not specified in source). Key settings: lock CLI/SDK version, capture request/response logs, and isolate secrets from prompt context. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Confirm license terms, local hardware needs, and whether core features require a paid tier."
+          },
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 62,
+          "source_url": "https://news.ycombinator.com/item?id=51143743",
+          "published_at": "2027-01-01T06:56:58Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2027-01-01T13:48:31Z",
       "stories": [
         {
@@ -20,6 +150,14 @@
             "curious": "SpaceX Super Intelligence announced Grok 5, reporting internal benchmark scores that exceed all public models and match Gemini 4 Neon. Why care: Watch for independent evaluations to verify these reported benchmark claims against public models. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
             "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs.",
             "builder": "Primary source: Simon Willison (reporting; Gemini 4; License not specified in source). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Gemini 4 outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
+          },
+          "media": {
+            "page": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
+            "slides": [
+              {
+                "url": "https://static.simonwillison.net/static/2026/grok-5-pelican.webp"
+              }
+            ]
           },
           "category": "AI Models",
           "accent": "cobalt",
@@ -92,6 +230,14 @@
             "curious": "A developer published Steuern, an AI agent designed to handle German VAT returns using mathematically tested code. Why care: Watch for domain-specific agents replacing routine tax compliance paperwork with verified programmatic logic. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
             "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins for strict formatting or exact arithmetic where a spreadsheet formula never guesses. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: hidden plan caps or platform-only sync can break a workflow halfway through the week.",
             "builder": "Primary source: Show HN (discussion; Unversioned update; License not specified in source). Key settings: lock CLI/SDK version, capture request/response logs, and isolate secrets from prompt context. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Confirm license terms, local hardware needs, and whether core features require a paid tier."
+          },
+          "media": {
+            "page": "https://github.com/hecker/steuern",
+            "slides": [
+              {
+                "url": "https://raw.githubusercontent.com/hecker/steuern/HEAD/docs/bilder/app-beispiel.png"
+              }
+            ]
           },
           "category": "AI Tools",
           "accent": "emerald",
@@ -10593,107 +10739,6 @@
           "impact_score": 68,
           "source_url": "https://news.ycombinator.com/item?id=51045912",
           "published_at": "2026-12-25T03:47:46Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-25T04:43:35Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: Kestrel.gg – Race to solve crosswords or solve co-op with friends",
-          "what_happened": "For years I've wanted to build an app to solve crosswords with my wife.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to race to solve crosswords or solve co-op with friends, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 68,
-          "source_url": "https://news.ycombinator.com/item?id=51041004",
-          "published_at": "2026-12-24T18:26:47Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Show HN: Ohmywired helps coding agents talk to each other",
-          "what_happened": "Who said that?",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on show HN: Ohmywired helps coding agents talk to each other, it still needs",
-          "media": {
-            "page": "https://github.com/ohmywired/omw",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/ohmywired/omw/HEAD/docs/images/demo.webp"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/ohmywired/omw/HEAD/docs/images/typing.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/ohmywired/omw/HEAD/docs/images/hero.png"
-              }
-            ]
-          },
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=51045916",
-          "published_at": "2026-12-25T03:48:09Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Show HN: Kilatis – Agentic OSINT for deep, source-linked people research",
-          "what_happened": "Show HN: Kilatis – Agentic OSINT for deep, source-linked people research.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on show HN: Kilatis – Agentic OSINT for deep, source-linked people research, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=51041483",
-          "published_at": "2026-12-24T19:09:31Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Show HN: Quarry – an open-source native database client with an AI helper",
-          "what_happened": "Show HN: Quarry – an open-source native database client with an AI helper.",
-          "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to an open-source native database client with an AI helper, developers watch",
-          "media": {
-            "page": "https://github.com/Dipendra-creator/quarry",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/Dipendra-creator/quarry/HEAD/docs/assets/screenshots/hero-dark.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/Dipendra-creator/quarry/HEAD/docs/assets/screenshots/data-grid.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/Dipendra-creator/quarry/HEAD/docs/assets/screenshots/ask-ai.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/Dipendra-creator/quarry/HEAD/docs/assets/screenshots/welcome.png"
-              }
-            ]
-          },
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://news.ycombinator.com/item?id=51046113",
-          "published_at": "2026-12-25T04:24:18Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Show HN: Hoover Dam – using spare Tokens for public good",
-          "what_happened": "Hello, I was thinking how I can spend spare AI tokens that I know I won't use until the next weekly token reset.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to show HN: Hoover Dam – using spare Tokens for public good, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://news.ycombinator.com/item?id=51044522",
-          "published_at": "2026-12-25T00:12:21Z"
         }
       ]
     }
