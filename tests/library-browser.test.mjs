@@ -115,6 +115,39 @@ test('The directory preserves its shelf and finds each game mode, lab and Showca
   assert.deepEqual(await urls(), shelf);
 });
 
+test('Rapid searches render immediately, coalesce URL writes and save the last query before launch', options, async t => {
+  const page = await open(t, 390);
+  const writes = await page.evaluate(() => {
+    const save = history.replaceState;
+    window.writes = 0;
+    history.replaceState = function (...args) {
+      window.writes++;
+      return save.apply(this, args);
+    };
+    const input = document.querySelector('#df-query');
+    for (let i = 0; i < 125; i++) {
+      input.value = i === 124 ? 'swarm' : 'search' + i;
+      input.dispatchEvent(new Event('input'));
+    }
+    return [window.writes, document.querySelector('#df-results a')?.getAttribute('href')];
+  });
+  assert.deepEqual(writes, [0, LAB_PATHS.swarm]);
+  await page.waitForURL(origin + '/games/?q=swarm');
+  assert.equal(await page.evaluate(() => window.writes), 1);
+  // Launch from the same task, without relying on focus or the debounce delay.
+  await page.evaluate(() => {
+    const input = document.querySelector('#df-query');
+    input.value = 'robot arm';
+    input.dispatchEvent(new Event('input'));
+    document.querySelector('#df-results a').click();
+  });
+  await page.waitForURL(origin + LAB_PATHS.arm);
+  await page.goBack();
+  await page.waitForSelector('#df-library');
+  assert.equal(await page.inputValue('#df-query'), 'robot arm');
+  assert.equal(new URL(page.url()).searchParams.get('q'), 'robot arm');
+});
+
 test('Phone search jumps to the field, keeps type and query on Back and clears without launching', options, async t => {
   const page = await open(t, 320);
   const jump = page.locator('#df-find'), field = page.locator('#df-query');

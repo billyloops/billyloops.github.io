@@ -255,17 +255,27 @@ function draw(save = true) {
   document.querySelector('#df-count').textContent = children.length
     ? `${children.length} ${children.length === 1 ? 'activity' : 'activities'}`
     : retry.hidden ? 'No matches. Try fewer words or clear filters.' : 'No matches. See suggestions below.';
-  if (save) {
-    const url = new URL(location.href);
-    for (const [key, value] of [
-      ['q', field.value.trim()],
-      ['type', selected === 'All' ? '' : selected],
-    ]) {
-      if (value) url.searchParams.set(key, value);
-      else url.searchParams.delete(key);
-    }
-    history.replaceState(history.state, '', url);
+  if (save) saveSearch();
+}
+
+// Results stay synchronous. Coalesce history writes while typing so long
+// searches don't hit Safari's replaceState limit. Flush before navigating.
+let saveTimer;
+function saveSearch() {
+  clearTimeout(saveTimer);
+  saveTimer = undefined;
+  const url = new URL(location.href);
+  for (const [key, value] of [
+    ['q', field.value.trim()],
+    ['type', selected === 'All' ? '' : selected],
+  ]) {
+    if (value) url.searchParams.set(key, value);
+    else url.searchParams.delete(key);
   }
+  if (url.href !== location.href) history.replaceState(history.state, '', url);
+}
+function flushSearch() {
+  if (saveTimer) saveSearch();
 }
 
 for (const [kind, title] of Object.entries(types)) {
@@ -279,7 +289,13 @@ for (const [kind, title] of Object.entries(types)) {
   };
   group.append(b);
 }
-field.addEventListener('input', () => draw());
+field.addEventListener('input', () => {
+  draw(false);
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveSearch, 200);
+});
+field.addEventListener('blur', flushSearch);
+results.addEventListener('click', flushSearch);
 // Jump past the filter buttons without automatically launching a game.
 field.setAttribute('aria-controls', retry.id + ' ' + results.id);
 field.addEventListener('keydown', (event) => {
@@ -297,6 +313,8 @@ document.querySelector('#df-clear').onclick = () => {
 };
 
 function restore() {
+  clearTimeout(saveTimer);
+  saveTimer = undefined;
   const params = new URLSearchParams(location.search);
   field.value = (params.get('q') || '').slice(0, 100);
   selected = Object.hasOwn(types, params.get('type')) ? params.get('type') : 'All';
