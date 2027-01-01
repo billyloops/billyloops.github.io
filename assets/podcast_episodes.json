@@ -6,9 +6,346 @@
     "Kaia"
   ],
   "mode": "daily-r2",
-  "updated_at": "2026-12-31T11:04:13Z",
-  "latest_episode_id": "ep-385-2026-12-31",
+  "updated_at": "2027-01-01T11:04:06Z",
+  "latest_episode_id": "ep-407-2027-01-01",
   "episodes": [
+    {
+      "episode_id": "ep-407-2027-01-01",
+      "loop_number": 407,
+      "date": "2027-01-01",
+      "updated_at": "2027-01-01T11:04:06Z",
+      "audio_updated_at": "2027-01-01T11:04:06Z",
+      "audio_ready": true,
+      "audio_url": "https://pub-ed6dcb71649743c58059393157ef3eec.r2.dev/podcast/2027-01-01-loop-407.mp3",
+      "hosts": [
+        "Billy",
+        "Kaia"
+      ],
+      "title": "Loop #407: SpaceX announces Grok 5 with high benchmark scores",
+      "tagline": "Billy & Kaia unpack today's AI news, Big 6 frontier lab updates, and Singularity/RSI receipts in plain English.",
+      "duration_sec": 427,
+      "duration_estimated": false,
+      "word_count": 1130,
+      "engine": "gemini-chapter-showrunner",
+      "chapters": [
+        {
+          "id": "lead_story",
+          "title": "Loop 407 Opening",
+          "accent": "cyan",
+          "summary": "Billy and Kaia kick off Loop 407 by examining the SpaceX Grok 5 announcement, contrasting the viral internet buzz with the need for independent testing.",
+          "start_sec": 2.0,
+          "end_sec": 89.4,
+          "duration_sec": 87.4,
+          "word_count": 236,
+          "sources": [
+            {
+              "label": "SpaceX announces Grok 5 with high benchmark scores",
+              "source_name": "Simon Willison",
+              "url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/"
+            }
+          ],
+          "turns": [
+            {
+              "speaker": "Billy",
+              "style": "warm chuckle, curious",
+              "text": "Hey friends, welcome to the Billy Loops Daily Podcast! I am Billy, your everyday dad and hands-on builder, and right beside me is my brilliant co-host, Kaia. Happy New Year, everyone!"
+            },
+            {
+              "speaker": "Kaia",
+              "style": "playful and bright",
+              "text": "Happy 2027, Billy! And hello to all our listeners. We are diving straight into our very first big story of the year today, and boy, the internet is already making some wild noises."
+            },
+            {
+              "speaker": "Billy",
+              "style": "friendly raised eyebrow",
+              "text": "Oh, you mean the headlines about SpaceX announcing Grok 5? Social media is acting like this system is going to automate entire AI workflows overnight while we sleep."
+            },
+            {
+              "speaker": "Kaia",
+              "style": "wry and sharp",
+              "text": "Spot on. The viral take score is sitting right at a lively fifty-six out of a hundred. Everyone online is acting like we just unlocked total automation with zero human effort."
+            },
+            {
+              "speaker": "Billy",
+              "style": "thoughtful, grounded",
+              "text": "Which brings us straight to our Zero-Hype Receipt for Loop 407. The reality is that SpaceX shared internal tests showing Grok 5 beats some public models and matches Gemini 4 Neon."
+            },
+            {
+              "speaker": "Kaia",
+              "style": "nodding, analytical",
+              "text": "Key phrase there being internal tests, Billy. It reminds me of buying a blender based strictly on the manufacturer's infomercial claiming it can crush titanium."
+            },
+            {
+              "speaker": "Billy",
+              "style": "laughing heartily",
+              "text": "Exactly! Until a neighbor actually tries making a smoothie with it in a real kitchen, you keep your receipt handy. Company tests simply are not independent evaluations."
+            },
+            {
+              "speaker": "Kaia",
+              "style": "warm concluding note",
+              "text": "Our rating today is firmly Watch and Wait. We need outside experts to verify these scores before changing how we work, so let us keep our feet on the ground."
+            }
+          ]
+        },
+        {
+          "id": "frontier_labs",
+          "title": "Frontier Labs Rapid-Fire",
+          "accent": "violet",
+          "summary": "Billy and Kaia run through all six frontier labs, breaking down closed models like OpenAI, Anthropic, Google, xAI, and open-weight options like Meta and Alibaba.",
+          "start_sec": 91.6,
+          "end_sec": 222.0,
+          "duration_sec": 130.5,
+          "word_count": 339,
+          "sources": [
+            {
+              "label": "OpenAI: OpenAI launches GPT-6.2 Cyber and expands GPT-6.3 Astra security access",
+              "source_name": "OpenAI",
+              "url": "https://openai.com/index/introducing-gpt-6-2-cyber"
+            },
+            {
+              "label": "Anthropic: Anthropic ships Claude Opus 5.6 and Sonnet 5.6 with 3D Builds",
+              "source_name": "Anthropic",
+              "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+            },
+            {
+              "label": "Google DeepMind: Google DeepMind adds encryption-breaking safeguards to Gemini 4",
+              "source_name": "Google DeepMind",
+              "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
+            },
+            {
+              "label": "xAI: SpaceX Super Intelligence launches Grok 5 in closed beta",
+              "source_name": "Simon Willison",
+              "url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/"
+            },
+            {
+              "label": "Meta AI: Meta releases open-weight Muse Glimmer 1.5 for local devices",
+              "source_name": "Hugging Face",
+              "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
+            },
+            {
+              "label": "Open Frontier: Alibaba Qwen launches Qwen-Image-3.5 for long edit chains",
+              "source_name": "Qwen Blog",
+              "url": "https://qwen.ai/blog?id=qwen-image-3.5"
+            }
+          ],
+          "turns": [
+            {
+              "speaker": "Billy",
+              "style": "warm chuckle, curious",
+              "text": "Alright, feet firmly on the ground, let us tear through all six frontier labs right now. OpenAI is leading off with GPT-6.2 Cyber and widening access to GPT-6.3 Astra for security defense. Basically, vetted teams can use it to spot and patch software bugs faster."
+            },
+            {
+              "speaker": "Kaia",
+              "style": "playful and bright",
+              "text": "Wait, hold on—that sounds great for enterprise codebases, but everyday folks are still on standard models. Moving right along, Anthropic shipped Claude Opus 5.6 and Sonnet 5.6 with better coding, charts, and 3D work at the exact same API prices."
+            },
+            {
+              "speaker": "Billy",
+              "style": "friendly raised eyebrow",
+              "text": "And Sonnet 5.6 is now the free default with doubled paid limits through January third! That means free users get a noticeably smarter everyday assistant. Over at Google DeepMind, they just added encryption-breaking safeguards to Gemini 4 Carbon and Neon."
+            },
+            {
+              "speaker": "Kaia",
+              "style": "sharp and witty",
+              "text": "Following U.S. government guidance, right. It blocks attacks on widely used cryptography while keeping defensive tools open for developers. Okay, what about xAI? Elon's crew just dropped Grok 5 in a closed beta trained on two hundred twenty thousand GPUs."
+            },
+            {
+              "speaker": "Billy",
+              "style": "appreciative nod",
+              "text": "Yep, a massive one-point-eight trillion parameter model trained in just eleven days! Early tests put it right up there with Gemini 4 Neon, though beta access is limited to two hundred dollar Ultra users or special requests."
+            },
+            {
+              "speaker": "Kaia",
+              "style": "leaning in",
+              "text": "Which means most of us are still waiting on Grok 4.7. But let us talk about the open side, because Meta AI released Muse Glimmer 1.5 under an Apache two-point-zero license for local hardware."
+            },
+            {
+              "speaker": "Billy",
+              "style": "excited builder energy",
+              "text": "This thirty billion model handles images, video, and a one million token context while running on a single Mac or consumer GPU. That is huge for privacy-minded builders who want an offline coding assistant without paying per-token API bills."
+            },
+            {
+              "speaker": "Kaia",
+              "style": "quick grin",
+              "text": "And finally, Alibaba Qwen launched Qwen-Image-3.5 for long edit chains. It takes up to ten reference images, outputs transparent PNGs, and keeps details steady over one hundred edits for about two cents per request."
+            },
+            {
+              "speaker": "Billy",
+              "style": "warm concluding tone",
+              "text": "So normal builders should ignore the closed beta hype, use the free Anthropic upgrades, and download Meta's local model if privacy matters. That is your lightning lap around the labs!"
+            }
+          ]
+        },
+        {
+          "id": "pulse_and_rsi",
+          "title": "Chapter 3: Builder Pulse and Telemetry Check",
+          "accent": "amber",
+          "summary": "Billy and Kaia review three fresh builder stories from the last 24 hours, covering Grok 5 announcements, neural space programming, and agent marketplaces, before grounding the internet hype using the Autonomous Work Horizon gap and the Intelligence Deflation curve.",
+          "start_sec": 224.2,
+          "end_sec": 333.9,
+          "duration_sec": 109.7,
+          "word_count": 288,
+          "sources": [
+            {
+              "label": "SpaceX announces Grok 5 with high benchmark scores",
+              "source_name": "Simon Willison",
+              "url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/"
+            },
+            {
+              "label": "Compile written language into simulated neural networks",
+              "source_name": "arXiv",
+              "url": "https://arxiv.org/abs/2612.50985v1"
+            },
+            {
+              "label": "Marketplace lets AI agents hire other agents",
+              "source_name": "Show HN",
+              "url": "https://news.ycombinator.com/item?id=51143365"
+            },
+            {
+              "label": "AI systems generate unusual new mathematical ideas",
+              "source_name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/"
+            },
+            {
+              "label": "Review local models and software freedom philosophy",
+              "source_name": "Lobsters AI",
+              "url": "https://www.youtube.com/watch?v=ec9bL6xDotI"
+            },
+            {
+              "label": "RSI Dial — Autonomous Work Horizon",
+              "source_name": "METR Horizon Benchmarks",
+              "url": "https://metr.org/"
+            },
+            {
+              "label": "RSI Dial — AI Building AI (RSI Loop)",
+              "source_name": "METR RE-Bench",
+              "url": "https://metr.org/"
+            }
+          ],
+          "turns": [
+            {
+              "speaker": "Billy",
+              "style": "warm chuckle, curious",
+              "text": "Welcome back from the break, everyone! Let us dive straight into what crossed our desks over the last twenty-four hours in the builder pulse. We have got some wild headlines to unpack today."
+            },
+            {
+              "speaker": "Kaia",
+              "style": "playful and bright",
+              "text": "That is right, Billy. First up, SpaceX Super Intelligence announced Grok 5, reporting internal benchmark scores that beat public models and match Gemini 4 Neon. We will definitely be watching to see if independent benchmarks verify those performance claims."
+            },
+            {
+              "speaker": "Billy",
+              "style": "thoughtful, nodding",
+              "text": "And on the research side, a fascinating new paper introduced neural space programming. It translates written behavioral descriptions directly into simulated biological neural architectures, which could totally change how we prompt systems."
+            },
+            {
+              "speaker": "Kaia",
+              "style": "sharp, amused",
+              "text": "Plus, AgentHire launched a marketplace where autonomous agents can buy skills using USDC via HTTP endpoints. It is neat to watch how these systems handle automated microtransactions without requiring manual API key setups."
+            },
+            {
+              "speaker": "Billy",
+              "style": "grounded, pragmatic",
+              "text": "That sounds like pure sci-fi, Kaia, which means it is time to run our daily reality check through the Singularity and RSI telemetry dials. Let us look at what these tools can actually do on our desks."
+            },
+            {
+              "speaker": "Kaia",
+              "style": "analytical, witty",
+              "text": "Exactly. Look at the Autonomous Work Horizon telemetry gap. Independent METR suites show models hitting about fifty percent completion on four-and-a-half-hour expert tasks, but that drops to roughly fifty-five minutes when eighty percent reliability is required."
+            },
+            {
+              "speaker": "Billy",
+              "style": "relatable, everyday dad",
+              "text": "Right, so it is a fantastic assistant for drafting, but you still cannot hand it the keys and walk away for the afternoon. And look at the intelligence deflation dial sitting at roughly nine times cheaper per year at a fixed IQ level."
+            },
+            {
+              "speaker": "Kaia",
+              "style": "warm, concluding",
+              "text": "That cost drop is the real builder story today. You do not need a billion-dollar cluster to run capable models anymore, because strong open-weight thirty-billion parameter systems now run offline right on your consumer laptop."
+            }
+          ]
+        },
+        {
+          "id": "action_and_safety",
+          "title": "Ask for the Catch",
+          "accent": "emerald",
+          "summary": "Billy and Kaia walk through the Try-Today action play on testing model claims, share the safety guardrail on benchmark scores, and give a cozy sign-off.",
+          "start_sec": 336.1,
+          "end_sec": 424.0,
+          "duration_sec": 88.0,
+          "word_count": 267,
+          "sources": [
+            {
+              "label": "Play the News (60s interactive quiz)",
+              "source_name": "Billy Loops",
+              "url": "https://billyloops.com/play-the-news/"
+            },
+            {
+              "label": "Daily AI Briefing & Hype Tuner",
+              "source_name": "Billy Loops",
+              "url": "https://billyloops.com/briefing/"
+            }
+          ],
+          "turns": [
+            {
+              "speaker": "Billy",
+              "style": "warm chuckle, curious",
+              "text": "Right off the offline model running in your pocket, let us jump straight into today's sixty-second Try-Today action play. We are calling this one Ask for the Catch. It helps you keep your feet on the ground when new tools launch."
+            },
+            {
+              "speaker": "Kaia",
+              "style": "playful and bright",
+              "text": "I love this detective angle. When you read about a fresh model claiming record-breaking performance, just turn to your current assistant and try our starter prompt. Ask it what common blind spots happen when models test their own performance."
+            },
+            {
+              "speaker": "Billy",
+              "style": "friendly raised eyebrow",
+              "text": "That is so simple yet totally grounding. It forces the system to list testing conditions that might not apply to your actual daily tasks, like sorting receipts or drafting simple emails."
+            },
+            {
+              "speaker": "Kaia",
+              "style": "snappy, practical grin",
+              "text": "Exactly. And that brings us right to our safety watch for today, which is the Test Score Reality Check. Company-run benchmark numbers often use ideal lab conditions that simply do not reflect everyday kitchen table use."
+            },
+            {
+              "speaker": "Billy",
+              "style": "nodding, relatable dad",
+              "text": "Oh, for sure. It is like a car commercial showing a sports car racing on a dry, empty salt flat when you are actually stuck behind a school bus in a snowstorm."
+            },
+            {
+              "speaker": "Kaia",
+              "style": "warm, reassuring laugh",
+              "text": "Spot on, Billy. So your quick fix is to always look for independent reviews before you change your actual workflow based on some flashy new model release."
+            },
+            {
+              "speaker": "Billy",
+              "style": "cozy, wrap-up tone",
+              "text": "Well put, Kaia. That wraps up loop four hundred and seven. Grab the show notes on our site and do not forget to test your memory with the sixty-second Play the News quiz."
+            },
+            {
+              "speaker": "Kaia",
+              "style": "bright sign-off smile",
+              "text": "Thanks for hanging out with us today, builders. Stay curious, keep your feet on the ground, and we will catch you back here tomorrow for the next loop!"
+            }
+          ]
+        }
+      ],
+      "audio_bytes": 3422005,
+      "voices": {
+        "Billy": "Puck",
+        "Kaia": "Leda"
+      },
+      "chapter_stingers": true,
+      "r2_object_key": "podcast/2027-01-01-loop-407.mp3",
+      "storage": "r2",
+      "video_url": "https://pub-ed6dcb71649743c58059393157ef3eec.r2.dev/podcast/video/2027-01-01-loop-407.mp4",
+      "video_updated_at": "2027-01-01T11:09:17Z",
+      "video_scenes": 12,
+      "video_audio_synced": true,
+      "video_aligned_words": 1072,
+      "video_version": "v2.1-audio-synced",
+      "shorts_video_url": "https://pub-ed6dcb71649743c58059393157ef3eec.r2.dev/podcast/video/2027-01-01-loop-407-shorts.mp4"
+    },
     {
       "episode_id": "ep-385-2026-12-31",
       "loop_number": 385,
