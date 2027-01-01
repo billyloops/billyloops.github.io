@@ -144,13 +144,15 @@ Deploy the two additive `daily_challenge_*` views in `analytics/schema.sql` befo
 - Starts include restarts. Each start counts as one Play view. Each later tab change counts as another view.
 - Finishes are the first completion signal per attempt. Exits count the last tab on an unfinished close, restart or noncached page departure. Browser termination can lose the final event.
 - Sharing measures actions. A download, copied link or share sheet handoff does not establish that someone published a post or visited a URL.
-- Visits begin after 30 inactive minutes. Return visits reflect a prior active minute in this browser within 30 days. These are approximate visits. They cannot be used to count unique people.
+- Shared visits start with the first eligible activity after opting in. Changing the preference sends nothing. A gap of at least 30 minutes between eligible activities starts another visit. A return visit requires earlier shared activity in this browser within 30 days. Local visits have their own timer. Private actions never start, delay or classify a shared visit. Visit counts do not measure unique people, completed games or same-game next-day returns.
 - Compact means a viewport up to 760 CSS pixels. Except for daily challenges, width is classified per event, so rotation and window resizing can change groups. A finish can land in a different group or day from its start.
 - For an initial review, compare starts, finishes and exits by mission across all widths. Inspect the most common unfinished tab before changing an experiment. A player may intentionally stop after a single tab.
 
+**Visit comparison across releases.** Older clients used local activity to time shared visits. They could omit a visit after a private homepage load or classify one using private history. The first shared visit on an updated browser starts fresh. Mark the rollout day when comparing first and returning visits. Do not backfill either count. This timer change leaves the game-day and page-view definitions intact.
+
 ## Privacy and retention
 
-The local store keeps a minute for visit boundaries and fixed counters for up to 30 UTC calendar days. Older dates are discarded on the next recorded activity. No player identifier, drawing, training point, notebook text, score, prompt, URL or free-form label is included. Export skips the last active minute and preferences. Clear stats leaves notebook saves intact. Browser storage failure switches to in-memory counting for the current page and disables contributions. Do Not Track and Global Privacy Control pause counting entirely.
+The local store keeps the last active minute, the last shared activity minute when participating, and fixed counters. Clear stats or stop sharing to forget the shared minute. Minutes expire after 30 days and stay on this browser. The counters cover up to 30 UTC calendar days. Older dates are discarded on the next recorded activity. No player identifier, drawing, training point, notebook text, score, prompt, URL or free-form label is included. Export skips both visit timers and preferences. Clear stats leaves notebook saves intact. Browser storage failure switches to in-memory counting for the current page and disables contributions. Do Not Track and Global Privacy Control pause counting entirely.
 
 ## Optional site report
 

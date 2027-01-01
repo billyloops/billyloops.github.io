@@ -28,8 +28,10 @@ export function clean(raw, now) {
     }
   }
   const minute = Math.floor(now / 60000);
-  const last = raw?.last;
-  return { days, last: Number.isSafeInteger(last) && last > minute - 43200 && last <= minute ? last : 0 };
+  const recent = last => Number.isSafeInteger(last) && last > minute - 43200 && last <= minute;
+  const data = {days, last:recent(raw?.last) ? raw.last : 0};
+  if (recent(raw?.lastShared) && raw.lastShared <= data.last) data.lastShared = raw.lastShared;
+  return data;
 }
 
 function endpoint(url) {
@@ -77,6 +79,10 @@ export function counter(env, url = COLLECTOR, { autoVisit = true } = {}) {
     try { raw = JSON.parse(read(DATA, null)); } catch { /* Discard malformed data. */ }
     return clean(temporary ? memory : raw, now);
   }
+  function save(current) {
+    memory = current;
+    if (!temporary) write(DATA, JSON.stringify(current));
+  }
   function mode() {
     if (blocked()) return 'blocked';
     const setting = read(PREF, preference);
@@ -96,6 +102,10 @@ export function counter(env, url = COLLECTOR, { autoVisit = true } = {}) {
       }).catch(() => {});
     } catch { /* Metrics must not interrupt play. */ }
   }
+  function visit(last, minute) {
+    if (last && minute - last < 30) return null;
+    return encode(layout(), 'visit', last ? 'return' : 'first');
+  }
   function record(code, contribute = true) {
     const setting = mode();
     if (setting === 'blocked' || setting === 'off') return;
@@ -103,23 +113,23 @@ export function counter(env, url = COLLECTOR, { autoVisit = true } = {}) {
     const current = state(now);
     const minute = Math.floor(now / 60000);
     const counts = current.days[day(now)] ??= {};
-    const events = [];
-    if (!current.last || minute - current.last >= 30) {
-      events.push(encode(layout(), 'visit', current.last ? 'return' : 'first'));
-    }
-    if (code) events.push(code);
+    const localVisit = visit(current.last, minute);
     current.last = minute;
-    for (const event of events) {
+    for (const event of [localVisit, code]) {
+      if (!event) continue;
       // Keep local totals compatible with earlier starts and midnight finishes.
       const key = event.replace(/\/seen(start|finish|late)$/, '/$1');
       counts[key] = Math.min(MAX_COUNT, (counts[key] || 0) + 1);
     }
-    memory = current;
-    if (!temporary) write(DATA, JSON.stringify(current));
-    if (setting !== 'share' || temporary || !contribute) return;
-    // A comparison action stays on this device, even if it starts a new visit.
-    if (code && !shareableCode(code)) return;
-    for (const body of events) send(body);
+    // Local history cannot suppress an opted-in visit or turn it into a
+    // returning visit. Only future shareable activity advances this clock.
+    const shared = setting === 'share' && !temporary && contribute && (!code || shareableCode(code));
+    const sharedVisit = shared && visit(current.lastShared, minute);
+    if (shared) current.lastShared = minute;
+    save(current);
+    if (!shared || temporary) return;
+    if (sharedVisit) send(sharedVisit);
+    if (code) send(code);
   }
   const layout = () => env.innerWidth <= 760 ? 'compact' : 'wide';
   const daily = dailyTracker(env, {read, write, mode, record, send, layout,
@@ -268,10 +278,18 @@ export function counter(env, url = COLLECTOR, { autoVisit = true } = {}) {
     setMode(next) {
       if (blocked() || !['off', 'local', 'share'].includes(next)) return;
       const before = mode();
-      if (before === 'share' && next !== 'share') { picks.reset(); write(SCORES, null); write(LEARNING, null); daily.reset(false); news.reset(false); resetGames(false); }
+      if (before === 'share' && next !== 'share') {
+        picks.reset(); write(SCORES, null); write(LEARNING, null);
+        daily.reset(false); news.reset(false); resetGames(false);
+        if (read(DATA, null) !== null) {
+          const current = state(Date.now());
+          delete current.lastShared;
+          save(current);
+        }
+      }
       preference = next === 'share' && collector && !temporary ? collector : next === 'off' ? 'off' : '';
       write(PREF, preference);
-      if (before === 'off' && next !== 'off') record();
+      if (before === 'off' && next !== 'off') record(null, false);
       notify();
     },
     clear() {
@@ -293,7 +311,7 @@ export function counter(env, url = COLLECTOR, { autoVisit = true } = {}) {
 // Reuse the current game's counter so privacy changes take effect in this round.
 // Games with timers and existing controls handle their own opening behavior.
 async function showStats(counts, section, dailyContext) {
-  const { openStats } = await import('./engagement-view.js?v=newslab3');
+  const { openStats } = await import('./engagement-view.js?v=visits1');
   openStats(counts, section, dailyContext);
 }
 

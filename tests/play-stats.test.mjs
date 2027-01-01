@@ -197,6 +197,8 @@ test('the finish invitation is optional, once per browser, and never shares earl
   }
   await page.waitForFunction(()=>localStorage.getItem('billyloops.games.redTeam.stats.v1')?.includes('"finished":true'));
   assert.equal(await ask.count(),0);
+  // The private News round cannot consume or supply the first shared visit.
+  assert.deepEqual(events.filter(e=>e.includes('/visit/')),['compact/visit/first']);
   assert.ok(events.some(e=>e.endsWith('/redTeam/seenfinish')));
   assert.ok(!events.some(e=>e.includes('/news/')));
   assert.deepEqual(errors,[]);

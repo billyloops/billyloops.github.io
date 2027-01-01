@@ -53,7 +53,7 @@ test('comparison never posts, ordinary opted-in events still post, no retroactiv
   assert.deepEqual(requests, []);
   record('finish');
   count.track('share','loophole','copy');
-  assert.deepEqual(requests, ['compact/lesson/loophole/finish','compact/share/loophole/copy']);
+  assert.deepEqual(requests, ['compact/visit/first','compact/lesson/loophole/finish','compact/share/loophole/copy']);
   const total = summarize(count.snapshot().days);
   assert.equal(loopholeTotals(total).tutorialStarts,1);
   assert.equal(loopholeTotals(total).tutorialCompletions,1);
