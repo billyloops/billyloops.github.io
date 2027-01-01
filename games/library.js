@@ -102,12 +102,11 @@ function taskWords(text) {
     .map(word => word.length > 3 && !word.endsWith('ss') ? word.replace(/s$/, '') : word);
 }
 
-
 // The scoring lesson and garage have their own entry points. Offer them
 // only for those tasks so a general pizza search still gives two games.
 const studioTasks = [
   ['/creator-studio/pizza/', 'Fix the speed bonus · 2D', 'Make',
-    'In the guided pizza lesson, debug the scoring rule so a fast robot has to deliver the pizza too.',
+    'Fix the turbo rule in the guided pizza lesson. The robot should earn a speed bonus only for a successful delivery.',
     'bonus scoring score debug guided lesson'],
   ['/creator-studio/run/?garage', 'Robot garage · 3D', '3D',
     'Change the paint, pizza box or badge on your Rooftop Pizza Run robot.',
