@@ -1,40 +1,74 @@
 {
-  "updated_at": "2027-01-01T15:39:21Z",
-  "last_checked_at": "2027-01-01T15:39:21Z",
-  "next_scan_at": "2027-01-01T16:00:00Z",
-  "distinct_domains": 2,
-  "edition_theme": "today's updates cover new models, agent payment protocols, pretraining courses, free-tier fallbacks, and chat integrations",
+  "updated_at": "2027-01-01T16:35:17Z",
+  "last_checked_at": "2027-01-01T16:35:17Z",
+  "next_scan_at": "2027-01-01T17:00:00Z",
+  "distinct_domains": 3,
+  "edition_theme": "SpaceX launches Grok 5 beta while China drafts new regulatory controls for foundational artificial intelligence systems.",
   "stories": [
     {
       "rank": 1,
-      "headline": "SpaceX announces Grok 5 with high benchmark scores",
-      "what_happened": "SpaceX Super Intelligence announced Grok 5, reporting internal benchmark scores exceeding public models and matching Gemini 4 Neon.",
-      "why_it_matters": "Watch whether independent evaluations confirm these reported internal benchmark gains.",
+      "headline": "SpaceX releases Grok 5 beta for subscribers",
+      "what_happened": "SpaceX made the Grok 5 beta available to Ultra subscribers and invited testers with a fifty percent discount during the testing phase.",
+      "why_it_matters": "Watch for production cost changes when budgeting for high-volume API integrations.",
       "category": "AI Models",
       "impact_score": 85,
-      "lab_prompt": "The new Grok 5 model from SpaceX Super Intelligence achieves internal benchmark scores that",
+      "lab_prompt": "Configure an API request for the new Grok 5 beta model ensuring you account for",
       "accent": "cobalt",
+      "status": "new",
+      "update_state": "New",
+      "source_name": "Techmeme",
+      "source_url": "https://www.techmeme.com/261231/p21#a261231p21",
+      "source_type": "reporting",
+      "editorial_slot": "biggest_change",
+      "editorial_slot_label": "Biggest change",
+      "reader_question": "Does this affect me?",
+      "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to SpaceX releases Grok 5 beta for subscribers.",
+      "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
+      "published_at": "2026-12-31T21:20:01Z",
+      "age_hours": 19.2544,
+      "zero_hype": {
+        "evidence_tag": "Dated Report",
+        "shipped": "SpaceX made the Grok 5 beta available to Ultra subscribers and invited testers with a fifty percent discount during the testing phase.",
+        "caveat": "Check independent evals, context pricing, and rate limits on your own tasks."
+      },
+      "depth_notes": {
+        "curious": "SpaceX made the Grok 5 beta available to Ultra subscribers and invited testers with a fifty percent discount during the testing phase. Why care: Watch for production cost changes when budgeting for high-volume API integrations. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Pricing: $2, $6. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
+        "builder": "Primary source: Techmeme (reporting; Unversioned update; License not specified in source). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
+      },
+      "cover_image": "assets/pulse-thumbs/c2057f272b89-ai.webp",
+      "cover_kind": "editorial"
+    },
+    {
+      "rank": 2,
+      "headline": "SpaceX reports high benchmark scores for Grok 5",
+      "what_happened": "SpaceX Super Intelligence announced Grok 5, reporting internal benchmark scores that exceed public models and match Gemini 4 Neon.",
+      "why_it_matters": "Verify independent evaluations rather than relying solely on internal vendor benchmark claims.",
+      "category": "AI Research",
+      "impact_score": 80,
+      "lab_prompt": "Compare the reported benchmark capabilities of Grok 5 against previous generations to determine",
+      "accent": "violet",
       "status": "holding",
       "update_state": "Still developing",
       "source_name": "Simon Willison",
       "source_url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
       "source_type": "reporting",
-      "editorial_slot": "biggest_change",
-      "editorial_slot_label": "Biggest change",
-      "reader_question": "Does this affect me?",
-      "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to SpaceX announces Grok 5 with high benchmark scores.",
-      "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
+      "editorial_slot": "wild_card",
+      "editorial_slot_label": "Wild card",
+      "reader_question": "What surprised me?",
+      "starter_prompt": "Summarize this fictional claim ('Test A scored 88% on 20 sample riddles') into 1 plain-English takeaway and 1 limitation explaining why 20 samples cannot predict everyday reliability.",
+      "answer_check": "Expected output: 1 plain takeaway plus 1 clear sample-size caveat; fail if it exaggerates the score as guaranteed.",
       "published_at": "2026-12-31T23:33:36Z",
-      "age_hours": 16.0958,
+      "age_hours": 17.028,
       "zero_hype": {
         "evidence_tag": "Dated Report",
-        "shipped": "SpaceX Super Intelligence announced Grok 5, reporting internal benchmark scores exceeding public models and matching Gemini 4 Neon.",
-        "caveat": "Check independent evals, context pricing, and rate limits on your own tasks."
+        "shipped": "SpaceX Super Intelligence announced Grok 5, reporting internal benchmark scores that exceed public models and match Gemini 4 Neon.",
+        "caveat": "Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
       },
       "depth_notes": {
-        "curious": "SpaceX Super Intelligence announced Grok 5, reporting internal benchmark scores exceeding public models and matching Gemini 4 Neon. Why care: Watch whether independent evaluations confirm these reported internal benchmark gains. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
-        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs.",
-        "builder": "Primary source: Simon Willison (reporting; Gemini 4; License not specified in source). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Gemini 4 outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
+        "curious": "SpaceX Super Intelligence announced Grok 5, reporting internal benchmark scores that exceed public models and match Gemini 4 Neon. Why care: Verify independent evaluations rather than relying solely on internal vendor benchmark claims. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins in production until independent benchmarks confirm the gain outside the paper's narrow test set. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: benchmark scores often drop once prompts shift away from the study's exact setup.",
+        "builder": "Primary source: Simon Willison (reporting; Gemini 4; License not specified in source). Key settings: match prompt format, temperature, and dataset split from the paper before comparing numbers. Reproducible check: verify Gemini 4 outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
       },
       "media": {
         "page": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
@@ -48,361 +82,291 @@
       "cover_kind": "editorial"
     },
     {
-      "rank": 2,
-      "headline": "AgentHire launches crypto payments for AI agent skills",
-      "what_happened": "AgentHire launched a marketplace where AI agents purchase per-call skills using USDC via HTTP 402 endpoints on Base.",
-      "why_it_matters": "Agents can now programmatically buy micro-tasks without pre-existing accounts or API keys.",
-      "category": "AI Agents",
-      "impact_score": 80,
-      "lab_prompt": "To let an autonomous AI agent purchase a paid translation skill using USDC, you",
-      "accent": "cyan",
-      "status": "new",
-      "update_state": "Updated",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51143365",
-      "source_type": "discussion",
-      "editorial_slot": "level_up",
-      "editorial_slot_label": "Level up",
-      "reader_question": "Can I improve my routine?",
-      "starter_prompt": "Draft a 3-step checklist for a fictional Cedar Library book-return workflow inspired by AgentHire launches crypto payments for AI agent skills, marking which step requires a human check before sending any message.",
-      "answer_check": "Expected output: 3 numbered steps with an explicit human approval gate before external actions; fail if it skips the approval gate.",
-      "published_at": "2027-01-01T05:48:28Z",
-      "age_hours": 9.848,
-      "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "AgentHire launched a marketplace where AI agents purchase per-call skills using USDC via HTTP 402 endpoints on Base.",
-        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
-      },
-      "depth_notes": {
-        "curious": "AgentHire launched a marketplace where AI agents purchase per-call skills using USDC via HTTP 402 endpoints on Base. Why care: Agents can now programmatically buy micro-tasks without pre-existing accounts or API keys. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
-        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins on one-off 2-minute tasks where verifying an agent's multi-step trace takes longer than clicking manually. Limits: Pricing: $0.25. Failure case: multi-step tool runs can stall in retry loops or act on stale assumptions without hard stops.",
-        "builder": "Primary source: Show HN (discussion; Unversioned update; License not specified in source). Key settings: enforce read-only dry-run mode, max step count, tool allowlists, and per-run spend caps. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
-      },
-      "material_revision": true,
-      "previous_revision": {
-        "headline": "AgentHire launches marketplace for AI agent skills",
-        "published_at": "2027-01-01T05:48:28Z",
-        "source_url": "https://news.ycombinator.com/item?id=51143365"
-      },
-      "cover_image": "assets/pulse-thumbs/daf35714f07f-ai.webp",
-      "cover_kind": "editorial"
-    },
-    {
       "rank": 3,
-      "headline": "Cogore releases open-source platform to learn pretraining",
-      "what_happened": "Cogore launched a free, MIT-licensed platform designed to teach LLM pretraining engineering through interactive exercises.",
-      "why_it_matters": "Engineers gain a practical way to study pretraining architectures and ML systems design.",
+      "headline": "Artificial Analysis ranks Grok 5 fourth overall",
+      "what_happened": "Artificial Analysis reported that Grok 5 ranks fourth on its Intelligence Index, positioned behind Claude Opus 5.6, Fable 5.2, and GPT-6.3 Astra.",
+      "why_it_matters": "Check third-party index methodologies when selecting foundational models for specific agentic tasks.",
       "category": "AI Research",
-      "impact_score": 72,
-      "lab_prompt": "Building a commercially relevant language model pretraining pipeline from scratch requires understanding",
+      "impact_score": 82,
+      "lab_prompt": "Analyze the performance delta between Grok 5 and competing frontier models across coding and",
       "accent": "violet",
       "status": "new",
-      "update_state": "Updated",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51147000",
-      "source_type": "discussion",
-      "editorial_slot": "wild_card",
-      "editorial_slot_label": "Wild card",
-      "reader_question": "What surprised me?",
+      "update_state": "New",
+      "source_name": "Techmeme",
+      "source_url": "https://www.techmeme.com/261231/p22#a261231p22",
+      "source_type": "reporting",
+      "editorial_slot": "try_this_today",
+      "editorial_slot_label": "Try this today",
+      "reader_question": "Can I do it for free?",
       "starter_prompt": "Summarize this fictional claim ('Test A scored 88% on 20 sample riddles') into 1 plain-English takeaway and 1 limitation explaining why 20 samples cannot predict everyday reliability.",
       "answer_check": "Expected output: 1 plain takeaway plus 1 clear sample-size caveat; fail if it exaggerates the score as guaranteed.",
-      "published_at": "2027-01-01T14:10:54Z",
-      "age_hours": 1.4741,
+      "published_at": "2026-12-31T21:40:01Z",
+      "age_hours": 18.9211,
       "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "Cogore launched a free, MIT-licensed platform designed to teach LLM pretraining engineering through interactive exercises.",
+        "evidence_tag": "Dated Report",
+        "shipped": "Artificial Analysis reported that Grok 5 ranks fourth on its Intelligence Index, positioned behind Claude Opus 5.6, Fable 5.2, and GPT-6.3 Astra.",
         "caveat": "Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
       },
       "depth_notes": {
-        "curious": "Cogore launched a free, MIT-licensed platform designed to teach LLM pretraining engineering through interactive exercises. Why care: Engineers gain a practical way to study pretraining architectures and ML systems design. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
-        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins in production until independent benchmarks confirm the gain outside the paper's narrow test set. Limits: Access: open-source. Failure case: benchmark scores often drop once prompts shift away from the study's exact setup. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
-        "builder": "Primary source: Show HN (discussion; Unversioned update; open-source). Key settings: match prompt format, temperature, and dataset split from the paper before comparing numbers. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
+        "curious": "Artificial Analysis reported that Grok 5 ranks fourth on its Intelligence Index, positioned behind Claude Opus 5.6, Fable 5.2, and GPT-6.3 Astra. Why care: Check third-party index methodologies when selecting foundational models for specific agentic tasks.",
+        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins in production until independent benchmarks confirm the gain outside the paper's narrow test set. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: benchmark scores often drop once prompts shift away from the study's exact setup.",
+        "builder": "Primary source: Techmeme (reporting; Claude Opus 5.6; License not specified in source). Key settings: match prompt format, temperature, and dataset split from the paper before comparing numbers. Reproducible check: verify Claude Opus 5.6 outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
       },
-      "material_revision": true,
-      "previous_revision": {
-        "headline": "Cogore releases open platform for LLM pretraining",
-        "published_at": "2027-01-01T14:10:54Z",
-        "source_url": "https://news.ycombinator.com/item?id=51147000"
-      },
-      "cover_image": "assets/pulse-thumbs/1250ddb78676-ai.webp",
+      "cover_image": "assets/pulse-thumbs/9398e149cf47-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 4,
-      "headline": "Free-tier cascade links multiple open-ai compatible providers",
-      "what_happened": "A developer published free-tier-cascade to route requests across multiple free language model providers using an OpenAI-compatible format.",
-      "why_it_matters": "Developers can fallback across free model providers to maintain uptime without changing client code.",
-      "category": "AI Tools",
-      "impact_score": 68,
-      "lab_prompt": "Routing OpenAI-compatible API requests across multiple free-tier language model providers automatically helps",
-      "accent": "emerald",
+      "headline": "Latent Space highlights Grok 5 benchmark standings",
+      "what_happened": "Latent Space noted that Grok 5 takes the number one spot on FrontierRSI while discussing refusal rates on specific tasks.",
+      "why_it_matters": "Watch how evaluation task filtering impacts reported frontier model rankings in community discussions.",
+      "category": "AI Research",
+      "impact_score": 75,
+      "lab_prompt": "Evaluate how task refusal rates affect overall model performance scores when comparing",
+      "accent": "violet",
       "status": "new",
       "update_state": "New",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51144117",
-      "source_type": "discussion",
-      "editorial_slot": "try_this_today",
-      "editorial_slot_label": "Try this today",
-      "reader_question": "Can I do it for free?",
-      "starter_prompt": "Rewrite this fictional Harbor Park picnic notice ('Rain moves lunch from 12 pm to 1 pm at Pavilion B') into a 2-sentence reminder and verify every time and location matches.",
-      "answer_check": "Expected output: 2 concise sentences preserving '12 pm', '1 pm', and 'Pavilion B' exactly; fail if any time or place drifts.",
-      "published_at": "2027-01-01T08:02:21Z",
-      "age_hours": 7.6166,
+      "source_name": "Latent Space",
+      "source_url": "https://latent.space/p/ainews-grok-5/",
+      "source_type": "reporting",
+      "editorial_slot": "level_up",
+      "editorial_slot_label": "Level up",
+      "reader_question": "Can I improve my routine?",
+      "starter_prompt": "Summarize this fictional claim ('Test A scored 88% on 20 sample riddles') into 1 plain-English takeaway and 1 limitation explaining why 20 samples cannot predict everyday reliability.",
+      "answer_check": "Expected output: 1 plain takeaway plus 1 clear sample-size caveat; fail if it exaggerates the score as guaranteed.",
+      "published_at": "2027-01-01T02:03:22Z",
+      "age_hours": 14.5319,
       "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "A developer published free-tier-cascade to route requests across multiple free language model providers using an OpenAI-compatible format.",
-        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+        "evidence_tag": "Dated Report",
+        "shipped": "Latent Space noted that Grok 5 takes the number one spot on FrontierRSI while discussing refusal rates on specific tasks.",
+        "caveat": "Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
       },
       "depth_notes": {
-        "curious": "A developer published free-tier-cascade to route requests across multiple free language model providers using an OpenAI-compatible format. Why care: Developers can fallback across free model providers to maintain uptime without changing client code. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
-        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins for strict formatting or exact arithmetic where a spreadsheet formula never guesses. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: hidden plan caps or platform-only sync can break a workflow halfway through the week.",
-        "builder": "Primary source: Show HN (discussion; Unversioned update; License not specified in source). Key settings: lock CLI/SDK version, capture request/response logs, and isolate secrets from prompt context. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Confirm license terms, local hardware needs, and whether core features require a paid tier."
+        "curious": "Latent Space noted that Grok 5 takes the number one spot on FrontierRSI while discussing refusal rates on specific tasks. Why care: Watch how evaluation task filtering impacts reported frontier model rankings in community discussions. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins in production until independent benchmarks confirm the gain outside the paper's narrow test set. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: benchmark scores often drop once prompts shift away from the study's exact setup.",
+        "builder": "Primary source: Latent Space (reporting; Unversioned update; License not specified in source). Key settings: match prompt format, temperature, and dataset split from the paper before comparing numbers. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
       },
-      "cover_image": "assets/pulse-thumbs/a6271598a665-ai.webp",
+      "cover_image": "assets/pulse-thumbs/46ef7cd5c133-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 5,
-      "headline": "Board MCP connects assistants to Utah group chats",
-      "what_happened": "A developer released Board MCP to connect an MCP client to an authorized Utah group chat for reading and posting messages.",
-      "why_it_matters": "Assistants can participate directly in specific messaging threads using standardized protocol servers.",
-      "category": "AI Tools",
-      "impact_score": 65,
-      "lab_prompt": "Connecting an AI assistant via Model Context Protocol to a group chat allows the model to",
-      "accent": "emerald",
+      "headline": "China drafts new law controlling critical AI",
+      "what_happened": "China released a draft proposal for a comprehensive artificial intelligence law stating that foundational systems serving multiple industries will face government control.",
+      "why_it_matters": "Monitor compliance requirements for cross-border deployments involving foundational multi-industry systems.",
+      "category": "AI Industry",
+      "impact_score": 88,
+      "lab_prompt": "Examine the regulatory definitions of critical foundational artificial intelligence systems within the draft law to",
+      "accent": "amber",
       "status": "new",
-      "update_state": "Updated",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51143289",
-      "source_type": "discussion",
+      "update_state": "New",
+      "source_name": "Techmeme",
+      "source_url": "https://www.techmeme.com/270101/p6#a270101p6",
+      "source_type": "reporting",
       "editorial_slot": "trending_or_asked",
       "editorial_slot_label": "Trending or asked",
       "reader_question": "What are people asking?",
-      "starter_prompt": "Rewrite this fictional Harbor Park picnic notice ('Rain moves lunch from 12 pm to 1 pm at Pavilion B') into a 2-sentence reminder and verify every time and location matches.",
-      "answer_check": "Expected output: 2 concise sentences preserving '12 pm', '1 pm', and 'Pavilion B' exactly; fail if any time or place drifts.",
-      "published_at": "2027-01-01T05:32:56Z",
-      "age_hours": 10.1069,
+      "starter_prompt": "Compare two fictional monthly plans (Free: 10 notes/day; Pro: $15/mo, unlimited notes) for a user who writes 4 notes/day and state clearly who can skip upgrading.",
+      "answer_check": "Expected output: Clear recommendation to stay on Free with the exact math (4 < 10); fail if it pushes an unnecessary upgrade.",
+      "published_at": "2027-01-01T11:00:59Z",
+      "age_hours": 5.5716,
       "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "A developer released Board MCP to connect an MCP client to an authorized Utah group chat for reading and posting messages.",
-        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+        "evidence_tag": "Dated Report",
+        "shipped": "China released a draft proposal for a comprehensive artificial intelligence law stating that foundational systems serving multiple industries will face government control.",
+        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
       },
       "depth_notes": {
-        "curious": "A developer released Board MCP to connect an MCP client to an authorized Utah group chat for reading and posting messages. Why care: Assistants can participate directly in specific messaging threads using standardized protocol servers. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
-        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins for strict formatting or exact arithmetic where a spreadsheet formula never guesses. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: hidden plan caps or platform-only sync can break a workflow halfway through the week.",
-        "builder": "Primary source: Show HN (discussion; Unversioned update; License not specified in source). Key settings: lock CLI/SDK version, capture request/response logs, and isolate secrets from prompt context. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Confirm license terms, local hardware needs, and whether core features require a paid tier."
+        "curious": "China released a draft proposal for a comprehensive artificial intelligence law stating that foundational systems serving multiple industries will face government control. Why care: Monitor compliance requirements for cross-border deployments involving foundational multi-industry systems.",
+        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins if your current free tier already covers your weekly volume without migration risk. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: rollout announcements frequently trail actual regional or account-tier availability.",
+        "builder": "Primary source: Techmeme (reporting; Unversioned update; License not specified in source). Key settings: abstract provider routing behind a thin adapter so pricing or rate-limit shifts stay reversible. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Distinguish shipped customer capabilities from funding targets or roadmap announcements."
       },
-      "material_revision": true,
-      "previous_revision": {
-        "headline": "Board MCP connects AI assistants to group chats",
-        "published_at": "2027-01-01T05:32:56Z",
-        "source_url": "https://news.ycombinator.com/item?id=51143289"
-      },
-      "cover_image": "assets/pulse-thumbs/32c534013c1c-ai.webp",
+      "cover_image": "assets/pulse-thumbs/8e440f058306-ai.webp",
       "cover_kind": "editorial"
     }
   ],
   "buzz_stories": [
     {
       "rank": 1,
-      "headline": "SpaceX announces Grok 5 with high benchmark scores",
-      "what_happened": "SpaceX Super Intelligence announced Grok 5, reporting internal benchmark scores exceeding public models and matching Gemini 4 Neon.",
-      "why_it_matters": "Watch whether independent evaluations confirm these reported internal benchmark gains.",
-      "category": "AI Models",
-      "impact_score": 85,
-      "lab_prompt": "The new Grok 5 model from SpaceX Super Intelligence achieves internal benchmark scores that",
-      "accent": "cobalt",
+      "headline": "SpaceX reports high benchmark scores for Grok 5",
+      "what_happened": "SpaceX Super Intelligence announced Grok 5, reporting internal benchmark scores that exceed public models and match Gemini 4 Neon.",
+      "why_it_matters": "Verify independent evaluations rather than relying solely on internal vendor benchmark claims.",
+      "category": "AI Research",
+      "impact_score": 80,
+      "lab_prompt": "Compare the reported benchmark capabilities of Grok 5 against previous generations to determine",
+      "accent": "violet",
       "status": "holding",
       "update_state": "Still developing",
       "source_name": "Simon Willison",
       "source_url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
       "source_type": "reporting",
       "published_at": "2026-12-31T23:33:36Z",
-      "age_hours": 16.0958,
-      "is_buzz": true,
-      "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to SpaceX announces Grok 5 with high benchmark scores.",
-      "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
-      "buzz_meta": {
-        "confidence_badge": "Dated Report",
-        "framing_label": "Today's big question",
-        "excitement_angle": "Today's big question: What does SpaceX announces Grok 5 with high benchmark scores change in everyday ai models practice once independent checks arrive?",
-        "reality_check": "Check independent evals, context pricing, and rate limits on your own tasks."
-      },
-      "zero_hype": {
-        "evidence_tag": "Dated Report",
-        "shipped": "SpaceX Super Intelligence announced Grok 5, reporting internal benchmark scores exceeding public models and matching Gemini 4 Neon.",
-        "caveat": "Check independent evals, context pricing, and rate limits on your own tasks."
-      },
-      "depth_notes": {
-        "curious": "SpaceX Super Intelligence announced Grok 5, reporting internal benchmark scores exceeding public models and matching Gemini 4 Neon. Why care: Watch whether independent evaluations confirm these reported internal benchmark gains. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
-        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs.",
-        "builder": "Primary source: Simon Willison (reporting; Gemini 4; License not specified in source). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Gemini 4 outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
-      }
-    },
-    {
-      "rank": 2,
-      "headline": "AgentHire launches crypto payments for AI agent skills",
-      "what_happened": "AgentHire launched a marketplace where AI agents purchase per-call skills using USDC via HTTP 402 endpoints on Base.",
-      "why_it_matters": "Agents can now programmatically buy micro-tasks without pre-existing accounts or API keys.",
-      "category": "AI Agents",
-      "impact_score": 80,
-      "lab_prompt": "To let an autonomous AI agent purchase a paid translation skill using USDC, you",
-      "accent": "cyan",
-      "status": "new",
-      "update_state": "Updated",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51143365",
-      "source_type": "discussion",
-      "published_at": "2027-01-01T05:48:28Z",
-      "age_hours": 9.848,
-      "is_buzz": true,
-      "starter_prompt": "Draft a 3-step checklist for a fictional Cedar Library book-return workflow inspired by AgentHire launches crypto payments for AI agent skills, marking which step requires a human check before sending any message.",
-      "answer_check": "Expected output: 3 numbered steps with an explicit human approval gate before external actions; fail if it skips the approval gate.",
-      "buzz_meta": {
-        "confidence_badge": "Builder Project",
-        "framing_label": "Today's big question",
-        "excitement_angle": "Today's big question: What does AgentHire launches crypto payments for AI agent skills change in everyday ai agents practice once independent checks arrive?",
-        "reality_check": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
-      },
-      "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "AgentHire launched a marketplace where AI agents purchase per-call skills using USDC via HTTP 402 endpoints on Base.",
-        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
-      },
-      "depth_notes": {
-        "curious": "AgentHire launched a marketplace where AI agents purchase per-call skills using USDC via HTTP 402 endpoints on Base. Why care: Agents can now programmatically buy micro-tasks without pre-existing accounts or API keys. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
-        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins on one-off 2-minute tasks where verifying an agent's multi-step trace takes longer than clicking manually. Limits: Pricing: $0.25. Failure case: multi-step tool runs can stall in retry loops or act on stale assumptions without hard stops.",
-        "builder": "Primary source: Show HN (discussion; Unversioned update; License not specified in source). Key settings: enforce read-only dry-run mode, max step count, tool allowlists, and per-run spend caps. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
-      },
-      "material_revision": true,
-      "previous_revision": {
-        "headline": "AgentHire launches marketplace for AI agent skills",
-        "published_at": "2027-01-01T05:48:28Z",
-        "source_url": "https://news.ycombinator.com/item?id=51143365"
-      }
-    },
-    {
-      "rank": 3,
-      "headline": "Board MCP connects assistants to Utah group chats",
-      "what_happened": "A developer released Board MCP to connect an MCP client to an authorized Utah group chat for reading and posting messages.",
-      "why_it_matters": "Assistants can participate directly in specific messaging threads using standardized protocol servers.",
-      "category": "AI Tools",
-      "impact_score": 71,
-      "lab_prompt": "Connecting an AI assistant via Model Context Protocol to a group chat allows the model to",
-      "accent": "emerald",
-      "status": "new",
-      "update_state": "Updated",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51143289",
-      "source_type": "discussion",
-      "published_at": "2027-01-01T05:32:56Z",
-      "age_hours": 10.1069,
-      "is_buzz": true,
-      "starter_prompt": "Rewrite this fictional Harbor Park picnic notice ('Rain moves lunch from 12 pm to 1 pm at Pavilion B') into a 2-sentence reminder and verify every time and location matches.",
-      "answer_check": "Expected output: 2 concise sentences preserving '12 pm', '1 pm', and 'Pavilion B' exactly; fail if any time or place drifts.",
-      "buzz_meta": {
-        "confidence_badge": "Builder Project",
-        "framing_label": "Today's big question",
-        "excitement_angle": "Today's big question: What does Board MCP connects assistants to Utah group chats change in everyday ai tools practice once independent checks arrive?",
-        "reality_check": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
-      },
-      "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "A developer released Board MCP to connect an MCP client to an authorized Utah group chat for reading and posting messages.",
-        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
-      },
-      "depth_notes": {
-        "curious": "A developer released Board MCP to connect an MCP client to an authorized Utah group chat for reading and posting messages. Why care: Assistants can participate directly in specific messaging threads using standardized protocol servers. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
-        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins for strict formatting or exact arithmetic where a spreadsheet formula never guesses. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: hidden plan caps or platform-only sync can break a workflow halfway through the week.",
-        "builder": "Primary source: Show HN (discussion; Unversioned update; License not specified in source). Key settings: lock CLI/SDK version, capture request/response logs, and isolate secrets from prompt context. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Confirm license terms, local hardware needs, and whether core features require a paid tier."
-      },
-      "material_revision": true,
-      "previous_revision": {
-        "headline": "Board MCP connects AI assistants to group chats",
-        "published_at": "2027-01-01T05:32:56Z",
-        "source_url": "https://news.ycombinator.com/item?id=51143289"
-      }
-    },
-    {
-      "rank": 4,
-      "headline": "Cogore releases open-source platform to learn pretraining",
-      "what_happened": "Cogore launched a free, MIT-licensed platform designed to teach LLM pretraining engineering through interactive exercises.",
-      "why_it_matters": "Engineers gain a practical way to study pretraining architectures and ML systems design.",
-      "category": "AI Research",
-      "impact_score": 72,
-      "lab_prompt": "Building a commercially relevant language model pretraining pipeline from scratch requires understanding",
-      "accent": "violet",
-      "status": "new",
-      "update_state": "Updated",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51147000",
-      "source_type": "discussion",
-      "published_at": "2027-01-01T14:10:54Z",
-      "age_hours": 1.4741,
+      "age_hours": 17.028,
       "is_buzz": true,
       "starter_prompt": "Summarize this fictional claim ('Test A scored 88% on 20 sample riddles') into 1 plain-English takeaway and 1 limitation explaining why 20 samples cannot predict everyday reliability.",
       "answer_check": "Expected output: 1 plain takeaway plus 1 clear sample-size caveat; fail if it exaggerates the score as guaranteed.",
       "buzz_meta": {
-        "confidence_badge": "Builder Project",
+        "confidence_badge": "Dated Report",
         "framing_label": "Today's big question",
-        "excitement_angle": "Today's big question: What does Cogore releases open-source platform to learn pretraining change in everyday ai research practice once independent checks arrive?",
+        "excitement_angle": "Today's big question: What does SpaceX reports high benchmark scores for Grok 5 change in everyday ai research practice once independent checks arrive?",
         "reality_check": "Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
       },
       "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "Cogore launched a free, MIT-licensed platform designed to teach LLM pretraining engineering through interactive exercises.",
+        "evidence_tag": "Dated Report",
+        "shipped": "SpaceX Super Intelligence announced Grok 5, reporting internal benchmark scores that exceed public models and match Gemini 4 Neon.",
         "caveat": "Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
       },
       "depth_notes": {
-        "curious": "Cogore launched a free, MIT-licensed platform designed to teach LLM pretraining engineering through interactive exercises. Why care: Engineers gain a practical way to study pretraining architectures and ML systems design. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
-        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins in production until independent benchmarks confirm the gain outside the paper's narrow test set. Limits: Access: open-source. Failure case: benchmark scores often drop once prompts shift away from the study's exact setup. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
-        "builder": "Primary source: Show HN (discussion; Unversioned update; open-source). Key settings: match prompt format, temperature, and dataset split from the paper before comparing numbers. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
+        "curious": "SpaceX Super Intelligence announced Grok 5, reporting internal benchmark scores that exceed public models and match Gemini 4 Neon. Why care: Verify independent evaluations rather than relying solely on internal vendor benchmark claims. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins in production until independent benchmarks confirm the gain outside the paper's narrow test set. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: benchmark scores often drop once prompts shift away from the study's exact setup.",
+        "builder": "Primary source: Simon Willison (reporting; Gemini 4; License not specified in source). Key settings: match prompt format, temperature, and dataset split from the paper before comparing numbers. Reproducible check: verify Gemini 4 outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
+      }
+    },
+    {
+      "rank": 2,
+      "headline": "SpaceX releases Grok 5 beta for subscribers",
+      "what_happened": "SpaceX made the Grok 5 beta available to Ultra subscribers and invited testers with a fifty percent discount during the testing phase.",
+      "why_it_matters": "Watch for production cost changes when budgeting for high-volume API integrations.",
+      "category": "AI Models",
+      "impact_score": 85,
+      "lab_prompt": "Configure an API request for the new Grok 5 beta model ensuring you account for",
+      "accent": "cobalt",
+      "status": "new",
+      "update_state": "New",
+      "source_name": "Techmeme",
+      "source_url": "https://www.techmeme.com/261231/p21#a261231p21",
+      "source_type": "reporting",
+      "published_at": "2026-12-31T21:20:01Z",
+      "age_hours": 19.2544,
+      "is_buzz": true,
+      "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to SpaceX releases Grok 5 beta for subscribers.",
+      "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
+      "buzz_meta": {
+        "confidence_badge": "Dated Report",
+        "framing_label": "Today's big question",
+        "excitement_angle": "Today's big question: What does SpaceX releases Grok 5 beta for subscribers change in everyday ai models practice once independent checks arrive?",
+        "reality_check": "Check independent evals, context pricing, and rate limits on your own tasks."
       },
-      "material_revision": true,
-      "previous_revision": {
-        "headline": "Cogore releases open platform for LLM pretraining",
-        "published_at": "2027-01-01T14:10:54Z",
-        "source_url": "https://news.ycombinator.com/item?id=51147000"
+      "zero_hype": {
+        "evidence_tag": "Dated Report",
+        "shipped": "SpaceX made the Grok 5 beta available to Ultra subscribers and invited testers with a fifty percent discount during the testing phase.",
+        "caveat": "Check independent evals, context pricing, and rate limits on your own tasks."
+      },
+      "depth_notes": {
+        "curious": "SpaceX made the Grok 5 beta available to Ultra subscribers and invited testers with a fifty percent discount during the testing phase. Why care: Watch for production cost changes when budgeting for high-volume API integrations. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Pricing: $2, $6. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
+        "builder": "Primary source: Techmeme (reporting; Unversioned update; License not specified in source). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
+      }
+    },
+    {
+      "rank": 3,
+      "headline": "Artificial Analysis ranks Grok 5 fourth overall",
+      "what_happened": "Artificial Analysis reported that Grok 5 ranks fourth on its Intelligence Index, positioned behind Claude Opus 5.6, Fable 5.2, and GPT-6.3 Astra.",
+      "why_it_matters": "Check third-party index methodologies when selecting foundational models for specific agentic tasks.",
+      "category": "AI Research",
+      "impact_score": 82,
+      "lab_prompt": "Analyze the performance delta between Grok 5 and competing frontier models across coding and",
+      "accent": "violet",
+      "status": "new",
+      "update_state": "New",
+      "source_name": "Techmeme",
+      "source_url": "https://www.techmeme.com/261231/p22#a261231p22",
+      "source_type": "reporting",
+      "published_at": "2026-12-31T21:40:01Z",
+      "age_hours": 18.9211,
+      "is_buzz": true,
+      "starter_prompt": "Summarize this fictional claim ('Test A scored 88% on 20 sample riddles') into 1 plain-English takeaway and 1 limitation explaining why 20 samples cannot predict everyday reliability.",
+      "answer_check": "Expected output: 1 plain takeaway plus 1 clear sample-size caveat; fail if it exaggerates the score as guaranteed.",
+      "buzz_meta": {
+        "confidence_badge": "Dated Report",
+        "framing_label": "Today's big question",
+        "excitement_angle": "Today's big question: What does Artificial Analysis ranks Grok 5 fourth overall change in everyday ai research practice once independent checks arrive?",
+        "reality_check": "Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
+      },
+      "zero_hype": {
+        "evidence_tag": "Dated Report",
+        "shipped": "Artificial Analysis reported that Grok 5 ranks fourth on its Intelligence Index, positioned behind Claude Opus 5.6, Fable 5.2, and GPT-6.3 Astra.",
+        "caveat": "Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
+      },
+      "depth_notes": {
+        "curious": "Artificial Analysis reported that Grok 5 ranks fourth on its Intelligence Index, positioned behind Claude Opus 5.6, Fable 5.2, and GPT-6.3 Astra. Why care: Check third-party index methodologies when selecting foundational models for specific agentic tasks.",
+        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins in production until independent benchmarks confirm the gain outside the paper's narrow test set. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: benchmark scores often drop once prompts shift away from the study's exact setup.",
+        "builder": "Primary source: Techmeme (reporting; Claude Opus 5.6; License not specified in source). Key settings: match prompt format, temperature, and dataset split from the paper before comparing numbers. Reproducible check: verify Claude Opus 5.6 outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
+      }
+    },
+    {
+      "rank": 4,
+      "headline": "China drafts new law controlling critical AI",
+      "what_happened": "China released a draft proposal for a comprehensive artificial intelligence law stating that foundational systems serving multiple industries will face government control.",
+      "why_it_matters": "Monitor compliance requirements for cross-border deployments involving foundational multi-industry systems.",
+      "category": "AI Industry",
+      "impact_score": 88,
+      "lab_prompt": "Examine the regulatory definitions of critical foundational artificial intelligence systems within the draft law to",
+      "accent": "amber",
+      "status": "new",
+      "update_state": "New",
+      "source_name": "Techmeme",
+      "source_url": "https://www.techmeme.com/270101/p6#a270101p6",
+      "source_type": "reporting",
+      "published_at": "2027-01-01T11:00:59Z",
+      "age_hours": 5.5716,
+      "is_buzz": true,
+      "starter_prompt": "Compare two fictional monthly plans (Free: 10 notes/day; Pro: $15/mo, unlimited notes) for a user who writes 4 notes/day and state clearly who can skip upgrading.",
+      "answer_check": "Expected output: Clear recommendation to stay on Free with the exact math (4 < 10); fail if it pushes an unnecessary upgrade.",
+      "buzz_meta": {
+        "confidence_badge": "Dated Report",
+        "framing_label": "Today's big question",
+        "excitement_angle": "Today's big question: What does China drafts new law controlling critical AI change in everyday ai industry practice once independent checks arrive?",
+        "reality_check": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+      },
+      "zero_hype": {
+        "evidence_tag": "Dated Report",
+        "shipped": "China released a draft proposal for a comprehensive artificial intelligence law stating that foundational systems serving multiple industries will face government control.",
+        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+      },
+      "depth_notes": {
+        "curious": "China released a draft proposal for a comprehensive artificial intelligence law stating that foundational systems serving multiple industries will face government control. Why care: Monitor compliance requirements for cross-border deployments involving foundational multi-industry systems.",
+        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins if your current free tier already covers your weekly volume without migration risk. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: rollout announcements frequently trail actual regional or account-tier availability.",
+        "builder": "Primary source: Techmeme (reporting; Unversioned update; License not specified in source). Key settings: abstract provider routing behind a thin adapter so pricing or rate-limit shifts stay reversible. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Distinguish shipped customer capabilities from funding targets or roadmap announcements."
       }
     },
     {
       "rank": 5,
-      "headline": "Free-tier cascade links multiple open-ai compatible providers",
-      "what_happened": "A developer published free-tier-cascade to route requests across multiple free language model providers using an OpenAI-compatible format.",
-      "why_it_matters": "Developers can fallback across free model providers to maintain uptime without changing client code.",
-      "category": "AI Tools",
-      "impact_score": 68,
-      "lab_prompt": "Routing OpenAI-compatible API requests across multiple free-tier language model providers automatically helps",
-      "accent": "emerald",
+      "headline": "Latent Space highlights Grok 5 benchmark standings",
+      "what_happened": "Latent Space noted that Grok 5 takes the number one spot on FrontierRSI while discussing refusal rates on specific tasks.",
+      "why_it_matters": "Watch how evaluation task filtering impacts reported frontier model rankings in community discussions.",
+      "category": "AI Research",
+      "impact_score": 75,
+      "lab_prompt": "Evaluate how task refusal rates affect overall model performance scores when comparing",
+      "accent": "violet",
       "status": "new",
       "update_state": "New",
-      "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51144117",
-      "source_type": "discussion",
-      "published_at": "2027-01-01T08:02:21Z",
-      "age_hours": 7.6166,
+      "source_name": "Latent Space",
+      "source_url": "https://latent.space/p/ainews-grok-5/",
+      "source_type": "reporting",
+      "published_at": "2027-01-01T02:03:22Z",
+      "age_hours": 14.5319,
       "is_buzz": true,
-      "starter_prompt": "Rewrite this fictional Harbor Park picnic notice ('Rain moves lunch from 12 pm to 1 pm at Pavilion B') into a 2-sentence reminder and verify every time and location matches.",
-      "answer_check": "Expected output: 2 concise sentences preserving '12 pm', '1 pm', and 'Pavilion B' exactly; fail if any time or place drifts.",
+      "starter_prompt": "Summarize this fictional claim ('Test A scored 88% on 20 sample riddles') into 1 plain-English takeaway and 1 limitation explaining why 20 samples cannot predict everyday reliability.",
+      "answer_check": "Expected output: 1 plain takeaway plus 1 clear sample-size caveat; fail if it exaggerates the score as guaranteed.",
       "buzz_meta": {
-        "confidence_badge": "Builder Project",
+        "confidence_badge": "Dated Report",
         "framing_label": "Today's big question",
-        "excitement_angle": "Today's big question: What does Free-tier cascade links multiple open-ai compatible providers change in everyday ai tools practice once independent checks arrive?",
-        "reality_check": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+        "excitement_angle": "Today's big question: What does Latent Space highlights Grok 5 benchmark standings change in everyday ai research practice once independent checks arrive?",
+        "reality_check": "Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
       },
       "zero_hype": {
-        "evidence_tag": "Builder Project",
-        "shipped": "A developer published free-tier-cascade to route requests across multiple free language model providers using an OpenAI-compatible format.",
-        "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
+        "evidence_tag": "Dated Report",
+        "shipped": "Latent Space noted that Grok 5 takes the number one spot on FrontierRSI while discussing refusal rates on specific tasks.",
+        "caveat": "Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
       },
       "depth_notes": {
-        "curious": "A developer published free-tier-cascade to route requests across multiple free language model providers using an OpenAI-compatible format. Why care: Developers can fallback across free model providers to maintain uptime without changing client code. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
-        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins for strict formatting or exact arithmetic where a spreadsheet formula never guesses. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: hidden plan caps or platform-only sync can break a workflow halfway through the week.",
-        "builder": "Primary source: Show HN (discussion; Unversioned update; License not specified in source). Key settings: lock CLI/SDK version, capture request/response logs, and isolate secrets from prompt context. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Confirm license terms, local hardware needs, and whether core features require a paid tier."
+        "curious": "Latent Space noted that Grok 5 takes the number one spot on FrontierRSI while discussing refusal rates on specific tasks. Why care: Watch how evaluation task filtering impacts reported frontier model rankings in community discussions. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins in production until independent benchmarks confirm the gain outside the paper's narrow test set. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: benchmark scores often drop once prompts shift away from the study's exact setup.",
+        "builder": "Primary source: Latent Space (reporting; Unversioned update; License not specified in source). Key settings: match prompt format, temperature, and dataset split from the paper before comparing numbers. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
       }
     }
   ],
   "meta": {
-    "source_hash": "9eb93a227fc8e3dcbb08bc4adebdaac8e99152955da535bd69daca3157739bf6"
+    "source_hash": "9a3502c37a089d4168e9256bb7d0a949fa9e15106e8dcc9cad2aa9e135948c1b"
   }
 }

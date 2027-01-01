@@ -1,5 +1,15 @@
 [
   {
+    "loop_number": 412,
+    "updated_at": "2027-01-01T16:35:20Z",
+    "category": "AI Models",
+    "headline": "A new trick keeps long video generation stable",
+    "builder_note": "It drops past video frames during training so the model learns not to repeat early mistakes. That makes long-horizon video generation much steadier.",
+    "source_label": "Hugging Face Papers",
+    "source_url": "https://huggingface.co/papers/2612.49296",
+    "engine": "gemini-2-pass-loop"
+  },
+  {
     "loop_number": 411,
     "updated_at": "2027-01-01T15:39:23Z",
     "category": "AI Agents",
@@ -287,16 +297,6 @@
     "builder_note": "This compact agent controls macOS, Windows, and Ubuntu directly through a visual interface. It is a neat approach to computer automation without relying on command lines.",
     "source_label": "Hugging Face Papers",
     "source_url": "https://huggingface.co/papers/2612.48633",
-    "engine": "gemini-2-pass-loop"
-  },
-  {
-    "loop_number": 382,
-    "updated_at": "2026-12-31T07:59:36Z",
-    "category": "AI Models",
-    "headline": "Train humanoid robot movement in minutes on a single GPU",
-    "builder_note": "QMimic learns over 100,000 humanoid motions fast using a simple reinforcement learning method. It is a neat way to handle complex robot physics without heavy simulators.",
-    "source_label": "arXiv · cs.RO",
-    "source_url": "https://arxiv.org/abs/2612.49114v1",
     "engine": "gemini-2-pass-loop"
   }
 ]

@@ -1,6 +1,131 @@
 {
   "editions": [
     {
+      "updated_at": "2027-01-01T16:35:17Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "SpaceX releases Grok 5 beta for subscribers",
+          "what_happened": "SpaceX made the Grok 5 beta available to Ultra subscribers and invited testers with a fifty percent discount during the testing phase.",
+          "why_it_matters": "Watch for production cost changes when budgeting for high-volume API integrations.",
+          "source_name": "Techmeme",
+          "lab_prompt": "Configure an API request for the new Grok 5 beta model ensuring you account for",
+          "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to SpaceX releases Grok 5 beta for subscribers.",
+          "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
+          "source_type": "reporting",
+          "update_state": "New",
+          "editorial_slot": "biggest_change",
+          "editorial_slot_label": "Biggest change",
+          "depth_notes": {
+            "curious": "SpaceX made the Grok 5 beta available to Ultra subscribers and invited testers with a fifty percent discount during the testing phase. Why care: Watch for production cost changes when budgeting for high-volume API integrations. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Pricing: $2, $6. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
+            "builder": "Primary source: Techmeme (reporting; Unversioned update; License not specified in source). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
+          },
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 85,
+          "source_url": "https://www.techmeme.com/261231/p21#a261231p21",
+          "published_at": "2026-12-31T21:20:01Z"
+        },
+        {
+          "rank": 2,
+          "headline": "SpaceX reports high benchmark scores for Grok 5",
+          "what_happened": "SpaceX Super Intelligence announced Grok 5, reporting internal benchmark scores that exceed public models and match Gemini 4 Neon.",
+          "why_it_matters": "Verify independent evaluations rather than relying solely on internal vendor benchmark claims.",
+          "source_name": "Simon Willison",
+          "lab_prompt": "Compare the reported benchmark capabilities of Grok 5 against previous generations to determine",
+          "starter_prompt": "Summarize this fictional claim ('Test A scored 88% on 20 sample riddles') into 1 plain-English takeaway and 1 limitation explaining why 20 samples cannot predict everyday reliability.",
+          "answer_check": "Expected output: 1 plain takeaway plus 1 clear sample-size caveat; fail if it exaggerates the score as guaranteed.",
+          "source_type": "reporting",
+          "update_state": "Still developing",
+          "editorial_slot": "wild_card",
+          "editorial_slot_label": "Wild card",
+          "depth_notes": {
+            "curious": "SpaceX Super Intelligence announced Grok 5, reporting internal benchmark scores that exceed public models and match Gemini 4 Neon. Why care: Verify independent evaluations rather than relying solely on internal vendor benchmark claims. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins in production until independent benchmarks confirm the gain outside the paper's narrow test set. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: benchmark scores often drop once prompts shift away from the study's exact setup.",
+            "builder": "Primary source: Simon Willison (reporting; Gemini 4; License not specified in source). Key settings: match prompt format, temperature, and dataset split from the paper before comparing numbers. Reproducible check: verify Gemini 4 outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
+          },
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 80,
+          "source_url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
+          "published_at": "2026-12-31T23:33:36Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Artificial Analysis ranks Grok 5 fourth overall",
+          "what_happened": "Artificial Analysis reported that Grok 5 ranks fourth on its Intelligence Index, positioned behind Claude Opus 5.6, Fable 5.2, and GPT-6.3 Astra.",
+          "why_it_matters": "Check third-party index methodologies when selecting foundational models for specific agentic tasks.",
+          "source_name": "Techmeme",
+          "lab_prompt": "Analyze the performance delta between Grok 5 and competing frontier models across coding and",
+          "starter_prompt": "Summarize this fictional claim ('Test A scored 88% on 20 sample riddles') into 1 plain-English takeaway and 1 limitation explaining why 20 samples cannot predict everyday reliability.",
+          "answer_check": "Expected output: 1 plain takeaway plus 1 clear sample-size caveat; fail if it exaggerates the score as guaranteed.",
+          "source_type": "reporting",
+          "update_state": "New",
+          "editorial_slot": "try_this_today",
+          "editorial_slot_label": "Try this today",
+          "depth_notes": {
+            "curious": "Artificial Analysis reported that Grok 5 ranks fourth on its Intelligence Index, positioned behind Claude Opus 5.6, Fable 5.2, and GPT-6.3 Astra. Why care: Check third-party index methodologies when selecting foundational models for specific agentic tasks.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins in production until independent benchmarks confirm the gain outside the paper's narrow test set. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: benchmark scores often drop once prompts shift away from the study's exact setup.",
+            "builder": "Primary source: Techmeme (reporting; Claude Opus 5.6; License not specified in source). Key settings: match prompt format, temperature, and dataset split from the paper before comparing numbers. Reproducible check: verify Claude Opus 5.6 outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
+          },
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 82,
+          "source_url": "https://www.techmeme.com/261231/p22#a261231p22",
+          "published_at": "2026-12-31T21:40:01Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Latent Space highlights Grok 5 benchmark standings",
+          "what_happened": "Latent Space noted that Grok 5 takes the number one spot on FrontierRSI while discussing refusal rates on specific tasks.",
+          "why_it_matters": "Watch how evaluation task filtering impacts reported frontier model rankings in community discussions.",
+          "source_name": "Latent Space",
+          "lab_prompt": "Evaluate how task refusal rates affect overall model performance scores when comparing",
+          "starter_prompt": "Summarize this fictional claim ('Test A scored 88% on 20 sample riddles') into 1 plain-English takeaway and 1 limitation explaining why 20 samples cannot predict everyday reliability.",
+          "answer_check": "Expected output: 1 plain takeaway plus 1 clear sample-size caveat; fail if it exaggerates the score as guaranteed.",
+          "source_type": "reporting",
+          "update_state": "New",
+          "editorial_slot": "level_up",
+          "editorial_slot_label": "Level up",
+          "depth_notes": {
+            "curious": "Latent Space noted that Grok 5 takes the number one spot on FrontierRSI while discussing refusal rates on specific tasks. Why care: Watch how evaluation task filtering impacts reported frontier model rankings in community discussions. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins in production until independent benchmarks confirm the gain outside the paper's narrow test set. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: benchmark scores often drop once prompts shift away from the study's exact setup.",
+            "builder": "Primary source: Latent Space (reporting; Unversioned update; License not specified in source). Key settings: match prompt format, temperature, and dataset split from the paper before comparing numbers. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
+          },
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 75,
+          "source_url": "https://latent.space/p/ainews-grok-5/",
+          "published_at": "2027-01-01T02:03:22Z"
+        },
+        {
+          "rank": 5,
+          "headline": "China drafts new law controlling critical AI",
+          "what_happened": "China released a draft proposal for a comprehensive artificial intelligence law stating that foundational systems serving multiple industries will face government control.",
+          "why_it_matters": "Monitor compliance requirements for cross-border deployments involving foundational multi-industry systems.",
+          "source_name": "Techmeme",
+          "lab_prompt": "Examine the regulatory definitions of critical foundational artificial intelligence systems within the draft law to",
+          "starter_prompt": "Compare two fictional monthly plans (Free: 10 notes/day; Pro: $15/mo, unlimited notes) for a user who writes 4 notes/day and state clearly who can skip upgrading.",
+          "answer_check": "Expected output: Clear recommendation to stay on Free with the exact math (4 < 10); fail if it pushes an unnecessary upgrade.",
+          "source_type": "reporting",
+          "update_state": "New",
+          "editorial_slot": "trending_or_asked",
+          "editorial_slot_label": "Trending or asked",
+          "depth_notes": {
+            "curious": "China released a draft proposal for a comprehensive artificial intelligence law stating that foundational systems serving multiple industries will face government control. Why care: Monitor compliance requirements for cross-border deployments involving foundational multi-industry systems.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins if your current free tier already covers your weekly volume without migration risk. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: rollout announcements frequently trail actual regional or account-tier availability.",
+            "builder": "Primary source: Techmeme (reporting; Unversioned update; License not specified in source). Key settings: abstract provider routing behind a thin adapter so pricing or rate-limit shifts stay reversible. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+          },
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 88,
+          "source_url": "https://www.techmeme.com/270101/p6#a270101p6",
+          "published_at": "2027-01-01T11:00:59Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2027-01-01T15:39:21Z",
       "stories": [
         {
@@ -20,6 +145,14 @@
             "curious": "SpaceX Super Intelligence announced Grok 5, reporting internal benchmark scores exceeding public models and matching Gemini 4 Neon. Why care: Watch whether independent evaluations confirm these reported internal benchmark gains. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
             "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs.",
             "builder": "Primary source: Simon Willison (reporting; Gemini 4; License not specified in source). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Gemini 4 outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
+          },
+          "media": {
+            "page": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
+            "slides": [
+              {
+                "url": "https://static.simonwillison.net/static/2026/grok-5-pelican.webp"
+              }
+            ]
           },
           "category": "AI Models",
           "accent": "cobalt",
@@ -10709,100 +10842,6 @@
           "impact_score": 66,
           "source_url": "https://news.ycombinator.com/item?id=51040875",
           "published_at": "2026-12-24T18:16:17Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-25T06:46:50Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Rabbit upgrades its hardware with new agentic operating system",
-          "what_happened": "Rabbit released OS3 for the R1, bringing its agentic software to the dedicated AI gadget after launching it on desktop platforms.",
-          "why_it_matters": "Watch whether operating system overhauls can revive interest in dedicated consumer AI hardware.",
-          "source_name": "The Verge",
-          "lab_prompt": "write a set of instructions for an AI operating system to manage daily device tasks by",
-          "media": {
-            "page": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update",
-            "slides": [
-              {
-                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/25429570/Rabbit_R1_top.JPG?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 62,
-          "source_url": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update",
-          "published_at": "2026-12-24T18:00:00Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Things app integrates with ChatGPT and Claude",
-          "what_happened": "Users can now ask ChatGPT and Claude to create to-dos, organize projects, and manage schedules inside the Things task application.",
-          "why_it_matters": "Expect tighter integration between conversational assistants and local productivity software.",
-          "source_name": "TechCrunch",
-          "lab_prompt": "write a tool definition that lets an AI assistant add tasks and projects to a",
-          "media": {
-            "page": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
-            "slides": [
-              {
-                "url": "https://techcrunch.com/wp-content/uploads/2026/12/mcp-hero-io80.jpg?resize=1200,749"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 65,
-          "source_url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
-          "published_at": "2026-12-24T15:00:00Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Meta filing reveals employee concerns over publisher traffic",
-          "what_happened": "An unredacted copyright lawsuit filing quoted Meta employees discussing how AI answers might drive traffic away from publishers while benefiting from their content.",
-          "why_it_matters": "Watch how ongoing legal disclosures shape future training data sourcing practices.",
-          "source_name": "The Verge",
-          "lab_prompt": "summarize the ethical arguments surrounding AI models training on publisher content without sharing financial",
-          "media": {
-            "page": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes",
-            "slides": [
-              {
-                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/10/STK043_VRG_Illo_N_Barclay_4_Meta.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
-              }
-            ]
-          },
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 70,
-          "source_url": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes",
-          "published_at": "2026-12-24T13:08:03Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Researchers propose scalable framework for drug safety signals",
-          "what_happened": "A new research paper combined deterministic signal detection and agentic investigation to process millions of adverse event reports using a Parquet-DuckDB architecture.",
-          "why_it_matters": "See how automated agents can streamline large-scale pharmacovigilance data analysis.",
-          "source_name": "arXiv",
-          "lab_prompt": "analyze a batch of adverse drug reaction reports using statistical methods and an investigative",
-          "category": "AI Research",
-          "accent": "violet",
-          "impact_score": 68,
-          "source_url": "https://arxiv.org/abs/2612.41316v1",
-          "published_at": "2026-12-24T17:42:26Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Researchers train generalist robot agents across heterogeneous simulators",
-          "what_happened": "A new paper introduced RUA-R1, a generalist robot-use agent trained from Qwen3.8-27B via online reinforcement learning across thirteen thousand scenarios and seven simulators.",
-          "why_it_matters": "Training across multiple physics engines improves the generalizability of embodied AI models.",
-          "source_name": "arXiv",
-          "lab_prompt": "simulate a robot manipulation task across different physics engines to test whether the policy",
-          "category": "AI Research",
-          "accent": "violet",
-          "impact_score": 72,
-          "source_url": "https://arxiv.org/abs/2612.41437v1",
-          "published_at": "2026-12-24T18:58:11Z"
         }
       ]
     }
