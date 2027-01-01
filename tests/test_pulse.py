@@ -195,9 +195,9 @@ class PulseTests(unittest.TestCase):
 
     def test_hourly_refresh_keeps_eligible_articles_before_ranking(self):
         previous = pulse_curate.curate_pulse([
-            article("Speech transcription for offline devices", "audio", 150),
-            article("Image quality benchmark adds low light scenes", "images", 300),
-            article("Researchers measure agent planning costs", "agents", 400),
+            {**article("Speech transcription for offline devices", "audio", 150), "source_name": "Audio Weekly"},
+            {**article("Image quality benchmark adds low light scenes", "images", 300), "source_name": "Vision Desk"},
+            {**article("Researchers measure agent planning costs", "agents", 400), "source_name": "Agent Notes"},
             article("Last day's hardware report", "expired", 1440),
             {**article("A previously featured demo", "old-demo", 90), "source_name": "Show HN"},
         ], NOW - dt.timedelta(hours=1))
@@ -277,14 +277,20 @@ class PulseTests(unittest.TestCase):
                 self.assertLessEqual(sum(r["source_name"] == "Busy Wire" for r in rows), cap)
                 self.assertGreaterEqual(len({r["source_name"] for r in rows}), 3)
 
-    def test_publisher_cap_relaxes_only_when_pool_lacks_distinct_sources(self):
+    def test_publisher_cap_is_hard_even_when_pool_lacks_distinct_sources(self):
+        # Mirrors the Jan 1 live edition: one busy outlet plus one other publisher.
         titles = ["Delta releases a local speech model", "Orbit ships a coding agent for terminals",
-                  "Kestrel benchmark ranks reasoning models", "Nimbus cuts API prices for image generation",
-                  "Harbor opens weights for a translation model"]
+                  "Kestrel benchmark ranks reasoning models", "Nimbus cuts API prices for image generation"]
         items = [{**article(t, f"solo-{i}", 20 + i), "source_name": "Solo Wire"} for i, t in enumerate(titles)]
-        scan = pulse_curate.curate_pulse(items, NOW)
-        self.assertEqual(len(scan["stories"]), 5)
-        self.assertEqual(len(scan["buzz_stories"]), 5)
+        items.append({**article("Harbor opens weights for a translation model", "other", 40), "source_name": "Latent Notes"})
+        cap = pulse_curate.MAX_STORIES_PER_PUBLISHER
+        for ask in (None, lambda p: {"ranked_ids": list(range(5))} if '"ranked_ids"' in p else {"stories": []}):
+            scan = pulse_curate.curate_pulse(items, NOW, ask=ask)
+            for lane in ("stories", "buzz_stories"):
+                with self.subTest(lane=lane, editor=ask is not None):
+                    rows = scan[lane]
+                    self.assertEqual(sum(r["source_name"] == "Solo Wire" for r in rows), cap)
+                    self.assertEqual(len(rows), cap + 1)  # shorter edition instead of padding
 
     def test_refresh_ignores_empty_inputs_and_prefers_fresh_copy_for_the_same_link(self):
         earlier = article("A previous report on graph editors", "editor", 120)

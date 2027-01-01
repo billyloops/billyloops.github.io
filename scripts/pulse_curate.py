@@ -791,8 +791,8 @@ FALLBACK_WHY_BY_CATEGORY = {
 }
 GENERIC_FALLBACK_WHYS = frozenset(FALLBACK_WHY_BY_CATEGORY.values())
 MAX_REPEATED_FALLBACK_RATIO = 0.25
-# Source diversity: no single publisher may fill more than this many Pulse or Buzz slots,
-# unless the eligible pool has too few distinct publishers to fill the edition.
+# Source diversity (hard cap): no single publisher may fill more than this many Pulse or Buzz
+# slots. On thin days the edition is shorter instead of padded with one outlet.
 MAX_STORIES_PER_PUBLISHER = 2
 
 
@@ -1377,23 +1377,7 @@ def build_buzz_stories(
         picked.append(idx)
         if len(picked) == limit:
             break
-    # Refill passes: keep the publisher cap first; relax it only if the pool still can't fill
-    # the edition (Show HN / discussion caps always hold).
-    for enforce_publisher_cap in (True, False):
-        if len(picked) >= min(limit, len(available)):
-            break
-        for idx in ordered:
-            if idx in picked:
-                continue
-            if idx in show and len(show.intersection(picked)) >= max_show:
-                continue
-            if idx in discussions and len(discussions.intersection(picked)) >= max_disc:
-                continue
-            if enforce_publisher_cap and _publisher_count(pool, picked, idx) >= MAX_STORIES_PER_PUBLISHER:
-                continue
-            picked.append(idx)
-            if len(picked) == limit:
-                break
+    # Hard publisher cap: no refill pass may exceed it, so thin days yield a shorter Buzz list.
 
     prior_map = prior_by_key or {}
     buzz_list: list[dict] = []
@@ -1482,7 +1466,6 @@ def _pad_ranked(pool: list[dict], ranked: list[int], skip: set[int], limit: int 
     max_show = max(1, limit - len(available - show))
     max_disc = max(2, limit - len(available - discussions))
     out = []
-    publisher_cap = [MAX_STORIES_PER_PUBLISHER]
 
     def allowed(idx):
         return (
@@ -1490,7 +1473,7 @@ def _pad_ranked(pool: list[dict], ranked: list[int], skip: set[int], limit: int 
             and idx not in out
             and (idx not in show or len(show.intersection(out)) < max_show)
             and (idx not in discussions or len(discussions.intersection(out)) < max_disc)
-            and (publisher_cap[0] is None or _publisher_count(pool, out, idx) < publisher_cap[0])
+            and _publisher_count(pool, out, idx) < MAX_STORIES_PER_PUBLISHER
         )
 
     # Editorial (Gemini) ranking is honoured in order, but never lets one publisher exceed the cap.
@@ -1502,11 +1485,8 @@ def _pad_ranked(pool: list[dict], ranked: list[int], skip: set[int], limit: int 
     while len(out) < limit:
         remaining = [i for i in range(len(pool)) if allowed(i)]
         if not remaining:
-            if publisher_cap[0] is None:
-                break
-            # Too few distinct publishers to fill the scan: relax only the publisher cap.
-            publisher_cap[0] = None
-            continue
+            # Hard cap: on thin days publish a shorter edition rather than pad with one outlet.
+            break
 
         def pick_score(idx):
             score, recency = priority(pool[idx])

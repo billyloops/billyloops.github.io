@@ -334,13 +334,14 @@ class ProtectAndCollectFixturesTest(unittest.TestCase):
         ]
         keys = {pulse_curate.link_key(e["url"]) for e in entries}
         self.assertEqual(len(keys), 3, "Claude #fragment anchors must produce distinct link_keys")
-        self._assert_ordinary_and_fallback(
-            entries,
-            lambda scan, _: (
-                self.assertEqual(len(scan["stories"]), 3),
-                self.assertEqual(len({s["source_url"] for s in scan["stories"]}), 3),
-            ),
-        )
+        with patch.object(pulse_curate, "MAX_STORIES_PER_PUBLISHER", 3):  # isolate fragment identity from the diversity cap
+            self._assert_ordinary_and_fallback(
+                entries,
+                lambda scan, _: (
+                    self.assertEqual(len(scan["stories"]), 3),
+                    self.assertEqual(len({s["source_url"] for s in scan["stories"]}), 3),
+                ),
+            )
 
     def test_08_qwen_query_ids_stay_distinct(self):
         qwen_items = [
