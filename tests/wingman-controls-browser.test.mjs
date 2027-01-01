@@ -81,5 +81,6 @@ test('Mobile navigation stays on the Games hub and clear of Wingman launch and f
   await page.locator('#xrayBtn').tap();
   await page.locator('.wm-attr-row.strongest').waitFor({state:'visible'});
   assert.equal(await page.locator('#xrayBtn').getAttribute('aria-pressed'),'true');
+  assert.equal(await page.locator('#toast').evaluate(el=>getComputedStyle(el).clipPath),'inset(50%)');
   assert.deepEqual(errors,[]);
 });
