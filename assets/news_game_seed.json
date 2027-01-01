@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T14:41:34Z",
-  "edition_theme": "Today's scan covers new AI agent marketplaces, open pretraining courses, group chat integrations, and model releases.",
+  "updated_at": "2027-01-01T15:39:59Z",
+  "edition_theme": "today's updates cover new models, agent payment protocols, pretraining courses, free-tier fallbacks, and chat integrations",
   "daily_seeds": [
     {
       "rank": 1,
       "story_headline": "SpaceX announces Grok 5 with high benchmark scores",
       "story_category": "AI Models",
-      "why_it_matters": "Watch for independent evaluations to verify these reported benchmark claims against public models.",
-      "impact_score": 75,
+      "why_it_matters": "Watch whether independent evaluations confirm these reported internal benchmark gains.",
+      "impact_score": 85,
       "source_name": "Simon Willison",
       "source_url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
       "source_type": "reporting",
@@ -27,7 +27,7 @@
           {
             "label": "Test it hands-on with clear constraints and verify real outputs",
             "correct": true,
-            "feedback": "Spot on! Watch for independent evaluations to verify these reported benchmark claims against public models."
+            "feedback": "Spot on! Watch whether independent evaluations confirm these reported internal benchmark gains."
           },
           {
             "label": "Assume viral benchmarks guarantee zero failures in your workflow",
@@ -39,17 +39,17 @@
       "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to SpaceX announces Grok 5 with high benchmark scores.",
       "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
       "depth_notes": {
-        "curious": "SpaceX Super Intelligence announced Grok 5, reporting internal benchmark scores that exceed all public models and match Gemini 4 Neon. Why care: Watch for independent evaluations to verify these reported benchmark claims against public models. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+        "curious": "SpaceX Super Intelligence announced Grok 5, reporting internal benchmark scores exceeding public models and matching Gemini 4 Neon. Why care: Watch whether independent evaluations confirm these reported internal benchmark gains. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
         "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs.",
         "builder": "Primary source: Simon Willison (reporting; Gemini 4; License not specified in source). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Gemini 4 outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
       }
     },
     {
       "rank": 2,
-      "story_headline": "AgentHire launches marketplace for AI agent skills",
+      "story_headline": "AgentHire launches crypto payments for AI agent skills",
       "story_category": "AI Agents",
-      "why_it_matters": "Expect more agent-to-agent transactions using HTTP 402 endpoints for automated micro-payments.",
-      "impact_score": 70,
+      "why_it_matters": "Agents can now programmatically buy micro-tasks without pre-existing accounts or API keys.",
+      "impact_score": 80,
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51143365",
       "source_type": "discussion",
@@ -63,12 +63,12 @@
         "why_play": "Flip 5 prompt-surgery switches to see how autonomous agents avoid loops, hallucinations, and hidden injections."
       },
       "quick_check": {
-        "question": "Based on today's signal (Show HN), what is the smartest way to test \"AgentHire launches marketplace for AI agent skills\"?",
+        "question": "Based on today's signal (Show HN), what is the smartest way to test \"AgentHire launches crypto payments for AI agent skills\"?",
         "options": [
           {
             "label": "Test it hands-on with clear constraints and verify real outputs",
             "correct": true,
-            "feedback": "Spot on! Expect more agent-to-agent transactions using HTTP 402 endpoints for automated micro-payments."
+            "feedback": "Spot on! Agents can now programmatically buy micro-tasks without pre-existing accounts or API keys."
           },
           {
             "label": "Assume viral benchmarks guarantee zero failures in your workflow",
@@ -77,20 +77,20 @@
           }
         ]
       },
-      "starter_prompt": "Draft a 3-step checklist for a fictional Cedar Library book-return workflow inspired by AgentHire launches marketplace for AI agent skills, marking which step requires a human check before sending any message.",
+      "starter_prompt": "Draft a 3-step checklist for a fictional Cedar Library book-return workflow inspired by AgentHire launches crypto payments for AI agent skills, marking which step requires a human check before sending any message.",
       "answer_check": "Expected output: 3 numbered steps with an explicit human approval gate before external actions; fail if it skips the approval gate.",
       "depth_notes": {
-        "curious": "AgentHire launched an agent marketplace featuring 119 per-call skills that agents can purchase using USDC on Base. Why care: Expect more agent-to-agent transactions using HTTP 402 endpoints for automated micro-payments. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+        "curious": "AgentHire launched a marketplace where AI agents purchase per-call skills using USDC via HTTP 402 endpoints on Base. Why care: Agents can now programmatically buy micro-tasks without pre-existing accounts or API keys. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
         "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins on one-off 2-minute tasks where verifying an agent's multi-step trace takes longer than clicking manually. Limits: Pricing: $0.25. Failure case: multi-step tool runs can stall in retry loops or act on stale assumptions without hard stops.",
         "builder": "Primary source: Show HN (discussion; Unversioned update; License not specified in source). Key settings: enforce read-only dry-run mode, max step count, tool allowlists, and per-run spend caps. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
       }
     },
     {
       "rank": 3,
-      "story_headline": "Cogore releases open platform for LLM pretraining",
+      "story_headline": "Cogore releases open-source platform to learn pretraining",
       "story_category": "AI Research",
-      "why_it_matters": "Use this platform to study commercially relevant machine learning system design and pretraining.",
-      "impact_score": 65,
+      "why_it_matters": "Engineers gain a practical way to study pretraining architectures and ML systems design.",
+      "impact_score": 72,
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51147000",
       "source_type": "discussion",
@@ -104,12 +104,12 @@
         "why_play": "Fire 3D cosine-similarity retrieval lasers and see how chunk size and grounding stop hallucinations."
       },
       "quick_check": {
-        "question": "Based on today's signal (Show HN), what is the smartest way to test \"Cogore releases open platform for LLM pretraining\"?",
+        "question": "Based on today's signal (Show HN), what is the smartest way to test \"Cogore releases open-source platform to learn pretraining\"?",
         "options": [
           {
             "label": "Test it hands-on with clear constraints and verify real outputs",
             "correct": true,
-            "feedback": "Spot on! Use this platform to study commercially relevant machine learning system design and pretraining."
+            "feedback": "Spot on! Engineers gain a practical way to study pretraining architectures and ML systems design."
           },
           {
             "label": "Assume viral benchmarks guarantee zero failures in your workflow",
@@ -121,9 +121,9 @@
       "starter_prompt": "Summarize this fictional claim ('Test A scored 88% on 20 sample riddles') into 1 plain-English takeaway and 1 limitation explaining why 20 samples cannot predict everyday reliability.",
       "answer_check": "Expected output: 1 plain takeaway plus 1 clear sample-size caveat; fail if it exaggerates the score as guaranteed.",
       "depth_notes": {
-        "curious": "Cogore launched a free, open source platform featuring interactive exercises to learn LLM pretraining engineering. Why care: Use this platform to study commercially relevant machine learning system design and pretraining. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
-        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins in production until independent benchmarks confirm the gain outside the paper's narrow test set. Limits: Access: open source. Failure case: benchmark scores often drop once prompts shift away from the study's exact setup. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
-        "builder": "Primary source: Show HN (discussion; Unversioned update; open source). Key settings: match prompt format, temperature, and dataset split from the paper before comparing numbers. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
+        "curious": "Cogore launched a free, MIT-licensed platform designed to teach LLM pretraining engineering through interactive exercises. Why care: Engineers gain a practical way to study pretraining architectures and ML systems design. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins in production until independent benchmarks confirm the gain outside the paper's narrow test set. Limits: Access: open-source. Failure case: benchmark scores often drop once prompts shift away from the study's exact setup. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
+        "builder": "Primary source: Show HN (discussion; Unversioned update; open-source). Key settings: match prompt format, temperature, and dataset split from the paper before comparing numbers. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
       }
     }
   ],
