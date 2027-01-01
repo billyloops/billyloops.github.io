@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { games } from '../assets/engagement-schema.js';
 import { gamePaths } from '../assets/game-coverage.js';
 import { picks } from '../assets/picks.js';
+import { objectives } from '../games/objectives.js';
 import { SHOWCASE_ITEMS } from '../showcase/catalog.js';
 import { LAB_PATHS } from '../assets/routes.js';
 
@@ -58,6 +59,8 @@ test('The directory preserves its shelf and finds each game mode, lab and Showca
     studioStar: '/creator-studio/#challenges', studioReef: '/creator-studio/#challenges',
     studioPizza: '/creator-studio/pizza/?mode=creator&challenge=pizza',
   };
+  assert.deepEqual(new Set(objectives.keys()), new Set(Object.values(destinations)));
+  for (const [href, [goal]] of objectives) assert.ok(goal?.length, href);
   const queries = [
     ...Object.entries(games).map(([id, name]) => [name, destinations[id]]),
     ...SHOWCASE_ITEMS.map(item => [item.title, item.url]),
@@ -86,7 +89,14 @@ test('The directory preserves its shelf and finds each game mode, lab and Showca
   await page.fill('#df-query', 'dive for pearls');
   assert.match(await cards.first().innerText(), /dive for pearls.*Coral Quest/);
   await page.fill('#df-query', 'change rewards');
-  assert.deepEqual(await urls(), [destinations.loophole, destinations.alignment]);
+  const changingRewards = await urls();
+  assert.equal(changingRewards[0], destinations.loophole);
+  assert.ok(changingRewards.includes(destinations.alignment));
+  assert.ok(changingRewards.includes(destinations.bot));
+  await page.fill('#df-query', 'guided coin');
+  assert.deepEqual(await urls(), [destinations.bot]);
+  await page.fill('#df-query', 'coin free play');
+  assert.deepEqual(await urls(), [destinations.loophole]);
   // Allow conversational phrasing without dropping a meaningful qualifier.
   await page.fill('#df-query', 'school vote');
   assert.deepEqual(await urls(), [destinations.weekly]);
