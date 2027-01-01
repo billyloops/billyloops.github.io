@@ -1,12 +1,23 @@
 name: Billy Loops Daily AI Podcast (R2 + RSS)
 
 on:
-  schedule:
-    # Runs daily at 10:25 UTC (~5:25 AM EST / 6:25 AM EDT) right after the 10:00 UTC morning signal-loop refresh.
-    # Safely no-ops (exit 0) until Cloudflare R2 secrets are configured, so Git history never bloats with daily MP3s.
-    - cron: '25 10 * * *'
+  workflow_run:
+    # Chains directly after the hourly "Billy Loops Signal Agent" completes on main.
+    # Gated below to the 10:00–13:59 UTC morning window so 10:00 UTC publishes once
+    # and 11:00–13:00 UTC no-op cleanly (or auto-heal after a transient upstream error).
+    workflows: ["Billy Loops Signal Agent"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
     inputs:
+      edition_id:
+        description: 'Optional pinned UTC edition date (YYYY-MM-DD) for retries'
+        required: false
+        default: ''
+      backfill_date:
+        description: 'Optional historical UTC date (YYYY-MM-DD) for deliberate backfills'
+        required: false
+        default: ''
       kaia_voice:
         description: 'Gemini TTS voice for Kaia (default: Leda — Youthful)'
         required: false
@@ -55,20 +66,71 @@ concurrency:
 
 jobs:
   publish-daily-podcast:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'workflow_run' &&
+      github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
+      - name: Gate automated runs to morning UTC window (10:00–13:59 UTC) and pin edition_id
+        id: gate
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_EDITION: ${{ github.event.inputs.edition_id || '' }}
+          INPUT_BACKFILL: ${{ github.event.inputs.backfill_date || '' }}
+          RUN_STARTED_AT: ${{ github.event.workflow_run.run_started_at || '' }}
+        run: |
+          python3 - <<'PY'
+          import datetime as dt
+          import os
+          import re
+          from pathlib import Path
+
+          ev = os.environ["EVENT_NAME"].strip()
+          inp_ed = os.environ["INPUT_EDITION"].strip()
+          inp_bf = os.environ["INPUT_BACKFILL"].strip()
+          started = os.environ["RUN_STARTED_AT"].strip()
+
+          for label, val in (("edition_id", inp_ed), ("backfill_date", inp_bf)):
+              if val:
+                  if not re.match(r"^\d{4}-\d{2}-\d{2}$", val):
+                      raise SystemExit(f"Invalid {label}: {val!r}; expected YYYY-MM-DD")
+                  dt.date.fromisoformat(val)
+
+          if started:
+              ref = dt.datetime.fromisoformat(started.replace("Z", "+00:00")).astimezone(dt.timezone.utc)
+          else:
+              ref = dt.datetime.now(dt.timezone.utc)
+
+          should_run = (ev == "workflow_dispatch") or (10 <= ref.hour <= 13)
+          edition_id = inp_bf or inp_ed or ref.date().isoformat()
+          with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as fh:
+              fh.write(f"should_run={'true' if should_run else 'false'}\n")
+              fh.write(f"edition_id={edition_id}\n")
+              fh.write(f"backfill_date={inp_bf}\n")
+          print(f"[gate] event={ev} ref_utc={ref.isoformat()} should_run={should_run} edition_id={edition_id} backfill_date={inp_bf or '(none)'}")
+          PY
+
+      - name: Skip outside morning UTC window
+        if: steps.gate.outputs.should_run != 'true'
+        run: |
+          echo "[skip] Hourly Billy Loops Signal Agent completed outside 10:00-13:59 UTC podcast window."
+
       - name: Checkout repository
+        if: steps.gate.outputs.should_run == 'true'
         uses: actions/checkout@v4
         with:
           ref: main
 
       - name: Set up Python 3.12
+        if: steps.gate.outputs.should_run == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
       - name: Ensure ffmpeg is available for studio mastering
+        if: steps.gate.outputs.should_run == 'true'
         run: |
           if ! command -v ffmpeg >/dev/null 2>&1; then
             sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
@@ -76,9 +138,11 @@ jobs:
           ffmpeg -version | head -n 1
 
       - name: Verify podcast and R2 unit tests
+        if: steps.gate.outputs.should_run == 'true'
         run: python -B -m unittest tests/test_daily_podcast.py tests/test_podcast_video.py
 
       - name: Generate Billy & Kaia daily podcast, upload MP3 to Cloudflare R2 & update podcast.xml
+        if: steps.gate.outputs.should_run == 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
@@ -91,9 +155,14 @@ jobs:
           ALLOW_LOCAL: ${{ github.event.inputs.allow_local_fallback || 'false' }}
           RENDER_SAMPLES: ${{ github.event.inputs.render_samples || 'false' }}
           EVENT_NAME: ${{ github.event_name }}
+          EDITION_ID: ${{ steps.gate.outputs.edition_id }}
+          BACKFILL_DATE: ${{ steps.gate.outputs.backfill_date }}
         run: |
-          args=("--render-audio" "--upload-r2" "--write-rss" "--kaia-voice" "$KAIA_VOICE")
-          if [ "$EVENT_NAME" = "schedule" ] || [ "$ALLOW_LOCAL" != "true" ]; then
+          args=("--render-audio" "--upload-r2" "--write-rss" "--kaia-voice" "$KAIA_VOICE" "--edition-id" "$EDITION_ID")
+          if [ -n "$BACKFILL_DATE" ]; then
+            args+=("--backfill-date" "$BACKFILL_DATE")
+          fi
+          if [ "$EVENT_NAME" = "workflow_run" ] || [ "$ALLOW_LOCAL" != "true" ]; then
             args+=("--require-r2")
           fi
           if [ "$FORCE_REGEN" = "true" ]; then
@@ -105,7 +174,7 @@ jobs:
           python -B scripts/daily_podcast.py "${args[@]}"
 
       - name: Render Hybrid Studio Video (16:9 + 9:16 Shorts with Fresh Daily Slides) & Upload to R2
-        if: ${{ github.event_name == 'schedule' || inputs.render_video }}
+        if: ${{ steps.gate.outputs.should_run == 'true' && (github.event_name == 'workflow_run' || inputs.render_video) }}
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
@@ -113,6 +182,8 @@ jobs:
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           R2_BUCKET_NAME: ${{ vars.R2_BUCKET_NAME || secrets.R2_BUCKET_NAME }}
           R2_PUBLIC_BASE_URL: ${{ vars.R2_PUBLIC_BASE_URL || secrets.R2_PUBLIC_BASE_URL }}
+          EDITION_ID: ${{ steps.gate.outputs.edition_id }}
+          BACKFILL_DATE: ${{ steps.gate.outputs.backfill_date }}
         run: |
           if [ -z "$R2_ACCOUNT_ID" ] || [ -z "$R2_PUBLIC_BASE_URL" ]; then
             echo "[info] R2 not configured; skipping hybrid video render."
@@ -122,15 +193,20 @@ jobs:
           vid_args=(
             --out-mp4 /tmp/podcast-video/episode-wide.mp4
             --out-shorts /tmp/podcast-video/episode-shorts.mp4
+            --edition-id "$EDITION_ID"
             --fresh-slides
             --upload-r2
           )
+          if [ -n "$BACKFILL_DATE" ]; then
+            vid_args+=(--backfill-date "$BACKFILL_DATE")
+          fi
           if [ "${{ github.event.inputs.force || 'false' }}" = "true" ] || [ "${{ github.event.inputs.force_video || 'false' }}" = "true" ]; then
             vid_args+=(--force)
           fi
           python -B scripts/podcast_video.py "${vid_args[@]}"
 
       - name: Commit updated podcast catalog and RSS feed
+        if: steps.gate.outputs.should_run == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           ALLOW_LOCAL: ${{ github.event.inputs.allow_local_fallback || 'false' }}
