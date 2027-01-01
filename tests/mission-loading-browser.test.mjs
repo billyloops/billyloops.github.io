@@ -18,7 +18,7 @@ const collector = 'https://billyloops-counts.billy-loops.workers.dev/event';
 
 // Exercise the real consent and game-day adapters. Serve only the checkout and
 // intercept the attempted requests in a fresh, offline context for each game.
-async function fixture(t, {day='2026-12-29',width=1200}={}) {
+async function fixture(t, {day='2026-12-29',width=1200,sharing=true}={}) {
   browser ??= await chromium.launch({channel:process.env.LAYOUT_CHANNEL || undefined});
   const page = await browser.newPage({viewport:{width,height:850},reducedMotion:'reduce',
     offline:true,serviceWorkers:'block',timezoneId:'UTC'});
@@ -27,8 +27,8 @@ async function fixture(t, {day='2026-12-29',width=1200}={}) {
   page.on('pageerror', e=>errors.push(e.message));
   t.after(async()=>{ await page.context().close(); assert.deepEqual(errors,[]); });
   await page.clock.setFixedTime(new Date(day+'T12:00:00Z'));
-  await page.addInitScript(collector=>{
-    localStorage.setItem('billyloops.activity.preference.v1',collector);
+  await page.addInitScript(({collector,sharing})=>{
+    if (sharing) localStorage.setItem('billyloops.activity.preference.v1',collector);
     window.events = [];
     const request = window.fetch;
     window.fetch = (url,options)=>{
@@ -36,7 +36,7 @@ async function fixture(t, {day='2026-12-29',width=1200}={}) {
       window.events.push(options.body.replace(/^(compact|wide)\//,''));
       return Promise.resolve(new Response(null,{status:204}));
     };
-  },collector);
+  },{collector,sharing});
   await page.route('**/*', route=>{
     const req=route.request(), url=new URL(req.url());
     const file=resolve(root,'.'+url.pathname,url.pathname.endsWith('/')?'index.html':'');
@@ -214,6 +214,31 @@ test('A photo stays uncounted while a second modal still covers it',options,asyn
   await page.keyboard.press('Escape');
   await until(page,'daily/photo/view');
   await page.click('#pickPhotoA');
+  await until(page,'games/photo/seenfinish');
+  assert.deepEqual((await sent(page)).filter(code=>code.startsWith('games/photo/')),
+    ['games/photo/view','games/photo/seenstart','games/photo/seenfinish']);
+});
+
+test('Opt-in alone is silent. Dismissing settings can reveal a daily choice without earning a play',options,async t=>{
+  const page=await fixture(t,{day:'2027-01-01',width:390,sharing:false});
+  await page.goto(origin+'/');
+  const photo=page.locator('#pickPhotoA:enabled');
+  await photo.waitFor();
+  await page.keyboard.press('Control+k');
+  await page.fill('#cmdSearch','stats');
+  await page.keyboard.press('Enter');
+  await page.locator('#playStats [data-out]').check();
+  await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
+  assert.ok(await page.locator('#playStats').isVisible());
+  assert.deepEqual(await sent(page),[]);
+  await page.keyboard.press('Escape');
+  await until(page,'games/photo/view');
+  assert.ok(await photo.evaluate(el=>{
+    const r=el.getBoundingClientRect();
+    return el.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));
+  }));
+  assert.deepEqual(await sent(page),['visit/first','games/photo/view']);
+  await photo.click();
   await until(page,'games/photo/seenfinish');
   assert.deepEqual((await sent(page)).filter(code=>code.startsWith('games/photo/')),
     ['games/photo/view','games/photo/seenstart','games/photo/seenfinish']);
