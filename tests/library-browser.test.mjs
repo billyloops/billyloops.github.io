@@ -70,6 +70,10 @@ test('The directory preserves its shelf and finds each game mode, lab and Showca
     ['count the letters', '/token-lab/'], ['character count', '/token-lab/'],
     ['an adversarial attack', destinations.pixel], ['guess my doodle', destinations.sketch],
     ['the guided race', destinations.guide], ['predict a coin payout', destinations.bot],
+    ['rescue rafts', destinations.echoTide], ['beat the AI', destinations.duel],
+    ['remove noise', destinations.sculptor], ['vote for AI', destinations.arena],
+    ['how do I draw', destinations.sketch], ['race free play', destinations.racing],
+    ['collect stars', destinations.studioStar], ['dive for pearls', destinations.studioReef],
   ];
   for (const [query, target] of queries) {
     await page.fill('#df-query', query);
@@ -77,6 +81,12 @@ test('The directory preserves its shelf and finds each game mode, lab and Showca
     assert.equal(hits[0], target, query);
     assert.equal(hits.length, new Set(hits).size, query);
   }
+  // Show the task that explains a match, and keep a precise link ahead
+  // of other cards that also teach the requested skill.
+  await page.fill('#df-query', 'dive for pearls');
+  assert.match(await cards.first().innerText(), /dive for pearls.*Coral Quest/);
+  await page.fill('#df-query', 'change rewards');
+  assert.deepEqual(await urls(), [destinations.loophole, destinations.alignment]);
   // Allow conversational phrasing without dropping a meaningful qualifier.
   await page.fill('#df-query', 'school vote');
   assert.deepEqual(await urls(), [destinations.weekly]);

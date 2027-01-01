@@ -89,15 +89,62 @@ const searchDetails = new Map([
   ['/creator-studio/#challenges', 'Choose Star Collector or Coral Quest to build and test your own game.'],
   ['/weekly/', 'Solve two fictional cases. The printable teacher key suggests a private class vote.'],
 ]);
+// Players often remember the goal before the name. These are visible
+// descriptions for action matches, not a second set of cards on the shelf.
+const objectives = new Map([
+  [MISSION_PATHS.mountain, 'Take a step downhill and help the probe find the valley in the fog.'],
+  [MISSION_PATHS.hand, 'Test the sorting robot. Teach it to recycle the broken loop with a counterexample.'],
+  [MISSION_PATHS.sketch, 'Draw a picture and watch the AI guess your doodle as you add strokes.'],
+  [MISSION_PATHS.walk, 'Train Billy to balance on two legs. Compare his walking after each generation.'],
+  [MISSION_PATHS.playground, 'Pick training examples and test whether the classifier sorts all six correctly.'],
+  [MISSION_PATHS.duel, 'Move left or right for nine rounds. Can you beat the AI trying to predict your next move?'],
+  [MISSION_PATHS.sculptor, 'Remove the noise in steps to reveal a hidden picture. Compare two stages of the same image.'],
+  [MISSION_PATHS.pixel, 'Flip pixels to change the digit a model sees in a handwritten number.'],
+  [MISSION_PATHS.compass, 'Solve a city puzzle with word vectors. Subtract a country and add another to find the capital.'],
+  [MISSION_PATHS.forger, 'Train a stamp forger to match the collection while the detective tries to spot a forgery.'],
+  [MISSION_PATHS.loophole, 'Predict why the robot collects the same coin over and over. Fix the reward and reach the flag.'],
+  [MISSION_PATHS.racing, 'Predict if a race car will crash on a new course before the next generation trains.'],
+  ['/#mission=loophole', 'Train the bot, set a coin payout and see how changing its reward changes its route to the flag.'],
+  ['/#mission=racing', 'Race a neural driver on a different track in free play. Scrub through the replay to see where it goes wrong.'],
+  ['/games/latent-odyssey/', 'Make a new world by moving sliders. Match the target landscape and lock it in.'],
+  ['/games/alignment-protocol/', 'Change the rewards and block shortcuts so Kip reaches the portal without cheating.'],
+  ['/games/echo-tide/', 'Ping the sonar and guide a drone swarm to rescue survivors on three rafts.'],
+  ['/games/wingman/', 'Fly through canyon gates to teach your AI pilot. Watch it fly solo, then race against it.'],
+  ['/games/fix-the-prompt/', 'Fix a prompt to change a room photo without moving the windows or furniture.'],
+  ['/prompt-xray/', 'Improve your prompt by checking which instructions get lost. Find the passage that answers a question.'],
+  ['/agent-lab/', 'Follow a decision trace and patch the rules for three agents without breaking their tasks.'],
+  ['/arena/', 'Vote for the better of two AI answers before seeing which model wrote each one.'],
+  ['/red-team/', 'Run a safety test and choose defenses that still let the assistant answer ordinary questions.'],
+  ['/ai-news-lab/challenge/', 'Set a twenty-dollar shopping budget. Feed four friends and keep at least $5.'],
+  ['/ai-news-lab/detective/', 'Compare two video clips and check the voice, captions and original source for signs of a deepfake.'],
+  ['/ai-news-lab/agent/', 'Stop a travel agent from booking extras. Set a spending cap and require approval before paying.'],
+  ['/play-the-news/', 'Read a news story and answer two questions about the evidence. Pause the timer to check your sources.'],
+  ['/real-or-ai/', 'Compare two photos and choose which picture an AI made. Check the source after you pick.'],
+  ['/hallucination-hunter/', 'Spot the invented fact in a set of claims and check the explanation.'],
+  ['/spot-the-scam/', 'Test your eye for phishing. Find three red flags in a suspicious delivery text.'],
+  ['/weekly/', 'Take the weekly quiz and check the evidence behind two cases. Print the student sheet for your class.'],
+  ['/#trust-trail', 'Decide which claims to trust on a three-stop fact checking challenge.'],
+  ['/#bounce', 'Listen for a hidden tennis ball and count how often it bounces. Compare sound on and off.'],
+  ['/creator-studio/run/?guide', 'Jump across roofs in a 3D delivery race against the clock.'],
+  ['/creator-studio/pizza/?mode=creator&challenge=pizza', 'Build a 2D rooftop delivery course with drones and turbo, then test your jumps.'],
+  ['/creator-studio/#challenges', 'Collect stars with a magnet in Star Collector or dive for pearls and surface at the buoy in Coral Quest.'],
+]);
+const linkingWords = new Set(['a','an','the','my','your','i','what','how','do','can','to','for','in','on','with','game','games']);
+
 const index = Array.from(searchItems, ([href, [name, type, desc, art, tags]]) => {
   const label = modes.has(href) ? name + ' · ' + modes.get(href) : name;
   const detail = searchDetails.get(href) || desc;
   const title = normalize(label);
   const keywords = normalize([label, detail, desc, tags, types[type], aliases.get(href)].join(' '));
-  return { item: [href, [label, type, detail, art]], title, keywords, text: keywords + ' ' + normalize(href) };
+  const objective = objectives.get(href);
+  const task = objective && {
+    item: [href, [label, type, objective, art]],
+    words: normalize(label + ' ' + objective).split(' '),
+  };
+  return { item: [href, [label, type, detail, art]], title, keywords, text: keywords + ' ' + normalize(href), task };
 });
 
-function search(query) {
+function ranked(query) {
   const terms = query.split(' ');
   const matches = [];
   for (const { item, title, keywords, text } of index) {
@@ -112,10 +159,24 @@ function search(query) {
   // Keep every other word, including the requested mode or subject.
   if (!matches.length && terms.length > 1) {
     const core = terms.filter(term => !['a', 'an', 'the', 'my', 'your'].includes(term));
-    if (core.length && core.length < terms.length) return search(core.join(' '));
+    if (core.length && core.length < terms.length) return ranked(core.join(' '));
   }
   matches.sort((a, b) => b.exact - a.exact || b.named - a.named || b.phrase - a.phrase || b.related - a.related);
   return matches.map(match => match.item);
+}
+
+function search(query) {
+  const hits = ranked(query);
+  // Keep name and keyword results ahead of goals. Match the remaining
+  // words as prefixes, so 'draw' finds 'drawing' but 'art' misses 'start'.
+  const terms = query.split(' ').filter(term => !linkingWords.has(term));
+  if (!terms.length) return hits;
+  const seen = new Set(hits.map(([href]) => href));
+  for (const {task} of index) {
+    if (!task || seen.has(task.item[0])) continue;
+    if (terms.every(term => task.words.some(word => word.startsWith(term)))) hits.push(task.item);
+  }
+  return hits;
 }
 
 const results = document.querySelector('#df-results');
