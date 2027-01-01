@@ -183,7 +183,7 @@ function ensurePalette() {
   if (palette) return Promise.resolve(palette);
   if (!palettePromise) {
     palettePromise = Promise.all([
-      ensureStyles(['assets/cmd-palette.css?v=search1', '/teachers/family-faces.css?v=1', 'assets/panel-finish.css']),
+      ensureStyles(['assets/cmd-palette.css?v=search2', '/teachers/family-faces.css?v=1', 'assets/panel-finish.css']),
       import('./cmd-palette.js?v=newslab3'),
     ])
       .then(([, { initPalette }]) => {

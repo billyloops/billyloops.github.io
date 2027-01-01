@@ -65,6 +65,21 @@ test('Phone search is reachable, local, typo tolerant and links directly to a ch
     return box.getBoundingClientRect().bottom<=innerHeight && list.clientHeight>=52 &&
       box.scrollWidth===box.clientWidth && list.scrollWidth===list.clientWidth;
   }));
+  // A layout change can arrive before visualViewport.resize. Keep results
+  // on screen with both a stale larger measurement and a smaller keyboard.
+  const heights=await page.locator('#cmdPalette').evaluate(box=>{
+    const before=box.style.getPropertyValue('--search-height');
+    const samples=[720,320].map(value=>{
+      box.style.setProperty('--search-height',value+'px');
+      const list=box.querySelector('#cmdList');
+      return {limit:Math.min(value,innerHeight),bottom:box.getBoundingClientRect().bottom,results:list.clientHeight};
+    });
+    box.style.setProperty('--search-height',before);
+    return samples;
+  });
+  for(const {bottom,limit,results} of heights) {
+    assert.ok(bottom<=limit && results>=52, JSON.stringify({bottom,limit,results}));
+  }
   assert.equal(await first.getAttribute('href'),'/passport/#creative-ai-explorer');
   await first.tap();
   await page.waitForURL(origin+'/passport/#creative-ai-explorer');
