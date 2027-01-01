@@ -1,4 +1,5 @@
 import {drawCover,coverKind} from './pulse-art.js?v=1';
+import {DEPTH_LABELS, getActiveDepth, normalizeUpdateState, sourceTypeLabel} from './depth-dial.js';
 
 const timestamp = new Intl.DateTimeFormat('en-US', {
   month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit',
@@ -14,14 +15,29 @@ function node(name, text, className) {
   return el;
 }
 
+const TRACKING_PARAM_RE = /^(?:utm_.*|mc_.*|fbclid|gclid|dclid|msclkid|twclid|igshid|yclid|ref|ref_src|ref_url|referrer|s|t|_hsenc|_hsmi|mkt_tok|spm)$/i;
+const IGNORED_HASH_RE = /^(?::~:.*|utm_.*|mc_.*|fbclid=.*|gclid=.*|top|main|main-content|content|comments|respond|footer|header|nav|part|featured|pulse|signal)$/i;
+
 export function sourceKey(value) {
   const url = new URL(value);
+  let rawHash = '';
+  if (url.hash) {
+    const stripped = url.hash.replace(/^#/, '');
+    try {
+      rawHash = decodeURIComponent(stripped).trim();
+    } catch {
+      rawHash = stripped.trim();
+    }
+  }
   url.hash = '';
   for (const key of [...url.searchParams.keys()]) {
-    if (/^(utm_.*|fbclid|gclid)$/i.test(key)) url.searchParams.delete(key);
+    if (TRACKING_PARAM_RE.test(key)) url.searchParams.delete(key);
   }
   url.searchParams.sort();
-  return url.hostname.replace(/^www\./, '') + url.pathname.replace(/\/$/, '') + url.search;
+  const host = url.hostname.replace(/^www\./i, '').toLowerCase();
+  const path = url.pathname.replace(/\/$/, '');
+  const keepHash = rawHash && !IGNORED_HASH_RE.test(rawHash) ? `#${rawHash.toLowerCase()}` : '';
+  return host + path + url.search + keepHash;
 }
 
 const normalize = value => value.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase();
@@ -110,15 +126,31 @@ export function initPulseArchive(section, {categories, readStories, experimentFo
     title.append(category, heading, node('span', story.source_name, 'edition-source'), stamp);
     entry.append(title);
     const body = node('div', undefined, 'edition-detail');
-    const date = node('p', 'Published ' + dateLabel(story.published) + ' · Rank #' + story.rank, 'edition-published');
+    const srcLabel = sourceTypeLabel(story);
+    const updateState = normalizeUpdateState(story);
+    const activeDepth = getActiveDepth();
+    const depthLabel = DEPTH_LABELS[activeDepth] || 'Everyday';
+    const depthCopy = story.depth_notes?.[activeDepth] || story.why_it_matters;
+    const date = node(
+      'p',
+      `Published ${dateLabel(story.published)} · Rank #${story.rank} · ${srcLabel} · ${updateState}`,
+      'edition-published'
+    );
     const why = node('p');
-    why.append(node('strong', 'Why it matters '), story.why_it_matters);
+    why.append(node('strong', `${depthLabel} lens `), depthCopy);
     const links = node('div', undefined, 'edition-links');
-    const source = node('a', 'Read source');
+    const source = node('a', `Read ${srcLabel.toLowerCase()}`);
     source.href = story.source_url;
     source.target = '_blank';
     source.rel = 'noopener noreferrer';
     body.append(date, node('p', story.what_happened), why);
+    if (story.previous_revision?.source_url) {
+      const prev = node('a', 'Previous revision');
+      prev.href = story.previous_revision.source_url;
+      prev.target = '_blank';
+      prev.rel = 'noopener noreferrer';
+      links.append(prev);
+    }
     if (options.question) {
       const cue = node('p', undefined, 'edition-cue');
       cue.append(node('strong', options.mode ? 'Try this ' : 'As you read '), options.question);
@@ -216,6 +248,7 @@ export function initPulseArchive(section, {categories, readStories, experimentFo
 
   search.addEventListener('input', render);
   for (const control of [topic, edition]) control.addEventListener('change', render);
+  globalThis.window?.addEventListener?.('billyloops:depthchange', render);
   reset.addEventListener('click', () => {
     search.value = topic.value = edition.value = '';
     render();

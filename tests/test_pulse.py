@@ -141,7 +141,8 @@ class PulseTests(unittest.TestCase):
         self.assertIn(pulse_sources.FAST_HF_SPACES, fast_only)
         self.assertIn(pulse_sources.FAST_HN_SHOW_AI, fast_only)
         self.assertIn(pulse_sources.FAST_RSS_FEEDS["Lobsters AI"], fast_only)
-        self.assertIn(pulse_sources.FAST_RSS_FEEDS["r/LocalLLaMA"], fast_only)
+        self.assertNotIn("r/LocalLLaMA", pulse_sources.FAST_RSS_FEEDS)
+        self.assertEqual(pulse_sources.NEWS_FEEDS["Epoch AI"], "https://epoch.ai/atom.xml")
         for gh_url in pulse_sources.FAST_GITHUB_ATOM_FEEDS.values():
             self.assertIn(gh_url, fast_only)
         self.assertNotIn(pulse_sources.NEWS_FEEDS["OpenAI"], fast_only)

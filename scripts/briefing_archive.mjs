@@ -42,8 +42,27 @@ function snapshot(feed, today) {
   // Explicitly select fields. Written rounds may also carry generator metadata.
   game.rounds = game.rounds.map(({ label, evidence, question, why, correct, choices }) =>
     ({ label, evidence, question, why, correct, choices }));
-  return { game, why: story.why_care, activity: activity.how_to, prompt: activity.starter_prompt,
-    tip: safety.quick_fix, coverage: external(story.coverage_url) };
+  const entry = {
+    game,
+    why: story.why_care,
+    activity: activity.how_to,
+    prompt: activity.starter_prompt,
+    tip: safety.quick_fix,
+    coverage: external(story.coverage_url),
+  };
+  if (typeof activity?.answer_check === 'string' && activity.answer_check.trim() && activity.answer_check.length <= 320) {
+    entry.answer_check = activity.answer_check.trim();
+  }
+  if (['official', 'reporting', 'discussion', 'test'].includes(story?.source_type)) {
+    entry.source_type = story.source_type;
+  }
+  if (['New', 'Updated', 'Still developing'].includes(story?.update_state)) {
+    entry.update_state = story.update_state;
+  }
+  if (feed?.depth_layers && typeof feed.depth_layers === 'object') {
+    entry.depth_layers = feed.depth_layers;
+  }
+  return entry;
 }
 
 function page(path, title, description, entity, content) {
@@ -107,10 +126,23 @@ function source(url, label) {
   return `<a rel="noopener noreferrer" href="${escape(url)}">${label} · ${escape(host)}</a>`;
 }
 
-function article({ game, why, activity, prompt, tip, coverage }, others) {
+function sourceTypeLabel(url, sourceType) {
+  const map = {
+    official: 'Official source',
+    reporting: 'Reporting',
+    discussion: 'Source discussion',
+    test: 'Independent test',
+  };
+  if (sourceType && map[sourceType]) return map[sourceType];
+  const host = new URL(url).hostname.replace(/^www\./, '');
+  if (['news.ycombinator.com', 'lobste.rs', 'reddit.com', 'community.openai.com'].includes(host)) return 'Source discussion';
+  return 'Source';
+}
+
+function article({ game, why, activity, prompt, tip, coverage, answer_check: answerCheck, source_type: sourceType }, others) {
   const { date, summary, limits, bus } = game;
   const title = headline(game);
-  const discussion = new URL(game.source).hostname === 'news.ycombinator.com';
+  const srcLabel = sourceTypeLabel(game.source, sourceType);
   const related = others.slice(0, 2).map(({ game }) => `<p>${link(game)}</p>`).join('\n      ');
   return page(hub + date + '/', title + ' | Billy Loops', summary, {
     '@type': 'Article', headline: title, datePublished: date, isAccessibleForFree: true,
@@ -121,7 +153,7 @@ function article({ game, why, activity, prompt, tip, coverage }, others) {
       ${time(date)}
       <h1>${escape(title)}</h1>
       <p class="lead">${escape(summary)}</p>
-      <p class="sources">${source(game.source, discussion ? 'Source discussion' : 'Source')}${coverage ? ' · ' + source(coverage, 'Coverage') : ''}</p>
+      <p class="sources">${source(game.source, srcLabel)}${coverage ? ' · ' + source(coverage, 'Coverage') : ''}</p>
       <h2>Why it matters</h2>
       <p>${escape(why)}</p>${limits ? `
       <p>${escape(limits)}</p>` : ''}
@@ -132,7 +164,8 @@ function article({ game, why, activity, prompt, tip, coverage }, others) {
       </section>
       <h2>Try it yourself</h2>
       <p>${escape(activity)}</p>
-      <blockquote>${escape(prompt)}</blockquote>
+      <blockquote>${escape(prompt)}</blockquote>${answerCheck ? `
+      <p><strong>What to check:</strong> ${escape(answerCheck)}</p>` : ''}
       <h2>Safety tip</h2>
       <p>${escape(tip)}</p>
     </article>

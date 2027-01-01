@@ -7,7 +7,12 @@ import { SKILL_PAIRS, photoPracticeHref, claimPracticeHref } from './skill-pairs
 import { mountGuidedTracks } from './learning-tracks.js?v=1';
 import { publicSource } from './signal-archive.js';
 import { copyWithFeedback, matchStoryLab, wireDepthTabs } from './three-depth.js?v=budget1';
-import { getActiveDepth, getActiveNewsMode, initDepthAndNewsControls } from './depth-dial.js';
+import {
+  getActiveDepth,
+  getActiveNewsMode,
+  initDepthAndNewsControls,
+  sourceTypeLabel,
+} from './depth-dial.js';
 import { diffBriefingVisit, resetVisitScope } from './visit-diff.js?v=1';
 
 const by = id => document.getElementById(id);
@@ -179,7 +184,12 @@ async function briefing() {
   const tryCard = data.news_cards.try_today;
   if (by('tryTodayBox') && tryCard?.starter_prompt) {
     if (by('tryTitle') && tryCard.title) by('tryTitle').textContent = tryCard.title;
-    if (by('tryHowTo')) by('tryHowTo').textContent = tryCard.how_to || '';
+    if (by('tryHowTo')) {
+      const checkText = typeof tryCard.answer_check === 'string' && tryCard.answer_check.trim()
+        ? ` What to check: ${tryCard.answer_check.trim()}`
+        : '';
+      by('tryHowTo').textContent = (tryCard.how_to || '') + checkText;
+    }
     if (by('tryPrompt')) by('tryPrompt').textContent = tryCard.starter_prompt;
     by('tryTodayBox').hidden = false;
     by('copyBriefingPrompt')?.addEventListener('click', () => {
@@ -194,8 +204,10 @@ async function briefing() {
 
   const safeSrc = publicSource(story.source_url);
   if (safeSrc) {
-    by('source').href = safeSrc;
-    by('source').hidden = false;
+    const srcEl = by('source');
+    srcEl.href = safeSrc;
+    srcEl.textContent = `Read ${sourceTypeLabel(story).toLowerCase()} ↗`;
+    srcEl.hidden = false;
   }
   const safeCov = publicSource(story.coverage_url);
   if (safeCov) {
@@ -227,7 +239,7 @@ async function briefing() {
       wrap.classList.toggle('is-split', mode === 'split');
       if (by('briefingBuzzPane')) by('briefingBuzzPane').hidden = !(mode === 'split' || mode === 'buzz');
       if (by('briefingReceiptPane')) by('briefingReceiptPane').hidden = !(mode === 'split' || mode === 'nohype');
-      if (by('briefingBuzzLabel')) by('briefingBuzzLabel').textContent = String(hvr.buzz_label || 'Frontier Buzz');
+      if (by('briefingBuzzLabel')) by('briefingBuzzLabel').textContent = String(hvr.buzz_label || "Today's big question");
       if (by('briefingBuzzText')) by('briefingBuzzText').textContent = String(hvr.the_buzz || '');
       if (by('briefingReceiptBadge')) by('briefingReceiptBadge').textContent = String(hvr.evidence_badge || 'Verified');
       if (by('briefingReceiptText')) by('briefingReceiptText').textContent = String(hvr.the_receipt || '');

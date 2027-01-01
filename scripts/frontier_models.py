@@ -33,7 +33,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from scripts import pulse_sources, signal_loop
+from scripts import pulse_curate, pulse_sources, signal_loop
 
 FRONTIER_PATH = ROOT / "assets" / "frontier_models.json"
 FRONTIER_AUDIO_PATH = ROOT / "assets" / "frontier_models.mp3"
@@ -483,33 +483,47 @@ def _clip_complete(text: str, limit: int) -> str:
 
 
 def enrich_frontier_entry(entry: dict) -> dict:
-    """Attach additive zero-hype receipt and 3-tier audience depth copy to a frontier model card."""
+    """Attach additive zero-hype receipt and shared 3-tier audience depth copy to a frontier model card."""
     out = dict(entry)
     flagship = _clean(out.get("flagship") or out.get("family") or "Model", 60)
     summary = _clean(out.get("summary") or "", 240)
     why = _clean(out.get("why_it_matters") or "", 180)
     tier = out.get("tier") or "closed"
+    source_name = _clean(out.get("source_label") or out.get("lab") or "Official lab", 60)
+    source_url = str(out.get("source_url") or "")
     tier_note = (
         "Open-weight release: verify VRAM budget, quantization quality, and license terms before production self-hosting."
         if tier == "open"
         else "Hosted frontier tier: benchmark latency, rate limits, and token cost on your own prompts before migrating."
     )
+    facts = pulse_curate.extract_story_facts(
+        {
+            "headline": out.get("headline") or flagship,
+            "what_happened": summary or out.get("headline") or flagship,
+            "why_it_matters": why or summary,
+            "category": "AI Models",
+            "source_name": source_name,
+            "source_url": source_url,
+        },
+        {
+            "title": out.get("headline") or flagship,
+            "summary": f"{summary} {'open weights' if tier == 'open' else 'managed api'} {flagship}",
+            "source_name": source_name,
+            "url": source_url,
+        },
+        slot_id="biggest_change",
+    )
+    facts["version"] = flagship
+    facts["tech_limitation"] = tier_note
+    depth_views = pulse_curate.build_three_depth_views(facts)
+
+    out.setdefault("source_type", facts["source_type"])
     out.setdefault(
         "hype_claim",
-        f"Social buzz paints {flagship} as a drop-in replacement for every existing workflow overnight.",
+        f"Today's big question: Does {flagship} improve everyday workflows over your current tool once independent tests arrive?",
     )
     out.setdefault("verified_receipt", _clip_complete(f"{summary} {tier_note}", 420))
-    out.setdefault(
-        "depth",
-        {
-            "curious": why or summary,
-            "power": _clip_complete(f"{why} Practical check: {tier_note}", 380),
-            "builder": _clip_complete(
-                f"{summary} [{flagship} · {'Open weights' if tier == 'open' else 'Managed API'}] {tier_note}",
-                420,
-            ),
-        },
-    )
+    out.setdefault("depth", depth_views)
     return out
 
 

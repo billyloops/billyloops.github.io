@@ -113,10 +113,13 @@ def build_multimedia_digest(
     turns = daily_loop.get("dialogue_turns") if isinstance(daily_loop.get("dialogue_turns"), list) else []
 
     headline = clean_ws(big.get("headline") or "Today's Plain-English AI Signal")
-    rating = clean_ws(big.get("reality_rating") or "Verified Signal")
-    hype_score = max(5, min(98, int(hvr.get("hype_score") or 52)))
+    rating = clean_ws(big.get("reality_rating") or "Watch & Wait")
+    raw_hype = hvr.get("hype_score")
+    hype_score = max(5, min(98, int(raw_hype))) if type(raw_hype) is int else None
+    buzz_label = clean_ws(hvr.get("buzz_label") or "Today's big question")
     the_buzz = trim_sentence(
-        hvr.get("the_buzz") or f"Social buzz frames '{headline}' as an overnight leap.",
+        hvr.get("the_buzz")
+        or f"Today's big question ({edition_date}): What does '{headline}' change in everyday practice once outside checks arrive?",
         195,
     )
     the_receipt = trim_sentence(
@@ -124,7 +127,6 @@ def build_multimedia_digest(
         195,
     )
     evidence_badge = clean_ws(hvr.get("evidence_badge") or "Source Checked")
-    buzz_label = clean_ws(hvr.get("buzz_label") or "Frontier Buzz")
 
     lead_model = _pick_lead_frontier_model(frontier)
     dials_raw = rsi.get("dials") if isinstance(rsi.get("dials"), list) else []
@@ -167,11 +169,11 @@ def build_multimedia_digest(
             "end_sec": 12,
             "speaker": "Billy",
             "accent": "amber",
-            "kicker": f"01 · 🔥 {buzz_label} vs. Reality",
+            "kicker": f"01 · {buzz_label}",
             "title": headline,
             "callout": the_buzz,
             "voice_line": turn_text(0, the_buzz),
-            "metric_pill": f"Hype Thermometer · {hype_score}/100",
+            "metric_pill": f"Billy's Call · {rating} ({edition_date})",
             "depth": {
                 "curious": trim_sentence(c_layer.get("summary") or big.get("summary") or the_buzz, 185),
                 "power": trim_sentence(p_layer.get("summary") or big.get("summary") or the_buzz, 185),
@@ -186,7 +188,7 @@ def build_multimedia_digest(
             "speaker": "Kaia",
             "accent": "cyan",
             "kicker": f"02 · 🧊 Zero-Hype Receipt ({evidence_badge})",
-            "title": f"Reality Verdict: {rating}",
+            "title": f"Billy's Judgment: {rating}",
             "callout": the_receipt,
             "voice_line": turn_text(1, the_receipt),
             "metric_pill": f"{evidence_badge} · {rating}",
@@ -231,6 +233,7 @@ def build_multimedia_digest(
             "title": clean_ws(try_card.get("title") or "Try One Scoped Experiment"),
             "callout": trim_sentence(try_card.get("how_to") or "Test on a small harmless example first.", 190),
             "starter_prompt": trim_sentence(try_card.get("starter_prompt") or "", 180),
+            "answer_check": trim_sentence(try_card.get("answer_check") or "", 180),
             "voice_line": turn_text(2, try_card.get("how_to") or ""),
             "metric_pill": "Copy-Ready Starter Prompt",
             "depth": {
@@ -239,7 +242,11 @@ def build_multimedia_digest(
                     f"Workflow prompt: {try_card.get('starter_prompt') or try_card.get('how_to') or ''}",
                     185,
                 ),
-                "builder": "Pair this prompt with explicit tool-grounding and an <untrusted_data> boundary in /agent-lab/.",
+                "builder": trim_sentence(
+                    try_card.get("answer_check")
+                    or "Pair this prompt with explicit tool-grounding and an <untrusted_data> boundary in /agent-lab/.",
+                    185,
+                ),
             },
         },
         {
@@ -275,6 +282,7 @@ def build_multimedia_digest(
         "hype_score": hype_score,
         "buzz_label": buzz_label,
         "evidence_badge": evidence_badge,
+        "source_type": clean_ws(big.get("source_type") or hvr.get("source_type") or "reporting"),
         "the_buzz": the_buzz,
         "the_receipt": the_receipt,
         "overall_rsi_phase": rsi_phase,
@@ -305,11 +313,14 @@ def render_reel_poster_svg(digest: dict) -> str:
     """Render a self-contained 1200x675 vector SVG social poster (zero external refs or scripts)."""
     loop_num = int(digest.get("loop_number") or 1)
     date_str = html.escape(clean_ws(digest.get("date") or ""), quote=True)
-    rating = html.escape(clean_ws(digest.get("reality_rating") or "Verified"), quote=True)
-    hype = max(5, min(98, int(digest.get("hype_score") or 50)))
-    buzz_lbl = html.escape(clean_ws(digest.get("buzz_label") or "Frontier Buzz").upper(), quote=True)
+    rating = html.escape(clean_ws(digest.get("reality_rating") or "Watch & Wait"), quote=True)
+    raw_hype = digest.get("hype_score")
+    has_measured_hype = type(raw_hype) is int
+    hype = max(5, min(98, int(raw_hype))) if has_measured_hype else 50
+    buzz_lbl = html.escape(clean_ws(digest.get("buzz_label") or "Today's big question").upper(), quote=True)
     ev_lbl = html.escape(clean_ws(digest.get("evidence_badge") or "Receipt").upper(), quote=True)
     rsi_phase = html.escape(trim_sentence(digest.get("overall_rsi_phase") or "Assisted Acceleration", 48), quote=True)
+    badge_header = f"MEASURED SCORE {hype}/100 · {rating}" if has_measured_hype else f"BILLY'S JUDGMENT · {rating}"
 
     headline_tspans = _svg_tspans(digest.get("headline") or "", 56, 140, 44, 2, 46)
     buzz_tspans = _svg_tspans(digest.get("the_buzz") or "", 80, 314, 42, 4, 26)
@@ -360,14 +371,14 @@ def render_reel_poster_svg(digest: dict) -> str:
   <text x="56" y="76" fill="#67e8f9" font-family="system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">BILLYLOOPS.COM · DAILY AI MULTIMEDIA BRIEFING · LOOP #{loop_num} · {date_str}</text>
 
   <rect x="896" y="50" width="248" height="42" rx="12" fill="#0b1328" stroke="#334155" stroke-width="1.5"/>
-  <text x="912" y="68" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="11" font-weight="800">HYPE SCORE {hype}/100 · {rating}</text>
+  <text x="912" y="68" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="11" font-weight="800">{badge_header}</text>
   <rect x="912" y="76" width="220" height="7" rx="3.5" fill="#1e293b"/>
   <rect x="912" y="76" width="{hype_bar_w}" height="7" rx="3.5" fill="url(#hypeGrad)"/>
 
   <text fill="#f8fafc" font-family="system-ui,sans-serif" font-size="38" font-weight="900">{headline_tspans}</text>
 
   <rect x="56" y="236" width="532" height="218" rx="18" fill="#16111d" stroke="#f59e0b" stroke-opacity="0.65" stroke-width="2"/>
-  <text x="80" y="274" fill="#fbbf24" font-family="system-ui,sans-serif" font-size="15" font-weight="800" letter-spacing="1">FRONTIER BUZZ · {buzz_lbl}</text>
+  <text x="80" y="274" fill="#fbbf24" font-family="system-ui,sans-serif" font-size="15" font-weight="800" letter-spacing="1">{buzz_lbl}</text>
   <text fill="#fef3c7" font-family="system-ui,sans-serif" font-size="19" font-weight="500">{buzz_tspans}</text>
 
   <rect x="612" y="236" width="532" height="218" rx="18" fill="#091d2c" stroke="#22d3ee" stroke-opacity="0.7" stroke-width="2"/>

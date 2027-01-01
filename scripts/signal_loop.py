@@ -1082,7 +1082,139 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--force-slow", action="store_true", help="Force Slow Lane sources to run regardless of UTC hour")
     parser.add_argument("--force", action="store_true", help="Bypass pre-Gemini source_hash gate and force refresh")
     parser.add_argument("--tts-only", action="store_true", help="Only synthesize assets/daily_loop.mp3 from daily_loop.json")
+    parser.add_argument("--enable-trial-feeds", action="store_true", help="Enable staged $0 trial RSS/Atom feeds (off by default on live path)")
+    parser.add_argument("--edition-id", type=str, default="", help="Explicit UTC release date (YYYY-MM-DD) pinned across retries")
+    parser.add_argument("--backfill-date", type=str, default="", help="Explicit historical UTC date (YYYY-MM-DD) for deliberate backfills")
     return parser.parse_args(argv)
+
+
+def _pending_daily_work(
+    now_utc: dt.datetime,
+    *,
+    edition_id: str,
+    is_backfill: bool,
+    has_api_key: bool,
+    pulse_payload: dict | None,
+    should_refresh_daily_loop_fn,
+    has_fresh_stories_fn,
+    has_story_correction_fn,
+) -> dict[str, bool]:
+    daily_meta = load_json_file(DAILY_LOOP_PATH) or {}
+    can_build_briefing = bool(
+        should_refresh_daily_loop_fn(
+            DAILY_LOOP_PATH,
+            now_utc,
+            edition_id=edition_id,
+            is_backfill=is_backfill,
+        )
+        and has_fresh_stories_fn(
+            pulse_payload,
+            now_utc,
+            edition_id=edition_id,
+            is_backfill=is_backfill,
+        )
+    )
+    needs_correction = bool(
+        daily_meta.get("date") == edition_id
+        and has_story_correction_fn(daily_meta, pulse_payload)
+    )
+    needs_audio = bool(
+        has_api_key
+        and daily_meta.get("audio_script_90s")
+        and (not DAILY_LOOP_AUDIO_PATH.exists() or not daily_meta.get("audio_updated_at"))
+    )
+    digest_meta = load_json_file(MULTIMEDIA_DIGEST_PATH) or {}
+    rsi_meta = load_json_file(RSI_TELEMETRY_PATH) or {}
+    needs_media = bool(
+        daily_meta.get("date") == edition_id
+        and (
+            not MULTIMEDIA_DIGEST_PATH.exists()
+            or not REEL_POSTER_PATH.exists()
+            or digest_meta.get("date") != edition_id
+            or not RSI_TELEMETRY_PATH.exists()
+            or rsi_meta.get("edition_date") != edition_id
+        )
+    )
+    return {
+        "briefing": can_build_briefing,
+        "correction": needs_correction,
+        "audio": needs_audio,
+        "media": needs_media,
+    }
+
+
+def _run_daily_readiness_tasks(
+    now_utc: dt.datetime,
+    *,
+    edition_id: str,
+    is_backfill: bool,
+    key: str,
+    force: bool,
+    refresh_daily_loop_fn,
+) -> None:
+    daily_loop_written = False
+    try:
+        latest_pulse = load_json_file(PULSE_PATH)
+        latest_signal = load_json_file(SIGNAL_PATH) or {}
+        daily_loop_written = bool(
+            refresh_daily_loop_fn(
+                DAILY_LOOP_PATH,
+                latest_pulse,
+                now_utc,
+                loop_number=int(latest_signal.get("loop_number", 1) or 1),
+                ask=(lambda prompt, schema: call_gemini_json(key, prompt, schema)) if key else None,
+                challenges_path=CHALLENGES_PATH,
+                force=force,
+                edition_id=edition_id,
+                is_backfill=is_backfill,
+            )
+        )
+    except Exception as exc:
+        print(f"[warn] Daily Loop generation unavailable; keeping existing file: {exc}", file=sys.stderr)
+    try:
+        refresh_daily_loop_audio(
+            DAILY_LOOP_PATH,
+            DAILY_LOOP_AUDIO_PATH,
+            key,
+            now_utc,
+            force=daily_loop_written or force,
+        )
+    except Exception as exc:
+        print(
+            f"[warn] Daily Loop TTS audio unavailable; keeping existing MP3: {_scrub_secret(str(exc), key)}",
+            file=sys.stderr,
+        )
+    try:
+        if __package__:
+            from .rsi_telemetry import refresh_rsi_telemetry
+        else:
+            from rsi_telemetry import refresh_rsi_telemetry
+        refresh_rsi_telemetry(RSI_TELEMETRY_PATH, now_utc, force=force)
+    except Exception as exc:
+        print(f"[warn] RSI Telemetry refresh unavailable; keeping existing file: {exc}", file=sys.stderr)
+    try:
+        if __package__:
+            from .multimedia_reel import refresh_multimedia_digest
+        else:
+            from multimedia_reel import refresh_multimedia_digest
+        refresh_multimedia_digest(
+            MULTIMEDIA_DIGEST_PATH,
+            REEL_POSTER_PATH,
+            daily_loop_path=DAILY_LOOP_PATH,
+            rsi_path=RSI_TELEMETRY_PATH,
+            now_utc=now_utc,
+            force=daily_loop_written or force,
+        )
+    except Exception as exc:
+        print(f"[warn] Multimedia digest refresh unavailable; keeping existing files: {exc}", file=sys.stderr)
+    try:
+        if __package__:
+            from .news_to_game import refresh_news_game_seed
+        else:
+            from news_to_game import refresh_news_game_seed
+        refresh_news_game_seed()
+    except Exception as exc:
+        print(f"[warn] News-to-Game seed refresh unavailable; keeping existing file: {exc}", file=sys.stderr)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -1099,35 +1231,89 @@ def main(argv: list[str] | None = None) -> int:
         return 0 if ok else 1
 
     if __package__:
-        from .pulse_curate import compute_source_hash, previous_source_hash, refresh_daily_loop, refresh_pulse
+        from .pulse_curate import (
+            compute_source_hash,
+            has_daily_story_correction,
+            has_fresh_daily_stories,
+            previous_source_hash,
+            refresh_daily_loop,
+            refresh_pulse,
+            resolve_edition_id,
+            should_refresh_daily_loop,
+            write_source_health_report,
+        )
         from .pulse_sources import fetch_candidates
     else:
-        from pulse_curate import compute_source_hash, previous_source_hash, refresh_daily_loop, refresh_pulse
+        from pulse_curate import (
+            compute_source_hash,
+            has_daily_story_correction,
+            has_fresh_daily_stories,
+            previous_source_hash,
+            refresh_daily_loop,
+            refresh_pulse,
+            resolve_edition_id,
+            should_refresh_daily_loop,
+            write_source_health_report,
+        )
         from pulse_sources import fetch_candidates
+
+    explicit_edition = args.edition_id.strip() or None
+    explicit_backfill = args.backfill_date.strip() or None
+    is_backfill = explicit_backfill is not None
+    target_edition_id = resolve_edition_id(
+        now_utc,
+        edition_id=explicit_edition,
+        backfill_date=explicit_backfill,
+    )
 
     scout_raw = os.environ.get("SCOUT_JSON", "").strip()
     candidates = None
     source_hash = None
     try:
-        candidates = fetch_candidates(now_utc, force_slow=args.force_slow)
+        fetch_kwargs = {"force_slow": args.force_slow}
+        if args.enable_trial_feeds:
+            fetch_kwargs["enable_trial_feeds"] = True
+        candidates = fetch_candidates(now_utc, **fetch_kwargs)
         source_hash = compute_source_hash(candidates)
         prev_pulse = load_json_file(PULSE_PATH)
         prev_hash = previous_source_hash(prev_pulse)
+        # Always persist private source-health diagnostics before any no-op early exit.
+        write_source_health_report(
+            candidates=candidates,
+            pulse_payload=prev_pulse,
+            now=now_utc,
+            noop_exit=bool(not scout_raw and not args.force and prev_hash and source_hash == prev_hash),
+        )
         if not scout_raw and not args.force and prev_hash and source_hash == prev_hash:
-            daily_meta = load_json_file(DAILY_LOOP_PATH) or {}
-            needs_daily_audio = bool(
-                key
-                and daily_meta.get("audio_script_90s")
-                and (not DAILY_LOOP_AUDIO_PATH.exists() or not daily_meta.get("audio_updated_at"))
+            pending = _pending_daily_work(
+                now_utc,
+                edition_id=target_edition_id,
+                is_backfill=is_backfill,
+                has_api_key=bool(key),
+                pulse_payload=prev_pulse,
+                should_refresh_daily_loop_fn=should_refresh_daily_loop,
+                has_fresh_stories_fn=has_fresh_daily_stories,
+                has_story_correction_fn=has_daily_story_correction,
             )
-            if needs_daily_audio:
-                try:
-                    refresh_daily_loop_audio(DAILY_LOOP_PATH, DAILY_LOOP_AUDIO_PATH, key, now_utc, force=False)
-                except Exception as exc:
-                    print(
-                        f"[warn] Daily Loop TTS audio unavailable; keeping existing MP3: {_scrub_secret(str(exc), key)}",
-                        file=sys.stderr,
+            if any(pending.values()):
+                if pending["briefing"] or pending["correction"] or pending["media"]:
+                    _run_daily_readiness_tasks(
+                        now_utc,
+                        edition_id=target_edition_id,
+                        is_backfill=is_backfill,
+                        key=key,
+                        force=pending["correction"],
+                        refresh_daily_loop_fn=refresh_daily_loop,
                     )
+                    sync_agent_beacons()
+                elif pending["audio"]:
+                    try:
+                        refresh_daily_loop_audio(DAILY_LOOP_PATH, DAILY_LOOP_AUDIO_PATH, key, now_utc, force=False)
+                    except Exception as exc:
+                        print(
+                            f"[warn] Daily Loop TTS audio unavailable; keeping existing MP3: {_scrub_secret(str(exc), key)}",
+                            file=sys.stderr,
+                        )
                 return 0
             print("No new signals -- skipping Gemini & commit")
             return 0
@@ -1145,71 +1331,19 @@ def main(argv: list[str] | None = None) -> int:
                 source_hash=source_hash,
                 force=args.force,
                 force_slow=args.force_slow,
+                enable_trial_feeds=args.enable_trial_feeds,
                 now=now_utc,
             )
         except Exception as exc:
             print(f"[warn] Pulse scan unavailable; preserving the last scan: {exc}", file=sys.stderr)
-        daily_loop_written = False
-        try:
-            latest_pulse = load_json_file(PULSE_PATH)
-            latest_signal = load_json_file(SIGNAL_PATH) or {}
-            daily_loop_written = bool(
-                refresh_daily_loop(
-                    DAILY_LOOP_PATH,
-                    latest_pulse,
-                    now_utc,
-                    loop_number=int(latest_signal.get("loop_number", 1) or 1),
-                    ask=(lambda prompt, schema: call_gemini_json(key, prompt, schema)) if key else None,
-                    challenges_path=CHALLENGES_PATH,
-                    force=args.force,
-                )
-            )
-        except Exception as exc:
-            print(f"[warn] Daily Loop generation unavailable; keeping existing file: {exc}", file=sys.stderr)
-        try:
-            refresh_daily_loop_audio(
-                DAILY_LOOP_PATH,
-                DAILY_LOOP_AUDIO_PATH,
-                key,
-                now_utc,
-                force=daily_loop_written or args.force,
-            )
-        except Exception as exc:
-            print(
-                f"[warn] Daily Loop TTS audio unavailable; keeping existing MP3: {_scrub_secret(str(exc), key)}",
-                file=sys.stderr,
-            )
-        try:
-            if __package__:
-                from .rsi_telemetry import refresh_rsi_telemetry
-            else:
-                from rsi_telemetry import refresh_rsi_telemetry
-            refresh_rsi_telemetry(RSI_TELEMETRY_PATH, now_utc, force=args.force)
-        except Exception as exc:
-            print(f"[warn] RSI Telemetry refresh unavailable; keeping existing file: {exc}", file=sys.stderr)
-        try:
-            if __package__:
-                from .multimedia_reel import refresh_multimedia_digest
-            else:
-                from multimedia_reel import refresh_multimedia_digest
-            refresh_multimedia_digest(
-                MULTIMEDIA_DIGEST_PATH,
-                REEL_POSTER_PATH,
-                daily_loop_path=DAILY_LOOP_PATH,
-                rsi_path=RSI_TELEMETRY_PATH,
-                now_utc=now_utc,
-                force=daily_loop_written or args.force,
-            )
-        except Exception as exc:
-            print(f"[warn] Multimedia digest refresh unavailable; keeping existing files: {exc}", file=sys.stderr)
-        try:
-            if __package__:
-                from .news_to_game import refresh_news_game_seed
-            else:
-                from news_to_game import refresh_news_game_seed
-            refresh_news_game_seed()
-        except Exception as exc:
-            print(f"[warn] News-to-Game seed refresh unavailable; keeping existing file: {exc}", file=sys.stderr)
+        _run_daily_readiness_tasks(
+            now_utc,
+            edition_id=target_edition_id,
+            is_backfill=is_backfill,
+            key=key,
+            force=args.force,
+            refresh_daily_loop_fn=refresh_daily_loop,
+        )
         sync_agent_beacons()
     return result
 

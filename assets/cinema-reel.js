@@ -209,7 +209,11 @@ export function drawCinemaFrame(ctx, w, h, {
       : `${ch.metric_pill || 'CHAPTER HIGHLIGHT'}`;
     const leftBody = newsMode === 'nohype' && chapterIdx === 0 ? digest.the_receipt : ch.callout;
     const rightTitle = newsMode === 'split' && chapterIdx <= 1
-      ? (chapterIdx === 0 ? `ZERO-HYPE RECEIPT · ${digest.evidence_badge}` : `FRONTIER BUZZ · HYPE ${digest.hype_score}/100`)
+      ? (chapterIdx === 0
+        ? `ZERO-HYPE RECEIPT · ${digest.evidence_badge}`
+        : Number.isInteger(digest.hype_score)
+          ? `${String(digest.buzz_label || "TODAY'S BIG QUESTION").toUpperCase()} · ${digest.hype_score}/100`
+          : `${String(digest.buzz_label || "TODAY'S BIG QUESTION").toUpperCase()} · ${digest.date || 'DATED CHECK'}`)
       : `DEPTH LENS (${depth.toUpperCase()})`;
     const rightBody = newsMode === 'split' && chapterIdx === 0
       ? digest.the_receipt
