@@ -1,9 +1,9 @@
-import { readdirSync, readFileSync, existsSync } from 'node:fs';
+import { readdirSync, readFileSync, existsSync, writeFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { MISSION_PATHS } from '../assets/routes.js';
 import { games, shareableCode } from '../assets/engagement-schema.js';
-import { gamePaths, listedPaths, listings, reviewPaths } from '../assets/game-coverage.js';
+import { coverageManifest, gamePaths, listedPaths, listings, reviewPaths } from '../assets/game-coverage.js';
 import { games as dashboardGames } from '../play-the-news/dashboard/games.js';
 
 // These modes use shared controllers instead of per-game main.js modules.
@@ -98,6 +98,12 @@ export function auditTracking(dir = root) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const warnings = auditTracking();
+  const manifest = join(root, 'assets/game-coverage.json');
+  const expected = JSON.stringify(coverageManifest(), null, 2) + '\n';
+  if (!warnings.length && process.argv[2] === '--write-manifest') writeFileSync(manifest, expected);
+  if (!existsSync(manifest) || read(manifest).replaceAll('\r\n','\n') !== expected) {
+    warnings.push('Refresh assets/game-coverage.json with node scripts/check-game-tracking.mjs --write-manifest');
+  }
   console.log(JSON.stringify({gameCount:Object.keys(games).length, warnings}));
   if (warnings.length) process.exitCode = 1;
 }

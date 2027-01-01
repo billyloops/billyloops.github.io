@@ -53,6 +53,16 @@ const otherPages = new Set([
   '/creator-studio/trailer.html', '/creator-studio/studio.html', '/play-the-news/dashboard/',
 ]);
 
+// Data-only snapshot for readers outside this site. Keep the unreviewed
+// route check and registered ID check independent in each consumer.
+export function coverageManifest() {
+  return {
+    version: 1,
+    games: Object.fromEntries(Object.keys(gamePaths).sort().map(id => [id, gamePaths[id]])),
+    exceptions: [...otherPages].sort(),
+  };
+}
+
 export function reviewPaths(paths, ids) {
   const registered = new Set(ids);
   const known = new Set(Object.values(gamePaths));

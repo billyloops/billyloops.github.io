@@ -4,13 +4,32 @@ import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { games } from '../assets/engagement-schema.js';
-import { checkPublishedGames, gamePaths, listedPaths, reviewPaths } from '../assets/game-coverage.js';
+import { checkPublishedGames, coverageManifest, gamePaths, listedPaths, reviewPaths } from '../assets/game-coverage.js';
 import { auditTracking } from '../scripts/check-game-tracking.mjs';
 
 const ids = Object.keys(games);
 test('all published game and mission routes, modes and collector IDs agree', () => {
   assert.deepEqual(Object.keys(gamePaths).sort(), [...ids].sort());
   assert.deepEqual(auditTracking(), []);
+});
+
+test('published coverage data matches all game paths and only the explicit exceptions', () => {
+  const snapshot = JSON.parse(readFileSync(new URL('../assets/game-coverage.json',import.meta.url),'utf8'));
+  assert.deepEqual(snapshot,coverageManifest());
+  assert.equal(snapshot.version,1);
+  assert.deepEqual(snapshot.games,gamePaths);
+  assert.deepEqual(Object.keys(snapshot.games),[...ids].sort());
+  assert.deepEqual(snapshot.exceptions,[...new Set(snapshot.exceptions)].sort());
+  assert.deepEqual(reviewPaths(snapshot.exceptions,ids),[]);
+  for (const path of snapshot.exceptions) {
+    assert.ok(!Object.values(gamePaths).includes(path),path);
+    assert.match(path,/^\/(?:[\w-]+\/)*(?:[\w-]+\.html)?$/);
+  }
+  for (const path of ['/family/mission/','/verify-lab/','/games/pip-makes-a-friend/','/labs/how-llms-think/']) {
+    assert.ok(snapshot.exceptions.includes(path),path);
+  }
+  assert.ok(!snapshot.exceptions.includes('/games/future/'));
+  assert.deepEqual(reviewPaths(['/games/future/'],ids.filter(id=>id!=='xray')),['/games/future/','/prompt-xray/']);
 });
 
 test('discovery catches new games inside and outside /games/ without treating private activities as gaps', () => {
