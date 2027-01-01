@@ -1,6 +1,131 @@
 {
   "editions": [
     {
+      "updated_at": "2027-01-01T19:35:24Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Grok 5 claims top spots on benchmarks",
+          "what_happened": "Latent Space reported that Grok 5 took the number one position on FrontierRSI and ranked first in knowledge work and AI research.",
+          "why_it_matters": "Watch whether independent evaluations confirm these specific leaderboard placements over time.",
+          "source_name": "Latent Space",
+          "lab_prompt": "Evaluate the performance claims of Grok 5 across knowledge work and",
+          "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to Grok 5 claims top spots on benchmarks.",
+          "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
+          "source_type": "reporting",
+          "update_state": "New",
+          "editorial_slot": "biggest_change",
+          "editorial_slot_label": "Biggest change",
+          "depth_notes": {
+            "curious": "Latent Space reported that Grok 5 took the number one position on FrontierRSI and ranked first in knowledge work and AI research. Why care: Watch whether independent evaluations confirm these specific leaderboard placements over time. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs.",
+            "builder": "Primary source: Latent Space (reporting; Unversioned update; License not specified in source). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
+          },
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 85,
+          "source_url": "https://latent.space/p/ainews-grok-5/",
+          "published_at": "2027-01-01T02:03:22Z"
+        },
+        {
+          "rank": 2,
+          "headline": "SpaceX announces Grok 5 with benchmark gains",
+          "what_happened": "SpaceX Super Intelligence announced Grok 5, scoring 25 points higher than its predecessor on internal engineering benchmarks according to Simon Willison.",
+          "why_it_matters": "Compare internal engineering benchmark metrics against independent testing results.",
+          "source_name": "Simon Willison",
+          "lab_prompt": "Analyze the reported internal benchmark improvements for the newly announced",
+          "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to SpaceX announces Grok 5 with benchmark gains.",
+          "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
+          "source_type": "reporting",
+          "update_state": "Still developing",
+          "editorial_slot": "level_up",
+          "editorial_slot_label": "Level up",
+          "depth_notes": {
+            "curious": "SpaceX Super Intelligence announced Grok 5, scoring 25 points higher than its predecessor on internal engineering benchmarks according to Simon Willison. Why care: Compare internal engineering benchmark metrics against independent testing results. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs.",
+            "builder": "Primary source: Simon Willison (reporting; Gemini 4; License not specified in source). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Gemini 4 outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
+          },
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 80,
+          "source_url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
+          "published_at": "2026-12-31T23:33:36Z"
+        },
+        {
+          "rank": 3,
+          "headline": "OpenAI agents solve complex math problems",
+          "what_happened": "Cade Metz reported in the New York Times that OpenAI agents used new ideas like tensor geometry to help solve the Riemann hypothesis.",
+          "why_it_matters": "Watch how automated agents begin contributing to novel mathematical concept generation.",
+          "source_name": "Techmeme",
+          "lab_prompt": "Describe how AI agents utilize tensor geometry to help solve",
+          "starter_prompt": "Summarize this fictional claim ('Test A scored 88% on 20 sample riddles') into 1 plain-English takeaway and 1 limitation explaining why 20 samples cannot predict everyday reliability.",
+          "answer_check": "Expected output: 1 plain takeaway plus 1 clear sample-size caveat; fail if it exaggerates the score as guaranteed.",
+          "source_type": "reporting",
+          "update_state": "Still developing",
+          "editorial_slot": "wild_card",
+          "editorial_slot_label": "Wild card",
+          "depth_notes": {
+            "curious": "Cade Metz reported in the New York Times that OpenAI agents used new ideas like tensor geometry to help solve the Riemann hypothesis. Why care: Watch how automated agents begin contributing to novel mathematical concept generation. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins in production until independent benchmarks confirm the gain outside the paper's narrow test set. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: benchmark scores often drop once prompts shift away from the study's exact setup.",
+            "builder": "Primary source: Techmeme (reporting; Unversioned update; License not specified in source). Key settings: match prompt format, temperature, and dataset split from the paper before comparing numbers. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
+          },
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 92,
+          "source_url": "https://www.techmeme.com/270101/p4#a270101p4",
+          "published_at": "2027-01-01T07:30:01Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Local Link launches portable open source agents",
+          "what_happened": "A developer published Local Link under MIT and Apache licenses as a CLI for running portable AI agents locally or in the cloud.",
+          "why_it_matters": "Test portable CLI harnesses to run localized agent workflows without opaque state.",
+          "source_name": "Show HN",
+          "lab_prompt": "Configure a portable AI agent CLI to run tasks locally without",
+          "starter_prompt": "Rewrite this fictional Harbor Park picnic notice ('Rain moves lunch from 12 pm to 1 pm at Pavilion B') into a 2-sentence reminder and verify every time and location matches.",
+          "answer_check": "Expected output: 2 concise sentences preserving '12 pm', '1 pm', and 'Pavilion B' exactly; fail if any time or place drifts.",
+          "source_type": "discussion",
+          "update_state": "New",
+          "editorial_slot": "trending_or_asked",
+          "editorial_slot_label": "Trending or asked",
+          "depth_notes": {
+            "curious": "A developer published Local Link under MIT and Apache licenses as a CLI for running portable AI agents locally or in the cloud. Why care: Test portable CLI harnesses to run localized agent workflows without opaque state. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins for strict formatting or exact arithmetic where a spreadsheet formula never guesses. Limits: Access: open source. Failure case: hidden plan caps or platform-only sync can break a workflow halfway through the week. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
+            "builder": "Primary source: Show HN (discussion; Unversioned update; open source). Key settings: lock CLI/SDK version, capture request/response logs, and isolate secrets from prompt context. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Confirm license terms, local hardware needs, and whether core features require a paid tier."
+          },
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 75,
+          "source_url": "https://news.ycombinator.com/item?id=51150652",
+          "published_at": "2027-01-01T19:03:23Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Discuss human collaboration with super intelligence",
+          "what_happened": "An OpenAI community discussion suggested implementing super intelligence studies in medical schools to accelerate disease research discoveries.",
+          "why_it_matters": "Consider how precise prompt shaping alters the output quality of medical reasoning tasks.",
+          "source_name": "OpenAI Community ChatGPT",
+          "lab_prompt": "Examine how human researchers can collaborate precisely with super intelligence to",
+          "starter_prompt": "Compare two fictional monthly plans (Free: 10 notes/day; Pro: $15/mo, unlimited notes) for a user who writes 4 notes/day and state clearly who can skip upgrading.",
+          "answer_check": "Expected output: Clear recommendation to stay on Free with the exact math (4 < 10); fail if it pushes an unnecessary upgrade.",
+          "source_type": "discussion",
+          "update_state": "New",
+          "editorial_slot": "try_this_today",
+          "editorial_slot_label": "Try this today",
+          "depth_notes": {
+            "curious": "An OpenAI community discussion suggested implementing super intelligence studies in medical schools to accelerate disease research discoveries. Why care: Consider how precise prompt shaping alters the output quality of medical reasoning tasks. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins if your current free tier already covers your weekly volume without migration risk. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: rollout announcements frequently trail actual regional or account-tier availability.",
+            "builder": "Primary source: OpenAI Community ChatGPT (discussion; Unversioned update; License not specified in source). Key settings: abstract provider routing behind a thin adapter so pricing or rate-limit shifts stay reversible. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+          },
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 68,
+          "source_url": "https://community.openai.com/t/the-collaboration-between-people-and-super-intelligence/1452798",
+          "published_at": "2027-01-01T17:49:17Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2027-01-01T18:27:47Z",
       "stories": [
         {
@@ -25,6 +150,14 @@
             "headline": "Grok 5 and River-1-Base",
             "published_at": "2026-12-31T23:33:36Z",
             "source_url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/"
+          },
+          "media": {
+            "page": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
+            "slides": [
+              {
+                "url": "https://static.simonwillison.net/static/2026/grok-5-pelican.webp"
+              }
+            ]
           },
           "category": "AI Models",
           "accent": "cobalt",
@@ -74,6 +207,14 @@
             "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins if your current free tier already covers your weekly volume without migration risk. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: rollout announcements frequently trail actual regional or account-tier availability.",
             "builder": "Primary source: The Verge (reporting; Unversioned update; License not specified in source). Key settings: abstract provider routing behind a thin adapter so pricing or rate-limit shifts stay reversible. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Distinguish shipped customer capabilities from funding targets or roadmap announcements."
           },
+          "media": {
+            "page": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+            "slides": [
+              {
+                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/03/STK269_ANTHROPIC_2_A.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
+              }
+            ]
+          },
           "category": "AI Industry",
           "accent": "amber",
           "impact_score": 78,
@@ -121,6 +262,23 @@
             "curious": "World models that plan from images usually need an action label for every step of every episode. Why care: I'd start with what the team actually tested before trying the idea on a different problem. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
             "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins in production until independent benchmarks confirm the gain outside the paper's narrow test set. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: benchmark scores often drop once prompts shift away from the study's exact setup.",
             "builder": "Primary source: arXiv (test; Unversioned update; License not specified in source). Key settings: match prompt format, temperature, and dataset split from the paper before comparing numbers. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
+          },
+          "media": {
+            "page": "https://arxiv.org/abs/2612.51122v1",
+            "slides": [
+              {
+                "url": "https://arxiv.org/html/2612.51122v1/photo_teaser.png"
+              },
+              {
+                "url": "https://arxiv.org/html/2612.51122v1/method_overview.png"
+              },
+              {
+                "url": "https://arxiv.org/html/2612.51122v1/env_overview.png"
+              },
+              {
+                "url": "https://arxiv.org/html/2612.51122v1/swap_test.png"
+              }
+            ]
           },
           "category": "AI Research",
           "accent": "violet",
@@ -10954,110 +11112,6 @@
           "impact_score": 70,
           "source_url": "https://news.ycombinator.com/item?id=51048426",
           "published_at": "2026-12-25T11:30:14Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-25T14:37:08Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: Mobaide – Use coding agents on all your computers without SSH",
-          "what_happened": "Mobaide is a free, open source app for running ai coding agents (Claude Code, Codex and six more) on your own computers from your phone or a desktop browser.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on show HN: Mobaide – Use coding agents on all your computers without SSH, it still needs",
-          "media": {
-            "page": "https://github.com/syrax90/mobaide",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/syrax90/mobaide/HEAD/central_server/static/site/img/og.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/syrax90/mobaide/HEAD/central_server/static/site/img/google-play-badge.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/syrax90/mobaide/HEAD/central_server/static/site/img/shot-android-chat.webp"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/syrax90/mobaide/HEAD/central_server/static/site/img/shot-android-sessions.webp"
-              }
-            ]
-          },
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=51048820",
-          "published_at": "2026-12-25T12:30:32Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Show HN: Open-source Pixel Art games harness",
-          "what_happened": "visual reciepes, fast rust game engine, logic in lua, publish on click, plugin store, free, no-license model.",
-          "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to show HN: Open-source Pixel Art games harness, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 73,
-          "source_url": "https://news.ycombinator.com/item?id=51048456",
-          "published_at": "2026-12-25T11:34:31Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Show HN: Orochi – Python 3.15 in pure Go, with a sandbox and an AOT compiler",
-          "what_happened": "I wanted to run Python inside Go programs, to sandbox LLM-written code and to extend Go apps, without cgo or a separate Python install.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to python 3.15 in pure Go, with a sandbox and an AOT compiler, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=51048380",
-          "published_at": "2026-12-25T11:23:02Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Show HN: Lightkeeper – a server monitoring and management tool, with MCP support",
-          "what_happened": "I've been working on Lightkeeper for quite some time now, and I finally feel like it has most of the features that I was personally looking for in this kind of tool.",
-          "why_it_matters": "The question for me is where this fits into a real project and how much setup it takes.",
-          "source_name": "Show HN",
-          "lab_prompt": "To put an AI tool to work on a server monitoring and management tool, with MCP support, a developer checks",
-          "media": {
-            "page": "https://github.com/kalaksi/lightkeeper/",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/kalaksi/lightkeeper/HEAD/doc/images/lightkeeper-overview.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/kalaksi/lightkeeper/HEAD/doc/images/lightkeeper-file-browser.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/kalaksi/lightkeeper/HEAD/doc/images/lightkeeper-charts.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/kalaksi/lightkeeper/HEAD/doc/images/lightkeeper-log-viewer.png"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=51048980",
-          "published_at": "2026-12-25T12:50:20Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Show HN: Ravens - Start a task in one AI, pick it up in another",
-          "what_happened": "I built ravens.run because I kept switching between Claude Code, Codex, Antigravity, and sometimes Muse.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to show HN: Ravens - Start a task in one AI, pick it up in another, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=51047293",
-          "published_at": "2026-12-25T08:06:54Z"
         }
       ]
     }
