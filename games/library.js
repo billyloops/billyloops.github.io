@@ -30,10 +30,13 @@ const aliases = new Map([
   [MISSION_PATHS.walk, 'learn balance stride training'],
   [MISSION_PATHS.playground, 'train a classifier examples'],
   [MISSION_PATHS.racing, 'race tutorial'],
+  [MISSION_PATHS.loophole, 'predict collecting flag points payout'],
   [MISSION_PATHS.sculptor, 'denoise image from noise'],
   [MISSION_PATHS.hand, 'sorting robot recycling'],
-  [MISSION_PATHS.pixel, 'pixels handwritten digit classifier adversarial trick'],
+  [MISSION_PATHS.pixel, 'pixels handwritten digit classifier adversarial attack trick'],
   [MISSION_PATHS.compass, 'word puzzle directions cities capitals Tokyo Paris Rome Cairo'],
+  ['/token-lab/', 'letters characters'],
+  ['/weekly/', 'school student sheet'],
   ['/ai-news-lab/agent/', 'vacation travel budget spending limits'],
   ['/creator-studio/#challenges', 'reef'],
 ]);
@@ -82,9 +85,13 @@ const modes = new Map([
   [MISSION_PATHS.loophole, 'Guided'],
   ['/creator-studio/run/?guide', '3D'],
 ]);
+const searchDetails = new Map([
+  ['/creator-studio/#challenges', 'Choose Star Collector or Coral Quest to build and test your own game.'],
+  ['/weekly/', 'Solve two fictional cases. The printable teacher key suggests a private class vote.'],
+]);
 const index = Array.from(searchItems, ([href, [name, type, desc, art, tags]]) => {
   const label = modes.has(href) ? name + ' · ' + modes.get(href) : name;
-  const detail = href === '/creator-studio/#challenges' ? 'Choose Star Collector or Coral Quest to build and test your own game.' : desc;
+  const detail = searchDetails.get(href) || desc;
   const title = normalize(label);
   const keywords = normalize([label, detail, desc, tags, types[type], aliases.get(href)].join(' '));
   return { item: [href, [label, type, detail, art]], title, keywords, text: keywords + ' ' + normalize(href) };
@@ -100,6 +107,12 @@ function search(query) {
     const named = terms.filter(term => (' ' + title).includes(' ' + term)).length;
     const related = terms.filter(term => (' ' + keywords).includes(' ' + term)).length;
     matches.push({ item, exact: title === query, named, phrase: keywords.includes(query), related });
+  }
+  // Only relax articles and possessives if the original query found nothing.
+  // Keep every other word, including the requested mode or subject.
+  if (!matches.length && terms.length > 1) {
+    const core = terms.filter(term => !['a', 'an', 'the', 'my', 'your'].includes(term));
+    if (core.length && core.length < terms.length) return search(core.join(' '));
   }
   matches.sort((a, b) => b.exact - a.exact || b.named - a.named || b.phrase - a.phrase || b.related - a.related);
   return matches.map(match => match.item);

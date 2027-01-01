@@ -67,6 +67,9 @@ test('The directory preserves its shelf and finds each game mode, lab and Showca
     ['2D pizza', destinations.studioPizza], ['3D pizza', destinations.rooftop],
     ['star collector', destinations.studioStar], ['reef', destinations.studioReef],
     ['PIXELS', destinations.pixel], ['hidden ball', destinations.bounce],
+    ['count the letters', '/token-lab/'], ['character count', '/token-lab/'],
+    ['an adversarial attack', destinations.pixel], ['guess my doodle', destinations.sketch],
+    ['the guided race', destinations.guide], ['predict a coin payout', destinations.bot],
   ];
   for (const [query, target] of queries) {
     await page.fill('#df-query', query);
@@ -74,6 +77,14 @@ test('The directory preserves its shelf and finds each game mode, lab and Showca
     assert.equal(hits[0], target, query);
     assert.equal(hits.length, new Set(hits).size, query);
   }
+  // Allow conversational phrasing without dropping a meaningful qualifier.
+  await page.fill('#df-query', 'school vote');
+  assert.deepEqual(await urls(), [destinations.weekly]);
+  assert.match(await cards.first().innerText(), /teacher key/);
+  await page.fill('#df-query', 'family vote');
+  assert.deepEqual(await urls(), ['/game-night/weekly/']);
+  await page.fill('#df-query', 'the secret school vote');
+  assert.deepEqual(await urls(), []);
   await page.click('#df-clear');
   assert.deepEqual(await urls(), shelf);
 });
