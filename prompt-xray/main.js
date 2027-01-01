@@ -10,7 +10,6 @@ import {
   runRagRetrieval,
   explainXrayByDepth,
 } from './xray-engine.js';
-import { RagVector3DViewer } from './rag3d.js';
 import { awardPassportBadge } from '../assets/passport-store.js?v=earned1';
 
 const DEPTH_KEY = 'billyloops.depth_lens.v1';
@@ -34,6 +33,8 @@ let activePromptPresetId = PROMPT_PRESETS[0].id;
 let activeRagPresetId = RAG_PRESETS[0].id;
 let lastAnalysis = null;
 let ragViewer = null;
+let requestedViewer = false;
+let pendingRetrieval;
 let toastTimer = 0;
 
 function showToast(msg) {
@@ -190,22 +191,50 @@ function updatePromptXray() {
 }
 
 /* ==================== TAB 2: 3D RAG LASER LAB ==================== */
-function ensureRagViewer() {
-  if (!ragViewer) {
+// Passage checks work before the renderer arrives and on devices without
+// WebGL. Attaching the 3D view must never reset a selection or award a play.
+async function ensureRagViewer() {
+  if (ragViewer) return ragViewer.resize();
+  if (requestedViewer) return;
+  requestedViewer = true;
+  try {
+    const { RagVector3DViewer } = await import('./rag3d.js');
+    if (currentMode !== 'rag') {
+      requestedViewer = false;
+      return;
+    }
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false;
-    ragViewer = new RagVector3DViewer($('ragCanvas'), { reducedMotion: reduced });
+    const viewer = new RagVector3DViewer($('ragCanvas'), { reducedMotion: reduced });
+    viewer.updateRetrievalState(pendingRetrieval);
+    pendingRetrieval = null;
+    ragViewer = viewer;
+    $('ragPreview').hidden = true;
     let last = performance.now();
     const tick = (now) => {
       const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
       last = now;
-      if (currentMode === 'rag') {
-        ragViewer.render(dt);
-      }
+      if (currentMode === 'rag') viewer.render(dt);
       requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
+  } catch {
+    $('ragVisualStatus').textContent = '3D unavailable. Compare the matches here and check the passages below.';
   }
-  ragViewer.resize();
+}
+
+function showRankedMatches(result) {
+  pendingRetrieval = result;
+  const ranked = $('ragRanked');
+  if (!result.ragEnabled || !result.hits.length) {
+    ranked.textContent = !result.ragEnabled ? 'Turn on Memory Book to match notes.' : 'No matches. Try a lower threshold.';
+    return;
+  }
+  // Only the numeric ranks and similarity values are shown here.
+  ranked.innerHTML = result.hits.map(hit => {
+    const pct = Math.round(hit.similarity * 100);
+    return `<div class="px-chunk-head"><span>Chunk #${hit.id + 1}</span><span>${pct}%</span></div>
+      <div class="px-chunk-bar"><div class="px-chunk-fill" style="width:${pct}%"></div></div>`;
+  }).join('');
 }
 
 // Both modes share one game. Only fixed activity codes leave this page.
@@ -286,9 +315,8 @@ function updateRagLab() {
     });
     article.append(inspect);
   });
-  if (ragViewer) {
-    ragViewer.updateRetrievalState(result);
-  }
+  if (ragViewer) ragViewer.updateRetrievalState(result);
+  else showRankedMatches(result);
   return result.hits.length > 0;
 }
 
@@ -312,8 +340,8 @@ function switchMode(mode) {
 
   renderLensBanner();
   if (currentMode === 'rag') {
-    ensureRagViewer();
     updateRagLab();
+    void ensureRagViewer();
   } else {
     updatePromptXray();
   }

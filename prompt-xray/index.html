@@ -21,7 +21,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="/assets/loop-icon.svg" />
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="./prompt-xray.css?v=feel1" />
+  <link rel="stylesheet" href="./prompt-xray.css?v=passages1" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -229,6 +229,11 @@
             </div>
 
             <div class="px-rag-canvas-wrap">
+              <div id="ragPreview" class="px-rag-preview">
+                <strong>Closest passages</strong>
+                <p id="ragVisualStatus" role="status">Loading the 3D view…</p>
+                <div id="ragRanked"></div>
+              </div>
               <canvas
                 id="ragCanvas"
                 class="px-rag-canvas"
@@ -327,6 +332,6 @@
 
   <div id="pxToast" class="px-toast" role="status" aria-live="polite" hidden></div>
 
-  <script type="module" src="./main.js?v=feel1"></script>
+  <script type="module" src="./main.js?v=passages1"></script>
 </body>
 </html>

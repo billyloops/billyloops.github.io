@@ -218,3 +218,51 @@ test('A photo stays uncounted while a second modal still covers it',options,asyn
   assert.deepEqual((await sent(page)).filter(code=>code.startsWith('games/photo/')),
     ['games/photo/view','games/photo/seenstart','games/photo/seenfinish']);
 });
+
+for (const outcome of ['late','blocked','no WebGL']) {
+  test('Prompt X-Ray keeps passage checks and one finish when rendering is interrupted ('+outcome+')',options,async t=>{
+    const page=await fixture(t,{width:390});
+    const viewer=Promise.withResolvers();
+    let requested=0;
+    await page.route('**/prompt-xray/rag3d.js*',route=>{
+      requested++;
+      viewer.resolve(route);
+    });
+    if(outcome==='no WebGL') await page.addInitScript(()=>{
+      const get=HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext=function(type,...args){
+        return type.startsWith('webgl') ? null : get.call(this,type,...args);
+      };
+    });
+    await page.goto(origin+'/prompt-xray/');
+    assert.equal(requested,0,'The prompt editor needs no 3D downloads');
+    await page.press('#tab-rag','Enter');
+    const route=await viewer.promise;
+    await page.press('#topKSlider','End');
+    const shown=await page.locator('#ragRanked .px-chunk-head').count();
+    assert.ok(shown>0);
+    assert.equal(shown,await page.locator('#ragChunkList .is-hit').count());
+    await page.locator('#ragChunkList button').first().click();
+    await until(page,'games/xray/seenfinish');
+    const score=await page.innerText('#ragGroundingPill');
+    const selected=await page.innerText('#sourceCheck');
+    assert.match(selected,/selected/);
+    if(outcome==='late'){
+      await route.fulfill({contentType:'text/javascript',body:`export class RagVector3DViewer {
+        updateRetrievalState(result){window.matches=result.hits.length}
+        render(){} resize(){}
+      }`});
+      await page.locator('#ragPreview').waitFor({state:'hidden'});
+      assert.equal(await page.evaluate(()=>window.matches),shown);
+    } else {
+      if(outcome==='blocked') await route.abort();
+      else await route.fallback();
+      await page.getByText(/3D unavailable/).waitFor();
+    }
+    assert.equal(await page.innerText('#sourceCheck'),selected);
+    assert.equal(await page.innerText('#ragGroundingPill'),score);
+    assert.equal(await page.locator('#ragChunkList button[aria-pressed=true]').count(),1);
+    assert.deepEqual((await sent(page)).filter(code=>code.startsWith('games/xray/')),
+      ['games/xray/view','games/xray/seenstart','games/xray/seenfinish']);
+  });
+}
