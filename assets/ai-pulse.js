@@ -7,7 +7,12 @@ import { createVisit } from './pulse-visit.js';
 import { initPulseArchive } from './pulse-archive.js?v=edition1';
 import { initRadar } from './ai-radar.js?v=sounds1';
 import { buildPulseXIntent, downloadPulseCard } from './pulse-export.js?v=sounds1';
-import { getActiveDepth } from './depth-dial.js';
+import {
+  classifySourceType,
+  getActiveDepth,
+  normalizeUpdateState,
+  sourceTypeLabel,
+} from './depth-dial.js';
 
 const HOUR = 3_600_000;
 const DAY = 24 * HOUR;
@@ -124,7 +129,9 @@ export function readStories(items, scanned) {
     ranks.add(row.rank);
     const lab_prompt = typeof row.lab_prompt === 'string' ? row.lab_prompt.trim().slice(0, 140) : '';
     const status = row.status === 'new' || row.status === 'holding' ? row.status : '';
-    stories.push({...row, lab_prompt, status, source_url: source, published});
+    const source_type = classifySourceType({ ...row, source_url: source });
+    const update_state = normalizeUpdateState(row);
+    stories.push({ ...row, lab_prompt, status, source_type, update_state, source_url: source, published });
   }
   return stories.sort((a, b) => a.rank - b.rank);
 }
@@ -536,9 +543,15 @@ export function initPulse({stats, openArchive, openLab, motionAllowed, isCovered
     byId('pulsePrev').hidden = visible.length < 2;
     if(nearby)paintFeature(story);
     viewer.show(story);
-    byId('pulseOutlet').textContent = story.source_name;
+    const srcLabel = sourceTypeLabel(story);
+    byId('pulseOutlet').textContent = `${story.source_name} · ${srcLabel}`;
     byId('pulseAge').dateTime = story.published_at;
     byId('pulseAge').textContent = formatAge(now - story.published);
+    if (change && change.hidden && story.update_state) {
+      change.hidden = false;
+      change.dataset.new = String(story.update_state === 'New');
+      change.textContent = story.update_state;
+    }
     byId('pulseHeadline').textContent = story.headline;
     byId('pulseHeadline').dataset.long=String(story.headline.length>69);
     byId('pulseWhat').textContent = story.what_happened;
@@ -552,8 +565,12 @@ export function initPulse({stats, openArchive, openLab, motionAllowed, isCovered
       channelNote.textContent = note.text;
       channelNote.hidden = note.hidden;
     }
-    byId('pulseSource').href = story.source_url;
-    byId('pulseSource').setAttribute('aria-label', 'Read source at ' + story.source_name + ' (opens in a new tab)');
+    const sourceLink = byId('pulseSource');
+    sourceLink.href = story.source_url;
+    if (sourceLink.firstChild && sourceLink.firstChild.nodeType === 3) {
+      sourceLink.firstChild.nodeValue = `Read ${srcLabel.toLowerCase()}`;
+    }
+    sourceLink.setAttribute('aria-label', `Read ${srcLabel.toLowerCase()} at ${story.source_name} (opens in a new tab)`);
     recommendation = experimentFor(story, all);
     const {rally = false, mode, title, href, question} = recommendation;
     const target = rally ? testSlot : testShelf;

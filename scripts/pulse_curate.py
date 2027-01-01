@@ -1005,15 +1005,300 @@ def build_story_zero_hype(story: dict, item: dict | None = None) -> dict:
     }
 
 
-def build_story_depth_notes(story: dict, zero_hype: dict) -> dict:
-    why = strip_hype_adjectives(story.get("why_it_matters") or "")
-    what = strip_hype_adjectives(story.get("what_happened") or "")
-    prompt = words(story.get("lab_prompt") or "")
-    return {
-        "curious": _clip_complete(why, 220),
-        "power": _clip_complete(f"{why} Practical check: {zero_hype['caveat']}", 320),
-        "builder": _clip_complete(f"{what} [{zero_hype['evidence_tag']}] Test prompt: {prompt}.", 360),
+def classify_source_type(item: dict) -> str:
+    """Classify a story's link as official, test, discussion, or reporting."""
+    if not isinstance(item, dict):
+        return "reporting"
+    explicit = words(item.get("source_type")).lower()
+    if explicit in {"official", "reporting", "discussion", "test"}:
+        return explicit
+    if is_discussion_link(item):
+        return "discussion"
+    src = words(item.get("source_name")).lower()
+    dom = domain_key(item.get("url") or item.get("source_url") or "")
+    title = words(item.get("title") or item.get("headline")).lower()
+    if (
+        dom in {"arxiv.org", "arcprize.org", "epoch.ai", "incidentdatabase.ai", "understandingai.org"}
+        or src in {"arxiv", "hugging face papers", "arc prize", "epoch ai", "ai incident database", "understanding ai"}
+        or ("huggingface.co/papers" in words(item.get("url") or item.get("source_url")).lower())
+        or bool(re.search(r"\b(?:independent\s+(?:eval|benchmark|test)|benchmark\s+results?|study\s+finds)\b", title))
+    ):
+        return "test"
+    if (
+        is_first_party_source(item)
+        or dom in {"status.openai.com", "status.claude.com", "ftc.gov", "claude.com", "platform.claude.com"}
+        or any(tok in src for tok in ("changelog", "release notes", "status", "official", "ftc"))
+    ):
+        return "official"
+    return "reporting"
+
+
+def classify_update_state(status: str, revised: bool, item: dict | None = None) -> str:
+    """Return New, Updated, or Still developing for transparent story-state pills."""
+    raw = item or {}
+    if revised or raw.get("material_revision"):
+        return "Updated"
+    text = f"{words(raw.get('title') or raw.get('headline'))} {words(raw.get('summary') or raw.get('what_happened'))}"
+    if status == "holding" or re.search(
+        r"\b(?:investigating|developing|ongoing|outage|degraded|waitlist|rolling\s+out|in\s+progress|preview)\b",
+        text,
+        re.I,
+    ):
+        return "Still developing"
+    return "New"
+
+
+EDITORIAL_SLOTS: dict[str, dict[str, str]] = {
+    "biggest_change": {
+        "id": "biggest_change",
+        "label": "Biggest change",
+        "reader_question": "Does this affect me?",
+    },
+    "try_this_today": {
+        "id": "try_this_today",
+        "label": "Try this today",
+        "reader_question": "Can I do it for free?",
+    },
+    "trending_or_asked": {
+        "id": "trending_or_asked",
+        "label": "Trending or asked",
+        "reader_question": "What are people asking?",
+    },
+    "level_up": {
+        "id": "level_up",
+        "label": "Level up",
+        "reader_question": "Can I improve my routine?",
+    },
+    "wild_card": {
+        "id": "wild_card",
+        "label": "Wild card",
+        "reader_question": "What surprised me?",
+    },
+}
+
+EDITORIAL_SLOT_ORDER = ("biggest_change", "try_this_today", "trending_or_asked", "level_up", "wild_card")
+
+INLINE_GLOSSARY: tuple[tuple[str, str, str], ...] = (
+    (r"\bopen[- ]weights?\b", "open weights", "downloadable model files you can run on your own machine"),
+    (r"\bcontext\s+window\b", "context window", "how much text or files the model can read in one pass"),
+    (r"\bquantiz\w*\b", "quantization", "shrinking model numbers so it fits on smaller hardware"),
+    (r"\bmcp\b", "MCP", "a standard plug-in format for connecting AI assistants to tools"),
+    (r"\brag\b|\bretriev\w*\b", "RAG", "looking up your own notes or docs before answering"),
+    (r"\bagent(?:s|ic)?\b", "AI agent", "software that plans steps and uses tools instead of only chatting"),
+    (r"\bbenchmarks?|\bevals?\b", "eval", "a repeatable test score that still needs checking on your own work"),
+    (r"\binference\b", "inference", "the step where a trained model generates an answer"),
+    (r"\bmultimodal\b", "multimodal", "handling text, images, or audio in the same model"),
+    (r"\btokens?\b", "token", "a short chunk of a word that models read and bill by"),
+    (r"\bapi\b", "API", "the developer connection apps use to call a model automatically"),
+)
+
+VERSION_EXTRACT_RE = re.compile(
+    r"\b(?:gpt[- ]?\d+(?:\.\d+)*\w*|claude(?:\s+(?:sonnet|opus|haiku))?\s+\d+(?:\.\d+)*|"
+    r"gemini\s+\d+(?:\.\d+)*\w*|llama\s*\d+(?:\.\d+)*\w*|qwen\s*\d+(?:\.\d+)*\w*|"
+    r"deepseek[- ]?[rv]\d+(?:\.\d+)*|v\d+\.\d+(?:\.\d+)?)\b",
+    re.I,
+)
+LICENSE_EXTRACT_RE = re.compile(
+    r"\b(Apache\s+2\.0|MIT\s+license|BSD-\d-Clause|GPLv\d|CC-BY[-\w]*|open[- ]weights?|open[- ]source)\b",
+    re.I,
+)
+
+
+def _pick_glossary_entry(text: str) -> tuple[str, str]:
+    for pattern, term, definition in INLINE_GLOSSARY:
+        if re.search(pattern, text or "", re.I):
+            return term, definition
+    return "prompt", "the plain-English instructions and examples you give an AI tool"
+
+
+def _match_editorial_slot(story: dict, item: dict | None, used: set[str], rank: int) -> str:
+    if rank == 1 and "biggest_change" not in used:
+        return "biggest_change"
+    raw = item or story
+    blob = f"{words(story.get('headline') or raw.get('title'))} {words(story.get('what_happened') or raw.get('summary'))} {words(story.get('category'))}".lower()
+    scores: dict[str, int] = {slot: 0 for slot in EDITORIAL_SLOT_ORDER if slot not in used}
+    if "try_this_today" in scores:
+        if re.search(r"\b(free|tool|editor|prompt|app|no[- ]code|template|browser|assistant|voice|image)\b", blob):
+            scores["try_this_today"] += 4
+        if story.get("category") == "AI Tools":
+            scores["try_this_today"] += 2
+    if "trending_or_asked" in scores:
+        if is_discussion_link(raw) or has_measured_audience_signal(raw):
+            scores["trending_or_asked"] += 5
+        if re.search(r"\b(trend|asking|debate|question|outage|policy|pricing|lawsuit|privacy)\b", blob):
+            scores["trending_or_asked"] += 3
+    if "level_up" in scores:
+        if re.search(r"\b(workflow|agent|coding|code|api|sdk|context|eval|benchmark|automate|routine|faster|cheaper)\b", blob):
+            scores["level_up"] += 4
+        if story.get("category") in {"AI Agents", "AI Models"}:
+            scores["level_up"] += 2
+    if "wild_card" in scores:
+        if re.search(r"\b(robot|robotics|drone|science|study|research|video|music|3d|game|world\s+model|creative|hardware)\b", blob):
+            scores["wild_card"] += 5
+        if story.get("category") == "AI Research":
+            scores["wild_card"] += 2
+    if "biggest_change" in scores:
+        if classify_source_type(raw) == "official":
+            scores["biggest_change"] += 3
+    if not scores:
+        return "biggest_change"
+    return max(scores, key=lambda k: (scores[k], -EDITORIAL_SLOT_ORDER.index(k)))
+
+
+def extract_story_facts(copy: dict, raw_item: dict | None = None, *, slot_id: str | None = None) -> dict:
+    """Build ONE verified fact record shared across Pulse depth_notes, Daily Loop depth_layers, and Frontier depth."""
+    item = raw_item or {}
+    headline = strip_hype_adjectives(copy.get("headline") or item.get("headline") or item.get("title") or "AI update").rstrip(".!?")
+    what = strip_hype_adjectives(copy.get("what_happened") or copy.get("summary") or item.get("summary") or headline)
+    if what and what[-1] not in ".!?":
+        what += "."
+    why = strip_hype_adjectives(copy.get("why_it_matters") or copy.get("why_care") or item.get("why_it_matters") or "")
+    if why and why[-1] not in ".!?":
+        why += "."
+    cat = words(copy.get("category") or item.get("category")) or "AI Tools"
+    source_name = words(copy.get("source_name") or item.get("source_name")) or "Linked source"
+    source_url = words(copy.get("source_url") or item.get("url") or item.get("source_url"))
+    source_type = classify_source_type({**item, "source_name": source_name, "url": source_url, "title": headline})
+    badge = classify_confidence_badge({**item, "source_name": source_name, "title": headline})
+    blob = f"{headline} {what} {why} {words(item.get('summary'))}"
+
+    ver_m = VERSION_EXTRACT_RE.search(blob)
+    version = ver_m.group(0) if ver_m else "Unversioned update"
+    lic_m = LICENSE_EXTRACT_RE.search(blob)
+    license_label = lic_m.group(0) if lic_m else "License not specified in source"
+
+    access_hits = sorted({m.group(0).lower() for m in ACCESS_TIER_RE.finditer(blob)})
+    price_hits = sorted({m.group(0) for m in PRICE_TOKEN_RE.finditer(blob)})
+    limit_parts = []
+    if access_hits:
+        limit_parts.append("Access: " + ", ".join(access_hits[:3]))
+    if price_hits:
+        limit_parts.append("Pricing: " + ", ".join(price_hits[:2]))
+    access_limits = (
+        "; ".join(limit_parts) + "."
+        if limit_parts
+        else "Plan tier, platform support, and region availability are governed by the linked source."
+    )
+
+    g_term, g_def = _pick_glossary_entry(blob)
+    slot_meta = EDITORIAL_SLOTS.get(slot_id or "biggest_change", EDITORIAL_SLOTS["biggest_change"])
+
+    # Fictional, low-stakes complete starter_prompt + concrete answer_check (separate from unfinished lab_prompt!).
+    topic_short = brief(headline, 64).rstrip("….")
+    starter_by_cat = {
+        "AI Models": (
+            f"Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to {topic_short}.",
+            "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
+        ),
+        "AI Agents": (
+            f"Draft a 3-step checklist for a fictional Cedar Library book-return workflow inspired by {topic_short}, marking which step requires a human check before sending any message.",
+            "Expected output: 3 numbered steps with an explicit human approval gate before external actions; fail if it skips the approval gate.",
+        ),
+        "AI Tools": (
+            f"Rewrite this fictional Harbor Park picnic notice ('Rain moves lunch from 12 pm to 1 pm at Pavilion B') into a 2-sentence reminder and verify every time and location matches.",
+            "Expected output: 2 concise sentences preserving '12 pm', '1 pm', and 'Pavilion B' exactly; fail if any time or place drifts.",
+        ),
+        "AI Research": (
+            f"Summarize this fictional claim ('Test A scored 88% on 20 sample riddles') into 1 plain-English takeaway and 1 limitation explaining why 20 samples cannot predict everyday reliability.",
+            "Expected output: 1 plain takeaway plus 1 clear sample-size caveat; fail if it exaggerates the score as guaranteed.",
+        ),
+        "AI Industry": (
+            f"Compare two fictional monthly plans (Free: 10 notes/day; Pro: $15/mo, unlimited notes) for a user who writes 4 notes/day and state clearly who can skip upgrading.",
+            "Expected output: Clear recommendation to stay on Free with the exact math (4 < 10); fail if it pushes an unnecessary upgrade.",
+        ),
     }
+    starter_prompt, answer_check = starter_by_cat.get(cat, starter_by_cat["AI Tools"])
+
+    older_wins_by_cat = {
+        "AI Models": "Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead.",
+        "AI Agents": "Older method still wins on one-off 2-minute tasks where verifying an agent's multi-step trace takes longer than clicking manually.",
+        "AI Tools": "Older method still wins for strict formatting or exact arithmetic where a spreadsheet formula never guesses.",
+        "AI Research": "Older method still wins in production until independent benchmarks confirm the gain outside the paper's narrow test set.",
+        "AI Industry": "Older method still wins if your current free tier already covers your weekly volume without migration risk.",
+    }
+    failure_by_cat = {
+        "AI Models": "Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs.",
+        "AI Agents": "Failure case: multi-step tool runs can stall in retry loops or act on stale assumptions without hard stops.",
+        "AI Tools": "Failure case: hidden plan caps or platform-only sync can break a workflow halfway through the week.",
+        "AI Research": "Failure case: benchmark scores often drop once prompts shift away from the study's exact setup.",
+        "AI Industry": "Failure case: rollout announcements frequently trail actual regional or account-tier availability.",
+    }
+    builder_settings_by_cat = {
+        "AI Models": "Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens.",
+        "AI Agents": "Key settings: enforce read-only dry-run mode, max step count, tool allowlists, and per-run spend caps.",
+        "AI Tools": "Key settings: lock CLI/SDK version, capture request/response logs, and isolate secrets from prompt context.",
+        "AI Research": "Key settings: match prompt format, temperature, and dataset split from the paper before comparing numbers.",
+        "AI Industry": "Key settings: abstract provider routing behind a thin adapter so pricing or rate-limit shifts stay reversible.",
+    }
+
+    zh_caveat = build_story_zero_hype({"category": cat, "what_happened": what}, item)["caveat"]
+    return {
+        "headline": headline,
+        "what_happened": what,
+        "why_it_matters": why or f"Affects how everyday users evaluate {cat.lower()} updates.",
+        "category": cat,
+        "source_name": source_name,
+        "source_url": source_url,
+        "source_type": source_type,
+        "evidence_tag": badge,
+        "version": version,
+        "license": license_label,
+        "access_limits": access_limits,
+        "glossary_term": g_term,
+        "glossary_def": g_def,
+        "slot_id": slot_meta["id"],
+        "slot_label": slot_meta["label"],
+        "reader_question": slot_meta["reader_question"],
+        "free_first_step": "Start on a free tier or sample prompt with fictional text before changing your routine.",
+        "workflow_before_after": (
+            f"Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. "
+            f"{older_wins_by_cat.get(cat, older_wins_by_cat['AI Tools'])}"
+        ),
+        "failure_case": failure_by_cat.get(cat, failure_by_cat["AI Tools"]),
+        "non_coder_check": "No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
+        "key_settings": builder_settings_by_cat.get(cat, builder_settings_by_cat["AI Tools"]),
+        "reproducible_check": f"Reproducible check: verify {version} outputs on a fixed 5-case regression fixture with source-logged inputs.",
+        "tech_limitation": zh_caveat,
+        "starter_prompt": starter_prompt,
+        "answer_check": answer_check,
+    }
+
+
+def build_three_depth_views(facts: dict) -> dict[str, str]:
+    """Derive 3 genuinely distinct depth views (curious/Everyday, power/Heavy User, builder/Builder) from one fact record."""
+    curious = _clip_complete(
+        f"{facts['what_happened']} Why care: {facts['why_it_matters']} "
+        f"Free first step: {facts['free_first_step']} "
+        f"({facts['glossary_term']}: {facts['glossary_def']}.)",
+        360,
+    )
+    power = _clip_complete(
+        f"{facts['workflow_before_after']} Limits: {facts['access_limits']} "
+        f"{facts['failure_case']} {facts['non_coder_check']}",
+        460,
+    )
+    builder = _clip_complete(
+        f"Primary source: {facts['source_name']} ({facts['source_type']}; {facts['version']}; {facts['license']}). "
+        f"{facts['key_settings']} {facts['reproducible_check']} Limitation: {facts['tech_limitation']}",
+        480,
+    )
+    for k, v in (("curious", curious), ("power", power), ("builder", builder)):
+        if v and v[-1] not in ".!?":
+            v += "."
+        if k == "curious":
+            curious = v
+        elif k == "power":
+            power = v
+        else:
+            builder = v
+    return {"curious": curious, "power": power, "builder": builder}
+
+
+def build_story_depth_notes(story: dict, zero_hype: dict, item: dict | None = None, *, slot_id: str | None = None) -> dict:
+    facts = extract_story_facts(story, item, slot_id=slot_id)
+    if zero_hype and zero_hype.get("caveat"):
+        facts["tech_limitation"] = zero_hype["caveat"]
+    return build_three_depth_views(facts)
 
 
 DISCUSSION_DOMAINS = frozenset({"news.ycombinator.com", "lobste.rs", "reddit.com", "www.reddit.com", "old.reddit.com"})
@@ -1137,16 +1422,23 @@ def build_buzz_stories(
             )[:180]
 
         status = "new" if revised else ("holding" if prior_keys and item["_link"] in prior_keys else "new")
+        source_type = classify_source_type(item)
+        update_state = classify_update_state(status, revised, item)
+        facts = extract_story_facts({**copy, "source_name": item["source_name"], "source_url": item["url"]}, item, slot_id="trending_or_asked")
         entry = {
             "rank": len(buzz_list) + 1,
             **copy,
             "accent": ACCENTS[copy["category"]],
             "status": status,
+            "update_state": update_state,
             "source_name": item["source_name"],
             "source_url": item["url"],
+            "source_type": source_type,
             "published_at": item["published_at"],
             "age_hours": math.floor(item["age_hours"] * 10000) / 10000,
             "is_buzz": True,
+            "starter_prompt": facts["starter_prompt"],
+            "answer_check": facts["answer_check"],
             "buzz_meta": {
                 "confidence_badge": badge,
                 "framing_label": "Today's big question",
@@ -1154,10 +1446,16 @@ def build_buzz_stories(
                 "reality_check": zh["caveat"],
             },
             "zero_hype": zh,
-            "depth_notes": build_story_depth_notes(copy, zh),
+            "depth_notes": build_three_depth_views(facts),
         }
         if revised:
             entry["material_revision"] = True
+            if prev_story:
+                entry["previous_revision"] = {
+                    "headline": words(prev_story.get("headline")),
+                    "published_at": words(prev_story.get("published_at")),
+                    "source_url": words(prev_story.get("source_url")),
+                }
         buzz_list.append(entry)
     return buzz_list
 
@@ -1337,6 +1635,7 @@ def curate_pulse(
     # Both Pulse and Buzz draw from the ONE shared eligible pool and share the skip exclusions.
     ranked = _pad_ranked(pool, ranked, skip, limit=5)
     stories = []
+    used_slots: set[str] = set()
     for idx in ranked[:5]:
         item = pool[idx]
         prev_story = prior_story_by_key.get(item["_link"])
@@ -1350,21 +1649,46 @@ def curate_pulse(
         else:
             copy = fallback(item)
         status = "new" if revised else ("holding" if prior_keys and item["_link"] in prior_keys else "new")
+        rank_num = len(stories) + 1
+        slot_id = _match_editorial_slot(copy, item, used_slots, rank_num)
+        used_slots.add(slot_id)
+        slot_meta = EDITORIAL_SLOTS[slot_id]
+        source_type = classify_source_type(item)
+        update_state = classify_update_state(status, revised, item)
         zh = build_story_zero_hype(copy, item)
+        facts = extract_story_facts(
+            {**copy, "source_name": item["source_name"], "source_url": item["url"]},
+            item,
+            slot_id=slot_id,
+        )
+        facts["tech_limitation"] = zh["caveat"]
         story_entry = {
-            "rank": len(stories) + 1,
+            "rank": rank_num,
             **copy,
             "accent": ACCENTS[copy["category"]],
             "status": status,
+            "update_state": update_state,
             "source_name": item["source_name"],
             "source_url": item["url"],
+            "source_type": source_type,
+            "editorial_slot": slot_meta["id"],
+            "editorial_slot_label": slot_meta["label"],
+            "reader_question": slot_meta["reader_question"],
+            "starter_prompt": facts["starter_prompt"],
+            "answer_check": facts["answer_check"],
             "published_at": item["published_at"],
             "age_hours": math.floor(item["age_hours"] * 10000) / 10000,
             "zero_hype": zh,
-            "depth_notes": build_story_depth_notes(copy, zh),
+            "depth_notes": build_three_depth_views(facts),
         }
         if revised:
             story_entry["material_revision"] = True
+            if prev_story:
+                story_entry["previous_revision"] = {
+                    "headline": words(prev_story.get("headline")),
+                    "published_at": words(prev_story.get("published_at")),
+                    "source_url": words(prev_story.get("source_url")),
+                }
         stories.append(story_entry)
 
     buzz_stories = build_buzz_stories(
@@ -1433,6 +1757,34 @@ def archive_edition(scan):
         prompt = words(item.get("lab_prompt"))
         if prompt and not EXTERNAL_TEXT.search(prompt):
             copy["lab_prompt"] = prompt[:LAB_PROMPT_LIMIT]
+        starter = words(item.get("starter_prompt"))
+        if starter and not EXTERNAL_TEXT.search(starter):
+            copy["starter_prompt"] = starter[:320]
+        ans_check = words(item.get("answer_check"))
+        if ans_check and not EXTERNAL_TEXT.search(ans_check):
+            copy["answer_check"] = ans_check[:260]
+        stype = words(item.get("source_type")).lower()
+        if stype in {"official", "reporting", "discussion", "test"}:
+            copy["source_type"] = stype
+        ustate = words(item.get("update_state"))
+        if ustate in {"New", "Updated", "Still developing"}:
+            copy["update_state"] = ustate
+        eslot = words(item.get("editorial_slot"))
+        if eslot in EDITORIAL_SLOTS:
+            copy["editorial_slot"] = eslot
+            copy["editorial_slot_label"] = EDITORIAL_SLOTS[eslot]["label"]
+        dnotes = item.get("depth_notes")
+        if isinstance(dnotes, dict) and all(isinstance(dnotes.get(k), str) and dnotes.get(k).strip() for k in ("curious", "power", "builder")):
+            clean_dn = {k: words(dnotes[k])[:500] for k in ("curious", "power", "builder")}
+            if not any(EXTERNAL_TEXT.search(v) for v in clean_dn.values()):
+                copy["depth_notes"] = clean_dn
+        prev_rev = item.get("previous_revision")
+        if isinstance(prev_rev, dict) and public_url(prev_rev.get("source_url") or ""):
+            copy["previous_revision"] = {
+                "headline": words(prev_rev.get("headline"))[:120],
+                "published_at": words(prev_rev.get("published_at"))[:40],
+                "source_url": words(prev_rev.get("source_url")),
+            }
         media = item.get("media")
         if isinstance(media, dict) and isinstance(media.get("slides"), list):
             page = media.get("page")
@@ -2006,6 +2358,26 @@ def build_daily_hype_and_depth(cards: dict, story: dict | None, date_str: str, l
 
     zh_caveat = build_story_zero_hype({"category": cat, "what_happened": clean_summary}, raw_story)["caveat"]
     the_receipt = _clip_complete(f"{clean_summary} Boundary check: {zh_caveat}", 360)
+    source_type = classify_source_type({**raw_story, "source_name": source_name, "url": big.get("source_url") or raw_story.get("source_url") or ""})
+    update_state = classify_update_state(
+        words(raw_story.get("status")) or "new",
+        bool(raw_story.get("material_revision")),
+        {**raw_story, "title": clean_headline, "summary": clean_summary},
+    )
+    facts = extract_story_facts(
+        {
+            "headline": big["headline"],
+            "what_happened": big["summary"],
+            "why_it_matters": big["why_care"],
+            "category": cat,
+            "source_name": source_name,
+            "source_url": big.get("source_url") or raw_story.get("source_url") or "",
+        },
+        raw_story,
+        slot_id=words(raw_story.get("editorial_slot")) or "biggest_change",
+    )
+    facts["tech_limitation"] = zh_caveat
+    depth_views = build_three_depth_views(facts)
 
     hype_vs_reality = {
         "poll_id": f"loop-{max(1, int(loop_number or 1))}-{date_str}",
@@ -2018,26 +2390,56 @@ def build_daily_hype_and_depth(cards: dict, story: dict | None, date_str: str, l
         "documented_trial": bool(raw_story.get("documented_trial")),
         "published_at": pub_stamp,
         "source_name": source_name,
+        "source_type": source_type,
+        "update_state": update_state,
     }
 
     depth_layers = {
         "curious": {
             "headline": big["headline"],
             "summary": big["summary"],
-            "why_care": big["why_care"],
-            "mode_hint": "Plain-English everyday view",
+            "why_care": _clip_complete(
+                f"{clean_why} Free first step: {facts['free_first_step']} ({facts['glossary_term']}: {facts['glossary_def']}.)",
+                320,
+            ),
+            "mode_hint": "Everyday · Plain-English takeaway & free first step",
+            "free_first_step": facts["free_first_step"],
+            "glossary": f"{facts['glossary_term']}: {facts['glossary_def']}",
+            "summary_note": depth_views["curious"],
         },
         "power": {
             "headline": _clip_complete(f"{clean_headline} — Workflow & Trade-Offs", 110),
-            "summary": _clip_complete(f"{clean_summary} Best daily use: pair with '{tip['title']}' and keep private data scrubbed.", 340),
-            "why_care": _clip_complete(f"{clean_why} Guardrail: {zh_caveat}", 320),
-            "mode_hint": "Daily heavy-user workflow & limits",
+            "summary": _clip_complete(
+                f"{facts['workflow_before_after']} Limits: {facts['access_limits']}",
+                360,
+            ),
+            "why_care": _clip_complete(
+                f"{facts['failure_case']} {facts['non_coder_check']}",
+                340,
+            ),
+            "mode_hint": "Heavy User · Before/after workflow, limits & failure case",
+            "limits": facts["access_limits"],
+            "failure_case": facts["failure_case"],
+            "comparison_check": facts["non_coder_check"],
+            "summary_note": depth_views["power"],
         },
         "builder": {
             "headline": _clip_complete(f"[{badge}] {clean_headline}", 110),
-            "summary": _clip_complete(f"Source ({source_name} · {cat}): {clean_summary} Verify failure modes before wiring into automated pipelines.", 360),
-            "why_care": _clip_complete(f"Engineering check: {zh_caveat} Safety invariant: {safe['quick_fix']}", 340),
-            "mode_hint": "Architecture, evidence & boundary check",
+            "summary": _clip_complete(
+                f"Primary source: {source_name} ({source_type}; {facts['version']}; {facts['license']}). {facts['key_settings']}",
+                380,
+            ),
+            "why_care": _clip_complete(
+                f"{facts['reproducible_check']} Limitation: {zh_caveat} Safety invariant: {safe['quick_fix']}",
+                360,
+            ),
+            "mode_hint": "Builder · Source, version, license, settings & reproducible check",
+            "source_type": source_type,
+            "version": facts["version"],
+            "license": facts["license"],
+            "reproducible_check": facts["reproducible_check"],
+            "limitation": zh_caveat,
+            "summary_note": depth_views["builder"],
         },
     }
 
@@ -2094,6 +2496,9 @@ def _fallback_daily_loop(stories: list[dict], date_str: str, loop_number: int, c
     try_prompt = (
         "Summarize in one sentence: The library closes at 3 on Friday. Return books at the outdoor drop after 3."
     )
+    try_answer_check = (
+        "Expected output: one sentence preserving '3 on Friday' and 'outdoor drop after 3'; fail if it invents hours."
+    )
     safety_title = "Pause Before Clicking Urgent AI-Written Texts"
     safety_summary = (
         "AI makes scam texts and emails sound polite and typo-free, so lookalike links and artificial deadlines are the real warning signs."
@@ -2109,6 +2514,8 @@ def _fallback_daily_loop(stories: list[dict], date_str: str, loop_number: int, c
             "plain_english": "The plain-English instruction you type or speak to tell an AI what you want it to help with.",
         },
     ]
+    top_source_type = classify_source_type(top) if top else "reporting"
+    top_update_state = classify_update_state(words(top.get("status")) or "new", bool(top.get("material_revision")), top) if top else "New"
     payload = {
         "date": date_str,
         "edition_id": date_str,
@@ -2120,11 +2527,14 @@ def _fallback_daily_loop(stories: list[dict], date_str: str, loop_number: int, c
                 "summary": summary,
                 "why_care": why_care,
                 "source_url": source_url,
+                "source_type": top_source_type,
+                "update_state": top_update_state,
             },
             "try_today": {
                 "title": try_title,
                 "how_to": try_how,
                 "starter_prompt": try_prompt,
+                "answer_check": words(top.get("answer_check")) or try_answer_check,
             },
             "safety_watch": {
                 "title": safety_title,
@@ -2269,17 +2679,28 @@ def curate_daily_loop(
         rating = "Real & Useful"
 
     fb_cards = fallback_payload["news_cards"]
+    chosen_source_type = classify_source_type(chosen_story)
+    chosen_update_state = classify_update_state(
+        words(chosen_story.get("status")) or "new",
+        bool(chosen_story.get("material_revision")),
+        chosen_story,
+    )
     big_story = {
         "headline": _clean_daily_text(big_raw.get("headline"), 96, strip_forum=True) or fb_cards["big_story"]["headline"],
         "reality_rating": rating,
         "summary": _clean_daily_text(big_raw.get("summary"), 280) or fb_cards["big_story"]["summary"],
         "why_care": _clean_daily_text(big_raw.get("why_care"), 180) or fb_cards["big_story"]["why_care"],
         "source_url": source_url,
+        "source_type": chosen_source_type,
+        "update_state": chosen_update_state,
     }
     try_today = {
         "title": _clean_daily_text(try_raw.get("title"), 88) or fb_cards["try_today"]["title"],
         "how_to": _clean_daily_text(try_raw.get("how_to"), 220) or fb_cards["try_today"]["how_to"],
         "starter_prompt": _clean_daily_text(try_raw.get("starter_prompt"), 260) or fb_cards["try_today"]["starter_prompt"],
+        "answer_check": _clean_daily_text(try_raw.get("answer_check"), 220)
+        or words(chosen_story.get("answer_check"))
+        or fb_cards["try_today"].get("answer_check", "Check that every detail in the output matches your fictional input with zero invented facts."),
     }
     safety_watch = {
         "title": _clean_daily_text(safe_raw.get("title"), 96) or fb_cards["safety_watch"]["title"],

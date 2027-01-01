@@ -13,6 +13,7 @@ import {
   initDepthAndNewsControls,
   readPollVote,
   recordPollVote,
+  sourceTypeLabel,
 } from './depth-dial.js';
 import { initRsiDeck } from './rsi-deck.js';
 
@@ -370,13 +371,13 @@ export function renderDailyLoopCardDom(
       if (hasNumericScore) {
         const base = computeCommunityTallies(hvr.hype_score, null);
         voteStatus.textContent = activeVote
-          ? `Your call: ${activeVote === 'real' ? 'Real Leap' : 'Overhyped'} (saved locally) · Billy’s preset split: ${base.realPct}% / ${base.hypePct}%`
-          : `Billy’s preset split: ${base.realPct}% Real Leap · ${base.hypePct}% Overhyped · Your call: Not voted yet`;
+          ? `Your call: ${activeVote === 'real' ? 'Real Leap' : 'Overhyped'} (saved locally) · Billy’s preset split: ${base.realPct}% / ${base.hypePct}% (editorial)`
+          : `Billy’s preset split: ${base.realPct}% Real Leap · ${base.hypePct}% Overhyped (editorial) · Your call: Not voted yet`;
       } else {
         const verdict = String(bs.reality_rating || 'Watch & Wait');
         voteStatus.textContent = activeVote
-          ? `Your call: ${activeVote === 'real' ? 'Real Leap' : 'Overhyped'} (saved locally) · Billy’s judgment: ${verdict}`
-          : `Billy’s judgment: ${verdict} · Your call: Not voted yet`;
+          ? `Your call: ${activeVote === 'real' ? 'Real Leap' : 'Overhyped'} (saved locally) · Billy’s judgment: ${verdict} (editorial)`
+          : `Billy’s judgment: ${verdict} (editorial) · Your call: Not voted yet`;
       }
     }
     if (realBtn) realBtn.setAttribute('aria-pressed', String(activeVote === 'real'));

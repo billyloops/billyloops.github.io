@@ -4,11 +4,14 @@ from __future__ import annotations
 
 import datetime as dt
 import gzip
+import http.client
 import ipaddress
 import json
 import random
 import re
+import ssl
 import sys
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -33,8 +36,20 @@ SOCKET_TIMEOUT_SEC = 26
 DOWNLOAD_DEADLINE_SEC = 28
 MAX_FEED_BYTES = 8 * 1024 * 1024  # 8 MB bounded download cap
 MAX_FETCH_WORKERS = 6
-MAX_HTTP_RETRIES = 2
+MAX_HTTP_RETRIES = 3
 MAX_RETRY_AFTER_SEC = 10.0
+HOST_STAGGER_SEC = 0.35
+
+_HOST_LOCKS_GUARD = threading.Lock()
+_HOST_LOCKS: dict[str, threading.Lock] = {}
+_HOST_LAST_REQ: dict[str, float] = {}
+_REAL_URLOPEN = urllib.request.urlopen
+
+
+def _fresh_ssl_context() -> ssl.SSLContext:
+    ctx = ssl.create_default_context()
+    ctx.options |= getattr(ssl, "OP_NO_TICKET", 0)
+    return ctx
 
 FAST_HF_MODELS = "https://huggingface.co/api/models?sort=trendingScore&direction=-1&limit=10"
 FAST_HF_SPACES = "https://huggingface.co/api/spaces?sort=trendingScore&direction=-1&limit=10"
@@ -249,6 +264,36 @@ def _decompress_payload(raw: bytes, encoding: str) -> bytes | None:
     return raw
 
 
+def _acquire_host_slot(url: str, *, min_gap_sec: float = HOST_STAGGER_SEC, sleep_fn=time.sleep) -> None:
+    """Serialize & stagger concurrent requests to the same hostname by >= 0.3s to prevent TLS bursts."""
+    host = (urllib.parse.urlsplit(str(url or "")).hostname or "").lower()
+    if not host or min_gap_sec <= 0:
+        return
+    with _HOST_LOCKS_GUARD:
+        lock = _HOST_LOCKS.setdefault(host, threading.Lock())
+    with lock:
+        now_m = time.monotonic()
+        prev = _HOST_LAST_REQ.get(host)
+        if prev is not None:
+            wait = min_gap_sec - (now_m - prev)
+            if wait > 0:
+                sleep_fn(wait)
+        _HOST_LAST_REQ[host] = time.monotonic()
+
+
+def _is_retryable_socket_error(exc: Exception) -> bool:
+    if isinstance(exc, (TimeoutError, ConnectionResetError, ConnectionError, ssl.SSLError, http.client.HTTPException)):
+        return True
+    if isinstance(exc, urllib.error.URLError):
+        reason = getattr(exc, "reason", None)
+        if isinstance(reason, (TimeoutError, ConnectionResetError, ConnectionError, ssl.SSLError, OSError)):
+            return True
+        if "10054" in str(exc) or "reset" in str(exc).lower() or "ssl" in str(exc).lower():
+            return True
+        return True
+    return isinstance(exc, OSError)
+
+
 def _get(
     url: str,
     *,
@@ -258,8 +303,9 @@ def _get(
     timeout: int = SOCKET_TIMEOUT_SEC,
     deadline_sec: int = DOWNLOAD_DEADLINE_SEC,
     max_bytes: int = MAX_FEED_BYTES,
+    host_stagger_sec: float = HOST_STAGGER_SEC,
 ) -> bytes:
-    """Fetch a feed with 25-28s bounded timeouts, 8 MB cap, compression, conditional headers, and jittered retries."""
+    """Fetch a feed with 25-28s bounded timeouts, 8 MB cap, per-host stagger, compression, conditional headers, and retries."""
     store = HTTP_CONDITIONAL_CACHE if cache is None else cache
     cached = store.get(url) if isinstance(store, dict) else None
     accept_enc = "gzip, deflate, br"
@@ -271,6 +317,8 @@ def _get(
             "Accept": "application/atom+xml, application/rss+xml, application/xml, application/json, text/xml;q=0.9, */*;q=0.8",
             "Accept-Encoding": accept_enc,
         }
+        if attempt > 0:
+            headers["Connection"] = "close"
         if isinstance(cached, dict) and cached.get("body") is not None:
             if cached.get("etag"):
                 headers["If-None-Match"] = str(cached["etag"])
@@ -278,10 +326,15 @@ def _get(
                 headers["If-Modified-Since"] = str(cached["last_modified"])
 
         request = urllib.request.Request(url, headers=headers)
+        if attempt == 0:
+            _acquire_host_slot(url, min_gap_sec=host_stagger_sec, sleep_fn=sleep_fn)
         deadline = time.monotonic() + deadline_sec
         data = bytearray()
         try:
-            with urllib.request.urlopen(request, timeout=timeout) as response:
+            open_kwargs = {"timeout": timeout}
+            if urllib.request.urlopen is _REAL_URLOPEN:
+                open_kwargs["context"] = _fresh_ssl_context()
+            with urllib.request.urlopen(request, **open_kwargs) as response:
                 resp_headers = getattr(response, "headers", {}) or {}
                 content_enc = ""
                 etag = ""
@@ -343,9 +396,9 @@ def _get(
                 last_exc = exc
                 continue
             raise FeedFetchError("network_error", f"HTTP {code}", status_code=code) from exc
-        except (TimeoutError, urllib.error.URLError, OSError) as exc:
+        except (TimeoutError, urllib.error.URLError, ConnectionResetError, ConnectionError, ssl.SSLError, http.client.HTTPException, OSError) as exc:
             last_exc = exc
-            if attempt < max_retries:
+            if _is_retryable_socket_error(exc) and attempt < max_retries:
                 sleep_fn(min(MAX_RETRY_AFTER_SEC, 0.5 * (2 ** attempt) + random.uniform(0.05, 0.30)))
                 continue
             raise FeedFetchError("network_error", _redact_error_text(exc)) from exc

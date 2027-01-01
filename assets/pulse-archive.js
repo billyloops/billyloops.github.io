@@ -1,4 +1,5 @@
 import {drawCover,coverKind} from './pulse-art.js?v=1';
+import {DEPTH_LABELS, getActiveDepth, normalizeUpdateState, sourceTypeLabel} from './depth-dial.js';
 
 const timestamp = new Intl.DateTimeFormat('en-US', {
   month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit',
@@ -125,15 +126,31 @@ export function initPulseArchive(section, {categories, readStories, experimentFo
     title.append(category, heading, node('span', story.source_name, 'edition-source'), stamp);
     entry.append(title);
     const body = node('div', undefined, 'edition-detail');
-    const date = node('p', 'Published ' + dateLabel(story.published) + ' · Rank #' + story.rank, 'edition-published');
+    const srcLabel = sourceTypeLabel(story);
+    const updateState = normalizeUpdateState(story);
+    const activeDepth = getActiveDepth();
+    const depthLabel = DEPTH_LABELS[activeDepth] || 'Everyday';
+    const depthCopy = story.depth_notes?.[activeDepth] || story.why_it_matters;
+    const date = node(
+      'p',
+      `Published ${dateLabel(story.published)} · Rank #${story.rank} · ${srcLabel} · ${updateState}`,
+      'edition-published'
+    );
     const why = node('p');
-    why.append(node('strong', 'Why it matters '), story.why_it_matters);
+    why.append(node('strong', `${depthLabel} lens `), depthCopy);
     const links = node('div', undefined, 'edition-links');
-    const source = node('a', 'Read source');
+    const source = node('a', `Read ${srcLabel.toLowerCase()}`);
     source.href = story.source_url;
     source.target = '_blank';
     source.rel = 'noopener noreferrer';
     body.append(date, node('p', story.what_happened), why);
+    if (story.previous_revision?.source_url) {
+      const prev = node('a', 'Previous revision');
+      prev.href = story.previous_revision.source_url;
+      prev.target = '_blank';
+      prev.rel = 'noopener noreferrer';
+      links.append(prev);
+    }
     if (options.question) {
       const cue = node('p', undefined, 'edition-cue');
       cue.append(node('strong', options.mode ? 'Try this ' : 'As you read '), options.question);
@@ -231,6 +248,7 @@ export function initPulseArchive(section, {categories, readStories, experimentFo
 
   search.addEventListener('input', render);
   for (const control of [topic, edition]) control.addEventListener('change', render);
+  globalThis.window?.addEventListener?.('billyloops:depthchange', render);
   reset.addEventListener('click', () => {
     search.value = topic.value = edition.value = '';
     render();

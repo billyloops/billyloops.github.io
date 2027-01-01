@@ -48,6 +48,24 @@ export function findChapterIndexAt(chapters, sec) {
   return chapters.length - 1;
 }
 
+export function formatShowNotesSummary(episode) {
+  const notes = episode?.show_notes;
+  if (!notes || typeof notes !== 'object') return null;
+  const affectedAccess = typeof notes.affected_access === 'string' ? notes.affected_access.trim() : '';
+  const starterPrompt = typeof notes.starter_prompt === 'string' ? notes.starter_prompt.trim() : '';
+  const answerCheck = typeof notes.answer_check === 'string' ? notes.answer_check.trim() : '';
+  const benchmarkMethods = Array.isArray(notes.benchmark_methods)
+    ? notes.benchmark_methods.filter((b) => b && typeof b.title === 'string' && b.title.trim())
+    : [];
+  const claimSources = Array.isArray(notes.claim_sources)
+    ? notes.claim_sources.filter((s) => s && safeHttps(s.url))
+    : [];
+  if (!affectedAccess && !starterPrompt && !answerCheck && !benchmarkMethods.length && !claimSources.length) {
+    return null;
+  }
+  return { affectedAccess, starterPrompt, answerCheck, benchmarkMethods, claimSources };
+}
+
 function safeHttps(url) {
   const clean = typeof url === 'string' ? url.trim() : '';
   return /^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(?:\/|$)/i.test(clean) ? clean : '';
@@ -244,7 +262,8 @@ export async function initPodcastPlayer() {
           a.href = href;
           a.target = '_blank';
           a.rel = 'noopener noreferrer';
-          a.textContent = `${s.source_name || 'Source'}: ${String(s.label || '').slice(0, 48)} ↗`;
+          const stype = s.source_type ? ` (${s.source_type})` : '';
+          a.textContent = `${s.source_name || 'Source'}${stype}: ${String(s.label || '').slice(0, 48)} ↗`;
           srcRow.append(a);
         }
         if (srcRow.childElementCount) card.append(srcRow);
@@ -252,6 +271,42 @@ export async function initPodcastPlayer() {
 
       listEl.append(card);
     });
+
+    const notes = formatShowNotesSummary(episode);
+    if (notes) {
+      const box = document.createElement('article');
+      box.className = 'pod-chapter-item pod-show-notes';
+      box.setAttribute('role', 'listitem');
+      const title = document.createElement('span');
+      title.className = 'pod-chap-title';
+      title.textContent = 'Episode Notes · Plans, Prompt & Benchmark Methods';
+      box.append(title);
+      if (notes.affectedAccess) {
+        const p = document.createElement('p');
+        p.className = 'pod-chap-summary';
+        p.textContent = `Plans & platforms: ${notes.affectedAccess}`;
+        box.append(p);
+      }
+      if (notes.starterPrompt) {
+        const p = document.createElement('p');
+        p.className = 'pod-chap-summary';
+        p.textContent = `Starter prompt: ${notes.starterPrompt}`;
+        box.append(p);
+      }
+      if (notes.answerCheck) {
+        const p = document.createElement('p');
+        p.className = 'pod-chap-summary';
+        p.textContent = `Answer check: ${notes.answerCheck}`;
+        box.append(p);
+      }
+      if (notes.benchmarkMethods.length) {
+        const p = document.createElement('p');
+        p.className = 'pod-chap-summary';
+        p.textContent = `Benchmark methods: ${notes.benchmarkMethods.map((b) => `${b.title} (${b.source_label || 'Benchmark'})`).join(' · ')}`;
+        box.append(p);
+      }
+      listEl.append(box);
+    }
   }
 
   function renderTranscript(highlightTurnKey = '') {
@@ -493,13 +548,16 @@ export async function initPodcastPlayer() {
 
   window.addEventListener('pagehide', pausePlayback);
 
-  // Hydrate optional 6-voice Kaia audition grid if manifest is available
+  // Hydrate optional 6-voice Kaia audition grid only when catalog explicitly advertises a manifest URL
   void (async () => {
     const sec = by('kaiaAuditionSection');
     const grid = by('kaiaAuditionGrid');
-    if (!sec || !grid) return;
+    const manifestUrl = typeof catalog?.audition_manifest_url === 'string' && catalog.audition_manifest_url.trim()
+      ? catalog.audition_manifest_url.trim()
+      : (sec?.dataset?.manifestUrl || '');
+    if (!sec || !grid || !manifestUrl) return;
     try {
-      const r = await fetch('/assets/podcast-samples/manifest.json', { cache: 'no-cache' });
+      const r = await fetch(manifestUrl, { cache: 'no-cache' });
       if (!r.ok) return;
       const manifest = await r.json();
       const samples = Array.isArray(manifest?.samples) ? manifest.samples : [];

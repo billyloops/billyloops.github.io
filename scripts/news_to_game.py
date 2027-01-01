@@ -133,33 +133,40 @@ def build_news_game_seed(
         source_url = str(story.get("source_url") or "https://billyloops.com/briefing/").strip()
         impact = int(story.get("impact_score") or 72)
 
-        seeds.append(
-            {
-                "rank": idx + 1,
-                "story_headline": headline,
-                "story_category": str(story.get("category") or "AI News"),
-                "why_it_matters": why,
-                "impact_score": impact,
-                "source_name": source_name,
-                "source_url": source_url,
-                "matched_game": route,
-                "quick_check": {
-                    "question": f"Based on today's signal ({source_name}), what is the smartest way to test \"{re.sub(r'\\s+', ' ', headline)[:76]}\"?",
-                    "options": [
-                        {
-                            "label": "Test it hands-on with clear constraints and verify real outputs",
-                            "correct": True,
-                            "feedback": f"Spot on! {why}",
-                        },
-                        {
-                            "label": "Assume viral benchmarks guarantee zero failures in your workflow",
-                            "correct": False,
-                            "feedback": "Benchmarks often miss real-world edge cases—always inspect traces and verify outputs directly.",
-                        },
-                    ],
-                },
-            }
-        )
+        seed_row = {
+            "rank": idx + 1,
+            "story_headline": headline,
+            "story_category": str(story.get("category") or "AI News"),
+            "why_it_matters": why,
+            "impact_score": impact,
+            "source_name": source_name,
+            "source_url": source_url,
+            "source_type": str(story.get("source_type") or "reporting"),
+            "editorial_slot": str(story.get("editorial_slot") or ("biggest_change" if idx == 0 else "wild_card")),
+            "matched_game": route,
+            "quick_check": {
+                "question": f"Based on today's signal ({source_name}), what is the smartest way to test \"{re.sub(r'\\s+', ' ', headline)[:76]}\"?",
+                "options": [
+                    {
+                        "label": "Test it hands-on with clear constraints and verify real outputs",
+                        "correct": True,
+                        "feedback": f"Spot on! {why}",
+                    },
+                    {
+                        "label": "Assume viral benchmarks guarantee zero failures in your workflow",
+                        "correct": False,
+                        "feedback": "Benchmarks often miss real-world edge cases—always inspect traces and verify outputs directly.",
+                    },
+                ],
+            },
+        }
+        if isinstance(story.get("starter_prompt"), str) and story["starter_prompt"].strip():
+            seed_row["starter_prompt"] = story["starter_prompt"].strip()
+        if isinstance(story.get("answer_check"), str) and story["answer_check"].strip():
+            seed_row["answer_check"] = story["answer_check"].strip()
+        if isinstance(story.get("depth_notes"), dict):
+            seed_row["depth_notes"] = story["depth_notes"]
+        seeds.append(seed_row)
 
     # Sync frontier lab roster metadata for the Blind Frontier Arena
     labs_raw = frontier_data.get("labs") if isinstance(frontier_data.get("labs"), list) else []

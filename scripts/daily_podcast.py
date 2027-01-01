@@ -95,11 +95,12 @@ HEALTH_RE = re.compile(
 )
 
 CHAPTER_SPECS = (
-    ("lead_story", "01 · Cold Open & Today's Big Story", "cyan"),
-    ("frontier_labs", "02 · Big 6 Frontier Labs Rapid-Fire", "violet"),
-    ("pulse_and_rsi", "03 · Builder Pulse & Singularity/RSI Check", "amber"),
-    ("action_and_safety", "04 · Try-Today Play & Safety Guardrail", "emerald"),
+    ("lead_story", "01 · Today's Big Question & 30-Second Verdict", "cyan"),
+    ("frontier_labs", "02 · Bet You Didn't Know: Frontier Labs", "violet"),
+    ("pulse_and_rsi", "03 · Kaia's Reality Check & Level Up", "amber"),
+    ("action_and_safety", "04 · Try It With Billy & Safety Guardrail", "emerald"),
 )
+EXPECTED_CHAPTER_IDS = tuple(spec[0] for spec in CHAPTER_SPECS)
 
 KAIA_VOICE_CANDIDATES = (
     ("Aoede", "Breezy", "Relaxed, natural conversational co-host"),
@@ -358,15 +359,33 @@ def estimate_chapter_seconds(turns: list[dict]) -> int:
     return max(20, int(round(sec)))
 
 
+def _infer_source_type(url: str, source_name: str = "", explicit: str = "") -> str:
+    clean_exp = clean_ws(explicit).lower()
+    if clean_exp in {"official", "reporting", "discussion", "test"}:
+        return clean_exp
+    host = (urllib.parse.urlsplit(url).hostname or "").lower().removeprefix("www.")
+    sname = clean_ws(source_name).lower()
+    if host in {"news.ycombinator.com", "lobste.rs", "reddit.com", "old.reddit.com", "community.openai.com"} or sname in {"hacker news", "show hn", "lobsters", "lobsters ai", "reddit"}:
+        return "discussion"
+    if host in {"arxiv.org", "arcprize.org", "epoch.ai", "incidentdatabase.ai", "understandingai.org"} or "benchmark" in sname or "papers" in sname:
+        return "test"
+    if host in {"openai.com", "anthropic.com", "claude.com", "platform.claude.com", "blog.google", "deepmind.google", "ai.google.dev", "ai.meta.com", "x.ai", "mistral.ai", "qwen.ai", "status.openai.com", "status.claude.com", "ftc.gov", "billyloops.com"}:
+        return "official"
+    return "reporting"
+
+
 def _collect_chapter_sources(daily: dict, pulse: dict, frontier: dict, rsi: dict) -> dict[str, list[dict]]:
     cards = daily.get("news_cards") if isinstance(daily.get("news_cards"), dict) else {}
     big = cards.get("big_story") if isinstance(cards.get("big_story"), dict) else {}
     lead_sources = []
     big_url = safe_public_url(big.get("source_url"))
     if big.get("headline") and big_url:
+        sname = clean_ws((daily.get("hype_vs_reality") or {}).get("source_name") or "Linked source")
         lead_sources.append({
             "label": clean_ws(big.get("headline")),
-            "source_name": clean_ws((daily.get("hype_vs_reality") or {}).get("source_name") or "Primary Source"),
+            "source_name": sname,
+            "source_type": _infer_source_type(big_url, sname, big.get("source_type") or ""),
+            "claim": clean_ws(big.get("summary"))[:180],
             "url": big_url,
         })
 
@@ -376,9 +395,12 @@ def _collect_chapter_sources(daily: dict, pulse: dict, frontier: dict, rsi: dict
             continue
         u = safe_public_url(m.get("source_url"))
         if u and m.get("headline"):
+            sname = clean_ws(m.get("source_label") or m.get("lab"))
             frontier_sources.append({
                 "label": f"{clean_ws(m.get('lab'))}: {clean_ws(m.get('headline'))}",
-                "source_name": clean_ws(m.get("source_label") or m.get("lab")),
+                "source_name": sname,
+                "source_type": _infer_source_type(u, sname, m.get("source_type") or ""),
+                "claim": clean_ws(m.get("summary") or m.get("why_it_matters"))[:180],
                 "url": u,
             })
 
@@ -388,9 +410,12 @@ def _collect_chapter_sources(daily: dict, pulse: dict, frontier: dict, rsi: dict
             continue
         u = safe_public_url(s.get("source_url"))
         if u and s.get("headline"):
+            sname = clean_ws(s.get("source_name") or "AI Pulse")
             pulse_sources.append({
                 "label": clean_ws(s.get("headline")),
-                "source_name": clean_ws(s.get("source_name") or "AI Pulse"),
+                "source_name": sname,
+                "source_type": _infer_source_type(u, sname, s.get("source_type") or ""),
+                "claim": clean_ws(s.get("what_happened") or s.get("why_it_matters"))[:180],
                 "url": u,
             })
     for d in (rsi.get("dials") or [])[:2]:
@@ -398,21 +423,109 @@ def _collect_chapter_sources(daily: dict, pulse: dict, frontier: dict, rsi: dict
             continue
         u = safe_public_url(d.get("source_url"))
         if u and d.get("title"):
+            sname = clean_ws(d.get("source_label") or "Benchmark")
             pulse_sources.append({
                 "label": f"RSI Dial — {clean_ws(d.get('title'))}",
-                "source_name": clean_ws(d.get("source_label") or "Benchmark"),
+                "source_name": sname,
+                "source_type": "test",
+                "claim": clean_ws(d.get("verified_receipt"))[:180],
                 "url": u,
             })
 
     action_sources = [
-        {"label": "Play the News (60s interactive quiz)", "source_name": "Billy Loops", "url": "https://billyloops.com/play-the-news/"},
-        {"label": "Daily AI Briefing & Hype Tuner", "source_name": "Billy Loops", "url": "https://billyloops.com/briefing/"},
+        {"label": "Play the News (60s interactive quiz)", "source_name": "Billy Loops", "source_type": "official", "claim": "Two-round evidence check from today's briefing.", "url": "https://billyloops.com/play-the-news/"},
+        {"label": "Daily AI Briefing & Hype Tuner", "source_name": "Billy Loops", "source_type": "official", "claim": "Full 3-depth notes and copyable starter prompt.", "url": "https://billyloops.com/briefing/"},
     ]
     return {
         "lead_story": lead_sources,
         "frontier_labs": frontier_sources,
         "pulse_and_rsi": pulse_sources,
         "action_and_safety": action_sources,
+    }
+
+
+def _build_episode_show_notes(
+    chapters: list[dict],
+    daily: dict,
+    pulse: dict,
+    rsi: dict,
+    source_map: dict[str, list[dict]],
+) -> dict:
+    """Build rich show notes (richer than spoken audio): chapter timestamps, claim-mapped sources, plans/platforms, prompt + answer check, benchmark methods."""
+    cards = daily.get("news_cards") if isinstance(daily.get("news_cards"), dict) else {}
+    try_card = cards.get("try_today") if isinstance(cards.get("try_today"), dict) else {}
+    depths = daily.get("depth_layers") if isinstance(daily.get("depth_layers"), dict) else {}
+    power_layer = depths.get("power") if isinstance(depths.get("power"), dict) else {}
+    builder_layer = depths.get("builder") if isinstance(depths.get("builder"), dict) else {}
+
+    chapter_timestamps = [
+        {
+            "id": ch.get("id", ""),
+            "title": ch.get("title", ""),
+            "start_sec": ch.get("start_sec", 0),
+            "timestamp": _fmt_chapter_stamp(ch.get("start_sec", 0)),
+        }
+        for ch in chapters
+        if isinstance(ch, dict)
+    ]
+
+    claim_sources = []
+    seen: set[str] = set()
+    for cid in EXPECTED_CHAPTER_IDS:
+        for src in source_map.get(cid) or []:
+            u = safe_public_url(src.get("url"))
+            if not u or u in seen:
+                continue
+            seen.add(u)
+            claim_sources.append({
+                "chapter_id": cid,
+                "source_name": clean_ws(src.get("source_name") or "Source"),
+                "source_type": clean_ws(src.get("source_type") or "reporting"),
+                "label": clean_ws(src.get("label") or u),
+                "claim": clean_ws(src.get("claim") or ""),
+                "url": u,
+            })
+
+    affected_access = clean_ws(
+        power_layer.get("limits")
+        or (pulse.get("stories") or [{}])[0].get("zero_hype", {}).get("caveat")
+        or "Check account tier, regional rollout, and platform availability in the linked primary source."
+    )
+    starter_prompt = clean_ws(
+        try_card.get("starter_prompt")
+        or (pulse.get("stories") or [{}])[0].get("starter_prompt")
+        or "Summarize this fictional Oak Park notice in two sentences and verify every time and place."
+    )
+    answer_check = clean_ws(
+        try_card.get("answer_check")
+        or (pulse.get("stories") or [{}])[0].get("answer_check")
+        or "Expected result: every date, time, and constraint matches the fictional input with zero invented details."
+    )
+    benchmark_methods = []
+    for d in (rsi.get("dials") or [])[:4]:
+        if not isinstance(d, dict) or not clean_ws(d.get("title")):
+            continue
+        u = safe_public_url(d.get("source_url"))
+        benchmark_methods.append({
+            "title": clean_ws(d.get("title")),
+            "metric": clean_ws(d.get("metric_badge")),
+            "source_label": clean_ws(d.get("source_label") or "Benchmark"),
+            "method_note": clean_ws(d.get("verified_receipt"))[:220],
+            "url": u,
+        })
+
+    return {
+        "chapter_timestamps": chapter_timestamps,
+        "claim_sources": claim_sources[:12],
+        "affected_access": affected_access,
+        "starter_prompt": starter_prompt,
+        "answer_check": answer_check,
+        "builder_details": {
+            "version": clean_ws(builder_layer.get("version") or ""),
+            "license": clean_ws(builder_layer.get("license") or ""),
+            "reproducible_check": clean_ws(builder_layer.get("reproducible_check") or ""),
+        },
+        "benchmark_methods": benchmark_methods,
     }
 
 
@@ -425,7 +538,7 @@ def build_deterministic_podcast_script(
     now_utc: dt.datetime | None = None,
     edition_id: str | None = None,
 ) -> dict:
-    """Build a rich, conversational ~7.5-minute 4-chapter Billy & Kaia episode strictly from verified feeds."""
+    """Build a crisp ~950-1,050 word 4-chapter Billy & Kaia episode with a 30-second opening payoff strictly from verified feeds."""
     moment = (now_utc or dt.datetime.now(dt.timezone.utc)).astimezone(dt.timezone.utc).replace(microsecond=0)
     date_str = clean_ws(edition_id or daily.get("date") or moment.strftime("%Y-%m-%d"))
     loop_num = max(1, int(daily.get("loop_number") or 1))
@@ -436,103 +549,115 @@ def build_deterministic_podcast_script(
     try_card = cards.get("try_today") if isinstance(cards.get("try_today"), dict) else {}
     safe_card = cards.get("safety_watch") if isinstance(cards.get("safety_watch"), dict) else {}
     hvr = daily.get("hype_vs_reality") if isinstance(daily.get("hype_vs_reality"), dict) else {}
+    depths = daily.get("depth_layers") if isinstance(daily.get("depth_layers"), dict) else {}
+    power_layer = depths.get("power") if isinstance(depths.get("power"), dict) else {}
+    builder_layer = depths.get("builder") if isinstance(depths.get("builder"), dict) else {}
+    jargon_list = daily.get("jargon_terms") if isinstance(daily.get("jargon_terms"), list) else []
 
     headline = sanitize_spoken_line(big.get("headline") or "Today's Plain-English AI Signal", allow_tested=allow_tested).rstrip(".!?")
     rating = sanitize_spoken_line(big.get("reality_rating") or "Watch & Wait", allow_tested=allow_tested)
     big_summary = sanitize_spoken_line(big.get("summary") or "New everyday AI tools are shipping with documented constraints.", allow_tested=allow_tested)
     big_why = sanitize_spoken_line(big.get("why_care") or "Practical workflow gains matter far more than flashy demos.", allow_tested=allow_tested)
     source_name = sanitize_spoken_line(hvr.get("source_name") or "today's primary report", allow_tested=allow_tested)
-    big_question = sanitize_spoken_line(
-        hvr.get("the_buzz")
-        or f"Today's big question on {headline} is what changes in everyday tasks once independent reviewers check the claims.",
-        allow_tested=allow_tested,
-    )
     the_receipt = sanitize_spoken_line(hvr.get("the_receipt") or big_summary, allow_tested=allow_tested)
+
+    jargon_entry = next(
+        (j for j in jargon_list if isinstance(j, dict) and clean_ws(j.get("term")) and clean_ws(j.get("plain_english"))),
+        {"term": "context window", "plain_english": "how much text or notes a model can read in one pass"},
+    )
+    j_term = sanitize_spoken_line(jargon_entry.get("term") or "context window", allow_tested=allow_tested)
+    j_plain = sanitize_spoken_line(jargon_entry.get("plain_english") or "how much text a model can read at once", allow_tested=allow_tested).rstrip(".!?")
 
     dated_models = [
         m for m in (frontier.get("models") or [])
         if isinstance(m, dict) and clean_ws(m.get("published_date")) and clean_ws(m.get("headline"))
     ]
-    closed_models = [m for m in dated_models if m.get("tier") != "open"][:3]
-    open_models = [m for m in dated_models if m.get("tier") == "open"][:2]
+    top_frontier = dated_models[:2]
 
     stories = [s for s in (pulse.get("stories") or []) if isinstance(s, dict)]
-    pulse_picks = [s for s in stories if clean_ws(s.get("headline")).lower() != headline.lower()][:3]
+    pulse_picks = [s for s in stories if clean_ws(s.get("headline")).lower() != headline.lower()][:2]
     if not pulse_picks:
-        pulse_picks = stories[:3]
+        pulse_picks = stories[:2]
 
     rsi_date = sanitize_spoken_line(rsi.get("edition_date") or date_str, allow_tested=allow_tested)
     dials = [
         d for d in (rsi.get("dials") or [])
         if isinstance(d, dict) and clean_ws(d.get("title")) and clean_ws(d.get("verified_receipt"))
     ]
-    first_dial = dials[0] if len(dials) > 0 else None
-    second_dial = dials[3] if len(dials) > 3 else (dials[1] if len(dials) > 1 else None)
+    first_dial = dials[0] if dials else None
     rsi_phase = sanitize_spoken_line(rsi.get("overall_phase") or "Assisted Acceleration", allow_tested=allow_tested)
 
     try_title = sanitize_spoken_line(try_card.get("title") or "Try One Scoped Prompt", allow_tested=allow_tested).rstrip(".!?")
-    try_how = sanitize_spoken_line(try_card.get("how_to") or "Pick one small harmless daily task and compare the AI output against your own check.", allow_tested=allow_tested)
-    try_prompt = sanitize_spoken_line(try_card.get("starter_prompt") or "Organize this short list into three clear categories and highlight anything ambiguous.", allow_tested=allow_tested)
+    try_how = sanitize_spoken_line(try_card.get("how_to") or "Pick one small harmless daily task and compare the output against your own check.", allow_tested=allow_tested)
+    try_prompt = sanitize_spoken_line(try_card.get("starter_prompt") or "Organize this fictional library notice into two sentences and verify every time and place.", allow_tested=allow_tested)
+    try_check = sanitize_spoken_line(
+        try_card.get("answer_check") or "Expected result: every time, name, and constraint matches your input with zero invented details.",
+        allow_tested=allow_tested,
+    )
     safe_title = sanitize_spoken_line(safe_card.get("title") or "Keep Human Verification Gates On", allow_tested=allow_tested).rstrip(".!?")
-    safe_summary = sanitize_spoken_line(safe_card.get("summary") or "AI tools can sound completely confident even when they misread a number or detail.", allow_tested=allow_tested)
+    safe_summary = sanitize_spoken_line(safe_card.get("summary") or "AI tools can sound confident even when they misread a number or detail.", allow_tested=allow_tested)
     safe_fix = sanitize_spoken_line(safe_card.get("quick_fix") or "Double-check final numbers, names, and links before sending or saving.", allow_tested=allow_tested)
 
-    # Chapter 1: Cold Open & Today's Big Story (~270 words)
+    access_limits = sanitize_spoken_line(
+        power_layer.get("limits") or "Plan tier, platform support, and regional access depend on the linked release notes.",
+        allow_tested=allow_tested,
+    )
+    builder_version = sanitize_spoken_line(builder_layer.get("version") or "the documented release snapshot", allow_tested=allow_tested)
+    builder_license = sanitize_spoken_line(builder_layer.get("license") or "check the published license terms", allow_tested=allow_tested)
+
+    # Chapter 1 (lead_story): FIRST-30-SECONDS PAYOFF — Billy asks the practical question (<=32w), Kaia delivers concrete answer/verdict immediately (<=42w), then unpack 1 term in context (~240 words total)
     ch1_turns = [
         {
             "speaker": "Billy",
-            "style": "warm, upbeat morning podcast host",
+            "style": "warm, crisp morning host",
             "text": (
-                f"Hey friends, welcome to the Billy Loops Daily Podcast for Loop {loop_num} on {date_str}. "
-                f"I am Billy, a busy dad trying to keep up with AI without losing my mind, "
-                f"and across the studio desk is my co-host Kaia, our resident zero-hype detective. "
-                f"Kaia, we have a focused seven-minute rundown of dated releases, practical builder notes, "
-                f"and measured benchmark checks. Ready to dive in?"
+                f"Welcome to Billy Loops Loop {loop_num} for {date_str}. "
+                f"Today's big question via {source_name}: {headline} — does this actually change what normal people do today, Kaia?"
             ),
         },
         {
             "speaker": "Kaia",
-            "style": "bright, calm, friendly co-host",
+            "style": "direct, clear, helpful verdict",
             "text": (
-                "Always ready, Billy. Coffee is poured, primary sources are open, and we are sticking strictly to "
-                "documented facts so listeners know what is actually usable today versus what still needs outside verification."
+                f"Here is the quick answer right up front: Billy's editorial judgment is {rating}. "
+                f"{big_summary} Keep your current routine unless your tier already includes this update."
             ),
         },
         {
             "speaker": "Billy",
-            "style": "curious and conversational",
+            "style": "curious and relatable",
             "text": (
-                f"Let's start right at the top. Today's lead headline, reported via {source_name}, is: {headline}. "
-                f"{big_question} Kaia, we have not run a separate lab trial on this ourselves yet, so what does the primary receipt actually show?"
+                f"I love getting the verdict in thirty seconds. So we have not run our own separate lab trial on this yet — "
+                f"what is the exact boundary in the primary receipt, and can you unpack {j_term} in plain English?"
             ),
         },
         {
             "speaker": "Kaia",
-            "style": "clear, sharp, grounded analyst",
+            "style": "grounded, friendly explainer",
             "text": (
-                f"Billy's editorial judgment on this release is {rating}. Looking strictly at what is documented so far: {the_receipt} "
-                f"Notice the practical boundary — separating what is already shipping to users from claims that still await independent evaluation."
+                f"Quick definition in context: {j_term} simply means {j_plain}. "
+                f"Now look at the documented boundary: {the_receipt} "
+                f"That separates what already shipped from claims still waiting for outside verification."
             ),
         },
         {
             "speaker": "Billy",
-            "style": "relatable and enthusiastic",
+            "style": "practical everyday wrap",
             "text": (
-                f"That distinction helps so much. Because when a busy parent or small team reads a bold announcement, "
-                f"they just want to know whether to change their routine today or wait for outside checks. {big_why}"
+                f"That makes it easy to decide who can ignore it for now and who should peek at the notes. "
+                f"{big_why} {access_limits}"
             ),
         },
         {
             "speaker": "Kaia",
-            "style": "warm and practical",
+            "style": "warm transition",
             "text": (
-                "Exactly right. Treat early product claims as a starting clue rather than settled proof. "
-                "Check the license, check what runs locally versus in the cloud, and never wire an unverified tool straight into critical accounts."
+                "Full source links and affected plan limits are listed right inside today's show notes so you do not have to chase them down."
             ),
         },
     ]
 
-    # Chapter 2: Dated Frontier Lab Updates (~320 words; only cites dated entries, no mandatory 6-lab filler)
+    # Chapter 2 (frontier_labs): Bet You Didn't Know — 1-2 useful dated changes, overlooked tip, who has access (~240 words)
     def _model_blurb(m: dict) -> str:
         lab = sanitize_spoken_line(m.get("lab") or "Frontier Lab", allow_tested=allow_tested)
         pub_date = sanitize_spoken_line(m.get("published_date") or date_str, allow_tested=allow_tested)
@@ -541,183 +666,161 @@ def build_deterministic_podcast_script(
         why = sanitize_spoken_line(m.get("why_it_matters") or m.get("summary") or "", allow_tested=allow_tested)
         return f"On {pub_date}, {src_lbl} noted for {lab}: {hl}. {why}"
 
-    closed_first = " ".join(_model_blurb(m) for m in closed_models[:2]) or (
-        f"As of {date_str}, no new primary closed-lab model release crossed our verification bar today, so we are skipping filler recaps."
+    first_lab_note = _model_blurb(top_frontier[0]) if len(top_frontier) >= 1 else (
+        f"As of {date_str}, no single hosted lab dropped a fresh verified major release, so we are skipping empty roll-call filler."
     )
-    closed_next = (
-        _model_blurb(closed_models[2])
-        if len(closed_models) >= 3
-        else "For the remaining hosted labs without a fresh dated release today, the smart move is keeping existing workflows steady until public documentation changes."
-    )
-    open_blurb = " ".join(_model_blurb(m) for m in open_models[:2]) or (
-        f"On the open-weights side as of {date_str}, we are watching documented memory budgets and license terms rather than unverified leaderboard screenshots."
+    second_lab_note = _model_blurb(top_frontier[1]) if len(top_frontier) >= 2 else (
+        "On the open-weights side, check documented memory footprints and exact license terms before downloading large local checkpoints."
     )
 
     ch2_turns = [
         {
             "speaker": "Billy",
-            "style": "energetic transition",
+            "style": "bright, curious transition",
             "text": (
-                "Alright, let's move to Chapter Two: our Frontier Labs check. "
-                "Instead of forcing a roll call across every lab when nothing new shipped, we only highlight updates with a concrete publication date and source. "
-                "Kaia, what dated hosted-lab updates are on the board?"
+                "Chapter Two is Bet You Didn't Know. Instead of reciting six labs when half of them were quiet, "
+                "give us one or two useful dated changes people might have missed and tell us who actually has access."
             ),
         },
         {
             "speaker": "Kaia",
-            "style": "crisp news anchor cadence",
+            "style": "crisp, useful briefing",
             "text": (
-                f"Here are the dated reports on record. {closed_first} "
-                f"The practical pattern across those documented updates is clearer permission boundaries and deployment guardrails."
+                f"First useful change on record: {first_lab_note} "
+                f"Check your account tier and regional rollout notes before rebuilding a working habit around it."
             ),
         },
         {
             "speaker": "Billy",
-            "style": "thoughtful and engaged",
+            "style": "engaged and practical",
             "text": (
-                "I appreciate seeing the exact publication date attached to each update. Everyday users do not want yesterday's announcement recycled as breaking news. "
-                "Did any other hosted platform post a documented change?"
+                "And what is the overlooked practical tip from the rest of the dated lab ledger that saves time right away?"
             ),
         },
         {
             "speaker": "Kaia",
-            "style": "measured and informative",
+            "style": "sharp and clear",
             "text": (
-                f"{closed_next} My rule of thumb mirrors Billy's judgment: never rewrite a working project around a preview announcement "
-                f"until stable docs, pricing, and independent evaluations are public."
+                f"Second item worth flagging: {second_lab_note} "
+                f"Here is the overlooked tip: pin one stable model version for recurring tasks so silent model swaps never break your formatting."
             ),
         },
         {
             "speaker": "Billy",
-            "style": "excited builder energy",
+            "style": "appreciative wrap",
             "text": (
-                "Now let's check open-weight releases and local tools people can inspect on their own hardware, "
-                "where license terms and memory footprints are documented in plain view."
-            ),
-        },
-        {
-            "speaker": "Kaia",
-            "style": "upbeat and crisp",
-            "text": (
-                f"Here is what the dated open-weights ledger shows. {open_blurb} "
-                f"Checking quantization memory requirements and exact license terms up front saves hours of guesswork on a home laptop or workstation."
+                "Pinning a stable setup and knowing which plans get access first beats chasing every preview announcement. "
+                "All dated frontier links sit in today's show notes."
             ),
         },
     ]
 
-    # Chapter 3: Builder Pulse & Dated Benchmark Telemetry (~290 words)
-    pulse_lines = []
-    for item in pulse_picks[:2]:
-        hl = sanitize_spoken_line(item.get("headline") or "", allow_tested=allow_tested).rstrip(".!?")
-        src = sanitize_spoken_line(item.get("source_name") or "Pulse source", allow_tested=allow_tested)
-        pub_day = sanitize_spoken_line(str(item.get("published_at") or date_str)[:10], allow_tested=allow_tested)
-        what = sanitize_spoken_line(item.get("what_happened") or "", allow_tested=allow_tested)
-        why = sanitize_spoken_line(item.get("why_it_matters") or "", allow_tested=allow_tested)
-        if hl:
-            pulse_lines.append(f"From {src} on {pub_day}, {hl}: {what} {why}")
-    pulse_digest = " ".join(pulse_lines) or f"As of {date_str}, our 24-hour scan focused on documented developer tooling and evaluation checks."
+    # Chapter 3 (pulse_and_rsi): Kaia's Reality Check + Level Up — claim vs independent test, listener failure prediction, measurable heavy-user comparison + where older method wins + 1 builder detail (~280 words)
+    pulse_item = pulse_picks[0] if pulse_picks else {}
+    p_hl = sanitize_spoken_line(pulse_item.get("headline") or "recent developer workflow tooling", allow_tested=allow_tested).rstrip(".!?")
+    p_src = sanitize_spoken_line(pulse_item.get("source_name") or "AI Pulse", allow_tested=allow_tested)
+    p_day = sanitize_spoken_line(str(pulse_item.get("published_at") or date_str)[:10], allow_tested=allow_tested)
+    p_what = sanitize_spoken_line(pulse_item.get("what_happened") or "Teams published concrete evaluation limits.", allow_tested=allow_tested)
 
     if first_dial:
-        first_dial_line = (
-            f"In our {rsi_date} benchmark snapshot, {sanitize_spoken_line(first_dial.get('title'), allow_tested=allow_tested)} "
-            f"(sourced from {sanitize_spoken_line(first_dial.get('source_label') or 'published evaluations', allow_tested=allow_tested)}) "
-            f"notes: {sanitize_spoken_line(first_dial.get('verified_receipt'), allow_tested=allow_tested)}"
+        dial_line = (
+            f"Our {rsi_date} benchmark snapshot from {sanitize_spoken_line(first_dial.get('source_label') or 'published evaluations', allow_tested=allow_tested)} "
+            f"on {sanitize_spoken_line(first_dial.get('title'), allow_tested=allow_tested)} notes: "
+            f"{sanitize_spoken_line(first_dial.get('verified_receipt'), allow_tested=allow_tested)}"
         )
     else:
-        first_dial_line = f"For {rsi_date}, no new autonomous-horizon benchmark suite was published, so human review gates remain essential."
-
-    if second_dial:
-        second_dial_line = (
-            f"And {sanitize_spoken_line(second_dial.get('title'), allow_tested=allow_tested)} "
-            f"({sanitize_spoken_line(second_dial.get('source_label') or 'published evaluations', allow_tested=allow_tested)}) "
-            f"records: {sanitize_spoken_line(second_dial.get('verified_receipt'), allow_tested=allow_tested)}"
-        )
-    else:
-        second_dial_line = "Until fresh third-party measurements land, keep tasks scoped to short verifiable steps."
+        dial_line = f"In our {rsi_date} check, independent multi-step evaluations still show errors compounding on unattended runs."
 
     ch3_turns = [
         {
             "speaker": "Billy",
-            "style": "curious and conversational",
+            "style": "playful detective energy",
             "text": (
-                "Moving into Chapter Three — let's check the twenty-four-hour Builder Pulse alongside dated benchmark measurements. "
-                "Kaia, besides our lead story, which dated reports stood out in the last day?"
+                f"Chapter Three is Kaia's Reality Check and Level Up. From {p_src} on {p_day}, we saw {p_hl}: {p_what} "
+                f"Before Kaia shares the independent check, take two seconds and predict where a new AI workflow usually breaks first."
             ),
         },
         {
             "speaker": "Kaia",
-            "style": "clear and analytical",
+            "style": "analytical, encouraging",
             "text": (
-                f"Here are the concrete items from the past twenty-four hours. {pulse_digest} "
-                f"Each one highlights a specific workflow constraint you can verify from the primary link in our show notes."
+                f"If you guessed subtle detail drift or multi-step handoffs, you nailed it. "
+                f"Billy's framing keeps us in {rsi_phase}. {dial_line}"
             ),
         },
         {
             "speaker": "Billy",
-            "style": "skeptical smile, friendly",
+            "style": "practical heavy-user focus",
             "text": (
-                "Today's big question whenever new agent or model benchmarks appear is how much holds up outside a controlled demo. "
-                "Kaia, what do the dated evaluation receipts actually measure right now?"
+                "Let's make that measurable for heavy users trying to level up a weekly routine. "
+                "How do we compare the new flow against our old method, and when does the older method still win?"
             ),
         },
         {
             "speaker": "Kaia",
-            "style": "calm, data-driven",
+            "style": "clear, concrete comparison",
             "text": (
-                f"Billy's editorial framing keeps us in the {rsi_phase} regime. {first_dial_line} "
-                f"Scoped tasks with a human checking the output are genuinely helpful, while unattended runs still compound errors."
+                "Run three saved real-world tasks side by side and count total minutes, manual edits, and dollar cost. "
+                "The older method still wins on short two-minute templates, exact spreadsheet math, or strict formatting where reviewing AI output takes longer than doing it yourself."
             ),
         },
         {
             "speaker": "Billy",
-            "style": "impressed and grounded",
+            "style": "builder handoff",
             "text": (
-                f"{second_dial_line} "
-                f"Sticking to dated, measured numbers instead of recycled trend slogans makes it much easier to pick the right tool for a thirty-minute job."
+                "And give our builders one crisp technical detail before we jump into today's hands-on exercise."
+            ),
+        },
+        {
+            "speaker": "Kaia",
+            "style": "precise builder spec",
+            "text": (
+                f"For builders inspecting {builder_version} ({builder_license}): pin your snapshot ID, set temperature low for regression checks, "
+                f"and run a fixed five-case test suite before touching production. Full benchmark methods are linked in our show notes."
             ),
         },
     ]
 
-    # Chapter 4: Try-Today Play & Safety Guardrail (~190 words)
+    # Chapter 4 (action_and_safety): Try It With Billy — 1-minute aloud exercise, expected result, 1 failure case, safe habit, game/question invite (~230 words)
     ch4_turns = [
         {
             "speaker": "Billy",
             "style": "warm and practical",
             "text": (
-                "Before we wrap up in Chapter Four, we always like to leave listeners with two quick takeaways: "
-                "one fun sixty-second experiment to try today, and one safety habit to keep in your pocket. "
-                f"Today's action play is called {try_title}. Here is how it works: {try_how}"
+                f"Chapter Four is Try It With Billy — your one-minute hands-on test. "
+                f"Today's exercise is {try_title}. {try_how} "
+                f"Here is the exact low-stakes prompt you can copy from the show notes: {try_prompt}"
             ),
         },
         {
             "speaker": "Kaia",
-            "style": "encouraging and clear",
+            "style": "clear coaching tone",
             "text": (
-                f"And if you want a starter prompt you can copy right from our show notes, try this: {try_prompt} "
-                f"It is low-stakes, takes one minute, and immediately teaches you how well modern voice and language models handle messy everyday input."
+                f"Here is how to grade the output. {try_check} "
+                f"One failure case to watch for: models often smooth over a small constraint or invent a convenient time when a prompt feels casual."
             ),
         },
         {
             "speaker": "Billy",
-            "style": "friendly reminder",
+            "style": "friendly safety check",
             "text": (
-                f"Now hit us with today's safety guardrail, Kaia — what is the one catch to watch out for?"
+                "And before we head out, give us today's one-sentence safety habit to keep in our pocket."
             ),
         },
         {
             "speaker": "Kaia",
-            "style": "warm, reassuring, firm",
+            "style": "warm, steady reminder",
             "text": (
                 f"Keep this habit handy: {safe_title}. {safe_summary} {safe_fix} "
-                f"Treat AI drafts like a helpful sticky note, not a signed contract."
+                f"Use fictional examples when practicing, and keep personal details private."
             ),
         },
         {
             "speaker": "Billy",
             "style": "cheerful sign-off",
             "text": (
-                f"Love it. That is your Billy Loops Daily Podcast for Loop {loop_num}. "
-                "Every single source link, chapter jump, and our sixty-second Play the News quiz are waiting right below in the show notes on billyloops.com. "
+                f"That is Loop {loop_num} for {date_str}! Check today's show notes on billyloops.com for every timestamp, source link, "
+                "affected plan limit, and copyable prompt — then play the sixty-second Play the News game and send us the AI question you want checked next. "
                 "Stay curious, skip the hype, and Kaia and I will catch you tomorrow!"
             ),
         },
@@ -725,10 +828,10 @@ def build_deterministic_podcast_script(
 
     source_map = _collect_chapter_sources(daily, pulse, frontier, rsi)
     raw_chapters = [
-        (CHAPTER_SPECS[0], f"Unpacking '{headline}' ({date_str}) — Billy's judgment ({rating}) & primary receipt.", ch1_turns),
-        (CHAPTER_SPECS[1], "Dated frontier lab releases and documented open-weight updates.", ch2_turns),
-        (CHAPTER_SPECS[2], f"24h Builder Pulse reports + dated {rsi_phase} benchmark checks.", ch3_turns),
-        (CHAPTER_SPECS[3], f"Action play: {try_title} · Guardrail: {safe_title}.", ch4_turns),
+        (CHAPTER_SPECS[0], f"30-second verdict on '{headline}' ({date_str}) — Billy's judgment ({rating}) & {j_term} in plain English.", ch1_turns),
+        (CHAPTER_SPECS[1], "Bet You Didn't Know: dated frontier updates, overlooked setup tip, and who has access.", ch2_turns),
+        (CHAPTER_SPECS[2], f"Kaia's Reality Check + Level Up: {rsi_phase} test receipts, heavy-user comparison, and builder spec.", ch3_turns),
+        (CHAPTER_SPECS[3], f"Try It With Billy: {try_title} + expected result · Guardrail: {safe_title}.", ch4_turns),
     ]
 
     chapters = []
@@ -759,6 +862,7 @@ def build_deterministic_podcast_script(
         cursor += dur
 
     total_words = sum(c["word_count"] for c in chapters)
+    show_notes = _build_episode_show_notes(chapters, daily, pulse, rsi, source_map)
     return {
         "episode_id": f"ep-{loop_num}-{date_str}",
         "edition_id": date_str,
@@ -771,11 +875,12 @@ def build_deterministic_podcast_script(
         "audio_url": resolve_media_url(DEFAULT_AUDIO_REL),
         "hosts": ["Billy", "Kaia"],
         "title": f"Loop #{loop_num}: {headline}",
-        "tagline": "Billy & Kaia unpack dated AI releases, primary receipts, and practical everyday guardrails in plain English.",
+        "tagline": "Billy & Kaia deliver a 30-second verdict, dated receipts, heavy-user trade-offs, and a 1-minute hands-on test.",
         "duration_sec": cursor,
         "duration_estimated": True,
         "word_count": total_words,
         "engine": "deterministic-showrunner",
+        "show_notes": show_notes,
         "chapters": chapters,
     }
 
@@ -869,33 +974,34 @@ def curate_podcast_script(
     chapter_inputs = [
         (
             CHAPTER_SPECS[0],
-            340,
-            "Open the show warmly ('Hey friends, welcome to the Billy Loops Daily Podcast!'), introduce Billy & Kaia, "
-            "unpack today's Big Story using 'Today's big question' (never claim widespread excitement or that everybody is talking about it), "
-            "state Billy's editorial judgment clearly with the primary receipt, and use one relatable everyday analogy.",
+            240,
+            "FIRST-30-SECONDS RULE: Turn 1 (Billy, <=35 words) welcomes listeners and immediately asks the practical question using 'Today's big question' (never claim widespread excitement). "
+            "Turn 2 (Kaia, <=45 words) delivers a concrete, helpful answer/verdict immediately (stating Billy's editorial judgment and who has access vs. who can ignore it). "
+            "Then unpack the primary receipt and explain 1 technical term in plain English in context.",
             {
                 "loop_number": fallback["loop_number"],
                 "date": fallback["date"],
                 "documented_trial": allow_tested,
                 "big_story": (daily.get("news_cards") or {}).get("big_story"),
                 "hype_vs_reality": daily.get("hype_vs_reality"),
+                "jargon_terms": daily.get("jargon_terms"),
             },
         ),
         (
             CHAPTER_SPECS[1],
-            360,
-            "Cover ONLY the frontier lab entries below that carry a concrete published_date and source_label (skipping quiet labs rather than forcing a 6-lab recap). "
-            "Cite each update's date and source explicitly, trade quick reactions, compare hosted permissions vs. local open-weight memory/licensing, "
-            "and frame verdicts as Billy's editorial judgment.",
+            240,
+            "Bet You Didn't Know: Cover 1-2 useful dated changes from frontier_models (skipping quiet labs rather than forcing a 6-lab recap), "
+            "share one overlooked practical tip, and state clearly who has access. Speak source names aloud (zero URLs).",
             {
                 "frontier_models": dated_frontier_slice,
             },
         ),
         (
             CHAPTER_SPECS[2],
-            330,
-            "Cover 2–3 dated Builder Pulse stories from the last 24 hours (citing publisher and date), then ground claims using ONLY "
-            "the dated benchmark receipts supplied in rsi_telemetry below (never invent or recite fixed trend numbers not present in the JSON).",
+            270,
+            "Kaia's Reality Check + Level Up: Contrast a claim against an independent test using dated pulse_stories and rsi_telemetry receipts, "
+            "invite listeners to predict a failure mode before Kaia explains it, give a measurable heavy-user comparison including one case where the older method still wins, "
+            "and close with 1 concrete builder detail (version/license/settings).",
             {
                 "pulse_stories": [
                     {
@@ -927,10 +1033,9 @@ def curate_podcast_script(
         ),
         (
             CHAPTER_SPECS[3],
-            260,
-            "Walk listeners step-by-step through today's fun 60-second Try-Today action play and starter prompt, share "
-            "today's practical Safety Guardrail with a quick relatable example, and wrap with a cozy sign-off pointing "
-            "listeners to billyloops.com show notes and the 60-second Play the News quiz.",
+            230,
+            "Try It With Billy: Walk listeners aloud through today's 1-minute low-stakes exercise and starter prompt, state the expected result (answer_check) and 1 failure case, "
+            "share today's practical Safety Guardrail habit, and wrap inviting listeners to play the 60-second Play the News quiz and check the full show notes on billyloops.com.",
             {
                 "loop_number": fallback["loop_number"],
                 "try_today": (daily.get("news_cards") or {}).get("try_today"),
@@ -1017,6 +1122,7 @@ def curate_podcast_script(
     fallback["chapters"] = final_chapters
     fallback["duration_sec"] = cursor
     fallback["word_count"] = sum(c["word_count"] for c in final_chapters)
+    fallback["show_notes"] = _build_episode_show_notes(final_chapters, daily, pulse, rsi, source_map)
     fallback["engine"] = "gemini-chapter-showrunner" if gemini_chapters_used >= 3 else "deterministic-showrunner"
     return fallback
 
@@ -1304,6 +1410,18 @@ def synthesize_podcast_audio(
         ch["end_sec"] = round(cursor + dur, 1)
         cursor += dur + (gap_durs[idx] if idx < len(gap_durs) else 0.0)
 
+    if isinstance(episode.get("show_notes"), dict):
+        episode["show_notes"]["chapter_timestamps"] = [
+            {
+                "id": ch.get("id", ""),
+                "title": ch.get("title", ""),
+                "start_sec": ch.get("start_sec", 0),
+                "timestamp": _fmt_chapter_stamp(ch.get("start_sec", 0)),
+            }
+            for ch in chapters
+            if isinstance(ch, dict)
+        ]
+
     moment = (now_utc or dt.datetime.now(dt.timezone.utc)).astimezone(dt.timezone.utc).replace(microsecond=0)
     stamp = moment.isoformat().replace("+00:00", "Z")
     episode["duration_sec"] = int(round(lead_offset + total_speech_dur + (OUTRO_TAIL_SEC if use_bed else 0.0)))
@@ -1328,6 +1446,7 @@ def _fmt_chapter_stamp(sec: float) -> str:
 def _build_rss_show_notes_html(ep: dict, site_url: str) -> str:
     parts = [f"<p>{xml_escape(str(ep.get('tagline') or ''))}</p>"]
     chapters = [c for c in (ep.get("chapters") or []) if isinstance(c, dict)]
+    notes = ep.get("show_notes") if isinstance(ep.get("show_notes"), dict) else {}
     if chapters:
         parts.append("<p><strong>Chapters</strong></p><ul>")
         for ch in chapters:
@@ -1336,8 +1455,32 @@ def _build_rss_show_notes_html(ep: dict, site_url: str) -> str:
             summary = xml_escape(str(ch.get("summary") or ""))
             parts.append(f"<li><strong>{ts}</strong> — {title}: {summary}</li>")
         parts.append("</ul>")
+    if notes.get("affected_access"):
+        parts.append(f"<p><strong>Plans &amp; Platforms:</strong> {xml_escape(str(notes['affected_access']))}</p>")
+    if notes.get("starter_prompt"):
+        parts.append(f"<p><strong>Try-Today Prompt:</strong> {xml_escape(str(notes['starter_prompt']))}</p>")
+    if notes.get("answer_check"):
+        parts.append(f"<p><strong>Answer Check:</strong> {xml_escape(str(notes['answer_check']))}</p>")
+    if isinstance(notes.get("benchmark_methods"), list) and notes["benchmark_methods"]:
+        parts.append("<p><strong>Benchmark Methods</strong></p><ul>")
+        for bm in notes["benchmark_methods"][:4]:
+            if not isinstance(bm, dict) or not bm.get("title"):
+                continue
+            parts.append(
+                f"<li><strong>{xml_escape(str(bm.get('title')))}</strong> ({xml_escape(str(bm.get('source_label') or 'Benchmark'))}): "
+                f"{xml_escape(str(bm.get('method_note') or ''))}</li>"
+            )
+        parts.append("</ul>")
     seen_urls: set[str] = set()
     sources = []
+    for src in (notes.get("claim_sources") or []):
+        if not isinstance(src, dict):
+            continue
+        u = safe_public_url(src.get("url"))
+        if u and u not in seen_urls:
+            seen_urls.add(u)
+            stype = clean_ws(src.get("source_type") or "reporting")
+            sources.append((f"[{stype}] {clean_ws(src.get('label') or u)}", u))
     for ch in chapters:
         for src in ch.get("sources") or []:
             if not isinstance(src, dict):
@@ -1348,7 +1491,7 @@ def _build_rss_show_notes_html(ep: dict, site_url: str) -> str:
                 sources.append((clean_ws(src.get("label") or u), u))
     if sources:
         parts.append("<p><strong>Verified Sources</strong></p><ul>")
-        for label, u in sources[:10]:
+        for label, u in sources[:12]:
             parts.append(f'<li><a href="{xml_escape(u)}">{xml_escape(label)}</a></li>')
         parts.append("</ul>")
     parts.append(f'<p>Play the 60-second news quiz &amp; read the full transcript at <a href="{xml_escape(site_url.rstrip("/") + "/podcast/")}">billyloops.com/podcast/</a>.</p>')
@@ -1455,6 +1598,68 @@ def should_generate_episode(
     return True
 
 
+def validate_episode_before_publish(
+    episode: dict,
+    *,
+    daily: dict | None = None,
+    require_audio: bool = False,
+) -> tuple[bool, str]:
+    """Validate 4 locked chapters, 30-second payoff, transcript/link hygiene, quiz validity, and audio readiness before catalog/RSS update."""
+    if not isinstance(episode, dict):
+        return False, "episode payload missing"
+    chapters = episode.get("chapters")
+    if not isinstance(chapters, list) or len(chapters) != 4:
+        return False, f"expected 4 chapters, got {len(chapters) if isinstance(chapters, list) else 0}"
+    chap_ids = tuple(clean_ws(c.get("id")) for c in chapters if isinstance(c, dict))
+    if chap_ids != EXPECTED_CHAPTER_IDS:
+        return False, f"chapter IDs {chap_ids!r} != locked {EXPECTED_CHAPTER_IDS!r}"
+
+    wc = int(episode.get("word_count") or 0)
+    if not (750 <= wc <= 1800):
+        return False, f"word_count {wc} outside 750-1800 bounds"
+    if episode.get("duration_estimated"):
+        dur = int(episode.get("duration_sec") or 0)
+        if not (300 <= dur <= 720):
+            return False, f"estimated duration_sec {dur} outside 300-720s bounds"
+
+    # First-30-seconds rule: Turn 1 (Billy asks practical question), Turn 2 (Kaia delivers concrete answer/verdict <= 95 combined words)
+    ch1_turns = chapters[0].get("turns") if isinstance(chapters[0], dict) else []
+    if not isinstance(ch1_turns, list) or len(ch1_turns) < 2:
+        return False, "lead_story missing opening Billy & Kaia exchange"
+    if ch1_turns[0].get("speaker") != "Billy" or ch1_turns[1].get("speaker") != "Kaia":
+        return False, "lead_story must open with Billy asking and Kaia answering"
+    opening_words = len(clean_ws(ch1_turns[0].get("text")).split()) + len(clean_ws(ch1_turns[1].get("text")).split())
+    if opening_words > 105:
+        return False, f"opening question+verdict too slow ({opening_words} words > ~30-40s)"
+
+    for ch in chapters:
+        turns = ch.get("turns") or []
+        speakers = {t.get("speaker") for t in turns if isinstance(t, dict)}
+        if speakers != {"Billy", "Kaia"}:
+            return False, f"chapter {ch.get('id')} missing Billy/Kaia dialogue"
+        for t in turns:
+            txt = clean_ws(t.get("text"))
+            if URL_OR_HANDLE_RE.search(txt) or GITHUB_HOST_RE.search(txt):
+                return False, f"raw URL/handle/GitHub leaked in spoken transcript ({ch.get('id')})"
+        for src in ch.get("sources") or []:
+            u = clean_ws(src.get("url"))
+            if u and not safe_public_url(u):
+                return False, f"unsafe or GitHub source link in {ch.get('id')}: {u}"
+
+    if isinstance(daily, dict) and isinstance(daily.get("play_the_news"), dict):
+        ptn = daily["play_the_news"]
+        for rname in ("fact", "apply"):
+            rd = ptn.get(rname)
+            if not isinstance(rd, dict) or not clean_ws(rd.get("question")) or not clean_ws(rd.get("answer")):
+                return False, f"invalid play_the_news.{rname} round"
+
+    if require_audio:
+        if not episode.get("audio_ready") or not clean_ws(episode.get("audio_url")):
+            return False, "audio_ready=False or missing audio_url"
+
+    return True, "ok"
+
+
 def build_pilot_episode(
     *,
     episodes_path: Path = EPISODES_PATH,
@@ -1477,6 +1682,7 @@ def build_pilot_episode(
     validate_snapshot: bool | None = None,
     r2_uploader=upload_file_to_r2,
     r2_cfg: dict[str, str] | None = None,
+    synthesize_chapter=None,
 ) -> dict | None:
     daily = load_json(daily_path)
     pulse = load_json(pulse_path)
@@ -1533,7 +1739,9 @@ def build_pilot_episode(
         object_key = f"podcast/{episode['date']}-loop-{episode['loop_number']}.mp3"
         with tempfile.TemporaryDirectory() as tmp:
             tmp_mp3 = Path(tmp) / f"{episode['date']}-loop-{episode['loop_number']}.mp3"
-            ok = synthesize_podcast_audio(episode, tmp_mp3, api_key, kaia_voice=kaia_voice, now_utc=moment)
+            ok = synthesize_podcast_audio(
+                episode, tmp_mp3, api_key, kaia_voice=kaia_voice, now_utc=moment, synthesize_chapter=synthesize_chapter
+            )
             if not ok:
                 return None
             up = r2_uploader(tmp_mp3, object_key, content_type="audio/mpeg", cfg=r2_cfg, now_utc=moment)
@@ -1549,7 +1757,9 @@ def build_pilot_episode(
         episode["audio_url"] = resolve_media_url(rel_audio)
         episode["storage"] = "repo"
         if render_audio:
-            ok = synthesize_podcast_audio(episode, audio_out, api_key, kaia_voice=kaia_voice, now_utc=moment)
+            ok = synthesize_podcast_audio(
+                episode, audio_out, api_key, kaia_voice=kaia_voice, now_utc=moment, synthesize_chapter=synthesize_chapter
+            )
             if not ok:
                 print("[warn] Local podcast audio synthesis failed; preserving prior verified catalog.", file=sys.stderr)
                 return None
@@ -1557,8 +1767,19 @@ def build_pilot_episode(
             episode["audio_ready"] = True
             episode["audio_bytes"] = audio_out.stat().st_size
 
+    ok_pub, pub_reason = validate_episode_before_publish(episode, daily=daily, require_audio=bool(render_audio))
+    if not ok_pub:
+        print(f"[warn] Episode failed pre-publish validation ({pub_reason}); retaining prior catalog.", file=sys.stderr)
+        return None
+
     existing = load_json(episodes_path)
-    prior = [e for e in (existing.get("episodes") or []) if isinstance(e, dict) and e.get("episode_id") != episode["episode_id"]]
+    # Deduplicate by BOTH episode_id and edition_id/date so late corrections replace cleanly with 0 duplicates.
+    prior = [
+        e for e in (existing.get("episodes") or [])
+        if isinstance(e, dict)
+        and e.get("episode_id") != episode["episode_id"]
+        and clean_ws(e.get("edition_id") or e.get("date")) != episode["edition_id"]
+    ]
     catalog = {
         "schema_version": "1.0",
         "show_title": "Billy Loops Daily AI Podcast",

@@ -46,3 +46,22 @@ test('pilot podcast catalog and /podcast/ page wire Billy & Kaia chapters and up
     assert.ok(html.includes(`id="${id}"`), `Missing #${id} in podcast/index.html`);
   }
 });
+
+test('formatShowNotesSummary supports rich episode show_notes and skips legacy episodes cleanly', async () => {
+  const { formatShowNotesSummary } = await import('../assets/podcast-player.js');
+  assert.equal(formatShowNotesSummary({ title: 'Legacy episode' }), null);
+  const richSummary = formatShowNotesSummary({
+    show_notes: {
+      affected_access: 'Free tier and Pro plan.',
+      starter_prompt: 'Summarize this fictional bus schedule.',
+      answer_check: 'Expected output: preserves 8 am.',
+      benchmark_methods: [{ title: 'Autonomous Horizon', source_label: 'METR' }],
+      claim_sources: [{ url: 'https://claude.com/changelog', source_type: 'official' }],
+    },
+  });
+  assert.equal(richSummary.affectedAccess, 'Free tier and Pro plan.');
+  assert.equal(richSummary.starterPrompt, 'Summarize this fictional bus schedule.');
+  assert.equal(richSummary.answerCheck, 'Expected output: preserves 8 am.');
+  assert.equal(richSummary.benchmarkMethods.length, 1);
+  assert.equal(richSummary.claimSources.length, 1);
+});

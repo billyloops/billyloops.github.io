@@ -233,6 +233,7 @@ def build_multimedia_digest(
             "title": clean_ws(try_card.get("title") or "Try One Scoped Experiment"),
             "callout": trim_sentence(try_card.get("how_to") or "Test on a small harmless example first.", 190),
             "starter_prompt": trim_sentence(try_card.get("starter_prompt") or "", 180),
+            "answer_check": trim_sentence(try_card.get("answer_check") or "", 180),
             "voice_line": turn_text(2, try_card.get("how_to") or ""),
             "metric_pill": "Copy-Ready Starter Prompt",
             "depth": {
@@ -241,7 +242,11 @@ def build_multimedia_digest(
                     f"Workflow prompt: {try_card.get('starter_prompt') or try_card.get('how_to') or ''}",
                     185,
                 ),
-                "builder": "Pair this prompt with explicit tool-grounding and an <untrusted_data> boundary in /agent-lab/.",
+                "builder": trim_sentence(
+                    try_card.get("answer_check")
+                    or "Pair this prompt with explicit tool-grounding and an <untrusted_data> boundary in /agent-lab/.",
+                    185,
+                ),
             },
         },
         {
@@ -277,6 +282,7 @@ def build_multimedia_digest(
         "hype_score": hype_score,
         "buzz_label": buzz_label,
         "evidence_badge": evidence_badge,
+        "source_type": clean_ws(big.get("source_type") or hvr.get("source_type") or "reporting"),
         "the_buzz": the_buzz,
         "the_receipt": the_receipt,
         "overall_rsi_phase": rsi_phase,

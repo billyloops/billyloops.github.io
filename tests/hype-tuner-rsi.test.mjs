@@ -272,3 +272,130 @@ test('hype_score: null renders cleanly across ai-pulse.js, pulse-hub.js, and eve
     }
   }
 });
+
+test('Package 3 Teach: pulse-hub preserves depth_notes, update_state, previous_revision, and never mislabels discussions as primary', async () => {
+  const { sanitizeStory, buildStoryCard } = await import('../assets/pulse-hub.js');
+  const { readStories, experimentFor } = await import('../assets/ai-pulse.js');
+  const { renderDailyLoopCardDom } = await import('../assets/everyday-loop.js');
+  const { classifySourceType, sourceTypeLabel } = await import('../assets/depth-dial.js');
+
+  assert.equal(classifySourceType({ source_url: 'https://news.ycombinator.com/item?id=12345', source_name: 'Hacker News' }), 'discussion');
+  assert.equal(sourceTypeLabel({ source_url: 'https://news.ycombinator.com/item?id=12345', source_name: 'Hacker News' }), 'Discussion');
+  assert.equal(classifySourceType({ source_url: 'https://claude.com/changelog/rss.xml#c1', source_name: 'Claude Changelog' }), 'official');
+  assert.equal(classifySourceType({ source_url: 'https://epoch.ai/blog/test', source_name: 'Epoch AI' }), 'test');
+
+  const scannedTs = Date.parse('2027-01-01T11:00:00Z');
+  const sharedRaw = {
+    rank: 1,
+    category: 'AI Agents',
+    accent: 'cyan',
+    headline: 'Show HN: Local agent trace debugger',
+    what_happened: 'A builder shared an open-source trace inspector for local agent loops.',
+    why_it_matters: 'Helps spot tool loops before connecting real accounts.',
+    impact_score: 82,
+    source_name: 'Show HN',
+    source_url: 'https://news.ycombinator.com/item?id=99887766',
+    published_at: '2027-01-01T09:30:00Z',
+    update_state: 'Updated',
+    previous_revision: {
+      headline: 'Early trace inspector draft',
+      published_at: '2027-01-01T08:00:00Z',
+      source_url: 'https://news.ycombinator.com/item?id=99887700',
+    },
+    lab_prompt: 'When an AI agent loops on a tool call, builders check',
+    starter_prompt: 'Inspect this fictional 3-step library return trace and flag the loop.',
+    answer_check: 'Expected output: identifies step 2 retry loop cleanly.',
+    depth_notes: {
+      curious: 'Everyday view: plain-English summary with free first step.',
+      power: 'Heavy User view: before/after workflow where older method still wins on 2-min tasks.',
+      builder: 'Builder view: primary source Show HN (discussion; v1.0; MIT) reproducible check.',
+    },
+  };
+
+  // Homepage ai-pulse.js preserves depth_notes, source_type, update_state, and unfinished lab_prompt
+  const [homeStory] = readStories([sharedRaw], scannedTs);
+  assert.equal(homeStory.source_type, 'discussion');
+  assert.equal(homeStory.update_state, 'Updated');
+  assert.equal(homeStory.depth_notes.builder, sharedRaw.depth_notes.builder);
+  assert.doesNotMatch(homeStory.lab_prompt, /[.!?]$/);
+
+  // /pulse/ hub sanitizeStory preserves depth_notes, update_state, previous_revision, starter_prompt, answer_check
+  const hubStory = sanitizeStory(sharedRaw, scannedTs);
+  assert.equal(hubStory.source_type, 'discussion');
+  assert.equal(hubStory.update_state, 'Updated');
+  assert.deepEqual(hubStory.depth_notes, sharedRaw.depth_notes);
+  assert.equal(hubStory.previous_revision.source_url, 'https://news.ycombinator.com/item?id=99887700');
+  assert.equal(hubStory.starter_prompt, sharedRaw.starter_prompt);
+  assert.equal(hubStory.answer_check, sharedRaw.answer_check);
+
+  const makeDoc = () => {
+    const mk = (tag) => ({
+      tagName: tag.toUpperCase(),
+      className: '',
+      hidden: false,
+      style: { cssText: '' },
+      dataset: {},
+      attrs: new Map(),
+      children: [],
+      _text: '',
+      _html: '',
+      href: '',
+      setAttribute(k, v) { this.attrs.set(k, String(v)); },
+      addEventListener() {},
+      append(...kids) { this.children.push(...kids); },
+      querySelector(sel) { return this.querySelectorAll(sel)[0] || null; },
+      querySelectorAll(sel) {
+        const out = [];
+        const walk = (n) => {
+          for (const c of n.children || []) {
+            if (sel.startsWith('.') && String(c.className || '').split(/\s+/).includes(sel.slice(1))) out.push(c);
+            walk(c);
+          }
+        };
+        walk(this);
+        return out;
+      },
+      get textContent() { return this.children.length ? this.children.map((c) => c.textContent).join(' ') : this._text; },
+      set textContent(v) { this.children = []; this._html = ''; this._text = String(v); },
+      set innerHTML(v) {
+        this._html = String(v);
+        this.children = [
+          'p-what', 'p-takeaway', 'p-lab-title', 'p-lab-reason', 'p-starter-note',
+          'p-lab-link', 'p-watch', 'p-source-link', 'p-prev-rev', 'p-copy-btn', 'p-copy-status',
+        ].map((cls) => { const c = mk('span'); c.className = cls; return c; });
+      },
+    });
+    return { createElement: mk };
+  };
+
+  // Renders distinctly at all 3 depth levels & labels discussion link accurately (never "Read Primary Source")
+  const hubTexts = ['curious', 'power', 'builder'].map((d) => {
+    const card = buildStoryCard({ time: scannedTs, story: hubStory, options: experimentFor(hubStory) }, `t-${d}`, '', makeDoc(), d);
+    const srcLink = card.querySelector('.p-source-link');
+    assert.equal(srcLink.textContent, 'Read Discussion ↗');
+    assert.doesNotMatch(srcLink.textContent, /Primary Source/i);
+    assert.equal(card.querySelector('.p-prev-rev').hidden, false);
+    return card.querySelector('.p-takeaway').textContent;
+  });
+  assert.equal(new Set(hubTexts).size, 3);
+
+  // Daily Loop renders distinct copy across all 3 depths and labels preset split explicitly as editorial
+  const dailyData = {
+    news_cards: { big_story: { headline: sharedRaw.headline, reality_rating: 'Watch & Wait', summary: sharedRaw.what_happened, why_care: sharedRaw.why_it_matters } },
+    hype_vs_reality: { poll_id: 'p-1', hype_score: 45, buzz_label: "Today's big question", the_buzz: 'Q', evidence_badge: 'Builder Project', the_receipt: 'R' },
+    depth_layers: {
+      curious: { headline: 'H1', summary: sharedRaw.depth_notes.curious, why_care: 'Everyday why.' },
+      power: { headline: 'H2', summary: sharedRaw.depth_notes.power, why_care: 'Heavy User why.' },
+      builder: { headline: 'H3', summary: sharedRaw.depth_notes.builder, why_care: 'Builder why.' },
+    },
+  };
+  const dailySummaries = ['curious', 'power', 'builder'].map((d) => {
+    const slots = new Map(['dailyBigHeadline', 'dailyBigSummary', 'dailyBigWhy', 'dailyHypePoll', 'hypeVoteStatus'].map((id) => [
+      id, { id, textContent: '', innerHTML: '', hidden: false, classList: { toggle() {} }, setAttribute() {} },
+    ]));
+    renderDailyLoopCardDom((id) => slots.get(id), dailyData, { depth: d, mode: 'split', userVote: null });
+    assert.match(slots.get('hypeVoteStatus').textContent, /Billy’s preset split:.*editorial/i);
+    return slots.get('dailyBigSummary').innerHTML;
+  });
+  assert.equal(new Set(dailySummaries).size, 3);
+});

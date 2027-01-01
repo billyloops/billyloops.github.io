@@ -180,6 +180,7 @@ def load_latest_episode(
         for ep in episodes:
             if isinstance(ep, dict) and clean_ws(ep.get("edition_id") or ep.get("date")) == target:
                 return catalog, ep
+        raise LookupError(f"Episode for edition_id {target!r} not found in {episodes_path}")
     return catalog, episodes[0]
 
 
@@ -1453,10 +1454,18 @@ def main(argv: list[str] | None = None) -> int:
         backfill_date=explicit_backfill,
     )
 
-    catalog, episode = load_latest_episode(
-        Path(args.episodes_json),
-        edition_id=explicit_edition or explicit_backfill,
-    )
+    try:
+        catalog, episode = load_latest_episode(
+            Path(args.episodes_json),
+            edition_id=explicit_edition or explicit_backfill,
+        )
+    except (LookupError, ValueError) as exc:
+        print(
+            f"[retry] Podcast video stopped for edition {target_edition_id}: {exc}. "
+            "Preserving prior verified audio untouched.",
+            file=sys.stderr,
+        )
+        return 1
     # Preserve prior verified audio attributes unconditionally if video synthesis or upload fails.
     preserved_audio = {
         k: episode.get(k)
