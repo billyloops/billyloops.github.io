@@ -82,7 +82,9 @@ export function auditTracking(dir = root) {
       continue;
     }
     const main = join(dir, path, 'main.js');
-    if (!existsSync(main) || !/\bsrc=["'](?:\.\/)?main\.js[?"']/.test(page)) {
+    const direct = /\bsrc=["'](?:\.\/)?main\.js[?"']/.test(page);
+    const guarded = /<script type=["']module["']>[^<]*?import\(["']\.\/main\.js[?"']/.test(page);
+    if (!existsSync(main) || !(direct || guarded)) {
       warnings.add(path+' is missing its main.js controller');
       continue;
     }

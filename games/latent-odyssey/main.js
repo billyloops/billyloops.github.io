@@ -32,7 +32,6 @@ let currentDepth = ['curious', 'power', 'builder'].includes(params.get('depth'))
 let vec = { ...mission.start };
 const stats = counter(window, undefined, {autoVisit:false});
 bindPlayStats(stats);
-stats.watchGame('latent', $('biomeSlider'));
 
 let playing = false;
 stats.onChange(() => { playing = false; });
@@ -51,6 +50,7 @@ let toastTimer = 0;
 const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false;
 const world3d = new LatentWorld3D($('loCanvas'), { reducedMotion });
 const synth = new LatentAudioSynth();
+stats.watchGame('latent', $('biomeSlider'));
 
 function showToast(msg) {
   const el = $('loToast');
