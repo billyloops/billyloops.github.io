@@ -1,0 +1,39 @@
+{
+  "game": {
+    "date": "2027-01-01",
+    "bus": false,
+    "rounds": [
+      {
+        "label": "From the briefing",
+        "evidence": "SpaceX announced Grok 5, sharing internal tests showing it beats public models and matches Gemini 4 Neon.",
+        "question": "Whose testing produced the performance scores reported for Grok 5?",
+        "why": "The summary notes these are internal tests, meaning we still need outside verification.",
+        "correct": 1,
+        "choices": [
+          "independent labs",
+          "internal tests"
+        ]
+      },
+      {
+        "label": "Fictional situation",
+        "evidence": "A student claims a new app is the best homework helper because the app makers said so.",
+        "question": "Your teen says their new homework helper is the smartest ever based on one quiz. What do you do?",
+        "why": "A single internal test is not enough proof. It is smart to wait for independent reviews.",
+        "correct": 1,
+        "choices": [
+          "Buy the paid version",
+          "Wait for more tests"
+        ]
+      }
+    ],
+    "headline": "SpaceX announces Grok 5 with high benchmark scores",
+    "summary": "SpaceX announced Grok 5, sharing internal tests showing it beats public models and matches Gemini 4 Neon.",
+    "source": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
+    "limits": ""
+  },
+  "why": "Company tests are not independent. We need outside experts to verify these scores before deciding if it is useful.",
+  "activity": "When you read about a new AI model claiming record-breaking performance, ask your current assistant to list the testing conditions that might not apply to your daily tasks.",
+  "prompt": "What are the common blind spots when artificial intelligence models test their own performance?",
+  "tip": "Always look for independent reviews before changing your workflow based on a new model release.",
+  "coverage": ""
+}

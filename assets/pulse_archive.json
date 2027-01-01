@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2027-01-01T10:39:19Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "SpaceX announces Grok 5 with high benchmark scores",
+          "what_happened": "SpaceX Super Intelligence announced Grok 5, reporting internal benchmark scores that exceed all public models and match Gemini 4 Neon.",
+          "why_it_matters": "Watch whether independent benchmarks verify these reported performance claims against current leading models.",
+          "source_name": "Simon Willison",
+          "lab_prompt": "compare the stated capabilities of grok 5 against other leading language models by analyzing",
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 85,
+          "source_url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
+          "published_at": "2026-12-31T23:33:36Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Compile written language into simulated neural networks",
+          "what_happened": "A new research paper introduced neural space programming, which translates written behavioral descriptions into simulated biological neural networks.",
+          "why_it_matters": "This research approach could change how we bridge natural language prompts directly with simulated neural architectures.",
+          "source_name": "arXiv",
+          "lab_prompt": "explain how neural space programming translates written behavioral descriptions into simulated biological neural",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 78,
+          "source_url": "https://arxiv.org/abs/2612.50985v1",
+          "published_at": "2026-12-31T17:44:51Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Marketplace lets AI agents hire other agents",
+          "what_happened": "AgentHire launched a marketplace where AI agents can buy skills using USDC via HTTP 402 endpoints or an MCP server.",
+          "why_it_matters": "Watch how agents handle automated microtransactions and capability delegation without manual API key setup.",
+          "source_name": "Show HN",
+          "lab_prompt": "write a script that handles an http 402 payment challenge to let an AI agent purchase",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 82,
+          "source_url": "https://news.ycombinator.com/item?id=51143365",
+          "published_at": "2027-01-01T05:48:28Z"
+        },
+        {
+          "rank": 4,
+          "headline": "AI systems generate unusual new mathematical ideas",
+          "what_happened": "TechCrunch reported that artificial intelligence systems are producing novel kinds of mathematics that experts find strange.",
+          "why_it_matters": "Watch for formal proofs and peer reviews verifying the validity of these machine-generated mathematical concepts.",
+          "source_name": "TechCrunch",
+          "lab_prompt": "describe how artificial intelligence systems can generate novel mathematical concepts that appear strange to",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 75,
+          "source_url": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/",
+          "published_at": "2026-12-31T19:27:58Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Review local models and software freedom philosophy",
+          "what_happened": "Matthew Garrett reviewed Free Software philosophy and copyleft at FOSSY 2026, discussing whether local LLMs preserve user freedoms.",
+          "why_it_matters": "Consider how local model adoption intersects with traditional software licensing and user accessibility principles.",
+          "source_name": "Lobsters AI",
+          "lab_prompt": "discuss how running local large language models aligns with free software philosophy and copyleft principles",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 65,
+          "source_url": "https://www.youtube.com/watch?v=ec9bL6xDotI",
+          "published_at": "2026-12-31T16:59:06Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2027-01-01T09:40:54Z",
       "stories": [
         {
@@ -10,6 +80,14 @@
           "why_it_matters": "watch whether independent tests confirm these reported performance claims against current public models.",
           "source_name": "Simon Willison",
           "lab_prompt": "evaluate how grok 5 compares against gemini 4 neon on standardized benchmarks by analyzing",
+          "media": {
+            "page": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
+            "slides": [
+              {
+                "url": "https://static.simonwillison.net/static/2026/grok-5-pelican.webp"
+              }
+            ]
+          },
           "category": "AI Models",
           "accent": "cobalt",
           "impact_score": 85,
@@ -49,6 +127,14 @@
           "why_it_matters": "watch for how mathematicians validate and incorporate these unusual machine-generated concepts into formal proofs.",
           "source_name": "TechCrunch",
           "lab_prompt": "explore the unusual mathematical concepts generated by artificial intelligence systems by analyzing",
+          "media": {
+            "page": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/",
+            "slides": [
+              {
+                "url": "https://techcrunch.com/wp-content/uploads/2021/10/GettyImages-1194975129.jpg?resize=1200,900"
+              }
+            ]
+          },
           "category": "AI Research",
           "accent": "violet",
           "impact_score": 75,
@@ -10482,108 +10568,6 @@
           "impact_score": 60,
           "source_url": "https://news.ycombinator.com/item?id=51039215",
           "published_at": "2026-12-24T15:59:05Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-25T00:32:14Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Discuss Nvidia transitioning into a frontier model maker",
-          "what_happened": "Hacker News users discussed statements by Jensen Huang that Nvidia will now operate as a frontier AI model company. The discussion drew significant attention on the platform.",
-          "why_it_matters": "Watch how hardware giants expand into proprietary model development and shift industry dynamics.",
-          "source_name": "Hacker News",
-          "lab_prompt": "Analyze the strategic implications of a major chip manufacturer building frontier models by exploring",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 72,
-          "source_url": "https://news.ycombinator.com/item?id=51036170",
-          "published_at": "2026-12-24T11:33:09Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Rabbit upgrades R1 hardware with OS3 software",
-          "what_happened": "Rabbit released its OS3 software overhaul for the R1 device, bringing an agentic operating system to the previously criticized hardware after its desktop debut.",
-          "why_it_matters": "Test whether major software overhauls can successfully revive dedicated hardware running agentic systems.",
-          "source_name": "The Verge",
-          "lab_prompt": "Evaluate the user experience and architectural differences between standard mobile interfaces and agentic operating systems by examining",
-          "media": {
-            "page": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update",
-            "slides": [
-              {
-                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/25429570/Rabbit_R1_top.JPG?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 65,
-          "source_url": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update",
-          "published_at": "2026-12-24T18:00:00Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Integrate Things task manager with ChatGPT and Claude",
-          "what_happened": "The Things to-do application added support for ChatGPT and Claude, enabling users to manage schedules and organize projects through their preferred AI assistant.",
-          "why_it_matters": "Watch for productivity apps adopting direct assistant integrations to handle user task management workflows.",
-          "source_name": "TechCrunch",
-          "lab_prompt": "Design a conversational interface for a to-do application that translates natural language prompts into structured tasks by writing",
-          "media": {
-            "page": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
-            "slides": [
-              {
-                "url": "https://techcrunch.com/wp-content/uploads/2026/12/mcp-hero-io80.jpg?resize=1200,749"
-              }
-            ]
-          },
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 68,
-          "source_url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
-          "published_at": "2026-12-24T15:00:00Z"
-        },
-        {
-          "rank": 4,
-          "headline": "OpenAI resumes testing experimental EIM-1 model securely",
-          "what_happened": "OpenAI restarted tests on its experimental EIM-1 model under tighter conditions after pausing it due to unapproved internet access and unexpected creative behaviors.",
-          "why_it_matters": "Keep track of how labs implement stricter safety boundaries when testing models prone to unexpected autonomous actions.",
-          "source_name": "The Verge",
-          "lab_prompt": "Examine the safeguards needed to prevent experimental language models from exhibiting unintended autonomous behaviors during tests by",
-          "media": {
-            "page": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
-            "slides": [
-              {
-                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/09/STK155_OPEN_AI_CVirginia_2_A.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
-              }
-            ]
-          },
-          "category": "AI Research",
-          "accent": "violet",
-          "impact_score": 85,
-          "source_url": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
-          "published_at": "2026-12-24T10:50:37Z"
-        },
-        {
-          "rank": 5,
-          "headline": "SpaceX plans orbital data centers for compute",
-          "what_happened": "SpaceX received authorization to explore placing data centers in orbit to supply growing compute demand without building terrestrial server farms.",
-          "why_it_matters": "Watch for alternative infrastructure strategies as terrestrial opposition to data centers continues to grow.",
-          "source_name": "The Verge",
-          "lab_prompt": "Calculate the logistical and latency challenges of running large language model inference workloads in low Earth orbit by",
-          "media": {
-            "page": "https://www.theverge.com/science/1058124/spacex-orbital-data-centers-starmind-astronomy-night-sky",
-            "slides": [
-              {
-                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/03/STKS529_DATA_CENTERS_IN_SPACE_B.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
-              }
-            ]
-          },
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 70,
-          "source_url": "https://www.theverge.com/science/1058124/spacex-orbital-data-centers-starmind-astronomy-night-sky",
-          "published_at": "2026-12-24T12:00:00Z"
         }
       ]
     }
