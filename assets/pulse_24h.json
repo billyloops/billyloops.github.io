@@ -1,18 +1,18 @@
 {
-  "updated_at": "2027-01-01T17:04:33Z",
-  "last_checked_at": "2027-01-01T17:04:33Z",
+  "updated_at": "2027-01-01T17:29:25Z",
+  "last_checked_at": "2027-01-01T17:29:25Z",
   "next_scan_at": "2027-01-01T18:00:00Z",
-  "distinct_domains": 2,
-  "edition_theme": "Recent updates cover Grok 5 model performance rankings, political calls for an AI pause, and math discoveries.",
+  "distinct_domains": 3,
+  "edition_theme": "Latest model releases shift benchmark standings while open source projects launch training tools.",
   "stories": [
     {
       "rank": 1,
-      "headline": "SpaceX launches Grok 5 beta for subscribers",
-      "what_happened": "SpaceX released the Grok 5 beta for Ultra subscribers and invited testers at discounted pricing. The company reports the model delivers the first reply about 60% faster.",
-      "why_it_matters": "Watch for early user benchmarks to see if the claimed speed gains hold up in daily developer workflows.",
+      "headline": "SpaceX deploys Grok 5 beta for subscribers",
+      "what_happened": "SpaceX released the Grok 5 beta for Ultra subscribers with discounted tester pricing. According to the company, the model delivers initial replies about sixty percent faster.",
+      "why_it_matters": "Watch whether subscriber speed claims hold up under high-volume production usage.",
       "category": "AI Models",
-      "impact_score": 75,
-      "lab_prompt": "Evaluate whether the reported response speed improvement in Grok 5 beta changes how users",
+      "impact_score": 85,
+      "lab_prompt": "When testing the Grok 5 beta model for speed and response time, developers noticed that",
       "accent": "cobalt",
       "status": "holding",
       "update_state": "Still developing",
@@ -22,17 +22,17 @@
       "editorial_slot": "biggest_change",
       "editorial_slot_label": "Biggest change",
       "reader_question": "Does this affect me?",
-      "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to SpaceX launches Grok 5 beta for subscribers.",
+      "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to SpaceX deploys Grok 5 beta for subscribers.",
       "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
       "published_at": "2026-12-31T21:20:01Z",
-      "age_hours": 19.7422,
+      "age_hours": 20.1566,
       "zero_hype": {
         "evidence_tag": "Dated Report",
-        "shipped": "SpaceX released the Grok 5 beta for Ultra subscribers and invited testers at discounted pricing. The company reports the model delivers the first reply about 60% faster.",
+        "shipped": "SpaceX released the Grok 5 beta for Ultra subscribers with discounted tester pricing. According to the company, the model delivers initial replies about sixty percent faster.",
         "caveat": "Check independent evals, context pricing, and rate limits on your own tasks."
       },
       "depth_notes": {
-        "curious": "SpaceX released the Grok 5 beta for Ultra subscribers and invited testers at discounted pricing. The company reports the model delivers the first reply about 60% faster. Why care: Watch for early user benchmarks to see if the claimed speed gains hold up in daily developer workflows.",
+        "curious": "SpaceX released the Grok 5 beta for Ultra subscribers with discounted tester pricing. According to the company, the model delivers initial replies about sixty percent faster. Why care: Watch whether subscriber speed claims hold up under high-volume production usage.",
         "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs.",
         "builder": "Primary source: Techmeme (reporting; Unversioned update; License not specified in source). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
       },
@@ -48,8 +48,8 @@
       "impact_score": 66,
       "lab_prompt": "Before trusting a study on [AINews] Grok 5 beats Neon, puts SpaceXSI back on the frontier, a builder checks",
       "accent": "violet",
-      "status": "new",
-      "update_state": "Updated",
+      "status": "holding",
+      "update_state": "Still developing",
       "source_name": "Latent Space",
       "source_url": "https://latent.space/p/ainews-grok-5/",
       "source_type": "reporting",
@@ -59,7 +59,7 @@
       "starter_prompt": "Summarize this fictional claim ('Test A scored 88% on 20 sample riddles') into 1 plain-English takeaway and 1 limitation explaining why 20 samples cannot predict everyday reliability.",
       "answer_check": "Expected output: 1 plain takeaway plus 1 clear sample-size caveat; fail if it exaggerates the score as guaranteed.",
       "published_at": "2027-01-01T02:03:22Z",
-      "age_hours": 15.0197,
+      "age_hours": 15.4341,
       "zero_hype": {
         "evidence_tag": "Dated Report",
         "shipped": "December 31, 2026 — Grok 5 takes #1 on FrontierRSI.",
@@ -69,12 +69,6 @@
         "curious": "December 31, 2026 — Grok 5 takes #1 on FrontierRSI. Why care: I'd start with what the team actually tested before trying the idea on a different problem. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine. (prompt: the plain-English instructions and examples you give an AI tool.).",
         "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins in production until independent benchmarks confirm the gain outside the paper's narrow test set. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: benchmark scores often drop once prompts shift away from the study's exact setup.",
         "builder": "Primary source: Latent Space (reporting; Unversioned update; License not specified in source). Key settings: match prompt format, temperature, and dataset split from the paper before comparing numbers. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
-      },
-      "material_revision": true,
-      "previous_revision": {
-        "headline": "Grok 5 claims third place overall",
-        "published_at": "2027-01-01T02:03:22Z",
-        "source_url": "https://latent.space/p/ainews-grok-5/"
       },
       "cover_image": "assets/pulse-thumbs/46ef7cd5c133-ai.webp",
       "cover_kind": "editorial"
@@ -88,8 +82,8 @@
       "impact_score": 78,
       "lab_prompt": "Compare the evaluation criteria used by Artificial Analysis to rank Grok 5 behind",
       "accent": "cobalt",
-      "status": "new",
-      "update_state": "Updated",
+      "status": "holding",
+      "update_state": "Still developing",
       "source_name": "Techmeme",
       "source_url": "https://www.techmeme.com/261231/p22#a261231p22",
       "source_type": "reporting",
@@ -99,7 +93,7 @@
       "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to Artificial Analysis ranks Grok 5 fourth.",
       "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
       "published_at": "2026-12-31T21:40:01Z",
-      "age_hours": 19.4088,
+      "age_hours": 19.8233,
       "zero_hype": {
         "evidence_tag": "Dated Report",
         "shipped": "Artificial Analysis reports that Grok 5 ranks fourth on its Intelligence Index behind Claude Opus 5.6, Fable 5.2, and GPT-6.3 Astra. The model improved 25 points over Grok 4.7.",
@@ -110,99 +104,87 @@
         "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs.",
         "builder": "Primary source: Techmeme (reporting; Claude Opus 5.6; License not specified in source). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Claude Opus 5.6 outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
       },
-      "material_revision": true,
-      "previous_revision": {
-        "headline": "Artificial Analysis ranks Grok 5 fourth",
-        "published_at": "2026-12-31T21:40:01Z",
-        "source_url": "https://www.techmeme.com/261231/p22#a261231p22"
-      },
       "cover_image": "assets/pulse-thumbs/9398e149cf47-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 4,
-      "headline": "House Speaker calls for AI pause",
-      "what_happened": "The Financial Times reports that incoming US House Speaker Hakeem Jeffries called for a pause on advanced AI model development to prioritize safety.",
-      "why_it_matters": "Watch for potential legislative proposals or compliance requirements affecting advanced model training schedules.",
-      "category": "AI Industry",
-      "impact_score": 82,
-      "lab_prompt": "Examine the policy arguments for pausing advanced AI model development and how they might affect",
-      "accent": "amber",
+      "category": "AI Models",
+      "headline": "Cogore – Free, open source platform to learn LLM pretraining",
+      "what_happened": "Cogore started a few months ago as a side project for practicing backend and ML system design interviews.",
+      "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
+      "impact_score": 70,
+      "lab_prompt": "When a language model handles Cogore – Free, open source platform to learn LLM pretraining, the next token depends on",
+      "accent": "cobalt",
       "status": "new",
       "update_state": "New",
-      "source_name": "Techmeme",
-      "source_url": "https://www.techmeme.com/270101/p9#a270101p9",
-      "source_type": "reporting",
-      "editorial_slot": "try_this_today",
-      "editorial_slot_label": "Try this today",
-      "reader_question": "Can I do it for free?",
-      "starter_prompt": "Compare two fictional monthly plans (Free: 10 notes/day; Pro: $15/mo, unlimited notes) for a user who writes 4 notes/day and state clearly who can skip upgrading.",
-      "answer_check": "Expected output: Clear recommendation to stay on Free with the exact math (4 < 10); fail if it pushes an unnecessary upgrade.",
-      "published_at": "2027-01-01T16:45:31Z",
-      "age_hours": 0.3172,
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51147000",
+      "source_type": "discussion",
+      "editorial_slot": "trending_or_asked",
+      "editorial_slot_label": "Trending or asked",
+      "reader_question": "What are people asking?",
+      "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to Cogore – Free, open source platform to learn LLM pretraining.",
+      "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
+      "published_at": "2027-01-01T14:10:54Z",
+      "age_hours": 3.3086,
       "zero_hype": {
-        "evidence_tag": "Dated Report",
-        "shipped": "The Financial Times reports that incoming US House Speaker Hakeem Jeffries called for a pause on advanced AI model development to prioritize safety.",
-        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+        "evidence_tag": "Builder Project",
+        "shipped": "Cogore started a few months ago as a side project for practicing backend and ML system design interviews.",
+        "caveat": "Check independent evals, context pricing, and rate limits on your own tasks."
       },
       "depth_notes": {
-        "curious": "The Financial Times reports that incoming US House Speaker Hakeem Jeffries called for a pause on advanced AI model development to prioritize safety. Why care: Watch for potential legislative proposals or compliance requirements affecting advanced model training schedules.",
-        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins if your current free tier already covers your weekly volume without migration risk. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: rollout announcements frequently trail actual regional or account-tier availability.",
-        "builder": "Primary source: Techmeme (reporting; Unversioned update; License not specified in source). Key settings: abstract provider routing behind a thin adapter so pricing or rate-limit shifts stay reversible. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+        "curious": "Cogore started a few months ago as a side project for practicing backend and ML system design interviews. Why care: I'd check the license and memory needs to see where I can actually run it. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Access: open source. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
+        "builder": "Primary source: Show HN (discussion; Unversioned update; open source). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
       },
-      "cover_image": "assets/pulse-thumbs/331445f35800-ai.webp",
+      "cover_image": "assets/pulse-thumbs/1250ddb78676-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 5,
-      "category": "AI Agents",
-      "headline": "Many longtime skeptics now say AI can create new ideas, like \"tensor geometry\"…",
-      "what_happened": "Reported by Techmeme: Many longtime skeptics now say AI can create new ideas, like \"tensor geometry\", which OpenAI's agents used to solve the Riemann hypothesis and other…",
-      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-      "impact_score": 66,
-      "lab_prompt": "When an AI agent works on Many longtime skeptics now say AI can create new ideas, like \"tensor, it still needs",
-      "accent": "cyan",
+      "category": "AI Models",
+      "headline": "Nano neural chess – a 25 KB chess model with no search",
+      "what_happened": "Spent a week training the tiniest chess models that match typical human perf (elo 1400, 1800 and 2100).",
+      "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
+      "impact_score": 67,
+      "lab_prompt": "When a language model handles Nano neural chess – a 25 KB chess model with no search, the next token depends on",
+      "accent": "cobalt",
       "status": "new",
-      "update_state": "Updated",
-      "source_name": "Techmeme",
-      "source_url": "https://www.techmeme.com/270101/p4#a270101p4",
-      "source_type": "reporting",
-      "editorial_slot": "trending_or_asked",
-      "editorial_slot_label": "Trending or asked",
-      "reader_question": "What are people asking?",
-      "starter_prompt": "Draft a 3-step checklist for a fictional Cedar Library book-return workflow inspired by Many longtime skeptics now say AI can create new ideas, like, marking which step requires a human check before sending any message.",
-      "answer_check": "Expected output: 3 numbered steps with an explicit human approval gate before external actions; fail if it skips the approval gate.",
-      "published_at": "2027-01-01T07:30:01Z",
-      "age_hours": 9.5755,
+      "update_state": "New",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51147716",
+      "source_type": "discussion",
+      "editorial_slot": "try_this_today",
+      "editorial_slot_label": "Try this today",
+      "reader_question": "Can I do it for free?",
+      "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to Nano neural chess – a 25 KB chess model with no search.",
+      "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
+      "published_at": "2027-01-01T15:22:39Z",
+      "age_hours": 2.1127,
       "zero_hype": {
-        "evidence_tag": "Dated Report",
-        "shipped": "Reported by Techmeme: Many longtime skeptics now say AI can create new ideas, like \"tensor geometry\", which OpenAI's agents used to solve the Riemann hypothesis and other…",
-        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
+        "evidence_tag": "Builder Project",
+        "shipped": "Spent a week training the tiniest chess models that match typical human perf (elo 1400, 1800 and 2100).",
+        "caveat": "Check independent evals, context pricing, and rate limits on your own tasks."
       },
       "depth_notes": {
-        "curious": "Reported by Techmeme: Many longtime skeptics now say AI can create new ideas, like \"tensor geometry\", which OpenAI's agents used to solve the Riemann hypothesis and other…. Why care: I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins on one-off 2-minute tasks where verifying an agent's multi-step trace takes longer than clicking manually. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: multi-step tool runs can stall in retry loops or act on stale assumptions without hard stops.",
-        "builder": "Primary source: Techmeme (reporting; Unversioned update; License not specified in source). Key settings: enforce read-only dry-run mode, max step count, tool allowlists, and per-run spend caps. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
+        "curious": "Spent a week training the tiniest chess models that match typical human perf (elo 1400, 1800 and 2100). Why care: I'm curious how this changes which model I'd pick for an everyday task. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs.",
+        "builder": "Primary source: Show HN (discussion; Unversioned update; License not specified in source). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
       },
-      "material_revision": true,
-      "previous_revision": {
-        "headline": "OpenAI agents solve major math problems",
-        "published_at": "2027-01-01T07:30:01Z",
-        "source_url": "https://www.techmeme.com/270101/p4#a270101p4"
-      },
-      "cover_image": "assets/pulse-thumbs/447a923c50c9-ai.webp",
+      "cover_image": "assets/pulse-thumbs/120fde0e82a1-ai.webp",
       "cover_kind": "editorial"
     }
   ],
   "buzz_stories": [
     {
       "rank": 1,
-      "headline": "SpaceX launches Grok 5 beta for subscribers",
-      "what_happened": "SpaceX released the Grok 5 beta for Ultra subscribers and invited testers at discounted pricing. The company reports the model delivers the first reply about 60% faster.",
-      "why_it_matters": "Watch for early user benchmarks to see if the claimed speed gains hold up in daily developer workflows.",
+      "headline": "SpaceX deploys Grok 5 beta for subscribers",
+      "what_happened": "SpaceX released the Grok 5 beta for Ultra subscribers with discounted tester pricing. According to the company, the model delivers initial replies about sixty percent faster.",
+      "why_it_matters": "Watch whether subscriber speed claims hold up under high-volume production usage.",
       "category": "AI Models",
-      "impact_score": 80,
-      "lab_prompt": "Evaluate whether the reported response speed improvement in Grok 5 beta changes how users",
+      "impact_score": 85,
+      "lab_prompt": "When testing the Grok 5 beta model for speed and response time, developers noticed that",
       "accent": "cobalt",
       "status": "holding",
       "update_state": "Still developing",
@@ -210,29 +192,65 @@
       "source_url": "https://www.techmeme.com/261231/p21#a261231p21",
       "source_type": "reporting",
       "published_at": "2026-12-31T21:20:01Z",
-      "age_hours": 19.7422,
+      "age_hours": 20.1566,
       "is_buzz": true,
-      "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to SpaceX launches Grok 5 beta for subscribers.",
+      "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to SpaceX deploys Grok 5 beta for subscribers.",
       "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
       "buzz_meta": {
         "confidence_badge": "Dated Report",
         "framing_label": "Today's big question",
-        "excitement_angle": "Today's big question: What does SpaceX launches Grok 5 beta for subscribers change in everyday ai models practice once independent checks arrive?",
+        "excitement_angle": "Today's big question: What does SpaceX deploys Grok 5 beta for subscribers change in everyday ai models practice once independent checks arrive?",
         "reality_check": "Check independent evals, context pricing, and rate limits on your own tasks."
       },
       "zero_hype": {
         "evidence_tag": "Dated Report",
-        "shipped": "SpaceX released the Grok 5 beta for Ultra subscribers and invited testers at discounted pricing. The company reports the model delivers the first reply about 60% faster.",
+        "shipped": "SpaceX released the Grok 5 beta for Ultra subscribers with discounted tester pricing. According to the company, the model delivers initial replies about sixty percent faster.",
         "caveat": "Check independent evals, context pricing, and rate limits on your own tasks."
       },
       "depth_notes": {
-        "curious": "SpaceX released the Grok 5 beta for Ultra subscribers and invited testers at discounted pricing. The company reports the model delivers the first reply about 60% faster. Why care: Watch for early user benchmarks to see if the claimed speed gains hold up in daily developer workflows.",
+        "curious": "SpaceX released the Grok 5 beta for Ultra subscribers with discounted tester pricing. According to the company, the model delivers initial replies about sixty percent faster. Why care: Watch whether subscriber speed claims hold up under high-volume production usage.",
         "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs.",
         "builder": "Primary source: Techmeme (reporting; Unversioned update; License not specified in source). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
       }
     },
     {
       "rank": 2,
+      "category": "AI Models",
+      "headline": "Cogore – Free, open source platform to learn LLM pretraining",
+      "what_happened": "Cogore started a few months ago as a side project for practicing backend and ML system design interviews.",
+      "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
+      "impact_score": 70,
+      "lab_prompt": "When a language model handles Cogore – Free, open source platform to learn LLM pretraining, the next token depends on",
+      "accent": "cobalt",
+      "status": "new",
+      "update_state": "New",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51147000",
+      "source_type": "discussion",
+      "published_at": "2027-01-01T14:10:54Z",
+      "age_hours": 3.3086,
+      "is_buzz": true,
+      "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to Cogore – Free, open source platform to learn LLM pretraining.",
+      "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
+      "buzz_meta": {
+        "confidence_badge": "Builder Project",
+        "framing_label": "Today's big question",
+        "excitement_angle": "Today's big question: What does Cogore – Free, open source platform to learn LLM pretraining change in everyday ai models practice once independent checks arrive?",
+        "reality_check": "Check independent evals, context pricing, and rate limits on your own tasks."
+      },
+      "zero_hype": {
+        "evidence_tag": "Builder Project",
+        "shipped": "Cogore started a few months ago as a side project for practicing backend and ML system design interviews.",
+        "caveat": "Check independent evals, context pricing, and rate limits on your own tasks."
+      },
+      "depth_notes": {
+        "curious": "Cogore started a few months ago as a side project for practicing backend and ML system design interviews. Why care: I'd check the license and memory needs to see where I can actually run it. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Access: open source. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
+        "builder": "Primary source: Show HN (discussion; Unversioned update; open source). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
+      }
+    },
+    {
+      "rank": 3,
       "headline": "Artificial Analysis ranks Grok 5 fourth",
       "what_happened": "Artificial Analysis reports that Grok 5 ranks fourth on its Intelligence Index behind Claude Opus 5.6, Fable 5.2, and GPT-6.3 Astra. The model improved 25 points over Grok 4.7.",
       "why_it_matters": "Compare multiple independent intelligence indexes before deciding which model fits specific agentic reasoning workloads.",
@@ -240,13 +258,13 @@
       "impact_score": 78,
       "lab_prompt": "Compare the evaluation criteria used by Artificial Analysis to rank Grok 5 behind",
       "accent": "cobalt",
-      "status": "new",
-      "update_state": "Updated",
+      "status": "holding",
+      "update_state": "Still developing",
       "source_name": "Techmeme",
       "source_url": "https://www.techmeme.com/261231/p22#a261231p22",
       "source_type": "reporting",
       "published_at": "2026-12-31T21:40:01Z",
-      "age_hours": 19.4088,
+      "age_hours": 19.8233,
       "is_buzz": true,
       "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to Artificial Analysis ranks Grok 5 fourth.",
       "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
@@ -265,30 +283,60 @@
         "curious": "Artificial Analysis reports that Grok 5 ranks fourth on its Intelligence Index behind Claude Opus 5.6, Fable 5.2, and GPT-6.3 Astra. The model improved 25 points over Grok 4.7. Why care: Compare multiple independent intelligence indexes before deciding which model fits specific agentic reasoning workloads.",
         "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs.",
         "builder": "Primary source: Techmeme (reporting; Claude Opus 5.6; License not specified in source). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Claude Opus 5.6 outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
-      },
-      "material_revision": true,
-      "previous_revision": {
-        "headline": "Artificial Analysis ranks Grok 5 fourth",
-        "published_at": "2026-12-31T21:40:01Z",
-        "source_url": "https://www.techmeme.com/261231/p22#a261231p22"
       }
     },
     {
-      "rank": 3,
-      "category": "AI Research",
+      "rank": 4,
+      "category": "AI Models",
+      "headline": "Nano neural chess – a 25 KB chess model with no search",
+      "what_happened": "Spent a week training the tiniest chess models that match typical human perf (elo 1400, 1800 and 2100).",
+      "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
+      "impact_score": 67,
+      "lab_prompt": "When a language model handles Nano neural chess – a 25 KB chess model with no search, the next token depends on",
+      "accent": "cobalt",
+      "status": "new",
+      "update_state": "New",
+      "source_name": "Show HN",
+      "source_url": "https://news.ycombinator.com/item?id=51147716",
+      "source_type": "discussion",
+      "published_at": "2027-01-01T15:22:39Z",
+      "age_hours": 2.1127,
+      "is_buzz": true,
+      "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to Nano neural chess – a 25 KB chess model with no search.",
+      "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
+      "buzz_meta": {
+        "confidence_badge": "Builder Project",
+        "framing_label": "Today's big question",
+        "excitement_angle": "Today's big question: What does Nano neural chess – a 25 KB chess model with no search change in everyday ai models practice once independent checks arrive?",
+        "reality_check": "Check independent evals, context pricing, and rate limits on your own tasks."
+      },
+      "zero_hype": {
+        "evidence_tag": "Builder Project",
+        "shipped": "Spent a week training the tiniest chess models that match typical human perf (elo 1400, 1800 and 2100).",
+        "caveat": "Check independent evals, context pricing, and rate limits on your own tasks."
+      },
+      "depth_notes": {
+        "curious": "Spent a week training the tiniest chess models that match typical human perf (elo 1400, 1800 and 2100). Why care: I'm curious how this changes which model I'd pick for an everyday task. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs.",
+        "builder": "Primary source: Show HN (discussion; Unversioned update; License not specified in source). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
+      }
+    },
+    {
+      "rank": 5,
       "headline": "[AINews] Grok 5 beats Neon, puts SpaceXSI back on the frontier",
       "what_happened": "December 31, 2026 — Grok 5 takes #1 on FrontierRSI.",
       "why_it_matters": "I'd start with what the team actually tested before trying the idea on a different problem.",
+      "category": "AI Research",
       "impact_score": 66,
       "lab_prompt": "Before trusting a study on [AINews] Grok 5 beats Neon, puts SpaceXSI back on the frontier, a builder checks",
       "accent": "violet",
-      "status": "new",
-      "update_state": "Updated",
+      "status": "holding",
+      "update_state": "Still developing",
       "source_name": "Latent Space",
       "source_url": "https://latent.space/p/ainews-grok-5/",
       "source_type": "reporting",
       "published_at": "2027-01-01T02:03:22Z",
-      "age_hours": 15.0197,
+      "age_hours": 15.4341,
       "is_buzz": true,
       "starter_prompt": "Summarize this fictional claim ('Test A scored 88% on 20 sample riddles') into 1 plain-English takeaway and 1 limitation explaining why 20 samples cannot predict everyday reliability.",
       "answer_check": "Expected output: 1 plain takeaway plus 1 clear sample-size caveat; fail if it exaggerates the score as guaranteed.",
@@ -307,94 +355,10 @@
         "curious": "December 31, 2026 — Grok 5 takes #1 on FrontierRSI. Why care: I'd start with what the team actually tested before trying the idea on a different problem. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine. (prompt: the plain-English instructions and examples you give an AI tool.).",
         "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins in production until independent benchmarks confirm the gain outside the paper's narrow test set. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: benchmark scores often drop once prompts shift away from the study's exact setup.",
         "builder": "Primary source: Latent Space (reporting; Unversioned update; License not specified in source). Key settings: match prompt format, temperature, and dataset split from the paper before comparing numbers. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
-      },
-      "material_revision": true,
-      "previous_revision": {
-        "headline": "Grok 5 claims third place overall",
-        "published_at": "2027-01-01T02:03:22Z",
-        "source_url": "https://latent.space/p/ainews-grok-5/"
-      }
-    },
-    {
-      "rank": 4,
-      "headline": "House Speaker calls for AI pause",
-      "what_happened": "The Financial Times reports that incoming US House Speaker Hakeem Jeffries called for a pause on advanced AI model development to prioritize safety.",
-      "why_it_matters": "Watch for potential legislative proposals or compliance requirements affecting advanced model training schedules.",
-      "category": "AI Industry",
-      "impact_score": 82,
-      "lab_prompt": "Examine the policy arguments for pausing advanced AI model development and how they might affect",
-      "accent": "amber",
-      "status": "new",
-      "update_state": "New",
-      "source_name": "Techmeme",
-      "source_url": "https://www.techmeme.com/270101/p9#a270101p9",
-      "source_type": "reporting",
-      "published_at": "2027-01-01T16:45:31Z",
-      "age_hours": 0.3172,
-      "is_buzz": true,
-      "starter_prompt": "Compare two fictional monthly plans (Free: 10 notes/day; Pro: $15/mo, unlimited notes) for a user who writes 4 notes/day and state clearly who can skip upgrading.",
-      "answer_check": "Expected output: Clear recommendation to stay on Free with the exact math (4 < 10); fail if it pushes an unnecessary upgrade.",
-      "buzz_meta": {
-        "confidence_badge": "Dated Report",
-        "framing_label": "Today's big question",
-        "excitement_angle": "Today's big question: What does House Speaker calls for AI pause change in everyday ai industry practice once independent checks arrive?",
-        "reality_check": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
-      },
-      "zero_hype": {
-        "evidence_tag": "Dated Report",
-        "shipped": "The Financial Times reports that incoming US House Speaker Hakeem Jeffries called for a pause on advanced AI model development to prioritize safety.",
-        "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
-      },
-      "depth_notes": {
-        "curious": "The Financial Times reports that incoming US House Speaker Hakeem Jeffries called for a pause on advanced AI model development to prioritize safety. Why care: Watch for potential legislative proposals or compliance requirements affecting advanced model training schedules.",
-        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins if your current free tier already covers your weekly volume without migration risk. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: rollout announcements frequently trail actual regional or account-tier availability.",
-        "builder": "Primary source: Techmeme (reporting; Unversioned update; License not specified in source). Key settings: abstract provider routing behind a thin adapter so pricing or rate-limit shifts stay reversible. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Distinguish shipped customer capabilities from funding targets or roadmap announcements."
-      }
-    },
-    {
-      "rank": 5,
-      "category": "AI Agents",
-      "headline": "Many longtime skeptics now say AI can create new ideas, like \"tensor geometry\"…",
-      "what_happened": "Reported by Techmeme: Many longtime skeptics now say AI can create new ideas, like \"tensor geometry\", which OpenAI's agents used to solve the Riemann hypothesis and other…",
-      "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-      "impact_score": 66,
-      "lab_prompt": "When an AI agent works on Many longtime skeptics now say AI can create new ideas, like \"tensor, it still needs",
-      "accent": "cyan",
-      "status": "new",
-      "update_state": "Updated",
-      "source_name": "Techmeme",
-      "source_url": "https://www.techmeme.com/270101/p4#a270101p4",
-      "source_type": "reporting",
-      "published_at": "2027-01-01T07:30:01Z",
-      "age_hours": 9.5755,
-      "is_buzz": true,
-      "starter_prompt": "Draft a 3-step checklist for a fictional Cedar Library book-return workflow inspired by Many longtime skeptics now say AI can create new ideas, like, marking which step requires a human check before sending any message.",
-      "answer_check": "Expected output: 3 numbered steps with an explicit human approval gate before external actions; fail if it skips the approval gate.",
-      "buzz_meta": {
-        "confidence_badge": "Dated Report",
-        "framing_label": "Today's big question",
-        "excitement_angle": "Today's big question: What does Many longtime skeptics now say AI can create new ideas, like \"tensor geometry\"… change in everyday ai agents practice once independent checks arrive",
-        "reality_check": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
-      },
-      "zero_hype": {
-        "evidence_tag": "Dated Report",
-        "shipped": "Reported by Techmeme: Many longtime skeptics now say AI can create new ideas, like \"tensor geometry\", which OpenAI's agents used to solve the Riemann hypothesis and other…",
-        "caveat": "Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
-      },
-      "depth_notes": {
-        "curious": "Reported by Techmeme: Many longtime skeptics now say AI can create new ideas, like \"tensor geometry\", which OpenAI's agents used to solve the Riemann hypothesis and other…. Why care: I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins on one-off 2-minute tasks where verifying an agent's multi-step trace takes longer than clicking manually. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: multi-step tool runs can stall in retry loops or act on stale assumptions without hard stops.",
-        "builder": "Primary source: Techmeme (reporting; Unversioned update; License not specified in source). Key settings: enforce read-only dry-run mode, max step count, tool allowlists, and per-run spend caps. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
-      },
-      "material_revision": true,
-      "previous_revision": {
-        "headline": "OpenAI agents solve major math problems",
-        "published_at": "2027-01-01T07:30:01Z",
-        "source_url": "https://www.techmeme.com/270101/p4#a270101p4"
       }
     }
   ],
   "meta": {
-    "source_hash": "e0d06238b196f9ac51c013b3add51ef37ff639292d062c85e39506b516ee997b"
+    "source_hash": "293eab03c3b6d2f801833e6e04bf6652292ea4eadb97bc7acbcf667eedcb091a"
   }
 }

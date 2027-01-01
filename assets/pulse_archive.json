@@ -1,6 +1,131 @@
 {
   "editions": [
     {
+      "updated_at": "2027-01-01T17:29:25Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "SpaceX deploys Grok 5 beta for subscribers",
+          "what_happened": "SpaceX released the Grok 5 beta for Ultra subscribers with discounted tester pricing. According to the company, the model delivers initial replies about sixty percent faster.",
+          "why_it_matters": "Watch whether subscriber speed claims hold up under high-volume production usage.",
+          "source_name": "Techmeme",
+          "lab_prompt": "When testing the Grok 5 beta model for speed and response time, developers noticed that",
+          "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to SpaceX deploys Grok 5 beta for subscribers.",
+          "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
+          "source_type": "reporting",
+          "update_state": "Still developing",
+          "editorial_slot": "biggest_change",
+          "editorial_slot_label": "Biggest change",
+          "depth_notes": {
+            "curious": "SpaceX released the Grok 5 beta for Ultra subscribers with discounted tester pricing. According to the company, the model delivers initial replies about sixty percent faster. Why care: Watch whether subscriber speed claims hold up under high-volume production usage.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs.",
+            "builder": "Primary source: Techmeme (reporting; Unversioned update; License not specified in source). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
+          },
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 85,
+          "source_url": "https://www.techmeme.com/261231/p21#a261231p21",
+          "published_at": "2026-12-31T21:20:01Z"
+        },
+        {
+          "rank": 2,
+          "headline": "[AINews] Grok 5 beats Neon, puts SpaceXSI back on the frontier",
+          "what_happened": "December 31, 2026 — Grok 5 takes #1 on FrontierRSI.",
+          "why_it_matters": "I'd start with what the team actually tested before trying the idea on a different problem.",
+          "source_name": "Latent Space",
+          "lab_prompt": "Before trusting a study on [AINews] Grok 5 beats Neon, puts SpaceXSI back on the frontier, a builder checks",
+          "starter_prompt": "Summarize this fictional claim ('Test A scored 88% on 20 sample riddles') into 1 plain-English takeaway and 1 limitation explaining why 20 samples cannot predict everyday reliability.",
+          "answer_check": "Expected output: 1 plain takeaway plus 1 clear sample-size caveat; fail if it exaggerates the score as guaranteed.",
+          "source_type": "reporting",
+          "update_state": "Still developing",
+          "editorial_slot": "wild_card",
+          "editorial_slot_label": "Wild card",
+          "depth_notes": {
+            "curious": "December 31, 2026 — Grok 5 takes #1 on FrontierRSI. Why care: I'd start with what the team actually tested before trying the idea on a different problem. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine. (prompt: the plain-English instructions and examples you give an AI tool.).",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins in production until independent benchmarks confirm the gain outside the paper's narrow test set. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: benchmark scores often drop once prompts shift away from the study's exact setup.",
+            "builder": "Primary source: Latent Space (reporting; Unversioned update; License not specified in source). Key settings: match prompt format, temperature, and dataset split from the paper before comparing numbers. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
+          },
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 66,
+          "source_url": "https://latent.space/p/ainews-grok-5/",
+          "published_at": "2027-01-01T02:03:22Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Artificial Analysis ranks Grok 5 fourth",
+          "what_happened": "Artificial Analysis reports that Grok 5 ranks fourth on its Intelligence Index behind Claude Opus 5.6, Fable 5.2, and GPT-6.3 Astra. The model improved 25 points over Grok 4.7.",
+          "why_it_matters": "Compare multiple independent intelligence indexes before deciding which model fits specific agentic reasoning workloads.",
+          "source_name": "Techmeme",
+          "lab_prompt": "Compare the evaluation criteria used by Artificial Analysis to rank Grok 5 behind",
+          "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to Artificial Analysis ranks Grok 5 fourth.",
+          "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
+          "source_type": "reporting",
+          "update_state": "Still developing",
+          "editorial_slot": "level_up",
+          "editorial_slot_label": "Level up",
+          "depth_notes": {
+            "curious": "Artificial Analysis reports that Grok 5 ranks fourth on its Intelligence Index behind Claude Opus 5.6, Fable 5.2, and GPT-6.3 Astra. The model improved 25 points over Grok 4.7. Why care: Compare multiple independent intelligence indexes before deciding which model fits specific agentic reasoning workloads.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs.",
+            "builder": "Primary source: Techmeme (reporting; Claude Opus 5.6; License not specified in source). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Claude Opus 5.6 outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
+          },
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 78,
+          "source_url": "https://www.techmeme.com/261231/p22#a261231p22",
+          "published_at": "2026-12-31T21:40:01Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Cogore – Free, open source platform to learn LLM pretraining",
+          "what_happened": "Cogore started a few months ago as a side project for practicing backend and ML system design interviews.",
+          "why_it_matters": "I'd check the license and memory needs to see where I can actually run it.",
+          "source_name": "Show HN",
+          "lab_prompt": "When a language model handles Cogore – Free, open source platform to learn LLM pretraining, the next token depends on",
+          "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to Cogore – Free, open source platform to learn LLM pretraining.",
+          "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
+          "source_type": "discussion",
+          "update_state": "New",
+          "editorial_slot": "trending_or_asked",
+          "editorial_slot_label": "Trending or asked",
+          "depth_notes": {
+            "curious": "Cogore started a few months ago as a side project for practicing backend and ML system design interviews. Why care: I'd check the license and memory needs to see where I can actually run it. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Access: open source. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
+            "builder": "Primary source: Show HN (discussion; Unversioned update; open source). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
+          },
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 70,
+          "source_url": "https://news.ycombinator.com/item?id=51147000",
+          "published_at": "2027-01-01T14:10:54Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Nano neural chess – a 25 KB chess model with no search",
+          "what_happened": "Spent a week training the tiniest chess models that match typical human perf (elo 1400, 1800 and 2100).",
+          "why_it_matters": "I'm curious how this changes which model I'd pick for an everyday task.",
+          "source_name": "Show HN",
+          "lab_prompt": "When a language model handles Nano neural chess – a 25 KB chess model with no search, the next token depends on",
+          "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to Nano neural chess – a 25 KB chess model with no search.",
+          "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
+          "source_type": "discussion",
+          "update_state": "New",
+          "editorial_slot": "try_this_today",
+          "editorial_slot_label": "Try this today",
+          "depth_notes": {
+            "curious": "Spent a week training the tiniest chess models that match typical human perf (elo 1400, 1800 and 2100). Why care: I'm curious how this changes which model I'd pick for an everyday task. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs.",
+            "builder": "Primary source: Show HN (discussion; Unversioned update; License not specified in source). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
+          },
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 67,
+          "source_url": "https://news.ycombinator.com/item?id=51147716",
+          "published_at": "2027-01-01T15:22:39Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2027-01-01T17:04:33Z",
       "stories": [
         {
@@ -10866,90 +10991,6 @@
           "impact_score": 78,
           "source_url": "https://arxiv.org/abs/2612.41316v1",
           "published_at": "2026-12-24T17:42:26Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-25T11:29:26Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: Orochi – Python 3.15 in pure Go, with a sandbox and an AOT compiler",
-          "what_happened": "I wanted to run Python inside Go programs, to sandbox LLM-written code and to extend Go apps, without cgo or a separate Python install.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to python 3.15 in pure Go, with a sandbox and an AOT compiler, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://news.ycombinator.com/item?id=51048380",
-          "published_at": "2026-12-25T11:23:02Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Show HN: Ravens - Start a task in one AI, pick it up in another",
-          "what_happened": "I built ravens.run because I kept switching between Claude Code, Codex, Antigravity, and sometimes Muse.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to show HN: Ravens - Start a task in one AI, pick it up in another, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=51047293",
-          "published_at": "2026-12-25T08:06:54Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Show HN: Ohmywired helps coding agents talk to each other",
-          "what_happened": "Who said that?",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on show HN: Ohmywired helps coding agents talk to each other, it still needs",
-          "media": {
-            "page": "https://github.com/ohmywired/omw",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/ohmywired/omw/HEAD/docs/images/demo.webp"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/ohmywired/omw/HEAD/docs/images/typing.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/ohmywired/omw/HEAD/docs/images/hero.png"
-              }
-            ]
-          },
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 67,
-          "source_url": "https://news.ycombinator.com/item?id=51045916",
-          "published_at": "2026-12-25T03:48:09Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Build agentic osint for deep people research",
-          "what_happened": "A builder posted kilatis, an osint project designed for deep, source-linked background research on individuals using agentic workflows.",
-          "why_it_matters": "Watch how source-linked agentic workflows improve factual grounding and traceability in automated investigation tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "retrieve verified public background records and cite primary sources for a comprehensive profile on",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 68,
-          "source_url": "https://news.ycombinator.com/item?id=51041483",
-          "published_at": "2026-12-24T19:09:31Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Show HN: Hoover Dam – using spare Tokens for public good",
-          "what_happened": "Hello, I was thinking how I can spend spare AI tokens that I know I won't use until the next weekly token reset.",
-          "why_it_matters": "I'm watching for what changes for people paying for, building with, or relying on these tools.",
-          "source_name": "Show HN",
-          "lab_prompt": "As teams respond to show HN: Hoover Dam – using spare Tokens for public good, developers watch",
-          "category": "AI Industry",
-          "accent": "amber",
-          "impact_score": 66,
-          "source_url": "https://news.ycombinator.com/item?id=51044522",
-          "published_at": "2026-12-25T00:12:21Z"
         }
       ]
     }

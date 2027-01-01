@@ -1,33 +1,33 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T17:05:36Z",
-  "edition_theme": "Recent updates cover Grok 5 model performance rankings, political calls for an AI pause, and math discoveries.",
+  "updated_at": "2027-01-01T17:30:00Z",
+  "edition_theme": "Latest model releases shift benchmark standings while open source projects launch training tools.",
   "daily_seeds": [
     {
       "rank": 1,
-      "story_headline": "SpaceX launches Grok 5 beta for subscribers",
+      "story_headline": "SpaceX deploys Grok 5 beta for subscribers",
       "story_category": "AI Models",
-      "why_it_matters": "Watch for early user benchmarks to see if the claimed speed gains hold up in daily developer workflows.",
-      "impact_score": 75,
+      "why_it_matters": "Watch whether subscriber speed claims hold up under high-volume production usage.",
+      "impact_score": 85,
       "source_name": "Techmeme",
       "source_url": "https://www.techmeme.com/261231/p21#a261231p21",
       "source_type": "reporting",
       "editorial_slot": "biggest_change",
       "matched_game": {
-        "game_id": "alignment-protocol",
-        "game_name": "Alignment Protocol 3D",
-        "url": "/games/alignment-protocol/?chamber=camera&xray=1",
-        "cta": "Catch this loophole in Alignment Protocol 3D ->",
-        "badge": "AI Alignment & Evals",
-        "why_play": "Program Kip's reward rules in 3D and inspect the Goodhart gap in Bullet-Time Reward X-Ray."
+        "game_id": "agent-lab",
+        "game_name": "Glass-Box AI Agent Lab",
+        "url": "/agent-lab/",
+        "cta": "Test this agent pattern in Glass-Box Lab ->",
+        "badge": "AI Agents & Tool Use",
+        "why_play": "Flip 5 prompt-surgery switches to see how autonomous agents avoid loops, hallucinations, and hidden injections."
       },
       "quick_check": {
-        "question": "Based on today's signal (Techmeme), what is the smartest way to test \"SpaceX launches Grok 5 beta for subscribers\"?",
+        "question": "Based on today's signal (Techmeme), what is the smartest way to test \"SpaceX deploys Grok 5 beta for subscribers\"?",
         "options": [
           {
             "label": "Test it hands-on with clear constraints and verify real outputs",
             "correct": true,
-            "feedback": "Spot on! Watch for early user benchmarks to see if the claimed speed gains hold up in daily developer workflows."
+            "feedback": "Spot on! Watch whether subscriber speed claims hold up under high-volume production usage."
           },
           {
             "label": "Assume viral benchmarks guarantee zero failures in your workflow",
@@ -36,10 +36,10 @@
           }
         ]
       },
-      "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to SpaceX launches Grok 5 beta for subscribers.",
+      "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to SpaceX deploys Grok 5 beta for subscribers.",
       "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
       "depth_notes": {
-        "curious": "SpaceX released the Grok 5 beta for Ultra subscribers and invited testers at discounted pricing. The company reports the model delivers the first reply about 60% faster. Why care: Watch for early user benchmarks to see if the claimed speed gains hold up in daily developer workflows.",
+        "curious": "SpaceX released the Grok 5 beta for Ultra subscribers with discounted tester pricing. According to the company, the model delivers initial replies about sixty percent faster. Why care: Watch whether subscriber speed claims hold up under high-volume production usage.",
         "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs.",
         "builder": "Primary source: Techmeme (reporting; Unversioned update; License not specified in source). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
       }
