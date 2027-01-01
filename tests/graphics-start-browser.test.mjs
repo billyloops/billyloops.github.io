@@ -62,6 +62,7 @@ test('3D games keep Back available while loading and offer a playable alternativ
     await page.locator('main[aria-busy=true]').waitFor({ state: 'attached' });
     assert.ok(await page.evaluate(() => [...document.querySelectorAll('button,input,canvas')]
       .every(el => el.closest('[inert]') && getComputedStyle(el).visibility === 'hidden')), slug);
+    assert.equal(await page.locator('#gamePending').textContent(), 'Loading 3D game…');
     await page.locator('header a').first().tap({ trial: true });
     await (await entry.promise).fallback();
     const reload = page.getByRole('button', { name: 'Reload game' });
@@ -74,6 +75,7 @@ test('3D games keep Back available while loading and offer a playable alternativ
     assert.ok(existsSync(resolve(root, '.' + path, 'index.html')), path);
     assert.ok(!games.some(g => path === '/games/' + g + '/'), path);
     assert.equal(await page.getByRole('link', { name: 'All games' }).getAttribute('href'), '/games/');
+    assert.equal(await page.getByRole('heading', { level: 1 }).count(), 1);
     assert.equal(await page.evaluate(() => document.activeElement.tagName), 'H1');
     assert.deepEqual(events, [], slug);
     assert.deepEqual(errors, [], slug);
