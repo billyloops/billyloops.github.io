@@ -96,3 +96,53 @@ test('Compare endings waits for the LLM module on a cold visit and accepts the f
     await browser.close();
   }
 });
+
+test('Diffusion Forge follows continued tuning without announcing or saving the same repair again', {
+  timeout:60000,skip:!chromium && 'Install Playwright to run the interaction check',
+}, async () => {
+  const browser = await chromium.launch({channel:process.env.LAYOUT_CHANNEL || undefined});
+  const origin='https://example.invalid';
+  try {
+    const page=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
+    const errors=[];
+    page.on('pageerror',e=>errors.push(e.message));
+    await page.route('**/*',route=>{
+      const req=route.request(),url=new URL(req.url());
+      const file=resolve('.'+url.pathname+(url.pathname.endsWith('/')?'index.html':''));
+      if(req.method()!=='GET'||url.origin!==origin||!file.startsWith(process.cwd()+sep))return route.abort();
+      // Only the 3D renderer is stubbed. Exercise the real slider, simulation and Passport.
+      if(url.pathname.endsWith('/forge3d.js'))return route.fulfill({
+        contentType:'text/javascript',body:'export class DiffusionForge3D {resize(){} renderFrame(){}}',
+      });
+      return route.fulfill({path:file});
+    });
+    await page.goto(origin+'/games/diffusion-forge/');
+    const panel=page.locator('#missionFeedback');
+    const cfg=page.locator('#cfgSlider');
+    await page.locator('#timestepSlider').press('Home');
+    await cfg.press('End');
+    assert.match(await panel.innerText(),/Edges burned/);
+    await page.evaluate(()=>{
+      window.announcements=[];
+      new MutationObserver(()=>{
+        const text=document.querySelector('#missionFeedback [role=status]').textContent;
+        if(text)window.announcements.push(text);
+      }).observe(document.querySelector('#missionFeedback [role=status]'),{childList:true});
+    });
+    for(let i=0;i<8;i++)await cfg.press('ArrowLeft');
+    assert.match(await panel.innerText(),/CFG 15 → 11 · fidelity 62% → 90%/);
+    for(let i=0;i<7;i++)await cfg.press('ArrowLeft');
+    assert.equal(await page.locator('#statFidelity').textContent(),'100%');
+    assert.match(await panel.innerText(),/CFG 15 → 7.5 · fidelity 62% → 100%/);
+    assert.deepEqual(await page.evaluate(()=>window.announcements),['✓ Saved in your Passport']);
+    await page.locator('[data-seed="137"]').click();
+    assert.doesNotMatch(await panel.innerText(),/Seed #42|Shape restored|Saved in/);
+    await cfg.press('Home');
+    await cfg.press('End');
+    await page.locator('.df-tab').nth(1).click();
+    assert.doesNotMatch(await panel.innerText(),/Shape restored|Saved in/);
+    assert.deepEqual(errors,[]);
+  } finally {
+    await browser.close();
+  }
+});
