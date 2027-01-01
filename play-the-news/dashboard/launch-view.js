@@ -51,6 +51,7 @@ function method() {
     make('p','These are investigation thresholds. Check missing events, changes in opt-in, traffic and screen mix before attributing a decline to gameplay. The queue sorts data issues first, then the number of review and watch signals and the larger weekly play count.'),
     make('p','A day with no shared plays across the selected games can be a gap. A channel dropping from at least six active days and 30 events to three days or fewer also needs checking. Affected flags pause. Screen mix means a pooled rate fell while neither compact nor wide fell.'),
     make('p','Rates use pooled counts. A dash means no usable value. A single answer starts and finishes Real or AI? and Hallucination Hunter, so their completion never triggers a flag. Check views to answers instead.'),
+    make('p','Full missions now count starts only after loading successfully. Daily choices behind a dialog no longer count as visible. For these measures, use Latest two settled weeks once both weeks fall entirely after the change.'),
     make('p','The first reference week begins December 30, 2026. Both weeks follow the release. The owner report stores 30 UTC dates. Export the fixed comparison January 14–28, 2027, then use the latest two settled weeks.'));
   return details;
 }

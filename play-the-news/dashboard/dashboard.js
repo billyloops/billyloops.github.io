@@ -1,7 +1,7 @@
-import {renderLaunch} from './launch-view.js';
+import {renderLaunch} from './launch-view.js?v=mount1';
 import {renderPicks} from './picks.js';
 import {summary} from './metrics.js';
-import {checkPublishedGames} from '../../assets/game-coverage.js?v=newslab3';
+import {checkPublishedGames} from '../../assets/game-coverage.js?v=routes1';
 import {games, labs, series, compare, validGames, gamesCSV, gameFlow} from './games.js?v=newslab3';
 import {labTotals,validInsights,widths,formats,unfinished,screenComparison,clicks,materials,recentReturns,funnel,rankGuides} from './insights.js?v=newslab3';
 
