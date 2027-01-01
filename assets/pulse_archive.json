@@ -1,6 +1,141 @@
 {
   "editions": [
     {
+      "updated_at": "2027-01-01T23:22:42Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Arcee releases two large open-weight base models",
+          "what_happened": "Arcee AI released the 426B-parameter Neo-Flash, trained in about 19 days, and the 206B-parameter Neo-Lite, trained on 65T tokens.",
+          "why_it_matters": "Watch for how builders utilize these large open-weight base models for local fine-tuning.",
+          "source_name": "Techmeme",
+          "lab_prompt": "compare the training efficiency of the 426B Neo-Flash model against",
+          "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to Arcee releases two large open-weight base models.",
+          "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
+          "source_type": "reporting",
+          "update_state": "Updated",
+          "editorial_slot": "biggest_change",
+          "editorial_slot_label": "Biggest change",
+          "depth_notes": {
+            "curious": "Arcee AI released the 426B-parameter Neo-Flash, trained in about 19 days, and the 206B-parameter Neo-Lite, trained on 65T tokens. Why care: Watch for how builders utilize these large open-weight base models for local fine-tuning. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Access: open-weight. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
+            "builder": "Primary source: Techmeme (reporting; Unversioned update; open-weight). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
+          },
+          "previous_revision": {
+            "headline": "Arcee releases two large open-weight base models",
+            "published_at": "2027-01-01T20:45:45Z",
+            "source_url": "https://www.techmeme.com/270101/p13#a270101p13"
+          },
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 85,
+          "source_url": "https://www.techmeme.com/270101/p13#a270101p13",
+          "published_at": "2027-01-01T20:45:45Z"
+        },
+        {
+          "rank": 2,
+          "headline": "OpenAI agents create new mathematical concepts",
+          "what_happened": "According to a New York Times report, OpenAI agents used a generated concept called tensor geometry to help solve the Riemann hypothesis.",
+          "why_it_matters": "Watch for agents generating novel conceptual frameworks rather than just combining existing data.",
+          "source_name": "Techmeme",
+          "lab_prompt": "simulate how an AI agent discovers tensor geometry to solve",
+          "starter_prompt": "Summarize this fictional claim ('Test A scored 88% on 20 sample riddles') into 1 plain-English takeaway and 1 limitation explaining why 20 samples cannot predict everyday reliability.",
+          "answer_check": "Expected output: 1 plain takeaway plus 1 clear sample-size caveat; fail if it exaggerates the score as guaranteed.",
+          "source_type": "reporting",
+          "update_state": "New",
+          "editorial_slot": "wild_card",
+          "editorial_slot_label": "Wild card",
+          "depth_notes": {
+            "curious": "According to a New York Times report, OpenAI agents used a generated concept called tensor geometry to help solve the Riemann hypothesis. Why care: Watch for agents generating novel conceptual frameworks rather than just combining existing data. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins in production until independent benchmarks confirm the gain outside the paper's narrow test set. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: benchmark scores often drop once prompts shift away from the study's exact setup.",
+            "builder": "Primary source: Techmeme (reporting; Unversioned update; License not specified in source). Key settings: match prompt format, temperature, and dataset split from the paper before comparing numbers. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
+          },
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 92,
+          "source_url": "https://www.techmeme.com/270101/p4#a270101p4",
+          "published_at": "2027-01-01T07:30:01Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Developer shares open source system for automated companies",
+          "what_happened": "A developer released Tico, an open source server, MCP, and frontend system used to align humans and agents across companies.",
+          "why_it_matters": "Watch how builders integrate multiple external AI agents into a single operational workflow.",
+          "source_name": "Show HN",
+          "lab_prompt": "build an agent coordination server using model context protocol to align",
+          "starter_prompt": "Draft a 3-step checklist for a fictional Cedar Library book-return workflow inspired by Developer shares open source system for automated companies, marking which step requires a human check before sending any message.",
+          "answer_check": "Expected output: 3 numbered steps with an explicit human approval gate before external actions; fail if it skips the approval gate.",
+          "source_type": "discussion",
+          "update_state": "New",
+          "editorial_slot": "trending_or_asked",
+          "editorial_slot_label": "Trending or asked",
+          "depth_notes": {
+            "curious": "A developer released Tico, an open source server, MCP, and frontend system used to align humans and agents across companies. Why care: Watch how builders integrate multiple external AI agents into a single operational workflow. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins on one-off 2-minute tasks where verifying an agent's multi-step trace takes longer than clicking manually. Limits: Access: open source; Pricing: $100. Failure case: multi-step tool runs can stall in retry loops or act on stale assumptions without hard stops.",
+            "builder": "Primary source: Show HN (discussion; Unversioned update; open source). Key settings: enforce read-only dry-run mode, max step count, tool allowlists, and per-run spend caps. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
+          },
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 78,
+          "source_url": "https://news.ycombinator.com/item?id=51149719",
+          "published_at": "2027-01-01T18:01:23Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Users report Windows desktop app authentication bug",
+          "what_happened": "A user reported that the unified ChatGPT desktop app on Windows incorrectly redirects Google logins to Codex authentication and phone verification.",
+          "why_it_matters": "Watch for updates to desktop authentication flows that resolve unintended login redirection bugs.",
+          "source_name": "OpenAI Community ChatGPT",
+          "lab_prompt": "troubleshoot the OAuth redirect flow for desktop applications experiencing unexpected",
+          "starter_prompt": "Rewrite this fictional Harbor Park picnic notice ('Rain moves lunch from 12 pm to 1 pm at Pavilion B') into a 2-sentence reminder and verify every time and location matches.",
+          "answer_check": "Expected output: 2 concise sentences preserving '12 pm', '1 pm', and 'Pavilion B' exactly; fail if any time or place drifts.",
+          "source_type": "discussion",
+          "update_state": "New",
+          "editorial_slot": "try_this_today",
+          "editorial_slot_label": "Try this today",
+          "depth_notes": {
+            "curious": "A user reported that the unified ChatGPT desktop app on Windows incorrectly redirects Google logins to Codex authentication and phone verification. Why care: Watch for updates to desktop authentication flows that resolve unintended login redirection bugs.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins for strict formatting or exact arithmetic where a spreadsheet formula never guesses. Limits: Access: windows. Failure case: hidden plan caps or platform-only sync can break a workflow halfway through the week. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
+            "builder": "Primary source: OpenAI Community ChatGPT (discussion; Unversioned update; License not specified in source). Key settings: lock CLI/SDK version, capture request/response logs, and isolate secrets from prompt context. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Confirm license terms, local hardware needs, and whether core features require a paid tier."
+          },
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 65,
+          "source_url": "https://community.openai.com/t/sign-in-bug-in-desktop-windows-app/1452902",
+          "published_at": "2027-01-01T21:04:56Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Teacher reports months of harassment via deepfakes",
+          "what_happened": "A teacher in Winnipeg reported being harassed for over two months by a student who allegedly sent AI-generated nude images.",
+          "why_it_matters": "Watch for stricter content moderation and identity safeguards on image generation platforms.",
+          "source_name": "AI Incident Database",
+          "lab_prompt": "analyze the impact of generative AI safeguards against creating unauthorized",
+          "starter_prompt": "Compare two fictional monthly plans (Free: 10 notes/day; Pro: $15/mo, unlimited notes) for a user who writes 4 notes/day and state clearly who can skip upgrading.",
+          "answer_check": "Expected output: Clear recommendation to stay on Free with the exact math (4 < 10); fail if it pushes an unnecessary upgrade.",
+          "source_type": "test",
+          "update_state": "Updated",
+          "editorial_slot": "level_up",
+          "editorial_slot_label": "Level up",
+          "depth_notes": {
+            "curious": "A teacher in Winnipeg reported being harassed for over two months by a student who allegedly sent AI-generated nude images. Why care: Watch for stricter content moderation and identity safeguards on image generation platforms. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins if your current free tier already covers your weekly volume without migration risk. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: rollout announcements frequently trail actual regional or account-tier availability.",
+            "builder": "Primary source: AI Incident Database (test; Unversioned update; License not specified in source). Key settings: abstract provider routing behind a thin adapter so pricing or rate-limit shifts stay reversible. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Distinguish shipped customer capabilities from funding targets or roadmap announcements."
+          },
+          "previous_revision": {
+            "headline": "Teacher reports months of AI harassment",
+            "published_at": "2027-01-01T00:00:00Z",
+            "source_url": "https://www.cbc.ca/news/canada/manitoba/river-east-transcona-school-division-harassment-9.7256944"
+          },
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 80,
+          "source_url": "https://www.cbc.ca/news/canada/manitoba/river-east-transcona-school-division-harassment-9.7256944",
+          "published_at": "2027-01-01T00:00:00Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2027-01-01T22:25:29Z",
       "stories": [
         {
@@ -11092,93 +11227,6 @@
           "category": "AI Research",
           "accent": "violet",
           "impact_score": 72,
-          "source_url": "https://news.ycombinator.com/item?id=51048380",
-          "published_at": "2026-12-25T11:23:02Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-25T18:31:12Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for…",
-          "what_happened": "Recent advances in robot-use agents (RUAs) show that vision-language models can learn manipulation via online reinforcement learning (RL) without costly teacher demonstrations.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "arXiv",
-          "lab_prompt": "When an AI agent works on scaling Reinforcement Learning across Heterogeneous Simulators for, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 66,
-          "source_url": "https://arxiv.org/abs/2612.41437v1",
-          "published_at": "2026-12-24T18:58:11Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Benchmark recursive self-improvement for language model agent harnesses",
-          "what_happened": "A new paper introduced RSIBench to test if AI agents can improve their own open-source Pi harnesses using task trajectories across rounds.",
-          "why_it_matters": "Watch whether agent-driven harness updates yield generalizable performance gains on unseen tasks.",
-          "source_name": "arXiv",
-          "lab_prompt": "An AI agent revising its own harness using past task trajectories to improve performance on unseen benchmarks",
-          "media": {
-            "page": "https://arxiv.org/abs/2612.41450v1",
-            "slides": [
-              {
-                "url": "https://arxiv.org/html/2612.41450v1/asset01.png"
-              },
-              {
-                "url": "https://arxiv.org/html/2612.41450v1/asset03.png"
-              },
-              {
-                "url": "https://arxiv.org/html/2612.41450v1/asset04.png"
-              },
-              {
-                "url": "https://arxiv.org/html/2612.41450v1/asset05.png"
-              }
-            ]
-          },
-          "category": "AI Research",
-          "accent": "violet",
-          "impact_score": 80,
-          "source_url": "https://arxiv.org/abs/2612.41450v1",
-          "published_at": "2026-12-24T18:59:37Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Expose cross-carrier composition attacks in pluggable agent harnesses",
-          "what_happened": "A published paper revealed cross-carrier composition attacks where separate third-party components pass individual security reviews but violate security boundaries when combined.",
-          "why_it_matters": "Developers must watch for multi-component vulnerabilities when combining skills, memory, and model context protocol tools.",
-          "source_name": "arXiv",
-          "lab_prompt": "When two third-party agent components pass individual security reviews but violate safety boundaries when combined together in",
-          "category": "AI Research",
-          "accent": "violet",
-          "impact_score": 82,
-          "source_url": "https://arxiv.org/abs/2612.41397v1",
-          "published_at": "2026-12-24T18:37:23Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Manage sustained research workflows with multi-agent claim trees",
-          "what_happened": "Authors presented Ramulus, a multi-agent system that uses a program-maintained tree of claims to sustain long-term research across multiple agent sessions.",
-          "why_it_matters": "Watch how structured claim trees help multi-agent setups overcome session limits during complex tasks.",
-          "source_name": "arXiv",
-          "lab_prompt": "To maintain long-term research continuity across multiple agent sessions using a structured tree of claims,",
-          "category": "AI Research",
-          "accent": "violet",
-          "impact_score": 84,
-          "source_url": "https://arxiv.org/abs/2612.41435v1",
-          "published_at": "2026-12-24T18:57:07Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Run Python in pure Go with Orochi interpreter",
-          "what_happened": "A developer shared Orochi, a Python 3.15 interpreter built in pure Go with a register-based bytecode virtual machine, sandbox, and ahead-of-time compiler.",
-          "why_it_matters": "Watch if pure Go Python interpreters simplify sandboxing for language model generated code without cgo.",
-          "source_name": "Show HN",
-          "lab_prompt": "Sandboxing untrusted language model generated code inside a pure Go application using the Orochi interpreter",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 78,
           "source_url": "https://news.ycombinator.com/item?id=51048380",
           "published_at": "2026-12-25T11:23:02Z"
         }

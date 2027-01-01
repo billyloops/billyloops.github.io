@@ -1,25 +1,25 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T22:26:04Z",
-  "edition_theme": "Recent updates cover open-weight models, benchmark leaders, local agent tools, and AI safety incidents.",
+  "updated_at": "2027-01-01T23:23:19Z",
+  "edition_theme": "Tracking ai models, ai research, ai agents across 4 verified sources.",
   "daily_seeds": [
     {
       "rank": 1,
       "story_headline": "Arcee releases two large open-weight base models",
       "story_category": "AI Models",
-      "why_it_matters": "Watch for adoption metrics and fine-tuning benchmarks from developers utilizing these newly available base models in practice.",
-      "impact_score": 82,
+      "why_it_matters": "Watch for how builders utilize these large open-weight base models for local fine-tuning.",
+      "impact_score": 85,
       "source_name": "Techmeme",
       "source_url": "https://www.techmeme.com/270101/p13#a270101p13",
       "source_type": "reporting",
       "editorial_slot": "biggest_change",
       "matched_game": {
-        "game_id": "alignment-protocol",
-        "game_name": "Alignment Protocol 3D",
-        "url": "/games/alignment-protocol/?chamber=camera&xray=1",
-        "cta": "Catch this loophole in Alignment Protocol 3D ->",
-        "badge": "AI Alignment & Evals",
-        "why_play": "Program Kip's reward rules in 3D and inspect the Goodhart gap in Bullet-Time Reward X-Ray."
+        "game_id": "agent-lab",
+        "game_name": "Glass-Box AI Agent Lab",
+        "url": "/agent-lab/",
+        "cta": "Test this agent pattern in Glass-Box Lab ->",
+        "badge": "AI Agents & Tool Use",
+        "why_play": "Flip 5 prompt-surgery switches to see how autonomous agents avoid loops, hallucinations, and hidden injections."
       },
       "quick_check": {
         "question": "Based on today's signal (Techmeme), what is the smartest way to test \"Arcee releases two large open-weight base models\"?",
@@ -27,7 +27,7 @@
           {
             "label": "Test it hands-on with clear constraints and verify real outputs",
             "correct": true,
-            "feedback": "Spot on! Watch for adoption metrics and fine-tuning benchmarks from developers utilizing these newly available base models in practice."
+            "feedback": "Spot on! Watch for how builders utilize these large open-weight base models for local fine-tuning."
           },
           {
             "label": "Assume viral benchmarks guarantee zero failures in your workflow",
@@ -39,36 +39,36 @@
       "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to Arcee releases two large open-weight base models.",
       "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
       "depth_notes": {
-        "curious": "Arcee AI released the 426 billion parameter Neo-Flash model, trained in roughly 19 days, and the 206 billion parameter Neo-Lite model trained on 65 trillion tokens. Why care: Watch for adoption metrics and fine-tuning benchmarks from developers utilizing these newly available base models in practice.",
+        "curious": "Arcee AI released the 426B-parameter Neo-Flash, trained in about 19 days, and the 206B-parameter Neo-Lite, trained on 65T tokens. Why care: Watch for how builders utilize these large open-weight base models for local fine-tuning. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
         "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Access: open-weight. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs. No-code check: run the exact same fictional prompt side-by-side against your current tool and count manual fixes.",
         "builder": "Primary source: Techmeme (reporting; Unversioned update; open-weight). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
       }
     },
     {
       "rank": 2,
-      "story_headline": "Grok 5 claims top benchmark ranking",
-      "story_category": "AI Models",
-      "why_it_matters": "Watch for independent evaluations to see how benchmark ranking shifts affect real-world developer platform preferences.",
-      "impact_score": 85,
-      "source_name": "Latent Space",
-      "source_url": "https://latent.space/p/ainews-grok-5/",
+      "story_headline": "OpenAI agents create new mathematical concepts",
+      "story_category": "AI Research",
+      "why_it_matters": "Watch for agents generating novel conceptual frameworks rather than just combining existing data.",
+      "impact_score": 92,
+      "source_name": "Techmeme",
+      "source_url": "https://www.techmeme.com/270101/p4#a270101p4",
       "source_type": "reporting",
-      "editorial_slot": "level_up",
+      "editorial_slot": "wild_card",
       "matched_game": {
-        "game_id": "alignment-protocol",
-        "game_name": "Alignment Protocol 3D",
-        "url": "/games/alignment-protocol/?chamber=camera&xray=1",
-        "cta": "Catch this loophole in Alignment Protocol 3D ->",
-        "badge": "AI Alignment & Evals",
-        "why_play": "Program Kip's reward rules in 3D and inspect the Goodhart gap in Bullet-Time Reward X-Ray."
+        "game_id": "agent-lab",
+        "game_name": "Glass-Box AI Agent Lab",
+        "url": "/agent-lab/",
+        "cta": "Test this agent pattern in Glass-Box Lab ->",
+        "badge": "AI Agents & Tool Use",
+        "why_play": "Flip 5 prompt-surgery switches to see how autonomous agents avoid loops, hallucinations, and hidden injections."
       },
       "quick_check": {
-        "question": "Based on today's signal (Latent Space), what is the smartest way to test \"Grok 5 claims top benchmark ranking\"?",
+        "question": "Based on today's signal (Techmeme), what is the smartest way to test \"OpenAI agents create new mathematical concepts\"?",
         "options": [
           {
             "label": "Test it hands-on with clear constraints and verify real outputs",
             "correct": true,
-            "feedback": "Spot on! Watch for independent evaluations to see how benchmark ranking shifts affect real-world developer platform preferences."
+            "feedback": "Spot on! Watch for agents generating novel conceptual frameworks rather than just combining existing data."
           },
           {
             "label": "Assume viral benchmarks guarantee zero failures in your workflow",
@@ -77,22 +77,22 @@
           }
         ]
       },
-      "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to Grok 5 claims top benchmark ranking.",
-      "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
+      "starter_prompt": "Summarize this fictional claim ('Test A scored 88% on 20 sample riddles') into 1 plain-English takeaway and 1 limitation explaining why 20 samples cannot predict everyday reliability.",
+      "answer_check": "Expected output: 1 plain takeaway plus 1 clear sample-size caveat; fail if it exaggerates the score as guaranteed.",
       "depth_notes": {
-        "curious": "Grok 5 took the number one position on the FrontierRSI benchmark for knowledge work and AI research, outperforming previous models. Why care: Watch for independent evaluations to see how benchmark ranking shifts affect real-world developer platform preferences.",
-        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs.",
-        "builder": "Primary source: Latent Space (reporting; Unversioned update; License not specified in source). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
+        "curious": "According to a New York Times report, OpenAI agents used a generated concept called tensor geometry to help solve the Riemann hypothesis. Why care: Watch for agents generating novel conceptual frameworks rather than just combining existing data. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins in production until independent benchmarks confirm the gain outside the paper's narrow test set. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: benchmark scores often drop once prompts shift away from the study's exact setup.",
+        "builder": "Primary source: Techmeme (reporting; Unversioned update; License not specified in source). Key settings: match prompt format, temperature, and dataset split from the paper before comparing numbers. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
       }
     },
     {
       "rank": 3,
-      "story_headline": "Local Link launches portable AI agent CLI",
+      "story_headline": "Developer shares open source system for automated companies",
       "story_category": "AI Agents",
-      "why_it_matters": "Watch whether developers adopt this tool to simplify local agent execution without relying on opaque cloud harnesses.",
-      "impact_score": 74,
+      "why_it_matters": "Watch how builders integrate multiple external AI agents into a single operational workflow.",
+      "impact_score": 78,
       "source_name": "Show HN",
-      "source_url": "https://news.ycombinator.com/item?id=51150652",
+      "source_url": "https://news.ycombinator.com/item?id=51149719",
       "source_type": "discussion",
       "editorial_slot": "trending_or_asked",
       "matched_game": {
@@ -104,12 +104,12 @@
         "why_play": "Flip 5 prompt-surgery switches to see how autonomous agents avoid loops, hallucinations, and hidden injections."
       },
       "quick_check": {
-        "question": "Based on today's signal (Show HN), what is the smartest way to test \"Local Link launches portable AI agent CLI\"?",
+        "question": "Based on today's signal (Show HN), what is the smartest way to test \"Developer shares open source system for automated companies\"?",
         "options": [
           {
             "label": "Test it hands-on with clear constraints and verify real outputs",
             "correct": true,
-            "feedback": "Spot on! Watch whether developers adopt this tool to simplify local agent execution without relying on opaque cloud harnesses."
+            "feedback": "Spot on! Watch how builders integrate multiple external AI agents into a single operational workflow."
           },
           {
             "label": "Assume viral benchmarks guarantee zero failures in your workflow",
@@ -118,11 +118,11 @@
           }
         ]
       },
-      "starter_prompt": "Draft a 3-step checklist for a fictional Cedar Library book-return workflow inspired by Local Link launches portable AI agent CLI, marking which step requires a human check before sending any message.",
+      "starter_prompt": "Draft a 3-step checklist for a fictional Cedar Library book-return workflow inspired by Developer shares open source system for automated companies, marking which step requires a human check before sending any message.",
       "answer_check": "Expected output: 3 numbered steps with an explicit human approval gate before external actions; fail if it skips the approval gate.",
       "depth_notes": {
-        "curious": "An independent developer released Local Link, a command-line interface under MIT and Apache licenses designed to run AI agents locally or in the cloud with transparent state. Why care: Watch whether developers adopt this tool to simplify local agent execution without relying on opaque cloud harnesses.",
-        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins on one-off 2-minute tasks where verifying an agent's multi-step trace takes longer than clicking manually. Limits: Access: open source. Failure case: multi-step tool runs can stall in retry loops or act on stale assumptions without hard stops.",
+        "curious": "A developer released Tico, an open source server, MCP, and frontend system used to align humans and agents across companies. Why care: Watch how builders integrate multiple external AI agents into a single operational workflow. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+        "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins on one-off 2-minute tasks where verifying an agent's multi-step trace takes longer than clicking manually. Limits: Access: open source; Pricing: $100. Failure case: multi-step tool runs can stall in retry loops or act on stale assumptions without hard stops.",
         "builder": "Primary source: Show HN (discussion; Unversioned update; open source). Key settings: enforce read-only dry-run mode, max step count, tool allowlists, and per-run spend caps. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
       }
     }
