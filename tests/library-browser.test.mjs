@@ -68,6 +68,7 @@ test('The directory preserves its shelf and finds each game mode, lab and Showca
     ['How LLMs Think', LAB_PATHS.llm], ['swarm', LAB_PATHS.swarm],
     ['room mapping', LAB_PATHS.slam], ['neuroevolution', LAB_PATHS.evolve],
     ['2D pizza', destinations.studioPizza], ['3D pizza', destinations.rooftop],
+    ['fix the pizza bonus', '/creator-studio/pizza/'], ['paint my pizza robot', '/creator-studio/run/?garage'],
     ['star collector', destinations.studioStar], ['reef', destinations.studioReef],
     ['PIXELS', destinations.pixel], ['hidden ball', destinations.bounce],
     ['count the letters', '/token-lab/'], ['character count', '/token-lab/'],

@@ -138,11 +138,11 @@ export const objectives = new Map([
   ]],
   ['/creator-studio/run/?guide', [
     'Jump across roofs in a 3D delivery race against the clock.',
-    'daily challenge robot garage timer',
+    'daily challenge robot timer',
   ]],
   ['/creator-studio/pizza/?mode=creator&challenge=pizza', [
     'Build a 2D rooftop delivery course with drones and turbo, then test your jumps.',
-    'fix scoring bonus pizza challenge wind platformer score',
+    'pizza challenge wind platformer turbo courier',
   ]],
   ['/creator-studio/#challenges', [
     'Collect stars with a magnet in Star Collector or dive for pearls and surface at the buoy in Coral Quest.',

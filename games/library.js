@@ -1,7 +1,7 @@
 import { LAB_PATHS, MISSION_PATHS } from '../assets/routes.js';
 import { picks } from '../assets/picks.js?v=3';
 import { SHOWCASE_ITEMS } from '../showcase/catalog.js?v=sync1';
-import { objectives } from './objectives.js?v=plays2';
+import { objectives } from './objectives.js?v=plays3';
 import { mountGuidedTracks } from '../assets/learning-tracks.js?v=1';
 
 const tracks = mountGuidedTracks(document.querySelector('#guidedTracks'));
@@ -103,6 +103,21 @@ function taskWords(text) {
 }
 
 
+// The scoring lesson and garage have their own entry points. Offer them
+// only for those tasks so a general pizza search still gives two games.
+const studioTasks = [
+  ['/creator-studio/pizza/', 'Fix the speed bonus · 2D', 'Make',
+    'In the guided pizza lesson, debug the scoring rule so a fast robot has to deliver the pizza too.',
+    'bonus scoring score debug guided lesson'],
+  ['/creator-studio/run/?garage', 'Robot garage · 3D', '3D',
+    'Change the paint, pizza box or badge on your Rooftop Pizza Run robot.',
+    'paint garage customize colour color badge outfit'],
+].map(([href, label, type, goal, cues]) => ({
+  item: [href, [label, type, goal]],
+  cues: taskWords(cues),
+  words: taskWords([label, goal, cues].join(' ')),
+}));
+
 const index = Array.from(searchItems, ([href, [name, type, desc, art, tags]]) => {
   const label = modes.has(href) ? name + ' · ' + modes.get(href) : name;
   const detail = searchDetails.get(href) || desc;
@@ -148,6 +163,9 @@ function search(query) {
   // A playable goal should beat a supporting lesson or teacher resource.
   const covers = words => terms.every(term => words.some(word => word.startsWith(term)));
   const related = [];
+  for (const task of studioTasks) {
+    if (terms.some(term => task.cues.includes(term)) && covers(task.words)) hits.push(task.item);
+  }
   for (const {task} of index) {
     if (!task || seen.has(task.item[0])) continue;
     if (covers(task.goal)) hits.push(task.item);
