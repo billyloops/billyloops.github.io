@@ -143,6 +143,36 @@ test('Phone search jumps to the field, keeps type and query on Back and clears w
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
 });
 
+test('Empty searches offer deliberate, mode-aware retries without launching or removing filters', options, async t => {
+  const page = await open(t, 320);
+  const input = page.locator('#df-query'), retry = page.locator('#df-retry button');
+  const links = page.locator('#df-results a');
+  await input.fill('3D purple pizza');
+  assert.equal(await links.count(), 0);
+  assert.deepEqual(await retry.allTextContents(), ['Try “3d pizza”']);
+  assert.equal(await input.inputValue(), '3D purple pizza');
+  await input.press('ArrowDown');
+  assert.equal(await page.evaluate(() => document.activeElement.parentElement.id), 'df-retry');
+  await page.keyboard.press('Enter');
+  assert.equal(await links.first().getAttribute('href'), '/creator-studio/run/?guide');
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'df-query');
+  assert.equal(await retry.count(), 0);
+  await page.click('#df-types [data-kind="Lab"]');
+  assert.equal(await links.count(), 0);
+  assert.equal(await retry.innerText(), 'Search all types');
+  assert.equal(await input.inputValue(), '3d pizza');
+  await retry.tap();
+  assert.equal(await page.locator('#df-types [aria-pressed=true]').getAttribute('data-kind'), 'All');
+  assert.equal(await links.first().getAttribute('href'), '/creator-studio/run/?guide');
+  assert.equal(new URL(page.url()).pathname, '/games/');
+  await input.fill('guided jellyfish');
+  assert.equal(await links.count(), 0);
+  assert.deepEqual(await retry.allTextContents(), []);
+  await input.fill('incomprehensible');
+  assert.equal(await retry.count(), 0);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
+});
+
 test('With scripting disabled the shortcut still reaches the original game links', options, async t => {
   const page = await open(t, 390, false);
   await page.click('#df-find');

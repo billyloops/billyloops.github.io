@@ -1,7 +1,7 @@
 import { LAB_PATHS, MISSION_PATHS } from '../assets/routes.js';
 import { picks } from '../assets/picks.js?v=3';
 import { SHOWCASE_ITEMS } from '../showcase/catalog.js?v=sync1';
-import { objectives } from './objectives.js?v=plays1';
+import { objectives } from './objectives.js?v=plays2';
 import { mountGuidedTracks } from '../assets/learning-tracks.js?v=1';
 
 const tracks = mountGuidedTracks(document.querySelector('#guidedTracks'));
@@ -21,7 +21,7 @@ const types = {
   Lab: 'AI labs',
   Guide: 'Guides',
 };
-const normalize = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const normalize = (s) => s.toLowerCase().replace(/['’]s\b/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 const items = new Map(Object.entries(picks));
 
 // Keep the short editorial titles on the shelf. Index longer names from the
@@ -92,7 +92,7 @@ const searchDetails = new Map([
 ]);
 const linkingWords = new Set([
   'a', 'an', 'the', 'my', 'your', 'i', 'what', 'how', 'do', 'can', 'is', 'to', 'for',
-  'in', 'on', 'with', 'and', 'or', 'of', 'through', 'game', 'games',
+  'at', 'by', 'in', 'into', 'from', 'on', 'which', 'with', 'and', 'or', 'of', 'through', 'game', 'games',
 ]);
 
 function taskWords(text) {
@@ -160,6 +160,46 @@ const results = document.querySelector('#df-results');
 const group = document.querySelector('#df-types');
 let selected = 'All';
 
+// A shorter search is an explicit choice. Never silently ignore a keyword,
+// change a filter or present a near miss as a match.
+const retry = document.createElement('div');
+retry.id = 'df-retry';
+results.before(retry);
+
+function matchesType(type) {
+  return selected === 'All' || type === selected;
+}
+
+const modeWords = new Set(['guided', 'free', 'full', '2d', '3d']);
+
+function offerRetry(query, hiddenByFilter) {
+  function offer(label, update) {
+    const button = document.createElement('button');
+    button.textContent = label;
+    button.onclick = () => {
+      update();
+      draw();
+      field.focus();
+    };
+    retry.append(button);
+  }
+  if (hiddenByFilter) {
+    offer('Search all types', () => { selected = 'All'; });
+    return;
+  }
+  // Keep mode distinctions even in suggestions. Bound work during typing.
+  const words = [...new Set(query.split(' ').filter(word => !linkingWords.has(word)))];
+  if (words.length < 2 || words.length > 6) return;
+  for (const omit of words) {
+    if (modeWords.has(omit)) continue;
+    const shorter = words.filter(word => word !== omit).join(' ');
+    if (shorter.length < 3 || modeWords.has(shorter)) continue;
+    if (!search(shorter).some(([, card]) => matchesType(card[1]))) continue;
+    offer('Try “' + shorter + '”', () => { field.value = shorter; });
+    if (retry.childElementCount === 3) break;
+  }
+}
+
 function draw(save = true) {
   const normalized = normalize(field.value);
   for (const b of group.children) {
@@ -168,7 +208,7 @@ function draw(save = true) {
   const children = [];
   const cards = normalized ? search(normalized) : items;
   for (const [href, [name, type, desc, art]] of cards) {
-    if (selected !== 'All' && type !== selected) continue;
+    if (!matchesType(type)) continue;
     const a = document.createElement('a');
     a.href = href;
     if (art) {
@@ -192,9 +232,12 @@ function draw(save = true) {
     children.push(a);
   }
   results.replaceChildren(...children);
+  retry.replaceChildren();
+  if (normalized && !children.length) offerRetry(normalized, cards.length > 0);
+  retry.hidden = !retry.childElementCount;
   document.querySelector('#df-count').textContent = children.length
     ? `${children.length} ${children.length === 1 ? 'activity' : 'activities'}`
-    : 'No matches. Try fewer words or clear filters.';
+    : retry.hidden ? 'No matches. Try fewer words or clear filters.' : 'No matches. See suggestions below.';
   if (save) {
     const url = new URL(location.href);
     for (const [key, value] of [
@@ -221,12 +264,13 @@ for (const [kind, title] of Object.entries(types)) {
 }
 field.addEventListener('input', () => draw());
 // Jump past the filter buttons without automatically launching a game.
-field.setAttribute('aria-controls', results.id);
+field.setAttribute('aria-controls', retry.id + ' ' + results.id);
 field.addEventListener('keydown', (event) => {
   if (event.key !== 'ArrowDown' || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-  if (!results.firstElementChild) return;
+  const next = results.firstElementChild || retry.firstElementChild;
+  if (!next) return;
   event.preventDefault();
-  results.firstElementChild.focus();
+  next.focus();
 });
 document.querySelector('#df-clear').onclick = () => {
   selected = 'All';
