@@ -1,0 +1,154 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {existsSync} from 'node:fs';
+import {resolve, sep} from 'node:path';
+
+let chromium;
+try { ({chromium} = createRequire(import.meta.url)('playwright')); }
+catch (error) {
+  if (error.code !== 'MODULE_NOT_FOUND' || process.env.REQUIRE_LAYOUT_BROWSER) throw error;
+}
+const options = {timeout:90000, skip:!chromium && 'Install Playwright for mission lifecycle checks'};
+const root = resolve(import.meta.dirname,'..');
+const origin = 'https://billyloops.com';
+let browser;
+test.after(()=>browser?.close());
+const collector = 'https://billyloops-counts.billy-loops.workers.dev/event';
+
+// Exercise the real consent and game-day adapters. Serve only the checkout and
+// intercept the attempted requests in a fresh, offline context for each game.
+async function fixture(t, {day='2026-12-29',width=1200}={}) {
+  browser ??= await chromium.launch({channel:process.env.LAYOUT_CHANNEL || undefined});
+  const page = await browser.newPage({viewport:{width,height:850},reducedMotion:'reduce',
+    offline:true,serviceWorkers:'block',timezoneId:'UTC'});
+  page.setDefaultTimeout(12000);
+  const errors = [];
+  page.on('pageerror', e=>errors.push(e.message));
+  t.after(async()=>{ await page.context().close(); assert.deepEqual(errors,[]); });
+  await page.clock.setFixedTime(new Date(day+'T12:00:00Z'));
+  await page.addInitScript(collector=>{
+    localStorage.setItem('billyloops.activity.preference.v1',collector);
+    window.events = [];
+    const request = window.fetch;
+    window.fetch = (url,options)=>{
+      if (url !== collector) return request(url,options);
+      window.events.push(options.body.replace(/^(compact|wide)\//,''));
+      return Promise.resolve(new Response(null,{status:204}));
+    };
+  },collector);
+  await page.route('**/*', route=>{
+    const req=route.request(), url=new URL(req.url());
+    const file=resolve(root,'.'+url.pathname,url.pathname.endsWith('/')?'index.html':'');
+    if (req.method()!=='GET' || req.resourceType()==='media' || url.origin!==origin ||
+        !file.startsWith(root+sep) || !existsSync(file)) return route.abort();
+    if (url.pathname==='/assets/page-view.js') return route.fulfill({contentType:'text/javascript',body:''});
+    return route.fulfill({path:file});
+  });
+  return page;
+}
+
+const sent = page=>page.evaluate(()=>window.events);
+const until = (page,code)=>page.waitForFunction(code=>window.events.includes(code),code);
+
+for (const path of ['/missions/fool-the-hand/','/#mission=hand']) {
+  test('Failed loads earn no start or exit, retry counts once at '+path,options,async t=>{
+    const page=await fixture(t,{width:path.includes('#') ? 1200 : 390});
+    await page.route('**/assets/sorter.js*',route=>route.abort(),{times:1});
+    await page.goto(origin+path,{waitUntil:'domcontentloaded'});
+    const retry=page.locator('#missionBody [role=alert] button');
+    await retry.waitFor();
+    assert.deepEqual((await sent(page)).filter(code=>code.includes('/hand')),[]);
+    await retry.click();
+    const game=page.locator('#missionBody');
+    await game.getByRole('button',{name:/Broken/}).first().click();
+    for (const step of ['test','add-1','yes']) await game.locator('[data-pick="'+step+'"]').click();
+    await until(page,'games/hand/seenfinish');
+    assert.match(await game.innerText(),/Keep → Recycle/);
+    assert.deepEqual((await sent(page)).filter(code=>code.includes('/hand')).sort(),
+      ['start/hand','games/hand/view','games/hand/seenstart','complete/hand','games/hand/seenfinish'].sort());
+  });
+}
+
+test('Restart during a slow standalone load mounts only the current tab once',options,async t=>{
+  const page=await fixture(t);
+  const pending=Promise.withResolvers();
+  await page.route('**/assets/sorter.js*',route=>pending.resolve(route));
+  await page.goto(origin+'/missions/fool-the-hand/',{waitUntil:'domcontentloaded'});
+  const route=await pending.promise;
+  await page.click('#missionReset');
+  await page.click('#view-discover');
+  assert.deepEqual(await sent(page),[]);
+  await route.fallback();
+  await until(page,'games/hand/seenstart');
+  assert.equal((await sent(page)).filter(code=>code==='start/hand').length,1);
+  assert.ok(await page.isVisible('#missionBody [data-pick=engineer]'));
+});
+
+test('Closing a loading mission cancels its start and exit. Reopening respects a new opt-out',options,async t=>{
+  const page=await fixture(t);
+  const pending=Promise.withResolvers();
+  await page.route('**/assets/sorter.js*',route=>pending.resolve(route),{times:1});
+  await page.goto(origin+'/#mission=hand',{waitUntil:'domcontentloaded'});
+  const route=await pending.promise;
+  await page.click('#missionClose');
+  await route.fallback();
+  await page.evaluate(async url=>{ await import(url); },route.request().url());
+  assert.equal(await page.locator('#missionBody').innerHTML(),'');
+  assert.deepEqual((await sent(page)).filter(code=>code.includes('/hand')),[]);
+  await page.evaluate(()=>{
+    localStorage.setItem('billyloops.activity.preference.v1','off');
+    location.hash='#mission=hand';
+  });
+  await page.waitForSelector('#missionBody .sorter-body');
+  await page.click('#missionClose');
+  assert.deepEqual((await sent(page)).filter(code=>code.includes('/hand')),[]);
+});
+
+test('A covered claim waits for the solved Compass to close, even after the tab hides',options,async t=>{
+  const page=await fixture(t);
+  await page.goto(origin+'/#mission=compass',{waitUntil:'domcontentloaded'});
+  const mission=page.locator('#missionBody');
+  const claim=page.locator('#hallucinationList button').first();
+  await claim.waitFor();
+  await mission.locator('[data-fx=snap]').click();
+  for(const name of ['Tokyo','Japan','France','Paris'])
+    await mission.getByRole('button',{name:new RegExp(name)}).first().click();
+  await until(page,'games/compass/seenfinish');
+  await page.evaluate(()=>{
+    Object.defineProperty(document,'hidden',{value:true,configurable:true});
+    document.dispatchEvent(new Event('visibilitychange'));
+    delete document.hidden;
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  assert.deepEqual((await sent(page)).filter(code=>code.includes('/claim/')),[]);
+  await page.click('#missionClose');
+  await until(page,'daily/claim/view');
+  await claim.press('Enter');
+  await until(page,'games/claim/seenfinish');
+  const events=await sent(page);
+  assert.equal(events.filter(code=>code==='games/compass/seenfinish').length,1);
+  assert.ok(!events.some(code=>code.startsWith('exit/compass/')));
+  assert.deepEqual(events.filter(code=>code.startsWith('games/claim/')),
+    ['games/claim/view','games/claim/seenstart','games/claim/seenfinish']);
+});
+
+test('A photo stays uncounted while a second modal still covers it',options,async t=>{
+  const page=await fixture(t,{day:'2027-01-01'});
+  await page.goto(origin+'/#mission=racing',{waitUntil:'domcontentloaded'});
+  await until(page,'games/racing/seenstart');
+  await page.locator('#pickPhotoA:enabled').waitFor();
+  await page.evaluate(()=>{
+    document.querySelector('#missionClose').click();
+    document.querySelector('#supportModal').showModal();
+  });
+  await until(page,'exit/racing/play');
+  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+  assert.deepEqual((await sent(page)).filter(code=>code.includes('/photo/')),[]);
+  await page.keyboard.press('Escape');
+  await until(page,'daily/photo/view');
+  await page.click('#pickPhotoA');
+  await until(page,'games/photo/seenfinish');
+  assert.deepEqual((await sent(page)).filter(code=>code.startsWith('games/photo/')),
+    ['games/photo/view','games/photo/seenstart','games/photo/seenfinish']);
+});

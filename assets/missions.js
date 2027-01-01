@@ -23,7 +23,7 @@ export function readMission(hash) {
   return Object.hasOwn(catalog,id) ? id : null;
 }
 
-// Full missions start on launch. Guided tutorials measure their own visible
+// Full missions start on mount. Guided tutorials measure their own visible
 // controls, even when a card shares its preview ID with a full mission.
 export function watchMissionLinks(links, watchGame) {
   for (const link of links) {
@@ -89,7 +89,7 @@ export function initMissions({motion, sound, effect = () => {}, toggleSound, onC
     updatePick();
   }
   function leave() {
-    if (id && !completed) track('exit',id,view);
+    if (mission && !completed) track('exit',id,view);
   }
   window.addEventListener('pagehide', e => { if (!e.persisted) leave(); });
   const shelf = by('resultShelf');
@@ -209,7 +209,6 @@ export function initMissions({motion, sound, effect = () => {}, toggleSound, onC
     const details = catalog[name];
     id = name;
     completed = false;
-    track('start',id);
     source = trigger;
     dialog.dataset.mission = name;
     by('missionTitle').textContent = details.title;
@@ -224,7 +223,7 @@ export function initMissions({motion, sound, effect = () => {}, toggleSound, onC
       root.replaceChildren();
       mission = module.mount(root, {
         motion, save, effect,
-        complete: () => { if (ticket === generation) complete(); },
+        complete: () => { if (ticket === generation && dialog.open && mission) complete(); },
         clearPick: () => { if (ticket === generation) setFamilyPick(root, null); },
         result: async data => {
           const {showResult}=await import('./scorecard.js?v=1');
@@ -238,8 +237,12 @@ export function initMissions({motion, sound, effect = () => {}, toggleSound, onC
         },
       });
       if (view !== 'play') mission.view(view);
+      // A failed or abandoned load never became a playable mission.
+      track('start',name);
     }).catch(error => {
       if (ticket !== generation || !dialog.open) return;
+      mission?.destroy();
+      mission = null;
       console.error('Mission unavailable',error);
       root.innerHTML = '<p class="mission-loading" role="alert">This mission couldn’t load. <button type="button">Try again</button></p>';
       root.querySelector('button').onclick = () => start(name,source);
@@ -265,7 +268,7 @@ export function initMissions({motion, sound, effect = () => {}, toggleSound, onC
     if (dialog.open && ticket === generation) message(copied ? 'Mission link copied' : 'Copy the address in your browser to share.');
   };
   dialog.addEventListener('close', () => { if (!dialog.open) release(); });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) mission?.pause(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) mission?.pause?.(); });
   for (const node of document.querySelectorAll('a[data-mission],button[data-mission]')) {
     // A page link keeps its mission ID for the animated preview and notebook.
     if (node.tagName === 'A' && !node.getAttribute('href')?.startsWith('#mission=')) continue;

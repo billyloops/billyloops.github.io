@@ -43,6 +43,7 @@ if (details && by('missionBody')) {
   const stats = initEngagement({ autoVisit: false });
   const motion = () => !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   let controller = null;
+  let generation = 0;
   let view = 'play';
   let completed = false;
   let latestEntry = null;
@@ -69,8 +70,7 @@ if (details && by('missionBody')) {
 
   function complete() {
     if (!completed) {
-      stats?.track?.('complete', missionId);
-      stats?.noteGame?.(missionId, 'finish');
+      stats.track('complete', missionId);
       completed = true;
     }
     setFamilyPick(root, details.next);
@@ -87,7 +87,7 @@ if (details && by('missionBody')) {
     root.setAttribute('aria-labelledby', active.id);
     if (nextMode !== view) {
       view = nextMode;
-      stats?.track?.('step', missionId, nextMode);
+      if (controller) stats.track('step', missionId, nextMode);
       controller?.view?.(nextMode);
     }
     if (focusTab) active.focus({ preventScroll: true });
@@ -104,25 +104,26 @@ if (details && by('missionBody')) {
   });
 
   async function boot() {
+    const ticket = ++generation;
     controller?.destroy?.();
     controller = null;
     completed = false;
     root.innerHTML = '<p class="mission-loading" role="status">Loading interactive mission…</p>';
     selectView('play');
-    stats?.track?.('start', missionId);
-    stats?.noteGame?.(missionId, 'start');
     try {
       const mod = await details.load();
+      if (ticket !== generation) return;
       root.replaceChildren();
       controller = mod.mount(root, {
         motion,
         save,
-        complete,
+        complete: () => { if (ticket === generation && controller) complete(); },
         clearPick: () => setFamilyPick(root, null),
         effect: () => {},
         sound: () => {},
         result: async (data) => {
           const { showResult } = await import('./scorecard.js?v=2');
+          if (ticket !== generation) return;
           showResult({ ...data, id: missionId }, (action) => stats?.track?.('share', missionId, action));
         },
         go: (mode) => selectView(mode, true),
@@ -133,11 +134,18 @@ if (details && by('missionBody')) {
           window.location.assign(LAB_PATHS.evolve);
         },
       });
+      if (view !== 'play') controller.view(view);
     } catch (err) {
+      if (ticket !== generation) return;
+      controller?.destroy?.();
+      controller = null;
       console.error('Mission failed to mount', err);
       root.innerHTML = '<p class="mission-loading" role="alert">Mission failed to load. <button type="button" class="sp-btn">Retry</button></p>';
       root.querySelector('button')?.addEventListener('click', boot);
+      return;
     }
+    // track() also credits the game-day milestones for full missions.
+    stats.track('start', missionId);
   }
 
   resetBtn?.addEventListener('click', boot);
