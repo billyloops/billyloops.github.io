@@ -60,7 +60,7 @@ test('3D games keep Back available while loading and offer a playable alternativ
     await page.route('**/main.js*', route => entry.resolve(route), { times: 1 });
     await page.goto(origin + '/games/' + slug + '/', { waitUntil: 'commit' });
     await page.locator('main[aria-busy=true]').waitFor({ state: 'attached' });
-    assert.ok(await page.evaluate(() => [...document.querySelectorAll('button,input,canvas')]
+    assert.ok(await page.evaluate(() => [...document.querySelectorAll('body > a[href^="#"],button,input,canvas')]
       .every(el => el.closest('[inert]') && getComputedStyle(el).visibility === 'hidden')), slug);
     assert.equal(await page.locator('#gamePending').textContent(), 'Loading 3D game…');
     await page.locator('header a').first().tap({ trial: true });

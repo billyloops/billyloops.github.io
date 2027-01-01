@@ -42,7 +42,7 @@
     }
   }
   </script>
-  <style id="gameHold">main > :not(header), header button { visibility: hidden }</style>
+  <style id="gameHold">body > a[href^="#"], main > :not(header), header button { visibility: hidden }</style>
   <link rel="modulepreload" href="./main.js?v=feel1">
   <script type="module" src="/assets/page-view.js?v=1"></script>
   <link rel="stylesheet" href="/assets/play-stats.css?v=1">
@@ -394,7 +394,7 @@
     const pending = document.querySelector('#gamePending');
     pending.textContent = 'Loading 3D game…';
     const game = document.querySelector('main');
-    const controls = document.querySelectorAll('main > :not(header), header button');
+    const controls = document.querySelectorAll('body > a[href^="#"], main > :not(header), header button');
     game.setAttribute('aria-busy', 'true');
     controls.forEach(node => node.inert = true);
     import('./main.js?v=feel1').then(() => {
