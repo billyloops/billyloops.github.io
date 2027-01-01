@@ -5,16 +5,16 @@ import { MISSION_PATHS } from '../assets/routes.js';
 // Each route has a short objective and terms from the controls or lessons.
 export const objectives = new Map([
   [MISSION_PATHS.mountain, [
-    'Take a step downhill and help the probe find the valley in the fog.',
-    'gradient descent lowest point slope optimization size deep mountain loss function',
+    'Take a step downhill and help the probe reach the valley in the fog.',
+    'gradient descent find lowest point slope optimization size deep mountain loss function',
   ]],
   [MISSION_PATHS.hand, [
-    'Test the sorting robot. Teach it to recycle the broken loop with a counterexample.',
+    'Trick the sorting robot. Teach it to recycle the broken loop with a counterexample.',
     'sorter shortcut learning labels training data parts keep classify hand bias',
   ]],
   [MISSION_PATHS.sketch, [
     'Draw a picture and watch the AI guess your doodle as you add strokes.',
-    'circle square heart shapes lines sketch recognition neural network pad',
+    'circle square heart shapes lines sketch recognition recognize neural network pad',
   ]],
   [MISSION_PATHS.walk, [
     'Train Billy to balance on two legs. Compare his walking after each generation.',
@@ -61,12 +61,12 @@ export const objectives = new Map([
     'one rover beams rays steering course networks',
   ]],
   ['/games/latent-odyssey/', [
-    'Make a new world by moving sliders. Match the target landscape and lock it in.',
-    'blend shapes mix axes space',
+    'Move the sliders to match a target landscape or blend two worlds.',
+    'make new shapes mix axes space lock in',
   ]],
   ['/games/alignment-protocol/', [
-    'Change the rewards and block shortcuts so Kip reaches the portal without cheating.',
-    'reactor gap trampoline coins exploit reinforcement learning policy points hacking',
+    'Change the rewards and block shortcuts so Kip can cross the reactor gap and reach the portal without cheating.',
+    'trampoline coins exploit reinforcement learning policy points hacking',
   ]],
   ['/games/echo-tide/', [
     'Ping the sonar and guide a drone swarm to rescue survivors on three rafts.',

@@ -75,6 +75,9 @@ test('The directory preserves its shelf and finds each game mode, lab and Showca
     ['the guided race', destinations.guide], ['predict a coin payout', destinations.bot],
     ['rescue rafts', destinations.echoTide], ['beat the AI', destinations.duel],
     ['remove noise', destinations.sculptor], ['vote for AI', destinations.arena],
+    ['vote on answers', destinations.arena], ['blend two landscapes', destinations.latent],
+    ['cross the reactor gap', destinations.alignment], ['trick the sorter', destinations.hand],
+    ['recognize shapes', destinations.sketch], ['reach the lowest point', destinations.mountain],
     ['how do I draw', destinations.sketch], ['race free play', destinations.racing],
     ['collect stars', destinations.studioStar], ['dive for pearls', destinations.studioReef],
   ];

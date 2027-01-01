@@ -111,6 +111,7 @@ const index = Array.from(searchItems, ([href, [name, type, desc, art, tags]]) =>
   const [objective, topics] = objectives.get(href) || [];
   const task = objective && {
     item: [href, [label, type, objective, art]],
+    goal: taskWords(label + ' ' + objective),
     words: [...new Set(taskWords([keywords, objective, topics].join(' ')))],
   };
   return { item: [href, [label, type, detail, art]], title, keywords, text: keywords + ' ' + normalize(href), task };
@@ -144,11 +145,15 @@ function search(query) {
   const terms = taskWords(query);
   if (!terms.length || terms.every(term => term.length < 2)) return hits;
   const seen = new Set(hits.map(([href]) => href));
+  // A playable goal should beat a supporting lesson or teacher resource.
+  const covers = words => terms.every(term => words.some(word => word.startsWith(term)));
+  const related = [];
   for (const {task} of index) {
     if (!task || seen.has(task.item[0])) continue;
-    if (terms.every(term => task.words.some(word => word.startsWith(term)))) hits.push(task.item);
+    if (covers(task.goal)) hits.push(task.item);
+    else if (covers(task.words)) related.push(task.item);
   }
-  return hits;
+  return hits.concat(related);
 }
 
 const results = document.querySelector('#df-results');
