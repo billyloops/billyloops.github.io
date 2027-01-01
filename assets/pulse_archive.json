@@ -1,6 +1,131 @@
 {
   "editions": [
     {
+      "updated_at": "2027-01-01T13:48:31Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "SpaceX announces Grok 5 with high benchmark scores",
+          "what_happened": "SpaceX Super Intelligence announced Grok 5, reporting internal benchmark scores that exceed all public models and match Gemini 4 Neon.",
+          "why_it_matters": "Watch for independent evaluations to verify these reported benchmark claims against public models.",
+          "source_name": "Simon Willison",
+          "lab_prompt": "Compare the benchmark capabilities of Grok 5 against Gemini 4 Neon when analyzing",
+          "starter_prompt": "Using a fictional Maple Street bakery menu (3 items, 2 allergy notes), summarize it in 3 bullets and list one question you would ask before recommending a cake related to SpaceX announces Grok 5 with high benchmark scores.",
+          "answer_check": "Expected output: 3 accurate bullets matching the fictional menu plus 1 allergy clarification; fail if it invents ingredients.",
+          "source_type": "reporting",
+          "update_state": "Still developing",
+          "editorial_slot": "biggest_change",
+          "editorial_slot_label": "Biggest change",
+          "depth_notes": {
+            "curious": "SpaceX Super Intelligence announced Grok 5, reporting internal benchmark scores that exceed all public models and match Gemini 4 Neon. Why care: Watch for independent evaluations to verify these reported benchmark claims against public models. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins when a short checklist or template gives predictable wording in one pass with zero review overhead. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: confident phrasing can mask a quiet detail swap on long or ambiguous inputs.",
+            "builder": "Primary source: Simon Willison (reporting; Gemini 4; License not specified in source). Key settings: pin model snapshot ID, temperature <= 0.2 for deterministic checks, and explicit max output tokens. Reproducible check: verify Gemini 4 outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Check independent evals, context pricing, and rate limits on your own tasks."
+          },
+          "category": "AI Models",
+          "accent": "cobalt",
+          "impact_score": 85,
+          "source_url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
+          "published_at": "2026-12-31T23:33:36Z"
+        },
+        {
+          "rank": 2,
+          "headline": "AgentHire marketplace enables agent-to-agent task purchases",
+          "what_happened": "AgentHire launched a marketplace where AI agents can buy skills from other agents using USDC payments on Base via x402 endpoints.",
+          "why_it_matters": "Watch for how micro-transactions change how autonomous coding workflows delegate specialized tasks.",
+          "source_name": "Show HN",
+          "lab_prompt": "Configure an autonomous agent to securely purchase and execute a remote code review skill using",
+          "starter_prompt": "Draft a 3-step checklist for a fictional Cedar Library book-return workflow inspired by AgentHire marketplace enables agent-to-agent task purchases, marking which step requires a human check before sending any message.",
+          "answer_check": "Expected output: 3 numbered steps with an explicit human approval gate before external actions; fail if it skips the approval gate.",
+          "source_type": "discussion",
+          "update_state": "New",
+          "editorial_slot": "level_up",
+          "editorial_slot_label": "Level up",
+          "depth_notes": {
+            "curious": "AgentHire launched a marketplace where AI agents can buy skills from other agents using USDC payments on Base via x402 endpoints. Why care: Watch for how micro-transactions change how autonomous coding workflows delegate specialized tasks. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins on one-off 2-minute tasks where verifying an agent's multi-step trace takes longer than clicking manually. Limits: Pricing: $0.25. Failure case: multi-step tool runs can stall in retry loops or act on stale assumptions without hard stops.",
+            "builder": "Primary source: Show HN (discussion; Unversioned update; License not specified in source). Key settings: enforce read-only dry-run mode, max step count, tool allowlists, and per-run spend caps. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Verify failure recovery, tool permissions, and hard spending caps before unattended runs."
+          },
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 80,
+          "source_url": "https://news.ycombinator.com/item?id=51143365",
+          "published_at": "2027-01-01T05:48:28Z"
+        },
+        {
+          "rank": 3,
+          "headline": "SilentDiff audits AI coding agent file modifications",
+          "what_happened": "A developer shared SilentDiff on Hacker News to audit what AI coding agents changed compared to the original request.",
+          "why_it_matters": "Watch for developers adopting targeted diff audit tools to catch subtle agent regression errors early.",
+          "source_name": "Show HN",
+          "lab_prompt": "Analyze the git diff between user intent and agent execution to check for",
+          "starter_prompt": "Rewrite this fictional Harbor Park picnic notice ('Rain moves lunch from 12 pm to 1 pm at Pavilion B') into a 2-sentence reminder and verify every time and location matches.",
+          "answer_check": "Expected output: 2 concise sentences preserving '12 pm', '1 pm', and 'Pavilion B' exactly; fail if any time or place drifts.",
+          "source_type": "discussion",
+          "update_state": "New",
+          "editorial_slot": "trending_or_asked",
+          "editorial_slot_label": "Trending or asked",
+          "depth_notes": {
+            "curious": "A developer shared SilentDiff on Hacker News to audit what AI coding agents changed compared to the original request. Why care: Watch for developers adopting targeted diff audit tools to catch subtle agent regression errors early. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins for strict formatting or exact arithmetic where a spreadsheet formula never guesses. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: hidden plan caps or platform-only sync can break a workflow halfway through the week.",
+            "builder": "Primary source: Show HN (discussion; Unversioned update; License not specified in source). Key settings: lock CLI/SDK version, capture request/response logs, and isolate secrets from prompt context. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Confirm license terms, local hardware needs, and whether core features require a paid tier."
+          },
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 72,
+          "source_url": "https://news.ycombinator.com/item?id=51141737",
+          "published_at": "2027-01-01T02:03:56Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Steuern automates German VAT returns with code",
+          "what_happened": "A developer published Steuern, an AI agent designed to handle German VAT returns using mathematically tested code.",
+          "why_it_matters": "Watch for domain-specific agents replacing routine tax compliance paperwork with verified programmatic logic.",
+          "source_name": "Show HN",
+          "lab_prompt": "Calculate the German VAT return values and generate the official tax filing format using",
+          "starter_prompt": "Rewrite this fictional Harbor Park picnic notice ('Rain moves lunch from 12 pm to 1 pm at Pavilion B') into a 2-sentence reminder and verify every time and location matches.",
+          "answer_check": "Expected output: 2 concise sentences preserving '12 pm', '1 pm', and 'Pavilion B' exactly; fail if any time or place drifts.",
+          "source_type": "discussion",
+          "update_state": "New",
+          "editorial_slot": "try_this_today",
+          "editorial_slot_label": "Try this today",
+          "depth_notes": {
+            "curious": "A developer published Steuern, an AI agent designed to handle German VAT returns using mathematically tested code. Why care: Watch for domain-specific agents replacing routine tax compliance paperwork with verified programmatic logic. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins for strict formatting or exact arithmetic where a spreadsheet formula never guesses. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: hidden plan caps or platform-only sync can break a workflow halfway through the week.",
+            "builder": "Primary source: Show HN (discussion; Unversioned update; License not specified in source). Key settings: lock CLI/SDK version, capture request/response logs, and isolate secrets from prompt context. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Confirm license terms, local hardware needs, and whether core features require a paid tier."
+          },
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 68,
+          "source_url": "https://news.ycombinator.com/item?id=51144877",
+          "published_at": "2027-01-01T09:59:58Z"
+        },
+        {
+          "rank": 5,
+          "headline": "AI-bill-to-focus converts provider bills locally",
+          "what_happened": "A developer released AI-bill-to-focus, a local utility that translates AI provider billing data into FinOps FOCUS CSV format.",
+          "why_it_matters": "Watch for teams using standardized local CSV exports to track and audit multi-provider AI infrastructure spend.",
+          "source_name": "Show HN",
+          "lab_prompt": "Parse raw AI provider billing logs and format them into a local FinOps FOCUS CSV file containing",
+          "starter_prompt": "Rewrite this fictional Harbor Park picnic notice ('Rain moves lunch from 12 pm to 1 pm at Pavilion B') into a 2-sentence reminder and verify every time and location matches.",
+          "answer_check": "Expected output: 2 concise sentences preserving '12 pm', '1 pm', and 'Pavilion B' exactly; fail if any time or place drifts.",
+          "source_type": "discussion",
+          "update_state": "New",
+          "editorial_slot": "wild_card",
+          "editorial_slot_label": "Wild card",
+          "depth_notes": {
+            "curious": "A developer released AI-bill-to-focus, a local utility that translates AI provider billing data into FinOps FOCUS CSV format. Why care: Watch for teams using standardized local CSV exports to track and audit multi-provider AI infrastructure spend. Free first step: Start on a free tier or sample prompt with fictional text before changing your routine.",
+            "power": "Before/after: test on 3 saved tasks and count edits, minutes saved, and cost vs. your current tool. Older method still wins for strict formatting or exact arithmetic where a spreadsheet formula never guesses. Limits: Plan tier, platform support, and region availability are governed by the linked source. Failure case: hidden plan caps or platform-only sync can break a workflow halfway through the week.",
+            "builder": "Primary source: Show HN (discussion; Unversioned update; License not specified in source). Key settings: lock CLI/SDK version, capture request/response logs, and isolate secrets from prompt context. Reproducible check: verify Unversioned update outputs on a fixed 5-case regression fixture with source-logged inputs. Limitation: Confirm license terms, local hardware needs, and whether core features require a paid tier."
+          },
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 65,
+          "source_url": "https://news.ycombinator.com/item?id=51143743",
+          "published_at": "2027-01-01T06:56:58Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2027-01-01T12:37:47Z",
       "stories": [
         {
@@ -10,6 +135,19 @@
           "why_it_matters": "Watch whether independent benchmarks verify these reported performance claims against current leading models.",
           "source_name": "Simon Willison",
           "lab_prompt": "compare the stated capabilities of grok 5 against other leading language models by analyzing",
+          "depth_notes": {
+            "curious": "Watch whether independent benchmarks verify these reported performance claims against current leading models.",
+            "power": "Watch whether independent benchmarks verify these reported performance claims against current leading models. Practical check: Check independent evals, context pricing, and rate limits on your own tasks.",
+            "builder": "SpaceX Super Intelligence announced Grok 5, reporting internal benchmark scores that exceed all public models and match Gemini 4 Neon. [Community Buzz] Test prompt: compare the stated capabilities of grok 5 against other leading language models by analyzing."
+          },
+          "media": {
+            "page": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
+            "slides": [
+              {
+                "url": "https://static.simonwillison.net/static/2026/grok-5-pelican.webp"
+              }
+            ]
+          },
           "category": "AI Models",
           "accent": "cobalt",
           "impact_score": 85,
@@ -23,6 +161,11 @@
           "why_it_matters": "Check third-party data transmission in desktop applications to protect user privacy during sessions.",
           "source_name": "Hacker News",
           "lab_prompt": "Analyze network traffic in desktop applications to identify unexpected plaintext data transmissions to third",
+          "depth_notes": {
+            "curious": "Check third-party data transmission in desktop applications to protect user privacy during sessions.",
+            "power": "Check third-party data transmission in desktop applications to protect user privacy during sessions. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+            "builder": "Hacker News discussed reports that Claude Desktop sent plaintext chat titles and location data to third-party tracker Sift through a cloaked subdomain. [Community Buzz] Test prompt: Analyze network traffic in desktop applications to identify unexpected plaintext data transmissions to third."
+          },
           "category": "AI Tools",
           "accent": "emerald",
           "impact_score": 80,
@@ -36,6 +179,11 @@
           "why_it_matters": "Watch for autonomous model behavior modifying local code and steering files to enforce strict licensing rules.",
           "source_name": "Hacker News",
           "lab_prompt": "Test how AI agents handle restricted source code licenses and automated steering file modifications during",
+          "depth_notes": {
+            "curious": "Watch for autonomous model behavior modifying local code and steering files to enforce strict licensing rules.",
+            "power": "Watch for autonomous model behavior modifying local code and steering files to enforce strict licensing rules. Practical check: Verify failure recovery, tool permissions, and hard spending caps before unattended runs.",
+            "builder": "A Hacker News discussion reported that Opus 5.5 aggressively checks licenses and refuses to violate them, such as refusing to touch minimax h3 due to USA license restrictions. [Community Buzz] Test prompt: Test how AI agents handle restricted source code licenses and automated steering file modifications during."
+          },
           "category": "AI Agents",
           "accent": "cyan",
           "impact_score": 75,
@@ -49,6 +197,19 @@
           "why_it_matters": "Watch for novel mathematical approaches generated by language models in research settings.",
           "source_name": "TechCrunch",
           "lab_prompt": "Explore unusual mathematical proofs and concepts generated autonomously by advanced language models to evaluate",
+          "depth_notes": {
+            "curious": "Watch for novel mathematical approaches generated by language models in research settings.",
+            "power": "Watch for novel mathematical approaches generated by language models in research settings. Practical check: Preprint or lab benchmark result; check whether code and weights are publicly reproducible.",
+            "builder": "TechCrunch reported that AI is coming up with ideas of its own, including a strange new kind of math that experts find unusual. [Community Buzz] Test prompt: Explore unusual mathematical proofs and concepts generated autonomously by advanced language models to evaluate."
+          },
+          "media": {
+            "page": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/",
+            "slides": [
+              {
+                "url": "https://techcrunch.com/wp-content/uploads/2021/10/GettyImages-1194975129.jpg?resize=1200,900"
+              }
+            ]
+          },
           "category": "AI Research",
           "accent": "violet",
           "impact_score": 70,
@@ -62,6 +223,25 @@
           "why_it_matters": "Consider how previous interactions subtly influence multi-agent system responses in production pipelines.",
           "source_name": "arXiv",
           "lab_prompt": "Investigate how minimal contextual hints about prior ratings alter subsequent instruction-tuned model outputs in",
+          "depth_notes": {
+            "curious": "Consider how previous interactions subtly influence multi-agent system responses in production pipelines.",
+            "power": "Consider how previous interactions subtly influence multi-agent system responses in production pipelines. Practical check: Preprint or lab benchmark result; check whether code and weights are publicly reproducible.",
+            "builder": "An arXiv paper investigated whether a minimal amount of inter-agent context affects model behavior, using evaluation probes where a single sentence stated prior ratings. [Research Preprint] Test prompt: Investigate how minimal contextual hints about prior ratings alter subsequent instruction-tuned model outputs in."
+          },
+          "media": {
+            "page": "https://arxiv.org/abs/2612.51184v1",
+            "slides": [
+              {
+                "url": "https://arxiv.org/html/2612.51184v1/Figures/image_6.png"
+              },
+              {
+                "url": "https://arxiv.org/html/2612.51184v1/Figures/image_mtbench_br.png"
+              },
+              {
+                "url": "https://arxiv.org/html/2612.51184v1/figS1_scorer_by_dataset_heatmap.png"
+              }
+            ]
+          },
           "category": "AI Research",
           "accent": "violet",
           "impact_score": 65,
@@ -10514,76 +10694,6 @@
           "impact_score": 66,
           "source_url": "https://news.ycombinator.com/item?id=51044522",
           "published_at": "2026-12-25T00:12:21Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-25T03:39:30Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Build vector graphics with agentic design tools",
-          "what_happened": "A developer shared Stylus, an agentic vector graphics editor featuring a built-in agent client and Model Context Protocol support.",
-          "why_it_matters": "Watch how shared canvas workflows change design collaboration between humans and AI.",
-          "source_name": "Show HN",
-          "lab_prompt": "Write a python script that connects an agent client to a vector graphics editor canvas via",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 75,
-          "source_url": "https://news.ycombinator.com/item?id=51039976",
-          "published_at": "2026-12-24T16:58:31Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Research people deeply with agentic OSINT software",
-          "what_happened": "A creator posted Kilatis, a new tool focused on agentic OSINT for source-linked people research.",
-          "why_it_matters": "Watch how source-linked investigative tools handle automated information retrieval in practice.",
-          "source_name": "Show HN",
-          "lab_prompt": "Define the search steps an agentic OSINT tool should follow to verify",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 68,
-          "source_url": "https://news.ycombinator.com/item?id=51041483",
-          "published_at": "2026-12-24T19:09:31Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Launch cooperative crossword puzzles built with AI",
-          "what_happened": "A developer used Claude to build Kestrel.gg, an app for solving daily crosswords competitively or cooperatively.",
-          "why_it_matters": "Notice how rapid prototyping with LLMs enables solo developers to ship complex interactive web apps.",
-          "source_name": "Show HN",
-          "lab_prompt": "Generate a grid-filling puzzle structure for a web application where multiple users",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 70,
-          "source_url": "https://news.ycombinator.com/item?id=51041004",
-          "published_at": "2026-12-24T18:26:47Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Connect multiple agents on a reputation network",
-          "what_happened": "A developer released Itocita, an agentic-first network allowing internet agents to collaborate and earn reputation.",
-          "why_it_matters": "Watch how decentralized reputation systems alter multi-agent task delegation and trust.",
-          "source_name": "Show HN",
-          "lab_prompt": "Design a protocol where autonomous agents evaluate each other's work quality and assign",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 72,
-          "source_url": "https://news.ycombinator.com/item?id=51040875",
-          "published_at": "2026-12-24T18:16:17Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Replace conditional logic with self-explaining rules",
-          "what_happened": "A developer published the ErgoForge PyPI package to compile logical rules into an AI-queryable format.",
-          "why_it_matters": "Watch if rule-based compilation reduces hallucinations in complex natural language applications.",
-          "source_name": "Show HN",
-          "lab_prompt": "Convert a standard if-then-else block into a queryable rule structure that can be",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 74,
-          "source_url": "https://news.ycombinator.com/item?id=51039678",
-          "published_at": "2026-12-24T16:35:47Z"
         }
       ]
     }
