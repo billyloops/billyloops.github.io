@@ -22,8 +22,9 @@ export function newsTracker(env, {read, write, mode, layout, record}, prefix = '
     memory = state;
     write(key, Object.keys(state).length ? JSON.stringify(state) : null);
   }
+  function cancelPending() { generation++; }
   function reset(clear) {
-    generation++;
+    cancelPending();
     const state = clear ? {} : load(today());
     for (const item of Object.values(state)) item.shared = false;
     save(state);
@@ -67,5 +68,5 @@ export function newsTracker(env, {read, write, mode, layout, record}, prefix = '
     } catch { /* Counter failures must never prevent an answer. */ }
     return day;
   }
-  return {note, reset};
+  return {note, reset, cancelPending};
 }

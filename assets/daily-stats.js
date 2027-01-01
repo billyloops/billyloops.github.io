@@ -147,9 +147,12 @@ export function dailyTracker(env, { read, write, mode, record, send, layout, can
     }
     return locked(apply);
   }
-  function reset(clear) {
+  function cancelPending() {
     generation++;
     retries.clear();
+  }
+  function reset(clear) {
+    cancelPending();
     if (clear) {
       memory = {};
       write(DAILY_KEY, null);
@@ -165,5 +168,5 @@ export function dailyTracker(env, { read, write, mode, record, send, layout, can
       write(DAILY_KEY, null);
     }
   }
-  return {note, reset, weekly, noteReview, clearReviews, cancelRetries: () => retries.clear()};
+  return {note, reset, cancelPending, weekly, noteReview, clearReviews, cancelRetries: () => retries.clear()};
 }

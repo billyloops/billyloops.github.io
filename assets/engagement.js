@@ -1,6 +1,6 @@
 import { pickTracker } from './pick-activity.js';
-import { newsTracker } from './news-stats.js?v=views1';
-import { dailyTracker } from './daily-stats.js?v=insights1';
+import { newsTracker } from './news-stats.js?v=cancel1';
+import { dailyTracker } from './daily-stats.js?v=cancel1';
 import { games, agentScores, missions, encode, validCode, shareableCode } from './engagement-schema.js?v=newslab3';
 
 // Keep blank for a local-only build. Only the operator can configure a collector.
@@ -136,12 +136,6 @@ export function counter(env, url = COLLECTOR, { autoVisit = true } = {}) {
     learningEnabled, canShare: () => mode() === 'share' && !temporary,
   });
   const picks = pickTracker(env, {mode, layout, send});
-  // sessionStorage belongs to this tab. Clear its pending card when the
-  // player revokes consent or clears stats from another open tab too.
-  if (collector) env.addEventListener?.('storage', event => {
-    if (event.key === null || (event.key === PREF && event.newValue !== collector) ||
-        (event.key === DATA && event.newValue === null)) picks.reset();
-  });
   const news = newsTracker(env, {read, write, mode, layout, record});
   // Keep just two UTC buckets per game on opted-in browsers. Replays do
   // not produce another player or finish. No cross-game identifier is sent.
@@ -152,6 +146,19 @@ export function counter(env, url = COLLECTOR, { autoVisit = true } = {}) {
     return gamesById.get(id);
   }
   const started = new Map();
+  // A different tab can clear stats or revoke and re-enable sharing while
+  // this one waits for a lock. Discard pending work without rewriting the
+  // other tab's counters or relying on the preference still being off.
+  if (collector) env.addEventListener?.('storage', event => {
+    if (event.key === null || (event.key === PREF && event.newValue !== collector) ||
+        (event.key === DATA && event.newValue === null)) {
+      picks.reset();
+      started.clear();
+      daily.cancelPending();
+      news.cancelPending();
+      for (const game of gamesById.values()) game.cancelPending();
+    }
+  });
   function resetGames(clear) {
     started.clear();
     for (const id of Object.keys(games)) if (id !== 'news') tracker(id).reset(clear);
@@ -294,6 +301,9 @@ export function counter(env, url = COLLECTOR, { autoVisit = true } = {}) {
     },
     clear() {
       memory = {};
+      // Removing a missing key emits no storage event. An empty counter
+      // still has to cancel a first play waiting in another opted-in tab.
+      if (mode() === 'share' && read(DATA, null) === null) write(DATA, '{}');
       write(DATA, null);
       write(SCORES, null);
       write(LEARNING, null);
