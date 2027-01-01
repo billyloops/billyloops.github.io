@@ -54,7 +54,11 @@ const until = (page,code)=>page.waitForFunction(code=>window.events.includes(cod
 for (const path of ['/missions/fool-the-hand/','/#mission=hand']) {
   test('Failed loads earn no start or exit, retry counts once at '+path,options,async t=>{
     const page=await fixture(t,{width:path.includes('#') ? 1200 : 390});
-    await page.route('**/assets/sorter.js*',route=>route.abort(),{times:1});
+    const requests=[];
+    await page.route('**/assets/sorter.js*',route=>{
+      requests.push(route.request().url());
+      return requests.length===1 ? route.abort() : route.fallback();
+    });
     await page.goto(origin+path,{waitUntil:'domcontentloaded'});
     const retry=page.locator('#missionBody [role=alert] button');
     await retry.waitFor();
@@ -65,10 +69,72 @@ for (const path of ['/missions/fool-the-hand/','/#mission=hand']) {
     for (const step of ['test','add-1','yes']) await game.locator('[data-pick="'+step+'"]').click();
     await until(page,'games/hand/seenfinish');
     assert.match(await game.innerText(),/Keep → Recycle/);
+    assert.equal(requests.length,2);
+    assert.notEqual(requests[0], requests[1], 'A failed module URL may be cached until reload');
     assert.deepEqual((await sent(page)).filter(code=>code.includes('/hand')).sort(),
       ['start/hand','games/hand/view','games/hand/seenstart','complete/hand','games/hand/seenfinish'].sort());
   });
+
+  test('Missing tile styles cannot earn a start. Retry restores tappable tiles at '+path,options,async t=>{
+    const page=await fixture(t,{width:390});
+    let available=false;
+    await page.route('**/assets/sorter.css*',route=>available ? route.fallback() : route.abort());
+    await page.goto(origin+path,{waitUntil:'domcontentloaded'});
+    const game=page.locator('#missionBody');
+    const retry=game.getByRole('button',{name:/Retry|Try again/});
+    await retry.waitFor();
+    assert.deepEqual((await sent(page)).filter(code=>code.includes('/hand')),[]);
+    available=true;
+    await retry.click();
+    const tile=game.getByRole('button',{name:/Broken/}).first();
+    await tile.waitFor();
+    assert.ok((await tile.boundingBox()).height>=40);
+    await tile.click();
+    await until(page,'games/hand/seenstart');
+    assert.equal((await sent(page)).filter(code=>code==='start/hand').length,1);
+  });
+
+  test('A failed dependency offers a manual reload after retry at '+path,options,async t=>{
+    const page=await fixture(t);
+    let available=false;
+    await page.route('**/assets/sorter-art.js*',route=>available ? route.fallback() : route.abort());
+    await page.goto(origin+path,{waitUntil:'domcontentloaded'});
+    const game=page.locator('#missionBody');
+    await game.getByRole('button',{name:/Retry|Try again/}).click();
+    const reload=game.getByRole('button',{name:'Reload page'});
+    await reload.waitFor();
+    assert.deepEqual((await sent(page)).filter(code=>code.includes('/hand')),[]);
+    available=true;
+    await reload.click();
+    await game.locator('.sorter-body').waitFor();
+    await until(page,'games/hand/seenstart');
+    assert.equal(page.url(),origin+path);
+    assert.equal((await sent(page)).filter(code=>code==='start/hand').length,1);
+  });
 }
+
+test('Missing dialog styles leave Close usable and a later open restores the toolbar',options,async t=>{
+  const page=await fixture(t,{width:390});
+  let available=false;
+  await page.route('**/assets/missions.css*',route=>available ? route.fallback() : route.abort());
+  await page.goto(origin+'/');
+  await page.evaluate(()=>location.hash='#mission=hand');
+  await page.locator('#missionBody [role=alert]').waitFor();
+  const close=page.locator('#missionClose');
+  assert.ok((await close.boundingBox()).width>=36);
+  await close.click();
+  await page.waitForFunction(()=>!location.hash);
+  assert.deepEqual((await sent(page)).filter(code=>code.includes('/hand')),[]);
+  available=true;
+  await page.evaluate(()=>location.hash='#mission=hand');
+  await until(page,'games/hand/seenstart');
+  for(const id of ['missionClose','missionReset']) {
+    const bounds=await page.locator('#'+id).boundingBox();
+    assert.ok(bounds.width>=36 && bounds.height>=40);
+  }
+  await close.click();
+  assert.equal((await sent(page)).filter(code=>code==='start/hand').length,1);
+});
 
 test('Restart during a slow standalone load mounts only the current tab once',options,async t=>{
   const page=await fixture(t);

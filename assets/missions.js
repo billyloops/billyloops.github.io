@@ -1,22 +1,57 @@
 import { setFamilyPick } from './family-picks.js?v=pickstats1';
 import { copyText } from './clipboard.js';
-import { ensureStyles } from './lazy-css.js?v=perf1';
+import { ensureStyles } from './lazy-css.js?v=ready1';
 import { missionUrl, missionFromPath } from './routes.js';
 
+// Firefox and WebKit remember failed module URLs for the life of a page.
+// Share one request across resets and only change the URL after a failure.
+function missionLoader(path) {
+  let request, failures = 0;
+  return () => {
+    if (!request) {
+      const url = new URL(path, import.meta.url);
+      if (failures) url.searchParams.set('retry', failures);
+      request = import(url.href).catch(error => {
+        request = null;
+        failures++;
+        throw error;
+      });
+    }
+    return request;
+  };
+}
+
 const catalog = {
-  loophole: { title: 'Loophole Bot', tone: 4, next: 'sculptor', styles: ['assets/wave.css?v=2'], load: () => import('./loophole.js?v=feel1') },
-  sculptor: { title: 'Static Sculptor', tone: 3, next: 'pixel', styles: ['assets/wave.css?v=2'], load: () => import('./sculptor.js?v=feel1') },
-  pixel: { title: 'Pixel Sabotage', tone: 1, next: 'mountain', styles: ['assets/wave.css?v=2'], load: () => import('./pixel.js?v=feel1') },
-  mountain: { title: 'Blind Mountain', tone: 1, next: 'compass', styles: ['assets/wave.css?v=2', 'assets/wave-two.css?v=1'], load: () => import('./mountain.js?v=feel1') },
-  compass: { title: 'Vector Compass', tone: 3, next: 'forger', styles: ['assets/wave.css?v=2', 'assets/wave-two.css?v=1'], load: () => import('./compass.js?v=feel1') },
-  forger: { title: 'Forger vs. Detective', tone: 2, next: 'hand', styles: ['assets/wave.css?v=2', 'assets/wave-two.css?v=1'], load: () => import('./forger.js?v=feel1') },
-  hand: { title: 'Fool the Hand', tone: 1, next: 'racing', styles: ['assets/sorter.css?v=1'], load: () => import('./sorter.js?v=feel1') },
-  racing: { title: 'Neural Racing', tone: 2, next: 'sketch', styles: ['assets/racing.css?v=1'], load: () => import('./racing.js?v=feel1') },
-  sketch: { title: 'Sketch Sense', tone: 3, next: 'walk', styles: ['assets/sketch.css?v=1'], load: () => import('./sketch.js?v=feel1') },
-  walk: { title: 'Teach Billy to Walk', tone: 4, next: 'playground', styles: ['assets/walk.css?v=1'], load: () => import('./walk.js?v=feel1') },
-  playground: { title: 'AI Playground', tone: 1, next: 'duel', styles: ['assets/playground.css?v=1'], load: () => import('./playground.js?v=feel1') },
-  duel: { title: 'Human vs. AI', tone: 2, next: 'loophole', styles: ['assets/duel.css?v=feel1'], load: () => import('./duel.js?v=feel1') },
+  loophole: { title: 'Loophole Bot', tone: 4, next: 'sculptor', styles: ['assets/wave.css?v=2'], load: missionLoader('./loophole.js?v=feel1') },
+  sculptor: { title: 'Static Sculptor', tone: 3, next: 'pixel', styles: ['assets/wave.css?v=2'], load: missionLoader('./sculptor.js?v=feel1') },
+  pixel: { title: 'Pixel Sabotage', tone: 1, next: 'mountain', styles: ['assets/wave.css?v=2'], load: missionLoader('./pixel.js?v=feel1') },
+  mountain: { title: 'Blind Mountain', tone: 1, next: 'compass', styles: ['assets/wave.css?v=2', 'assets/wave-two.css?v=1'], load: missionLoader('./mountain.js?v=feel1') },
+  compass: { title: 'Vector Compass', tone: 3, next: 'forger', styles: ['assets/wave.css?v=2', 'assets/wave-two.css?v=1'], load: missionLoader('./compass.js?v=feel1') },
+  forger: { title: 'Forger vs. Detective', tone: 2, next: 'hand', styles: ['assets/wave.css?v=2', 'assets/wave-two.css?v=1'], load: missionLoader('./forger.js?v=feel1') },
+  hand: { title: 'Fool the Hand', tone: 1, next: 'racing', styles: ['assets/sorter.css?v=1'], load: missionLoader('./sorter.js?v=feel1') },
+  racing: { title: 'Neural Racing', tone: 2, next: 'sketch', styles: ['assets/racing.css?v=1'], load: missionLoader('./racing.js?v=feel1') },
+  sketch: { title: 'Sketch Sense', tone: 3, next: 'walk', styles: ['assets/sketch.css?v=1'], load: missionLoader('./sketch.js?v=feel1') },
+  walk: { title: 'Teach Billy to Walk', tone: 4, next: 'playground', styles: ['assets/walk.css?v=1'], load: missionLoader('./walk.js?v=feel1') },
+  playground: { title: 'AI Playground', tone: 1, next: 'duel', styles: ['assets/playground.css?v=1'], load: missionLoader('./playground.js?v=feel1') },
+  duel: { title: 'Human vs. AI', tone: 2, next: 'loophole', styles: ['assets/duel.css?v=feel1'], load: missionLoader('./duel.js?v=feel1') },
 };
+export async function loadMission(name) {
+  const details = catalog[name];
+  const prefix = document.body.dataset.missionPage ? '/' : '';
+  const styles = ['assets/missions.css?v=3', ...details.styles].map(path => prefix + path);
+  const [, module] = await Promise.all([ensureStyles(styles, { required: true }), details.load()]);
+  return module;
+}
+
+// A failed dependency can still be cached after retrying the entry script.
+// Offer a fresh document in that case, never an automatic reload.
+export function showLoadError(root, retry, label = 'Retry') {
+  root.innerHTML = '<p class="mission-loading" role="alert">Mission failed to load. <button type="button" class="sp-btn"></button></p>';
+  const button = root.querySelector('button');
+  button.textContent = retry ? label : 'Reload page';
+  button.onclick = retry || (() => location.reload());
+}
+
 const storageKey = 'billyloops.missions.v1';
 export function readMission(hash) {
   const id = /^#mission=([a-z]+)$/.exec(hash)?.[1];
@@ -202,7 +237,7 @@ export function initMissions({motion, sound, effect = () => {}, toggleSound, onC
     if (dialog.open) dialog.close();
     release();
   }
-  function start(name, trigger = document.activeElement) {
+  function start(name, trigger = document.activeElement, retrying = false) {
     if (!Object.hasOwn(catalog,name)) return false;
     dispose();
     const ticket = generation;
@@ -218,7 +253,7 @@ export function initMissions({motion, sound, effect = () => {}, toggleSound, onC
     else by('missionClose').focus({preventScroll:true});
     sound(details.tone);
     onChange();
-    Promise.all([ensureStyles(['assets/missions.css?v=3', ...(details.styles || [])]), details.load()]).then(([, module]) => {
+    loadMission(name).then(module => {
       if (ticket !== generation || !dialog.open) return;
       root.replaceChildren();
       mission = module.mount(root, {
@@ -244,8 +279,7 @@ export function initMissions({motion, sound, effect = () => {}, toggleSound, onC
       mission?.destroy();
       mission = null;
       console.error('Mission unavailable',error);
-      root.innerHTML = '<p class="mission-loading" role="alert">This mission couldn’t load. <button type="button">Try again</button></p>';
-      root.querySelector('button').onclick = () => start(name,source);
+      showLoadError(root, retrying ? null : () => start(name, source, true), 'Try again');
     });
     return true;
   }

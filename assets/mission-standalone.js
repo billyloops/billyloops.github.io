@@ -3,8 +3,8 @@ import { setFamilyPick } from './family-picks.js?v=pickstats1';
 // Mounts the existing mission ES module directly into #missionBody, persists to
 // billyloops.missions.v1, and wires 1-tap zero-spoiler emoji & PNG card sharing.
 import { initEngagement } from './engagement.js?v=visits1';
-import { ensureStyles } from './lazy-css.js?v=perf1';
-import { recentMissions } from './missions.js?v=playready1';
+import { ensureStyles } from './lazy-css.js?v=ready1';
+import { loadMission, recentMissions, showLoadError } from './missions.js?v=playready1';
 import { LAB_PATHS, MISSION_PATHS, missionUrl } from './routes.js';
 import { announceCopy, buildMissionEmojiShare } from './share-card.js';
 import { copyText } from './clipboard.js';
@@ -12,16 +12,16 @@ import { copyText } from './clipboard.js';
 const STORAGE_KEY = 'billyloops.missions.v1';
 
 const CATALOG = {
-  sculptor: { title: 'Static Sculptor', next: 'pixel', question: 'What will you pull out of static?', load: () => import('./sculptor.js?v=feel1') },
-  pixel: { title: 'Pixel Sabotage', next: 'mountain', question: 'Can you fool it in fewer edits?', load: () => import('./pixel.js?v=feel1') },
-  mountain: { title: 'Blind Mountain', next: 'compass', question: 'Can you reach the valley in fewer steps?', load: () => import('./mountain.js?v=feel1') },
-  compass: { title: 'Vector Compass', next: 'forger', question: 'Can you find the secret word in fewer guesses?', load: () => import('./compass.js?v=feel1') },
-  forger: { title: 'Forger vs. Detective', next: 'hand', question: 'Can you match the collection faster?', load: () => import('./forger.js?v=feel1') },
-  hand: { title: 'Fool the Hand', next: 'racing', question: 'Can you fool the hand?', load: () => import('./sorter.js?v=feel1') },
-  sketch: { title: 'Sketch Sense', next: 'walk', question: 'Can you fool the sketch model?', load: () => import('./sketch.js?v=feel1') },
-  walk: { title: 'Teach Billy to Walk', next: 'playground', question: 'Can you get Billy farther?', load: () => import('./walk.js?v=feel1') },
-  playground: { title: 'AI Playground', next: 'duel', question: 'Can you train a better model?', load: () => import('./playground.js?v=feel1') },
-  duel: { title: 'Human vs. AI', next: 'loophole', question: 'Can you outsmart the AI?', load: () => import('./duel.js?v=feel1') },
+  sculptor: { title: 'Static Sculptor', next: 'pixel', question: 'What will you pull out of static?' },
+  pixel: { title: 'Pixel Sabotage', next: 'mountain', question: 'Can you fool it in fewer edits?' },
+  mountain: { title: 'Blind Mountain', next: 'compass', question: 'Can you reach the valley in fewer steps?' },
+  compass: { title: 'Vector Compass', next: 'forger', question: 'Can you find the secret word in fewer guesses?' },
+  forger: { title: 'Forger vs. Detective', next: 'hand', question: 'Can you match the collection faster?' },
+  hand: { title: 'Fool the Hand', next: 'racing', question: 'Can you fool the hand?' },
+  sketch: { title: 'Sketch Sense', next: 'walk', question: 'Can you fool the sketch model?' },
+  walk: { title: 'Teach Billy to Walk', next: 'playground', question: 'Can you get Billy farther?' },
+  playground: { title: 'AI Playground', next: 'duel', question: 'Can you train a better model?' },
+  duel: { title: 'Human vs. AI', next: 'loophole', question: 'Can you outsmart the AI?' },
 };
 
 const by = (id) => document.getElementById(id);
@@ -103,7 +103,7 @@ if (details && by('missionBody')) {
     });
   });
 
-  async function boot() {
+  async function boot(retrying = false) {
     const ticket = ++generation;
     controller?.destroy?.();
     controller = null;
@@ -111,7 +111,7 @@ if (details && by('missionBody')) {
     root.innerHTML = '<p class="mission-loading" role="status">Loading interactive mission…</p>';
     selectView('play');
     try {
-      const mod = await details.load();
+      const mod = await loadMission(missionId);
       if (ticket !== generation) return;
       root.replaceChildren();
       controller = mod.mount(root, {
@@ -140,15 +140,14 @@ if (details && by('missionBody')) {
       controller?.destroy?.();
       controller = null;
       console.error('Mission failed to mount', err);
-      root.innerHTML = '<p class="mission-loading" role="alert">Mission failed to load. <button type="button" class="sp-btn">Retry</button></p>';
-      root.querySelector('button')?.addEventListener('click', boot);
+      showLoadError(root, retrying ? null : () => boot(true));
       return;
     }
     // track() also credits the game-day milestones for full missions.
     stats.track('start', missionId);
   }
 
-  resetBtn?.addEventListener('click', boot);
+  resetBtn?.addEventListener('click', () => boot());
 
   copyLinkBtn?.addEventListener('click', async () => {
     const ok = await copyText(missionUrl(missionId));

@@ -260,7 +260,7 @@ MISSIONS = [
         "description": "Dodge an adaptive pattern scanner across nine quick rounds. Discover why humans struggle to act randomly and how predictive models spot subtle habits.",
         "og_alt": "Human vs. AI nine-round habit prediction duel on Billy Loops.",
         "lead": "Outsmart a live habit scanner over nine rounds—and see how quickly simple frequency tracking predicts 'random' human choices.",
-        "styles": ["/assets/duel.css?v=1"],
+        "styles": ["/assets/duel.css?v=feel1"],
         "teaches": ["Sequential pattern prediction", "Human randomness bias", "Transition probabilities", "Online adaptation"],
         "duration": "PT3M",
         "question_h2": "Why can tiny AI models predict 'random' human choices so easily?",
