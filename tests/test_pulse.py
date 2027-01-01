@@ -243,6 +243,49 @@ class PulseTests(unittest.TestCase):
                 self.assertEqual([r["headline"] for r in archive["editions"][0]["stories"]], selected)
                 self.assertFalse(pulse_curate.refresh_pulse(target, ask=self.fail, candidates=fresh, now=NOW))
 
+    def test_one_publisher_cannot_dominate_pulse_or_buzz(self):
+        busy_titles = [
+            "Delta releases a local speech model", "Orbit ships a coding agent for terminals",
+            "Regulators propose audits for frontier chatbots", "Kestrel benchmark ranks reasoning models",
+            "Nimbus cuts API prices for image generation", "Harbor opens weights for a translation model",
+        ]
+        other_titles = [
+            ("Latent Notes", "Researchers measure agent planning costs"),
+            ("Status Desk", "Vision API outage resolved after two hours"),
+            ("Lab Journal", "New dataset tests robot grasping in clutter"),
+        ]
+        items = [{**article(t, f"busy-{i}", 20 + i), "source_name": "Busy Wire"} for i, t in enumerate(busy_titles)]
+        items += [{**article(t, f"other-{i}", 60 + i), "source_name": s} for i, (s, t) in enumerate(other_titles)]
+
+        def ask(prompt):
+            rows = json.loads(prompt.splitlines()[-1])
+            if '"ranked_ids"' in prompt:
+                # Editor over-ranks the busy outlet: every Busy Wire item first.
+                return {"ranked_ids": [r["id"] for r in sorted(rows, key=lambda r: r["publisher"] != "Busy Wire")]}
+            return {"stories": [
+                {"id": r["id"], "headline": r["title"], "category": "AI Models", "impact_score": 80,
+                 "what_happened": r["summary"], "why_it_matters": "Check which workloads it changes before adopting it."}
+                for r in rows
+            ]}
+
+        scan = pulse_curate.curate_pulse(items, NOW, ask=ask)
+        cap = pulse_curate.MAX_STORIES_PER_PUBLISHER
+        for lane in ("stories", "buzz_stories"):
+            with self.subTest(lane=lane):
+                rows = scan[lane]
+                self.assertEqual(len(rows), 5)
+                self.assertLessEqual(sum(r["source_name"] == "Busy Wire" for r in rows), cap)
+                self.assertGreaterEqual(len({r["source_name"] for r in rows}), 3)
+
+    def test_publisher_cap_relaxes_only_when_pool_lacks_distinct_sources(self):
+        titles = ["Delta releases a local speech model", "Orbit ships a coding agent for terminals",
+                  "Kestrel benchmark ranks reasoning models", "Nimbus cuts API prices for image generation",
+                  "Harbor opens weights for a translation model"]
+        items = [{**article(t, f"solo-{i}", 20 + i), "source_name": "Solo Wire"} for i, t in enumerate(titles)]
+        scan = pulse_curate.curate_pulse(items, NOW)
+        self.assertEqual(len(scan["stories"]), 5)
+        self.assertEqual(len(scan["buzz_stories"]), 5)
+
     def test_refresh_ignores_empty_inputs_and_prefers_fresh_copy_for_the_same_link(self):
         earlier = article("A previous report on graph editors", "editor", 120)
         previous = pulse_curate.curate_pulse([earlier], NOW - dt.timedelta(hours=1))
