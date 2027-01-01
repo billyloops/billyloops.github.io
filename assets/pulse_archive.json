@@ -1,6 +1,76 @@
 {
   "editions": [
     {
+      "updated_at": "2027-01-01T04:48:48Z",
+      "stories": [
+        {
+          "rank": 1,
+          "headline": "Meta data center requires massive utility power expansion",
+          "what_happened": "The Verge reported that Meta's rural Louisiana AI data center was projected to consume triple the electricity used by New Orleans.",
+          "why_it_matters": "Watch for local grid constraints and energy costs limiting where massive AI clusters can physically deploy.",
+          "source_name": "The Verge",
+          "lab_prompt": "Analyze the projected energy consumption and infrastructure requirements for powering large rural artificial intelligence data",
+          "category": "AI Industry",
+          "accent": "amber",
+          "impact_score": 75,
+          "source_url": "https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids",
+          "published_at": "2026-12-31T12:00:00Z"
+        },
+        {
+          "rank": 2,
+          "headline": "Google doubles paid API prices for flash models",
+          "what_happened": "According to Hacker News discussions, Google doubled the paid API prices for its Gemini 3.8 Flash and 3.6 Flash models.",
+          "why_it_matters": "Builders should monitor changing model pricing tiers to manage token budgets for production applications.",
+          "source_name": "Hacker News",
+          "lab_prompt": "Calculate the impact of doubling paid api token costs on a high volume production language model",
+          "category": "AI Tools",
+          "accent": "emerald",
+          "impact_score": 80,
+          "source_url": "https://news.ycombinator.com/item?id=51130664",
+          "published_at": "2026-12-31T09:58:59Z"
+        },
+        {
+          "rank": 3,
+          "headline": "Build genealogy model context protocol for historical records",
+          "what_happened": "A developer shared a project using a fine-tuned OCR model and LLMs to make 1.4 billion historical records searchable via structured JSON.",
+          "why_it_matters": "Watch how specialized Model Context Protocol tools connect large language models to massive unstructured archives.",
+          "source_name": "Show HN",
+          "lab_prompt": "Design a model context protocol server that queries structured json records derived from historical optical",
+          "category": "AI Agents",
+          "accent": "cyan",
+          "impact_score": 85,
+          "source_url": "https://news.ycombinator.com/item?id=51136144",
+          "published_at": "2026-12-31T17:48:04Z"
+        },
+        {
+          "rank": 4,
+          "headline": "Explore performance prompts on lobster communities",
+          "what_happened": "Lobsters AI users discussed performance prompts, highlighting new techniques for optimizing model response speed and output quality.",
+          "why_it_matters": "Test different prompt engineering patterns to see how they directly affect execution latency in your workflows.",
+          "source_name": "Lobsters AI",
+          "lab_prompt": "Compare prompt structures designed to minimize execution latency while maintaining high output quality in an",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 65,
+          "source_url": "https://www.brendangregg.com/blog/2026-12-29/performance-prompts.html",
+          "published_at": "2026-12-31T18:47:31Z"
+        },
+        {
+          "rank": 5,
+          "headline": "Review local models and free software copyright philosophies",
+          "what_happened": "Matthew Garrett reviewed Free Software philosophy and local LLMs at FOSSY 2026, discussing whether local models preserve user freedoms.",
+          "why_it_matters": "Consider how licensing terms and local model availability influence software accessibility and developer freedom.",
+          "source_name": "Lobsters AI",
+          "lab_prompt": "Discuss the implications of free software licenses and local language model deployment for user accessibility",
+          "category": "AI Research",
+          "accent": "violet",
+          "impact_score": 70,
+          "source_url": "https://www.youtube.com/watch?v=ec9bL6xDotI",
+          "published_at": "2026-12-31T16:59:06Z"
+        }
+      ]
+    },
+    {
       "updated_at": "2027-01-01T02:43:15Z",
       "stories": [
         {
@@ -23,6 +93,14 @@
           "why_it_matters": "Watch for regional grid constraints and local energy cost debates surrounding large scale AI infrastructure.",
           "source_name": "The Verge",
           "lab_prompt": "Analyze the projected energy consumption and infrastructure requirements of large rural AI data centers by comparing",
+          "media": {
+            "page": "https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids",
+            "slides": [
+              {
+                "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/POWER-DATA.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
+              }
+            ]
+          },
           "category": "AI Industry",
           "accent": "amber",
           "impact_score": 85,
@@ -10526,93 +10604,6 @@
           "impact_score": 63,
           "source_url": "https://news.ycombinator.com/item?id=51041483",
           "published_at": "2026-12-24T19:09:31Z"
-        }
-      ]
-    },
-    {
-      "updated_at": "2026-12-24T19:35:01Z",
-      "stories": [
-        {
-          "rank": 1,
-          "headline": "Show HN: Stylus – agentic vector graphics editor",
-          "what_happened": "Show HN: Stylus – agentic vector graphics editor.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on show HN: Stylus – agentic vector graphics editor, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 66,
-          "source_url": "https://news.ycombinator.com/item?id=51039976",
-          "published_at": "2026-12-24T16:58:31Z"
-        },
-        {
-          "rank": 2,
-          "headline": "Conduct automated research using an open-source agent",
-          "what_happened": "A developer released EdgeForager, described as a free open-source AI agent built specifically for market research tasks.",
-          "why_it_matters": "Open-source research agents provide accessible building blocks for automating data collection pipelines.",
-          "source_name": "Show HN",
-          "lab_prompt": "write a python script for an AI market research agent that gathers and synthesizes",
-          "media": {
-            "page": "https://github.com/weijianzhg/edgeforager",
-            "slides": [
-              {
-                "url": "https://raw.githubusercontent.com/weijianzhg/edgeforager/HEAD/docs/screenshots/prediction-example.jpg"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/weijianzhg/edgeforager/HEAD/docs/screenshots/findings.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/weijianzhg/edgeforager/HEAD/docs/screenshots/working-hours.png"
-              },
-              {
-                "url": "https://raw.githubusercontent.com/weijianzhg/edgeforager/HEAD/docs/market-scan.jpg"
-              }
-            ]
-          },
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 72,
-          "source_url": "https://news.ycombinator.com/item?id=51038833",
-          "published_at": "2026-12-24T15:29:18Z"
-        },
-        {
-          "rank": 3,
-          "headline": "Run hands-free voice and screen AI agents",
-          "what_happened": "A developer introduced Freefall for Windows, an open-source hands-free voice and screen AI agent built using Rust and Tauri version two.",
-          "why_it_matters": "Desktop apps built in Rust offer performance benefits for resource-heavy multimodal voice and screen agents.",
-          "source_name": "Show HN",
-          "lab_prompt": "build a rust tauri desktop app that captures screen context to feed an",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 70,
-          "source_url": "https://news.ycombinator.com/item?id=51037499",
-          "published_at": "2026-12-24T13:39:20Z"
-        },
-        {
-          "rank": 4,
-          "headline": "Perform deep source-linked OSINT research with agents",
-          "what_happened": "A developer shared Kilatis, an agentic OSINT tool designed to perform deep, source-linked people research.",
-          "why_it_matters": "Specialized OSINT agents automate the tedious process of cross-referencing public records and linking primary sources.",
-          "source_name": "Show HN",
-          "lab_prompt": "design an agentic pipeline for open-source intelligence gathering that verifies primary sources and",
-          "category": "AI Tools",
-          "accent": "emerald",
-          "impact_score": 75,
-          "source_url": "https://news.ycombinator.com/item?id=51041483",
-          "published_at": "2026-12-24T19:09:31Z"
-        },
-        {
-          "rank": 5,
-          "headline": "Show HN: OpenNöe – A memory layer for all MCP agents and AI-native teams",
-          "what_happened": "As a developer, I had a difficult time changing AI tools while continuing my project's context and records.",
-          "why_it_matters": "I'd look at which steps the agent can finish on its own and where someone still needs to check its work.",
-          "source_name": "Show HN",
-          "lab_prompt": "When an AI agent works on show HN: OpenNöe – A memory layer for all MCP agents and AI-native teams, it still needs",
-          "category": "AI Agents",
-          "accent": "cyan",
-          "impact_score": 66,
-          "source_url": "https://news.ycombinator.com/item?id=51036833",
-          "published_at": "2026-12-24T12:40:07Z"
         }
       ]
     }
