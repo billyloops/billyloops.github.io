@@ -1,33 +1,33 @@
 {
-  "updated_at": "2026-12-31T23:24:54Z",
-  "last_checked_at": "2026-12-31T23:24:54Z",
-  "next_scan_at": "2027-01-01T00:00:00Z",
+  "updated_at": "2027-01-01T01:55:45Z",
+  "last_checked_at": "2027-01-01T01:55:45Z",
+  "next_scan_at": "2027-01-01T02:00:00Z",
   "distinct_domains": 4,
-  "edition_theme": "Today's scan covers massive utility demands, API pricing shifts, and open historical genealogy tools.",
+  "edition_theme": "Today's scan covers massive data center power draws, API pricing shifts, and open genealogy projects.",
   "stories": [
     {
       "rank": 1,
       "headline": "Meta data center demands massive utility power expansion",
       "what_happened": "The Verge reported that Meta's rural Louisiana AI data center was projected to consume triple the electricity used by New Orleans.",
-      "why_it_matters": "Watch for regional grid constraints and energy availability shaping where large-scale infrastructure gets built.",
+      "why_it_matters": "Watch for regional grid constraints and local energy cost debates surrounding large scale AI infrastructure.",
       "category": "AI Industry",
-      "impact_score": 75,
-      "lab_prompt": "calculate the projected regional electricity consumption for a large rural artificial intelligence data center",
+      "impact_score": 85,
+      "lab_prompt": "Analyze the projected energy consumption and infrastructure requirements of large rural AI data centers by comparing",
       "accent": "amber",
       "status": "holding",
       "source_name": "The Verge",
       "source_url": "https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids",
       "published_at": "2026-12-31T12:00:00Z",
-      "age_hours": 11.4149,
+      "age_hours": 13.9291,
       "zero_hype": {
         "evidence_tag": "Community Buzz",
         "shipped": "The Verge reported that Meta's rural Louisiana AI data center was projected to consume triple the electricity used by New Orleans.",
         "caveat": "Distinguish shipped customer capabilities from funding targets or roadmap announcements."
       },
       "depth_notes": {
-        "curious": "Watch for regional grid constraints and energy availability shaping where large-scale infrastructure gets built.",
-        "power": "Watch for regional grid constraints and energy availability shaping where large-scale infrastructure gets built. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
-        "builder": "The Verge reported that Meta's rural Louisiana AI data center was projected to consume triple the electricity used by New Orleans. [Community Buzz] Test prompt: calculate the projected regional electricity consumption for a large rural artificial intelligence data center."
+        "curious": "Watch for regional grid constraints and local energy cost debates surrounding large scale AI infrastructure.",
+        "power": "Watch for regional grid constraints and local energy cost debates surrounding large scale AI infrastructure. Practical check: Distinguish shipped customer capabilities from funding targets or roadmap announcements.",
+        "builder": "The Verge reported that Meta's rural Louisiana AI data center was projected to consume triple the electricity used by New Orleans. [Community Buzz] Test prompt: Analyze the projected energy consumption and infrastructure requirements of large rural AI data centers by comparing."
       },
       "media": {
         "page": "https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids",
@@ -44,106 +44,106 @@
       "rank": 2,
       "headline": "Google doubles paid api prices for flash models",
       "what_happened": "According to Hacker News discussions, Google doubled the paid API prices for its Gemini 3.8 Flash and 3.6 Flash models.",
-      "why_it_matters": "Builders should review their cost models when running high-volume automated requests through these endpoints.",
+      "why_it_matters": "Developers must budget for sudden cost increases when relying on proprietary fast tier AI models.",
       "category": "AI Tools",
       "impact_score": 80,
-      "lab_prompt": "explain how doubling paid api prices for production language model endpoints affects cost",
+      "lab_prompt": "Calculate the budget impact of sudden API cost increases when migrating automated workflows to more expensive",
       "accent": "emerald",
       "status": "holding",
       "source_name": "Hacker News",
       "source_url": "https://news.ycombinator.com/item?id=51130664",
       "published_at": "2026-12-31T09:58:59Z",
-      "age_hours": 13.4319,
+      "age_hours": 15.9461,
       "zero_hype": {
         "evidence_tag": "Community Buzz",
         "shipped": "According to Hacker News discussions, Google doubled the paid API prices for its Gemini 3.8 Flash and 3.6 Flash models.",
         "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "depth_notes": {
-        "curious": "Builders should review their cost models when running high-volume automated requests through these endpoints.",
-        "power": "Builders should review their cost models when running high-volume automated requests through these endpoints. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "According to Hacker News discussions, Google doubled the paid API prices for its Gemini 3.8 Flash and 3.6 Flash models. [Community Buzz] Test prompt: explain how doubling paid api prices for production language model endpoints affects cost."
+        "curious": "Developers must budget for sudden cost increases when relying on proprietary fast tier AI models.",
+        "power": "Developers must budget for sudden cost increases when relying on proprietary fast tier AI models. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "According to Hacker News discussions, Google doubled the paid API prices for its Gemini 3.8 Flash and 3.6 Flash models. [Community Buzz] Test prompt: Calculate the budget impact of sudden API cost increases when migrating automated workflows to more expensive."
       },
       "cover_image": "assets/pulse-thumbs/734c8aa3dd4a-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 3,
-      "headline": "Developer builds genealogy mcp for historical records",
-      "what_happened": "A Show HN project uses OCR and an LLM to make over 1.4 billion historical genealogy records searchable via structured JSON.",
-      "why_it_matters": "Watch how specialized domain datasets are integrated into context windows using model context protocol tools.",
+      "headline": "Build genealogy mcp for searching historical records",
+      "what_happened": "A Show HN project demonstrated a genealogy model context protocol that uses OCR and LLMs to search 1.4 billion historical records.",
+      "why_it_matters": "This approach demonstrates how specialized OCR pipelines and structured JSON generation can index massive document archives.",
       "category": "AI Tools",
-      "impact_score": 85,
-      "lab_prompt": "parse structured historical genealogy data from optical character recognition outputs into",
+      "impact_score": 90,
+      "lab_prompt": "Design a pipeline that uses optical character recognition and language models to convert scanned historical documents into",
       "accent": "emerald",
       "status": "holding",
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51136144",
       "published_at": "2026-12-31T17:48:04Z",
-      "age_hours": 5.6138,
+      "age_hours": 8.128,
       "zero_hype": {
         "evidence_tag": "Builder Project",
-        "shipped": "A Show HN project uses OCR and an LLM to make over 1.4 billion historical genealogy records searchable via structured JSON.",
+        "shipped": "A Show HN project demonstrated a genealogy model context protocol that uses OCR and LLMs to search 1.4 billion historical records.",
         "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "depth_notes": {
-        "curious": "Watch how specialized domain datasets are integrated into context windows using model context protocol tools.",
-        "power": "Watch how specialized domain datasets are integrated into context windows using model context protocol tools. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "A Show HN project uses OCR and an LLM to make over 1.4 billion historical genealogy records searchable via structured JSON. [Builder Project] Test prompt: parse structured historical genealogy data from optical character recognition outputs into."
+        "curious": "This approach demonstrates how specialized OCR pipelines and structured JSON generation can index massive document archives.",
+        "power": "This approach demonstrates how specialized OCR pipelines and structured JSON generation can index massive document archives. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "A Show HN project demonstrated a genealogy model context protocol that uses OCR and LLMs to search 1.4 billion historical records. [Builder Project] Test prompt: Design a pipeline that uses optical character recognition and language models to convert scanned historical documents into."
       },
       "cover_image": "assets/pulse-thumbs/c27417df5d1c-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 4,
-      "headline": "Lobsters AI users discuss prompt performance optimization",
-      "what_happened": "A thread on Lobsters AI highlighted ongoing community interest in optimizing prompt effectiveness and evaluating performance.",
-      "why_it_matters": "Track community methods for refining instructions to make model outputs more reliable and efficient.",
+      "headline": "Discuss performance prompts on lobsters ai",
+      "what_happened": "Lobsters AI users discussed performance prompts, focusing on optimization techniques and prompt engineering strategies.",
+      "why_it_matters": "Watch for community shared patterns on squeezing better execution speed and accuracy out of language models.",
       "category": "AI Research",
       "impact_score": 65,
-      "lab_prompt": "analyze the prompt engineering techniques used to optimize model performance and response",
+      "lab_prompt": "Write a prompt engineering strategy designed to optimize execution speed and token efficiency for complex reasoning",
       "accent": "violet",
       "status": "holding",
       "source_name": "Lobsters AI",
       "source_url": "https://www.brendangregg.com/blog/2026-12-29/performance-prompts.html",
       "published_at": "2026-12-31T18:47:31Z",
-      "age_hours": 4.623,
+      "age_hours": 7.1372,
       "zero_hype": {
         "evidence_tag": "Community Buzz",
-        "shipped": "A thread on Lobsters AI highlighted ongoing community interest in optimizing prompt effectiveness and evaluating performance.",
+        "shipped": "Lobsters AI users discussed performance prompts, focusing on optimization techniques and prompt engineering strategies.",
         "caveat": "Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
       },
       "depth_notes": {
-        "curious": "Track community methods for refining instructions to make model outputs more reliable and efficient.",
-        "power": "Track community methods for refining instructions to make model outputs more reliable and efficient. Practical check: Preprint or lab benchmark result; check whether code and weights are publicly reproducible.",
-        "builder": "A thread on Lobsters AI highlighted ongoing community interest in optimizing prompt effectiveness and evaluating performance. [Community Buzz] Test prompt: analyze the prompt engineering techniques used to optimize model performance and response."
+        "curious": "Watch for community shared patterns on squeezing better execution speed and accuracy out of language models.",
+        "power": "Watch for community shared patterns on squeezing better execution speed and accuracy out of language models. Practical check: Preprint or lab benchmark result; check whether code and weights are publicly reproducible.",
+        "builder": "Lobsters AI users discussed performance prompts, focusing on optimization techniques and prompt engineering strategies. [Community Buzz] Test prompt: Write a prompt engineering strategy designed to optimize execution speed and token efficiency for complex reasoning."
       },
       "cover_image": "assets/pulse-thumbs/ad6b27113f53-ai.webp",
       "cover_kind": "editorial"
     },
     {
       "rank": 5,
-      "headline": "FOSSY review explores copyright and local models",
-      "what_happened": "A Lobsters AI post reviewed Free Software philosophy and local LLMs as a way to provide computer accessibility freedoms.",
-      "why_it_matters": "Consider how local models alter software licensing freedoms compared to proprietary cloud services.",
+      "headline": "Review copyright and local llms at fossy",
+      "what_happened": "A review on Lobsters AI covered Free Software philosophy, copyright, and whether local LLMs provide software freedom.",
+      "why_it_matters": "Consider how local models align with copyleft principles and user software accessibility goals.",
       "category": "AI Research",
       "impact_score": 70,
-      "lab_prompt": "evaluate whether local open source language models provide the same freedoms as traditional",
+      "lab_prompt": "Evaluate the licensing implications of running local open weights language models compared to traditional copyleft",
       "accent": "violet",
       "status": "holding",
       "source_name": "Lobsters AI",
       "source_url": "https://www.youtube.com/watch?v=ec9bL6xDotI",
       "published_at": "2026-12-31T16:59:06Z",
-      "age_hours": 6.43,
+      "age_hours": 8.9441,
       "zero_hype": {
         "evidence_tag": "Community Buzz",
-        "shipped": "A Lobsters AI post reviewed Free Software philosophy and local LLMs as a way to provide computer accessibility freedoms.",
+        "shipped": "A review on Lobsters AI covered Free Software philosophy, copyright, and whether local LLMs provide software freedom.",
         "caveat": "Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
       },
       "depth_notes": {
-        "curious": "Consider how local models alter software licensing freedoms compared to proprietary cloud services.",
-        "power": "Consider how local models alter software licensing freedoms compared to proprietary cloud services. Practical check: Preprint or lab benchmark result; check whether code and weights are publicly reproducible.",
-        "builder": "A Lobsters AI post reviewed Free Software philosophy and local LLMs as a way to provide computer accessibility freedoms. [Community Buzz] Test prompt: evaluate whether local open source language models provide the same freedoms as traditional."
+        "curious": "Consider how local models align with copyleft principles and user software accessibility goals.",
+        "power": "Consider how local models align with copyleft principles and user software accessibility goals. Practical check: Preprint or lab benchmark result; check whether code and weights are publicly reproducible.",
+        "builder": "A review on Lobsters AI covered Free Software philosophy, copyright, and whether local LLMs provide software freedom. [Community Buzz] Test prompt: Evaluate the licensing implications of running local open weights language models compared to traditional copyleft."
       },
       "cover_image": "assets/pulse-thumbs/db906a03b2f2-ai.webp",
       "cover_kind": "editorial"
@@ -163,7 +163,7 @@
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51135653",
       "published_at": "2026-12-31T17:14:38Z",
-      "age_hours": 6.1711,
+      "age_hours": 8.6852,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Builder Project",
@@ -194,7 +194,7 @@
       "source_name": "Show HN",
       "source_url": "https://news.ycombinator.com/item?id=51132561",
       "published_at": "2026-12-31T13:40:25Z",
-      "age_hours": 9.7413,
+      "age_hours": 12.2555,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Builder Project",
@@ -216,16 +216,16 @@
       "rank": 3,
       "headline": "Google doubles paid api prices for flash models",
       "what_happened": "According to Hacker News discussions, Google doubled the paid API prices for its Gemini 3.8 Flash and 3.6 Flash models.",
-      "why_it_matters": "Builders should review their cost models when running high-volume automated requests through these endpoints.",
+      "why_it_matters": "Developers must budget for sudden cost increases when relying on proprietary fast tier AI models.",
       "category": "AI Tools",
       "impact_score": 80,
-      "lab_prompt": "explain how doubling paid api prices for production language model endpoints affects cost",
+      "lab_prompt": "Calculate the budget impact of sudden API cost increases when migrating automated workflows to more expensive",
       "accent": "emerald",
       "status": "holding",
       "source_name": "Hacker News",
       "source_url": "https://news.ycombinator.com/item?id=51130664",
       "published_at": "2026-12-31T09:58:59Z",
-      "age_hours": 13.4319,
+      "age_hours": 15.9461,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Community Buzz",
@@ -238,75 +238,75 @@
         "caveat": "Confirm license terms, local hardware needs, and whether core features require a paid tier."
       },
       "depth_notes": {
-        "curious": "Builders should review their cost models when running high-volume automated requests through these endpoints.",
-        "power": "Builders should review their cost models when running high-volume automated requests through these endpoints. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
-        "builder": "According to Hacker News discussions, Google doubled the paid API prices for its Gemini 3.8 Flash and 3.6 Flash models. [Community Buzz] Test prompt: explain how doubling paid api prices for production language model endpoints affects cost."
+        "curious": "Developers must budget for sudden cost increases when relying on proprietary fast tier AI models.",
+        "power": "Developers must budget for sudden cost increases when relying on proprietary fast tier AI models. Practical check: Confirm license terms, local hardware needs, and whether core features require a paid tier.",
+        "builder": "According to Hacker News discussions, Google doubled the paid API prices for its Gemini 3.8 Flash and 3.6 Flash models. [Community Buzz] Test prompt: Calculate the budget impact of sudden API cost increases when migrating automated workflows to more expensive."
       }
     },
     {
       "rank": 4,
-      "headline": "FOSSY review explores copyright and local models",
-      "what_happened": "A Lobsters AI post reviewed Free Software philosophy and local LLMs as a way to provide computer accessibility freedoms.",
-      "why_it_matters": "Consider how local models alter software licensing freedoms compared to proprietary cloud services.",
+      "headline": "Review copyright and local llms at fossy",
+      "what_happened": "A review on Lobsters AI covered Free Software philosophy, copyright, and whether local LLMs provide software freedom.",
+      "why_it_matters": "Consider how local models align with copyleft principles and user software accessibility goals.",
       "category": "AI Research",
       "impact_score": 70,
-      "lab_prompt": "evaluate whether local open source language models provide the same freedoms as traditional",
+      "lab_prompt": "Evaluate the licensing implications of running local open weights language models compared to traditional copyleft",
       "accent": "violet",
       "status": "holding",
       "source_name": "Lobsters AI",
       "source_url": "https://www.youtube.com/watch?v=ec9bL6xDotI",
       "published_at": "2026-12-31T16:59:06Z",
-      "age_hours": 6.43,
+      "age_hours": 8.9441,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Community Buzz",
-        "excitement_angle": "Why builders are talking: FOSSY review explores copyright and local models points toward faster ai research workflows if real-world tests hold up.",
+        "excitement_angle": "Why builders are talking: Review copyright and local llms at fossy points toward faster ai research workflows if real-world tests hold up.",
         "reality_check": "Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
       },
       "zero_hype": {
         "evidence_tag": "Community Buzz",
-        "shipped": "A Lobsters AI post reviewed Free Software philosophy and local LLMs as a way to provide computer accessibility freedoms.",
+        "shipped": "A review on Lobsters AI covered Free Software philosophy, copyright, and whether local LLMs provide software freedom.",
         "caveat": "Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
       },
       "depth_notes": {
-        "curious": "Consider how local models alter software licensing freedoms compared to proprietary cloud services.",
-        "power": "Consider how local models alter software licensing freedoms compared to proprietary cloud services. Practical check: Preprint or lab benchmark result; check whether code and weights are publicly reproducible.",
-        "builder": "A Lobsters AI post reviewed Free Software philosophy and local LLMs as a way to provide computer accessibility freedoms. [Community Buzz] Test prompt: evaluate whether local open source language models provide the same freedoms as traditional."
+        "curious": "Consider how local models align with copyleft principles and user software accessibility goals.",
+        "power": "Consider how local models align with copyleft principles and user software accessibility goals. Practical check: Preprint or lab benchmark result; check whether code and weights are publicly reproducible.",
+        "builder": "A review on Lobsters AI covered Free Software philosophy, copyright, and whether local LLMs provide software freedom. [Community Buzz] Test prompt: Evaluate the licensing implications of running local open weights language models compared to traditional copyleft."
       }
     },
     {
       "rank": 5,
-      "headline": "Lobsters AI users discuss prompt performance optimization",
-      "what_happened": "A thread on Lobsters AI highlighted ongoing community interest in optimizing prompt effectiveness and evaluating performance.",
-      "why_it_matters": "Track community methods for refining instructions to make model outputs more reliable and efficient.",
+      "headline": "Discuss performance prompts on lobsters ai",
+      "what_happened": "Lobsters AI users discussed performance prompts, focusing on optimization techniques and prompt engineering strategies.",
+      "why_it_matters": "Watch for community shared patterns on squeezing better execution speed and accuracy out of language models.",
       "category": "AI Research",
       "impact_score": 66,
-      "lab_prompt": "analyze the prompt engineering techniques used to optimize model performance and response",
+      "lab_prompt": "Write a prompt engineering strategy designed to optimize execution speed and token efficiency for complex reasoning",
       "accent": "violet",
       "status": "holding",
       "source_name": "Lobsters AI",
       "source_url": "https://www.brendangregg.com/blog/2026-12-29/performance-prompts.html",
       "published_at": "2026-12-31T18:47:31Z",
-      "age_hours": 4.623,
+      "age_hours": 7.1372,
       "is_buzz": true,
       "buzz_meta": {
         "confidence_badge": "Community Buzz",
-        "excitement_angle": "Why builders are talking: Lobsters AI users discuss prompt performance optimization points toward faster ai research workflows if real-world tests hold up.",
+        "excitement_angle": "Why builders are talking: Discuss performance prompts on lobsters ai points toward faster ai research workflows if real-world tests hold up.",
         "reality_check": "Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
       },
       "zero_hype": {
         "evidence_tag": "Community Buzz",
-        "shipped": "A thread on Lobsters AI highlighted ongoing community interest in optimizing prompt effectiveness and evaluating performance.",
+        "shipped": "Lobsters AI users discussed performance prompts, focusing on optimization techniques and prompt engineering strategies.",
         "caveat": "Preprint or lab benchmark result; check whether code and weights are publicly reproducible."
       },
       "depth_notes": {
-        "curious": "Track community methods for refining instructions to make model outputs more reliable and efficient.",
-        "power": "Track community methods for refining instructions to make model outputs more reliable and efficient. Practical check: Preprint or lab benchmark result; check whether code and weights are publicly reproducible.",
-        "builder": "A thread on Lobsters AI highlighted ongoing community interest in optimizing prompt effectiveness and evaluating performance. [Community Buzz] Test prompt: analyze the prompt engineering techniques used to optimize model performance and response."
+        "curious": "Watch for community shared patterns on squeezing better execution speed and accuracy out of language models.",
+        "power": "Watch for community shared patterns on squeezing better execution speed and accuracy out of language models. Practical check: Preprint or lab benchmark result; check whether code and weights are publicly reproducible.",
+        "builder": "Lobsters AI users discussed performance prompts, focusing on optimization techniques and prompt engineering strategies. [Community Buzz] Test prompt: Write a prompt engineering strategy designed to optimize execution speed and token efficiency for complex reasoning."
       }
     }
   ],
   "meta": {
-    "source_hash": "c0bc9e51c6e0d2a0f331400189c16ae32a3cdb014099319b06b273356178108a"
+    "source_hash": "a10d1602414c052838a14e7da60d2f14a446b10deba3f55a3c9cee7ebb527013"
   }
 }
